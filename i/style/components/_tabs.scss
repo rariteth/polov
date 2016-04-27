@@ -1,0 +1,40 @@
+
+/*   -=========== Tabs ===========-   */
+
+.vitrine-tabs {
+  .tabs-nav {
+    font-size: 0;
+    border-bottom: 2px solid $green;
+    margin-bottom: 2rem;
+
+    li {
+      display: inline-block;
+
+      a {
+        @include borderbox;
+        display: block;
+        height: 37px;
+        line-height: 37px;
+        color: #5d5d5d;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: $medium;
+        text-decoration: none;
+        min-width: 300px;
+        padding: 0 20px;
+      }
+
+      &.active {
+        a {
+          background: #5d5d5d;
+          color: $white;
+        }
+      }
+    }
+  }
+
+  .tabs-panel {
+    display: none;
+  }
+}

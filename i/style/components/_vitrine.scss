@@ -1,0 +1,204 @@
+
+/*   -=========== Vitrine ===========-   */
+
+.old-price {
+  font-size: 1rem;
+  font-weight: $medium;
+  color: $gray;
+  text-decoration: line-through;
+  margin-right: 5px;
+
+  .currency {
+    font-size: .89em;
+  }
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+
+  .currency {
+    font-size: .89em;
+  }
+}
+
+.vitrine {
+  padding-bottom: 1rem;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include flexbox;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .product {
+    display: inline-block;
+    vertical-align: top;
+    background: $white;
+    margin-top: 1rem;
+    width: 19.2%;
+    position: relative;
+
+    @media only screen and (max-width: $notebook-width) {
+      width: 23.5%;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      width: 32%;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 100%;
+    }
+  }
+
+  .product--icons {
+    height: 37px;
+    line-height: 37px;
+    text-align: center;
+    font-size: 0;
+
+    > * {
+      display: inline-block;
+      vertical-align: top;
+
+      + * {
+        margin-left: 6px;
+      }
+    }
+
+    .discount-percent {
+      display: inline-block;
+      vertical-align: top;
+      @include size(37px);
+      line-height: 37px;
+      text-align: center;
+      color: $white;
+      font-size: .89rem;
+      font-weight: bold;
+      background: $green;
+    }
+
+    .economy {
+      display: inline-block;
+      vertical-align: top;
+      font-size: .8rem;
+      font-weight: bold;
+      line-height: 1.15;
+      color: $green;
+      white-space: nowrap;
+      text-align: left;
+      margin-left: 5px;
+    }
+
+    .simple-icon {
+      @include size(37px);
+      line-height: 37px;
+      font-size: .89rem;
+      font-weight: bold;
+      text-align: center;
+      color: $white;
+      background: #cecece;
+    }
+  }
+
+  .product--image {
+    display: block;
+    height: 156px;
+    line-height: 156px;
+    text-align: center;
+    margin-bottom: .5rem;
+
+    img {
+      max-height: 100%;
+      vertical-align: middle;
+    }
+  }
+
+  .product--name {
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .product--name {
+    min-height: 2.5rem;
+  }
+
+  .product--article {
+    font-size: .66rem;
+    line-height: 1.2;
+    text-align: center;
+    height: 1.5rem;
+    line-height: 1.5rem;
+    margin-bottom: .5rem;
+  }
+
+  .product--price-block {
+    text-align: center;
+
+    .price {
+      padding-top: 1.2rem;
+    }
+
+    .old-price + .price {
+      padding-top: 0;
+    }
+  }
+
+  .product--gift-link {
+    font-size: .67rem;
+    line-height: 1rem;
+    margin-bottom: .5rem;
+    text-align: center;
+
+    a {
+      color: $green;
+    }
+  }
+
+  .product--credit-link {
+    font-size: .61rem;
+    margin-top: .5rem;
+    text-align: center;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .product--details-link {
+    @include size(32px 33px);
+    line-height: 33px;
+    text-align: center;
+    @include position(absolute, 164px 0 null null);
+    background: $green;
+    color: $white;
+    font-size: 1.67rem;
+    font-weight: $medium;
+    text-decoration: none;
+    opacity: 0;
+    transition: all .25s ease;
+
+    &:hover {
+      background: darken($green, 5);
+    }
+  }
+
+  html:not(.is-mobile) & .product:hover {
+    .product--details-link {
+      opacity: 1;
+    }
+  }
+
+  .product-details {
+    display: none;
+  }
+}

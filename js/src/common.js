@@ -185,6 +185,13 @@
   // Tabs
   // ----
 
+  $('.js-tabs').each(function() {
+    var $self = $(this);
+
+    $self.find('.tabs-panel:first').show();
+    $self.find('.tabs-nav li:first').addClass('active');
+  });
+
   $('.js-tabs .tabs-nav li a').click(function(e) {
     e.preventDefault();
 
@@ -192,7 +199,7 @@
     var $panel = $( $self.attr('href') );
 
     $self.closest('li').addClass('active').siblings().removeClass('active');
-    $panel.closest('.tabs').find('.tabs-panel').hide();
+    $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
   });
 
@@ -247,5 +254,34 @@
     });
     $BODY.append( goTopBtn );
   }
+
+
+  // Product details
+  // ---------------
+
+  $BODY.on('click', '.js-show-product-details', function(e) {
+    // Показ деталей товара на разводных
+    e.preventDefault();
+
+    var $self = $(this),
+        $product = $self.closest('.product'),
+        $dataBlock = $product.find('.js-product-details-data');
+
+    if ( $dataBlock.html() == '' ) {
+      $.mouseLoader(true);
+      var $self = $(this);
+      $.post($self.attr('href'), null, function (content) {
+        $dataBlock.replaceWith('<div class=".js-product-details-data">' + content + '</div>');
+        $product.addClass('active').siblings().removeClass('active');
+        $.mouseLoader(false);
+      });
+    } else {
+      $product.addClass('active').siblings().removeClass('active');
+    }
+  });
+
+  $BODY.on('click', '.js-hide-product-details', function() {
+    $product.removeClass('active');
+  });
 
 })();

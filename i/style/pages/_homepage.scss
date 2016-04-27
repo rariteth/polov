@@ -1,3 +1,138 @@
 
 /*   -=========== Homepage ===========-   */
 
+.actions-block {
+  @media only screen and (min-width: $small-notebook-width + 1px) {
+    @include flexbox;
+  }
+
+  .action {
+    border: 1px solid $border-gray;
+    font-size: 0;
+
+    @media only screen and (max-width: $small-notebook-width) {
+      + .action {
+        margin-top: 1rem;
+      }
+    }
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      @include flex(1);
+
+      &:first-child {
+        margin-right: 9px;
+      }
+
+      &:last-child {
+        margin-left: 9px;
+      }
+    }
+  }
+
+  .action--first-col {
+    display: inline-block;
+    vertical-align: top;
+    @include size(38% 100%);
+    text-align: center;
+    position: relative;
+
+    &:before {
+      content: '';
+      display: inline-block;
+      vertical-align: middle;
+      height: 100%;
+    }
+
+    img {
+      vertical-align: middle;
+      margin-top: 2rem;
+    }
+  }
+
+  .action--second-col {
+    @include borderbox;
+    display: inline-block;
+    vertical-align: top;
+    @include size(38% 100%);
+    padding: 12px 18px 106px;
+    position: relative;
+
+    .action--name {
+      margin-bottom: 1rem;
+    }
+  }
+
+  .action--third-col {
+    @include borderbox;
+    display: inline-block;
+    @include size(24% 100%);
+    padding: 29px 18px 10px;
+    border-left: 2px solid #d8d8d8;
+    position: relative;
+
+    &:before {
+      content: '';
+      display: block;
+      @include size(2px 63px);
+      background: $white;
+      @include position(absolute, 50% 100% null null);
+      @include transform(translateY(-50%));
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      @include size(43px);
+      background: url(/i/plus-icon.png) no-repeat 50%;
+      @include position(absolute, 50% 100% null null);
+      @include transform(translate(50%, -50%));
+      margin-right: 2px;
+    }
+  }
+
+  .action--name {
+    a {
+      display: inline-block;
+      font-size: 1rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  }
+
+  .action--description {
+    font-size: .66rem;
+    line-height: 1.5;
+  }
+
+  .action--price-block {
+    @include position(absolute, null null 12px 18px);
+    width: 100%;
+  }
+
+  .action--bonus-image {
+    text-align: center;
+  }
+
+  .action--discount {
+    @include size(50px);
+    line-height: 50px;
+    text-align: center;
+    @include position(absolute, 1rem null null 0);
+    color: $white;
+    font-size: 1.22rem;
+    font-weight: bold;
+    background: $green;
+
+    .economy {
+      @include position(absolute, 50% null null 100%);
+      @include transform(translate(8px, -50%));
+      font-size: 1rem;
+      line-height: 1.2;
+      color: $green;
+      white-space: nowrap;
+      text-align: left;
+    }
+  }
+}

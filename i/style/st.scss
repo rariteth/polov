@@ -6,6 +6,11 @@
 $white: #fff;
 $black: #000;
 $red: #ef8c8c;
+$green: #89b900;
+$blue: #3eb5f1;
+$gray: #a6a6a5;
+$light-gray: #f3f3f3;
+$border-gray: #b4b4b4;
 
 $body-bg: $white;
 $text-color: $black;
@@ -16,20 +21,21 @@ $hovered-link-color: $black;
 
 // Fonts
 
-$font-family: sans-serif;
-$font-size: 14px;
-$mobile-font-size: 12px;
+$font-family: din, sans-serif;
+$font-size: 18px;
 $line-height: 1.2;
 
+$medium: 500;
 $light: 300;
 $thin: 100;
 
 
 // Structure
 
-$wrapper-width: 1250px;
-$header-height: 150px;
-$footer-height: 200px;
+$wrapper-width: 1608px;
+$header-height: 111px;
+$header-top-stripe-height: 45px;
+$footer-height: 542px;
 
 
 // Media queries
@@ -62,6 +68,8 @@ $notebook-width: 1400px;
 @import "components/menus";
 @import "components/popups";
 @import "components/carousels";
+@import "components/tabs";
+@import "components/vitrine";
 
 @import "pages/homepage";
 @import "pages/contacts";

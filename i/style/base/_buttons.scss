@@ -7,12 +7,61 @@
   text-decoration: none;
   text-align: center;
   cursor: pointer;
+  transition: all .25s ease;
+}
+
+.gray-btn {
+  background: #e7e7e7;
+
+  &:hover {
+    background: darken(#e7e7e7, 10);
+  }
+}
+
+.gray-contour-btn {
+  border: 2px solid #dadada;
+
+  &:hover {
+    background: #dadada;
+  }
+}
+
+.green-btn {
+  background: $green;
+  color: $white;
+
+  &:hover {
+    background: darken($green, 5);
+    color: $white;
+  }
 }
 
 // Sizes
 
 .wide-btn {
   width: 100%;
+}
+
+.w142btn {
+  width: 142px;
+}
+
+.h33btn {
+  height: 33px;
+  line-height: 33px;
+}
+
+.h36btn {
+  height: 36px;
+  line-height: 36px;
+}
+
+.p12btn {
+  padding: 0 12px;
+}
+
+.p15btn {
+  padding: 0 15px;
 }
 
 

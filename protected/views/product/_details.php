@@ -1,4 +1,10 @@
 <div class="details-top">
+  <?php if( $data->dump ) {?>
+    <?php echo $data->getDumpName();?>
+  <?php } else {?>
+    <?php echo $data->getDumpName();?>
+  <?php }?>
+
   <div class="s16 condensed uppercase m15">Характеристики:</div>
   <table class="zero short-details-table">
     <?php if( $category = $data->category ) { ?>

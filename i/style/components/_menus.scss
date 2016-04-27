@@ -83,6 +83,41 @@
 }
 
 
+// Top menu
+
+.top-menu {
+  li {
+    text-align: center;
+    width: 20%;
+
+    a, span {
+      text-transform: uppercase;
+      color: $blue;
+      font-size: .83rem;
+      font-weight: $light;
+      line-height: $header-top-stripe-height;
+    }
+
+    a:hover {
+      color: $white;
+    }
+  }
+
+  li.auth-link {
+    a:not(:hover) {
+      color: $green;
+    }
+  }
+
+  li.active {
+    a, span {
+      color: $white;
+      font-weight: $medium;
+    }
+  }
+}
+
+
 // Breadcrumbs
 
 .breadcrumbs {

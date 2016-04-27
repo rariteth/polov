@@ -5,70 +5,96 @@
 ?>
 
 <header class="header">
-
-  <!-- logo -->
-  <div class="header--logo">
-    <a href="<?php echo $this->createUrl('index/index')?>" rel="home">
-      Argilla
-    </a>
+  <div class="header--top-stripe">
+    <div class="wrapper level-1-paddings">
+      <div class="menu horizontal-menu top-menu">
+        <ul>
+          <li class="active"><span>Велосипеды</span></li>
+          <li><a href="">Фитнес</a></li>
+          <li><a href="">Зимний спорт</a></li>
+          <li><a href="">Активный отдых и туризм</a></li>
+          <li class="auth-link"><a href="">Авторизация</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 
-  <!-- top menu -->
-  <nav class="menu">
-    <?php ViewHelper::menu($this->getMenuBuilder()->getMenu('top'))?>
-  </nav>
+  <div class="header--inner">
+    <div class="wrapper level-1-paddings">
+      <div class="header--block text-center">
+        <a href="#main-menu" class="header--menu-link js-menu-link"></a>
 
-  <?php if( ViewHelper::contact() ) {?>
+        <a href="<?php echo $this->createUrl('index/index')?>" rel="home" class="header--logo">Спортив</a>
+      </div>
 
-   <div class="header--phones">
-    <!-- phones -->
-    <?php foreach(ViewHelper::phones() as $phone) {?>
-       <a href="tel:<?php echo $phone->getClearPhone();?>">
-         <?php echo $phone->value.$phone->description;?>
-       </a>
-    <?php }?>
-   </div>
+      <div class="header--block header--tagline">
+        <span>Взрослые технологии<br />детских ощущений</span>
+      </div>
 
-    <!-- worktime -->
-    <?php if( $workTime = ViewHelper::contact()->notice ) {?>
-      <?php echo $workTime;?>
-    <?php }?>
-  <?php }?>
+      <div class="header--block text-center">
+        <?php if( ViewHelper::contact() ) {?>
+          <div class="header--phones">
+            <?php foreach(ViewHelper::phones() as $phone) {?>
+              <a href="tel:<?php echo $phone->getClearPhone();?>">
+                <span class="phone-code"><?php echo $phone->value;?></span><?php echo $phone->description;?>
+              </a>
+            <?php }?>
+          </div>
+        <?php }?>
 
-  <!-- basket -->
-  <?php $this->renderPartial('/_basket_header');?>
+        <a href="#callback-popup" class="header--callback-link js-overlay"></a>
+      </div>
 
-  <!-- search -->
-  <div class="header--search">
-    <form action="/search/" method="get" class="header--search fl">
-      <?php
-        $this->widget('SearchWidget', array(
-          'htmlOptions' => array(
-            'class' => 'inp',
-            'placeholder' => 'Поиск...'
-          )
-        ));
-      ?>
-      <input type="submit" value="Найти">
-    </form>
-  </div>
+      <div class="header--block header--right">
+        <div class="header--links-block">
+          <a href="">Оплата и доставка</a>
+          <a href="">Адреса магазинов</a>
+        </div>
 
-  <!-- login/signup -->
-  <div class="header--auth">
-    <?php if( Yii::app()->user->isGuest ) { ?>
-      <a href="<?php echo $this->createUrl('user/login'); ?>">
-        Вход
-      </a>
-      <a href="<?php echo $this->createUrl('user/registration') ?>">
-        Регистрация
-      </a>
-    <?php } else { ?>
-      <a href="<?php echo $this->createUrl('user/data'); ?>">
-        <?php echo Yii::app()->user->name?>
-      </a>
-      <a href="<?php echo $this->createUrl('user/logout') ?>">
-        Выйти
-      </a>
-    <?php }?>
+        <a href="" class="header--search-link"></a>
+
+        <a href="" class="header--compare-link"></a>
+
+        <?php $this->renderPartial('/_basket_header');?>
+      </div>
+    </div>
   </div>
 </header>
+
+<?php /*
+
+<!-- search -->
+<div class="header--search">
+  <form action="/search/" method="get" class="header--search fl">
+    <?php
+      $this->widget('SearchWidget', array(
+        'htmlOptions' => array(
+          'class' => 'inp',
+          'placeholder' => 'Поиск...'
+        )
+      ));
+    ?>
+    <input type="submit" value="Найти">
+  </form>
+</div>
+
+<!-- login/signup -->
+<div class="header--auth">
+  <?php if( Yii::app()->user->isGuest ) { ?>
+    <a href="<?php echo $this->createUrl('user/login'); ?>">
+      Вход
+    </a>
+    <a href="<?php echo $this->createUrl('user/registration') ?>">
+      Регистрация
+    </a>
+  <?php } else { ?>
+    <a href="<?php echo $this->createUrl('user/data'); ?>">
+      <?php echo Yii::app()->user->name?>
+    </a>
+    <a href="<?php echo $this->createUrl('user/logout') ?>">
+      Выйти
+    </a>
+  <?php }?>
+</div>
+
+*/ ?>

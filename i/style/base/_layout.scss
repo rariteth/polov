@@ -51,6 +51,11 @@
   }
 }
 
+.level-1-paddings {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
 
 // Margins
 
@@ -66,6 +71,10 @@
   .m#{$i * 5} {
     margin-bottom: 5px * $i;
   }
+}
+
+.normal-m {
+  margin-bottom: 1rem;
 }
 
 
@@ -92,4 +101,11 @@
 
 .block {
   display: block;
+}
+
+
+// Backgrounds
+
+.light-gray-body {
+  background: $light-gray;
 }

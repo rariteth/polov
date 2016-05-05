@@ -36,6 +36,30 @@
   }
 }
 
+.green-contour-btn {
+  border: 2px solid $green;
+  color: $green;
+
+  &:hover {
+    background: $green;
+    color: $white;
+  }
+}
+
+.white-contour-btn {
+  border: 2px solid $white;
+  color: $white;
+
+  &:hover {
+    background: $white;
+    color: $black;
+  }
+}
+
+.thick-border {
+  border-width: 1px;
+}
+
 // Sizes
 
 .wide-btn {
@@ -62,6 +86,10 @@
 
 .p15btn {
   padding: 0 15px;
+}
+
+.p25btn {
+  padding: 0 25px;
 }
 
 

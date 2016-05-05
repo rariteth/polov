@@ -59,3 +59,37 @@
 .autocomplete-price {
   padding-top: 10px;
 }
+
+
+// Tosrus
+
+.vitrine-swiper {
+  .tos-prev, .tos-next {
+    @include size(25px 45px);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    background-color: transparent;
+    background-size: contain;
+    opacity: 1 !important;
+    top: 218px;
+    margin-top: 0;
+
+    &.tos-disabled {
+      opacity: .2 !important;
+    }
+
+    span {
+      display: none;
+    }
+  }
+
+  .tos-prev {
+    left: 0;
+    background-image: url(/i/carousel-left.png);
+  }
+
+  .tos-next {
+    right: 0;
+    background-image: url(/i/carousel-right.png);
+  }
+}

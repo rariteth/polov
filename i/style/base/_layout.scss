@@ -52,8 +52,15 @@
 }
 
 .level-1-paddings {
-  padding-left: 18px;
-  padding-right: 18px;
+  @media only screen and (min-width: $mobile-width + 1px) {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 
@@ -75,6 +82,20 @@
 
 .normal-m {
   margin-bottom: 1rem;
+}
+
+.extended-m {
+  margin-bottom: 1.5rem;
+}
+
+.double-m {
+  margin-bottom: 2rem;
+}
+
+@media only screen and (max-width: $mobile-width) {
+  .mobile-m0 {
+    margin-bottom: 0;
+  }
 }
 
 
@@ -101,6 +122,18 @@
 
 .block {
   display: block;
+}
+
+.not-mobile {
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+}
+
+.only-mobile {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    display: none;
+  }
 }
 
 

@@ -67,7 +67,7 @@ body {
        url('/i/fonts/pfdintextpro-light-webfont.woff') format('woff'),
        url('/i/fonts/pfdintextpro-light-webfont.ttf') format('truetype'),
        url('/i/fonts/pfdintextpro-light-webfont.svg#pf_dintext_prolight') format('svg');
-  font-weight: 300;
+  font-weight: $light;
   font-style: normal;
 }
 
@@ -79,7 +79,7 @@ body {
        url('/i/fonts/pfdintextpro-lightitalic-webfont.woff') format('woff'),
        url('/i/fonts/pfdintextpro-lightitalic-webfont.ttf') format('truetype'),
        url('/i/fonts/pfdintextpro-lightitalic-webfont.svg#pf_dintext_prolight_italic') format('svg');
-  font-weight: 300;
+  font-weight: $light;
   font-style: italic;
 }
 
@@ -91,7 +91,7 @@ body {
        url('/i/fonts/pfdintextpro-medium-webfont.woff') format('woff'),
        url('/i/fonts/pfdintextpro-medium-webfont.ttf') format('truetype'),
        url('/i/fonts/pfdintextpro-medium-webfont.svg#pf_dintext_promedium') format('svg');
-  font-weight: 500;
+  font-weight: $medium;
   font-style: normal;
 }
 
@@ -103,7 +103,7 @@ body {
        url('/i/fonts/pfdintextpro-mediumitalic-webfont.woff') format('woff'),
        url('/i/fonts/pfdintextpro-mediumitalic-webfont.ttf') format('truetype'),
        url('/i/fonts/pfdintextpro-mediumitalic-webfont.svg#pf_dintext_promedium_italic') format('svg');
-  font-weight: 500;
+  font-weight: $medium;
   font-style: italic;
 }
 
@@ -138,6 +138,10 @@ body {
 .h3 {
   font-weight: $light;
   font-size: 2rem;
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: .83rem;
+  }
 }
 
 .h4 {
@@ -230,6 +234,10 @@ a.nova, .nova a {
   font-weight: $light;
 }
 
+.medium, .mm {
+  font-weight: $medium;
+}
+
 
 // Font style
 
@@ -272,6 +280,10 @@ a.nova, .nova a {
 
 .blue, a.blue {
   color: $blue;
+}
+
+.green, a.green {
+  color: $green;
 }
 
 

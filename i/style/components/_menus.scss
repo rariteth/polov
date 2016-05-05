@@ -86,9 +86,24 @@
 // Top menu
 
 .top-menu {
+  @media only screen and (max-width: $tablet-width) {
+    ul {
+      display: table;
+      width: 100%;
+    }
+  }
+
   li {
     text-align: center;
-    width: 20%;
+
+    @media only screen and (min-width: $tablet-width + 1px) {
+      width: 20%;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      display: table-cell;
+      float: none;
+    }
 
     a, span {
       text-transform: uppercase;
@@ -113,6 +128,97 @@
     a, span {
       color: $white;
       font-weight: $medium;
+    }
+  }
+}
+
+
+// Footer menu
+
+.footer-inline-menu {
+  a {
+    font-size: .83rem;
+    font-weight: $light;
+    line-height: 1.2;
+    color: $white;
+
+    &:hover {
+      color: $gray;
+    }
+  }
+
+  li + li {
+    margin-top: .2rem;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+}
+
+.footer--menu-container {
+  border-top: 1px solid #336c82;
+  border-bottom: 1px solid #336c82;
+  margin-top: 1.5rem;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+}
+
+.footer-menu {
+  ul {
+    @extend .wrapper;
+    margin-left: auto;
+    margin-right: auto;
+
+    @media only screen and (max-width: $tablet-width) {
+      display: table;
+      width: 100%;
+    }
+  }
+
+  li {
+    border-right: 1px solid #336c82;
+    @include borderbox;
+
+    @media only screen and (min-width: $tablet-width + 1px) {
+      width: 20%;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      display: table-cell;
+      float: none;
+
+      &:last-child {
+        width: 20%;
+      }
+    }
+  }
+
+  a {
+    display: block;
+    font-size: .83rem;
+    font-weight: $light;
+    text-transform: uppercase;
+    color: $blue;
+    text-align: center;
+    height: 54px;
+    line-height: 54px;
+    white-space: nowrap;
+
+    &:hover {
+      color: $white;
+    }
+  }
+
+  li:first-child {
+    border-left: 1px solid #336c82;
+  }
+
+  li.auth-link {
+    a:not(:hover) {
+      color: $green;
     }
   }
 }

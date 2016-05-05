@@ -7,6 +7,7 @@
   color: $gray;
   text-decoration: line-through;
   margin-right: 5px;
+  white-space: nowrap;
 
   .currency {
     font-size: .89em;
@@ -16,6 +17,7 @@
 .price {
   font-size: 1.2rem;
   font-weight: bold;
+  white-space: nowrap;
 
   .currency {
     font-size: .89em;
@@ -36,9 +38,27 @@
     display: inline-block;
     vertical-align: top;
     background: $white;
-    margin-top: 1rem;
     width: 19.2%;
     position: relative;
+    z-index: 1;
+
+    &:not(.product-dummy) {
+      margin-top: 1rem;
+      padding-bottom: 5px;
+    }
+
+    &.product-dummy {
+      height: 0;
+    }
+
+    &:before {
+      content: '';
+      border: 1px solid transparent;
+      transition: border-color .25s ease;
+      @include size(100%);
+      @include position(absolute, -1px null null -1px);
+      z-index: -1;
+    }
 
     @media only screen and (max-width: $notebook-width) {
       width: 23.5%;
@@ -50,6 +70,22 @@
 
     @media only screen and (max-width: $mobile-width) {
       width: 100%;
+    }
+  }
+
+  &.one-line {
+    @media only screen and (max-width: $notebook-width)
+                       and (min-width: $tablet-width + 1px) {
+      .product:nth-child(4) ~ .product {
+        display: none;
+      }
+    }
+
+    @media only screen and (max-width: $tablet-width)
+                       and (min-width: $mobile-width + 1px) {
+      .product:nth-child(3) ~ .product {
+        display: none;
+      }
     }
   }
 
@@ -126,6 +162,11 @@
     a {
       text-decoration: none;
     }
+
+    @media only screen and (max-width: $mobile-width) {
+      padding-left: 22px;
+      padding-right: 22px;
+    }
   }
 
   .product--name {
@@ -174,6 +215,29 @@
     }
   }
 
+  .product--compare-link,
+  .product--fav-link {
+    display: block;
+    @include size(32px 33px);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  .product--compare-link {
+    top: 80px;
+    background-image: url(/i/icon-compare.png);
+  }
+
+  .product--fav-link {
+    background-image: url(/i/icon-fav.png);
+    top: 115px;
+  }
+
   .product--details-link {
     @include size(32px 33px);
     line-height: 33px;
@@ -193,12 +257,278 @@
   }
 
   html:not(.is-mobile) & .product:hover {
-    .product--details-link {
+    &:before {
+      border-color: $blue;
+    }
+
+    .product--details-link,
+    .product--compare-link,
+    .product--fav-link {
       opacity: 1;
     }
   }
 
+  @mixin last-product-details {
+    .product-details {
+      left: auto;
+      right: 0;
+    }
+  }
+
   .product-details {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    @include size(200% 100%);
+    background: $white;
+    border: 1px solid $blue;
+    @include position(absolute, -1px null null -1px);
+    transition: all .25s ease;
+
+    .product--name {
+      min-height: auto;
+      padding-right: 40px;
+      text-align: left;
+    }
+
+    .product--article {
+      line-height: 1;
+      height: 1rem;
+      margin-bottom: 0;
+      text-align: left;
+    }
+  }
+
+  .product {
+    @media only screen and (min-width: $notebook-width + 1px) {
+      &:nth-child(5n + 5) {
+        @include last-product-details;
+      }
+    }
+
+    @media only screen and (max-width: $notebook-width)
+                       and (min-width: $tablet-width + 1px) {
+      &:nth-child(4n + 4) {
+        @include last-product-details;
+      }
+    }
+
+    @media only screen and (max-width: $tablet-width)
+                       and (min-width: $mobile-width + 1px) {
+      &:nth-child(3n + 3) {
+        @include last-product-details;
+      }
+    }
+  }
+
+  .product.active {
+    z-index: 2;
+
+    .product-details {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .product-details--inner {
+    padding: 15px;
+    font-size: .66rem;
+    line-height: 1.2;
+
+    > .group {
+      @include flexbox;
+      justify-content: space-between;
+      a:not(.btn) {
+       color: $green;
+
+        &:hover {
+          color: darken($green, 5);
+        }
+      }
+    }
+  }
+
+  .product-details--left {
+    @include flex(.9);
+    padding-top: 10px;
+    @include borderbox;
+    @include flexbox;
+    justify-content: space-between;
+  }
+
+  .product-details--right {
+    @include flex(1);
+    margin-left: 22px;
+    @include flexbox;
+    @include flexdirection(column);
+    justify-content: space-between;
+
+    .vertical-group {
+      + .vertical-group {
+        margin-top: 2rem;
+      }
+    }
+  }
+
+  .product-details--close {
+    display: block;
+    @include size(58px);
+    @include position(absolute, 0 0 null null);
+    background: url(/i/close-cross.png) no-repeat 50%;
+    cursor: pointer;
+  }
+
+  .product-details--features {
+    .feature {
+      display: block;
+      @include size(34px);
+      line-height: 34px;
+      border: 1px solid #dbdbdb;
+      text-align: center;
+
+      + .feature {
+        margin-top: 14px;
+      }
+
+      img {
+        max-height: 100%;
+      }
+    }
+
+    + .product-details--description-block {
+      margin-left: 15px;
+    }
+  }
+
+  .product-details--description-block {
+    @include flexbox;
+    @include flexdirection(column);
+    justify-content: space-between;
+  }
+
+  .product-details--description {
+    p + p {
+      margin-top: .5em;
+    }
+  }
+
+  .product-details--delivery {
+    line-height: 1.7;
+  }
+
+  .product-details--sizes {
+    table {
+      width: auto;
+    }
+
+    th {
+      text-align: left;
+      font-size: .77rem;
+    }
+
+    td {
+      font-weight: $light;
+      padding: 5px;
+    }
+  }
+
+  .product-details--price-block {
+    @include flexbox;
+
+    .discount-half, .price-half {
+      align-self: center;
+    }
+
+    .discount-half {
+      padding-right: 5px;
+      margin-right: 5px;
+      border-right: 1px solid $black;
+      white-space: nowrap;
+    }
+
+    .price-half {
+      width: 100%;
+      text-align: center;
+
+      .discount-half + & {
+        width: auto;
+        text-align: left;
+      }
+    }
+
+    .discount-percent {
+      display: inline-block;
+      vertical-align: middle;
+      @include size(37px);
+      line-height: 37px;
+      background: $green;
+      color: $white;
+      font-size: .89rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .economy-block {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: right;
+      margin-left: 3px;
+    }
+
+    .product--gift-link {
+      text-align: inherit;
+      margin-bottom: 0;
+    }
+  }
+
+  .product-details--buttons {
+    @include flexbox;
+
+    + .product-details--buttons {
+      margin-top: 10px;
+    }
+
+    .btn {
+      @include flex(1);
+      @include borderbox;
+
+      + .btn {
+        margin-left: 14px;
+      }
+    }
+
+    .green-contour-btn.h33 {
+      line-height: 29px;
+    }
+
+    .credit-btn, .instalments-btn {
+      color: $blue;
+      font-size: 1rem;
+      text-align: left;
+      padding-top: .1rem;
+
+      .inner {
+        display: inline-block;
+        line-height: 1;
+        border-bottom: 1px solid $blue;
+      }
+
+      .min-price {
+        display: block;
+        color: $black;
+        font-size: .66rem;
+        line-height: 1.2;
+        margin-top: .1rem;
+      }
+    }
+
+    .credit-btn {
+      padding-left: 36px;
+      background: url(/i/icon-credit.png) no-repeat;
+    }
+
+    .instalments-btn {
+      padding-left: 32px;
+      background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
+    }
   }
 }

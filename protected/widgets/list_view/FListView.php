@@ -30,7 +30,7 @@ class FListView extends CListView
 
   public $lastItemClass = 'last';
 
-  public $dummyElement;
+  public $productDummy;
 
   public function renderPager()
   {
@@ -108,9 +108,9 @@ class FListView extends CListView
           echo $this->separator;
       }
 
-      if( isset($this->dummyElement) )
+      if( isset($this->productDummy) )
         for( $i = 0; $i < $this->columnsCount - 1; $i++ )
-          echo ' '.$this->dummyElement.' ';
+          echo ' '.$this->productDummy.' ';
     }
     else
       $this->renderEmptyText();

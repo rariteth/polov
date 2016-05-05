@@ -31,7 +31,7 @@
         <span>Взрослые технологии<br />детских ощущений</span>
       </div>
 
-      <div class="header--block text-center">
+      <div class="header--block text-center nowrap">
         <?php if( ViewHelper::contact() ) {?>
           <div class="header--phones">
             <?php foreach(ViewHelper::phones() as $phone) {?>

@@ -6,7 +6,7 @@
 ?>
 
 <?php if( $showcase->count() ) { ?>
-<div id="vitrine-tabs" class="vitrine-tabs js-tabs">
+<div id="vitrine-tabs" class="vitrine-tabs js-tabs double-m mobile-m0">
   <ul class="wrapper level-1-paddings tabs-nav">
     <?php foreach($showcase as $tab) { ?>
       <li>
@@ -17,7 +17,7 @@
     <?php } ?>
   </ul>
 
-  <div class="vitrine-tabs-content light-gray-body">
+  <div class="vitrine-tabs-content">
     <div class="wrapper level-1-paddings">
       <?php foreach($showcase as $tab) { ?>
         <div id="<?php echo $tab->prefix?>" class="tabs-panel">
@@ -25,7 +25,9 @@
             'id' => 'showcase-list-'.$tab->index,
             'dataProvider' => $tab->getRandomDataProvider(),
             'itemView' => '/product/_product_block',
-            'itemsCssClass' => 'vitrine',
+            'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
+            'columnsCount' => 5,
+            'productDummy' => '<div class="product product-dummy"></div>'
           ));?>
         </div>
       <?php } ?>

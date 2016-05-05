@@ -259,19 +259,54 @@
   // Product details
   // ---------------
 
+  var $vitrine = $('.vitrine:visible:first'),
+      $vitrineFirstItem = $vitrine.find('.product:first'),
+      detailsWidth;
+
+  if ( $vitrineFirstItem.next().length ) {
+    var calcDetailsWidth = function() {
+      // Расчет ширины блока с деталями товара на витрине
+      $vitrine = $('.vitrine:visible:first'),
+      $vitrineFirstItem = $vitrine.find('.product:first');
+
+      var vitrineProductWidth = $vitrineFirstItem.width(),
+          vitrineGutter = $vitrineFirstItem.next().offset().left
+                      - $vitrineFirstItem.offset().left
+                      - vitrineProductWidth;
+
+          detailsWidth = vitrineProductWidth * 2 + vitrineGutter;
+    }
+
+    calcDetailsWidth();
+
+    $WINDOW.resize(function() {
+      calcDetailsWidth();
+    });
+  }
+
+
   $BODY.on('click', '.js-show-product-details', function(e) {
     // Показ деталей товара на разводных
     e.preventDefault();
 
     var $self = $(this),
         $product = $self.closest('.product'),
-        $dataBlock = $product.find('.js-product-details-data');
+        $detailsBlock = $product.find('.js-product-details'),
+        $dataBlock = $detailsBlock.find('.js-product-details-data');
+
+    if ( detailsWidth ) {
+      $detailsBlock.width( detailsWidth );
+
+      $WINDOW.resize(function() {
+        $detailsBlock.width( detailsWidth );
+      });
+    }
 
     if ( $dataBlock.html() == '' ) {
       $.mouseLoader(true);
       var $self = $(this);
       $.post($self.attr('href'), null, function (content) {
-        $dataBlock.replaceWith('<div class=".js-product-details-data">' + content + '</div>');
+        $dataBlock.html( content );
         $product.addClass('active').siblings().removeClass('active');
         $.mouseLoader(false);
       });
@@ -281,7 +316,64 @@
   });
 
   $BODY.on('click', '.js-hide-product-details', function() {
-    $product.removeClass('active');
+    $(this).closest('.product').removeClass('active');
   });
+
+
+  // Mobile vitrine swiper
+
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.js-vitrine-swiper').each(function() {
+      var $vitrine = $(this);
+
+      $vitrine.find('.product-dummy').remove();
+
+      $vitrine.tosrus({
+        slides: {
+          visible: 1
+        },
+
+        wrapper: {
+          classes: 'vitrine-swiper'
+        },
+
+        buttons: {
+          next: true,
+          prev: true
+        },
+
+        keys: {
+          prev: 37,
+          next: 39,
+          close: 27
+        }
+      });
+    });
+  }
+
+
+  // Mobile blocks toggler
+
+  $('.js-mobile-toggler').each(function() {
+    var $toggler = $(this),
+        $togglerTrigger = $toggler.find('.mobile-toggler--caption');
+
+    $togglerTrigger.click(function() {
+      $toggler.toggleClass('collapsed');
+    });
+  });
+
+
+  // Brands carousel
+
+  var $brandsCarousel = $('.js-brands-carousel');
+
+  if ( $brandsCarousel.length && !IS_MOBILE_WIDTH() ) {
+    $brandsCarousel.tosrus({
+      slides: {
+        visible: 6
+      }
+    });
+  }
 
 })();

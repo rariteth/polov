@@ -32,7 +32,7 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
     </div>
   </a>
 <?php } else {?>
-  <div class="header--basket text-center">
+  <div class="header--basket empty text-center">
     <div class="js-animate">
       Ваша корзина пуста
     </div>

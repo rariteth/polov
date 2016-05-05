@@ -15,13 +15,19 @@
 }
 
 #content {
-  padding-bottom: $footer-height;
+  @media only screen and (min-width: $mobile-width + 1px) {
+    padding-bottom: $footer-height + 35px;
+  }
 }
 
 .footer {
   position: relative;
-  margin-top: -$footer-height;
-  height: $footer-height;
+  @include borderbox;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    margin-top: -$footer-height;
+    height: $footer-height;
+  }
 }
 
 
@@ -29,14 +35,25 @@
 
 .header {
   position: relative;
-  height: $header-height;
-  margin-bottom: 22px;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    height: $header-height;
+    margin-bottom: 22px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    height: $header-height / 2;
+  }
 
   &:after {
     content: '';
     @include size(100% 5px);
     @include position(absolute, 100% null null 0);
     background: url(/i/header-grad.png) no-repeat 50% / 100% 5px;
+
+    @media only screen and (max-width: $mobile-width) {
+      height: 2px;
+    }
   }
 }
 
@@ -44,6 +61,10 @@
   background: $black;
   height: $header-top-stripe-height;
   line-height: 0;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--inner {
@@ -59,14 +80,22 @@
       display: inline-block;
       width: 100%;
     }
+
+    @media only screen and (max-width: $mobile-width) {
+      height: $header-height / 2;
+      line-height: $header-height / 2;
+    }
   }
 }
 
 .header--block {
   display: inline-block;
   vertical-align: middle;
-  width: 20%;
   position: relative;
+
+  @media only screen and (min-width: $notebook-width + 1px) {
+    width: 20%;
+  }
 }
 
 .header--menu-link {
@@ -84,9 +113,17 @@
   vertical-align: middle;
   @include size(162px 100%);
   margin-top: -4px;
-  background: url(/i/sportiv-logo.png) no-repeat 50%;
+  background: url(/i/sportiv-logo.png) no-repeat 50% / contain;
   font-size: 0;
   margin-left: 20px;
+
+  @media only screen and (max-width: $notebook-width) {
+    margin-left: 35px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    width: 100px;
+  }
 }
 
 .header--tagline {
@@ -98,6 +135,10 @@
   span {
     display: inline-block;
     text-align: left;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
   }
 }
 
@@ -119,6 +160,10 @@
     text-align: right;
     margin-right: 4px;
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--callback-link {
@@ -127,13 +172,20 @@
   @include size(25px 30px);
   margin-left: 20px;
   background: url(/i/phone-icon.png) no-repeat 50%;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--right {
   display: inline-block;
   vertical-align: top;
-  width: 40%;
   text-align: right;
+
+  @media only screen and (min-width: $notebook-width + 1px) {
+    width: 40%;
+  }
 }
 
 .header--links-block {
@@ -149,6 +201,10 @@
     font-weight: $light;
     line-height: 1.35;
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--search-link {
@@ -163,18 +219,38 @@
   vertical-align: middle;
   @include size(45px);
   background: url(/i/compare-icon.png) no-repeat 50%;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--basket {
   display: inline-block;
-  vertical-align: top;
   font-size: .83rem;
   font-weight: $light;
   text-decoration: none;
   position: relative;
-  margin-left: 20px;
-  min-width: 300px;
   text-align: left;
+
+  @media only screen and (min-width: $small-notebook-width + 1px) {
+    vertical-align: top;
+    min-width: 300px;
+    margin-left: 20px;
+  }
+
+  @media only screen and (max-width: $small-notebook-width) {
+    vertical-align: middle;
+    margin-left: 10px;
+    margin-top: 8px;
+
+    &.empty {
+      @include size(44px 28px);
+      background: url(/i/basket-counter-icon.png) no-repeat;
+      font-size: 0;
+      margin-top: 0;
+    }
+  }
 
   .basket-bonus-text {
     height: 18px;
@@ -193,6 +269,10 @@
       background: url(/i/basket-corner.png) no-repeat;
       @include position(absolute, 100% null null 36px);
     }
+
+    @media only screen and (max-width: $small-notebook-width) {
+      display: none;
+    }
   }
 
   .basket-text {
@@ -201,25 +281,321 @@
     border-top: none;
     height: 37px;
     line-height: 40px;
-    text-decoration: underline;
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      text-decoration: underline;
+    }
+
+    @media only screen and (max-width: $small-notebook-width) {
+      font-size: 0;
+      padding: 0;
+      border: none;
+    }
   }
 
   .basket-counter {
     display: block;
     @include size(44px 28px);
     background: url(/i/basket-counter-icon.png) no-repeat;
-    @include position(absolute, 22px null null 6px);
     color: $white;
     font-size: .7rem;
     font-weight: bold;
     line-height: 20px;
     text-align: center;
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      @include position(absolute, 22px null null 6px);
+    }
   }
 }
 
 
 // Footer
 
-.footer--phones {
+.footer {
+  background: $black url(/i/footer-bg.jpg) no-repeat 50% 0;
+  color: $white;
+  padding-top: .9rem;
 
+  @media only screen and (max-width: $mobile-width) {
+    background: $black;
+  }
+}
+
+.footer--inner {
+  font-size: 0;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include flexbox;
+    align-items: center;
+  }
+}
+
+.footer--block {
+  text-align: center;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include flex(1);
+  }
+
+  &.top-aligned {
+    align-self: flex-start;
+  }
+
+  .inner {
+    display: inline-block;
+    text-align: left;
+  }
+}
+
+.footer--logo-container {
+  @media only screen and (max-width: $mobile-width) {
+    text-align: justify;
+
+    &:after {
+      content: '';
+      display: inline-block;
+      width: 100%;
+    }
+  }
+}
+
+.footer--logo {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(140px 30px);
+  background: url(/i/sportiv-logo-gray.png) no-repeat 50% / contain;
+
+  @media only screen and (max-width: $mobile-width) {
+    width: 120px;
+  }
+}
+
+.footer--search {
+  .inp {
+    height: 37px;
+    line-height: 37px;
+    background: $white url(/i/icon-search-mini.png) no-repeat 8px 50%;
+    border: 1px solid #d9d8d8;
+    font-size: .83rem;
+    padding-left: 35px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    margin-bottom: 1rem;
+  }
+}
+
+.footer--phones {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 1rem;
+
+  a {
+    display: block;
+    color: $white;
+    font-size: .88rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: right;
+  }
+}
+
+.footer--callback-link {
+  font-size: .83rem;
+  color: $white;
+  text-decoration: none;
+
+  &:after {
+    content: url(/i/footer-phone-icon.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: .5rem;
+  }
+
+  &:hover {
+    color: $gray;
+  }
+}
+
+.footer--caption {
+  font-size: 1.11rem;
+  font-weight: $light;
+  line-height: 1;
+  text-transform: uppercase;
+  color: $white;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @media only screen and (max-width: $tablet-width) {
+    font-size: .83rem;
+  }
+}
+
+a.footer--caption {
+  &:hover {
+    color: $gray;
+  }
+}
+
+.footer--menu-line {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include flex(2);
+    @include flexbox;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    text-align: justify;
+
+    &:after {
+      content: '';
+      display: inline-block;
+      width: 100%;
+    }
+  }
+}
+
+.footer--menu-block {
+  @media only screen and (max-width: $mobile-width) {
+    display: inline-block;
+  }
+}
+
+.footer--pay-systems-caption {
+  @media only screen and (max-width: $mobile-width) {
+    text-align: center;
+    color: $gray;
+  }
+}
+
+.footer--pay-systems {
+  td {
+    padding: 7px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    tr, td {
+      display: inline-block;
+      vertical-align: middle;
+
+    }
+
+    img {
+      height: 22px;
+    }
+
+    td {
+      padding: 3px;
+    }
+  }
+}
+
+$socials: 'vk', 'fb', 'utb', 'inst';
+
+.footer--socials {
+  text-align: center;
+
+  a {
+    display: inline-block;
+    @include size(80px);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    transition: opacity .25s ease;
+
+    &:hover {
+      opacity: .65;
+    }
+  }
+
+  @each $social in $socials {
+    .sm-#{$social} {
+      background-image: url(/i/sm-#{$social}-white.png);
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: inline-block;
+    vertical-align: top;
+    width: 25%;
+    height: 55px;
+
+    a {
+      @include size(100%);
+      background-size: auto 50%;
+    }
+
+    .sm-vk {
+      background-size: auto 35%;
+    }
+  }
+}
+
+.footer--service {
+  background: url(/i/footer-service-bg.png) no-repeat 50% 100%;
+  font-weight: bold;
+  font-size: .83rem;
+  text-transform: uppercase;
+  line-height: 1.5;
+  padding-top: .5rem;
+  border-left: 1px solid #343434;
+  border-right: 1px solid #343434;
+  @include flex(.999);
+
+  .caption {
+    &:after {
+      content: url(/i/sportiv-sign-gray.png);
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+  }
+
+  a {
+    color: $white;
+    text-decoration: none;
+  }
+
+  .btn {
+    margin: 2.2rem 0 .5rem;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+}
+
+.footer--copy {
+  text-align: center;
+  height: 65px;
+  line-height: 65px;
+  border-top: 1px solid #336c82;
+  font-size: .77rem;
+
+  img {
+    vertical-align: middle;
+    margin-top: -.5rem;
+    margin-right: 1rem;
+  }
+
+  &, a {
+    color: #909090;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: .6rem;
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    line-height: 1.2;
+
+    img {
+      display: block;
+      margin: 0 auto .5rem;
+    }
+  }
+}
+
+.footer--counters {
+  display: none;
 }

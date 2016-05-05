@@ -64,9 +64,12 @@
     <a href="">Кредит от 100 000 руб.</a>
   </div>
 
+  <span class="product--compare-link"></span>
+  <span class="product--fav-link"></span>
+
   <a href="<?php echo $data->getUrl();?>" class="product--details-link js-show-product-details">+</a>
-  <div class="product-details">
-    <span class="js-hide-product-details close">[X]</span>
-    <div class="js-product-details-data"></div>
+  <div class="product-details js-product-details">
+    <span class="product-details--close js-hide-product-details"></span>
+    <div class="product-details--inner js-product-details-data"></div>
   </div>
 </div>

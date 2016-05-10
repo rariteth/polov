@@ -10,6 +10,7 @@ $green: #89b900;
 $blue: #3eb5f1;
 $gray: #a6a6a5;
 $light-gray: #f3f3f3;
+$dark-gray: #696969;
 $border-gray: #b4b4b4;
 
 $body-bg: $white;
@@ -72,6 +73,7 @@ $notebook-width: 1400px;
 @import "components/vitrine";
 
 @import "pages/homepage";
+@import "pages/card";
 @import "pages/contacts";
 @import "pages/errors";
 

@@ -6,7 +6,7 @@
 ?>
 
 <?php if( $showcase->count() ) { ?>
-<div id="vitrine-tabs" class="vitrine-tabs js-tabs double-m mobile-m0">
+<div id="vitrine-tabs" class="tabs vitrine-tabs js-tabs double-m mobile-m0">
   <ul class="wrapper level-1-paddings tabs-nav">
     <?php foreach($showcase as $tab) { ?>
       <li>

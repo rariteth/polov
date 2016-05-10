@@ -15,14 +15,22 @@
   float: none;
 }
 
-.l-main {
-  float: left;
-  width: 49%;
+@media only screen and (max-width: $mobile-width) {
+  .mobile-cancel-float {
+    float: none;
+  }
 }
 
-.r-main {
-  float: right;
-  width: 49%;
+@media only screen and (min-width: $mobile-width + 1px) {
+  .l-main {
+    float: left;
+    width: 49.5%;
+  }
+
+  .r-main {
+    float: right;
+    width: 49.5%;
+  }
 }
 
 
@@ -78,6 +86,10 @@
   .m#{$i * 5} {
     margin-bottom: 5px * $i;
   }
+}
+
+.half-m {
+  margin-bottom: .5rem;
 }
 
 .normal-m {

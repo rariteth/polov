@@ -9,7 +9,7 @@
     <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
       <div class="discount">
         <div class="discount-percent"><?php echo $economy?>%</div>
-        <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), 'руб.')?></div>
+        <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
       </div>
     <?php } ?>
     <?php if( $data->novelty ) { ?>

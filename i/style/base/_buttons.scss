@@ -60,6 +60,32 @@
   border-width: 1px;
 }
 
+.pdf-icon-btn {
+  position: relative;
+  margin-left: 37px;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 39px;
+    background: url(/i/icon-pdf.png) no-repeat 50%;
+    @include position(absolute, 50% 100% null null);
+    @include transform(translateY(-50%));
+    margin-right: 7px;
+  }
+}
+
+.more-btn {
+  &:after {
+    content: url(/i/more-arrow.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 1.25rem;
+    line-height: 1;
+  }
+}
+
 // Sizes
 
 .wide-btn {
@@ -78,6 +104,11 @@
 .h36btn {
   height: 36px;
   line-height: 36px;
+}
+
+.h70btn {
+  height: 70px;
+  line-height: 70px;
 }
 
 .p12btn {

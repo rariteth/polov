@@ -1,6 +1,25 @@
 
 /*   -=========== Tabs ===========-   */
 
+.tabs {
+  .tabs-nav {
+    li {
+      display: inline-block;
+      list-style: none;
+
+      a {
+        display: block;
+        text-decoration: none;
+        text-align: center;
+      }
+    }
+  }
+
+  .tabs-panel {
+    display: none;
+  }
+}
+
 .vitrine-tabs {
   .tabs-nav {
     font-size: 0;
@@ -21,18 +40,13 @@
     }
 
     li {
-      display: inline-block;
-
       a {
         @include borderbox;
-        display: block;
         height: 37px;
         line-height: 37px;
         color: #5d5d5d;
-        text-align: center;
         text-transform: uppercase;
         font-weight: $medium;
-        text-decoration: none;
 
         @media only screen and (min-width: $mobile-width + 1px) {
           min-width: 300px;
@@ -56,9 +70,5 @@
         }
       }
     }
-  }
-
-  .tabs-panel {
-    display: none;
   }
 }

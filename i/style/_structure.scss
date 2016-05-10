@@ -16,7 +16,7 @@
 
 #content {
   @media only screen and (min-width: $mobile-width + 1px) {
-    padding-bottom: $footer-height + 35px;
+    padding-bottom: $footer-height;
   }
 }
 
@@ -38,7 +38,7 @@
 
   @media only screen and (min-width: $mobile-width + 1px) {
     height: $header-height;
-    margin-bottom: 22px;
+    margin-bottom: 1rem;
   }
 
   @media only screen and (max-width: $mobile-width) {
@@ -375,7 +375,7 @@
   .inp {
     height: 37px;
     line-height: 37px;
-    background: $white url(/i/icon-search-mini.png) no-repeat 8px 50%;
+    background: $white url(/i/search-icon.png) no-repeat 8px 50% / auto 60%;
     border: 1px solid #d9d8d8;
     font-size: .83rem;
     padding-left: 35px;

@@ -591,10 +591,16 @@
     border-bottom: 1px solid $black;
     padding: .5rem 42px .5rem 1rem;
     position: relative;
+    background: $white;
 
     .level-1-paddings & {
       margin-left: -10px;
       margin-right: -10px;
+
+      .wrapper & {
+        margin-left: -20px;
+        margin-right: -20px;
+      }
     }
 
     &:after {
@@ -612,7 +618,7 @@
 
   .mobile-toggler--body {
     overflow: hidden;
-    max-height: 2000px;
+    max-height: 3000px;
     transition: all .25s ease;
 
     .mobile-toggler.collapsed & {

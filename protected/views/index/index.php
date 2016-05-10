@@ -244,7 +244,7 @@
   </div>
 </div>
 
-<div class="wrapper level-1-paddings not-mobile">
+<div class="wrapper level-1-paddings not-mobile double-m mobile-m0">
   <div class="h3 uppercase normal-m">Отзывы</div>
 
   <div class="responses-container">

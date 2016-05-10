@@ -4,7 +4,7 @@
   // -----
   window.SMALL_MOBILE_WIDTH = 480;
   window.MOBILE_WIDTH = 800;
-  window.TABLET_WIDTH = 950;
+  window.TABLET_WIDTH = 1024;
   window.SMALL_NOTEBOOK_WIDTH = 1200;
   window.NOTEBOOK_WIDTH = 1400;
   window.HEADER_HEIGHT = $('.header').height();
@@ -212,6 +212,11 @@
     $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
   });
 
+  // init tosrus on single image
+  $('.js-zoom').each(function() {
+    $(this).tosrus(TOSRUS_DEFAULTS);
+  });
+
 
   // Rotators
   // --------
@@ -375,5 +380,12 @@
       }
     });
   }
+
+
+  // Product card size choice
+
+  $('.js-size-toggler .size').click(function() {
+    $(this).addClass('active').siblings().removeClass('active');
+  });
 
 })();

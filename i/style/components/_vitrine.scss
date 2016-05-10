@@ -24,6 +24,34 @@
   }
 }
 
+%discount-percent {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(37px);
+  line-height: 37px;
+  background: $green;
+  color: $white;
+  font-size: .89rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+%product-sizes {
+  table {
+    width: auto;
+  }
+
+  th {
+    text-align: left;
+    font-size: .77rem;
+  }
+
+  td {
+    font-weight: $light;
+    padding: 5px;
+  }
+}
+
 .vitrine {
   padding-bottom: 1rem;
 
@@ -90,53 +118,7 @@
   }
 
   .product--icons {
-    height: 37px;
-    line-height: 37px;
     text-align: center;
-    font-size: 0;
-
-    > * {
-      display: inline-block;
-      vertical-align: top;
-
-      + * {
-        margin-left: 6px;
-      }
-    }
-
-    .discount-percent {
-      display: inline-block;
-      vertical-align: top;
-      @include size(37px);
-      line-height: 37px;
-      text-align: center;
-      color: $white;
-      font-size: .89rem;
-      font-weight: bold;
-      background: $green;
-    }
-
-    .economy {
-      display: inline-block;
-      vertical-align: top;
-      font-size: .8rem;
-      font-weight: bold;
-      line-height: 1.15;
-      color: $green;
-      white-space: nowrap;
-      text-align: left;
-      margin-left: 5px;
-    }
-
-    .simple-icon {
-      @include size(37px);
-      line-height: 37px;
-      font-size: .89rem;
-      font-weight: bold;
-      text-align: center;
-      color: $white;
-      background: #cecece;
-    }
   }
 
   .product--image {
@@ -416,19 +398,7 @@
   }
 
   .product-details--sizes {
-    table {
-      width: auto;
-    }
-
-    th {
-      text-align: left;
-      font-size: .77rem;
-    }
-
-    td {
-      font-weight: $light;
-      padding: 5px;
-    }
+    @extend %product-sizes;
   }
 
   .product-details--price-block {
@@ -456,15 +426,7 @@
     }
 
     .discount-percent {
-      display: inline-block;
-      vertical-align: middle;
-      @include size(37px);
-      line-height: 37px;
-      background: $green;
-      color: $white;
-      font-size: .89rem;
-      font-weight: bold;
-      text-align: center;
+      @extend %discount-percent;
     }
 
     .economy-block {
@@ -530,5 +492,53 @@
       padding-left: 32px;
       background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
     }
+  }
+}
+
+.product--icons {
+  height: 37px;
+  line-height: 37px;
+  font-size: 0;
+
+  > * {
+    display: inline-block;
+    vertical-align: top;
+
+    + * {
+      margin-left: 6px;
+    }
+  }
+
+  .discount-percent {
+    @extend %discount-percent;
+    vertical-align: top;
+  }
+
+  .economy {
+    display: inline-block;
+    vertical-align: top;
+    font-size: .8rem;
+    font-weight: bold;
+    line-height: 1.15;
+    color: $green;
+    white-space: nowrap;
+    text-align: left;
+    margin-left: 5px;
+  }
+
+  .simple-icon {
+    @include size(37px);
+    line-height: 37px;
+    font-size: .89rem;
+    font-weight: bold;
+    text-align: center;
+    color: $white;
+    background: #cecece;
+  }
+
+  &.inline {
+    position: relative;
+    top: .15rem;
+    margin-left: .25rem;
   }
 }

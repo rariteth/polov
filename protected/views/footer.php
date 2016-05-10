@@ -24,8 +24,7 @@
         <?php
           $this->widget('SearchWidget', array(
             'htmlOptions' => array(
-              'class' => 'inp',
-              'placeholder' => 'Поиск...'
+              'class' => 'inp'
             )
           ));
         ?>

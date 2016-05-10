@@ -227,21 +227,41 @@
 // Breadcrumbs
 
 .breadcrumbs {
+  font-size: .83rem;
+  line-height: 1.5;
 
   li {
     display: inline-block;
     vertical-align: middle;
+
+    + li {
+      margin-left: 5px;
+
+      &:before {
+        content: url(/i/breadcrumbs-separator.png);
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 5px;
+        margin-top: -2px;
+      }
+    }
   }
 
   a, span {
     color: $black;
+    padding: 0 3px;
   }
 
   a {
     text-decoration: none;
+    border-bottom: 3px solid $blue;
 
     &:hover {
       color: $black;
     }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
   }
 }

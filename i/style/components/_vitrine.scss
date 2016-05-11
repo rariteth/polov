@@ -55,6 +55,11 @@
 .vitrine {
   padding-bottom: 1rem;
 
+  &.catalogue {
+    background: $light-gray;
+    padding: 0 1rem 1rem;
+  }
+
   @media only screen and (min-width: $mobile-width + 1px) {
     @include flexbox;
     -webkit-flex-wrap: wrap;
@@ -66,7 +71,6 @@
     display: inline-block;
     vertical-align: top;
     background: $white;
-    width: 19.2%;
     position: relative;
     z-index: 1;
 
@@ -87,17 +91,41 @@
       @include position(absolute, -1px null null -1px);
       z-index: -1;
     }
+  }
 
-    @media only screen and (max-width: $notebook-width) {
+  &:not(.catalogue) {
+    .product {
+      width: 19.2%;
+
+      @media only screen and (max-width: $notebook-width) {
+        width: 23.5%;
+      }
+
+      @media only screen and (max-width: $tablet-width) {
+        width: 32%;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        width: 100%;
+      }
+    }
+  }
+
+  &.catalogue {
+    .product {
       width: 23.5%;
-    }
 
-    @media only screen and (max-width: $tablet-width) {
-      width: 32%;
-    }
+      @media only screen and (max-width: $notebook-width) {
+        width: 32%;
+      }
 
-    @media only screen and (max-width: $mobile-width) {
-      width: 100%;
+      @media only screen and (max-width: $tablet-width) {
+        width: 49%;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        width: 100%;
+      }
     }
   }
 
@@ -280,24 +308,50 @@
     }
   }
 
-  .product {
-    @media only screen and (min-width: $notebook-width + 1px) {
-      &:nth-child(5n + 5) {
-        @include last-product-details;
+  &:not(.catalogue) {
+    .product {
+      @media only screen and (min-width: $notebook-width + 1px) {
+        &:nth-child(5n + 5) {
+          @include last-product-details;
+        }
+      }
+
+      @media only screen and (max-width: $notebook-width)
+                         and (min-width: $tablet-width + 1px) {
+        &:nth-child(4n + 4) {
+          @include last-product-details;
+        }
+      }
+
+      @media only screen and (max-width: $tablet-width)
+                         and (min-width: $mobile-width + 1px) {
+        &:nth-child(3n + 3) {
+          @include last-product-details;
+        }
       }
     }
+  }
 
-    @media only screen and (max-width: $notebook-width)
-                       and (min-width: $tablet-width + 1px) {
-      &:nth-child(4n + 4) {
-        @include last-product-details;
+  &.catalogue {
+    .product {
+      @media only screen and (min-width: $notebook-width + 1px) {
+        &:nth-child(4n + 4) {
+          @include last-product-details;
+        }
       }
-    }
 
-    @media only screen and (max-width: $tablet-width)
-                       and (min-width: $mobile-width + 1px) {
-      &:nth-child(3n + 3) {
-        @include last-product-details;
+      @media only screen and (max-width: $notebook-width)
+                         and (min-width: $tablet-width + 1px) {
+        &:nth-child(3n + 3) {
+          @include last-product-details;
+        }
+      }
+
+      @media only screen and (max-width: $tablet-width)
+                         and (min-width: $mobile-width + 1px) {
+        &:nth-child(2n + 2) {
+          @include last-product-details;
+        }
       }
     }
   }

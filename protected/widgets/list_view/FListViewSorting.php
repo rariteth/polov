@@ -10,9 +10,9 @@
  */
 class FListViewSorting extends CWidget
 {
-  public $containerClass = 'fl sort-block';
+  public $containerClass = 'sort-item';
 
-  public $dropDownContainerClass = 'fl sort-block';
+  public $dropDownContainerClass = 'sort-item';
 
   public $labelClass = 's12';
 
@@ -24,8 +24,9 @@ class FListViewSorting extends CWidget
   {
     $this->dropDowns = array(
       array(
-        'label' => Yii::t('app', 'Сортировать по:'),
+        'label' => Yii::t('app', 'Сортировка'),
         'items' => array(
+          'Сортировка',
           'Не важно',
           'popular_up' => Yii::t('app', 'Сначала популярные'),
           'price_up' => Yii::t('app', 'Сначала дешевые'),
@@ -43,7 +44,7 @@ class FListViewSorting extends CWidget
     foreach($this->dropDowns as $dropDown)
     {
       echo isset($this->containerClass) ? CHtml::tag('div', array('class' => $this->containerClass), false, false) : '';
-      echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), $dropDown['label']) : $dropDown['label'];
+      // echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), $dropDown['label']) : $dropDown['label'];
       echo CHtml::tag('div', array('class' => $this->dropDownContainerClass), $this->renderDropDown($dropDown));
       echo isset($this->containerClass) ? CHtml::closeTag('div') : '';
     }
@@ -55,6 +56,10 @@ class FListViewSorting extends CWidget
       'onChange' => '$.fn.yiiListView.sortingHandler(this)',
       'data-list-id' => $this->listId,
       'autocomplete' => 'off',
+      'data-expandToItemText' => true,
+      'options' => array(
+        0 => array('disabled' => true, 'selected' => true)
+      )
     ));
   }
 }

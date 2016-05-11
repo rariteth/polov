@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="m60">
+<div class="filter-item">
   <div class="s19 uppercase m10">Цвет</div>
   <div class="color-filter">
     <?php foreach($element->items as $item) { ?>
@@ -14,23 +14,4 @@
     </label>
     <?php } ?>
   </div>
-  <script>
-    $(function() {
-      $('.color-box input').each(function() {
-        var self = $(this);
-        if ( self.prop('checked') ) {
-          self.closest('.color-box').addClass('active');
-        }
-      });
-
-      $('.color-box input').change(function() {
-        var self = $(this);
-        if ( self.prop('checked') ) {
-          self.closest('.color-box').addClass('active');
-        } else {
-          self.closest('.color-box').removeClass('active');
-        }
-      });
-    });
-  </script>
 </div>

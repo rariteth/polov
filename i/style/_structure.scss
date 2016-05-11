@@ -30,6 +30,16 @@
   }
 }
 
+.left-aside {
+  width: 19.5%;
+  float: left;
+
+  + .main-section {
+    float: right;
+    width: 80%;
+  }
+}
+
 
 // Header
 
@@ -232,6 +242,10 @@
   text-decoration: none;
   position: relative;
   text-align: left;
+
+  &.empty {
+    text-align: center;
+  }
 
   @media only screen and (min-width: $small-notebook-width + 1px) {
     vertical-align: top;

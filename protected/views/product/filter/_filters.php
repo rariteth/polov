@@ -5,25 +5,25 @@
  */
 ?>
 <?php if( isset($filter) ) { ?>
-<div class="s22 bb uppercase m10">Подбор</div>
 
 <div class="left-filters m20" id="left-filter">
-
   <?php echo $filter->render->begin() ?>
   <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
   <?php $filter->render->registerRemoveElementsScript()?>
 
   <?php if( $items = $filter->getSelectedItems() ) { ?>
-    <div class="filter-caption bb m10">Вы выбрали</div>
-    <div class="m20 filter-block-body selected-filters-block">
-      <?php foreach($items as $item) { ?>
-        <div class="m15 nofloat selected-filter">
-          <?php if( !$item->isDisabled() ) { ?>
-            <?php $item->renderRemoveButton('')?>
-          <?php } ?>
-          <span><?php echo $item->label?></span>
-        </div>
-      <?php } ?>
+    <div class="filter-item">
+      <div class="filter-caption">Ваш выбор</div>
+      <div class="filter-body selected-filters-block">
+        <?php foreach($items as $item) { ?>
+          <div class="selected-filter">
+            <?php if( !$item->isDisabled() ) { ?>
+              <?php $item->renderRemoveButton('')?>
+            <?php } ?>
+            <span><?php echo $item->label?></span>
+          </div>
+        <?php } ?>
+      </div>
     </div>
   <?php } ?>
 

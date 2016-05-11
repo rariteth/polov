@@ -14,7 +14,7 @@ class FListViewPageSize extends CWidget
 
   public $labelClass = 'sort-label';
 
-  public $label = 'Отображать по:';
+  public $label = 'Показывать по:';
 
   public $dropDownContainerClass = 'product-list-pager';
 
@@ -31,8 +31,8 @@ class FListViewPageSize extends CWidget
   public function run()
   {
     echo isset($this->containerClass) ? CHtml::tag('div', array('class' => $this->containerClass), false, false) : '';
-    echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), Yii::t('app', $this->label)) : '';
-    echo '&nbsp;';
+    // echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), Yii::t('app', $this->label)) : '';
+    // echo '&nbsp;';
     echo CHtml::tag('div', array('class' => $this->dropDownContainerClass), $this->renderDropDown());
     echo isset($this->containerClass) ? CHtml::closeTag('div') : '';
   }
@@ -42,11 +42,14 @@ class FListViewPageSize extends CWidget
     return CHtml::dropDownList(
       false,
       $this->owner->pageSize,
-      $this->owner->pageSizeRange,
+      CMap::mergeArray(array('-1' => 'Показывать по'), $this->owner->pageSizeRange),
       array(
         'onChange' => '$.fn.yiiListView.pageSizeHandler(this)',
         'data-url' => $this->postUrl,
         'autocomplete' => 'off',
+        'options' => array(
+          -1 => array('disabled' => true, 'selected' => true)
+        )
       )
     );
   }

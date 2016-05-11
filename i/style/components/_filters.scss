@@ -1,0 +1,83 @@
+
+/*   -=========== Filters ===========-   */
+
+.left-filters {
+  .filter-item {
+    padding-left: 17px;
+    padding-right: 17px;
+    padding-bottom: 17px;
+
+    + .filter-item {
+      padding-top: 17px;
+      border-top: 3px solid $light-gray;
+    }
+  }
+
+  .filter-caption {
+    text-transform: uppercase;
+    font-size: 1rem;
+  }
+
+  .filter-body {
+    padding-top: 8px;
+    font-size: .88rem;
+  }
+}
+
+
+// Sorting
+
+.sort-block {
+  font-size: 0;
+
+  .select-container {
+    display: inline-block;
+    vertical-align: middle;
+    width: 220px;
+  }
+
+  .sort-item {
+    display: inline-block;
+    vertical-align: middle;
+
+    + .sort-item {
+      margin-left: 30px;
+    }
+  }
+}
+
+.list-view-toggler {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(36px 33px);
+  background-repeat: no-repeat;
+  background-position: 50%;
+
+  + .list-view-toggler {
+    margin-left: 5px;
+  }
+
+  &.tablet-view {
+    background-image: url(/i/view-icon-tablet.png);
+
+    &.active {
+      background-image: url(/i/view-icon-tablet-white.png);
+    }
+  }
+
+  &.line-view {
+    background-image: url(/i/view-icon-line.png);
+
+    &.active {
+      background-image: url(/i/view-icon-line-white.png);
+    }
+  }
+
+  &.active {
+    background-color: $black;
+  }
+
+  &:not(.active) {
+    cursor: pointer;
+  }
+}

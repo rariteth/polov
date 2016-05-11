@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="m30">
+<div class="filter-item">
   <div class="s19 uppercase m10">Цена</div>
   <div class="slider-inputs nofloat m20">
     <span class="s16 slider-inp-label">от</span>
@@ -20,7 +20,7 @@
     <div class="slider-tooltip" id="filter-price-tooltip">Выбрано товаров: <span id="filter-price-tooltip-counter"></span> <a href="#" id="filter-price-tooltip-button">Показать</a></div>
   </div>
   <script>
-    $(function() {
+    document.addEventListener('DOMContentLoaded', function() {
       $('#filter-price-slider').filterSlider({
         'ranges' :  <?php echo json_encode($element)?>,
         'controls' : {

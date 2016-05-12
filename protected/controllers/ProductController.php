@@ -39,6 +39,20 @@ class ProductController extends FController
     $this->render('categories', array('categories' => $categories));
   }
 
+  public function actionBikes()
+  {
+    $this->breadcrumbs = array('Производители');
+
+    $types = ProductType::model()->findAll();
+
+    $criteria = new CDbCriteria();
+
+    $productList = new ProductList($criteria);
+    $dataProvider = new CArrayDataProvider(array_slice($productList->getDataProvider()->getData(), 0, 5));
+
+    $this->render('parent_section', array('types' => $types, 'dataProvider' => $dataProvider));
+  }
+
   public function actionCategory($category)
   {
     /**

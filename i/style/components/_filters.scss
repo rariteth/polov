@@ -1,0 +1,334 @@
+
+/*   -=========== Filters ===========-   */
+
+.left-filters {
+  .filter-item {
+    padding-left: 17px;
+    padding-right: 17px;
+    padding-bottom: 17px;
+
+    + .filter-item {
+      padding-top: 17px;
+      border-top: 3px solid $light-gray;
+    }
+  }
+
+  .filter-caption {
+    text-transform: uppercase;
+    font-size: 1rem;
+    @include flexbox;
+    justify-content: space-between;
+    align-items: center;
+
+    .toggler {
+      display: block;
+      @include size(30px);
+      border: 2px solid #dadada;
+      margin-left: 5px;
+      position: relative;
+      cursor: pointer;
+
+      &:before, &:after {
+        content: '';
+        background: #dadada;
+        @include position(absolute, 50% null null 50%);
+      }
+
+      &:before {
+        @include size(2px 22px);
+        margin: -11px 0 0 -1px;
+        display: none;
+      }
+
+      &:after {
+        @include size(22px 2px);
+        margin: -1px 0 0 -11px;
+        display: block;
+      }
+    }
+  }
+
+  .collapsed .toggler:before {
+    display: block;
+  }
+
+  .filter-body {
+    padding-top: 8px;
+    font-size: .88rem;
+    max-height: 4000px;
+    transition: all .35s ease;
+    overflow: hidden;
+  }
+
+  .collapsed .filter-body {
+    padding-top: 0;
+    max-height: 0;
+  }
+
+  .selected-filter {
+    + .selected-filter {
+      margin-top: .5rem;
+    }
+
+    .remove-btn {
+      display: inline-block;
+      vertical-align: middle;
+      @include size(16px 17px);
+      background: url(/i/remove-cross.png) no-repeat 50%;
+      margin-left: 1rem;
+    }
+  }
+
+  .ui-slider {
+    height: 6px;
+    background: $black;
+
+    &:before, &:after {
+      content: '';
+      display: block;
+      @include size(1px 16px);
+      background: #b1b1b1;
+      @include position(absolute, -5px null null null);
+    }
+
+    &:before {
+      left: 0;
+    }
+
+    &:after {
+      right: 0;
+    }
+  }
+
+  .ui-slider-range {
+    background: $blue;
+  }
+
+  .ui-slider-handle {
+    @include size(36px);
+    background: $blue;
+    margin-left: -18px;
+    top: -16px;
+  }
+
+  .slider-inp-label {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: .88rem;
+  }
+
+  .slider-inp {
+    border: 2px solid #dadada;
+    width: 89px;
+    font-size: .77rem;
+  }
+
+  .slider-tooltip {
+    background: lighten($blue, 10);
+    text-align: center;
+    padding: 5px;
+    display: none;
+    position: relative;
+    z-index: 10;
+    margin-top: .5rem;
+
+    &, a {
+      color: $white;
+    }
+  }
+
+  .slider-range {
+    color: #b1b1b1;
+    font-size: .88rem;
+    margin-top: 1rem;
+  }
+
+  .checkbox-field {
+    font-size: 0;
+    @include flexbox();
+    justify-content: space-between;
+
+    input {
+      display: none;
+    }
+
+    label {
+      padding-left: 40px;
+      position: relative;
+      min-height: 24px;
+      padding-top: .2em;
+      @include borderbox;
+      font-size: .88rem;
+      @include flex(1);
+
+      &:before {
+        content: '';
+        display: block;
+        @include size(20px);
+        border: 2px solid #dadada;
+        @include position(absolute, 0 null null 0);
+      }
+
+      &.checked {
+        &:before {
+          background: $green;
+        }
+      }
+    }
+
+    + .checkbox-field {
+      margin-top: .5rem;
+    }
+
+    .amount {
+      line-height: 24px;
+    }
+
+    &:nth-child(5) ~ :not(.toggle-more-block) {
+      display: none;
+    }
+
+    &:nth-child(6) ~ .toggle-more-block {
+      display: block;
+    }
+  }
+
+  .toggle-more-block {
+    display: none;
+    padding-top: .5rem;
+    text-align: center;
+  }
+
+  .more-filters-btn {
+    span + span {
+      display: none;
+    }
+  }
+
+  .filter-item.show-all {
+    .checkbox-field:nth-child(5) ~ :not(.toggle-more-block) {
+      @include flexbox;
+    }
+
+    .more-filters-btn {
+      span {
+        display: none;
+
+        + span {
+          display: inline;
+        }
+      }
+    }
+  }
+
+  .color-filter {
+    @include flexbox;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  .color-box {
+    display: inline-block;
+    @include size(24px);
+    border: 5px solid $white;
+    transition: border-color .25s ease;
+    margin: 10px 15px;
+    cursor: pointer;
+
+    input {
+      display: none;
+    }
+
+    &.checked {
+      border-color: #afafaf;
+    }
+
+    &.dummy {
+      margin-top: 0;
+      margin-bottom: 0;
+      height: 0;
+      border: none;
+    }
+  }
+
+  .filter-caption-text {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .question-tooltip {
+    display: inline-block;
+    vertical-align: middle;
+    @include size(36px);
+    background: url(/i/icon-question.png) no-repeat 50% #dadada;
+    margin-left: .5rem;
+  }
+
+  .amount {
+    font-size: .88rem;
+    min-width: 34px;
+    text-align: center;
+  }
+}
+
+
+// Sorting
+
+.sort-block {
+  font-size: 0;
+
+  .select-container {
+    display: inline-block;
+    vertical-align: middle;
+    width: 220px;
+  }
+
+  .sort-item {
+    display: inline-block;
+    vertical-align: middle;
+
+    + .sort-item {
+      margin-left: 30px;
+    }
+  }
+}
+
+.sort-block-bottom {
+  margin-top: 1rem;
+}
+
+.list-view-toggler {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(36px 33px);
+  background-repeat: no-repeat;
+  background-position: 50%;
+
+  + .list-view-toggler {
+    margin-left: 5px;
+  }
+
+  &.tablet-view {
+    background-image: url(/i/view-icon-tablet.png);
+
+    &.active {
+      background-image: url(/i/view-icon-tablet-white.png);
+    }
+  }
+
+  &.line-view {
+    background-image: url(/i/view-icon-line.png);
+
+    &.active {
+      background-image: url(/i/view-icon-line-white.png);
+    }
+  }
+
+  &.active {
+    background-color: $black;
+  }
+
+  &:not(.active) {
+    cursor: pointer;
+  }
+}

@@ -5,32 +5,17 @@
  */
 ?>
 
-<div class="m60">
-  <div class="s19 uppercase m10">Цвет</div>
-  <div class="color-filter">
+<div class="filter-item">
+  <div class="filter-caption">Цвет <span class="toggler js-toggle-filter"></span></div>
+  <div class="filter-body color-filter">
     <?php foreach($element->items as $item) { ?>
-    <label class="color-box" style="background: <?php echo $item->notice?>">
-      <?php echo CHtml::checkBox($item->name, $item->isSelected(), array('id' => $item->cssId, 'value' => $item->id, 'class' => 'hidden'));?>
-    </label>
+      <label class="color-box" style="background: <?php echo $item->notice?>">
+        <?php echo CHtml::checkBox($item->name, $item->isSelected(), array('id' => $item->cssId, 'value' => $item->id, 'class' => 'hidden'));?>
+      </label>
     <?php } ?>
-  </div>
-  <script>
-    $(function() {
-      $('.color-box input').each(function() {
-        var self = $(this);
-        if ( self.prop('checked') ) {
-          self.closest('.color-box').addClass('active');
-        }
-      });
 
-      $('.color-box input').change(function() {
-        var self = $(this);
-        if ( self.prop('checked') ) {
-          self.closest('.color-box').addClass('active');
-        } else {
-          self.closest('.color-box').removeClass('active');
-        }
-      });
-    });
-  </script>
+    <span class="color-box dummy"></span>
+    <span class="color-box dummy"></span>
+    <span class="color-box dummy"></span>
+  </div>
 </div>

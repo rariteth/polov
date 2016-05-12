@@ -325,6 +325,43 @@
   });
 
 
+  // Filters
+
+  var setCheckbox = function( checkbox ) {
+    var $self = $(checkbox),
+        $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]');
+
+    if ( $self.prop('checked') ) {
+      $label.addClass('checked');
+    } else {
+      $label.removeClass('checked');
+    }
+  }
+
+  var initFilters = function() {
+    $('.checkbox-field, .color-box').find(':checkbox').each(function() {
+      setCheckbox( this );
+    });
+
+    $('.checkbox-field, .color-box').find(':checkbox').change(function() {
+      setCheckbox( this );
+    });
+
+    $('.js-toggle-filter').click(function() {
+      $(this).closest('.filter-item').toggleClass('collapsed');
+    });
+
+    $('.js-more-filter-items').click(function(e) {
+      e.preventDefault();
+      $(this).closest('.filter-item').toggleClass('show-all');
+    });
+  }
+
+  $BODY.on('yiiListViewUpdated updateSelectionFilter', function() {
+    initFilters();
+  }).trigger('updateSelectionFilter');
+
+
   // Mobile vitrine swiper
 
   if ( IS_MOBILE_WIDTH() ) {

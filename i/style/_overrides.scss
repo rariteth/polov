@@ -93,3 +93,54 @@
     background-image: url(/i/carousel-right.png);
   }
 }
+
+
+// Selectric
+
+.selectric {
+  .label {
+    font-size: .77rem;
+    margin: 0 45px 0 16px;
+  }
+
+  .button {
+    @include size(45px 100%);
+    background: url(/i/arrow-down.png) no-repeat 50%;
+
+    &:after {
+      display: none;
+    }
+  }
+}
+
+.selectric-items {
+  ul, li {
+    font-size: .77rem;
+  }
+
+  li {
+    padding: 8px 16px;
+  }
+}
+
+.sort-item {
+  .selectric {
+    .label {
+      height: 33px;
+      line-height: 33px;
+    }
+  }
+
+  .selectric-items {
+    li {
+      padding: 5px 16px;
+    }
+  }
+}
+
+.gray-select {
+  .selectric {
+    background: #e7e7e7;
+    border: none;
+  }
+}

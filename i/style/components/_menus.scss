@@ -265,3 +265,62 @@
     display: none;
   }
 }
+
+
+// Pagers
+
+.pager {
+  font-size: 0;
+
+  li {
+    display: inline-block;
+    vertical-align: middle;
+
+    + li {
+      margin-left: 1rem;
+    }
+  }
+
+  a {
+    display: block;
+    @include size(29px);
+    line-height: 29px;
+    border: 2px solid #dadada;
+    color: $black;
+    text-decoration: none;
+    text-align: center;
+    font-size: 1.11rem;
+
+    &:hover {
+      border-color: $green;
+    }
+  }
+
+  .selected a {
+    background: $green;
+    border-color: $green;
+  }
+
+  .previous {
+    a {
+      background: url(/i/pager-prev.png) no-repeat 50%;
+    }
+  }
+
+  .next {
+    a {
+      background: url(/i/pager-next.png) no-repeat 50%;
+    }
+  }
+
+  .previous, .next {
+    a {
+      border: none;
+    }
+
+    &.hidden {
+      opacity: .5;
+      cursor: default;
+    }
+  }
+}

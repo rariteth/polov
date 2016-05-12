@@ -5,15 +5,21 @@
  */
 ?>
 
+<div class="sort-item">
+  <?php $this->widget('FListViewSorting', array(
+    'containerClass' => null,
+    'dropDownContainerClass' => 'select-container gray-select sorting-select',
+  )); ?>
+</div>
 
-<?php $this->widget('FListViewSorting', array(
-  'containerClass' => null,
-  'dropDownContainerClass' => 'select-container sorting-select',
-  'labelClass' => 'filter-label',
-)); ?>
+<div class="sort-item">
+  <?php $this->widget('FListViewPageSize', array(
+    'containerClass' => null,
+    'dropDownContainerClass' => 'select-container gray-select amount-select',
+  )); ?>
+</div>
 
-<?php $this->widget('FListViewPageSize', array(
-  'containerClass' => null,
-  'labelClass' => 'filter-label',
-  'dropDownContainerClass' => 'select-container amount-select',
-)); ?>
+<div class="sort-item">
+  <span class="list-view-toggler tablet-view active"></span>
+  <span class="list-view-toggler line-view"></span>
+</div>

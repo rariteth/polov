@@ -56,6 +56,7 @@ $notebook-width: 1400px;
 @import "vendor/selectric";
 @import "vendor/perfect-scrollbar";
 @import "vendor/tosrus/jquery.tosrus.all";
+@import "vendor/jquery-ui";
 
 @import "overrides"; // override vendor styles
 
@@ -71,6 +72,7 @@ $notebook-width: 1400px;
 @import "components/carousels";
 @import "components/tabs";
 @import "components/vitrine";
+@import "components/filters";
 
 @import "pages/homepage";
 @import "pages/card";

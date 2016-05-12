@@ -7,24 +7,21 @@
  */
 ?>
 
-<div class="filters-block nofloat m15">
+<div class="sort-block group normal-m">
   {sorter}
-  <div class="filter-label dummie"></div>
   {pager}
 </div>
 
 <?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container m20"><?php echo $text?></div>
+  <div class="text-container normal-m"><?php echo $text?></div>
 <?php } ?>
 
 {items}
 
-<div class="filters-block nofloat m15">
-  {sorter}
-  <div class="filter-label dummie"></div>
+<div class="sort-block sort-block-bottom group normal-m">
   {pager}
 </div>
 
 <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-  <div class="text-container m20"><?php echo $text?></div>
+  <div class="text-container normal-m"><?php echo $text?></div>
 <?php } ?>

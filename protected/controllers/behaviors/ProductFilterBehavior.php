@@ -51,9 +51,9 @@ class ProductFilterBehavior extends SBehavior
 
     $this->filter->addElement(array(
       'id'          => 'category_id',
-      'label'       => 'Бренды',
+      'label'       => 'Бренд',
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-block m30'],
+      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
     ));
 
@@ -61,7 +61,7 @@ class ProductFilterBehavior extends SBehavior
       'id'          => 'type_id',
       'label'       => 'Возраст',
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-block m30'],
+      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
     ));
 
@@ -85,10 +85,10 @@ class ProductFilterBehavior extends SBehavior
         'label'       => $parameter->name,
         'notice' => $parameter->notice,
         'type'        => 'parameter',
-        'htmlOptions' => ['class' => ''],
+        'htmlOptions' => ['class' => 'filter-item'],
         'variants'    => $parameter->variants,
       ));
     }
   }
 
-} 
+}

@@ -11,6 +11,8 @@ class ConsoleFileLogger extends CFileLogRoute
 {
   public $showLog = true;
 
+  public $logPermission = 0777;
+
   private $timers = array();
 
   /**
@@ -26,6 +28,16 @@ class ConsoleFileLogger extends CFileLogRoute
 
     $this->setLogFile($fileName);
     $this->init();
+  }
+
+  public function init()
+  {
+    parent::init();
+
+    $logFile = $this->getLogPath().DIRECTORY_SEPARATOR.$this->getLogFile();
+    if( !file_exists($logFile) )
+      file_put_contents($logFile, '');
+    @chmod($logFile, $this->logPermission);
   }
 
   /**

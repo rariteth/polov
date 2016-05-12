@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('backend.modules.product.modules.import.components.ImportHelper');
+Yii::import('frontend.share.helpers.ImportHelper');
 
 class BBaseLogViewController extends BController
 {

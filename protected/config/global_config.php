@@ -15,6 +15,7 @@
  * @property string $frontendConfigPath
  * @property string $backendConfigPath
  * @property string $frameworkVersion
+ * @property Psr4AutoloaderClass $loader
  */
 class GlobalConfig
 {
@@ -40,6 +41,11 @@ class GlobalConfig
    */
   protected $frameworkVersion;
 
+  /**
+   * @var Psr4AutoloaderClass $loader
+   */
+  protected $loader;
+
   public function __construct()
   {
     $this->rootPath = realpath(__DIR__.'/../../');
@@ -55,6 +61,8 @@ class GlobalConfig
     $this->frameworkVersion = $frameworkConfig['version'];
     $this->backendPath = $this->rootPath.'/backend/protected';
     $this->backendConfigPath = $this->rootPath.'/backend/protected/config';
+
+    $this->setPsrAutoloader();
   }
 
   public function __get($name)
@@ -82,6 +90,16 @@ class GlobalConfig
       return self::$instance;
 
     return self::$instance = new self;
+  }
+
+  protected function setPsrAutoloader()
+  {
+    require_once($this->frontendPath.'/components/Psr4AutoloaderClass.php');
+
+    $loader = new Psr4AutoloaderClass();
+    $loader->register();
+
+    $this->loader = $loader;
   }
 }
 

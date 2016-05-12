@@ -51,6 +51,25 @@ class ImportHelper
     return $files;
   }
 
+  public static function unzip($form, $to)
+  {
+    $zip = new ZipArchive;
+
+    if( !file_exists($form) )
+    {
+      throw new CException('Не найден файл '.$form);
+    }
+
+    if( $zip->open($form) === true )
+    {
+      $zip->extractTo($to);
+      $zip->close();
+      return $to;
+    }
+
+    return null;
+  }
+
   /**
    * Преобразует номер столбца в индекс колонки exсel таблици A - 0, B - 1
    *

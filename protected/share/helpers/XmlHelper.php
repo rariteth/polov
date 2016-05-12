@@ -25,4 +25,84 @@ class XmlHelper
 
     return htmlspecialchars(trim($string));
   }
+
+  /**
+   * @param array $elements
+   * @param DOMElement $node
+   *
+   * @return array
+   */
+  public static function extract(array $elements, $node)
+  {
+    if( !$node->hasChildNodes() )
+      return array();
+
+    $items = array();
+    $fields = array();
+    foreach($elements as $key => $field)
+    {
+      $items[$key] = null;
+      $fields[$field] = $key;
+    }
+
+    /**
+     * @var DOMElement $childNode
+     */
+    foreach($node->childNodes as $childNode)
+    {
+      if( $childNode->nodeType != XMLReader::ELEMENT )
+        continue;
+
+      if( isset($fields[$childNode->nodeName]) )
+        $items[$fields[$childNode->nodeName]] = $childNode->nodeValue;
+    }
+
+    return $items;
+  }
+
+  /**
+   * @param $elementName
+   * @param DOMElement $node
+   *
+   * @return DOMElement|null
+   */
+  public static function findElement($elementName, $node)
+  {
+    /**
+     * @var DOMElement $childNode
+     */
+    foreach($node->childNodes as $childNode)
+    {
+      if( $childNode->nodeType != XMLReader::ELEMENT )
+        continue;
+
+      if( $elementName == $childNode->nodeName )
+        return $childNode;
+    }
+
+    return null;
+  }
+
+  /**
+   * @param DOMElement $node
+   *
+   * @return array
+   */
+  public static function extractList($node)
+  {
+    $items = array();
+
+    foreach($node->childNodes as $childNode)
+    {
+      if( $childNode->nodeType != XMLReader::ELEMENT )
+        continue;
+
+      $items[] = array(
+        'name' => $childNode->nodeName,
+        'value' => $childNode->nodeValue
+      );
+    }
+
+    return $items;
+  }
 }

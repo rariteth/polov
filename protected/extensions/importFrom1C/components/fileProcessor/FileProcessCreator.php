@@ -1,0 +1,49 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+class FileProcessCreator implements FileProcessCreatorInterface
+{
+  protected $logger;
+
+  /**
+   * FileProcessCreator constructor.
+   *
+   * @param FileLogManager $logger
+   */
+  public function __construct($logger)
+  {
+    $this->logger = $logger;
+  }
+
+  /**
+   * @param string $file
+   *
+   * @return AbstractFileProcessor
+   */
+  public function createFileProcessor($file)
+  {
+    if( $this->isImportFile($file) )
+      return new ImportFileProcessor($this->logger);
+/*    else if( $this->isOffersFile($file) )
+    {
+
+    }*/
+
+    throw new WarningException("Не известный файл ".$file);
+  }
+
+  private function isImportFile($file)
+  {
+    return strpos($file, 'import') !== false;
+  }
+
+  private function isOffersFile($file)
+  {
+    return strpos($file, 'offers') !== false ;
+  }
+
+}

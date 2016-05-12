@@ -15,7 +15,7 @@
  */
 class ProductController extends FController
 {
-  public $pageSize = 10;
+  public $pageSize = 12;
 
   public function behaviors()
   {
@@ -25,7 +25,7 @@ class ProductController extends FController
       'productSortingBehavior' => array(
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
-        'pageSizeRange' => array(20, 40, 60)
+        'pageSizeRange' => array(12, 24, 36)
       )
     ));
   }

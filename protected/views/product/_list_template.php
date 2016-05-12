@@ -18,7 +18,7 @@
 
 {items}
 
-<div class="sort-block group normal-m">
+<div class="sort-block sort-block-bottom group normal-m">
   {pager}
 </div>
 

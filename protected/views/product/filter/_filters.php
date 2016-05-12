@@ -11,43 +11,63 @@
   <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
   <?php $filter->render->registerRemoveElementsScript()?>
 
-  <?php if( $items = $filter->getSelectedItems() ) { ?>
-    <div class="filter-item">
-      <div class="filter-caption">Ваш выбор</div>
-      <div class="filter-body selected-filters-block">
-        <?php foreach($items as $item) { ?>
-          <div class="selected-filter">
-            <?php if( !$item->isDisabled() ) { ?>
-              <?php $item->renderRemoveButton('')?>
+  <div class="normal-m">
+    <?php if( $items = $filter->getSelectedItems() ) { ?>
+      <div class="filter-item">
+        <div class="filter-caption">Ваш выбор</div>
+        <div class="filter-body selected-filters-block">
+          <div class="extended-m">
+            <?php foreach($items as $item) { ?>
+              <div class="selected-filter">
+                <span><?php echo $item->label?></span>
+                <?php if( !$item->isDisabled() ) { ?>
+                  <?php $item->renderRemoveButton('')?>
+                <?php } ?>
+              </div>
             <?php } ?>
-            <span><?php echo $item->label?></span>
           </div>
-        <?php } ?>
-      </div>
-    </div>
-  <?php } ?>
-
-  <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
-    <?php $this->renderPartial('filter/_filter_price', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE]))?>
-  <?php } ?>
-
-  <?php if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) ) { ?>
-    <?php $this->renderPartial('filter/_filter_color', array('element' => $color) )?>
-  <?php } ?>
-
-  <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
-    <?php echo CHtml::openTag('div', $element->htmlOptions)?>
-    <div class="s19 uppercase m10"><?php echo $element->label?></div>
-    <fieldset>
-    <?php foreach($element->getItems() as $item) { ?>
-      <div class="checkbox-field">
-        <?php $item->render()?>
-        <span class="amount">(<?php echo $item->amount?>)</span>
+          <div class="text-center half-m">
+            <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-clear-filters">Очистить выбор</a>
+          </div>
+        </div>
       </div>
     <?php } ?>
-    </fieldset>
-    <?php echo CHtml::closeTag('div')?>
-  <?php } ?>
+
+    <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
+      <?php $this->renderPartial('filter/_filter_price', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE]))?>
+    <?php } ?>
+
+    <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
+      <?php echo CHtml::openTag('div', $element->htmlOptions)?>
+        <div class="filter-caption">
+          <span>
+            <span class="filter-caption-text"><?php echo $element->label?></span>
+            <span class="question-tooltip css-tooltip" data-tooltip="Lorem ipsum dolor sit amet, consectetuer adipiscing elit."></span>
+          </span>
+          <span class="toggler js-toggle-filter"></span>
+        </div>
+        <fieldset class="filter-body">
+          <?php foreach($element->getItems() as $item) { ?>
+            <div class="checkbox-field">
+              <?php $item->render()?>
+              <span class="amount">(<?php echo $item->amount?>)</span>
+            </div>
+          <?php } ?>
+          <div class="toggle-more-block">
+            <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filter-items"><span>Еще бренды</span><span>Свернуть</span></a>
+          </div>
+        </fieldset>
+      <?php echo CHtml::closeTag('div')?>
+    <?php } ?>
+
+    <?php if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) ) { ?>
+      <?php $this->renderPartial('filter/_filter_color', array('element' => $color) )?>
+    <?php } ?>
+  </div>
+
+  <div class="text-center half-m">
+    <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filters">Расширенные фильтры</a>
+  </div>
 
   <?php echo $filter->render->end()?>
 

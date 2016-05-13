@@ -7,12 +7,6 @@
  */
 ?>
 <table>
-  <?php if( $data->articul ) {?>
-    <tr>
-      <td>Артикул:</td>
-      <td><?php echo $data->articul;?></td>
-    </tr>
-  <?php }?>
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>
       <tr>

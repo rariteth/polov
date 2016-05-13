@@ -134,11 +134,15 @@
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
             <li>
+              <a href="<?php echo $this->createUrl('product/bikes');?>" data-description="">Каталог 1 уровня</a>
+            </li>
+            <li>
               <a href="<?php echo $this->createUrl('product/section', array('section' => 'velosipedy'));?>" data-description="">Каталог</a>
               <ul>
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'velosiped_schwinn_heavy_duty_2016'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
+            <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина</a></li>
             <?php /*
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>

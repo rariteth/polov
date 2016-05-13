@@ -5,37 +5,25 @@
  */
 ?>
 
-<?php $this->renderOverride('_breadcrumbs');?>
+<div class="wrapper">
+  <div class="normal-m">
+    <?php $this->renderOverride('_breadcrumbs');?>
+  </div>
 
-<h1>
-  <?php echo Yii::app()->meta->setHeader('Корзина')?>
-</h1>
+  <h1 class="h1 uppercase"><?php echo Yii::app()->meta->setHeader('Корзина')?></h1>
+</div>
 
-<ul>
-  <li>
-    <span>Шаг 1: Выбор товаров</span>
-  </li>
-  <li>
-    <a href="<?php echo $this->createUrl('order/secondStep')?>">
-      Шаг 2: Выбор метода доставки и оплаты
-    </a>
-  </li>
-</ul>
-
-<?php
-  $this->widget('FListView', array(
-    'tagName' => null,
-    'itemView' => 'products/_product_block',
-    'template' => $this->renderPartial('products/_products', $_data_, true),
-    'dataProvider'=> new FArrayDataProvider($this->basket, array('pagination' => false)),
-  ));
-?>
-
-<a href="<?php echo $this->createUrl('order/secondStep')?>">
-  Оформить заказ
-</a>
-
-<?php $this->widget('ReturnButtonWidget', array(
-  'text' => 'Продолжить покупки',
-  'htmlOptions' => array('class' => '')
-))?>
+<div class="light-gray-body basket-first-step">
+  <div class="wrapper">
+    <div class="basket-left-col">
+      <?php
+        $this->widget('FListView', array(
+          'tagName' => null,
+          'itemView' => 'products/_product_block',
+          'template' => $this->renderPartial('products/_products', $_data_, true),
+          'dataProvider'=> new FArrayDataProvider($this->basket, array('pagination' => false)),
+        ));
+      ?>
+    </div>
+  </div>
+</div>

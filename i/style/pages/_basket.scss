@@ -1,0 +1,30 @@
+
+/*   -=========== Basket ===========-   */
+
+.basket-first-step {
+  padding: 1rem 0;
+}
+
+.basket-left-col {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    width: calc(100% - 320px);
+  }
+}
+
+.order-table {
+  .spacer {
+    td {
+      height: 1rem;
+      padding: 0;
+    }
+  }
+
+  td {
+    padding: .5rem;
+    text-align: center;
+  }
+}
+
+.order-table--product {
+  background: $white;
+}

@@ -4,17 +4,8 @@
  * @var array $_data_
  */
 ?>
-<table>
-  <tr>
-    <th>Наименование</th>
-    <th>Цена, руб.</th>
-    <th>Количество</th>
-    <th>Стоимость, руб.</th>
-    <th>Удалить</th>
-  </tr>
-
+<table class="order-table">
   {items}
-
 </table>
 
 <table>

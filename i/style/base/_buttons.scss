@@ -10,6 +10,17 @@
   transition: all .25s ease;
 }
 
+.black-btn {
+  background: $black;
+  border: 1px solid $black;
+  color: $white;
+
+  &:hover {
+    background: $white;
+    color: $black;
+  }
+}
+
 .gray-btn {
   background: #e7e7e7;
 

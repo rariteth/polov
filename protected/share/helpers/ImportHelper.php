@@ -64,6 +64,9 @@ class ImportHelper
     {
       $zip->extractTo($to);
       $zip->close();
+
+      chmod($to, 0776);
+
       return $to;
     }
 

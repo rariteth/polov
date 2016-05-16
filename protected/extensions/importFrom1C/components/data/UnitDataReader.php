@@ -23,7 +23,6 @@ class UnitDataReader extends AbstractDataReader
       'fullName' => 'НаименованиеПолное',
       'internationalShortName' => 'МеждународноеСокращение'
     ));
-
   }
 
   public function finish()

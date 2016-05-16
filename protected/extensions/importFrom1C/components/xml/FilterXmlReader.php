@@ -69,6 +69,15 @@ class FilterXmlReader extends XMLReader
     return $result;
   }
 
+  public function nextAndFixPath()
+  {
+    parent::next();
+
+    unset($this->xmlPathArray[$this->xmlDepth]);
+    $this->xmlDepth--;
+    $this->status = self::CLOSE;
+  }
+
   public function isOpenedTag($tag)
   {
     return $this->tag == $tag && $this->status == self::OPEN;

@@ -27,6 +27,21 @@ class XmlHelper
   }
 
   /**
+   * @param string $elementName
+   * @param DOMElement $node
+   *
+   * @return string
+   */
+  public static function extractOne($elementName, $node)
+  {
+    $data = self::extract(array($elementName), $node);
+    if( !empty($data) )
+      return reset($data);
+
+    return null;
+  }
+
+  /**
    * @param array $elements
    * @param DOMElement $node
    *
@@ -83,6 +98,34 @@ class XmlHelper
     return null;
   }
 
+  public static function getElementsListFromParent($parentElementName, $attributes = array('id' => 'Ид', 'value' => 'Значение'), $node)
+  {
+    $elementsList = array();
+
+    if( $parentNode = self::findElement($parentElementName, $node) )
+    {
+      foreach($parentNode->childNodes as $childNode)
+      {
+        if( $childNode->nodeType != XMLReader::ELEMENT )
+          continue;
+
+        $elementsList[] = self::extract($attributes, $childNode);
+      }
+    }
+
+    return $elementsList;
+  }
+
+  public static function getElementFromParent($parentElementName, $attributes = array('id' => 'Ид', 'value' => 'Значение'), $node)
+  {
+    if( $parentNode = self::findElement($parentElementName, $node) )
+    {
+      return self::extract($attributes, $parentNode);
+    }
+
+    return array();
+  }
+
   /**
    * @param DOMElement $node
    *
@@ -104,5 +147,19 @@ class XmlHelper
     }
 
     return $items;
+  }
+
+  public static function extractFromList($inputArray, $name = 'name', $value = 'value', $findByName)
+  {
+    foreach($inputArray as $item)
+    {
+      $itemName = Arr::get($item, $name);
+      $itemValue = Arr::get($item, $value);
+
+      if( $itemName && $itemValue && $itemName == $findByName )
+        return $itemValue;
+    }
+
+    return null;
   }
 }

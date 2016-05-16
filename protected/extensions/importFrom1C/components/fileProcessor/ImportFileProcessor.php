@@ -45,8 +45,6 @@ class ImportFileProcessor extends AbstractFileProcessor
 
   protected function readData()
   {
-    $this->beforeReadData();
-
     $this->reader->setFilters(array(
       new XmlFilter('КоммерческаяИнформация.Классификатор', array($this->catalogStructureDataReader, 'readingParentSection')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа', array($this->catalogStructureDataReader, 'readingSection')),
@@ -61,8 +59,6 @@ class ImportFileProcessor extends AbstractFileProcessor
 
       new XmlFilter('КоммерческаяИнформация.Каталог.Товары.Товар', array($this->productDataReader, 'readingProduct')),
     ));
-
-    $this->afterReadData();
   }
 
   protected function afterReadData()

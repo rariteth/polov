@@ -39,13 +39,25 @@ abstract class AbstractFileProcessor
     $this->dbManager = new TemporaryDbManager();
   }
 
-  abstract protected function readData();
-
   public function processFile($file)
   {
     $this->open($file);
+    $this->beforeReadData();
     $this->readData();
+    $this->afterReadData();
     $this->close($file);
+  }
+
+  abstract protected function readData();
+
+  protected function beforeReadData()
+  {
+
+  }
+
+  protected function afterReadData()
+  {
+
   }
 
   private final function open($file)

@@ -28,6 +28,9 @@ class FileProcessCreator implements FileProcessCreatorInterface
   {
     if( $this->isImportFile($file) )
       return new ImportFileProcessor($this->logger);
+    else if( $this->isPricesFile($file) )
+      return new PricesFileProcessor($this->logger);
+
 /*    else if( $this->isOffersFile($file) )
     {
 
@@ -44,6 +47,11 @@ class FileProcessCreator implements FileProcessCreatorInterface
   private function isOffersFile($file)
   {
     return strpos($file, 'offers') !== false ;
+  }
+
+  private function isPricesFile($file)
+  {
+    return strpos($file, 'prices') !== false ;
   }
 
 }

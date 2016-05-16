@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
+Yii::import('frontend.share.exception.WarningException');
 /**
  * Class FilesProcessor
  */
@@ -40,8 +40,8 @@ class FilesProcessor
 
   public function process()
   {
-    $workDir = $this->unpack();
-    //$workDir = 'f/1c/test';
+    //$workDir = $this->unpack();
+    $workDir = 'f/1c/test';
     $files = ImportHelper::getFiles($workDir, 'xml');
     $this->processFiles($files);
   }

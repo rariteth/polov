@@ -121,6 +121,10 @@
     border: 2px solid #dadada;
     width: 89px;
     font-size: .77rem;
+
+    @media only screen and (max-width: 1500px) {
+      width: 70px;
+    }
   }
 
   .slider-tooltip {

@@ -88,6 +88,47 @@
     });
   }
 
+
+  // Spinners
+  // --------
+
+  $BODY.on('mousedown.spinner', '.spinner-down, .spinner-up', function() {
+    var $spinnerControl = $(this),
+        $input = $spinnerControl.siblings('.inp'),
+        incTimeout, incInterval, decTimeout, decInterval;
+
+    $spinnerControl
+      .on('mouseup.spinner', clearAll)
+      .on('mouseleave.spinner', $spinnerControl, clearAll);
+
+    if ( $spinnerControl.hasClass('spinner-down') ) {
+      decVal(); decTimeout = setTimeout(function() {
+        decInterval = setInterval(decVal, 70);
+      }, 300);
+    }
+
+    if ( $spinnerControl.hasClass('spinner-up') ) {
+      incVal(); incTimeout = setTimeout(function() {
+        incInterval = setInterval(incVal, 70);
+      }, 300);
+    }
+
+    function incVal() {
+      $input.val(parseInt($input.val()) + 1).change();
+    }
+
+    function decVal() {
+      if (parseInt($spinnerControl.siblings('.inp').val()) > 1) {
+        $input.val(parseInt($input.val()) - 1).change();
+      }
+    }
+
+    function clearAll() {
+      clearTimeout(decTimeout); clearInterval(decInterval);
+      clearTimeout(incTimeout); clearInterval(incInterval);
+    }
+  });
+
   // Overlay loader
   // --------------
 
@@ -269,9 +310,9 @@
       detailsWidth;
 
   if ( $vitrineFirstItem.next().length ) {
-    var calcDetailsWidth = function() {
+    var calcDetailsWidth = function( vitrine ) {
       // Расчет ширины блока с деталями товара на витрине
-      $vitrine = $('.vitrine:visible:first'),
+      $vitrine = vitrine || $('.vitrine:visible:first'),
       $vitrineFirstItem = $vitrine.find('.product:first');
 
       var vitrineProductWidth = $vitrineFirstItem.width(),
@@ -299,10 +340,13 @@
         $detailsBlock = $product.find('.js-product-details'),
         $dataBlock = $detailsBlock.find('.js-product-details-data');
 
+    calcDetailsWidth( $self.closest('.vitrine') );
+
     if ( detailsWidth ) {
       $detailsBlock.width( detailsWidth );
 
       $WINDOW.resize(function() {
+        calcDetailsWidth( $self.closest('.vitrine') );
         $detailsBlock.width( detailsWidth );
       });
     }
@@ -423,6 +467,71 @@
 
   $('.js-size-toggler .size').click(function() {
     $(this).addClass('active').siblings().removeClass('active');
+  });
+
+
+  // Basket float block
+
+  var $basketRight = $('.js-basket-right');
+  // Плавающий блок Итого / оформить заказ в корзине
+  if ( $basketRight.length ) {
+    if ( !IS_MOBILE_WIDTH() ) {
+      var basketRightBlockHeight = $basketRight.find('.basket-right-panel').outerHeight(),
+          basketRightBlockTop = $basketRight.offset().top,
+          footerTop = $('.footer').offset().top;
+
+      $WINDOW.on('scroll.basket-float', function() {
+        var scrollTop = $WINDOW.scrollTop();
+
+        if ( basketRightBlockTop <= scrollTop + 10 ) {
+          $basketRight.addClass('fixed');
+
+          if ( basketRightBlockHeight + scrollTop + 30 >= footerTop ) {
+            $basketRight.addClass('bottom');
+          } else {
+            $basketRight.removeClass('bottom');
+          }
+        } else {
+          $basketRight.removeClass('fixed');
+        }
+      });
+    }
+  }
+
+  var setRadio = function( radio ) {
+    var $self = $(radio),
+        $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
+        $group = $('[name="' + $self.attr('name') + '"]'),
+        $groupLabels = $group.closest('label');
+
+    $groupLabels.removeClass('checked');
+
+    if ( $self.prop('checked') ) {
+      $label.addClass('checked');
+    } else {
+      $label.removeClass('checked');
+    }
+  }
+
+  $('.basket-radio-field input').each(function() {
+    var $self = $(this);
+
+    setRadio( $self );
+
+    $self.change(function() {
+      setRadio( $self );
+    });
+  });
+
+  $('.js-popup-trigger-input').click(function(e) {
+    e.preventDefault();
+
+    var $self = $(this),
+        $target = $( $self.attr('href') );
+
+    $target.trigger('click');
+
+    $.overlayLoader(false, $self.closest('.js-popup'));
   });
 
 })();

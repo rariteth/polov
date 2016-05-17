@@ -217,7 +217,7 @@ a.nova, .nova a {
 
 // Sizes
 
-@for $i from 11 through 36 {
+@for $i from 10 through 36 {
   .s#{$i} {
     font-size: #{1px / $font-size * $i}rem;
     line-height: $line-height;

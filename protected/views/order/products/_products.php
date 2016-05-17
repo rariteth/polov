@@ -6,15 +6,23 @@
 ?>
 <table class="order-table">
   {items}
-</table>
 
-<table>
-  <tr>
+  <tr class="order-table--product">
     <td>
-      Стоимость выбранных товаров:
+      <img src="/i/service-1.png" alt="" />
     </td>
     <td>
-      <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
+      <span class="product--name">
+        Хранение велосипеда<br />5 месяцев
+      </span>
+    </td>
+    <td></td>
+    <td class="price">
+      900 руб.
+    </td>
+    <td></td>
+    <td>
+      <a href="#" class="btn remove-btn"></a>
     </td>
   </tr>
 </table>

@@ -7,6 +7,18 @@
 ?>
 <tr class="order-table--product">
   <td>
+    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
+      <div class="text-left half-m">
+        <div class="discount">
+          <div class="discount-percent"><?php echo $economy?>%</div>
+          <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
+        </div>
+        <div class="old-price">
+          <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
+        </div>
+      </div>
+    <?php } ?>
+
     <?php if( $data->image ) {?>
       <a href="<?php echo $data->getUrl()?>">
         <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->name ?>">
@@ -17,18 +29,23 @@
     <?php if( $data->articul ) {?>
       <div class="s12 m3">арт. <?php echo $data->articul;?></div>
     <?php } ?>
-    <a href="<?php echo $data->getUrl()?>">
+    <a href="<?php echo $data->getUrl()?>" class="product--name">
       <?php echo $data->name?>
     </a>
   </td>
-  <td>
+  <td class="product--params">
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
-  <td>
-    <?php echo PriceHelper::price($data->getPrice())?>
+  <td class="price">
+    <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
   </td>
   <td>
-    <?php echo $this->basket->inputAmountCollection($data, array('class' => '')) ?>
+    <div class="s12 bb m5 amount-label">Количество:</div>
+    <div class="spinner">
+      <div class="spinner-down"></div>
+      <?php echo $this->basket->inputAmountCollection($data, array('class' => 'inp')) ?>
+      <div class="spinner-up"></div>
+    </div>
   </td>
   <?php /*
     <td>
@@ -36,7 +53,7 @@
     </td>
   */ ?>
   <td>
-    <?php echo $this->basket->buttonRemove($data, 'Удалить', array('class' => ''))?>
+    <?php echo $this->basket->buttonRemove($data, null, array('class' => 'btn remove-btn'))?>
   </td>
 </tr>
 <tr class="spacer"><td colspan="6"></td></tr>

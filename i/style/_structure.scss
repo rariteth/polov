@@ -38,6 +38,14 @@
     float: right;
     width: 80%;
   }
+
+  @media only screen and (max-width: $notebook-width) {
+    width: 260px;
+
+    + .main-section {
+      width: calc(100% - 270px);
+    }
+  }
 }
 
 

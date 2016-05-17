@@ -56,8 +56,15 @@
   padding-bottom: 1rem;
 
   &.catalogue {
-    background: $light-gray;
-    padding: 0 1rem 1rem;
+    @media only screen and (min-width: $mobile-width + 1px) {
+      background: $light-gray;
+      padding: 0 1rem 1rem;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      margin-left: -10px;
+      margin-right: -10px;
+    }
   }
 
   @media only screen and (min-width: $mobile-width + 1px) {
@@ -81,6 +88,10 @@
 
     &.product-dummy {
       height: 0;
+
+      @media only screen and (max-width: $mobile-width) {
+        display: none;
+      }
     }
 
     &:before {
@@ -125,6 +136,11 @@
 
       @media only screen and (max-width: $mobile-width) {
         width: 100%;
+
+        + .product:not(.product-dummy) {
+          border-top: 20px solid $light-gray;
+          padding-top: 20px;
+        }
       }
     }
   }

@@ -166,7 +166,7 @@
   </div>
 </div>
 
-<div class="light-gray-body">
+<div class="light-gray-body mobile-white-body">
   <div class="wrapper">
 
     <?php foreach($types as $type) {?>
@@ -200,7 +200,7 @@
 
         <?php $this->widget('FListView', array(
           'id' => 'product_list',
-          'itemsCssClass' => 'vitrine',
+          'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
           'pagerCssClass' => 'pager fr',
           'columnsCount' => 5,
           'productDummy' => '<div class="product product-dummy"></div>',

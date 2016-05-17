@@ -154,9 +154,11 @@
   // ---------
 
   // init selectric
+  var disableSelectricOnMobile = IS_MOBILE_WIDTH() ? true : false;
+
   $DOCUMENT.on('initSelectric yiiListViewUpdated', function() {
     $('select').selectric({
-      disableOnMobile: true
+      disableOnMobile: disableSelectricOnMobile
     });
   }).trigger('initSelectric');
 
@@ -404,6 +406,21 @@
   $BODY.on('yiiListViewUpdated updateSelectionFilter', function() {
     initFilters();
   }).trigger('updateSelectionFilter');
+
+  // Показ попапа с фильтрами на мобильных
+  $BODY.on('click', '.js-mobile-filters-link', function(e) {
+    e.preventDefault();
+
+    var $target = $( $(this).attr('href') );
+
+    $target.stop(true, true).fadeIn();
+  });
+
+  $BODY.on('click', '.js-mobile-filters-close', function() {
+    var $target = $(this).closest('.left-filters');
+
+    $target.stop(true, true).fadeOut();
+  });
 
 
   // Mobile vitrine swiper

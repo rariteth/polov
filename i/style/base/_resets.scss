@@ -78,7 +78,6 @@ label {
 button, input,
 select, textarea {
   font: inherit;
-  -webkit-appearance: none;
   border-radius: 0;
 
   &:focus {
@@ -89,6 +88,10 @@ select, textarea {
     border: 0;
     padding: 0;
   }
+}
+
+.inp, .textarea {
+  -webkit-appearance: none;
 }
 
 textarea {

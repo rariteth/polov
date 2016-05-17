@@ -31,19 +31,21 @@
 }
 
 .left-aside {
-  width: 19.5%;
-  float: left;
-
-  + .main-section {
-    float: right;
-    width: 80%;
-  }
-
-  @media only screen and (max-width: $notebook-width) {
-    width: 260px;
+  @media only screen and (min-width: $mobile-width + 1px) {
+    width: 19.5%;
+    float: left;
 
     + .main-section {
-      width: calc(100% - 270px);
+      float: right;
+      width: 80%;
+    }
+
+    @media only screen and (max-width: $notebook-width) {
+      width: 260px;
+
+      + .main-section {
+        width: calc(100% - 270px);
+      }
     }
   }
 }

@@ -23,13 +23,19 @@
   padding-right: 35px;
 }
 
-.mobile-full-size-popup {
-  position: fixed;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0;
-  bottom: 0;
-  overflow-y: auto;
+@media only screen and (max-width: $mobile-width) {
+  .mobile-full-size-popup {
+    background: $white;
+    z-index: 9999;
+    display: none;
+    position: fixed;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    margin: 0;
+  }
 }
 
 
@@ -53,6 +59,11 @@
     transition: all .25s ease;
     visibility: hidden;
     min-width: 180px;
+
+    @media only screen and (max-width: $mobile-width) {
+      left: 50%;
+      @include transform(translateX(-50%));
+    }
   }
 
   &:hover:after {

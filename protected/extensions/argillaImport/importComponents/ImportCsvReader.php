@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.share.formatters.SFormatter');
 
-class ImportCsvReader
+class ImportCsvReader extends AbstractReader
 {
   /**
    * @var int $headerRowIndex - индекс заголовка (нуменация начинается с 1)
@@ -28,14 +28,14 @@ class ImportCsvReader
   protected $currentRow;
 
   /**
+   * @var array
+   */
+  protected $files;
+
+  /**
    * @var ConsoleFileLogger
    */
   private $logger;
-
-  /**
-   * @var AbstractAggregator
-   */
-  private $importAggregator;
 
   private $currentFile;
 
@@ -44,25 +44,34 @@ class ImportCsvReader
    */
   private $fileBackup;
 
-  public function __construct(ConsoleFileLogger $logger, AbstractAggregator $importAggregator)
+  public function __construct(ConsoleFileLogger $logger)
   {
     $this->logger = $logger;
-    $this->importAggregator = $importAggregator;
     $this->basePath = GlobalConfig::instance()->rootPath;
   }
 
-  public function start()
+  public function setFiles($files)
+  {
+    $this->files = $files;
+  }
+
+  public function setBackupConfig($newPath)
+  {
+    $this->fileBackup = new FileBackup(ImportHelper::wrapInSlashEnd($newPath));
+  }
+
+  protected function start()
   {
     $this->logger->startTimer(get_class($this));
     $this->logger->log('Начало импорта', true);
   }
 
-  public function processFiles($files = array())
+  protected function process()
   {
     $counter = 1;
-    foreach($files as $file)
+    foreach($this->files as $file)
     {
-      $this->logger->log('Обработка файла '.$file.' '.($counter++).'/'.count($files));
+      $this->logger->log('Обработка файла '.$file.' '.($counter++).'/'.count($this->files));
 
       try
       {
@@ -75,14 +84,9 @@ class ImportCsvReader
     }
   }
 
-  public function finish()
+  protected function finish()
   {
     $this->logger->log('Импорт завершен. Время выполнения '.$this->logger->finishTimer(get_class($this)), true);
-  }
-
-  public function setBackupConfig($newPath)
-  {
-    $this->fileBackup = new FileBackup(ImportHelper::wrapInSlashEnd($newPath));
   }
 
   protected function processFile($file)
@@ -100,7 +104,7 @@ class ImportCsvReader
   protected function processData($handle, ConsoleProgressBar $progress)
   {
     $this->currentRow = 0;
-    $this->importAggregator->beforeProcessNewFile();
+    $this->aggregator->beforeProcessNewFile();
 
     $progress->start();
     while(($item = fgetcsv($handle, null, $this->csvDelimiter)) !== false)
@@ -112,19 +116,19 @@ class ImportCsvReader
       if( !is_null($this->headerRowIndex) && $this->currentRow == $this->headerRowIndex )
       {
         $this->header = $this->formatItem($item);
-        $this->importAggregator->setHeader($this->header);
+        $this->aggregator->setHeader($this->header);
       }
 
       if( $this->currentRow <= $this->skipTopRowAmount )
         continue;
 
-      $this->importAggregator->collect($this->formatItem($item), $this->currentRow, $this->currentFileName);
+      $this->aggregator->collect($this->formatItem($item), $this->currentRow, $this->currentFileName);
     }
     $progress->finish();
 
     $this->onEndReadFile($handle);
 
-    $this->importAggregator->end();
+    $this->aggregator->end();
   }
 
   protected function formatItem($item)

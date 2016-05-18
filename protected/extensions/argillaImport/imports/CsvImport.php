@@ -9,13 +9,12 @@ Yii::import('frontend.extensions.argillaImport.importComponents.*');
 
 class CsvImport extends AbstractImport
 {
+
   public function run()
   {
-    $this->writer->clear();
+    //$this->writer->clear();
 
-    $this->reader->start();
-    $this->reader->processFiles(ImportHelper::getFiles('f/prices'));
-    $this->reader->finish();
+    $this->reader->run();
   }
 
   protected function createWriter()
@@ -80,10 +79,12 @@ class CsvImport extends AbstractImport
 
   protected function createReader()
   {
-    $csvReader = new ImportCsvReader($this->logger, $this->aggregator);
+    $csvReader = new ImportCsvReader($this->logger);
     $csvReader->csvDelimiter = ',';
     $csvReader->headerRowIndex = 1;
     $csvReader->skipTopRowAmount = 1;
+    $csvReader->setFiles(ImportHelper::getFiles('f/prices'));
+    $csvReader->setAggregator($this->aggregator);
 
     return $csvReader;
   }

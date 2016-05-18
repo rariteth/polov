@@ -11,9 +11,7 @@ class CsvImportImage extends AbstractImport
 {
   public function run()
   {
-    $this->reader->start();
-    $this->reader->processFiles(ImportHelper::getFiles('f/import_image'));
-    $this->reader->finish();
+    $this->reader->run();
   }
 
   protected function createWriter()
@@ -49,12 +47,17 @@ class CsvImportImage extends AbstractImport
     return $imageAggregator;
   }
 
+  /**
+   * @return ImportCsvReader
+   */
   protected function createReader()
   {
-    $csvReader = new ImportCsvReader($this->logger, $this->aggregator);
+    $csvReader = new ImportCsvReader($this->logger);
     $csvReader->csvDelimiter = ',';
     $csvReader->headerRowIndex = 1;
     $csvReader->skipTopRowAmount = 1;
+    $csvReader->setFiles(ImportHelper::getFiles('f/import_image'));
+    $csvReader->setAggregator($this->aggregator);
 
     return $csvReader;
   }

@@ -17,6 +17,9 @@ abstract class AbstractImport implements ImportInterface
    */
   protected $writer;
 
+  /**
+   * @var AbstractReader
+   */
   protected $reader;
 
   /**
@@ -51,7 +54,7 @@ abstract class AbstractImport implements ImportInterface
   abstract protected function createAggregator();
 
   /**
-   * @return mixed
+   * @return AbstractReader
    */
   abstract protected function createReader();
 }

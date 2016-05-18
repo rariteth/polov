@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-Yii::import('backend.modules.product.modules.import.components.abstracts.AbstractAggregator');
+Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractAggregator');
 
 class ImageAggregator extends AbstractAggregator
 {

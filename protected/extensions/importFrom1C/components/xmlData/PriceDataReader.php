@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.importFrom1C.components.data.AbstractDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.AbstractDataReader');
 Yii::import('frontend.share.helpers.XmlHelper');
 Yii::import('frontend.share.helpers.Arr');
 class PriceDataReader extends AbstractDataReader

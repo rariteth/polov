@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.importFrom1C.components.xml.XmlFilter');
-Yii::import('frontend.extensions.importFrom1C.components.data.PriceDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.PriceDataReader');
 class PricesFileProcessor extends AbstractFileProcessor
 {
   /**

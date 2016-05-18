@@ -7,8 +7,8 @@
  */
 
 Yii::import('frontend.share.helpers.*');
-Yii::import('backend.modules.product.modules.import.components.exceptions.*');
-Yii::import('backend.modules.product.modules.import.components.abstracts.AbstractImportWriter');
+Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
+Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
 /**
  * Class ImageWriter

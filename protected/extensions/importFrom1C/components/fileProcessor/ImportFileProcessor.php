@@ -6,10 +6,10 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.importFrom1C.components.xml.XmlFilter');
-Yii::import('frontend.extensions.importFrom1C.components.data.CatalogStructureDataReader');
-Yii::import('frontend.extensions.importFrom1C.components.data.PropertyDataReader');
-Yii::import('frontend.extensions.importFrom1C.components.data.ProductDataReader');
-Yii::import('frontend.extensions.importFrom1C.components.data.UnitDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.CatalogStructureDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.PropertyDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.ProductDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.UnitDataReader');
 /**
  * Class ImportFileProcessor
  */

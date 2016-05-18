@@ -30,6 +30,12 @@ class TemporaryDbManager
 
   const PRODUCT_PRICE_TEMPORARY_TABLE = '{{__product_price}}';
 
+  const PRODUCT_OFFER_TEMPORARY_TABLE = '{{__offer}}';
+
+  const PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE = '{{__offer_parameter}}';
+
+  const PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE = '{{__offer_characteristics}}';
+
   public function createTable()
   {
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_TEMPORARY_TABLE, array(
@@ -113,6 +119,29 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_TEMPORARY_TABLE, array(
+      'offer_id' => 'VARCHAR(255)',
+      'product_id' => 'VARCHAR(255)',
+      'name' => 'VARCHAR(255)',
+      'barcode' => 'VARCHAR(255)',
+    ));
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE, array(
+      'offer_id' => 'VARCHAR(255)',
+      'property_id' => 'VARCHAR(255)',
+      'property_value' => 'VARCHAR(255)',
+      'is_last_value' => 'TINYINT(1)'
+    ));
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE, array(
+      'offer_id' => 'VARCHAR(255)',
+      'name' => 'VARCHAR(255)',
+      'value' => 'VARCHAR(255)',
+    ));
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
     /*
        Yii::app()->db->createCommand("CREATE TEMPORARY TABLE `".self::PRODUCT_TEMPORARY_TABLE."` (
           id VARCHAR(255),
@@ -155,6 +184,15 @@ class TemporaryDbManager
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_PRICE_TEMPORARY_TABLE);
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_TEMPORARY_TABLE);
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE);
+    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
   }
 
@@ -236,6 +274,30 @@ class TemporaryDbManager
   public function createTmpProductPriceInsertor()
   {
     return new ManyRecordInserter(self::PRODUCT_PRICE_TEMPORARY_TABLE, 500);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createTmpOfferInsertor()
+  {
+    return new ManyRecordInserter(self::PRODUCT_OFFER_TEMPORARY_TABLE, 500);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createTmpOfferParameterInsertor()
+  {
+    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE, 500);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createTmpOfferCharacteristicsInsertor()
+  {
+    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE, 500);
   }
 
   private function dropTableIfExist($table)

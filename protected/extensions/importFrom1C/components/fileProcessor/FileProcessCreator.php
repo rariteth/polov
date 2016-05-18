@@ -23,6 +23,7 @@ class FileProcessCreator implements FileProcessCreatorInterface
    * @param string $file
    *
    * @return AbstractFileProcessor
+   * @throws WarningException
    */
   public function createFileProcessor($file)
   {
@@ -30,11 +31,8 @@ class FileProcessCreator implements FileProcessCreatorInterface
       return new ImportFileProcessor($this->logger);
     else if( $this->isPricesFile($file) )
       return new PricesFileProcessor($this->logger);
-
-/*    else if( $this->isOffersFile($file) )
-    {
-
-    }*/
+    else if( $this->isOffersFile($file) )
+      return new OffersFileProcessor($this->logger);
 
     throw new WarningException("Не известный файл ".$file);
   }

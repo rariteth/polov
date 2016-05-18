@@ -21,7 +21,7 @@ class AbstractImportCommand extends LoggingCommand
     return CMap::mergeArray(
       parent::behaviors(),
       array(
-        'currentTransactionBehavior' => array('class' => 'fronted.share.behaviors.CurrentTransactionBehavior')
+        'currentTransactionBehavior' => array('class' => 'frontend.share.behaviors.CurrentTransactionBehavior')
       )
     );
   }

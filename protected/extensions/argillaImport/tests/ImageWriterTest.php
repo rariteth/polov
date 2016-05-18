@@ -5,8 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('backend.modules.product.modules.import.tests.components.*');
-Yii::import('backend.modules.product.modules.import.components.*');
+Yii::import('.tests.components.*');
+Yii::import('frontend.extensions.argillaImport.components.*');
 
 class ImageWriterTest extends CDbTestCase
 {

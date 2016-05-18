@@ -18,8 +18,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
 Yii::import('backend.modules.product.components.*');
 Yii::import('frontend.extensions.upload.components.*');
 
-Yii::import('backend.modules.product.modules.import.components.exceptions.*');
-Yii::import('backend.modules.product.modules.import.components.abstracts.AbstractImportWriter');
+Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
+Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
 class ImportProductWriter extends AbstractImportWriter
 {

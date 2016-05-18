@@ -9,6 +9,7 @@ Yii::import('frontend.share.helpers.ImportHelper');
 Yii::import('frontend.extensions.importFrom1C.components.fileProcessor.*');
 Yii::import('frontend.extensions.importFrom1C.components.DataManager');
 
+Yii::import('frontend.extensions.argillaImport.ImportManager');
 class CatalogImport
 {
   /**
@@ -22,10 +23,13 @@ class CatalogImport
 
     try
     {
-      $this->clearDB();
+      $this->logger->startTimer(__CLASS__);
+      /*
       $this->prepareDB();
-      $this->process();
+      $this->readXmlData();*/
+      $this->createArgillaData();
 
+      $this->logger->log($this->logger->finishTimer(__CLASS__, 'Время импорта: '));
     }
     catch(Exception $e)
     {
@@ -38,21 +42,26 @@ class CatalogImport
   {
     Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
 
+    $this->logger->log('Подготовка временых таблиц');
     $dbManager = new TemporaryDbManager();
+    $dbManager->clearTable();
     $dbManager->createTable();
   }
 
-  protected function process()
+  protected function readXmlData()
   {
+    $this->logger->log('Начало обработки xml данных');
     $fileProcessor = new FilesProcessor($this->logger);
     $fileProcessor->process();
+    $this->logger->log('Завершение обработка xml данных', true, true);
   }
 
-  protected function clearDB()
+  protected function createArgillaData()
   {
-    Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
+    $this->logger->log('Начало обработки временных данных');
 
-    $dbManager = new TemporaryDbManager();
-    $dbManager->clearTable();
+    $importManager = new ImportManager($this->logger);
+    $importManager->createImport(ImportCreator::FROM_TEMPORARY_TABLES);
+    $importManager->run();
   }
 }

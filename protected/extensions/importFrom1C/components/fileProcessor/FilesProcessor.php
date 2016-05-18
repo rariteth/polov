@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.WarningException');
+Yii::import('frontend.share.helpers.SortingHelper');
+Yii::import('frontend.share.helpers.Arr');
 /**
  * Class FilesProcessor
  */
@@ -43,7 +45,8 @@ class FilesProcessor
     //$workDir = $this->unpack();
     $workDir = 'f/1c/test';
     $files = ImportHelper::getFiles($workDir, 'xml');
-    $this->processFiles($files);
+    $sortedFiles = $this->sortFiles($files);
+    $this->processFiles($sortedFiles);
   }
 
   protected function unpack()
@@ -56,7 +59,6 @@ class FilesProcessor
     $this->logger->log('Файл '.$file.' распакован в '.$this->backupPath);
     return $unpackDir;
   }
-
 
   protected function processFiles($files)
   {
@@ -77,10 +79,25 @@ class FilesProcessor
     }
   }
 
-/*  protected function sortFiles(array $files)
+  protected function sortFiles(array $files)
   {
-    //uasort($files, $)
-  }*/
+    $positionArray = array(
+      'import' => 1,
+      'offers' => 2,
+      'prices' => 3,
+      'rests' => 4
+    );
+
+    uasort($files, function($a , $b) use ($positionArray) {
+
+      $aFileName = preg_replace('/(^[a-z]+).*/', '$1', basename($a));
+      $bFileName = preg_replace('/(^[a-z]+).*/', '$1', basename($b));
+
+      return SortingHelper::cmp(Arr::get($positionArray, $aFileName, 99), Arr::get($positionArray, $bFileName, 99));
+    });
+
+    return $files;
+  }
 
 
 /*  public $syncFolders = 'f/sync';

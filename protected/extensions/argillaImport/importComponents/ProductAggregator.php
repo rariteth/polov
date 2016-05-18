@@ -6,9 +6,9 @@
  * @license http://argilla.ru/LICENSE
  */
 
-Yii::import('backend.modules.product.modules.import.components.*');
-Yii::import('backend.modules.product.modules.import.components.exceptions.*');
-Yii::import('backend.modules.product.modules.import.components.abstracts.AbstractAggregator');
+Yii::import('frontend.extensions.argillaImport.components.*');
+Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
+Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractAggregator');
 
 /**
  * Class ProductAggregator

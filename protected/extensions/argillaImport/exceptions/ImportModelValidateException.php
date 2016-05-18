@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.exception.WarningException');
+
 class ImportModelValidateException extends WarningException
 {
   public function __construct(CModel $model, $message = '')

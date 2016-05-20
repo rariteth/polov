@@ -5,8 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('.tests.components.*');
+Yii::import('frontend.extensions.argillaImport.tests.components.*');
 Yii::import('frontend.extensions.argillaImport.components.*');
+Yii::import('frontend.extensions.argillaImport.imports.csv.*');
 
 class ImageWriterTest extends CDbTestCase
 {
@@ -83,8 +84,10 @@ class ImageWriterTest extends CDbTestCase
     $this->imageWriter->actionWithSameFiles = ImageWriter::FILE_ACTION_RENAME_NEW_FILE;
     $this->imageWriter->writeAll($data);
 
-    $this->assertTrue(empty($this->imageWriter->logger->testLog['error']));
-    $this->assertTrue(empty($this->imageWriter->logger->testLog['warning']));
+    $logger = $this->getLogger();
+
+    $this->assertTrue(empty($logger->testLog['error']));
+    $this->assertTrue(empty($logger->testLog['warning']));
 
     $this->assertNotNull(BProductImg::model()->findByAttributes(array('parent' => 1, 'name' => 'test_file01.jpg', 'type' => 'main')));
     $this->assertNotNull(BProductImg::model()->findByAttributes(array('parent' => 1, 'name' => 'test_file02.jpg', 'type' => 'gallery')));
@@ -131,8 +134,10 @@ class ImageWriterTest extends CDbTestCase
 
     $this->imageWriter->writeAll($data);
 
-    $this->assertTrue(empty($this->imageWriter->logger->testLog['error']));
-    $this->assertTrue(empty($this->imageWriter->logger->testLog['warning']));
+    $logger = $this->getLogger();
+
+    $this->assertTrue(empty($logger->testLog['error']));
+    $this->assertTrue(empty($logger->testLog['warning']));
 
     $this->assertTrue(file_exists($this->testOutDir.'/test_file01.jpg'));
     $this->assertTrue(file_exists($this->testOutDir.'/pre_test_file01.jpg'));
@@ -166,5 +171,13 @@ class ImageWriterTest extends CDbTestCase
     CFileHelper::removeDirectory($this->testOutDir);
 
     parent::tearDown();
+  }
+
+  protected function getLogger()
+  {
+    $reflection = new ReflectionProperty($this->imageWriter, 'logger');
+    $reflection->setAccessible(true);
+
+    return $reflection->getValue($this->imageWriter);
   }
 }

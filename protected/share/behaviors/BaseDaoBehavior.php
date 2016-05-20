@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.helpers.Arr');
+
 class BaseDaoBehavior extends SBehavior
 {
   const VARIANT_TABLE = '{{product_param_variant}}';
@@ -35,15 +37,6 @@ class BaseDaoBehavior extends SBehavior
    */
   protected function indexData(array $array, $index)
   {
-    if( is_null($index) )
-      return $array;
-
-    $indexedData = array();
-    foreach($array as $data)
-    {
-      $indexedData[$data[$index]] = $data;
-    }
-
-    return $indexedData;
+    return Arr::indexBy($array, $index);
   }
 }

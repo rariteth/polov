@@ -6,39 +6,34 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('frontend.share.helpers.Arr');
 class TemporaryDbManager
 {
-  const PRODUCT_TEMPORARY_TABLE = '{{__product}}';
+  const PRODUCT_TABLE = '{{__product}}';
 
-  const PARENT_SECTION_TEMPORARY_TABLE = '{{__parent_section}}';
+  const CATEGORY_TABLE = '{{__category}}';
 
-  const SECTION_TEMPORARY_TABLE = '{{__section}}';
+  const PROPERTY_TABLE = '{{__property}}';
 
-  const TYPE_TEMPORARY_TABLE = '{{__type}}';
+  const VARIANT_TABLE = '{{__variant}}';
 
-  const SUB_TYPE_TEMPORARY_TABLE = '{{__sub_type}}';
+  const PRODUCT_ASSIGNMENT_TABLE = '{{__product_assignment}}';
 
-  const CATEGORY_TEMPORARY_TABLE = '{{__category}}';
+  const PRODUCT_PARAMETER_TABLE = '{{__product_parameter}}';
 
-  const PROPERTY_TEMPORARY_TABLE = '{{__property}}';
+  const PRODUCT_PRICE_TABLE = '{{__product_price}}';
 
-  const VARIANT_TEMPORARY_TABLE = '{{__variant}}';
+  const PRODUCT_OFFER_TABLE = '{{__offer}}';
 
-  const PRODUCT_ASSIGNMENT_TEMPORARY_TABLE = '{{__product_assignment}}';
+  const PRODUCT_OFFER_PARAMETER_TABLE = '{{__offer_parameter}}';
 
-  const PRODUCT_PARAMETER_TEMPORARY_TABLE = '{{__product_parameter}}';
+  const PRODUCT_OFFER_CHARACTERISTICS_TABLE = '{{__offer_characteristics}}';
 
-  const PRODUCT_PRICE_TEMPORARY_TABLE = '{{__product_price}}';
-
-  const PRODUCT_OFFER_TEMPORARY_TABLE = '{{__offer}}';
-
-  const PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE = '{{__offer_parameter}}';
-
-  const PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE = '{{__offer_characteristics}}';
+  const GROUP_TABLE = '{{__group}}';
 
   public function createTable()
   {
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'fullName' => 'VARCHAR(500)',
@@ -53,34 +48,16 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PARENT_SECTION_TEMPORARY_TABLE, array(
-      'id' => 'VARCHAR(255)',
-      'name' => 'VARCHAR(255)',
-    ));
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::SECTION_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::GROUP_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::TYPE_TEMPORARY_TABLE, array(
-      'id' => 'VARCHAR(255)',
-      'name' => 'VARCHAR(255)',
-      'parent' => 'VARCHAR(255)',
-    ));
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::SUB_TYPE_TEMPORARY_TABLE, array(
-      'id' => 'VARCHAR(255)',
-      'name' => 'VARCHAR(255)',
-      'parent' => 'VARCHAR(255)',
-    ));
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
-    $sql = Yii::app()->db->schema->createTable(self::PROPERTY_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PROPERTY_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent_section_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
@@ -88,20 +65,20 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::VARIANT_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::VARIANT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_ASSIGNMENT_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_ASSIGNMENT_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'group_id' => 'VARCHAR(255)',
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PARAMETER_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PARAMETER_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
@@ -109,7 +86,7 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PRICE_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PRICE_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'offer_id' => 'VARCHAR(255)',
       'price_view' => 'VARCHAR(255)',
@@ -119,7 +96,7 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'product_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
@@ -127,7 +104,7 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
@@ -135,64 +112,44 @@ class TemporaryDbManager
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE, array(
+    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ));
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
-    /*
-       Yii::app()->db->createCommand("CREATE TEMPORARY TABLE `".self::PRODUCT_TEMPORARY_TABLE."` (
-          id VARCHAR(255),
-          articul VARCHAR(255),
-          name VARCHAR(500),
-          unit VARCHAR(255),
-          notice TEXT,
-          category_name  VARCHAR(500),
-          KEY `id` (`id`))")->execute();
-    */
   }
 
   public function clearTable()
   {
-    $sql = $this->dropTableIfExist(self::PRODUCT_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PARENT_SECTION_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::GROUP_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::SECTION_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PROPERTY_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::TYPE_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::VARIANT_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::SUB_TYPE_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_ASSIGNMENT_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PROPERTY_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_PARAMETER_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::VARIANT_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_PRICE_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_ASSIGNMENT_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_PARAMETER_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_PARAMETER_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_PRICE_TEMPORARY_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
-    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_TEMPORARY_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
-    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
-    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE);
+    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE);
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
   }
 
@@ -201,39 +158,15 @@ class TemporaryDbManager
    */
   public function createTmpProductInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_TABLE, 500);
   }
 
   /**
    * @return ManyRecordInserter
    */
-  public function createTmpParentSectionInsertor()
+  public function createTmpGroupInsertor()
   {
-    return new ManyRecordInserter(self::PARENT_SECTION_TEMPORARY_TABLE, 500);
-  }
-
-  /**
-   * @return ManyRecordInserter
-   */
-  public function createTmpSectionInsertor()
-  {
-    return new ManyRecordInserter(self::SECTION_TEMPORARY_TABLE, 500);
-  }
-
-  /**
-   * @return ManyRecordInserter
-   */
-  public function createTmpTypeInsertor()
-  {
-    return new ManyRecordInserter(self::TYPE_TEMPORARY_TABLE, 500);
-  }
-
-  /**
-   * @return ManyRecordInserter
-   */
-  public function createTmpSubTypeInsertor()
-  {
-    return new ManyRecordInserter(self::SUB_TYPE_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::GROUP_TABLE, 500);
   }
 
   /**
@@ -241,7 +174,7 @@ class TemporaryDbManager
    */
   public function createTmpPropertyInsertor()
   {
-    return new ManyRecordInserter(self::PROPERTY_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PROPERTY_TABLE, 500);
   }
 
   /**
@@ -249,7 +182,7 @@ class TemporaryDbManager
    */
   public function createTmpVariantInsertor()
   {
-    return new ManyRecordInserter(self::VARIANT_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::VARIANT_TABLE, 500);
   }
 
   /**
@@ -257,7 +190,7 @@ class TemporaryDbManager
    */
   public function createTmpProductAssignmentInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_ASSIGNMENT_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_ASSIGNMENT_TABLE, 500);
   }
 
   /**
@@ -265,7 +198,7 @@ class TemporaryDbManager
    */
   public function createTmpProductParameterInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_PARAMETER_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_PARAMETER_TABLE, 500);
   }
 
   /**
@@ -273,7 +206,7 @@ class TemporaryDbManager
    */
   public function createTmpProductPriceInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_PRICE_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_PRICE_TABLE, 500);
   }
 
   /**
@@ -281,7 +214,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_TABLE, 500);
   }
 
   /**
@@ -289,7 +222,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferParameterInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TABLE, 500);
   }
 
   /**
@@ -297,7 +230,58 @@ class TemporaryDbManager
    */
   public function createTmpOfferCharacteristicsInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TEMPORARY_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 500);
+  }
+
+  public function findProductPrices(array $idList, $type = 'Розница')
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $idList);
+    $criteria->compare('price_type', $type);
+
+    return $this->find(self::PRODUCT_PRICE_TABLE, $criteria, 'product_id');
+  }
+
+  public function findProductParameters(array $idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $idList);
+
+    return $this->find(self::PRODUCT_PARAMETER_TABLE, $criteria, 'product_id');
+  }
+
+  public function findProductVariants(array $idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('id', $idList);
+    $variants = $this->find(self::VARIANT_TABLE, $criteria);
+
+    return Arr::indexBy($variants, 'id', false);
+  }
+
+  public function findProductAssignments(array $idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $idList);
+
+    return $this->find(self::PRODUCT_ASSIGNMENT_TABLE, $criteria, 'product_id');
+  }
+
+  public function findGroups()
+  {
+    return $this->find(self::GROUP_TABLE, new CDbCriteria(), 'id');
+  }
+
+  public function findProperties()
+  {
+    $criteria = new CDbCriteria();
+    return $this->find(self::PROPERTY_TABLE, $criteria, 'id');
+  }
+
+  private function find($table, $criteria, $groupByField = null)
+  {
+    $command = Yii::app()->db->commandBuilder->createFindCommand($table, $criteria);
+    return $groupByField ?  Arr::indexBy($command->queryAll(), $groupByField) : $command->queryAll();
   }
 
   private function dropTableIfExist($table)

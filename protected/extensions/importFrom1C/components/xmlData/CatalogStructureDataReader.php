@@ -12,22 +12,7 @@ class CatalogStructureDataReader extends AbstractDataReader
   /**
    * @var ManyRecordInserter
    */
-  protected $parentSectionInsertor;
-
-  /**
-   * @var ManyRecordInserter
-   */
-  protected $sectionInsertor;
-
-  /**
-   * @var ManyRecordInserter
-   */
-  protected $typeInsertor;
-
-  /**
-   * @var ManyRecordInserter
-   */
-  protected $subTypeInsertor;
+  protected $groupInsertor;
 
   protected $parentSection;
 
@@ -39,18 +24,12 @@ class CatalogStructureDataReader extends AbstractDataReader
   {
     parent::__construct();
 
-    $this->parentSectionInsertor = $this->dbManager->createTmpParentSectionInsertor();
-    $this->sectionInsertor = $this->dbManager->createTmpSectionInsertor();
-    $this->typeInsertor = $this->dbManager->createTmpTypeInsertor();
-    $this->subTypeInsertor = $this->dbManager->createTmpSubTypeInsertor();
+    $this->groupInsertor = $this->dbManager->createTmpGroupInsertor();
   }
 
   public function finish()
   {
-    $this->parentSectionInsertor->save(true);
-    $this->sectionInsertor->save(true);
-    $this->typeInsertor->save(true);
-    $this->subTypeInsertor->save(true);
+    $this->groupInsertor->save(true);
   }
 
   /**
@@ -62,8 +41,8 @@ class CatalogStructureDataReader extends AbstractDataReader
 
     $this->parentSection[$items['id']] = $items['name'];
 
-    $this->parentSectionInsertor->addAttributes($items);
-    $this->parentSectionInsertor->save();
+    $this->groupInsertor->addAttributes($items);
+    $this->groupInsertor->save();
   }
 
   /**
@@ -76,8 +55,8 @@ class CatalogStructureDataReader extends AbstractDataReader
 
     $this->section[$group['id']] = $group;
 
-    $this->sectionInsertor->addAttributes($group);
-    $this->sectionInsertor->save();
+    $this->groupInsertor->addAttributes($group);
+    $this->groupInsertor->save();
   }
 
   /**
@@ -90,8 +69,8 @@ class CatalogStructureDataReader extends AbstractDataReader
 
     $this->type[$group['id']] = $group;
 
-    $this->typeInsertor->addAttributes($group);
-    $this->typeInsertor->save();
+    $this->groupInsertor->addAttributes($group);
+    $this->groupInsertor->save();
   }
 
   /**
@@ -102,8 +81,8 @@ class CatalogStructureDataReader extends AbstractDataReader
     $group = $this->getGroup($reader);
     $group['parent'] = key($this->type);
 
-    $this->subTypeInsertor->addAttributes($group);
-    $this->subTypeInsertor->save();
+    $this->groupInsertor->addAttributes($group);
+    $this->groupInsertor->save();
   }
 
   /**

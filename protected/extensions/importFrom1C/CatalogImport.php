@@ -24,9 +24,9 @@ class CatalogImport
     try
     {
       $this->logger->startTimer(__CLASS__);
-      /*
-      $this->prepareDB();
-      $this->readXmlData();*/
+
+      //$this->prepareDB();
+      //$this->readXmlData();
       $this->createArgillaData();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Время импорта: '));
@@ -58,8 +58,6 @@ class CatalogImport
 
   protected function createArgillaData()
   {
-    $this->logger->log('Начало обработки временных данных');
-
     $importManager = new ImportManager($this->logger);
     $importManager->createImport(ImportCreator::FROM_TEMPORARY_TABLES);
     $importManager->run();

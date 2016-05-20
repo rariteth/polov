@@ -24,7 +24,7 @@ class BProductCollection extends BProductStructure
   {
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
-      'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductCategory'),
+      'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductType'),
     );
   }
 
@@ -42,7 +42,7 @@ class BProductCollection extends BProductStructure
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'parent_id' => 'Категория',
+      'parent_id' => 'Тип',
     ));
   }
 

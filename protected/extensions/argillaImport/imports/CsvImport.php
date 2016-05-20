@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importComponents.*');
+Yii::import('frontend.extensions.argillaImport.imports.csv.*');
 
 class CsvImport extends AbstractImport
 {
@@ -19,7 +19,7 @@ class CsvImport extends AbstractImport
 
   protected function createWriter()
   {
-    $productWriter = new ImportProductWriter($this->logger);
+    $productWriter = new ProductWriter($this->logger);
     $productWriter->clear = true;
     $productWriter->clearTables = array(
       '{{product}}',
@@ -63,7 +63,7 @@ class CsvImport extends AbstractImport
       'external_id' => 'a',
       'model' => 'k'
     ));
-    $productAggregator->basketParameter = array(ImportHelper::lettersToNumber('n'));
+
     $productAggregator->assignment = ImportHelper::convertColumnIndexes(array(
       'section_id' => 'g',
       'type_id' => 'h',
@@ -71,6 +71,7 @@ class CsvImport extends AbstractImport
       'category_id' => 'j',
     ));
 
+    $productAggregator->basketParameter = array(ImportHelper::lettersToNumber('n'));
     $productAggregator->parameter = ImportHelper::convertColumnIndexes(ImportHelper::getLettersRange('t-ff'));
     $productAggregator->parameterCommon = ImportHelper::convertColumnIndexes(ImportHelper::getLettersRange('t-x'));
 
@@ -79,7 +80,7 @@ class CsvImport extends AbstractImport
 
   protected function createReader()
   {
-    $csvReader = new ImportCsvReader($this->logger);
+    $csvReader = new CsvReader($this->logger);
     $csvReader->csvDelimiter = ',';
     $csvReader->headerRowIndex = 1;
     $csvReader->skipTopRowAmount = 1;

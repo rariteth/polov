@@ -12,6 +12,16 @@ abstract class AbstractReader
    */
   protected $aggregator;
 
+  /**
+   * @var FileLogManager
+   */
+  protected $logger;
+
+  public function __construct(ConsoleFileLogger $logger)
+  {
+    $this->logger = $logger;
+  }
+
   public function setAggregator(AbstractAggregator $aggregator)
   {
     $this->aggregator = $aggregator;

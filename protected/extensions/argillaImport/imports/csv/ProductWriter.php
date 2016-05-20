@@ -21,7 +21,7 @@ Yii::import('frontend.extensions.upload.components.*');
 Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
-class ImportProductWriter extends AbstractImportWriter
+class ProductWriter extends AbstractImportWriter
 {
   public $assignmentTree = array();
 

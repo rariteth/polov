@@ -5,24 +5,28 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+/**
+ * Class AbstractImportWriter
+ * @mixin CurrentTransactionBehavior
+ */
 abstract class AbstractImportWriter extends CComponent
 {
-  /**
-   * @var ConsoleFileLogger
-   */
-  public $logger;
-
   public $clear = false;
 
   public $clearTables = array();
 
   public $uniqueAttribute = 'articul';
 
-  private $useCurrentTransaction;
+  /**
+   * @var ConsoleFileLogger
+   */
+  protected $logger;
 
   public function __construct(ConsoleFileLogger $logger)
   {
     $this->logger = $logger;
+    $this->attachBehavior('currentTransactionBehavior', 'frontend.share.behaviors.CurrentTransactionBehavior');
   }
 
   public function beforeProcessNewFile()
@@ -45,39 +49,6 @@ abstract class AbstractImportWriter extends CComponent
   abstract public function writePartial(array $data);
 
   abstract public function showStatistics();
-
-  public function beginTransaction()
-  {
-    if( Yii::app()->db->getCurrentTransaction() && is_null($this->useCurrentTransaction) )
-    {
-      $this->useCurrentTransaction = false;
-      return;
-    }
-
-    if( is_null($this->useCurrentTransaction) )
-    {
-      Yii::app()->db->beginTransaction();
-      $this->useCurrentTransaction = true;
-    }
-  }
-
-  public function commitTransaction()
-  {
-    if( $this->useCurrentTransaction )
-    {
-      Yii::app()->db->currentTransaction->commit();
-      $this->useCurrentTransaction = null;
-    }
-  }
-
-  public function rollbackTransaction()
-  {
-    if( $this->useCurrentTransaction )
-    {
-      Yii::app()->db->currentTransaction->rollback();
-      $this->useCurrentTransaction = null;
-    }
-  }
 
   protected function clearTables()
   {

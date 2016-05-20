@@ -42,8 +42,8 @@ class FilesProcessor
 
   public function process()
   {
-    //$workDir = $this->unpack();
-    $workDir = 'f/1c/test';
+    $workDir = $this->unpack();
+    //$workDir = 'f/1c/test';
     $files = ImportHelper::getFiles($workDir, 'xml');
     $sortedFiles = $this->sortFiles($files);
     $this->processFiles($sortedFiles);

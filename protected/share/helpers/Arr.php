@@ -527,4 +527,37 @@ class Arr
     shuffle($elements);
     return current($elements);
   }
+
+  public static function indexBy($array, $attribute, $merge = true)
+  {
+    if( is_null($attribute) )
+      return $array;
+
+    $indexedData = array();
+    foreach($array as $data)
+    {
+      if( $merge )
+      {
+        if( !isset($indexedData[$data[$attribute]]) )
+        {
+          $indexedData[$data[$attribute]] = $data;
+        }
+        else if( !is_array(reset($indexedData[$data[$attribute]])) )
+        {
+          $indexedData[$data[$attribute]] = array($indexedData[$data[$attribute]]);
+          $indexedData[$data[$attribute]][] = $data;
+        }
+        else
+        {
+          $indexedData[$data[$attribute]][] = $data;
+        }
+      }
+      else
+      {
+        $indexedData[$data[$attribute]] = $data;
+      }
+    }
+
+    return $indexedData;
+  }
 }

@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.share.formatters.SFormatter');
 
-class ImportCsvReader extends AbstractReader
+class CsvReader extends AbstractReader
 {
   /**
    * @var int $headerRowIndex - индекс заголовка (нуменация начинается с 1)
@@ -32,11 +32,6 @@ class ImportCsvReader extends AbstractReader
    */
   protected $files;
 
-  /**
-   * @var ConsoleFileLogger
-   */
-  private $logger;
-
   private $currentFile;
 
   /**
@@ -46,7 +41,7 @@ class ImportCsvReader extends AbstractReader
 
   public function __construct(ConsoleFileLogger $logger)
   {
-    $this->logger = $logger;
+    parent::__construct($logger);
     $this->basePath = GlobalConfig::instance()->rootPath;
   }
 

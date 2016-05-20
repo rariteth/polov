@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importComponents.*');
+Yii::import('frontend.extensions.argillaImport.imports.csv.*');
 
 class CsvImportImage extends AbstractImport
 {
@@ -48,11 +48,11 @@ class CsvImportImage extends AbstractImport
   }
 
   /**
-   * @return ImportCsvReader
+   * @return CsvReader
    */
   protected function createReader()
   {
-    $csvReader = new ImportCsvReader($this->logger);
+    $csvReader = new CsvReader($this->logger);
     $csvReader->csvDelimiter = ',';
     $csvReader->headerRowIndex = 1;
     $csvReader->skipTopRowAmount = 1;

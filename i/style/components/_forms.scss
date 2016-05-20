@@ -162,6 +162,15 @@ $label-width: 140px;
   }
 }
 
+.one-line-form {
+  white-space: nowrap;
+
+  .form-field, .form-label, .form-submit {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
 .form-submit {
   text-align: center;
 

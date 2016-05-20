@@ -17,6 +17,18 @@
 #content {
   @media only screen and (min-width: $mobile-width + 1px) {
     padding-bottom: $footer-height;
+
+    .with-products-panel & {
+      padding-bottom: $footer-height + $products-panel-header;
+    }
+
+    @media only screen and (max-width: $notebook-width) {
+      padding-bottom: $footer-height + 55px;
+
+      .with-products-panel & {
+        padding-bottom: $footer-height + $products-panel-header + 55px;
+      }
+    }
   }
 }
 
@@ -27,6 +39,21 @@
   @media only screen and (min-width: $mobile-width + 1px) {
     margin-top: -$footer-height;
     height: $footer-height;
+
+    .with-products-panel & {
+      margin-top: -$footer-height - $products-panel-header;
+      height: $footer-height + $products-panel-header;
+    }
+
+    @media only screen and (max-width: $notebook-width) {
+      margin-top: -$footer-height - 55px;
+      height: $footer-height + 55px;
+
+      .with-products-panel & {
+        margin-top: -$footer-height - $products-panel-header - 55px;
+        height: $footer-height + $products-panel-header + 55px;
+      }
+    }
   }
 }
 
@@ -50,6 +77,26 @@
   }
 }
 
+.right-aside {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    width: 30%;
+    float: right;
+
+    + .main-section {
+      float: left;
+      width: 68%;
+    }
+
+    @media only screen and (max-width: $notebook-width) {
+      width: 300px;
+
+      + .main-section {
+        width: calc(100% - 320px);
+      }
+    }
+  }
+}
+
 
 // Header
 
@@ -58,21 +105,21 @@
 
   @media only screen and (min-width: $mobile-width + 1px) {
     height: $header-height;
-    margin-bottom: 1rem;
   }
 
   @media only screen and (max-width: $mobile-width) {
     height: $header-height / 2;
   }
 
-  &:after {
+  &:before {
     content: '';
     @include size(100% 5px);
-    @include position(absolute, 100% null null 0);
+    @include position(absolute, $header-top-stripe-height null null 0);
     background: url(/i/header-grad.png) no-repeat 50% / 100% 5px;
 
     @media only screen and (max-width: $mobile-width) {
       height: 2px;
+      top: 100%;
     }
   }
 }
@@ -84,6 +131,23 @@
 
   @media only screen and (max-width: $mobile-width) {
     display: none;
+  }
+}
+
+.user-city {
+  padding: 0 20px;
+  min-width: 160px;
+  border-left: 1px solid #13303a;
+  color: $white;
+  font-size: .66rem;
+  line-height: $header-top-stripe-height;
+}
+
+.user-city--current {
+  color: $blue;
+
+  &:hover {
+    color: $white;
   }
 }
 
@@ -247,6 +311,7 @@
 
 .header--basket {
   display: inline-block;
+  vertical-align: middle;
   font-size: .83rem;
   font-weight: $light;
   text-decoration: none;
@@ -258,19 +323,17 @@
   }
 
   @media only screen and (min-width: $small-notebook-width + 1px) {
-    vertical-align: top;
     min-width: 300px;
     margin-left: 20px;
   }
 
   @media only screen and (max-width: $small-notebook-width) {
-    vertical-align: middle;
     margin-left: 10px;
     margin-top: 8px;
 
     &.empty {
       @include size(44px 28px);
-      background: url(/i/basket-counter-icon.png) no-repeat;
+      background: url(/i/basket-counter-icon-gray.png) no-repeat;
       font-size: 0;
       margin-top: 0;
     }
@@ -498,6 +561,10 @@ a.footer--caption {
     padding: 7px;
   }
 
+  img {
+    height: 30px;
+  }
+
   @media only screen and (max-width: $mobile-width) {
     tr, td {
       display: inline-block;
@@ -518,11 +585,14 @@ a.footer--caption {
 $socials: 'vk', 'fb', 'utb', 'inst';
 
 .footer--socials {
-  text-align: center;
+  float: right;
+  height: 54px;
+  line-height: 54px;
 
   a {
     display: inline-block;
-    @include size(80px);
+    vertical-align: middle;
+    @include size(45px);
     background-position: 50%;
     background-repeat: no-repeat;
     transition: opacity .25s ease;
@@ -530,71 +600,57 @@ $socials: 'vk', 'fb', 'utb', 'inst';
     &:hover {
       opacity: .65;
     }
+
+    + a {
+      margin-left: 25px;
+    }
   }
 
   @each $social in $socials {
     .sm-#{$social} {
-      background-image: url(/i/sm-#{$social}-white.png);
+      background-image: url(/i/sm-#{$social}-small-white.png);
     }
+  }
+
+  @media only screen and (max-width: $notebook-width)
+                     and (min-width: $mobile-width + 1px) {
+    @include position(absolute, 0 0 null null);
   }
 
   @media only screen and (max-width: $mobile-width) {
-    display: inline-block;
-    vertical-align: top;
-    width: 25%;
-    height: 55px;
-
-    a {
-      @include size(100%);
-      background-size: auto 50%;
-    }
-
-    .sm-vk {
-      background-size: auto 35%;
-    }
-  }
-}
-
-.footer--service {
-  background: url(/i/footer-service-bg.png) no-repeat 50% 100%;
-  font-weight: bold;
-  font-size: .83rem;
-  text-transform: uppercase;
-  line-height: 1.5;
-  padding-top: .5rem;
-  border-left: 1px solid #343434;
-  border-right: 1px solid #343434;
-  @include flex(.999);
-
-  .caption {
-    &:after {
-      content: url(/i/sportiv-sign-gray.png);
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 4px;
-    }
-  }
-
-  a {
-    color: $white;
-    text-decoration: none;
-  }
-
-  .btn {
-    margin: 2.2rem 0 .5rem;
-  }
-
-  @media only screen and (max-width: $mobile-width) {
-    display: none;
+    float: none;
+    text-align: center;
   }
 }
 
 .footer--copy {
-  text-align: center;
-  height: 65px;
-  line-height: 65px;
-  border-top: 1px solid #336c82;
+  height: 54px;
+  line-height: 60px;
   font-size: .77rem;
+  overflow: hidden;
+
+  @media only screen and (min-width: $notebook-width + 1px) {
+    float: right;
+    width: 34%;
+    margin-left: 5%;
+  }
+
+  @media only screen and (max-width: 1600px)
+                     and (min-width: $mobile-width + 1px) {
+    width: auto;
+    margin-left: 2%;
+  }
+
+  @media only screen and (max-width: $notebook-width) {
+    text-align: center;
+    border-top: 1px solid #336c82;
+    margin: 0 -10px;
+  }
+
+  .inner {
+    display: inline-block;
+    line-height: 1.2;
+  }
 
   img {
     vertical-align: middle;

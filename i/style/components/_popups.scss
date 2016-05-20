@@ -39,6 +39,76 @@
 }
 
 
+// Features popup
+
+.product-features-popup {
+  background: $black;
+  color: $white;
+  max-width: 860px;
+
+  .popup--caption {
+    margin-bottom: 1rem;
+
+    span {
+      display: inline-block;
+      padding: 0 7px 5px;
+      border-bottom: 2px solid $blue;
+      font-size: 1.11rem;
+      font-weight: $light;
+    }
+  }
+
+  .popup-features-container {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      @include flexbox;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      @include borderbox;
+      width: 50%;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      @include flexbox;
+      align-items: center;
+
+      &:nth-child(2) ~ .feature {
+        border-top: 2px solid #13384a;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        &:nth-child(2) {
+          border-top: 2px solid #13384a;
+        }
+      }
+
+      &:nth-child(odd) {
+        padding-right: 12px;
+      }
+
+      &:nth-child(even) {
+        padding-left: 12px;
+      }
+    }
+
+    .feature--icon {
+      @include size(46px 48px);
+      min-width: 46px;
+      line-height: 48px;
+      text-align: center;
+      border: 1px solid #c6c6c6;
+    }
+
+    .feature--text {
+      font-size: .77rem;
+      line-height: 1.5;
+      font-weight: $light;
+      margin-left: 20px;
+    }
+  }
+}
+
+
 // Tooltips
 
 .css-tooltip {

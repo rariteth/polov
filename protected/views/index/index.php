@@ -10,7 +10,9 @@
 <div class="not-mobile index-action-links normal-m">
   <div class="wrapper group">
     <div class="half-width fl">
-      <a href=""><img src="/f/images/index-link-1.jpg" alt="" /></a>
+      <div class="group">
+        <a href=""><img src="/f/images/index-link-1.jpg" alt="" /></a>
+      </div>
 
       <div class="group">
         <div class="two-thirds-width fl">
@@ -24,7 +26,9 @@
     </div>
 
     <div class="half-width fr">
-      <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
+      <div class="group">
+        <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
+      </div>
 
       <div class="group">
         <div class="one-third-width fl">

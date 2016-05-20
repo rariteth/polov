@@ -80,6 +80,8 @@
     background: $white;
     position: relative;
     z-index: 1;
+    line-height: 1.2;
+    white-space: normal;
 
     &:not(.product-dummy) {
       margin-top: 1rem;
@@ -259,11 +261,35 @@
   .product--compare-link {
     top: 80px;
     background-image: url(/i/icon-compare.png);
+
+    &.active {
+      background-image: url(/i/icon-compare-black.png);
+    }
   }
 
   .product--fav-link {
     background-image: url(/i/icon-fav.png);
     top: 115px;
+
+    &.active {
+      background-image: url(/i/icon-fav-black.png);
+    }
+  }
+
+  .buy-btn {
+    &:before {
+      content: url(/i/buy-icon-mini.png);
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: .35em;
+      margin-top: -.1em;
+    }
+
+    &.active {
+      &:before {
+        content: url(/i/buy-icon-mini-active.png);
+      }
+    }
   }
 
   .product--details-link {
@@ -371,6 +397,16 @@
           @include last-product-details;
         }
       }
+    }
+  }
+
+  &.carousel {
+    display: block;
+    padding: 0;
+
+    .product {
+      width: calc(100% - 18px);
+      margin: 1rem 9px;
     }
   }
 
@@ -610,7 +646,7 @@
 
   &.inline {
     position: relative;
-    top: .15rem;
+    top: -.35rem;
     margin-left: .25rem;
   }
 }

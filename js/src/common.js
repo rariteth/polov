@@ -204,7 +204,7 @@
         e.preventDefault();
 
         var $anchor = $(this);
-        var $parent = $anchor.parent();
+        var $parent = $anchor.closest('li');
 
         var isWithDropdown = $parent.hasClass('with-dropdown');
         var isOnHover = $parent.hasClass('is-hovered');
@@ -258,6 +258,20 @@
   // init tosrus on single image
   $('.js-zoom').each(function() {
     $(this).tosrus(TOSRUS_DEFAULTS);
+  });
+
+  $('.js-card-gallery-slider').tosrus({
+    effect: 'slide',
+
+    buttons: {
+      next: '#card-gallery-prev',
+      prev: '#card-gallery-next'
+    },
+
+    slides: {
+      visible: 3,
+      slide: 1
+    }
   });
 
 
@@ -487,6 +501,36 @@
   });
 
 
+  // More card params toggler
+  $('.js-card-params-toggler').click(function(e) {
+    e.preventDefault();
+
+    var $self = $(this),
+        $target = $( $self.attr('href') );
+
+    $target.addClass('expanded');
+    $self.hide();
+  });
+
+
+  // Card features
+  $('.js-feature-point').click(function() {
+    $(this).addClass('active');
+  });
+
+  $('.js-feature-point-close').click(function(e) {
+    e.stopPropagation();
+    $(this).closest('.js-feature-point').removeClass('active');
+  });
+
+  $('.js-toggle-product-features').click(function(e) {
+    e.preventDefault();
+
+    $(this).toggleClass('active');
+    $('.js-card-features').stop(true, true).fadeToggle();
+  });
+
+
   // Basket float block
 
   var $basketRight = $('.js-basket-right');
@@ -550,5 +594,76 @@
 
     $.overlayLoader(false, $self.closest('.js-popup'));
   });
+
+
+  // News layout
+  var $newsList = $('.js-news-layout');
+
+  if ( !IS_SMALL_MOBILE_WIDTH() ) {
+    if ( $newsList.length ) {
+      $newsList.isotope({
+        itemSelector: '.news-announce',
+        sortBy : 'original-order',
+        percentPosition: true,
+        masonry: {
+          gutter: '.gutter-sizer'
+        }
+      });
+
+      $newsList.imagesLoaded().progress(function() {
+        $newsList.isotope('layout');
+      });
+    }
+  }
+
+
+  // Action timer
+  var $actionTimer = $('.js-action-timer');
+
+  if ( $actionTimer.length ) {
+    var $days = $actionTimer.find('.days'),
+        $hours = $actionTimer.find('.hours'),
+        $minutes = $actionTimer.find('.minutes'),
+        $seconds = $actionTimer.find('.seconds'),
+        days = $days.text(),
+        hours = $hours.text(),
+        minutes = $minutes.text(),
+        seconds = $seconds.text();
+
+    var actionTimer = setInterval(function() {
+      if ( seconds > 0 ) {
+        seconds -= 1;
+      } else {
+        seconds = 59;
+        if ( minutes > 0 ) {
+          minutes -= 1;
+        } else {
+          minutes = 59;
+          if ( hours > 0 ) {
+            hours -= 1;
+          } else {
+            hours = 23;
+            if ( days > 0 ) {
+              days -= 1;
+            } else {
+              stopActionTimer();
+            }
+            $days.text( days );
+          }
+          $hours.text( hours );
+        }
+        minutes < 10 ? $minutes.text( '0' + minutes ) : $minutes.text( minutes );
+      }
+      seconds < 10 ? $seconds.text( '0' + seconds ) : $seconds.text( seconds );
+    }, 1000);
+
+    function stopActionTimer() {
+      clearInterval( actionTimer );
+      $days.text( 0 );
+      $hours.text( 0 );
+      $minutes.text( '00' );
+      $seconds.text( '00' );
+    }
+  }
 
 })();

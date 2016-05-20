@@ -13,6 +13,6 @@ class NewsModule extends BModule
 
   public function getThumbsSettings()
   {
-    return array('news' => array('pre' => array(100, 100)));
+    return array('news' => array('pre' => array(300, 300)));
   }
 }

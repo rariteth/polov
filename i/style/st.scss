@@ -34,9 +34,10 @@ $thin: 100;
 // Structure
 
 $wrapper-width: 1608px;
-$header-height: 111px;
-$header-top-stripe-height: 45px;
-$footer-height: 542px;
+$header-height: 100px;
+$header-top-stripe-height: 27px;
+$footer-height: 260px;
+$products-panel-header: 62px;
 
 
 // Media queries
@@ -73,12 +74,15 @@ $notebook-width: 1400px;
 @import "components/tabs";
 @import "components/vitrine";
 @import "components/filters";
+@import "components/panel";
 
 @import "pages/homepage";
 @import "pages/catalogue";
 @import "pages/card";
 @import "pages/basket";
-@import "pages/contacts";
+@import "pages/contact";
+@import "pages/news";
+@import "pages/actions";
 @import "pages/errors";
 
 @import "structure";

@@ -21,71 +21,104 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
 ?>
 
 <script language="JavaScript">
-  $(function() {
-    $('#js-argilla-panel')['argillaPanel']({
-      selectors : {
-        'left': {
-          header: '#js-panel-header-left',
-          body: '#js-panel-body-left',
-          footer: '#js-panel-footer-left',
-          carousel: $('#js-panel-carousel-left').panelCarousel({
-            controls : {
-              container : '.js-carousel-container',
-              buttonPrev: '.js-carousel-prev',
-              buttonNext: '.js-carousel-next'
-            },
-            items: 5
-          })
-        },
-        'right': {
-          header: '#js-panel-header-right',
-          body: '#js-panel-body-right',
-          footer: '#js-panel-footer-right',
-          carousel: $('#js-panel-carousel-right').panelCarousel({
-            controls : {
-              container : '.js-carousel-container',
-              buttonPrev: '.js-carousel-prev',
-              buttonNext: '.js-carousel-next'
-            },
-            items: 5
-          })
-        }
-      },
-      ajaxUpdateSelectors : [],
-      hidePanelButton: '#panel-hide-button',
-      activeClass : 'active',
-      collapseClass : 'collapsed',
-      panelItemElement : 'li'
-    });
+  document.addEventListener('DOMContentLoaded', function() {
+    var rowSize = 5,
+        windowWidth = window.innerWidth || $WINDOW.width();
 
-    $('body').on('argillaPanelUpdated', function(event, id, response) {
-      $('#' + id).find('input[type="tel"], .phone-input').each(function() {
-        var $_this = $(this), val;
-        $_this.mask('+7 (999) 999-99-99', {autoclear: false});
-      })
+    if ( windowWidth <= 1400 ) {
+      rowSize = 4;
+    }
+
+    if ( windowWidth <= 1024 ) {
+      rowSize = 3;
+    }
+
+    $(function() {
+      $('#js-argilla-panel')['argillaPanel']({
+        selectors : {
+          'compare': {
+            header: '#js-panel-header-compare',
+            body: '#js-panel-body-compare',
+            footer: null,
+            carousel: $('#js-panel-carousel-compare').panelCarousel({
+              controls : {
+                container : '.js-products-carousel'
+              },
+              items: rowSize
+            })
+          },
+          'left': {
+            header: '#js-panel-header-left',
+            body: '#js-panel-body-left',
+            footer: null,
+            carousel: $('#js-panel-carousel-left').panelCarousel({
+              controls : {
+                container : '.js-products-carousel'
+              },
+              items: rowSize
+            })
+          },
+          'right': {
+            header: '#js-panel-header-right',
+            body: '#js-panel-body-right',
+            footer: '#js-panel-footer-right',
+            carousel: $('#js-panel-carousel-right').panelCarousel({
+              controls : {
+                container : '.js-products-carousel'
+              },
+              items: rowSize
+            })
+          }
+        },
+        ajaxUpdateSelectors : [],
+        hidePanelButton: '#panel-hide-button',
+        activeClass : 'active',
+        collapseClass : 'collapsed',
+        panelItemElement : 'li'
+      });
+
+      $('body').on('argillaPanelUpdated', function(event, id, response) {
+        $('#' + id).find('input[type="tel"], .phone-input').each(function() {
+          var $_this = $(this), val;
+          $_this.mask('+7 (999) 999-99-99', {autoclear: false});
+        })
+      });
     });
   });
 </script>
 
-<div class="products-fixed-panel collapsed" id="js-argilla-panel">
-  <div class="products-panel-header">
+<div class="products-panel collapsed" id="js-argilla-panel">
+  <div class="products-panel--header">
     <div class="wrapper">
-      <a href="" class="btn panel-link panel-fav-link fl" id="js-panel-header-left">
-        <span class="icon fav-icon"></span>
-        <span class="uppercase">Избранное</span> (<?php echo $this->favorite->count()?>)
-        <span class="icon arrow-icon"></span>
-      </a>
-      <a href="" class="btn panel-link panel-basket-link fr" id="js-panel-header-right">
-        <span class="icon basket-icon"></span>
-        <span class="uppercase">Товаров в корзине</span> на сумму:
-        <?php echo PriceHelper::price($this->basket->getSumTotal())?> руб.
-        <span class="icon arrow-icon"></span>
-      </a>
+      <div class="products-panel--trigger fl" id="js-panel-header-compare">
+        <span class="icon compare"></span>
+        <span class="uppercase">Сравнение</span>
+        <span class="white s16 light">
+          (<span class="s18 medium">10</span>)
+        </span>
+      </div>
+
+      <div class="products-panel--trigger fav-trigger fl" id="js-panel-header-left">
+        <span class="icon fav"></span>
+        <span class="uppercase">Избранное</span>
+        <span class="white s16 light">
+          (<span class="s18 medium"><?php echo $this->favorite->count()?></span>)
+        </span>
+        <?php echo $this->favorite->ajaxUpdate('header-basket-block')->buttonMergeWithBasket('Переместить в корзину', array('class' => 'add-link'))?>
+      </div>
+
+      <div class="products-panel--trigger fr" id="js-panel-header-right">
+        <span class="uppercase">Корзина</span>
+        <span class="icon basket"></span>
+        <span class="basket-text">
+          20 товаров на сумму <?php echo PriceHelper::price($this->basket->getSumTotal())?> руб.
+        </span>
+      </div>
     </div>
   </div>
-  <div class="products-panel-body">
+  <div class="products-panel--body">
     <div class="wrapper">
-      <a href="" class="close"></a>
+      <?php $this->renderPartial('/panel/_tab_compare')?>
       <?php $this->renderPartial('/panel/_tab_favorite')?>
       <?php $this->renderPartial('/panel/_tab_basket')?>
     </div>

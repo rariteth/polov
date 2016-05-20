@@ -67,6 +67,16 @@
   }
 }
 
+.black-contour-btn {
+  border: 2px solid $black;
+  color: $black;
+
+  &:hover {
+    background: $black;
+    color: $white;
+  }
+}
+
 .thick-border {
   border-width: 1px;
 }
@@ -97,6 +107,39 @@
   }
 }
 
+.prev-btn {
+  &:before {
+    content: url(/i/pager-prev.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .2rem;
+    line-height: 1;
+  }
+
+  &:hover {
+    &:before {
+      content: url(/i/pager-prev-white.png);
+    }
+  }
+}
+
+.next-btn {
+  &:after {
+    content: url(/i/pager-next.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: .2rem;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  &:hover {
+    &:after {
+      content: url(/i/pager-next-white.png);
+    }
+  }
+}
+
 // Sizes
 
 .wide-btn {
@@ -109,6 +152,11 @@
 
 .w142btn {
   width: 142px;
+}
+
+.h31btn {
+  height: 31px;
+  line-height: 31px;
 }
 
 .h33btn {

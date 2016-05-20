@@ -1,0 +1,138 @@
+
+/*   -=========== Bottom products panel ===========-   */
+
+.products-panel {
+  @include position(fixed, null 0 0 0);
+  z-index: 100;
+  background: $light-gray;
+  transition: all .25s ease;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+
+  &.collapsed {
+    margin-bottom: $products-panel-header;
+    @include transform(translateY(100%));
+  }
+}
+
+.products-panel--header {
+  height: $products-panel-header;
+  line-height: $products-panel-header;
+  background: #5d5d5d;
+  @include clearfix;
+}
+
+.products-panel--trigger {
+  cursor: pointer;
+  height: $products-panel-header;
+  line-height: $products-panel-header;
+  cursor: pointer;
+  color: $gray;
+  text-transform: uppercase;
+  font-size: .72rem;
+  font-weight: $medium;
+  padding: 0 25px 0 35px;
+  position: relative;
+
+  &.fav-trigger {
+    min-width: 180px;
+  }
+
+  &.active {
+    background: $blue;
+    color: $white;
+
+    &:before {
+      content: '';
+      display: block;
+      border: 9px solid transparent;
+      border-top-color: $blue;
+      border-right-color: $blue;
+      @include position(absolute, 100% null null 0);
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      border: 9px solid transparent;
+      border-top-color: #5d5d5d;
+      border-right-color: #5d5d5d;
+      @include position(absolute, 0 0 null null);
+    }
+  }
+
+  .add-link {
+    font-size: .72rem;
+    line-height: 1.2;
+    text-transform: none;
+    text-decoration: underline;
+    @include position(absolute, 50% null null 74px);
+    color: $white;
+    margin-top: .45rem;
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+    margin-right: 10px;
+
+    &:before {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+
+  .compare:before {
+    content: url(/i/icon-compare.png);
+  }
+
+  .fav:before {
+    content: url(/i/icon-fav.png);
+  }
+
+  .basket {
+    margin-left: 10px;
+
+    &:before {
+      content: url(/i/basket-counter-icon-dark-gray.png);
+    }
+  }
+
+  &.active {
+    .compare:before {
+      content: url(/i/icon-compare-white.png);
+    }
+
+    .fav:before {
+      content: url(/i/icon-fav-white.png);
+    }
+
+    .basket:before {
+      content: url(/i/basket-counter-icon-white.png);
+    }
+  }
+
+  .basket-text {
+    color: $white;
+    text-decoration: underline;
+    text-transform: none;
+  }
+}
+
+.products-panel--remove {
+  display: block;
+  @include size(45px);
+  @include position(absolute, 0 0 null null);
+  cursor: pointer;
+  background: url(/i/remove-cross-big.png) no-repeat 50%;
+}
+
+.products-panel--footer {
+  height: 50px;
+  line-height: 50px;
+  @include clearfix;
+}

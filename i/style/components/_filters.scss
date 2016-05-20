@@ -380,7 +380,7 @@
   line-height: 40px;
 
   @media only screen and (min-width: $mobile-width + 1px) {
-    display: none;
+    display: none !important;
   }
 }
 

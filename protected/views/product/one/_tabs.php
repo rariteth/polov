@@ -25,33 +25,25 @@
 <section class="product-card--section" id="description">
   <div class="wrapper">
     <div class="group level-1-paddings">
-      <?php if( $images = $model->getImages('gallery') ) { ?>
-        <div class="product-card--gallery js-gallery">
-          <?php foreach($images as $image) { ?>
-            <a href="<?php echo $image?>" class="item js-gallery-item">
-              <img src="<?php echo $image->pre?>" alt="" />
-            </a>
-          <?php } ?>
-        </div>
-      <?php } ?>
-
       <?php if( !empty($model->notice) ) { ?>
         <div class="product-card--description mobile-toggler js-mobile-toggler collapsed">
-          <div class="h3 uppercase half-m mobile-toggler--caption mobile-m0">Описание</div>
-          <div class="mobile-toggler--body">
-            <div class="text-container normal-m">
-              <?php echo $model->notice?>
-            </div>
-
-            <div class="group">
-              <div class="l-main">
-                <a href="" class="btn gray-contour-btn pdf-icon-btn h36btn p15btn s15 light">Скачать инструкцию</a>
+          <div class="inner">
+            <div class="h3 uppercase half-m mobile-toggler--caption mobile-m0">Описание</div>
+            <div class="mobile-toggler--body">
+              <div class="text-container normal-m">
+                <?php echo $model->notice?>
               </div>
 
-              <div class="r-main product-card--description-extra-link">
-                Полное описание - <a href="" target="_blank">на сайте производителя</a>
-              </div>
             </div>
+          </div>
+          <div class="product-card--description-phone-block mobile-toggler--body">
+            <div class="phone-block-inner">
+              <div>Есть вопросы?</div>
+              <div>Звоните</div>
+              <a href="tel:88001000503">8 800 100-05-03</a>
+            </div>
+
+            <a href="" class="product-card--instruction btn gray-contour-btn pdf-icon-btn h36btn p15btn s15 light">Скачать инструкцию</a>
           </div>
         </div>
       <?php } ?>
@@ -69,8 +61,10 @@
 <section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="geometry">
   <div class="wrapper">
     <div class="group level-1-paddings">
+      <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Геометрия</div>
+
+      <?php /*
       <div class="product-card--geometry-text">
-        <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Геометрия</div>
         <div class="text-container mobile-toggler--body">
           <p>
             Под строжайшим секретом, пряча документацию от досужего взгляда, инженеры CUBE
@@ -96,6 +90,7 @@
           </p>
         </div>
       </div>
+      */ ?>
 
       <div class="product-card--geometry-scheme mobile-toggler--body">
         <div class="product-card--geometry-tabs js-tabs normal-m">

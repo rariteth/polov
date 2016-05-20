@@ -94,6 +94,17 @@
   }
 }
 
+.products-carousel-swiper {
+  .tos-prev, .tos-next {
+    top: 50%;
+    @include transform(translateY(-50%));
+
+    &.tos-disabled {
+      opacity: 0 !important;
+    }
+  }
+}
+
 
 // Selectric
 

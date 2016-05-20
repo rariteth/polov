@@ -124,41 +124,30 @@
   </div>
 
   <div class="footer--menu-container">
-    <div class="menu horizontal-menu footer-menu">
-      <ul>
-        <li><a href="">Велосипеды</a></li>
-        <li><a href="">Фитнес</a></li>
-        <li><a href="">Зимний спорт</a></li>
-        <li><a href="">Активный отдых и туризм</a></li>
-        <li class="auth-link"><a href="">Авторизация</a></li>
-      </ul>
-    </div>
-  </div>
+    <div class="wrapper group">
+      <div class="menu horizontal-menu footer-menu">
+        <ul>
+          <li><a href="">Велосипеды</a></li>
+          <li><a href="">Фитнес</a></li>
+          <li><a href="">Зимний спорт</a></li>
+          <li><a href="">Активный отдых и туризм</a></li>
+        </ul>
+      </div>
 
-  <div class="wrapper footer--inner">
-    <div class="footer--block footer--socials">
-      <a href="https://www.facebook.com/BikesSportiv" class="sm-fb"></a>
-    </div>
-    <div class="footer--block footer--socials">
-      <a href="http://vk.com/bikes.sportiv" class="sm-vk"></a>
-    </div>
-    <div class="footer--block footer--socials">
-      <a href="http://www.youtube.com/user/bikesportiv" class="sm-utb"></a>
-    </div>
-    <div class="footer--block footer--socials">
-      <a href="http://instagram.com/Bikesportiv" class="sm-inst"></a>
-    </div>
+      <div class="footer--copy">
+        <div class="inner">
+          <?php echo $this->getCopyright('copyright');?>
+          <?php echo $this->getCopyright('shogo');?>
+        </div>
+      </div>
 
-    <div class="footer--block footer--service">
-      <div class="caption">Веломастерская</div>
-      <div><a href="tel:84997058812">8 (499) 705-88-12</a></div>
-      <a href="" class="btn white-contour-btn thick-border h36btn p25btn s15 uppercase medium">Услуги</a>
+      <div class="footer--socials">
+        <a href="https://www.facebook.com/BikesSportiv" class="sm-fb"></a>
+        <a href="http://vk.com/bikes.sportiv" class="sm-vk"></a>
+        <a href="http://www.youtube.com/user/bikesportiv" class="sm-utb"></a>
+        <a href="http://instagram.com/Bikesportiv" class="sm-inst"></a>
+      </div>
     </div>
-  </div>
-
-  <div class="footer--copy">
-    <?php echo $this->getCopyright('copyright');?>
-    <?php echo $this->getCopyright('shogo');?>
   </div>
 
   <div class="footer--counters">

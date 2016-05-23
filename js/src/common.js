@@ -399,11 +399,11 @@
   }
 
   var initFilters = function() {
-    $('.checkbox-field, .color-box').find(':checkbox').each(function() {
+    $('.checkbox-field, .checkbox, .color-box').find(':checkbox').each(function() {
       setCheckbox( this );
     });
 
-    $('.checkbox-field, .color-box').find(':checkbox').change(function() {
+    $('.checkbox-field, .checkbox, .color-box').find(':checkbox').change(function() {
       setCheckbox( this );
     });
 

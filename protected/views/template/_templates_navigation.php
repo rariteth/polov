@@ -142,7 +142,12 @@
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'velosiped_schwinn_heavy_duty_2016'));?>">Карточка</a></li>
               </ul>
             </li>
-            <li><a href="<?php echo $this->createUrl('order/firstStep');?>">Корзина</a></li>
+            <li>
+              <a href="<?php echo $this->createUrl('order/firstStep');?>">Корзина</a>
+              <ul>
+                <li><a href="/templates/basket_step_3/">Заказ оформлен</a></li>
+              </ul>
+            </li>
             <li><a href="<?php echo $this->createUrl('contact/index');?>">Контакты</a></li>
             <li>
               <a href="/templates/actions/">Все акции</a>
@@ -157,12 +162,6 @@
               </ul>
             </li>
             <li><a href="/info/delivery.html">Инфостраница</a>
-            <?php /*
-            <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
-            <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
-            <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
-            <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
-            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'garantia'));?>" data-description="">Инфостраница</a></li>
             <li>
               <a href="/templates/personal/" data-description="">Личный кабинет</a>
               <ul>
@@ -171,6 +170,12 @@
                 <li><a href="/templates/personal_password/" data-description="">Смена пароля</a></li>
               </ul>
             </li>
+            <?php /*
+            <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
+            <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
+            <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
+            <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
+            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'garantia'));?>" data-description="">Инфостраница</a></li>
             <li><a href="<?php echo $this->createUrl('user/login');?>" data-description="Всегда нужно, здесь выводятся ошибки">Вход</a></li>
             <li><a href="<?php echo $this->createUrl('user/registration');?>" data-description="">Регистрация</a></li>
             <li><a href="<?php echo $this->createUrl('user/restore');?>" data-description="">Восстановление пароля</a></li>

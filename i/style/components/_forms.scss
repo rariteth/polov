@@ -122,7 +122,7 @@ textarea {
   }
 }
 
-$label-width: 140px;
+$label-width: 180px;
 
 .form-field {
   position: relative;
@@ -177,4 +177,10 @@ $label-width: 140px;
   .two-columns-form & {
     float: right;
   }
+}
+
+.form-hint {
+  font-size: .88rem;
+  line-height: 1.2;
+  margin-top: 1rem;
 }

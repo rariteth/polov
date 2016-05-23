@@ -4,30 +4,54 @@
  * @var integer $orderId
  */
 ?>
-<?php $this->renderPartial('/_breadcrumbs');?>
+<div class="wrapper level-1-paddings">
+  <div class="normal-m">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+  <h1 class="h1 uppercase half-m">Корзина</h1>
+</div>
 
 <?php $phonesText = array();?>
 <?php foreach(ViewHelper::phones() as $phone) {?>
-  <?php $phonesText[] = '<p class="m45" style="font-size:44px;margin-top:15px"><span class="blue">'.$phone->value.'</span> '.$phone->description.'</p>';?>
+  <?php $phonesText[] = '<a href="tel:'.$phone->value.$phone->description.'" class="phone-number">'.$phone->value.$phone->description.'</a>';?>
 <?php }?>
 
-<?php $defaultText = '<div class="container text-container m35 center">
-  <p class="s23 upcase m15">Ваш заказ принят</p>
-  <p class="m20 s17">
-    Ваш заказ был успешно принят и находится в обработке. <br>
-    Номер Вашего заказа: {orderId}<br>
-    В ближайшее время менеджер свяжется с Вами для уточнения <br>
-    необходимых деталей. <br>
-    После этого вы сможете оплатить заказ. <br>
-    Благодарим Вас за совершение покупок на {projectName}<br>
+<?php $defaultText = '<div class="text-container">
+  <p class="caption-offset">Ваш заказ был успешно принят и находится в обработке.</p>
+  <p class="normal-m caption-offset">
+    Номер Вашего заказа: <span class="s30 nn">{orderId}</span>
+  </p>
+  <p class="extended-m">
+    В ближайшее время наш менеджер<br />
+    свяжется с Вами для уточнения необходимых нюансов,<br />
+    после чего Вы сможете оплатить заказ.<br />
+    Благодарим Вас за совершение покупок на {projectName}
   </p>
   {phones}
-  <p><a href="{mainUrl}" class="medium-btn upcase s20 green-btn">на главную</a></p>
+  <p><a href="{mainUrl}" class="btn white-contour-btn thick-border h31btn p12btn s18 uppercase light">Вернуться на главную</a></p>
 </div>';?>
 
-<?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
-  '{projectName}' => Yii::app()->params->project,
-  '{orderId}' => $orderId,
-  '{mainUrl}' => $this->createUrl('index/index'),
-  '{phones}' => count($phonesText) > 0 ? '<p class="s17">Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':</p>'.implode('', $phonesText) : '',
-))?>
+<div class="basket-success">
+  <div class="basket-success-inner">
+    <div class="basket-success-caption"><span>Ваш заказ</span><span>принят</span></div>
+    <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
+      '{projectName}' => Yii::app()->params->project,
+      '{orderId}' => $orderId,
+      '{mainUrl}' => $this->createUrl('index/index'),
+      '{phones}' => count($phonesText) > 0 ? '<p>Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':</p><p>'.implode('', $phonesText).'</p>' : '',
+    ))?>
+  </div>
+</div>
+
+<?php /*
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    $(function() {
+      var $successBlock = $('.basket-success');
+      $successBlock.css({
+        minHeight: $('.footer').offset().top - $successBlock.offset().top
+      });
+    });
+  });
+</script>
+*/ ?>

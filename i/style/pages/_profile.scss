@@ -1,0 +1,87 @@
+
+/*   -=========== Profile ===========-   */
+
+.profile-section {
+  padding: 1rem 0;
+}
+
+.profile-form {
+  max-width: 480px;
+
+  .form-submit {
+    padding-top: .5rem;
+  }
+}
+
+.gray-caption {
+  display: inline-block;
+  background: $border-gray;
+  color: $white;
+  text-transform: uppercase;
+  font-size: .77rem;
+  padding: 0 .75rem;
+  height: 33px;
+  line-height: 33px;
+}
+
+.profile-page {
+  @include borderbox;
+  padding-left: 10px;
+
+  @media only screen and (max-width: $mobile-width) {
+    padding-top: 1rem;
+  }
+}
+
+.subscribe-block {
+  background: $blue;
+  font-size: .72rem;
+  line-height: 1.2;
+  padding: 1.5rem 1rem 1rem;
+
+  .checkbox {
+    font-size: .77rem;
+    padding-left: 86px;
+    position: relative;
+    padding-top: .1rem;
+    cursor: pointer;
+
+    &:before {
+      content: '';
+      display: block;
+      @include size(60px 30px);
+      background: #d1d1d1;
+      border: 1px solid $border-gray;
+      border-radius: 1px;
+      @include position(absolute, 50% null null 0);
+      margin-top: -15px;
+      box-shadow: inset 1px 0 5px rgba($black, .67);
+      transition: all .25s ease;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      @include size(30px);
+      background: $white;
+      @include position(absolute, 50% null null 1px);
+      margin-top: -14px;
+      transition: left .25s ease;
+    }
+
+    input {
+      display: none;
+    }
+
+    &.checked {
+      &:before {
+        background: darken($blue, 10);
+        box-shadow: none;
+      }
+
+      &:after {
+        left: 31px;
+      }
+    }
+  }
+}

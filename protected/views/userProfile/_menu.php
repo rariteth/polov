@@ -3,8 +3,8 @@
  * @var UserProfileController $this
  */
 ?>
-<aside id="left">
-  <div class="menu left-sections-menu personal-menu m15">
+<aside class="left-aside">
+  <div class="menu vertical-menu profile-menu normal-m">
     <?php $this->widget('FMenu', array(
       'items' => $this->getMenu(),
       'encodeLabel' => false,
@@ -13,12 +13,18 @@
     ))?>
   </div>
 
-  <?php if( PriceHelper::isNotEmpty(Yii::app()->user->profile->discount) ) {?>
-    <div class="personal-discount center">
-      <div class="product-discount">
-        <span>-<?php echo PriceHelper::number(Yii::app()->user->profile->discount)?></span>%
-      </div>
-      <div class="s15 opensans bb uppercase">Ваша скидка</div>
+  <div class="normal-m">
+    <a href="#" class="btn dark-gray-btn h33btn p12btn exit-btn s14 uppercase">Выход</a>
+  </div>
+
+  <div class="subscribe-block">
+    <div class="normal-m">
+      <label class="checkbox">
+        Подписаться на новости, скидки, акции
+        <input type="checkbox" />
+      </label>
     </div>
-  <?php }?>
+
+    Мы не передаем ваши данные третьим лицам
+  </div>
 </aside>

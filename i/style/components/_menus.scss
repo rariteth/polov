@@ -333,6 +333,63 @@
 }
 
 
+// Profile menu
+
+.profile-menu {
+  background: $black;
+
+  ul {
+    padding: 1rem 0;
+  }
+
+  a {
+    display: block;
+    color: white;
+    font-size: 1rem;
+    padding:  10px 10px 10px 72px;
+    position: relative;
+
+    &:before {
+      content: '';
+      display: block;
+      @include size(40px);
+      @include position(absolute, 50% null null 1rem);
+      margin-top: -20px;
+      background-repeat: no-repeat;
+      background-position: 50%;
+    }
+  }
+
+  li:not(.active) a:hover {
+    background-color: #272727;
+  }
+
+  .active a {
+    color: $blue;
+  }
+
+  .profile-history-icon a:before {
+    background-image: url(/i/profile-history-icon.png);
+  }
+
+  .profile-seen-icon a:before {
+    background-image: url(/i/profile-seen-icon.png);
+  }
+
+  .profile-fav-icon a:before {
+    background-image: url(/i/profile-fav-icon.png);
+  }
+
+  .profile-data-icon a:before {
+    background-image: url(/i/profile-data-icon.png);
+  }
+
+  .profile-documents-icon a:before {
+    background-image: url(/i/profile-documents-icon.png);
+  }
+}
+
+
 // Breadcrumbs
 
 .breadcrumbs {

@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form profile-form',
+  'class' => 'form two-columns-form profile-form',
 
   'elements' => array(
     'login' => array('type' => 'text'),
@@ -9,10 +9,7 @@ return array(
 
     'password' => array('type' => 'password'),
 
-    'confirmPassword' => array(
-      'type' => 'password',
-      'layout' => '<div class="form-row m12 confirmation-label">{label}<div class="form-field">{input}{error}</div></div>'
-    ),
+    'confirmPassword' => array('type' => 'password'),
 
     'profile' => array(
       'type' => 'form',
@@ -24,27 +21,17 @@ return array(
         'address' => array('type' => 'text'),
 
         'phone' => array('type' => 'tel'),
-
-        'birthday' => array(
-          'type' => 'DateIntervalWidget',
-          'form' => $this['profile'],
-          'template' => '<span class="select-container form-size-third date-select">{day}</span>
-                     <span class="select-container form-size-third date-select">{month}</span>
-                     <span class="select-container form-size-third date-select">{year}</span>',
-          'attribute' => 'birthday',
-          'rangeYears' => array(intval(date("Y")) - 100, intval(date("Y")) - 5),
-        ),
-
-        'subscribe' => array('type' => 'checkbox'),
       )
     ),
   ),
 
+  'description' => '<div class="form-hint"><span class="required">*</span> - поля обязательны для заполнения</div>',
+
   'buttons' => array(
     'submit' => array(
-      'type' => 'button',
-      'value' => 'Сохранить',
-      'class' => 'btn green-contour-btn h46btn p20btn r11 s23 uppercase'
+      'type' => 'htmlButton',
+      'label' => 'Сохранить',
+      'class' => 'btn green-btn h33btn save-btn s18 light'
     ),
   ),
 );

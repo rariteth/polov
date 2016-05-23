@@ -424,3 +424,63 @@
     }
   }
 }
+
+.basket-success {
+  background: url(/i/basket-success-bg.jpg) no-repeat 50% 100% / cover;
+  min-height: 680px;
+  position: relative;
+}
+
+.basket-success-inner {
+  @include borderbox;
+  padding: 25px;
+  background: rgba($black, .45);
+  text-align: center;
+  line-height: 1.5;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include position(absolute, 50% null null 50%);
+    @include transform(translate(-50%, -50%));
+    width: 640px;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    padding-top: 120px;
+  }
+
+  &, a {
+    color: $white;
+  }
+
+  .phone-number {
+    display: inline-block;
+    font-size: 1.16rem;
+    font-weight: bold;
+
+    @media only screen and (min-width: $mobile-width + 1px) {
+      + .phone-number {
+        margin-left: 2rem;
+      }
+    }
+  }
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .caption-offset {
+      margin-left: 150px;
+      text-align: left;
+    }
+  }
+}
+
+.basket-success-caption {
+  @include position(absolute, 25px null null 0);
+  font-size: 1.33rem;
+  text-transform: uppercase;
+
+  span {
+    padding: 0 18px;
+    float: left;
+    clear: left;
+    background: url(/i/grad-line.png) repeat-y 50% / 100% auto;
+  }
+}

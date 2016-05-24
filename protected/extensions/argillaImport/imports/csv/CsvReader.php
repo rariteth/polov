@@ -99,7 +99,7 @@ class CsvReader extends AbstractReader
   protected function processData($handle, ConsoleProgressBar $progress)
   {
     $this->currentRow = 0;
-    $this->aggregator->beforeProcessNewFile();
+    $this->aggregator->init();
 
     $progress->start();
     while(($item = fgetcsv($handle, null, $this->csvDelimiter)) !== false)

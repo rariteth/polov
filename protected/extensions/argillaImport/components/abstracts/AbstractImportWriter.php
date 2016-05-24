@@ -19,17 +19,17 @@ abstract class AbstractImportWriter extends CComponent
   public $uniqueAttribute = 'articul';
 
   /**
-   * @var ConsoleFileLogger
+   * @var FileLogManager
    */
   protected $logger;
 
-  public function __construct(ConsoleFileLogger $logger)
+  public function __construct(FileLogManager $logger)
   {
     $this->logger = $logger;
     $this->attachBehavior('currentTransactionBehavior', 'frontend.share.behaviors.CurrentTransactionBehavior');
   }
 
-  public function beforeProcessNewFile()
+  public function init()
   {
     $this->clear();
   }

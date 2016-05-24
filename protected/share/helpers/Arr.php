@@ -8,6 +8,14 @@
  */
 class Arr
 {
+  const MERGE_INDEX_TYPE = 'merge';
+
+  const REPLACE_INDEX_TYPE = 'replace';
+
+  const ALWAYS_ARRAY_INDEX_TYPE = 'always_array';
+
+  private static $depth = 0;
+
   /**
    * @param mixed $array
    * @param mixed $key
@@ -454,6 +462,121 @@ class Arr
     return self::next($revers, $current, $cycle);
   }
 
+  /**
+   * Возвращает случайный элемент из массива $elements
+   * @param array $elements
+   *
+   * @return mixed
+   */
+  public static function random(array $elements)
+  {
+    shuffle($elements);
+    return current($elements);
+  }
+
+  /**
+   * Возвращает массив сгрупированный по $attribute, если соду
+   *
+   * @param $array
+   * @param $attribute
+   * @param string $indexType (Arr::MERGE_INDEX_TYPE или Arr::REPLACE_INDEX_TYPE или Arr::ALWAYS_ARRAY_INDEX_TYPE )
+   *
+   * @return array
+   * @throws Exception
+   */
+  public static function indexBy($array, $attribute, $indexType = self::MERGE_INDEX_TYPE)
+  {
+    if( !in_array($indexType, array( self::MERGE_INDEX_TYPE, self::REPLACE_INDEX_TYPE, self::ALWAYS_ARRAY_INDEX_TYPE )) )
+      throw new Exception("Не верный indexType = ".$indexType);
+
+    if( is_null($attribute) )
+      return $array;
+
+    $indexedData = array();
+    foreach($array as $data)
+    {
+      switch( $indexType )
+      {
+        case self::MERGE_INDEX_TYPE:
+          if( !isset($indexedData[$data[$attribute]]) )
+          {
+            $indexedData[$data[$attribute]] = $data;
+          }
+          else if( !self::isNested($indexedData[$data[$attribute]]) )
+          {
+            $indexedData[$data[$attribute]] = array($indexedData[$data[$attribute]]);
+            $indexedData[$data[$attribute]][] = $data;
+          }
+          else
+          {
+            $indexedData[$data[$attribute]][] = $data;
+          }
+        break;
+
+        case self::REPLACE_INDEX_TYPE:
+          $indexedData[$data[$attribute]] = $data;
+        break;
+
+        case self::ALWAYS_ARRAY_INDEX_TYPE:
+          $indexedData[$data[$attribute]][] = $data;
+        break;
+      }
+    }
+
+    return $indexedData;
+  }
+
+  /**
+   * Содержет сложенные массив
+   * @param $array
+   *
+   * @return bool
+   */
+  public static function isNested($array)
+  {
+    if( !is_array($array) )
+      return false;
+
+    return is_array(self::reset($array));
+  }
+
+  /**
+   * Из девовидного массива строит последовательность
+   * @param $treeArray
+   * @param $key
+   * @param string $parentAttribute
+   * @param string $idAttribute
+   *
+   * @return array|null
+   */
+  public static function getChain(&$treeArray, $key, $parentAttribute = 'parent', $idAttribute = 'id')
+  {
+    if( !isset($treeArray[$key]) )
+    {
+      return null;
+    }
+
+    $element = $treeArray[$key];
+
+    $id = $element[$idAttribute];
+    $parent = $element[$parentAttribute];
+
+    $chain = array();
+    $chain[$id] = $element;
+
+    if( !empty($parent) )
+    {
+      self::$depth++;
+      $chain = CMap::mergeArray($chain, self::getChain($treeArray, $parent, $parentAttribute, $idAttribute ));
+      self::$depth--;
+    }
+
+    if( self::$depth == 0 )
+      $chain = array_reverse($chain);
+
+    return $chain;
+  }
+
   private static function createMatrix($countColumns, $array)
   {
     $matrix = array();
@@ -514,50 +637,5 @@ class Arr
     }
 
     return $outArray;
-  }
-
-  /**
-   * Возвращает случайный элемент из массива $elements
-   * @param array $elements
-   *
-   * @return mixed
-   */
-  public static function random(array $elements)
-  {
-    shuffle($elements);
-    return current($elements);
-  }
-
-  public static function indexBy($array, $attribute, $merge = true)
-  {
-    if( is_null($attribute) )
-      return $array;
-
-    $indexedData = array();
-    foreach($array as $data)
-    {
-      if( $merge )
-      {
-        if( !isset($indexedData[$data[$attribute]]) )
-        {
-          $indexedData[$data[$attribute]] = $data;
-        }
-        else if( !is_array(reset($indexedData[$data[$attribute]])) )
-        {
-          $indexedData[$data[$attribute]] = array($indexedData[$data[$attribute]]);
-          $indexedData[$data[$attribute]][] = $data;
-        }
-        else
-        {
-          $indexedData[$data[$attribute]][] = $data;
-        }
-      }
-      else
-      {
-        $indexedData[$data[$attribute]] = $data;
-      }
-    }
-
-    return $indexedData;
   }
 }

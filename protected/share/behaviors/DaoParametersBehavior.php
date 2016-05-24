@@ -18,6 +18,37 @@ class DaoParametersBehavior extends BaseDaoBehavior
   /**
    * @param string $condition
    * @param array $parameters
+   *
+   * @return mixed
+   */
+  public function getVariantByCondition($condition = '', array $parameters = array())
+  {
+    $criteria = new CDbCriteria();
+    $criteria->condition = $condition;
+    $criteria->params = $parameters;
+
+    $command = $this->builder->createFindCommand(self::VARIANT_TABLE, $criteria);
+
+    return $command->queryRow();
+  }
+
+  /**
+   * @param integer $parameterId
+   * @param string $name
+   *
+   * @return integer $id
+   * @throws CDbException
+   */
+  public function insertVariant($parameterId, $name)
+  {
+    $this->builder->createInsertCommand(self::VARIANT_TABLE, array('param_id' => $parameterId, 'name' => $name))->execute();
+
+    return $this->builder->getLastInsertID(self::VARIANT_TABLE);
+  }
+
+  /**
+   * @param string $condition
+   * @param array $parameters
    * @param bool $refresh сбросить кэш
    * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
    *
@@ -117,7 +148,7 @@ class DaoParametersBehavior extends BaseDaoBehavior
    *
    * @return array
    */
-  public function getParametersByCriteriaByCondition($condition = '', array $parameters = array(), $refresh = false, $indexBy = null)
+  public function getParametersByCondition($condition = '', array $parameters = array(), $refresh = false, $indexBy = null)
   {
     $criteria = new CDbCriteria();
     $criteria->condition = $condition;

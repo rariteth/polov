@@ -51,9 +51,10 @@ class ProductWriter extends AbstractImportWriter
 
   protected $successWriteProductsAmount = 0;
 
-  protected $parameterNamesCache = array();
-
-  protected $parameterGroupCache = array();
+  /**
+   * @var ProductWriter $parameterWriter
+   */
+  protected $parameterWriter;
 
   private $allProductsAmount = 0;
 
@@ -61,11 +62,12 @@ class ProductWriter extends AbstractImportWriter
 
   private $modelsCache = array();
 
-  private $parameterVariantsCache = array();
-
-  public function beforeProcessNewFile()
+  public function init()
   {
-    parent::beforeProcessNewFile();
+    parent::init();
+
+    $this->parameterWriter = new ParameterWriter($this->logger);
+    $this->parameterWriter->defaultCommonParameterGroup = $this->defaultCommonParameterGroup;
 
     $this->allProductsAmount = 0;
 
@@ -73,13 +75,12 @@ class ProductWriter extends AbstractImportWriter
 
     $this->skipProductsAmount = 0;
 
-    $this->parameterNamesCache = array();
+    $this->clearCache();
+  }
 
-    $this->parameterGroupCache = array();
-
+  public function clearCache()
+  {
     $this->modelsCache = array();
-
-    $this->parameterVariantsCache = array();
 
     ImportHelper::clearUrlCache(null);
   }
@@ -175,10 +176,10 @@ class ProductWriter extends AbstractImportWriter
       BProductAssignment::model()->saveAssignments($newProductModel, Arr::extract($newProductModel, $this->assignment, array()));
     }
 
-    $this->saveParameters($newProductModel, $item['parameter'], $sectionModel);
+    $this->parameterWriter->saveParameters($newProductModel, $item['parameter'], $sectionModel);
 
     if( !empty($item['basketParameter']) )
-      $this->saveParameters($newProductModel, $item['basketParameter'], $sectionModel);
+      $this->parameterWriter->saveParameters($newProductModel, $item['basketParameter'], $sectionModel);
 
     $this->successWriteProductsAmount++;
   }
@@ -243,118 +244,8 @@ class ProductWriter extends AbstractImportWriter
       if( !$product->save() )
         throw new ImportModelValidateException($product, 'Не удалось создать модификацию product_id='.$parentProduct->id);
 
-      $this->saveParameters($product, $item['parameter'], $sectionModel);
+      $this->parameterWriter->saveParameters($product, $item['parameter'], $sectionModel);
     }
-  }
-
-  protected function saveParameters(BProduct $product, $data, $sectionModel = null)
-  {
-    foreach($data as $attributes)
-    {
-      if( empty($attributes['name']) || empty($attributes['value']) )
-        continue;
-
-      try
-      {
-        $parameterGroupId = $this->getParameterGroupId($sectionModel, Arr::cut($attributes, 'common'));
-        $parameterName = $this->getParameterName(Arr::cut($attributes, 'name'), Arr::cut($attributes, 'type'), $parameterGroupId, Arr::cut($attributes, 'key'));
-      }
-      catch(WarningException $e)
-      {
-        throw new WarningException($e->getMessage().' product_id = '.$product->id);
-      }
-
-      foreach($this->prepareVariantValues(Arr::cut($attributes, 'value')) as $variant)
-      {
-        try
-        {
-          $this->saveProductParameter($variant, $attributes, $parameterName, $product);
-        }
-        catch(WarningException $e)
-        {
-          $this->logger->warning($e->getMessage().' product_id = '.$product->id);
-        }
-      }
-    }
-  }
-
-  /**
-   * @param $name
-   * @param string $type
-   * @param integer $parameterGroupId
-   * @param string $key
-   *
-   * @return mixed
-   * @throws WarningException
-   */
-  protected function getParameterName($name, $type = 'checkbox', $parameterGroupId, $key = '')
-  {
-    $cashKey = mb_strtolower($name).$parameterGroupId;
-    $parameterName = Arr::get($this->parameterNamesCache, $cashKey);
-    if( !$parameterName )
-    {
-      $criteria = new CDbCriteria();
-      $criteria->compare('name', $name);
-      $criteria->compare('parent', '>'.BProductParamName::ROOT_ID);
-      $criteria->compare('parent', $parameterGroupId);
-      $parameterName = BProductParamName::model()->find($criteria);
-    }
-
-    if( !$parameterName )
-    {
-      $parameterName = new BProductParamName();
-      $parameterName->parent = $parameterGroupId;
-      $parameterName->name = $name;
-      $parameterName->type = $type;
-      $parameterName->key = $key;
-
-      if( !$parameterName->save() )
-      {
-        throw new WarningException('Ошибка при создании параметра '.$name);
-      }
-    }
-
-    $this->parameterNamesCache[$cashKey] = $parameterName;
-
-    return $this->parameterNamesCache[$cashKey];
-  }
-
-  /**
-   * @param BProductSection|null $sectionModel
-   * @param bool $common
-   *
-   * @return BProductParamName
-   * @throws WarningException
-   */
-  protected function getParameterGroupId($sectionModel = null, $common = false)
-  {
-    if( $common )
-      return $this->defaultCommonParameterGroup;
-
-    if( !($sectionModel instanceof BProductSection) )
-      return $this->defaultCommonParameterGroup;
-
-    if( !isset($this->parameterGroupCache[$sectionModel->id]) )
-    {
-      $parameterName = BProductParamName::model()->findByAttributes(array('parent' => BProductParamName::ROOT_ID, 'name' => $sectionModel->name));
-
-      if( !$parameterName )
-      {
-        $parameterName = new BProductParamName();
-        $parameterName->parent = BProductParamName::ROOT_ID;
-        $parameterName->name = $sectionModel->name;
-
-        if( !$parameterName->save() )
-        {
-          throw new WarningException('Ошибка при создании группы параметров '.$parameterName->name);
-        }
-        $this->saveParameterAssignment($parameterName, array('section_id' => $sectionModel->id));
-      }
-
-      $this->parameterGroupCache[$sectionModel->id] = $parameterName;
-    }
-
-    return $this->parameterGroupCache[$sectionModel->id]->id;
   }
 
   /**
@@ -436,97 +327,5 @@ class ProductWriter extends AbstractImportWriter
     catch(CException $e)
     {
     }
-  }
-
-  private function prepareVariantValues($data)
-  {
-    if( $data == '' || (is_array($data) && empty($data)) )
-      return array();
-
-    if( !is_array($data) )
-    {
-      $values = array($data);
-    }
-    else
-    {
-      $values = $data;
-    }
-
-    return Arr::trim($values);
-  }
-
-  private function saveProductParameter($variantName, $attributes, BProductParamName $parameterName, BProduct $product)
-  {
-    $parameter = new BProductParam();
-    $parameter->setAttributes($attributes, false);
-    $parameter->param_id = $parameterName->id;
-    $parameter->product_id = $product->id;
-
-    if( $parameterName->type === 'checkbox' )
-    {
-      $parameter->variant_id = $this->getVariantId($parameterName->id, $variantName);
-    }
-    else
-    {
-      $parameter->value = $variantName;
-    }
-
-    try
-    {
-      if( !$parameter->save() )
-      {
-        throw new ImportModelValidateException($parameter, 'Ошибка при создании параметра продукта');
-      }
-    }
-    catch(CDbException $e)
-    {
-      throw new WarningException('Ошибка при создании параметра parameter_id = '.$parameterName->id.' '.$e->getMessage(), $e->getCode());
-    }
-  }
-
-  private function saveParameterAssignment(BProductParamName $parameterName, array $attributes)
-  {
-    if( empty($attributes['section_id']) )
-      return;
-
-    $parameterAssignment = new BProductParamAssignment();
-    $parameterAssignment->setAttributes($attributes);
-    $parameterAssignment->param_id = $parameterName->id;
-
-    if( !$parameterAssignment->save() )
-    {
-      throw new WarningException('Ошибка при создании ParameterAssignment для парамера '.$parameterName->name);
-    }
-  }
-
-  private function getVariantId($paramId, $name)
-  {
-    if( !$variant = Arr::get($this->parameterVariantsCache, $paramId.$name, BProductParamVariant::model()->findByAttributes(array('param_id' => $paramId, 'name' => $name))) )
-    {
-      $variant = new BProductParamVariant();
-      $variant->param_id = $paramId;
-      $variant->name = $name;
-
-      try
-      {
-        if( !$variant->save() )
-          throw new ImportModelValidateException($variant, 'Ошибка при создании варианта для параметра '.$name.' id = '.$paramId);
-      }
-      catch(CDbException $e)
-      {
-        if( strpos($e->getMessage(), 'CDbCommand failed to execute the SQL statement: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry') !== false )
-        {
-          throw new WarningException('Дублирование варианта "'.$name.'"');
-        }
-        else
-        {
-          throw $e;
-        }
-      }
-
-      $this->parameterVariantsCache[$paramId.$name] = $variant;
-    }
-
-    return $variant->id;
   }
 }

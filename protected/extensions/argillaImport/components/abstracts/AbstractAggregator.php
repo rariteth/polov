@@ -7,12 +7,10 @@
  */
 abstract class AbstractAggregator
 {
-  public $groupByColumn;
-
   /**
-   * @var integer|null $collectItemBufferSize чилсо строк обработанных перед записью, если null то сначало все собирается, потом пишется
+   * @var AbstractAggregatorConfig
    */
-  public $collectItemBufferSize;
+  protected $config;
 
   /**
    * @var array
@@ -32,28 +30,44 @@ abstract class AbstractAggregator
 
   private $itemBufferCounter;
 
-  public function __construct(AbstractImportWriter $writer)
+  public function init()
+  {
+    $this->clearData();
+    $this->writer->init();
+  }
+
+  /**
+   * @param $config  AbstractAggregatorConfig
+   */
+  public function setConfig($config)
+  {
+    $this->config = $config;
+  }
+
+  /**
+   * @return AbstractAggregatorConfig
+   */
+  public function getConfig()
+  {
+    return $this->config;
+  }
+
+  public function setWriter(AbstractImportWriter $writer)
   {
     $this->writer = $writer;
   }
 
   abstract public function process($data, $rowIndex, $file, $groupIndex);
 
-  public function beforeProcessNewFile()
-  {
-    $this->clearData();
-    $this->writer->beforeProcessNewFile();
-  }
-
   public function collect($data, $rowIndex, $file)
   {
-    $groupIndex = !empty($this->groupByColumn) || $this->groupByColumn === 0 ? $data[$this->groupByColumn] : $this->innerIndexCounter++;
+    $groupIndex = !empty($this->config->groupByColumn) || $this->config->groupByColumn === 0 ? $data[$this->config->groupByColumn] : $this->innerIndexCounter++;
 
     $this->itemBufferCounter++;
 
-    if( $this->collectItemBufferSize )
+    if( $this->config->collectItemBufferSize )
     {
-      if( $this->lastGroupIndex != $groupIndex && $this->itemBufferCounter >= $this->collectItemBufferSize )
+      if( $this->lastGroupIndex != $groupIndex && $this->itemBufferCounter >= $this->config->collectItemBufferSize )
       {
         $this->writer->writePartial($this->data);
         $this->clearData();
@@ -71,7 +85,7 @@ abstract class AbstractAggregator
 
   public function end()
   {
-    if( is_null($this->collectItemBufferSize) )
+    if( is_null($this->config->collectItemBufferSize) )
     {
       $this->writer->writeAll($this->data);
     }

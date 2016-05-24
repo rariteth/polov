@@ -9,6 +9,8 @@ Yii::import('frontend.extensions.argillaImport.components.*');
 Yii::import('frontend.extensions.argillaImport.components.interfaces.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.*');
 Yii::import('frontend.extensions.argillaImport.imports.*');
+Yii::import('frontend.extensions.argillaImport.imports.aggregate.*');
+Yii::import('frontend.extensions.argillaImport.imports.base.*');
 
 Yii::import('frontend.extensions.argillaImport.exceptions.*');
 

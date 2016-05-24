@@ -8,15 +8,15 @@
 Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
 Yii::import('frontend.share.exception.WarningException');
 Yii::import('frontend.share.components.AbstractSqlIterator');
-Yii::import('frontend.share.helpers.TreeHelper');
+Yii::import('frontend.share.helpers.Arr');
 
 class DataIterator extends AbstractSqlIterator
 {
+  const EMPTY_LIST_VALUE = '00000000-0000-0000-0000-000000000000';
+
   public $assignmentDelimiter = '@';
 
   protected $parameters;
-
-  protected $parametersIsList;
 
   protected $prices;
 
@@ -32,14 +32,6 @@ class DataIterator extends AbstractSqlIterator
   protected $properties;
 
   protected $groups;
-
-/*  protected $parentSections;
-
-  protected $sections;
-
-  protected $types;
-
-  protected $subTypes;*/
 
   /**
    * @var FileLogManager
@@ -90,28 +82,39 @@ class DataIterator extends AbstractSqlIterator
       }
     }
 
-    $t = 4;
+    $data['parameters'] = $resultParameters;
   }
 
   protected function createParameter($parameter, $data)
   {
-    if( !($property = $this->properties[$parameter['property_id']]) )
+    if( !($property = Arr::get($this->properties, $parameter['property_id'])) )
       throw new WarningException("Не найдено свойство с id = ".$parameter['property_id']." product_id = ".$data['id']);
 
+    // Посмотреть в чем разница для секциий
+    // Использовать привязку к родительскому разделу для param assignment
+    $oneProperty = is_array(reset($property)) ? reset($property) : $property;
+
+    $paramName = new ParamContainer($oneProperty['name'], $oneProperty['type'] == 'Справочник' ? ParamContainer::CHECKBOX : ParamContainer::TEXT);
+    $value = $this->getParameterValue($parameter, $data);
+    $paramName->setValue($value);
+
+    return $paramName;
+  }
+
+  protected function getParameterValue($parameter, $data)
+  {
     if( $parameter['is_last_value'] == 1 )
+      return $parameter['property_value'];
+
+    if( $parameter['property_value'] == self::EMPTY_LIST_VALUE )
+      return null;
+
+    if( !($valueRecord = Arr::get($this->variants, $parameter['property_value']))  )
     {
-      $value = $parameter['property_value'];
-    }
-    else
-    {
-      if( !($value = Arr::get($this->variants, $parameter['property_value'])) )
-        throw new WarningException("Не найден вариант с id = ".$parameter['property_value']." product_id = ".$data['id']);
+      throw new WarningException("Не найден вариант с id = ".$parameter['property_value']." product_id = ".$data['id']);
     }
 
-    return array(
-      'name' => $property['name'],
-      'value' => $value
-    );
+    return $valueRecord['value'];
   }
 
   protected function fillPrice(&$data)
@@ -119,11 +122,13 @@ class DataIterator extends AbstractSqlIterator
     if( !($prices = Arr::get($this->prices, $data['id'])) )
       return;
 
-    // как обработать чены предложений???
+    // как обработать цены предложений???
     if( is_array(reset($prices)) )
-      $data['price'] = reset($prices);
+      $price= reset($prices);
     else
-      $data['price'] = $prices;
+      $price = $prices;
+
+    $data['price'] = $price['unit_price'];
   }
 
   protected function fillStructure(&$data)
@@ -141,7 +146,7 @@ class DataIterator extends AbstractSqlIterator
 
   protected function getStructure($id, &$data)
   {
-    if( $chain = TreeHelper::getChain($this->groups, $id) )
+    if( $chain = Arr::getChain($this->groups, $id) )
     {
       $level = 0;
       foreach($chain as $item)
@@ -171,7 +176,6 @@ class DataIterator extends AbstractSqlIterator
   protected function clearCache()
   {
     $this->parameters = array();
-    $this->parametersIsList = array();
     $this->prices = array();
     $this->variants = array();
     $this->assignments = array();
@@ -182,6 +186,18 @@ class DataIterator extends AbstractSqlIterator
     $this->prices = $this->dbManager->findProductPrices($this->getKeys());
     $this->parameters = $this->dbManager->findProductParameters($this->getKeys());
 
+    $parametersIsList = $this->getParametersIdList();
+
+    if( !empty($parametersIsList) )
+      $this->variants = $this->dbManager->findProductVariants($parametersIsList);
+
+    $this->assignments = $this->dbManager->findProductAssignments($this->getKeys());
+  }
+
+  protected function getParametersIdList()
+  {
+    $parametersIsList = array();
+
     foreach($this->parameters as $parameters)
     {
       foreach($parameters as $parameter)
@@ -190,14 +206,10 @@ class DataIterator extends AbstractSqlIterator
           continue;
 
         $id = $parameter['property_value'];
-        $this->parametersIsList[$id] = $id;
+        $parametersIsList[$id] = $id;
       }
     }
 
-
-    if( !empty($this->parametersIsList) )
-      $this->variants = $this->dbManager->findProductVariants($this->parametersIsList);
-
-    $this->assignments = $this->dbManager->findProductAssignments($this->getKeys());
+    return $parametersIsList;
   }
 }

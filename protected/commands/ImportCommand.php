@@ -6,27 +6,16 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+
+Yii::import('frontend.share.helpers.DevTool');
 class ImportCommand extends LoggingCommand
 {
+  public $loggingEnvironmentsByError = false;
+
   public function actionIndex()
   {
     $import = new CatalogImport();
     $import->logger = $this->logger;
     $import->run();
-
-    /*    $gc = GlobalConfig::instance();
-      $gc->loader->addNamespace('Zenwalker\CommerceML', $gc->frontendPath.'/extensions/Zenwalker/CommerceML/');
-
-      $commerce = new Zenwalker\CommerceML\CommerceML;
-
-      $files = CFileHelper::findFiles($gc->rootPath.'/f/1c');
-
-      foreach($files as $file)
-      {
-        $commerce->addXmls($file);
-      }
-
-      $r = $commerce->getProducts();*/
-    //memory_get_usage()
   }
 }

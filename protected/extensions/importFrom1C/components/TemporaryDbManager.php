@@ -45,37 +45,40 @@ class TemporaryDbManager
       'parent_section_name' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
       'code' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
+    $sqlIndex = Yii::app()->db->schema->createIndex('id_primary', self::PRODUCT_TABLE, 'id', true);
+    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::GROUP_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-
 
     $sql = Yii::app()->db->schema->createTable(self::PROPERTY_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent_section_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::VARIANT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $sqlIndex = Yii::app()->db->schema->createIndex('id__parent', self::VARIANT_TABLE, array('id', 'parent'), true);
+    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_ASSIGNMENT_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'group_id' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PARAMETER_TABLE, array(
@@ -83,8 +86,10 @@ class TemporaryDbManager
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $sqlIndex = Yii::app()->db->schema->createIndex('product_id__property_id__property_value', self::PRODUCT_PARAMETER_TABLE, array('product_id', 'property_id', 'property_value'), true);
+    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PRICE_TABLE, array(
       'product_id' => 'VARCHAR(255)',
@@ -93,7 +98,7 @@ class TemporaryDbManager
       'price_type' => 'VARCHAR(255)',
       'unit_price' => 'VARCHAR(255)',
       'currency' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
@@ -101,7 +106,7 @@ class TemporaryDbManager
       'product_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'barcode' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TABLE, array(
@@ -109,15 +114,19 @@ class TemporaryDbManager
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $sqlIndex = Yii::app()->db->schema->createIndex('offer_id__property_id__property_value', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id', 'property_value'), true);
+    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
 
     $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
-    ));
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $sqlIndex = Yii::app()->db->schema->createIndex('offer_id__name__value', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array('offer_id', 'name', 'value'), true);
+    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
   }
 
   public function clearTable()
@@ -158,7 +167,8 @@ class TemporaryDbManager
    */
   public function createTmpProductInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_TABLE, 500);
+    // в разных номенклатурах морут быть одинаковые продукты, пропускаим одинаковые ManyRecordInserter::INSERT_IGNORE_INTO_MODE
+    return new ManyRecordInserter(self::PRODUCT_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -182,7 +192,7 @@ class TemporaryDbManager
    */
   public function createTmpVariantInsertor()
   {
-    return new ManyRecordInserter(self::VARIANT_TABLE, 500);
+    return new ManyRecordInserter(self::VARIANT_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -198,7 +208,7 @@ class TemporaryDbManager
    */
   public function createTmpProductParameterInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_PARAMETER_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_PARAMETER_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -222,7 +232,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferParameterInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -230,7 +240,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferCharacteristicsInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   public function findProductPrices(array $idList, $type = 'Розница')
@@ -247,7 +257,7 @@ class TemporaryDbManager
     $criteria = new CDbCriteria();
     $criteria->addInCondition('product_id', $idList);
 
-    return $this->find(self::PRODUCT_PARAMETER_TABLE, $criteria, 'product_id');
+    return Arr::indexBy($this->find(self::PRODUCT_PARAMETER_TABLE, $criteria), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 
   public function findProductVariants(array $idList)
@@ -256,7 +266,7 @@ class TemporaryDbManager
     $criteria->addInCondition('id', $idList);
     $variants = $this->find(self::VARIANT_TABLE, $criteria);
 
-    return Arr::indexBy($variants, 'id', false);
+    return Arr::indexBy($variants, 'id', Arr::REPLACE_INDEX_TYPE);
   }
 
   public function findProductAssignments(array $idList)

@@ -10,30 +10,38 @@ Yii::import('frontend.share.components.SqlIterator');
 
 class TemporaryTableReader extends AbstractReader
 {
+  /**
+   * @var DataIterator
+   */
   protected $productSqlIterator;
 
   protected $currentRow;
 
-  public function test($event)
-  {
-
-  }
+  /**
+   * @var CatalogAggregator
+   */
+  protected $aggregator;
 
   protected function start()
   {
     $this->logger->startTimer(get_class($this));
     $this->logger->log('Начало импорта из временных таблиц', true);
 
-    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, 1000);
+    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, $this->aggregator->getConfig()->collectItemBufferSize);
     $this->productSqlIterator->setLogger($this->logger);
-    $this->productSqlIterator->attachEventHandler('onFetchData', array($this, 'test'));
+    //$this->productSqlIterator->attachEventHandler('onFetchData', array($this, 'reinitAggregator'));
+  }
+
+  public function reinitAggregator($event)
+  {
+    // Записались не все товары
+    $this->aggregator->init();
   }
 
   protected function process()
   {
     $this->currentRow = 0;
-    $this->aggregator->beforeProcessNewFile();
-//    $this->aggregator->setHeader($this->header);
+    $this->aggregator->init();
 
     foreach($this->productSqlIterator as $item)
     {

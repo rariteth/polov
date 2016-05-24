@@ -43,6 +43,11 @@ abstract class AbstractImport implements ImportInterface
     $this->reader = $this->createReader();
   }
 
+  public function run()
+  {
+    $this->reader->run();
+  }
+
   /**
    * @return AbstractImportWriter
    */

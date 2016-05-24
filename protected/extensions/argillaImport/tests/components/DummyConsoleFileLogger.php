@@ -5,8 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.components.cli.*');
-class DummyConsoleFileLogger extends ConsoleFileLogger
+Yii::import('frontend.share.components.FileLogManager');
+class DummyConsoleFileLogger extends FileLogManager
 {
   public $testLog = array('info' => array(), 'warning' => array(), 'error' => array());
 

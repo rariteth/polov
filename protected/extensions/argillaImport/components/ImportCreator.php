@@ -13,6 +13,12 @@ class ImportCreator implements ImportCreatorInterface
 
   const IMAGE_BY_CSV = 'imageByCsv';
 
+  /**
+   * @param string $type
+   *
+   * @return CsvImport|CsvImportImage|TemporaryTableImport
+   * @throws CException
+   */
   public function creteImport($type)
   {
     switch($type)

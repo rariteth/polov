@@ -17,6 +17,16 @@ class BaseDaoBehavior extends SBehavior
 
   const PRODUCT_TABLE = '{{product}}';
 
+  const PRODUCT_ASSIGNMENT_TABLE = '{{product_assignment}}';
+
+  const PRODUCT_SECTION_TABLE = '{{product_section}}';
+
+  const PRODUCT_TYPE_TABLE = '{{product_type}}';
+
+  const PRODUCT_CATEGORY_TABLE = '{{product_category}}';
+
+  const PRODUCT_COLLECTION_TABLE = '{{product_collection}}';
+
   /**
    * @var CDbCommandBuilder $builder
    */

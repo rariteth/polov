@@ -49,7 +49,7 @@ class PropertyDataReader extends AbstractDataReader
 
     $this->currentProperty = $data;
 
-    $this->propertyInsertor->addAttributes($data);
+    $this->propertyInsertor->addAttributes($data, 'id');
     $this->propertyInsertor->save();
   }
 

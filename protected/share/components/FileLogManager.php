@@ -38,10 +38,17 @@ class FileLogManager extends ConsoleFileLogger
 
       if( in_array($code, array(E_ERROR, E_CORE_ERROR, 	E_COMPILE_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR)) )
       {
+        $writeMemoryToLog = true;
+
         $message = isset($error['message']) ? $error['message'] : '';
         $file = isset($error['file']) ? $error['file'] : '';
         $line = isset($error['line']) ? $error['line'] : '';
-        $writeMemoryToLog = strpos(strtolower($message), 'memory') !== false ? false : true;
+
+        if( strpos(strtolower($message), 'memory') !== false  )
+        {
+          $this->logEnvironmentsData = false;
+          $writeMemoryToLog = false;
+        }
 
         $this->errorHandler($code, $message, $file, $line, array(), $writeMemoryToLog);
       }
@@ -69,8 +76,16 @@ class FileLogManager extends ConsoleFileLogger
     if( !empty($errorLine) )
       $message .= PHP_EOL.'line: '.$errorLine;
     if( $this->logEnvironmentsData && !empty($errorContext) )
-      $message .= PHP_EOL.'details: '.PHP_EOL.implode(PHP_EOL, $errorContext);
+    {
+      $details = '';
+      foreach($errorContext as $error)
+      {
+        if( is_object($error) )
+          $details .= PHP_EOL.print_r($error, true);
+      }
 
+      $message .= PHP_EOL.'details: '.PHP_EOL.$details;
+    }
     if( $errNo == E_ERROR )
       $this->error($message, true, $writeMemoryInfo);
     else

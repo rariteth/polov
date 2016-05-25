@@ -141,23 +141,29 @@ $label-width: 180px;
     display: none;
     font-size: 12px;
     line-height: 1em;
-    padding: 1px 0 3px;
-    text-align: center;
+    padding: 3px 10px;
     background: $warning-color;
     color: $white;
+    @include borderbox;
 
-    .two-columns-form & {
-      @include position(absolute, null null 0 0);
-      @include transform(translateY(100%));
-      width: 100%;
-    }
+    // .two-columns-form & {
+      // @include position(absolute, null null 0 0);
+      // @include transform(translateY(100%));
+      // width: 100%;
+    // }
   }
 
   &.error {
-    margin-bottom: .25em;
+    // margin-bottom: .25em;
 
     .errorMessage {
       display: block;
+    }
+  }
+
+  &.third-width {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      width: 33%;
     }
   }
 }
@@ -176,6 +182,7 @@ $label-width: 180px;
 
   .two-columns-form & {
     float: right;
+    margin-top: 1rem;
   }
 }
 
@@ -183,4 +190,30 @@ $label-width: 180px;
   font-size: .88rem;
   line-height: 1.2;
   margin-top: 1rem;
+}
+
+.service-form {
+  max-width: 578px;
+
+  .form-submit {
+    float: none;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .form-label + .form-field {
+      margin-left: 84px;
+    }
+
+    .form-submit {
+      padding-left: 84px;
+    }
+  }
+}
+
+.callback-form,
+.one-click-form {
+  width: 450px;
+  max-width: 100%;
 }

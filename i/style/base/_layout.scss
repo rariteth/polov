@@ -155,6 +155,10 @@
   background: $light-gray;
 }
 
+.white-body {
+  background: $white;
+}
+
 @media only screen and (max-width: $mobile-width) {
   .mobile-white-body {
     background: $white;

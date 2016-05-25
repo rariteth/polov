@@ -915,6 +915,13 @@
     padding-top: 1rem;
   }
 
+  .service-page & {
+    @media only screen and (max-width: $small-mobile-width) {
+      float: none !important;
+      padding-top: 0;
+    }
+  }
+
   .service {
     display: inline-block;
     vertical-align: top;
@@ -923,6 +930,19 @@
     width: 255px;
     height: 300px;
     margin: .25rem 0;
+
+    .service-page & {
+      width: 255px !important;
+      height: 300px !important;
+      padding-bottom: 0 !important;
+
+      @media only screen and (max-width: $small-mobile-width) {
+        width: 100% !important;
+        height: auto !important;
+        padding-bottom: 117% !important;
+        margin: 0;
+      }
+    }
 
     @media only screen and (max-width: $notebook-width) {
       width: 17%;
@@ -971,6 +991,9 @@
   }
 
   .service--caption {
+    display: block;
+    text-decoration: none;
+    color: $white;
     text-transform: uppercase;
     font-weight: $medium;
     font-size: 1.11rem;
@@ -980,6 +1003,13 @@
     @media only screen and (max-width: $mobile-width) {
       font-size: .65rem;
       height: 2.65rem;
+    }
+
+    .service-page & {
+      @media only screen and (max-width: $small-mobile-width) {
+        font-size: 1.11rem;
+        height: 4.5rem;
+      }
     }
   }
 
@@ -1003,6 +1033,31 @@
       @media only screen and (max-width: $mobile-width) {
         font-size: .9rem;
       }
+    }
+
+    .service-page & {
+      @media only screen and (max-width: $small-mobile-width) {
+        font-size: .77rem;
+
+        span {
+          font-size: 1.33rem;
+        }
+      }
+    }
+  }
+
+  + .text-container {
+    @media only screen and (min-width: $small-mobile-width + 1px) {
+      float: right;
+      width: calc(100% - 300px);
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      margin-top: 1rem;
+    }
+
+    p + p {
+      margin-top: .5rem;
     }
   }
 }

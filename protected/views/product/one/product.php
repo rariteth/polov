@@ -292,7 +292,7 @@
 
           <div class="product-card--buttons group">
             <?php echo $this->basket->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'btn green-btn h70btn wide-btn s36 light buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-            <a href="" class="btn green-contour-btn h36btn wide-btn s19 one-click-btn"><span>Купить<br class="only-mobile" /> в 1 клик</span></a>
+            <a href="#fast-order-popup-basket" class="btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay"><span>Купить<br class="only-mobile" /> в 1 клик</span></a>
           </div>
         </div>
 

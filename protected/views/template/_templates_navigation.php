@@ -156,6 +156,12 @@
               </ul>
             </li>
             <li>
+              <a href="/templates/services/">Услуги</a>
+              <ul>
+                <li><a href="/templates/service_page/">Хранение велосипеда</a></li>
+              </ul>
+            </li>
+            <li>
               <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>">Новости</a>
               <ul>
                 <li><a href="<?php echo $this->createUrl('news/one', array('section' => 'news','url' => 'v_manezhe_otkrylis_vosem_fotovystavok'));?>" data-description="">Одна новость</a></li>
@@ -167,9 +173,10 @@
               <ul>
                 <li><a href="/templates/personal_history/" data-description="">История заказов</a></li>
                 <li><a href="/templates/personal_history/?empty=true" data-description="">История заказов (пустая)</a></li>
-                <li><a href="/templates/personal_password/" data-description="">Смена пароля</a></li>
+                <li><a href="/templates/profile_documents/">Документы и счета</a></li>
               </ul>
             </li>
+            <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
             <?php /*
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
@@ -191,7 +198,6 @@
           </ul>
         </li>
       <?php /*
-      <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
       */ ?>
     </ul>
   </div>

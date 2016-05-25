@@ -109,9 +109,16 @@
 // Selectric
 
 .selectric {
+  text-align: left;
+
   .label {
     font-size: .77rem;
     margin: 0 45px 0 16px;
+
+    .form & {
+      height: 32px;
+      line-height: 32px;
+    }
   }
 
   .button {
@@ -125,12 +132,19 @@
 }
 
 .selectric-items {
+  text-align: left;
+
   ul, li {
     font-size: .77rem;
   }
 
   li {
     padding: 8px 16px;
+
+    .form & {
+      padding-top: 5px;
+      padding-bottom: 5px;
+    }
   }
 }
 
@@ -153,5 +167,17 @@
   .selectric {
     background: #e7e7e7;
     border: none;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    select {
+      width: 100%;
+      background: #e7e7e7;
+
+      .form & {
+        height: 32px;
+        line-height: 32px;
+      }
+    }
   }
 }

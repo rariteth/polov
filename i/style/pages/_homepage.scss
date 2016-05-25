@@ -185,7 +185,7 @@
   }
 }
 
-.vitrine-tabs-content {
+.vitrine-tabs-content:not(.white-body) {
   @media only screen and (min-width: $mobile-width + 1px) {
     background: $light-gray;
   }

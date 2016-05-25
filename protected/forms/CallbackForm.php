@@ -1,17 +1,17 @@
 <?php
 return array(
-  'class' => 'form callback-form',
+  'class' => 'form two-columns-form callback-form',
 
   'elements' => array(
-    'phone' => array('type' => 'tel'),
+    'phone' => array('type' => 'tel', 'class' => 'inp js-autofocus-inp'),
     'name' => array('type' => 'text'),
   ),
 
   'buttons' => array(
     'submit' => array(
       'type' => 'button',
-      'class' => 'btn red-btn',
-      'value' => 'Заказать звонок'
+      'class' => 'btn green-btn h33btn p12btn s18 uppercase medium',
+      'value' => 'Отправить заявку'
     )
   ),
 );

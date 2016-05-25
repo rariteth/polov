@@ -4,7 +4,7 @@
  */
 ?>
 <div class="popup" id="callback-popup">
-  <a href="" class="close"></a>
-  <div class="jurabold s24 uppercase m20">Заказать звонок</div>
+  <span class="popup--close js-popup-close"></span>
+  <div class="uppercase bb normal-m">Заявка на звонок</div>
   <?php echo $this->callbackForm?>
 </div>

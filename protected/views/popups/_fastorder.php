@@ -5,9 +5,13 @@
 ?>
 <?php $this->basket->beginFastOrderPopup(array('class' => 'one-click-popup popup'))?>
   <!--noindex-->
-    <a href="" class="close"></a>
-    <div class="s19 uppercase m15">Купить в 1 клик</div>
+    <span class="popup--close js-popup-close"></span>
+    <div class="normal-m">
+      <div class="uppercase bb">Заказ в 1 клик</div>
+      <div class="s12">Менеджер свяжется с Вами в ближайшее время</div>
+    </div>
 
+    <?php /*
     <?php $this->basket->beginTemplate()?>
       <div class="fast-order-info m30">
         <div class="fast-order-pic">
@@ -17,6 +21,7 @@
         <div class="fast-order-price">{price}</div>
       </div>
     <?php $this->basket->endTemplate()?>
+    */ ?>
 
     <div id="<?php echo $this->basket->fastOrderFormSuccessId?>" style="display: none">
       <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Заказ успешно отправлен')?>

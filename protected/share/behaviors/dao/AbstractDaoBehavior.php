@@ -1,0 +1,154 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.helpers.Arr');
+
+class AbstractDaoBehavior extends SBehavior
+{
+  /**
+   * @var CDbCommandBuilder $builder
+   */
+  protected $builder;
+
+  private $cache;
+
+  public function init()
+  {
+    parent::init();
+
+    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+  }
+
+  /**
+   * @param array $array
+   * @param string $index
+   *
+   * @return array
+   */
+  protected final function indexData(array $array, $index)
+  {
+    return Arr::indexBy($array, $index);
+  }
+
+  /**
+   * @param array $attributes
+   *
+   * @return CDbCriteria
+   */
+  protected final function createCriteriaByAttributes(array $attributes)
+  {
+    $criteria = new CDbCriteria();
+
+    foreach($attributes as $name => $value)
+    {
+      if( !is_array($value) )
+      {
+        $criteria->compare($name, $value);
+      }
+      else
+      {
+        $criteria->addInCondition($name, $value);
+      }
+    }
+
+    return $criteria;
+  }
+
+  /**
+   * @param string $table
+   * @param CDbCriteria $criteria
+   * @param bool $cache
+   *
+   * @return array
+   */
+  protected final function getAllRecords($table, CDbCriteria $criteria, $cache = false)
+  {
+    return $this->innerGetRecords($table, $criteria, $cache, 'queryAll');
+  }
+
+  /**
+   * @param $table
+   * @param CDbCriteria $criteria
+   * @param bool $cache
+   *
+   * @return array
+   */
+  protected final function getOneRecord($table, CDbCriteria $criteria, $cache = false)
+  {
+    return $this->innerGetRecords($table, $criteria, $cache, 'queryRow');
+  }
+
+  /**
+   * @param null|string $table
+   */
+  protected final function clearCache($table = null)
+  {
+    if($table)
+      unset($this->cache[$table]);
+    else
+      $this->cache = null;
+  }
+
+  /**
+   * @param $table
+   * @param $data
+   *
+   * @return mixed
+   * @throws CDbException
+   */
+  protected final function insertData($table, $data)
+  {
+    $this->clearCache($table);
+    $this->builder->createInsertCommand($table, $data)->execute();
+    return $this->builder->getLastInsertID($table);
+  }
+
+  /**
+   * @param $table
+   * @param $data
+   * @param CDbCriteria $criteria
+   *
+   * @return int
+   * @throws CDbException
+   */
+  protected final function updateData($table, $data, CDbCriteria $criteria)
+  {
+    $this->clearCache($table);
+    return $this->builder->createUpdateCommand($table, $data, $criteria)->execute();
+  }
+
+  /**
+   * @param $table
+   * @param CDbCriteria $criteria
+   * @param bool $cache
+   * @param $getDataMethod
+   *
+   * @return mixed
+   */
+  private function innerGetRecords($table, CDbCriteria $criteria, $cache = false, $getDataMethod)
+  {
+    $command = $this->builder->createFindCommand($table, $criteria);
+    $callback = array($command, $getDataMethod);
+
+    if( $cache )
+    {
+      $key = serialize($criteria);
+
+      if( !isset($this->cache[$table]) )
+        $this->cache[$table] = array();
+
+      if( !isset($this->cache[$table][$key]) )
+        $this->cache[$table][$key] = call_user_func($callback);
+
+      return $this->cache[$table][$key];
+    }
+    else
+    {
+      return call_user_func($callback);
+    }
+  }
+}

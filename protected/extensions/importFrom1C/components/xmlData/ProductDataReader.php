@@ -26,10 +26,8 @@ class ProductDataReader extends AbstractDataReader
    */
   protected $productParameterInsertor;
 
-  public function __construct()
+  public function init()
   {
-    parent::__construct();
-
    $this->productInsertor = $this->dbManager->createTmpProductInsertor();
    $this->productAssignmentInsertor = $this->dbManager->createTmpProductAssignmentInsertor();
    $this->productParameterInsertor = $this->dbManager->createTmpProductParameterInsertor();
@@ -65,7 +63,7 @@ class ProductDataReader extends AbstractDataReader
         'product_id' => Arr::get($items, 'id'),
         'property_id' => Arr::get($parameter, 'id'),
         'property_value' => $value,
-        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w/", $value)
+        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|true|false/", $value)
       ));
     }
     $this->productParameterInsertor->save();

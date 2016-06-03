@@ -1,0 +1,29 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+abstract class AbstractReader extends AbstractLogClass implements InterfaceReader
+{
+  protected $aggregator;
+
+  final public function run()
+  {
+    $this->start();
+    $this->read();
+    $this->finish();
+  }
+
+  final public function setAggregator(InterfaceAggregator $aggregator)
+  {
+    $this->aggregator = $aggregator;
+  }
+
+  abstract protected function start();
+
+  abstract protected function read();
+
+  abstract protected function finish();
+}

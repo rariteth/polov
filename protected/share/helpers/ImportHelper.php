@@ -145,6 +145,12 @@ class ImportHelper
     return $array;
   }
 
+  /**
+   * @param $className
+   * @param null $scenario
+   *
+   * @return CActiveRecord
+   */
   public static function getModelWithoutBehaviors($className, $scenario = null)
   {
     /**

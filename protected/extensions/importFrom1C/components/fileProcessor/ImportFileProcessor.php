@@ -10,6 +10,7 @@ Yii::import('frontend.extensions.importFrom1C.components.xmlData.CatalogStructur
 Yii::import('frontend.extensions.importFrom1C.components.xmlData.PropertyDataReader');
 Yii::import('frontend.extensions.importFrom1C.components.xmlData.ProductDataReader');
 Yii::import('frontend.extensions.importFrom1C.components.xmlData.UnitDataReader');
+Yii::import('frontend.extensions.importFrom1C.components.xmlData.WarehouseDataReader');
 /**
  * Class ImportFileProcessor
  */
@@ -35,12 +36,18 @@ class ImportFileProcessor extends AbstractFileProcessor
    */
   protected $unitDataReader;
 
+  /**
+   * @var WarehouseDataReader
+   */
+  protected $warehouseDataReader;
+
   protected function beforeReadData()
   {
     $this->catalogStructureDataReader = new CatalogStructureDataReader();
     $this->propertyDataReader = new PropertyDataReader();
     $this->productDataReader = new ProductDataReader();
     $this->unitDataReader = new UnitDataReader();
+    $this->warehouseDataReader = new WarehouseDataReader();
   }
 
   protected function readData()
@@ -48,6 +55,7 @@ class ImportFileProcessor extends AbstractFileProcessor
     $this->reader->setFilters(array(
       new XmlFilter('КоммерческаяИнформация.Классификатор', array($this->catalogStructureDataReader, 'readingParentSection')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа', array($this->catalogStructureDataReader, 'readingSection')),
+      new XmlFilter('КоммерческаяИнформация.Классификатор.Склады.Склад', array($this->warehouseDataReader, 'readingWarehouse')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа.Группы.Группа', array($this->catalogStructureDataReader, 'readingType')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа.Группы.Группа.Группы.Группа', array($this->catalogStructureDataReader, 'readingSubType')),
 
@@ -67,5 +75,6 @@ class ImportFileProcessor extends AbstractFileProcessor
     $this->productDataReader->finish();
     $this->propertyDataReader->finish();
     $this->unitDataReader->finish();
+    $this->warehouseDataReader->finish();
   }
 }

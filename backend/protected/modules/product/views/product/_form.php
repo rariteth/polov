@@ -31,9 +31,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'articul'); ?>
 
-  <?php echo $form->dependedInputsChainRow($model, array('section_id', 'type_id')); ?>
+  <?php echo $form->dependedInputsChainRow($model, array('partition_id', 'section_id', 'type_id', 'collection_id')); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'year_id', BProductYear::listData()); ?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span4')); ?>
 
@@ -48,6 +50,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php if( $model->asa('modificationBehavior') ) $this->renderPartial('product.views.product.modification._modification_grid', $_data_)?>
 
   <?php  if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
+
+  <?php $this->widget('option.OptionWidget', array('model' => $model))?>
 
   <?php echo $form->checkBoxRow($model, 'main');?>
 

@@ -22,7 +22,10 @@ class BProductSection extends BProductStructure
 {
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'));
+    return array(
+      'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductPartition'),
+      'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img')
+    );
   }
 
   public function rules()
@@ -39,6 +42,7 @@ class BProductSection extends BProductStructure
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
+      'parent_id' => 'Основной раздел',
     ));
   }
 

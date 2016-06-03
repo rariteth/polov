@@ -1,0 +1,162 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
+
+class DaoParametersBehavior extends AbstractDaoBehavior
+{
+  const PARAMETER_NAME_TABLE = '{{product_param_name}}';
+
+  const VARIANT_TABLE = '{{product_param_variant}}';
+
+  const PARAMETER_TABLE = '{{product_param}}';
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   *
+   * @return mixed
+   */
+  public function getVariantByAttributes(array $attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getOneRecord(self::VARIANT_TABLE, $criteria, $useCache);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getVariantsByAttributes(array $attributes, $useCache = false, $indexBy = 'id')
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getVariantsByCriteria($criteria, $useCache, $indexBy);
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getVariantsByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = null)
+  {
+    return $this->indexData($this->getAllRecords(self::VARIANT_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+  /**
+   * @param array $data
+   *
+   * @return mixed
+   * @throws CDbException
+   */
+  public function insertVariant(array $data)
+  {
+    return $this->insertData(self::VARIANT_TABLE, $data);
+  }
+
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   *
+   * @return array
+   */
+  public function getParameterNameByAttributes(array $attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getOneRecord(self::PARAMETER_NAME_TABLE, $criteria, $useCache);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getParametersNameByAttributes(array $attributes, $useCache = false, $indexBy = 'id')
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getParametersNameByCriteria($criteria, $useCache, $indexBy);
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getParametersNameByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = null)
+  {
+    return $this->indexData($this->getAllRecords(self::PARAMETER_NAME_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+
+  /**
+   * @param $data
+   *
+   * @return int
+   * @throws CDbException
+   */
+  public function insertParameterName($data)
+  {
+    return $this->insertData(self::PARAMETER_NAME_TABLE, $data);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   *
+   * @return array
+   */
+  public function getParameterByAttributes(array $attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getOneRecord(self::PARAMETER_TABLE, $criteria, $useCache);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getParametersByAttributes(array $attributes, $useCache = false, $indexBy = null)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getParametersByCriteria($criteria, $useCache, $indexBy);
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @param bool $useCache
+   * @param string|null $indexBy использовать это поле в качестве ключа в выходном массиве
+   *
+   * @return array
+   */
+  public function getParametersByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = 'id')
+  {
+    return $this->indexData($this->getAllRecords(self::PARAMETER_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+  /**
+   * @param $data
+   *
+   * @return array
+   */
+  public function insertParameter($data)
+  {
+    return $this->insertData(self::PARAMETER_TABLE, $data);
+  }
+}

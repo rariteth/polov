@@ -17,7 +17,10 @@ abstract class AbstractDataReader
   public function __construct()
   {
     $this->dbManager = new TemporaryDbManager();
+    $this->init();
   }
+
+  abstract public function init();
 
   abstract public function finish();
 }

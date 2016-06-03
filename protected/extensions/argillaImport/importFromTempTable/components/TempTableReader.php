@@ -1,0 +1,49 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
+Yii::import('frontend.share.components.SqlIterator');
+
+class TempTableReader extends AbstractReader
+{
+  /**
+   * @var DataIterator
+   */
+  protected $productSqlIterator;
+
+  /**
+   * @var InterfaceAggregator
+   */
+  protected $aggregator;
+
+  protected function start()
+  {
+    $this->logger->startTimer(get_class($this));
+    $this->logger->log('Начало импорта из временных таблиц', true);
+
+    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, 1000);
+    $this->productSqlIterator->setLogger($this->logger);
+
+    $this->aggregator->start();
+  }
+
+  protected function read()
+  {
+    $this->aggregator->init();
+
+    foreach($this->productSqlIterator as $item)
+    {
+      $this->aggregator->collectData($item);
+    }
+  }
+
+  protected function finish()
+  {
+    $this->aggregator->finish();
+    $this->logger->log('Импорт из временных таблиц завершен. Время выполнения '.$this->logger->finishTimer(get_class($this)), true);
+  }
+}

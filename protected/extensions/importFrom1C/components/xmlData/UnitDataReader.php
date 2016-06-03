@@ -9,6 +9,11 @@ Yii::import('frontend.extensions.importFrom1C.components.xmlData.AbstractDataRea
 
 class UnitDataReader extends AbstractDataReader
 {
+  public function init()
+  {
+    // TODO: Implement init() method.
+  }
+
   /**
    * @param FilterXmlReader $reader
    */

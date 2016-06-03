@@ -15,10 +15,8 @@ class PriceDataReader extends AbstractDataReader
    */
   protected $productPriceInsertor;
 
-  public function __construct()
+  public function init()
   {
-    parent::__construct();
-
     $this->productPriceInsertor = $this->dbManager->createTmpProductPriceInsertor();
   }
 

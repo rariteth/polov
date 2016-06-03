@@ -1,0 +1,320 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.extensions.argillaImport.ImportManager');
+Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
+Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
+
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.*');
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
+Yii::import('frontend.share.behaviors.dao.*');
+/**
+ * Class TempTableImportTest
+ */
+class TempTableImportTest extends CDbTestCase
+{
+  protected $fixtures = array(
+    ':'.TemporaryDbManager::PRODUCT_TABLE,
+    ':'.TemporaryDbManager::PRODUCT_PARAMETER_TABLE,
+    ':'.TemporaryDbManager::PROPERTY_TABLE,
+    ':'.TemporaryDbManager::VARIANT_TABLE,
+    ':'.TemporaryDbManager::PRODUCT_PRICE_TABLE,
+    ':'.TemporaryDbManager::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.TemporaryDbManager::GROUP_TABLE,
+    ':'.TemporaryDbManager::PRODUCT_OFFER_TABLE,
+    ':'.TemporaryDbManager::PRODUCT_OFFER_PARAMETER_TABLE,
+    ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
+    ':'.DaoParametersBehavior::VARIANT_TABLE,
+    ':'.DaoParametersBehavior::PARAMETER_TABLE,
+    ':'.DaoProductBehavior::PRODUCT_TABLE,
+    ':'.DaoOfferBehavior::OFFER_TABLE,
+    ':'.DaoOfferBehavior::OFFER_PARAMETER_TABLE,
+  );
+
+  /**
+   * @var TemporaryDbManager $dbManager
+   */
+  protected $dbManager;
+
+  /**
+   * @var DaoProductBehavior $behavior
+   */
+  protected $productBehavior;
+
+  /**
+   * @var DaoParametersBehavior $parameterBehavior
+   */
+  protected $parameterBehavior;
+
+  /**
+   * @var DaoAssignmentBehavior $assignmentBehavior
+   */
+  protected $assignmentBehavior;
+
+  /**
+   * @var ImportManager
+   */
+  protected $importManager;
+
+  protected $structureTables;
+  protected $structureFields;
+  protected $structureRelation;
+
+  /**
+   * @var DummyConsoleFileLogger
+   */
+  protected $logger;
+
+  public function setUp()
+  {
+    $currentDir = dirname(__FILE__);
+
+    $fixtureManager = Yii::createComponent(array(
+      'class' => 'SFixtureManager',
+      'basePath' => $currentDir.'/fixtures/temporary'
+    ));
+    Yii::app()->setComponent('fixture', $fixtureManager, false);
+
+    $this->dbManager = new TemporaryDbManager();
+    $this->dbManager->clearTable();
+    $this->dbManager->createTable();
+
+    $this->productBehavior = new DaoProductBehavior();
+    $this->productBehavior->init();
+
+    $this->parameterBehavior = new DaoParametersBehavior();
+    $this->parameterBehavior->init();
+
+    $this->assignmentBehavior = new DaoAssignmentBehavior();
+    $this->assignmentBehavior->init();
+
+    $this->logger = new DummyConsoleFileLogger('test.log');
+    $this->importManager = new ImportManager($this->logger);
+    $this->importManager->createImport(ImportCreator::FROM_TEMPORARY_TABLES);
+
+    $aggregatorConfig = new TempTableAggregatorConfig();
+
+    foreach(array_keys($aggregatorConfig->assignmentAttributes) as $value)
+    {
+      $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
+      $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);
+      $this->structureFields[] = $value;
+    }
+
+    parent::setUp();
+  }
+
+  public function testImportProducts()
+  {
+    $this->importManager->run();
+
+    $products = Arr::indexBy($this->productBehavior->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+
+    $productBikeCube = $products['00000000-0000-0000-0000-000000000001'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000001', $productBikeCube['sync_id']);
+    $this->assertEquals('17110.00', $productBikeCube['price']);
+    $this->assertEquals('27958.00', $productBikeCube['price_old']);
+    $this->assertEquals('Велосипед Cube AIM DISC 27.5 черный (2015)', $productBikeCube['name']);
+
+    $productTrack = $products['00000000-0000-0000-0000-000000000002'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000002', $productTrack['sync_id']);
+    $this->assertEquals('Беговая дорожка', $productTrack['name']);
+
+    $productScooter = $products['00000000-0000-0000-0000-000000000003'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000003', $productScooter['sync_id']);
+    $this->assertEquals('Самокат', $productScooter['name']);
+
+    $productScooter2 = $products['00000000-0000-0000-0000-000000000004'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000004', $productScooter2['sync_id']);
+    $this->assertEquals('Самокат2', $productScooter2['name']);
+
+    $productBike3 = $products['00000000-0000-0000-0000-000000000005'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000005', $productBike3['sync_id']);
+    $this->assertEquals('Велосипед3', $productBike3['name']);
+
+    $productBikeScooter = $products['00000000-0000-0000-0000-000000000006'];
+    $this->assertEquals('00000000-0000-0000-0000-000000000006', $productBikeScooter['sync_id']);
+    $this->assertEquals('СамокатоВелосипед', $productBikeScooter['name']);
+
+    $productUpdate = $products['00000000-0000-0000-0000-000000001000'];
+    $this->assertEquals('Елка черая', $productUpdate['name']);
+
+    $bikesCatalog = $this->assignmentBehavior->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0001-0000-000000000000'));
+    $this->assertEquals('Каталог Велосипедов', $bikesCatalog['name']);
+
+    $bikes = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0002-0000-000000000000'));
+    $this->assertEquals('Велосипеды', $bikes['name']);
+
+    $scooters = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0006-0000-000000000000'));
+    $this->assertEquals('Самокаты', $scooters['name']);
+
+    $twoSuspension = $this->assignmentBehavior->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0003-0000-000000000000'));
+    $this->assertEquals('Двухподвесы', $twoSuspension['name']);
+
+    $hardtails = $this->assignmentBehavior->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0007-0000-000000000000'));
+    $this->assertEquals('Хардтеилы', $hardtails['name']);
+
+    $trainersCatalog = $this->assignmentBehavior->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0004-0000-000000000000'));
+    $this->assertEquals('Каталог Тренажеров', $trainersCatalog['name']);
+
+    $cardio = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0005-0000-000000000000'));
+    $this->assertEquals('Кардио', $cardio['name']);
+
+    $assignmentsTree = $this->assignmentBehavior->getAssignmentsTree(array());
+
+    $assignmentsArray = array();
+    foreach($assignmentsTree as $assignment)
+    {
+      $assignmentsArray[$assignment['src'].'_'.$assignment['src_id']] = $assignment['dst'].'_'.$assignment['dst_id'];
+    }
+
+    $tree1 = $assignmentsArray[$this->structureRelation[1].'_'.$bikes['id']];
+    $treeParent1 = $this->structureRelation[0].'_'.$bikesCatalog['id'];
+    $this->assertEquals($tree1, $treeParent1);
+
+    $tree2 = $assignmentsArray[$this->structureRelation[2].'_'.$twoSuspension['id']];
+    $treeParent2 = $this->structureRelation[1].'_'.$bikes['id'];
+    $this->assertEquals($tree2, $treeParent2);
+
+    $tree3 = $assignmentsArray[$this->structureRelation[1].'_'.$cardio['id']];
+    $treeParent3 = $this->structureRelation[0].'_'.$trainersCatalog['id'];
+    $this->assertEquals($tree3, $treeParent3);
+
+    $tree4 = $assignmentsArray[$this->structureRelation[1].'_'.$scooters['id']];
+    $treeParent4 = $this->structureRelation[0].'_'.$bikesCatalog['id'];
+    $this->assertEquals($tree4, $treeParent4);
+
+    $tree5 = $assignmentsArray[$this->structureRelation[2].'_'.$hardtails['id']];
+    $treeParent5 = $this->structureRelation[1].'_'.$bikes['id'];
+    $this->assertEquals($tree5, $treeParent5);
+
+    $assignments = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+
+    $pa1 = $assignments[$productBikeCube['id']];
+    $this->assertEquals($pa1[$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa1[$this->structureFields[1]], $bikes['id']);
+    $this->assertEquals($pa1[$this->structureFields[2]], $twoSuspension['id']);
+
+    $pa2 = $assignments[$productTrack['id']];
+    $this->assertEquals($pa2[$this->structureFields[0]], $trainersCatalog['id']);
+    $this->assertEquals($pa2[$this->structureFields[1]], $cardio['id']);
+
+    $pa3 = $assignments[$productScooter['id']];
+    $this->assertEquals($pa3[$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa3[$this->structureFields[1]], $scooters['id']);
+
+    $pa4 = $assignments[$productScooter2['id']];
+    $this->assertEquals($pa4[$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa4[$this->structureFields[1]], $scooters['id']);
+
+    $pa5 = $assignments[$productBike3['id']];
+    $this->assertEquals($pa5[$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa5[$this->structureFields[1]], $bikes['id']);
+    $this->assertEquals($pa5[$this->structureFields[2]], $hardtails['id']);
+
+    // множественная привязка
+    $pa6 = $assignments[$productBikeScooter['id']];
+    $this->assertEquals($pa6[0][$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa6[0][$this->structureFields[1]], $scooters['id']);
+
+    $this->assertEquals($pa6[1][$this->structureFields[0]], $bikesCatalog['id']);
+    $this->assertEquals($pa6[1][$this->structureFields[1]], $bikes['id']);
+    $this->assertEquals($pa6[1][$this->structureFields[2]], $hardtails['id']);
+
+    $paramsName = $this->parameterBehavior->getParametersNameByAttributes(array('parent' => 2), false, 'sync_id');
+
+    $paramFrameMaterial = $paramsName['00000000-0000-0000-0001-00000000000'];
+    $this->assertEquals('Материал_рамы', $paramFrameMaterial['name']);
+    $this->assertEquals('checkbox', $paramFrameMaterial['type']);
+
+    $paramBrakes = $paramsName['00000000-0000-0000-0001-00000000001'];
+    $this->assertEquals('Тормоза', $paramBrakes['name']);
+    $this->assertEquals('checkbox', $paramBrakes['type']);
+
+    $paramModel = $paramsName['00000000-0000-0000-0001-00000000003'];
+    $this->assertEquals('Модель', $paramModel['name']);
+    $this->assertEquals('text', $paramModel['type']);
+
+    $paramDiameterWheel = $paramsName['00000000-0000-0000-0001-00000000004'];
+    $this->assertEquals('Диаметр_колеса', $paramDiameterWheel['name']);
+    $this->assertEquals('checkbox', $paramDiameterWheel['type']);
+
+    $paramSex = $paramsName['00000000-0000-0000-0001-00000000005'];
+    $this->assertEquals('Пол', $paramSex['name']);
+    $this->assertEquals('checkbox', $paramSex['type']);
+
+    $variants = $this->parameterBehavior->getVariantsByAttributes(array(), false, 'sync_id');
+    $variantBrake = $variants['00000000-0000-0001-0000-00000000001'];
+    $this->assertEquals('Дисковые гидравлические', $variantBrake['name']);
+    $this->assertEquals($paramBrakes['id'], $variantBrake['param_id']);
+
+    $variantAluminium = $variants['00000000-0000-0001-0000-00000000000'];
+    $this->assertEquals('Алюминий', $variantAluminium['name']);
+    $this->assertEquals($paramFrameMaterial['id'], $variantAluminium['param_id']);
+
+    $variant2_75 = $variants['00000000-0000-0001-0000-00000000003'];
+    $this->assertEquals('27,5', $variant2_75['name']);
+    $this->assertEquals($paramDiameterWheel['id'], $variant2_75['param_id']);
+
+    $variantMan = $variants['00000000-0000-0001-0000-00000000004'];
+    $this->assertEquals('Мужской', $variantMan['name']);
+    $this->assertEquals($paramSex['id'], $variantMan['param_id']);
+
+    $variant26 = $variants['00000000-0000-0001-0000-00000000005'];
+    $this->assertEquals('26', $variant26['name']);
+    $this->assertEquals($paramDiameterWheel['id'], $variant26['param_id']);
+
+    $variant23 = $variants['00000000-0000-0001-0000-00000000006'];
+    $this->assertEquals('23', $variant23['name']);
+    $this->assertEquals($paramDiameterWheel['id'], $variant23['param_id']);
+
+    $parameters = $this->parameterBehavior->getParametersByAttributes(array(), false, 'product_id');
+    $parametersBikeCube = Arr::indexBy($parameters[$productBikeCube['id']], 'param_id');
+    $this->assertEquals($parametersBikeCube[$paramFrameMaterial['id']]['variant_id'], $variantAluminium['id']);
+    $this->assertEquals($parametersBikeCube[$paramBrakes['id']]['variant_id'], $variantBrake['id']);
+
+    //text
+    $this->assertEquals($parametersBikeCube[$paramModel['id']]['value'], 'AIM DISC 27.5');
+    $this->assertNull($parametersBikeCube[$paramModel['id']]['variant_id']);
+
+    $variantsBikeCube = Arr::indexBy($parametersBikeCube[$paramDiameterWheel['id']], 'variant_id');
+    $this->assertTrue(isset($variantsBikeCube[$variant2_75['id']]));
+    $this->assertTrue(isset($variantsBikeCube[$variant26['id']]));
+    $this->assertTrue(isset($variantsBikeCube[$variant23['id']]));
+
+    $this->assertEquals($parametersBikeCube[$paramSex['id']]['variant_id'], $variantMan['id']);
+
+    $parametersTrack = $parameters[$productTrack['id']];
+    $this->assertEquals($parametersTrack['variant_id'], $variant23['id']);
+    $this->assertEquals($parametersTrack['param_id'], $paramDiameterWheel['id']);
+
+    $this->assertTrue(empty($this->logger->testLog['warning']));
+    $this->assertTrue(empty($this->logger->testLog['error']));
+  }
+
+  public function testImportOffers()
+  {
+    $this->importManager->run();
+
+    $offerBehavior = new DaoOfferBehavior();
+    $offerBehavior->init();
+
+    $offers = $offerBehavior->getOffersByAttributes(array(), false, 'sync_id');
+    $offerBlack = $offers['00000000-0000-0000-0000-50000000001'];
+    $this->assertEquals('Велосипед3 черный', $offerBlack['name']);
+
+    $offerBlue = $offers['00000000-0000-0000-0000-50000000002'];
+    $this->assertEquals('Велосипед3 синий', $offerBlue['name']);
+  }
+
+  public function tearDown()
+  {
+    parent::tearDown();
+  }
+}

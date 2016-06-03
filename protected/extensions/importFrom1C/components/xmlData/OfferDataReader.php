@@ -25,10 +25,8 @@ class OfferDataReader extends AbstractDataReader
    */
   protected $offerCharacteristicInsertor;
 
-  public function __construct()
+  public function init()
   {
-    parent::__construct();
-
     $this->offerInsertor = $this->dbManager->createTmpOfferInsertor();
     $this->offerParameterInsertor = $this->dbManager->createTmpOfferParameterInsertor();
     $this->offerCharacteristicInsertor = $this->dbManager->createTmpOfferCharacteristicsInsertor();
@@ -79,7 +77,7 @@ class OfferDataReader extends AbstractDataReader
         'offer_id' => $offerId,
         'property_id' => Arr::get($parameter, 'id'),
         'property_value' => $value,
-        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w/", $value)
+        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|true|false/", $value)
       ));
     }
     $this->offerParameterInsertor->save();

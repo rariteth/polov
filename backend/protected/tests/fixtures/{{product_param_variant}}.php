@@ -5,5 +5,5 @@
  */
 
 return array(
-  'variant1' => array('id' => '1', 'param_id' => '4', 'value' => 'test_value'),
+  'variant1' => array('id' => '1', 'param_id' => '6', 'value' => 'test_value'),
 );

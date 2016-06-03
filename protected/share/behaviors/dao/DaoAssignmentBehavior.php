@@ -1,0 +1,143 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
+
+class DaoAssignmentBehavior extends AbstractDaoBehavior
+{
+  const PRODUCT_ASSIGNMENT_TABLE = '{{product_assignment}}';
+
+  const PRODUCT_TREE_ASSIGNMENT_TABLE = '{{product_tree_assignment}}';
+
+  const PRODUCT_SECTION_TABLE = '{{product_section}}';
+
+  const PRODUCT_TYPE_TABLE = '{{product_type}}';
+
+  const PRODUCT_CATEGORY_TABLE = '{{product_category}}';
+
+  const PRODUCT_COLLECTION_TABLE = '{{product_collection}}';
+
+  const PRODUCT_SUBTYPE_TABLE = '{{product_subtype}}';
+
+  protected $assignments;
+
+  /**
+   * @param $table
+   * @param $attributes
+   * @param bool $useCache
+   *
+   * @return mixed
+   */
+  public function getStructureElement($table, $attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getOneRecord($table, $criteria, $useCache);
+  }
+
+  /**
+   * @param $table
+   * @param $data
+   *
+   * @return mixed
+   */
+  public function insertStructureElement($table, $data)
+  {
+    return $this->insertData($table, $data);
+  }
+
+  /**
+   * @param $attributes
+   * @param bool $useCache
+   *
+   * @return array
+   */
+  public function getAssignmentsTree($attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getAllRecords(self::PRODUCT_TREE_ASSIGNMENT_TABLE, $criteria, $useCache);
+  }
+
+  public function saveAssignmentTree($data)
+  {
+    return $this->insertData(self::PRODUCT_TREE_ASSIGNMENT_TABLE, $data);
+  }
+
+  public function saveAssignment($data)
+  {
+    return $this->insertData(self::PRODUCT_ASSIGNMENT_TABLE, $data);
+  }
+
+  public function getVisibleAssignments(CDbCriteria $defaultCriteria = null)
+  {
+    $defaultCriteria = is_null($defaultCriteria) ? new CDbCriteria() : $defaultCriteria;
+    $defaultCriteria->addCondition('a.visible = 1');
+    $defaultCriteria->addCondition('product.visible = 1');
+
+    return $this->getAssignments($defaultCriteria);
+  }
+
+  public function getAssignments(CDbCriteria $defaultCriteria = null)
+  {
+    $criteria = $this->buildCriteria($defaultCriteria);
+
+    $key = md5(serialize($criteria->toArray()));
+
+    if( !isset($this->assignments[$key]) )
+    {
+      $this->assignments[$key] = $this->getAssignmentsRaw($criteria, 'a');
+    }
+
+    return $this->assignments[$key];
+  }
+
+  public function getAssignmentsRaw(CDbCriteria $criteria, $alias = 't')
+  {
+    $command = Yii::app()->db->commandBuilder->createFindCommand(self::PRODUCT_ASSIGNMENT_TABLE, $criteria, $alias);
+
+    return $command->queryAll();
+  }
+
+  public function clearAssignmentsCache()
+  {
+    $this->assignments = null;
+  }
+
+  private function buildCriteria(CDbCriteria $defaultCriteria = null)
+  {
+    $criteria = new CDbCriteria(array('distinct' => true));
+
+    $criteria->select = array(
+      'a.section_id, a.collection_id, a.category_id, a.type_id, a.subtype_id',
+      'section.name AS section_name, section.url AS section_url, section.img AS section_img, section.position AS section_position',
+      'type.name AS type_name, type.url AS type_url, type.position AS type_position',
+      'subtype.name AS subtype_name, subtype.url AS subtype_url, subtype.position AS sub_type_position',
+      'category.name AS category_name, category.url AS category_url, category.img AS category_img, category.show_in_menu AS category_show_in_menu',
+      'collection.name AS collection_name, collection.url AS collection_url, collection.img AS collection_img, collection.position AS collection_position',
+    );
+
+    $join = array(
+      'section' => self::PRODUCT_SECTION_TABLE,
+      'type' => self::PRODUCT_TYPE_TABLE,
+      'subtype' => self::PRODUCT_SUBTYPE_TABLE,
+      'category' => self::PRODUCT_CATEGORY_TABLE,
+      'collection' => self::PRODUCT_COLLECTION_TABLE,
+      'product' => DaoProductBehavior::PRODUCT_TABLE,
+    );
+
+    array_walk($join, function(&$value, $key) {
+      $value = PHP_EOL.'LEFT OUTER JOIN `'.$value.'` AS '.$key.' ON '.$key.'.id = a.'.$key.'_id';
+    });
+
+    $criteria->join = implode(" ", $join);
+    $criteria->distinct = true;
+
+    if( $defaultCriteria !== null )
+      $criteria->mergeWith($defaultCriteria);
+
+    return $criteria;
+  }
+}

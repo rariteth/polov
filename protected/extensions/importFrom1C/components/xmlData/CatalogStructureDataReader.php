@@ -20,10 +20,8 @@ class CatalogStructureDataReader extends AbstractDataReader
 
   protected $type;
 
-  public function __construct()
+  public function init()
   {
-    parent::__construct();
-
     $this->groupInsertor = $this->dbManager->createTmpGroupInsertor();
   }
 

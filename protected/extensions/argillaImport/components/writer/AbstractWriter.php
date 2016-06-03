@@ -1,0 +1,43 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+abstract class AbstractWriter extends AbstractLogClass implements InterfaceWriter
+{
+  /**
+   * @var AbstractWriterConfig
+   */
+  protected $config;
+
+  protected $data;
+
+  public function setConfig(AbstractWriterConfig $config)
+  {
+    $this->config = $config;
+  }
+
+  final public function writeData(array $data)
+  {
+    $preparedData = $this->prepareData($data);
+
+    foreach($preparedData as $item)
+    {
+      try
+      {
+        $this->writeItem($item);
+      }
+      catch(WarningException $e)
+      {
+        $this->logger->warning($e->getMessage().' uniqueAttribute = '.$item[$this->config->getUniqueAttribute()]);
+      }
+    }
+  }
+
+  protected abstract function prepareData(array $data);
+
+  protected abstract function writeItem(array $itemData);
+
+}

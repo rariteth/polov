@@ -5,5 +5,5 @@
  */
 
 return array(
-  'asgn1' => array('param_id' => 3, 'section_id' => 3),
+  'asgn1' => array('param_id' => 5, 'section_id' => 3),
 );

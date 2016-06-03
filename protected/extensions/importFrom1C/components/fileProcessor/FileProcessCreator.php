@@ -33,6 +33,8 @@ class FileProcessCreator implements FileProcessCreatorInterface
       return new PricesFileProcessor($this->logger);
     else if( $this->isOffersFile($file) )
       return new OffersFileProcessor($this->logger);
+    else if( $this->isRestsFile($file) )
+      return new RestsFileProcessor($this->logger);
 
     throw new WarningException("Не известный файл ".$file);
   }
@@ -52,4 +54,8 @@ class FileProcessCreator implements FileProcessCreatorInterface
     return strpos($file, 'prices') !== false ;
   }
 
+  private function isRestsFile($file)
+  {
+    return strpos($file, 'rests') !== false ;
+  }
 }

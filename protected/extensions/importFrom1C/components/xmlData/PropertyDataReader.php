@@ -23,10 +23,8 @@ class PropertyDataReader extends AbstractDataReader
 
   protected $parentSectionId;
 
-  public function __construct()
+  public function init()
   {
-    parent::__construct();
-
     $this->propertyInsertor = $this->dbManager->createTmpPropertyInsertor();
     $this->variantInsertor = $this->dbManager->createTmpVariantInsertor();
   }
@@ -49,7 +47,7 @@ class PropertyDataReader extends AbstractDataReader
 
     $this->currentProperty = $data;
 
-    $this->propertyInsertor->addAttributes($data, 'id');
+    $this->propertyInsertor->addAttributes($data);
     $this->propertyInsertor->save();
   }
 

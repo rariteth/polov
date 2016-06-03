@@ -28,7 +28,7 @@ class XmlHelper
 
   /**
    * @param string $elementName
-   * @param DOMElement $node
+   * @param DOMElement|DOMNode $node
    *
    * @return string
    */
@@ -42,6 +42,7 @@ class XmlHelper
   }
 
   /**
+   * Возврвщает значения $elements первого уровня из $node
    * @param array $elements
    * @param DOMElement $node
    *
@@ -98,6 +99,26 @@ class XmlHelper
     return null;
   }
 
+  /**
+   *
+   * Возвращает список атрибутов 3-го уровня
+   * @param $parentElementName
+   * @param array $attributes
+   * @param $node
+   *
+   * @return array
+   *
+   * Пример:
+   * XmlHelper::getElementsListFromParent('ЗначенияСвойств', array('id' => 'Ид', 'value' => 'Значение'), $node)
+   * вернет array(0 => array('id' => '82e54090-7163-11e4-80fc-448a5b5dd583', 'value' => 'EUROFIT Encore ECU 7'))
+   * из:
+   * <ЗначенияСвойств>
+   *   <ЗначенияСвойства>
+   *     <Ид>82e54090-7163-11e4-80fc-448a5b5dd583</Ид>
+   *     <Значение>EUROFIT Encore ECU 7</Значение>
+   *  </ЗначенияСвойства>
+   * </ЗначенияСвойств>
+   */
   public static function getElementsListFromParent($parentElementName, $attributes = array('id' => 'Ид', 'value' => 'Значение'), $node)
   {
     $elementsList = array();

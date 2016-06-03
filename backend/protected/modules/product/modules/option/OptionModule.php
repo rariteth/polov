@@ -9,7 +9,7 @@ Yii::import('backend.modules.product.ProductModule');
 
 class OptionModule extends ProductModule
 {
-  public $enabled = false;
+  public $enabled = true;
 
   public $defaultController = 'BOption';
 }

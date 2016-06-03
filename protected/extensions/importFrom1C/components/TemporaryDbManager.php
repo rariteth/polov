@@ -31,9 +31,29 @@ class TemporaryDbManager
 
   const GROUP_TABLE = '{{__group}}';
 
+  const REST_TABLE = '{{__rest}}';
+
+  const WAREHOUSE_TABLE = '{{__warehouse}}';
+
+  /**
+   * @var CDbCommandBuilder
+   */
+  private $builder;
+
+  /**
+   * @var CDbSchema
+   */
+  private $schema;
+  
+  public function __construct()
+  {
+    $this->builder = Yii::app()->db->commandBuilder;
+    $this->schema =  Yii::app()->db->schema;
+  }
+
   public function createTable()
   {
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'fullName' => 'VARCHAR(500)',
@@ -46,52 +66,62 @@ class TemporaryDbManager
       'type' => 'VARCHAR(255)',
       'code' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-    $sqlIndex = Yii::app()->db->schema->createIndex('id_primary', self::PRODUCT_TABLE, 'id', true);
-    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id_primary', self::PRODUCT_TABLE, 'id', true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::GROUP_TABLE, array(
+    $sql = $this->schema->createTable(self::GROUP_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id', self::GROUP_TABLE, 'id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PROPERTY_TABLE, array(
+    $sql = $this->schema->createTable(self::PROPERTY_TABLE, array(
       'id' => 'VARCHAR(255)',
-      'parent_section_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id__name__type', self::PROPERTY_TABLE, array('id', 'name', 'type'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::VARIANT_TABLE, array(
+    $sql = $this->schema->createTable(self::VARIANT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-    $sqlIndex = Yii::app()->db->schema->createIndex('id__parent', self::VARIANT_TABLE, array('id', 'parent'), true);
-    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id__parent', self::VARIANT_TABLE, array('id', 'parent'));
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('id_primary', self::VARIANT_TABLE, 'id', true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_ASSIGNMENT_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_ASSIGNMENT_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'group_id' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id_primary', self::PRODUCT_ASSIGNMENT_TABLE, 'product_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PARAMETER_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_PARAMETER_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-    $sqlIndex = Yii::app()->db->schema->createIndex('product_id__property_id__property_value', self::PRODUCT_PARAMETER_TABLE, array('product_id', 'property_id', 'property_value'), true);
-    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_PRICE_TABLE, array(
+/*    $sqlIndex = $this->schema->createIndex('product_id__property_id__property_value', self::PRODUCT_PARAMETER_TABLE, array('product_id', 'property_id', 'property_value'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();*/
+
+    $sqlIndex = $this->schema->createIndex('id', self::PRODUCT_PARAMETER_TABLE, 'product_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+
+    $sql = $this->schema->createTable(self::PRODUCT_PRICE_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'offer_id' => 'VARCHAR(255)',
       'price_view' => 'VARCHAR(255)',
@@ -99,67 +129,115 @@ class TemporaryDbManager
       'unit_price' => 'VARCHAR(255)',
       'currency' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('product_id', self::PRODUCT_PRICE_TABLE, 'product_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_PRICE_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id__product_id__price_type', self::PRODUCT_PRICE_TABLE, array('product_id', 'offer_id', 'price_type'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'product_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'barcode' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('product_id', self::PRODUCT_OFFER_TABLE, 'product_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('product_id__offer_id', self::PRODUCT_OFFER_TABLE, array('offer_id', 'product_id'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-    $sqlIndex = Yii::app()->db->schema->createIndex('offer_id__property_id__property_value', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id', 'property_value'), true);
-    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id__property_id__property_value', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id', 'property_value'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('property_id', self::PRODUCT_OFFER_PARAMETER_TABLE, 'property_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_PARAMETER_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('property_id__offer_id', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id'));
+    $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = Yii::app()->db->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array(
+    $sql = $this->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
-    $sqlIndex = Yii::app()->db->schema->createIndex('offer_id__name__value', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array('offer_id', 'name', 'value'), true);
-    Yii::app()->db->commandBuilder->createSqlCommand($sqlIndex)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id__name__value', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array('offer_id', 'name', 'value'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+
+    $sql = $this->schema->createTable(self::REST_TABLE, array(
+      'product_id' => 'VARCHAR(255)',
+      'offer_id' => 'VARCHAR(255)',
+      'warehouse_id' => 'VARCHAR(255)',
+      'amount' => 'VARCHAR(255)',
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('product_id__offer_id__warehouse_idt', self::REST_TABLE, array('product_id', 'offer_id', 'warehouse_id'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('product_id', self::REST_TABLE, 'product_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_id', self::REST_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+
+    $sql = $this->schema->createTable(self::WAREHOUSE_TABLE, array(
+      'id' => 'VARCHAR(255)',
+      'name' => 'VARCHAR(255)',
+    ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
+    $this->builder->createSqlCommand($sql)->execute();
+    $sqlIndex = $this->schema->createIndex('id', self::WAREHOUSE_TABLE, 'id', true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
   }
 
   public function clearTable()
   {
     $sql = $this->dropTableIfExist(self::PRODUCT_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::GROUP_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PROPERTY_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::VARIANT_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_ASSIGNMENT_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_PARAMETER_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_PRICE_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_PARAMETER_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE);
-    Yii::app()->db->commandBuilder->createSqlCommand($sql)->execute();
+    $this->builder->createSqlCommand($sql)->execute();
+
+    $sql = $this->dropTableIfExist(self::REST_TABLE);
+    $this->builder->createSqlCommand($sql)->execute();
+
+    $sql = $this->dropTableIfExist(self::WAREHOUSE_TABLE);
+    $this->builder->createSqlCommand($sql)->execute();
   }
 
   /**
@@ -184,7 +262,7 @@ class TemporaryDbManager
    */
   public function createTmpPropertyInsertor()
   {
-    return new ManyRecordInserter(self::PROPERTY_TABLE, 500);
+    return new ManyRecordInserter(self::PROPERTY_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -216,7 +294,7 @@ class TemporaryDbManager
    */
   public function createTmpProductPriceInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_PRICE_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_PRICE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -224,7 +302,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_TABLE, 500);
+    return new ManyRecordInserter(self::PRODUCT_OFFER_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -241,6 +319,22 @@ class TemporaryDbManager
   public function createTmpOfferCharacteristicsInsertor()
   {
     return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createTmpRestsInsertor()
+  {
+    return new ManyRecordInserter(self::REST_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createTmpWarehouseInsertor()
+  {
+    return new ManyRecordInserter(self::WAREHOUSE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   public function findProductPrices(array $idList, $type = 'Розница')
@@ -288,14 +382,30 @@ class TemporaryDbManager
     return $this->find(self::PROPERTY_TABLE, $criteria, 'id');
   }
 
+  public function findProductOffers(array $idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $idList);
+
+    return Arr::indexBy($this->find(self::PRODUCT_OFFER_TABLE, $criteria), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+  }
+
+  public function findProductOfferParameters(array $idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('offer_id', $idList);
+
+    return Arr::indexBy($this->find(self::PRODUCT_OFFER_PARAMETER_TABLE, $criteria), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+  }
+
   private function find($table, $criteria, $groupByField = null)
   {
-    $command = Yii::app()->db->commandBuilder->createFindCommand($table, $criteria);
+    $command = $this->builder->createFindCommand($table, $criteria);
     return $groupByField ?  Arr::indexBy($command->queryAll(), $groupByField) : $command->queryAll();
   }
 
   private function dropTableIfExist($table)
   {
-    return "DROP TABLE IF EXISTS ".Yii::app()->db->schema->quoteTableName($table);
+    return "DROP TABLE IF EXISTS ".$this->schema->quoteTableName($table);
   }
 }

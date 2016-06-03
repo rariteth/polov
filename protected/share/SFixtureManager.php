@@ -13,7 +13,11 @@ class SFixtureManager extends CDbFixtureManager
 {
   public function init()
   {
-    $this->basePath = Yii::getPathOfAlias($this->basePath ? $this->basePath : 'backend.tests.fixtures');
+    if( $this->basePath === null )
+      $this->basePath = Yii::getPathOfAlias('backend.tests.fixtures');
+    else if( strpos($this->basePath, '.') !== false )
+      $this->basePath = Yii::getPathOfAlias($this->basePath);
+
     parent::init();
   }
 

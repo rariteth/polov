@@ -9,5 +9,5 @@ class FormLayouts
 {
   const FORM_LAYOUT = "{title}\n{elements}\n{description}\n<div class=\"form-submit\">{buttons}</div>\n";
 
-  const ELEMENTS_LAYOUT = '<div class="form-row m20">{label}<div class="form-field">{input}{hint}{error}</div></div>';
+  const ELEMENTS_LAYOUT = '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{hint}{error}</div></div>';
 }

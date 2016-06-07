@@ -7,13 +7,107 @@
   display: none;
   position: absolute;
   background: $body-bg;
-  z-index: 333;
+  z-index: 9999;
+  padding: 25px;
+  border: 1px solid $blue;
+  @include borderbox;
+  max-width: 100%;
 }
 
 .popup--close {
-  @include size(40px);
+  @include size(60px);
   @include position(absolute, 0 0 null null);
   cursor: pointer;
+  background: url(/i/remove-cross-big.png) no-repeat 50%;
+}
+
+.popup--caption {
+  padding-right: 35px;
+}
+
+@media only screen and (max-width: $mobile-width) {
+  .mobile-full-size-popup {
+    background: $white;
+    z-index: 9999;
+    display: none;
+    position: fixed;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    margin: 0;
+  }
+}
+
+
+// Features popup
+
+.product-features-popup {
+  background: $black;
+  color: $white;
+  max-width: 860px;
+
+  .popup--caption {
+    margin-bottom: 1rem;
+
+    span {
+      display: inline-block;
+      padding: 0 7px 5px;
+      border-bottom: 2px solid $blue;
+      font-size: 1.11rem;
+      font-weight: $light;
+    }
+  }
+
+  .popup-features-container {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      @include flexbox;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      @include borderbox;
+      width: 50%;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      @include flexbox;
+      align-items: center;
+
+      &:nth-child(2) ~ .feature {
+        border-top: 2px solid #13384a;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        &:nth-child(2) {
+          border-top: 2px solid #13384a;
+        }
+      }
+
+      &:nth-child(odd) {
+        padding-right: 12px;
+      }
+
+      &:nth-child(even) {
+        padding-left: 12px;
+      }
+    }
+
+    .feature--icon {
+      @include size(46px 48px);
+      min-width: 46px;
+      line-height: 48px;
+      text-align: center;
+      border: 1px solid #c6c6c6;
+    }
+
+    .feature--text {
+      font-size: .77rem;
+      line-height: 1.5;
+      font-weight: $light;
+      margin-left: 20px;
+    }
+  }
 }
 
 
@@ -37,6 +131,11 @@
     transition: all .25s ease;
     visibility: hidden;
     min-width: 180px;
+
+    @media only screen and (max-width: $mobile-width) {
+      left: 50%;
+      @include transform(translateX(-50%));
+    }
   }
 
   &:hover:after {

@@ -10,11 +10,32 @@
   transition: all .25s ease;
 }
 
+.black-btn {
+  background: $black;
+  border: 1px solid $black;
+  color: $white;
+
+  &:hover {
+    background: $white;
+    color: $black;
+  }
+}
+
 .gray-btn {
   background: #e7e7e7;
 
   &:hover {
     background: darken(#e7e7e7, 10);
+  }
+}
+
+.dark-gray-btn {
+  background: #b4b4b4;
+  color: $white;
+
+  &:hover {
+    background: darken(#b4b4b4, 10);
+    color: $white;
   }
 }
 
@@ -56,6 +77,16 @@
   }
 }
 
+.black-contour-btn {
+  border: 2px solid $black;
+  color: $black;
+
+  &:hover {
+    background: $black;
+    color: $white;
+  }
+}
+
 .thick-border {
   border-width: 1px;
 }
@@ -86,14 +117,80 @@
   }
 }
 
+.prev-btn {
+  &:before {
+    content: url(/i/pager-prev.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .2rem;
+    line-height: 1;
+  }
+
+  &:hover {
+    &:before {
+      content: url(/i/pager-prev-white.png);
+    }
+  }
+}
+
+.next-btn {
+  &:after {
+    content: url(/i/pager-next.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: .2rem;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  &:hover {
+    &:after {
+      content: url(/i/pager-next-white.png);
+    }
+  }
+}
+
+.save-btn {
+  padding: 0 1rem 0 .5rem;
+
+  &:before {
+    content: url(/i/save-icon.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .65rem;
+    margin-top: .1rem;
+    line-height: 1;
+  }
+}
+
+.exit-btn {
+  &:before {
+    content: url(/i/exit-icon.png);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: .65rem;
+    margin-top: .1rem;
+    line-height: 1;
+  }
+}
+
 // Sizes
 
 .wide-btn {
   width: 100%;
 }
 
+.w150btn {
+  width: 150px;
+}
+
 .w142btn {
   width: 142px;
+}
+
+.h31btn {
+  height: 31px;
+  line-height: 31px;
 }
 
 .h33btn {
@@ -104,6 +201,11 @@
 .h36btn {
   height: 36px;
   line-height: 36px;
+}
+
+.h52btn {
+  height: 52px;
+  line-height: 52px;
 }
 
 .h70btn {
@@ -125,6 +227,10 @@
 
 .p30btn {
   padding: 0 30px;
+}
+
+.p40btn {
+  padding: 0 40px;
 }
 
 

@@ -62,7 +62,7 @@ class UserProfileController extends FController
 
     $userForm = new FForm('UserData', Yii::app()->user->data);
     $userForm['profile']->model = Yii::app()->user->profile;
-    $userForm['profile']->elements['birthday']->form = $userForm['profile'];
+    // $userForm['profile']->elements['birthday']->form = $userForm['profile'];
     $userForm->ajaxValidation();
 
     if( Yii::app()->request->isAjaxRequest && $userForm->save() )
@@ -168,20 +168,29 @@ class UserProfileController extends FController
   {
     $menu = array(
       array(
+        'label' => 'История ваших заказов',
+        'url' => array('userProfile/historyOrders'),
+        'itemOptions' => array('class' => 'profile-history-icon')
+      ),
+      array(
+        'label' => 'Просмотренные товары',
+        'url' => '',
+        'itemOptions' => array('class' => 'profile-seen-icon')
+      ),
+      array(
+        'label' => 'Избранное',
+        'url' => '',
+        'itemOptions' => array('class' => 'profile-fav-icon')
+      ),
+      array(
         'label' => 'Личные данные',
-        'url' => array('userProfile/data')
+        'url' => array('userProfile/data'),
+        'itemOptions' => array('class' => 'profile-data-icon')
       ),
       array(
-        'label' => 'История заказов',
-        'url' => array('userProfile/historyOrders')
-      ),
-          array(
-            'label' => 'Мои социальный сети',
-            'url' => array('userProfile/social')
-          ),
-      array(
-        'label' => 'Сменить пароль',
-        'url' => array('userProfile/changePassword')
+        'label' => 'Документы и счета',
+        'url' => '',
+        'itemOptions' => array('class' => 'profile-documents-icon')
       ),
     );
 

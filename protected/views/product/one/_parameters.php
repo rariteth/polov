@@ -15,24 +15,22 @@
       <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption">Характеристики</div>
 
       <div class="mobile-toggler--body">
-        <div class="group normal-m">
-          <?php foreach(Arr::divide($parameters, 2) as $i => $part) { ?>
-          <div class="<?php echo $i == 0 ? 'l' : 'r'?>-main">
-            <table class="params-table">
-              <?php foreach($part as $parameter) { ?>
-              <tr>
-                <th><?php echo $parameter->name?>:</th>
-                <td><?php echo $parameter->value?></td>
-              </tr>
-              <?php } ?>
-            </table>
-          </div>
-          <?php } ?>
+        <div class="normal-m">
+          <table class="params-table normal-m" id="card-params">
+            <?php foreach($parameters as $parameter) { ?>
+            <tr>
+              <th><?php echo $parameter->name?>:</th>
+              <td><?php echo $parameter->value?></td>
+            </tr>
+            <?php } ?>
+          </table>
         </div>
 
-        <div class="text-center">
-          <a href="" class="btn gray-contour-btn h36btn p15btn s15 light js-card-params-toggler">Все характеристики</a>
-        </div>
+        <?php if ( sizeof($parameters) > 5 ) { ?>
+          <div class="text-center not-mobile">
+            <a href="#card-params" class="btn gray-contour-btn h36btn p15btn s15 light js-card-params-toggler">Все характеристики</a>
+          </div>
+        <?php } ?>
       </div>
     </div>
   </div>

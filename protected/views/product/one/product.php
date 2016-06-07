@@ -14,37 +14,184 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
-
-  <div class="s15 m3">арт. 32323</div>
-
-  <div class="group half-m">
-    <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 uppercase inline'))?>
-
-    <div class="product--icons inline">
-      <?php if( $model->novelty ) { ?>
-        <span class="simple-icon new">new</span>
-      <?php } ?>
-      <?php if( $model->spec ) { ?>
-        <span class="simple-icon leader">хит</span>
-      <?php } ?>
-      <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-        <span class="simple-icon sale">sale</span>
-      <?php } ?>
-    </div>
-  </div>
 </div>
 
 <div class="wrapper level-1-paddings">
-  <div class="product-card group extended-m">
-    <div class="product-card--image-block">
-      <?php if( $image = $model->getImage() ) { ?>
-        <a href="<?php echo $image?>" class="product-card--main-image js-zoom">
-          <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
-        </a>
-      <?php } ?>
+  <div class="product-card group normal-m">
+    <div class="product-card--image-block js-gallery">
+      <div class="group half-m">
+        <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 uppercase medium half-m'))?>
 
-      <div class="normal-m not-mobile">
-        <a href="" class="product-features-link js-toggle-product-features">Показать особенности</a>
+        <div class="s15">
+          арт. 32323
+
+          <div class="product--icons inline">
+            <?php if( $model->novelty ) { ?>
+              <span class="simple-icon new">new</span>
+            <?php } ?>
+            <?php if( $model->spec ) { ?>
+              <span class="simple-icon leader">хит</span>
+            <?php } ?>
+            <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
+              <span class="simple-icon sale">sale</span>
+            <?php } ?>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card--main-image-container">
+        <div class="product-card--features js-card-features" style="display: none">
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-1.png" alt=""></a>
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-2.png" alt=""></a>
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-3.png" alt=""></a>
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-4.png" alt=""></a>
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-5.png" alt=""></a>
+          <a href="#features-popup" class="feature js-overlay"><img src="/f/images/feature-6.png" alt=""></a>
+        </div>
+
+        <div class="popup product-features-popup" id="features-popup">
+          <span class="popup--close js-popup-close"></span>
+
+          <div class="popup--caption">
+            <span>Важнейшие преимущества модели</span>
+          </div>
+
+          <div class="popup-features-container">
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-1.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Прочная стальная рама была создана с учетом особенностей, благодаря которым женщины чувствуют себя в седле более уверенно и естественно.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-2.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Прочная стальная рама была создана с учетом особенностей, благодаря которым женщины чувствуют себя в седле более уверенно и естественно.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-3.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят для городских и пригородных условий.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-4.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят для городских и пригородных условий.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-5.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Тормоз задний ножной, 1-скоростной режим. Это добавляет велосипеду надежность и простоту в использовании.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-6.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Тормоз задний ножной, 1-скоростной режим. Это добавляет велосипеду надежность и простоту в использовании.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-7.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с регулируемым подъемом, благодаря чему велосипед имеет повышенную комфортабельность.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-8.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с регулируемым подъемом, благодаря чему велосипед имеет повышенную комфортабельность.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-9.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Модель оснащена длинными крыльями, подножкой, защитой цепи и педалями с отражателями.
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature--icon">
+                <img src="/f/images/white-feature-10.png" alt="" />
+              </div>
+              <div class="feature--text">
+                Модель оснащена длинными крыльями, подножкой, защитой цепи и педалями с отражателями.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <?php if( $image = $model->getImage() ) { ?>
+          <div class="product-card--main-image-wrapper">
+            <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
+              <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
+            </a>
+
+            <div class="js-card-features" style="display: none">
+              <span class="feature-point js-feature-point" style="top: 38%; left: 81%">
+                <span>
+                  <span class="close js-feature-point-close"></span>
+                  Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят для городских и пригородных условий.
+                </span>
+              </span>
+
+              <span class="feature-point js-feature-point" style="top: 8%; left: 43%">
+                <span>
+                  <span class="close js-feature-point-close"></span>
+                  Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с регулируемым подъемом, благодаря чему велосипед имеет повышенную комфортабельность.
+                </span>
+              </span>
+            </div>
+          </div>
+        <?php } ?>
+      </div>
+
+      <div class="normal-m group">
+        <a href="#" class="not-mobile fl product-features-link js-toggle-product-features"><span>Показать особенности</span><span>Скрыть особенности</span></a>
+
+        <?php if( $images = $model->getImages('gallery') ) { ?>
+          <div class="text-center">
+            <div class="product-card--gallery">
+              <div class="js-card-gallery-slider">
+                <?php foreach($images as $image) { ?>
+                  <a href="<?php echo $image?>" class="item js-gallery-item">
+                    <img src="<?php echo $image->pre?>" alt="" />
+                  </a>
+                <?php } ?>
+              </div>
+              <span class="tos-prev" id="card-gallery-prev"></span>
+              <span class="tos-next" id="card-gallery-next"></span>
+            </div>
+          </div>
+        <?php } ?>
       </div>
 
       <div class="product-card--shop-features not-mobile">
@@ -116,27 +263,27 @@
             </div>
           </div>
 
-          <div class="normal-m">
+          <div class="extended-m">
             <div class="product-card--sizes-label light m5">Выберите размер рамы:</div>
             <div class="tabs-content">
               <div class="tabs-panel" id="sizes-tab-1">
                 <div class="product-card--sizes js-size-toggler">
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
                   <span class="size"><span class="bb">24""</span> (197-207 см)</span>
+                  <span class="size"><span class="bb">22""</span> (185-200 см)</span>
+                  <span class="size"><span class="bb">20""</span> (175-190 см)</span>
+                  <span class="size"><span class="bb">18""</span> (165-180 см)</span>
+                  <span class="size"><span class="bb">17""</span> (155-170 см)</span>
+                  <span class="size"><span class="bb">16""</span> (145-160 см)</span>
                 </div>
                 <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
               </div>
 
               <div class="tabs-panel" id="sizes-tab-2">
                 <div class="product-card--sizes js-size-toggler">
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>,
                   <span class="size"><span class="bb">24""</span> (197-207 см)</span>
+                  <span class="size"><span class="bb">22""</span> (185-200 см)</span>
+                  <span class="size"><span class="bb">20""</span> (175-190 см)</span>
+                  <span class="size"><span class="bb">18""</span> (165-180 см)</span>
                 </div>
                 <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
               </div>
@@ -144,8 +291,8 @@
           </div>
 
           <div class="product-card--buttons group">
-            <a href="" class="btn green-btn h70btn wide-btn s36 bb uppercase buy-btn">Купить</a>
-            <a href="" class="btn green-contour-btn h36btn wide-btn s19 one-click-btn"><span>Купить<br class="only-mobile" /> в 1 клик</span></a>
+            <?php echo $this->basket->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'btn green-btn h70btn wide-btn s36 light buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+            <a href="#fast-order-popup-basket" class="btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay"><span>Купить<br class="only-mobile" /> в 1 клик</span></a>
           </div>
         </div>
 

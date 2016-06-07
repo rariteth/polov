@@ -131,12 +131,13 @@ body {
   font-size: 2rem;
 
   @media only screen and (max-width: $mobile-width) {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
 }
 
 .h2 {
-  font-size: 1.515rem;
+  font-size: 1.27rem;
+  font-weight: $light;
 }
 
 .h3 {
@@ -207,6 +208,10 @@ a.nova, .nova a {
   }
 }
 
+a[href^="tel:"] {
+  text-decoration: none;
+}
+
 .is-desktop {
   a[href^="tel:"] {
     cursor: text;
@@ -217,7 +222,7 @@ a.nova, .nova a {
 
 // Sizes
 
-@for $i from 11 through 36 {
+@for $i from 10 through 36 {
   .s#{$i} {
     font-size: #{1px / $font-size * $i}rem;
     line-height: $line-height;
@@ -314,6 +319,10 @@ a.nova, .nova a {
   text-align: right;
 }
 
+.indent25 {
+  padding-left: 25px;
+}
+
 
 // Word wrap
 
@@ -327,11 +336,13 @@ a.nova, .nova a {
 .text-container {
   @include clearfix;
 
-  .h1, .h2, .h3,
-  .h4, p, ul, ol, hr {
-    + .h1, + .h2, + .h3,
-    + .h4, + p, + ul, + ol + hr {
-      margin-top: 1em;
+  &:not(.infopage-text-container) {
+    .h1, .h2, .h3,
+    .h4, p, ul, ol, hr {
+      + .h1, + .h2, + .h3,
+      + .h4, + p, + ul, + ol + hr {
+        margin-top: 1em;
+      }
     }
   }
 
@@ -359,6 +370,39 @@ a.nova, .nova a {
     }
   }
 }
+
+.infopage-text-container {
+  font-size: .77rem;
+  line-height: 2;
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: 1.2;
+  }
+
+  ul {
+    li {
+      padding-left: 25px;
+      position: relative;
+      list-style: none;
+      margin-bottom: .75em;
+
+      &:before {
+        content: '';
+        display: block;
+        @include size(15px 27px);
+        background: url(/i/list-mark.png) no-repeat 50%;
+        @include position(absolute, -.2em null null 0);
+      }
+    }
+  }
+
+  hr {
+    background: #e7e7e7;
+    height: 2px;
+    margin: 2em 0;
+  }
+}
+
 
 // HR
 

@@ -37,7 +37,7 @@ class FCollectionUI extends FCollection
 
   protected $classAdd = 'to-{keyCollection}';
 
-  protected $classAlreadyInCollection = 'already-in-{keyCollection}';
+  protected $classAlreadyInCollection = 'active';
 
   protected $classRemove = 'remove-{keyCollection}';
 

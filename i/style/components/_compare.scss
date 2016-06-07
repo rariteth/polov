@@ -1,0 +1,142 @@
+
+/*   -=========== Compare ===========-   */
+
+.compare {
+  @include clearfix;
+}
+
+.compare-table {
+  table {
+    table-layout: fixed;
+  }
+
+  &.params-half {
+    @include borderbox;
+    padding-left: 20px;
+    width: 350px;
+    float: left;
+    background: $light-gray;
+    color: #5d5d5d;
+
+    th {
+      height: 420px;
+      @include borderbox;
+      background: url(/i/compare-table-header.png) no-repeat 50% 45px;
+      padding-top: 200px;
+      border-right: 2px solid #eee;
+    }
+
+    td:first-child {
+      padding: 0;
+      width: 30px;
+
+      + td {
+        border-right: 2px solid #eee;
+      }
+    }
+  }
+
+  &.values-half {
+    width: calc(100% - 350px);
+    float: right;
+    position: relative;
+
+    td, th {
+      &:not(:first-child) {
+        border-left: 2px solid #eee;
+      }
+    }
+  }
+
+  td {
+    padding: 12px;
+    font-size: .83rem;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+  }
+
+  th {
+    font-weight: normal;
+  }
+
+  .vitrine {
+    display: table-row;
+
+    .product {
+      display: table-cell;
+      @include borderbox;
+      @include size(300px 420px);
+      background: transparent;
+
+      &:before {
+        display: none;
+      }
+    }
+  }
+
+  .collapsed & {
+    tr:nth-child(6) ~ tr {
+      display: none !important;
+    }
+  }
+
+  .compare-params-toggler-label {
+    display: inline-block;
+    width: 192px;
+    text-align: left;
+    top: .35rem;
+    position: relative;
+  }
+
+  .radio {
+    font-size: .77rem;
+    padding-left: 86px;
+    position: relative;
+    padding-top: .1rem;
+    cursor: pointer;
+
+    &:before {
+      content: '';
+      display: block;
+      @include size(60px 30px);
+      background: #d1d1d1;
+      border: 1px solid $border-gray;
+      border-radius: 1px;
+      @include position(absolute, 50% null null 0);
+      margin-top: -15px;
+      box-shadow: inset 1px 0 5px rgba($black, .67);
+      transition: all .25s ease;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      @include size(30px);
+      background: $white;
+      @include position(absolute, 50% null null 1px);
+      margin-top: -14px;
+      transition: left .25s ease;
+    }
+
+    input {
+      display: none;
+    }
+
+    &.checked {
+      &:before {
+        background: $green;
+        box-shadow: none;
+      }
+
+      &:after {
+        left: 31px;
+      }
+    }
+  }
+
+  .selection-block {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

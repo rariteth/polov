@@ -6,7 +6,9 @@
 ?>
 <?php if( isset($filter) ) { ?>
 
-<div class="left-filters m20" id="left-filter">
+<div class="left-filters mobile-full-size-popup m20" id="left-filter">
+  <span class="popup--close mobile-filters-close js-mobile-filters-close"></span>
+
   <?php echo $filter->render->begin() ?>
   <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
   <?php $filter->render->registerRemoveElementsScript()?>
@@ -15,7 +17,7 @@
     <?php if( $items = $filter->getSelectedItems() ) { ?>
       <div class="filter-item">
         <div class="filter-caption">Ваш выбор</div>
-        <div class="filter-body selected-filters-block">
+        <div class="filter-body static-filters selected-filters-block">
           <div class="extended-m">
             <?php foreach($items as $item) { ?>
               <div class="selected-filter">

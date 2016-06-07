@@ -1,0 +1,226 @@
+
+/*   -=========== Catalogue ===========-   */
+
+.bikes-category--header {
+  border: 2px solid $blue;
+  @include flexbox;
+  align-items: stretch;
+  position: relative;
+  margin-bottom: 12px;
+
+  &:before {
+    content: '';
+    display: block;
+    border: 15px solid transparent;
+    border-top-color: $blue;
+    border-right-color: $blue;
+    @include position(absolute, 100% null null -2px);
+    margin-top: 2px;
+  }
+
+  .caption-half {
+    @include flexbox;
+    padding: 1.2rem;
+    @include flex(1);
+    background: $blue;
+    align-items: center;
+
+    @media only screen and (max-width: $mobile-width) {
+      padding: .5rem;
+    }
+  }
+
+  .tags-half {
+    padding: 1.2rem;
+    @include flex(1);
+    background: $white;
+    @include flexbox;
+    align-items: center;
+
+    a {
+      color: #7a7a7a;
+      margin-left: 3px;
+
+      &:hover {
+        color: $black;
+      }
+    }
+
+    .more-tags {
+      margin-left: 1rem;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      display: none;
+    }
+  }
+}
+
+.bikes-category--pic {
+  @include flex(.3);
+}
+
+.bikes-category--caption {
+  color: $white;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: $light;
+  text-transform: uppercase;
+  margin-left: 1rem;
+  @include flex(1);
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: .88rem;
+  }
+}
+
+.bikes-category--link {
+  margin-left: 10px;
+  font-size: 1.11rem;
+  font-weight: $light;
+
+  a {
+    color: $white;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: .77rem;
+    white-space: nowrap;
+  }
+}
+
+.catalogue-sort-block {
+  font-size: .77rem;
+
+  .sort-item {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      display: inline-block;
+      vertical-align: top;
+      min-width: 218px;
+
+      + .sort-item {
+        margin-left: 30px;
+      }
+    }
+  }
+
+  .price-inp {
+    width: 82px;
+    padding: 0 15px;
+    height: 33px;
+    line-height: 33px;
+    border: none;
+    background: #e7e7e7;
+  }
+
+  .price-inp-label {
+    padding-right: .2rem;
+
+    &:not(:first-child) {
+      padding-left: .2rem;
+    }
+  }
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .show-more-btn {
+      height: 31px;
+      line-height: 31px;
+      margin-left: 30px;
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    padding-left: calc(.5rem + 10px);
+    padding-right: calc(.5rem + 10px);
+
+    .sort-item {
+      margin-bottom: .5rem;
+
+      select {
+        width: 100%;
+        height: 40px;
+        line-height: 40px;
+        background: #e7e7e7;
+      }
+    }
+
+    .show-more-btn {
+      width: 100%;
+      padding: 0;
+      height: 40px;
+      line-height: 40px;
+    }
+  }
+}
+
+.catalogue-selection-block {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  background: $black;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .wrapper {
+      @include flexbox();
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .items-container {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      text-align: justify;
+      line-height: 0;
+      max-width: 1400px;
+      @include flex(1);
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      padding: 1rem .5rem;
+    }
+  }
+
+  .selection-item {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      display: inline-block;
+      width: 200px;
+      vertical-align: top;
+    }
+
+    &:not(.dummy) {
+      @media only screen and (min-width: $mobile-width + 1px) {
+        margin-top: 1rem;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        margin-top: .5rem;
+
+        select {
+          width: 100%;
+          height: 40px;
+          line-height: 40px;
+          background: #e7e7e7;
+        }
+      }
+    }
+
+    &.dummy {
+      height: 0;
+    }
+  }
+
+  .clear-btn {
+    height: 36px;
+    line-height: 36px;
+
+    @media only screen and (min-width: $mobile-width + 1px) {
+      margin-left: 1rem;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      @include borderbox;
+      width: calc(100% - 1rem);
+      margin: 0 .5rem;
+      padding: 0;
+    }
+  }
+}

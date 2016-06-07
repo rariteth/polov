@@ -9,28 +9,77 @@ textarea {
 }
 
 .form {
-  .required {
+  span.required {
     color: $warning-color;
   }
 }
 
 .inp,
 .textarea {
+  @include borderbox;
   width: 100%;
-  padding: .3125em;
+  padding: .3125em .85rem;
   line-height: 1.25em;
-  color: lighten($text-color, 5);
-  border: 1px solid lighten($black, 5);
+  color: lighten($text-color, 10);
+  border: 1px solid $border-gray;
   transition: all .25s ease;
 
   &:focus {
     color: $text-color;
-    border-color: $black;
+    border-color: darken($border-gray, 25);
   }
 
   .form-field.error > & {
     border-color: $warning-color;
     color: $warning-color;
+  }
+}
+
+.textarea {
+  min-height: 8.7em;
+}
+
+.spinner {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0;
+  white-space: nowrap;
+
+  .inp {
+    @include size(33px);
+    line-height: 33px;
+    background: #e7e7e7;
+    border: none;
+    font-size: 1.11rem;
+    font-weight: $light;
+    padding: 0;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  .spinner-up, .spinner-down {
+    display: inline-block;
+    vertical-align: middle;
+    @include size(33px);
+    line-height: 33px;
+    background: #bfbfbf;
+    font-size: 1.55rem;
+    font-weight: bold;
+    color: $white;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .spinner-down {
+    &:before {
+      content: '-';
+    }
+  }
+
+  .spinner-up {
+    &:before {
+      content: '+';
+    }
   }
 }
 
@@ -43,50 +92,88 @@ textarea {
     }
 
     .two-columns-form & {
-      margin-top: 1.25em;
+      @media only screen and (min-width: $mobile-width + 1px) {
+        margin-top: 1.25em;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        margin-top: .5em;
+      }
     }
   }
 }
 
 .form-label {
+  font-size: .88rem;
+
   .one-column-form & {
     margin-bottom: .15em;
   }
 
   .two-columns-form & {
-    float: left;
+    @media only screen and (min-width: $mobile-width + 1px) {
+      float: left;
+      padding-top: .5rem;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      margin-bottom: .15em;
+    }
   }
 }
+
+$label-width: 180px;
 
 .form-field {
   position: relative;
 
-  .two-columns-form & {
-    float: right;
+  .inp {
+    font-size: .88rem;
+  }
+
+  .two-columns-form .form-label + & {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      margin-left: $label-width;
+    }
   }
 
   .errorMessage {
     display: none;
     font-size: 12px;
     line-height: 1em;
-    padding: 1px 0 3px;
-    text-align: center;
+    padding: 3px 10px;
     background: $warning-color;
     color: $white;
+    @include borderbox;
 
-    .two-columns-form & {
-      @include position(absolute, null null 0 0);
-      @include transform(translateY(100%));
-      width: 100%;
-    }
+    // .two-columns-form & {
+      // @include position(absolute, null null 0 0);
+      // @include transform(translateY(100%));
+      // width: 100%;
+    // }
   }
 
   &.error {
-    margin-bottom: .25em;
+    // margin-bottom: .25em;
 
     .errorMessage {
       display: block;
     }
+  }
+
+  &.third-width {
+    @media only screen and (min-width: $mobile-width + 1px) {
+      width: 33%;
+    }
+  }
+}
+
+.one-line-form {
+  white-space: nowrap;
+
+  .form-field, .form-label, .form-submit {
+    display: inline-block;
+    vertical-align: middle;
   }
 }
 
@@ -95,5 +182,38 @@ textarea {
 
   .two-columns-form & {
     float: right;
+    margin-top: 1rem;
   }
+}
+
+.form-hint {
+  font-size: .88rem;
+  line-height: 1.2;
+  margin-top: 1rem;
+}
+
+.service-form {
+  max-width: 578px;
+
+  .form-submit {
+    float: none;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .form-label + .form-field {
+      margin-left: 84px;
+    }
+
+    .form-submit {
+      padding-left: 84px;
+    }
+  }
+}
+
+.callback-form,
+.one-click-form {
+  width: 450px;
+  max-width: 100%;
 }

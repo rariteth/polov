@@ -9,12 +9,25 @@
 
   options : {
     controls : {
-      container : '.carousel-container',
-      buttonPrev: '.carousel-prev',
-      buttonNext: '.carousel-next'
+      container : '.js-products-carousel'
     },
     items : 4,
     scrollItems : 1
+  },
+
+  tosOptions: {
+    slides: {
+      visible: 5
+    },
+
+    wrapper: {
+      classes: 'vitrine-swiper products-carousel-swiper'
+    },
+
+    buttons: {
+      next: true,
+      prev: true
+    }
   },
 
   _create: function() {
@@ -23,75 +36,21 @@
     var controls = options.controls;
 
     controls.container = widget.element.find(controls.container);
-    controls.container.jcarousel({
-      'animation' : 'fast'
-    });
-
-    controls.buttonPrev = widget.element.find(controls.buttonPrev);
-    controls.buttonNext = widget.element.find(controls.buttonNext);
-
-    controls.buttonPrev.on('click', function(e) {
-      e.preventDefault();
-      controls.container.jcarousel('scroll', '-=' + options.scrollItems);
-    });
-
-    controls.buttonNext.on('click', function(e) {
-      e.preventDefault();
-      controls.container.jcarousel('scroll', '+=' + options.scrollItems);
-    });
-
-    controls.container.on('jcarousel:reloadend', function(){
-      widget._indexing();
-    });
-
-    controls.container.on('jcarousel:scrollend', function(){
-      widget._updateControls();
-    });
+    controls.container.tosrus(this.tosOptions);
 
     widget._indexing();
-    widget._updateControls();
-  },
-
-  _updateControls : function() {
-    var controls = this.options.controls;
-
-    if( controls.container.jcarousel('items').length <= this.options.items )
-    {
-      controls.buttonPrev.hide();
-      controls.buttonNext.hide();
-    }
-    else
-    {
-      var currentIndex = controls.container.jcarousel('target').data('index');
-      if( currentIndex == 0 )
-      {
-        controls.buttonPrev.hide();
-        controls.buttonNext.show();
-      }
-      else if( currentIndex >= controls.container.jcarousel('items').length - this.options.items )
-      {
-        controls.buttonPrev.show();
-        controls.buttonNext.hide();
-      }
-      else
-      {
-        controls.buttonPrev.show();
-        controls.buttonNext.show();
-      }
-    }
   },
 
   _indexing : function() {
     var counter = 0;
-    this.options.controls.container.jcarousel('items').each(function(){
+    this.options.controls.container.find('.tos-slide').each(function(){
       $(this).data('index', counter++);
     });
   },
 
   update : function()
   {
-    this.options.controls.container.jcarousel('reload');
-    this._updateControls();
+    this.options.controls.container.tosrus(this.tosOptions);
   },
 
   getSelector : function() {

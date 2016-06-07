@@ -1,0 +1,86 @@
+
+/*   -=========== Actions ===========-   */
+
+.actions-aside {
+  margin-bottom: -72px;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+}
+
+
+.action-announce {
+  border-bottom: 1px solid #cbcbcb;
+  padding-bottom: 1rem;
+
+  + .action-announce {
+    padding-top: 1rem;
+  }
+}
+
+.action-header {
+  @media only screen and (min-width: $tablet-width + 1px) {
+    @include flexbox;
+
+    .action-timer-block + .action-image {
+      margin-left: 22px;
+    }
+  }
+
+  @media only screen and (max-width: $tablet-width) {
+    .action-timer-block + .action-image {
+      margin-top: 10px;
+    }
+  }
+
+  .action-image {
+    line-height: 0;
+  }
+}
+
+.action-timer-block {
+  border: 1px solid $green;
+  @include flexbox;
+  @include flexdirection(column);
+  padding: .75rem;
+}
+
+.action-timer {
+  @include flexbox;
+  @include flexdirection(row);
+  @include flex(1);
+  padding-bottom: 30px;
+  text-align: center;
+  font-size: 2.22rem;
+  font-weight: $light;
+
+  @media only screen and (max-width: $small-notebook-width) {
+    font-size: 1.5rem;
+  }
+}
+
+.action-timer--val {
+  @include flex(1);
+  border: 1px solid #cecece;
+  @include flexbox;
+  align-items: center;
+  position: relative;
+
+  span {
+    width: 100%;
+  }
+
+  .units {
+    display: block;
+    @include position(absolute, 100% null null 0);
+    font-size: .83rem;
+    margin-top: 15px;
+  }
+}
+
+.action-timer--divider {
+  @include flex(.5);
+  align-self: center;
+  margin-top: -.5rem;
+}

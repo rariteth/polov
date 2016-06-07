@@ -2,6 +2,11 @@
 /*   -=========== Filters ===========-   */
 
 .left-filters {
+  @media only screen and (max-width: $mobile-width) {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+
   .filter-item {
     padding-left: 17px;
     padding-right: 17px;
@@ -55,9 +60,12 @@
   .filter-body {
     padding-top: 8px;
     font-size: .88rem;
-    max-height: 4000px;
-    transition: all .35s ease;
-    overflow: hidden;
+
+    &:not(.static-filters) {
+      max-height: 4000px;
+      transition: all .35s ease;
+      overflow: hidden;
+    }
   }
 
   .collapsed .filter-body {
@@ -82,6 +90,11 @@
   .ui-slider {
     height: 6px;
     background: $black;
+
+    @media only screen and (max-width: $mobile-width) {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
 
     &:before, &:after {
       content: '';
@@ -121,6 +134,10 @@
     border: 2px solid #dadada;
     width: 89px;
     font-size: .77rem;
+
+    @media only screen and (max-width: 1500px) {
+      width: 70px;
+    }
   }
 
   .slider-tooltip {
@@ -275,20 +292,45 @@
 // Sorting
 
 .sort-block {
-  font-size: 0;
+  @media only screen and (min-width: $mobile-width + 1px) {
+    font-size: 0;
 
-  .select-container {
-    display: inline-block;
-    vertical-align: middle;
-    width: 220px;
+    .select-container {
+      display: inline-block;
+      vertical-align: middle;
+      width: 220px;
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    padding: 0 .5rem;
+
+    select {
+      width: 100%;
+      height: 40px;
+      line-height: 40px;
+      background: #e7e7e7;
+    }
+
+    .sort-item + .sort-item {
+      margin-top: .5rem;
+    }
   }
 
   .sort-item {
-    display: inline-block;
-    vertical-align: middle;
+    @media only screen and (min-width: $mobile-width + 1px) {
+      display: inline-block;
+      vertical-align: middle;
 
-    + .sort-item {
-      margin-left: 30px;
+      + .sort-item {
+        margin-left: 30px;
+      }
+    }
+  }
+
+  .view-togglers {
+    @media only screen and (max-width: $mobile-width) {
+      display: none;
     }
   }
 }
@@ -330,5 +372,20 @@
 
   &:not(.active) {
     cursor: pointer;
+  }
+}
+
+.mobile-filters-link {
+  height: 40px;
+  line-height: 40px;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    display: none !important;
+  }
+}
+
+.mobile-filters-close {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    display: none;
   }
 }

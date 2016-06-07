@@ -15,24 +15,68 @@
  * @var Order $model
  */
 ?>
-<div style="font-size:36px;text-align:center;margin-bottom: 40px;">
-  Ваш заказ принят.
+<div class="caption" style="background: url(http://sportiv-new.dev.shogo.ru/i/email/caption-bg.png); color: white; font-size: 40px; font-weight: bold; height: 100px; line-height: 100px; max-height: 100px; text-align: center; text-transform: uppercase;">
+  <span style="background: #129dde; padding: 8px 18px;">Ваш заказ принят.</span>
 </div>
-<p style="font-size:24px;margin-bottom:7px;">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</p>
-<p style="margin-bottom:15px;">Благодарим Вас за совершение покупок на <a target="_blank" style="color:#c92128;" href="<?php echo $host?>"><?php echo $project?></a>! Ваш заказ был успешно принят и находится в обработке.</p>
-<div style="text-align:center;font-size:30px;margin:40px 0 40px;line-height:40px;">
-  Номер:  <?php echo $model->id?><br>
-  Дата:   <?php echo $model->getDate()?>
-</div>
-<p style="margin-bottom: 25px;">В ближайшее время наш менеджер свяжется с Вами для уточнения необходимых нюансов, после чего Вы сможете оплатить заказ. Мы отправим Ваш заказ в течение суток с момента поступления денег.</p>
 
-<?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
+<div class="container content" style="padding: 0 20px; padding-bottom: 20px; padding-top: 7px;">
+  <div class="s21 m10" style="font-size: 21px; line-height: 1.5; margin-bottom: 1em;">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div>
+  <div class="s14 m10" style="font-size: 14px; line-height: 1.5; margin-bottom: 1em;">
+    <p style="margin: 0; padding: 0;">
+      Благодарим Вас за совершение покупок на <a href="<?php echo $host?>" target="_blank" style="color: black; text-decoration: none;"><?php echo $project?></a>.<br>
+      Ваш заказ был успешно принят и находится в обработке.
+    </p>
+    <p style="font-size: 28px; line-height: 1.5; margin: 0; margin-top: 5px; padding: 0; padding-left: 128px;" class="s28">
+      Номер заказа: <?php echo $model->id?><br>
+      Дата: <?php echo $model->getDate()?>
+    </p>
+    <p style="margin: 0; margin-top: 10px; padding: 0;">
+      В ближайшее время наш менеджер свяжется с Вами для уточнения необходимых нюансов, после чего Вы сможете оплатить заказ.
+    </p>
+  </div>
 
-<div style="font-size:14px;">
-  Если Вам необходима помощь или у Вас возникли вопросы по Вашему заказу, напишите нам на <?php if($email) echo '<a href="mailto:'.$email.'" style="color: #949494">'.$email.'</a>'?> <br>
-  или позвоните по телефону
-  <?php foreach($phones as $phone) {?>
-    <span style="font-weight: bold"><span style="color: #c92128"><?php echo $phone->value?></span> <?php echo $phone->description?></span><br />
-  <?php }?>
-  Пожалуйста, не забудьте указать в письме номер Вашего заказа.
+  <?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
+
+  <div class="gifts-block" style="background: white; border: 6px solid #89b900; padding: 15px 10px 15px 5px;">
+    <table class="gifts-header" style="color: #89b900; text-transform: uppercase; white-space: nowrap; width: 100%;">
+      <tr>
+        <td class="s30 bb" style="font-size: 30px; font-weight: bold; line-height: 1.5; vertical-align: bottom;">
+          + Подарки
+        </td>
+        <td class="s18" style="font-size: 18px; line-height: 1.5; padding-bottom: 5px; text-align: right; vertical-align: bottom;">
+          на общую сумму 2 000 000 руб.
+        </td>
+      </tr>
+    </table>
+    <table class="gifts-table" style="text-align: center; width: 100%;">
+      <tr>
+        <td style="padding: 10px 5px;">
+          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-2.jpg" alt="" style="max-height: 100%;"></a>
+          </div>
+          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
+        </td>
+        <td style="padding: 10px 5px;">
+          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-3.jpg" alt="" style="max-height: 100%;"></a>
+          </div>
+          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding: 10px 5px;">
+          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-4.jpg" alt="" style="max-height: 100%;"></a>
+          </div>
+          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
+        </td>
+        <td style="padding: 10px 5px;">
+          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-5.jpg" alt="" style="max-height: 100%;"></a>
+          </div>
+          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
+        </td>
+      </tr>
+    </table>
+  </div>
 </div>

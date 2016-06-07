@@ -78,7 +78,6 @@ label {
 button, input,
 select, textarea {
   font: inherit;
-  -webkit-appearance: none;
   border-radius: 0;
 
   &:focus {
@@ -91,13 +90,16 @@ select, textarea {
   }
 }
 
+.inp, .textarea {
+  -webkit-appearance: none;
+}
+
 textarea {
   resize: none;
 }
 
 button, input[type="button"],
 input[type="reset"], input[type="submit"] {
-  background-color: transparent;
   cursor: pointer;
   -webkit-appearance: button;
 }

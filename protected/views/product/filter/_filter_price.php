@@ -7,7 +7,7 @@
 
 <div class="filter-item">
   <div class="filter-caption">Цена, <span class="nocase">руб.</span></div>
-  <div class="filter-body">
+  <div class="filter-body static-filters">
     <div class="slider-inputs group double-m">
       <div class="fl">
         <span class="slider-inp-label">от</span>

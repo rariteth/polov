@@ -201,11 +201,15 @@
       if( !panelsEmpty )
       {
         this._visible(this.element);
+
+        $('body').addClass('with-products-panel');
       }
       else
       {
         this._collapse();
         this._invisible(this.element);
+
+        $('body').removeClass('with-products-panel');
       }
     },
 
@@ -237,11 +241,11 @@
     },
 
     _invisible : function(element){
-      element.css({'opacity' : 0, 'visibility' : 'hidden'});
+      element.css({'opacity' : 0, 'display' : 'none'});
     },
 
     _visible : function(element){
-      element.css({'opacity' : 1, 'visibility' : 'visible'});
+      element.css({'opacity' : 1, 'display' : 'block'});
     },
 
     update : function(response)

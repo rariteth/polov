@@ -5,17 +5,14 @@
  * @var array $_data_
  */
 ?>
-<div class="wrapper nofloat">
-
-  <?php $this->renderPartial('_menu', array('menu' => $model->getSiblingsMenu()));?>
-
-  <section id="main">
+<div class="wrapper level-1-paddings">
+  <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
 
-    <h1 class="uppercase m10"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
-    <div class="text-container m20">
-      <?php echo $model->content?>
-    </div>
-  </section>
+  <div class="text-container infopage-text-container extended-m">
+    <?php echo $model->content?>
+  </div>
 </div>

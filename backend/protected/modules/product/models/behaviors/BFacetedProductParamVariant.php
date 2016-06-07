@@ -19,7 +19,7 @@ class BFacetedProductParamVariant extends SActiveRecordBehavior
   {
     parent::init();
 
-    $this->attachBehavior('daoParametersBehavior', 'frontend.share.behaviors.DaoParametersBehavior');
+    $this->attachBehavior('daoParametersBehavior', 'frontend.share.behaviors.dao.DaoParametersBehavior');
   }
 
   public function afterFind($event)

@@ -58,6 +58,22 @@ abstract class AbstractAggregate
 
   protected function extractAttribute($columnConfig)
   {
-    return is_array($columnConfig) ? array(Arr::cut($columnConfig, 0), $columnConfig) : array($columnConfig, null);
+    if( !is_array($columnConfig) )
+      return array($columnConfig, null);
+
+    $out = array(Arr::cut($columnConfig, 0));
+
+    $filter = array();
+    foreach($columnConfig as $key => $value)
+    {
+      if( is_numeric($key) )
+        $filter[$value] = $value;
+      else
+        $filter[$key] = $value;
+    }
+
+    $out[1] = $filter;
+
+    return $out ;
   }
 }

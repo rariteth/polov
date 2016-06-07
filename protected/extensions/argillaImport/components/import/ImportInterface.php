@@ -7,12 +7,9 @@
  */
 interface ImportInterface
 {
-  /**
-   * @param FileLogManager $logger
-   *
-   * @return mixed
-   */
-  public function init($logger = null);
+  public function setConfig(InterfaceImportConfig $config);
+
+  public function init();
 
   public function run();
 }

@@ -8,6 +8,7 @@
 Yii::import('frontend.extensions.argillaImport.tests.components.*');
 Yii::import('frontend.extensions.argillaImport.components.*');
 Yii::import('frontend.extensions.argillaImport.imports.csv.*');
+Yii::import('frontend.extensions.argillaImport.imports.csv.*');
 
 class ImageWriterTest extends CDbTestCase
 {

@@ -33,6 +33,9 @@ class TempTableAggregator extends Aggregator
       'ac60909c-585e-11e4-80f9-448a5b5dd583' => 'year',
     );
 
+    $commonParameters = array();
+    $groupNameAttribute = $this->getParamGroupName($container, 'level_0');
+
     $parameters = $container->getParameters();
     $mergeAssignments = array();
     foreach($parameters as $key => $parameter)
@@ -48,6 +51,11 @@ class TempTableAggregator extends Aggregator
       {
         $mergeAssignments[$paramToAssignments[$id]] = $parameter->getValue();
         unset($parameters[$key]);
+      }
+
+      if( !isset($commonParameters[$id]) )
+      {
+        $parameter->setParamGroupName($groupNameAttribute);
       }
     }
 
@@ -69,5 +77,14 @@ class TempTableAggregator extends Aggregator
     return $data;
   }
 
+  private function getParamGroupName(AggregatorContainer $container, $attributeName)
+  {
+    if( !($assignment = Arr::get($container->getAssignments(), 0)) )
+      return null;
 
+    if( !($element = Arr::get($assignment, $attributeName)) )
+      return null;
+
+    return is_string($element) ? $element : Arr::get($element, 'name');
+  }
 }

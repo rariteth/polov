@@ -343,7 +343,7 @@ class TemporaryDbManager
     $criteria->addInCondition('product_id', $idList);
     $criteria->compare('price_type', $type);
 
-    return $this->find(self::PRODUCT_PRICE_TABLE, $criteria, 'product_id');
+    return $this->find(self::PRODUCT_PRICE_TABLE, $criteria);
   }
 
   public function findProductParameters(array $idList)

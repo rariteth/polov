@@ -36,7 +36,6 @@ class ImportHelper
    * @param array $extensions
    *
    * @return array
-   * @internal param string $extension
    */
   public static function getFiles($folder, $extensions = array('csv'))
   {
@@ -241,6 +240,40 @@ class ImportHelper
     return $path.$wrapper;
   }
 
+  public static function createPath($arg1, $arg2= null, $arg3 = null)
+  {
+    $args = func_get_args();
+    $path = array(static::clearSlashEnd(Arr::cut($args, 0)));
+    $end = static::clearSlashBegin(Arr::cut($args, count($args)));
+
+    foreach($args as $arg)
+    {
+      $path[] = static::clearSlash($arg);
+    }
+
+    $path[] = $end;
+
+    return implode($path, DIRECTORY_SEPARATOR);
+  }
+
+  public static function clearSlash($path)
+  {
+    $path = static::clearSlashBegin($path);
+    $path = static::clearSlashEnd($path);
+
+    return $path;
+  }
+
+  public static function clearSlashBegin($path)
+  {
+    return preg_replace("/(^\\".DIRECTORY_SEPARATOR.")/", '', $path);
+  }
+
+  public static function clearSlashEnd($path)
+  {
+    return preg_replace("/(\\".DIRECTORY_SEPARATOR."$)/", '', $path);
+  }
+
   /**
    * @param string $table
    * @param $url
@@ -295,6 +328,16 @@ class ImportHelper
       self::$urlCache = null;
     else
       self::$urlCache[$table] = null;
+  }
+
+  public static function countFileLines($file)
+  {
+    //todo: Сделать альтернативу для windows
+
+    $file = realpath($file);
+    $result = trim(exec("wc -l '$file'"));
+
+    return intval(substr($result, 0, strpos($result, ' ')));
   }
 
   private static function getUrls($table, $url = null)

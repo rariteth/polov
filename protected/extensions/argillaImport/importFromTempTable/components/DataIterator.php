@@ -50,15 +50,13 @@ class DataIterator extends AbstractSqlIterator
     $dataContainer = new AggregatorContainer();
     $dataContainer->setProduct(parent::current());
 
-    $this->fillPrice($dataContainer, $this->prices, 'price');
-    $this->fillPrice($dataContainer, $this->old_prices, 'price_old');
     $this->fillStructure($dataContainer);
     $this->fillParameters($dataContainer);
     $this->fillOffers($dataContainer);
 
-    //$data['year'] = ac60909c-585e-11e4-80f9-448a5b5dd583;
-    //$assignmentContainer = new AssignmentContainer($name);
-    //$assignmentContainer->setSyncId($item['id']);
+    //$this->fillPrice($dataContainer, $this->prices, 'price');
+    //$this->fillPrice($dataContainer, $this->old_prices, 'price_old');
+
     return $dataContainer;
   }
 
@@ -196,10 +194,19 @@ class DataIterator extends AbstractSqlIterator
     if( !($offers = Arr::get($this->offers, $dataContainer->getProductAttribute('id'))) )
       return;
 
+    $prices = Arr::indexBy(Arr::get($this->prices, $dataContainer->getProductAttribute('id'), array()), 'offer_id');
+    $oldPrices = Arr::indexBy(Arr::get($this->old_prices, $dataContainer->getProductAttribute('id'), array()), 'offer_id');
+
     $offersData = array();
 
     foreach($offers as $offer)
     {
+      if( $price = Arr::get($prices, $offer['offer_id']) )
+        $offer['price'] = $price['unit_price'];
+
+      if( $oldPrice = Arr::get($oldPrices, $offer['offer_id']) )
+        $offer['price_old'] = $oldPrice['unit_price'];
+
       $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id']);
       $offersData[] = $offer;
     }
@@ -220,8 +227,8 @@ class DataIterator extends AbstractSqlIterator
 
   protected function afterFetchData()
   {
-    $this->prices = $this->dbManager->findProductPrices($this->getKeys());
-    $this->old_prices = $this->dbManager->findProductPrices($this->getKeys(), 'Старая розничная цена');
+    $this->prices = Arr::indexBy($this->dbManager->findProductPrices($this->getKeys()), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+    $this->old_prices = Arr::indexBy($this->dbManager->findProductPrices($this->getKeys(), 'Старая розничная цена'), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->parameters = $this->dbManager->findProductParameters($this->getKeys());
 
     $this->assignments = $this->dbManager->findProductAssignments($this->getKeys());

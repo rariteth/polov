@@ -15,5 +15,7 @@ return array(
 
   array('product_id' => '00000000-0000-0000-0000-000000000003', 'property_id' => '00000000-0000-0000-0001-00000000006', 'property_value' => 'true', 'is_last_value' => 0),
   array('product_id' => '00000000-0000-0000-0000-000000000003', 'property_id' => '00000000-0000-0000-0001-00000000006', 'property_value' => 'false', 'is_last_value' => 0),
+
+  array('product_id' => '00000000-0000-0000-0000-000000000002', 'property_id' => '00000000-0000-0000-0001-00000000007', 'property_value' => 'простая установка', 'is_last_value' => 1),
  );
 

@@ -60,7 +60,7 @@ abstract class AbstractAggregator extends AbstractLogClass implements InterfaceA
   }
 
   /**
-   * @param array $rowData
+   * @param AggregatorContainer $container
    *
    * @return array
    */

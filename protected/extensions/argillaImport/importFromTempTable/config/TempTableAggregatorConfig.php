@@ -29,4 +29,9 @@ class TempTableAggregatorConfig extends AggregatorConfig
     'category_id' => 'brand',
     'year_id' => 'year',
   );
+
+/*  public $parameterAttributes = array(
+    'common' => 2,
+    'partition_id' => ''
+  );*/
 }

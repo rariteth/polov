@@ -14,30 +14,36 @@ class ImportCreator implements ImportCreatorInterface
   const IMAGE_BY_CSV = 'imageByCsv';
 
   /**
-   * @param string $type
-
-
-*
-*@return CsvImport|CsvImportImage|ImportFromTempTable
+   * @param InterfaceImportConfig $config
+   *
+   * @return CsvImport|CsvImportImage|ImportFromTempTable
    * @throws CException
+   * @internal AbstractImport $import
    */
-  public function creteImport($type)
+  public function creteImport(InterfaceImportConfig $config)
   {
-    switch($type)
+    $import = null;
+
+    switch($config->getImportType())
     {
       case self::FROM_TEMPORARY_TABLES:
-        return new ImportFromTempTable();
+        $import = new ImportFromTempTable();
       break;
 
       case self::FROM_CSV:
-        return new CsvImport();
+        $import = new ImportFromCsv();
       break;
 
       case self::IMAGE_BY_CSV:
-        return new CsvImportImage();
+        $import = new CsvImportImage();
       break;
     }
 
-    throw new CException("Ошибка! Не известный тип импорта ".$type);
+    if( is_null($import) )
+      throw new CException("Ошибка! Не известный тип импорта ".$config->getImportType());
+
+    $import->setConfig($config);
+
+    return $import;
   }
 }

@@ -7,7 +7,20 @@
  */
 abstract class AbstractReader extends AbstractLogClass implements InterfaceReader
 {
+  /**
+   * @var AbstractReaderConfig
+   */
+  protected $config;
+
+  /**
+   * @var InterfaceAggregator
+   */
   protected $aggregator;
+
+  public function setConfig(AbstractReaderConfig $config)
+  {
+    $this->config = $config;
+  }
 
   final public function run()
   {

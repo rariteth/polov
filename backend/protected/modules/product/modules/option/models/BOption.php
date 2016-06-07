@@ -29,7 +29,7 @@ class BOption extends BActiveRecord
 
   public function tableName()
   {
-    return '{{product_option}}';
+    return '{{product_offer}}';
   }
 
   public function behaviors()

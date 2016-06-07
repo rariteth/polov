@@ -25,7 +25,7 @@ class TempTableReader extends AbstractReader
     $this->logger->startTimer(get_class($this));
     $this->logger->log('Начало импорта из временных таблиц', true);
 
-    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, 1000);
+    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, $this->config->getPartSize());
     $this->productSqlIterator->setLogger($this->logger);
 
     $this->aggregator->start();
@@ -35,9 +35,9 @@ class TempTableReader extends AbstractReader
   {
     $this->aggregator->init();
 
-    foreach($this->productSqlIterator as $item)
+    foreach($this->productSqlIterator as $row)
     {
-      $this->aggregator->collectData($item);
+      $this->aggregator->collectData($row);
     }
   }
 

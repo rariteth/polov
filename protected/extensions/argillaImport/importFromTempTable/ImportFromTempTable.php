@@ -11,45 +11,16 @@ class ImportFromTempTable extends AbstractImport
 {
   protected function createWriter()
   {
-    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{product}}',
-      '{{product_assignment}}',
-      '{{product_param}}',
-      '{{product_param_variant}}',
-      '{{product_tree_assignment}}',
-      '{{product_partition}}',
-      '{{product_section}}',
-      '{{product_year}}',
-      '{{product_type}}',
-      '{{product_category}}',
-      '{{product_collection}}',
-      '{{product_param_name}}',
-    );
-    $clearTable->clear();
-
-    $writer = new Writer($this->logger);
-    $config = new TempTableWriterConfig();
-    $writer->setConfig($config);
-
-    return $writer;
+    return new Writer($this->logger);
   }
 
-  protected function createAggregator(InterfaceWriter $writer)
+  protected function createAggregator()
   {
-    $aggregator = new TempTableAggregator($this->logger);
-    $aggregator->setWriter($writer);
-    $aggregator->setConfig(new TempTableAggregatorConfig());
-
-    return $aggregator;
+    return new TempTableAggregator($this->logger);
   }
 
-  protected function createReader(InterfaceAggregator $aggregator)
+  protected function createReader()
   {
-    $reader = new TempTableReader($this->logger);
-    $reader->setAggregator($aggregator);
-
-    return $reader;
+    return new TempTableReader($this->logger);
   }
 }

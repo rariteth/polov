@@ -12,10 +12,7 @@ class ParameterWriter extends AbstractLogClass
    */
   protected $dao;
 
-  /**
-   * @var WriterCache
-   */
-  private $cache;
+  protected $parentIdField = 'product_id';
 
   public function __construct(FileLogManager $logger)
   {
@@ -24,36 +21,53 @@ class ParameterWriter extends AbstractLogClass
     $this->init();
   }
 
-  public function addParameters($productId, $parametersData)
+  public function addParameters($parentId, $parametersData)
   {
     foreach($parametersData as $paramContainer)
     {
       try
       {
+        $this->addParameterNameGroup($paramContainer);
         $this->addParameterName($paramContainer);
         $this->addParameterVariant($paramContainer);
-        $this->addProductParameter($productId, $paramContainer);
+        $this->addParameter($parentId, $paramContainer);
       }
       catch (CDbException $e)
       {
-        $message = "Ошибка при записи параметрав продукта id = ".$productId.PHP_EOL;
-        if( strpos($e->getMessage(), 'Duplicate entry') )
-        {
-          if( strpos($e->getMessage(), trim(DaoParametersBehavior::VARIANT_TABLE, '{}')) )
-            $message .= "Дублирование ключа варианта".PHP_EOL;
-          else if( strpos($e->getMessage(), trim(DaoParametersBehavior::PARAMETER_TABLE, '{}')) )
-            $message .= "Дублирование ключа праметра продукта".PHP_EOL;
-          else
-            $message .= $e->getMessage().PHP_EOL;
-        }
-        else
-        {
-          $message .= $e->getMessage().PHP_EOL;
-        }
-        $message .= print_r($paramContainer, true);
-
-        $this->logger->warning($message);
+        $this->logger->warning($this->crateErrorMessage($e, $parentId, $paramContainer));
       }
+    }
+  }
+
+  public function setAssignments($assignments, $groupByAssignment)
+  {
+    if( !($assignment = Arr::reset($assignments)) )
+      return;
+
+    /**
+     * @var AssignmentContainer $assignmentContainer
+     */
+    if( !($assignmentContainer = Arr::get($assignment, $groupByAssignment)) )
+      return;
+
+    $id = $assignmentContainer->getId();
+  }
+
+  protected function addParameterNameGroup(ParamContainer $paramContainer)
+  {
+    if( $paramContainer->getParamGroupId() )
+      return;
+
+    if( ($data = $this->dao->getParameterGroupByAttributes(array('name' => $paramContainer->getParamGroupName()))) )
+    {
+      $paramContainer->setParamGroupId($data['id']);
+    }
+    else
+    {
+      $id = $this->dao->insertParameterGroup(array('name' => $paramContainer->getParamGroupName()));
+      $paramContainer->setParamGroupId($id);
+
+      //$this->dao->insertParameterAssignment(array())
     }
   }
 
@@ -120,14 +134,14 @@ class ParameterWriter extends AbstractLogClass
   }
 
   /**
-   * @param $productId
+   * @param $parentId
    * @param ParamContainer $paramContainer
    */
-  protected function addProductParameter($productId, ParamContainer $paramContainer)
+  protected function addParameter($parentId, ParamContainer $paramContainer)
   {
     $data = array(
       'param_id' => $paramContainer->getParamNameId(),
-      'product_id' => $productId,
+      $this->parentIdField => $parentId,
     );
 
     if( $paramContainer->getType() == ParamContainer::TEXT  )
@@ -156,11 +170,11 @@ class ParameterWriter extends AbstractLogClass
     return $this->dao->getParameterNameByAttributes($attributes);
   }
 
-  public function saveParameterName(ParamContainer $paramContainer)
+  protected function saveParameterName(ParamContainer $paramContainer)
   {
     $data = array(
       'name' => $paramContainer->getName(),
-      'parent' => 2,
+      'parent' => $paramContainer->getParamGroupId(),
       'type' => $paramContainer->getType(),
       'visible' => 1,
     );
@@ -177,7 +191,34 @@ class ParameterWriter extends AbstractLogClass
   {
     $this->dao = new DaoParametersBehavior();
     $this->dao->init();
+  }
 
-    $this->cache = new WriterCache();
+  /**
+   * @param CDbException $e
+   * @param $parentId
+   * @param ParamContainer $paramContainer
+   *
+   * @return string
+   */
+  protected function crateErrorMessage(CDbException $e, $parentId, ParamContainer $paramContainer)
+  {
+    $message = "Ошибка при попытке записи параметрав ".$this->parentIdField." = ".$parentId.PHP_EOL;
+
+    if( strpos($e->getMessage(), 'Duplicate entry') )
+    {
+      if( strpos($e->getMessage(), trim(DaoParametersBehavior::VARIANT_TABLE, '{}')) )
+        $message .= "Дублирование ключа варианта".PHP_EOL;
+      else if( strpos($e->getMessage(), trim(DaoParametersBehavior::PARAMETER_TABLE, '{}')) )
+        $message .= "Дублирование ключа праметра ".PHP_EOL;
+      else
+        $message .= $e->getMessage().PHP_EOL;
+    }
+    else
+    {
+      $message .= $e->getMessage().PHP_EOL;
+    }
+    $message .= print_r($paramContainer, true);
+
+    return $message;
   }
 }

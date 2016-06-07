@@ -53,7 +53,7 @@ class Writer extends AbstractWriter
   protected function addProduct($itemData)
   {
     $itemWriter = new ItemWriter($this->logger);
-    $itemWriter->setAssignmentStructure($this->config->getAssignmentStructure());
+    $itemWriter->setConfig($this->config);
     $itemWriter->addNewData($itemData);
     //$newProductModel = ImportHelper::getModelWithoutBehaviors('BProduct', $this->importScenario);
     //$this->addProduct($newProductModel, $itemData);

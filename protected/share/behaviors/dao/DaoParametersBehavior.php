@@ -9,11 +9,15 @@ Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
 
 class DaoParametersBehavior extends AbstractDaoBehavior
 {
+  const GROUP_ROOT_ID = 1;
+
   const PARAMETER_NAME_TABLE = '{{product_param_name}}';
 
   const VARIANT_TABLE = '{{product_param_variant}}';
 
   const PARAMETER_TABLE = '{{product_param}}';
+
+  const PARAMETER_ASSIGNMENT_TABLE = '{{product_param_assignment}}';
 
   /**
    * @param array $attributes
@@ -122,7 +126,7 @@ class DaoParametersBehavior extends AbstractDaoBehavior
   public function getParameterByAttributes(array $attributes, $useCache = false)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
-    return $this->getOneRecord(self::PARAMETER_TABLE, $criteria, $useCache);
+    return $this->getOneRecord(static::PARAMETER_TABLE, $criteria, $useCache);
   }
 
   /**
@@ -147,7 +151,7 @@ class DaoParametersBehavior extends AbstractDaoBehavior
    */
   public function getParametersByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = 'id')
   {
-    return $this->indexData($this->getAllRecords(self::PARAMETER_TABLE, $criteria, $useCache), $indexBy);
+    return $this->indexData($this->getAllRecords(static::PARAMETER_TABLE, $criteria, $useCache), $indexBy);
   }
 
   /**
@@ -157,6 +161,51 @@ class DaoParametersBehavior extends AbstractDaoBehavior
    */
   public function insertParameter($data)
   {
-    return $this->insertData(self::PARAMETER_TABLE, $data);
+    return $this->insertData(static::PARAMETER_TABLE, $data);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   *
+   * @return array
+   */
+  public function getParameterGroupByAttributes(array $attributes, $useCache = false)
+  {
+    $attributes['parent'] = self::GROUP_ROOT_ID;
+
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::PARAMETER_NAME_TABLE, $criteria, $useCache);
+  }
+
+  /**
+   * @param array $attributes
+   * @param bool $useCache
+   * @param null $indexBy
+   *
+   * @return array
+   */
+  public function getParameterGroupsByAttributes(array $attributes, $useCache = false, $indexBy = null)
+  {
+    $attributes['parent'] = self::GROUP_ROOT_ID;
+
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->indexData($this->getAllRecords(self::PARAMETER_NAME_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+  public function insertParameterGroup($data)
+  {
+    $data['parent'] = self::GROUP_ROOT_ID;
+
+    return $this->insertData(static::PARAMETER_NAME_TABLE, $data);
+  }
+
+  public function insertParameterAssignment($data)
+  {
+    $data['parent'] = self::GROUP_ROOT_ID;
+
+    return $this->insertData(static::PARAMETER_NAME_TABLE, $data);
   }
 }

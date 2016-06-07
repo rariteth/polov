@@ -11,9 +11,16 @@ abstract class AbstractWriterConfig
 
   protected $assignmentStructure;
 
+  protected $parametersGroupByAssignment;
+
   public function getAssignmentStructure()
   {
     return $this->assignmentStructure;
+  }
+
+  public function getParametersGroupByAssignment()
+  {
+    return $this->parametersGroupByAssignment;
   }
 
   public function setUniqueAttribute($uniqueAttribute)

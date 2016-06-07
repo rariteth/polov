@@ -27,15 +27,26 @@ class ItemWriter extends AbstractLogClass
    */
   protected $offerWriter;
 
+  /**
+   * @var OfferParameterWriter
+   */
+  protected $offerParameterWriter;
+
+  /**
+   * @var AbstractWriterConfig
+   */
+  protected $config;
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
     $this->init();
   }
 
-  public function setAssignmentStructure(array $structure)
+  public function setConfig(AbstractWriterConfig $config)
   {
-    $this->assignmentWriter->setAssignmentStructure($structure);
+    $this->config = $config;
+    $this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
   }
 
   public function addNewData($data)
@@ -46,7 +57,7 @@ class ItemWriter extends AbstractLogClass
       $this->addAssignments($productId, $assignmentsData);
 
     if( $parametersData = Arr::extract($data, 'parameter') )
-      $this->addParameters($productId, $parametersData);
+      $this->addParameters($productId, $parametersData, $assignmentsData);
 
     if( $offersData = Arr::extract($data, 'offers') )
       $this->addOffers($productId, $offersData);
@@ -64,8 +75,9 @@ class ItemWriter extends AbstractLogClass
     $this->assignmentWriter->addAssignments($productId, $assignmentsData);
   }
 
-  protected function addParameters($productId, array $parametersData)
+  protected function addParameters($productId, array $parametersData, $assignmentsData)
   {
+    $this->parameterWriter->setAssignments($assignmentsData, $this->config->getParametersGroupByAssignment());
     $this->parameterWriter->addParameters($productId, $parametersData);
   }
 
@@ -81,5 +93,6 @@ class ItemWriter extends AbstractLogClass
     $this->assignmentWriter = new AssignmentWriter($this->logger);
     $this->parameterWriter = new ParameterWriter($this->logger);
     $this->offerWriter = new OfferWriter($this->logger);
+    $this->offerParameterWriter = new OfferParameterWriter($this->logger);
   }
 }

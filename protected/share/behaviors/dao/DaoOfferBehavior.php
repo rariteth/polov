@@ -10,8 +10,6 @@ class DaoOfferBehavior extends AbstractDaoBehavior
 {
   const OFFER_TABLE = '{{product_offer}}';
 
-  const OFFER_PARAMETER_TABLE = '{{product_offer_param}}';
-
   /**
    * @param $attributes
    * @param $useCache

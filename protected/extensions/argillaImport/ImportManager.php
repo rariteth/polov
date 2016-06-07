@@ -19,6 +19,7 @@ Yii::import('frontend.extensions.argillaImport.components.reader.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.components.*');
+Yii::import('frontend.extensions.argillaImport.components.config.*');
 
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
@@ -31,31 +32,19 @@ Yii::import('frontend.share.behaviors.dao.*');
 class ImportManager implements ImportManagerInterface
 {
   /**
-   * @var ImportCreatorInterface
-   */
-  private $importCreator;
-
-  /**
    * @var ImportInterface
    */
   private $import;
 
-  private $logger;
-
-  public function __construct($logger = null)
+  public function __construct(AbstractImportConfig $config)
   {
-    $this->logger = $logger;
-    $this->importCreator = new ImportCreator();
-  }
-
-  public function createImport($type)
-  {
-    $this->import = $this->importCreator->creteImport($type);
+    $importCreator = new ImportCreator();
+    $this->import = $importCreator->creteImport($config);
+    $this->import->init();
   }
 
   public function run()
   {
-    $this->import->init($this->logger);
     $this->import->run();
   }
 }

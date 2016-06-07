@@ -23,6 +23,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'price'); ?>
 
+  <?php echo $form->textFieldRow($model, 'price_old'); ?>
+
   <?php echo $form->uploadRow($model, 'img', false); ?>
 
   <?php //echo $form->textAreaRow($model, 'content'); ?>
@@ -31,6 +33,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
 </tbody>
 </table>
+
+<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model));?>
 <?php $this->endWidget(); ?>

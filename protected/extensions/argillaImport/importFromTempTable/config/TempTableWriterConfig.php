@@ -14,4 +14,6 @@ class TempTableWriterConfig extends AbstractWriterConfig
     'type_id' => 'section_id',
     'collection_id' => 'type_id'
   );
+
+  protected $parametersGroupByAssignment = 'partition_id';
 }

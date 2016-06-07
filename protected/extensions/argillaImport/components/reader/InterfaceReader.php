@@ -7,6 +7,8 @@
  */
 interface InterfaceReader
 {
+  public function setConfig(AbstractReaderConfig $config);
+
   public function run();
 
   public function setAggregator(InterfaceAggregator $aggregator);

@@ -13,7 +13,7 @@ abstract class AbstractImport implements ImportInterface
   protected $aggregator;
 
   /**
-   * @var AbstractImportWriter
+   * @var AbstractWriter
    */
   protected $writer;
 
@@ -28,16 +28,31 @@ abstract class AbstractImport implements ImportInterface
   protected $logger;
 
   /**
-   * @param FileLogManager|null $logger
-   *
-   * @return mixed|void
+   * @var InterfaceImportConfig
    */
-  public function init($logger = null)
+  protected $config;
+
+  public function setConfig(InterfaceImportConfig $config)
   {
-    $this->logger = $logger;
+    $this->config = $config;
+  }
+
+  public function init()
+  {
+    $this->config->init();
+
+    $this->logger =  $this->config->getLogger();
+
     $this->writer = $this->createWriter();
-    $this->aggregator = $this->createAggregator($this->writer);
-    $this->reader = $this->createReader($this->aggregator);
+    $this->writer->setConfig($this->config->getWriterConfig());
+
+    $this->aggregator = $this->createAggregator();
+    $this->aggregator->setWriter($this->writer);
+    $this->aggregator->setConfig($this->config->getAggregatorConfig());
+
+    $this->reader = $this->createReader();
+    $this->reader->setAggregator($this->aggregator);
+    $this->reader->setConfig($this->config->getReaderConfig());
   }
 
   public function run()
@@ -51,16 +66,12 @@ abstract class AbstractImport implements ImportInterface
   abstract protected function createWriter();
 
   /**
-   * @param InterfaceWriter $writer
-   *
    * @return InterfaceAggregator
    */
-  abstract protected function createAggregator(InterfaceWriter $writer);
+  abstract protected function createAggregator();
 
   /**
-   * @param InterfaceAggregator $aggregator
-   *
    * @return InterfaceReader
    */
-  abstract protected function createReader(InterfaceAggregator $aggregator);
+  abstract protected function createReader();
 }

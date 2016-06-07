@@ -146,12 +146,4 @@ class CsvReader extends AbstractReader
     return intval(substr($result, 0, strpos($result, ' ')));
   }
 
-  protected function onEndReadFile($handle)
-  {
-    if( $handle )
-      fclose($handle);
-
-    if( $this->fileBackup )
-      $this->fileBackup->makeBackup($this->currentFile);
-  }
 }

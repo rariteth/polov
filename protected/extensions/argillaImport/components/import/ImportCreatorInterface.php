@@ -7,10 +7,5 @@
  */
 interface ImportCreatorInterface
 {
-  /**
-   * @param string $type
-   *
-   * @return mixed
-   */
-  public function creteImport($type);
+  public function creteImport(InterfaceImportConfig $config);
 }

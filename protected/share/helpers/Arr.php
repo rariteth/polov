@@ -310,6 +310,7 @@ class Arr
 
   /**
    * Делит массив на $countOfParts колонок
+   *
    * @param array $array
    * @param int $countOfParts
    * @param bool $resetIndex - не использовать ассоциативные ключи, по умолчанию true
@@ -433,11 +434,12 @@ class Arr
 
     $element = reset($array);
 
-    while( $element )
+    while($element)
     {
       if( Utils::compareObjects($element, $current) )
       {
         $next = next($array);
+
         return $cycle && !$next ? reset($array) : $next;
       }
 
@@ -449,6 +451,7 @@ class Arr
 
   /**
    * Предыдущий перед $current элемент массива
+   *
    * @param $array
    * @param $current
    * @param bool $cycle - по кругу
@@ -464,6 +467,7 @@ class Arr
 
   /**
    * Возвращает случайный элемент из массива $elements
+   *
    * @param array $elements
    *
    * @return mixed
@@ -471,6 +475,7 @@ class Arr
   public static function random(array $elements)
   {
     shuffle($elements);
+
     return current($elements);
   }
 
@@ -486,7 +491,7 @@ class Arr
    */
   public static function indexBy($array, $attribute, $indexType = self::MERGE_INDEX_TYPE)
   {
-    if( !in_array($indexType, array( self::MERGE_INDEX_TYPE, self::REPLACE_INDEX_TYPE, self::ALWAYS_ARRAY_INDEX_TYPE )) )
+    if( !in_array($indexType, array(self::MERGE_INDEX_TYPE, self::REPLACE_INDEX_TYPE, self::ALWAYS_ARRAY_INDEX_TYPE)) )
       throw new Exception("Не верный indexType = ".$indexType);
 
     if( is_null($attribute) )
@@ -495,7 +500,7 @@ class Arr
     $indexedData = array();
     foreach($array as $data)
     {
-      switch( $indexType )
+      switch($indexType)
       {
         case self::MERGE_INDEX_TYPE:
           if( !isset($indexedData[$data[$attribute]]) )
@@ -511,15 +516,15 @@ class Arr
           {
             $indexedData[$data[$attribute]][] = $data;
           }
-        break;
+          break;
 
         case self::REPLACE_INDEX_TYPE:
           $indexedData[$data[$attribute]] = $data;
-        break;
+          break;
 
         case self::ALWAYS_ARRAY_INDEX_TYPE:
           $indexedData[$data[$attribute]][] = $data;
-        break;
+          break;
       }
     }
 
@@ -528,6 +533,7 @@ class Arr
 
   /**
    * Содержет сложенные массив
+   *
    * @param $array
    *
    * @return bool
@@ -542,6 +548,7 @@ class Arr
 
   /**
    * Из девовидного массива строит последовательность
+   *
    * @param $treeArray
    * @param $key
    * @param string $parentAttribute
@@ -567,7 +574,7 @@ class Arr
     if( !empty($parent) )
     {
       self::$depth++;
-      $chain = CMap::mergeArray($chain, self::getChain($treeArray, $parent, $parentAttribute, $idAttribute ));
+      $chain = CMap::mergeArray($chain, self::getChain($treeArray, $parent, $parentAttribute, $idAttribute));
       self::$depth--;
     }
 
@@ -575,6 +582,37 @@ class Arr
       $chain = array_reverse($chain);
 
     return $chain;
+  }
+
+  /**
+   * Добавляет $attributeFromName элимент из массива $from в $to если он существует
+   *
+   * @param $to
+   * @param $from
+   * @param $attributeFromName
+   * @param $attributeToName
+   */
+  public static function insertIfExists($from, &$to, $attributeFromName = '', $attributeToName = null)
+  {
+    if( $value = self::get($from, $attributeFromName) )
+      $to[isset($attributeToName) ? $attributeToName : $attributeFromName] = $value;
+  }
+
+  /**
+   * @param $from
+   * @param $to
+   * @param $attributesList ('from' => 'to')
+   */
+  public static function insertIfExistsList($from, &$to, $attributesList)
+  {
+    foreach($attributesList as $formAttr => $toAttr)
+    {
+      if( is_numeric($formAttr) )
+      {
+        $formAttr = $toAttr;
+      }
+      self::insertIfExists($from, $to, $formAttr, $toAttr);
+    }
   }
 
   private static function createMatrix($countColumns, $array)
@@ -605,8 +643,9 @@ class Arr
 
     $outArray = array();
 
-    $arrayProcess = function($columnIndex, $rowIndex) use($matrix, $resetKeys, &$outArray, &$array) {
-      if( $matrix[$columnIndex][$rowIndex] == 1)
+    $arrayProcess = function ($columnIndex, $rowIndex) use ($matrix, $resetKeys, &$outArray, &$array)
+    {
+      if( $matrix[$columnIndex][$rowIndex] == 1 )
       {
         reset($array);
         $key = key($array);

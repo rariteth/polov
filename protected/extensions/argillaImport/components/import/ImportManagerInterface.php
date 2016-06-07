@@ -8,13 +8,6 @@
 interface ImportManagerInterface
 {
   /**
-   * @param string $type
-   *
-   * @return mixed
-   */
-  public function createImport($type);
-
-  /**
    * @return mixed
    */
   public function run();

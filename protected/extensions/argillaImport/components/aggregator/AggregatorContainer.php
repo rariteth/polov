@@ -15,6 +15,8 @@ class AggregatorContainer
 
   protected $offers = array();
 
+  protected $debugInfo;
+
   public function setProduct($productData)
   {
     $this->product = $productData;
@@ -74,5 +76,10 @@ class AggregatorContainer
   public function getOffers()
   {
     return $this->offers;
+  }
+
+  public function setDebugInfo($debugInfo)
+  {
+    $this->debugInfo = $debugInfo;
   }
 }

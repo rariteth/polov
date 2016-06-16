@@ -7,6 +7,8 @@
  */
 class AggregatorConfig extends AbstractAggregatorConfig
 {
+  public $groupBy;
+
   public $productAttributes = array();
 
   public $assignmentAttributes = array();

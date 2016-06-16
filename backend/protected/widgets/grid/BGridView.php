@@ -154,7 +154,7 @@ class BGridView extends TbGridView
       {
         if( in_array($column['class'], array('BButtonColumn', 'BPopupColumn')) )
           unset($this->columns[$i]);
-        else if( $column['class'] == 'JToggleColumn' )
+        else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn') ) )
           $this->columns[$i]['hideColumn'] = true;
       }
     }

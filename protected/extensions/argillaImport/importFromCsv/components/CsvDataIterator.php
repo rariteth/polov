@@ -35,10 +35,7 @@ class CsvDataIterator extends CsvStreamIterator
 
     $container = new CsvAggregatorContainer();
     $container->setDebugInfo("Файл ".$this->fileName.", строка ".$this->rowIndex);
-
-    $container->setProduct($row);
-
-    //$container->setProduct()
+    $container->setRawData($row);
 
     return $container;
   }
@@ -48,6 +45,16 @@ class CsvDataIterator extends CsvStreamIterator
     parent::rewind();
 
     $this->setHeader();
+  }
+
+  public function getHeader()
+  {
+    if( !empty( $this->header) )
+      return $this->header;
+
+    $this->rewind();
+
+    return $this->header;
   }
 
   protected function setHeader()

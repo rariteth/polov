@@ -7,6 +7,8 @@
  */
 class CsvAggregatorConfig extends AggregatorConfig
 {
+  public $groupBy = 0;
+
   public $productAttributes = array(
     'name' => 'name',
     'name_full' => 'full_name',
@@ -29,4 +31,28 @@ class CsvAggregatorConfig extends AggregatorConfig
     'category_id' => 'brand',
     'year_id' => 'year',
   );
+
+  private $productAttributesCache;
+
+  private $assignmentAttributesCache;
+
+/*  public function getProductAttributes()
+  {
+    if( !isset($this->productAttributesCache) )
+    {
+      $this->productAttributesCache = ImportHelper::convertColumnIndexes($this->productAttributes);
+    }
+
+    return $this->productAttributesCache;
+  }
+
+  public function getAssignmentAttributes()
+  {
+    if( !isset($this->assignmentAttributesCache) )
+    {
+      $this->assignmentAttributesCache = ImportHelper::convertColumnIndexes($this->assignmentAttributes);
+    }
+
+    return $this->assignmentAttributesCache;
+  }*/
 }

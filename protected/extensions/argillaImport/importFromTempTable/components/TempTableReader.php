@@ -35,9 +35,9 @@ class TempTableReader extends AbstractReader
   {
     $this->aggregator->init();
 
-    foreach($this->productSqlIterator as $row)
+    foreach($this->productSqlIterator as $container)
     {
-      $this->aggregator->collectData($row);
+      $this->aggregator->collectData($container);
     }
   }
 

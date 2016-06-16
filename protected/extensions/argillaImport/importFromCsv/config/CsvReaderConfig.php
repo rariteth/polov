@@ -19,5 +19,5 @@ class CsvReaderConfig extends AbstractReaderConfig
    */
   protected $skipTopRowAmount = 1;
 
-  protected $csvDelimiter = ',';
+  protected $csvDelimiter = ';';
 }

@@ -288,7 +288,7 @@ class Arr
    *
    * @return array
    */
-  public static function mergeAssoc(array $a, array $b)
+  public static function mergeAssoc(array $a, array $b = null)
   {
     $args = func_get_args();
     $res = array_shift($args);
@@ -306,6 +306,33 @@ class Arr
     }
 
     return $res;
+  }
+
+  public static function mergeByColumn(array $data)
+  {
+    $merged = array();
+
+    foreach(self::reset($data) as $columnIndex => $cell)
+    {
+      foreach($data as $rowIndex => $row)
+      {
+        if( !isset($merged[$columnIndex]) )
+          $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+        else
+        {
+          if( !in_array($data[$rowIndex][$columnIndex], $merged[$columnIndex]) )
+            $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+        }
+      }
+    }
+
+    foreach($merged as $columnIndex => $coll)
+    {
+      if( count($coll) == 1 )
+        $merged[$columnIndex] = self::reset($coll);
+    }
+
+    return $merged;
   }
 
   /**

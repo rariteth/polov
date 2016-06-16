@@ -100,7 +100,8 @@ class BGridSettings extends BActiveRecord
   {
     return array(
       'OnFlyEditField' => 'onfly редактирование',
-      'JToggleColumn' => 'переключатель',
+      'JToggleColumn' => 'переключатель(обновляет grid)',
+      'BToggleColumn' => 'переключатель(обновляет себя)',
       'BEditColumn' => 'редактирование записи',
       'BProductAssignmentColumn' => 'привязки продукта',
     );

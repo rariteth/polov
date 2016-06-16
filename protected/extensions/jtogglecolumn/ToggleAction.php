@@ -29,10 +29,23 @@ class ToggleAction extends CAction
       {
         $this->controller->redirect(isset($_POST['returnUrl']) ? $_POST['returnUrl'] : array('admin'));
       }
+
+      $this->checkReturnStatus($model, $attribute);
     }
     else
     {
       throw new CHttpException(400, 'Invalid request. Please do not repeat this request again.');
+    }
+  }
+
+  private function checkReturnStatus(CActiveRecord $model, $attribute)
+  {
+    $returnStatus = Yii::app()->request->getParam('returnStatus');
+    if( $returnStatus && $returnStatus != 'false' )
+    {
+      $model->refresh();
+
+      echo $model->$attribute ? 'on' : 'off';
     }
   }
 }

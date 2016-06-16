@@ -19,13 +19,6 @@
  */
 class BProductYear extends BProductStructure
 {
-  public function behaviors()
-  {
-    return array(
-      'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductType'),
-    );
-  }
-
   public function rules()
   {
     return array(

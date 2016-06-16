@@ -5,8 +5,28 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class TempTableAggregator extends Aggregator
+class TempTableAggregator extends AbstractAggregator
 {
+  /**
+   * @var TempTableAggregatorConfig
+   */
+  protected $config;
+
+  /**
+   * @var ProductAggregate
+   */
+  protected $productAggregator;
+
+  /**
+   * @var ParameterAggregate
+   */
+  protected $parameterAggregator;
+
+  /**
+   * @var AssignmentAggregate
+   */
+  protected $assignmentAggregator;
+
   /**
    * @var OfferAggregate
    */
@@ -16,11 +36,20 @@ class TempTableAggregator extends Aggregator
   {
     parent::init();
 
+    $this->productAggregator = $this->config->createProductAggregate();
+    $this->parameterAggregator = $this->config->createParameterAggregate();
+    $this->assignmentAggregator = $this->config->createAssignmentAggregate();
+
     $this->offerAggregate = new OfferAggregate($this->config);
     $this->parameterAggregator = $this->config->createParameterAggregate();
     $this->assignmentAggregator = $this->config->createAssignmentAggregate();
   }
 
+  /**
+   * @param AggregatorContainer $container
+   *
+   * @return array
+   */
   protected function processData(AggregatorContainer $container)
   {
     $paramToProperty = array(

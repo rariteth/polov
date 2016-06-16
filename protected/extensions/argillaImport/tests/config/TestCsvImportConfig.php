@@ -12,6 +12,11 @@ class TestCsvImportConfig extends CsvImportConfig
 {
   public $importDirectory = '';
 
+  public function createAggregatorConfig()
+  {
+    return new TestCsvAggregatorConfig();
+  }
+
   public function createReaderConfig()
   {
     return new TestCsvReaderConfig();

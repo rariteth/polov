@@ -12,6 +12,20 @@ class DaoProductBehavior extends AbstractDaoBehavior
   const PRODUCT_TABLE = '{{product}}';
 
   /**
+   * @param $attributes
+   * @param bool $useCache
+   * @param null $indexBy
+   *
+   * @return array
+   */
+  public function getProductsByAttributes($attributes, $useCache = false, $indexBy = null)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getProductsByCriteria($criteria, $useCache, $indexBy);
+  }
+
+  /**
    * @param CDbCriteria $criteria
    * @param bool $useCache
    * @param null $indexBy

@@ -41,7 +41,7 @@ abstract class AbstractImport implements ImportInterface
   {
     $this->config->init();
 
-    $this->logger =  $this->config->getLogger();
+    $this->logger = $this->config->getLogger();
 
     $this->writer = $this->createWriter();
     $this->writer->setConfig($this->config->getWriterConfig());

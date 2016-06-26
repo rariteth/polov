@@ -11,4 +11,20 @@ abstract class AbstractAggregatorConfig
    * @return InterfaceBuffer
    */
   public abstract function createBuffer();
+
+  /**
+   * @return ConfigAttributeWithProperties[]
+   */
+  public abstract function getProductAttributes();
+
+  public abstract function getParameterAttributes();
+
+  /**
+   * @return ConfigAttribute[]
+   */
+  public abstract function getAssignmentAttributes();
+
+  public abstract function addProductAttribute(InterfaceConfigAttribute $configAttribute);
+
+  public abstract function addAssignmentAttribute(InterfaceConfigAttribute $configAttribute);
 }

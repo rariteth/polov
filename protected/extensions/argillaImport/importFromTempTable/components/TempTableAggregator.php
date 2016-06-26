@@ -63,7 +63,7 @@ class TempTableAggregator extends AbstractAggregator
     );
 
     $commonParameters = array();
-    $groupNameAttribute = $this->getParamGroupName($container, 'level_0');
+    $groupByAssignment = 'partition_id';
 
     $parameters = $container->getParameters();
     $mergeAssignments = array();
@@ -84,7 +84,7 @@ class TempTableAggregator extends AbstractAggregator
 
       if( !isset($commonParameters[$id]) )
       {
-        $parameter->setParamGroupName($groupNameAttribute);
+        $parameter->getParamGroup()->groupByAssignment($groupByAssignment);
       }
     }
 
@@ -98,8 +98,8 @@ class TempTableAggregator extends AbstractAggregator
 
     $data = array(
       'product' => $this->productAggregator->prepareData($container->getProduct()),
-      'assignment' => $this->assignmentAggregator->prepareData($assignments),
-      'parameter' => $this->parameterAggregator->prepareData($parameters),
+      'assignments' => $this->assignmentAggregator->prepareData($assignments),
+      'parameters' => $this->parameterAggregator->prepareData($parameters),
       'offers' => $this->offerAggregate->prepareData($container->getOffers())
     );
 

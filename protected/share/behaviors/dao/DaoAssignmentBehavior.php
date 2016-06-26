@@ -25,6 +25,20 @@ class DaoAssignmentBehavior extends AbstractDaoBehavior
 
   protected $assignments;
 
+
+  /**
+   * @param $table
+   * @param $attributes
+   * @param bool $useCache
+   *
+   * @return mixed
+   */
+  public function getStructureElements($table, $attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->getAllRecords($table, $criteria, $useCache);
+  }
+
   /**
    * @param $table
    * @param $attributes

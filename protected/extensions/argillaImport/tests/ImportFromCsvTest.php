@@ -22,6 +22,7 @@ class ImportFromCsvTest extends CDbTestCase
     ':'.DaoAssignmentBehavior::PRODUCT_TYPE_TABLE,
     ':'.DaoAssignmentBehavior::PRODUCT_CATEGORY_TABLE,
     ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoAssignmentBehavior::PRODUCT_TREE_ASSIGNMENT_TABLE,
     ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
     ':'.DaoParametersBehavior::VARIANT_TABLE,
     ':'.DaoParametersBehavior::PARAMETER_TABLE,
@@ -56,6 +57,11 @@ class ImportFromCsvTest extends CDbTestCase
    */
   protected $importManager;
 
+  /**
+   * @var TestCsvImportConfig
+   */
+  protected $importConfig;
+
   protected $structureTables;
   protected $structureFields;
   protected $structureRelation;
@@ -86,25 +92,15 @@ class ImportFromCsvTest extends CDbTestCase
 
     $this->logger = new DummyConsoleFileLogger('test.log');
 
-    $importConfig = new TestCsvImportConfig($this->logger);
-
-    $this->importManager = new ImportManager($importConfig);
-
-    $aggregatorConfig = new TempTableAggregatorConfig();
-
-    foreach(array_keys($aggregatorConfig->assignmentAttributes) as $value)
-    {
-      $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
-      $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);
-      $this->structureFields[] = $value;
-    }
+    $this->importConfig = new TestCsvImportConfig($this->logger);
+    $this->importManager = new ImportManager($this->importConfig);
 
     parent::setUp();
   }
 
   public function testImportProducts()
   {
-    $this->importManager->run();
+    $this->makeImport();
 
     $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
 
@@ -128,14 +124,127 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals('7777', $bikeKross['articul']);
     $this->assertEquals('222222222', $bikeKross['sync_id']);
 
+    $partition = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[0], array()), 'name');
+    $this->assertTrue(isset($partition['Каталог']));
 
-    $bikesCatalog = $this->assignmentBehavior->getStructureElement($this->structureTables[0], array('name' => '00000000-1111-0001-0000-000000000000'));
-    $this->assertEquals('Каталог Велосипедов', $bikesCatalog['name']);
+    $sections = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[1], array()), 'name');
+    $this->assertTrue(isset($sections['Велосипеды']));
+    $this->assertTrue(isset($sections['Самокаты']));
 
-    $bikes = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0002-0000-000000000000'));
-    $this->assertEquals('Велосипеды', $bikes['name']);
+    $types = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[2], array()), 'name');
+    $this->assertTrue(isset($types['Хардтейлы']));
+    $this->assertTrue(isset($types['Двухподвесы']));
 
-    $scooters = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0006-0000-000000000000'));
-    $this->assertEquals('Самокаты', $scooters['name']);
+    $categories = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[3], array()), 'name');
+    $this->assertTrue(isset($categories['Cube']));
+    $this->assertTrue(isset($categories['Kross']));
+
+    //$assignmentsTree = $this->assignmentBehavior->getAssignmentsTree(array());
+
+    $assignments = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignmentBikeCube = $assignments[$bikeCube['id']];
+    $this->assertEquals($assignmentBikeCube[$this->structureFields[0]], $partition['Каталог']['id']);
+    $this->assertEquals($assignmentBikeCube[$this->structureFields[1]], $sections['Велосипеды']['id']);
+    $this->assertEquals($assignmentBikeCube[$this->structureFields[2]], $types['Хардтейлы']['id']);
+    $this->assertEquals($assignmentBikeCube[$this->structureFields[3]], $categories['Cube']['id']);
+
+    $assignmentBikeKross = $assignments[$bikeKross['id']];
+    $this->assertEquals($assignmentBikeKross[$this->structureFields[1]], $sections['Велосипеды']['id']);
+    $this->assertEquals($assignmentBikeKross[$this->structureFields[2]], $types['Двухподвесы']['id']);
+    $this->assertEquals($assignmentBikeKross[$this->structureFields[3]], $categories['Kross']['id']);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('parent', '<>1');
+    $paramsName = $this->parameterBehavior->getParametersNameByCriteria($criteria, false, 'name');
+
+    $this->assertEquals('text', $paramsName['Вес']['type']);
+    $this->assertEquals('checkbox', $paramsName['Размер']['type']);
+
+    $variants = $this->parameterBehavior->getVariantsByAttributes(array(), false, 'param_id');
+    $this->assertFalse(isset($variants[$paramsName['Вес']['id']]));
+
+    $parameters = $this->parameterBehavior->getParametersByAttributes(array(), false, 'product_id');
+    $parametersBikeCube = Arr::indexBy($parameters[$bikeCube['id']], 'param_id');
+
+    $variantsSize = Arr::indexBy($variants[$paramsName['Размер']['id']], 'name');
+    $this->assertEquals($parametersBikeCube[$paramsName['Размер']['id']]['variant_id'], $variantsSize['19']['id']);
+
+    $this->assertEquals($parametersBikeCube[$paramsName['Вес']['id']]['value'], '10');
+    $this->assertNull($parametersBikeCube[$paramsName['Вес']['id']]['variant_id']);
+
+    $paramsGroup = $this->parameterBehavior->getParameterGroupsByAttributes(array(''), false, 'name');
+    $this->assertTrue(isset($paramsGroup['Общие']));
+    $this->assertTrue(isset($paramsGroup['Велосипеды']));
+    $this->assertTrue(isset($paramsGroup['Самокаты']));
+  }
+
+  public function testMultiSection()
+  {
+    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    unset($products['1000']);
+    $this->assertEmpty($products);
+
+    $assignmentsScooter = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $this->assertEmpty($assignmentsScooter);
+
+    $this->makeImport();
+
+    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+
+    $scooter2wheel = $products[6];
+    $this->assertEquals('Самокат 2к', $scooter2wheel['name']);
+
+    $sections = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[1], array()), 'name');
+    $this->assertTrue(isset($sections['Самокаты']));
+
+    $types = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[2], array()), 'name');
+    $this->assertTrue(isset($types['Двухколесный']));
+    $this->assertTrue(isset($types['Трехколесный']));
+
+    $assignmentsScooter = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+
+    $assignmentScooterOne = Arr::get($assignmentsScooter[$scooter2wheel['id']], 0);
+    $this->assertEquals($assignmentScooterOne[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentScooterOne[$this->structureFields[2]], $types['Двухколесный']['id']);
+
+    $assignmentScooterTwo = Arr::get($assignmentsScooter[$scooter2wheel['id']], 1);
+    $this->assertEquals($assignmentScooterTwo[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentScooterTwo[$this->structureFields[2]], $types['Трехколесный']['id']);
+
+    $bikeScooter = $products[7];
+    $this->assertEquals('Велосипед-самокат', $bikeScooter['name']);
+
+    $assignmentsScooterBike = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+
+    $assignmentsScooterOne = Arr::get($assignmentsScooterBike[$bikeScooter['id']], 0);
+    $this->assertEquals($assignmentsScooterOne[$this->structureFields[1]], $sections['Велосипеды']['id']);
+    $this->assertEquals($assignmentsScooterOne[$this->structureFields[2]], $types['Хардтейлы']['id']);
+
+    $assignmentsScooterTwo = Arr::get($assignmentsScooterBike[$bikeScooter['id']], 1);
+    $this->assertEquals($assignmentsScooterTwo[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentsScooterTwo[$this->structureFields[2]], $types['Двухколесный']['id']);
+
+    $assignmentsScooterThree = Arr::get($assignmentsScooterBike[$bikeScooter['id']], 2);
+    $this->assertEquals($assignmentsScooterThree[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentsScooterThree[$this->structureFields[2]], $types['Трехколесный']['id']);
+  }
+
+  protected function makeImport()
+  {
+    $this->importManager->run();
+
+    $this->structureTables = array();
+    $this->structureRelation = array();
+    $this->structureFields = array();
+
+    foreach(array_keys($this->importConfig->getAggregatorConfig()->getAssignmentAttributes()) as $value)
+    {
+      $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
+      $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);
+      $this->structureFields[] = $value;
+    }
+
+    if( !empty($this->logger->testLog['error']) )
+      print_r($this->logger->testLog['error']);
   }
 }

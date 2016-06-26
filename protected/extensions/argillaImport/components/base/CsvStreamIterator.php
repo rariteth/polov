@@ -94,6 +94,9 @@ class CsvStreamIterator implements Iterator, Countable
   protected function closeFile()
   {
     if( $this->handle )
+    {
       fclose($this->handle);
+      $this->handle = null;
+    }
   }
 }

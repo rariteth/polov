@@ -7,6 +7,7 @@
  */
 class AssignmentWriter extends AbstractLogClass
 {
+  protected static $assignmentTreeCacheKey = 'assignmentTree';
   /**
    * @var array
    */
@@ -85,10 +86,11 @@ class AssignmentWriter extends AbstractLogClass
         'dst_id' => $parentElement['id']
       );
 
-      if( $this->cache->inCache('assignmentTree', $data) )
+      if( $this->cache->inCache(self::$assignmentTreeCacheKey, $data) )
         continue;
 
       $this->dao->saveAssignmentTree($data);
+      $this->cache->add(self::$assignmentTreeCacheKey, $data);
     }
   }
 
@@ -116,7 +118,7 @@ class AssignmentWriter extends AbstractLogClass
 
     foreach($this->dao->getAssignmentsTree(array(), true) as $assignmentTree)
     {
-      $this->cache->add('assignmentTree', $assignmentTree);
+      $this->cache->add(self::$assignmentTreeCacheKey, $assignmentTree);
     }
   }
 

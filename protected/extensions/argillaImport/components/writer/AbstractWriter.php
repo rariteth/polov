@@ -31,7 +31,11 @@ abstract class AbstractWriter extends AbstractLogClass implements InterfaceWrite
       }
       catch(WarningException $e)
       {
-        $this->logger->warning($e->getMessage().' uniqueAttribute = '.$item[$this->config->getUniqueAttribute()]);
+        $this->logger->warning($e->getMessage().' uniqueAttribute = '.$item['product'][$this->config->getUniqueAttribute()]);
+      }
+      catch(Exception $e)
+      {
+        $this->logger->error($e->getMessage().' uniqueAttribute = '.$item['product'][$this->config->getUniqueAttribute()]);
       }
     }
   }

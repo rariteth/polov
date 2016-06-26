@@ -98,12 +98,11 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->logger = new DummyConsoleFileLogger('test.log');
 
     $importConfig = new TempTableImportConfig($this->logger);
-
+    $importConfig->init();
+    $importConfig->getReaderConfig()->getImportDirectory();
     $this->importManager = new ImportManager($importConfig);
 
-    $aggregatorConfig = new TempTableAggregatorConfig();
-
-    foreach(array_keys($aggregatorConfig->assignmentAttributes) as $value)
+    foreach(array_keys($importConfig->getAggregatorConfig()->getAssignmentAttributes()) as $value)
     {
       $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
       $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);
@@ -115,7 +114,7 @@ class ImportFromTempTableTest extends CDbTestCase
 
   public function testImportProducts()
   {
-    $this->importManager->run();
+    $this->makeImport();
 
     $products = Arr::indexBy($this->productBehavior->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
 
@@ -236,7 +235,6 @@ class ImportFromTempTableTest extends CDbTestCase
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
     $paramsName = $this->parameterBehavior->getParametersNameByCriteria($criteria, false, 'sync_id');
-    //$paramsName = $this->parameterBehavior->getParametersNameByAttributes(array('parent' => 2), false, 'sync_id');
 
     $paramFrameMaterial = $paramsName['00000000-0000-0000-0001-00000000000'];
     $this->assertEquals('Материал_рамы', $paramFrameMaterial['name']);
@@ -317,7 +315,7 @@ class ImportFromTempTableTest extends CDbTestCase
 
   public function testImportOffers()
   {
-    $this->importManager->run();
+    $this->makeImport();
 
     $offerBehavior = new DaoOfferBehavior();
     $offerBehavior->init();
@@ -369,5 +367,13 @@ class ImportFromTempTableTest extends CDbTestCase
   public function tearDown()
   {
     parent::tearDown();
+  }
+
+  protected function makeImport()
+  {
+    $this->importManager->run();
+
+    if( !empty($this->logger->testLog['error']) )
+      print_r($this->logger->testLog['error']);
   }
 }

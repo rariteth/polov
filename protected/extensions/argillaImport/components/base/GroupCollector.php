@@ -30,7 +30,6 @@ class GroupCollector
       $this->finishCollection();
     }
 
-    //ImportHelper::numberToLetters(39)
     $this->collect($data);
   }
 
@@ -41,7 +40,9 @@ class GroupCollector
 
   public function finishCollection()
   {
-    $this->onFinishCollection();
+    if( !empty($this->data) )
+      $this->onFinishCollection();
+
     $this->data = array();
     $this->lastGroupIndex = null;
   }

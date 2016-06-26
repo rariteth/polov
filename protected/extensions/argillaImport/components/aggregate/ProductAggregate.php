@@ -11,9 +11,9 @@ class ProductAggregate extends AbstractAggregate
   {
     $productAttributes = array();
 
-    foreach($this->config->getProductAttributes() as $attribute => $columnConfig)
+    foreach($this->config->getProductAttributes() as $configAttribute)
     {
-      $productAttributes[$attribute] = $this->processValue($columnConfig, $data);
+      $productAttributes[$configAttribute->getAttribute()] = $this->importDataProcessor->process($configAttribute, $data);
     }
 
     if( isset($productAttributes['price'], $productAttributes['price_old']) && $productAttributes['price_old'] <= $productAttributes['price'] )

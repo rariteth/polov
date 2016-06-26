@@ -5,8 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
+Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
+Yii::import('frontend.extensions.argillaImport.components.aggregator.config.*');
+Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
+
 class TempTableImportConfig extends AbstractImportConfig
 {
   public function init()
@@ -46,7 +49,26 @@ class TempTableImportConfig extends AbstractImportConfig
 
   public function createAggregatorConfig()
   {
-    return new TempTableAggregatorConfig();
+    $aggregatorConfig = new AggregatorConfig();
+
+    $aggregatorConfig->addProductAttribute(new ConfigAttribute('name', 'name'));
+    $aggregatorConfig->addProductAttribute(new ConfigAttribute('name_full', 'full_name'));
+    $aggregatorConfig->addProductAttribute(new ConfigAttribute('articul', 'articul'));
+    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('url', 'id', array('url'))); // по названию);
+    $aggregatorConfig->addProductAttribute(new ConfigAttribute('notice', 'notice'));
+    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price', 'price', array('price')));
+    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price_old', 'price_old', array('price')));
+    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('visible', 'visible', array('defaultValue', 1)));
+    $aggregatorConfig->addProductAttribute(new ConfigAttribute('sync_id', 'id'));
+
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('partition_id', 'level_0'));
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('section_id', 'level_1'));
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('type_id', 'level_2'));
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('collection_id', 'level_3'));
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('category_id', 'brand'));
+    $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('year_id', 'year'));
+
+    return $aggregatorConfig;
   }
 
   public function createReaderConfig()

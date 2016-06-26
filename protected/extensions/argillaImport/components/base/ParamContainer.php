@@ -13,6 +13,8 @@ class ParamContainer
 
   const RADIO = 'radio';
 
+  const OPTION_DELIMITER = '@';
+
   protected $id;
 
   protected $paramNameId;
@@ -33,10 +35,16 @@ class ParamContainer
 
   protected $paramGroupId;
 
+  /**
+   * @var ParamGroup $paramGroup
+   */
+  protected $paramGroup;
+
   public function __construct($name, $type = self::CHECKBOX, $section = 0)
   {
     $this->name = $name;
     $this->type = $type;
+    $this->paramGroup = new ParamGroup();
   }
 
   public function getId()
@@ -129,18 +137,79 @@ class ParamContainer
     return $this->paramGroupId;
   }
 
-  public function __toString()
+  public function setParamGroup($paramGroup)
   {
-    return $this->name.'@type:'.$this->type;
+    $this->paramGroup = $paramGroup;
   }
 
-  public function toString()
+  /**
+   * @return ParamGroup
+   */
+  public function getParamGroup()
   {
-    return $this->__toString();
+    return $this->paramGroup;
   }
 
-  static function crateByString($string)
+  /**
+   * @param $string
+   * @param null $defaultName
+   *
+   * @return ParamContainer
+   */
+  static function createByString($string, $defaultName = null)
   {
+    $properties = explode(self::OPTION_DELIMITER, $string);
+    if( $defaultName && empty($properties[0]) )
+    {
+      Arr::cut($properties, 0);
+      $name = $defaultName;
+    }
+    else
+    {
+      $name = Arr::cut($properties, 0);
+    }
 
+    $type = null;
+    $otherProperties = array();
+    $paramGroup = null;
+
+    foreach($properties as $property)
+    {
+      list($optionName, $optionValue) = explode(':', $property);
+
+      switch($optionName)
+      {
+        case 'type':
+          if( !in_array($optionValue, array(self::CHECKBOX, self::TEXT, self::RADIO)) )
+            throw new RuntimeException('Не известный тип '.$optionValue);
+          $type = $optionValue;
+          break;
+
+        case 'paramNameSyncId':
+          $otherProperties[$optionName] = $optionValue;
+          break;
+
+        case 'groupAssignment':
+          $paramGroup = new ParamGroup();
+          $paramGroup->groupByAssignment($optionValue);
+          break;
+
+        default:
+          throw new RuntimeException('Не известное свойство '.$optionName);
+          break;
+      }
+    }
+
+    $paramContainer = new ParamContainer($name, $type);
+    foreach($otherProperties as $name => $value)
+    {
+      $methodName = 'set'.Utils::ucfirst($name);
+      $paramContainer->{$methodName}($value);
+    }
+
+    if( !empty($paramGroup) )
+      $paramContainer->setParamGroup($paramGroup);
+
+    return $paramContainer;
   }
 }

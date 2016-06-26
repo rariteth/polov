@@ -57,7 +57,7 @@ abstract class AbstractImportConfig extends AbstractLogClass implements Interfac
   /**
    * @return AbstractWriterConfig
    */
-  protected abstract  function createWriterConfig();
+  protected abstract function createWriterConfig();
 
   /**
    * @return AbstractAggregatorConfig

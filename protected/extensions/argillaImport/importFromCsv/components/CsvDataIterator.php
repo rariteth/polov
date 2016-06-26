@@ -33,7 +33,7 @@ class CsvDataIterator extends CsvStreamIterator
   {
     $row = $this->formatRow(parent::current());
 
-    $container = new CsvAggregatorContainer();
+    $container = new AggregatorContainer();
     $container->setDebugInfo("Файл ".$this->fileName.", строка ".$this->rowIndex);
     $container->setRawData($row);
 

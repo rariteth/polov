@@ -10,6 +10,7 @@ class TestCsvWriterConfig extends AbstractWriterConfig
   protected $uniqueAttribute = 'sync_id';
 
   protected $assignmentStructure = array(
+    'partition_id' => 'section_id',
     'type_id' => 'section_id',
   );
 

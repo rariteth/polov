@@ -5,13 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class TempParamConfig
+interface InterfaceConfigAttribute
 {
-  public $commonGroupId = 2;
+  public function getAttribute();
 
-  public $commonParameters = array(
-    'test'
-  );
+  public function getIndex();
 
-  public $groupBy = 'partition_id';
+  public function getProperties();
 }

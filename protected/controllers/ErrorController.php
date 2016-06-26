@@ -31,6 +31,7 @@ class ErrorController extends FController
   public function actionError()
   {
     $this->initError();
+    Yii::app()->meta->setController($this);
 
     if( $this->error['type'] == 'ErrorSessionException' && !YII_DEBUG )
     {

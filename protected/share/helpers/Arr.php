@@ -308,6 +308,12 @@ class Arr
     return $res;
   }
 
+  /**
+   * Объединяет массив по колонкам. Без повтореня строк
+   * @param array $data
+   *
+   * @return array
+   */
   public static function mergeByColumn(array $data)
   {
     $merged = array();
@@ -317,11 +323,15 @@ class Arr
       foreach($data as $rowIndex => $row)
       {
         if( !isset($merged[$columnIndex]) )
+        {
           $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+        }
         else
         {
           if( !in_array($data[$rowIndex][$columnIndex], $merged[$columnIndex]) )
+          {
             $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+          }
         }
       }
     }
@@ -329,11 +339,57 @@ class Arr
     foreach($merged as $columnIndex => $coll)
     {
       if( count($coll) == 1 )
+      {
         $merged[$columnIndex] = self::reset($coll);
+      }
     }
 
     return $merged;
   }
+
+  /**
+   * Объединяет массив по колонкам. Если в строках есть хоть один отличающийся эдемент, колонка не объединяется
+   * @param array $data
+   *
+   * @return array
+   */
+  public static function mergeByColumnOnlyDifferent(array $data)
+  {
+    $merged = array();
+
+    foreach(self::reset($data) as $columnIndex => $cell)
+    {
+      foreach($data as $rowIndex => $row)
+      {
+        $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+      }
+    }
+
+    foreach($merged as $columnIndex => $coll)
+    {
+      if( count($coll) == 1 || self::allElementsSame($merged[$columnIndex]) )
+      {
+        $merged[$columnIndex] = self::reset($coll);
+      }
+    }
+
+    return $merged;
+  }
+
+  public static function allElementsSame($array)
+  {
+    foreach($array as $value)
+    {
+      if( isset($oldValue) && $oldValue != $value  )
+        return false;
+
+      if( !isset($oldValue) )
+        $oldValue = $value;
+    }
+
+    return true;
+  }
+
 
   /**
    * Делит массив на $countOfParts колонок
@@ -640,6 +696,19 @@ class Arr
       }
       self::insertIfExists($from, $to, $formAttr, $toAttr);
     }
+  }
+
+  public static function uniqueKey($array, $prefix)
+  {
+    $uniqueKey = $prefix;
+
+    $counter = 1;
+    while( isset($array[$uniqueKey]) )
+    {
+      $uniqueKey = $prefix.$counter++;
+    }
+
+    return $uniqueKey;
   }
 
   private static function createMatrix($countColumns, $array)

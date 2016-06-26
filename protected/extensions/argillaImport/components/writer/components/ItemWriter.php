@@ -53,10 +53,10 @@ class ItemWriter extends AbstractLogClass
   {
     $productId = $this->addProduct(Arr::extract($data, 'product'));
 
-    if( $assignmentsData = Arr::extract($data, 'assignment') )
+    if( $assignmentsData = Arr::extract($data, 'assignments') )
       $this->addAssignments($productId, $assignmentsData);
 
-    if( $parametersData = Arr::extract($data, 'parameter') )
+    if( $parametersData = Arr::extract($data, 'parameters') )
       $this->addParameters($productId, $parametersData, $assignmentsData);
 
     if( $offersData = Arr::extract($data, 'offers') )

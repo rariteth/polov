@@ -13,18 +13,21 @@ class AssignmentAggregate extends AbstractAggregate
 
     foreach($data as $assignment)
     {
-      $associationData[] = $this->convertAssignment($assignment);
+      $associationData[] = $this->createAssignmentContainer($assignment);
     }
 
     return $associationData;
   }
 
-  protected function convertAssignment($assignment)
+  protected function createAssignmentContainer($assignment)
   {
     $associationData = array();
 
-    foreach($this->config->getAssignmentAttributes() as $attribute => $index)
+    foreach($this->config->getAssignmentAttributes() as $configAttribute)
     {
+      $attribute = $configAttribute->getAttribute();
+      $index = $configAttribute->getIndex();
+
       if( !($item = Arr::get($assignment, $index)) )
         continue;
 

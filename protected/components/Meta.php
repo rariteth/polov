@@ -77,8 +77,6 @@ class Meta extends CApplicationComponent
     if( $controller = Yii::app()->controller )
     {
       $this->setController($controller);
-      $this->controller->attachEventHandler('onBeforeRender', array($this, 'setRenderedModels'));
-      $this->controller->attachEventHandler('onBeforeRenderLayout', array($this, 'registerMeta'));
     }
 
     Yii::app()->attachEventHandler('onEndRequest', array($this, 'updateRenderedModels'));
@@ -144,11 +142,11 @@ class Meta extends CApplicationComponent
    */
   public function setController(FController $controller)
   {
-    if( !isset($this->controller) )
-    {
-      $this->controller = $controller;
-      $this->setRoute();
-    }
+    $this->controller = $controller;
+    $this->setRoute();
+
+    $this->controller->attachEventHandler('onBeforeRender', array($this, 'setRenderedModels'));
+    $this->controller->attachEventHandler('onBeforeRenderLayout', array($this, 'registerMeta'));
   }
 
   /**

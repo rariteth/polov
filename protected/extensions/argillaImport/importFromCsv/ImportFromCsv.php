@@ -5,8 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.new.importFromCsv.components.*');
-Yii::import('frontend.extensions.argillaImport.new.importFromCsv.config.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.aggregate.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
 
 class ImportFromCsv extends AbstractImport
 {

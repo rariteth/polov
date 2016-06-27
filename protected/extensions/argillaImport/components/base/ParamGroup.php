@@ -11,29 +11,33 @@ class ParamGroup
 
   protected $id;
 
-  protected $assignments;
+  protected $groupByAssignments;
 
   protected $name;
 
+  protected $assignmentTreeAttributes;
+
   public function groupByAssignment($assignment)
   {
-    $this->assignments[$assignment] = $assignment;
+    $this->groupByAssignments[$assignment] = $assignment;
   }
 
   /**
-   * @param AssignmentContent $assignmentContainerList
+   * @param AssignmentContainer[] $assignmentContainerList
    *
    * @return string
    */
   public function setAssignment($assignmentContainerList)
   {
-    if( empty($this->assignments) )
+    if( empty($this->groupByAssignments) )
       return $this->commonGroupName;
 
     $groupName = array();
-    foreach($this->assignments as $assignment)
+    $this->assignmentTreeAttributes = array();
+    foreach($this->groupByAssignments as $assignment)
     {
       $groupName[$assignment] = $assignmentContainerList[$assignment]->getName();
+      $this->assignmentTreeAttributes[$assignment] = $assignmentContainerList[$assignment]->getId();
     }
 
     $this->name = implode(' - ', $groupName);
@@ -52,5 +56,10 @@ class ParamGroup
   public function getId()
   {
     return isset($this->id[$this->getName()]) ? $this->id[$this->getName()] : null;
+  }
+
+  public function getAssignmentTreeAttributes()
+  {
+    return $this->assignmentTreeAttributes;
   }
 }

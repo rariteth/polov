@@ -18,7 +18,6 @@ class ImportCreator implements ImportCreatorInterface
    *
    * @return CsvImport|CsvImportImage|ImportFromTempTable
    * @throws CException
-   * @internal AbstractImport $import
    */
   public function creteImport(InterfaceImportConfig $config)
   {

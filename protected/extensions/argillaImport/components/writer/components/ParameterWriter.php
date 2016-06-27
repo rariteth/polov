@@ -46,7 +46,7 @@ class ParameterWriter extends AbstractLogClass
     }
   }
 
-  public function setAssignments($assignments, $groupByAssignment)
+  public function setAssignments($assignments)
   {
     if( !($assignment = Arr::reset($assignments)) )
       return;
@@ -72,19 +72,19 @@ class ParameterWriter extends AbstractLogClass
       return;
 
     $paramGroupName = $paramGroup->getName();
-    //$paramContainer->getParamGroupName();
 
     if( ($data = $this->dao->getParameterGroupByAttributes(array('name' => $paramGroupName))) )
     {
       $paramGroup->setId($data['id']);
-      //$paramContainer->setParamGroupId($data['id']);
     }
     else
     {
       $id = $this->dao->insertParameterGroup(array('name' => $paramGroupName));
       $paramGroup->setId($id);
 
-      //$this->dao->insertParameterAssignment(array())
+      $tree = $paramGroup->getAssignmentTreeAttributes();
+      $tree['param_id'] = $id;
+      $this->dao->insertParameterAssignment($tree);
     }
   }
 
@@ -242,6 +242,6 @@ class ParameterWriter extends AbstractLogClass
   protected function checkParameter(ParamContainer $paramContainer)
   {
     if( empty(($paramContainer->getValue())) )
-      throw new RuntimeException('Пустой параметер');
+      throw new RuntimeException('Пустой параметер'.PHP_EOL.print_r($paramContainer, true));
   }
 }

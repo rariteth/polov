@@ -11,16 +11,26 @@ abstract class AbstractWriterConfig
 
   protected $assignmentStructure;
 
-  protected $parametersGroupByAssignment;
+  protected $allowedUpdateAttributes;
+
+  /**
+   * @param array $assignmentStructure
+   *
+   * 'Родитель' => 'Потомок'
+   * Пример:
+   * array(
+   *  'section_id' => 'partition_id',
+   *  'type_id' => 'section_id',
+   * );
+   */
+  public function setAssignmentStructure(array $assignmentStructure)
+  {
+    $this->assignmentStructure = $assignmentStructure;
+  }
 
   public function getAssignmentStructure()
   {
     return $this->assignmentStructure;
-  }
-
-  public function getParametersGroupByAssignment()
-  {
-    return $this->parametersGroupByAssignment;
   }
 
   public function setUniqueAttribute($uniqueAttribute)
@@ -31,5 +41,15 @@ abstract class AbstractWriterConfig
   public function getUniqueAttribute()
   {
     return $this->uniqueAttribute;
+  }
+
+  public function getAllowedUpdateAttributes()
+  {
+    return $this->allowedUpdateAttributes;
+  }
+
+  public function addAllowedUpdateAttribute($attribute)
+  {
+    $this->allowedUpdateAttributes[$attribute] = $attribute;
   }
 }

@@ -204,8 +204,6 @@ class DaoParametersBehavior extends AbstractDaoBehavior
 
   public function insertParameterAssignment($data)
   {
-    $data['parent'] = self::GROUP_ROOT_ID;
-
-    return $this->insertData(static::PARAMETER_NAME_TABLE, $data);
+    return $this->insertData(static::PARAMETER_ASSIGNMENT_TABLE, $data);
   }
 }

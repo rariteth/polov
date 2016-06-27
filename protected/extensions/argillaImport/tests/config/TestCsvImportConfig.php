@@ -14,12 +14,29 @@ class TestCsvImportConfig extends CsvImportConfig
 
   public function createAggregatorConfig()
   {
-    return new TestCsvAggregatorConfig();
+    return new CsvAggregatorConfig();
   }
 
   public function createReaderConfig()
   {
     return new TestCsvReaderConfig();
+  }
+
+  public function createWriterConfig()
+  {
+    $writerConfig = new CsvWriterConfig();
+
+    $writerConfig->setUniqueAttribute('sync_id');
+
+    $writerConfig->setAssignmentStructure(array(
+      'section_id' => 'partition_id',
+      'type_id' => 'section_id',
+    ));
+
+    $writerConfig->addAllowedUpdateAttribute('name');
+    $writerConfig->addAllowedUpdateAttribute('url');
+
+    return $writerConfig;
   }
 
   public function getImportType()

@@ -9,13 +9,5 @@ Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 
 class TempTableWriterConfig extends AbstractWriterConfig
 {
-  protected $uniqueAttribute = 'sync_id';
 
-  protected $assignmentStructure = array(
-    'section_id' => 'partition_id',
-    'type_id' => 'section_id',
-    'collection_id' => 'type_id'
-  );
-
-  protected $parametersGroupByAssignment = 'partition_id';
 }

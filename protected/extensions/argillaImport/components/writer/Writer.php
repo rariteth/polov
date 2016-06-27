@@ -14,10 +14,33 @@ class Writer extends AbstractWriter
 
   protected $legacyProducts;
 
+  /**
+   * @var ItemWriter
+   */
+  protected $itemWriter;
+
+  /**
+   * @var ItemUpdater
+   */
+  protected $itemUpdater;
+
+  /**
+   * @var WriterReport
+   */
+  protected $report;
+
   public function init()
   {
     $this->productDaoBehavior = new DaoProductBehavior();
     $this->productDaoBehavior->init();
+
+    $this->itemWriter = new ItemWriter($this->logger);
+    $this->itemWriter->setConfig($this->config);
+
+    $this->itemUpdater = new ItemUpdater($this->logger);
+    $this->itemUpdater->setConfig($this->config);
+
+    $this->report = new WriterReport($this->logger);
   }
 
   protected function prepareData(array $data)
@@ -52,19 +75,18 @@ class Writer extends AbstractWriter
 
   protected function addProduct($itemData)
   {
-    $itemWriter = new ItemWriter($this->logger);
-    $itemWriter->setConfig($this->config);
-    $itemWriter->addNewData($itemData);
-    //$newProductModel = ImportHelper::getModelWithoutBehaviors('BProduct', $this->importScenario);
-    //$this->addProduct($newProductModel, $itemData);
+    $this->itemWriter->addNewData($itemData);
+    $this->report->increaseAddRecords();
   }
 
-  protected function updateProduct($newData, $oldData)
+  protected function updateProduct($newData, $oldProductData)
   {
-    $this->productDaoBehavior->updateProduct($newData['product'], $oldData['id']);
+    $this->itemUpdater->updateData($newData, $oldProductData);
+    $this->report->increaseUpdateRecords();
   }
 
   public function report()
   {
+    $this->report->showReport();
   }
 }

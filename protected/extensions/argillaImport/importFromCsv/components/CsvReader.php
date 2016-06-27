@@ -60,7 +60,6 @@ class CsvReader extends AbstractReader
 
   public function finish()
   {
-    $this->aggregator->finish();
     $this->logger->log('Импорт завершен. Время выполнения '.$this->logger->finishTimer(get_class($this)), true);
   }
 }

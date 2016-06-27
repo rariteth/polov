@@ -31,10 +31,6 @@ class ParamContainer
 
   protected $paramNameSyncId;
 
-  protected $paramGroupName = 'Общие';
-
-  protected $paramGroupId;
-
   /**
    * @var ParamGroup $paramGroup
    */
@@ -115,26 +111,6 @@ class ParamContainer
   public function setParamNameSyncId($syncId)
   {
     $this->paramNameSyncId = $syncId;
-  }
-
-  public function setParamGroupName($name)
-  {
-    $this->paramGroupName = $name;
-  }
-
-  public function getParamGroupName()
-  {
-    return $this->paramGroupName;
-  }
-
-  public function setParamGroupId($id)
-  {
-    $this->paramGroupId = $id;
-  }
-
-  public function getParamGroupId()
-  {
-    return $this->paramGroupId;
   }
 
   public function setParamGroup($paramGroup)

@@ -44,7 +44,18 @@ class TempTableImportConfig extends AbstractImportConfig
 
   public function createWriterConfig()
   {
-    return new TempTableWriterConfig();
+    $writerConfig = new TempTableWriterConfig();
+
+    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setAssignmentStructure(
+      array(
+        'section_id' => 'partition_id',
+        'type_id' => 'section_id',
+        'collection_id' => 'type_id'
+      )
+    );
+
+    return $writerConfig;
   }
 
   public function createAggregatorConfig()

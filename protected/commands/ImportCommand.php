@@ -28,7 +28,7 @@ class ImportCommand extends LoggingCommand
 
     Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
-    $clearTable = new ClearTable($this->logger);
+    /*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product}}',
@@ -44,9 +44,10 @@ class ImportCommand extends LoggingCommand
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvImportConfig($this->logger));
+    //$import = new ImportManager(new TempTableImportConfig($this->logger));
     $import->run();
   }
 }

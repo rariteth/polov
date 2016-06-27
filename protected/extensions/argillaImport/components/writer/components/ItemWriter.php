@@ -77,7 +77,7 @@ class ItemWriter extends AbstractLogClass
 
   protected function addParameters($productId, array $parametersData, $assignmentsData)
   {
-    $this->parameterWriter->setAssignments($assignmentsData, $this->config->getParametersGroupByAssignment());
+    $this->parameterWriter->setAssignments($assignmentsData);
     $this->parameterWriter->addParameters($productId, $parametersData);
   }
 

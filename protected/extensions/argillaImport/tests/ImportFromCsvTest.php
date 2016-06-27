@@ -229,6 +229,17 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals($assignmentsScooterThree[$this->structureFields[2]], $types['Трехколесный']['id']);
   }
 
+  public function testUpdateProducts()
+  {
+    $productsBeforeUpdate = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $this->assertEquals('Елка зеленая', $productsBeforeUpdate['1000']['name']);
+
+    $this->makeImport();
+
+    $productsAfterUpdate = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $this->assertEquals('Елка черная', $productsAfterUpdate['1000']['name']);
+  }
+
   protected function makeImport()
   {
     $this->importManager->run();
@@ -245,6 +256,9 @@ class ImportFromCsvTest extends CDbTestCase
     }
 
     if( !empty($this->logger->testLog['error']) )
+    {
       print_r($this->logger->testLog['error']);
+      $this->assertTrue(false);
+    }
   }
 }

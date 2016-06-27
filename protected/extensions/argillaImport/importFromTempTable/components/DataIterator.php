@@ -54,9 +54,6 @@ class DataIterator extends AbstractSqlIterator
     $this->fillParameters($dataContainer);
     $this->fillOffers($dataContainer);
 
-    //$this->fillPrice($dataContainer, $this->prices, 'price');
-    //$this->fillPrice($dataContainer, $this->old_prices, 'price_old');
-
     return $dataContainer;
   }
 
@@ -90,6 +87,10 @@ class DataIterator extends AbstractSqlIterator
       catch(WarningException $w)
       {
         $this->logger->warning($w->getMessage());
+      }
+      catch(Exception $e)
+      {
+        $this->logger->error($e->getMessage());
       }
     }
 

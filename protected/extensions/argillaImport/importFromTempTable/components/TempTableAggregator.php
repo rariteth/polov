@@ -105,15 +105,4 @@ class TempTableAggregator extends AbstractAggregator
 
     return $data;
   }
-
-  private function getParamGroupName(AggregatorContainer $container, $attributeName)
-  {
-    if( !($assignment = Arr::get($container->getAssignments(), 0)) )
-      return null;
-
-    if( !($element = Arr::get($assignment, $attributeName)) )
-      return null;
-
-    return is_string($element) ? $element : Arr::get($element, 'name');
-  }
 }

@@ -161,6 +161,7 @@ class ParamContainer
           $type = $optionValue;
           break;
 
+        case 'paramNameId':
         case 'paramNameSyncId':
           $otherProperties[$optionName] = $optionValue;
           break;

@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.ImportFromTempTable');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.ImportFromCsv');
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.ImportImageFromCsv');
+Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.ImportOffersFromCsv');
+
 class ImportCreator implements ImportCreatorInterface
 {
   const FROM_TEMPORARY_TABLES = 'temporaryTables';
@@ -13,10 +18,12 @@ class ImportCreator implements ImportCreatorInterface
 
   const IMAGE_BY_CSV = 'imageByCsv';
 
+  const OFFER_FROM_CSV = 'offerFromCsv';
+
   /**
    * @param InterfaceImportConfig $config
    *
-   * @return CsvImport|CsvImportImage|ImportFromTempTable
+   * @return CsvImport|CsvImportImage|ImportFromTempTable|ImportOffersFromCsv
    * @throws CException
    */
   public function creteImport(InterfaceImportConfig $config)
@@ -34,7 +41,11 @@ class ImportCreator implements ImportCreatorInterface
       break;
 
       case self::IMAGE_BY_CSV:
-        $import = new CsvImportImage();
+        $import = new ImportImageFromCsv();
+      break;
+
+      case self::OFFER_FROM_CSV:
+        $import = new ImportOffersFromCsv();
       break;
     }
 

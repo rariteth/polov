@@ -5,10 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class TempParameterAggregate extends ParameterAggregate
+class CsvWriterConfig extends AbstractWriterConfig
 {
-  public function prepareData(array $data)
-  {
-    return $data;
-  }
+
 }

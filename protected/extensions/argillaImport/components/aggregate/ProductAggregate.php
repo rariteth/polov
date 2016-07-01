@@ -11,7 +11,7 @@ class ProductAggregate extends AbstractAggregate
   {
     $productAttributes = array();
 
-    foreach($this->config->getProductAttributes() as $configAttribute)
+    foreach($this->configAttrList->getConfigAttributes() as $configAttribute)
     {
       $productAttributes[$configAttribute->getAttribute()] = $this->importDataProcessor->process($configAttribute, $data);
     }

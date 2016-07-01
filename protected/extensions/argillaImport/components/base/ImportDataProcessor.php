@@ -21,6 +21,11 @@ class ImportDataProcessor
     if( !$filter )
       return $value;
 
+    if( isset($filter['replace']) )
+    {
+      list($from, $to) = explode('->', $filter['replace']);
+      $value = strtr($value, array($from => $to));
+    }
     if( empty($value) && isset($filter['defaultValue']) )
     {
       $value = $filter['defaultValue'];
@@ -44,6 +49,14 @@ class ImportDataProcessor
     if( isset($filter['int']) )
     {
       $value = intval($value);
+    }
+    if( isset($filter['isset']) )
+    {
+      $value = intval(!empty($value));
+    }
+    if( isset($filter['prefix']) )
+    {
+      $value = $filter['prefix'].$value;
     }
 
     return $value;

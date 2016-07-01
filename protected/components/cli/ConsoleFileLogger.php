@@ -146,6 +146,8 @@ class ConsoleFileLogger extends CFileLogRoute
 
     $time = microtime(true) - $this->timers[$timerId];
 
+    unset($this->timers[$timerId]);
+
     $message .= $this->formatTime($time);
 
     return $message;

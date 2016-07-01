@@ -11,5 +11,3 @@ return array(
 
   array('id' => '00000000-0000-0000-0000-000000001000', 'name' => 'Елка черая', 'articul' => '50000', 'notice' => '', 'unit' => '796', 'weight' => '5', 'brand' => 'test', 'parent_section_name' => 'test', 'type' => 'Товар', 'code' => '000000014'),
 );
-
-

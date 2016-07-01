@@ -9,7 +9,7 @@ Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 
 class TestCsvReaderConfig extends AbstractReaderConfig
 {
-  protected $importDirectory = 'protected/extensions/argillaImport/tests/files';
+  protected $importDirectory = 'protected/extensions/argillaImport/tests/files/csv_import';
 
   protected $headerRowIndex = 1;
 

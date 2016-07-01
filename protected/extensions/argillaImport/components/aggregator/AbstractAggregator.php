@@ -32,6 +32,14 @@ abstract class AbstractAggregator extends AbstractLogClass implements InterfaceA
     $this->config = $config;
   }
 
+  /**
+   * @return AbstractAggregatorConfig
+   */
+  final public function getConfig()
+  {
+    return $this->config;
+  }
+
   public function init()
   {
     $this->writer->init();
@@ -64,5 +72,8 @@ abstract class AbstractAggregator extends AbstractLogClass implements InterfaceA
    *
    * @return array
    */
-  abstract protected function processData(AggregatorContainer $container);
+  protected function processData(AggregatorContainer $container)
+  {
+    return $container;
+  }
 }

@@ -15,6 +15,15 @@ Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
 Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.extensions.argillaImport.tests.config.*');
 
+Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.*');
+Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.config.*');
+Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.components.*');
+
+
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.*');
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*');
+
 Yii::import('frontend.share.helpers.DevTool');
 class ImportCommand extends LoggingCommand
 {
@@ -23,12 +32,12 @@ class ImportCommand extends LoggingCommand
   public function actionIndex()
   {
     /*    $import = new CatalogImport();
-        $import->logger = $this->logger;
-        $import->run();*/
+    $import->logger = $this->logger;
+    $import->run();*/
 
     Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
-    /*    $clearTable = new ClearTable($this->logger);
+    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product}}',
@@ -44,10 +53,17 @@ class ImportCommand extends LoggingCommand
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();*/
+    $clearTable->clear();
+
+    $import = new ImportManager(new TempTableImportConfig($this->logger));
+    $import->run();
 
     $import = new ImportManager(new CsvImportConfig($this->logger));
-    //$import = new ImportManager(new TempTableImportConfig($this->logger));
     $import->run();
+
+    $import = new ImportManager(new CsvOfferImportConfig($this->logger));
+    //$import = new ImportManager(new CsvImageImportConfig($this->logger));
+    $import->run();
+    //$import = new ImportManager(new CsvImportConfig($this->logger));
   }
 }

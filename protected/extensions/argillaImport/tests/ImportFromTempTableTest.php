@@ -102,7 +102,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $importConfig->getReaderConfig()->getImportDirectory();
     $this->importManager = new ImportManager($importConfig);
 
-    foreach(array_keys($importConfig->getAggregatorConfig()->getAssignmentAttributes()) as $value)
+    foreach(array_keys($importConfig->getAggregatorConfig()->getAttributes(TempTableAggregatorConfig::ASSIGNMENT_CONF_SECTION)->getConfigAttributes()) as $value)
     {
       $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
       $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);

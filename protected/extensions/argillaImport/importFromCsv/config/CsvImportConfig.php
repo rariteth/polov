@@ -14,6 +14,25 @@ class CsvImportConfig extends AbstractImportConfig
   {
     $aggregatorConfig = new CsvAggregatorConfig();
 
+/*    $configTemplate .= PHP_EOL.'[product]'.PHP_EOL;
+    $configTemplate .= ';Формат: '.PHP_EOL;
+    $configTemplate .= ';Пример:'.PHP_EOL;
+    $configTemplate .= ';id = ИД'.PHP_EOL;
+    $configTemplate .= ';name = Название'.PHP_EOL;
+    $configTemplate .= ';url = Url@url'.PHP_EOL;
+
+    $configTemplate .= PHP_EOL.'[assignments]'.PHP_EOL;
+    $configTemplate .= ';Пример:'.PHP_EOL;
+    $configTemplate .= ';section_id = Раздел'.PHP_EOL;
+    $configTemplate .= ';type_id = Тип'.PHP_EOL;
+    $configTemplate .= ';category_id = Бренд'.PHP_EOL;
+
+    $configTemplate .= PHP_EOL.'[parameters]'.PHP_EOL;
+    $configTemplate .= ';Формат: Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id][@paramNameSyncId:value][@paramNameId:value]'.PHP_EOL;
+    $configTemplate .= ';Пример:'.PHP_EOL;
+    $configTemplate .= ';Вес = text'.PHP_EOL;
+    $configTemplate .= ';Размер = checkbox'.PHP_EOL;    */
+
     return $aggregatorConfig;
   }
 

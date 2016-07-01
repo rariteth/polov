@@ -1,0 +1,5 @@
+id;xml_id;preview;image
+1;xml_id_1;test_file02.jpg;test_file01.jpg 
+2;xml_id_2;test_file02.jpg;test_file02.jpg 
+3;xml_id_3;;test_file02.jpg 
+3;xml_id_3;;test_file03.jpg 

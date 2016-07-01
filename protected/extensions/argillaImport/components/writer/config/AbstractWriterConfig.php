@@ -9,7 +9,7 @@ abstract class AbstractWriterConfig
 {
   protected $uniqueAttribute;
 
-  protected $assignmentStructure;
+  protected $assignmentStructure = array();
 
   protected $allowedUpdateAttributes;
 

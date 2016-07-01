@@ -39,10 +39,7 @@ class TempTableAggregator extends AbstractAggregator
     $this->productAggregator = $this->config->createProductAggregate();
     $this->parameterAggregator = $this->config->createParameterAggregate();
     $this->assignmentAggregator = $this->config->createAssignmentAggregate();
-
-    $this->offerAggregate = new OfferAggregate($this->config);
-    $this->parameterAggregator = $this->config->createParameterAggregate();
-    $this->assignmentAggregator = $this->config->createAssignmentAggregate();
+    $this->offerAggregate = $this->config->crateOfferAggregate();
   }
 
   /**

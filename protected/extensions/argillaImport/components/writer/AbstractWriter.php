@@ -43,5 +43,4 @@ abstract class AbstractWriter extends AbstractLogClass implements InterfaceWrite
   protected abstract function prepareData(array $data);
 
   protected abstract function writeItem(array $itemData);
-
 }

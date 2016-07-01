@@ -248,7 +248,7 @@ class ImportFromCsvTest extends CDbTestCase
     $this->structureRelation = array();
     $this->structureFields = array();
 
-    foreach(array_keys($this->importConfig->getAggregatorConfig()->getAssignmentAttributes()) as $value)
+    foreach(array_keys($this->importConfig->getAggregatorConfig()->getAttributes(CsvAggregatorConfig::ASSIGNMENT_CONF_SECTION)->getConfigAttributes()) as $value)
     {
       $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
       $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);

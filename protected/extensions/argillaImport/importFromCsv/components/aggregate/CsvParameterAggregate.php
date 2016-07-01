@@ -19,7 +19,7 @@ class CsvParameterAggregate extends ParameterAggregate
     /**
      * @var ParamContainer $paramContainer
      */
-    foreach($this->config->getParameterAttributes() as $columnIndex => $paramContainer)
+    foreach($this->configAttrList->getConfigAttributes() as $columnIndex => $paramContainer)
     {
       if( empty($data[$columnIndex]) )
         continue;

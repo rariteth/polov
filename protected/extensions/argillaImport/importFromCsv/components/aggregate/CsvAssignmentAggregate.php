@@ -18,7 +18,7 @@ class CsvAssignmentAggregate extends AssignmentAggregate
   {
     $associationData = array();
 
-    foreach($this->config->getAssignmentAttributes() as $configAttribute)
+    foreach($this->configAttrList->getConfigAttributes() as $configAttribute)
     {
       //if( !($item = Arr::get($data, $configAttribute->getIndex())) )
         //continue;
@@ -53,7 +53,7 @@ class CsvAssignmentAggregate extends AssignmentAggregate
   {
     $associationData = array();
 
-    foreach($this->config->getAssignmentAttributes() as $configAttribute)
+    foreach($this->configAttrList->getConfigAttributes() as $configAttribute)
     {
       if( !($item = $this->importDataProcessor->process($configAttribute, $assignment)) )
         continue;

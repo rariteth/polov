@@ -11,47 +11,42 @@ class CsvConfigurator
 
   protected $configFile;
 
-  /**
-   * @var ImportDataProcessor $importDataProcessor
-   */
-  protected $importDataProcessor;
-
   public function __construct($header, $path)
   {
     $this->header = $header;
     $this->configFile = $path.'/'.md5(serialize($header)).'.ini';
-    $this->createConfigTemplate();
-    $this->importDataProcessor = new ImportDataProcessor();
   }
 
-  public function loadConfig()
+  public function loadConfig(InterfaceCsvAggregatorConfig $aggregatorConfig)
   {
     $config = parse_ini_file($this->configFile, true);
 
-    foreach($config as $groupName => $groupData)
+    $configSections = $aggregatorConfig->getConfigSections();
+
+    foreach($config as $sectionName => $attributes)
     {
-      foreach($groupData as $id => $item)
+      if( isset($configSections[$sectionName]) )
       {
-        if( $groupName != 'parameters' && $columnProperty = $this->importDataProcessor->extractColumnProperty($item) )
-          $config[$groupName][$id] = $columnProperty;
+        $configSections[$sectionName]->setHeader($this->header);
+        $configSections[$sectionName]->setConfigAttributes($attributes);
       }
     }
 
     return $config;
   }
 
-  public function setAggregatorConfig(InterfaceAggregator $aggregator)
+  public function setAggregatorConfig(InterfaceCsvAggregatorConfig $aggregatorConfig)
   {
-    $config = $this->loadConfig();
-
-    $this->setProductAttributes($config, $aggregator);
-    $this->setAssignmentAttributes($config, $aggregator);
-    $this->setParameterAttributes($config, $aggregator);
+    $this->createConfigTemplate($aggregatorConfig);
+    $this->loadConfig($aggregatorConfig);
   }
 
-  private function createConfigTemplate()
+  private function createConfigTemplate(InterfaceCsvAggregatorConfig $aggregator)
   {
     if( file_exists($this->configFile) )
+      return;
+
+    if( !($configSections = $aggregator->getConfigSections()) )
       return;
 
     $configTemplate = ';Данные заголовка:'.PHP_EOL;
@@ -61,100 +56,22 @@ class CsvConfigurator
 
     $configTemplate .= PHP_EOL.PHP_EOL.PHP_EOL;
     $configTemplate .= ';Конфигурация'.PHP_EOL;
-    $configTemplate .= PHP_EOL.'[product]'.PHP_EOL;
-    $configTemplate .= ';Формат: поле = [колонка][@(url|defaultValue|value|price|int)[:value]][@...]'.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';id = ИД'.PHP_EOL;
-    $configTemplate .= ';name = Название'.PHP_EOL;
-    $configTemplate .= ';url = Url@url'.PHP_EOL;
-    $configTemplate .= PHP_EOL.'[assignments]'.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';section_id = Раздел'.PHP_EOL;
-    $configTemplate .= ';type_id = Тип'.PHP_EOL;
-    $configTemplate .= ';category_id = Бренд'.PHP_EOL;
-    $configTemplate .= PHP_EOL.'[parameters]'.PHP_EOL;
-    $configTemplate .= ';Формат: Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id]'.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';Вес = text'.PHP_EOL;
-    $configTemplate .= ';Размер = checkbox'.PHP_EOL;
+
+    foreach($configSections as $configSection)
+    {
+      $configTemplate .= PHP_EOL.'['.$configSection->getName().']'.PHP_EOL;
+
+      if( $description = $configSection->getFormatDescription() )
+        $configTemplate .= ';Формат: '.$description.PHP_EOL;
+
+      if( $examples = $configSection->getExamples() )
+      {
+        $configTemplate .= ';Пример:'.PHP_EOL;
+        foreach($examples as $example)
+          $configTemplate .= ';'.$example.PHP_EOL;
+      }
+    }
 
     file_put_contents($this->configFile, $configTemplate);
-  }
-
-  /**
-   * @param $attributes
-   *
-*@return ColumnProperty[]|ConfigAttributeWithProperties[]
-   */
-  private function getConfigAttributes($attributes)
-  {
-    $configAttributes = array();
-
-    foreach($attributes as $attribute => $data)
-    {
-      $headerName = is_array($data) ? Arr::cut($data, 0) : $data;
-      $index = array_search($headerName, $this->header);
-
-      //to-do: вынести проверку !isset($data['value']) в ImportDataProcessor
-      if( $index === false && !isset($data['value']) )
-        throw new RuntimeException('Не верно указано название колонки '.$headerName);
-
-      if( is_array($data) )
-      {
-        $configAttributes[$attribute] = new ConfigAttributeWithProperties($attribute, $index, $data);
-      }
-      else
-      {
-        $configAttributes[$attribute] = new ConfigAttribute($attribute, $index);
-      }
-    }
-
-    return $configAttributes;
-  }
-
-  /**
-   * @param $config
-   * @param CsvAggregator $aggregator
-   */
-  private function setProductAttributes($config, $aggregator)
-  {
-    if( $productConfigAttributes = Arr::get($config, 'product') )
-    {
-      foreach($this->getConfigAttributes($productConfigAttributes) as $configAttribute)
-      {
-        $aggregator->getConfig()->addProductAttribute($configAttribute);
-      }
-    }
-  }
-
-  /**
-   * @param $config
-   * @param CsvAggregator $aggregator
-   */
-  private function setAssignmentAttributes($config, $aggregator)
-  {
-    if( $assignmentConfigAttributes = Arr::get($config, 'assignments') )
-    {
-      foreach($this->getConfigAttributes($assignmentConfigAttributes) as $configAttribute)
-      {
-        $aggregator->getConfig()->addAssignmentAttribute($configAttribute);
-      }
-    }
-  }
-
-  /**
-   * @param $config
-   * @param CsvAggregator $aggregator
-   */
-  private function setParameterAttributes($config, $aggregator)
-  {
-    if( !($parameterConfigAttributes = Arr::get($config, 'parameters')) )
-      return;
-
-    foreach($parameterConfigAttributes as $key => $value)
-    {
-      $index = array_search($key, $this->header);
-      $aggregator->getConfig()->addParameterAttribute($index, ParamContainer::createByString($value, $key));
-    }
   }
 }

@@ -8,7 +8,7 @@
 class CsvAggregator extends AbstractAggregator
 {
   /**
-   * @var AggregatorConfig
+   * @var CsvAggregatorConfig
    */
   protected $config;
 
@@ -67,18 +67,5 @@ class CsvAggregator extends AbstractAggregator
     $this->groupCollector->finishCollection();
 
     parent::finish();
-  }
-
-  /**
-   * @return CsvAggregatorConfig
-   */
-  public function getConfig()
-  {
-    return $this->config;
-  }
-
-  protected function processData(AggregatorContainer $container)
-  {
-
   }
 }

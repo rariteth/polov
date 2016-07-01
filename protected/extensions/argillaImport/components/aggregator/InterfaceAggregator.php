@@ -11,6 +11,11 @@ interface InterfaceAggregator
 
   public function setConfig(AbstractAggregatorConfig $config);
 
+  /**
+   * @return AbstractAggregatorConfig
+   */
+  public function getConfig();
+
   public function init();
 
   public function start();

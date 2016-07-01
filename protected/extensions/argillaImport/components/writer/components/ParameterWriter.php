@@ -180,9 +180,13 @@ class ParameterWriter extends AbstractLogClass
     $attributes = array();
 
     if( !empty($paramContainer->getParamNameSyncId()) )
+    {
       $attributes['sync_id'] = $paramContainer->getParamNameSyncId();
+    }
     else
+    {
       $attributes['name'] = $paramContainer->getName();
+    }
 
     return $this->dao->getParameterNameByAttributes($attributes);
   }

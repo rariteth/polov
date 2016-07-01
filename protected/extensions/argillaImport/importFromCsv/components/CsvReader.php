@@ -36,7 +36,7 @@ class CsvReader extends AbstractReader
 
         $header = $this->dataIterator->getHeader();
         $configurator = new CsvConfigurator($header, $this->config->getImportDirectory());
-        $configurator->setAggregatorConfig($this->aggregator);
+        $configurator->setAggregatorConfig($this->aggregator->getConfig());
 
         $this->aggregator->init();
 
@@ -51,9 +51,7 @@ class CsvReader extends AbstractReader
       {
         $this->logger->warning($e->getMessage());
       }
-
-
-/*      if( $this->fileBackup )
+      /*      if( $this->fileBackup )
         $this->fileBackup->makeBackup($this->currentFile);*/
     }
   }

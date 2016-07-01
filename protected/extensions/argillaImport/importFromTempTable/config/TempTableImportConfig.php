@@ -55,12 +55,14 @@ class TempTableImportConfig extends AbstractImportConfig
       )
     );
 
+    $writerConfig->addAllowedUpdateAttribute('name');
+
     return $writerConfig;
   }
 
   public function createAggregatorConfig()
   {
-    $aggregatorConfig = new AggregatorConfig();
+    $aggregatorConfig = new TempTableAggregatorConfig();
 
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name', 'name'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name_full', 'full_name'));

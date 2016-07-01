@@ -5,26 +5,58 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-abstract class AbstractAggregatorConfig
+abstract class AbstractAggregatorConfig implements InterfaceAggregatorConfig
 {
+
+  public $bufferSize = 1000;
+
+  /**
+   * @var ConfigAttributeList[]
+   */
+  protected $configAttributesList;
+
   /**
    * @return InterfaceBuffer
    */
-  public abstract function createBuffer();
+  public function createBuffer()
+  {
+    return new Buffer($this->bufferSize);
+  }
 
   /**
-   * @return ConfigAttributeWithProperties[]
+   * @param $attributeSectionName
+   *
+   * @return ConfigAttributeList
    */
-  public abstract function getProductAttributes();
+  public function getAttributes($attributeSectionName)
+  {
+    if( !isset($this->configAttributesList[$attributeSectionName]) )
+      throw new RuntimeException("Список кофигурационных атрибутов не найден для ".$attributeSectionName);
 
-  public abstract function getParameterAttributes();
+    return $this->configAttributesList[$attributeSectionName];
+  }
 
   /**
-   * @return ConfigAttribute[]
+   * @param string $attributeSectionName
+   * @param array $configAttributes
    */
-  public abstract function getAssignmentAttributes();
+  public function setAttributes($attributeSectionName, $configAttributes)
+  {
+    $this->createIfEmptyAttributesList($attributeSectionName);
 
-  public abstract function addProductAttribute(InterfaceConfigAttribute $configAttribute);
+    $this->configAttributesList[$attributeSectionName]->setConfigAttributes($configAttributes);
+  }
 
-  public abstract function addAssignmentAttribute(InterfaceConfigAttribute $configAttribute);
+  public function addAttribute($attributeSectionName, $configAttribute)
+  {
+    $this->createIfEmptyAttributesList($attributeSectionName);
+
+    $this->configAttributesList[$attributeSectionName]->addConfigAttribute($configAttribute);
+  }
+
+  private function createIfEmptyAttributesList($attributeSectionName)
+  {
+    if( !isset($this->configAttributesList[$attributeSectionName]) )
+      $this->configAttributesList[$attributeSectionName] = new ConfigAttributeList();
+  }
 }

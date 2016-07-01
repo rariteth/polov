@@ -23,7 +23,7 @@ class AssignmentAggregate extends AbstractAggregate
   {
     $associationData = array();
 
-    foreach($this->config->getAssignmentAttributes() as $configAttribute)
+    foreach($this->configAttrList->getConfigAttributes() as $configAttribute)
     {
       $attribute = $configAttribute->getAttribute();
       $index = $configAttribute->getIndex();

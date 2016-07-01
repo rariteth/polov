@@ -8,18 +8,18 @@
 abstract class AbstractAggregate
 {
   /**
-   * @var AbstractAggregatorConfig
+   * @var ConfigAttributeList
    */
-  protected $config;
+  protected $configAttrList;
 
   /**
    * @var ImportDataProcessor
    */
   protected $importDataProcessor;
 
-  public function __construct(AbstractAggregatorConfig $config)
+  public function __construct(ConfigAttributeList $configAttrList)
   {
-    $this->config = $config;
+    $this->configAttrList = $configAttrList;
     $this->importDataProcessor = new ImportDataProcessor();
   }
 

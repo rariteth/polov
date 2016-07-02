@@ -74,6 +74,26 @@ class ProductController extends FController
     $this->renderPage(array($model), $criteria);
   }
 
+  public function actionPartition($partition)
+  {
+    /**
+     * @var ProductSection $model
+     */
+    $model = ProductSection::model()->findByAttributes(array('url' => $section));
+
+    if( !$model )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->breadcrumbs = array(
+      $model->name,
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', $model->id);
+
+    $this->renderPage(array($model), $criteria);
+  }
+
   public function actionSection($section)
   {
     /**

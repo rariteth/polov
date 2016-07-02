@@ -178,6 +178,7 @@ class BProduct extends BActiveRecord
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
+      'partition_id' => 'Основной раздел',
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',

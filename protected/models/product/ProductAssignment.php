@@ -95,11 +95,12 @@ class ProductAssignment extends FActiveRecord
     $criteria = new CDbCriteria();
 
     $criteria->select = array(
-      'a.section_id, a.collection_id, a.category_id, a.type_id',
+      'a.section_id, a.collection_id, a.category_id, a.type_id, a.partition_id',
       'section.name AS section_name, section.url AS section_url, section.position AS section_position',
       'type.name AS type_name, type.url AS type_url, type.position AS type_position',
       'category.name AS category_name, category.url AS category_url',
       'collection.name AS collection_name, collection.url AS collection_url',
+      'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
     );
 
     $condition = implode(" AND ", array(
@@ -112,6 +113,7 @@ class ProductAssignment extends FActiveRecord
       'type' => ProductType::table(),
       'category' => ProductCategory::table(),
       'collection' => ProductCollection::table(),
+      'partition' => ProductPartition::table(),
       'product' => Product::table(),
     );
 

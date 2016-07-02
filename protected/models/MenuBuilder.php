@@ -47,6 +47,29 @@ class MenuBuilder
   /**
    * @return array
    */
+  public function getPartitionMenu()
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) ) return $this->getCache($key);
+
+    $menu = array();
+    $assignments = $this->assignment->getAssignments();
+
+    foreach($assignments as $item)
+    {
+      if( !empty($item['partition_id']) && !isset($menu[$item['partition_id']]) )
+        $menu[$item['partition_id']] = $this->buildPartitionItem($item);
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  /**
+   * @return array
+   */
   public function getSectionMenu()
   {
     $key = $this->getKey(__METHOD__, func_get_args());
@@ -95,6 +118,16 @@ class MenuBuilder
     $this->setCache($key, $menu);
 
     return $menu;
+  }
+
+  private function buildPartitionItem($item)
+  {
+    return array(
+      'label' => $item['partition_name'],
+      'position' => $item['partition_position'],
+      'url' => array('product/partition', 'partition' => $item['partition_url']),
+      'items' => array(),
+    );
   }
 
   private function buildSectionItem($item)

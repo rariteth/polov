@@ -10,7 +10,7 @@ defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', true);
 
 return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
-  'name' => 'argilla.ru',
+  'name' => 'sportiv.ru',
   'defaultController' => 'index',
   'preload' => array('requestRedirect'),
 

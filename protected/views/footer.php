@@ -49,15 +49,12 @@
       <div class="footer--block top-aligned footer--menu-block">
         <div class="inner">
           <div class="extended-m">
-            <a href="" class="footer--caption">О компании</a>
+            <span class="footer--caption">О компании</span>
           </div>
           <div class="menu vertical-menu footer-inline-menu">
-            <ul>
-              <li><a href="">Сотрудничество</a></li>
-              <li><a href="">Отзывы</a></li>
-              <li><a href="">Публикации и видео</a></li>
-              <li><a href="">Контакты / Вакансии</a></li>
-            </ul>
+            <?php $this->widget('FMenu', array(
+              'items' => $this->getMenuBuilder()->getMenu('footer_about'),
+            ))?>
           </div>
         </div>
       </div>
@@ -65,16 +62,12 @@
       <div class="footer--block top-aligned footer--menu-block">
         <div class="inner">
           <div class="extended-m">
-            <a href="" class="footer--caption">Услуги</a>
+            <span class="footer--caption">Услуги</span>
           </div>
           <div class="menu vertical-menu footer-inline-menu">
-            <ul>
-              <li><a href="">Наши услуги</a></li>
-              <li><a href="">Доставка и оплата</a></li>
-              <li><a href="">Гарантии и сервис</a></li>
-              <li><a href="">Возврат и обмен</a></li>
-              <li><a href="">Как сделать заказ</a></li>
-            </ul>
+            <?php $this->widget('FMenu', array(
+              'items' => $this->getMenuBuilder()->getMenu('footer_services'),
+            ))?>
           </div>
         </div>
       </div>
@@ -85,53 +78,17 @@
     </div>
 
     <div class="footer--block top-aligned">
-      <div class="inner">
-        <div class="footer--caption normal-m footer--pay-systems-caption">Принимаем к оплате</div>
-        <div class="text-center">
-          <table class="footer--pay-systems">
-            <tr>
-              <td>
-                <img src="/i/icon-pay-visa.png" alt="VISA" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-mastercard.png" alt="MasterCard" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-qiwi.png" alt="QIWI" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-wallet.png" alt="Wallet" />
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <img src="/i/icon-pay-webmoney.png" alt="Webmoney" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-yandex.png" alt="Яндекс.Деньги" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-alpha.png" alt="АльфаБанк" />
-              </td>
-              <td>
-                <img src="/i/icon-pay-bank.png" alt="Банк" />
-              </td>
-            </tr>
-          </table>
-        </div>
-      </div>
+      <?php echo $this->textBlockRegister('Принимаем к оплате')?>
+
     </div>
   </div>
 
   <div class="footer--menu-container">
     <div class="wrapper group">
       <div class="menu horizontal-menu footer-menu">
-        <ul>
-          <li><a href="">Велосипеды</a></li>
-          <li><a href="">Фитнес</a></li>
-          <li><a href="">Зимний спорт</a></li>
-          <li><a href="">Активный отдых и туризм</a></li>
-        </ul>
+        <?php $this->widget('FMenu', array(
+          'items' => $this->getMenuBuilder()->getPartitionMenu(),
+        ))?>
       </div>
 
       <div class="footer--copy">
@@ -141,12 +98,8 @@
         </div>
       </div>
 
-      <div class="footer--socials">
-        <a href="https://www.facebook.com/BikesSportiv" class="sm-fb"></a>
-        <a href="http://vk.com/bikes.sportiv" class="sm-vk"></a>
-        <a href="http://www.youtube.com/user/bikesportiv" class="sm-utb"></a>
-        <a href="http://instagram.com/Bikesportiv" class="sm-inst"></a>
-      </div>
+      <?php echo $this->textBlockRegister('Социальные сети в футере')?>
+
     </div>
   </div>
 

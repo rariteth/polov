@@ -8,12 +8,9 @@
   <div class="header--top-stripe">
     <div class="wrapper level-1-paddings group">
       <div class="menu horizontal-menu top-menu fl">
-        <ul>
-          <li class="active"><span>Велосипеды</span></li>
-          <li><a href="">Фитнес</a></li>
-          <li><a href="">Зимний спорт</a></li>
-          <li><a href="">Активный отдых и туризм</a></li>
-        </ul>
+        <?php $this->widget('FMenu', array(
+          'items' => $this->getMenuBuilder()->getPartitionMenu(),
+        ))?>
       </div>
 
       <div class="menu horizontal-menu top-menu fr">
@@ -98,41 +95,3 @@
     <li><span><a href="">Велосервис</a></span></li>
   </ul>
 </div>
-
-<?php /*
-
-<!-- search -->
-<div class="header--search">
-  <form action="/search/" method="get" class="header--search fl">
-    <?php
-      $this->widget('SearchWidget', array(
-        'htmlOptions' => array(
-          'class' => 'inp',
-          'placeholder' => 'Поиск...'
-        )
-      ));
-    ?>
-    <input type="submit" value="Найти">
-  </form>
-</div>
-
-<!-- login/signup -->
-<div class="header--auth">
-  <?php if( Yii::app()->user->isGuest ) { ?>
-    <a href="<?php echo $this->createUrl('user/login'); ?>">
-      Вход
-    </a>
-    <a href="<?php echo $this->createUrl('user/registration') ?>">
-      Регистрация
-    </a>
-  <?php } else { ?>
-    <a href="<?php echo $this->createUrl('user/data'); ?>">
-      <?php echo Yii::app()->user->name?>
-    </a>
-    <a href="<?php echo $this->createUrl('user/logout') ?>">
-      Выйти
-    </a>
-  <?php }?>
-</div>
-
-*/ ?>

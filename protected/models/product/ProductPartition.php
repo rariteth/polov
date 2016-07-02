@@ -18,5 +18,5 @@
  */
 class ProductPartition extends FActiveRecord
 {
-
+  const BIKE_ID = 1;
 }

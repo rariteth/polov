@@ -161,4 +161,12 @@ class FControllerBehavior extends CBehavior
 
     return $this->fastOrderForm;
   }
+
+  /**
+   * @return array
+   */
+  public function getPartitionMenu()
+  {
+    return $this->getMenuBuilder()->getPartitionMenu(ProductPartition::BIKE_ID);
+  }
 }

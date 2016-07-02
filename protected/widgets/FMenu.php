@@ -15,6 +15,10 @@ class FMenu extends CMenu
 
   public $onlyActiveItems = false;
 
+  public $itemWrapperTag;
+
+  private $depth = 0;
+
   public function init()
   {
     $this->htmlOptions['id'] = $this->getId();
@@ -70,13 +74,65 @@ class FMenu extends CMenu
 
   protected function renderMenuRecursive($items)
   {
+    $this->depth++;
+
     if( $this->onlyActiveItems )
     {
-      foreach($items as $i => $item)
+      foreach( $items as $i => $item )
         if( !$item['active'] )
           $items[$i]['items'] = array();
     }
 
-    parent::renderMenuRecursive($items);
+    $count = 0;
+    $n = count($items);
+    foreach( $items as $item )
+    {
+      $count++;
+      $options = isset($item['itemOptions']) ? $item['itemOptions'] : array();
+      $class   = array();
+      if( $item['active'] && $this->activeCssClass != '' )
+        $class[] = $this->activeCssClass;
+      if( $count === 1 && $this->firstItemCssClass !== null )
+        $class[] = $this->firstItemCssClass;
+      if( $count === $n && $this->lastItemCssClass !== null )
+        $class[] = $this->lastItemCssClass;
+      if( $this->itemCssClass !== null )
+        $class[] = $this->itemCssClass;
+      if( $class !== array() )
+      {
+        if( empty($options['class']) )
+          $options['class'] = implode(' ', $class);
+        else
+          $options['class'] .= ' '.implode(' ', $class);
+      }
+
+      echo CHtml::openTag('li', $options);
+
+      if( isset($this->itemWrapperTag) && $this->depth == 1 )
+        echo CHtml::openTag($this->itemWrapperTag);
+
+      $menu = $this->renderMenuItem($item);
+      if( isset($this->itemTemplate) || isset($item['template']) )
+      {
+        $template = isset($item['template']) ? $item['template'] : $this->itemTemplate;
+        echo strtr($template, array('{menu}' => $menu));
+      }
+      else
+        echo $menu;
+
+      if( isset($item['items']) && count($item['items']) )
+      {
+        echo "\n".CHtml::openTag('ul', isset($item['submenuOptions']) ? $item['submenuOptions'] : $this->submenuHtmlOptions)."\n";
+        $this->renderMenuRecursive($item['items']);
+        echo CHtml::closeTag('ul')."\n";
+      }
+
+      if( isset($this->itemWrapperTag) && $this->depth == 1 )
+        echo CHtml::closeTag($this->itemWrapperTag);
+
+      echo CHtml::closeTag('li')."\n";
+    }
+
+    $this->depth--;
   }
 }

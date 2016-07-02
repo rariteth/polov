@@ -17,6 +17,8 @@ class ProductController extends FController
 {
   public $pageSize = 12;
 
+  private $partitionMenu = array();
+
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), array(
@@ -30,6 +32,11 @@ class ProductController extends FController
     ));
   }
 
+  public function getPartitionMenu()
+  {
+    return $this->partitionMenu;
+  }
+
   public function actionCategories()
   {
     $this->breadcrumbs = array('Производители');
@@ -37,20 +44,6 @@ class ProductController extends FController
     $categories = ProductCategory::model()->findAll();
 
     $this->render('categories', array('categories' => $categories));
-  }
-
-  public function actionBikes()
-  {
-    $this->breadcrumbs = array('Производители');
-
-    $types = ProductType::model()->findAll();
-
-    $criteria = new CDbCriteria();
-
-    $productList = new ProductList($criteria);
-    $dataProvider = new CArrayDataProvider(array_slice($productList->getDataProvider()->getData(), 0, 5));
-
-    $this->render('parent_section', array('types' => $types, 'dataProvider' => $dataProvider));
   }
 
   public function actionCategory($category)
@@ -77,21 +70,29 @@ class ProductController extends FController
   public function actionPartition($partition)
   {
     /**
-     * @var ProductSection $model
+     * @var ProductPartition $model
      */
-    $model = ProductSection::model()->findByAttributes(array('url' => $section));
+    $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
 
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
+
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->id);
 
     $this->breadcrumbs = array(
       $model->name,
     );
 
+    $types = ProductType::model()->findAll();
     $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', $model->id);
 
-    $this->renderPage(array($model), $criteria);
+    $productList = new ProductList($criteria);
+    $dataProvider = new CArrayDataProvider(array_slice($productList->getDataProvider()->getData(), 0, 5));
+
+    $this->render('partition', array(
+      'types' => $types,
+      'dataProvider' => $dataProvider
+    ));
   }
 
   public function actionSection($section)

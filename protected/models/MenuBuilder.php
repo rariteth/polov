@@ -47,7 +47,7 @@ class MenuBuilder
   /**
    * @return array
    */
-  public function getPartitionMenu()
+  public function getPartitionsMenu()
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) ) return $this->getCache($key);
@@ -59,6 +59,59 @@ class MenuBuilder
     {
       if( !empty($item['partition_id']) && !isset($menu[$item['partition_id']]) )
         $menu[$item['partition_id']] = $this->buildPartitionItem($item);
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  /**
+   * @param $partitionId
+   *
+   * @return array
+   */
+  public function getPartitionMenu($partitionId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) ) return $this->getCache($key);
+
+    $menu = $this->getSectionTypeByPartitionMenu($partitionId);
+    $menu = CMap::mergeArray($menu, $this->getMenu('partition-'.$partitionId.'-menu'));
+
+    foreach($menu as $i => $item)
+    {
+      if( !empty($item['items']) )
+        $menu[$i]['itemOptions']['class'] = 'with-dropdown';
+    }
+
+    $this->setCache($key, $menu);
+    return $menu;
+  }
+
+  protected function getSectionTypeByPartitionMenu($partitionId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) ) return $this->getCache($key);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionId);
+
+    $menu = array();
+    $assignments = $this->assignment->getAssignments($criteria);
+
+    foreach($assignments as $item)
+    {
+      if( !empty($item['section_id']) && !isset($menu[$item['section_id']]) )
+      {
+        $menu[$item['section_id']] = $this->buildSectionItem($item);
+      }
+
+      if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
+      {
+        $menu[$item['section_id']]['items'][$item['type_id']] = $this->buildTypeItem($item);
+      }
     }
 
     $this->sortRecursive($menu);
@@ -93,7 +146,7 @@ class MenuBuilder
   /**
    * @return array
    */
-  public function getSectionTypeMenu()
+  /*public function getSectionTypeMenu()
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) ) return $this->getCache($key);
@@ -118,7 +171,7 @@ class MenuBuilder
     $this->setCache($key, $menu);
 
     return $menu;
-  }
+  }*/
 
   private function buildPartitionItem($item)
   {

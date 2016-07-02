@@ -105,14 +105,21 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->partition->id);
+
     $this->breadcrumbs = array(
       $model->name,
     );
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $model->id);
+    $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
 
-    $this->renderPage(array($model), $criteria);
+    $this->render('section/section', array(
+      'model' => $model,
+      'dataProviderList' => $dataProviderList,
+      'types' => Arr::get($this->partitionMenu[$model->id], 'items'),
+    ));
   }
 
   public function actionType($type)

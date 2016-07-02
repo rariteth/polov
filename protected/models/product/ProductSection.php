@@ -14,6 +14,9 @@
  * @property string $notice
  * @property integer $visible
  *
+ *
+ * @property ProductPartition $partition
+ *
  * @method static ProductSection model(string $class = __CLASS__)
  *
  * @property FActiveImage $image
@@ -37,23 +40,11 @@ class ProductSection extends FActiveRecord
     );
   }
 
-  public function getMenu($criteria = null)
+  public function relations()
   {
-    /**
-     * @var ProductSection[] $sections
-     */
-    $menu = array();
-    $sections = ProductAssignment::model()->getModels('ProductSection', $criteria);
-
-    foreach($sections as $section)
-    {
-      $menu[$section->id] = array(
-        'id' => $section->id,
-        'label' => $section->name,
-        'url' => array('product/section', 'section' => $section->url)
-      );
-    }
-
-    return $menu;
+    return array(
+      'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="section"'),
+      'partition' => array(self::HAS_ONE, 'ProductPartition', 'dst_id', 'condition' => 'dst="partition"', 'through' => 'assignment'),
+    );
   }
 }

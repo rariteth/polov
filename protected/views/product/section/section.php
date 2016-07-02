@@ -42,7 +42,7 @@
               <?php echo $type['label'];?> (790)
             </div>
             <div class="bikes-category--link">
-              <a href="">Все модели</a>
+              <?php echo CHtml::link('Все модели', $type['url'])?>
             </div>
           </div>
 

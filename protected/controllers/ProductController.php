@@ -15,7 +15,7 @@
  */
 class ProductController extends FController
 {
-  public $pageSize = 12;
+  public $pageSize = 24;
 
   private $partitionMenu = array();
 
@@ -27,7 +27,7 @@ class ProductController extends FController
       'productSortingBehavior' => array(
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
-        'pageSizeRange' => array(12, 24, 36)
+        'pageSizeRange' => array(24, 48, 96)
       )
     ));
   }
@@ -89,9 +89,9 @@ class ProductController extends FController
     $productList = new ProductList($criteria);
     $dataProvider = new CArrayDataProvider(array_slice($productList->getDataProvider()->getData(), 0, 5));
 
-    $this->render('partition', array(
-      'types' => $types,
-      'dataProvider' => $dataProvider
+    $this->render('content', array(
+      'model' => $model,
+      'dataProvider' => $dataProvider,
     ));
   }
 
@@ -108,6 +108,7 @@ class ProductController extends FController
     $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->partition->id);
 
     $this->breadcrumbs = array(
+      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
       $model->name,
     );
 
@@ -132,7 +133,11 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+
     $this->breadcrumbs = array(
+      $model->section->partition->name => array('product/partition', 'partition' => $model->section->partition->url),
+      $model->section->name => array('product/section', 'section' => $model->section->url),
       $model->name,
     );
 

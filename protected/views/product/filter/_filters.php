@@ -28,9 +28,11 @@
               </div>
             <?php } ?>
           </div>
+          <?php if( $filter->showClearButton() ) { ?>
           <div class="text-center half-m">
             <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-clear-filters">Очистить выбор</a>
           </div>
+          <?php } ?>
         </div>
       </div>
     <?php } ?>
@@ -44,7 +46,7 @@
         <div class="filter-caption">
           <span>
             <span class="filter-caption-text"><?php echo $element->label?></span>
-            <span class="question-tooltip css-tooltip" data-tooltip="Lorem ipsum dolor sit amet, consectetuer adipiscing elit."></span>
+            <span class="question-tooltip css-tooltip" data-tooltip="<?php echo $element->notice?>"></span>
           </span>
           <span class="toggler js-toggle-filter"></span>
         </div>

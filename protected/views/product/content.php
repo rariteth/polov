@@ -31,18 +31,17 @@
   <div class="nofloat">
     <aside class="left-aside">
 
-      <?php // $this->renderPartial('_menu', $_data_)?>
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
-      <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) {?>
+      <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) { ?>
         <?php if( !empty($banner->code) ) {?>
           <?php echo $banner->code;?>
-        <?php } else {?>
+        <?php } else { ?>
           <div class="m20">
             <?php echo $banner->render();?>
           </div>
-        <?php }?>
-      <?php }?>
+        <?php } ?>
+      <?php } ?>
 
     </aside>
 

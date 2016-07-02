@@ -6,7 +6,7 @@
 ?>
 
 <div class="filter-item">
-  <div class="filter-caption">Цена, <span class="nocase">руб.</span></div>
+  <div class="filter-caption">Цена <span class="nocase">руб.</span></div>
   <div class="filter-body static-filters">
     <div class="slider-inputs group double-m">
       <div class="fl">
@@ -22,10 +22,13 @@
       <div id="filter-price-slider"></div>
       <?php $element->render()?>
       <div class="slider-range group">
-        <div class="fl">0</div>
-        <div class="fr">800 000</div>
+        <div class="fl"><?php echo $element->minValue?></div>
+        <div class="fr"><?php echo $element->maxValue?></div>
       </div>
-      <div class="slider-tooltip" id="filter-price-tooltip">Выбрано товаров: <span id="filter-price-tooltip-counter"></span> <a href="#" id="filter-price-tooltip-button">Показать</a></div>
+      <div class="slider-tooltip" id="filter-price-tooltip">
+        Выбрано товаров: <span id="filter-price-tooltip-counter"></span>
+        <a href="#" id="filter-price-tooltip-button">Показать</a>
+      </div>
     </div>
     <script>
       document.addEventListener('DOMContentLoaded', function() {

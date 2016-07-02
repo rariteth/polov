@@ -11,6 +11,8 @@
 
 <?php echo $form->dropDownListRow($model, 'type', $model->types); ?>
 
+<?php echo $form->textFieldRow($model, 'notice'); ?>
+
 <?php if( !in_array($model->type, array('text', 'slider')) ) { ?>
   <?php echo $form->relatedItemsRow($model, 'variants', $model->getRelatedItems() ) ?>
 <?php } ?>

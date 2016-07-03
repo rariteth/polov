@@ -3,6 +3,8 @@
  * @var ProductController $this
  * @var FActiveRecord $model
  * @var array $_data_
+ * @var Banner[] $banners
+ * @var Banner[] $left_banners
  * @var FArrayDataProvider $dataProvider
  */
 ?>
@@ -15,17 +17,17 @@
   <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 </div>
 
+<?php if( !empty($banners) ) { ?>
 <div class="not-mobile index-action-links normal-m">
   <div class="wrapper group">
-    <div class="half-width fl">
-      <a href=""><img src="/f/images/cat-link-1.jpg" alt=""></a>
+    <?php foreach($banners as $i => $banner) { ?>
+    <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
+      <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
     </div>
-
-    <div class="half-width fr">
-      <a href=""><img src="/f/images/index-link-1.jpg" alt=""></a>
-    </div>
+    <?php } ?>
   </div>
 </div>
+<?php } ?>
 
 <div class="wrapper">
   <div class="nofloat">
@@ -33,12 +35,12 @@
 
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
-      <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) { ?>
+      <?php foreach($left_banners as $banner) { ?>
         <?php if( !empty($banner->code) ) {?>
           <?php echo $banner->code;?>
         <?php } else { ?>
           <div class="m20">
-            <?php echo $banner->render();?>
+            <?php $banner->render();?>
           </div>
         <?php } ?>
       <?php } ?>

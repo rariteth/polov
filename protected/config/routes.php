@@ -20,7 +20,7 @@ return array(
   'info' => array('info/index', 'pattern' => 'info/<url:[\w\-]+>', 'urlSuffix' => '.html'),
 
   // contacts
-  'contact' => array('contact/index', 'pattern' => 'contact'),
+  'contact' => array('contact/index', 'pattern' => 'contacts'),
 
   // sitemap
   'sitemap' => array('sitemap/index'),

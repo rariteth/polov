@@ -28,7 +28,7 @@ class BContact extends BActiveRecord
    */
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img, img_big'));
+    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img, img_big, contact_image'));
   }
 
   /**
@@ -69,6 +69,7 @@ class BContact extends BActiveRecord
       'img'     => 'Карта проезда (уменьшенная)',
       'img_big' => 'Карта проезда (увеличенная)',
       'map'     => 'Карта проезда (код)',
+      'contact_image' => 'Фото салона',
     );
 
     return CMap::mergeArray(parent::attributeLabels(), $labels);

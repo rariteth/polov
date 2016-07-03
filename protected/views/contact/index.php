@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ContactController $this
- * @var Contact $model
+ * @var Contact[] $models
  */
 ?>
 
@@ -13,6 +13,7 @@
 
 <script src="http://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 
+<?php foreach($models as $i => $model) { ?>
 <div class="contact-wrap">
   <div class="wrapper level-1-paddings">
     <div class="h1 uppercase normal-m"><?php echo $model->name?></div>
@@ -21,15 +22,19 @@
   <div class="contact-tabs tabs js-tabs">
     <div class="wrapper level-1-paddings">
       <ul class="tabs-nav">
-        <li class="active"><a href="#moscow-tab-0"><span>Карта</span></a></li>
-        <li><a href="#moscow-tab-1"><span>Пешком</span></a></li>
-        <li><a href="#moscow-tab-2"><span>На машине</span></a></li>
-        <li><a href="#moscow-tab-3"><span>Фото салона</span></a></li>
+        <li class="active"><a href="#contact-<?php echo $i?>-tab-0"><span>Карта</span></a></li>
+        <?php if( $i == 0 ) { ?>
+        <li><a href="#contact-<?php echo $i?>-tab-1"><span>Пешком</span></a></li>
+        <li><a href="#contact-<?php echo $i?>-tab-2"><span>На машине</span></a></li>
+        <?php } ?>
+        <?php if( !empty($model->getImages()) ) { ?>
+        <li><a href="#contact-<?php echo $i?>-tab-3"><span>Фото салона</span></a></li>
+        <?php } ?>
       </ul>
     </div>
 
     <div class="contact-tabs-content">
-      <div class="tabs-panel" id="moscow-tab-0">
+      <div class="tabs-panel" id="contact-<?php echo $i?>-tab-0">
         <div class="contact--map">
           <?php echo $model->map?>
 
@@ -62,13 +67,6 @@
                   </div>
                 <?php } ?>
 
-                <div class="group">
-                  <div class="s13">
-                    <p>Время работы: с 10:00 до 23:00 ежедневно</p>
-                    <p>Прием заказов по телефону: с 9:00 до 22:00 ежедневно</p>
-                  </div>
-                </div>
-
                 <?php if( $emails = $model->getFields('emails') ) { ?>
                   <div class="group">
                     <?php foreach($emails as $email) { ?>
@@ -80,47 +78,20 @@
                   </div>
                 <?php } ?>
 
-                <div class="group">
-                  <span class="bb">Координаты GPS:</span>
-                  <span class="inline-paragraph">55.7072, 37.5979</span>
-                </div>
-
-                <?php if ( empty($model->notice) ) { ?>
-                  <div class="contacts--panel-notice">
-                    <?php echo $model->notice?>
-
-                    <table class="qr-table">
-                      <tr>
-                        <td>
-                          <div class="half-m">
-                            <img src="/f/images/qr.png" alt="" />
-                          </div>
-                          <div class="gray s14 nowrap">QR-код с адресом и телефоном</div>
-                        </td>
-                        <td class="s13">
-                          <p>- 10 минут пешком от метро Ленинский проспект</p>
-                          <p>- 2 минуты от Третьего транспортного кольца</p>
-                          <p>- крупнейший велосалон в Москве, 600 кв. метров</p>
-                          <p>- 500 моделей велосипедов в наличии</p>
-                          <p>- продажа в кредит, оплата картами, доставка по Москве</p>
-                          <p>- веломастерская</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                <?php } ?>
+                <?php echo $model->notice?>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="tabs-panel" id="moscow-tab-1">
+      <?php if( $i == 0 ) { ?>
+      <div class="tabs-panel" id="contact-<?php echo $i?>-tab-1">
         <div class="contact--map">
-          <div id="moscow-route" class="map scheme"></div>
+          <div id="contact-<?php echo $i?>-route" class="map scheme"></div>
           <script>
             ymaps.ready(function () {
-              var moscowMap = new ymaps.Map('moscow-route', {
+              var moscowMap = new ymaps.Map('contact-<?php echo $i?>-route', {
                 center: [55.707339, 37.590243],
                 zoom: 16,
                 controls: ['zoomControl', 'typeSelector', 'geolocationControl', 'trafficControl', 'routeEditor']
@@ -179,12 +150,12 @@
         </div>
       </div>
 
-      <div class="tabs-panel" id="moscow-tab-2">
+      <div class="tabs-panel" id="contact-<?php echo $i?>-tab-2">
         <div class="contact--map">
-          <div id="moscow-auto-route" class="map scheme"></div>
+          <div id="contact-<?php echo $i?>-auto-route" class="map scheme"></div>
           <script>
             ymaps.ready(function () {
-              var moscowMap = new ymaps.Map('moscow-auto-route', {
+              var moscowMap = new ymaps.Map('contact-<?php echo $i?>-auto-route', {
                 center: [55.706339, 37.598243],
                 zoom: 16,
                 controls: ['zoomControl', 'typeSelector', 'geolocationControl', 'trafficControl', 'routeEditor']
@@ -242,216 +213,18 @@
           </div>
         </div>
       </div>
+      <?php } ?>
 
-      <div class="tabs-panel" id="moscow-tab-3">
+      <div class="tabs-panel" id="contact-<?php echo $i?>-tab-3">
         <div class="contact--gallery js-gallery">
-          <a href="/f/images/shop-1.jpg" class="gallery-item half-height half-width js-gallery-item"
-              style="background-image: url(/f/images/shop-1.jpg)">
-            <img src="/f/images/shop-1.jpg" alt="" />
+          <?php foreach($model->getImages() as $i => $image) { ?>
+          <a href="<?php echo $image?>" class="gallery-item half-height <?php echo $i == 0 ? 'half-width' : 'quarter-width'?> js-gallery-item" style="background-image: url('<?php echo $image?>')">
+            <img src="<?php echo $image?>" alt="" />
           </a>
-
-          <a href="/f/images/shop-2.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-2.jpg)">
-            <img src="/f/images/shop-2.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-3.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-3.jpg)">
-            <img src="/f/images/shop-3.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-4.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-4.jpg)">
-            <img src="/f/images/shop-4.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-5.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-5.jpg)">
-            <img src="/f/images/shop-5.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-6.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-6.jpg)">
-            <img src="/f/images/shop-6.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-7.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-7.jpg)">
-            <img src="/f/images/shop-7.jpg" alt="" />
-          </a>
+          <?php } ?>
         </div>
       </div>
     </div>
   </div>
 </div>
-
-<div class="contact-wrap">
-  <div class="wrapper level-1-paddings">
-    <div class="h1 uppercase normal-m">Воронеж</div>
-  </div>
-
-  <div class="contact-tabs tabs js-tabs">
-    <div class="wrapper level-1-paddings">
-      <ul class="tabs-nav">
-        <li class="active"><a href="#voronezh-tab-0"><span>Карта</span></a></li>
-        <li><a href="#voronezh-tab-1"><span>Фото салона</span></a></li>
-      </ul>
-    </div>
-
-    <div class="contact-tabs-content">
-      <div class="tabs-panel" id="voronezh-tab-0">
-        <div class="contact--map">
-          <div id="voronezh-map" class="map"></div>
-          <script>
-            ymaps.ready(function () {
-              var voronezhMap = new ymaps.Map('voronezh-map', {
-                center: [55.707339, 37.590243],
-                zoom: 16,
-                controls: ['zoomControl', 'typeSelector', 'geolocationControl', 'trafficControl', 'routeEditor']
-              });
-
-              voronezhMap.behaviors.disable('scrollZoom');
-
-              if ( window.IS_MOBILE ) {
-                voronezhMap.behaviors.disable('drag');
-              }
-
-              var placemarks = [
-                new ymaps.Placemark([55.707339, 37.597243], {}, {
-                  iconLayout: 'default#image',
-                  iconImageHref: '/i/map-mark.png',
-                  iconImageSize   : [80, 94],
-                  iconImageOffset : [-13, -94],
-                  iconImageShape: null
-                })
-              ];
-
-              $.map(placemarks, function(index) {
-                voronezhMap.geoObjects.add(index);
-              });
-            });
-          </script>
-
-          <div class="contacts--panel-wrapper">
-            <div class="wrapper">
-              <div class="contacts--panel">
-                <div class="group">
-                  <span class="bb">Адрес:</span>
-                  <span class="inline-paragraph">
-                    <?php echo $model->address?>
-                  </span>
-                </div>
-
-                <?php if( $url = $model->url ) { ?>
-                  <div class="group">
-                    <span class="bb">URL-адрес:</span>
-                    <a href="<?php echo $url?>"><?php echo $url?></a>
-                  </div>
-                <?php } ?>
-
-                <?php if( $phones = $model->getFields('phones') ) { ?>
-                  <div class="group">
-                    <div class="half-m bb">Телефоны:</div>
-                    <?php foreach($phones as $phone) { ?>
-                      <p class="s18 bb phone-item">
-                        <a href="tel:<?php echo $phone->value?>"><?php echo $phone->value?></a>
-                        <span class="s12 nn"><?php echo $phone->description?></span>
-                      </p>
-                    <?php } ?>
-                  </div>
-                <?php } ?>
-
-                <div class="group">
-                  <div class="s13">
-                    <p>Время работы: с 10:00 до 23:00 ежедневно</p>
-                    <p>Прием заказов по телефону: с 9:00 до 22:00 ежедневно</p>
-                  </div>
-                </div>
-
-                <?php if( $emails = $model->getFields('emails') ) { ?>
-                  <div class="group">
-                    <?php foreach($emails as $email) { ?>
-                      <span class="bb">e-mail:</span>
-                      <span class="inline-paragraph">
-                        <a href="mailto:<?php echo $email->value?>"><?php echo $email->value?></a>
-                      </span>
-                    <?php } ?>
-                  </div>
-                <?php } ?>
-
-                <div class="group">
-                  <span class="bb">Координаты GPS:</span>
-                  <span class="inline-paragraph">55.7072, 37.5979</span>
-                </div>
-
-                <?php if ( empty($model->notice) ) { ?>
-                  <div class="contacts--panel-notice">
-                    <?php echo $model->notice?>
-
-                    <table class="qr-table">
-                      <tr>
-                        <td>
-                          <div class="half-m">
-                            <img src="/f/images/qr.png" alt="" />
-                          </div>
-                          <div class="gray s14 nowrap">QR-код с адресом и телефоном</div>
-                        </td>
-                        <td class="s13">
-                          <p>- 10 минут пешком от метро Ленинский проспект</p>
-                          <p>- 2 минуты от Третьего транспортного кольца</p>
-                          <p>- крупнейший велосалон в Москве, 600 кв. метров</p>
-                          <p>- 500 моделей велосипедов в наличии</p>
-                          <p>- продажа в кредит, оплата картами, доставка по Москве</p>
-                          <p>- веломастерская</p>
-                        </td>
-                      </tr>
-                    </table>
-                  </div>
-                <?php } ?>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs-panel" id="voronezh-tab-1">
-        <div class="contact--gallery js-gallery">
-          <a href="/f/images/shop-1.jpg" class="gallery-item half-height half-width js-gallery-item"
-              style="background-image: url(/f/images/shop-1.jpg)">
-            <img src="/f/images/shop-1.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-2.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-2.jpg)">
-            <img src="/f/images/shop-2.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-3.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-3.jpg)">
-            <img src="/f/images/shop-3.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-4.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-4.jpg)">
-            <img src="/f/images/shop-4.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-5.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-5.jpg)">
-            <img src="/f/images/shop-5.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-6.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-6.jpg)">
-            <img src="/f/images/shop-6.jpg" alt="" />
-          </a>
-
-          <a href="/f/images/shop-7.jpg" class="gallery-item half-height quarter-width js-gallery-item"
-              style="background-image: url(/f/images/shop-7.jpg)">
-            <img src="/f/images/shop-7.jpg" alt="" />
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<?php } ?>

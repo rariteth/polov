@@ -12,6 +12,7 @@
   <?php echo $filter->render->begin() ?>
   <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
   <?php $filter->render->registerRemoveElementsScript()?>
+  <?php $filter->render->registerClearFilterButtonScript()?>
 
   <div class="normal-m">
     <?php if( $items = $filter->getSelectedItems() ) { ?>
@@ -30,7 +31,7 @@
           </div>
           <?php if( $filter->showClearButton() ) { ?>
           <div class="text-center half-m">
-            <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-clear-filters">Очистить выбор</a>
+            <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 uppercase js-clear-filters'))?>
           </div>
           <?php } ?>
         </div>
@@ -46,7 +47,9 @@
         <div class="filter-caption">
           <span>
             <span class="filter-caption-text"><?php echo $element->label?></span>
+            <?php if( !empty($element->notice) ) { ?>
             <span class="question-tooltip css-tooltip" data-tooltip="<?php echo $element->notice?>"></span>
+            <?php } ?>
           </span>
           <span class="toggler js-toggle-filter"></span>
         </div>

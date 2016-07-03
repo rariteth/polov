@@ -83,7 +83,7 @@ class ProductFilterBehavior extends SBehavior
         'id'          => $parameter->id,
         'key'         => $parameter->key,
         'label'       => $parameter->name,
-        'notice' => $parameter->notice,
+        'notice'      => $parameter->notice,
         'type'        => 'parameter',
         'htmlOptions' => ['class' => 'filter-item'],
         'variants'    => $parameter->variants,

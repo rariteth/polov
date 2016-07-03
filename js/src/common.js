@@ -397,12 +397,12 @@
     } else {
       $label.removeClass('checked');
     }
-  }
+  };
 
   var initFilters = function() {
     $('.checkbox-field, .checkbox, .color-box').find(':checkbox').change(function() {
       setCheckbox( this );
-    }).trigger('change');
+    });
 
     $('.js-toggle-filter').click(function() {
       $(this).closest('.filter-item').toggleClass('collapsed');
@@ -412,7 +412,7 @@
       e.preventDefault();
       $(this).closest('.filter-item').toggleClass('show-all');
     });
-  }
+  };
 
   $BODY.on('yiiListViewUpdated updateSelectionFilter', function() {
     initFilters();

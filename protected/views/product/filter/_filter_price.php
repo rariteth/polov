@@ -31,7 +31,7 @@
       </div>
     </div>
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
+      var initPriceFilter = function(){
         $('#filter-price-slider').filterSlider({
           'ranges' :  <?php echo json_encode($element)?>,
           'controls' : {
@@ -44,6 +44,9 @@
             filterButton   : '#filter-submit'
           }
         });
+      };
+      document.addEventListener('DOMContentLoaded', function() {
+        initPriceFilter();
       });
     </script>
   </div>

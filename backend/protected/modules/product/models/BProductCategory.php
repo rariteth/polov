@@ -14,6 +14,7 @@
  * @property string $name
  * @property string $img
  * @property string $notice
+ * @property integer $main
  * @property integer $visible
  */
 class BProductCategory extends BProductStructure
@@ -28,7 +29,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
+      array('position, visible, main', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
     );

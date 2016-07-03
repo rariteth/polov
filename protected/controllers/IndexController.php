@@ -11,11 +11,13 @@ class IndexController extends FController
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();
-    $rotator = Banner::model()->getByLocationAll('rotator');
+    $banners = Banner::model()->getByLocationAll('rotator');
+    $categories = ProductCategory::model()->main()->findAll();
 
     $this->render('index', array(
-      'rotator' => $rotator,
+      'banners' => $banners,
       'news' => $news,
+      'categories' => $categories,
     ));
   }
 

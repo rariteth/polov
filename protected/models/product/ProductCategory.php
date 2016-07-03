@@ -18,6 +18,7 @@
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)
+ * @method ProductCategory main()
  */
 class ProductCategory extends FActiveRecord
 {
@@ -35,6 +36,18 @@ class ProductCategory extends FActiveRecord
     return array(
       'condition' => $alias.'.visible=1',
       'order' => "IF($alias.position=0, 99999, $alias.position), $alias.name",
+    );
+  }
+
+  public function scopes()
+  {
+    $alias = $this->getTableAlias();
+
+    return array(
+      'main' => array(
+        'condition' => $alias.'.main=1',
+        'limit' => 20,
+      )
     );
   }
 

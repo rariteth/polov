@@ -21,7 +21,7 @@ class ProductImage extends FActiveImage
 {
   protected $imageDir = 'f/product/';
 
-  protected $availableTypes = array('pre','big');
+  protected $availableTypes = array('pre','big', 'small');
 
   public function tableName()
   {

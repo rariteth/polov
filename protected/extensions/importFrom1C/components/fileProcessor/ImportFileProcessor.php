@@ -54,8 +54,8 @@ class ImportFileProcessor extends AbstractFileProcessor
   {
     $this->reader->setFilters(array(
       new XmlFilter('КоммерческаяИнформация.Классификатор', array($this->catalogStructureDataReader, 'readingParentSection')),
-      new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа', array($this->catalogStructureDataReader, 'readingSection')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Склады.Склад', array($this->warehouseDataReader, 'readingWarehouse')),
+      new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа', array($this->catalogStructureDataReader, 'readingSection')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа.Группы.Группа', array($this->catalogStructureDataReader, 'readingType')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Группы.Группа.Группы.Группа.Группы.Группа', array($this->catalogStructureDataReader, 'readingSubType')),
 

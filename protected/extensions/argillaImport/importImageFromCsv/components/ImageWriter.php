@@ -7,6 +7,7 @@
  */
 
 Yii::import('frontend.share.helpers.*');
+Yii::import('frontend.share.exception.*');
 Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
@@ -49,9 +50,7 @@ class ImageWriter extends AbstractLogClass
 
   public $actionWithExistingRecord = self::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING;
 
-  public $previews = array();
-
-  public $defaultJpegQuality = 90;
+  public $defaultJpegQuality = 95;
 
   /***
    * @var bool $phpThumbErrorExceptionToWarning - игнорировать phpThumb исключения
@@ -65,12 +64,15 @@ class ImageWriter extends AbstractLogClass
 
   protected $outputPath;
 
-  protected $sourcePath;
-
   /**
    * @var DaoProductImageBehavior
    */
   protected $daoImage;
+
+  /**
+   * @var CsvImageWriterConfig
+   */
+  protected $config;
 
   public function __construct(FileLogManager $logger)
   {
@@ -79,13 +81,11 @@ class ImageWriter extends AbstractLogClass
     $this->daoImage = new DaoProductImageBehavior();
     $this->daoImage->init();
 
-    $sourcePath = 'f/product/src';
     $outputPath = 'f/product';
 
     $basePath = GlobalConfig::instance()->rootPath;
 
     $this->outputPath = $basePath.ImportHelper::wrapInSlashBegin($outputPath);
-    $this->sourcePath = $basePath.ImportHelper::wrapInSlashBegin($sourcePath);
 
 
     $this->phpThumb = Yii::createComponent(array(
@@ -96,6 +96,12 @@ class ImageWriter extends AbstractLogClass
     ));
 
     $this->phpThumb->init();
+  }
+
+
+  public function setConfig(CsvImageWriterConfig $config)
+  {
+    $this->config = $config;
   }
 
   /**
@@ -123,16 +129,16 @@ class ImageWriter extends AbstractLogClass
     /*  foreach($imageData as $itemData)
       {*/
         $image = $imageContainer->getImage();
-        $file = $this->sourcePath.ImportHelper::wrapInSlashBegin($image);
+        //$file = $this->config->getUploadPath().ImportHelper::wrapInSlashBegin($image);
 
         //if( !file_exists($file) )
-          //throw new WarningException('Файл '.$file.' не найден (строка '.$itemData['rowIndex'].')');
+//          throw new WarningException('Файл '.$file.' не найден (строка '.$itemData['rowIndex'].')');
 
 /*        try
         {*/
           //$this->beginTransaction();
 
-          $this->write($file, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
+          $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
 
           //$this->commitTransaction();
 /*        }
@@ -149,7 +155,7 @@ class ImageWriter extends AbstractLogClass
 
   protected function write($file, $fileName, $productId, $type)
   {
-    $record = $this->daoImage->getImagesByAttributes(array('name' => $fileName, 'parent' => $productId));
+    $record = $this->daoImage->getImageByAttributes(array('name' => $fileName, 'parent' => $productId));
     $fileExists = $this->checkExistFile($fileName);
 
     if( $fileExists )
@@ -199,13 +205,13 @@ class ImageWriter extends AbstractLogClass
     }
     else
     {
+      $this->createImages($file, $fileName);
+
       $this->daoImage->insertImage(array(
         'parent' => $productId,
         'name' => $fileName,
         'type' => $type
       ));
-
-      $this->createImages($file, $fileName);
     }
   }
 
@@ -222,7 +228,7 @@ class ImageWriter extends AbstractLogClass
 
   protected function deleteOldImages($fileName)
   {
-    foreach($this->previews as $preview => $sizes)
+    foreach($this->config->getPreviews() as $preview => $sizes)
     {
       $filePath = $this->outputPath.ImportHelper::wrapInSlashBegin(($preview === 'origin' ? "" : $preview.'_').$fileName);
 
@@ -243,10 +249,12 @@ class ImageWriter extends AbstractLogClass
 
   protected function createImages($file, $newFileName)
   {
-    foreach($this->previews as $preview => $sizes)
+    foreach($this->config->getPreviews()as $preview => $sizes)
     {
       $newPath = $this->outputPath.ImportHelper::wrapInSlashBegin(($preview === 'origin' ? "" : $preview.'_').$newFileName);
-
+      /**
+       * @var EThumbnail $thumb
+       */
       try
       {
         $thumb = $this->phpThumb->create($file);

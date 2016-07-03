@@ -35,6 +35,7 @@
 
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
+      <?php if( !empty($left_banners) ) { ?>
       <?php foreach($left_banners as $banner) { ?>
         <?php if( !empty($banner->code) ) {?>
           <?php echo $banner->code;?>
@@ -43,6 +44,7 @@
             <?php $banner->render();?>
           </div>
         <?php } ?>
+      <?php } ?>
       <?php } ?>
 
     </aside>

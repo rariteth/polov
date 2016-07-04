@@ -400,9 +400,9 @@
   };
 
   var initFilters = function() {
-    $('.checkbox-field, .checkbox, .color-box').find(':checkbox').change(function() {
+    $('.checkbox-field, .checkbox, .color-box').find(':checkbox').on('change init', function() {
       setCheckbox( this );
-    });
+    }).trigger('init');
 
     $('.js-toggle-filter').click(function() {
       $(this).closest('.filter-item').toggleClass('collapsed');

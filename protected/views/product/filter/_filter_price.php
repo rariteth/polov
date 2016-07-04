@@ -46,7 +46,9 @@
         });
       };
       document.addEventListener('DOMContentLoaded', function() {
-        initPriceFilter();
+        $DOCUMENT.on('ready yiiListViewUpdated', function() {
+          initPriceFilter();
+        });
       });
     </script>
   </div>

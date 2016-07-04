@@ -11,6 +11,8 @@ Yii::import('frontend.share.exception.*');
 Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.CsvImageWriterConfig');
+
 /**
  * Class ImageWriter
  * @property string $sourcePath
@@ -18,41 +20,6 @@ Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImpo
 class ImageWriter extends AbstractLogClass
 {
   /**
-   * Пропускаем с предупреждением
-   */
-  const FILE_ACTION_SKIP_WITH_WARNING = 1;
-
-  /**
-   * Пропускаем с без предупреждения(по тихому)
-   */
-  const FILE_ACTION_SKIP_SILENT = 2;
-
-  /**
-   * Заменяем существующий файл
-   */
-  const FILE_ACTION_REPLACE_OLD = 3;
-
-  /**
-   * Переименовывает новый файл в уникальное имя
-   */
-  const FILE_ACTION_RENAME_NEW_FILE = 4;
-
-  const DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING = 1;
-
-  const DB_ACTION_EXISTING_RECORD_SKIP_SILENT = 2;
-
-  //const DB_ACTION_EXISTING_RECORD_REPLACE = 3;
-
-  /**
-   * @var int $actionWithSameFiles действия с одинаковыми файлами (FILE_ACTION_SKIP_WITH_WARNING, FILE_ACTION_SKIP_SILENT, FILE_ACTION_REPLACE_OLD)
-   */
-  public $actionWithSameFiles = self::FILE_ACTION_SKIP_WITH_WARNING;
-
-  public $actionWithExistingRecord = self::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING;
-
-  public $defaultJpegQuality = 95;
-
-  /***
    * @var bool $phpThumbErrorExceptionToWarning - игнорировать phpThumb исключения
    */
   public $phpThumbErrorExceptionToWarning = true;
@@ -74,34 +41,11 @@ class ImageWriter extends AbstractLogClass
    */
   protected $config;
 
-  public function __construct(FileLogManager $logger)
-  {
-    parent::__construct($logger);
-
-    $this->daoImage = new DaoProductImageBehavior();
-    $this->daoImage->init();
-
-    $outputPath = 'f/product';
-
-    $basePath = GlobalConfig::instance()->rootPath;
-
-    $this->outputPath = $basePath.ImportHelper::wrapInSlashBegin($outputPath);
-
-
-    $this->phpThumb = Yii::createComponent(array(
-      'class' => 'ext.phpthumb.EPhpThumb',
-      'options' => array(
-        'jpegQuality' => $this->defaultJpegQuality,
-      ),
-    ));
-
-    $this->phpThumb->init();
-  }
-
-
   public function setConfig(CsvImageWriterConfig $config)
   {
     $this->config = $config;
+
+    $this->init();
   }
 
   /**
@@ -122,6 +66,24 @@ class ImageWriter extends AbstractLogClass
         $this->logger->warning($e->getMessage());
       }
     }
+  }
+
+  protected function init()
+  {
+    $this->daoImage = new DaoProductImageBehavior();
+    $this->daoImage->init();
+
+    $basePath = GlobalConfig::instance()->rootPath;
+    $this->outputPath = $basePath.ImportHelper::wrapInSlashBegin($this->config->getUploadPath());
+
+    $this->phpThumb = Yii::createComponent(array(
+      'class' => 'ext.phpthumb.EPhpThumb',
+      'options' => array(
+        'jpegQuality' => $this->config->getDefaultJpegQuality(),
+      ),
+    ));
+
+    $this->phpThumb->init();
   }
 
   protected function writeItem(ImageContainer $imageContainer)
@@ -160,34 +122,34 @@ class ImageWriter extends AbstractLogClass
 
     if( $fileExists )
     {
-      switch( $this->actionWithSameFiles )
+      switch( $this->config->getActionWithSameFiles() )
       {
-        case self::FILE_ACTION_SKIP_WITH_WARNING:
+        case CsvImageWriterConfig::FILE_ACTION_SKIP_WITH_WARNING:
           throw new WarningException('Файл '.$fileName.' существует (старое имя '.$file.')');
           break;
 
-        case self::FILE_ACTION_SKIP_SILENT:
+        case CsvImageWriterConfig::FILE_ACTION_SKIP_SILENT:
           throw new SilentException('Файл '.$fileName.' существует (старое имя '.$file.')');
           break;
 
-        case self::FILE_ACTION_RENAME_NEW_FILE:
+        case CsvImageWriterConfig::FILE_ACTION_RENAME_NEW_FILE:
           $fileName = $this->createUniqueFileName($fileName);
           break;
 
-        case self::FILE_ACTION_REPLACE_OLD:
+        case CsvImageWriterConfig::FILE_ACTION_REPLACE_OLD:
           break;
       }
     }
 
     if( $record )
     {
-      switch( $this->actionWithExistingRecord )
+      switch( $this->config->getActionWithExistingRecord() )
       {
-        case self::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING:
+        case CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING:
           throw new WarningException('Запись c name = '.$fileName.' и parent = '.$record['parent'].' существует (id = '.$record['id'].')');
           break;
 
-        case self::DB_ACTION_EXISTING_RECORD_SKIP_SILENT:
+        case CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_SILENT:
           throw new SilentException('Запись c name = '.$fileName.' и parent = '.$record['parent'].' существует (id = '.$record['id'].')');
           break;
 

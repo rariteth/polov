@@ -34,8 +34,29 @@ class ImportCommand extends LoggingCommand
   public function actionIndex()
   {
     //$this->importFrom1C();
-    $this->importImages();
+    $this->importFromTempTables();
+    //$this->importFromCsv();
 
+    //$this->importImages();
+  }
+
+  protected function importFrom1C()
+  {
+    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+
+    $import = new CatalogImport();
+    $import->logger = $this->logger;
+    $import->run();
+  }
+
+  protected function importFromTempTables()
+  {
+    $import = new ImportManager(new TempTableImportConfig($this->logger));
+    $import->run();
+  }
+
+  protected function importFromCsv()
+  {
     /*$clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
@@ -52,26 +73,12 @@ class ImportCommand extends LoggingCommand
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
-    $import = new ImportManager(new TempTableImportConfig($this->logger));
-    $import->run();*/
+    $import = new ImportManager(new CsvImportConfig($this->logger));
+    $import->run();
 
-    /*$import = new ImportManager(new CsvImportConfig($this->logger));
-    $import->run();*/
-
-    /*$import = new ImportManager(new CsvOfferImportConfig($this->logger));
-    $import->run();*/
-
-    //$import = new ImportManager(new CsvImportConfig($this->logger));
-  }
-
-  protected function importFrom1C()
-  {
-    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
-
-    $import = new CatalogImport();
-    $import->logger = $this->logger;
+    $import = new ImportManager(new CsvOfferImportConfig($this->logger));
     $import->run();
   }
 

@@ -9,5 +9,4 @@ Yii::import('frontend.extensions.argillaImport.components.reader.config.Abstract
 
 class TempTableReaderConfig extends AbstractReaderConfig
 {
-  protected $partSize = 1000;
 }

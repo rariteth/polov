@@ -99,7 +99,6 @@ class ImportFromTempTableTest extends CDbTestCase
 
     $importConfig = new TempTableImportConfig($this->logger);
     $importConfig->init();
-    $importConfig->getReaderConfig()->getImportDirectory();
     $this->importManager = new ImportManager($importConfig);
 
     foreach(array_keys($importConfig->getAggregatorConfig()->getAttributes(TempTableAggregatorConfig::ASSIGNMENT_CONF_SECTION)->getConfigAttributes()) as $value)

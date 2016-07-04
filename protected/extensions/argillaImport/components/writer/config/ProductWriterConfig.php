@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class CsvWriterConfig extends AbstractWriterConfig
+class ProductWriterConfig extends AbstractWriterConfig
 {
 
 }

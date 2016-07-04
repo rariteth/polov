@@ -39,7 +39,7 @@ class CsvAggregator extends AbstractAggregator
     $this->productAggregator = $this->config->createProductAggregate();
     $this->parameterAggregator = $this->config->createParameterAggregate();
     $this->assignmentAggregator = $this->config->createAssignmentAggregate();
-    $this->groupCollector = new GroupCollector($this->config->groupBy);
+    $this->groupCollector = new GroupCollector($this->config->getGroupBy());
 
     $this->groupCollector->setOnFinishCollectionHandler(array($this, 'process'));
   }

@@ -9,7 +9,6 @@ Yii::import('frontend.extensions.argillaImport.components.aggregator.config.Abst
 
 class AggregatorConfig extends AbstractAggregatorConfig
 {
-  public $groupBy;
   /**
    * @return ProductAggregate
    */

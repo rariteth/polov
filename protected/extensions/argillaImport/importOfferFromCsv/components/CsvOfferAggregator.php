@@ -22,7 +22,7 @@ class CsvOfferAggregator extends CsvAggregator
   {
     $data = $container->getRawData();
 
-    $idList = explode('#', $data[$this->config->groupBy]);
+    $idList = explode('#', $data[$this->config->getGroupBy()]);
     $data['productId'] = Arr::get($idList, 0);
     $data['offerId'] = Arr::get($idList, 1);
 

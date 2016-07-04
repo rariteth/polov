@@ -6,7 +6,6 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.ImportManager');
-Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
 Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
 
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
@@ -37,39 +36,18 @@ class ImportImageFromCsvTest extends CDbTestCase
   );
 
   /**
-   * @var TemporaryDbManager $dbManager
-   */
-  protected $dbManager;
-
-  /**
-   * @var DaoProductBehavior $behavior
-   */
-  protected $productBehavior;
-
-  /**
-   * @var DaoParametersBehavior $parameterBehavior
-   */
-  protected $parameterBehavior;
-
-  /**
-   * @var DaoAssignmentBehavior $assignmentBehavior
-   */
-  protected $assignmentBehavior;
-
-  /**
-   * @var ImportManager
-   */
-  protected $importManager;
-
-  /**
-   * @var TestCsvImportConfig
-   */
-  protected $importConfig;
-
-  /**
    * @var DummyConsoleFileLogger
    */
   protected $logger;
+
+  protected $testSourceDir;
+
+  protected $testOutDir;
+
+  /**
+   * @var CsvImageWriter $imageWriter
+   */
+  protected $imageWriter;
 
   public function setUp()
   {
@@ -81,32 +59,68 @@ class ImportImageFromCsvTest extends CDbTestCase
     ));
     Yii::app()->setComponent('fixture', $fixtureManager, false);
 
-    $this->productBehavior = new DaoProductBehavior();
-    $this->productBehavior->init();
+/*    $imageWriter = new ImageWriter(new DummyConsoleFileLogger('test'), 'f/product/testSrc', 'f/product/testOutput');
+
+    $imageWriter->uniqueAttribute = 'id';
+    $imageWriter->clear = false;
+    $imageWriter->clearTables = array('{{product_img}}');
+    $imageWriter->defaultJpegQuality = 95;
+    $imageWriter->phpThumbErrorExceptionToWarning = true;
+
+    */
+
+    $currentDir = dirname(__FILE__);
+
+    $basePath = GlobalConfig::instance()->rootPath;
+    $this->testSourceDir = $basePath.'/f/product/testSrc';
+    $this->testOutDir = $basePath.'/f/product/testOutput';
+
+    CFileHelper::createDirectory($this->testSourceDir);
+    CFileHelper::createDirectory($this->testOutDir);
+    CFileHelper::copyDirectory($currentDir.'/files', $this->testSourceDir);
+
+    $writerConfig = new CsvImageWriterConfig();
+    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUploadPath('f/product/testOutput');
+
+    $writerConfig->addPreview('origin', 4500, 4500);
+    $writerConfig->addPreview('big', 1000, 500);
+    $writerConfig->addPreview('pre', 300, 150);
+    $writerConfig->addPreview('small', 85, 45);
+
+    $writerConfig->setActionWithSameFiles(CsvImageWriterConfig::FILE_ACTION_RENAME_NEW_FILE);
+    $writerConfig->setActionWithExistingRecord(CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING);
 
     $this->logger = new DummyConsoleFileLogger('test.log');
-
-    $this->importConfig = new TestCsvImageImportConfig($this->logger);
-    $this->importManager = new ImportManager($this->importConfig);
+    $this->imageWriter = new CsvImageWriter($this->logger);
+    $this->imageWriter->setConfig($writerConfig);
 
     parent::setUp();
   }
 
-  public function testImportOffers()
+  public function testWriteNewData()
   {
-    $this->makeImport();
+    $array = array();
 
-    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
-  }
+    $this->imageWriter->writeData($array);
 
-  protected function makeImport()
-  {
-    $this->importManager->run();
+    $this->assertTrue(empty($this->logger->testLog['error']));
+    $this->assertTrue(empty($this->logger->testLog['warning']));
 
-    if( !empty($this->logger->testLog['error']) )
-    {
-      print_r($this->logger->testLog['error']);
-      $this->assertTrue(false);
-    }
+    $this->assertNotNull(BProductImg::model()->findByAttributes(array('parent' => 1, 'name' => 'test_file01.jpg', 'type' => 'main')));
+    $this->assertNotNull(BProductImg::model()->findByAttributes(array('parent' => 1, 'name' => 'test_file02.jpg', 'type' => 'gallery')));
+    $this->assertNotNull(BProductImg::model()->findByAttributes(array('parent' => 2, 'name' => 'test_file03.jpg', 'type' => 'main')));
+
+    $this->assertTrue(file_exists($this->testOutDir.'/test_file01.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/pre_test_file01.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_test_file01.jpg'));
+
+    $this->assertTrue(file_exists($this->testOutDir.'/test_file02.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/pre_test_file02.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_test_file02.jpg'));
+
+    $this->assertTrue(file_exists($this->testOutDir.'/test_file03.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/pre_test_file03.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_test_file03.jpg'));
   }
 }

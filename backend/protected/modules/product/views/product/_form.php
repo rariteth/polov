@@ -31,6 +31,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'articul'); ?>
 
+  <?php echo $form->textFieldRow($model, 'sync_id'); ?>
+
   <?php echo $form->dependedInputsChainRow($model, array('partition_id', 'section_id', 'type_id', 'collection_id')); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>

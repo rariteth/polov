@@ -12,6 +12,20 @@ class DaoProductImageBehavior extends AbstractDaoBehavior
   /**
    * @param $attributes
    * @param bool $useCache
+   *
+   * @return array
+   */
+  public function getImageByAttributes($attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::PRODUCT_IMAGE_TABLE, $criteria, $useCache);
+  }
+
+
+  /**
+   * @param $attributes
+   * @param bool $useCache
    * @param null $indexBy
    *
    * @return array

@@ -19,7 +19,7 @@ class CsvImageImportConfig extends AbstractImportConfig
 
   public function createWriterConfig()
   {
-    $writerConfig = new CsvWriterConfig();
+    $writerConfig = new CsvImageWriterConfig();
     $writerConfig->setUniqueAttribute('sync_id');
 
     return $writerConfig;

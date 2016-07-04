@@ -183,6 +183,7 @@ class BProduct extends BActiveRecord
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',
       'price_raw' => 'Цена',
+      'sync_id' => '1с id'
     ));
   }
 

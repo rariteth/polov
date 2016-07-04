@@ -23,21 +23,20 @@ Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.components.*')
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*');
+Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
 Yii::import('frontend.share.helpers.DevTool');
+
 class ImportCommand extends LoggingCommand
 {
   public $loggingEnvironmentsByError = false;
 
   public function actionIndex()
   {
-    /*    $import = new CatalogImport();
-    $import->logger = $this->logger;
-    $import->run();*/
+    //$this->importFrom1C();
+    $this->importImages();
 
-    Yii::import('frontend.extensions.argillaImport.components.writer.*');
-
-    $clearTable = new ClearTable($this->logger);
+    /*$clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product}}',
@@ -56,14 +55,36 @@ class ImportCommand extends LoggingCommand
     $clearTable->clear();
 
     $import = new ImportManager(new TempTableImportConfig($this->logger));
-    $import->run();
+    $import->run();*/
 
-    $import = new ImportManager(new CsvImportConfig($this->logger));
-    $import->run();
+    /*$import = new ImportManager(new CsvImportConfig($this->logger));
+    $import->run();*/
 
-    $import = new ImportManager(new CsvOfferImportConfig($this->logger));
-    //$import = new ImportManager(new CsvImageImportConfig($this->logger));
-    $import->run();
+    /*$import = new ImportManager(new CsvOfferImportConfig($this->logger));
+    $import->run();*/
+
     //$import = new ImportManager(new CsvImportConfig($this->logger));
+  }
+
+  protected function importFrom1C()
+  {
+    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+
+    $import = new CatalogImport();
+    $import->logger = $this->logger;
+    $import->run();
+  }
+
+  protected function importImages()
+  {
+    $clearTable = new ClearTable($this->logger);
+    $clearTable->clear = true;
+    $clearTable->clearTables = array(
+      '{{product_img}}',
+    );
+    $clearTable->clear();
+
+    $import = new ImportManager(new CsvImageImportConfig($this->logger));
+    $import->run();
   }
 }

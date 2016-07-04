@@ -12,9 +12,15 @@ class CsvImageWriter extends Writer
    */
   protected $imageWriter;
 
+  /**
+   * @var CsvImageWriterConfig $config
+   */
+  protected $config;
+
   public function init()
   {
     $this->imageWriter = new ImageWriter($this->logger);
+    $this->imageWriter->setConfig($this->config);
 
     $this->productDaoBehavior = new DaoProductBehavior();
     $this->productDaoBehavior->init();

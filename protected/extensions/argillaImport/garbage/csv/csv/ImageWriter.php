@@ -14,7 +14,7 @@ Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImpo
  * Class ImageWriter
  * @property string $sourcePath
  */
-class ImageWriter extends AbstractImportWriter
+class ImageWriterOld extends AbstractImportWriter
 {
   /**
    * Пропускаем с предупреждением

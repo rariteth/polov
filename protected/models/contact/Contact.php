@@ -19,6 +19,8 @@
  *
  * @property ContactGroup[] $groups
  * @property ContactTextBlock[] $blocks
+ *
+ * @mixin ActiveImageBehavior
  */
 class Contact extends FActiveRecord
 {
@@ -27,6 +29,13 @@ class Contact extends FActiveRecord
   public $imageBig;
 
   protected $groups;
+
+  public function behaviors()
+  {
+    return array(
+      'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ContactImage'),
+    );
+  }
 
   public function relations()
   {

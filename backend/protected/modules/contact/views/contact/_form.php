@@ -25,6 +25,7 @@ echo $form->renderRequire();
   <?php echo $form->uploadRow($model, 'img', false); ?>
   <?php echo $form->uploadRow($model, 'img_big', false); ?>
   <?php echo $form->textareaRow($model, 'map'); ?>
+  <?php echo $form->uploadRow($model, 'contact_image'); ?>
 
   <!-- FIELDGROUPS -->
   <?php if( !empty($model->contactGroups) ):?>

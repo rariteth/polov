@@ -193,7 +193,8 @@ class ProductController extends FController
       'model' => Arr::reset($models),
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
-      'menus' => array()
+      'banners' => Banner::model()->getByCurrentUrlAll('catalog'),
+      'left_banners' => Banner::model()->getByLocationAll('catalog_left'),
     );
 
     if( Yii::app()->request->isAjaxRequest )

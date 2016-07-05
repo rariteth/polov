@@ -11,6 +11,13 @@ class TestCsvOfferImportConfig extends CsvOfferImportConfig
 {
   public function createReaderConfig()
   {
-    return new TestCsvOfferReaderConfig();
+    $readerConfig = new CsvReaderConfig();
+    $readerConfig->setPartSize(1000);
+    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setImportDirectory('protected/extensions/argillaImport/tests/files/csv_offer_import');
+    $readerConfig->setHeaderRowIndex(1);
+    $readerConfig->setSkipTopRowAmount(1);
+
+    return $readerConfig;
   }
 }

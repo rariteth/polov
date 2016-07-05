@@ -8,6 +8,8 @@
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
+
+Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 class CsvImageImportConfig extends AbstractImportConfig
 {
   public function createAggregatorConfig()
@@ -23,7 +25,7 @@ class CsvImageImportConfig extends AbstractImportConfig
   {
     $writerConfig = new CsvImageWriterConfig();
     $writerConfig->setUniqueAttribute('sync_id');
-    $writerConfig->setUploadPath('f/product/testOutput');
+    $writerConfig->setUploadPath('f/product');
 
     $writerConfig->addPreview('origin', 4500, 4500);
     $writerConfig->addPreview('big', 1000, 500);
@@ -38,7 +40,6 @@ class CsvImageImportConfig extends AbstractImportConfig
 
   public function createReaderConfig()
   {
-
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(100);
     $readerConfig->setCsvDelimiter(';');

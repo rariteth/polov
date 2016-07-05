@@ -22,7 +22,7 @@ class CsvImportConfig extends AbstractImportConfig
 
   public function createWriterConfig()
   {
-    $writerConfig = new CsvWriterConfig();
+    $writerConfig = new ProductWriterConfig();
     $writerConfig->setAssignmentStructure(array(
       'section_id' => 'partition_id',
       'type_id' => 'section_id',

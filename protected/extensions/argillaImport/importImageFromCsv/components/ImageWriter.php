@@ -41,6 +41,11 @@ class ImageWriter extends AbstractLogClass
    */
   protected $config;
 
+  /**
+   * @var ProcessBehavior
+   */
+  protected $process;
+
   public function setConfig(CsvImageWriterConfig $config)
   {
     $this->config = $config;
@@ -73,8 +78,7 @@ class ImageWriter extends AbstractLogClass
     $this->daoImage = new DaoProductImageBehavior();
     $this->daoImage->init();
 
-    $basePath = GlobalConfig::instance()->rootPath;
-    $this->outputPath = $basePath.ImportHelper::wrapInSlashBegin($this->config->getUploadPath());
+    $this->outputPath = $this->config->getUploadPath();
 
     $this->phpThumb = Yii::createComponent(array(
       'class' => 'ext.phpthumb.EPhpThumb',
@@ -84,13 +88,17 @@ class ImageWriter extends AbstractLogClass
     ));
 
     $this->phpThumb->init();
+
+    $this->process = new ProcessBehavior();
+    $this->process->init();
+    $this->process->onStart();
   }
 
   protected function writeItem(ImageContainer $imageContainer)
   {
     /*  foreach($imageData as $itemData)
       {*/
-        $image = $imageContainer->getImage();
+        $image = $this->config->getSourcePath().ImportHelper::wrapInSlashBegin($imageContainer->getImage());
         //$file = $this->config->getUploadPath().ImportHelper::wrapInSlashBegin($image);
 
         //if( !file_exists($file) )
@@ -101,7 +109,7 @@ class ImageWriter extends AbstractLogClass
           //$this->beginTransaction();
 
           $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
-
+          $this->process->onUpdate($imageContainer->getParentId());
           //$this->commitTransaction();
 /*        }
         catch(Exception $e)
@@ -112,7 +120,6 @@ class ImageWriter extends AbstractLogClass
             throw $e;
         }
       }*/
-
   }
 
   protected function write($file, $fileName, $productId, $type)
@@ -185,14 +192,16 @@ class ImageWriter extends AbstractLogClass
    */
   protected function checkExistFile($fileName)
   {
-    return file_exists($this->outputPath.ImportHelper::wrapInSlashBegin($fileName));
+    $filePath = ImportHelper::createPath($this->outputPath, $fileName);
+
+    return file_exists($filePath);
   }
 
   protected function deleteOldImages($fileName)
   {
     foreach($this->config->getPreviews() as $preview => $sizes)
     {
-      $filePath = $this->outputPath.ImportHelper::wrapInSlashBegin(($preview === 'origin' ? "" : $preview.'_').$fileName);
+      $filePath = $this->createFilePath($preview, $fileName);
 
       if( !unlink($filePath) )
         throw new WarningException("Ошибка, не удальсь удалить файл ".$filePath);
@@ -206,14 +215,14 @@ class ImageWriter extends AbstractLogClass
    */
   protected function createUniqueFileName($fileName)
   {
-    return UploadHelper::prepareFileName($this->outputPath, $fileName);
+    return UploadHelper::prepareFileName(ImportHelper::wrapInSlashEnd($this->outputPath, DIRECTORY_SEPARATOR, false), $fileName);
   }
 
   protected function createImages($file, $newFileName)
   {
     foreach($this->config->getPreviews()as $preview => $sizes)
     {
-      $newPath = $this->outputPath.ImportHelper::wrapInSlashBegin(($preview === 'origin' ? "" : $preview.'_').$newFileName);
+      $newPath = $this->createFilePath($preview, $newFileName);
       /**
        * @var EThumbnail $thumb
        */
@@ -232,5 +241,12 @@ class ImageWriter extends AbstractLogClass
           throw $e;
       }
     }
+  }
+
+  protected function createFilePath($preview, $fileName)
+  {
+    $fullFileName = ($preview === 'origin' ? "" : $preview.'_').$fileName;
+
+    return ImportHelper::createPath($this->outputPath, $fullFileName);
   }
 }

@@ -34,10 +34,9 @@ class ImportCommand extends LoggingCommand
   public function actionIndex()
   {
     //$this->importFrom1C();
-    $this->importFromTempTables();
+    //$this->importFromTempTables();
     //$this->importFromCsv();
-
-    //$this->importImages();
+    $this->importImages();
   }
 
   protected function importFrom1C()

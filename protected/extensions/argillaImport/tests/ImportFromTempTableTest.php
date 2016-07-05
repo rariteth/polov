@@ -13,6 +13,7 @@ Yii::import('frontend.extensions.argillaImport.importFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
 Yii::import('frontend.share.behaviors.dao.*');
+
 /**
  * Class ImportFromTempTableTest
  */

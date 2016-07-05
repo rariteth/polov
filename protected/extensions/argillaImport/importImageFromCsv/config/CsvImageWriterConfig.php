@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.extensions.argillaImport.components.writer.config.AbstractWriterConfig');
+
 class CsvImageWriterConfig extends AbstractWriterConfig
 {
   /**
@@ -33,6 +35,8 @@ class CsvImageWriterConfig extends AbstractWriterConfig
 
   //const DB_ACTION_EXISTING_RECORD_REPLACE = 3;
 
+  protected $sourcePath;
+
   protected $uploadPath;
 
   protected $previews;
@@ -51,6 +55,16 @@ class CsvImageWriterConfig extends AbstractWriterConfig
   public function getUploadPath()
   {
     return $this->uploadPath;
+  }
+
+  public function setSourcePath($sourcePath)
+  {
+    $this->sourcePath = $sourcePath;
+  }
+
+  public function getSourcePath()
+  {
+    return $this->sourcePath;
   }
 
   public function addPreview($name, $w, $h)
@@ -73,7 +87,7 @@ class CsvImageWriterConfig extends AbstractWriterConfig
 
   public function getActionWithSameFiles()
   {
-    $this->actionWithSameFiles;
+    return $this->actionWithSameFiles;
   }
 
   public function setActionWithExistingRecord($actionWithExistingRecord)

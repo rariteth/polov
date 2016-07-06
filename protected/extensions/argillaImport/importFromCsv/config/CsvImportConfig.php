@@ -5,7 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
+Yii::import('frontend.extensions.argillaImport.components.config.*');
+Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
+Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 
 class CsvImportConfig extends AbstractImportConfig
@@ -13,32 +15,14 @@ class CsvImportConfig extends AbstractImportConfig
   public function createAggregatorConfig()
   {
     $aggregatorConfig = new CsvAggregatorConfig();
-
-/*    $configTemplate .= PHP_EOL.'[product]'.PHP_EOL;
-    $configTemplate .= ';Формат: '.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';id = ИД'.PHP_EOL;
-    $configTemplate .= ';name = Название'.PHP_EOL;
-    $configTemplate .= ';url = Url@url'.PHP_EOL;
-
-    $configTemplate .= PHP_EOL.'[assignments]'.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';section_id = Раздел'.PHP_EOL;
-    $configTemplate .= ';type_id = Тип'.PHP_EOL;
-    $configTemplate .= ';category_id = Бренд'.PHP_EOL;
-
-    $configTemplate .= PHP_EOL.'[parameters]'.PHP_EOL;
-    $configTemplate .= ';Формат: Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id][@paramNameSyncId:value][@paramNameId:value]'.PHP_EOL;
-    $configTemplate .= ';Пример:'.PHP_EOL;
-    $configTemplate .= ';Вес = text'.PHP_EOL;
-    $configTemplate .= ';Размер = checkbox'.PHP_EOL;    */
+    $aggregatorConfig->setGroutIndex(0);
 
     return $aggregatorConfig;
   }
 
   public function createWriterConfig()
   {
-    $writerConfig = new CsvWriterConfig();
+    $writerConfig = new ProductWriterConfig();
     $writerConfig->setAssignmentStructure(array(
       'section_id' => 'partition_id',
       'type_id' => 'section_id',
@@ -58,7 +42,14 @@ class CsvImportConfig extends AbstractImportConfig
 
   public function createReaderConfig()
   {
-    return new CsvReaderConfig();
+    $readerConfig = new CsvReaderConfig();
+    $readerConfig->setPartSize(1000);
+    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setImportDirectory('f/import_csv');
+    $readerConfig->setHeaderRowIndex(1);
+    $readerConfig->setSkipTopRowAmount(1);
+
+    return $readerConfig;
   }
 
   public function getImportType()

@@ -8,7 +8,7 @@
  */
 class BasketController extends FController
 {
-  private $renderPanel = false;
+  private $renderPanel = true;
 
   public function filter()
   {

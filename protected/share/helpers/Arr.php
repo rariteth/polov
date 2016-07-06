@@ -563,7 +563,7 @@ class Arr
   }
 
   /**
-   * Возвращает массив сгрупированный по $attribute, если соду
+   * Возвращает массив сгрупированный по $attribute
    *
    * @param $array
    * @param $attribute
@@ -583,30 +583,32 @@ class Arr
     $indexedData = array();
     foreach($array as $data)
     {
+      $attrValue = is_array($data) ? $data[$attribute] : $data->{$attribute};
+
       switch($indexType)
       {
         case self::MERGE_INDEX_TYPE:
-          if( !isset($indexedData[$data[$attribute]]) )
+          if( !isset($indexedData[$attrValue]) )
           {
-            $indexedData[$data[$attribute]] = $data;
+            $indexedData[$attrValue] = $data;
           }
-          else if( !self::isNested($indexedData[$data[$attribute]]) )
+          else if( !self::isNested($indexedData[$attrValue]) )
           {
-            $indexedData[$data[$attribute]] = array($indexedData[$data[$attribute]]);
-            $indexedData[$data[$attribute]][] = $data;
+            $indexedData[$attrValue] = array($indexedData[$attrValue]);
+            $indexedData[$attrValue][] = $data;
           }
           else
           {
-            $indexedData[$data[$attribute]][] = $data;
+            $indexedData[$attrValue][] = $data;
           }
           break;
 
         case self::REPLACE_INDEX_TYPE:
-          $indexedData[$data[$attribute]] = $data;
+          $indexedData[$attrValue] = $data;
           break;
 
         case self::ALWAYS_ARRAY_INDEX_TYPE:
-          $indexedData[$data[$attribute]][] = $data;
+          $indexedData[$attrValue][] = $data;
           break;
       }
     }

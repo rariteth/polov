@@ -15,6 +15,7 @@ class OrderController extends FController
 
     if( Yii::app()->request->isAjaxRequest )
     {
+      $this->processSubmitForm();
       $this->forward('basket/ajax', false);
     }
     else
@@ -23,7 +24,8 @@ class OrderController extends FController
       $this->basket->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
-    $this->renderBasketFirstStep(array());
+    $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';
+    $this->renderBasketFirstStep(array(), $secondStepContent);
   }
 
   public function actionSecondStep()
@@ -33,30 +35,9 @@ class OrderController extends FController
 
     $this->breadcrumbs = array('Корзина');
 
-    $orderForm = new FOrderForm('OrderForm', new Order());
+    $orderForm = $this->processSubmitForm();
 
-    $orderForm->ajaxValidation();
-
-    if( $orderForm->save() )
-    {
-      $orderForm->sendNotificationBackend();
-      $orderForm->sendNotification($orderForm->model->email);
-
-      $this->basket->clear();
-
-      echo CJSON::encode(array(
-        'status' => 'ok',
-        'redirect'  => $orderForm->getSuccessUrl(),
-      ));
-
-      Yii::app()->session['orderSuccess'] = true;
-      Yii::app()->session['orderId'] = $orderForm->model->id;
-      Yii::app()->end();
-    }
-    else
-    {
-      $this->render('second_step', array('form' => $orderForm, 'model' => $orderForm->model));
-    }
+    $this->renderPartial('second_step', array('form' => $orderForm, 'model' => $orderForm->model));
   }
 
   public function actionThirdStep()
@@ -72,7 +53,7 @@ class OrderController extends FController
     $this->render('third_step', array('orderId' => $orderId));
   }
 
-  private function renderBasketFirstStep($data = array())
+  private function renderBasketFirstStep($data = array(), $concatContent = '')
   {
     $view = $this->basket->isEmpty() ? 'empty' : 'first_step';
     $this->onBeforeRender(new CEvent($this, array('data' => $data, 'view' => $view)));
@@ -80,6 +61,7 @@ class OrderController extends FController
     $html = array(CHtml::openTag('div', array('id' => self::CLASS_WRAPPER)));
     $html[] = $this->renderPartial($view, $data, true);
     $html[] = CHtml::closeTag('div');
+    $html[] = $concatContent;
 
     $output = implode("\n\r", $html);
 
@@ -91,5 +73,39 @@ class OrderController extends FController
     }
 
     echo $output;
+  }
+
+  private function processSubmitForm()
+  {
+    $orderForm = new FOrderForm('OrderForm', new Order());
+    $orderForm->ajaxValidation();
+
+    if( Yii::app()->request->getParam('Order') && $orderForm->save() )
+    {
+      $orderForm->sendNotificationBackend();
+      $orderForm->sendNotification($orderForm->model->email);
+
+      $this->basket->clear();
+
+      echo CJSON::encode(array(
+        'status' => 'ok',
+        'redirect'  => $orderForm->getSuccessUrl(),
+      ));
+
+      Yii::app()->session['orderSuccess'] = true;
+      Yii::app()->session['orderId'] = $orderForm->model->id;
+      Yii::app()->end();
+    }
+
+    return $orderForm;
+  }
+
+  private function getSecondStepContent()
+  {
+    ob_start();
+    $this->forward('secondStep', false);
+    $content = ob_get_contents();
+    ob_end_clean();
+    return $content;
   }
 }

@@ -27,7 +27,7 @@ class CatalogImport
 
       $this->prepareDB();
       $this->readXmlData();
-      $this->createArgillaData();
+      //$this->createArgillaData();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Время импорта: '));
     }

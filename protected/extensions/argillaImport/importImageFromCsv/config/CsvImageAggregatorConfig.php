@@ -12,8 +12,6 @@ class CsvImageAggregatorConfig extends AbstractCsvAggregatorConfig
 {
   const IMAGE_CONF_SECTION = 'images';
 
-  public $groupBy = 0;
-
   public function __construct()
   {
     $this->init();

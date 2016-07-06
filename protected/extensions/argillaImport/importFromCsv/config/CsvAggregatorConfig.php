@@ -15,8 +15,6 @@ class CsvAggregatorConfig extends AbstractCsvAggregatorConfig
 
   const PARAMETER_CONF_SECTION = 'parameters';
 
-  public $groupBy = 0;
-
   public function __construct()
   {
     $this->init();

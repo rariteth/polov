@@ -30,7 +30,7 @@ class CsvImageAggregator extends AbstractAggregator
     parent::init();
 
     $this->imageAggregate = $this->config->createImageAggregate();
-    $this->groupCollector = new GroupCollector($this->config->groupBy);
+    $this->groupCollector = new GroupCollector($this->config->getGroupBy());
     $this->groupCollector->setOnFinishCollectionHandler(array($this, 'process'));
   }
 
@@ -42,11 +42,14 @@ class CsvImageAggregator extends AbstractAggregator
 
   public function process($data)
   {
-    $mergedData = Arr::mergeByColumn($data);
-    $mergedData = $this->imageAggregate->prepareData($mergedData);
+    $preparedImageData = array();
+    foreach($data as $item)
+    {
+      $preparedImageData[] = $this->imageAggregate->prepareData($item);
+    }
 
     $images = array();
-    foreach(array($mergedData) as $key => $item)
+    foreach($preparedImageData as $key => $item)
     {
       $imageContainer = new ImageContainer();
       $imageContainer->setImage($item['image']);
@@ -60,15 +63,17 @@ class CsvImageAggregator extends AbstractAggregator
     }
 
     $processedData = array(
-      'product' => array('sync_id' => Arr::cut($mergedData, 'sync_id')),
+      'product' => array('sync_id' => Arr::get($item, 'sync_id')),
       'images' => $images,
     );
 
     $this->buffer->add($processedData);
   }
 
-  protected function processData(AggregatorContainer $container)
+  public function finish()
   {
+    $this->groupCollector->finishCollection();
 
+    parent::finish();
   }
 }

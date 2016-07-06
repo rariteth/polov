@@ -180,11 +180,23 @@ class ProductController extends FController
     return $page === null || $page == 1;
   }
 
+  public function actionAddThroughPopup()
+  {
+    $model = Product::model()->findByPk(Yii::app()->request->getPost('id'));
+
+    if( !Yii::app()->request->isAjaxRequest || !$model )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
+  }
+
   private function renderPage(array $models, CDbCriteria $criteria)
   {
     Yii::app()->meta->addModels($models);
 
     $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList->autoloadOffers = true;
+
     $dataProvider = $productList->getDataProvider();
 
     $this->getFilter()->setSelectedModels($models);

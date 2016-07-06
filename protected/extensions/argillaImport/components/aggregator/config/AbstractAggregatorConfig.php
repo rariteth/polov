@@ -7,13 +7,34 @@
  */
 abstract class AbstractAggregatorConfig implements InterfaceAggregatorConfig
 {
-
-  public $bufferSize = 1000;
+  protected $bufferSize = 1000;
 
   /**
    * @var ConfigAttributeList[]
    */
   protected $configAttributesList;
+
+  protected $groupBy;
+
+  public function setBufferSize($bufferSize)
+  {
+    $this->bufferSize = $bufferSize;
+  }
+
+  public function getBufferSize()
+  {
+    return $this->bufferSize;
+  }
+
+  public function setGroutIndex($groupBy)
+  {
+    $this->groupBy  = $groupBy;
+  }
+
+  public function getGroupBy()
+  {
+    return $this->groupBy;
+  }
 
   /**
    * @return InterfaceBuffer

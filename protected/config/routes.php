@@ -79,6 +79,7 @@ return array(
 
   // products
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
+  'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productSelection' => array('product/selection', 'pattern' => 'selection'),
   'productCategories' => array('product/categories', 'pattern' => 'categories'),
   'productSections'  => array('product/sections',  'pattern' => 'sections'),

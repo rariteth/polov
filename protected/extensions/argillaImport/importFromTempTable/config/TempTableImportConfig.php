@@ -9,6 +9,7 @@ Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.aggregator.config.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
+Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 
 class TempTableImportConfig extends AbstractImportConfig
 {
@@ -44,7 +45,7 @@ class TempTableImportConfig extends AbstractImportConfig
 
   public function createWriterConfig()
   {
-    $writerConfig = new TempTableWriterConfig();
+    $writerConfig = new ProductWriterConfig();
 
     $writerConfig->setUniqueAttribute('sync_id');
     $writerConfig->setAssignmentStructure(
@@ -71,7 +72,7 @@ class TempTableImportConfig extends AbstractImportConfig
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('notice', 'notice'));
     $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price', 'price', array('price')));
     $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price_old', 'price_old', array('price')));
-    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('visible', 'visible', array('defaultValue', 1)));
+    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('visible', null, array('value' => 1)));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('sync_id', 'id'));
 
     $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('partition_id', 'level_0'));
@@ -86,6 +87,9 @@ class TempTableImportConfig extends AbstractImportConfig
 
   public function createReaderConfig()
   {
-    return new TempTableReaderConfig();
+    $readerConfig = new TempTableReaderConfig();
+    $readerConfig->setPartSize(1000);
+
+    return $readerConfig;
   }
 }

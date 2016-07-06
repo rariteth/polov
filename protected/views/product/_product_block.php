@@ -57,7 +57,7 @@
   </div>
 
   <div class="text-center">
-    <?php echo $this->basket->buttonAdd($data, array('Купить', 'В корзине'), array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
   </div>
 
   <div class="product--credit-link">

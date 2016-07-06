@@ -152,4 +152,22 @@ class ViewHelper
   {
     Yii::app()->user->setFlash($key, $message);
   }
+
+  public static function getBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
+  {
+     if( $product->isSetOffers() )
+      return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
+
+    return Yii::app()->controller->basket->buttonAdd($product, $buttonText, $options);
+  }
+
+  public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик')
+  {
+    return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, array(
+      'url' => $product->getUrl(),
+      'price' => PriceHelper::price($product->getPrice(), ' <span class="currency">руб.</span>'),
+      'img' => $product->getImage()->pre,
+      'name' => $product->name
+    ));
+  }
 }

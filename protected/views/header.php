@@ -62,7 +62,7 @@
 
         <a href="" class="header--compare-link"></a>
 
-        <?php $this->renderPartial('/_basket_header');?>
+        <?php $this->renderOverride('_basket_header');?>
       </div>
     </div>
   </div>

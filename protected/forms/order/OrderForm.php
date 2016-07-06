@@ -1,20 +1,24 @@
 <?php
+$template = '<div class="form-row">{label}<div class="form-field">{input}{error}</div></div>';
+$templateComment = '<div class="form-row"><div class="form-field">{input}{error}</div></div>';
+
 return array(
-
-  'class' => 'form basket-form m35',
-
+  'class' => 'form two-columns-form basket-form',
   'elements' => array(
 
     'name' => array(
-      'type' => 'text'
+      'type' => 'text',
+      'layout' => $template
     ),
 
     'phone' => array(
-      'type' => 'tel'
+      'type' => 'tel',
+      'layout' => $template
     ),
 
     'email' => array(
-      'type' => 'text'
+      'type' => 'text',
+      'layout' => $template
     ),
 
     FOrderForm::PAYMENT_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderPaymentForm').'.php',
@@ -22,7 +26,9 @@ return array(
     FOrderForm::DELIVERY_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderDeliveryForm').'.php',
 
     'comment' => array(
-      'type' => 'textarea'
+      'type' => 'textarea',
+      'class' => 'textarea',
+      'layout' => $templateComment
     ),
   ),
 

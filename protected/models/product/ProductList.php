@@ -32,6 +32,8 @@ class ProductList extends BaseList
 
   public $autoloadModifications = false;
 
+  public $autoloadOffers = false;
+
   public function init()
   {
     $this->criteria->compare('t.visible', 1);
@@ -50,6 +52,9 @@ class ProductList extends BaseList
     $this->setAssignments();
     if( $this->autoloadModifications )
       $this->setModifications();
+
+    if( $this->autoloadOffers )
+      $this->setOffers();
   }
 
   protected function setParameters()
@@ -137,5 +142,25 @@ class ProductList extends BaseList
     {
       $productLinks[$modification->parent]->addRelatedRecord('modifications', $modification, true);
     }
+  }
+
+  protected function setOffers()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $this->dataProvider->getKeys());
+
+    $offers = ProductOffer::model()->findAll($criteria);
+    $groupOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+
+    /**
+     * @var Product $product
+     */
+    foreach($this->dataProvider->getData() as $product)
+    {
+      $offers = Arr::get($groupOffers, $product->id, array());
+      $product->setOffers($offers);
+    }
+
+    $e = 4;
   }
 }

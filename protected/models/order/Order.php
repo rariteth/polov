@@ -158,8 +158,7 @@ class Order extends FActiveRecord
         'sum' => $product->getSumTotal(),
       ));
 
-      $image = Arr::reset($product->getImages());
-
+      $image = $product->getImage();
       $this->saveModel(new OrderProductHistory(), array(
         'order_product_id' => $orderProduct->getPrimaryKey(),
         'product_id' => $product->id,

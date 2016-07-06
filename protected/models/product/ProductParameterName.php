@@ -81,7 +81,7 @@ class ProductParameterName extends FActiveRecord
 
     return array(
       'condition' => "{$alias}.parent = 1 OR ({$alias}.parent != 1 AND {$alias}.visible = 1)",
-      'order' => $alias.'.position'
+      'order' => "IF($alias.position=0, 99999, $alias.position), $alias.name",
     );
   }
 

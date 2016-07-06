@@ -5,7 +5,7 @@
  */
 ?>
 <?php if( isset($filter) ) { ?>
-
+<?php $counter = 0; ?>
 <div class="left-filters mobile-full-size-popup m20" id="left-filter">
   <span class="popup--close mobile-filters-close js-mobile-filters-close"></span>
 
@@ -39,14 +39,14 @@
     <?php } ?>
 
     <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
-      <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE]))?>
+      <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
     <?php } ?>
 
     <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
       <?php if( $element->type == 'slider' ) { ?>
-        <?php $this->renderPartial('filter/_filter_slider', array('element' => $element))?>
+        <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter++))?>
       <?php } else { ?>
-        <?php echo CHtml::openTag('div', $element->htmlOptions)?>
+        <div class="filter-item<?php echo $counter++ > ProductFilterBehavior::DETAILED_ELEMENTS ? ' collapsed' : ''?>">
           <div class="filter-caption">
             <span>
               <span class="filter-caption-text"><?php echo $element->label?></span>
@@ -64,7 +64,7 @@
               </div>
             <?php } ?>
             <div class="toggle-more-block">
-              <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filter-items"><span>Еще бренды</span><span>Свернуть</span></a>
+              <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filter-items"><span>Еще</span><span>Свернуть</span></a>
             </div>
           </fieldset>
         <?php echo CHtml::closeTag('div')?>

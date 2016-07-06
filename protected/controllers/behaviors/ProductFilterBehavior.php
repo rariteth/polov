@@ -17,6 +17,8 @@ class ProductFilterBehavior extends SBehavior
 
   const FILTER_COLOR = 'color';
 
+  const DETAILED_ELEMENTS = 3;
+
   /**
    * @var Filter
    */
@@ -45,55 +47,47 @@ class ProductFilterBehavior extends SBehavior
     $this->filter->addElement(array(
       'id'          => 'section_id',
       'label'       => 'Раздел',
-      'htmlOptions' => ['class' => ''],
+      'position'    => 20,
       'itemLabels'  => CHtml::listData(ProductSection::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
       'id'          => 'collection_id',
       'label'       => 'Тип',
+      'position'    => 30,
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
       'id'          => 'category_id',
       'label'       => 'Бренд',
+      'position'    => 40,
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
       'id'          => 'year_id',
       'label'       => 'Сезон',
+      'position'    => 50,
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductYear::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
       'id'          => 'type_id',
       'label'       => 'Подраздел',
+      'position'    => 60,
       'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
       'id'          => self::FILTER_PRICE,
       'label'       => 'Цена <span class="nocase">руб.</span>',
+      'position'    => 10,
       'type'        => 'slider',
-      'htmlOptions' => ['class' => ''],
-      'borderRange' => 100,
-    ));
-
-    $this->filter->addElement(array(
-      'id'          => self::FILTER_PRICE,
-      'label'       => 'Цена',
-      'type'        => 'slider',
-      'htmlOptions' => ['class' => ''],
       'borderRange' => 100,
     ));
 
@@ -108,8 +102,8 @@ class ProductFilterBehavior extends SBehavior
         $this->filter->addElement(array(
           'id'            => $parameter->id,
           'label'         => $parameter->name,
+          'position'      => $parameter->position,
           'type'          => 'slider',
-          'htmlOptions'   => ['class' => ''],
           'borderRange'   => 1,
           'step'          => 1,
           'roundEndLabel' => false,
@@ -121,13 +115,15 @@ class ProductFilterBehavior extends SBehavior
           'id'          => $parameter->id,
           'key'         => $parameter->key,
           'label'       => $parameter->name,
+          'position'    => $parameter->position,
           'notice'      => $parameter->notice,
           'type'        => 'parameter',
-          'htmlOptions' => ['class' => 'filter-item'],
           'variants'    => $parameter->variants,
         ));
       }
     }
+
+    $this->filter->sortElements();
   }
 
 }

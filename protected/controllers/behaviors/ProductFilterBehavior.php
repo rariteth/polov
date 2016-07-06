@@ -44,17 +44,9 @@ class ProductFilterBehavior extends SBehavior
 
     $this->filter->addElement(array(
       'id'          => 'section_id',
-      'label'       => 'Разделы',
+      'label'       => 'Раздел',
       'htmlOptions' => ['class' => ''],
       'itemLabels'  => CHtml::listData(ProductSection::model()->findAll(), 'id', 'name'),
-    ));
-
-    $this->filter->addElement(array(
-      'id'          => 'category_id',
-      'label'       => 'Бренд',
-      'type'        => 'checkbox',
-      'htmlOptions' => ['class' => 'filter-item'],
-      'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
@@ -66,11 +58,35 @@ class ProductFilterBehavior extends SBehavior
     ));
 
     $this->filter->addElement(array(
+      'id'          => 'category_id',
+      'label'       => 'Бренд',
+      'type'        => 'checkbox',
+      'htmlOptions' => ['class' => 'filter-item'],
+      'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
+    ));
+
+    $this->filter->addElement(array(
+      'id'          => 'year_id',
+      'label'       => 'Сезон',
+      'type'        => 'checkbox',
+      'htmlOptions' => ['class' => 'filter-item'],
+      'itemLabels'  => CHtml::listData(ProductYear::model()->findAll(), 'id', 'name'),
+    ));
+
+    $this->filter->addElement(array(
       'id'          => 'type_id',
-      'label'       => 'Возраст',
+      'label'       => 'Подраздел',
       'type'        => 'checkbox',
       'htmlOptions' => ['class' => 'filter-item'],
       'itemLabels'  => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
+    ));
+
+    $this->filter->addElement(array(
+      'id'          => self::FILTER_PRICE,
+      'label'       => 'Цена <span class="nocase">руб.</span>',
+      'type'        => 'slider',
+      'htmlOptions' => ['class' => ''],
+      'borderRange' => 100,
     ));
 
     $this->filter->addElement(array(
@@ -87,15 +103,30 @@ class ProductFilterBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
-      $this->filter->addElement(array(
-        'id'          => $parameter->id,
-        'key'         => $parameter->key,
-        'label'       => $parameter->name,
-        'notice'      => $parameter->notice,
-        'type'        => 'parameter',
-        'htmlOptions' => ['class' => 'filter-item'],
-        'variants'    => $parameter->variants,
-      ));
+      if( $parameter->type == 'slider' )
+      {
+        $this->filter->addElement(array(
+          'id'            => $parameter->id,
+          'label'         => $parameter->name,
+          'type'          => 'slider',
+          'htmlOptions'   => ['class' => ''],
+          'borderRange'   => 1,
+          'step'          => 1,
+          'roundEndLabel' => false,
+        ));
+      }
+      else
+      {
+        $this->filter->addElement(array(
+          'id'          => $parameter->id,
+          'key'         => $parameter->key,
+          'label'       => $parameter->name,
+          'notice'      => $parameter->notice,
+          'type'        => 'parameter',
+          'htmlOptions' => ['class' => 'filter-item'],
+          'variants'    => $parameter->variants,
+        ));
+      }
     }
   }
 

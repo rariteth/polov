@@ -58,6 +58,14 @@ class ProductFilterBehavior extends SBehavior
     ));
 
     $this->filter->addElement(array(
+      'id'          => 'collection_id',
+      'label'       => 'Тип',
+      'type'        => 'checkbox',
+      'htmlOptions' => ['class' => 'filter-item'],
+      'itemLabels'  => CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name'),
+    ));
+
+    $this->filter->addElement(array(
       'id'          => 'type_id',
       'label'       => 'Возраст',
       'type'        => 'checkbox',

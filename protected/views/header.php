@@ -54,12 +54,11 @@
 
       <div class="header--block header--right">
         <div class="header--links-block">
-          <a href="">Оплата и доставка</a>
-          <a href="">Адреса магазинов</a>
+          <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
+          <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
         </div>
 
-        <a href="" class="header--search-link"></a>
-
+        <a href="<?php echo $this->createUrl('search/index')?>" class="header--search-link"></a>
         <a href="" class="header--compare-link"></a>
 
         <?php $this->renderPartial('/_basket_header');?>

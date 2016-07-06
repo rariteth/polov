@@ -44,9 +44,9 @@ $this->widget('BGridView', array(
 
 <script>
   //<![CDATA[
-  $(function () {
-    var headerTooltips = function(){$('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');};
-    $.fn.yiiGridView.addObserver('yw0', headerTooltips);
+  document.addEventListener('DOMContentLoaded', function() {
+    var headerTooltips = function(){jQuery('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');};
+    jQuery.fn.yiiGridView.addObserver('yw0', headerTooltips);
     headerTooltips();
   });
   //]]>

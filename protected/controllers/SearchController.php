@@ -17,7 +17,7 @@ class SearchController extends FController
 
     if($this->query)
     {
-      $dataSearch = $this->getData($this->query, null);
+      $dataSearch = $this->getData($this->query);
     }
 
     return $this->render('search', array('data' => $dataSearch, 'query' => htmlspecialchars($this->query)));
@@ -47,24 +47,19 @@ class SearchController extends FController
 
   /**
    * @param null $query
-   * @param null $limit
+   * @param int $limit
    *
-   * @return Product[]
+   * @return static[]
    */
-  public function getData($query = null, $limit = null)
+  public function getData($query = null, $limit = 500)
   {
-    $query = trim($query, ' ');
+    $query = (preg_replace('/(\s)/', '$1+', '+'.trim($query)));
 
-    $criteria = new CDbCriteria();
-    $criteria->select = 'id';
-    $criteria->addSearchCondition('name', $query);
+    $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
+      "SELECT product_id, MATCH (name) AGAINST (:query IN BOOLEAN MODE) AS score FROM {{fulltext_search}}
+      WHERE MATCH (name) AGAINST (:query IN BOOLEAN MODE) > 0
+      ORDER BY score DESC LIMIT ".$limit, array(':query' => $query));
 
-    if( $limit )
-     $criteria->limit = 10;
-
-    $this->createIndexTable();
-
-    $command = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product_search_index}}', $criteria);
     $ids = $command->queryColumn();
 
     return Product::model()->visible()->findAllByPk($ids);

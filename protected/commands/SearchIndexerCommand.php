@@ -1,0 +1,75 @@
+<?php
+/**
+ * @author Sergey Glagolev <glagolev@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2014 Shogo
+ * @license http://argilla.ru/LICENSE
+ * @package frontend.commands
+ */
+Yii::import('backend.components.*');
+Yii::import('backend.components.db.*');
+Yii::import('backend.components.interfaces.*');
+Yii::import('backend.modules.product.models.*');
+Yii::import('backend.models.behaviors.*');
+Yii::import('frontend.share.behaviors.*');
+Yii::import('frontend.share.helpers.*');
+Yii::import('frontend.share.formatters.*');
+Yii::import('frontend.share.validators.*');
+Yii::import('frontend.extensions.upload.components.*');
+Yii::import('frontend.share.validators.*');
+
+Yii::import('backend.modules.product.components.FacetIndexer');
+Yii::import('frontend.commands.components.*');
+
+/**
+ * Class SearchIndexerCommand
+ *
+ * Комана для индексирования полнотекстового поиска
+ */
+class SearchIndexerCommand extends LoggingCommand
+{
+  /**
+   * @var CDbCommandBuilder
+   */
+  private $builder;
+
+  public function init()
+  {
+    parent::init();
+
+    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+    $this->logger->startTimer(get_class($this));
+  }
+
+  public function actionRefresh()
+  {
+    $this->logger->log('Начало индексации поиска');
+    $this->index();
+    $this->logger->log('Индексеция фильтров завершена', true, true);
+  }
+
+  protected function index()
+  {
+    Yii::app()->db->beginTransaction();
+    $this->delete();
+    $this->insert();
+    Yii::app()->db->currentTransaction->commit();
+  }
+
+  protected function delete()
+  {
+    $this->builder->createSqlCommand("DELETE FROM {{fulltext_search}} WHERE 1")->execute();
+  }
+
+  protected function insert()
+  {
+    $command = $this->builder->createSqlCommand(
+      "INSERT INTO {{fulltext_search}} SELECT DISTINCT a.id, p.id, CAST(CONCAT_WS(' ', p.name, p.articul, t.name, c.name) AS CHAR) AS name  FROM {{product}} AS p
+        JOIN {{product_assignment}} AS a ON p.id = a.product_id
+        LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
+        LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
+        LEFT OUTER JOIN {{product_type}} AS t ON a.type_id = t.id"
+    );
+    $command->execute();
+  }
+}

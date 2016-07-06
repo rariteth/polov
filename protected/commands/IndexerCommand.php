@@ -58,7 +58,7 @@ class IndexerCommand extends LoggingCommand
 
   public function actionRefresh()
   {
-    $this->logger->log('Начало индексеции фильтров');
+    $this->logger->log('Начало индексации фильтров');
 
     $this->facetIndexer->reindexAll();
 
@@ -66,7 +66,7 @@ class IndexerCommand extends LoggingCommand
 
     $this->updateProduction();
 
-    $this->logger->log('Индексеция фильтров завершена', true, true);
+    $this->logger->log('Индексация фильтров завершена', true, true);
   }
 
   public function actionDelete()

@@ -12,7 +12,9 @@
   <div class="product-card--menu menu">
     <ul>
       <li class="active"><a href="#description" class="js-scroll-to">Описание</a></li>
+      <?php if( $parameters = $model->getParametersCard() ) { ?>
       <li><a href="#params" class="js-scroll-to">Характеристики</a></li>
+      <?php } ?>
       <li><a href="#services" class="js-scroll-to">Услуги</a></li>
       <li><a href="#reviews" class="js-scroll-to">Обзоры</a></li>
       <li><a href="#responses" class="js-scroll-to">Отзывы</a></li>
@@ -25,23 +27,27 @@
 <section class="product-card--section" id="description">
   <div class="wrapper">
     <div class="group level-1-paddings">
-      <?php if( !empty($model->notice) ) { ?>
+      <?php if( !empty($model->content) ) { ?>
         <div class="product-card--description mobile-toggler js-mobile-toggler collapsed">
           <div class="inner">
             <div class="h3 uppercase half-m mobile-toggler--caption mobile-m0">Описание</div>
             <div class="mobile-toggler--body">
               <div class="text-container normal-m">
-                <?php echo $model->notice?>
+                <?php echo $model->content?>
               </div>
 
             </div>
           </div>
           <div class="product-card--description-phone-block mobile-toggler--body">
+            <?php if( ViewHelper::contact() ) {?>
             <div class="phone-block-inner">
               <div>Есть вопросы?</div>
               <div>Звоните</div>
-              <a href="tel:88001000503">8 800 100-05-03</a>
+              <?php if( $phone = Arr::reset(ViewHelper::phones()) ) { ?>
+              <a href="tel:<?php echo $phone->getClearPhone();?>"><span class="phone-code"><?php echo $phone->value;?></span><?php echo $phone->description;?></a>
+              <?php } ?>
             </div>
+            <?php } ?>
 
             <a href="" class="product-card--instruction btn gray-contour-btn pdf-icon-btn h36btn p15btn s15 light">Скачать инструкцию</a>
           </div>
@@ -51,8 +57,9 @@
   </div>
 </section>
 
-<?php $parameters = $model->getParametersCard() ?>
-<?php $this->renderPartial('one/_parameters', array('parameters' => $parameters))?>
+<?php if( $parameters ) { ?>
+  <?php $this->renderPartial('one/_parameters', array('parameters' => $parameters))?>
+<?php } ?>
 
 <div class="wrapper not-mobile">
   <hr />

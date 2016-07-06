@@ -142,6 +142,7 @@
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'velosiped_schwinn_heavy_duty_2016'));?>">Карточка</a></li>
               </ul>
             </li>
+            <li><a href="/templates/brands/">Бренды</a></li>
             <li>
               <a href="<?php echo $this->createUrl('order/firstStep');?>">Корзина</a>
               <ul>

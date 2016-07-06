@@ -1,0 +1,146 @@
+
+/*   -=========== Brands ===========-   */
+
+.main-brands {
+  font-size: 0;
+
+  .brand {
+    border-bottom: 2px solid #e7e7e7;
+    align-items: center;
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      width: calc(50% - 9px);
+      @include flexinline;
+      vertical-align: top;
+
+      &:nth-child(even) {
+        margin-left: 18px;
+      }
+
+      &:nth-child(2) ~ .brand {
+        margin-top: 33px;
+      }
+    }
+
+    @media only screen and (max-width: $small-notebook-width)
+                       and (min-width: $small-mobile-width + 1px) {
+      @include flexbox;
+    }
+
+    @media only screen and (max-width: $small-notebook-width) {
+      ~ .brand {
+        margin-top: 33px;
+      }
+    }
+  }
+
+  .brand--logo {
+    @include flex(1);
+    text-align: center;
+
+    @media only screen and (max-width: $small-notebook-width) {
+      display: block;
+    }
+
+    img {
+      margin: 0 15px;
+      max-height: 90%;
+    }
+  }
+
+  .brand--image {
+    position: relative;
+    overflow: hidden;
+
+    @media only screen and (min-width: $small-mobile-width + 1px) {
+      max-width: 60%;
+      margin-left: 30px;
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      display: block;
+      margin-top: 15px;
+    }
+
+    @media only screen and (min-width: $mobile-width + 1px) {
+      &:after {
+        content: '';
+        display: block;
+        @include size(60px);
+        @include transform(skewX(45deg) translateX(-50%));
+        @include position(absolute, 0 null null 100%);
+        background: $white;
+      }
+    }
+  }
+}
+
+.alphabet-list {
+  font-size: 0;
+
+  li {
+    list-style: none;
+  }
+
+  > li {
+    display: inline-block;
+    vertical-align: top;
+    width: 20%;
+    margin-bottom: 45px;
+
+    @media only screen and (max-width: $small-notebook-width) {
+      width: 25%;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      width: 33.33%;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 50%;
+    }
+
+    // @media only screen and (max-width: $small-mobile-width) {
+    //   width: 100%;
+    // }
+
+    ul {
+      border-left: 1px solid $blue;
+      padding-left: 25px;
+    }
+
+    li {
+      display: block;
+      font-size: 24px;
+
+      @media only screen and (max-width: $small-mobile-width) {
+        font-size: 16px;
+      }
+
+      + li {
+        margin-top: .5em;
+      }
+
+      a {
+        color: $black;
+        text-decoration: none;
+
+        &:hover {
+          color: $blue;
+        }
+      }
+    }
+  }
+
+  .alphabet-letter {
+    display: block;
+    @include size(64px 75px);
+    line-height: 60px;
+    background: url(/i/letter-bg.png) no-repeat;
+    text-align: center;
+    font-size: 56px;
+    font-weight: $light;
+    color: $blue;
+    margin-bottom: 25px;
+  }
+}

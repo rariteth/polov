@@ -38,8 +38,8 @@
         </div>
         <div class="menu vertical-menu footer-inline-menu">
           <ul>
-            <li><a href="">Оплата и доставка</a></li>
-            <li><a href="">Адреса магазинов</a></li>
+            <li><a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a></li>
+            <li><a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a></li>
           </ul>
         </div>
       </div>

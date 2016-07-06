@@ -1,44 +1,41 @@
 <?php
 /**
- * @author Sergey Glagolev <glagolev@shogo.ru>, Alexey Tatarinov <tatarinov@shogo.ru>
+ * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2015 Shogo
+ * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
 class SearchController extends FController
 {
+  public $query = null;
+
   public function actionIndex()
   {
-    $this->breadcrumbs = array('Результаты поиска');
+    $this->query = Yii::app()->request->getParam('text', null);
+    $dataSearch = array();
 
-    $this->render('search', array(
-      'yandexSearchId' => Yii::app()->params['yandexSearchId'],
-    ));
+    if($this->query)
+    {
+      $dataSearch = $this->getData($this->query);
+    }
+
+    return $this->render('search', array('data' => $dataSearch, 'query' => htmlspecialchars($this->query)));
   }
 
   public function actionPredictive()
   {
-    $query = Yii::app()->request->getPost('query');
-    $query = trim($query, ' ');
+    $this->query = Yii::app()->request->getPost('query');
 
-    if( Yii::app()->request->isAjaxRequest && !empty($query) )
+    if( Yii::app()->request->isAjaxRequest && !empty($this->query) )
     {
-      $criteria = new CDbCriteria();
-      $criteria->select = 'id';
-      $criteria->addSearchCondition('name', $query);
-      $criteria->limit = 10;
-
-      $this->createIndexTable();
-
-      $command = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product_search_index}}', $criteria);
-      $ids = $command->queryColumn();
-
+      $dataSearch = $this->getData($this->query, 10);
       $data = array();
-      foreach(Product::model()->visible()->findAllByPk($ids) as $product)
+
+      foreach( $dataSearch as $product )
       {
         $data[] = array(
-          'label' => $this->createTemplate($product, $query),
+          'label' => $this->createTemplate($product, $this->query),
           'value' => $product->name,
           'url' => $product->getUrl(),
         );
@@ -48,22 +45,24 @@ class SearchController extends FController
     }
   }
 
-  private function createTemplate(Product $product, $query)
+  /**
+   * @param null $query
+   * @param int $limit
+   *
+   * @return static[]
+   */
+  public function getData($query = null, $limit = 500)
   {
-    $name = array();
+    $query = (preg_replace('/(\s)/', '$1+', '+'.trim($query)));
 
-    if( !empty($product->section) )
-      $name[] = $product->section->name;
-    if( isset($product->category) )
-      $name[] = $product->category->name;
-    $name[] = $product->name;
+    $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
+      "SELECT product_id, MATCH (name) AGAINST (:query IN BOOLEAN MODE) AS score FROM {{fulltext_search}}
+      WHERE MATCH (name) AGAINST (:query IN BOOLEAN MODE) > 0
+      ORDER BY score DESC LIMIT ".$limit, array(':query' => $query));
 
-    return $this->renderPartial('_popup_item', array(
-      'name' => $this->markKeyword(implode('&nbsp;', $name), $query),
-      'price' => $product->getPrice(),
-      'image' => $product->getImage() ? $product->getImage()->pre : null,
-      'articul' => $this->markKeyword($product->articul, $query)
-    ), true);
+    $ids = $command->queryColumn();
+
+    return Product::model()->visible()->findAllByPk($ids);
   }
 
   private function createIndexTable()
@@ -71,18 +70,29 @@ class SearchController extends FController
     if( !isset(Yii::app()->db->schema->tables[Yii::app()->db->tablePrefix.'product_search_index']) )
     {
       $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
-        "CREATE VIEW {{product_search_index}} AS SELECT p.id, CAST(CONCAT_WS(' ', p.name, p.articul, s.name, c.name) AS CHAR) AS name  FROM {{product}} AS p
+        "CREATE VIEW {{product_search_index}} AS SELECT p.id, CAST(CONCAT_WS(' ', p.name, p.articul, t.name, c.name) AS CHAR) AS name  FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
         LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
-        LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id"
+        LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
+        LEFT OUTER JOIN {{product_type}} AS t ON a.type_id = t.id"
       );
       $command->execute();
     }
   }
 
-  private function markKeyword($value, $query)
+  private function createTemplate(Product $product, $query)
   {
-    $value = preg_replace('/('.$query.')/', '<strong>$1</strong>', $value);
+    return $this->renderPartial('_popup_item', array(
+      'name' => $this->markKeyword($product->getHeader(), $query),
+      'price' => $product->getPrice(),
+      'image' => $product->getImage() ? $product->getImage()->small : null,
+      'articul' => $this->markKeyword($product->articul, $query)
+    ), true);
+  }
+
+  public function markKeyword($value, $query)
+  {
+    $value = preg_replace('/('.$query.')/ui', '<strong>$1</strong>', $value);
 
     return $value;
   }

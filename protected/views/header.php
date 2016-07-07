@@ -7,11 +7,14 @@
 <header class="header">
   <div class="header--top-stripe">
     <div class="wrapper level-1-paddings group">
-      <div class="menu horizontal-menu top-menu fl">
-        <?php $this->widget('FMenu', array(
-          'items' => $this->getMenuBuilder()->getPartitionsMenu(),
-        ))?>
-      </div>
+
+      <?php if( $this->id != 'index' ) { ?>
+        <div class="menu horizontal-menu top-menu fl">
+          <?php $this->widget('FMenu', array(
+            'items' => $this->getMenuBuilder()->getPartitionsMenu(),
+          ))?>
+        </div>
+      <?php } ?>
 
       <div class="menu horizontal-menu top-menu fr">
         <ul>

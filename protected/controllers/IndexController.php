@@ -34,4 +34,9 @@ class IndexController extends FController
 
     return $showcase;
   }
+
+  public function getPartitionMenu()
+  {
+    return $this->getMenuBuilder()->getPartitionsMenu();
+  }
 }

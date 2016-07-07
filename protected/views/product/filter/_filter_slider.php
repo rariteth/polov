@@ -6,8 +6,11 @@
 ?>
 
 <div class="filter-item">
-  <div class="filter-caption"><?php echo $element->label?></div>
-  <div class="filter-body static-filters">
+  <div class="filter-caption">
+    <?php echo $element->label?>
+    <span class="toggler js-toggle-filter"></span>
+  </div>
+  <div class="filter-body slider-filter-body">
     <div class="slider-inputs group double-m">
       <div class="fl">
         <span class="slider-inp-label">от</span>

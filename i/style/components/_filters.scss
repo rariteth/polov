@@ -65,6 +65,13 @@
       max-height: 4000px;
       transition: all .35s ease;
       overflow: hidden;
+
+      &.slider-filter-body {
+        margin-left: -20px;
+        margin-right: -20px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
     }
   }
 
@@ -201,13 +208,13 @@
       line-height: 24px;
     }
 
-    &:nth-child(5) ~ :not(.toggle-more-block) {
-      display: none;
-    }
+    // &:nth-child(5) ~ :not(.toggle-more-block) {
+    //   display: none;
+    // }
 
-    &:nth-child(6) ~ .toggle-more-block {
-      display: block;
-    }
+    // &:nth-child(6) ~ .toggle-more-block {
+    //   display: block;
+    // }
   }
 
   .toggle-more-block {
@@ -222,8 +229,22 @@
     }
   }
 
+  .filter-item.show-popular {
+    .checkbox-field:not(.popular) {
+      display: none;
+    }
+
+    .toggle-more-block {
+      display: block;
+    }
+  }
+
   .filter-item.show-all {
-    .checkbox-field:nth-child(5) ~ :not(.toggle-more-block) {
+    // .checkbox-field:nth-child(5) ~ :not(.toggle-more-block) {
+    //   @include flexbox;
+    // }
+
+    .checkbox-field:not(.popular) {
       @include flexbox;
     }
 

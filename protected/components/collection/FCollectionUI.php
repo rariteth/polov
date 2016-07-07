@@ -205,8 +205,10 @@ class FCollectionUI extends FCollection
 
   protected function createButtonAdd($data, $text = '', $htmlOptions = array(), $buttonType = self::BT_ADD_ALWAYS)
   {
-    $preparedData = $this->prepareInputData($data);
-    $isInCollection = $this->isInCollection($preparedData['data-type'], $preparedData['data-id']);
+    $isInCollection = 0;
+
+    if( $preparedData = $this->prepareInputData($data) )
+      $isInCollection = $this->isInCollection($preparedData['data-type'], $preparedData['data-id']);
 
     switch ($buttonType)
     {
@@ -322,10 +324,10 @@ class FCollectionUI extends FCollection
     $this->registerScript("$('body').on('click', '.{$this->classAdd}', function(e){
       e.preventDefault();
 
-      if( $(this).hasClass('not-empty-item-validation') )
+      if( $(this).hasClass('not-empty-validation') )
       {
-        var items = $(this).data('items');
-        if( items == undefined || items == '' || items == {} )
+        var id = $(this).data('id');
+        if( id == undefined || id == '' || id == {} )
         {
           eval($(this).data('action-no-valid'));
           return;

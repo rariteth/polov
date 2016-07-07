@@ -129,12 +129,12 @@ class FBasket extends FCollectionUI
     return CHtml::button($text, $htmlOptions);
   }
 
-  public function buttonAddWithItems($data, $text = '', $htmlOptions = array(), $buttonType = self::BT_ADD_ALWAYS)
+  public function buttonAddEmpty($text = '', $htmlOptions = array(), $buttonType = self::BT_ADD_ALWAYS)
   {
-    $validationClass = 'not-empty-item-validation';
+    $validationClass = 'not-empty-validation';
     $this->appendHtmlOption($htmlOptions, $validationClass, 'class');
 
-    return parent::buttonAdd($data, $text, $htmlOptions, $buttonType);
+    return parent::buttonAdd(array(), $text, $htmlOptions, $buttonType);
   }
 
   public function buttonRepeatOrder($orderId, $text = '', $htmlOptions = array())
@@ -189,6 +189,7 @@ class FBasket extends FCollectionUI
   {
     $this->registerScript("$('body').on('click', '.{$this->classFastOrderShowButton}', function(e){
       e.preventDefault();
+
       var templates = ".CJSON::encode($this->templates).";
       var element = $(this).clone().data($(this).data());
       var data = element.data();
@@ -241,7 +242,9 @@ class FBasket extends FCollectionUI
          });
        }
 
-      if( parentPopup = $(this).closest('.popup') ) {
+      var parentPopup = $(this).closest('.popup');
+      if( parentPopup.size() ) {
+        debugger;
         $.overlayLoader(false, {node : parentPopup});
         setTimeout(function(){
           showFastOrderPopup();

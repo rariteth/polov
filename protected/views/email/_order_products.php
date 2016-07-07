@@ -67,7 +67,7 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
         </td>
       </tr>
     <?php }?>
-    <?php if( PriceHelper::isNotEmpty($model->deliveryPrice) || $model->delivery->deliveryType->isFreeDelivery($model->sum)) {?>
+    <?php if( $model->isUseDelivery() ) {?>
       <tr class="product total" style="background: white;">
         <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
         <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">

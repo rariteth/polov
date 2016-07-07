@@ -63,6 +63,7 @@ class ProductFilterBehavior extends SBehavior
       'id'          => 'category_id',
       'label'       => 'Бренд',
       'position'    => 40,
+      'showPopular' => true,
       'type'        => 'checkbox',
       'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
     ));
@@ -117,6 +118,7 @@ class ProductFilterBehavior extends SBehavior
           'label'       => $parameter->name,
           'position'    => $parameter->position,
           'notice'      => $parameter->notice,
+          'showPopular' => $parameter->show_popular,
           'type'        => 'parameter',
           'variants'    => $parameter->variants,
         ));

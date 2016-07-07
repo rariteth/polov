@@ -23,6 +23,7 @@
  * @property integer $section
  * @property integer $section_line
  * @property integer $selection
+ * @property integer $show_popular
  * @property CDbCriteria $groupCriteria
  * @property ProductParameterName $group
  * @property ProductParameterVariant[] $values

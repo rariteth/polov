@@ -17,11 +17,18 @@ class FilterElementItem extends CComponent
 {
   const UNDEFINED_NAME = 'Не определено';
 
+  /**
+   * Элементы с позицией меньшей данного значения отображаются как популярные
+   */
+  const POPULAR_THRESHOLD = 100;
+
   public $id;
 
   protected $amount = 0;
 
   protected $label;
+
+  protected $popularPosition;
 
   /**
    * @var $parent FilterElement
@@ -105,6 +112,16 @@ class FilterElementItem extends CComponent
   public function isDisabled()
   {
     return isset($this->parent->disabled[$this->id]);
+  }
+
+  public function setPopularPosition($position)
+  {
+    $this->popularPosition = $position;
+  }
+
+  public function isPopular()
+  {
+    return $this->popularPosition > 0 && $this->popularPosition < self::POPULAR_THRESHOLD;
   }
 
   public function render()

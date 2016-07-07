@@ -100,7 +100,10 @@ class AssignmentWriter extends AbstractLogClass
    */
   protected function createAssignmentRelations($productId, $assignmentsData)
   {
-    $data = array('product_id' => $productId);
+    $data = array(
+      'product_id' => $productId,
+      'visible' => 1
+    );
     foreach($assignmentsData as $container)
     {
       $data[$container->getStructureElement()] = $container->getId();
@@ -142,6 +145,7 @@ class AssignmentWriter extends AbstractLogClass
     $attributes = array(
       'name' => $element->getName(),
       'url' => ImportHelper::createUniqueUrl($table, Utils::translite($element->getName())),
+      'visible' => $element->getVisible()
     );
 
     if( $element->getSyncId() )

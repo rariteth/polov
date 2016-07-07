@@ -1,3 +1,9 @@
+<?php
+/**
+ * @var ProductController $this
+ * @var Product $data
+ */
+?>
 <div class="product--name">
   <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
 </div>
@@ -107,14 +113,8 @@
 
     <div class="vertical-group">
       <div class="product-details--buttons">
-        <?php echo $this->basket->buttonFastOrder($data, 'Купить в 1 клик', array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), array(
-          'url' => $data->getUrl(),
-          'price' => PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>'),
-          'img' => $data->getImage()->pre,
-          'name' => $data->name
-        ))?>
-
-        <?php echo $this->basket->buttonAdd($data, array('Купить', 'В корзине'), array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php echo ViewHelper::getFastOrderButton($data)?>
+        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
       <div class="product-details--buttons">
         <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>

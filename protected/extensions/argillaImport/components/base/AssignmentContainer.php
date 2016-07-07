@@ -57,4 +57,9 @@ class AssignmentContainer
   {
     return $this->id;
   }
+
+  public function getVisible()
+  {
+    return true;
+  }
 }

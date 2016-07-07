@@ -11,6 +11,11 @@ class CsvReader extends AbstractReader
 
   protected $dataIterator;
 
+  /**
+   * @var CsvReaderConfig
+   */
+  protected $config;
+
   public function start()
   {
     $this->logger->startTimer(get_class($this));

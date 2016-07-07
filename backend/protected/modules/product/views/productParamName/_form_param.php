@@ -19,6 +19,8 @@
 
 <?php echo $form->textFieldRow($model, 'key', array('class' => 'span4'));?>
 
+<?php echo $form->checkBoxRow($model, 'show_popular');?>
+
 <?php echo $form->checkBoxRow($model, 'visible');?>
 
 <?php echo $form->checkBoxRow($model, 'product');?>

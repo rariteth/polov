@@ -10,21 +10,21 @@ Yii::import('frontend.extensions.argillaImport.components.import.*');
 
 class TestCsvImportConfig extends CsvImportConfig
 {
-  public $importDirectory = '';
-
-  public function createAggregatorConfig()
-  {
-    return new CsvAggregatorConfig();
-  }
-
   public function createReaderConfig()
   {
-    return new TestCsvReaderConfig();
+    $readerConfig = new CsvReaderConfig();
+    $readerConfig->setPartSize(1000);
+    $readerConfig->setCsvDelimiter(',');
+    $readerConfig->setImportDirectory('protected/extensions/argillaImport/tests/files/csv_import');
+    $readerConfig->setHeaderRowIndex(1);
+    $readerConfig->setSkipTopRowAmount(1);
+
+    return $readerConfig;
   }
 
   public function createWriterConfig()
   {
-    $writerConfig = new CsvWriterConfig();
+    $writerConfig = new ProductWriterConfig();
 
     $writerConfig->setUniqueAttribute('sync_id');
 

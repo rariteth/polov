@@ -34,6 +34,7 @@
  * @property ProductCategory $category
  * @property ProductCollection $collection
  * @property ProductParameterName[] $parameters
+ * @property ProductOffer[] $offerRelations
  *
  * @mixin FCollectionElementBehavior
  * @property integer $collectionIndex
@@ -48,6 +49,8 @@
  */
 class Product extends FActiveRecord
 {
+  protected $offers;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -77,6 +80,7 @@ class Product extends FActiveRecord
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
+      'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id'))
     );
   }
 
@@ -121,5 +125,28 @@ class Product extends FActiveRecord
   public function getUrl($absolute = false)
   {
     return $absolute ? Yii::app()->createAbsoluteUrl('product/one', array('url' => $this->url)) : Yii::app()->createUrl('product/one', array('url' => $this->url));
+  }
+
+  /**
+   * ProductOffer[]
+   */
+  public function getOffers()
+  {
+    if( is_null($this->offers) )
+    {
+      $this->offers = $this->offerRelations;
+    }
+
+    return $this->offers;
+  }
+
+  public function setOffers($offers)
+  {
+    $this->offers = $offers;
+  }
+
+  public function isSetOffers()
+  {
+    return count($this->getOffers()) > 0;
   }
 }

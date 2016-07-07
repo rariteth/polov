@@ -37,7 +37,10 @@ class CatalogStructureDataReader extends AbstractDataReader
   {
     $items = $this->getGroup($reader);
 
-    $this->parentSection[$items['id']] = $items['name'];
+    $this->parentSection = array(
+      'id' => $items['id'],
+      'name' => $items['name']
+    );
 
     $this->groupInsertor->addAttributes($items);
     $this->groupInsertor->save();
@@ -49,9 +52,12 @@ class CatalogStructureDataReader extends AbstractDataReader
   public function readingSection($reader)
   {
     $group = $this->getGroup($reader);
-    $group['parent'] = key($this->parentSection);
+    $group['parent'] = $this->parentSection['id'];
 
-    $this->section[$group['id']] = $group;
+    $this->section = array(
+      'id' => $group['id'],
+      'name' => $group['name']
+    );
 
     $this->groupInsertor->addAttributes($group);
     $this->groupInsertor->save();
@@ -63,9 +69,12 @@ class CatalogStructureDataReader extends AbstractDataReader
   public function readingType($reader)
   {
     $group = $this->getGroup($reader);
-    $group['parent'] = key($this->section);
+    $group['parent'] = $this->section['id'];
 
-    $this->type[$group['id']] = $group;
+    $this->type = array(
+      'id' => $group['id'],
+      'name' => $group['name']
+    );
 
     $this->groupInsertor->addAttributes($group);
     $this->groupInsertor->save();
@@ -77,7 +86,7 @@ class CatalogStructureDataReader extends AbstractDataReader
   public function readingSubType($reader)
   {
     $group = $this->getGroup($reader);
-    $group['parent'] = key($this->type);
+    $group['parent'] = $this->type['id'];
 
     $this->groupInsertor->addAttributes($group);
     $this->groupInsertor->save();

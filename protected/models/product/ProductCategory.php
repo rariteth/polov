@@ -7,18 +7,21 @@
  * @package frontend.models.product
  *
  * @property string  $id
- * @property integer $position
  * @property string  $url
  * @property string  $name
  * @property string  $img
  * @property string  $notice
  * @property integer $visible
  *
+ * @property integer $position
+ * @property integer $filter_position
+ *
  * @property FActiveImage $image
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)
  * @method ProductCategory main()
+ * @method ProductCategory filterSorted()
  */
 class ProductCategory extends FActiveRecord
 {
@@ -47,7 +50,10 @@ class ProductCategory extends FActiveRecord
       'main' => array(
         'condition' => $alias.'.main=1',
         'limit' => 20,
-      )
+      ),
+      'filterSorted' => array(
+        'order' => "IF($alias.filter_position=0, 99999, $alias.filter_position), $alias.name",
+      ),
     );
   }
 

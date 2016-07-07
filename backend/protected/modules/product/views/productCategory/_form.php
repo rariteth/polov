@@ -19,6 +19,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
+    <?php echo $form->textFieldRow($model, 'filter_position', array('class' => 'span1')); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->urlRow($model, 'url'); ?>

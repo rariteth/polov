@@ -79,7 +79,7 @@
   </div>
 
   <div class="text-center half-m">
-    <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filters">Расширенные фильтры</a>
+    <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filters">Развернуть все</a>
   </div>
 
   <?php echo $filter->render->end()?>

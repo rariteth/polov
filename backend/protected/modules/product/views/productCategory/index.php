@@ -11,6 +11,7 @@ $this->widget('BGridView', array(
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
+    array('name' => 'filter_position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     array('class' => 'JToggleColumn', 'name' => 'main'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),

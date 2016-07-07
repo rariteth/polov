@@ -114,6 +114,11 @@ class FilterElementItem extends CComponent
     return isset($this->parent->disabled[$this->id]);
   }
 
+  public function getPopularPosition()
+  {
+    return $this->popularPosition;
+  }
+
   public function setPopularPosition($position)
   {
     $this->popularPosition = $position;

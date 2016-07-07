@@ -64,8 +64,8 @@ class ProductFilterBehavior extends SBehavior
       'label'       => 'Бренд',
       'position'    => 40,
       'showPopular' => true,
-      'type'        => 'checkbox',
-      'itemLabels'  => CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'),
+      'type'        => 'category',
+      'models'      => ProductCategory::model()->filterSorted()->findAll(),
     ));
 
     $this->filter->addElement(array(

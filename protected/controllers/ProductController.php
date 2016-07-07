@@ -61,7 +61,6 @@ class ProductController extends FController
       'Производители' => $this->createUrl('product/categories'),
       $model->name,
     );
-    $this->tableListToggleBehavior->setRoute(['section' => 'brand']);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $model->id);
@@ -79,21 +78,22 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->id);
-
     $this->breadcrumbs = array(
       $model->name,
     );
 
-    $types = ProductType::model()->findAll();
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->id);
+    $banners = Banner::model()->active()->getByCurrentUrlAll('partition');
+
     $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $model->id);
+    $criteria->limit = 20;
+    $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
 
-    $productList = new ProductList($criteria);
-    $dataProvider = new CArrayDataProvider(array_slice($productList->getDataProvider()->getData(), 0, 5));
-
-    $this->render('content', array(
+    $this->render('partition/partition', array(
       'model' => $model,
-      'dataProvider' => $dataProvider,
+      'banners' => $banners,
+      'categories' => $categories,
     ));
   }
 
@@ -194,6 +194,20 @@ class ProductController extends FController
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
   }
 
+  public function getShowCase($partitionId)
+  {
+    $criteria = new CDbCriteria(array('limit' => 12));
+    $criteria->compare('a.partition_id', $partitionId);
+
+    $showcase = new Showcase($criteria);
+
+    $showcase->createTabByCondition('Распродажа', 't.discount', 1);
+    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
+    $showcase->createTabByCondition('Хиты продаж<span class="not-mobile">. Самое популярное</span>', 't.spec', 1);
+
+    return $showcase;
+  }
+
   private function renderPage(array $models, CDbCriteria $criteria)
   {
     Yii::app()->meta->addModels($models);
@@ -202,7 +216,6 @@ class ProductController extends FController
     $productList->autoloadOffers = true;
 
     $dataProvider = $productList->getDataProvider();
-
     $this->getFilter()->setSelectedModels($models);
 
     $data = array(

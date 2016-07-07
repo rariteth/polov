@@ -23,7 +23,7 @@
 
 <?php //$this->renderPartial('_actions', $_data_)?>
 
-<?php if($this->beginCache('index/showcase', array('duration' => 0))) { ?>
+<?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>
   <?php $this->renderPartial('_showcase', array('showcase' => $this->getShowCase())); ?>
 <?php $this->endCache(); } ?>
 

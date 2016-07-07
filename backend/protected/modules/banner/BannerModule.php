@@ -19,6 +19,7 @@ class BannerModule extends BModule
     'rotator' => 'Ротатор на главной',
     'catalog' => 'Каталог верх',
     'catalog_left' => 'Каталог слева',
+    'partition' => 'Основной раздел',
   );
 
   public function getUploadPath()

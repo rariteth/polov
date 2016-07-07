@@ -30,11 +30,13 @@
   </article>
 
   <div class="extended-m group news-controls">
-    <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>" class="fr btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все новости</a>
+    <a href="<?php echo $this->createUrl('news/section', array('section' => $model->section->url));?>" class="fr btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все <?php echo mb_strtolower($model->section->name)?></a>
 
+    <?php /* ?>
     <div class="text-center">
       <a href="" class="btn black-contour-btn thick-border prev-btn h31btn p12btn s14 uppercase light">Предыдущая новость</a>
       <a href="" class="btn black-contour-btn thick-border next-btn h31btn p12btn s14 uppercase light">Следующая новость</a>
     </div>
+    <?php */ ?>
   </div>
 </div>

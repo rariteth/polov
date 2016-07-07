@@ -28,7 +28,8 @@ class ProductController extends FController
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
         'pageSizeRange' => array(24, 48, 96)
-      )
+      ),
+      'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
     ));
   }
 
@@ -60,6 +61,7 @@ class ProductController extends FController
       'Производители' => $this->createUrl('product/categories'),
       $model->name,
     );
+    $this->tableListToggleBehavior->setRoute(['section' => 'brand']);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $model->id);
@@ -157,6 +159,8 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+
     $this->breadcrumbs = array(
       $model->section->name => array('product/section', 'section' => $model->section->url),
       $model->name,
@@ -205,8 +209,8 @@ class ProductController extends FController
       'model' => Arr::reset($models),
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
-      'banners' => Banner::model()->getByCurrentUrlAll('catalog'),
-      'left_banners' => Banner::model()->getByLocationAll('catalog_left'),
+      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'left_banners' => Banner::model()->active()->getByLocationAll('catalog_left'),
     );
 
     if( Yii::app()->request->isAjaxRequest )

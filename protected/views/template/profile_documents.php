@@ -64,21 +64,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -92,21 +92,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -120,21 +120,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -148,21 +148,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -176,21 +176,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -204,21 +204,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -232,21 +232,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -260,21 +260,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -288,21 +288,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>
@@ -316,21 +316,21 @@
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                   <div class="order--document">
                     <div class="order--document-inner">
                       <div class="order--document-name pdf">Заявление на смену грузополучателя для юр. лиц</div>
                       <div class="order--document-format">docx</div>
-                      <a href="" class="btn green-btn save-btn h33btn s18">Скачать</a>
+                      <a href="" class="btn black-btn save-btn h33btn s18">Скачать</a>
                     </div>
                   </div>
                 </div>

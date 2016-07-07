@@ -90,7 +90,15 @@
     }
   }
 
-  .news--content {
+  @media only screen and (min-width: $small-notebook-width + 1px) {
+    .news--content {
+      max-width: $wrapper-width / 2;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  .news--image + .news--content {
     @media only screen and (min-width: $mobile-width + 1px) {
       padding: 1rem 1rem 3rem;
       border: 1px solid $black;
@@ -99,7 +107,12 @@
     @media only screen and (max-width: $mobile-width) {
       margin-top: 1rem;
     }
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      max-width: 100%;
+    }
   }
+
 
   @media only screen and (min-width: $mobile-width + 1px) {
     .news--image + .news--content {

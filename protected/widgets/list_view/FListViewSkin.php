@@ -21,13 +21,13 @@
  */
 class FListViewSkin extends CWidget
 {
-  public $itemClass = 'view-icon';
+  public $itemClass = 'list-view-toggler';
 
   public $listId = 'product_list';
 
-  public $tableClass = 'catalog-view-1-icon';
+  public $tableClass = 'tablet-view';
 
-  public $listClass = 'catalog-view-2-icon';
+  public $listClass = 'line-view';
 
   public $reverse = false;
 

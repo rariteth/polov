@@ -28,7 +28,8 @@ class ProductController extends FController
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
         'pageSizeRange' => array(24, 48, 96)
-      )
+      ),
+      'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
     ));
   }
 
@@ -60,6 +61,7 @@ class ProductController extends FController
       'Производители' => $this->createUrl('product/categories'),
       $model->name,
     );
+    $this->tableListToggleBehavior->setRoute(['section' => 'brand']);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $model->id);
@@ -195,6 +197,8 @@ class ProductController extends FController
   private function renderPage(array $models, CDbCriteria $criteria)
   {
     Yii::app()->meta->addModels($models);
+
+    $this->tableListToggleBehavior->setRouteByModels($models);
 
     $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $productList->autoloadOffers = true;

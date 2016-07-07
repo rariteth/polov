@@ -142,6 +142,7 @@
   .wrapper {
     margin-left: auto;
     margin-right: auto;
+    position: relative;
   }
 
   @media only screen and (max-width: $mobile-width) {
@@ -178,7 +179,7 @@
 
       > span {
         display: block;
-        position: relative;
+        // position: relative;
       }
 
       &:hover > span > a {
@@ -189,11 +190,12 @@
 
   .dropdown {
     display: none;
-    @include position(absolute, 100% null null 0);
+    @include position(absolute, 100% null null 19px);
     background: #006493;
     opacity: 0;
     transition: all .25s ease;
-    white-space: nowrap;
+    // white-space: nowrap;
+    max-width: calc(#{$wrapper-width} - 38px);
 
     li {
       display: inline-block;

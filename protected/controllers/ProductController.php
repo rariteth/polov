@@ -198,8 +198,6 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $this->tableListToggleBehavior->setRouteByModels($models);
-
     $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $productList->autoloadOffers = true;
 

@@ -68,9 +68,7 @@ class FListViewSkin extends CWidget
       if( $(this).hasClass('active') )
         return;
 
-      //$.cookie('lineView', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
-      //сохраняем обратную совместимость
-      $.cookie('list_view_mode[".$this->owner->getMapRouteJson()."]', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
+      $.cookie('lineView', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
       $.fn.yiiListView.update('{$this->listId}');
     });");
   }

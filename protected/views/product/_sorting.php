@@ -26,10 +26,6 @@
     'listClass' => 'line-view',
     'reverse' => true
   ))?>
-  <?php /*
-  <span class="list-view-toggler tablet-view active"></span>
-  <span class="list-view-toggler line-view"></span>
-  */ ?>
 </div>
 
 <a href="#left-filter" class="sort-item mobile-filters-link btn black-btn wide-btn s18 light js-mobile-filters-link">Фильтры</a>

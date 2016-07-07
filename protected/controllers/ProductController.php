@@ -157,6 +157,8 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+
     $this->breadcrumbs = array(
       $model->section->name => array('product/section', 'section' => $model->section->url),
       $model->name,

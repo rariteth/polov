@@ -123,11 +123,11 @@
       </div>
 
       <div class="product-card--action-buttons">
-        <a href="" class="btn compare-btn"></a>
+        <a href="" class="btn compare-btn"><span>В сравнение</span></a>
         <a href="" class="btn fav-btn"></a>
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
-        <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,gplus,twitter,lj" data-limit="0"></div>
+        <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>
       </div>
     </div>
 

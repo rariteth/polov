@@ -28,6 +28,13 @@ abstract class FilterElement extends CComponent
 
   public $notice;
 
+  public $position;
+
+  /**
+   * @var bool В фильтре показываем только популярные значения, остальные скрываем под кат
+   */
+  public $showPopular = false;
+
   public $selected;
 
   public $disabled = array();

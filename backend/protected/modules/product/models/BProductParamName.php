@@ -49,7 +49,7 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       array('name, type', 'required'),
-      array('parent, position, visible, product, section, section_list, selection', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
       array('type, key', 'length', 'max' => 50),
       array('notice', 'safe'),
@@ -69,8 +69,8 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       'assignment' => array(self::HAS_ONE, 'BProductParamAssignment', 'param_id'),
-      'children' => array(self::HAS_MANY, 'BProductParamName', 'parent', 'order' => 'position'),
-      'variants' => array(self::HAS_MANY, 'BProductParamVariant', 'param_id', 'order' => 'p.position', 'alias' => 'p'),
+      'children' => array(self::HAS_MANY, 'BProductParamName', 'parent', 'order' => 'IF(position=0, 99999, position)'),
+      'variants' => array(self::HAS_MANY, 'BProductParamVariant', 'param_id', 'order' => 'IF(p.position=0, 99999, p.position), p.name', 'alias' => 'p'),
     );
   }
 
@@ -100,6 +100,7 @@ class BProductParamName extends BActiveRecord
       'variants' => 'Варианты',
       'parent' => 'Группа',
       'selection' => 'Участвует в подборе',
+      'show_popular' => 'Показывать только популярные значения',
     ));
   }
 

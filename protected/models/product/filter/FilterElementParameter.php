@@ -27,7 +27,12 @@ class FilterElementParameter extends FilterElementCheckbox
     parent::buildItems($items);
 
     foreach($this->variants as $variant)
+    {
       if( isset($this->items[$variant->id]) )
+      {
         $this->items[$variant->id]->notice = $variant->notice;
+        $this->items[$variant->id]->setPopularPosition($variant->position);
+      }
+    }
   }
 }

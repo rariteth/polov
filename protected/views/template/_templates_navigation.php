@@ -160,6 +160,7 @@
               <a href="/templates/services/">Услуги</a>
               <ul>
                 <li><a href="/templates/service_page/">Хранение велосипеда</a></li>
+                <li><a href="/templates/veloremont/">Велоремонт</a></li>
               </ul>
             </li>
             <li>

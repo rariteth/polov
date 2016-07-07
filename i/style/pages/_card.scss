@@ -922,7 +922,7 @@
     }
   }
 
-  .service {
+  .service, .service-dummy {
     display: inline-block;
     vertical-align: top;
     position: relative;
@@ -988,6 +988,13 @@
         line-height: 28px;
       }
     }
+  }
+
+  .service-dummy {
+    height: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
   }
 
   .service--caption {

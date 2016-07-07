@@ -295,6 +295,17 @@ class Filter extends CComponent
         $this->elements[$id]->disableAll();
   }
 
+  public function sortElements()
+  {
+    array_walk($this->elements, function(FilterElement $element){
+      $element->position == 0 ? $element->position = 99999 : $element->position;
+    });
+
+    uasort($this->elements, function(FilterElement $a, FilterElement $b){
+      return $a->position > $b->position;
+    });
+  }
+
   private function getDefaultFilterKey()
   {
     return preg_replace('/[^\w]/', '_', preg_replace('/\?.*/', '', Yii::app()->controller->getCurrentUrl()));

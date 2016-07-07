@@ -34,7 +34,7 @@
     </a>
   </td>
   <td class="product--params">
-    <?php $this->renderPartial('products/_product_parameters', $_data_);?>
+    <?php //this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
   <td class="price">
     <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>

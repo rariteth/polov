@@ -322,6 +322,16 @@ class FCollectionUI extends FCollection
     $this->registerScript("$('body').on('click', '.{$this->classAdd}', function(e){
       e.preventDefault();
 
+      if( $(this).hasClass('not-empty-item-validation') )
+      {
+        var items = $(this).data('items');
+        if( items == undefined || items == '' || items == {} )
+        {
+          eval($(this).data('action-no-valid'));
+          return;
+        }
+      }
+
       if( $(this).data('do-not-add') == 1 || $(this).data('remove-toggle') == 1 )
         return;
 

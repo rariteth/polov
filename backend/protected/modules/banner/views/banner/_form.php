@@ -15,16 +15,30 @@
 <tbody>
 
   <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
+
   <?php echo $form->dropDownListRow($model, 'location', BannerModule::$bannerLocations); ?>
+
   <?php echo $form->textFieldRow($model, 'title'); ?>
+
   <?php echo $form->textFieldRow($model, 'url'); ?>
+
   <?php echo $form->uploadRow($model, 'img', false); ?>
-  <?php echo $form->textFieldRow($model, 'swf_w', array('class' => 'span1')); ?>
-  <?php echo $form->textFieldRow($model, 'swf_h', array('class' => 'span1')); ?>
+
+  <?php echo $form->relatedItemsRow($model, 'periods', array(
+    'position' => array('class' => 'span1'),
+    'date_from' => array('class' => 'span2'),
+    'date_to' => array('class' => 'span2'),
+    'name' => array('class' => 'span3', 'label' => 'Примечание'),
+  ))?>
+
   <?php echo $form->textAreaRow($model, 'code'); ?>
+
   <?php echo $form->textAreaRow($model, 'pagelist', array('hint' => '* - любое значение')); ?>
+
   <?php echo $form->textAreaRow($model, 'pagelist_exc', array('hint' => '* - любое значение')); ?>
+
   <?php echo $form->checkBoxRow($model, 'new_window'); ?>
+
   <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
 </tbody>

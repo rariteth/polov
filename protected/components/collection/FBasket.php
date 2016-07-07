@@ -129,6 +129,14 @@ class FBasket extends FCollectionUI
     return CHtml::button($text, $htmlOptions);
   }
 
+  public function buttonAddWithItems($data, $text = '', $htmlOptions = array(), $buttonType = self::BT_ADD_ALWAYS)
+  {
+    $validationClass = 'not-empty-item-validation';
+    $this->appendHtmlOption($htmlOptions, $validationClass, 'class');
+
+    return parent::buttonAdd($data, $text, $htmlOptions, $buttonType);
+  }
+
   public function buttonRepeatOrder($orderId, $text = '', $htmlOptions = array())
   {
     $this->appendHtmlOption($htmlOptions, $this->classRepeatOrderButton);

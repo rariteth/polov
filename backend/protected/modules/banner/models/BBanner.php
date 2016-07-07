@@ -27,6 +27,7 @@
  *
  * @property boolean $new_window
  * @property boolean $visible
+ * @property BBannerPeriod[] periods
  */
 class BBanner extends BActiveRecord
 {
@@ -52,6 +53,28 @@ class BBanner extends BActiveRecord
     );
   }
 
+  public function relations()
+  {
+    return array(
+      'periods' => array(self::HAS_MANY, 'BBannerPeriod', 'banner_id'),
+    );
+  }
+
+  protected function afterSave()
+  {
+    parent::afterSave();
+
+    if( empty($this->periods) )
+    {
+      $period = new BBannerPeriod();
+      $period->banner_id = $this->getPrimaryKey();
+      $period->date_from = '01.01.2001 00:00:01';
+      $period->date_to = '31.12.2050 23:59:59';
+      $period->save();
+    }
+  }
+
+
   /**
    * @return array customized attribute labels (name=>label)
    */
@@ -73,6 +96,7 @@ class BBanner extends BActiveRecord
       'new_window'   => 'В новом окне',
       'visible'      => 'Вид',
       'upload'       => 'Изображение',
+      'periods'      => 'Временные интервалы',
     );
   }
 

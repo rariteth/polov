@@ -23,6 +23,9 @@
  * @property boolean $visible
  *
  * @property FSingleImage $image
+ * @property BannerPeriod[] $periods
+ *
+ * @method Banner active() scope
  */
 
 class Banner extends FActiveRecord
@@ -40,6 +43,13 @@ class Banner extends FActiveRecord
     );
   }
 
+  public function relations()
+  {
+    return array(
+      'periods' => array(self::HAS_MANY, 'BannerPeriod', 'banner_id'),
+    );
+  }
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -47,6 +57,18 @@ class Banner extends FActiveRecord
     return array(
       'condition' => $alias.'.visible=1',
       'order' => $alias.'.position',
+      'with' => 'periods',
+    );
+  }
+
+  public function scopes()
+  {
+    $alias = $this->getTableAlias(false, false);
+
+    return array(
+      'active' => array(
+        'condition' => 'NOW() > periods.date_from AND NOW() < periods.date_to',
+      )
     );
   }
 

@@ -118,7 +118,6 @@ class FCollectionElementBehavior extends CBehavior
    */
   public function afterCreateCollection()
   {
-
   }
 
   /**

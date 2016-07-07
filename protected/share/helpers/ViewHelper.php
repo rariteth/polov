@@ -153,6 +153,18 @@ class ViewHelper
     Yii::app()->user->setFlash($key, $message);
   }
 
+  public static function getBasketButtonForOffer(ProductOffer $offer, array $options = array(), $buttonText = array('Купить', 'В корзине'))
+  {
+    $options['data-items'] = CJSON::encode(array(
+      'parameter' => array(
+        'id' => $offer->id,
+        'type' => Utils::toSnakeCase(get_class($offer))
+      )
+    ));
+
+    return Yii::app()->controller->basket->buttonAdd($offer->product, $buttonText, $options);
+  }
+
   public static function getBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
      if( $product->isSetOffers() )
@@ -169,5 +181,17 @@ class ViewHelper
       'img' => $product->getImage()->pre,
       'name' => $product->name
     ));
+  }
+
+  public static function getOfferElement($offer, $options = array(), $content)
+  {
+    $options['data-items'] = CJSON::encode(array(
+      'offer' => array(
+        'id' => $offer->id,
+        'type' => Utils::toSnakeCase(get_class($offer))
+      )
+    ));
+
+    return CHtml::tag('span', $options, $content);
   }
 }

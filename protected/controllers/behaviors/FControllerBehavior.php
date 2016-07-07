@@ -57,10 +57,10 @@ class FControllerBehavior extends CBehavior
   {
     if( !isset($this->basket) )
     {
-      $this->basket = new FBasket('basket', array('options', 'ingredients'));
+      $this->basket = new FBasket('basket', array('offer'));
       $this->basket->ajaxUrl = Yii::app()->createUrl('basket/ajax');
       $this->basket->addButtonAjaxUrl = Yii::app()->createUrl('basket/ajax');
-      $this->basket->collectionItemsForSum = array('ingredients');
+      $this->basket->collectionItemsForSum = FBasket::COLLECTION_ITEMS_ROOT;
     }
 
     return $this->basket;

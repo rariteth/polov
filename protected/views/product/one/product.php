@@ -165,7 +165,7 @@
                 <div class="tabs-panel" id="sizes-tab-1">
                   <div class="product-card--sizes js-size-toggler">
                     <?php foreach($offers as $offer) {?>
-                      <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size'), '<span class="bb">'.$offer->name.'</span>');?>
+                      <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->name.'</span>');?>
                     <?php }?>
   <!--              <span class="size"><span class="bb">24""</span> (197-207 см)</span>
                     <span class="size"><span class="bb">22""</span> (185-200 см)</span>
@@ -203,13 +203,13 @@
           </script>
 
           <div class="product-card--buttons group">
-            <?php echo $this->basket->buttonAddWithItems($model, array('Купить', 'В корзине'), array(
+            <?php echo $this->basket->buttonAddEmpty(array('Купить', 'В корзине'), array(
               'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
               'href' => $this->createUrl('order/firstStep'),
               'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
             ))?>
 
-            <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay'), 'Купить<br class="only-mobile" /> в 1 клик');?>
+            <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), 'Купить<br class="only-mobile" /> в 1 клик');?>
           </div>
         </div>
 

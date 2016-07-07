@@ -131,6 +131,17 @@ class Order extends FActiveRecord
     return $this->delivery->delivery_price;
   }
 
+  public function isUseDelivery()
+  {
+    if( $this->type == self::TYPE_FAST )
+      return false;
+
+    if( !isset($this->delivery) || isset($this->delivery->deliveryType) )
+      return false;
+
+    return PriceHelper::isNotEmpty($this->getDeliveryPrice()) || $this->delivery->deliveryType->isFreeDelivery($this->sum);
+  }
+
   protected function isFast()
   {
     return $this->scenario == 'fastOrder';
@@ -172,11 +183,11 @@ class Order extends FActiveRecord
   }
 
   /**
-   * @param Product $product
+   * @param FCollectionElementBehavior $product
    * @param FActiveRecord $orderProduct
    * @throws CHttpException
    */
-  protected function saveCollectionItems(Product $product, $orderProduct)
+  protected function saveCollectionItems($product, $orderProduct)
   {
     $this->saveItems($product->collectionItems, $orderProduct);
     $this->saveItems($product->innerCollectionItems(), $orderProduct);

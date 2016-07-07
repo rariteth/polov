@@ -155,14 +155,14 @@ class ViewHelper
 
   public static function getBasketButtonForOffer(ProductOffer $offer, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
-    $options['data-items'] = CJSON::encode(array(
-      'parameter' => array(
+    /*    $options['data-items'] = CJSON::encode(array(
+      'offer' => array(
         'id' => $offer->id,
         'type' => Utils::toSnakeCase(get_class($offer))
       )
-    ));
+    ));*/
 
-    return Yii::app()->controller->basket->buttonAdd($offer->product, $buttonText, $options);
+    return Yii::app()->controller->basket->buttonAdd($offer, $buttonText, $options);
   }
 
   public static function getBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
@@ -175,22 +175,33 @@ class ViewHelper
 
   public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик')
   {
+    $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($product));
+
     return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, array(
       'url' => $product->getUrl(),
       'price' => PriceHelper::price($product->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $product->getImage()->pre,
-      'name' => $product->name
+      'name' => $product->name,
     ));
   }
 
   public static function getOfferElement($offer, $options = array(), $content)
   {
-    $options['data-items'] = CJSON::encode(array(
+    /*    $options['data-items'] = CJSON::encode(array(
       'offer' => array(
         'id' => $offer->id,
         'type' => Utils::toSnakeCase(get_class($offer))
       )
-    ));
+    ));*/
+
+    $options['data-name'] = CHtml::encode($offer->name);
+    $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
+
+    Yii::app()->clientScript->registerScript("selectOfferScript", "
+      $('.js-offer-element').on('click', function(e) {
+        $('.product-card--active-size').text($(this).data('name'));
+      });
+    ");
 
     return CHtml::tag('span', $options, $content);
   }

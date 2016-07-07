@@ -59,7 +59,7 @@
         'dataProvider' => $dataProvider,
         'template' => $this->renderPartial('_list_template', $_data_, true),
         'sorterTemplate' => '_sorting',
-        'itemView' => '_product_block',
+        'itemView' => $this->getViewTemplate(),
         'ajaxUpdate' => 'left-filter, item-count',
         'ajaxVar' => null,
         'enableHistory' => true,

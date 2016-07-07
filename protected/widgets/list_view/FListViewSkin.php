@@ -21,13 +21,13 @@
  */
 class FListViewSkin extends CWidget
 {
-  public $itemClass = 'view-icon';
+  public $itemClass = 'list-view-toggler';
 
   public $listId = 'product_list';
 
-  public $tableClass = 'catalog-view-1-icon';
+  public $tableClass = 'tablet-view';
 
-  public $listClass = 'catalog-view-2-icon';
+  public $listClass = 'line-view';
 
   public $reverse = false;
 
@@ -68,7 +68,9 @@ class FListViewSkin extends CWidget
       if( $(this).hasClass('active') )
         return;
 
-      $.cookie('lineView', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
+      //$.cookie('lineView', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
+      //сохраняем обратную совместимость
+      $.cookie('list_view_mode[".$this->owner->getMapRouteJson()."]', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
       $.fn.yiiListView.update('{$this->listId}');
     });");
   }

@@ -149,6 +149,21 @@ class ProductController extends FController
     $this->renderPage(array($model), $criteria);
   }
 
+  public function actionTag($id)
+  {
+    Yii::import('backend.modules.tag.models.Tag');
+    $model = Tag::model()->findByPk($id);
+
+    if( !$model )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $productIds = Product::model()->getTagProductIds($model->id);
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $productIds);
+
+    $this->renderPage(array($model), $criteria);
+  }
+
   public function actionOne($url)
   {
     /**

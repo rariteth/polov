@@ -9,6 +9,7 @@
  * 'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
  */
 Yii::import('backend.modules.tag.models.*');
+
 /**
  * Class TagBehavior
  */
@@ -62,9 +63,6 @@ class TagBehavior extends CBehavior
     $criteria->addCondition('parent IS NULL');
 
     $ids = Yii::app()->db->commandBuilder->createFindCommand(Product::model()->tableName(), $criteria)->queryColumn();
-
-    $ids = CMap::mergeArray($ids, $this->getTagModificationParentIds($tagId));
-
     return $ids;
   }
 

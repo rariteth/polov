@@ -83,6 +83,7 @@ return array(
   'productSelection' => array('product/selection', 'pattern' => 'selection'),
   'productCategories' => array('product/categories', 'pattern' => 'categories'),
   'productSections'  => array('product/sections',  'pattern' => 'sections'),
+  'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
 
   // db routing
   'productOne' => array('product/one', 'pattern' => '<url:\w+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),

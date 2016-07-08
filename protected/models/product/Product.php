@@ -46,6 +46,7 @@
  * @mixin ProductPriceBehavior
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
+ * @mixin TagBehavior
  */
 class Product extends FActiveRecord
 {
@@ -68,6 +69,7 @@ class Product extends FActiveRecord
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),
       'productDumpBehavior' => array('class' => 'ProductDumpBehavior'),
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior', 'groupRelatedThrough' => 'type'),
+      'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
     );
   }
 

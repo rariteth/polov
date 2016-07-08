@@ -2,10 +2,11 @@
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2015 Shogo
+ * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('backend.modules.tag.models.*');
+
 /**
  * Class BTagWidget
  */
@@ -17,9 +18,9 @@ class BTagWidget extends CWidget
 
   public $urlAppend = '/backend/tag/tag/appendTag';
 
-  //public $urlAppendTagItem = '/backend/tag/tag/appendTagIten';
-
   public $urlDelete = '/backend/tag/tag/deleteTagItem';
+
+  public $urlReload = '/backend/product/product/updateTags';
 
   /**
    * @var Tag[] $tagList
@@ -41,6 +42,8 @@ class BTagWidget extends CWidget
 
   public function init()
   {
+    $this->urlReload .= '/'.$this->itemId;
+
     $criteriaItem = new CDbCriteria();
     $criteriaItem->with = array('tag');
     $criteriaItem->order = 'tag.name';
@@ -63,7 +66,15 @@ class BTagWidget extends CWidget
     $this->idInput = 'append-new-tag-'.$this->id.'-input';
     $this->idButton = 'append-new-tag-'.$this->id.'-button';
 
+    $widget = new OnFlyWidget();
+    $widget->ajaxUrl = '';
+    $widget->attribute = '';
+    $widget->primaryKey = '';
+
+    $widget->init();
+
     Yii::app()->clientScript->registerScript($this->id.'#appendTagHandler', "
+
       $('#{$this->idButton}').on('click', function(e) {
         e.preventDefault();
         var data = {
@@ -75,7 +86,7 @@ class BTagWidget extends CWidget
         };
 
         $.post('{$this->urlAppend}', data, function() {
-          $.get('', function(response) {
+          $.get('{$this->urlReload}', function(response) {
             var replaceId = '{$this->id}';
             var content = $('<div>' + response + '</div>');
             $('#' + replaceId).replaceWith(content.find('#' + replaceId));
@@ -100,7 +111,7 @@ class BTagWidget extends CWidget
         var replaceId = $(this).data('widget-id');
 
         $.post('{$this->urlAppend}', data, function() {
-          $.get('', function(response) {
+          $.get('{$this->urlReload}', function(response) {
             var content = $('<div>' + response + '</div>');
             $('#' + replaceId).replaceWith(content.find('#' + replaceId));
           });
@@ -123,7 +134,7 @@ class BTagWidget extends CWidget
         var replaceId = $(this).data('widget-id');
 
         $.post('{$this->urlDelete}', data, function() {
-          $.get('', function(response) {
+          $.get('{$this->urlReload}', function(response) {
             var content = $('<div>' + response + '</div>');
             $('#' + replaceId).replaceWith(content.find('#' + replaceId));
           });
@@ -138,46 +149,38 @@ class BTagWidget extends CWidget
 
     foreach($this->tagItemList as $item)
     {
-      /*      $this->widget('OnFlyWidget', array(
-        'ajaxUrl' => Yii::app()->createUrl('/tag/tag/onflyedit'),
-        'attribute' => 'name',
-        'primaryKey' => $item->item_id,
-        'value' => $item->tag->name
-      ));*/
-
-      echo $item->tag->name;
-
-      echo CHtml::link('[x]', '#', array(
-        'class' => $this->deleteTagClass,
+      echo CHtml::tag('span', array('class' => ''), $item->tag->name);
+      echo '&nbsp;';
+      echo CHtml::link('', '#', array(
+        'class' => $this->deleteTagClass.' btn-danger only-icon',
         'data-tag-id' => $item->tag_id,
         'data-tag-item-id' => $item->item_id,
         'data-tag-group' => $item->group,
         'data-widget-id' => $this->id
       ));
-      echo end($this->tagItemList)->tag_id != $item->tag_id ? ',&nbsp;&nbsp;&nbsp;&nbsp;' : '';
+      echo end($this->tagItemList)->tag_id != $item->tag_id ? '&nbsp;&nbsp;' : '';
     }
 
     echo CHtml::openTag('div');
-
     foreach($this->allTagList as $tag)
     {
-      echo $tag->name;
-      echo CHtml::link('[+]', '#', array(
-        'class' => $this->appendTagItemClass,
+      echo CHtml::tag('span', array('class' => ''), $tag->name);
+      echo '&nbsp;';
+      echo CHtml::link('', '#', array(
+        'class' => $this->appendTagItemClass.' btn-info only-icon',
         'data-tag-name' => $tag->name,
         'data-tag-item-id' => $this->itemId,
         'data-tag-group' => $this->group,
         'data-widget-id' => $this->id
       ));
-      echo end($this->allTagList)->id != $tag->id ? ',&nbsp;&nbsp;&nbsp;&nbsp;' : '';
+      echo end($this->allTagList)->id != $tag->id ? '&nbsp;&nbsp;' : '';
     }
     echo CHtml::closeTag('div');
-
     echo CHtml::closeTag('div');
 
     echo '<br/>'.CHtml::label('Новый тег:', $this->idInput).CHtml::activeTextField(new Tag(), 'name', array('class' => 'span3', 'id' => $this->idInput));
-
-     $this->widget('BButton', array(
+    echo '&nbsp;';
+    $this->widget('BButton', array(
       'htmlOptions' => array('id' => $this->idButton),
       'label' => 'Добавить',
       'type' => 'info',

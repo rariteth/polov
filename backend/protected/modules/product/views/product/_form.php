@@ -69,6 +69,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
+  <?php $this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>
+
   </tbody>
 </table>
 

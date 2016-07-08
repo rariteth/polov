@@ -18,6 +18,8 @@ class TagBehavior extends CBehavior
 
   public $itemAttribute = 'id';
 
+  protected $tagItemIds;
+
   /**
    * @return Tag[]
    */
@@ -39,13 +41,49 @@ class TagBehavior extends CBehavior
    */
   public function getTagItemIds($tagId)
   {
+    if( !isset($this->tagItemIds[$tagId]) )
+    {
+      $criteria = new CDbCriteria();
+      $criteria->select = 'item_id';
+      $criteria->compare('`group`', $this->group);
+      $criteria->compare('tag_id', $tagId);
+
+      $this->tagItemIds[$tagId] = Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $criteria)->queryColumn();
+    }
+
+    return $this->tagItemIds[$tagId];
+  }
+
+  public function getTagProductIds($tagId)
+  {
     $criteria = new CDbCriteria();
-    $criteria->select = 'item_id';
-    $criteria->compare('`group`', $this->group);
-    $criteria->compare('tag_id', $tagId);
+    $criteria->select = 'id';
+    $criteria->addInCondition('id', $this->getTagItemIds($tagId));
+    $criteria->addCondition('parent IS NULL');
 
-    $command = Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $criteria);
+    $ids = Yii::app()->db->commandBuilder->createFindCommand(Product::model()->tableName(), $criteria)->queryColumn();
 
-    return $command->queryColumn();
+    $ids = CMap::mergeArray($ids, $this->getTagModificationParentIds($tagId));
+
+    return $ids;
+  }
+
+  public function getTagModificationIds($tagId)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = 'id';
+    $criteria->addInCondition('id', $this->getTagItemIds($tagId));
+    $criteria->addCondition('parent IS NOT NULL');
+
+    return Yii::app()->db->commandBuilder->createFindCommand(Product::model()->tableName(), $criteria)->queryColumn();
+  }
+
+  public function getTagModificationParentIds($tagId)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = 'parent';
+    $criteria->addInCondition('id', $this->getTagItemIds($tagId));
+
+    return Yii::app()->db->commandBuilder->createFindCommand(Product::model()->tableName(), $criteria)->queryColumn();
   }
 }

@@ -104,6 +104,15 @@ td.button-column a[disabled],
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#b8a69a', endColorstr='#b8a69a',GradientType=0 ); }
 
 
+.btn-danger.only-icon,
+.btn-info.only-icon {
+  background: none;
+  vertical-align: middle;
+  position: relative;
+  top: 3px;
+}
+
+
 .btn-primary:before { /* apply, save etc */
   content: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAATCAYAAAB/TkaLAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEgAACxIB0t1+/AAAABZ0RVh0Q3JlYXRpb24gVGltZQAwOC8xMC8xMudH0NoAAAAcdEVYdFNvZnR3YXJlAEFkb2JlIEZpcmV3b3JrcyBDUzQGstOgAAACh0lEQVQ4jZ1U3VLTQBg9SWNLK03tHyBoZ0BAHSo6KjDDDDJcee87eC1v4CvwAj6CL+AVyIUj2lFoBaa2ZUogxYb+hKQhbbO7XmAKbSIiZ+bMJPudc/LtfpkFYwyMMSiytKyrNZldA7pakxVZWrazOMYY6sqvVTESWywV86iWZVitFq4Kr68P8ZEEYsN3oVaU1XB8aIk7kvbehGODKz+3vuC0oV85rBeBYAgT089RLZeWOV2tVWtKKXxYyF470EZiMgkxHK0LgWAonN3cACFWlyA+nEB0cAS8xwPGqCPA0DUcFfNomkZnrVTM4XZi7JYAAA1NBaPdxjtjD+DvD569MAbWExqKDKBSOoChn5x/SFMBAAIA18HwgqfzbBELWq0CSkhXgKGdgFjdO2R2aO/WAYBYFhhjoJRAEG7A5w/g28cPME8bDq2jITugl/ZxKLIERikC/SKmZhfg9fld9Tb/hDIQYjloQ6tXkN5YQ7vVRCg6gOn5JVf9Rd9fO6X2xBmwn93Gj411gDGEInHMv3wFr6/vsk45EKvtILUFPA9itVHMZpD+vAZGKcRIDFMzC+A9vMPXmb7boEyjgWA4CvO00annMikQYiE5u4j4cAI873H1CgA6XV1ELp2CIu+jVMx31fPpFKxmE4LXC7Ohu3oFAPAIAlpNs6twUNjFQWHXYQCAws531/V+MXwWamiqNZS4J+ztbLoKrwqO4zD5ZA7Vslznj0vSenLuBTiOu/T/+xdHHz7G+KOnUA6lt2f36XHZAODPZb5COZRg6Ceg9PysiEXQbpqOodwUQxgZvY/x5DOIkRiTctvvJqZnXsO+rXOZ1HtFlqqUEvY/1OrVdjGbSW19Wp23s34DVKVaKugTf/gAAAAASUVORK5CYII='); }
 .btn-info:before { /* add etc */

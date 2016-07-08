@@ -51,6 +51,14 @@ class BProductController extends BController
     Yii::app()->end();
   }
 
+  public function actionUpdateTags($id)
+  {
+    $model = BProduct::model()->findByPk($id);
+    $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
+
+    $this->render('_tags', array('model' => $model, 'form' => $form));
+  }
+
   /**
    * @param BProduct|CActiveForm $model
    *

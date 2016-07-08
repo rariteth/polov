@@ -83,7 +83,7 @@
     </div>
   </div>
 
-  <div class="footer--menu-container">
+  <div class="footer--menu-container no-overflow">
     <div class="wrapper group">
       <div class="menu horizontal-menu footer-menu">
         <?php $this->widget('FMenu', array(

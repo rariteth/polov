@@ -410,7 +410,41 @@
 
     $('.js-more-filter-items').click(function(e) {
       e.preventDefault();
-      $(this).closest('.filter-item').toggleClass('show-all');
+
+      var $filter = $(this).closest('.filter-item'),
+          $fields = $filter.find('.checkbox-field').detach();
+
+      $filter.toggleClass('show-all');
+
+      if ( $filter.hasClass('show-all') ) {
+        // При показе всех фильтров сортируем их по алфавиту
+        $fields.sort(function(a, b) {
+          var a = $(a).text(),
+              b = $(b).text();
+          if (a > b) {
+            return 1;
+          } else if (a < b) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      } else {
+        // При показе популярных фильтров сортируем их по заданному порядку
+        $fields.sort(function(a, b) {
+          var a = $(a).data('order'),
+              b = $(b).data('order');
+          if (a > b) {
+            return 1;
+          } else if (a < b) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      }
+
+      $filter.find('.filter-body').prepend( $fields );
     });
   };
 
@@ -431,6 +465,20 @@
     var $target = $(this).closest('.left-filters');
 
     $target.stop(true, true).fadeOut();
+  });
+
+  $('.js-collapse-filters').click(function(e) {
+    e.preventDefault();
+
+    var $self = $(this);
+
+    if ( $self.hasClass('active') ) {
+      $('.filter-item:not(.always-visible)').addClass('collapsed');
+    } else {
+      $('.filter-item:not(.always-visible)').removeClass('collapsed');
+    }
+
+    $self.toggleClass('active');
   });
 
 

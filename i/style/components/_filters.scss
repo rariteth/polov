@@ -410,3 +410,19 @@
     display: none;
   }
 }
+
+.collapse-filters-btn {
+  span + span {
+    display: none;
+  }
+
+  &.active {
+    span:first-child {
+      display: none;
+
+      + span {
+        display: inline;
+      }
+    }
+  }
+}

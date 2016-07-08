@@ -16,7 +16,7 @@
 
   <div class="normal-m">
     <?php if( $items = $filter->getSelectedItems() ) { ?>
-      <div class="filter-item">
+      <div class="filter-item always-visible">
         <div class="filter-caption">Ваш выбор</div>
         <div class="filter-body static-filters selected-filters-block">
           <div class="extended-m">
@@ -58,7 +58,7 @@
           </div>
           <fieldset class="filter-body">
             <?php foreach($element->getItems() as $item) { ?>
-              <div class="checkbox-field<?php echo $item->isPopular() ? ' popular' : ''?>">
+              <div class="checkbox-field<?php echo $item->isPopular() ? ' popular' : ''?>" <?php $itemPosition = $item->getPopularPosition(); echo $itemPosition > 0 ? 'data-order="'.$itemPosition.'"' : ''?>>
                 <?php $item->render()?>
                 <span class="amount">(<?php echo $item->amount?>)</span>
               </div>
@@ -79,7 +79,7 @@
   </div>
 
   <div class="text-center half-m">
-    <a href="#" class="btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filters">Развернуть все</a>
+    <a href="#" class="btn collapse-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-collapse-filters"><span>Развернуть все</span><span>Свернуть все</span></a>
   </div>
 
   <?php echo $filter->render->end()?>

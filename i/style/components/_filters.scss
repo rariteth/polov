@@ -350,7 +350,7 @@
   }
 
   .view-togglers {
-    @media only screen and (max-width: $mobile-width) {
+    @media only screen and (max-width: $tablet-width) {
       display: none;
     }
   }
@@ -408,5 +408,21 @@
 .mobile-filters-close {
   @media only screen and (min-width: $mobile-width + 1px) {
     display: none;
+  }
+}
+
+.collapse-filters-btn {
+  span + span {
+    display: none;
+  }
+
+  &.active {
+    span:first-child {
+      display: none;
+
+      + span {
+        display: inline;
+      }
+    }
   }
 }

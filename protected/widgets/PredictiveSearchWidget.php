@@ -60,7 +60,7 @@ class PredictiveSearchWidget extends CWidget
         minLength: 2,
         delay: 300,
         search: '',
-        position: { my : 'left-3px top' },
+        position: { my : 'left top-1px', collision: 'flip flip' },
         source: function(query, setData) {
           var array = [];
           $.post('".$this->url."', {'query' : query.term}, function(resp) {
@@ -80,6 +80,11 @@ class PredictiveSearchWidget extends CWidget
             location.href = ui.item.url;
           else
           $('#".$this->id."').val(ui.item.value).closest('form').submit();
+        },
+        open: function(event, ui) {
+          $(this).autocomplete('widget').css({
+            width: $('.footer--search .inp').outerWidth()
+          });
         }
       });");
 

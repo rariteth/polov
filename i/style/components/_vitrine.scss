@@ -602,6 +602,94 @@
       background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
     }
   }
+
+  .product.line-view {
+    @include clearfix;
+    width: 100%;
+    padding: 10px 20px 10px 10px;
+
+    .product--inner {
+      @include flexbox;
+      justify-content: space-between;
+    }
+
+    .product--first-col {
+      flex-shrink: 0;
+      width: 287px;
+
+      @media only screen and (max-width: $small-notebook-width) {
+        width: 190px;
+      }
+
+      .product--icons {
+        margin-top: -10px;
+      }
+    }
+
+    .product--second-col {
+      @include flex(1);
+      margin-right: 76px;
+      margin-left: 20px;
+    }
+
+    .product--third-col {
+      flex-shrink: 0;
+      width: 298px;
+      align-self: center;
+      position: relative;
+    }
+
+    .product--name {
+      min-height: auto;
+    }
+
+    .product--article {
+      margin-bottom: 1rem;
+    }
+
+    .economy {
+      text-align: right;
+      color: $black;
+      font-size: .77rem;
+      font-weight: normal;
+      border-right: 1px solid $black;
+      margin-right: 7px;
+      padding-right: 7px;
+    }
+
+    .fav-compare-links {
+      @include position(absolute, 50% 100% null null);
+      margin-right: 30px;
+      @include transform(translateY(-50%));
+    }
+
+    .product--compare-link,
+    .product--fav-link {
+      opacity: 1;
+      position: static;
+      margin: 10px 0;
+    }
+
+    .product--price-block {
+      @include flexbox;
+      justify-content: space-around;
+
+      .price {
+        padding-top: 0;
+        margin-top: -2px;
+      }
+    }
+
+    .product--gift-link {
+      line-height: 1;
+    }
+
+    .product-details--buttons {
+      .one-click-btn {
+        line-height: 29px;
+      }
+    }
+  }
 }
 
 .product--icons {
@@ -649,5 +737,34 @@
     position: relative;
     top: -.35rem;
     margin-left: .25rem;
+  }
+}
+
+.callcenter-block {
+  margin-top: 20px;
+}
+
+.callcenter-table {
+  font-size: .72rem;
+
+  td, th {
+    padding: 10px 20px;
+    border: 2px solid #dadada;
+    text-align: center;
+  }
+
+  tr td:first-child {
+    padding-left: 0;
+    text-transform: uppercase;
+    border-left: none;
+    text-align: left;
+  }
+
+  th:first-child {
+    border: none;
+  }
+
+  tr td:last-child, th:last-child {
+    border-right: none;
   }
 }

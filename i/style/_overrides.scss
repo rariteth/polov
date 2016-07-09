@@ -3,15 +3,20 @@
 
 .ui-autocomplete {
   z-index: 1010;
-  width: 240px !important;
-  max-height: 431px;
+  // width: 240px !important;
+  max-height: 400px;
   overflow: auto;
   background: $white;
   list-style: none;
   word-wrap: break-word;
+
+  &.flipped {
+    @include transform(translateY(-100%));
+  }
 }
 .ui-menu {
   .ui-menu-item {
+    display: block;
     padding: 0;
     > a {
       display: block;
@@ -26,11 +31,11 @@
   }
 }
 .autocomplete-item {
-  padding: 5px;
+  padding: 8px;
   background: white;
   border: 1px solid $black;
   &:hover {
-    border-color: $black;
+    border-color: $blue;
     z-index: 10;
   }
   span {
@@ -41,7 +46,7 @@
 .autocomplete-pic {
   float: left;
   width: 75px;
-  height: 75px;
+  max-height: 75px;
   text-align: center;
   > img {
     max-width: 100%;

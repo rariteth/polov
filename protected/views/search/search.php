@@ -13,7 +13,7 @@
 
   <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader('Результаты поиска')?></h1>
 
-  <form action="<?php echo ($this->createUrl('search/index'))?>" method="get" class="form search-results-form">
+  <form action="<?php echo ($this->createUrl('search/index'))?>" method="get" class="form search-results-form normal-m">
     <?php $this->widget('PredictiveSearchWidget', array(
       'name' => 'text',
       'url' => $this->createUrl('search/predictive'),
@@ -24,7 +24,7 @@
         'placeholder' => 'Поиск товара...',
       )));
     ?>
-    <input type="submit" value="Найти" class="btn green-btn h33btn p12btn s18 uppercase medium">
+    <input type="submit" value="Найти" class="btn green-btn h35btn p12btn s18 uppercase medium">
   </form>
 
   <?php if( !empty($data) ) {?>

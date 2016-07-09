@@ -6,13 +6,13 @@
  * @var string $articul
  */
 ?>
-<div class="nofloat">
+<div class="autocomplete-item nofloat">
   <?php if( $image ) {?>
-    <div class="autocomplete-pic fl">
+    <div class="autocomplete-pic">
       <img src="<?php echo $image;?>"/>
     </div>
   <?php }?>
-  <div class="autocomplete-content fl">
+  <div class="autocomplete-content">
     <span><?php echo $name;?></span>
     <br/><?php echo $articul;?>
     <?php if( PriceHelper::isNotEmpty($price)  ) {?>

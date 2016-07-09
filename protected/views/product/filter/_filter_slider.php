@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="filter-item">
+<div class="filter-item<?php if ( $element->key == 'price' ) echo ' always-visible'?>">
   <div class="filter-caption">
     <?php echo $element->label?>
     <span class="toggler js-toggle-filter"></span>

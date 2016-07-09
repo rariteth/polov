@@ -87,6 +87,8 @@ class Action extends FActiveRecord
   public function getTimerInterval()
   {
     $date = new DateTime($this->timer_until, new DateTimeZone("Europe/Moscow"));
-    return $date->diff(new DateTime('now'));
+    $now = new DateTime('now');
+
+    return $date > $now ? $date->diff($now) : null;
   }
 }

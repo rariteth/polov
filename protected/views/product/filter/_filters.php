@@ -58,7 +58,7 @@
           </div>
           <fieldset class="filter-body">
             <?php foreach($element->getItems() as $item) { ?>
-              <div class="checkbox-field<?php echo $item->isPopular() ? ' popular' : ''?>" <?php $itemPosition = $item->getPopularPosition(); echo $itemPosition > 0 ? 'data-order="'.$itemPosition.'"' : ''?>>
+              <div class="checkbox-field<?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
                 <?php $item->render()?>
                 <span class="amount">(<?php echo $item->amount?>)</span>
               </div>

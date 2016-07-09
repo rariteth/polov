@@ -419,28 +419,14 @@
       if ( $filter.hasClass('show-all') ) {
         // При показе всех фильтров сортируем их по алфавиту
         $fields.sort(function(a, b) {
-          var a = $(a).text(),
-              b = $(b).text();
-          if (a > b) {
-            return 1;
-          } else if (a < b) {
-            return -1;
-          } else {
-            return 0;
-          }
+          return $(a).text().localeCompare($(b).text());
         });
       } else {
         // При показе популярных фильтров сортируем их по заданному порядку
         $fields.sort(function(a, b) {
-          var a = $(a).data('order'),
-              b = $(b).data('order');
-          if (a > b) {
-            return 1;
-          } else if (a < b) {
-            return -1;
-          } else {
-            return 0;
-          }
+          a = $(a).data('order') || 9999;
+          b = $(b).data('order') || 9999;
+          return a > b;
         });
       }
 

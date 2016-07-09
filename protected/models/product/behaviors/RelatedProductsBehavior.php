@@ -43,6 +43,7 @@ class RelatedProductsBehavior extends AssociationBehavior
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $relatedProductIds);
     $criteria->limit = $limit;
+    $criteria->order = 't.dump DESC';
 
     return $this->getProductList($criteria)->getDataProvider();
   }
@@ -60,7 +61,7 @@ class RelatedProductsBehavior extends AssociationBehavior
       return false;
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'ABS(price - '.$this->owner->getPrice().')';
+    $criteria->order = 'ABS(price - '.$this->owner->getPrice().'), t.dump DESC';
     $criteria->limit = $limit;
 
     if( isset($this->owner->section) )
@@ -68,6 +69,12 @@ class RelatedProductsBehavior extends AssociationBehavior
 
     if( isset($this->owner->type) )
       $criteria->compare('a.type_id', $this->owner->type->id);
+
+    if( isset($this->owner->category) )
+      $criteria->compare('a.category_id', $this->owner->category->id);
+
+    if( isset($this->owner->collection) )
+      $criteria->compare('a.collection_id', $this->owner->collection->id);
 
     return $this->getProductList($criteria)->getDataProvider();
   }
@@ -82,7 +89,6 @@ class RelatedProductsBehavior extends AssociationBehavior
   {
     $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
     $criteria->compare('t.id', '<>'.$this->owner->id);
-    $criteria->order = 't.dump DESC';
 
     return new ProductList($criteria, null, false);
   }

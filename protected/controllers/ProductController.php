@@ -179,14 +179,16 @@ class ProductController extends FController
     $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
 
     $this->breadcrumbs = array(
+      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
       $model->section->name => array('product/section', 'section' => $model->section->url),
+      $model->type->name => array('product/type', 'type' => $model->type->url),
       $model->name,
     );
 
     $data = array(
       'model' => $model,
-      'similarDataProvider' => $model->getSimilarProducts(4),
-      'relatedDataProvider' => $model->getRelatedProducts(4),
+      'similarDataProvider' => $model->getSimilarProducts(5),
+      'relatedDataProvider' => $model->getRelatedProducts(5),
     );
 
     if( Yii::app()->request->isAjaxRequest )

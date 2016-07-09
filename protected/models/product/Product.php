@@ -29,6 +29,7 @@
  * @property integer $archive
  * @property integer $xml
  *
+ * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
  * @property ProductCategory $category

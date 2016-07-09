@@ -13,12 +13,14 @@
     <ul>
       <li class="active"><a href="#description" class="js-scroll-to">Описание</a></li>
       <?php if( $parameters = $model->getParametersCard() ) { ?>
-      <li><a href="#params" class="js-scroll-to">Характеристики</a></li>
+        <li><a href="#params" class="js-scroll-to">Характеристики</a></li>
       <?php } ?>
       <li><a href="#services" class="js-scroll-to">Услуги</a></li>
       <li><a href="#reviews" class="js-scroll-to">Обзоры</a></li>
       <li><a href="#responses" class="js-scroll-to">Отзывы</a></li>
-      <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
+      <?php if( $similarDataProvider->totalItemCount ) { ?>
+        <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
+      <?php } ?>
       <li><a href="#accessories" class="js-scroll-to">Аксессуары</a></li>
     </ul>
   </div>
@@ -309,7 +311,7 @@
   <section id="similar">
     <div class="tabs vitrine-tabs js-tabs">
       <ul class="wrapper level-1-paddings tabs-nav" style="margin-bottom: 1rem">
-        <li><a href="#card-other-tab-1"><span>Похожие модели (5)</span></a></li>
+        <li><a href="#card-other-tab-1"><span>Похожие модели</span></a></li>
         <li class="not-mobile"><a href="#card-other-tab-2"><span>Сравнить модели (150)</span></a></li>
       </ul>
 

@@ -32,7 +32,7 @@ class ProductList extends BaseList
 
   public $autoloadModifications = false;
 
-  public $autoloadOffers = false;
+  public $autoloadOffers = true;
 
   public function init()
   {

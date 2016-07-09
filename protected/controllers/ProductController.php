@@ -122,6 +122,8 @@ class ProductController extends FController
       'model' => $model,
       'dataProviderList' => $dataProviderList,
       'types' => Arr::get($this->partitionMenu[$model->id], 'items'),
+      'tags' => Product::model()->getTagGroupedByType(),
+      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
     ));
   }
 
@@ -228,8 +230,6 @@ class ProductController extends FController
     Yii::app()->meta->addModels($models);
 
     $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
-    $productList->autoloadOffers = true;
-
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 

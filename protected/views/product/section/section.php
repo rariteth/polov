@@ -3,6 +3,7 @@
  * @var ProductController $this
  * @var array $types
  * @var DataProviderList $dataProviderList
+ * @var array $tags
  */
 ?>
 
@@ -12,17 +13,17 @@
   </div>
 </div>
 
-<div class="not-mobile index-action-links normal-m">
-  <div class="wrapper group">
-    <div class="half-width fl">
-      <a href=""><img src="/f/images/cat-link-1.jpg" alt=""></a>
-    </div>
-
-    <div class="half-width fr">
-      <a href=""><img src="/f/images/index-link-1.jpg" alt=""></a>
+<?php if( !empty($banners) ) { ?>
+  <div class="not-mobile index-action-links normal-m">
+    <div class="wrapper group">
+      <?php foreach($banners as $i => $banner) { ?>
+        <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
+          <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+        </div>
+      <?php } ?>
     </div>
   </div>
-</div>
+<?php } ?>
 
 <?php $this->renderPartial('section/_filters_horizontal')?>
 
@@ -39,25 +40,24 @@
               <img src="/i/bikes-cat-1.png" alt="" />
             </div>
             <div class="bikes-category--caption">
-              <?php echo $type['label'];?> (790)
+              <?php echo $type['label'];?>
             </div>
             <div class="bikes-category--link">
               <?php echo CHtml::link('Все модели', $type['url'])?>
             </div>
           </div>
 
+          <?php if( !empty($tags[$typeId]) ) { ?>
           <div class="tags-half">
             <div class="inner">
               Популярные запросы:
-              <a href="">Велосипеды для взрослых</a>
-              <a href="">Трехколесные велосипеды</a>
-              <a href="">Хардтейл</a>
-              <a href="">Горные двухподвесы</a>
-              <a href="">Велосипеды для кросс-кантри</a>
-              <a href="">Трейл велосипеды</a>
-              <a href="" class="more-tags js-more-tags">Еще...</a>
+              <?php foreach($tags[$typeId] as $tag) { ?>
+                <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag['id']))?>"><?php echo $tag['name']?></a>
+              <?php } ?>
+              <?php /*?><a href="" class="more-tags js-more-tags">Еще...</a><?php */?>
             </div>
           </div>
+          <?php } ?>
         </div>
 
 

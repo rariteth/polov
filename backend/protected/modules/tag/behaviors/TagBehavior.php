@@ -55,6 +55,30 @@ class TagBehavior extends CBehavior
     return $this->tagItemIds[$tagId];
   }
 
+  public function getTagGroupedByType()
+  {
+    $tags = array();
+    $join = array(
+      'JOIN '.ProductAssignment::table().' AS a ON a.product_id = t.item_id AND `group` = :group',
+      'JOIN '.Tag::model()->tableName().' AS tag ON tag.id = t.tag_id',
+      'JOIN '.Product::table().' AS p ON a.product_id = p.id',
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->select = 'a.type_id, tag.name, tag.id';
+    $criteria->index = 'a.type_id';
+    $criteria->compare('a.visible', 1);
+    $criteria->compare('p.visible', 1);
+    $criteria->params[':group'] = $this->group;
+    $criteria->join = implode(' ', $join);
+    $result = Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $criteria)->queryAll();
+
+    foreach($result as $value)
+      $tags[$value['type_id']][] = $value;
+
+    return $tags;
+  }
+
   public function getTagProductIds($tagId)
   {
     $criteria = new CDbCriteria();

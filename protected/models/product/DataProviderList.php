@@ -51,6 +51,11 @@ class DataProviderList
     return $this->models;
   }
 
+  /**
+   * @param $modelId
+   *
+   * @return FArrayDataProvider
+   */
   public function getDataProvider($modelId)
   {
     if( is_null($this->dataProviders) )

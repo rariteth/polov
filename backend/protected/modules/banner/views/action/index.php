@@ -1,0 +1,27 @@
+<?php
+/**
+ * @var $this BController
+ * @var $model BAction
+ * @var $dataProvider BActiveDataProvider
+ */
+?>
+
+<?php Yii::app()->breadcrumbs->show();?>
+
+<?php $this->widget('BGridView', array(
+  'dataProvider' => $dataProvider,
+  'filter' => $model,
+  'columns' => array(
+    array('name' => 'id', 'class' => 'BPkColumn'),
+    array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
+    array('name' => 'name'),
+    array(
+      'name' => 'BProduct',
+      'header' => 'Товары',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/product/index',
+    ),
+    array('class' => 'JToggleColumn', 'name' => 'visible'),
+    array('class' => 'BButtonColumn'),
+  ),
+)); ?>

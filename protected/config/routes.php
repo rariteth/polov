@@ -94,7 +94,11 @@ return array(
 
   // news
   'newsSection' => array('news/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'NewsSection')),
-  'newsOne'     => array('news/one', 'pattern' => '<section:(news|actions|video|articles)>/<url:\w+>', 'urlSuffix' => '.html'),
+  'newsOne' => array('news/one', 'pattern' => '<section:(news|actions|video|articles)>/<url:\w+>', 'urlSuffix' => '.html'),
+
+  // actions
+  'actions' => array('action/index', 'pattern' => 'actions'),
+  'actionOne' => array('action/one', 'pattern' => 'actions/<url:\w+>'),
 
   // link
   'linkIndex' => array('link/index', 'pattern' => 'resources/<page:\d+>', 'defaultParams' => array('page' => 1)),

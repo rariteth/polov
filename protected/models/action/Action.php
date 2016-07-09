@@ -1,0 +1,92 @@
+<?php
+/**
+ * @author Sergey Glagolev <glagolev@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ *
+ * @method static Action model($class = __CLASS__)
+ *
+ * @property integer $id
+ * @property integer $position
+ * @property string $name
+ * @property string $notice
+ * @property string $content
+ * @property string $timer_until
+ * @property boolean $visible
+ *
+ * @property FSingleImage $image
+ * @property ActionPeriod[] periods
+ *
+ * @method Action active() scope
+ * @mixin AssociationBehavior
+ *
+ */
+class Action extends FActiveRecord
+{
+  /**
+   * @var FActiveDataProvider
+   */
+  protected $dataProvider;
+
+  public function behaviors()
+  {
+    return array(
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'images'),
+      'associationBehavior' => array('class' => 'AssociationBehavior'),
+    );
+  }
+
+  public function relations()
+  {
+    return array(
+      'periods' => array(self::HAS_MANY, 'ActionPeriod', 'action_id'),
+    );
+  }
+
+  public function defaultScope()
+  {
+    $alias = $this->getTableAlias(false, false);
+
+    return array(
+      'condition' => $alias.'.visible=1',
+      'order' => $alias.'.position',
+      'with' => 'periods',
+    );
+  }
+
+  public function scopes()
+  {
+    return array(
+      'active' => array(
+        'condition' => 'NOW() > periods.date_from AND NOW() < periods.date_to',
+      )
+    );
+  }
+
+  /**
+   * @return FActiveDataProvider
+   */
+  public function getDataProvider()
+  {
+    if( !isset($this->dataProvider) )
+    {
+      $criteria = new CDbCriteria();
+      $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
+
+      $productList = $this->getAssociationForMe('Product')->getList($criteria);
+      $this->dataProvider = $productList->getDataProvider();
+    }
+
+    return $this->dataProvider;
+  }
+
+  /**
+   * @return DateInterval
+   */
+  public function getTimerInterval()
+  {
+    $date = new DateTime($this->timer_until, new DateTimeZone("Europe/Moscow"));
+    return $date->diff(new DateTime('now'));
+  }
+}

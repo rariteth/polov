@@ -12,7 +12,7 @@ class BannerModule extends BModule
 {
   public $defaultController = 'BBanner';
 
-  public $name = 'Баннеры';
+  public $name = 'Маркетинг';
 
   public static $bannerLocations = array(
     'all' => 'Не важно', // Для доступа по url без привязки к локации

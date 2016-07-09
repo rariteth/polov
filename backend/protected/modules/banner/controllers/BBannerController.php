@@ -12,6 +12,8 @@ class BBannerController extends BController
 
   public $modelClass = 'BBanner';
 
+  public $position = 10;
+
   protected function getModelsAllowedForSave()
   {
     return array('periods' => 'BBannerPeriod');

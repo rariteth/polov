@@ -20,4 +20,13 @@ class Tag extends CActiveRecord
   {
     return parent::model(get_called_class());
   }
+
+  public function defaultScope()
+  {
+    $alias = $this->getTableAlias(false, false);
+
+    return array(
+      'condition' => $alias.'.visible=1',
+    );
+  }
 }

@@ -22,6 +22,7 @@ class BTag extends BActiveRecord
       array('name', 'unique'),
       array('name, group', 'required'),
       array('name, group', 'length', 'max' => 255),
+      array('visible, catalog_visible', 'numerical', 'integerOnly' => true),
       array('id, name, group', 'safe', 'on' => 'search'),
     );
   }
@@ -31,6 +32,7 @@ class BTag extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array(
       'name' => 'Тег',
       'group' => 'Группа',
+      'catalog_visible' => 'Отображать в каталоге',
     ));
   }
 

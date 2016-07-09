@@ -23,6 +23,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListDefaultRow($model, 'group', TagModule::$tagGroupList); ?>
 
+    <?php echo $form->checkBoxRow($model, 'catalog_visible');?>
+
+    <?php echo $form->checkBoxRow($model, 'visible');?>
+
   </tbody>
 </table>
 

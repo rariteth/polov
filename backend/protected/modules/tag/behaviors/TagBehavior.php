@@ -69,6 +69,7 @@ class TagBehavior extends CBehavior
     $criteria->index = 'a.type_id';
     $criteria->compare('a.visible', 1);
     $criteria->compare('p.visible', 1);
+    $criteria->compare('tag.catalog_visible', 1);
     $criteria->params[':group'] = $this->group;
     $criteria->join = implode(' ', $join);
     $result = Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $criteria)->queryAll();

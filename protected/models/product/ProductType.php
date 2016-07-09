@@ -33,6 +33,7 @@ class ProductType extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior'),
     );
   }
 

@@ -16,6 +16,12 @@ $this->widget('BGridView', array(
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     array('name' => 'parent_id', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => CHtml::listData($model->getParents(), 'id', 'name')),
+    array(
+      'name' => 'BProductGroup',
+      'header' => 'Группы',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/group/productGroup/index',
+    ),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

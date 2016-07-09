@@ -21,7 +21,9 @@
       <?php if( $similarDataProvider->totalItemCount ) { ?>
         <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
       <?php } ?>
-      <li><a href="#accessories" class="js-scroll-to">Аксессуары</a></li>
+      <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
+        <li><a href="#accessories" class="js-scroll-to">Аксессуары</a></li>
+      <?php } ?>
     </ul>
   </div>
 </div>
@@ -625,10 +627,10 @@
       <div class="mobile-toggler--body">
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
-                  'dataProvider' => $relatedDataProvider,
-                  'itemView' => '/product/_product_block',
-                  'columnsCount' => 5,
-                  'productDummy' => '<div class="product product-dummy"></div>'
+          'dataProvider' => $relatedDataProvider,
+          'itemView' => '/product/_product_block',
+          'columnsCount' => 5,
+          'productDummy' => '<div class="product product-dummy"></div>'
         ));?>
       </div>
     </div>

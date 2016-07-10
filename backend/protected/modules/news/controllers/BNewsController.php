@@ -13,4 +13,19 @@ class BNewsController extends BController
   public $modelClass = 'BNews';
 
   public $position = 10;
+
+
+  public function actionReview()
+  {
+    /** @var BNews  $model */
+    $model = $this->createFilterModel();
+    $model->section_id = BNewsSection::ID_REVIEW;
+
+    $dataProvider = $model->search();
+
+    $this->render('index', [
+      'model' => $model,
+      'dataProvider' => $dataProvider,
+    ]);
+  }
 }

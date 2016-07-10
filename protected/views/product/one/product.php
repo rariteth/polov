@@ -164,17 +164,11 @@
               <div class="tabs-content">
                 <div class="tabs-panel" id="sizes-tab-1">
                   <div class="product-card--sizes js-size-toggler">
-                    <?php foreach($offers as $offer) {?>
-                      <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->name.'</span>');?>
-                    <?php }?>
-  <!--              <span class="size"><span class="bb">24""</span> (197-207 см)</span>
-                    <span class="size"><span class="bb">22""</span> (185-200 см)</span>
-                    <span class="size"><span class="bb">20""</span> (175-190 см)</span>
-                    <span class="size"><span class="bb">18""</span> (165-180 см)</span>
-                    <span class="size"><span class="bb">17""</span> (155-170 см)</span>
-                    <span class="size"><span class="bb">16""</span> (145-160 см)</span>-->
+                    <?php foreach($offers as $offer) { ?>
+                      <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getName().'</span>');?>
+                    <?php } ?>
                   </div>
-                  <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
+                  <div class="s14 mm product-card--active-size"></div>
                 </div>
 
                 <div class="tabs-panel" id="sizes-tab-2">

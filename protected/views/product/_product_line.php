@@ -41,26 +41,7 @@
       <div class="vertical-group">
         <div class="s13 bb m3">Размеры в наличии:</div>
         <div class="product-details--sizes">
-          <table style="width: 100%">
-            <?php foreach(Arr::divide($offers, 2) as $part) { ?>
-            <tr>
-              <?php for($i = 0; $i < 2; $i++) { ?>
-                <?php if( $offer = Arr::get($part, $i) ) { ?>
-                  <th>
-                    <?php echo Arr::get($offer->getParameter(ProductOfferParam::SIZE_UNIVERSAL), 'variant_name')?>
-                  </th>
-                  <td>
-                    <?php if( $parameter = $offer->getParameter(ProductOfferParam::SIZE_PRODUCER) ) { ?>
-                    (<?php echo $parameter['variant_name']?>)
-                    <?php } ?>
-                  </td>
-                <?php } else { ?>
-                  <th></th><td></td>
-                <?php } ?>
-              <?php } ?>
-            </tr>
-            <?php } ?>
-          </table>
+          <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
         </div>
       </div>
       <?php } ?>

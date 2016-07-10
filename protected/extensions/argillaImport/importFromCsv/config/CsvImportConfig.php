@@ -36,6 +36,14 @@ class CsvImportConfig extends AbstractImportConfig
     $writerConfig->addAllowedUpdateAttribute('content');
     $writerConfig->addAllowedUpdateAttribute('price');
     $writerConfig->addAllowedUpdateAttribute('visible');
+    $writerConfig->addAllowedUpdateAttribute('position');
+    $writerConfig->addAllowedUpdateAttribute('name_1c');
+    $writerConfig->addAllowedUpdateAttribute('name_market');
+    $writerConfig->addAllowedUpdateAttribute('novelty');
+    $writerConfig->addAllowedUpdateAttribute('hit');
+    $writerConfig->addAllowedUpdateAttribute('sale');
+    $writerConfig->addAllowedUpdateAttribute('action');
+    $writerConfig->addAllowedUpdateAttribute('gift');
 
     return $writerConfig;
   }

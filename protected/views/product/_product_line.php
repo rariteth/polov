@@ -37,31 +37,33 @@
         <?php } ?>
       </div>
 
+      <?php if( $offers = $data->getOffers() ) { ?>
       <div class="vertical-group">
         <div class="s13 bb m3">Размеры в наличии:</div>
         <div class="product-details--sizes">
           <table style="width: 100%">
+            <?php foreach(Arr::divide($offers, 2) as $part) { ?>
             <tr>
-              <th>24"</th>
-              <td>(197-207 см),</td>
-              <th>22"</th>
-              <td>(185-200 см),</td>
+              <?php for($i = 0; $i < 2; $i++) { ?>
+                <?php if( $offer = Arr::get($part, $i) ) { ?>
+                  <th>
+                    <?php echo Arr::get($offer->getParameter(ProductOfferParam::SIZE_UNIVERSAL), 'variant_name')?>
+                  </th>
+                  <td>
+                    <?php if( $parameter = $offer->getParameter(ProductOfferParam::SIZE_PRODUCER) ) { ?>
+                    (<?php echo $parameter['variant_name']?>)
+                    <?php } ?>
+                  </td>
+                <?php } else { ?>
+                  <th></th><td></td>
+                <?php } ?>
+              <?php } ?>
             </tr>
-            <tr>
-              <th>20"</th>
-              <td>(175-190 см),</td>
-              <th>18"</th>
-              <td>(165-180 см),</td>
-            </tr>
-            <tr>
-              <th>17"</th>
-              <td>(155-170 см),</td>
-              <th>16"</th>
-              <td>(145-160 см)</td>
-            </tr>
+            <?php } ?>
           </table>
         </div>
       </div>
+      <?php } ?>
     </div>
 
     <div class="product--third-col">
@@ -92,8 +94,7 @@
       </div>
 
       <div class="product-details--buttons">
-        <?php // echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h33btn wide-btn s13 uppercase one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
-        <a class="btn green-contour-btn h33btn wide-btn s13 uppercase one-click-btn fast-order-show-basket" href="#">Купить в 1 клик</a>
+        <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s13 uppercase one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
 
@@ -109,6 +110,7 @@
     </div>
   </div>
 
+  <?php /* ?>
   <div class="callcenter-block">
     <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
 
@@ -169,4 +171,5 @@
       </tr>
     </table>
   </div>
+  <?php */ ?>
 </div>

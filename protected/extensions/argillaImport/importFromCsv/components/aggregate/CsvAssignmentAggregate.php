@@ -9,7 +9,12 @@ class CsvAssignmentAggregate extends AssignmentAggregate
 {
   public function prepareData(array $data)
   {
-    $preparedData = parent::prepareData($this->divide($data));
+    $paramData = Arr::extractColumns($data, $this->configAttrList->getIndexList());
+    $mergedData = Arr::mergeByColumnOnlyDifferent($paramData);
+    $dividedData = $this->divide($mergedData);
+    $diff = count($dividedData) > 0 ? Arr::getDiff($dividedData) : $dividedData;
+
+    $preparedData = parent::prepareData($diff);
 
     return $preparedData;
   }

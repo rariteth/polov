@@ -14,7 +14,7 @@ class TestCsvImportConfig extends CsvImportConfig
   {
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(1000);
-    $readerConfig->setCsvDelimiter(',');
+    $readerConfig->setCsvDelimiter(';');
     $readerConfig->setImportDirectory('protected/extensions/argillaImport/tests/files/csv_import');
     $readerConfig->setHeaderRowIndex(1);
     $readerConfig->setSkipTopRowAmount(1);

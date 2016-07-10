@@ -227,6 +227,22 @@ class ImportFromCsvTest extends CDbTestCase
     $assignmentsScooterThree = Arr::get($assignmentsScooterBike[$bikeScooter['id']], 2);
     $this->assertEquals($assignmentsScooterThree[$this->structureFields[1]], $sections['Самокаты']['id']);
     $this->assertEquals($assignmentsScooterThree[$this->structureFields[2]], $types['Трехколесный']['id']);
+
+    $paramGroupParamsName = $this->parameterBehavior->getParameterNameByAttributes(array('name' => 'param_group'));
+    $bikeScooterParameters = $this->parameterBehavior->getParametersByAttributes(array('product_id' => $bikeScooter['id'], 'param_id' => $paramGroupParamsName['id']), false, 'value');
+
+    $this->assertEquals('вел', $bikeScooterParameters['вел']['value']);
+    $this->assertEquals('сам', $bikeScooterParameters['сам']['value']);
+
+    $bikeScooterSecond = $products[8];
+    $this->assertEquals(2, count($assignmentsScooterBike[$bikeScooterSecond['id']]));
+    $assignmentsScooterSecondOne = Arr::get($assignmentsScooterBike[$bikeScooterSecond['id']], 0);
+    $this->assertEquals($assignmentsScooterSecondOne[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentsScooterSecondOne[$this->structureFields[2]], $types['Двухколесный']['id']);
+
+    $assignmentsScooterSecondTwo = Arr::get($assignmentsScooterBike[$bikeScooterSecond['id']], 1);
+    $this->assertEquals($assignmentsScooterSecondTwo[$this->structureFields[1]], $sections['Самокаты']['id']);
+    $this->assertEquals($assignmentsScooterSecondTwo[$this->structureFields[2]], $types['Трехколесный']['id']);
   }
 
   public function testUpdateProducts()

@@ -23,8 +23,14 @@ class ImportDataProcessor
 
     if( isset($filter['replace']) )
     {
-      list($from, $to) = explode('->', $filter['replace']);
-      $value = strtr($value, array($from => $to));
+      $items = explode(',', $filter['replace']);
+      $replace = array();
+      foreach($items as $item)
+      {
+        list($from, $to) = explode('->', $item);
+        $replace[$from] = $to;
+      }
+      $value = strtr($value, $replace);
     }
     if( empty($value) && isset($filter['defaultValue']) )
     {
@@ -58,46 +64,13 @@ class ImportDataProcessor
     {
       $value = $filter['prefix'].$value;
     }
+    if( isset($filter['template']) )
+    {
+      $value = ViewHelper::replace($filter['template'], array('value' => $value));
+    }
 
     return $value;
   }
-
-  /*public function process($columnConfig, $data)
-  {
-    list($attribute, $filter) = $this->extractAttribute($columnConfig);
-
-    $value = isset($data[$attribute]) ? $data[$attribute] : '';
-
-    if( !$filter )
-      return $value;
-
-    if( empty($value) && isset($filter['defaultValue']) )
-    {
-      $value = $filter['defaultValue'];
-    }
-    if( isset($filter['value']) )
-    {
-      $value = $filter['value'];
-    }
-    if( isset($filter['callback']) && is_callable($filter['callback']) )
-    {
-      $value = $filter['callback']($value, $data);
-    }
-    if( isset($filter['price']) )
-    {
-      $value = PriceHelper::clear($value);
-    }
-    if( isset($filter['url']) )
-    {
-      $value = Utils::translite($value);
-    }
-    if( isset($filter['int']) )
-    {
-      $value = intval($value);
-    }
-
-    return $value;
-  }*/
 
   /**
    * @param $string
@@ -129,6 +102,22 @@ class ImportDataProcessor
     }
 
     return null;
+  }
+
+  public function getHelpString()
+  {
+    $help = array(
+      'url',
+      'defaultValue:value',
+      'value:value',
+      'price',
+      'int',
+      'replace:from->to,from2->to2',
+      'template:begin{value}end',
+      'isset'
+    );
+
+    return implode('|', $help);
   }
 
   protected function createFilter($properties)

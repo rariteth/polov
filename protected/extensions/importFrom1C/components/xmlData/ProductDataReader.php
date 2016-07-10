@@ -26,6 +26,8 @@ class ProductDataReader extends AbstractDataReader
    */
   protected $productParameterInsertor;
 
+  protected $partitionId;
+
   public function init()
   {
    $this->productInsertor = $this->dbManager->createTmpProductInsertor();
@@ -63,6 +65,7 @@ class ProductDataReader extends AbstractDataReader
         'product_id' => Arr::get($items, 'id'),
         'property_id' => Arr::get($parameter, 'id'),
         'property_value' => $value,
+        'partition_id' => $this->partitionId,
         'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|true|false/", $value)
       ));
     }
@@ -76,6 +79,19 @@ class ProductDataReader extends AbstractDataReader
     $this->productInsertor->save(true);
     $this->productAssignmentInsertor->save(true);
     $this->productParameterInsertor->save(true);
+  }
+
+  /**
+   * @param FilterXmlReader $reader
+   */
+  public function readingParentSection($reader)
+  {
+    $items = $reader->extract(array(
+      'id' => 'Ид',
+      'name' => 'Наименование',
+    ));
+
+    $this->partitionId = $items['id'];
   }
 
   protected function setIfExtracted($findByName, $setAttribute, $inputArray, &$outputArray)
@@ -148,8 +164,10 @@ class ProductDataReader extends AbstractDataReader
       'weight' => 'Вес',
     ), $node);
 
+    $items['partition_id'] = $this->partitionId;
+
     $details = $this->getDetails($node);
-    $this->setIfExtracted('ВидНоменклатуры', 'parent_section_name', $details, $items);
+    $this->setIfExtracted('ВидНоменклатуры', 'partition_name', $details, $items);
     $this->setIfExtracted('ТипНоменклатуры', 'type', $details, $items);
     $this->setIfExtracted('Полное наименование', 'fullName', $details, $items);
     $this->setIfExtracted('Код', 'code', $details, $items);

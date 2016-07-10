@@ -5,7 +5,47 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class CsvOfferAggregatorConfig extends CsvAggregatorConfig
+Yii::import('frontend.extensions.argillaImport.importFromCsv.config.components.*');
+
+class CsvOfferAggregatorConfig extends AbstractCsvAggregatorConfig
 {
-  public $groupBy = 0;
+  const PRODUCT_CONF_SECTION = 'product';
+
+  const PARAMETER_CONF_SECTION = 'parameters';
+
+  public function __construct()
+  {
+    $this->init();
+  }
+
+  public function createProductAggregate()
+  {
+    return new CsvProductAggregate($this->getAttributes(self::PRODUCT_CONF_SECTION));
+  }
+
+  public function createParameterAggregate()
+  {
+    return new CsvParameterAggregate($this->getAttributes(self::PARAMETER_CONF_SECTION));
+  }
+
+  protected function init()
+  {
+    $import = new ImportDataProcessor();
+    $help = $import->getHelpString();
+
+    $configProduct = new CsvConfigSection($this);
+    $configProduct->setName(self::PRODUCT_CONF_SECTION);
+    $configProduct->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
+    $configProduct->addExample('id = ИД');
+    $configProduct->addExample('name = Название');
+    $configProduct->addExample('url = Url@url');
+    $this->addConfigSection($configProduct);
+
+    $configParams = new CsvParamConfigSection($this);
+    $configParams->setName(self::PARAMETER_CONF_SECTION);
+    $configParams->setFormatDescription('Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id][@paramNameSyncId:value][@paramNameId:value]');
+    $configParams->addExample('Вес = text');
+    $configParams->addExample('Размер = checkbox');
+    $this->addConfigSection($configParams);
+  }
 }

@@ -11,16 +11,18 @@ class CsvConfigurator
 
   protected $configFile;
 
-  public function __construct($header, $path)
+  protected $fileName;
+
+  public function __construct($header, $path, $file = '')
   {
     $this->header = $header;
     $this->configFile = $path.'/'.md5(serialize($header)).'.ini';
+    $this->fileName = basename($file);
   }
 
   public function loadConfig(InterfaceCsvAggregatorConfig $aggregatorConfig)
   {
     $config = parse_ini_file($this->configFile, true);
-
     $configSections = $aggregatorConfig->getConfigSections();
 
     foreach($config as $sectionName => $attributes)
@@ -31,8 +33,6 @@ class CsvConfigurator
         $configSections[$sectionName]->setConfigAttributes($attributes);
       }
     }
-
-    return $config;
   }
 
   public function setAggregatorConfig(InterfaceCsvAggregatorConfig $aggregatorConfig)
@@ -49,7 +49,11 @@ class CsvConfigurator
     if( !($configSections = $aggregator->getConfigSections()) )
       return;
 
-    $configTemplate = ';Данные заголовка:'.PHP_EOL;
+
+    $configTemplate = '';
+    if( !empty($this->fileName) )
+      $configTemplate .= ';Кофиг создан по файлу '.$this->fileName.PHP_EOL.PHP_EOL;
+    $configTemplate .= ';Данные заголовка:'.PHP_EOL;
 
     foreach($this->header as $value)
       $configTemplate .= ';'.$value.PHP_EOL;

@@ -147,6 +147,7 @@ class ProductList extends BaseList
   protected function setOffers()
   {
     $criteria = new CDbCriteria();
+    $criteria->index = 'id';
     $criteria->addInCondition('product_id', $this->dataProvider->getKeys());
 
     $offers = ProductOffer::model()->findAll($criteria);
@@ -157,10 +158,32 @@ class ProductList extends BaseList
      */
     foreach($this->dataProvider->getData() as $product)
     {
-      $offers = Arr::get($groupOffers, $product->id, array());
-      $product->setOffers($offers);
+      $productOffers = Arr::get($groupOffers, $product->id, array());
+      $product->setOffers($productOffers);
     }
 
-    $e = 4;
+    $this->setOfferParameters($offers);
+  }
+
+  /**
+   * @param ProductOffer[] $offers
+   */
+  protected function setOfferParameters(array $offers)
+  {
+    $join = array(
+      'JOIN '.ProductParameterName::table().' AS name ON name.id = t.param_id',
+      'LEFT OUTER JOIN '.ProductParameterVariant::table().' AS variant ON variant.id = t.variant_id',
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->select = 't.*, name.name AS param_name, variant.name AS variant_name';
+    $criteria->addInCondition('offer_id', array_keys($offers));
+    $criteria->join = implode(' ', $join);
+
+    $command = Yii::app()->db->commandBuilder->createFindCommand(ProductOfferParam::model()->tableName(), $criteria);
+    foreach($command->queryAll() as $value)
+      if( $offer = Arr::get($offers, $value['offer_id']) )
+        $offer->addParameter($value);
+
   }
 }

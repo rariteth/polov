@@ -40,7 +40,7 @@ class CsvReader extends AbstractReader
         $this->dataIterator->setLogger($this->logger);
 
         $header = $this->dataIterator->getHeader();
-        $configurator = new CsvConfigurator($header, $this->config->getImportDirectory());
+        $configurator = new CsvConfigurator($header, $this->config->getImportDirectory(), $file);
         $configurator->setAggregatorConfig($this->aggregator->getConfig());
 
         $this->aggregator->init();

@@ -390,7 +390,6 @@ class Arr
     return true;
   }
 
-
   /**
    * Делит массив на $countOfParts колонок
    *
@@ -632,7 +631,7 @@ class Arr
   }
 
   /**
-   * Из девовидного массива строит последовательность
+   * Из древовидного массива строит последовательность
    *
    * @param $treeArray
    * @param $key
@@ -711,6 +710,44 @@ class Arr
     }
 
     return $uniqueKey;
+  }
+
+  public static function extractColumns($array, $columns, $defaultValue = null)
+  {
+    $out = array();
+
+    if( !self::isNested($array) )
+      return self::extract($array, $columns, $defaultValue);
+
+    foreach($array as $index => $row)
+    {
+      $out[$index] = self::extract($row, $columns, $defaultValue);
+    }
+
+    return $out;
+  }
+
+  public static function getDiff($array)
+  {
+    $hashList = array();
+    $diff = array();
+    foreach($array as $arrayKey => $row)
+    {
+      $hashData = array();
+      foreach($row as $cell)
+      {
+        $hashData[] = $cell;
+      }
+      $hash = implode('', $hashData);
+
+      if( isset($hashList[$hash]) )
+        continue;
+
+      $diff[$arrayKey] = $row;
+      $hashList[$hash] = $hash;
+    }
+
+    return $diff;
   }
 
   private static function createMatrix($countColumns, $array)

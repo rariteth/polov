@@ -45,17 +45,12 @@ class Writer extends AbstractWriter
 
   protected function prepareData(array $data)
   {
-    $uniqueIndexList = array();
-    foreach($data as $item)
-      $uniqueIndexList[] = $item['product'][$this->config->getUniqueAttribute()];
+    $this->legacyProducts = $this->getLegacyProducts($data);
 
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
-
-    $this->legacyProducts = Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
+    $this->itemUpdater->setProductsIdList($this->createProductsIdList($this->legacyProducts));
+    $this->itemUpdater->loadLegacyData();
 
     // генерация урлов только для новых продуктов
-
     return $data;
   }
 
@@ -83,6 +78,23 @@ class Writer extends AbstractWriter
   {
     $this->itemUpdater->updateData($newData, $oldProductData);
     $this->report->increaseUpdateRecords();
+  }
+
+  protected function getLegacyProducts(array $data)
+  {
+    $uniqueIndexList = array();
+    foreach($data as $item)
+      $uniqueIndexList[] = $item['product'][$this->config->getUniqueAttribute()];
+
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
+
+    return Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
+  }
+
+  protected function createProductsIdList(array $productsList)
+  {
+    return array_keys(Arr::indexBy($productsList, 'id'));
   }
 
   public function report()

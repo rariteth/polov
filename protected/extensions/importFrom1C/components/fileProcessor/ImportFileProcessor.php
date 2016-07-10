@@ -65,6 +65,7 @@ class ImportFileProcessor extends AbstractFileProcessor
 
       new XmlFilter('КоммерческаяИнформация.Классификатор.ЕдиницыИзмерения.ЕдиницаИзмерения', array($this->unitDataReader, 'readingUnit')),
 
+      new XmlFilter('КоммерческаяИнформация.Каталог', array($this->productDataReader, 'readingParentSection')),
       new XmlFilter('КоммерческаяИнформация.Каталог.Товары.Товар', array($this->productDataReader, 'readingProduct')),
     ));
   }

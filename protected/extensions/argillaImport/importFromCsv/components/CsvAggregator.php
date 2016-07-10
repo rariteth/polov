@@ -13,17 +13,17 @@ class CsvAggregator extends AbstractAggregator
   protected $config;
 
   /**
-   * @var ProductAggregate
+   * @var CsvProductAggregate
    */
   protected $productAggregator;
 
   /**
-   * @var ParameterAggregate
+   * @var CsvParameterAggregate
    */
   protected $parameterAggregator;
 
   /**
-   * @var AssignmentAggregate
+   * @var CsvAssignmentAggregate
    */
   protected $assignmentAggregator;
 
@@ -51,14 +51,11 @@ class CsvAggregator extends AbstractAggregator
 
   public function process($data)
   {
-    $mergedData = Arr::mergeByColumnOnlyDifferent($data);
-
     $processedData = array(
-      'product' => $this->productAggregator->prepareData($mergedData),
-      'assignments' => $this->assignmentAggregator->prepareData($mergedData),
-      'parameters' => $this->parameterAggregator->prepareData($mergedData),
+      'product' => $this->productAggregator->prepareData($data),
+      'assignments' => $this->assignmentAggregator->prepareData($data),
+      'parameters' => $this->parameterAggregator->prepareData($data),
     );
-
     $this->buffer->add($processedData);
   }
 

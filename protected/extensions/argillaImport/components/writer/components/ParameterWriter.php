@@ -16,6 +16,8 @@ class ParameterWriter extends AbstractLogClass
 
   protected $assignment;
 
+  protected $legacyParameters = array();
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
@@ -61,6 +63,44 @@ class ParameterWriter extends AbstractLogClass
       return;
 
     $id = $assignmentContainer->getId();*/
+  }
+
+  public function updateParameters($parentId, $parametersData)
+  {
+    foreach($parametersData as $paramContainer)
+    {
+      try
+      {
+        $this->checkParameter($paramContainer);
+        $this->addParameterNameGroup($paramContainer);
+        $this->addParameterName($paramContainer);
+
+        // Пропускаем сеществующие параметры
+        if( isset($this->legacyParameters[$parentId][$paramContainer->getParamNameId()]) )
+          continue;
+
+        $this->addParameterVariant($paramContainer);
+        $this->addParameter($parentId, $paramContainer);
+      }
+      catch (CDbException $e)
+      {
+        $this->logger->warning($this->crateErrorMessage($e, $parentId, $paramContainer));
+      }
+    }
+  }
+
+  public function loadLegacyParameters($productsIdList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition($this->parentIdField, $productsIdList);
+
+    $parametersGropedByParent = $this->dao->getParametersByCriteria($criteria, true, $this->parentIdField);
+    $this->legacyParameters = array();
+
+    foreach($parametersGropedByParent as $parentId => $group)
+    {
+      $this->legacyParameters[$parentId] = Arr::indexBy($group, 'param_id');
+    }
   }
 
   protected function addParameterNameGroup(ParamContainer $paramContainer)

@@ -14,6 +14,9 @@ class CsvParameterAggregate extends ParameterAggregate
    */
   public function prepareData(array $data)
   {
+    $paramData = Arr::extractColumns($data, array_keys($this->configAttrList->getConfigAttributes()));
+    $mergedData = Arr::mergeByColumn($paramData);
+
     $parametersData = array();
 
     /**
@@ -21,12 +24,16 @@ class CsvParameterAggregate extends ParameterAggregate
      */
     foreach($this->configAttrList->getConfigAttributes() as $columnIndex => $paramContainer)
     {
-      if( empty($data[$columnIndex]) )
+      if( empty($mergedData[$columnIndex]) )
         continue;
 
-      $newParamContainer = clone $paramContainer;
-      $newParamContainer->setValue($data[$columnIndex]);
-      $parametersData[] = $newParamContainer;
+      $values = !is_array($mergedData[$columnIndex]) ? array($mergedData[$columnIndex]) : $mergedData[$columnIndex];
+      foreach($values as $value)
+      {
+        $newParamContainer = clone $paramContainer;
+        $newParamContainer->setValue($value);
+        $parametersData[] = $newParamContainer;
+      }
     }
 
     return $parametersData;

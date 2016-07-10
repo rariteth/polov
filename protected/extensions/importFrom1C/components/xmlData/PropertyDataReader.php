@@ -21,7 +21,7 @@ class PropertyDataReader extends AbstractDataReader
 
   protected $currentProperty;
 
-  protected $parentSectionId;
+  protected $partitionId;
 
   public function init()
   {
@@ -43,7 +43,7 @@ class PropertyDataReader extends AbstractDataReader
       'type' => 'ТипЗначений'
     ));
 
-    $data['parent_section_id'] = $this->parentSectionId;
+    $data['partition_id'] = $this->partitionId;
 
     $this->currentProperty = $data;
 
@@ -62,6 +62,7 @@ class PropertyDataReader extends AbstractDataReader
     ));
 
     $data['parent'] = $this->currentProperty['id'];
+    $data['partition_id'] = $this->partitionId;
 
     $this->variantInsertor->addAttributes($data);
     $this->variantInsertor->save();
@@ -77,7 +78,7 @@ class PropertyDataReader extends AbstractDataReader
       'name' => 'Наименование',
     ));
 
-    $this->parentSectionId = $items['id'];
+    $this->partitionId = $items['id'];
   }
 
   public function finish()

@@ -76,12 +76,19 @@ class FileLogManager extends ConsoleFileLogger
     if( !empty($errorLine) )
       $message .= PHP_EOL.'line: '.$errorLine;
     if( $this->logEnvironmentsData && !empty($errorContext) )
+
     {
       $details = '';
-      foreach($errorContext as $error)
+      foreach($errorContext as $key => $error)
       {
+        $details .= PHP_EOL.$key.' = ';
+
         if( is_object($error) )
           $details .= PHP_EOL.print_r($error, true);
+        else if( is_array($error) )
+          $details .= PHP_EOL.print_r($error, true);
+        else
+          $details .= PHP_EOL.$error;
       }
 
       $message .= PHP_EOL.'details: '.PHP_EOL.$details;

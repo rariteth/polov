@@ -195,6 +195,7 @@ class ProductController extends FController
       'model' => $model,
       'similarDataProvider' => $model->getSimilarProducts(5),
       'relatedDataProvider' => $model->getRelatedProducts(5),
+      'documents' => $model->getImages('document'),
       'reviews' => $model->reviews,
     );
 

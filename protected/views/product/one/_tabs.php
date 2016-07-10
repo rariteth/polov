@@ -6,6 +6,7 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
  * @var News[] | array $reviews  Обзоры продукта
+ * @var FActiveImage[] | array $documents Документы и инструкции
  */
 ?>
 
@@ -56,7 +57,9 @@
             </div>
             <?php } ?>
 
-            <a href="" class="product-card--instruction btn gray-contour-btn pdf-icon-btn h36btn p15btn s15 light">Скачать инструкцию</a>
+            <?php foreach($documents as $doc) { ?>
+              <a href="<?php echo $doc->getAbsolutePath() ?>" target="_blank" rel="nofollow noopener" class="product-card--instruction btn gray-contour-btn pdf-icon-btn h36btn p15btn s15 light"><?php echo $doc->notice ?></a>
+            <?php } ?>
           </div>
         </div>
       <?php } ?>

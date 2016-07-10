@@ -160,13 +160,14 @@ class BProduct extends BActiveRecord
   {
     return array(
       'main' => 'Основное',
-      'gallery' => 'Галерея'
+      'gallery' => 'Галерея',
+      'document' => 'Документ',
     );
   }
 
   public function getParameterVariants($key)
   {
-    $variants  = array();
+    $variants = array();
     $parameter = BProductParamName::model()->findByAttributes(array('key' => $key));
 
     if( $parameter )

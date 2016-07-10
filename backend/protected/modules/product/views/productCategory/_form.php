@@ -19,7 +19,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo $form->textFieldRow($model, 'filter_position', array('class' => 'span1')); ?>
+    <?php echo $form->textFieldRow($model, 'position_bikes', array('class' => 'span1')); ?>
+
+    <?php echo $form->textFieldRow($model, 'position_equipment', array('class' => 'span1')); ?>
+
+    <?php echo $form->textFieldRow($model, 'position_repair_parts', array('class' => 'span1')); ?>
+
+    <?php echo $form->textFieldRow($model, 'position_accessories', array('class' => 'span1')); ?>
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 

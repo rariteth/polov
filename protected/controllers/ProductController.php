@@ -17,6 +17,11 @@ class ProductController extends FController
 {
   public $pageSize = 24;
 
+  /**
+   * @var ProductSection используется для сортировки фльтра по брендам
+   */
+  public $currentSection;
+
   private $partitionMenu = array();
 
   public function behaviors()
@@ -138,6 +143,7 @@ class ProductController extends FController
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+    $this->currentSection = $model->section;
 
     $this->breadcrumbs = array(
       $model->section->partition->name => array('product/partition', 'partition' => $model->section->partition->url),

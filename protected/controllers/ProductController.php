@@ -189,6 +189,7 @@ class ProductController extends FController
       'model' => $model,
       'similarDataProvider' => $model->getSimilarProducts(5),
       'relatedDataProvider' => $model->getRelatedProducts(5),
+      'reviews' => $model->reviews,
     );
 
     if( Yii::app()->request->isAjaxRequest )

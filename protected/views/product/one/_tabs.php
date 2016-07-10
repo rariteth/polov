@@ -5,6 +5,7 @@
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
+ * @var News[] | array $reviews  Обзоры продукта
  */
 ?>
 
@@ -16,7 +17,9 @@
         <li><a href="#params" class="js-scroll-to">Характеристики</a></li>
       <?php } ?>
       <li><a href="#services" class="js-scroll-to">Услуги</a></li>
+      <?php if(!empty($reviews)) { ?>
       <li><a href="#reviews" class="js-scroll-to">Обзоры</a></li>
+      <?php } ?>
       <li><a href="#responses" class="js-scroll-to">Отзывы</a></li>
       <?php if( $similarDataProvider->totalItemCount ) { ?>
         <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
@@ -150,61 +153,33 @@
 
 <?php $this->renderPartial('/product/_services')?>
 
+<?php if(!empty($reviews)) { ?>
 <section class="product-card--section mobile-toggler js-mobile-toggler" id="reviews">
   <div class="wrapper">
-    <div class="level-1-paddings">
-      <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption">Обзор GT Aggressor Expert (Hydr) (2015)</div>
+    <?php foreach($reviews as $review) { ?>
+      <div class="level-1-paddings">
+        <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption"><?php echo $review->name ?></div>
 
-      <div class="mobile-toggler--body">
-        <div class="text-container review-text-container normal-m">
-          <a href="" class="product-card--review-image">
-            <img src="/f/images/review-1.jpg" alt="" />
-          </a>
-          <p>
-            Самый главный и самый лучший продукт Kona. Я рад и горд, что купил его с такой
-            большой скидкой. Они воплотили все мои мечты в этот трактор. Самые лучшие покрышки
-            и обода, Schwinn Cruiser One Womens 2015 года разработан специально для женщин.
-            В классе круизеров это начальная модель, которая предназначена для комфортного и
-            удобного передвижения в условиях города и ровных дорог. Велосипед простой и удобный
-            в управлении, без переключения передач. Бренд Schwinn основывается на традиционных
-            и классических идеях, представленных в современном, улучшенном варианте. Модель
-            доступна в трех цветах.
-          </p>
-          <p>
-            Преимущества модели:
-          </p>
-          <ul>
-            <li>
-              Прочная стальная рама была создана с учетом особенностей, благодаря которым
-              женщины чувствуют себя в седле более уверенно и естественно.
-            </li>
-            <li>
-              Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят
-              для городских и пригородных условий.
-            </li>
-            <li>
-              Тормоз задний ножной, 1-скоростной режим. Это добавляет велосипеду надежность и
-              простоту в использовании.
-            </li>
-            <li>
-              Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с
-              регулируемым подъемом, благодаря чему велосипед имеет повышенную
-              комфортабельность.
-            </li>
-            <li>
-              Модель оснащена длинными крыльями, подножкой, защитой цепи и педалями с
-              отражателями.
-            </li>
-          </ul>
-        </div>
+        <div class="mobile-toggler--body">
+          <div class="text-container review-text-container normal-m">
+            <?php $reviewPicture = $review->getImage() ?>
+            <?php if($reviewPicture instanceof FActiveImage) { ?>
+              <a href="<?php echo $this->createUrl('news/one', ['section' => $review->section->url, 'url' => $review->url]) ?>" class="product-card--review-image">
+                <img src="<?php echo $reviewPicture ?>" alt="<?php echo $review->notice ?>" />
+              </a>
+            <?php } ?>
+            <?php echo $review->notice ?>
+          </div>
 
-        <div class="text-right">
-          <a href="" class="btn gray-contour-btn h36btn p12btn more-btn s20">Читать дальше</a>
+          <div class="text-right">
+            <a href="<?php echo $this->createUrl('news/one', ['section' => $review->section->url, 'url' => $review->url]) ?>" class="btn gray-contour-btn h36btn p12btn more-btn s20">Читать дальше</a>
+          </div>
         </div>
       </div>
-    </div>
+    <?php } ?>
   </div>
 </section>
+<?php } ?>
 
 <div class="wrapper not-mobile">
   <hr />

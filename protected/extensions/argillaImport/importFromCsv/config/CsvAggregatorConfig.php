@@ -22,7 +22,7 @@ class CsvAggregatorConfig extends AbstractCsvAggregatorConfig
 
   public function createProductAggregate()
   {
-    return new ProductAggregate($this->getAttributes(self::PRODUCT_CONF_SECTION));
+    return new CsvProductAggregate($this->getAttributes(self::PRODUCT_CONF_SECTION));
   }
 
   public function createAssignmentAggregate()
@@ -37,9 +37,12 @@ class CsvAggregatorConfig extends AbstractCsvAggregatorConfig
 
   protected function init()
   {
+    $import = new ImportDataProcessor();
+    $help = $import->getHelpString();
+
     $configProduct = new CsvConfigSection($this);
     $configProduct->setName(self::PRODUCT_CONF_SECTION);
-    $configProduct->setFormatDescription('поле = [колонка][@(url|defaultValue:value|value:value|price|int|replace:from->to|isset)[@...]');
+    $configProduct->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
     $configProduct->addExample('id = ИД');
     $configProduct->addExample('name = Название');
     $configProduct->addExample('url = Url@url');
@@ -47,7 +50,7 @@ class CsvAggregatorConfig extends AbstractCsvAggregatorConfig
 
     $configAssignment = new CsvConfigSection($this);
     $configAssignment->setName(self::ASSIGNMENT_CONF_SECTION);
-    $configAssignment->setFormatDescription('поле = [колонка][@(url|defaultValue:value|value:value|price|int|replace:from->to|isset)[@...]');
+    $configAssignment->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
     $configAssignment->addExample('section_id = Раздел');
     $configAssignment->addExample('type_id = Тип');
     $configAssignment->addExample('category_id = Бренд');

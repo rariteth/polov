@@ -5,8 +5,28 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class CsvOfferAggregator extends CsvAggregator
+class CsvOfferAggregator extends AbstractAggregator
 {
+  /**
+   * @var CsvAggregatorConfig
+   */
+  protected $config;
+
+  /**
+   * @var CsvProductAggregate
+   */
+  protected $productAggregator;
+
+  /**
+   * @var CsvParameterAggregate
+   */
+  protected $parameterAggregator;
+
+  /**
+   * @var GroupCollector
+   */
+  protected $groupCollector;
+
   public function init()
   {
     parent::init();

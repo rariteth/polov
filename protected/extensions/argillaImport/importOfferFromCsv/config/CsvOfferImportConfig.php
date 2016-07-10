@@ -8,14 +8,15 @@
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
+Yii::import('frontend.extensions.argillaImport.components.reader.config.CsvReaderConfig');
+
 Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.config.CsvOfferAggregatorConfig');
-Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.config.CsvOfferReaderConfig');
 
 class CsvOfferImportConfig extends AbstractImportConfig
 {
   public function createAggregatorConfig()
   {
-    $aggregatorConfig = new CsvAggregatorConfig();
+    $aggregatorConfig = new CsvOfferAggregatorConfig();
     $aggregatorConfig->setGroutIndex(0);
 
     return $aggregatorConfig;
@@ -24,9 +25,6 @@ class CsvOfferImportConfig extends AbstractImportConfig
   public function createWriterConfig()
   {
     $writerConfig = new ProductWriterConfig();
-    $writerConfig->setUniqueAttribute('sync_id');
-    $writerConfig->addAllowedUpdateAttribute('url');
-    $writerConfig->addAllowedUpdateAttribute('notice');
 
     return $writerConfig;
   }

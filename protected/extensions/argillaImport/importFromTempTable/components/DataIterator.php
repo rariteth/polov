@@ -67,11 +67,17 @@ class DataIterator extends AbstractSqlIterator
     parent::init();
 
     $this->dbManager = new TemporaryDbManager();
-    $this->properties = $this->dbManager->findProperties();
+    $properties = Arr::indexBy($this->dbManager->findProperties(), 'partition_id');
+
+    foreach($properties as $groupId => $propertyList)
+    {
+      $this->properties[$groupId] = Arr::indexBy($propertyList, 'id');
+    }
+
     $this->groups = $this->dbManager->findGroups();
   }
 
-  protected function getParamsData($parameterList, $productId)
+  protected function getParamsData($parameterList, $productId, $partitionId)
   {
     if( !($productParams = Arr::get($parameterList, $productId)) )
       return array();
@@ -82,7 +88,7 @@ class DataIterator extends AbstractSqlIterator
     {
       try
       {
-        $resultParameters[] = $this->createParamContainer($parameter, $productId);
+        $resultParameters[] = $this->createParamContainer($parameter, $productId, $partitionId);
       }
       catch(WarningException $w)
       {
@@ -97,13 +103,13 @@ class DataIterator extends AbstractSqlIterator
    return $resultParameters;
   }
 
-  protected function createParamContainer($parameter, $productId)
+  protected function createParamContainer($parameter, $productId, $partitionId)
   {
-    if( !($property = Arr::get($this->properties, $parameter['property_id'])) )
+    if( !($property = Arr::get($this->properties[$partitionId], $parameter['property_id'])) )
       throw new WarningException("Не найдено свойство с id = ".$parameter['property_id']." product_id = ".$productId);
 
     $paramName = new ParamContainer($property['name'], $property['type'] == 'Справочник' ? ParamContainer::CHECKBOX : ParamContainer::TEXT);
-    $value = $this->getParameterValue($parameter, $productId);
+    $value = $this->getParameterValue($parameter, $productId, $partitionId);
     $paramName->setValue($value);
     $paramName->setParamNameSyncId($parameter['property_id']);
     if( $parameter['is_last_value'] != 1 )
@@ -112,7 +118,7 @@ class DataIterator extends AbstractSqlIterator
     return $paramName;
   }
 
-  protected function getParameterValue($parameter, $productId)
+  protected function getParameterValue($parameter, $productId, $partitionId)
   {
     if( $parameter['is_last_value'] == 1 )
       return $parameter['property_value'];
@@ -120,7 +126,7 @@ class DataIterator extends AbstractSqlIterator
     if( $parameter['property_value'] == self::EMPTY_LIST_VALUE )
       return null;
 
-    if( !($valueRecord = Arr::get($this->variants, $parameter['property_value']))  )
+    if( !($valueRecord = Arr::get($this->variants[$partitionId], $parameter['property_value']))  )
     {
       throw new WarningException("Не найден вариант с id = ".$parameter['property_value']." product_id = ".$productId);
     }
@@ -130,22 +136,8 @@ class DataIterator extends AbstractSqlIterator
 
   protected function fillParameters(AggregatorContainer $dataContainer)
   {
-    $parameters = $this->getParamsData($this->parameters, $dataContainer->getProductAttribute('id'));
+    $parameters = $this->getParamsData($this->parameters, $dataContainer->getProductAttribute('id'), $dataContainer->getProductAttribute('partition_id'));
     $dataContainer->setParameters($parameters);
-  }
-
-  protected function fillPrice(AggregatorContainer $dataContainer, $pricesList, $field)
-  {
-    if( !($prices = Arr::get($pricesList, $dataContainer->getProductAttribute('id'))) )
-      return;
-
-    // как обработать цены предложений???
-    if( Arr::isNested($prices) )
-      $price = reset($prices);
-    else
-      $price = $prices;
-
-    $dataContainer->setProductAttribute($field, $price['unit_price']);
   }
 
   protected function fillStructure(AggregatorContainer $dataContainer)
@@ -208,7 +200,7 @@ class DataIterator extends AbstractSqlIterator
       if( $oldPrice = Arr::get($oldPrices, $offer['offer_id']) )
         $offer['price_old'] = $oldPrice['unit_price'];
 
-      $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id']);
+      $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id'], $dataContainer->getProductAttribute('partition_id'));
       $offersData[] = $offer;
     }
 

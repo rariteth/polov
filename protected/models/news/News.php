@@ -21,14 +21,15 @@
  * @property string  $img
  *
  * @property NewsSection $section
- * @property FActiveImage $image
+ *
+ * @mixin ActiveImageBehavior
  */
 class News extends FActiveRecord
 {
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'news', 'types' => array('pre')),
+      'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'NewsImage'),
     );
   }
 

@@ -62,7 +62,8 @@ class TemporaryDbManager
       'unit' => 'VARCHAR(255)',
       'weight' => 'VARCHAR(255)',
       'brand' => 'VARCHAR(255)',
-      'parent_section_name' => 'VARCHAR(255)',
+      'partition_name' => 'VARCHAR(255)',
+      'partition_id' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
       'code' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
@@ -81,22 +82,26 @@ class TemporaryDbManager
 
     $sql = $this->schema->createTable(self::PROPERTY_TABLE, array(
       'id' => 'VARCHAR(255)',
+      'partition_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('id__name__type', self::PROPERTY_TABLE, array('id', 'name', 'type'), true);
+    $sqlIndex = $this->schema->createIndex('id__partition__name__type', self::PROPERTY_TABLE, array('id', 'partition_id', 'name', 'type'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::VARIANT_TABLE, array(
       'id' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
+      'partition_id' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
     $sqlIndex = $this->schema->createIndex('id__parent', self::VARIANT_TABLE, array('id', 'parent'));
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('id_primary', self::VARIANT_TABLE, 'id', true);
+    $sqlIndex = $this->schema->createIndex('id_primary', self::VARIANT_TABLE, 'id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('id__parent__partition_id__value', self::VARIANT_TABLE, array('id', 'parent', 'partition_id', 'value'));
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::PRODUCT_ASSIGNMENT_TABLE, array(
@@ -111,12 +116,13 @@ class TemporaryDbManager
       'product_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
+      'partition_id' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
 
-/*    $sqlIndex = $this->schema->createIndex('product_id__property_id__property_value', self::PRODUCT_PARAMETER_TABLE, array('product_id', 'property_id', 'property_value'), true);
-    $this->builder->createSqlCommand($sqlIndex)->execute();*/
+    //$sqlIndex = $this->schema->createIndex('product_id__property_id__property_value', self::PRODUCT_PARAMETER_TABLE, array('product_id', 'property_id', 'property_value'), true);
+    //$this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sqlIndex = $this->schema->createIndex('id', self::PRODUCT_PARAMETER_TABLE, 'product_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
@@ -262,7 +268,7 @@ class TemporaryDbManager
    */
   public function createTmpPropertyInsertor()
   {
-    return new ManyRecordInserter(self::PROPERTY_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+    return new ManyRecordInserter(self::PROPERTY_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE); // кривые данные, временно используем INSERT_IGNORE_INTO_MODE
   }
 
   /**
@@ -270,7 +276,7 @@ class TemporaryDbManager
    */
   public function createTmpVariantInsertor()
   {
-    return new ManyRecordInserter(self::VARIANT_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+    return new ManyRecordInserter(self::VARIANT_TABLE, 500, ManyRecordInserter::INSET_INTO_MODE);
   }
 
   /**
@@ -358,9 +364,15 @@ class TemporaryDbManager
   {
     $criteria = new CDbCriteria();
     $criteria->addInCondition('id', $idList);
-    $variants = $this->find(self::VARIANT_TABLE, $criteria);
+    $variants = $this->find(self::VARIANT_TABLE, $criteria, 'partition_id');
 
-    return Arr::indexBy($variants, 'id', Arr::REPLACE_INDEX_TYPE);
+    $groupedVariants = array();
+    foreach($variants as $partitionId => $list)
+    {
+      $groupedVariants[$partitionId] = Arr::indexBy($list, 'id', Arr::REPLACE_INDEX_TYPE); // Arr::REPLACE_INDEX_TYPE избавляет от дублей корявых данных
+    }
+
+    return $groupedVariants;
   }
 
   public function findProductAssignments(array $idList)
@@ -379,7 +391,7 @@ class TemporaryDbManager
   public function findProperties()
   {
     $criteria = new CDbCriteria();
-    return $this->find(self::PROPERTY_TABLE, $criteria, 'id');
+    return $this->find(self::PROPERTY_TABLE, $criteria);
   }
 
   public function findProductOffers(array $idList)

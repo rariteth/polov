@@ -203,13 +203,17 @@
           </script>
 
           <div class="product-card--buttons group">
-            <?php echo $this->basket->buttonAddEmpty(array('Купить', 'В корзине'), array(
-              'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
-              'href' => $this->createUrl('order/firstStep'),
-              'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
-            ))?>
+            <?php if($model->dump == ProductDump::NOT_AVAILABLE) { ?>
+              <?php echo ViewHelper::getFastOrderButton($model, ['class' => 'btn green-btn h70btn wide-btn s36 light buy-btn'], 'Купить'); ?>
+            <?php } else { ?>
+              <?php echo $this->basket->buttonAddEmpty(array('Купить', 'В корзине'), array(
+                'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
+                'href' => $this->createUrl('order/firstStep'),
+                'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
+              ))?>
 
-            <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), 'Купить<br class="only-mobile" /> в 1 клик');?>
+              <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), 'Купить<br class="only-mobile" /> в 1 клик');?>
+            <?php } ?>
           </div>
         </div>
 

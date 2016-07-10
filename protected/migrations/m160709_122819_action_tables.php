@@ -4,7 +4,7 @@ class m160709_122819_action_tables extends CDbMigration
 {
 	public function up()
 	{
-		$this->execute("CREATE TABLE IF NOT EXISTS `{{action}}` (
+		$this->execute("CREATE TABLE IF NOT EXISTS {{action}} (
 											`id` int(11) NOT NULL AUTO_INCREMENT,
 											`position` int(11) NOT NULL DEFAULT '10',
 											`name` varchar(255) NOT NULL,
@@ -15,7 +15,7 @@ class m160709_122819_action_tables extends CDbMigration
 											KEY `postition` (`position`)
 										) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;");
 
-		$this->execute("CREATE TABLE IF NOT EXISTS `{{action_period}}` (
+		$this->execute("CREATE TABLE IF NOT EXISTS {{action_period}} (
 											`id` int(11) NOT NULL AUTO_INCREMENT,
 											`action_id` int(11) NOT NULL,
 											`position` int(11) NOT NULL DEFAULT '10',
@@ -27,9 +27,9 @@ class m160709_122819_action_tables extends CDbMigration
 											KEY `action_id` (`action_id`)
 										) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;");
 
-		$this->execute("ALTER TABLE `{{action_period}}` ADD CONSTRAINT `{{action_period_ibfk_1}}` FOREIGN KEY (`action_id`) REFERENCES `{{action}}` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;");
-		$this->execute("ALTER TABLE `{{action}}` ADD `notice` TEXT NOT NULL AFTER `name`, ADD `content` TEXT NOT NULL AFTER `notice`");
-		$this->execute("ALTER TABLE `{{action}}` ADD `timer_until` DATETIME NOT NULL AFTER `img`");
+		$this->execute("ALTER TABLE {{action_period}} ADD CONSTRAINT {{action_period_ibfk_1}} FOREIGN KEY (`action_id`) REFERENCES {{action}} (`id`) ON DELETE CASCADE ON UPDATE CASCADE;");
+		$this->execute("ALTER TABLE {{action}} ADD `notice` TEXT NOT NULL AFTER `name`, ADD `content` TEXT NOT NULL AFTER `notice`");
+		$this->execute("ALTER TABLE {{action}} ADD `timer_until` DATETIME NOT NULL AFTER `img`");
 	}
 
 	public function down()

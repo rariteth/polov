@@ -17,6 +17,8 @@
  */
 class ProductOffer extends FActiveRecord
 {
+  protected $parameters;
+
   public function behaviors()
   {
     return array(
@@ -65,5 +67,23 @@ class ProductOffer extends FActiveRecord
   public function setProduct(Product $product)
   {
     $this->product = $product;
+  }
+
+  public function addParameter($parameter)
+  {
+    if( !isset($this->parameters) )
+      $this->parameters = array();
+
+    $this->parameters[$parameter['param_id']] = $parameter;
+  }
+
+  public function getParameters()
+  {
+    return $this->parameters;
+  }
+
+  public function getParameter($parameterId)
+  {
+    return Arr::get($this->parameters, $parameterId);
   }
 }

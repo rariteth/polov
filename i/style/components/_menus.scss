@@ -145,6 +145,14 @@
     position: relative;
   }
 
+  &.short-menu > ul {
+    display: block;
+
+    > li {
+      min-width: 250px;
+    }
+  }
+
   @media only screen and (max-width: $mobile-width) {
     display: none;
   }

@@ -123,6 +123,9 @@ class ProductController extends FController
     $criteria->compare('a.section_id', $model->id);
     $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
 
+    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList->getDataProvider();
+
     $this->render('section/section', array(
       'model' => $model,
       'dataProviderList' => $dataProviderList,

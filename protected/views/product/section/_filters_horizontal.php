@@ -1,4 +1,10 @@
-<div class="catalogue-sort-block wrapper normal-m">
+<?php
+/**
+ * @var ProductController $this
+ * @var Filter $filter
+ */
+?>
+<!--<div class="catalogue-sort-block wrapper normal-m">
   <div class="sort-item">
     <span class="price-inp-label">Цена от</span> <input class="inp price-inp" value="0" />
     <span class="price-inp-label">до</span> <input class="inp price-inp" value="1000000" /> <span class="price-inp-label">руб.</span>
@@ -22,121 +28,37 @@
   </div>
 
   <a href="" class="btn black-btn p15btn s14 show-more-btn">Показать популярные фильтры</a>
-</div>
+</div>-->
 
-<div class="catalogue-selection-block">
-  <div class="wrapper">
-    <div class="items-container">
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Возраст</option>
-          <option>8 лет</option>
-          <option>12 лет</option>
-          <option>14 лет</option>
-        </select>
+<?php if( isset($filter) ) { ?>
+  <?php echo $filter->render->begin($this->createUrl('product/selection'));?>
+  <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
+  <div class="catalogue-selection-block">
+    <div class="wrapper">
+      <div class="items-container">
+        <?php foreach($filter->getElementsByKeys(array('price', 'type_id', 'category_id')) as $element) { ?>
+        <div class="selection-item gray-select">
+          <select name="<?php echo $element->name?>">
+            <option selected disabled><?php echo $element->label?></option>
+            <?php foreach($element->getItems() as $item) { ?>
+              <?php echo CHtml::tag('option', CMap::mergeArray(array('id' => $item->cssId, 'value' => $this->id), $item->isSelected() ? array('selected' => 'selected') : array()), $item->getLabel());?>
+            <?php } ?>
+          </select>
+        </div>
+        <?php } ?>
+
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
+        <div class="selection-item dummy"></div>
       </div>
 
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Тип</option>
-          <option>Городской</option>
-          <option>Горный</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Стиль катания</option>
-          <option>Триал</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Возраст ребенка</option>
-          <option>8 лет</option>
-          <option>12 лет</option>
-          <option>14 лет</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Амортизация</option>
-          <option>Хардтейл</option>
-          <option>Двухподвес</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Материал рамы</option>
-          <option>Алюминий</option>
-          <option>Карбон</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Модельный год</option>
-          <option>2014</option>
-          <option>2015</option>
-          <option>2016</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Задний тормоз</option>
-          <option>Гидравлика</option>
-          <option>Обода</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Передний тормоз</option>
-          <option>Гидравлика</option>
-          <option>Обода</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Низкая рама (женский)</option>
-          <option>нет</option>
-          <option>да</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Диаметр колес</option>
-          <option>26"</option>
-          <option>27.5"</option>
-          <option>29"</option>
-        </select>
-      </div>
-
-      <div class="selection-item gray-select">
-        <select>
-          <option selected disabled>Цвет</option>
-          <option>Синий</option>
-          <option>Красный</option>
-          <option>Черный</option>
-        </select>
-      </div>
-
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
-      <div class="selection-item dummy"></div>
+      <a href="#" id="left-filter-submit" class="btn white-contour-btn thick-border p15btn s14 clear-btn js-clear-filters">Подобрать</a>
     </div>
-
-    <a href="#" class="btn white-contour-btn thick-border p15btn s14 clear-btn js-clear-filters">Очистить фильтры</a>
   </div>
-</div>
+  <?php echo $filter->render->end();?>
+<?php } ?>

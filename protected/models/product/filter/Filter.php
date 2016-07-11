@@ -285,6 +285,13 @@ class Filter extends CComponent
     return null;
   }
 
+  public function getElementsByKeys(array $keys)
+  {
+    return array_filter($this->elements, function(FilterElement $element) use ($keys) {
+      return in_array($element->key, $keys) && count($element->getItems()) > 1;
+    });
+  }
+
   /**
    * @param array $elementsIds
    */

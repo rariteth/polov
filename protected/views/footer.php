@@ -87,7 +87,7 @@
     <div class="wrapper group">
       <div class="menu horizontal-menu footer-menu">
         <?php $this->widget('FMenu', array(
-          'items' => $this->getMenuBuilder()->getPartitionsMenu(),
+          'items' => $this->getMenuBuilder()->getPartitionsMenu(false),
         ))?>
       </div>
 

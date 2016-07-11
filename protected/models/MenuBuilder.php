@@ -45,9 +45,11 @@ class MenuBuilder
   }
 
   /**
+   * @param bool $withInfoMenu
+   *
    * @return array
    */
-  public function getPartitionsMenu()
+  public function getPartitionsMenu($withInfoMenu = true)
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) ) return $this->getCache($key);
@@ -63,14 +65,16 @@ class MenuBuilder
 
     $this->sortRecursive($menu);
 
-    $menu = CMap::mergeArray($menu, array('999' => array(
-      'label' => 'Покупателям',
-      'itemOptions' => array('class' => 'with-dropdown'),
-      'items' => $this->getMenu('top')
-    )));
+    if( $withInfoMenu )
+    {
+      $menu = CMap::mergeArray($menu, array('999' => array(
+        'label' => 'Покупателям',
+        'itemOptions' => array('class' => 'with-dropdown'),
+        'items' => $this->getMenu('top')
+      )));
+    }
 
     $this->setCache($key, $menu);
-
     return $menu;
   }
 

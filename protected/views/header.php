@@ -33,6 +33,8 @@
   <div class="header--inner">
     <div class="wrapper level-1-paddings">
       <div class="header--block">
+        <a href="#main-menu" class="header--menu-link js-menu-link"></a>
+
         <a href="<?php echo $this->createUrl('index/index')?>" rel="home" class="header--logo">Спортив</a>
       </div>
 
@@ -69,7 +71,7 @@
   </div>
 </header>
 
-<div class="menu table-menu main-menu js-menu">
+<div class="menu table-menu main-menu js-menu" id="main-menu">
   <?php $this->widget('FMenu', array(
     'items' => $this->getPartitionMenu(),
     'htmlOptions' => array('class' => 'wrapper level-1-paddings'),

@@ -105,6 +105,7 @@
     }
 
     > a, > span {
+      display: block;
       color: $white;
       font-size: .66rem;
       font-weight: $light;
@@ -166,11 +167,15 @@
     opacity: 0;
     max-height: 0;
     transition: all .25s ease;
+    overflow: hidden;
 
     li {
       display: block;
+      float: none;
+      text-align: left;
 
       a {
+        display: block;
         font-size: .66rem;
         line-height: 2;
         color: $white;
@@ -225,10 +230,9 @@
       > span > a {
         display: block;
         line-height: 52px;
-        text-transform: uppercase;
         text-align: center;
         font-size: .83rem;
-        font-weight: $medium;
+        // font-weight: $medium;
         color: $white;
         transition: background-color .25s ease;
         white-space: nowrap;
@@ -260,11 +264,20 @@
     opacity: 0;
     transition: all .25s ease;
     // white-space: nowrap;
-    max-width: calc(#{$wrapper-width} - 38px);
+    max-width: $wrapper-width - 38px;
+    flex-wrap: wrap;
+    flex-direction: column;
+    max-height: 150px;
+    width: 100%;
+
+    @media only screen and (min-width: $mobile-width + 1px) {
+      padding: 10px;
+    }
 
     li {
-      display: inline-block;
-      vertical-align: top;
+      // display: inline-block;
+      // vertical-align: top;
+      max-width: 200px;
     }
 
     a {
@@ -274,7 +287,6 @@
       padding: 0 .5rem;
       color: $white;
       font-size: .72rem;
-      text-transform: uppercase;
       font-weight: $light;
       transition: background-color .25s ease;
 
@@ -283,19 +295,71 @@
       }
     }
 
-    li:first-child a {
-      padding-left: 1rem;
-    }
+    // li:first-child a {
+    //   padding-left: 1rem;
+    // }
 
-    li:last-child a {
-      padding-right: 1rem;
-    }
+    // li:last-child a {
+    //   padding-right: 1rem;
+    // }
   }
 
   .with-dropdown:hover .dropdown {
-    display: block;
+    @include flexbox;
     opacity: 1;
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    @include position(fixed, 50px 0 0 0);
+    top: 50px !important;
+    left: 0 !important;
+    z-index: 9999;
+    height: auto;
+    overflow-y: auto;
+    margin-bottom: 0;
+
+    > ul {
+      display: block;
+      padding: 0;
+
+      > li {
+        display: block;
+        border: none;
+
+        > span > a {
+          text-align: left;
+          padding: 0 10px;
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .dropdown {
+      position: static;
+      background: #004261;
+
+      li {
+        display: block;
+        max-width: none;
+      }
+
+      a {
+        height: 42px;
+        line-height: 42px;
+        font-size: .88rem;
+      }
+    }
+
+    .with-dropdown.is-hovered .dropdown {
+      display: block;
+      max-height: none;
+      opacity: 1;
+    }
+  }
+}
+
+body.menu-is-visible {
+  overflow: hidden;
 }
 
 

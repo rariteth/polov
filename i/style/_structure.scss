@@ -190,6 +190,10 @@
   background: url(/i/burger-icon.png) no-repeat 50%;
   @include position(absolute, 50% null null 0);
   @include transform(translateY(-50%));
+
+  @media only screen and (min-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--logo {
@@ -207,7 +211,7 @@
 
   @media only screen and (max-width: $mobile-width) {
     width: 100px;
-    margin-left: 0;
+    // margin-left: 0;
   }
 }
 

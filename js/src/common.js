@@ -225,6 +225,19 @@
   }());
 
 
+  $('.js-menu-link').click(function(e) {
+    e.preventDefault();
+
+    var $menu = $( $(this).attr('href') );
+
+    $.overlayLoader( true, { node: $menu, onShow: function() {
+      $BODY.addClass('menu-is-visible');
+    }, onHide: function() {
+      $BODY.removeClass('menu-is-visible');
+    }});
+  });
+
+
   // Tabs
   // ----
 

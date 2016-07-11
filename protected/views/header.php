@@ -12,6 +12,7 @@
         <div class="menu horizontal-menu top-menu fl">
           <?php $this->widget('FMenu', array(
             'items' => $this->getMenuBuilder()->getPartitionsMenu(),
+            'submenuHtmlOptions' => array('class' => 'dropdown')
           ))?>
         </div>
       <?php } ?>
@@ -31,9 +32,7 @@
 
   <div class="header--inner">
     <div class="wrapper level-1-paddings">
-      <div class="header--block text-center">
-        <a href="#main-menu" class="header--menu-link js-menu-link"></a>
-
+      <div class="header--block">
         <a href="<?php echo $this->createUrl('index/index')?>" rel="home" class="header--logo">Спортив</a>
       </div>
 

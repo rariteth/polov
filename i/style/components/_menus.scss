@@ -86,14 +86,17 @@
 // Top menu
 
 .top-menu {
+  position: relative;
+  z-index: 1000;
+
   @media only screen and (max-width: $tablet-width) {
-    ul {
+    > ul {
       display: table;
       width: 100%;
     }
   }
 
-  li {
+  > ul > li {
     text-align: center;
     border-right: 1px solid #13303a;
 
@@ -101,8 +104,7 @@
       border-left: 1px solid #13303a;
     }
 
-    a, span {
-      text-transform: uppercase;
+    > a, > span {
       color: $white;
       font-size: .66rem;
       font-weight: $light;
@@ -111,20 +113,75 @@
       padding: 0 12px;
     }
 
-    a:hover {
+    > a:hover {
       color: $blue;
     }
   }
 
-  li.auth-link {
-    a:not(:hover) {
+  > li.auth-link {
+    > a:not(:hover) {
       color: $green;
     }
   }
 
-  li.active {
-    a, span {
+  > li.active {
+    > a, > span {
       color: $blue;
+    }
+  }
+
+  .with-dropdown {
+    position: relative;
+
+    > a, > span {
+      padding-right: 45px;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 13px;
+        background: url(/i/dropdown-arrow.png) no-repeat 50%;
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        @include transform(translateY(-50%));
+      }
+    }
+
+    &:hover {
+      .dropdown {
+        opacity: 1;
+        max-height: 300px;
+        padding-bottom: 5px;
+      }
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: $black;
+    opacity: 0;
+    max-height: 0;
+    transition: all .25s ease;
+
+    li {
+      display: block;
+
+      a {
+        font-size: .66rem;
+        line-height: 2;
+        color: $white;
+        white-space: nowrap;
+        text-align: left;
+        padding: 0 12px;
+
+        &:hover {
+          color: $blue;
+        }
+      }
     }
   }
 }

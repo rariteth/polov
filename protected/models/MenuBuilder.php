@@ -62,6 +62,13 @@ class MenuBuilder
     }
 
     $this->sortRecursive($menu);
+
+    $menu = CMap::mergeArray($menu, array('999' => array(
+      'label' => 'Покупателям',
+      'itemOptions' => array('class' => 'with-dropdown'),
+      'items' => $this->getMenu('top')
+    )));
+
     $this->setCache($key, $menu);
 
     return $menu;

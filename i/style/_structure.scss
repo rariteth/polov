@@ -178,7 +178,7 @@
   position: relative;
 
   @media only screen and (min-width: $notebook-width + 1px) {
-    width: 20%;
+    width: 18%;
   }
 }
 
@@ -207,6 +207,7 @@
 
   @media only screen and (max-width: $mobile-width) {
     width: 100px;
+    margin-left: 0;
   }
 }
 
@@ -268,14 +269,14 @@
   text-align: right;
 
   @media only screen and (min-width: $notebook-width + 1px) {
-    width: 40%;
+    width: 46%;
   }
 }
 
 .header--links-block {
   display: inline-block;
   vertical-align: middle;
-  margin-right: 15px;
+  margin-right: 40px;
 
   a {
     display: block;
@@ -296,6 +297,7 @@
   vertical-align: middle;
   @include size(45px);
   background: url(/i/search-icon.png) no-repeat 50%;
+  margin-right: 20px;
 }
 
 .header--compare-link {

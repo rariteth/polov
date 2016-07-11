@@ -31,4 +31,11 @@ class BannerModule extends BModule
   {
     return Yii::app()->getFrontendUrl().$this->defaultUploadDir.'images'.'/';
   }
+
+  protected function getExtraDirectoriesToImport()
+  {
+    return array(
+      'backend.modules.product.models.*',
+    );
+  }
 }

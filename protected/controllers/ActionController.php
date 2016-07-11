@@ -15,6 +15,17 @@ class ActionController extends FController
     ));
   }
 
+  public function actionPartition($partition)
+  {
+    $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    if( !$model )
+      throw new Http404Exception();
+
+    $this->render('index', array(
+      'actions' => Action::model()->active()->partition($model->id)->findAll(),
+    ));
+  }
+
   public function actionOne($url)
   {
     $model = Action::model()->active()->findByAttributes(array('url' => $url));

@@ -15,6 +15,7 @@
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
+    array('name' => 'partition_id', 'value' => 'isset($data->partition) ? $data->partition->name : $data->partition_id', 'filter' => BProductPartition::listData()),
     array(
       'name' => 'BProduct',
       'header' => 'Товары',

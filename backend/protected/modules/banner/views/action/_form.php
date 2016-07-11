@@ -20,6 +20,8 @@
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php echo $form->dropDownListRow($model, 'partition_id', BProductPartition::listData()); ?>
+
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->uploadRow($model, 'img', false); ?>

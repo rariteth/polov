@@ -97,7 +97,7 @@ return array(
   'newsOne' => array('news/one', 'pattern' => '<section:(news|actions|reviews|video|articles)>/<url:\w+>', 'urlSuffix' => '.html'),
 
   // actions
-  'actions' => array('action/index', 'pattern' => 'actions'),
+  'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:\w+>'),
 
   // link

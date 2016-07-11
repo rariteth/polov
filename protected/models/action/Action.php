@@ -65,6 +65,17 @@ class Action extends FActiveRecord
   }
 
   /**
+   * @param $partitionId
+   *
+   * @return $this
+   */
+  public function partition($partitionId)
+  {
+    $this->getDbCriteria()->compare('partition_id', $partitionId);
+    return $this;
+  }
+
+  /**
    * @return FActiveDataProvider
    */
   public function getDataProvider()

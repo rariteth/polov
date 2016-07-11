@@ -43,7 +43,7 @@
 
       <div class="product-card--main-image-container">
 
-        <?php $this->renderPartial('one/_features')?>
+        <?php $this->renderPartial('one/_features', $_data_)?>
 
         <?php if( $image = $model->getImage() ) { ?>
           <div class="product-card--main-image-wrapper">

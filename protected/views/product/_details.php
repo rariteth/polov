@@ -15,26 +15,15 @@
 
 <div class="group">
   <div class="product-details--left">
+    <?php if( $features = $data->getFeatures() ) { ?>
     <div class="product-details--features">
+      <?php foreach($features as $feature) { ?>
       <span class="feature">
-        <img src="/f/images/feature-1.png" alt="" />
+        <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" />
       </span>
-      <span class="feature">
-        <img src="/f/images/feature-2.png" alt="" />
-      </span>
-      <span class="feature">
-        <img src="/f/images/feature-3.png" alt="" />
-      </span>
-      <span class="feature">
-        <img src="/f/images/feature-4.png" alt="" />
-      </span>
-      <span class="feature">
-        <img src="/f/images/feature-5.png" alt="" />
-      </span>
-      <span class="feature">
-        <img src="/f/images/feature-6.png" alt="" />
-      </span>
+      <?php } ?>
     </div>
+    <?php } ?>
 
     <div class="product-details--description-block">
       <a href="<?php echo $data->getUrl()?>" class="vertical-group product--image">

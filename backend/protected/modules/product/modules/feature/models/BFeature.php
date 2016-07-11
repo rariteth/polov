@@ -39,7 +39,7 @@ class BFeature extends BActiveRecord implements IHasFrontendModel
 
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => "img"));
+    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => "img, img_black"));
   }
 
   public function rules()
@@ -61,7 +61,8 @@ class BFeature extends BActiveRecord implements IHasFrontendModel
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'notice' => 'Значение',
+      'notice' => 'Описание',
+      'img_black' => 'Инвертированное изображение',
     ));
   }
 }

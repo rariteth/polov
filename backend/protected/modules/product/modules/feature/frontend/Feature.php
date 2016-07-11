@@ -10,6 +10,7 @@
  * @property integer $id
  * @property integer $position
  * @property string $image
+ * @property string $blackImage
  * @property string $name
  * @property string $notice
  *
@@ -26,6 +27,7 @@ class Feature extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product/feature'),
+      'imageBlackBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product/feature', 'imagePathProperty' => 'blackImage', 'imageNameProperty' => 'img_black'),
     );
   }
 

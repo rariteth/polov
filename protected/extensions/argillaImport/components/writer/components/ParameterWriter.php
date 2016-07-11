@@ -94,7 +94,7 @@ class ParameterWriter extends AbstractLogClass
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->parentIdField, $productsIdList);
 
-    $parametersGropedByParent = $this->dao->getParametersByCriteria($criteria, true, $this->parentIdField);
+    $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria, true), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->legacyParameters = array();
 
     foreach($parametersGropedByParent as $parentId => $group)

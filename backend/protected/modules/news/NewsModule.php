@@ -9,10 +9,17 @@
 class NewsModule extends BModule
 {
   public $defaultController = 'BNews';
+
   public $name = 'Новости';
 
   public function getThumbsSettings()
   {
-    return array('news' => array('pre' => array(300, 300)));
+    return [
+      'news' => [
+        'origin' => [4500, 4500],
+        'big' => [1928, 1215],
+        'pre' => [518, 328],
+      ],
+    ];
   }
 }

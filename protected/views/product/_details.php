@@ -57,31 +57,14 @@
   </div>
 
   <div class="product-details--right">
+    <?php if( $offers = $data->getOffers() ) { ?>
     <div class="vertical-group">
       <div class="s13 bb m3">Размеры в наличии:</div>
       <div class="product-details--sizes">
-        <table>
-          <tr>
-            <th>24"</th>
-            <td>(197-207 см),</td>
-            <th>22"</th>
-            <td>(185-200 см),</td>
-          </tr>
-          <tr>
-            <th>20"</th>
-            <td>(175-190 см),</td>
-            <th>18"</th>
-            <td>(165-180 см),</td>
-          </tr>
-          <tr>
-            <th>17"</th>
-            <td>(155-170 см),</td>
-            <th>16"</th>
-            <td>(145-160 см)</td>
-          </tr>
-        </table>
+        <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
       </div>
     </div>
+    <?php } ?>
 
     <div class="vertical-group">
       <div class="product-details--price-block">

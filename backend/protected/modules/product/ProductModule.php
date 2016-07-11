@@ -54,6 +54,7 @@ class ProductModule extends BModule
     return array(
       'backend.modules.product.models.behaviors.*',
       'backend.modules.product.modules.group.models.BProductGroup',
+      'backend.modules.news.models.*'
     );
   }
 }

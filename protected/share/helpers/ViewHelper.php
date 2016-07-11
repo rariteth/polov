@@ -155,13 +155,6 @@ class ViewHelper
 
   public static function getBasketButtonForOffer(ProductOffer $offer, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
-    /*    $options['data-items'] = CJSON::encode(array(
-      'offer' => array(
-        'id' => $offer->id,
-        'type' => Utils::toSnakeCase(get_class($offer))
-      )
-    ));*/
-
     return Yii::app()->controller->basket->buttonAdd($offer, $buttonText, $options);
   }
 
@@ -185,21 +178,14 @@ class ViewHelper
     ));
   }
 
-  public static function getOfferElement($offer, $options = array(), $content)
+  public static function getOfferElement(ProductOffer $offer, $options = array(), $content)
   {
-    /*    $options['data-items'] = CJSON::encode(array(
-      'offer' => array(
-        'id' => $offer->id,
-        'type' => Utils::toSnakeCase(get_class($offer))
-      )
-    ));*/
-
-    $options['data-name'] = CHtml::encode($offer->name);
+    $options['data-name'] = CHtml::encode($offer->getName(true));
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
 
     Yii::app()->clientScript->registerScript("selectOfferScript", "
       $('.js-offer-element').on('click', function(e) {
-        $('.product-card--active-size').text($(this).data('name'));
+        $('.product-card--active-size').text($('<textarea />').html($(this).data('name')).text());
       });
     ");
 

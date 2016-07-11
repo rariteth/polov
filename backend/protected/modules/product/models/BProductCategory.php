@@ -17,7 +17,10 @@
  * @property integer $visible
  *
  * @property integer $position
- * @property integer $filter_position
+ * @property integer $position_bikes
+ * @property integer $position_equipment
+ * @property integer $position_repair_parts
+ * @property integer $position_accessories
  */
 class BProductCategory extends BProductStructure
 {
@@ -32,7 +35,7 @@ class BProductCategory extends BProductStructure
       array('url, name', 'required'),
       array('url', 'unique'),
       array('visible, main', 'numerical', 'integerOnly' => true),
-      array('position, filter_position', 'numerical', 'integerOnly' => true),
+      array('position, position_bikes, position_equipment, position_repair_parts, position_accessories', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
     );
@@ -49,7 +52,10 @@ class BProductCategory extends BProductStructure
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'filter_position' => 'Сортировка в фильтрах',
+      'position_bikes' => 'Сортировка в велосипедах',
+      'position_equipment' => 'Сортировка в экипировке',
+      'position_repair_parts' => 'Сортировка в запчастях',
+      'position_accessories' => 'Сортировка в аксессуарах',
     ));
   }
 }

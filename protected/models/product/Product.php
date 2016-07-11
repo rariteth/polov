@@ -36,6 +36,7 @@
  * @property ProductCollection $collection
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
+ * @property News[] $reviews
  *
  * @mixin FCollectionElementBehavior
  * @property integer $collectionIndex
@@ -83,7 +84,13 @@ class Product extends FActiveRecord
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
-      'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id'))
+      'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
+
+      'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
+      'reviews' => array(self::HAS_MANY, 'News', 'dst_id', 'on' => 'dst_frontend="News"', 'through' => 'associations',
+        'condition' => "reviews.section_id = :section",
+        'params' => [':section' => NewsSection::ID_REVIEW]
+      ),
     );
   }
 

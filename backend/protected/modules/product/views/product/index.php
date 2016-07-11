@@ -11,12 +11,18 @@
 $this->widget('BCustomColumnsGridView', array(
   'dataProvider' => $dataProvider,
   'filter' => $model,
-  'columns' => array(
-    array(
+  'columns' => [
+    [
       'name' => 'BProduct',
       'header' => 'Продукты',
       'class' => 'BPopupColumn',
       'iframeAction' => 'index',
-    ),
-  ),
+    ],
+    [
+      'name' => 'BNews',
+      'header' => 'Обзоры',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/news/news/review',
+    ]
+  ],
 ));

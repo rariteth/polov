@@ -27,7 +27,7 @@ class BNews extends BActiveRecord
     return array(
       'uploadBehavior' => array(
         'class' => 'UploadBehavior',
-        'validAttributes' => "img"
+        'validAttributes' => "img, news_img"
       ),
       'dateFilterBehavior' => array(
         'class' => 'DateFilterBehavior',
@@ -81,5 +81,12 @@ class BNews extends BActiveRecord
     $criteria->compare('name', $this->name, true);
 
     return $criteria;
+  }
+
+  public function getImageTypes()
+  {
+    return [
+      'main' => 'Основное',
+    ];
   }
 }

@@ -17,7 +17,7 @@ class ProductImageGrid extends MultiImageGrid
   {
     parent::gridColumns();
 
-    if( $colors = $this->model->getParameterVariants('color') )
+    /*if( $colors = $this->model->getParameterVariants('color') )
     {
       unset($this->columns[count($this->columns) - 1]);
       $this->columns[] = array(
@@ -28,6 +28,6 @@ class ProductImageGrid extends MultiImageGrid
         'gridId' => $this->id,
         'htmlOptions' => array('class' => 'span2')
       );
-    }
+    }*/
   }
 }

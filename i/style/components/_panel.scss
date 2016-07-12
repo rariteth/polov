@@ -7,8 +7,8 @@
   background: $light-gray;
   transition: all .25s ease;
 
-  @media only screen and (max-width: $mobile-width) {
-    display: none;
+  @media only screen and (max-width: $small-mobile-width) {
+    display: none !important;
   }
 
   &.collapsed {

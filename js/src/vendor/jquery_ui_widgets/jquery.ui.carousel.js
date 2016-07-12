@@ -36,6 +36,15 @@
     var controls = options.controls;
 
     controls.container = widget.element.find(controls.container);
+
+    if ( IS_NOTEBOOK_WIDTH() || IS_SMALL_NOTEBOOK_WIDTH() ) {
+      this.tosOptions.slides.visible = 4;
+    } else if ( IS_TABLET_WIDTH() ) {
+      this.tosOptions.slides.visible = 3;
+    } else if ( IS_MOBILE_WIDTH() ) {
+      this.tosOptions.slides.visible = 2;
+    }
+
     controls.container.tosrus(this.tosOptions);
 
     widget._indexing();

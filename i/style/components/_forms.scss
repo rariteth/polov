@@ -219,10 +219,15 @@ $label-width: 180px;
 }
 
 .search-results-form {
+  max-width: 706px;
   @include flexbox;
   justify-content: space-between;
 
   .search-inp {
-    width: calc(100% - 100px);
+    width: calc(100% - 130px);
+  }
+
+  .btn {
+    width: 120px;
   }
 }

@@ -40,7 +40,7 @@
         <?php if( !empty($banner->code) ) {?>
           <?php echo $banner->code;?>
         <?php } else { ?>
-          <div class="m20">
+          <div class="m20 not-mobile">
             <?php $banner->render();?>
           </div>
         <?php } ?>

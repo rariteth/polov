@@ -24,6 +24,8 @@
         <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->name ?>">
       </a>
     <?php }?>
+
+    <?php echo $this->basket->buttonRemove($data, null, array('class' => 'btn remove-btn only-mobile'))?>
   </td>
   <td>
     <?php if( $data->articul ) {?>
@@ -52,7 +54,7 @@
       <?php echo PriceHelper::price($data->getSum())?>
     </td>
   */ ?>
-  <td>
+  <td class="not-mobile">
     <?php echo $this->basket->buttonRemove($data, null, array('class' => 'btn remove-btn'))?>
   </td>
 </tr>

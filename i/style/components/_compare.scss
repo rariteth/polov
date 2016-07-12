@@ -5,25 +5,101 @@
   @include clearfix;
 }
 
+.compare-tabs {
+  text-align: center;
+  border-bottom: 2px solid $green;
+
+  .compare-tabs-caption {
+    display: inline-block;
+    vertical-align: middle;
+    margin-top: 2px;
+    font-size: .83rem;
+    color: $green;
+  }
+
+  ul {
+    display: inline-block;
+    white-space: nowrap;
+
+    li {
+      display: inline-block;
+
+      + li {
+        margin-left: 5px;
+      }
+
+      > a, > span {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 1.05rem;
+        color: $white;
+        background: #5d5d5d;
+        height: 37px;
+        line-height: 37px;
+        text-decoration: none;
+        padding: 0 7px;
+        min-width: 168px;
+      }
+
+      &.active {
+        > a, > span {
+          background: transparent;
+          color: #5d5d5d;
+        }
+      }
+    }
+  }
+
+  .counter {
+    display: inline-block;
+    vertical-align: middle;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 50%;
+    color: $white;
+    background: $blue;
+    font-size: .77rem;
+    font-weight: bold;
+  }
+}
+
+.compare-header {
+  padding-bottom: 5px;
+  margin-bottom: 14px;
+  background: $light-gray url(/i/header-grad.png) no-repeat 50% 100% / 100% 5px;
+
+  &.fixed {
+    @include position(fixed, 0 0 null 0);
+
+    + .compare-header-placeholder {
+      height: 258px;
+    }
+  }
+}
+
 .compare-table {
   table {
     table-layout: fixed;
   }
 
   &.params-half {
-    @include borderbox;
-    padding-left: 20px;
-    width: 350px;
-    float: left;
     background: $light-gray;
     color: #5d5d5d;
 
+    @media only screen and (min-width: $mobile-width + 1px) {
+      @include borderbox;
+      padding-left: 20px;
+      width: 350px;
+      float: left;
+    }
+
     th {
-      height: 420px;
+      height: 258px;
       @include borderbox;
       background: url(/i/compare-table-header.png) no-repeat 50% 45px;
-      padding-top: 200px;
-      border-right: 2px solid #eee;
+      padding-top: 100px;
+      padding-left: 40px;
     }
 
     td:first-child {
@@ -37,13 +113,131 @@
   }
 
   &.values-half {
-    width: calc(100% - 350px);
-    float: right;
-    position: relative;
+    @media only screen and (min-width: $mobile-width + 1px) {
+      width: calc(100% - 350px);
+      float: right;
+      position: relative;
+    }
 
     td, th {
       &:not(:first-child) {
         border-left: 2px solid #eee;
+      }
+    }
+
+    td {
+      width: 25%;
+    }
+  }
+
+  .compare-body & {
+    @media only screen and (max-width: $small-notebook-width) {
+      display: block;
+
+      tr {
+        @media only screen and (max-width: $small-notebook-width) {
+          display: block;
+        }
+      }
+    }
+
+    tr td:nth-child(6) ~ td {
+      display: none;
+    }
+
+    @media only screen and (max-width: $small-notebook-width) {
+      tr td:nth-child(6) {
+        display: none;
+      }
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      tr td:nth-child(5) {
+        display: none;
+      }
+    }
+
+    td {
+      border-left: 1px solid #cbcbcb;
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      tr {
+        clear: left;
+      }
+
+      tr td:nth-child(2) ~ td {
+        @include borderbox;
+        display: block;
+        width: 50%;
+        float: left;
+      }
+
+      tr td:nth-child(4) ~ td {
+        display: none;
+      }
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      tr td:nth-child(5) {
+        display: none;
+      }
+    }
+
+    @media only screen and (min-width: $small-mobile-width + 1px) {
+      tr:first-child {
+        td {
+          border-top-width: 3px;
+        }
+      }
+    }
+
+    .compare-table-icon {
+      width: 50px;
+      background: $light-gray;
+      @include borderbox;
+      border-left: none;
+
+      @media only screen and (max-width: $small-mobile-width) {
+        display: block;
+        float: left;
+        clear: left;
+        height: 50px;
+        @include borderbox;
+        border-bottom: none;
+        border-top: none;
+      }
+    }
+
+    .compare-table-caption {
+      width: 287px;
+      background: $light-gray;
+      border-left: none;
+      padding-left: 0;
+
+      @media only screen and (max-width: $small-mobile-width) {
+        display: block;
+        border-bottom: none;
+        border-top: none;
+        width: auto;
+        height: 50px;
+        @include borderbox;
+
+        + td {
+          clear: left;
+        }
+      }
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      tr:first-child {
+        .compare-table-icon, .compare-table-caption {
+          border-top: 2px solid #cbcbcb;
+        }
+      }
+
+      td {
+        border: none;
       }
     }
   }
@@ -59,33 +253,28 @@
     font-weight: normal;
   }
 
-  .vitrine {
-    display: table-row;
-
-    .product {
-      display: table-cell;
-      @include borderbox;
-      @include size(300px 420px);
-      background: transparent;
-
-      &:before {
-        display: none;
-      }
-    }
-  }
-
-  .collapsed & {
-    tr:nth-child(6) ~ tr {
-      display: none !important;
-    }
-  }
-
   .compare-params-toggler-label {
     display: inline-block;
     width: 192px;
     text-align: left;
     top: .35rem;
     position: relative;
+  }
+
+  .toggle-compare-params {
+    font-size: 1rem;
+
+    &:not(.active) {
+      display: inline-block;
+      line-height: 1;
+      color: $blue;
+      border-bottom: 2px solid rgba($blue, .7);
+      cursor: pointer;
+    }
+
+    + .toggle-compare-params {
+      margin-left: 12px;
+    }
   }
 
   .radio {
@@ -142,7 +331,51 @@
 }
 
 .vitrine.compare {
+  display: block;
+  padding: 0;
+  line-height: 0;
+
+  .product {
+    width: 100%;
+    @include borderbox;
+    background: $light-gray;
+    margin: 0;
+    padding: 0;
+
+    .inner {
+      background: $white;
+      margin: 7px;
+      padding: 10px;
+      min-height: 223px;
+    }
+
+    &:before {
+      display: none;
+    }
+  }
+
+  .product--image {
+    height: 100px;
+    line-height: 100px;
+  }
+
   .product--name {
     text-transform: none;
+
+    @media only screen and (max-width: $small-mobile-width) {
+      font-size: .88rem;
+    }
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    .product .btn {
+      width: auto;
+      padding: 0 10px;
+    }
+
+    .product .inner {
+      margin: 4px;
+      padding: 5px;
+    }
   }
 }

@@ -96,9 +96,14 @@
     .feature--icon {
       @include size(46px 48px);
       min-width: 46px;
-      line-height: 48px;
+      line-height: 46px;
       text-align: center;
       border: 1px solid #c6c6c6;
+
+      img {
+        display: inline-block;
+        vertical-align: middle;
+      }
     }
 
     .feature--text {

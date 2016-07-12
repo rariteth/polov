@@ -76,7 +76,7 @@ class SearchWidget extends CWidget
         open: function(event, ui) {
           $(this).autocomplete('widget').css({
             width: $('.footer--search .inp').outerWidth()
-          });
+          }).addClass('flipped');
         }
       });");
 

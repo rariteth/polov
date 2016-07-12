@@ -219,7 +219,7 @@ $label-width: 180px;
 }
 
 .search-results-form {
-  max-width: 706px;
+  max-width: 444px;
   @include flexbox;
   justify-content: space-between;
 
@@ -229,5 +229,9 @@ $label-width: 180px;
 
   .btn {
     width: 120px;
+    padding: 0 25px 0 45px;
+    background-image: url(/i/search-icon.png);
+    background-repeat: no-repeat;
+    background-position: 10px 50%;
   }
 }

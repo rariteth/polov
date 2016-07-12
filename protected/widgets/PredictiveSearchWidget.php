@@ -83,7 +83,7 @@ class PredictiveSearchWidget extends CWidget
         },
         open: function(event, ui) {
           $(this).autocomplete('widget').css({
-            width: $('.footer--search .inp').outerWidth()
+            width: $('.search-results-form .inp').outerWidth()
           });
         }
       });");

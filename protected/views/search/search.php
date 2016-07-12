@@ -21,7 +21,7 @@
         'placeholder' => 'Поиск товара...',
       )));
     ?>
-    <input type="submit" value="Найти" class="btn green-btn h35btn p12btn s17 medium">
+    <input type="submit" value="Найти" class="btn blue-btn search-btn h35btn s17 light">
   </form>
 </div>
 
@@ -52,9 +52,9 @@
       </section>
 
     <?php } else { ?>
-      <div class="wrapper level-1-paddings">
+      <div class="wrapper level-1-paddings no-overflow">
         <div class="nofloat m20"></div>
-        <p class="m20">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найденно.</p>
+        <p class="normal-m">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найденно.</p>
       </div>
     <?php } ?>
   </div>

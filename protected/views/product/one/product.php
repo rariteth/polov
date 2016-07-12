@@ -23,8 +23,8 @@
         <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 uppercase medium half-m'))?>
 
         <div class="s15">
-          <?php if( !empty($product->articul) ) { ?>
-          арт. <?php echo $product->articul?>
+          <?php if( !empty($model->articul) ) { ?>
+          арт. <?php echo $model->articul?>
           <?php } ?>
 
           <div class="product--icons inline">

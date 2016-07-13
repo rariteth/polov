@@ -162,6 +162,13 @@
     });
   }).trigger('initSelectric');
 
+  $DOCUMENT.on('yiiListViewUpdated', function() {
+    var $products = $('#product_list');
+    if ( $products.length ) {
+      $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
+    }
+  });
+
 
   // Scroll to
   // ---------

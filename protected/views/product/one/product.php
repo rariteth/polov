@@ -206,7 +206,7 @@
                 'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
               ))?>
 
-              <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), 'Купить<br class="only-mobile" /> в 1 клик');?>
+              <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
             <?php } ?>
           </div>
         </div>

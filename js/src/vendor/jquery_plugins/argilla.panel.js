@@ -225,8 +225,8 @@
 
       if( carousel != undefined )
       {
-
-        var selector = carousel.panelCarousel('getSelector') + ' ul';
+        // var selector = carousel.panelCarousel('getSelector') + ' ul';
+        var selector = carousel.panelCarousel('getSelector');
         var carouselItems = element.body.find(selector);
         var newCarouselItems = content.find(element.body.selector + ' ' + selector).html();
         var emptyBeforeUpdate = this._isEmptyBody(element.body);

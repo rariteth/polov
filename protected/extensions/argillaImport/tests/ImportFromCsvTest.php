@@ -172,10 +172,22 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals($parametersBikeCube[$paramsName['Вес']['id']]['value'], '10');
     $this->assertNull($parametersBikeCube[$paramsName['Вес']['id']]['variant_id']);
 
+    $this->assertEquals($parametersBikeCube[$paramsName['Гуппировка по названию']['id']]['value'], 'значение 1');
+    $this->assertNull($parametersBikeCube[$paramsName['Гуппировка по названию']['id']]['variant_id']);
+
     $paramsGroup = $this->parameterBehavior->getParameterGroupsByAttributes(array(''), false, 'name');
     $this->assertTrue(isset($paramsGroup['Общие']));
     $this->assertTrue(isset($paramsGroup['Велосипеды']));
     $this->assertTrue(isset($paramsGroup['Самокаты']));
+    $this->assertTrue(isset($paramsGroup['Нованя группа']));
+
+    $tshort = $products[9];
+    $this->assertEquals('Футболка', $tshort['name']);
+
+    $this->assertTrue(isset($partition['Каталог одежды']));
+    $this->assertTrue(isset($sections['Одежда']));
+    $this->assertTrue(isset($types['Футболки']));
+    $this->assertTrue(isset($types['Майки']));
   }
 
   public function testMultiSection()

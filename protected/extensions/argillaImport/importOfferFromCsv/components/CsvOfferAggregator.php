@@ -34,7 +34,7 @@ class CsvOfferAggregator extends AbstractAggregator
     $this->productAggregator = $this->config->createProductAggregate();
     $this->parameterAggregator = $this->config->createParameterAggregate();
 
-    $this->groupCollector = new GroupCollector('productId');
+    $this->groupCollector = new GroupCollector($this->config->getGroupBy());
     $this->groupCollector->setOnFinishCollectionHandler(array($this, 'process'));
   }
 
@@ -51,6 +51,11 @@ class CsvOfferAggregator extends AbstractAggregator
 
   public function process($data)
   {
+    if( count($data) > 1 )
+    {
+      $data = array(Arr::mergeByColumn($data));
+    }
+
     $offers = array();
     foreach($data as $offer)
     {

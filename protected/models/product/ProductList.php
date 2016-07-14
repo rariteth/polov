@@ -151,15 +151,18 @@ class ProductList extends BaseList
     $criteria->addInCondition('product_id', $this->dataProvider->getKeys());
 
     $offers = ProductOffer::model()->findAll($criteria);
-    $groupOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+    $remainderManager = new RemainderManager();
+
+    $groupedOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
     /**
      * @var Product $product
      */
     foreach($this->dataProvider->getData() as $product)
     {
-      $productOffers = Arr::get($groupOffers, $product->id, array());
+      $productOffers = Arr::get($groupedOffers, $product->id, array());
       $product->setOffers($productOffers);
+      $product->setRemainderList($remainderManager->createByOffers($productOffers));
     }
 
     $this->setOfferParameters($offers);

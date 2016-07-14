@@ -55,6 +55,11 @@ class Product extends FActiveRecord
 {
   protected $offers;
 
+  /**
+   * @var RemainderList
+   */
+  protected $reminderList;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -161,4 +166,21 @@ class Product extends FActiveRecord
   {
     return count($this->getOffers()) > 0;
   }
+
+  public function setRemainderList($reminderList)
+  {
+    $this->reminderList = $reminderList;
+  }
+
+  public function getRemainderList()
+  {
+    if( !isset($this->reminderList) )
+      return null;
+
+    if( $this->reminderList->isEmpty() )
+      return null;
+
+    return $this->reminderList;
+  }
+
 }

@@ -28,6 +28,8 @@ class DataIterator extends AbstractSqlIterator
 
   protected $offerParameters;
 
+  protected $remainders;
+
   /**
    * @var TemporaryDbManager
    */
@@ -36,6 +38,8 @@ class DataIterator extends AbstractSqlIterator
   protected $properties;
 
   protected $groups;
+
+  protected $warehouses;
 
   /**
    * @var FileLogManager
@@ -75,6 +79,8 @@ class DataIterator extends AbstractSqlIterator
     }
 
     $this->groups = $this->dbManager->findGroups();
+
+    $this->warehouses = Arr::indexBy($this->dbManager->findWarehouses(), 'id');
   }
 
   protected function getParamsData($parameterList, $productId, $partitionId)
@@ -191,6 +197,7 @@ class DataIterator extends AbstractSqlIterator
     $oldPrices = Arr::indexBy(Arr::get($this->old_prices, $dataContainer->getProductAttribute('id'), array()), 'offer_id');
 
     $offersData = array();
+    $remainders = array();
 
     foreach($offers as $offer)
     {
@@ -202,9 +209,15 @@ class DataIterator extends AbstractSqlIterator
 
       $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id'], $dataContainer->getProductAttribute('partition_id'));
       $offersData[] = $offer;
+
+      if( $remainder = Arr::get($this->remainders, $offer['offer_id']) )
+        $remainders[$offer['offer_id']] = $remainder;
     }
 
     $dataContainer->setOffers($offersData);
+
+    $dataContainer->setRemainders($remainders);
+    $dataContainer->setWarehouses($this->warehouses);
   }
 
   protected function clearCache()
@@ -216,6 +229,7 @@ class DataIterator extends AbstractSqlIterator
     $this->assignments = array();
     $this->offers = array();
     $this->offerParameters = array();
+    $this->remainders = array();
   }
 
   protected function afterFetchData()
@@ -236,13 +250,15 @@ class DataIterator extends AbstractSqlIterator
 
     $this->offerParameters = $this->dbManager->findProductOfferParameters($offersIdList);
 
-    $variantOffersIsList = $this->getVariantsIdList($this->offerParameters);
-    $variantsIsList = $this->getVariantsIdList($this->parameters);
+    $variantOffersIdList = $this->getVariantsIdList($this->offerParameters);
+    $variantsIdList = $this->getVariantsIdList($this->parameters);
 
-    $variantsIsList = CMap::mergeArray($variantsIsList, $variantOffersIsList);
+    $variantsIdList = CMap::mergeArray($variantsIdList, $variantOffersIdList);
 
-    if( !empty($variantsIsList) )
-      $this->variants = $this->dbManager->findProductVariants($variantsIsList);
+    if( !empty($variantsIdList) )
+      $this->variants = $this->dbManager->findProductVariants($variantsIdList);
+
+    $this->remainders = Arr::indexBy($this->dbManager->findRemainders($offersIdList), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 
   protected function getVariantsIdList($parameters)

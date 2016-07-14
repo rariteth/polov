@@ -32,6 +32,11 @@ class TempTableAggregator extends AbstractAggregator
    */
   protected $offerAggregate;
 
+  /**
+   * @var RemaindersAggregate
+   */
+  protected $remaindersAggregate;
+
   public function init()
   {
     parent::init();
@@ -40,6 +45,7 @@ class TempTableAggregator extends AbstractAggregator
     $this->parameterAggregator = $this->config->createParameterAggregate();
     $this->assignmentAggregator = $this->config->createAssignmentAggregate();
     $this->offerAggregate = $this->config->crateOfferAggregate();
+    $this->remaindersAggregate = $this->config->createRemaindersAggregate();
   }
 
   /**
@@ -104,7 +110,9 @@ class TempTableAggregator extends AbstractAggregator
       'product' => $this->productAggregator->prepareData($container->getProduct()),
       'assignments' => $this->assignmentAggregator->prepareData($assignments),
       'parameters' => $this->parameterAggregator->prepareData($parameters),
-      'offers' => $this->offerAggregate->prepareData($container->getOffers())
+      'offers' => $this->offerAggregate->prepareData($container->getOffers()),
+      'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
+      'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
 
     return $data;

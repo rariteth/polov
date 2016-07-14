@@ -31,6 +31,24 @@ class TempTableAggregatorConfig extends AbstractAggregatorConfig
     return new OfferAggregate(new ConfigAttributeList());
   }
 
+  public function createRemaindersAggregate()
+  {
+    $configAttributeList = new ConfigAttributeList();
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('product_sync_id', 'product_id'));
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('offer_sync_id', 'offer_id'));
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('warehouse_sync_id', 'warehouse_id'));
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('amount', 'amount'));
+
+    $remainderAggregate = new RemaindersAggregate($configAttributeList);
+
+    $configAttributeList = new ConfigAttributeList();
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('sync_id', 'id'));
+    $configAttributeList->addConfigAttribute(new ConfigAttribute('name', 'name'));
+    $remainderAggregate->setWarehouseAttributeList($configAttributeList);
+
+    return $remainderAggregate;
+  }
+
   public function addProductAttribute(InterfaceConfigAttribute $configAttribute)
   {
     $this->addAttribute(self::PRODUCT_CONF_SECTION, $configAttribute);

@@ -56,7 +56,7 @@
         </div>
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--search-link"></a>
-        <a href="" class="header--compare-link"></a>
+        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--compare-link"></a>
 
         <?php $this->renderOverride('_basket_header');?>
       </div>

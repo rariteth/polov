@@ -183,11 +183,11 @@ class ViewHelper
     $options['data-name'] = CHtml::encode($offer->getName(true));
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
 
-    Yii::app()->clientScript->registerScript("selectOfferScript", "
+    /*Yii::app()->clientScript->registerScript("selectOfferScript", "
       $('.js-offer-element').on('click', function(e) {
         $('.product-card--active-size').text($('<textarea />').html($(this).data('name')).text());
       });
-    ");
+    ");*/
 
     return CHtml::tag('span', $options, $content);
   }

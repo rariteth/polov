@@ -68,7 +68,7 @@
 </section>
 
 <?php if( $parameters ) { ?>
-  <?php $this->renderPartial('one/_parameters', array('parameters' => $parameters))?>
+  <?php $this->renderPartial('one/_parameters', CMap::mergeArray($_data_, array('parameters' => $parameters)))?>
 <?php } ?>
 
 <div class="wrapper not-mobile">

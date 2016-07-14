@@ -260,7 +260,11 @@
   vertical-align: middle;
   @include size(25px 30px);
   margin-left: 20px;
-  background: url(/i/phone-icon.png) no-repeat 50%;
+  background: url(/i/phone-icon.png) no-repeat 50% / auto 28px;
+
+  @media only screen and (-webkit-min-device-pixel-ratio: 2) {
+    background-image: url(/i/phone-icon@2x.png);
+  }
 
   @media only screen and (max-width: $mobile-width) {
     display: none;

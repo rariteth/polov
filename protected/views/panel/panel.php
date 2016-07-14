@@ -33,6 +33,10 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
       rowSize = 3;
     }
 
+    if ( windowWidth <= 800 ) {
+      rowSize = 2;
+    }
+
     $(function() {
       $('#js-argilla-panel')['argillaPanel']({
         selectors : {

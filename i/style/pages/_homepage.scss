@@ -333,7 +333,7 @@
     height: 268px;
   }
 
-  @media only screen and (max-width: $mobile-width) {
+  @media only screen and (max-width: $small-mobile-width) {
     height: auto;
     padding: 30px 0;
     background-size: cover;
@@ -344,7 +344,7 @@
     position: relative;
   }
 
-  @media only screen and (min-width: $mobile-width + 1px) {
+  @media only screen and (min-width: $small-mobile-width + 1px) {
     .inner {
       width: 100%;
       @include position(absolute, 50% null null 0);
@@ -394,6 +394,11 @@
     }
 
     @media only screen and (max-width: $mobile-width) {
+      width: 22%;
+      padding-bottom: 26%;
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
       width: 45%;
       padding-bottom: 53%;
       margin: 1rem 0;
@@ -436,7 +441,7 @@
     }
 
     @media only screen and (max-width: $mobile-width) {
-      font-size: .8rem;
+      font-size: .68rem;
       margin-top: .2rem;
     }
   }

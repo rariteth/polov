@@ -8,14 +8,7 @@
   <div class="header--top-stripe">
     <div class="wrapper level-1-paddings group">
 
-      <?php if( $this->id != 'index' ) { ?>
-        <div class="menu horizontal-menu top-menu fl">
-          <?php $this->widget('FMenu', array(
-            'items' => $this->getMenuBuilder()->getPartitionsMenu(),
-            'submenuHtmlOptions' => array('class' => 'dropdown')
-          ))?>
-        </div>
-      <?php } ?>
+      <?php $this->renderOverride('_top_menu')?>
 
       <div class="menu horizontal-menu top-menu fr">
         <ul>
@@ -71,13 +64,4 @@
   </div>
 </header>
 
-<?php if( $items = $this->getPartitionMenu() ) { ?>
-<div class="menu table-menu main-menu js-menu<?php echo count($items) < 4 ? ' short-menu' : ''?>" id="main-menu">
-  <?php $this->widget('FMenu', array(
-    'items' => $items,
-    'htmlOptions' => array('class' => 'wrapper level-1-paddings'),
-    'itemWrapperTag' => 'span',
-    'submenuHtmlOptions' => array('class' => 'dropdown menu'),
-  ))?>
-</div>
-<?php } ?>
+<?php $this->renderOverride('_partition_menu')?>

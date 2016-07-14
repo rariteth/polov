@@ -22,7 +22,10 @@ class ProductController extends FController
    */
   public $currentSection;
 
-  private $partitionMenu = array();
+  /**
+   * @var ProductPartition используется для построения меню
+   */
+  private $currentPartition;
 
   public function behaviors()
   {
@@ -38,9 +41,9 @@ class ProductController extends FController
     ));
   }
 
-  public function getPartitionMenu()
+  public function getCurrentPartition()
   {
-    return $this->partitionMenu;
+    return $this->currentPartition;
   }
 
   public function actionCategories()
@@ -87,7 +90,7 @@ class ProductController extends FController
       $model->name,
     );
 
-    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->id);
+    $this->currentPartition = $model->id;
     $banners = Banner::model()->active()->getByCurrentUrlAll('partition');
 
     $criteria = new CDbCriteria();
@@ -112,7 +115,7 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->partition->id);
+    $this->currentPartition = $model->partition->id;
 
     $this->breadcrumbs = array(
       $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
@@ -129,7 +132,7 @@ class ProductController extends FController
     $this->render('section/section', array(
       'model' => $model,
       'dataProviderList' => $dataProviderList,
-      'types' => Arr::get($this->partitionMenu[$model->id], 'items'),
+      'types' => Arr::get($this->getMenuBuilder()->getPartitionMenu($model->partition->id)[$model->id], 'items'),
       'tags' => Product::model()->getTagGroupedByType(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
     ));
@@ -145,7 +148,7 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+    $this->currentPartition = $model->section->partition->id;
     $this->currentSection = $model->section;
 
     $this->breadcrumbs = array(
@@ -185,7 +188,7 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->partitionMenu = $this->getMenuBuilder()->getPartitionMenu($model->section->partition->id);
+    $this->currentPartition = $model->section->partition->id;
 
     $this->breadcrumbs = array(
       $model->partition->name => array('product/partition', 'partition' => $model->partition->url),

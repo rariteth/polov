@@ -794,15 +794,32 @@
   line-height: 38px;
 }
 
+.params-container {
+  @include flexbox;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.params-section {
+  width: calc(50% - 40px);
+
+  &:nth-child(2) ~ .params-section {
+    border-top: 1px solid #d3d3d3;
+    padding-top: 1.5rem;
+  }
+}
+
 .params-table {
   font-size: 1.11rem;
   line-height: 1.2;
-  max-width: 670px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
 
   td, th {
     padding: .7rem 2rem;
+  }
+
+  th {
+    padding-left: 0;
   }
 
   tr + tr {
@@ -820,13 +837,13 @@
     font-weight: $light;
   }
 
-  @media only screen and (min-width: $mobile-width + 1px) {
-    &:not(.expanded) {
-      tr:nth-child(5) ~ tr {
-        display: none;
-      }
-    }
-  }
+  // @media only screen and (min-width: $mobile-width + 1px) {
+  //   &:not(.expanded) {
+  //     tr:nth-child(5) ~ tr {
+  //       display: none;
+  //     }
+  //   }
+  // }
 
   @media only screen and (max-width: $mobile-width) {
     font-size: .83rem;

@@ -125,6 +125,7 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $model->id);
     $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
+    $types = ProductAssignment::model()->getModels('ProductType', $criteria);
 
     $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $productList->getDataProvider();
@@ -132,7 +133,7 @@ class ProductController extends FController
     $this->render('section/section', array(
       'model' => $model,
       'dataProviderList' => $dataProviderList,
-      'types' => Arr::get($this->getMenuBuilder()->getPartitionMenu($model->partition->id)[$model->id], 'items'),
+      'types' => $types,
       'tags' => Product::model()->getTagGroupedByType(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
     ));

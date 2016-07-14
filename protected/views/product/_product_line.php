@@ -91,28 +91,5 @@
     </div>
   </div>
 
-
-  <?php if( $reminderList = $data->getRemainderList() ) {?>
-    <div class="callcenter-block">
-      <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
-      <table class="callcenter-table">
-        <tr>
-          <th></th>
-          <?php foreach($reminderList->getOffers() as $offer) {?>
-            <th><?php echo $offer->name;?></th>
-          <?php }?>
-        </tr>
-        <?php foreach($reminderList->getWarehouses() as $warehouse) {?>
-          <tr>
-            <td><?php echo $warehouse->getName();?></td>
-            <?php foreach($reminderList->getOffers() as $offer) {?>
-              <th><?php echo $reminderList->getAmount($warehouse, $offer)?></th>
-            <?php }?>
-          </tr>
-        <?php }?>
-        <tr>
-      </table>
-    </div>
-  <?php }?>
- 
+  <?php $this->renderPartial('_remainders', array('data' => $data));?>
 </div>

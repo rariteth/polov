@@ -5,7 +5,7 @@
 ?>
 
 <?php if( $features = $model->getFeatures() ) { ?>
-  <div class="product-card--features js-card-features" style="display: none">
+  <div class="product-card--features js-card-features">
     <?php foreach($features as $feature) { ?>
       <a href="#features-popup" class="feature js-overlay"><img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>"></a>
     <?php } ?>

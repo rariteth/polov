@@ -51,6 +51,7 @@
               <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
             </a>
 
+            <?php /* ?>
             <div class="js-card-features" style="display: none">
               <span class="feature-point js-feature-point" style="top: 38%; left: 81%">
                 <span>
@@ -66,12 +67,13 @@
                 </span>
               </span>
             </div>
+            <?php */ ?>
           </div>
         <?php } ?>
       </div>
 
       <div class="normal-m group">
-        <a href="#" class="not-mobile fl product-features-link js-toggle-product-features"><span>Показать особенности</span><span>Скрыть особенности</span></a>
+        <a href="#" class="not-mobile fl product-features-link js-toggle-product-features active"><span>Показать особенности</span><span>Скрыть особенности</span></a>
 
         <?php if( $images = $model->getImages('gallery') ) { ?>
           <div class="text-center">

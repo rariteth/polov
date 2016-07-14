@@ -12,6 +12,7 @@
  * @mixin ProductTextBehavior
  * @mixin ProductFilterBehavior
  * @mixin ProductSortingBehavior
+ * @mixin TableListToggleBehavior
  */
 class ProductController extends FController
 {

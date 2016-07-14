@@ -17,10 +17,20 @@ class CsvOfferWriter extends Writer
    */
   protected $offerParameterWriter;
 
+  protected $legacyAssignments;
+
+  /**
+   * @var DaoAssignmentBehavior
+   */
+  protected $assignmentDaoBehavior;
+
   public function init()
   {
     $this->productDaoBehavior = new DaoProductBehavior();
     $this->productDaoBehavior->init();
+
+    $this->assignmentDaoBehavior = new DaoAssignmentBehavior();
+    $this->assignmentDaoBehavior->init();
 
     $this->itemWriter = new ItemWriter($this->logger);
     $this->itemWriter->setConfig($this->config);
@@ -36,17 +46,25 @@ class CsvOfferWriter extends Writer
 
   protected function prepareData(array $data)
   {
-    $uniqueIndexList = array();
-    foreach($data as $item)
-      $uniqueIndexList[] = $item['product'][$this->config->getUniqueAttribute()];
+    $this->setLegacyProduct($data);
+
+/*    $productIdList = $this->createProductsIdList($this->legacyProducts);
 
     $criteria = new CDbCriteria();
-    $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
+    $criteria->addInCondition('product_id', $productIdList);
+    $legacyAssignments = Arr::indexBy($this->assignmentDaoBehavior->getAssignmentsRaw($criteria), 'product_id');
+    foreach($legacyAssignments as $assignment)
+    {
+      $assignment = new AssignmentContainer('partition_id');
+      $assignment->setId($assignment['partition_id']);
+    }*/
 
-    $this->legacyProducts = Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
+    //$this->legacyProducts
+    //$this->legacyAssignments = array();
 
     return $data;
   }
+
 
   protected function addProduct($itemData)
   {
@@ -55,8 +73,11 @@ class CsvOfferWriter extends Writer
   protected function updateProduct($newData, $oldProductData)
   {
     $this->offerWriter->addOffers($oldProductData['id'], $newData['offers']);
-
-    //$this->itemUpdater->updateData($newData, $oldProductData);
     //$this->report->increaseUpdateRecords();
+  }
+
+  public function report()
+  {
+    $this->report->showReport();
   }
 }

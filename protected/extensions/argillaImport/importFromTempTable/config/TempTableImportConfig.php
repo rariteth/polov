@@ -34,6 +34,8 @@ class TempTableImportConfig extends AbstractImportConfig
       '{{product_param_name}}',
       '{{product_offer_param}}',
       '{{product_offer}}',
+      '{{warehouse}}',
+      '{{remainder}}',
     );
     $clearTable->clear();
   }

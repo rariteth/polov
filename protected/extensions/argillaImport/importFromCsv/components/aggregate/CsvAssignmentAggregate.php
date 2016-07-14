@@ -9,8 +9,8 @@ class CsvAssignmentAggregate extends AssignmentAggregate
 {
   public function prepareData(array $data)
   {
-    $paramData = Arr::extractColumns($data, $this->configAttrList->getIndexList());
-    $mergedData = Arr::mergeByColumnOnlyDifferent($paramData);
+    $assignmentData = Arr::extractColumns($data, $this->configAttrList->getIndexList());
+    $mergedData = Arr::mergeByColumnOnlyDifferent($assignmentData);
     $dividedData = $this->divide($mergedData);
     $diff = count($dividedData) > 0 ? Arr::getDiff($dividedData) : $dividedData;
 

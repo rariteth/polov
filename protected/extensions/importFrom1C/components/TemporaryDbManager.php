@@ -410,6 +410,19 @@ class TemporaryDbManager
     return Arr::indexBy($this->find(self::PRODUCT_OFFER_PARAMETER_TABLE, $criteria), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 
+  public function findWarehouses()
+  {
+    return $this->find(self::WAREHOUSE_TABLE, new CDbCriteria());
+  }
+
+  public function findRemainders(array $offersIdList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('offer_id', $offersIdList);
+
+    return $this->find(self::REST_TABLE, $criteria);
+  }
+
   private function find($table, $criteria, $groupByField = null)
   {
     $command = $this->builder->createFindCommand($table, $criteria);

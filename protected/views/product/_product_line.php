@@ -91,66 +91,28 @@
     </div>
   </div>
 
-  <?php /* ?>
-  <div class="callcenter-block">
-    <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
 
-    <table class="callcenter-table">
-      <tr>
-        <th></th>
-        <th>S/39 см</th>
-        <th>M/45 см</th>
-        <th>L/50 см</th>
-        <th>XL/55 см</th>
-        <th>XXL/55 см</th>
-        <th>XXXL/55 см</th>
-      </tr>
-      <tr>
-        <td>Магазин</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-      </tr>
-      <tr>
-        <td>Главный (MS)</td>
-        <td></td>
-        <td>1</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>Интернет-магазин</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>1</td>
-      </tr>
-      <tr>
-        <td>Орджоникидзе</td>
-        <td>5</td>
-        <td>1</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>Поставщики (сторонние поставщики)</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-      </tr>
-    </table>
-  </div>
-  <?php */ ?>
+  <?php if( $reminderList = $data->getRemainderList() ) {?>
+    <div class="callcenter-block">
+      <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
+      <table class="callcenter-table">
+        <tr>
+          <th></th>
+          <?php foreach($reminderList->getOffers() as $offer) {?>
+            <th><?php echo $offer->name;?></th>
+          <?php }?>
+        </tr>
+        <?php foreach($reminderList->getWarehouses() as $warehouse) {?>
+          <tr>
+            <td><?php echo $warehouse->getName();?></td>
+            <?php foreach($reminderList->getOffers() as $offer) {?>
+              <th><?php echo $reminderList->getAmount($warehouse, $offer)?></th>
+            <?php }?>
+          </tr>
+        <?php }?>
+        <tr>
+      </table>
+    </div>
+  <?php }?>
+ 
 </div>

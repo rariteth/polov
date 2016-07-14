@@ -59,6 +59,7 @@ return array_merge_recursive(array(
     'frontend.components.collection.*',
     'frontend.components.sitemap.*',
     'frontend.components.exceptions.*',
+    'frontend.components.remainders.*',
 
     'frontend.controllers.*',
     'frontend.controllers.behaviors.*',

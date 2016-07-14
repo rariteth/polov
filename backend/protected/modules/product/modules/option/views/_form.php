@@ -21,6 +21,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php echo $form->textFieldRow($model, 'sync_id'); ?>
+
+  <?php echo $form->textFieldRow($model, 'articul'); ?>
+
   <?php echo $form->textFieldRow($model, 'price'); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old'); ?>

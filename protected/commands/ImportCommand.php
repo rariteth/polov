@@ -56,26 +56,35 @@ class ImportCommand extends LoggingCommand
 
   protected function importFromCsv()
   {
-    /*    $clearTable = new ClearTable($this->logger);
-        $clearTable->clear = true;
-        $clearTable->clearTables = array(
-          '{{product}}',
-          '{{product_assignment}}',
-          '{{product_param}}',
-          '{{product_param_variant}}',
-          '{{product_tree_assignment}}',
-          '{{product_year}}',
-          '{{product_type}}',
-          '{{product_category}}',
-          '{{product_collection}}',
-          '{{product_param_name}}',
-          '{{product_offer_param}}',
-          '{{product_offer}}',
-        );
-        $clearTable->clear();*/
+    $clearTable = new ClearTable($this->logger);
+    $clearTable->clear = true;
+    $clearTable->clearTables = array(
+      '{{product}}',
+      '{{product_assignment}}',
+      '{{product_param}}',
+      '{{product_param_variant}}',
+      '{{product_tree_assignment}}',
+      '{{product_year}}',
+      '{{product_type}}',
+      '{{product_category}}',
+      '{{product_section}}',
+      '{{product_collection}}',
+      '{{product_param_name}}',
+      '{{product_offer_param}}',
+      '{{product_offer}}',
+    );
+    $clearTable->clear();
 
     $import = new ImportManager(new CsvImportConfig($this->logger));
     $import->run();
+
+    /*    $clearTable = new ClearTable($this->logger);
+    $clearTable->clear = true;
+    $clearTable->clearTables = array(
+      '{{product_offer_param}}',
+      '{{product_offer}}',
+    );
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvOfferImportConfig($this->logger));
     $import->run();

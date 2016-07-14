@@ -14,6 +14,9 @@ class ParameterWriter extends AbstractLogClass
 
   protected $parentIdField = 'product_id';
 
+  /**
+   * @var AssignmentContainer[]
+   */
   protected $assignment;
 
   protected $legacyParameters = array();

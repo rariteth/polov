@@ -135,4 +135,4 @@
 
 <?php $this->renderPartial('/_shop_features')?>
 
-<?php $this->renderPartial('/product/_seen')?>
+<?php //$this->renderPartial('/product/_seen')?>

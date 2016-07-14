@@ -22,7 +22,7 @@
           <div class="extended-m">
             <?php foreach($items as $item) { ?>
               <div class="selected-filter">
-                <span><?php echo $item->label?></span>
+                <span><?php echo isset($item->parent) ? $item->parent->label.': ' : ''?> <?php echo $item->label?></span>
                 <?php if( !$item->isDisabled() ) { ?>
                   <?php $item->renderRemoveButton('')?>
                 <?php } ?>

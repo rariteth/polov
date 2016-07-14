@@ -223,7 +223,7 @@ class Filter extends CComponent
       if( !($item instanceof FActiveRecord) )
         return null;
 
-      if( $element = $this->getElementByKey(strtolower(str_replace($this->modelClass, '', get_class($item)).'_id')) )
+      if( $element = $this->getElementByKey(strtolower(str_replace($this->modelClass, '', get_class($item)).'_id'), false) )
       {
         $element->disabled[$item->id] = $item->id;
       }
@@ -271,15 +271,17 @@ class Filter extends CComponent
 
   /**
    * @param $key
+   * @param bool|true $onlyActive
    *
    * @return FilterElement|null
    */
-  public function getElementByKey($key)
+  public function getElementByKey($key, $onlyActive = true)
   {
     foreach($this->elements as $element)
     {
-      if( $element->key == $key && count($element->getItems()) > 1 )
-        return $element;
+      if( $element->key == $key )
+        if( (count($element->getItems()) > 1 && $onlyActive) || $onlyActive === false )
+          return $element;
     }
 
     return null;

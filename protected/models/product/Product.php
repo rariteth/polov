@@ -174,8 +174,14 @@ class Product extends FActiveRecord
 
   public function getRemainderList()
   {
-    if( !isset($this->reminderList) )
+    if( !$this->isSetOffers() )
       return null;
+
+    if( !isset($this->reminderList) )
+    {
+      $remainderManager = new RemainderManager();
+      $this->reminderList = $remainderManager->createByOffers($this->getOffers());
+    }
 
     if( $this->reminderList->isEmpty() )
       return null;

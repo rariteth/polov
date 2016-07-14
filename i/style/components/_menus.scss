@@ -117,6 +117,12 @@
     > a:hover {
       color: $blue;
     }
+
+    &.active {
+      > a, > span {
+        color: $blue;
+      }
+    }
   }
 
   > li.auth-link {

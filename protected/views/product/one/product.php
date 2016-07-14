@@ -124,6 +124,8 @@
         </div>
       </div>
 
+      <?php $this->renderPartial('_remainders', array('data' => $model));?>
+
       <div class="product-card--action-buttons">
         <a href="" class="btn compare-btn"><span>В сравнение</span></a>
         <a href="" class="btn fav-btn"></a>

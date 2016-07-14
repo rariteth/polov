@@ -28,20 +28,26 @@
             </table>
           </div>
 
-          <?php /*
+
           <div class="params-section">
-            <div class="s27 light half-m">Рама, вилка</div>
+            <div class="s27 light half-m">Параметры продукта</div>
             <table class="params-table normal-m" id="card-params">
-              <?php foreach($parameters as $parameter) { ?>
+
+              <?php $go = false;?>
+              <?php foreach($model->metaData->columns as $column => $columnData) { ?>
+                <?php if( $column == '_delimiter_' ) $go = true;?>
+
+                <?php if( !$go && !in_array($column, array('name_full', 'name_1c', 'name_market', 'model'))) continue?>
               <tr>
-                <th><?php echo $parameter->name?>:</th>
-                <td><?php echo $parameter->value?></td>
+                <th><?php echo $column?>:</th>
+                <td><?php echo $model->{$column}?></td>
               </tr>
 
               <?php } ?>
             </table>
           </div>
 
+<?php /*
           <div class="params-section">
             <div class="s27 light half-m">Колеса</div>
             <table class="params-table normal-m" id="card-params">
@@ -53,7 +59,8 @@
               <?php } ?>
             </table>
           </div>
-          */ ?>
+
+ */?>
         </div>
 
         <?php /* if ( sizeof($parameters) > 5 ) { ?>

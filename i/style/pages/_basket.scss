@@ -372,8 +372,8 @@
 
       &.checked {
         border-color: $green;
-        color: $green;
-        background: $white;
+        color: $white;
+        background: $green;
 
         span:first-child {
           display: none;

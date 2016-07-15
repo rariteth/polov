@@ -37,7 +37,11 @@ class OrderController extends FController
 
     $orderForm = $this->processSubmitForm();
 
-    $this->renderPartial('second_step', array('form' => $orderForm, 'model' => $orderForm->model));
+    $this->renderPartial('second_step', array(
+      'form' => $orderForm,
+      'model' => $orderForm->model,
+      'deliveryTypes' => OrderDeliveryType::model()->findAll()
+    ));
   }
 
   public function actionThirdStep()

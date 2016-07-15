@@ -34,8 +34,12 @@ class ImportCommand extends LoggingCommand
   public function actionIndex()
   {
     //$this->importFrom1C();
+
     //$this->importFromTempTables();
-    $this->importFromCsv();
+
+    //$this->importProductsFromCsv();
+    $this->importOffersFromCsv();
+
     //$this->importImages();
   }
 
@@ -54,7 +58,7 @@ class ImportCommand extends LoggingCommand
     $import->run();
   }
 
-  protected function importFromCsv()
+  protected function importProductsFromCsv()
   {
     $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
@@ -77,14 +81,17 @@ class ImportCommand extends LoggingCommand
 
     $import = new ImportManager(new CsvImportConfig($this->logger));
     $import->run();
+  }
 
-    /*    $clearTable = new ClearTable($this->logger);
+  protected function importOffersFromCsv()
+  {
+    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();*/
+    $clearTable->clear();
 
     $import = new ImportManager(new CsvOfferImportConfig($this->logger));
     $import->run();
@@ -92,12 +99,12 @@ class ImportCommand extends LoggingCommand
 
   protected function importImages()
   {
-    $clearTable = new ClearTable($this->logger);
+    /*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product_img}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvImageImportConfig($this->logger));
     $import->run();

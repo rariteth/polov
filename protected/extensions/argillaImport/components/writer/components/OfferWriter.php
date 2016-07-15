@@ -42,9 +42,14 @@ class OfferWriter extends AbstractLogClass
   protected function prepareData($offer, $productId)
   {
     $data = array(
+      'id' => $offer['inner_id'],
       'product_id' => $productId,
       'name' => $offer['name'],
     );
+
+    Arr::insertIfExists($offer, $data, 'url');
+    Arr::insertIfExists($offer, $data, 'bitrix_product_id');
+    Arr::insertIfExists($offer, $data, 'articul');
 
     Arr::insertIfExists($offer, $data, 'price');
     Arr::insertIfExists($offer, $data, 'price_old');

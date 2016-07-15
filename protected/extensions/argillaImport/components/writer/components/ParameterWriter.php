@@ -222,6 +222,9 @@ class ParameterWriter extends AbstractLogClass
   {
     $attributes = array();
 
+    if( $parentId = $paramContainer->getParamGroup()->getId() )
+      $attributes['parent'] = $parentId;
+
     if( !empty($paramContainer->getParamNameSyncId()) )
     {
       $attributes['sync_id'] = $paramContainer->getParamNameSyncId();

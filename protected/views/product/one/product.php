@@ -73,7 +73,10 @@
       </div>
 
       <div class="normal-m group">
+
+        <?php if( $model->getFeatures() ) { ?>
         <a href="#" class="not-mobile fl product-features-link js-toggle-product-features active"><span>Показать особенности</span><span>Скрыть особенности</span></a>
+        <?php } ?>
 
         <?php if( $images = $model->getImages('gallery') ) { ?>
           <div class="text-center">
@@ -127,7 +130,7 @@
       <?php $this->renderPartial('_remainders', array('data' => $model));?>
 
       <div class="product-card--action-buttons">
-        <a href="" class="btn compare-btn"><span>В сравнение</span></a>
+        <?php echo $this->compare->buttonAdd($model, '<span>В сравнение</span>', array('class' => 'btn compare-btn'))?>
         <a href="" class="btn fav-btn"></a>
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>

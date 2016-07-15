@@ -66,7 +66,7 @@
 
   <?php if( $data->isCreditAvailable() ) { ?>
     <div class="product--credit-link">
-      <a href="#">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
+      <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
     </div>
   <?php } ?>
 

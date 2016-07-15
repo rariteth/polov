@@ -119,7 +119,7 @@
 <?php //$this->renderPartial('one/_responses')?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
-  <section class="gray-card-section mobile-toggler js-mobile-toggler" id="similar">
+  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
     <div class="wrapper level-1-paddings">
       <div class="h4 uppercase dark-gray mobile-toggler--caption">Похожие модели</div>
       <div class="mobile-toggler--body">
@@ -136,7 +136,7 @@
 <?php } ?>
 
 <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
-  <section class="gray-card-section mobile-toggler js-mobile-toggler" id="accessories">
+  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="accessories">
     <div class="wrapper level-1-paddings">
       <div class="h4 uppercase dark-gray mobile-toggler--caption">Аксессуары</div>
       <div class="mobile-toggler--body">

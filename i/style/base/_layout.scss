@@ -110,6 +110,12 @@
   }
 }
 
+@media only screen and (min-width: $mobile-width + 1px) {
+  .top-indent {
+    padding-top: 1rem;
+  }
+}
+
 
 // Position
 

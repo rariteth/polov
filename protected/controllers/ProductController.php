@@ -47,34 +47,49 @@ class ProductController extends FController
     return $this->currentPartition;
   }
 
-  public function actionCategories()
+  public function actionCategories($partition)
   {
-    $this->breadcrumbs = array('Производители');
-
-    $categories = ProductCategory::model()->findAll();
-
-    $this->render('categories', array('categories' => $categories));
-  }
-
-  public function actionCategory($category)
-  {
-    /**
-     * @var ProductCategory $model
-     */
-    $model = ProductCategory::model()->findByAttributes(array('url' => $category));
+    $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
 
     if( !$model )
+      throw new Http404Exception();
+
+    $this->breadcrumbs = array('Бренды');
+    $this->currentPartition = $model->id;
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $model->id);
+    $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
+
+    $this->render('categories/categories', array(
+      'model' => $model,
+      'categories' => ProductCategory::model()->sortByLetters($categories),
+    ));
+  }
+
+  public function actionCategory($partition, $category)
+  {
+    /**
+     * @var ProductPartition $modelPartition
+     * @var ProductCategory $modelCategory
+     */
+    $modelPartition = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $modelCategory = ProductCategory::model()->findByAttributes(array('url' => $category));
+
+    if( !$modelPartition || !$modelCategory )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->currentPartition = $modelPartition->id;
     $this->breadcrumbs = array(
-      'Производители' => $this->createUrl('product/categories'),
-      $model->name,
+      'Бренды' => $this->createUrl('product/categories'),
+      $modelCategory->name,
     );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('a.category_id', $model->id);
+    $criteria->compare('a.partition_id', $modelPartition->id);
+    $criteria->compare('a.category_id', $modelCategory->id);
 
-    $this->renderPage(array($model), $criteria);
+    $this->renderPage(array($modelCategory, $modelPartition), $criteria);
   }
 
   public function actionPartition($partition)

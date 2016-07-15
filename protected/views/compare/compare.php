@@ -19,6 +19,7 @@
   </div>
 
   <div class="compare extended-m js-compare">
+    <?php if( isset($selectedSection) ) {?>
     <div class="compare-tabs">
       <span class="compare-tabs-caption">Что сравниваем?</span>
       <ul>
@@ -31,7 +32,13 @@
         <?php } ?>
       </ul>
     </div>
+    <?php } else { ?>
+      <div class="text-container infopage-text-container extended-m wrapper level-1-paddings">
+        <?php echo $this->textBlockRegister('Нет товаров в сравнении', 'Нет товаров для сравнения', null);?>
+      </div>
+    <?php } ?>
 
+    <?php if( isset($selectedSection) ) {?>
     <div class="compare-header">
       <div class="wrapper">
         <div class="group">
@@ -91,5 +98,6 @@
         </table>
       </div>
     </div>
+    <?php } ?>
   </div>
 </div>

@@ -129,6 +129,7 @@ class FCompare extends FCollectionUI
       $.fn.collection('{$this->keyCollection}').send({
         'action' : 'changeTab',
         'data' : $(this).data(),
+        'afterAjaxScript' : function(element, data, action, response) {initCompare()}
       });
     });");
   }

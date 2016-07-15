@@ -105,6 +105,7 @@
 
 .header {
   position: relative;
+  z-index: 2000;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     height: $header-height;

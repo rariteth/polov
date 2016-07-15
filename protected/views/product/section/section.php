@@ -13,6 +13,18 @@
   </div>
 </div>
 
+<div class="wrapper categories-list normal-m">
+  <a href="">Горные</a>
+  <a href="">Городские</a>
+  <a href="">Женские</a>
+  <a href="">Детские/Подростковые</a>
+  <a href="">Универсальные</a>
+  <a href="">Гоночные</a>
+  <a href="">Складные</a>
+  <a href="">Фэтбайки</a>
+  <a href="">Уцененные велосипеды</a>
+</div>
+
 <?php if( !empty($banners) ) { ?>
   <div class="not-mobile index-action-links normal-m">
     <div class="wrapper group">

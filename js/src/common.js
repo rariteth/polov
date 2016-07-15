@@ -677,9 +677,9 @@
         $('.compare-body tr').each(function(index) {
           // if ( index == 0 ) return; // Для шапки таблицы сравнение пропускаем
           var $self = $(this),
-              $cells = $self.find('td:not(.compare-table-icon):not(.compare-table-caption)'),
+              $cells = $self.find('td:not(.compare-table-icon):not(.compare-table-caption):not(.dummy)'),
               different = false;
-          for ( var i = 1; i < $cells.length - 1; i++ ) {
+          for ( var i = 1; i < $cells.length; i++ ) {
             if ( $( $cells[0] ).text() != $( $cells[i] ).text() ) {
               different = true;
               break;

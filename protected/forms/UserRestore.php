@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form recovery-form m35',
+  'class' => 'form two-columns-form callback-form restore-form centered-form m30',
 
   'elements' => array(
     'email'  => array('type' => 'text')
@@ -10,7 +10,7 @@ return array(
     'submit' => array(
       'type' => 'submit',
       'value' => 'Восстановить',
-      'class'  => 'btn red-contour-btn rounded-btn h31btn p25btn opensans s15 bb uppercase'
+      'class' => 'btn green-btn h31btn p12btn s18 uppercase medium',
     ),
   )
 );

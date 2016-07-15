@@ -10,8 +10,11 @@
 #structure {
   margin: auto;
   position: relative;
-  min-height: 100%;
   overflow-x: hidden;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    min-height: 100%;
+  }
 }
 
 #content {

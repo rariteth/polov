@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form two-columns-form callback-form',
+  'class' => 'form two-columns-form callback-form centered-form',
 
   'layout' => "{title}\n{errors}\n{elements}{description}\n<div class=\"form-submit\">{buttons}</div>\n",
 
@@ -20,7 +20,7 @@ return array(
       'id' => 'popup-remember',
       'label' => 'Запомнить меня',
       'type' => 'checkbox',
-      'layout' => '<div class="nofloat form-hint"><div class="remember-me-box">{input}{label}</div><div class="right"><a href="'.Yii::app()->createUrl('user/restore').'">Забыли пароль?</a></div></div>'
+      'layout' => '<div class="form-row"><div class="form-label"></div><div class="form-field s14"><div class="fl">{input}{label}</div><div class="fr"><a href="'.Yii::app()->createUrl('user/restore').'">Забыли пароль?</a></div></div></div>'
     ),
   ),
 

@@ -39,12 +39,14 @@
         text-decoration: none;
         padding: 0 7px;
         min-width: 168px;
+        cursor: pointer;
       }
 
       &.active {
         > a, > span {
           background: transparent;
           color: #5d5d5d;
+          cursor: default;
         }
       }
     }
@@ -227,6 +229,10 @@
           clear: left;
         }
       }
+    }
+
+    .dummy {
+      border: none;
     }
 
     @media only screen and (max-width: $small-mobile-width) {

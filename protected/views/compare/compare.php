@@ -57,8 +57,6 @@
               'itemsCssClass' => 'vitrine compare',
               'dataProvider' => $productsDataProvider,
               'itemView' => '/product/_product_block_compare',
-              'columnsCount' => 5,
-              'productDummy' => '<div class="product product-dummy"></div>',
             ))?>
           </div>
         </div>
@@ -84,6 +82,10 @@
                   <td><?php echo isset($productParameter) && !empty($productParameter->value) ? $productParameter->value : ''?></td>
                 <?php } ?>
               <?php } ?>
+
+              <td class="dummy"></td>
+              <td class="dummy"></td>
+              <td class="dummy"></td>
             </tr>
           <?php } ?>
         </table>

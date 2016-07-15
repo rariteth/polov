@@ -603,108 +603,112 @@
   // Compare tables
   // --------------
 
-  $('.js-compare').each(function() {
-    // Выравниваем высоту ячеек в таблицах сравнения
-    var $self = $(this),
-        $compareHeaderRows = $self.find('.params-half tr'),
-        $compareBodyRows = $self.find('.values-half tr'),
-        $panel = $self.closest('.tabs-panel'),
-        $compareBody = $('.compare-body'),
-        isHidden = false;
-    if ( $panel.is(':hidden') ) {
-      $panel.show();
-      isHidden = true;
-    }
-    // $compareHeaderRows.each(function(index) {
-    //   var $cells = $(this).add( $compareBodyRows.filter(':eq(' + index + ')') ).find('td'),
-    //       maxHeight = Math.max.apply(null, $cells.map(function() { return $(this).outerHeight() }));
-    //   $cells.innerHeight( maxHeight );
-    // });
-    if ( isHidden ) {
-      $panel.hide();
-    }
+  window.initCompare = function() {
+    $('.js-compare').each(function() {
+      // Выравниваем высоту ячеек в таблицах сравнения
+      var $self = $(this),
+          $compareHeaderRows = $self.find('.params-half tr'),
+          $compareBodyRows = $self.find('.values-half tr'),
+          $panel = $self.closest('.tabs-panel'),
+          $compareBody = $('.compare-body'),
+          isHidden = false;
+      if ( $panel.is(':hidden') ) {
+        $panel.show();
+        isHidden = true;
+      }
+      // $compareHeaderRows.each(function(index) {
+      //   var $cells = $(this).add( $compareBodyRows.filter(':eq(' + index + ')') ).find('td'),
+      //       maxHeight = Math.max.apply(null, $cells.map(function() { return $(this).outerHeight() }));
+      //   $cells.innerHeight( maxHeight );
+      // });
+      if ( isHidden ) {
+        $panel.hide();
+      }
 
-    // Горизонтальный скролл
-    // $self.find('.values-half').perfectScrollbar({
-    //   useBothWheelAxes: true,
-    //   suppressScrollY: true
-    // });
+      // Горизонтальный скролл
+      // $self.find('.values-half').perfectScrollbar({
+      //   useBothWheelAxes: true,
+      //   suppressScrollY: true
+      // });
 
-    // Карусель
-    var carouselSize = 4;
+      // Карусель
+      var carouselSize = 4;
 
-    if ( IS_SMALL_NOTEBOOK_WIDTH() ) {
-      carouselSize = 3;
-    } else if ( IS_TABLET_WIDTH() || IS_MOBILE_WIDTH() ) {
-      carouselSize = 2;
-    }
+      if ( IS_SMALL_NOTEBOOK_WIDTH() ) {
+        carouselSize = 3;
+      } else if ( IS_TABLET_WIDTH() || IS_MOBILE_WIDTH() ) {
+        carouselSize = 2;
+      }
 
-    var compareCarousel = $self.find('.values-half .vitrine').tosrus({
-      effect: 'slide',
+      var compareCarousel = $self.find('.values-half .vitrine').tosrus({
+        effect: 'slide',
 
-      // buttons: {
-      //   next: '#card-gallery-prev',
-      //   prev: '#card-gallery-next'
-      // },
+        // buttons: {
+        //   next: '#card-gallery-prev',
+        //   prev: '#card-gallery-next'
+        // },
 
-      slides: {
-        visible: carouselSize,
-        slide: 1
+        slides: {
+          visible: carouselSize,
+          slide: 1
+        }
+      });
+
+      compareCarousel.bind('sliding.tos', function(e, index) {
+        $compareBody.find('tr').each(function() {
+          var $row = $(this).find('td:not(.compare-table-icon):not(.compare-table-caption)');
+          $row.hide().slice(index, index + carouselSize).show();
+        });
+      });
+
+      // Показ всех параметров
+      $('.js-compare-params-all').click(function() {
+        $('.toggle-compare-params').removeClass('active');
+        $(this).addClass('active');
+
+        $('.compare-body tr').stop(true, true).fadeIn();
+      });
+
+      // Показ только различающихся параметров
+      $('.js-compare-params-different').click(function() {
+        $('.toggle-compare-params').removeClass('active');
+        $(this).addClass('active');
+
+        $('.compare-body tr').each(function(index) {
+          // if ( index == 0 ) return; // Для шапки таблицы сравнение пропускаем
+          var $self = $(this),
+              $cells = $self.find('td:not(.compare-table-icon):not(.compare-table-caption)'),
+              different = false;
+          for ( var i = 1; i < $cells.length - 1; i++ ) {
+            if ( $( $cells[0] ).text() != $( $cells[i] ).text() ) {
+              different = true;
+              break;
+            }
+          }
+          if ( !different ) {
+            $self.stop(true, true).fadeOut();
+          }
+        });
+      });
+
+      if ( $WINDOW.width() > TABLET_WIDTH ) {
+        var $compareHeader = $('.compare-header'),
+            compareHeaderOffset = $compareHeader.offset().top;
+
+        $WINDOW.scroll(function() {
+          var scrollTop = $WINDOW.scrollTop();
+
+          if ( scrollTop > compareHeaderOffset ) {
+            $compareHeader.addClass('fixed');
+          } else {
+            $compareHeader.removeClass('fixed');
+          }
+        });
       }
     });
+  }
 
-    compareCarousel.bind('sliding.tos', function(e, index) {
-      $compareBody.find('tr').each(function() {
-        var $row = $(this).find('td:not(.compare-table-icon):not(.compare-table-caption)');
-        $row.hide().slice(index, index + carouselSize).show();
-      });
-    });
-
-    // Показ всех параметров
-    $('.js-compare-params-all').click(function() {
-      $('.toggle-compare-params').removeClass('active');
-      $(this).addClass('active');
-
-      $('.compare-body tr').stop(true, true).fadeIn();
-    });
-
-    // Показ только различающихся параметров
-    $('.js-compare-params-different').click(function() {
-      $('.toggle-compare-params').removeClass('active');
-      $(this).addClass('active');
-
-      $('.compare-body tr').each(function(index) {
-        // if ( index == 0 ) return; // Для шапки таблицы сравнение пропускаем
-        var $self = $(this),
-            $cells = $self.find('td:not(.compare-table-icon):not(.compare-table-caption)'),
-            different = false;
-        for ( var i = 1; i < $cells.length - 1; i++ ) {
-          if ( $( $cells[0] ).text() != $( $cells[i] ).text() ) {
-            different = true;
-            break;
-          }
-        }
-        if ( !different ) {
-          $self.stop(true, true).fadeOut();
-        }
-      });
-    });
-
-    if ( $WINDOW.width() > TABLET_WIDTH ) {
-      var $compareHeader = $('.compare-header'),
-          compareHeaderOffset = $compareHeader.offset().top;
-
-      $WINDOW.scroll(function() {
-        var scrollTop = $WINDOW.scrollTop();
-
-        if ( scrollTop > compareHeaderOffset ) {
-          $compareHeader.addClass('fixed');
-        } else {
-          $compareHeader.removeClass('fixed');
-        }
-      });
-    }
-  });
+  initCompare();
 
 
   // Basket float block

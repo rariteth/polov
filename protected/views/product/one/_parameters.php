@@ -16,10 +16,14 @@
 
       <div class="mobile-toggler--body">
         <div class="params-container normal-m">
+          <?php if( $part = Arr::divide($parameters, 2) ) { ?>
+          <?php foreach($part as $i => $params) { ?>
           <div class="params-section">
+            <?php if( $i == 0 ) { ?>
             <div class="s27 light half-m">Общие характеристики</div>
+            <?php } ?>
             <table class="params-table normal-m" id="card-params">
-              <?php foreach($parameters as $parameter) { ?>
+              <?php foreach($params as $parameter) { ?>
               <tr>
                 <th><?php echo $parameter->name?>:</th>
                 <td><?php echo $parameter->value?></td>
@@ -27,40 +31,8 @@
               <?php } ?>
             </table>
           </div>
-
-
-          <div class="params-section">
-            <div class="s27 light half-m">Параметры продукта</div>
-            <table class="params-table normal-m" id="card-params">
-
-              <?php $go = false;?>
-              <?php foreach($model->metaData->columns as $column => $columnData) { ?>
-                <?php if( $column == '_delimiter_' ) $go = true;?>
-
-                <?php if( !$go && !in_array($column, array('name_full', 'name_1c', 'name_market', 'model'))) continue?>
-              <tr>
-                <th><?php echo $column?>:</th>
-                <td><?php echo $model->{$column}?></td>
-              </tr>
-
-              <?php } ?>
-            </table>
-          </div>
-
-<?php /*
-          <div class="params-section">
-            <div class="s27 light half-m">Колеса</div>
-            <table class="params-table normal-m" id="card-params">
-              <?php foreach($parameters as $parameter) { ?>
-              <tr>
-                <th><?php echo $parameter->name?>:</th>
-                <td><?php echo $parameter->value?></td>
-              </tr>
-              <?php } ?>
-            </table>
-          </div>
-
- */?>
+          <?php } ?>
+          <?php } ?>
         </div>
 
         <?php /* if ( sizeof($parameters) > 5 ) { ?>

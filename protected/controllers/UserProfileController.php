@@ -187,11 +187,11 @@ class UserProfileController extends FController
         'url' => array('userProfile/data'),
         'itemOptions' => array('class' => 'profile-data-icon')
       ),
-      array(
+      /*array(
         'label' => 'Документы и счета',
         'url' => '',
         'itemOptions' => array('class' => 'profile-documents-icon')
-      ),
+      ),*/
     );
 
     return $menu;

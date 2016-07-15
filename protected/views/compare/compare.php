@@ -21,13 +21,15 @@
   <div class="compare extended-m js-compare">
     <div class="compare-tabs">
       <span class="compare-tabs-caption">Что сравниваем?</span>
-      <?php if( $groups = $this->compare->getGroups() ) { ?>
       <ul>
-        <?php foreach($groups as $i => $group) { ?>
-        <li<?php echo $i==3 ? ' class="active"' : ''?>><span><?php echo $group->name?> <span class="counter"><?php echo $this->compare->countAmountByGroup($group->id)?></span></span></li>
+        <?php foreach($this->compare->getGroups() as $group) {?>
+          <?php echo $this->compare->buttonChangeTab(
+            $group->name.' <span class="counter">'.$this->compare->countAmountByGroup($group->id).'</span>',
+            $group->id,
+            array('class' => $selectedSection->id == $group->id ? 'active' : '')
+          )?>
         <?php } ?>
       </ul>
-      <?php } ?>
     </div>
 
     <div class="compare-header">

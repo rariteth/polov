@@ -292,3 +292,16 @@ $label-width: 180px;
     }
   }
 }
+
+.errorSummary {
+  margin-bottom: 1rem;
+  border: 1px solid $warning-color;
+  color: $warning-color;
+  padding: 5px 10px;
+  font-size: .88rem;
+  line-height: 1.2;
+
+  li {
+    list-style-position: inside;
+  }
+}

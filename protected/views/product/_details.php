@@ -88,10 +88,12 @@
         <?php echo ViewHelper::getFastOrderButton($data)?>
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
+      <?php if( $data->isCreditAvailable() ) { ?>
       <div class="product-details--buttons">
-        <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>
-        <a href="" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>
+        <a href="#" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></span></a>
+        <?php /*<a href="#" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>*/?>
       </div>
+      <?php } ?>
     </div>
 
     <div class="vertical-group">

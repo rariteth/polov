@@ -219,21 +219,25 @@
           <div class="product-card--delivery-block">
             <div class="group credit-info">
               <div class="item l-main">
+                <?php if( $model->isCreditAvailable() ) { ?>
                 <div class="item--icon">
                   <span><img src="/i/card-icon-credit.png" alt="" /></span>
                 </div>
                 <div class="item--text">
-                  <a href="">Кредит</a> от 10 000 руб.
+                  <a href="#">Кредит</a> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
                 </div>
+                <?php } ?>
               </div>
 
               <div class="item r-main">
+                <?php /* ?>
                 <div class="item--icon">
                   <span><img src="/i/card-icon-instalments.png" alt="" /></span>
                 </div>
                 <div class="item--text">
                   <a href="">Рассрочка</a> от 10 000 руб.
                 </div>
+                <?php */ ?>
               </div>
             </div>
 

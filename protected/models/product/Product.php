@@ -189,4 +189,13 @@ class Product extends FActiveRecord
     return $this->reminderList;
   }
 
+  public function isCreditAvailable()
+  {
+    return $this->getPrice() > 3000;
+  }
+
+  public function getCreditPrice()
+  {
+    return $this->getPrice() * 0.1;
+  }
 }

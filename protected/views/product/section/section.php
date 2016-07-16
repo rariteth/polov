@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var array $types
+ * @var ProductType[] $types
  * @var DataProviderList $dataProviderList
  * @var array $tags
  */
@@ -11,6 +11,18 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
+</div>
+
+<div class="wrapper categories-list normal-m">
+  <a href="">Горные</a>
+  <a href="">Городские</a>
+  <a href="">Женские</a>
+  <a href="">Детские/Подростковые</a>
+  <a href="">Универсальные</a>
+  <a href="">Гоночные</a>
+  <a href="">Складные</a>
+  <a href="">Фэтбайки</a>
+  <a href="">Уцененные велосипеды</a>
 </div>
 
 <?php if( !empty($banners) ) { ?>
@@ -30,28 +42,30 @@
 <div class="light-gray-body mobile-white-body">
   <div class="wrapper">
 
-    <?php foreach($types as $typeId => $type) { ?>
-      <?php if( $dataProvider = $dataProviderList->getDataProvider($typeId) ) { ?>
+    <?php foreach($types as $type) { ?>
+      <?php if( $dataProvider = $dataProviderList->getDataProvider($type->id) ) { ?>
 
       <section class="bikes-category">
         <div class="bikes-category--header">
           <div class="caption-half">
+            <?php if( $image = $type->image ) { ?>
             <div class="bikes-category--pic">
-              <img src="/i/bikes-cat-1.png" alt="" />
+              <img src="<?php echo $type->image?>" alt="" />
             </div>
+            <?php } ?>
             <div class="bikes-category--caption">
-              <?php echo $type['label'];?>
+              <?php echo $type->name;?>
             </div>
             <div class="bikes-category--link">
-              <?php echo CHtml::link('Все модели', $type['url'])?>
+              <?php echo CHtml::link('Все модели', array('product/type', 'type' => $type->url))?>
             </div>
           </div>
 
-          <?php if( !empty($tags[$typeId]) ) { ?>
+          <?php if( !empty($tags[$type->id]) ) { ?>
           <div class="tags-half">
             <div class="inner">
               Популярные запросы:
-              <?php foreach($tags[$typeId] as $tag) { ?>
+              <?php foreach($tags[$type->id] as $tag) { ?>
                 <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag['id']))?>"><?php echo $tag['name']?></a>
               <?php } ?>
               <?php /*?><a href="" class="more-tags js-more-tags">Еще...</a><?php */?>

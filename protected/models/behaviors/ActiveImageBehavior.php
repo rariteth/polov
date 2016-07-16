@@ -96,10 +96,10 @@ class ActiveImageBehavior extends SBehavior
   }
 
   /**
-   * Возвращает галерею изображений
+   * Р’РѕР·РІСЂР°С‰Р°РµС‚ РіР°Р»РµСЂРµСЋ РёР·РѕР±СЂР°Р¶РµРЅРёР№
    *
-   * @param FActiveImage|null $excludeImage - исключить изображение
-   * @param array $types - доступные типы
+   * @param FActiveImage|null $excludeImage - РёСЃРєР»СЋС‡РёС‚СЊ РёР·РѕР±СЂР°Р¶РµРЅРёРµ
+   * @param array $types - РґРѕСЃС‚СѓРїРЅС‹Рµ С‚РёРїС‹
    *
    * @return FActiveImage[]
    */

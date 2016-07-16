@@ -14,7 +14,7 @@
   </div>
 
   <div class="normal-m">
-    <a href="#" class="btn dark-gray-btn h33btn p12btn exit-btn s14 uppercase">Выход</a>
+    <a href="<?php echo $this->createUrl('user/logout')?>" class="btn dark-gray-btn h33btn p12btn exit-btn s14 uppercase">Выход</a>
   </div>
 
   <div class="subscribe-block">

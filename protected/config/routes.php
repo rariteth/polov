@@ -17,7 +17,7 @@ return array(
   'xmlExport' => array('xmlExport/index', 'pattern' => '<id:\w+>_xml', 'shouldRemember' => false),
 
   // info
-  'info' => array('info/index', 'pattern' => 'info/<url:[\w\-]+>', 'urlSuffix' => '.html'),
+  'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),
 
   // contacts
   'contact' => array('contact/index', 'pattern' => 'contacts'),
@@ -81,7 +81,8 @@ return array(
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productSelection' => array('product/selection', 'pattern' => 'selection'),
-  'productCategories' => array('product/categories', 'pattern' => 'categories'),
+  'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
+  'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>'),
   'productSections'  => array('product/sections',  'pattern' => 'sections'),
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
 
@@ -89,7 +90,6 @@ return array(
   'productOne' => array('product/one', 'pattern' => '<url:\w+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
-  'productCategory' => array('product/category', 'class' => 'DBRule', 'pattern' => '<category:\w+>', 'models' => array('category' => 'ProductCategory')),
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:\w+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
 
   // news

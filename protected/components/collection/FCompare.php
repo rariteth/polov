@@ -84,7 +84,7 @@ class FCompare extends FCollectionUI
     $htmlOptions['class'] = empty($htmlOptions['class']) ? $this->classChangeTab : $htmlOptions['class'].' '.$this->classChangeTab;
     $htmlOptions['data-id'] = $groupId;
 
-    return CHtml::link($text, '#', $htmlOptions);
+    return CHtml::tag('li', $htmlOptions, CHtml::tag('span', array(), $text));
   }
 
   public function buttonRemove($element, $text = '', $htmlOptions = array(), $confirm = true)
@@ -124,13 +124,13 @@ class FCompare extends FCollectionUI
 
   protected function registerButtonChangeTabScript()
   {
-    $this->registerScript("$('body').on('click', '.{$this->classChangeTab}', function(e){
+    $this->registerScript("$('body').on('click', '.{$this->classChangeTab}:not(.active)', function(e){
       e.preventDefault();
-
       $.fn.collection('{$this->keyCollection}').send({
-          'action' : 'changeTab',
-          'data' : $(this).data(),
-        });
+        'action' : 'changeTab',
+        'data' : $(this).data(),
+        'afterAjaxScript' : function(element, data, action, response) {initCompare()}
+      });
     });");
   }
 }

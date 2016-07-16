@@ -12,7 +12,18 @@
 
       <div class="menu horizontal-menu top-menu fr">
         <ul>
-          <li class="auth-link"><a href="">Авторизация</a></li>
+          <?php if( Yii::app()->user->isGuest ) { ?>
+            <li class="auth-link"><a href="<?php echo $this->createUrl('user/login')?>">Авторизация</a></li>
+          <?php } else { ?>
+            <li class="auth-link">
+              <a href="<?php echo $this->createUrl('user/data'); ?>">
+                <span class="username"><?php echo Yii::app()->user->profile->name?></span>
+              </a>
+            </li>
+            <li>
+              <a href="<?php echo $this->createUrl('user/logout') ?>" class="hd-login-btn"><span>Выйти</span></a>
+            </li>
+          <?php } ?>
         </ul>
       </div>
 
@@ -56,7 +67,7 @@
         </div>
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--search-link"></a>
-        <a href="" class="header--compare-link"></a>
+        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--compare-link"></a>
 
         <?php $this->renderOverride('_basket_header');?>
       </div>

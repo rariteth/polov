@@ -58,15 +58,17 @@
 
   <div class="text-center">
     <?php if($data->dump == ProductDump::NOT_AVAILABLE) { ?>
-      <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn one-click-btn'], 'Купить'); ?>
+      <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn one-click-btn'], 'Заказать'); ?>
     <?php } else { ?>
       <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
     <?php } ?>
   </div>
 
-  <div class="product--credit-link">
-    <a href="">Кредит от 100 000 руб.</a>
-  </div>
+  <?php if( $data->isCreditAvailable() ) { ?>
+    <div class="product--credit-link">
+      <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
+    </div>
+  <?php } ?>
 
   <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
   <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>

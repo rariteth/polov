@@ -3,6 +3,10 @@
 
 .profile-section {
   padding: 1rem 0;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    min-height: calc(100vh - 560px);
+  }
 }
 
 .profile-form {

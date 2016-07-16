@@ -7,82 +7,97 @@
  * @var ProductSection|FCollectionElement $selectedSection
  */
 ?>
+
 <?php $this->compare->ajaxUpdate('js-compare-wrapper')?>
+
 <div id="js-compare-wrapper">
-  <div class="wrapper">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-
-    <div class="nofloat m15">
-      <h1 class="uppercase white left"><?php echo Yii::app()->meta->setHeader('Сравнение')?></h1>
-
-      <?php if( isset($selectedSection) ) {?>
-        <div class="compare-tabs-list no-overflow">
-          <?php foreach($this->compare->getGroups() as $group) {?>
-            <?php echo $this->compare->buttonChangeTab(
-                $group->name.' ('.$this->compare->countAmountByGroup($group->id).')',
-                $group->id,
-                array('class' => $selectedSection->id == $group->id ? 'active' : '')
-              )?>
-          <?php }?>
-        </div>
-      <?php } else {?>
-        <?php echo $this->textBlockRegister('Нет товаров в сравнении', 'Нет товаров для сравнения', null);?>
-      <?php }?>
+  <div class="wrapper level-1-paddings">
+    <div class="normal-m">
+      <?php $this->renderPartial('/_breadcrumbs');?>
     </div>
+    <h1 class="h1 extended-m"><?php echo Yii::app()->meta->setHeader('Сравнение товаров')?></h1>
+  </div>
+
+  <div class="compare extended-m js-compare">
     <?php if( isset($selectedSection) ) {?>
-      <div class="nofloat">
-        <div class="compare-header-wrapper">
-          <div class="compare-header compare-content">
-            <div class="compare-content-inner">
-              <?php
-                $this->widget('FListView', array(
-                  'htmlOptions' => array('class' => 'vitrine'),
-                  'dataProvider' => $productsDataProvider,
-                  'itemView' => '/product/_product_block',
-                  'columnsCount' => 5,
-                  'productDummy' => '<div class="product dummie"></div>',
-                  'skin' => 'compare'
-                ));
-              ?>
-            </div>
-          </div>
-        </div>
+    <div class="compare-tabs">
+      <span class="compare-tabs-caption">Что сравниваем?</span>
+      <ul>
+        <?php foreach($this->compare->getGroups() as $group) {?>
+          <?php echo $this->compare->buttonChangeTab(
+            $group->name.' <span class="counter">'.$this->compare->countAmountByGroup($group->id).'</span>',
+            $group->id,
+            array('class' => $selectedSection->id == $group->id ? 'active' : '')
+          )?>
+        <?php } ?>
+      </ul>
+    </div>
+    <?php } else { ?>
+      <div class="text-container infopage-text-container extended-m wrapper level-1-paddings">
+        <?php echo $this->textBlockRegister('Нет товаров в сравнении', 'Нет товаров для сравнения', null);?>
       </div>
-    <?php }?>
-  </div>
+    <?php } ?>
 
-  <?php if( isset($selectedSection) ) {?>
-    <div class="white-body pre-footer">
-    <div class="wrapper">
-      <div class="nofloat">
-        <div class="compare-body">
-          <table class="zero compare-table compare-table-header">
-            <?php foreach($parametersCompare as $parameterCompare) {?>
-              <tr><td><span><?php echo $parameterCompare->name?></span></td></tr>
-            <?php }?>
-          </table>
+    <?php if( isset($selectedSection) ) {?>
+    <div class="compare-header">
+      <div class="wrapper">
+        <div class="group">
+          <div class="compare-table params-half">
+            <table>
+              <tr>
+                <th colspan="2">
+                  <div class="text-left fl">
+                    <div class="text-center m20">
+                      <a href="" class="btn dark-gray-btn s14 medium p20btn h33btn">Удалить все</a>
+                    </div>
+                    <div class="s14 bb half-m">Характеристики сравнения:</div>
+                    <span class="toggle-compare-params active js-compare-params-all">Все</span>
+                    <span class="toggle-compare-params js-compare-params-different">Различающиеся</span>
+                  </div>
+                </th>
+              </tr>
+            </table>
+          </div>
 
-          <div class="compare-content">
-            <div class="compare-content-inner">
-              <table class="zero compare-table compare-table-body">
-                <?php foreach($parametersCompare as $parameterCompare) {?>
-                  <tr>
-                    <?php foreach($productsDataProvider->getData() as $product) {?>
-                      <td><span>
-                        <?php foreach($product->parameters as $productParameter) {?>
-                          <?php if( $parameterCompare->id !== $productParameter->id ) continue;?>
-                          <?php echo isset($productParameter) && !empty($productParameter->value) ? $productParameter->value : ''?>
-                        <?php }?>
-                      </span></td>
-                    <?php }?>
-                  </tr>
-                <?php }?>
-              </table>
-            </div>
+          <div class="compare-table values-half">
+            <?php $this->widget('FListView', array(
+              'itemsCssClass' => 'vitrine compare',
+              'dataProvider' => $productsDataProvider,
+              'itemView' => '/product/_product_block_compare',
+            ))?>
           </div>
         </div>
       </div>
     </div>
+    <div class="compare-header-placeholder"></div>
+
+    <div class="wrapper compare-body">
+      <div class="compare-table">
+        <table>
+          <?php foreach($parametersCompare as $parameterCompare) { ?>
+            <tr>
+              <td class="compare-table-icon">
+                <?php if( ($file = 'f/images/param-icon-'.$parameterCompare->id.'.png') && file_exists($file) ) { ?>
+                <img src="<?php echo $file?>" alt="" />
+                <?php } ?>
+              </td>
+              <td class="compare-table-caption"><?php echo $parameterCompare->name?>:</td>
+
+              <?php foreach($productsDataProvider->getData() as $product) {?>
+                <?php foreach($product->parameters as $productParameter) {?>
+                  <?php if( $parameterCompare->id !== $productParameter->id ) continue;?>
+                  <td><?php echo isset($productParameter) && !empty($productParameter->value) ? $productParameter->value : ''?></td>
+                <?php } ?>
+              <?php } ?>
+
+              <td class="dummy"></td>
+              <td class="dummy"></td>
+              <td class="dummy"></td>
+            </tr>
+          <?php } ?>
+        </table>
+      </div>
+    </div>
+    <?php } ?>
   </div>
-  <?php }?>
 </div>

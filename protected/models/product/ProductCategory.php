@@ -87,4 +87,17 @@ class ProductCategory extends FActiveRecord
       'collections' => array(self::HAS_MANY, 'ProductCollection', array('src_id' => 'id'), 'through' => 'assignment', 'condition' => 'src = "collection"'),
     );
   }
+
+  public function sortByLetters(array $categories)
+  {
+    $result = array();
+    usort($categories, function($a, $b){
+      return strcmp($a->name, $b->name);
+    });
+
+    foreach($categories as $category)
+      Arr::push($result, mb_substr($category->name, 0, 1), $category);
+
+    return $result;
+  }
 }

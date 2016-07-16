@@ -7,6 +7,7 @@ return array(
   'elements' => array(
 
     'payment_type_id' => array(
+      'layout' => '<div class="form-row">{input}</div>',
       'template' => '<div class="payment-input text-label">{input}{label}</div>',
       'separator' => '',
       'type' => 'radiolist',
@@ -14,8 +15,8 @@ return array(
       'class' => 'hidden'
     ),
 
-
     'system_payment_type_id' => array(
+      'layout' => '<div class="form-row">{input}</div>',
       'template' => '<div class="payment-input">{input}{label}</div> ',
       'class' => 'hidden',
       'separator' => '',

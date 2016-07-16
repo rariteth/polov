@@ -33,7 +33,7 @@
             <div class="price">
               <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>')?>
             </div>
-            <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
+            <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
               <a href="" class="green s14 bb gift-link">+ подарок на 2 000 руб.</a>
             <?php } ?>
           </div>

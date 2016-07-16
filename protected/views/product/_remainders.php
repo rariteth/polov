@@ -10,7 +10,7 @@
       <tr>
         <th></th>
         <?php foreach($reminderList->getOffers() as $offer) {?>
-          <th><?php echo $offer->name;?></th>
+          <th><?php echo $offer->getName();?></th>
         <?php }?>
       </tr>
       <?php foreach($reminderList->getWarehouses() as $warehouse) {?>

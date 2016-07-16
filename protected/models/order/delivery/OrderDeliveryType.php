@@ -15,6 +15,7 @@
  * @property int $id
  * @property string $name
  * @property int $position
+ * @property string $short_text
  * @property string $notice
  * @property string $minimal_price
  * @property string $price

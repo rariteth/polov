@@ -40,7 +40,8 @@ class OrderController extends FController
     $this->renderPartial('second_step', array(
       'form' => $orderForm,
       'model' => $orderForm->model,
-      'deliveryTypes' => OrderDeliveryType::model()->findAll()
+      'deliveryTypes' => OrderDeliveryType::model()->findAll(),
+      'platronPaymentTypes' => PlatronPaymentType::model()->findAll() //OrderPaymentType::model()->findAll()
     ));
   }
 
@@ -83,6 +84,9 @@ class OrderController extends FController
   {
     $orderForm = new FOrderForm('OrderForm', new Order());
     $orderForm->ajaxValidation();
+
+    // временно отключено пока не будет сделано выделение выбанных элементов для оплаты и доставки
+    $orderForm->loadFromSession = false;
 
     if( Yii::app()->request->getParam('Order') && $orderForm->save() )
     {

@@ -7,6 +7,7 @@
 <table class="order-table">
   {items}
 
+  <?php /*
   <tr class="order-table--product">
     <td>
       <img src="/i/service-1.png" alt="" />
@@ -26,4 +27,5 @@
       <a href="#" class="btn remove-btn"></a>
     </td>
   </tr>
+ */?>
 </table>

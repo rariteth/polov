@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.behaviors
- *
  * @property ProductOffer $owner
  */
 class ProductOfferParametersBehavior extends CModelBehavior
@@ -20,7 +19,9 @@ class ProductOfferParametersBehavior extends CModelBehavior
     if( !isset($this->parameters) )
     {
       foreach($this->buildParameters(array($this->owner->id)) as $parameter)
+      {
         $this->addParameter($parameter);
+      }
     }
   }
 
@@ -45,6 +46,7 @@ class ProductOfferParametersBehavior extends CModelBehavior
     $criteria->join = implode(' ', $join);
 
     $command = Yii::app()->db->commandBuilder->createFindCommand(ProductOfferParam::model()->tableName(), $criteria);
+
     return $command->queryAll();
   }
 
@@ -66,11 +68,31 @@ class ProductOfferParametersBehavior extends CModelBehavior
 
   public function getOfferName()
   {
-    $name = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL), 'variant_name');
+    $name = array();
 
-    if( $parameter = $this->getParameter(ProductOfferParam::SIZE_PRODUCER) )
-      $name .= ' ('.$parameter['variant_name'].')';
+    /*    if( $sizeProducer = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
+        {
+          $name[] = $sizeProducer;
 
-    return $name;
+          $heightFrom = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_FROM_BIKES_OFFER), 'variant_name');
+          $heightTo = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_TO_BIKES_OFFER), 'variant_name');
+
+          if( !empty($heightFrom) && !empty($heightTo) )
+          {
+            $name[] = '('.$heightFrom.' - '.$heightTo.')';
+          }
+        }
+
+        if( empty($name) )
+        {
+          $name[] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+        }*/
+
+    /* if( $parameter = $this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER) )
+          $name .= ' ('.$parameter['variant_name'].')';*/
+
+    $name[] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+
+    return !empty($name) ? implode(' ', $name) : null;
   }
 }

@@ -7,7 +7,9 @@ return array(
   'elements' => array(
 
     'delivery_type_id' => array(
-      'type' => 'dropdownlist',
+      'type' => 'radiolist',
+      'layout' => '{input}',
+      'template' => '{input}',
       'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
     ),
 

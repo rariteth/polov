@@ -6,43 +6,16 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FCollectionCustomParameter extends CComponent
+/**
+ * Class FCollectionCustomParameter
+ * @inheritdoc
+ */
+class FCollectionCustomParameter extends AbstractCollectionCustomParameter
 {
-  protected $primaryKey;
+  const TYPE_CUSTOM = 'customParameter';
 
-  protected $itemType;
-
-  protected $itemValue;
-
-  protected $itemName;
-
-  public function __construct($name, $value, $type = 'customParameter', $pk = null)
+  public function __construct($name, $value, $type = self::TYPE_CUSTOM, $pk = null)
   {
-    $this->itemName = $name;
-    $this->itemValue = $value;
-    $this->itemType = $type;
-    $this->primaryKey = $pk;
-
-    $this->attachBehavior('collectionElement', array('class' => 'FCollectionElementBehavior'));
-  }
-
-  public function getOrderItemType()
-  {
-    return $this->itemType;
-  }
-
-  public function getPrimaryKey()
-  {
-    return $this->primaryKey;
-  }
-
-  public function getOrderItemName()
-  {
-    return $this->itemName;
-  }
-
-  public function getOrderItemValue()
-  {
-    return $this->itemValue;
+    parent::__construct($name, $value, $type, $pk);
   }
 } 

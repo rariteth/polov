@@ -38,12 +38,12 @@
       </div>
 
       <?php if( $offers = $data->getOffers() ) { ?>
-      <div class="vertical-group">
-        <div class="s13 bb m3">Размеры в наличии:</div>
-        <div class="product-details--sizes">
-          <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
+        <div class="vertical-group">
+          <div class="s13 bb m3">Размеры в наличии:</div>
+          <div class="product-details--sizes">
+            <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
+          </div>
         </div>
-      </div>
       <?php } ?>
     </div>
 
@@ -67,7 +67,7 @@
             <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
           </div>
           <div class="product--gift-link">
-            <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
+            <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
               <a href="">+ подарок на 2 000 руб.</a>
             <?php } ?>
           </div>
@@ -79,10 +79,12 @@
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
 
+      <?php /*
       <div class="product-details--buttons">
         <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>
         <a href="" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>
       </div>
+        */?>
 
       <div class="fav-compare-links">
         <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>

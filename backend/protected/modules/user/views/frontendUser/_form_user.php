@@ -15,3 +15,5 @@ if( $this->isUpdate() )
 <?php echo $form->passwordFieldRow($model, 'confirmPassword', array('autocomplete' => 'off')); ?>
 
 <?php echo $form->textFieldRow($model, 'email'); ?>
+
+<?php echo $form->checkBoxRow($model, 'callcenter_operator'); ?>

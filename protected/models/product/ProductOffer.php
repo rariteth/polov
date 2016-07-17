@@ -82,4 +82,9 @@ class ProductOffer extends FActiveRecord
     else
       return $this->name;
   }
+
+  public function innerCollectionItems()
+  {
+    return $this->product->innerCollectionItems();
+  }
 }

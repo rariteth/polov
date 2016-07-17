@@ -80,7 +80,7 @@
       </script>
 
       <div class="product-card--buttons group">
-        <?php if($model->dump == ProductDump::NOT_AVAILABLE) { ?>
+        <?php if($model->dump == ProductDump::NOT_AVAILABLE || $model->status_call) { ?>
           <?php echo ViewHelper::getFastOrderButton($model, ['class' => 'btn green-btn h70btn wide-btn s36 light buy-btn'], 'Купить'); ?>
         <?php } else { ?>
           <?php echo $this->basket->buttonAddEmpty(array('Купить', 'В корзине'), array(

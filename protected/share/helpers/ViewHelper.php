@@ -160,6 +160,9 @@ class ViewHelper
 
   public static function getBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
+    if( $product->status_call )
+      return self::getFastOrderButton($product, $options, 'Купить');
+
      if( $product->isSetOffers() )
       return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
 

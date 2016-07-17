@@ -28,6 +28,7 @@
  * @property integer $dump
  * @property integer $archive
  * @property integer $xml
+ * @property integer $status_call
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -197,5 +198,12 @@ class Product extends FActiveRecord
   public function getCreditPrice()
   {
     return $this->getPrice() * 0.1;
+  }
+
+  public function innerCollectionItems()
+  {
+    $hiddenParameter = new FCollectionHiddenParameter('Стаус звоните', 'status_call');
+
+    return array($hiddenParameter);
   }
 }

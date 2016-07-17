@@ -21,7 +21,7 @@
 
     <?php if( $data->image ) {?>
       <a href="<?php echo $data->getUrl()?>">
-        <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->name ?>">
+        <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->getName() ?>">
       </a>
     <?php }?>
 
@@ -32,7 +32,7 @@
       <div class="s12 m3">арт. <?php echo $data->articul;?></div>
     <?php } ?>
     <a href="<?php echo $data->getUrl()?>" class="product--name">
-      <?php echo $data->name?>
+      <?php echo $data->getName()?>
     </a>
   </td>
   <td class="product--params">

@@ -62,7 +62,7 @@ class ProductOffer extends FActiveRecord
 
   public function getHeader()
   {
-    return $this->name;
+    return $this->getName();
   }
 
   public function setProduct(Product $product)
@@ -75,12 +75,17 @@ class ProductOffer extends FActiveRecord
    *
    * @return string
    */
-  public function getName($full = false)
+  public function getShortName($full = false)
   {
     if( $full === false && $this->asa('offerParameters') )
-      return $this->getOfferName();
-    else
-      return $this->name;
+      $name = $this->getOfferName();
+
+    return !empty($name) ? $name : $this->name;
+  }
+
+  public function getName()
+  {
+      return $this->product->getName();
   }
 
   public function innerCollectionItems()

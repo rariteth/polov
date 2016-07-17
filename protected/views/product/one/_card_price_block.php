@@ -39,14 +39,14 @@
           </div>
         </div>
       </div>
-      <?php if( $offers = $model->getOffers() ) {?>
+      <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">
           <div class="product-card--sizes-label light m5">Выберите размер рамы:</div>
           <div class="tabs-content">
             <div class="tabs-panel" id="sizes-tab-1">
               <div class="product-card--sizes js-size-toggler">
-                <?php foreach($offers as $offer) { ?>
-                  <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getName().'</span>');?>
+                <?php foreach($model->getOffers() as $offer) { ?>
+                  <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortName().'</span>');?>
                 <?php } ?>
               </div>
               <div class="s14 mm product-card--active-size"></div>
@@ -80,17 +80,13 @@
       </script>
 
       <div class="product-card--buttons group">
-        <?php if($model->dump == ProductDump::NOT_AVAILABLE || $model->status_call) { ?>
-          <?php echo ViewHelper::getFastOrderButton($model, ['class' => 'btn green-btn h70btn wide-btn s36 light buy-btn'], 'Купить'); ?>
-        <?php } else { ?>
-          <?php echo $this->basket->buttonAddEmpty(array('Купить', 'В корзине'), array(
+          <?php echo ViewHelper::getCardBasketButton($model, array(
             'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
             'href' => $this->createUrl('order/firstStep'),
             'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
           ))?>
 
-          <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
-        <?php } ?>
+        <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
       </div>
     </div>
 

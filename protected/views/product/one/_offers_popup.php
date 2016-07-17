@@ -6,7 +6,7 @@
 ?>
 <div>
   <?php foreach($model->getOffers() as $offer) {?>
-    <div><?php echo ViewHelper::getBasketButtonForOffer($offer, array(), $offer->getName());?></div>
+    <div><?php echo ViewHelper::getBasketButtonForOffer($offer, array(), $offer->getShortName());?></div>
   <?php }?>
 
 </div>

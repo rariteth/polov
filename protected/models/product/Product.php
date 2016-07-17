@@ -168,6 +168,11 @@ class Product extends FActiveRecord
     return count($this->getOffers()) > 0;
   }
 
+  public function isMoreOneOffer()
+  {
+    return count($this->getOffers()) > 1;
+  }
+
   public function setRemainderList($reminderList)
   {
     $this->reminderList = $reminderList;
@@ -205,5 +210,10 @@ class Product extends FActiveRecord
     $hiddenParameter = new FCollectionHiddenParameter('Стаус звоните', 'status_call');
 
     return array($hiddenParameter);
+  }
+
+  public function getName()
+  {
+    return $this->name;
   }
 }

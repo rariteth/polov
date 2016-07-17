@@ -40,7 +40,8 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
     $(function() {
       $('#js-argilla-panel')['argillaPanel']({
         selectors : {
-          'compare': {
+
+/*          'compare': {
             header: '#js-panel-header-compare',
             body: '#js-panel-body-compare',
             footer: null,
@@ -50,7 +51,8 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
               },
               items: rowSize
             })
-          },
+          },*/
+
           'left': {
             header: '#js-panel-header-left',
             body: '#js-panel-body-left',
@@ -94,6 +96,8 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
 <div class="products-panel collapsed" id="js-argilla-panel">
   <div class="products-panel--header">
     <div class="wrapper">
+
+<?php /*
       <div class="products-panel--trigger fl" id="js-panel-header-compare">
         <span class="icon compare"></span>
         <span class="uppercase">Сравнение</span>
@@ -101,6 +105,7 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
           (<span class="s18 medium">10</span>)
         </span>
       </div>
+ */?>
 
       <div class="products-panel--trigger fav-trigger fl" id="js-panel-header-left">
         <span class="icon fav"></span>
@@ -122,7 +127,7 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
   </div>
   <div class="products-panel--body">
     <div class="wrapper">
-      <?php $this->renderPartial('/panel/_tab_compare')?>
+      <?php //$this->renderPartial('/panel/_tab_compare')?>
       <?php $this->renderPartial('/panel/_tab_favorite')?>
       <?php $this->renderPartial('/panel/_tab_basket')?>
     </div>

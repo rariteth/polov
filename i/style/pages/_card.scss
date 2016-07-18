@@ -639,10 +639,7 @@
 
   @media only screen and (max-width: $mobile-width) {
     padding: 0;
-
-    ~ .product-card--section {
-      margin-top: -1px;
-    }
+    margin-bottom: -1px;
 
     .mobile-toggler--body > :last-child {
       margin-bottom: 1rem;
@@ -797,18 +794,33 @@
   line-height: 38px;
 }
 
-.params-container {
-  @include flexbox;
-  flex-wrap: wrap;
-  justify-content: space-between;
+@media only screen and (min-width: $mobile-width + 1px) {
+  .params-container {
+    @include flexbox;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
 }
 
 .params-section {
-  width: calc(50% - 40px);
+  @media only screen and (min-width: $mobile-width + 1px) {
+    width: calc(50% - 40px);
+  }
 
   &:nth-child(2) ~ .params-section {
     border-top: 1px solid #d3d3d3;
     padding-top: 1.5rem;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    &:first-child {
+      margin-top: 1rem;
+    }
+
+    + .params-section {
+      border-top: 1px solid #d3d3d3;
+      padding-top: 0;
+    }
   }
 }
 

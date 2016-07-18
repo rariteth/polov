@@ -26,9 +26,9 @@
       </div>
       <div class="inline-block">
         <?php if( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
-          <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn one-click-btn'], 'Заказать'); ?>
+          <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-contour-btn h33btn w142btn s14 one-click-btn'], 'Заказать'); ?>
         <?php } else { ?>
-          <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+          <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
         <?php } ?>
       </div>
     </div>

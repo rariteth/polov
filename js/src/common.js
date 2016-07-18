@@ -284,8 +284,8 @@
     effect: 'slide',
 
     buttons: {
-      next: '#card-gallery-prev',
-      prev: '#card-gallery-next'
+      next: '#card-gallery-next',
+      prev: '#card-gallery-prev'
     },
 
     slides: {
@@ -642,11 +642,6 @@
 
       var compareCarousel = $self.find('.values-half .vitrine').tosrus({
         effect: 'slide',
-
-        // buttons: {
-        //   next: '#card-gallery-prev',
-        //   prev: '#card-gallery-next'
-        // },
 
         slides: {
           visible: carouselSize,

@@ -21,7 +21,8 @@
     },
 
     wrapper: {
-      classes: 'vitrine-swiper products-carousel-swiper'
+      classes: 'vitrine-swiper products-carousel-swiper',
+      onClick: null
     },
 
     buttons: {

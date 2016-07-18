@@ -327,6 +327,7 @@
     height: auto;
     overflow-y: auto;
     margin-bottom: 0;
+    background: $black;
 
     > ul {
       display: block;
@@ -346,7 +347,7 @@
 
     .dropdown {
       position: static;
-      background: #004261;
+      background: #272727;
 
       li {
         display: block;
@@ -354,16 +355,37 @@
       }
 
       a {
-        height: 42px;
-        line-height: 42px;
+        line-height: 1.2;
         font-size: .88rem;
       }
     }
 
-    .with-dropdown.is-hovered .dropdown {
-      display: block;
-      max-height: none;
-      opacity: 1;
+    .with-dropdown {
+      position: relative;
+
+      &:after {
+        content: '';
+        display: block;
+        @include size(25px 25px);
+        @include position(absolute, 14px 15px null null);
+        background: url(/i/dropdown-arrow-right.png) no-repeat 50% / contain;
+      }
+
+      &.is-hovered {
+        > span > a {
+          background: #272727;
+        }
+
+        &:after {
+          background-image: url(/i/dropdown-arrow-down.png);
+        }
+
+        .dropdown {
+          display: block;
+          max-height: none;
+          opacity: 1;
+        }
+      }
     }
   }
 }
@@ -647,5 +669,47 @@ body.menu-is-visible {
     text-decoration: none;
     border-bottom: 3px solid $blue;
     margin-bottom: .5rem;
+  }
+}
+
+.main-menu ul.mobile-categories-menu {
+  @include flexbox;
+  justify-content: space-around;
+
+  li {
+    @include flex(1);
+
+    a {
+      display: block;
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: 60% auto;
+      font-size: 0;
+      height: 60px;
+    }
+
+    &.icon-1 a {
+      background-image: url(/i/menu-icon-1.png);
+    }
+
+    &.icon-2 a {
+      background-image: url(/i/menu-icon-2.png);
+    }
+
+    &.icon-3 a {
+      background-image: url(/i/menu-icon-3.png);
+    }
+
+    &.icon-4 a {
+      background-image: url(/i/menu-icon-4.png);
+    }
+
+    &.icon-5 a {
+      background-image: url(/i/menu-icon-5.png);
+    }
+
+    &.with-dropdown {
+      display: none;
+    }
   }
 }

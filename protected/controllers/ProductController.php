@@ -251,6 +251,7 @@ class ProductController extends FController
   {
     $criteria = new CDbCriteria(array('limit' => 12));
     $criteria->compare('a.partition_id', $partitionId);
+    $criteria->compare('t.popular', 1);
 
     $showcase = new Showcase($criteria);
 

@@ -185,7 +185,8 @@ class BProduct extends BActiveRecord
       'spec' => 'Лидер продаж',
       'price_raw' => 'Цена',
       'sync_id' => '1с id',
-      'status_call' => 'Статус звоните'
+      'status_call' => 'Статус звоните',
+      'popular' => 'Популярный',
     ));
   }
 

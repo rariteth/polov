@@ -1,7 +1,6 @@
 <?php
 /**
  * @var IndexController $this
- * @var ProductCategory[] $categories
  * @var array $_data_
  */
 ?>
@@ -26,22 +25,6 @@
 <?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>
   <?php $this->renderPartial('_showcase', array('showcase' => $this->getShowCase())); ?>
 <?php $this->endCache(); } ?>
-
-<?php if( !empty($categories) ) { ?>
-<div class="wrapper level-1-paddings normal-m mobile-m0 mobile-toggler js-mobile-toggler">
-  <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Популярные бренды</div>
-
-  <div class="brands-carousel mobile-toggler--body">
-    <ul class="js-brands-carousel">
-      <?php foreach($categories as $category) { ?>
-      <?php if( !empty($category->image) ) { ?>
-        <li><a href="<?php echo $this->createUrl('product/category', array('category' => $category->url))?>"><img src="<?php echo $category->image?>" alt="" /></a></li>
-      <?php } ?>
-      <?php } ?>
-    </ul>
-  </div>
-</div>
-<?php } ?>
 
 <div class="double-m mobile-m0">
   <div class="index-description-block">

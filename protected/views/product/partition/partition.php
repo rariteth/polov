@@ -24,7 +24,7 @@
         <ul class="js-brands-carousel">
           <?php foreach($categories as $category) { ?>
             <?php if( !empty($category->image) ) { ?>
-              <li><a href="<?php echo $this->createUrl('product/category', array('category' => $category->url))?>"><img src="<?php echo $category->image?>" alt="" /></a></li>
+              <li><a href="<?php echo $this->createUrl('product/category', array('partition' => $model->url, 'category' => $category->url))?>"><img src="<?php echo $category->image?>" alt="" /></a></li>
             <?php } ?>
           <?php } ?>
         </ul>

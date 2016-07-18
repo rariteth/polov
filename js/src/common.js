@@ -643,6 +643,10 @@
       var compareCarousel = $self.find('.values-half .vitrine').tosrus({
         effect: 'slide',
 
+        wrapper: {
+          onClick: null
+        },
+
         slides: {
           visible: carouselSize,
           slide: 1

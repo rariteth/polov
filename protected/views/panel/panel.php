@@ -18,6 +18,13 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
        $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'left');
      $('#js-argilla-panel')['argillaPanel']('update', response);
   "));
+
+$this->compare->addAfterAjaxScript(new CJavaScriptExpression("
+     if( action == 'add' )
+       $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'compare');
+
+     $('#js-argilla-panel')['argillaPanel']('update', response);
+  "));
 ?>
 
 <script language="JavaScript">
@@ -40,8 +47,7 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
     $(function() {
       $('#js-argilla-panel')['argillaPanel']({
         selectors : {
-
-/*          'compare': {
+          'compare': {
             header: '#js-panel-header-compare',
             body: '#js-panel-body-compare',
             footer: null,
@@ -51,8 +57,7 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
               },
               items: rowSize
             })
-          },*/
-
+          },
           'left': {
             header: '#js-panel-header-left',
             body: '#js-panel-body-left',
@@ -97,15 +102,13 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
   <div class="products-panel--header">
     <div class="wrapper">
 
-<?php /*
       <div class="products-panel--trigger fl" id="js-panel-header-compare">
         <span class="icon compare"></span>
         <span class="uppercase">Сравнение</span>
         <span class="white s16 light">
-          (<span class="s18 medium">10</span>)
+          (<span class="s18 medium"><?php echo $this->compare->count()?></span>)
         </span>
       </div>
- */?>
 
       <div class="products-panel--trigger fav-trigger fl" id="js-panel-header-left">
         <span class="icon fav"></span>
@@ -113,21 +116,20 @@ $this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
         <span class="white s16 light">
           (<span class="s18 medium"><?php echo $this->favorite->count()?></span>)
         </span>
-        <?php echo $this->favorite->ajaxUpdate('header-basket-block')->buttonMergeWithBasket('Переместить в корзину', array('class' => 'add-link'))?>
       </div>
 
       <div class="products-panel--trigger fr" id="js-panel-header-right">
         <span class="uppercase">Корзина</span>
         <span class="icon basket"></span>
         <span class="basket-text">
-          20 товаров на сумму <?php echo PriceHelper::price($this->basket->getSumTotal())?> руб.
+          <?php echo $this->basket->count()?> <?php echo Utils::plural($this->basket->count(), 'товар,товара,товаров')?> на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
         </span>
       </div>
     </div>
   </div>
   <div class="products-panel--body">
     <div class="wrapper">
-      <?php //$this->renderPartial('/panel/_tab_compare')?>
+      <?php $this->renderPartial('/panel/_tab_compare')?>
       <?php $this->renderPartial('/panel/_tab_favorite')?>
       <?php $this->renderPartial('/panel/_tab_basket')?>
     </div>

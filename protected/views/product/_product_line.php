@@ -21,7 +21,7 @@
 
       <a href="<?php echo $data->getUrl()?>" class="product--image">
         <?php if( $image = $data->getImage() ) { ?>
-          <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
+          <img class="animate-image" src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
         <?php } ?>
       </a>
     </div>

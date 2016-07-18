@@ -12,6 +12,13 @@
  *     $('.hd-basket').addInCollection(image);
  *   }
  * "));
+ *
+ * В css прописать:
+ *
+ * .movin-to-basket {
+ *   transition:all .75s ease;
+ *   z-index: 10000;
+ * }
  */
 
 ;(function($) {

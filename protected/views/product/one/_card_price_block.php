@@ -99,7 +99,7 @@
                 <span><img src="/i/card-icon-credit.png" alt="" /></span>
               </div>
               <div class="item--text">
-                <a href="#">Кредит</a> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
+                <a href="#" class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</a> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
               </div>
             <?php } ?>
           </div>

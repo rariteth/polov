@@ -75,12 +75,15 @@ class DumpStatusManager
       $this->availableOffers[$offerId] = $offerId;
       $this->availableProduct[$productId] = $productId;
 
-      unset($this->notAvailableOffers[$offerId], $this->notAvailableOffers[$productId]);
+      unset($this->notAvailableOffers[$offerId], $this->notAvailableProduct[$productId]);
     }
     else
     {
-      $this->notAvailableOffers[$offerId] = $offerId;
-      $this->notAvailableProduct[$productId] = $productId;
+      if( !isset($this->availableOffers[$offerId]) )
+        $this->notAvailableOffers[$offerId] = $offerId;
+
+      if( !isset($this->availableProduct[$productId]) )
+        $this->notAvailableProduct[$productId] = $productId;
     }
   }
 

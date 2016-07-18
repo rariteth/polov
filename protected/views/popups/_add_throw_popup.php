@@ -1,5 +1,6 @@
 <div class="popup" id="add-through-popup">
-  <a href="" class="close"></a>
+  <a href="" class="popup-close js-popup-close"></a>
+  Выберите размер:
   <div class="add-through-popup-block"></div>
 </div>
 

@@ -178,7 +178,7 @@ class MenuBuilder
    *
    * @return array
    */
-  /*public function getSectionTypeMenu()
+  public function getSectionTypeMenu()
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) ) return $this->getCache($key);
@@ -203,7 +203,7 @@ class MenuBuilder
     $this->setCache($key, $menu);
 
     return $menu;
-  }*/
+  }
 
   private function buildPartitionItem($item)
   {

@@ -6,6 +6,11 @@
  */
 ?>
 
+<div class="main-rotator js-slideshow normal-m">
+  <a href=""><img src="/f/images/rotator-1.jpg" alt="" /></a>
+  <a href=""><img src="/f/images/rotator-2.jpg" alt="" /></a>
+</div>
+
 <?php if( !empty($banners) ) { ?>
   <div class="not-mobile index-action-links normal-m">
     <div class="wrapper group">

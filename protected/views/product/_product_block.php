@@ -50,11 +50,11 @@
     </div>
   </div>
 
+  <?php /* ?>
   <div class="product--gift-link">
-    <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-      <a href="">+ подарок на 2 000 руб.</a>
-    <?php } ?>
+    <a href="">+ подарок на 2 000 руб.</a>
   </div>
+ <?php */ ?>
 
   <div class="text-center">
     <?php if($data->dump == ProductDump::NOT_AVAILABLE) { ?>

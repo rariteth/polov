@@ -53,11 +53,11 @@
     </div>
   </div>
 
+  <?php /* ?>
   <div class="product--gift-link">
-    <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-      <a href="">+ подарок на 2 000 руб.</a>
-    <?php } ?>
+    <a href="">+ подарок на 2 000 руб.</a>
   </div>
+  <?php */ ?>
 
   <div class="text-center">
     <?php echo $this->basket->buttonAdd($data, array('Купить', 'В корзине'), array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>

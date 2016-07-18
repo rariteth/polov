@@ -44,6 +44,7 @@ class BProductCategory extends BProductStructure
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('t.visible', $this->visible);
+    $criteria->compare('t.main', $this->main);
     $criteria->compare('t.name', $this->name, true);
 
     return $criteria;

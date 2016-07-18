@@ -105,6 +105,11 @@
       @include position(absolute, -1px null null -1px);
       z-index: -1;
     }
+
+    .h33btn.green-contour-btn {
+      @include borderbox;
+      line-height: 29px;
+    }
   }
 
   &:not(.catalogue) {

@@ -75,8 +75,8 @@
       </div>
 
       <div class="product-details--buttons">
-        <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s13 uppercase one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
-        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s14 one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
+        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
 
       <?php /*

@@ -128,7 +128,7 @@
   @include size(45px);
   @include position(absolute, 0 0 null null);
   cursor: pointer;
-  background: url(/i/remove-cross-big.png) no-repeat 50%;
+  background: url(/i/remove-cross-big.png) no-repeat 50% / 28px 28px;
 }
 
 .products-panel--footer {

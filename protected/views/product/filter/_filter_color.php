@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="filter-item">
+<div class="filter-item collapsed">
   <div class="filter-caption">Цвет <span class="toggler js-toggle-filter"></span></div>
   <div class="filter-body color-filter">
     <?php foreach($element->items as $item) { ?>

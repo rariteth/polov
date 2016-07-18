@@ -57,6 +57,7 @@ class BProductCategory extends BProductStructure
       'position_equipment' => 'Сортировка в экипировке',
       'position_repair_parts' => 'Сортировка в запчастях',
       'position_accessories' => 'Сортировка в аксессуарах',
+      'main' => 'Популярный',
     ));
   }
 }

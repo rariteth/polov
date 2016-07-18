@@ -112,6 +112,7 @@ class ProductController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $model->id);
+    $criteria->compare('t.main', 1);
     $criteria->limit = 20;
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
 
@@ -250,6 +251,7 @@ class ProductController extends FController
   {
     $criteria = new CDbCriteria(array('limit' => 12));
     $criteria->compare('a.partition_id', $partitionId);
+    $criteria->compare('t.popular', 1);
 
     $showcase = new Showcase($criteria);
 

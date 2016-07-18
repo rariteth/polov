@@ -68,7 +68,7 @@
 
   .remove-btn {
     @include size(30px);
-    background: url(/i/remove-cross-big.png) no-repeat 50%;
+    background: url(/i/remove-cross-big.png) no-repeat 50% / 28px 28px;
   }
 
   @media only screen and (max-width: $mobile-width) {

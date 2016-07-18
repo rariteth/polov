@@ -33,7 +33,7 @@
   <?php } ?>
 
   <?php if( ($text = $this->getText()) ) { ?>
-    <div class="m30"><?php echo $text?></div>
+    <div class="text-container normal-m"><?php echo $text?></div>
   <?php } ?>
 
 </div>

@@ -615,6 +615,7 @@ $socials: 'vk', 'fb', 'utb', 'inst';
     background-position: 50%;
     background-repeat: no-repeat;
     transition: opacity .25s ease;
+    font-size: 0;
 
     &:hover {
       opacity: .65;

@@ -54,6 +54,8 @@ class PredictiveSearchWidget extends CWidget
   private function registerPredictiveSearchScript()
   {
     Yii::app()->clientScript->registerScript('PredictiveSearchScript#'.$this->id, "
+      if ( IS_MOBILE_WIDTH() ) return;
+
       autocompletePatch();
 
       $('#".$this->id."').autocomplete({

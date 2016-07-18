@@ -7,18 +7,19 @@
 
 <?php $this->renderPartial('_banners', $_data_)?>
 
+<?php if( $items = $this->getMenuBuilder()->getPartitionsMenu(null, false) ) { ?>
 <div class="only-mobile index-links">
   <div class="wrapper">
     <div class="index-links-container level-1-paddings">
-      <a href=""><span>Велосипеды</span></a>
-      <a href=""><span>Фитнес</span></a>
-      <a href=""><span>Зимний спорт</span></a>
-      <a href=""><span>Активный отдых и туризм</span></a>
-      <a href="" class="highlighted"><span>Акции и скидки</span></a>
-      <a href="" class="highlighted"><span>Услуги</span></a>
+      <?php foreach($items as $item) { ?>
+        <?php echo CHtml::link('<span>'.$item['label'].'</span>', $item['url'])?>
+      <?php } ?>
+      <!--<a href="" class="highlighted"><span>Акции и скидки</span></a>
+      <a href="" class="highlighted"><span>Услуги</span></a>-->
     </div>
   </div>
 </div>
+<?php } ?>
 
 <?php //$this->renderPartial('_actions', $_data_)?>
 

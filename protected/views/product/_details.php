@@ -32,11 +32,13 @@
         <?php } ?>
       </a>
 
+      <?php if( ($parameter = $data->getParameterByKey('product_features')) && ($values = $parameter->getValues()) ) { ?>
       <div class="vertical-group product-details--description">
-        <p>Крылья, динамо-втулка и фонари в комплекте</p>
-        <p>Надежное оборудование Shimano</p>
-        <p>Легкая алюминиевая рама</p>
+        <?php foreach(array_slice($values, 0, 5) as $variant) { ?>
+        <p><?php echo $variant->name?></p>
+        <?php } ?>
       </div>
+      <?php } ?>
 
       <div class="vertical-group product-details--delivery">
         <p>Бесплатная доставка в пределах<br />МКАД: <a href="">завтра</a></p>

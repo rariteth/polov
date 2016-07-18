@@ -39,7 +39,7 @@
     <?php } ?>
   </div>
 
-  <div class="product--price-block">
+  <div class="product--price-block half-m">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
       <div class="old-price">
         <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
@@ -54,7 +54,7 @@
   <div class="product--gift-link">
     <a href="">+ подарок на 2 000 руб.</a>
   </div>
- <?php */ ?>
+  <?php */ ?>
 
   <div class="text-center">
     <?php if($data->dump == ProductDump::NOT_AVAILABLE) { ?>

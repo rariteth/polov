@@ -4,9 +4,8 @@
  * @var Product $model
  */
 ?>
-<div>
+<div class="product-card--sizes">
   <?php foreach($model->getOffers() as $offer) {?>
-    <div><?php echo ViewHelper::getBasketButtonForOffer($offer, array(), $offer->getShortName());?></div>
+    <div class="size"><?php echo ViewHelper::getBasketButtonForOffer($offer, array(), $offer->getShortName());?></div>
   <?php }?>
-
 </div>

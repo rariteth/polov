@@ -656,6 +656,7 @@
   font-size: 0;
   padding: 0 38px;
   position: relative;
+  max-width: 264px;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     display: inline-block;
@@ -691,9 +692,11 @@
     top: 50%;
     @include transform(translateY(-50%));
     margin: 0;
+    cursor: pointer;
 
     &.tos-disabled {
       opacity: .2 !important;
+      cursor: default;
     }
 
     span {

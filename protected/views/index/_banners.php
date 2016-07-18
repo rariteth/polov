@@ -2,14 +2,18 @@
 /**
  * @var IndexController $this
  * @var Banner[] $banners
+ * @var Banner[] $rotator
  * @var Banner $banner
  */
 ?>
 
+<?php if( !empty($rotator) ) { ?>
 <div class="main-rotator js-slideshow normal-m">
-  <a href=""><img src="/f/images/rotator-1.jpg" alt="" /></a>
-  <a href=""><img src="/f/images/rotator-2.jpg" alt="" /></a>
+  <?php foreach($rotator as $banner) { ?>
+    <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
+  <?php } ?>
 </div>
+<?php } ?>
 
 <?php if( !empty($banners) ) { ?>
   <div class="not-mobile index-action-links normal-m">

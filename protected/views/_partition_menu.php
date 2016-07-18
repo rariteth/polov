@@ -8,7 +8,7 @@
   <div class="menu table-menu main-menu js-menu<?php echo count($items) < 4 ? ' short-menu' : ''?>" id="main-menu">
     <?php $this->widget('FMenu', array(
       'htmlOptions' => array('class' => 'mobile-categories-menu only-mobile'),
-      'items' => $this->getMenuBuilder()->getPartitionsMenu($this->getCurrentPartition()),
+      'items' => $this->getMenuBuilder()->getPartitionsMenu(),
       'submenuHtmlOptions' => array('class' => 'dropdown')
     ))?>
 

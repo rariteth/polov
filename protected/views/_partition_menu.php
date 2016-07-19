@@ -16,6 +16,7 @@
       'items' => $items,
       'htmlOptions' => array('class' => 'wrapper level-1-paddings'),
       'itemWrapperTag' => 'span',
+      'activateParents' => true,
       'submenuHtmlOptions' => array('class' => 'dropdown menu'),
     ))?>
   </div>

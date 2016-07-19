@@ -141,6 +141,11 @@ class ProductController extends FController
       $model->name,
     );
 
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->partition->url),
+      array('product/section', 'section' => $model->url),
+    );
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $model->id);
     $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
@@ -175,6 +180,11 @@ class ProductController extends FController
       $model->section->partition->name => array('product/partition', 'partition' => $model->section->partition->url),
       $model->section->name => array('product/section', 'section' => $model->section->url),
       $model->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->section->partition->url),
+      array('product/type', 'type' => $model->url),
     );
 
     $criteria = new CDbCriteria();
@@ -215,6 +225,11 @@ class ProductController extends FController
       $model->section->name => array('product/section', 'section' => $model->section->url),
       $model->type->name => array('product/type', 'type' => $model->type->url),
       $model->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->partition->url),
+      array('product/type', 'type' => $model->type->url),
     );
 
     $data = array(

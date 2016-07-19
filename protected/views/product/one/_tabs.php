@@ -7,6 +7,7 @@
  * @var array $_data_
  * @var News[] | array $reviews  Обзоры продукта
  * @var FActiveImage[] | array $documents Документы и инструкции
+ * @var Product[] $services
  */
 ?>
 
@@ -19,9 +20,9 @@
       <?php if( $parameters = $model->getParametersCard() ) { ?>
         <li><a href="#params" class="js-scroll-to">Характеристики</a></li>
       <?php } ?>
-      <?php /* ?>
+      <?php if( !empty($services) ) {?>
         <li><a href="#services" class="js-scroll-to">Услуги</a></li>
-      <?php */ ?>
+      <?php } ?>
       <?php if( !empty($reviews) ) { ?>
         <li><a href="#reviews" class="js-scroll-to">Обзоры</a></li>
       <?php } ?>
@@ -82,7 +83,7 @@
 
 <?php //$this->renderPartial('one/_geometry')?>
 
-<?php //$this->renderPartial('/product/_services')?>
+<?php $this->renderPartial('/product/_services', $_data_)?>
 
 <?php if(!empty($reviews)) { ?>
 <section class="product-card--section mobile-toggler js-mobile-toggler" id="reviews">

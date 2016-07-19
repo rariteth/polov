@@ -207,9 +207,14 @@ class Product extends FActiveRecord
 
   public function innerCollectionItems()
   {
-    $hiddenParameter = new FCollectionHiddenParameter('Стаус звоните', 'status_call');
+    $parameters = array();
 
-    return array($hiddenParameter);
+    if( $this->status_call )
+    {
+      $parameters[] = new FCollectionHiddenParameter('Стаус звоните', 'status_call');
+    }
+
+    return $parameters;
   }
 
   public function getName()

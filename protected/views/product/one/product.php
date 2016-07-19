@@ -7,6 +7,7 @@
  * @var FActiveDataProvider $colorsDataProvider
  * @var array $_data_
  * @var Product $product
+ * @var Product[] $services
  */
 ?>
 

@@ -155,6 +155,7 @@ class ProductController extends FController
       'types' => $types,
       'tags' => Product::model()->getTagGroupedByType(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'services' => $this->getServices()
     ));
   }
 
@@ -223,6 +224,7 @@ class ProductController extends FController
       'relatedDataProvider' => $model->getRelatedProducts(5),
       'documents' => $model->getImages('document'),
       'reviews' => $model->reviews,
+      'services' => $this->getServices()
     );
 
     if( Yii::app()->request->isAjaxRequest )
@@ -234,6 +236,7 @@ class ProductController extends FController
   public function isFirstPage()
   {
     $page = Yii::app()->request->getParam('page');
+
     return $page === null || $page == 1;
   }
 
@@ -286,5 +289,18 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
+  }
+
+  /**
+   * @return Product[]
+   */
+  private function getServices()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', ProductPartition::SERVICE_ID);
+    $productAssignment = new ProductAssignment();
+    $productAssignment->addAssignmentCondition($criteria, true, 'product_id', false);
+
+    return Product::model()->resetScope()->findAll($criteria);
   }
 }

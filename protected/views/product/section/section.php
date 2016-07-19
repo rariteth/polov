@@ -4,6 +4,8 @@
  * @var ProductType[] $types
  * @var DataProviderList $dataProviderList
  * @var array $tags
+ * @var Product[] $services
+ * @var array $_data_
  */
 ?>
 
@@ -91,7 +93,7 @@
 
 
 <div class="extended-m">
-  <?php //$this->renderPartial('/product/_services')?>
+  <?php $this->renderPartial('/product/_services', $_data_)?>
 </div>
 
 <?php //$this->renderPartial('/_shop_features')?>

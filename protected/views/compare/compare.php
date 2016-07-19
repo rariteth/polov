@@ -64,6 +64,7 @@
               'itemsCssClass' => 'vitrine compare',
               'dataProvider' => $productsDataProvider,
               'itemView' => '/product/_product_block_compare',
+              'skin' => array('collection' => $this->compare),
             ))?>
           </div>
         </div>

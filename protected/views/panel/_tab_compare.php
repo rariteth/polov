@@ -7,17 +7,22 @@
   <div class="goods-carousel compare-carousel" id="js-panel-carousel-compare">
     <?php
       $this->widget('FListView', array(
-        'id' => 'list-view-favorite-panel',
+        'id' => 'list-view-compare-panel',
         'htmlOptions' => array('class' => 'carousel-container js-carousel-container'),
-        'dataProvider' => new FArrayDataProvider($this->favorite, array('pagination' => false)),
+        'dataProvider' => new FArrayDataProvider($this->compare, array('pagination' => false)),
         'itemsTagName' => 'ul',
         'itemsCssClass' => 'vitrine carousel js-products-carousel',
         'itemView' =>  '/panel/_item',
-        'skin' => array('collection' => $this->favorite),
+        'skin' => array('collection' => $this->compare),
         'emptyText' => '',
       ));
     ?>
   </div>
+  <div class="products-panel--footer" id="js-panel-footer-compare">
+    <div class="fl">
+      <a href="<?php echo $this->createUrl('compare/index')?>" class="btn green-btn h33btn p15btn s15 uppercase">Сравнить</a>
+    </div>
 
-  <div class="products-panel--footer"></div>
+
+  </div>
 </div>

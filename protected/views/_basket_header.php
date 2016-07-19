@@ -26,8 +26,8 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
         <div class="basket-bonus-text"><?php /* В корзину добавлены подарки на сумму 10 000 руб. */?></div>
 
         <div class="basket-text">
-          <div class="basket-counter"><?php echo $this->basket->countAmount()?></div>
-           <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров');?>
+          <div class="basket-counter"><?php echo $this->basket->count()?></div>
+           <?php echo Utils::plural($this->basket->count(), 'товар,товара,товаров');?>
           на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
         </div>
       </div>

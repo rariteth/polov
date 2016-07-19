@@ -8,6 +8,7 @@
 <li class="product">
   <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
 
+  <?php /*
    <div class="product--icons">
     <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
       <div class="discount">
@@ -15,6 +16,7 @@
         <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
       </div>
     <?php } ?>
+
     <?php if( $data->novelty ) { ?>
       <span class="simple-icon new">new</span>
     <?php } ?>
@@ -25,6 +27,7 @@
       <span class="simple-icon sale">sale</span>
     <?php } ?>
   </div>
+ */?>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
@@ -59,11 +62,9 @@
   </div>
   <?php */ ?>
 
-  <div class="text-center">
-    <?php echo $this->basket->buttonAdd($data, array('Купить', 'В корзине'), array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-  </div>
-
+<?php /*
   <div class="product--credit-link">
     <a href="">Кредит от 100 000 руб.</a>
   </div>
+ */?>
 </li>

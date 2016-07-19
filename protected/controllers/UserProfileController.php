@@ -172,16 +172,16 @@ class UserProfileController extends FController
         'url' => array('userProfile/historyOrders'),
         'itemOptions' => array('class' => 'profile-history-icon')
       ),
-      array(
+      /*array(
         'label' => 'Просмотренные товары',
         'url' => '',
         'itemOptions' => array('class' => 'profile-seen-icon')
-      ),
-      array(
+      ),*/
+      /*array(
         'label' => 'Избранное',
         'url' => '',
         'itemOptions' => array('class' => 'profile-fav-icon')
-      ),
+      ),*/
       array(
         'label' => 'Личные данные',
         'url' => array('userProfile/data'),

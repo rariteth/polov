@@ -22,6 +22,13 @@ $this->widget('BGridView', array(
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/group/productGroup/index',
     ),
+    array(
+      'name' => 'BProduct',
+      'header' => 'Услуги',
+      'class' => 'BPopupColumn',
+      'parameters' => array('partition_id' => BProductPartition::SERVICE_ID),
+      'iframeAction' => '/product/product',
+    ),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

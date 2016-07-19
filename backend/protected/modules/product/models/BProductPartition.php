@@ -20,6 +20,8 @@
  */
 class BProductPartition extends BProductStructure
 {
+  const SERVICE_ID = 6;
+
   public function rules()
   {
     return array(

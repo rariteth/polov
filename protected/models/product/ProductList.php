@@ -152,6 +152,7 @@ class ProductList extends BaseList
 
     $offers = ProductOffer::model()->findAll($criteria);
     $remainderManager = new RemainderManager();
+    $remainderManager->setRemindersForOffers($offers);
 
     $groupedOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 

@@ -19,6 +19,8 @@ class RemainderManager
    */
   protected $remainderList;
 
+  protected $remaindersCache;
+
   public function __construct()
   {
     $this->dao = new DaoWarehousesBehaviors();
@@ -42,12 +44,14 @@ class RemainderManager
 
   /**
    * @param ProductOffer[] $offers
+   * @param bool $refresh
    *
    * @return RemainderList
    */
-  public function createByOffers(array $offers)
+  public function createByOffers(array $offers, $refresh = false)
   {
-    $remaindersGroup = $this->getRemainders($offers);
+    $remaindersGroup = $this->getRemainders($offers, $refresh);
+
     $remainderList = new RemainderList();
 
     foreach($offers as $offer)
@@ -65,11 +69,20 @@ class RemainderManager
     return $remainderList;
   }
 
-  protected function getRemainders(array $offers)
+  public function setRemindersForOffers(array $offers)
   {
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition('offer_sync_id', array_keys(Arr::indexBy($offers, 'sync_id', Arr::ALWAYS_ARRAY_INDEX_TYPE)));
+    $this->getRemainders($offers);
+  }
 
-    return $this->dao->getRemaindersByCriteria($criteria, true, 'offer_sync_id');
+  protected function getRemainders(array $offers, $refresh = false)
+  {
+    if( is_null($this->remaindersCache) || $refresh )
+    {
+      $criteria = new CDbCriteria();
+      $criteria->addInCondition('offer_sync_id', array_keys(Arr::indexBy($offers, 'sync_id', Arr::ALWAYS_ARRAY_INDEX_TYPE)));
+      $this->remaindersCache = $this->dao->getRemaindersByCriteria($criteria, true, 'offer_sync_id');
+    }
+
+    return $this->remaindersCache;
   }
 }

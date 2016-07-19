@@ -22,9 +22,9 @@ $this->widget('BGridView', array(
       'filter' => CHtml::listData(BNewsSection::model()->findAll(), 'id', 'name')
     ),
 
+    array('name' => 'partition_id', 'value' => 'isset($data->partition) ? $data->partition->name : ""', 'filter' => BProductPartition::listData()),
     array('name' => 'name', 'htmlOptions' => array('class' => 'span3')),
     array('name' => 'notice', 'type' => 'html', 'htmlOptions' => array('class' => 'span4'), 'filter' => false),
-
     array('class' => 'JToggleColumn', 'name' => 'main'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
 

@@ -21,6 +21,7 @@
  * @property string  $img
  *
  * @property NewsSection $section
+ * @property ProductPartition $partition
  *
  * @mixin ActiveImageBehavior
  */
@@ -59,6 +60,7 @@ class News extends FActiveRecord
   {
     return array(
       'section' => array(self::BELONGS_TO, 'NewsSection', 'section_id'),
+      'partition' => array(self::BELONGS_TO, 'ProductPartition', 'partition_id'),
     );
   }
 
@@ -89,6 +91,6 @@ class News extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
-    return $absolute ? Yii::app()->createAbsoluteUrl('news/one', array('section' => $this->section->url, 'url' => $this->url)) : Yii::app()->createUrl('news/one', array('section' => $this->section->url, 'url' => $this->url));
+    return $absolute ? Yii::app()->createAbsoluteUrl('news/one', array('partition' => $this->partition->url, 'section' => $this->section->url, 'url' => $this->url)) : Yii::app()->createUrl('news/one', array('partition' => $this->partition->url, 'section' => $this->section->url, 'url' => $this->url));
   }
 }

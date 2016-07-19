@@ -12,10 +12,11 @@ class NewsController extends FController
   {
     $model = News::model()->findByAttributes(array('url' => $url));
 
-    if( $model === null )
+    if( !$model || !$model->partition || !$model->section )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array(
+      $model->partition->name => array('news/partition', 'partition' => $model->partition->url),
       $model->section->name => array('news/section', 'section' => $model->section->url),
       $model->name
     );
@@ -25,30 +26,55 @@ class NewsController extends FController
     ));
   }
 
-  public function actionSection($section)
+  public function actionSection($partition, $section)
   {
-    $model = NewsSection::model()->findByAttributes(array('url' => $section));
+    $partitionModel = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $sectionModel = NewsSection::model()->findByAttributes(array('url' => $section));
 
-    if( $model === null )
+    if( !$partitionModel || !$sectionModel )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $sectionCriteria = new CDbCriteria();
-    $sectionCriteria->addNotInCondition('id', array($model->id));
-    $sections = NewsSection::model()->findAll($sectionCriteria);
-
-    $this->breadcrumbs = array($model->name);
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('news/partition', 'partition' => $partitionModel->url),
+      $sectionModel->name,
+    );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('section_id', '='.$model->id);
+    $criteria->compare('partition_id', $partitionModel->id);
+    $criteria->compare('section_id', $sectionModel->id);
 
     $dataProvider = new FActiveDataProvider('News', array(
       'criteria' => $criteria,
     ));
 
     $this->render('section', array(
-      'model' => $model,
+      'partition' => $partitionModel,
+      'section' => $sectionModel,
       'dataProvider' => $dataProvider,
-      'sections' => $sections
+      'sections' => NewsSection::model()->findByPartition($partitionModel->id),
+    ));
+  }
+
+  public function actionPartition($partition)
+  {
+    $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
+
+    if( $model === null )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->breadcrumbs = array($model->name);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('partition_id', $model->id);
+
+    $dataProvider = new FActiveDataProvider('News', array(
+      'criteria' => $criteria,
+    ));
+
+    $this->render('section', array(
+      'partition' => $model,
+      'dataProvider' => $dataProvider,
+      'sections' => NewsSection::model()->findByPartition($model->id),
     ));
   }
 }

@@ -22,4 +22,11 @@ class NewsModule extends BModule
       ],
     ];
   }
+
+  protected function getExtraDirectoriesToImport()
+  {
+    return array(
+      'backend.modules.product.models.*',
+    );
+  }
 }

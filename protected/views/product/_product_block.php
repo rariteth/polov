@@ -57,11 +57,7 @@
   <?php */ ?>
 
   <div class="text-center">
-    <?php if($data->dump == ProductDump::NOT_AVAILABLE) { ?>
-      <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-contour-btn h33btn w142btn s14 one-click-btn'], 'Оставить заявку'); ?>
-    <?php } else { ?>
       <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-    <?php } ?>
   </div>
 
   <?php if( $data->isCreditAvailable() ) { ?>

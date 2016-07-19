@@ -170,8 +170,16 @@ class ViewHelper
 
   protected static function getBasketButtonByType($type, Product $product, array $options, $buttonText)
   {
-    if( $product->status_call || $product->dump == ProductDump::NOT_AVAILABLE )
+    if( $product->dump == ProductDump::NOT_AVAILABLE )
+    {
+      $options['class'] = 'btn green-contour-btn h33btn w142btn s14 one-click-btn';
+
+      return self::getFastOrderButton($product, $options, 'Оставить заявку');
+    }
+    if( $product->status_call )
+    {
       return self::getFastOrderButton($product, $options, 'Купить');
+    }
 
     if( $product->isSetOffers() )
     {

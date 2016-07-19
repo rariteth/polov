@@ -24,7 +24,7 @@ $this->widget('BGridView', array(
     ),
     array(
       'name' => 'BProduct',
-      'header' => 'Услуни',
+      'header' => 'Услуги',
       'class' => 'BPopupColumn',
       'parameters' => array('partition_id' => BProductPartition::SERVICE_ID),
       'iframeAction' => '/product/product',

@@ -78,11 +78,13 @@ class MenuBuilder
 
     if( $partitionId )
     {
-      $menu = CMap::mergeArray($menu, array('999' => array(
-        'label' => 'Покупателям',
-        'itemOptions' => array('class' => 'with-dropdown'),
-        'items' => $this->getMenu('top-'.$partitionId)
-      )));
+      $menu = CMap::mergeArray($menu, array(
+        999 => array(
+          'label' => 'Покупателям',
+          'itemOptions' => array('class' => 'with-dropdown'),
+          'items' => $this->getMenu('top-'.$partitionId)
+        ),
+      ));
     }
 
     $this->setCache($key, $menu);
@@ -110,8 +112,20 @@ class MenuBuilder
         $menu[$i]['itemOptions']['class'] = 'with-dropdown';
     }
 
-    $this->setCache($key, $menu);
+    $menu = CMap::mergeArray($menu, array(
+      999 => array(
+        'label' => 'Покупателям',
+        'itemOptions' => array('class' => 'only-mobile with-dropdown'),
+        'items' => $this->getMenu('top-'.$partitionId)
+      ),
+      1000 => array(
+        'label' => 'Авторизация',
+        'itemOptions' => array('class' => 'only-mobile'),
+        'url' => 'user/login',
+      )
+    ));
 
+    $this->setCache($key, $menu);
     return $menu;
   }
 

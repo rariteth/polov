@@ -221,4 +221,15 @@ class Product extends FActiveRecord
   {
     return $this->name;
   }
+
+  /**
+   * @return Product[]
+   */
+  public function getServices()
+  {
+    if( !isset($this->type) )
+      return array();
+
+    return $this->type->getAssociationForMe('Product')->getModels();
+  }
 }

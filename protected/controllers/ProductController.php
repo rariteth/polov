@@ -251,7 +251,7 @@ class ProductController extends FController
 
   public function getShowCase($partitionId)
   {
-    $criteria = new CDbCriteria(array('limit' => 12));
+    $criteria = new CDbCriteria(array('limit' => 10));
     $criteria->compare('a.partition_id', $partitionId);
     $criteria->compare('t.popular', 1);
 

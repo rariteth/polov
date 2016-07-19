@@ -23,7 +23,7 @@ class IndexController extends FController
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 12));
+    $criteria = new CDbCriteria(array('limit' => 10));
     $criteria->compare('t.main', 1);
 
     $showcase = new Showcase($criteria);

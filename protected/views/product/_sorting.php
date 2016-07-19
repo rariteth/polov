@@ -5,14 +5,14 @@
  */
 ?>
 
-<div class="sort-item">
+<div class="sort-item not-mobile">
   <?php $this->widget('FListViewSorting', array(
     'containerClass' => null,
     'dropDownContainerClass' => 'select-container gray-select sorting-select',
   )); ?>
 </div>
 
-<div class="sort-item">
+<div class="sort-item not-mobile">
   <?php $this->widget('FListViewPageSize', array(
     'containerClass' => null,
     'dropDownContainerClass' => 'select-container gray-select amount-select',

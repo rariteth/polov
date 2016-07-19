@@ -493,13 +493,18 @@
 
   if ( IS_MOBILE_WIDTH() ) {
     $('.js-vitrine-swiper').each(function() {
-      var $vitrine = $(this);
+      var $vitrine = $(this),
+          size = 2;
+
+      if ( IS_SMALL_MOBILE_WIDTH() ) {
+        size = 1;
+      }
 
       $vitrine.find('.product-dummy').remove();
 
       $vitrine.tosrus({
         slides: {
-          visible: 1
+          visible: size
         },
 
         wrapper: {
@@ -519,6 +524,15 @@
       });
     });
   }
+
+
+  // Mobile category selector
+  // ------------------------
+
+  $('.js-category-selector').change(function() {
+    var url = $(this).val();
+    document.location = url;
+  });
 
 
   // Mobile blocks toggler

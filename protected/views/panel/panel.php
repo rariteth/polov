@@ -120,9 +120,9 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
 
       <div class="products-panel--trigger fr" id="js-panel-header-right">
         <span class="uppercase">Корзина</span>
-        <span class="icon basket"></span>
+        <span class="icon basket"><span class="counter"><?php echo $this->basket->countAmount()?></span></span>
         <span class="basket-text">
-          <?php echo $this->basket->countAmount()?> <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров')?> на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
+          <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров')?> на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
         </span>
       </div>
     </div>

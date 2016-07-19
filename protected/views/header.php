@@ -29,7 +29,7 @@
 
       <div class="user-city fr">
         Ваш город:
-        <a href="#" class="user-city--current js-change-user-city">Москва</a>
+        <a href="#" class="user-city--current js-change-user-city region-choice-link"><?php echo Yii::app()->location->getName();?></a>
       </div>
     </div>
   </div>

@@ -19,6 +19,8 @@
  * @property EPhpThumb $phpThumb
  * @property Meta $meta
  * @property CAttributeCollection $params
+ * @property FLocation $location
+ *
  */
 class FApplication extends CWebApplication
 {

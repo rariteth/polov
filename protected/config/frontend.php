@@ -133,6 +133,10 @@ return array_merge_recursive(array(
     'cache' => array(
       'class' => 'system.caching.CDummyCache',
     ),
+
+    'location' => array(
+      'class' => 'FLocation'
+    ),
   ),
 
   'params' => array(

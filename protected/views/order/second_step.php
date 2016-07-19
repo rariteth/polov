@@ -170,133 +170,6 @@
                   });
                 });
               </script>
-              <?php /*
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon">
-                    <img src="/i/pay-icon-1.png" alt="" />
-                  </div>
-                  <div class="item--name">Оплата наличными при доставке по Москве и в магазине</div>
-                  <div class="item--text">
-                    <p>
-                      Оплата заказа наличными происходит при доставке по Москве или при покупке в
-                      наших магазинах велосипедов в Москве.
-                    </p>
-                    <p>
-                      В любой момент до факта оплаты вы можете отказаться от заказа без
-                      объяснения причин. При отказе вам придется оплатить доставку.
-                    </p>
-                  </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-1" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon"></div>
-                  <div class="item--name">Оплата банковской картой при доставке по Москве</div>
-                  <div class="item--text">
-                    <p>
-                      Платеж будет совершен при помощи мобильного банковского терминала. Без
-                      комиссии, оплата в российских рублях.
-                    </p>
-                  </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-2" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon"></div>
-                  <div class="item--name">Оплата банковской картой в магазине</div>
-                  <div class="item--text">
-                    <p>
-                      Оплата без комиссии, принимаются карты систем Visa, MasterCard и Maestro.
-                      Оплата в российских рублях через защищенное безопасное соединение. Кассир
-                      магазина вправе потребовать документ, удостоверяющий личность покупателя
-                      при оплате банковской картой.
-                    </p>
-                  </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-3" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon">
-                    <img src="/i/pay-icon-2.png" alt="" />
-                  </div>
-                  <div class="item--name">Оплата по банковским реквизитам</div>
-                  <div class="item--text">
-                    <p>
-                      При оформлении заказа следует выбрать тип оплаты «Безналичный расчет» и
-                      получить от менеджера реквизиты либо счет на оплату.
-                    </p>
-                  </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-4" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon">
-                    <img src="/i/pay-icon-3.png" alt="" />
-                    <img src="/i/pay-icon-4.png" alt="" />
-                    <img src="/i/pay-icon-5.png" alt="" />
-                  </div>
-                  <div class="item--name">
-                    Оплата пластиковыми картами <span class="s10 nn">(VISA, Mastercard)</span><br />
-                    и электронными деньгами <span class="s10 nn">(через систему Assist)</span>
-                  </div>
-                  <div class="item--text">
-                    <p>
-                      При оформлении заказа выбираете соответствующий пункт в типах оплаты.
-                      После завершения оформления вас переадресует на страницу оплаты.
-                      Оплата картами возможна при заказе доставки курьером в Москве и в
-                      офлайн-магазине Sportiv на Ленинском проспекте.
-                    </p>
-                  </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-5" />
-                  </label>
-                </div>
-              </div>
-
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon"></div>
-                  <div class="item--name">Покупка в кредит</div>
-                  <div class="item--text">
-                    <p>
-                      Вы можете купить велосипед в кредит. Для этого нужно выбрать пункт оплаты
-                      Купить в кредит при оформлении заказа, ознакомиться с условиями и заполнить
-                      анкету.
-                    </p>
-                  </div>
-                  <a href="" class="btn gray-contour-btn h36btn s20 light simple-link">
-                    Подробнее об услуге
-                  </a>
-                </div>
-              </div>
- */?>
             </div>
           </div>
 
@@ -320,85 +193,10 @@
   </div>
 </div>
 
-<?php /*
-<div class="wrapper">
-  <?php $this->renderPartial('/_breadcrumbs');?>
-</div>
-
-<div class="white-body pre-footer">
-  <div class="wrapper">
-    <div class="nofloat m5">
-      <h1 class="uppercase s33 fl"><?php echo Yii::app()->meta->setHeader('Корзина');?></h1>
-      <div class="basket-steps">
-        <a href="<?php echo $this->createUrl('order/firstStep')?>" class="step">Шаг 1: Выбор товаров</a>
-        <span class="step active">Шаг 2: Выбор метода доставки и оплаты</span>
-      </div>
-    </div>
-
-    <?php echo $form->renderBegin()?>
-
-      <fieldset>
-        <div class="h2">Личные данные</div>
-        <?php foreach(array('name', 'phone', 'email') as $element) {?>
-           <?php echo $form->renderElement($element);?>
-        <?php }?>
-      </fieldset>
-
-      <fieldset>
-        <div class="h2">Доставка и оплата</div>
-        <?php foreach(array('delivery_type_id', 'address') as $element) {?>
-          <?php echo $form->getDeliveryForm()->renderElement($element);?>
-        <?php }?>
-
-        <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
-        <div id="js-platron-block">
-          <?php echo $form->getPaymentForm()->renderElement('system_payment_type_id');?>
-        </div>
-      </fieldset>
-
-      <fieldset>
-
-      </fieldset>
-
-      <div class="form-submit">
-        <div class="nofloat">
-          <?php echo $form->renderButtons()?>
-        </div>
-      </div>
-
-    <div class="order-form-total m10">
-      <div class="s13 grey" id="js-minimal-price-block" style="display: none" >
-        <span class="s18 bb uppercase black label">Минимальная сумма заказа:</span>
-        <span class="s30 bb black" id="js-minimal-price"></span>
-      </div>
-      <div class="s13 grey" id="js-delivery-block" style="display: none">
-        <span class="s18 bb uppercase black label">Стоимость доставки:</span>
-        <span class="s30 bb black" id="js-delivery-price"></span>
-      </div>
-      <div class="s13 grey">
-        <span class="s18 bb uppercase black label">Стоимость вашей покупки:</span>
-        <span class="s30 bb black" id="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="s16 grey">руб.</span>')?></span>
-      </div>
-    </div>
-
-
-    <div class="selfdelivery-block" style="display: none"><!--Карта проезда--></div>
-
-    <?php echo $form->renderEnd()?>
-
-    <div class="nofloat">
-      <div class="basket-steps m40">
-        <a href="<?php echo $this->createUrl('order/firstStep')?>" class="step">Шаг 1: Выбор товаров</a>
-        <span class="step active">Шаг 2: Выбор метода доставки и оплаты</span>
-      </div>
-    </div>
-  </div>
-</div>
-*/?>
-
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     $(function() {
+      var city = '<?php echo Yii::app()->location->getName()?>, ';
       var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
       var deliverySelf = <?php echo OrderDeliveryType::SELF_DELIVERY?>;
       var deliveryRegion = <?php echo OrderDeliveryType::DELIVERY_REGION?>;
@@ -421,6 +219,7 @@
 
       form.relatedFields({rules : [
         {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
+        {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
         {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
           if( value == deliverySelf )
           {
@@ -435,6 +234,8 @@
 
           if( value == deliveryRegion )
           {
+            $('#OrderDelivery_address').val(city);
+
             var paymentCashElement = paymentMethodBlock.find('input:radio[value=' + paymentCash + ']');
             paymentCashElement.prop('checked', false).change();
             paymentCashElement.closest(radioBlockContainer).hide();
@@ -444,6 +245,9 @@
           }
           else
           {
+            if( $('#OrderDelivery_address').val() == city )
+              $('#OrderDelivery_address').val('');
+
             paymentMethodBlock.find('input:radio[value=' + paymentCash + ']').closest(radioBlockContainer).show();
             $('#block-cash-pay').show();
           }

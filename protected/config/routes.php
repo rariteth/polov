@@ -108,4 +108,9 @@ return array(
   // captcha
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
+
+  //region
+  'region' => array('region/index', 'pattern' => 'region'),
+  'regionSearch' => array('region/search', 'pattern' => 'region/search'),
+  'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),
 );

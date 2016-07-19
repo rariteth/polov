@@ -211,6 +211,7 @@ class MenuBuilder
       'label' => $item['partition_name'],
       'position' => $item['partition_position'],
       'url' => array('product/partition', 'partition' => $item['partition_url']),
+      'itemOptions' => array('class' => 'icon-'.$item['partition_id']),
       'items' => array(),
     );
   }

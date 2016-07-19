@@ -27,6 +27,7 @@
 
 <div class="light-gray-body normal-m">
   <div class="wrapper level-1-paddings" style="padding-top: .5rem">
+
     <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Результаты поиска')?></h1>
 
     <?php if( !empty($data) ) {?>
@@ -51,7 +52,9 @@
 
       </section>
 
-    <?php } else { ?>
+    <?php } ?>
+
+    <?php if( empty($data) && !empty($_GET['text'] ) ) { ?>
       <div class="wrapper level-1-paddings no-overflow">
         <div class="nofloat m20"></div>
         <p class="normal-m">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найденно.</p>

@@ -15,8 +15,8 @@ class ProductList extends BaseList
   public $parameterModel = 'ProductParameter';
 
   public static $sortingRange = array(
-    'popular_up' => 'IF(t.position=0, 1, 0), t.position DESC, dump DESC, IF(price=0, 1, 0)',
-    'popular_down' => 'IF(t.position=0, 1, 0), t.position ASC, dump DESC, IF(price=0, 1, 0)',
+    'popular_up' => 'IF(t.position=0, 1, 0), t.position DESC, dump DESC, IF(price=0, 1, 0), price ASC',
+    'popular_down' => 'IF(t.position=0, 1, 0), t.position ASC, dump DESC, IF(price=0, 1, 0), price ASC',
     'price_up' => 'IF(price=0, 1, 0), price ASC',
     'price_down' => 'IF(price=0, 1, 0), price DESC',
     'name_up' => 'name ASC',
@@ -43,6 +43,8 @@ class ProductList extends BaseList
     $prefix = $this->getTablePrefix();
     $this->parametersCriteria = new CDbCriteria();
     $this->parametersCriteria->addColumnCondition(array($prefix.'.section' => 1, $prefix.'.section_list' => 1, $prefix.'.key' => ProductParameter::BASKET_KEY), 'OR');
+
+    $this->setOrder();
   }
 
   protected function afterFetchData($event)

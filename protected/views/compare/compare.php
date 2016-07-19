@@ -10,6 +10,12 @@
 
 <?php $this->compare->ajaxUpdate('js-compare-wrapper')?>
 
+<?php $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
+    if( action == 'remove' && $('.remove-compare').length > 0 ) {
+      initCompare();
+    }
+  "))?>
+
 <div id="js-compare-wrapper">
   <div class="wrapper level-1-paddings">
     <div class="normal-m">

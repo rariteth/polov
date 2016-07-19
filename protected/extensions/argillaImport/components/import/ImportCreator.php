@@ -20,6 +20,8 @@ class ImportCreator implements ImportCreatorInterface
 
   const OFFER_FROM_CSV = 'offerFromCsv';
 
+  const NEWS_FROM_CSV = 'newsFromCsv';
+
   /**
    * @param InterfaceImportConfig $config
    *
@@ -47,6 +49,10 @@ class ImportCreator implements ImportCreatorInterface
       case self::OFFER_FROM_CSV:
         $import = new ImportOffersFromCsv();
       break;
+
+      case self::NEWS_FROM_CSV:
+        $import = new ImportNewsFromCsv();
+        break;
     }
 
     if( is_null($import) )

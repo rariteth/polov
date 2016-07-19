@@ -37,14 +37,7 @@
         <?php } ?>
       </div>
 
-      <?php if( $offers = $data->getOffers() ) { ?>
-        <div class="vertical-group">
-          <div class="s13 bb m3">Размеры в наличии:</div>
-          <div class="product-details--sizes">
-            <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
-          </div>
-        </div>
-      <?php } ?>
+      <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
     </div>
 
     <div class="product--third-col">

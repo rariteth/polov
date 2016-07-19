@@ -173,6 +173,16 @@ class Product extends FActiveRecord
     return count($this->getOffers()) > 1;
   }
 
+  public function hasSizeParameters()
+  {
+    foreach($this->getOffers() as $offer)
+      foreach(array(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER) as $id)
+        if( ($parameter = $offer->getParameter($id)) && !empty($parameter['variant_name']) )
+          return true;
+
+    return false;
+  }
+
   public function setRemainderList($reminderList)
   {
     $this->reminderList = $reminderList;
@@ -211,7 +221,7 @@ class Product extends FActiveRecord
 
     if( $this->status_call )
     {
-      $parameters[] = new FCollectionHiddenParameter('Стаус звоните', 'status_call');
+      $parameters[] = new FCollectionHiddenParameter('Статус звоните', 'status_call');
     }
 
     return $parameters;

@@ -15,6 +15,22 @@
     margin-bottom: $products-panel-header;
     @include transform(translateY(100%));
   }
+
+  .tos-slider {
+    @include flexbox;
+    padding: 1rem 0;
+
+    .tos-slide {
+      height: auto;
+      overflow: visible;
+    }
+
+    .product {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  }
 }
 
 .products-panel--header {

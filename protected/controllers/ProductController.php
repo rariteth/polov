@@ -191,6 +191,7 @@ class ProductController extends FController
       'relatedDataProvider' => $model->getRelatedProducts(5),
       'documents' => $model->getImages('document'),
       'reviews' => $model->reviews,
+      'videos' => $model->videos,
     );
 
     if( Yii::app()->request->isAjaxRequest )

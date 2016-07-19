@@ -140,6 +140,7 @@ class BProduct extends BActiveRecord
       'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
       'year' => array(self::HAS_ONE, 'BProductYear', 'year_id', 'through' => 'assignment'),
+      'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }
 
@@ -184,7 +185,8 @@ class BProduct extends BActiveRecord
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',
       'price_raw' => 'Цена',
-      'sync_id' => '1с id'
+      'sync_id' => '1с id',
+      'videos' => 'Видео'
     ));
   }
 

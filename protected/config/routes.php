@@ -93,8 +93,9 @@ return array(
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:\w+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
 
   // news
-  'newsSection' => array('news/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'NewsSection')),
-  'newsOne' => array('news/one', 'pattern' => '<section:(news|actions|reviews|video|articles)>/<url:\w+>', 'urlSuffix' => '.html'),
+  'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'newsSection' => array('news/section', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'newsOne' => array('news/one', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<url:\w+>'),
 
   // actions
   'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),

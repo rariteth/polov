@@ -57,7 +57,7 @@
     <?php if( empty($data) && !empty($_GET['text'] ) ) { ?>
       <div class="wrapper level-1-paddings no-overflow">
         <div class="nofloat m20"></div>
-        <p class="normal-m">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найденно.</p>
+        <p class="normal-m">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найдено.</p>
       </div>
     <?php } ?>
   </div>

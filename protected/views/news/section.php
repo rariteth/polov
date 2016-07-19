@@ -1,8 +1,9 @@
 <?php
 /**
- * @var $this NewsController
- * @var $model NewsSection
- * @var $dataProvider FActiveDataProvider
+ * @var NewsController $this
+ * @var ProductPartition $partition
+ * @var NewsSection[] $sections
+ * @var FActiveDataProvider $dataProvider
  */
 ?>
 <div class="wrapper level-1-paddings">
@@ -10,7 +11,11 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($partition->name)?></h1>
+
+  <?php foreach($sections as $section) { ?>
+    <div><a href="<?php echo $this->createUrl('news/section', array('partition' => $partition->url, 'section' => $section->url))?>"><?php echo $section->name?></a></div>
+  <?php } ?>
 
   <?php
   /**

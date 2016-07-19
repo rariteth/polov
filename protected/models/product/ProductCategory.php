@@ -32,10 +32,10 @@ class ProductCategory extends FActiveRecord
    * Поля из таблицы брендов, по которым происходит сортировка на страницах разных разделов
    */
   const FILTER_SORTED_KEYS = array(
-    1 => 'position_bikes',
-    2 => 'position_equipment',
-    3 => 'position_accessories',
-    5 => 'position_repair_parts',
+    3 => 'position_bikes',
+    5 => 'position_equipment',
+    4 => 'position_accessories',
+    6 => 'position_repair_parts',
   );
 
   public function behaviors()

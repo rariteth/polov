@@ -104,6 +104,7 @@ class DataProviderList
   {
     $criteria->select = 't.id';
     $criteria->compare('t.visible', 1);
+    $criteria->order = 't.dump DESC';
 
     ProductAssignment::model()->addAssignmentCondition($criteria);
 

@@ -30,11 +30,6 @@ abstract class FilterElement extends CComponent
 
   public $position;
 
-  /**
-   * @var bool В фильтре показываем только популярные значения, остальные скрываем под кат
-   */
-  public $showPopular = false;
-
   public $selected;
 
   public $disabled = array();
@@ -57,6 +52,11 @@ abstract class FilterElement extends CComponent
    * @var Filter
    */
   protected $parent;
+
+  /**
+   * @var bool В фильтре показываем только популярные значения, остальные скрываем под кат
+   */
+  protected $showPopular = false;
 
   public function init($parent)
   {
@@ -188,6 +188,28 @@ abstract class FilterElement extends CComponent
   public function disableAll()
   {
     $this->disabled = array_flip(array_keys($this->items));
+  }
+
+  public function setShowPopular($showPopular)
+  {
+    $this->showPopular = $showPopular;
+  }
+
+  /**
+   * Показываем кнопку еще и сортируем элементы по позиции только если у какого-то елемента
+   * эта позиция проставлена. Если ни у одного элемента нет популярной позиции - этображаем
+   * их по алфивиту без конпки "Еще"
+   *
+   * @return bool
+   */
+  public function getShowPopular()
+  {
+    $maxPosition = 0;
+
+    foreach($this->getItems() as $item)
+      $maxPosition = $item->getPopularPosition() > 0 ? $item->getPopularPosition() : $maxPosition;
+
+    return $this->showPopular && $maxPosition > 0;
   }
 
   protected function sortItems($items)

@@ -40,7 +40,7 @@ class BNews extends BActiveRecord
   public function rules()
   {
     return array(
-      array('url, section_id', 'required'),
+      array('url, section_id, partition_id', 'required'),
       array('url', 'unique'),
 
       array('section_id, position, visible', 'numerical', 'integerOnly' => true),
@@ -65,6 +65,7 @@ class BNews extends BActiveRecord
   {
     return array(
       'section' => array(self::BELONGS_TO, 'BNewsSection', 'section_id'),
+      'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }
 
@@ -75,6 +76,7 @@ class BNews extends BActiveRecord
    */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
+    $criteria->compare('partition_id', $this->partition_id);
     $criteria->compare('section_id', $this->section_id);
     $criteria->compare('visible', $this->visible);
     $criteria->compare('main', $this->main);
@@ -89,4 +91,13 @@ class BNews extends BActiveRecord
       'main' => 'Основное',
     ];
   }
+
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'partition_id' => 'Каталог',
+    ));
+  }
+
+
 }

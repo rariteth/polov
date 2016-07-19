@@ -7,7 +7,7 @@
  */
 ?>
 
-<div class="sort-block group normal-m">
+<div class="sort-block sort-block-top group normal-m">
   {sorter}
   {pager}
 </div>

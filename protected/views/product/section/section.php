@@ -15,10 +15,18 @@
 </div>
 
 
-<div class="wrapper categories-list normal-m">
+<div class="wrapper categories-list normal-m not-mobile">
   <?php foreach($types as $type) { ?>
     <a href="<?php echo $this->createUrl('product/type', array('type' => $type->url))?>"><?php echo $type->name?></a>
   <?php } ?>
+</div>
+
+<div class="wrapper categories-list normal-m gray-select only-mobile">
+  <select class="js-category-selector h36btn">
+    <?php foreach($types as $type) { ?>
+      <option value="<?php echo $this->createUrl('product/type', array('type' => $type->url))?>"><?php echo $type->name?></option>
+    <?php } ?>
+  </select>
 </div>
 
 <?php if( !empty($banners) ) { ?>

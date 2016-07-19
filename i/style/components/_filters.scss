@@ -328,7 +328,7 @@
 
 
   @media only screen and (max-width: $mobile-width) {
-    padding: 0 .5rem;
+    // padding: 0 .5rem;
 
     select {
       width: 100%;
@@ -362,6 +362,14 @@
   .view-togglers {
     @media only screen and (max-width: $tablet-width) {
       display: none;
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    &.sort-block-top {
+      .pager {
+        display: none;
+      }
     }
   }
 }

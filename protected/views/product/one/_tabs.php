@@ -201,12 +201,14 @@
     <div class="level-1-paddings video-list">
 
       <?php foreach($videos as $video) { ?>
-        <div class="video <?php echo $video->type ?>">
-          <a
-            href="http://www.youtube.com/watch?v=<?php echo $video->getVideoId() ?>"
-            class="video--preview-link js-zoom"
-            style="background-image: url(<?php echo $video->getScreenshoot('maxresdefault') ?>)"
-            ></a>
+        <div class="video-block <?php echo $video->type ?>">
+          <div class="video">
+            <a
+              href="http://www.youtube.com/watch?v=<?php echo $video->getVideoId() ?>"
+              class="video--preview-link js-zoom"
+              style="background-image: url(<?php echo $video->getScreenshoot('maxresdefault') ?>)"
+              ></a>
+          </div>
         </div>
       <?php } ?>
     </div>

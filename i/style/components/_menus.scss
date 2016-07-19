@@ -276,7 +276,7 @@
     // flex-direction: column;
     // max-height: 150px;
     width: 100%;
-    flex-direction: column;
+    @include flexdirection(column);
 
     li {
       // display: inline-block;
@@ -683,7 +683,7 @@ body.menu-is-visible {
       display: block;
       background-repeat: no-repeat;
       background-position: 50%;
-      background-size: 60% auto;
+      background-size: auto 70%;
       font-size: 0;
       height: 60px;
     }

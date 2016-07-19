@@ -721,6 +721,7 @@
   @media only screen and (min-width: $mobile-width + 1px) {
     @include flexbox;
     justify-content: space-between;
+    -webkit-justify-content: space-between;
     margin: -1rem 0 -.5rem;
 
     .inner {
@@ -800,6 +801,7 @@
     @include flexbox;
     flex-wrap: wrap;
     justify-content: space-between;
+    -webkit-justify-content: space-between;
   }
 }
 

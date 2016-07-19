@@ -89,7 +89,7 @@
     background: $light-gray;
     color: #5d5d5d;
 
-    @media only screen and (min-width: $mobile-width + 1px) {
+    @media only screen and (min-width: $small-mobile-width + 1px) {
       @include borderbox;
       padding-left: 20px;
       width: 350px;
@@ -115,7 +115,7 @@
   }
 
   &.values-half {
-    @media only screen and (min-width: $mobile-width + 1px) {
+    @media only screen and (min-width: $small-mobile-width + 1px) {
       width: calc(100% - 350px);
       float: right;
       position: relative;
@@ -137,7 +137,7 @@
       display: block;
 
       tr {
-        @media only screen and (max-width: $small-notebook-width) {
+        @media only screen and (max-width: $small-mobile-width) {
           display: block;
         }
       }

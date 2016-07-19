@@ -112,9 +112,17 @@
 
   .basket {
     margin-left: 10px;
+    position: relative;
 
     &:before {
       content: url(/i/basket-counter-icon-dark-gray.png);
+    }
+
+    .counter {
+      @include position(absolute, 50% null null 50%);
+      @include transform(translate(-50%, -50%));
+      color: $white;
+      margin-top: -.25em;
     }
   }
 
@@ -129,6 +137,11 @@
 
     .basket:before {
       content: url(/i/basket-counter-icon-white.png);
+    }
+
+    .counter {
+      color: $blue;
+      margin-top: -.35em;
     }
   }
 

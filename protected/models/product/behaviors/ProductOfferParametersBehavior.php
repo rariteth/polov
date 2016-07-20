@@ -86,7 +86,7 @@ class ProductOfferParametersBehavior extends CModelBehavior
       $heightTo = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_TO_BIKES_OFFER), 'value');
       if( !empty($heightFrom) && !empty($heightTo) )
       {
-        $name[1] = '('.$heightFrom.' - '.$heightTo.')';
+        $name[1] = $heightFrom.' - '.$heightTo;
       }
     }
 

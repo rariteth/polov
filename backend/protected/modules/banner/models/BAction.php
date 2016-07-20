@@ -65,12 +65,18 @@ class BAction extends BActiveRecord
     }
   }
 
+  public function getPeriod()
+  {
+    return BActionPeriod::model()->periodsToString($this->periods);
+  }
+
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'periods' => 'Временные интервалы',
       'timer_until' => 'Таймер до...',
       'partition_id' => 'Основной раздел',
+      'period' => 'Срок действия',
     ));
   }
 

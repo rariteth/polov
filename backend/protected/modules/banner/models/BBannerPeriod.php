@@ -7,40 +7,18 @@
  *
  * @method static BBannerPeriod model(string $class = __CLASS__)
  *
- * @property integer $id
  * @property integer $banner_id
- * @property integer $position
- * @property datetime $date_from
- * @property datetime $date_to
- * @property string $name
- *
  * @property BBanner $banner
  */
-class BBannerPeriod extends BActiveRecord
+class BBannerPeriod extends BDateTimePeriod
 {
   public function rules()
   {
-    return array(
+    return CMap::mergeArray(parent::rules(), array(
       array('banner_id', 'required'),
-      array('banner_id, position', 'numerical', 'integerOnly' => true),
-      array('name', 'length', 'max' => 255),
-      array('date_from, date_to', 'safe'),
-      array('banner_id, position, name', 'safe', 'on' => 'search'),
-    );
-  }
-
-  public function behaviors()
-  {
-    return array(
-      'dateFromFormatBehavior' => array(
-        'class' => 'DateFilterBehavior',
-        'attribute' => 'date_from',
-      ),
-      'dateToFormatBehavior' => array(
-        'class' => 'DateFilterBehavior',
-        'attribute' => 'date_to',
-      )
-    );
+      array('banner_id', 'numerical', 'integerOnly' => true),
+      array('banner_id', 'safe', 'on' => 'search'),
+    ));
   }
 
   public function relations()
@@ -48,5 +26,11 @@ class BBannerPeriod extends BActiveRecord
     return array(
       'banner' => array(self::BELONGS_TO, 'BBanner', 'banner_id'),
     );
+  }
+
+  public function create($parentId)
+  {
+    $this->banner_id = $parentId;
+    parent::create($parentId);
   }
 }

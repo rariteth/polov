@@ -31,9 +31,6 @@
  */
 class BBanner extends BActiveRecord
 {
-  const MIN_DATE = '01.01.2001 00:00:01';
-
-  const MAX_DATE = '31.12.2050 23:59:59';
   /**
    * @return array validation rules for model attributes.
    */
@@ -65,20 +62,7 @@ class BBanner extends BActiveRecord
 
   public function getPeriod()
   {
-    if( !empty($this->periods) )
-    {
-      $min = min(array_map(function ($item) {
-        return self::MIN_DATE != $item->date_from ? $item->date_from : '';
-      }, $this->periods));
-
-      $max = max(array_map(function ($item) {
-        return self::MAX_DATE != $item->date_to ? $item->date_to : '';
-      }, $this->periods));
-
-      return trim($min.' - '.$max);
-    }
-
-    return '';
+    return BBannerPeriod::model()->periodsToString($this->periods);
   }
 
   protected function afterSave()
@@ -88,13 +72,9 @@ class BBanner extends BActiveRecord
     if( empty($this->periods) )
     {
       $period = new BBannerPeriod();
-      $period->banner_id = $this->getPrimaryKey();
-      $period->date_from = self::MIN_DATE;
-      $period->date_to = self::MAX_DATE;
-      $period->save();
+      $period->create($this->getPrimaryKey());
     }
   }
-
 
   /**
    * @return array customized attribute labels (name=>label)

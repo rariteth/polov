@@ -10,6 +10,7 @@
  * @property integer $id
  * @property integer $position
  * @property string $name
+ * @property string $url
  * @property string $notice
  * @property string $content
  * @property string $timer_until
@@ -41,6 +42,7 @@ class Action extends FActiveRecord
   {
     return array(
       'periods' => array(self::HAS_MANY, 'ActionPeriod', 'action_id'),
+      'partition' => array(self::BELONGS_TO, 'ProductPartition', 'partition_id'),
     );
   }
 

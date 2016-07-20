@@ -4,57 +4,26 @@
  * @var Action[] $actions
  */
 ?>
-<div class="index-action-links normal-m">
-  <div class="wrapper group">
-    <div class="half-width fl">
-      <div class="group">
-        <a href="/actions/kupite_velosiped_i_vyberite_besplatno_aksessuary/"><img src="/f/images/index-link-1.jpg" alt="" /></a>
-      </div>
 
-      <div class="group">
-        <div class="two-thirds-width fl">
-          <a href=""><img src="/f/images/index-link-2.jpg" alt="" /></a>
-        </div>
-
-        <div class="one-third-width fr">
-          <a href=""><img src="/f/images/index-link-3.jpg" alt="" /></a>
-        </div>
-      </div>
-
-      <div class="group">
-        <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
-      </div>
-    </div>
-
-    <div class="half-width fr">
-      <div class="group">
-        <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
-      </div>
-
-      <div class="group">
-        <div class="one-third-width fl">
-          <a href=""><img src="/f/images/index-link-5.jpg" alt="" /></a>
-        </div>
-
-        <div class="two-thirds-width fr">
-          <a href=""><img src="/f/images/index-link-6.jpg" alt="" /></a>
-        </div>
-      </div>
-
-      <div class="group">
-        <div class="two-thirds-width fl">
-          <a href=""><img src="/f/images/index-link-2.jpg" alt="" /></a>
-        </div>
-
-        <div class="one-third-width fr">
-          <a href=""><img src="/f/images/index-link-3.jpg" alt="" /></a>
-        </div>
-      </div>
-    </div>
+<div class="wrapper level-1-paddings">
+  <div class="normal-m">
+    <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
-</div>
+  <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader('Акции и скидки')?></h1>
 
-<div class="wrapper">
+  <div class="actions-list">
+    <?php foreach($actions as $action) { ?>
+    <div class="action">
+      <?php if( $image = $action->image ) { ?>
+        <a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>" class="action--image"><img src="<?php echo $image?>" alt="" /></a>
+      <?php } ?>
+      <div class="action--name"><a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>"><?php echo $action->name?></a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description"><?php echo $action->notice?></div>
+    </div>
+    <?php } ?>
+  </div>
+
   <div class="h1 uppercase half-m">Товары, участвующие в акциях</div>
 </div>
 

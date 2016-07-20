@@ -16,10 +16,12 @@
  * @property string $timer_until
  * @property boolean $visible
  *
+ * @property ProductPartition $partition
  * @property FSingleImage $image
  * @property ActionPeriod[] periods
  *
  * @method Action active() scope
+ * @method Action last() scope
  * @mixin AssociationBehavior
  *
  */
@@ -54,6 +56,7 @@ class Action extends FActiveRecord
       'condition' => $alias.'.visible=1',
       'order' => $alias.'.position',
       'with' => 'periods',
+      'together' => true,
     );
   }
 
@@ -62,6 +65,10 @@ class Action extends FActiveRecord
     return array(
       'active' => array(
         'condition' => 'NOW() > periods.date_from AND NOW() < periods.date_to',
+      ),
+      'last' => array(
+        'order' => 't.id DESC',
+        'limit' => 2,
       )
     );
   }

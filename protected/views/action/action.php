@@ -10,17 +10,7 @@
   </div>
 
   <div class="group double-m">
-    <aside class="right-aside actions-aside">
-
-      <?php echo $model->notice?>
-
-      <div class="text-center">
-        <a href="<?php echo $this->createUrl('action/index')?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
-      </div>
-    </aside>
-
-    <section class="main-section">
-
+    <section class="main-section actions-section">
       <div class="action-header extended-m">
         <?php if( $interval = $model->getTimerInterval() ) { ?>
         <div class="action-timer-block">
@@ -49,6 +39,25 @@
       <?php echo $model->content?>
 
     </section>
+
+    <aside class="right-aside actions-aside">
+      <?php foreach($actions as $action) { ?>
+      <div class="action-announce">
+        <div class="half-m">
+          <a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>">
+            <img src="<?php echo $action->image?>" alt="" />
+          </a>
+        </div>
+        <?php if( !empty($action->timer_until) ) { ?>
+        <div class="half-m dark-gray">до <?php echo Yii::app()->format->formatDate($action->timer_until)?></div>
+        <?php } ?>
+        <div class="text-container"><?php echo $action->notice?></div>
+      </div>
+      <?php } ?>
+      <div class="text-center">
+        <a href="<?php echo $this->createUrl('action/index')?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
+      </div>
+    </aside>
   </div>
 </div>
 

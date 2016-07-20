@@ -38,8 +38,11 @@ class ActionController extends FController
       $model->name
     );
 
+    $actions = Action::model()->active()->partition($model->partition->id)->last()->findAll();
+
     $this->render('action', array(
       'model' => $model,
+      'actions' => $actions,
     ));
   }
 }

@@ -6,28 +6,44 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.components.writer.*');
+Yii::import('frontend.share.exception.*');
 
 class CsvNewsWriter extends AbstractWriter
 {
-
-  /**
-   * @var CsvImageWriterConfig $config
-   */
-  protected $config;
-
   /**
    * @var DaoNewsBehavior
    */
   protected $daoNews;
 
+  protected $outputPath;
+
+  protected $previews;
+
+  /**
+   * @var EPhpThumb
+   */
+  protected $phpThumb;
+
   public function init()
   {
-    /*$this->imageWriter = new ImageWriter($this->logger);
-    $this->imageWriter->setConfig($this->config);*/
-
     $this->daoNews = new DaoNewsBehavior();
     $this->daoNews->init();
 
+    $this->outputPath = ImportHelper::createPath(GlobalConfig::instance()->rootPath, 'f/news');
+    $this->previews = array(
+      'origin' => array(4500, 4500),
+      'big' => array(600, 460),
+      'pre' => array(250, 190),
+    );
+
+    $this->phpThumb = Yii::createComponent(array(
+      'class' => 'ext.phpthumb.EPhpThumb',
+      'options' => array(
+        'jpegQuality' => 95,
+      ),
+    ));
+
+    $this->phpThumb->init();
   }
 
   protected function prepareData(array $data)
@@ -38,23 +54,71 @@ class CsvNewsWriter extends AbstractWriter
 
   protected function writeItem(array $itemData)
   {
-    $this->daoNews->insertNews($itemData);
+    $this->saveNews($itemData);
 
-    /*$uniqueIndex = $itemData['product'][$this->config->getUniqueAttribute()];
 
-    if( $oldProductData = Arr::get($this->legacyProducts, $uniqueIndex) )
+  }
+
+  protected function saveNews($itemData)
+  {
+    if( !($sectionData = $this->daoNews->getSectionByAttributes(array('name' => $itemData['section_id']), true)) )
     {
-      $this->saveImage(Arr::get($itemData, 'images'), $oldProductData['id']);
+      $sectionId = $this->daoNews->insertSection(array(
+        'name' => $itemData['section_id'],
+        'url' => Utils::translite($itemData['section_id']),
+        'visible' => 1
+      ));
     }
     else
     {
-      throw new WarningException("Не удалосо найти продукт в базе");
-    }*/
+      $sectionId = $sectionData['id'];
+    }
+    $itemData['section_id'] = $sectionId;
+
+    if( file_exists($itemData['img']) )
+    {
+      $imageContainer = new ImageContainer();
+      $imageContainer->setImage($itemData['img']);
+      $file = $imageContainer->getImage();
+      $newFileName = $imageContainer->getNormalizeName();
+      $itemData['img'] = $newFileName;
+      $this->createImages($file, $newFileName);
+    }
+    else
+    {
+      $itemData['img'] = '';
+    }
+
+    $this->daoNews->insertNews($itemData);
   }
 
-  protected function saveImage($images, $productId)
+  protected function createImages($file, $newFileName)
   {
-    //$this->imageWriter->writeData($images, $productId);
+    foreach($this->previews as $preview => $sizes)
+    {
+      $newPath = $this->createFilePath($preview, $newFileName);
+      /**
+       * @var EThumbnail $thumb
+       */
+      try
+      {
+        $thumb = $this->phpThumb->create($file);
+        $thumb->resize($sizes[0], $sizes[1]);
+        $thumb->save($newPath);
+        chmod($newPath, 0775);
+      }
+      catch(Exception $e)
+      {
+        $this->logger->warning($e->getMessage());
+      }
+    }
+  }
+
+  protected function createFilePath($preview, $fileName)
+  {
+    $fullFileName = ($preview === 'origin' ? "" : $preview.'_').$fileName;
+
+    return ImportHelper::createPath($this->outputPath, $fullFileName);
   }
 
   public function report()

@@ -99,7 +99,7 @@ return array(
 
   // actions
   'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),
-  'actionOne' => array('action/one', 'pattern' => 'actions/<url:\w+>'),
+  'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),
 
   // link
   'linkIndex' => array('link/index', 'pattern' => 'resources/<page:\d+>', 'defaultParams' => array('page' => 1)),

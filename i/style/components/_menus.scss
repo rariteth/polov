@@ -234,7 +234,8 @@
         border-left: 1px solid #6ac2e9;
       }
 
-      > span > a {
+      > span > a,
+      > span > span {
         display: block;
         line-height: 52px;
         text-align: center;
@@ -258,7 +259,8 @@
         // position: relative;
       }
 
-      &:hover > span > a {
+      &:hover > span > a,
+      &:hover > span > span {
         background: #006493;
       }
     }
@@ -337,7 +339,8 @@
         display: block;
         border: none;
 
-        > span > a {
+        > span > a,
+        > span > span {
           text-align: left;
           padding: 0 10px;
           font-size: 1rem;
@@ -372,7 +375,8 @@
       }
 
       &.is-hovered {
-        > span > a {
+        > span > a,
+        > span > span {
           background: #272727;
         }
 

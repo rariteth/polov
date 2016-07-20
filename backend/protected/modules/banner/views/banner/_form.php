@@ -24,6 +24,8 @@
 
   <?php echo $form->uploadRow($model, 'img', false); ?>
 
+  <?php echo $form->uploadRow($model, 'img_mobile', false); ?>
+
   <?php echo $form->relatedItemsRow($model, 'periods', array(
     'position' => array('class' => 'span1'),
     'date_from' => array('class' => 'span2'),

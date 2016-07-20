@@ -5,9 +5,11 @@
  ?>
 
 <?php if( $parameters ) { ?>
-<div class="wrapper not-mobile">
-  <hr />
-</div>
+  <?php if( !empty($model->content) ) { ?>
+    <div class="wrapper not-mobile">
+      <hr />
+    </div>
+  <?php } ?>
 
 <section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="params">
   <div class="wrapper">

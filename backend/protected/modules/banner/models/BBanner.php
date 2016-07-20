@@ -48,7 +48,7 @@ class BBanner extends BActiveRecord
   {
     return array(
       'uploadBehavior' => array(
-        'class' => 'UploadBehavior', 'validAttributes' => 'img'
+        'class' => 'UploadBehavior', 'validAttributes' => 'img, img_mobile'
       ),
     );
   }
@@ -60,6 +60,11 @@ class BBanner extends BActiveRecord
     );
   }
 
+  public function getPeriod()
+  {
+    return BBannerPeriod::model()->periodsToString($this->periods);
+  }
+
   protected function afterSave()
   {
     parent::afterSave();
@@ -67,37 +72,31 @@ class BBanner extends BActiveRecord
     if( empty($this->periods) )
     {
       $period = new BBannerPeriod();
-      $period->banner_id = $this->getPrimaryKey();
-      $period->date_from = '01.01.2001 00:00:01';
-      $period->date_to = '31.12.2050 23:59:59';
-      $period->save();
+      $period->create($this->getPrimaryKey());
     }
   }
-
 
   /**
    * @return array customized attribute labels (name=>label)
    */
   public function attributeLabels()
   {
-    return array(
-      'id'           => '#',
-      'position'     => 'Позиция',
-      'location'     => 'Расположение',
-      'getLocation'  => 'Расположение',
-      'title'        => 'Название',
-      'url'          => 'URL',
-      'img'          => 'Изображение',
-      'swf_w'        => 'Ширина для SWF',
-      'swf_h'        => 'Высота для SWF',
-      'code'         => 'Код',
-      'pagelist'     => 'Список страниц',
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'position' => 'Позиция',
+      'location' => 'Расположение',
+      'getLocation' => 'Расположение',
+      'title' => 'Название',
+      'swf_w' => 'Ширина для SWF',
+      'swf_h' => 'Высота для SWF',
+      'code' => 'Код',
+      'pagelist' => 'Список страниц',
       'pagelist_exc' => 'Исключения из списка',
-      'new_window'   => 'В новом окне',
-      'visible'      => 'Вид',
-      'upload'       => 'Изображение',
-      'periods'      => 'Временные интервалы',
-    );
+      'new_window' => 'В новом окне',
+      'periods' => 'Временные интервалы',
+      'period' => 'Срок действия',
+      'img' => 'Изображение',
+      'img_mobile' => 'Изображение для мобильного',
+    ));
   }
 
   /**

@@ -34,7 +34,7 @@ class ActionController extends FController
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array(
-      'Акции' => array('action/index'),
+      'Акции' => array('action/partition', 'partition' => $model->partition->url),
       $model->name
     );
 

@@ -80,6 +80,12 @@
         //]]>
       </script>
 
+      <?php /*
+      <div class="text-center normal-m">
+        <div class="btn gray-btn p20btn h33btn static-btn">Нет в наличии</div>
+      </div>
+      */ ?>
+
       <div class="product-card--buttons group">
           <?php echo ViewHelper::getCardBasketButton($model, array(
             'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',

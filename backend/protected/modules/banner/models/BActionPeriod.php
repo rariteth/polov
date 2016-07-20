@@ -7,40 +7,18 @@
  *
  * @method static BActionPeriod model($class = __CLASS__)
  *
- * @property integer $id
  * @property integer $action_id
- * @property integer $position
- * @property datetime $date_from
- * @property datetime $date_to
- * @property string $name
- *
  * @property BAction $action
  */
-class BActionPeriod extends BActiveRecord
+class BActionPeriod extends BDateTimePeriod
 {
   public function rules()
   {
-    return array(
+    return CMap::mergeArray(parent::rules(), array(
       array('action_id', 'required'),
-      array('action_id, position', 'numerical', 'integerOnly' => true),
-      array('name', 'length', 'max' => 255),
-      array('date_from, date_to', 'safe'),
-      array('action_id, position, name', 'safe', 'on' => 'search'),
-    );
-  }
-
-  public function behaviors()
-  {
-    return array(
-      'dateFromFormatBehavior' => array(
-        'class' => 'DateFilterBehavior',
-        'attribute' => 'date_from',
-      ),
-      'dateToFormatBehavior' => array(
-        'class' => 'DateFilterBehavior',
-        'attribute' => 'date_to',
-      )
-    );
+      array('action_id', 'numerical', 'integerOnly' => true),
+      array('action_id', 'safe', 'on' => 'search'),
+    ));
   }
 
   public function relations()
@@ -50,11 +28,9 @@ class BActionPeriod extends BActiveRecord
     );
   }
 
-  public function create($actionId)
+  public function create($parentId)
   {
-    $this->action_id = $actionId;
-    $this->date_from = '01.01.2001 00:00:01';
-    $this->date_to = '31.12.2050 23:59:59';
-    $this->save();
+    $this->action_id = $parentId;
+    parent::create($parentId);
   }
 }

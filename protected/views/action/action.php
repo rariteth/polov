@@ -2,6 +2,7 @@
 /**
  * @var FController $this
  * @var Action $model
+ * @var Action[] $actions
  */
 ?>
 <div class="wrapper level-1-paddings">
@@ -10,18 +11,14 @@
   </div>
 
   <div class="group double-m">
-    <aside class="right-aside actions-aside">
-
-      <?php echo $model->notice?>
-
-      <div class="text-center">
-        <a href="<?php echo $this->createUrl('action/index')?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
-      </div>
-    </aside>
-
-    <section class="main-section">
-
+    <section class="main-section actions-section">
       <div class="action-header extended-m">
+        <?php if( !empty($model->img) ) { ?>
+          <div class="action-image">
+            <img src="<?php echo $model->image?>" alt="" />
+          </div>
+        <?php } ?>
+
         <?php if( $interval = $model->getTimerInterval() ) { ?>
         <div class="action-timer-block">
           <div class="s20 uppercase light text-center normal-m">До окончания акции осталось</div>
@@ -37,18 +34,32 @@
           </div>
         </div>
         <?php } ?>
-
-        <?php if( !empty($model->img) ) { ?>
-          <div class="action-image">
-            <img src="<?php echo $model->image?>" alt="" />
-          </div>
-        <?php } ?>
       </div>
 
       <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
-      <?php echo $model->content?>
-
+      <div class="text-container">
+        <?php echo $model->content?>
+      </div>
     </section>
+
+    <aside class="right-aside actions-aside">
+      <?php foreach($actions as $action) { ?>
+      <div class="action-announce">
+        <div class="half-m">
+          <a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>">
+            <img src="<?php echo $action->image?>" alt="" />
+          </a>
+        </div>
+        <?php if( !empty($action->timer_until) ) { ?>
+        <div class="half-m dark-gray">до <?php echo Yii::app()->format->formatDate($action->timer_until)?></div>
+        <?php } ?>
+        <div class="text-container"><?php echo $action->notice?></div>
+      </div>
+      <?php } ?>
+      <div class="text-center">
+        <a href="<?php echo $this->createUrl('action/partition', array('partition' => $model->partition->url))?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
+      </div>
+    </aside>
   </div>
 </div>
 

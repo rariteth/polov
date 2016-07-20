@@ -8,11 +8,11 @@
  */
 class ActionController extends FController
 {
-  public function actionIndex()
+  private $currentPartition;
+
+  public function getCurrentPartition()
   {
-    $this->render('index', array(
-      'actions' => Action::model()->active()->findAll(),
-    ));
+    return $this->currentPartition;
   }
 
   public function actionPartition($partition)
@@ -20,6 +20,11 @@ class ActionController extends FController
     $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
     if( !$model )
       throw new Http404Exception();
+
+    $this->currentPartition = $model->id;
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->url),
+    );
 
     $this->render('index', array(
       'actions' => Action::model()->active()->partition($model->id)->findAll(),
@@ -38,8 +43,16 @@ class ActionController extends FController
       $model->name
     );
 
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->partition->url),
+    );
+
+    $this->currentPartition = $model->partition->id;
+    $actions = Action::model()->active()->partition($model->partition->id)->last()->findAll();
+
     $this->render('action', array(
       'model' => $model,
+      'actions' => $actions,
     ));
   }
 }

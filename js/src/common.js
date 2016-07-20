@@ -508,7 +508,8 @@
         },
 
         wrapper: {
-          classes: 'vitrine-swiper'
+          classes: 'vitrine-swiper',
+          onClick: null
         },
 
         buttons: {

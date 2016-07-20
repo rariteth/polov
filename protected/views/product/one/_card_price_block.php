@@ -80,11 +80,13 @@
         //]]>
       </script>
 
-      <?php /*
-      <div class="text-center normal-m">
-        <div class="btn gray-btn p20btn h33btn static-btn">Нет в наличии</div>
-      </div>
-      */ ?>
+
+      <?php if( $model->dump == ProductDump::NOT_AVAILABLE ) {?>
+        <div class="text-center normal-m">
+          <div class="btn gray-btn p20btn h33btn static-btn">Нет в наличии</div>
+        </div>
+      <?php }?>
+
 
       <div class="product-card--buttons group">
           <?php echo ViewHelper::getCardBasketButton($model, array(
@@ -93,7 +95,9 @@
             'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
           ))?>
 
-        <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
+          <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
+            <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
+          <?php }?>
       </div>
     </div>
 

@@ -95,7 +95,7 @@ return array(
   // news
   'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'newsSection' => array('news/section', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'newsOne' => array('news/one', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<url:\w+>'),
+  'newsOne' => array('news/one', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<url:[\w\-]+>'),
 
   // actions
   'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),

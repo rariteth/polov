@@ -8,6 +8,13 @@
  */
 class NewsController extends FController
 {
+  private $currentPartition;
+
+  public function getCurrentPartition()
+  {
+    return $this->currentPartition;
+  }
+
   public function actionOne($url)
   {
     $model = News::model()->findByAttributes(array('url' => $url));
@@ -15,9 +22,14 @@ class NewsController extends FController
     if( !$model || !$model->partition || !$model->section )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->currentPartition = $model->partition->id;
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->partition->url),
+    );
+
     $this->breadcrumbs = array(
       $model->partition->name => array('news/partition', 'partition' => $model->partition->url),
-      $model->section->name => array('news/section', 'section' => $model->section->url),
+      $model->section->name => array('news/section', 'partition' => $model->partition->url, 'section' => $model->section->url),
       $model->name
     );
 
@@ -37,6 +49,11 @@ class NewsController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('news/partition', 'partition' => $partitionModel->url),
       $sectionModel->name,
+    );
+
+    $this->currentPartition = $partitionModel->id;
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
     );
 
     $criteria = new CDbCriteria();
@@ -63,6 +80,11 @@ class NewsController extends FController
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array($model->name);
+
+    $this->currentPartition = $model->id;
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->url),
+    );
 
     $criteria = new CDbCriteria();
     $criteria->compare('partition_id', $model->id);

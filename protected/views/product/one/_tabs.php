@@ -76,9 +76,11 @@
 
 <?php if( $parameters ) { ?>
   <?php $this->renderPartial('one/_parameters', CMap::mergeArray($_data_, array('parameters' => $parameters)))?>
-  <div class="wrapper not-mobile">
-    <hr />
-  </div>
+  <?php /* это показывать только если есть геометрия ?>
+    <div class="wrapper not-mobile">
+      <hr />
+    </div>
+  <?php */ ?>
 <?php } ?>
 
 <?php //$this->renderPartial('one/_geometry')?>

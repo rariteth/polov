@@ -214,28 +214,31 @@ class ProductController extends FController
     $this->renderPage(array($model), $criteria);
   }
 
-  public function actionOne($url)
+  public function actionOne($partition, $section, $type, $url)
   {
     /**
      * @var Product $model
      */
     $model = Product::model()->visible()->findByAttributes(array('url' => $url));
+    $modelPartition = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $modelSection = ProductSection::model()->findByAttributes(array('url' => $section));
+    $modelType = ProductType::model()->findByAttributes(array('url' => $type));
 
-    if( !$model )
+    if( !$model->validateUrl($modelPartition, $modelSection, $modelType) )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->currentPartition = $model->section->partition->id;
 
     $this->breadcrumbs = array(
-      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
-      $model->section->name => array('product/section', 'partition' => $model->partition->url, 'section' => $model->section->url),
-      $model->type->name => array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
+      $modelPartition->name => array('product/partition', 'partition' => $modelPartition->url),
+      $modelSection->name => array('product/section', 'partition' => $modelPartition->url, 'section' => $modelSection->url),
+      $modelType->name => array('product/type', 'partition' => $modelPartition->url, 'type' => $modelType->url),
       $model->name,
     );
 
     $this->activeUrl = array(
-      array('product/partition', 'partition' => $model->partition->url),
-      array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
+      array('product/partition', 'partition' => $modelPartition->url),
+      array('product/type', 'partition' => $modelPartition->url, 'type' => $modelType->url),
     );
 
     $data = array(

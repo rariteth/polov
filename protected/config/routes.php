@@ -86,10 +86,10 @@ return array(
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
 
   // db routing
-  'productOne' => array('product/one', 'pattern' => '<url:\w+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection')),
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
+  'productOne' => array('product/one', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<type:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'type' => 'ProductType', 'url' => 'Product'), 'class' => 'DBRule'),
 
   // news
   'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),

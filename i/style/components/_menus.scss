@@ -701,19 +701,19 @@ body.menu-is-visible {
     }
 
     &.icon-2 a {
-      background-image: url(/i/menu-icon-2.png);
-    }
-
-    &.icon-3 a {
-      background-image: url(/i/menu-icon-3.png);
-    }
-
-    &.icon-4 a {
       background-image: url(/i/menu-icon-4.png);
     }
 
-    &.icon-5 a {
+    &.icon-3 a {
       background-image: url(/i/menu-icon-5.png);
+    }
+
+    &.icon-4 a {
+      background-image: url(/i/menu-icon-2.png);
+    }
+
+    &.icon-5 a {
+      background-image: url(/i/menu-icon-3.png);
     }
 
     &.with-dropdown {

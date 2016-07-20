@@ -50,7 +50,7 @@
       <?php if( $dataProvider = $dataProviderList->getDataProvider($type->id) ) { ?>
 
       <section class="bikes-category">
-        <div class="bikes-category--header">
+        <div class="bikes-category--header<?php if( !empty($tags[$type->id]) ) echo " with-tags" ?>">
           <div class="caption-half">
             <?php if( $image = $type->image ) { ?>
             <div class="bikes-category--pic">

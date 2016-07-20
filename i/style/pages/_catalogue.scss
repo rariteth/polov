@@ -58,6 +58,7 @@
 
 .bikes-category--pic {
   @include flex(.3);
+  min-width: 50px;
 }
 
 .bikes-category--caption {
@@ -67,7 +68,15 @@
   font-weight: $light;
   text-transform: uppercase;
   margin-left: 1rem;
-  @include flex(1);
+  @include flex(3);
+
+  .with-tags & {
+    @include flex(1);
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    @include flex(1);
+  }
 
   @media only screen and (max-width: $mobile-width) {
     font-size: .88rem;

@@ -504,6 +504,15 @@
     }
   }
 
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .one-click-btn {
+      height: 50px;
+      line-height: 46px;
+      font-size: 1rem;
+      width: 100%;
+    }
+  }
+
   @media only screen and (max-width: $notebook-width) {
     margin-left: auto;
     margin-right: auto;

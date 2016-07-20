@@ -131,8 +131,8 @@
       <?php $this->renderPartial('_remainders', array('data' => $model));?>
 
       <div class="product-card--action-buttons">
-        <?php echo $this->compare->buttonAdd($model, '<span>В сравнение</span>', array('class' => 'btn compare-btn'))?>
-        <?php echo $this->favorite->buttonAdd($model, '<span>В избранное</span>', array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
+        <?php echo $this->compare->buttonAdd($model, array('В сравнение', 'В сравнении'), array('class' => 'btn compare-btn'))?>
+        <?php echo $this->favorite->buttonAdd($model, array('В избранное', 'В избранном'), array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
         <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>

@@ -48,7 +48,7 @@ class BBanner extends BActiveRecord
   {
     return array(
       'uploadBehavior' => array(
-        'class' => 'UploadBehavior', 'validAttributes' => 'img'
+        'class' => 'UploadBehavior', 'validAttributes' => 'img, img_mobile'
       ),
     );
   }
@@ -81,25 +81,22 @@ class BBanner extends BActiveRecord
    */
   public function attributeLabels()
   {
-    return array(
-      'id'           => '#',
-      'position'     => 'Позиция',
-      'location'     => 'Расположение',
-      'getLocation'  => 'Расположение',
-      'title'        => 'Название',
-      'url'          => 'URL',
-      'img'          => 'Изображение',
-      'swf_w'        => 'Ширина для SWF',
-      'swf_h'        => 'Высота для SWF',
-      'code'         => 'Код',
-      'pagelist'     => 'Список страниц',
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'position' => 'Позиция',
+      'location' => 'Расположение',
+      'getLocation' => 'Расположение',
+      'title' => 'Название',
+      'swf_w' => 'Ширина для SWF',
+      'swf_h' => 'Высота для SWF',
+      'code' => 'Код',
+      'pagelist' => 'Список страниц',
       'pagelist_exc' => 'Исключения из списка',
-      'new_window'   => 'В новом окне',
-      'visible'      => 'Вид',
-      'upload'       => 'Изображение',
-      'periods'      => 'Временные интервалы',
-      'period'       => 'Срок действия',
-    );
+      'new_window' => 'В новом окне',
+      'periods' => 'Временные интервалы',
+      'period' => 'Срок действия',
+      'img' => 'Изображение',
+      'img_mobile' => 'Изображение для мобильного',
+    ));
   }
 
   /**

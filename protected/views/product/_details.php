@@ -49,7 +49,7 @@
 
   <div class="product-details--right">
 
-    <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
+    <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data, 'short' => true))?>
 
     <div class="vertical-group">
       <div class="product-details--price-block">

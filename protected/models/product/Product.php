@@ -146,16 +146,23 @@ class Product extends FActiveRecord
   }
 
   /**
-   * ProductOffer[]
+   * @param bool $filterNotAvailable
+   *
+   * @return array|ProductOffer[]
    */
-  public function getOffers()
+  public function getOffers($filterNotAvailable = true)
   {
     if( is_null($this->offers) )
     {
       $this->offers = $this->offerRelations;
     }
 
-    return $this->offers;
+    if( !$filterNotAvailable )
+      return $this->offers;
+
+    return array_filter($this->offers, function($value){
+      return $value->dump == 1;
+    });
   }
 
   public function setOffers($offers)
@@ -163,19 +170,19 @@ class Product extends FActiveRecord
     $this->offers = $offers;
   }
 
-  public function isSetOffers()
+  public function isSetOffers($filterNotAvailable = true)
   {
-    return count($this->getOffers()) > 0;
+    return count($this->getOffers($filterNotAvailable)) > 0;
   }
 
-  public function isMoreOneOffer()
+  public function isMoreOneOffer($filterNotAvailable = true)
   {
-    return count($this->getOffers()) > 1;
+    return count($this->getOffers($filterNotAvailable)) > 1;
   }
 
-  public function hasSizeParameters()
+  public function hasSizeParameters($filterNotAvailable = true)
   {
-    foreach($this->getOffers() as $offer)
+    foreach($this->getOffers($filterNotAvailable) as $offer)
       foreach(array(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER) as $id)
         if( ($parameter = $offer->getParameter($id)) && !empty($parameter['variant_name']) )
           return true;
@@ -196,7 +203,7 @@ class Product extends FActiveRecord
     if( !isset($this->reminderList) )
     {
       $remainderManager = new RemainderManager();
-      $this->reminderList = $remainderManager->createByOffers($this->getOffers());
+      $this->reminderList = $remainderManager->createByOffers($this->getOffers(false));
     }
 
     if( $this->reminderList->isEmpty() )

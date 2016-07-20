@@ -18,8 +18,8 @@
               <th>
                 <?php echo $offer->getShortNamePart(1)?>
               </th>
-              <td>
-                <?php echo $offer->getShortNamePart(2) ?>
+              <td >
+                <span class="nn s12"><?php echo $offer->getShortNamePart(2, !empty($short) ? '' : 'рост ') ?></span>
               </td>
             <?php } else { ?>
               <th></th><td></td>

@@ -129,6 +129,7 @@
   .action-image {
     line-height: 0;
     flex-shrink: 0;
+    max-width: 523px;
   }
 }
 
@@ -137,6 +138,8 @@
   @include flexbox;
   @include flexdirection(column);
   padding: .75rem;
+  -webkit-justify-content: center;
+  justify-content: center;
 
   @media only screen and (min-width: $small-mobile-width + 1px) {
     width: 50%;
@@ -150,7 +153,7 @@
 .action-timer {
   @include flexbox;
   @include flexdirection(row);
-  @include flex(1);
+  // @include flex(1);
   padding-bottom: 30px;
   text-align: center;
   font-size: 2.22rem;

@@ -47,7 +47,9 @@
               <div class="product-card--sizes js-size-toggler">
                 <?php foreach($model->getOffers() as $offer) { ?>
                   <?php if( empty($offer->getShortName()) ) continue;?>
-                  <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortName().'</span>');?>
+
+
+                  <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
                 <?php } ?>
               </div>
               <div class="s14 mm product-card--active-size"></div>

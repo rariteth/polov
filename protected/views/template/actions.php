@@ -3,57 +3,69 @@
  * @var FController $this
  */
 ?>
-<div class="index-action-links normal-m">
-  <div class="wrapper group">
-    <div class="half-width fl">
-      <div class="group">
-        <a href=""><img src="/f/images/index-link-1.jpg" alt="" /></a>
-      </div>
+<div class="wrapper level-1-paddings">
+  <div class="normal-m">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+  <h1 class="h1 uppercase half-m">Акции и скидки</h1>
 
-      <div class="group">
-        <div class="two-thirds-width fl">
-          <a href=""><img src="/f/images/index-link-2.jpg" alt="" /></a>
-        </div>
-
-        <div class="one-third-width fr">
-          <a href=""><img src="/f/images/index-link-3.jpg" alt="" /></a>
-        </div>
-      </div>
-
-      <div class="group">
-        <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
+  <div class="actions-list">
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-1.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
       </div>
     </div>
 
-    <div class="half-width fr">
-      <div class="group">
-        <a href=""><img src="/f/images/index-link-4.jpg" alt="" /></a>
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-2.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
       </div>
+    </div>
 
-      <div class="group">
-        <div class="one-third-width fl">
-          <a href=""><img src="/f/images/index-link-5.jpg" alt="" /></a>
-        </div>
-
-        <div class="two-thirds-width fr">
-          <a href=""><img src="/f/images/index-link-6.jpg" alt="" /></a>
-        </div>
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-3.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
       </div>
+    </div>
 
-      <div class="group">
-        <div class="two-thirds-width fl">
-          <a href=""><img src="/f/images/index-link-2.jpg" alt="" /></a>
-        </div>
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-4.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
+      </div>
+    </div>
 
-        <div class="one-third-width fr">
-          <a href=""><img src="/f/images/index-link-3.jpg" alt="" /></a>
-        </div>
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-5.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
+      </div>
+    </div>
+
+    <div class="action">
+      <a href="" class="action--image"><img src="/f/images/action-6.jpg" alt="" /></a>
+      <div class="action--name"><a href="">Модельный ряд CUBE 2016 уже в наличии в Sportiv</a></div>
+      <div class="action--date">до 31.07.2016 23:59:00</div>
+      <div class="action--description">
+        Ammity, Clear Fit и Clear Fit Family со скидкой до 30%.
       </div>
     </div>
   </div>
-</div>
 
-<div class="wrapper">
   <div class="h1 uppercase half-m">Товары, участвующие в акциях</div>
 </div>
 

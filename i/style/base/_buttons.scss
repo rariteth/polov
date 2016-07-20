@@ -6,8 +6,11 @@
   display: inline-block;
   text-decoration: none;
   text-align: center;
-  cursor: pointer;
   transition: all .25s ease;
+
+  &:not(.static-btn) {
+    cursor: pointer;
+  }
 }
 
 .black-btn {
@@ -24,7 +27,7 @@
 .gray-btn {
   background: #e7e7e7;
 
-  html:not(.is-mobile) &:hover {
+  html:not(.is-mobile) &:not(.static-btn):hover {
     background: darken(#e7e7e7, 10);
   }
 }

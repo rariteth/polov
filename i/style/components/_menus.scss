@@ -687,9 +687,13 @@ body.menu-is-visible {
       display: block;
       background-repeat: no-repeat;
       background-position: 50%;
-      background-size: auto 70%;
+      background-size: auto 60%;
       font-size: 0;
       height: 60px;
+    }
+
+    &.active a {
+      @include filter(grayscale, 1);
     }
 
     &.icon-1 a {

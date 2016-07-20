@@ -2,6 +2,7 @@
 /**
  * @var NewsController $this
  * @var ProductPartition $partition
+ * @var NewsSection $section
  * @var NewsSection[] $sections
  * @var FActiveDataProvider $dataProvider
  */
@@ -14,8 +15,10 @@
   <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($partition->name)?></h1>
 
   <div class="news-sections-list normal-m">
-    <?php foreach($sections as $section) { ?>
-      <a href="<?php echo $this->createUrl('news/section', array('partition' => $partition->url, 'section' => $section->url))?>"><?php echo $section->name?></a>
+    <?php foreach($sections as $item) { ?>
+      <a<?php echo isset($section) && $section->id == $item->id ? ' class="active"' : ''?> href="<?php echo $this->createUrl('news/section', array('partition' => $partition->url, 'section' => $item->url))?>">
+        <?php echo $item->name?>
+      </a>
     <?php } ?>
   </div>
 

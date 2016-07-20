@@ -46,24 +46,4 @@ class ProductType extends FActiveRecord
       'section' => array(self::HAS_ONE, 'ProductSection', 'dst_id', 'condition' => 'dst="section"', 'through' => 'assignment'),
     );
   }
-
-  public function getMenu(CDbCriteria $criteria = null)
-  {
-    /**
-     * @var ProductType[] $types
-     */
-    $menu = array();
-    $types = ProductAssignment::model()->getModels('ProductType', $criteria);
-
-    foreach($types as $type)
-    {
-      $menu[$type->id] = array(
-        'id' => $type->id,
-        'label' => $type->name,
-        'url' => array('product/type', 'type' => $type->url),
-      );
-    }
-
-    return $menu;
-  }
 }

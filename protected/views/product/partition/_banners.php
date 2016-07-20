@@ -10,7 +10,10 @@
 <?php if( !empty($rotator) ) { ?>
   <div class="main-rotator js-slideshow normal-m">
     <?php foreach($rotator as $banner) { ?>
-      <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
+      <a class="not-mobile" href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
+      <?php if( !empty($banner->mobileImage) ) { ?>
+        <a class="only-mobile" href="<?php echo $banner->url?>"><img src="<?php echo $banner->mobileImage?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
+      <?php } ?>
     <?php } ?>
   </div>
 <?php } ?>

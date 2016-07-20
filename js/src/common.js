@@ -167,7 +167,11 @@
     if ( $products.length ) {
       $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
     }
+
+    $('.js-lazy-load-img').unveil(200);
   });
+
+  $('.js-lazy-load-img').unveil(200);
 
 
   // Scroll to

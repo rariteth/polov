@@ -2,6 +2,7 @@
 /**
  * @var FController $this
  * @var Action $model
+ * @var Action[] $actions
  */
 ?>
 <div class="wrapper level-1-paddings">
@@ -55,7 +56,7 @@
       </div>
       <?php } ?>
       <div class="text-center">
-        <a href="<?php echo $this->createUrl('action/index')?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
+        <a href="<?php echo $this->createUrl('action/partition', array('partition' => $model->partition->url))?>" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
       </div>
     </aside>
   </div>

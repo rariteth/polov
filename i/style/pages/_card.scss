@@ -687,7 +687,9 @@
   font-size: 0;
   padding: 0 38px;
   position: relative;
-  max-width: 264px;
+  width: 340px;
+  max-width: 100%;
+  @include borderbox;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     display: inline-block;

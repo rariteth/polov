@@ -46,6 +46,7 @@
             <div class="tabs-panel" id="sizes-tab-1">
               <div class="product-card--sizes js-size-toggler">
                 <?php foreach($model->getOffers() as $offer) { ?>
+                  <?php if( empty($offer->getShortName()) ) continue;?>
                   <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortName().'</span>');?>
                 <?php } ?>
               </div>

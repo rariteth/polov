@@ -212,7 +212,7 @@ class ViewHelper
 
   public static function getOfferElement(ProductOffer $offer, $options = array(), $content)
   {
-    $options['data-name'] = CHtml::encode($offer->getShortName(true));
+    $options['data-name'] = CHtml::encode($offer->getShortName());
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
 
     /*Yii::app()->clientScript->registerScript("selectOfferScript", "

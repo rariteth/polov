@@ -71,16 +71,16 @@ class ProductOffer extends FActiveRecord
   }
 
   /**
-   * @param bool $full
-   *
    * @return string
    */
-  public function getShortName($full = false)
+  public function getShortName()
   {
-    if( $full === false && $this->asa('offerParameters') )
-      $name = $this->getOfferName();
+    $name = null;
 
-    return !empty($name) ? $name : $this->name;
+    if( $this->asa('offerParameters') )
+      $name = implode(' ', $this->getOfferNameArray());
+
+    return $name;
   }
 
   public function getName()
@@ -91,5 +91,17 @@ class ProductOffer extends FActiveRecord
   public function innerCollectionItems()
   {
     return $this->product->innerCollectionItems();
+  }
+
+  public function getShortNamePart($part = 1)
+  {
+    $part = $part - 1;
+
+    $nameArray = array();
+
+    if( $this->asa('offerParameters') )
+      $nameArray = $this->getOfferNameArray();
+
+    return Arr::get($nameArray, $part);
   }
 }

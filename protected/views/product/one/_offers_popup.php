@@ -6,6 +6,7 @@
 ?>
 <div class="product-card--sizes">
   <?php foreach($model->getOffers() as $offer) {?>
-    <?php echo ViewHelper::getBasketButtonForOffer($offer, array('class' => 'size'), $offer->getShortName());?>
+    <?php if( empty($offer->getShortName()) ) continue;?>
+    <div class="size"><?php echo ViewHelper::getBasketButtonForOffer($offer, array(), $offer->getShortName());?></div>
   <?php }?>
 </div>

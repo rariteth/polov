@@ -38,9 +38,11 @@ class ImportCommand extends LoggingCommand
     //$this->importFromTempTables();
 
     //$this->importProductsFromCsv();
-    $this->importOffersFromCsv();
+    //$this->importOffersFromCsv();
 
     //$this->importImages();
+
+    $this->importNews();
   }
 
   protected function importFrom1C()
@@ -107,6 +109,17 @@ class ImportCommand extends LoggingCommand
     $clearTable->clear();*/
 
     $import = new ImportManager(new CsvImageImportConfig($this->logger));
+    $import->run();
+  }
+
+  protected function importNews()
+  {
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.*');
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.config.*');
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.components.*');
+    Yii::import('frontend.extensions.argillaImport.components.writer.*');
+
+    $import = new ImportManager(new CsvNewsImportConfig($this->logger));
     $import->run();
   }
 }

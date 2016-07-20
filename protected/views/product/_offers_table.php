@@ -2,6 +2,7 @@
 /**
  * @var ProductOffer[] $offers
  * @var Product $data
+ * @var ProductOffer $offer
  */
 ?>
 
@@ -15,12 +16,10 @@
           <?php for($i = 0; $i < 2; $i++) { ?>
             <?php if( $offer = Arr::get($part, $i) ) { ?>
               <th>
-                <?php echo Arr::get($offer->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name')?>
+                <?php echo $offer->getShortNamePart(1)?>
               </th>
               <td>
-                <?php if( $parameter = $offer->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER) ) { ?>
-                  (<?php echo $parameter['variant_name']?>)
-                <?php } ?>
+                <?php echo $offer->getShortNamePart(2) ?>
               </td>
             <?php } else { ?>
               <th></th><td></td>

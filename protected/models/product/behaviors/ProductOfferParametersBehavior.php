@@ -66,33 +66,35 @@ class ProductOfferParametersBehavior extends CModelBehavior
     return Arr::get($this->parameters, $parameterId);
   }
 
-  public function getOfferName()
+  public function getOfferNameArray()
   {
     $name = array();
 
-    /*    if( $sizeProducer = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
-        {
-          $name[] = $sizeProducer;
+    if( $sizeProducerBike = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
+    {
+      $name[0] = $sizeProducerBike;
+    }
 
-          $heightFrom = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_FROM_BIKES_OFFER), 'variant_name');
-          $heightTo = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_TO_BIKES_OFFER), 'variant_name');
+    if( empty($name[0]) )
+    {
+      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+    }
 
-          if( !empty($heightFrom) && !empty($heightTo) )
-          {
-            $name[] = '('.$heightFrom.' - '.$heightTo.')';
-          }
-        }
+    if( !empty($name[0]) )
+    {
+      $heightFrom = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_FROM_BIKES_OFFER), 'value');
+      $heightTo = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_TO_BIKES_OFFER), 'value');
+      if( !empty($heightFrom) && !empty($heightTo) )
+      {
+        $name[1] = '('.$heightFrom.' - '.$heightTo.')';
+      }
+    }
 
-        if( empty($name) )
-        {
-          $name[] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
-        }*/
+    if( $sizeProducerWinter = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER), 'variant_name') )
+    {
+      $name[0] = $sizeProducerWinter;
+    }
 
-    /* if( $parameter = $this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER) )
-          $name .= ' ('.$parameter['variant_name'].')';*/
-
-    $name[] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
-
-    return !empty($name) ? implode(' ', $name) : null;
+    return $name;
   }
 }

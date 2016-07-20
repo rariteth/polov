@@ -13,9 +13,11 @@
 
   <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($partition->name)?></h1>
 
-  <?php foreach($sections as $section) { ?>
-    <div><a href="<?php echo $this->createUrl('news/section', array('partition' => $partition->url, 'section' => $section->url))?>"><?php echo $section->name?></a></div>
-  <?php } ?>
+  <div class="news-sections-list normal-m">
+    <?php foreach($sections as $section) { ?>
+      <a href="<?php echo $this->createUrl('news/section', array('partition' => $partition->url, 'section' => $section->url))?>"><?php echo $section->name?></a>
+    <?php } ?>
+  </div>
 
   <?php
   /**

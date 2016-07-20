@@ -13,6 +13,12 @@
   <div class="group double-m">
     <section class="main-section actions-section">
       <div class="action-header extended-m">
+        <?php if( !empty($model->img) ) { ?>
+          <div class="action-image">
+            <img src="<?php echo $model->image?>" alt="" />
+          </div>
+        <?php } ?>
+
         <?php if( $interval = $model->getTimerInterval() ) { ?>
         <div class="action-timer-block">
           <div class="s20 uppercase light text-center normal-m">До окончания акции осталось</div>
@@ -28,17 +34,12 @@
           </div>
         </div>
         <?php } ?>
-
-        <?php if( !empty($model->img) ) { ?>
-          <div class="action-image">
-            <img src="<?php echo $model->image?>" alt="" />
-          </div>
-        <?php } ?>
       </div>
 
       <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
-      <?php echo $model->content?>
-
+      <div class="text-container">
+        <?php echo $model->content?>
+      </div>
     </section>
 
     <aside class="right-aside actions-aside">

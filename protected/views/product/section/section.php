@@ -17,14 +17,14 @@
 
 <div class="wrapper categories-list normal-m not-mobile">
   <?php foreach($types as $type) { ?>
-    <a href="<?php echo $this->createUrl('product/type', array('type' => $type->url))?>"><?php echo $type->name?></a>
+    <a href="<?php echo $this->createUrl('product/type', array('partition' => $type->section->partition->url, 'type' => $type->url))?>"><?php echo $type->name?></a>
   <?php } ?>
 </div>
 
 <div class="wrapper categories-list normal-m gray-select only-mobile">
   <select class="js-category-selector h36btn">
     <?php foreach($types as $type) { ?>
-      <option value="<?php echo $this->createUrl('product/type', array('type' => $type->url))?>"><?php echo $type->name?></option>
+      <option value="<?php echo $this->createUrl('product/type', array('partition' => $type->section->partition->url, 'type' => $type->url))?>"><?php echo $type->name?></option>
     <?php } ?>
   </select>
 </div>
@@ -61,7 +61,7 @@
               <?php echo $type->name;?>
             </div>
             <div class="bikes-category--link">
-              <?php echo CHtml::link('Все модели', array('product/type', 'type' => $type->url))?>
+              <?php echo CHtml::link('Все модели', array('product/type', 'partition' => $type->section->partition->url, 'type' => $type->url))?>
             </div>
           </div>
 

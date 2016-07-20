@@ -124,30 +124,33 @@ class ProductController extends FController
     ));
   }
 
-  public function actionSection($section)
+  public function actionSection($partition, $section)
   {
     /**
-     * @var ProductSection $model
+     * @var ProductPartition $partitionModel
+     * @var ProductSection $sectionModel
      */
-    $model = ProductSection::model()->findByAttributes(array('url' => $section));
+    $partitionModel = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $sectionModel = ProductSection::model()->findByAttributes(array('url' => $section));
 
-    if( !$model )
+    if( !$sectionModel || !$partitionModel || $sectionModel->partition->id != $partitionModel->id )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->currentPartition = $model->partition->id;
+    $this->currentPartition = $sectionModel->partition->id;
 
     $this->breadcrumbs = array(
-      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
-      $model->name,
+      $sectionModel->partition->name => array('product/partition', 'partition' => $sectionModel->partition->url),
+      $sectionModel->name,
     );
 
     $this->activeUrl = array(
-      array('product/partition', 'partition' => $model->partition->url),
-      array('product/section', 'section' => $model->url),
+      array('product/partition', 'partition' => $sectionModel->partition->url),
+      array('product/section', 'partition' => $sectionModel->partition->url, 'section' => $sectionModel->url),
     );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', $model->id);
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.section_id', $sectionModel->id);
     $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
     $types = ProductAssignment::model()->getModels('ProductType', $criteria);
 
@@ -155,7 +158,7 @@ class ProductController extends FController
     $productList->getDataProvider();
 
     $this->render('section/section', array(
-      'model' => $model,
+      'model' => $sectionModel,
       'dataProviderList' => $dataProviderList,
       'types' => $types,
       'tags' => Product::model()->getTagGroupedByType(),
@@ -163,34 +166,37 @@ class ProductController extends FController
     ));
   }
 
-  public function actionType($type)
+  public function actionType($partition, $type)
   {
     /**
-     * @var ProductType $model
+     * @var ProductPartition $partitionModel
+     * @var ProductType $typeModel
      */
-    $model = ProductType::model()->findByAttributes(array('url' => $type));
+    $partitionModel = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $typeModel = ProductType::model()->findByAttributes(array('url' => $type));
 
-    if( !$model )
+    if( !$typeModel || !$partitionModel || $partitionModel->id != $typeModel->section->partition->id )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->currentPartition = $model->section->partition->id;
-    $this->currentSection = $model->section;
+    $this->currentPartition = $partitionModel->id;
+    $this->currentSection = $typeModel->section;
 
     $this->breadcrumbs = array(
-      $model->section->partition->name => array('product/partition', 'partition' => $model->section->partition->url),
-      $model->section->name => array('product/section', 'section' => $model->section->url),
-      $model->name,
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      $typeModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $typeModel->section->url),
+      $typeModel->name,
     );
 
     $this->activeUrl = array(
-      array('product/partition', 'partition' => $model->section->partition->url),
-      array('product/type', 'type' => $model->url),
+      array('product/partition', 'partition' => $partitionModel->url),
+      array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
     );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('a.type_id', $model->id);
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.type_id', $typeModel->id);
 
-    $this->renderPage(array($model), $criteria);
+    $this->renderPage(array($typeModel), $criteria);
   }
 
   public function actionTag($id)
@@ -222,14 +228,14 @@ class ProductController extends FController
 
     $this->breadcrumbs = array(
       $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
-      $model->section->name => array('product/section', 'section' => $model->section->url),
-      $model->type->name => array('product/type', 'type' => $model->type->url),
+      $model->section->name => array('product/section', 'partition' => $model->partition->url, 'section' => $model->section->url),
+      $model->type->name => array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
       $model->name,
     );
 
     $this->activeUrl = array(
       array('product/partition', 'partition' => $model->partition->url),
-      array('product/type', 'type' => $model->type->url),
+      array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
     );
 
     $data = array(

@@ -450,17 +450,30 @@
 }
 
 .product-card--sizes {
-  font-size: .77rem;
+  font-size: .88rem;
   line-height: 1.5;
   margin: .5rem 0;
+  @include flexbox;
+  flex-wrap: wrap;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  text-align: left;
 
   .size {
-    display: inline-block;
+    width: calc(50% - 10px);
+    display: block;
     vertical-align: top;
     font-weight: $light;
     padding-left: 30px;
     position: relative;
-    margin: .35em 1em;
+    margin: .35em 0;
+    @include borderbox;
+
+    @media only screen and (max-width: $small-mobile-width),
+           only screen and (min-width: $mobile-width + 1px)
+                       and (max-width: $tablet-width) {
+      width: 100%;
+    }
 
     &:before {
       content: '';

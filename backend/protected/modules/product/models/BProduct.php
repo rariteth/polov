@@ -38,6 +38,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $category_id
  * @property integer $collection_id
  *
+ * @property string $sync_id
+ *
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  */

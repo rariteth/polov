@@ -8,7 +8,7 @@
  */
 class BProductPartitionController extends BController
 {
-  public $position = 10;
+  public $position = 15;
 
   public $name = 'Основные разделы';
 

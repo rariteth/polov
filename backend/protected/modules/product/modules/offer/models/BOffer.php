@@ -62,4 +62,21 @@ class BOffer extends BActiveRecord
 
     return $this->productOffers;
   }
+
+  public function getProductSyncId()
+  {
+    if( isset($this->product) )
+      return $this->product->sync_id;
+
+    return '1234';
+    //return $this->product->sync_id;
+  }
+
+  protected function getSearchCriteria(CDbCriteria $criteria)
+  {
+    if( $productSyncId = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'productSyncId') )
+      $criteria->compare('product.sync_id', $productSyncId);
+
+    return $criteria;
+  }
 }

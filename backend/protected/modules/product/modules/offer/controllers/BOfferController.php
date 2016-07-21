@@ -11,7 +11,27 @@ class BOfferController extends BController
 
   public $modelClass = 'BOffer';
 
-  public $showInMenu = false;
+  public $showInMenu = true;
+
+  public $position = 12;
+
+  public function actionIndex()
+  {
+    $model = $this->createFilterModel();
+
+    $model->attachEventHandler('onBeforeSearch', function(CEvent $event) {
+      /**
+       * @var CDbCriteria $criteria
+       */
+      $criteria = $event->params['criteria'];
+      $criteria->with = array('product');
+    });
+
+    $this->render('index', array(
+      'model' => $model,
+      'dataProvider' => $model->search(),
+    ));
+  }
 
   protected function actionSave($model)
   {

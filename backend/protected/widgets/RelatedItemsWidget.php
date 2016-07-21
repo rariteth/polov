@@ -161,9 +161,10 @@ class RelatedItemsWidget extends CWidget
           break;
 
           case 'color':
-            $options['type'] = 'color';
+            $this->renderColorPickerScript();
+            echo CHtml::colorField('color', $options['value'], array('class' => 'input-color', ''));
             $tag = 'input';
-            $options['class'] = isset($options['class']) ? $options['class'].' input-color' : '';
+            $options['style'] = 'width: 70px';
 
           case 'input':
             $options['type'] = Arr::get($options, 'type', $type);
@@ -250,5 +251,15 @@ class RelatedItemsWidget extends CWidget
       $(window).on('resize', function() {
         setHeaderSizes()
       });", CClientScript::POS_READY);
+  }
+
+  protected function renderColorPickerScript()
+  {
+    Yii::app()->clientScript->registerScript('colorPickerScript', "
+      $('.input-color').on('change', function(e) {
+        e.preventDefault();
+        $(this).next().val($(this).val());
+      });
+    ");
   }
 }

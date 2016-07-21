@@ -1,7 +1,7 @@
 <?php
 /**
- * @var BProductSectionController $this
- * @var BProductSection $model
+ * @var BProductPartitionController $this
+ * @var BProductPartition $model
  * @var BActiveDataProvider $dataProvider
  */
 ?>

@@ -1,14 +1,14 @@
 <?php
 /**
  * Команда миграции:
- * protected/yiic migrate up --migrationPath=backend.modules.product.modules.option.migrations
+ * protected/yiic migrate up --migrationPath=backend.modules.product.modules.offer.migrations
  */
 
-class m141107_062258_create_product_option_table extends CDbMigration
+class m141107_062258_create_product_offer_table extends CDbMigration
 {
 	public function up()
 	{
-    $this->execute("CREATE TABLE IF NOT EXISTS `{{product_option}}` (
+    $this->execute("CREATE TABLE IF NOT EXISTS `{{product_offer}}` (
       `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
       `position` int(11) DEFAULT '0',
       `product_id` int(10) unsigned NOT NULL,
@@ -18,13 +18,13 @@ class m141107_062258_create_product_option_table extends CDbMigration
       `content` text,
       `visible` tinyint(1) NOT NULL DEFAULT '1',
       PRIMARY KEY (`id`),
-      KEY `product_options_ibfk_1` (`product_id`)
+      KEY `product_offers_ibfk_1` (`product_id`)
     ) ENGINE=InnoDB  DEFAULT CHARSET=utf8");
 	}
 
 	public function down()
 	{
-		echo "m141107_062258_create_product_option_table does not support migration down.\n";
+		echo "m141107_062258_create_product_offer_table does not support migration down.\n";
 		return false;
 	}
 

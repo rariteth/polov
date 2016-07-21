@@ -7,8 +7,8 @@
  */
 
 /**
- * @method static BOption model(string $class = __CLASS__)
- *
+ * @method static BOffer model(string $class = __CLASS__)
+
  * @property integer $id
  * @property integer $position
  * @property integer $product_id
@@ -17,15 +17,15 @@
  * @property string $image
  * @property string $content
  * @property string $visible
- *
+
  * @property BProduct $product
  */
-class BOption extends BActiveRecord
+class BOffer extends BActiveRecord
 {
   /**
    * @var
    */
-  private $productOptions;
+  private $productOffers;
 
   public function tableName()
   {
@@ -55,11 +55,11 @@ class BOption extends BActiveRecord
 
   public function getByProductId($productId)
   {
-    if( is_null($this->productOptions) )
+    if( is_null($this->productOffers) )
     {
-      $this->productOptions = $this->findAllByAttributes(array('product_id' => $productId));
+      $this->productOffers = $this->findAllByAttributes(array('product_id' => $productId));
     }
 
-    return $this->productOptions;
+    return $this->productOffers;
   }
 }

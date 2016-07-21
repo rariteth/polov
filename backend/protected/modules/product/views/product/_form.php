@@ -55,7 +55,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php  if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
 
-  <?php $this->widget('option.OptionWidget', array('model' => $model))?>
+  <?php $this->widget('offer.OfferWidget', array('model' => $model))?>
 
   <?php echo $form->checkBoxRow($model, 'main');?>
 

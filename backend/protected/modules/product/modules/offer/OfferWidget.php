@@ -7,14 +7,14 @@
  *
  * Пример подключения
  * <div>
- *  <?php $this->widget('option.OptionWidget', array('model' => $model))?>
+ *  <?php $this->widget('offer.offerWidget', array('model' => $model))?>
  * </div>
  */
-Yii::import('option.models.*');
+Yii::import('offer.models.*');
 /**
- * Class OptionWidget
+ * Class OfferWidget
  */
-class OptionWidget extends CWidget
+class OfferWidget extends CWidget
 {
   /**
    * @var BProduct $model
@@ -23,7 +23,7 @@ class OptionWidget extends CWidget
 
   public $header = 'Опции';
 
-  private $options;
+  private $offers;
 
   public function init()
   {
@@ -31,7 +31,7 @@ class OptionWidget extends CWidget
       throw new CHttpException(500, 'Укажите свойство model для виджета '.__CLASS__);
 
     if( $this->isAvailable() )
-      $this->options = BOption::model()->getByProductId($this->model->id);
+      $this->offers = BOffer::model()->getByProductId($this->model->id);
   }
 
   public function run()
@@ -46,13 +46,13 @@ class OptionWidget extends CWidget
 
   private function renderGrid()
   {
-    $updateButtonClass = 'edit_option_button';
+    $updateButtonClass = 'edit_offer_button';
 
-    $optionColumns = array(
+    $offerColumns = array(
       array(
         'name' => 'position',
         'class' => 'OnFlyEditField',
-        'ajaxUrl' => Yii::app()->controller->createUrl('option/option/onflyedit'),
+        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
         'header' => 'Позиция',
         'htmlOptions' => array('class' => 'span1'),
       ),
@@ -61,23 +61,23 @@ class OptionWidget extends CWidget
         'name' => 'price',
         'header' => 'Цена',
         'class' => 'OnFlyEditField',
-        'ajaxUrl' => Yii::app()->controller->createUrl('option/option/onflyedit'),
+        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
         'htmlOptions' => array('class' => 'span2'),
       ),
       array(
         'class' => 'BButtonColumn',
-        'updateButtonUrl' => 'Yii::app()->controller->createUrl("option/option/update", array("id" => $data->primaryKey, "popup" => true))',
+        'updateButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/update", array("id" => $data->primaryKey, "popup" => true))',
         'updateButtonOptions' => array('class' => 'update ' . $updateButtonClass),
-        'deleteButtonUrl' => 'Yii::app()->controller->createUrl("option/option/delete", array("id" => $data->primaryKey))'
+        'deleteButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/delete", array("id" => $data->primaryKey))'
       ),
     );
 
     $grid = $this->controller->widget('BGridView', array(
-      'dataProvider' => new CArrayDataProvider($this->options, array('pagination' => false)),
+      'dataProvider' => new CArrayDataProvider($this->offers, array('pagination' => false)),
       'template' => "{buttons}\n{items}\n{pager}\n{scripts}",
       'filter' => $this->model,
-      'buttonsTemplate' => 'option.views._button_add_option',
-      'columns' => $optionColumns
+      'buttonsTemplate' => 'offer.views._button_add_offer',
+      'columns' => $offerColumns
     ));
 
     $this->registerUpdateScript($grid->id, $updateButtonClass);

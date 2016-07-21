@@ -1,6 +1,8 @@
 <?php
-/* @var BProductOptionController $this */
-/* @var BProductOption $model */
+/**
+ * @var BProductOfferController $this
+ * @var BProductOffer $model
+ */
 ?>
 
 <?php Yii::app()->breadcrumbs->show();?>

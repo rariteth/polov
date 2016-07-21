@@ -38,11 +38,11 @@ class ImportCommand extends LoggingCommand
     //$this->importFromTempTables();
 
     //$this->importProductsFromCsv();
-    //$this->importOffersFromCsv();
+    $this->importOffersFromCsv();
 
     //$this->importImages();
 
-    $this->importNews();
+    //$this->importNews();
   }
 
   protected function importFrom1C()
@@ -87,13 +87,13 @@ class ImportCommand extends LoggingCommand
 
   protected function importOffersFromCsv()
   {
-    $clearTable = new ClearTable($this->logger);
+    /*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvOfferImportConfig($this->logger));
     $import->run();

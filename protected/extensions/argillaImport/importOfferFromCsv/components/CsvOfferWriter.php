@@ -41,6 +41,7 @@ class CsvOfferWriter extends Writer
     $this->report = new WriterReport($this->logger);
 
     $this->offerWriter = new OfferWriter($this->logger);
+    $this->offerWriter->setConfig($this->config);
     $this->offerParameterWriter = new OfferParameterWriter($this->logger);
   }
 

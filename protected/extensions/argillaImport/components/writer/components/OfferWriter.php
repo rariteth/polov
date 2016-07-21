@@ -17,10 +17,20 @@ class OfferWriter extends AbstractLogClass
    */
   protected $offerParameterWriter;
 
+  /**
+   * @var AbstractWriterConfig
+   */
+  protected $config;
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
     $this->init();
+  }
+
+  public function setConfig(AbstractWriterConfig $config)
+  {
+    $this->config = $config;
   }
 
   public function addOffers($productId, array $offersData)
@@ -29,33 +39,18 @@ class OfferWriter extends AbstractLogClass
 
     foreach($offersData as $offer)
     {
-      $data = $this->prepareData($offer, $productId);
+      $offer['product_id'] = $productId;
       $offerParameters = Arr::extract($offer, 'parameters');
 
-      if( !isset($legacyOffers[$data['sync_id']]) )
-        $this->insert($data, $offerParameters);
+      if( !isset($legacyOffers[$offer['sync_id']]) )
+      {
+        $this->insert($offer, $offerParameters);
+      }
       else
-        $this->update($data);
+      {
+        $this->update($offer, $legacyOffers[$offer['sync_id']]['id']);
+      }
     }
-  }
-
-  protected function prepareData($offer, $productId)
-  {
-    $data = array(
-      'id' => $offer['inner_id'],
-      'product_id' => $productId,
-      'name' => $offer['name'],
-    );
-
-    Arr::insertIfExists($offer, $data, 'url');
-    Arr::insertIfExists($offer, $data, 'bitrix_product_id');
-    Arr::insertIfExists($offer, $data, 'articul');
-
-    Arr::insertIfExists($offer, $data, 'price');
-    Arr::insertIfExists($offer, $data, 'price_old');
-    Arr::insertIfExists($offer, $data, 'offer_id', 'sync_id');
-
-    return $data;
   }
 
   protected function insert($data, $offerParameters = array())
@@ -68,9 +63,14 @@ class OfferWriter extends AbstractLogClass
     }
   }
 
-  protected function update($data)
+  protected function update($data, $offerId)
   {
-    $t = 4;
+    $updateProductData = Arr::extract($data, $this->config->getAllowedUpdateAttributes());
+
+    if( $updateProductData )
+    {
+      $this->dao->updateOffer($updateProductData, $offerId);
+    }
   }
 
   protected function init()

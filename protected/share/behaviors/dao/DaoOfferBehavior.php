@@ -28,4 +28,11 @@ class DaoOfferBehavior extends AbstractDaoBehavior
   {
     return $this->insertData(self::OFFER_TABLE, $data);
   }
+
+  public function updateOffer($data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(array('id' => $id));
+
+    return $this->updateData(self::OFFER_TABLE, $data, $criteria);
+  }
 }

@@ -142,7 +142,29 @@ class Product extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
-    return $absolute ? Yii::app()->createAbsoluteUrl('product/one', array('url' => $this->url)) : Yii::app()->createUrl('product/one', array('url' => $this->url));
+    $route = 'product/one';
+    $data = array(
+      'partition' => $this->partition->url,
+      'section' => $this->section->url,
+      'type' => $this->type->url,
+      'url' => $this->url,
+    );
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
+  }
+
+  public function validateUrl($partition, $section, $type)
+  {
+    if( $partition->id != $this->partition->id ||
+        $section->id != $this->section->id ||
+        $type->id != $this->type->id )
+    {
+      return false;
+    }
+    else
+    {
+      return true;
+    }
   }
 
   /**

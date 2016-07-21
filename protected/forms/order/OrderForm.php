@@ -1,5 +1,5 @@
 <?php
-$template = '<div class="form-row">{label}<div class="form-field">{input}{error}</div></div>';
+$template = '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{error}</div></div>';
 $templateComment = '<div class="form-row"><div class="form-field">{input}{error}</div></div>';
 
 return array(

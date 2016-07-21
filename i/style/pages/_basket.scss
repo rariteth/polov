@@ -256,12 +256,12 @@
 }
 
 .basket-second-step {
-  padding: 1rem 0;
+  padding: 1.5rem 0;
 }
 
 .basket-form {
   fieldset {
-    &:first-child {
+    &:first-of-type {
       max-width: 640px;
 
       legend {
@@ -279,6 +279,15 @@
         @include position(absolute, 25px null null 0);
         @extend .level-1-paddings;
       }
+    }
+  }
+
+  .address-field {
+    max-width: 640px;
+
+    .form-row {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
     }
   }
 
@@ -311,6 +320,61 @@
 
     @media only screen and (max-width: $mobile-width) {
       text-align: center;
+    }
+  }
+
+  .radio-field,
+  .checkbox-field {
+    + .radio-field,
+    + .checkbox-field {
+      margin-top: 1rem;
+    }
+
+    input {
+      display: none;
+    }
+
+    label {
+      padding: .35em 0 .35em 50px;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        @include borderbox;
+        @include size(34px);
+        border-radius: 50%;
+        border: 2px solid #d4d4d4;
+        @include position(absolute, 0 null null 0);
+      }
+
+      &.checked:before {
+        background: $green;
+        border-color: $green;
+      }
+    }
+
+    .item--name {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: .5rem;
+    }
+
+    .item--icon {
+      display: inline-block;
+      vertical-align: middle;
+      margin: -30px 0;
+    }
+
+    .item--text {
+      margin-top: 1rem;
+    }
+
+    .item--price {
+      font-weight: bold;
+      font-size: 1.33rem;
+      line-height: 0;
+      margin: 0 .5rem;
     }
   }
 

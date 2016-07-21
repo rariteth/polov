@@ -167,7 +167,11 @@
     if ( $products.length ) {
       $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
     }
+
+    $('.js-lazy-load-img').unveil(200);
   });
+
+  $('.js-lazy-load-img').unveil(200);
 
 
   // Scroll to
@@ -755,13 +759,14 @@
   }
 
   var setRadio = function( radio ) {
-    var $self = radio,
+    var $self = $(radio),
         $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
         $group = $('[name="' + $self.attr('name') + '"]'),
-        $groupLabels = $group.closest('label');
+        $groupLabels = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
+        $checkedInput = $groupLabels.find(':checked');
 
     $groupLabels.removeClass('checked');
-    $groupLabels.find(':checked').closest('label').addClass('checked');
+    $checkedInput.closest('label').length ? $checkedInput.closest('label').addClass('checked') : $('[for="' + $checkedInput.attr('id') + '"]').addClass('checked');
 
     // if ( $self.prop('checked') ) {
     //   $label.addClass('checked');
@@ -770,24 +775,20 @@
     // }
   }
 
-  $('.basket-radio-field input, .radio-field input').each(function() {
-    var $self = $(this);
+  $('.radio-field :radio').on('change init', function() {
+    setRadio( this );
+  }).trigger('init');
 
-    $self.change(function() {
-      setRadio( $self );
-    }).trigger('change');
-  });
+  // $('.js-popup-trigger-input').click(function(e) {
+  //   e.preventDefault();
 
-  $('.js-popup-trigger-input').click(function(e) {
-    e.preventDefault();
+  //   var $self = $(this),
+  //       $target = $( $self.attr('href') );
 
-    var $self = $(this),
-        $target = $( $self.attr('href') );
+  //   $target.trigger('click');
 
-    $target.trigger('click');
-
-    $.overlayLoader(false, $self.closest('.js-popup'));
-  });
+  //   $.overlayLoader(false, $self.closest('.js-popup'));
+  // });
 
 
   // News layout

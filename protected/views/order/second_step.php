@@ -13,7 +13,7 @@
       <?php echo $form->renderBegin()?>
 
         <fieldset class="level-1-paddings">
-          <legend class="h1 uppercase">Информация о покупателе</legend>
+          <legend class="h1 extended-m">Информация о покупателе</legend>
 
           <?php foreach(array('name', 'phone', 'email') as $element) {?>
             <?php echo $form->renderElement($element);?>
@@ -25,52 +25,38 @@
         </fieldset>
 
         <fieldset class="level-1-paddings">
-          <legend class="h1 uppercase">Варианты и стоимость доставки</legend>
+          <legend class="h1">Выберите вариант доставки</legend>
           <div class="form-row">
-            <div class="form-field basket-radio-field">
-
+            <div class="form-field">
               <div style="display: none">
                 <?php echo $form->getDeliveryForm()->renderElement('delivery_type_id');?>
               </div>
               <?php foreach($deliveryTypes as $deliveryType) {?>
-                <div class="radio-block">
-                  <div class="inner">
-                    <div class="item--name"><?php echo $deliveryType->name?></div>
-                    <div class="item--text">
-                      <?php echo ViewHelper::replace($deliveryType->short_text, array('price' => PriceHelper::price($deliveryType->price, ' руб.')));?>
+                <div class="radio-field">
+                  <input type="radio" name="order-delivery" data-link-id="OrderDelivery_delivery_type_id_<?php echo $deliveryType->id - 1?>" id="OrderDelivery_delivery_type_id_<?php echo $deliveryType->id - 1?>" />
+                  <label for="OrderDelivery_delivery_type_id_<?php echo $deliveryType->id - 1?>">
+                    <span class="bb item--name"><?php echo $deliveryType->name?></span>
+                    <?php echo ViewHelper::replace($deliveryType->short_text, array('price' => PriceHelper::price($deliveryType->price, ' руб.')));?>
+                    <a href="#delivery-popup-<?php echo $deliveryType->id?>" class="js-overlay">Подробнее</a>
+                  </label>
+                  <div class="popup mobile-full-size-popup js-popup" id="delivery-popup-<?php echo $deliveryType->id?>">
+                    <span class="popup--close js-popup-close"></span>
+                    <div class="s18 bb uppercase m15 popup--caption"><?php echo $deliveryType->name?></div>
+                    <div class="text-container normal-m s14">
+                      <?php echo $deliveryType->notice?>
                     </div>
-                    <div class="item--more-link">
-                      <a href="#delivery-popup-<?php echo $deliveryType->id?>" class="js-overlay">Подробнее</a>
-                    </div>
-                    <div class="popup mobile-full-size-popup js-popup" id="delivery-popup-<?php echo $deliveryType->id?>">
-                      <span class="popup--close js-popup-close"></span>
-                      <div class="s18 bb uppercase m15 popup--caption"><?php echo $deliveryType->name?></div>
-                      <div class="text-container normal-m s14">
-                        <?php echo $deliveryType->notice?>
-                      </div>
-                      <div class="text-center">
-                        <a href="#order-delivery-<?php echo $deliveryType->id?>" class="btn gray-contour-btn w150btn h36btn s20 light js-popup-trigger-input">
-                          Выбрать
-                        </a>
-                      </div>
-                    </div>
-                    <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                      <span>Выбрать</span>
-                      <span>Выбрано</span>
-                      <input type="radio" name="order-delivery" data-link-id="OrderDelivery_delivery_type_id_<?php echo $deliveryType->id - 1?>" />
-                    </label>
                   </div>
                 </div>
               <?php }?>
 
               <script>
-                document.addEventListener('DOMContentLoaded', function() {
-                  $(function() {
-                    $('[name=order-delivery]').on('change', function(e) {
-                      $('#' + $(this).data('link-id')).prop('checked', true).change();
-                    });
-                  });
-                });
+                // document.addEventListener('DOMContentLoaded', function() {
+                //   $(function() {
+                //     $('[name=order-delivery]').on('change', function(e) {
+                //       $('#' + $(this).data('link-id')).prop('checked', true).change();
+                //     });
+                //   });
+                // });
               </script>
 
             </div>
@@ -79,14 +65,15 @@
           <div class="form-field">
             <?php echo $form->getDeliveryForm()->elements['delivery_type_id']->renderError();?>
           </div>
+
+          <div class="address-field">
+            <?php echo $form->getDeliveryForm()->renderElement('address');?>
+          </div>
         </fieldset>
 
-        <div class="m30">
-          <?php echo $form->getDeliveryForm()->renderElement('address');?>
-        </div>
 
         <fieldset class="level-1-paddings">
-          <legend class="h1 uppercase">Оплата заказа</legend>
+          <legend class="h1">Выберите вариант оплаты</legend>
 
           <div style="display: none">
             <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
@@ -97,13 +84,14 @@
           </div>
 
           <div class="form-row">
-            <div class="form-field basket-radio-field">
-              <div class="radio-block payment" id="block-cash-pay">
-                <div class="inner">
-                  <div class="item--icon">
+            <div class="form-field">
+              <div class="radio-field payment" id="block-cash-pay">
+                <input type="radio" name="order-payment" id="input-cash-pay" data-link-id="OrderPayment_payment_type_id_0"/>
+                <label for="input-cash-pay">
+                  <span class="item--name bb">Оплата наличными при доставке по Москве и в магазине</span>
+                  <span class="item--icon">
                     <img src="/i/pay-icon-1.png" alt="" />
-                  </div>
-                  <div class="item--name">Оплата наличными при доставке по Москве и в магазине</div>
+                  </span>
                   <div class="item--text">
                     <p>
                       Оплата заказа наличными происходит при доставке по Москве или при покупке в
@@ -114,61 +102,48 @@
                       объяснения причин. При отказе вам придется оплатить доставку.
                     </p>
                   </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="input-cash-pay" data-link-id="OrderPayment_payment_type_id_0"/>
-                  </label>
-                </div>
+                </label>
               </div>
 
-              <div class="radio-block payment">
-                <div class="inner">
-                  <div class="item--icon">
+              <div class="radio-field payment">
+                <input type="radio" name="order-payment" id="order-payment-4" data-link-id="OrderPayment_payment_type_id_1"/>
+                <label for="order-payment-4">
+                  <span class="item--name bb">Оплата по банковским реквизитам</span>
+                  <span class="item--icon">
                     <img src="/i/pay-icon-2.png" alt="" />
-                  </div>
-                  <div class="item--name">Оплата по банковским реквизитам</div>
+                  </span>
                   <div class="item--text">
                     <p>
                       При оформлении заказа следует выбрать тип оплаты «Безналичный расчет» и
                       получить от менеджера реквизиты либо счет на оплату.
                     </p>
                   </div>
-                  <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                    <span>Выбрать</span>
-                    <span>Выбрано</span>
-                    <input type="radio" name="order-payment" id="order-payment-4" data-link-id="OrderPayment_payment_type_id_1"/>
-                  </label>
-                </div>
+                </label>
               </div>
 
               <?php foreach($platronPaymentTypes as $paymentType) {?>
-                <div class="radio-block payment">
-                  <div class="inner">
-                    <div class="item--icon">
+                <div class="radio-field payment">
+                  <input type="radio" name="order-payment" id="order-payment-1" data-link-id="OrderPayment_system_payment_type_id_<?php echo $paymentType->id - 1;?>"/>
+                  <label for="order-paymant-1">
+                    <span class="item--name bb"><?php echo $paymentType->getLabel();?></span>
+                    <span class="item--icon">
                       <?php echo $paymentType->getImage();?>
-                    </div>
-                    <div class="item--name"><?php echo $paymentType->getLabel();?></div>
+                    </span>
                     <div class="item--text">
                       <?php echo $paymentType->notice;?>
                     </div>
-                    <label class="btn gray-contour-btn w150btn h36btn s20 light">
-                      <span>Выбрать</span>
-                      <span>Выбрано</span>
-                      <input type="radio" name="order-payment" id="order-payment-1" data-link-id="OrderPayment_system_payment_type_id_<?php echo $paymentType->id - 1;?>"/>
-                    </label>
-                  </div>
+                  </label>
                 </div>
               <?php }?>
 
               <script>
-                document.addEventListener('DOMContentLoaded', function() {
-                  $(function() {
-                    $('[name=order-payment]').on('change', function(e) {
-                      $('#' + $(this).data('link-id')).prop('checked', true).change();
-                    });
-                  });
-                });
+                // document.addEventListener('DOMContentLoaded', function() {
+                //   $(function() {
+                //     $('[name=order-payment]').on('change', function(e) {
+                //       $('#' + $(this).data('link-id')).prop('checked', true).change();
+                //     });
+                //   });
+                // });
               </script>
             </div>
           </div>
@@ -179,12 +154,25 @@
         </fieldset>
 
         <fieldset class="level-1-paddings">
-          <legend class="h1 uppercase">Комментарии к заказу</legend>
+          <legend class="h1">Пользовательское соглашение*</legend>
+
+          <div class="form-row">
+            <div class="form-field">
+              <div class="checkbox-field">
+                <input type="checkbox" id="terms-accept" />
+                <label for="terms-accept">Я ознакомлен и согласен с пользовательским соглашением</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="level-1-paddings">
+          <legend class="h1">Комментарии к заказу</legend>
 
           <?php echo $form->renderElement('comment');?>
         </fieldset>
 
-        <div class="button-block" id="button-block">
+        <div class="button-block" id="button-block" style="display: none">
           <?php echo $form->renderButtons()?>
         </div>
 

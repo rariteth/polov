@@ -47,8 +47,6 @@
               <div class="product-card--sizes js-size-toggler">
                 <?php foreach($model->getOffers() as $offer) { ?>
                   <?php if( empty($offer->getShortName()) ) continue;?>
-
-
                   <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
                 <?php } ?>
               </div>
@@ -112,7 +110,7 @@
                 <span><img src="/i/card-icon-credit.png" alt="" /></span>
               </div>
               <div class="item--text">
-                <a href="#" class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</a> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
+                <span class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</span> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
               </div>
             <?php } ?>
           </div>
@@ -131,36 +129,7 @@
 
         <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
           <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
-          <div class="mobile-toggler--body">
-            <div class="item">
-              <div class="item--icon">
-                <span><img src="/i/card-icon-delivery.png" alt="" /></span>
-              </div>
-              <div class="item--text">
-                Бесплатная доставка в пределах МКАД: <a href="">завтра</a><br />
-                <a href="">За МКАД или в регионы</a>
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="item--icon">
-                <span><img src="/i/card-icon-gift.png" alt="" /></span>
-              </div>
-              <div class="item--text">
-                <a href="">АКЦИЯ</a> Оплати доставку и получи полезный подарок!
-              </div>
-            </div>
-
-            <div class="item">
-              <div class="item--icon">
-                <span><img src="/i/card-icon-delivery-cost.png" alt="" /></span>
-              </div>
-              <div class="item--text">
-                Стоимость доставки по России:<br />
-                <a href="">бесплатно или со скидкой до 29 февраля!</a>
-              </div>
-            </div>
-          </div>
+          <?php echo $this->textBlockRegister('Текст о доставке в карточке')?>
         </div>
       </div>
     </div>

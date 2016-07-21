@@ -41,8 +41,8 @@
       <?php } ?>
 
       <div class="vertical-group product-details--delivery">
-        <p>Бесплатная доставка в пределах<br />МКАД: <a href="">завтра</a></p>
-        <p><a href="">За МКАД или в регионы</a></p>
+        <p>Бесплатная доставка в пределах<br />МКАД: <span class="green">завтра</span></p>
+        <p><span class="green">За МКАД или в регионы</span></p>
       </div>
     </div>
   </div>
@@ -88,7 +88,7 @@
       </div>
       <?php if( $data->isCreditAvailable() ) { ?>
       <div class="product-details--buttons">
-        <a href="#" class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></span></a>
+        <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></span></div>
         <?php /*<a href="#" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>*/?>
       </div>
       <?php } ?>

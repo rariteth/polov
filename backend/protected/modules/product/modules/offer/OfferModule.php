@@ -7,9 +7,9 @@
  */
 Yii::import('backend.modules.product.ProductModule');
 
-class OptionModule extends ProductModule
+class OfferModule extends ProductModule
 {
   public $enabled = true;
 
-  public $defaultController = 'BOption';
+  public $defaultController = 'BOffer';
 }

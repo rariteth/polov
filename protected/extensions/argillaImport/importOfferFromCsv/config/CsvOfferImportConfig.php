@@ -26,6 +26,8 @@ class CsvOfferImportConfig extends AbstractImportConfig
   {
     $writerConfig = new ProductWriterConfig();
     $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->addAllowedUpdateAttribute('price');
+    $writerConfig->addAllowedUpdateAttribute('price_old');
 
     return $writerConfig;
   }

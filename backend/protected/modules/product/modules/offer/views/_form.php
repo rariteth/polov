@@ -1,6 +1,8 @@
 <?php
-/* @var BProductOptionController $this */
-/* @var BProductOption $model */
+/**
+ * @var BProductOfferController $this
+ * @var BProductOffer $model
+ */
 ?>
 
 <?php Yii::app()->breadcrumbs->show();?>
@@ -29,7 +31,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'price_old'); ?>
 
-  <?php echo $form->uploadRow($model, 'img', false); ?>
+  <?php //echo $form->uploadRow($model, 'img', false); ?>
+
+  <?php echo $form->checkBoxRow($model, 'dump'); ?>
 
   <?php //echo $form->textAreaRow($model, 'content'); ?>
 

@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class BOptionController extends BController
+class BOfferController extends BController
 {
   public $name = 'Опции';
 
-  public $modelClass = 'BOption';
+  public $modelClass = 'BOffer';
 
   public $showInMenu = false;
 
@@ -20,7 +20,7 @@ class BOptionController extends BController
   }
 
   /**
-   * @param BOption $model
+   * @param BOffer $model
    */
   protected function redirectAfterSave($model)
   {

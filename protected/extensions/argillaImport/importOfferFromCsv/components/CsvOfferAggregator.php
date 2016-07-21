@@ -43,8 +43,8 @@ class CsvOfferAggregator extends AbstractAggregator
     $data = $container->getRawData();
 
     $idList = explode('#', $data[$this->config->getGroupBy()]);
-    $data['productId'] = Arr::get($idList, 0);
-    $data['offerId'] = Arr::get($idList, 1);
+    $data['productSyncId'] = Arr::get($idList, 0);
+    $data['offerSyncId'] = Arr::get($idList, 1);
 
     $this->groupCollector->check($data);
   }
@@ -60,13 +60,17 @@ class CsvOfferAggregator extends AbstractAggregator
     foreach($data as $offer)
     {
       $offerData = $this->productAggregator->prepareData($offer);
-      $offerData['offer_id'] = $offer['offerId'];
+      Arr::insertIfExistsList($offer, $offerData, array(
+        'productSyncId' => 'product_sync_id',
+        'offerSyncId' => 'sync_id',
+      ));
+
       $offerData['parameters'] = $this->parameterAggregator->prepareData($offer);
       $offers[] = $offerData;
     }
 
     $processedData = array(
-      'product' => array('sync_id' => reset($data)['productId']),
+      'product' => array('sync_id' => reset($data)['productSyncId']),
       'offers' => $offers
     );
 

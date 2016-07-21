@@ -73,7 +73,7 @@
       </div>
 
       <div class="only-mobile footer--menu-block">
-        <a href="" class="footer--caption green">Авторизация</a>
+        <a href="<?php echo $this->createUrl('user/login')?>" class="footer--caption green">Авторизация</a>
       </div>
     </div>
 

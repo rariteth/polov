@@ -199,6 +199,27 @@ class ProductController extends FController
     $this->renderPage(array($typeModel), $criteria);
   }
 
+  public function actionAction($partition, $action)
+  {
+    $partitionModel = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $actionModel = Action::model()->findByAttributes(array('url' => $action));
+
+    $this->currentPartition = $partitionModel->id;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      'Акции' => array('action/partition', 'partition' => $partitionModel->url),
+      $actionModel->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+    );
+
+    $criteria = $actionModel->getActionCriteria(null);
+    $this->renderPage(array($actionModel), $criteria);
+  }
+
   public function actionTag($id)
   {
     Yii::import('backend.modules.tag.models.Tag');
@@ -292,7 +313,7 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList  = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 

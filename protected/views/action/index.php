@@ -18,7 +18,7 @@
         <a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>" class="action--image"><img src="<?php echo $image?>" alt="" /></a>
       <?php } ?>
       <div class="action--name"><a href="<?php echo $this->createUrl('action/one', array('url' => $action->url))?>"><?php echo $action->name?></a></div>
-      <?php if( !empty($action->timer_until) ) { ?>
+      <?php if( $action->timer_until > 0 ) { ?>
         <div class="action--date">до <?php echo Yii::app()->format->formatDate($action->timer_until)?></div>
       <?php } ?>
       <div class="action--description"><?php echo $action->notice?></div>

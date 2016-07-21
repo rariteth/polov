@@ -1,4 +1,3 @@
-js
 <script>
   //<![CDATA[
   document.addEventListener('DOMContentLoaded', function() {
@@ -23,8 +22,6 @@ js
       })
     });
   });
-
-
   //]]>
 </script>
 

@@ -67,9 +67,11 @@
  */?>
         </table>
 
+        <?php /*
         <div class="text-center">
           <a href="<?php echo $this->getCurrentUrl()?>#button-block" class="btn green-btn h33btn p12btn uppercase s19 medium">Оформить заказ</a>
         </div>
+        */?>
       </div>
     </div>
   </div>

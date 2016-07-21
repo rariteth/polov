@@ -41,7 +41,7 @@
   </div>
 <?php } ?>
 
-<?php $this->renderPartial('section/_filters_horizontal', array('filter' => $this->getFilter()))?>
+<?php //$this->renderPartial('section/_filters_horizontal', array('filter' => $this->getFilter()))?>
 
 <div class="light-gray-body mobile-white-body">
   <div class="wrapper">

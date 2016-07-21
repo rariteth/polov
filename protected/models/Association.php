@@ -112,7 +112,7 @@ class Association extends FActiveRecord
    *
    * @return CDbCriteria
    */
-  private function getAssociationCriteria(CDbCriteria $criteria = null)
+  public function getAssociationCriteria(CDbCriteria $criteria = null)
   {
     if( !$criteria )
       $associationCriteria = new CDbCriteria();

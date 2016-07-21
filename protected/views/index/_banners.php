@@ -8,12 +8,9 @@
 ?>
 
 <?php if( !empty($rotator) ) { ?>
-<div class="main-rotator js-slideshow normal-m">
+<div class="main-rotator js-slideshow normal-m not-mobile">
   <?php foreach($rotator as $banner) { ?>
     <a class="not-mobile" href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
-    <?php if( !empty($banner->mobileImage) ) { ?>
-      <a class="only-mobile" href="<?php echo $banner->url?>"><img src="<?php echo $banner->mobileImage?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
-    <?php } ?>
   <?php } ?>
 </div>
 <?php } ?>

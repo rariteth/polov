@@ -199,6 +199,48 @@ class ProductController extends FController
     $this->renderPage(array($typeModel), $criteria);
   }
 
+  public function actionAction($partition, $action)
+  {
+    $partitionModel = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    $actionModel = Action::model()->findByAttributes(array('url' => $action));
+
+    $this->currentPartition = $partitionModel->id;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      'Акции' => array('action/partition', 'partition' => $partitionModel->url),
+      $actionModel->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+    );
+
+    $criteria = $actionModel->getActionCriteria(null);
+    $this->renderPage(array($actionModel), $criteria);
+  }
+
+  public function actionVip()
+  {
+    $partitionModel = ProductPartition::model()->findByPk(ProductPartition::BIKE_ID);
+    $this->currentPartition = $partitionModel->id;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      'Преимиальные велосипеды',
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
+    $criteria->compare('price', '>115000');
+
+    $this->renderPage(array($partitionModel), $criteria);
+  }
+
   public function actionTag($id)
   {
     Yii::import('backend.modules.tag.models.Tag');
@@ -214,31 +256,28 @@ class ProductController extends FController
     $this->renderPage(array($model), $criteria);
   }
 
-  public function actionOne($partition, $section, $type, $url)
+  public function actionOne($url)
   {
     /**
      * @var Product $model
      */
     $model = Product::model()->visible()->findByAttributes(array('url' => $url));
-    $modelPartition = ProductPartition::model()->findByAttributes(array('url' => $partition));
-    $modelSection = ProductSection::model()->findByAttributes(array('url' => $section));
-    $modelType = ProductType::model()->findByAttributes(array('url' => $type));
 
-    if( !$model->validateUrl($modelPartition, $modelSection, $modelType) )
+    if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->currentPartition = $model->section->partition->id;
 
     $this->breadcrumbs = array(
-      $modelPartition->name => array('product/partition', 'partition' => $modelPartition->url),
-      $modelSection->name => array('product/section', 'partition' => $modelPartition->url, 'section' => $modelSection->url),
-      $modelType->name => array('product/type', 'partition' => $modelPartition->url, 'type' => $modelType->url),
+      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
+      $model->section->name => array('product/section', 'partition' => $model->partition->url, 'section' => $model->section->url),
+      $model->type->name => array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
       $model->name,
     );
 
     $this->activeUrl = array(
-      array('product/partition', 'partition' => $modelPartition->url),
-      array('product/type', 'partition' => $modelPartition->url, 'type' => $modelType->url),
+      array('product/partition', 'partition' => $model->partition->url),
+      array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
     );
 
     $data = array(
@@ -292,7 +331,7 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList  = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 

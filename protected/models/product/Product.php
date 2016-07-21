@@ -144,9 +144,9 @@ class Product extends FActiveRecord
   {
     $route = 'product/one';
     $data = array(
-      'partition' => $this->partition->url,
-      'section' => $this->section->url,
-      'type' => $this->type->url,
+      //'partition' => $this->partition->url,
+      //'section' => $this->section->url,
+      //'type' => $this->type->url,
       'url' => $this->url,
     );
 

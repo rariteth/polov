@@ -27,6 +27,8 @@
  */
 class Action extends FActiveRecord
 {
+  const PRODUCTS_LIMIT = 15;
+
   /**
    * @var FActiveDataProvider
    */
@@ -69,6 +71,7 @@ class Action extends FActiveRecord
       'last' => array(
         'order' => 't.id DESC',
         'limit' => 2,
+        'condition' => 't.id != '.$this->getPrimaryKey(),
       )
     );
   }
@@ -85,20 +88,30 @@ class Action extends FActiveRecord
   }
 
   /**
+   * @param int $limit
+   *
    * @return FActiveDataProvider
    */
-  public function getDataProvider()
+  public function getDataProvider($limit)
   {
     if( !isset($this->dataProvider) )
     {
-      $criteria = new CDbCriteria();
-      $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
-
-      $productList = $this->getAssociationForMe('Product')->getList($criteria);
+      $productList = new ProductList($this->getActionCriteria($limit), null, false, null);
       $this->dataProvider = $productList->getDataProvider();
     }
 
     return $this->dataProvider;
+  }
+
+  public function getActionCriteria($limit)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
+
+    if( isset($limit) )
+      $criteria->limit = $limit;
+
+    return $this->getAssociationForMe('Product')->getAssociationCriteria($criteria);
   }
 
   /**

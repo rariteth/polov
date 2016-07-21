@@ -12,7 +12,7 @@
 <div class="wrapper">
   <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
-  <?php if($this->beginCache('partition/showcase', array('duration' => 300))) { ?>
+  <?php if($this->beginCache($model->getShowcaseHashPath(), array('duration' => 300))) { ?>
     <?php $this->renderPartial('/index/_showcase', array('showcase' => $this->getShowCase($model->id))); ?>
   <?php $this->endCache(); } ?>
 

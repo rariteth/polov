@@ -33,6 +33,9 @@ class ActionController extends FController
 
   public function actionOne($url)
   {
+    /**
+     * @var Action
+     */
     $model = Action::model()->active()->findByAttributes(array('url' => $url));
 
     if( $model === null )
@@ -48,11 +51,12 @@ class ActionController extends FController
     );
 
     $this->currentPartition = $model->partition->id;
-    $actions = Action::model()->active()->partition($model->partition->id)->last()->findAll();
+    $actions = $model->active()->partition($model->partition->id)->last()->findAll();
 
     $this->render('action', array(
       'model' => $model,
       'actions' => $actions,
+      'dataProvider' => $model->getDataProvider(Action::PRODUCTS_LIMIT),
     ));
   }
 }

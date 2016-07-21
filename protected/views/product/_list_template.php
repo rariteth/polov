@@ -13,7 +13,7 @@
 </div>
 
 <?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container normal-m"><?php echo $text?></div>
+  <div class="text-container infopage-text-container extended-m"><?php echo $text?></div>
 <?php } ?>
 
 {items}

@@ -84,12 +84,15 @@ return array(
   'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
   'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>'),
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
+  'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection')),
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
-  'productOne' => array('product/one', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<type:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'type' => 'ProductType', 'url' => 'Product'), 'class' => 'DBRule'),
+  //'productOne' => array('product/one', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'url' => 'Product'), 'class' => 'DBRule'),
+  'productOne' => array('product/one', 'pattern' => '<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
 
   // news
   'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),

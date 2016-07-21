@@ -220,6 +220,27 @@ class ProductController extends FController
     $this->renderPage(array($actionModel), $criteria);
   }
 
+  public function actionVip()
+  {
+    $partitionModel = ProductPartition::model()->findByPk(ProductPartition::BIKE_ID);
+    $this->currentPartition = $partitionModel->id;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      'Преимиальные велосипеды',
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
+    $criteria->compare('price', '>115000');
+
+    $this->renderPage(array($partitionModel), $criteria);
+  }
+
   public function actionTag($id)
   {
     Yii::import('backend.modules.tag.models.Tag');

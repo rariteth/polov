@@ -85,6 +85,7 @@ return array(
   'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>'),
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
   'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),

@@ -130,7 +130,7 @@ class ProductParametersBehavior extends CModelBehavior
    */
   public function getParametersCard()
   {
-    return $this->getParametersByAttributes(array('product' => 1));
+    return $this->getParametersByAttributes(array('product' => 1), false, true, array('product_features'));
   }
 
   /**

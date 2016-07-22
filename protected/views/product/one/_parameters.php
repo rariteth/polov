@@ -21,9 +21,6 @@
           <?php if( $part = Arr::divide($parameters, 2) ) { ?>
           <?php foreach($part as $i => $params) { ?>
           <div class="params-section">
-            <?php if( $i == 0 ) { ?>
-            <div class="s27 light half-m">Общие характеристики</div>
-            <?php } ?>
             <table class="params-table normal-m" id="card-params">
               <?php foreach($params as $parameter) { ?>
               <tr>

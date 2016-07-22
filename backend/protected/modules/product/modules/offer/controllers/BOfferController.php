@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+Yii::import('frontend.components.remainders.*');
+
 class BOfferController extends BController
 {
   public $name = 'Опции';
@@ -14,6 +17,33 @@ class BOfferController extends BController
   public $showInMenu = true;
 
   public $position = 12;
+
+  public function actionIndex()
+  {
+    $model = $this->createFilterModel();
+    $dataProvider = $model->search();
+    $dataProvider->attachEventHandler('onAfterFetchData', function(CEvent $e){
+      /**
+       * @var BActiveDataProvider $self
+       */
+      $self = $e->sender;
+
+      $remainderManager = new RemainderManager();
+
+      $offers = $self->getData();
+      $remainderManager->setRemindersForOffers($offers);
+
+      foreach($offers as $offer)
+      {
+        $offer->remainderList = $remainderManager->createByOffers(array($offer));
+      }
+    });
+
+    $this->render('index', array(
+      'model' => $model,
+      'dataProvider' => $dataProvider,
+    ));
+  }
 
   protected function actionSave($model)
   {

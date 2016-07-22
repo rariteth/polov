@@ -11,7 +11,9 @@ class BOfferController extends BController
 
   public $modelClass = 'BOffer';
 
-  public $showInMenu = false;
+  public $showInMenu = true;
+
+  public $position = 12;
 
   protected function actionSave($model)
   {

@@ -38,6 +38,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $category_id
  * @property integer $collection_id
  *
+ * @property string $sync_id
+ *
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  */
@@ -263,7 +265,26 @@ class BProduct extends BActiveRecord
 
   protected function getSearchParams()
   {
-    return array('sort' => array('defaultOrder' => 't.id ASC'));
+    $sortAttributes = array('*');
+
+    foreach(BProductAssignment::model()->getFields() as $key => $field)
+    {
+      if( !is_array($this->$key) )
+      {
+        $sortAttributes[AssignmentHelper::fieldToRelation($key)] = array(
+          'asc' => "assignment.{$key} ASC",
+          'desc' => "assignment.{$key} DESC",
+        );
+      }
+    }
+
+    $sort = new CSort();
+    $sort->defaultOrder = 't.id ASC';
+    $sort->attributes = $sortAttributes;
+
+    return array(
+      'sort' => $sort,
+    );
   }
 
   /**

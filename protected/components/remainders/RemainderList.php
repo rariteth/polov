@@ -46,7 +46,13 @@ class RemainderList
     return $this->offers;
   }
 
-  public function getAmount(Warehouse $warehouse, ProductOffer $offer)
+  /**
+   * @param Warehouse $warehouse
+   * @param ProductOffer|BOffer $offer
+   *
+   * @return int|string
+   */
+  public function getAmount(Warehouse $warehouse, $offer)
   {
     if( $remainder = $this->getReminder($warehouse, $offer) )
     {
@@ -58,11 +64,11 @@ class RemainderList
 
   /**
    * @param Warehouse $warehouse
-   * @param ProductOffer $offer
+   * @param ProductOffer|BOffer $offer
    *
    * @return null|Remainder
    */
-  protected function getReminder(Warehouse $warehouse, ProductOffer $offer)
+  protected function getReminder(Warehouse $warehouse, $offer)
   {
     return isset($this->remainders[$warehouse->getId()][$offer->id]) ? $this->remainders[$warehouse->getId()][$offer->id] : null;
   }

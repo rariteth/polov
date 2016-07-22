@@ -42,6 +42,20 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 </tbody>
 </table>
 
+<?php
+$columns = array();
+foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
+{
+  $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
+}
+
+$this->widget('BGridView', array(
+  'template' => "{items}\n{scripts}",
+  'dataProvider' => new CArrayDataProvider(array($model)),
+  'columns' => $columns,
+));
+?>
+
 <?php //$this->widget('ParametersWidget', array('model' => $model, 'form' => $form));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model));?>

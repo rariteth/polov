@@ -27,19 +27,15 @@ class RemainderManager
     $this->dao->init();
 
     $this->remainderList = new RemainderList();
-    $this->warehousesList = $this->getWarehouses();
+    $this->warehousesList = $this->setWarehouses();
   }
 
-  protected function getWarehouses()
+  /**
+   * @return Warehouse[]
+   */
+  public function getWarehouses()
   {
-    $warehousesList = array();
-    foreach($this->dao->getWarehousesByAttributes(array()) as $warehouseData)
-    {
-      $warehouse = new Warehouse($warehouseData['sync_id'], $warehouseData['name']);
-      $warehousesList[$warehouse->getId()] = $warehouse;
-    }
-
-    return $warehousesList;
+    return $this->warehousesList;
   }
 
   /**
@@ -63,7 +59,6 @@ class RemainderManager
       {
         $remainderList->add(new Remainder($remainder['amount'], $offer, $this->warehousesList[$remainder['warehouse_sync_id']]));
       }
-
     }
 
     return $remainderList;
@@ -84,5 +79,17 @@ class RemainderManager
     }
 
     return $this->remaindersCache;
+  }
+
+  protected function setWarehouses()
+  {
+    $warehousesList = array();
+    foreach($this->dao->getWarehousesByAttributes(array()) as $warehouseData)
+    {
+      $warehouse = new Warehouse($warehouseData['sync_id'], $warehouseData['name']);
+      $warehousesList[$warehouse->getId()] = $warehouse;
+    }
+
+    return $warehousesList;
   }
 }

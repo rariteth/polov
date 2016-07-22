@@ -22,7 +22,14 @@ class Remainder
    */
   protected $warehouse;
 
-  public function __construct($amount, ProductOffer $offer, Warehouse $warehouse)
+  /**
+   * Remainder constructor.
+   *
+   * @param $amount
+   * @param ProductOffer|BOffer $offer
+   * @param Warehouse $warehouse
+   */
+  public function __construct($amount, $offer, Warehouse $warehouse)
   {
     $this->amount = $amount;
     $this->offer = $offer;

@@ -22,6 +22,8 @@
  */
 class BOffer extends BActiveRecord
 {
+  protected $productSyncId;
+
   /**
    * @var
    */
@@ -53,6 +55,15 @@ class BOffer extends BActiveRecord
     );
   }
 
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), [
+      'productSyncId' => 'XML ID продукта',
+      'sync_id' => 'XML ID',
+      'product_id' => 'ID продукта'
+    ]);
+  }
+
   public function getByProductId($productId)
   {
     if( is_null($this->productOffers) )
@@ -65,15 +76,23 @@ class BOffer extends BActiveRecord
 
   public function getProductSyncId()
   {
-    if( isset($this->product) )
+    if( !$this->isNewRecord && isset($this->product) )
       return $this->product->sync_id;
 
-    return '1234';
-    //return $this->product->sync_id;
+    return $this->productSyncId;
+  }
+
+  public function setProductSyncId($productSyncId)
+  {
+    $this->productSyncId = $productSyncId;
   }
 
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
+    $criteria->with = array('product');
+
+    $criteria = parent::getSearchCriteria($criteria);
+
     if( $productSyncId = Arr::get(Yii::app()->request->getQuery(__CLASS__, []), 'productSyncId') )
       $criteria->compare('product.sync_id', $productSyncId);
 

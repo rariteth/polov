@@ -246,12 +246,24 @@ abstract class BController extends CController
    */
   protected function createFilterModel()
   {
-    $attributes = Yii::app()->request->getQuery($this->modelClass);
+    $attributes = Yii::app()->request->getQuery($this->modelClass, array());
+
+    /**
+     * @var BActiveRecord $model
+     */
     $model = new $this->modelClass('search');
     $model->unsetAttributes();
 
-    if( !empty($attributes) )
-      $model->attributes = $attributes;
+    foreach($attributes as $attribute => $value)
+    {
+      try
+      {
+        $model->{$attribute} = $value;
+      }
+      catch(Exception $e)
+      {
+      }
+    }
 
     return $model;
   }

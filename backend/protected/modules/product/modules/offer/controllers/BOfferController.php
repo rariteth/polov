@@ -15,24 +15,6 @@ class BOfferController extends BController
 
   public $position = 12;
 
-  public function actionIndex()
-  {
-    $model = $this->createFilterModel();
-
-    $model->attachEventHandler('onBeforeSearch', function(CEvent $event) {
-      /**
-       * @var CDbCriteria $criteria
-       */
-      $criteria = $event->params['criteria'];
-      $criteria->with = array('product');
-    });
-
-    $this->render('index', array(
-      'model' => $model,
-      'dataProvider' => $model->search(),
-    ));
-  }
-
   protected function actionSave($model)
   {
     $model->product_id = Yii::app()->request->getQuery('product_id', $model->product_id);

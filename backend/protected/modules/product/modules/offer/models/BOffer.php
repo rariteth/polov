@@ -8,7 +8,6 @@
 
 /**
  * @method static BOffer model(string $class = __CLASS__)
-
  * @property integer $id
  * @property integer $position
  * @property integer $product_id
@@ -17,7 +16,6 @@
  * @property string $image
  * @property string $content
  * @property string $visible
-
  * @property BProduct $product
  */
 class BOffer extends BActiveRecord
@@ -85,6 +83,25 @@ class BOffer extends BActiveRecord
   public function setProductSyncId($productSyncId)
   {
     $this->productSyncId = $productSyncId;
+  }
+
+  /**
+   * @return array of search params
+   */
+  protected function getSearchParams()
+  {
+    $sort = new CSort();
+    $sort->attributes = array(
+      'productSyncId' => array(
+        'asc' => 'product.sync_id ASC',
+        'desc' => 'product.sync_id DESC',
+      ),
+      '*',
+    );
+
+    return array(
+      'sort' => $sort,
+    );
   }
 
   protected function getSearchCriteria(CDbCriteria $criteria)

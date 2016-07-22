@@ -47,10 +47,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'blog_post_id', array('class' => 'span1')); ?>
 
-  <?php echo $form->textFieldRow($model, 'price_min', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'price_max', array('class' => 'span1')); ?>
-
   <?php //*************************************************** ?>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
@@ -73,8 +69,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name_1c'); ?>
 
-  <?php echo $form->textFieldRow($model, 'price_by_card'); ?>
-
   <?php echo $form->textFieldRow($model, 'video'); ?>
 
   <?php echo $form->textFieldRow($model, 'barcode'); ?>
@@ -92,6 +86,16 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span4')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span4')); ?>
+
+  <?php //*************************************************** ?>
+
+  <?php echo $form->textFieldRow($model, 'price_min', array('class' => 'span4')); ?>
+
+  <?php echo $form->textFieldRow($model, 'price_max', array('class' => 'span4')); ?>
+
+  <?php echo $form->textFieldRow($model, 'price_by_card', array('class' => 'span4')); ?>
+
+  <?php //*************************************************** ?>
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>
 

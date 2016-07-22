@@ -20,22 +20,22 @@ class BOfferController extends BController
 
   public function actionIndex()
   {
+    /**
+     * @var BOffer $model
+     */
     $model = $this->createFilterModel();
     $dataProvider = $model->search();
-    $dataProvider->attachEventHandler('onAfterFetchData', function(CEvent $e){
+    $dataProvider->attachEventHandler('onAfterFetchData', function(CEvent $e) use($model) {
       /**
        * @var BActiveDataProvider $self
+       * @var BOffer[] $offers
        */
       $self = $e->sender;
-
-      $remainderManager = new RemainderManager();
-
       $offers = $self->getData();
-      $remainderManager->setRemindersForOffers($offers);
-
+      $model->getRemainderManager()->setRemindersForOffers($offers);
       foreach($offers as $offer)
       {
-        $offer->remainderList = $remainderManager->createByOffers(array($offer));
+        $offer->setRemainderList($model->getRemainderManager()->createByOffers(array($offer)));
       }
     });
 

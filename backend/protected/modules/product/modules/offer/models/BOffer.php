@@ -23,7 +23,7 @@ class BOffer extends BActiveRecord
   /**
    * @var RemainderList
    */
-  public $remainderList;
+  protected $remainderList;
 
   protected $productSyncId;
 
@@ -97,7 +97,7 @@ class BOffer extends BActiveRecord
     $remainderManager = $this->getRemainderManager();
 
     if( $warehouse = Arr::get($remainderManager->getWarehouses(), $warehouseId) )
-      return $this->remainderList->getAmount($warehouse, $this);
+      return $this->getRemainderList()->getAmount($warehouse, $this);
 
     return '';
   }
@@ -111,6 +111,21 @@ class BOffer extends BActiveRecord
       $this->remainderManager = new RemainderManager();
 
     return $this->remainderManager;
+  }
+
+  public function getRemainderList()
+  {
+    if( is_null($this->remainderList) )
+    {
+      $this->setRemainderList($this->getRemainderManager()->createByOffers(array($this)));
+    }
+
+    return $this->remainderList;
+  }
+
+  public function setRemainderList($remainderList)
+  {
+    $this->remainderList = $remainderList;
   }
 
   /**

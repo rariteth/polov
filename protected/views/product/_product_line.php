@@ -21,7 +21,8 @@
 
       <a href="<?php echo $data->getUrl()?>" class="product--image">
         <?php if( $image = $data->getImage() ) { ?>
-          <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
+          <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+          <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
         <?php } ?>
       </a>
     </div>
@@ -37,14 +38,7 @@
         <?php } ?>
       </div>
 
-      <?php if( $offers = $data->getOffers() ) { ?>
-      <div class="vertical-group">
-        <div class="s13 bb m3">Размеры в наличии:</div>
-        <div class="product-details--sizes">
-          <?php $this->renderPartial('_offers_table', array('offers' => $offers))?>
-        </div>
-      </div>
-      <?php } ?>
+      <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
     </div>
 
     <div class="product--third-col">
@@ -67,7 +61,7 @@
             <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
           </div>
           <div class="product--gift-link">
-            <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
+            <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
               <a href="">+ подарок на 2 000 руб.</a>
             <?php } ?>
           </div>
@@ -75,14 +69,18 @@
       </div>
 
       <div class="product-details--buttons">
-        <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s13 uppercase one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
-        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
+          <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s14 one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
+        <?php }?>
+        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
 
+      <?php /*
       <div class="product-details--buttons">
         <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>
         <a href="" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>
       </div>
+        */?>
 
       <div class="fav-compare-links">
         <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
@@ -91,66 +89,5 @@
     </div>
   </div>
 
-  <?php /* ?>
-  <div class="callcenter-block">
-    <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
-
-    <table class="callcenter-table">
-      <tr>
-        <th></th>
-        <th>S/39 см</th>
-        <th>M/45 см</th>
-        <th>L/50 см</th>
-        <th>XL/55 см</th>
-        <th>XXL/55 см</th>
-        <th>XXXL/55 см</th>
-      </tr>
-      <tr>
-        <td>Магазин</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-      </tr>
-      <tr>
-        <td>Главный (MS)</td>
-        <td></td>
-        <td>1</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>Интернет-магазин</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>2</td>
-        <td>1</td>
-      </tr>
-      <tr>
-        <td>Орджоникидзе</td>
-        <td>5</td>
-        <td>1</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>Поставщики (сторонние поставщики)</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-        <td>7</td>
-      </tr>
-    </table>
-  </div>
-  <?php */ ?>
+  <?php $this->renderPartial('_remainders', array('data' => $data));?>
 </div>

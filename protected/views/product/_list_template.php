@@ -7,13 +7,13 @@
  */
 ?>
 
-<div class="sort-block group normal-m">
+<div class="sort-block sort-block-top group normal-m">
   {sorter}
   {pager}
 </div>
 
 <?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container normal-m"><?php echo $text?></div>
+  <div class="text-container infopage-text-container extended-m"><?php echo $text?></div>
 <?php } ?>
 
 {items}

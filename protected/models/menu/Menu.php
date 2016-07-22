@@ -55,7 +55,7 @@ class Menu extends FActiveRecord implements IMenuItem
      * @var Menu $menu
      */
 
-    $menu = $this->findByAttributes(array('sysname' => $sysname));
+    $menu = $this->findByAttributes(array('sysname' => $sysname, 'visible' => 1));
 
     if( $menu )
     {

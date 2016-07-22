@@ -143,6 +143,7 @@
               </ul>
             </li>
             <li><a href="/templates/brands/">Бренды</a></li>
+            <li><a href="/templates/compare/">Сравнение</a></li>
             <li>
               <a href="<?php echo $this->createUrl('order/firstStep');?>">Корзина</a>
               <ul>

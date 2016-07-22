@@ -1,5 +1,5 @@
 <?php
-$template = '<div class="form-row">{label}<div class="form-field">{input}{error}</div></div>';
+$template = '<div class="form-row"><div class="form-label">{label}</div><div class="form-field">{input}{error}</div></div>';
 $templateComment = '<div class="form-row"><div class="form-field">{input}{error}</div></div>';
 
 return array(
@@ -35,6 +35,6 @@ return array(
   'buttons' => array('submit' => array(
     'type' => 'htmlButton',
     'label' => 'Оформить заказ',
-    'class' => 'js-order-submit-button fr btn red-btn btn-order-icon h45btn second-step-btn r11 s23 light uppercase',
+    'class' => 'js-order-submit-button center btn green-btn h33btn p12btn uppercase s19 medium',
   ))
 );

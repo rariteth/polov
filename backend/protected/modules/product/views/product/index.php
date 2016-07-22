@@ -23,6 +23,12 @@ $this->widget('BCustomColumnsGridView', array(
       'header' => 'Обзоры',
       'class' => 'BPopupColumn',
       'iframeAction' => '/news/news/review',
-    ]
+    ],
+    [
+      'name' => 'BFeature',
+      'header' => 'Особенности',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/product/feature/feature',
+    ],
   ],
 ));

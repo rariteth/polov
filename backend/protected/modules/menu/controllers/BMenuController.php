@@ -17,7 +17,6 @@ class BMenuController extends BController
     BFrontendMenu::loadExtraModels();
 
     $gridId = Yii::app()->request->getPost('gridId');
-    $type = Yii::app()->request->getPost('field');
     $id = Yii::app()->request->getPost('id');
     $menuId = BFrontendMenuGridView::getIdFromGridViewId($gridId);
     $position = Yii::app()->request->getPost('value');
@@ -25,7 +24,6 @@ class BMenuController extends BController
     $criteria = new CDbCriteria();
     $criteria->compare('menu_id', $menuId);
     $criteria->compare('item_id', $id);
-    $criteria->compare('type', $type);
 
     /**
      * @var BFrontendMenuItem $item

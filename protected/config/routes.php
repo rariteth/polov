@@ -17,7 +17,7 @@ return array(
   'xmlExport' => array('xmlExport/index', 'pattern' => '<id:\w+>_xml', 'shouldRemember' => false),
 
   // info
-  'info' => array('info/index', 'pattern' => 'info/<url:[\w\-]+>', 'urlSuffix' => '.html'),
+  'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),
 
   // contacts
   'contact' => array('contact/index', 'pattern' => 'contacts'),
@@ -81,24 +81,27 @@ return array(
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productSelection' => array('product/selection', 'pattern' => 'selection'),
-  'productCategories' => array('product/categories', 'pattern' => 'categories'),
-  'productSections'  => array('product/sections',  'pattern' => 'sections'),
+  'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
+  'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>'),
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
+  'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
-  'productOne' => array('product/one', 'pattern' => '<url:\w+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
-  'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
-  'productCategory' => array('product/category', 'class' => 'DBRule', 'pattern' => '<category:\w+>', 'models' => array('category' => 'ProductCategory')),
-  'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:\w+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
+  'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection')),
+  'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
+  //'productOne' => array('product/one', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'url' => 'Product'), 'class' => 'DBRule'),
+  'productOne' => array('product/one', 'pattern' => '<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
 
   // news
-  'newsSection' => array('news/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'NewsSection')),
-  'newsOne' => array('news/one', 'pattern' => '<section:(news|actions|reviews|video|articles)>/<url:\w+>', 'urlSuffix' => '.html'),
+  'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'newsSection' => array('news/section', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'newsOne' => array('news/one', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<url:[\w\-]+>'),
 
   // actions
-  'actions' => array('action/index', 'pattern' => 'actions'),
-  'actionOne' => array('action/one', 'pattern' => 'actions/<url:\w+>'),
+  'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),
+  'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),
 
   // link
   'linkIndex' => array('link/index', 'pattern' => 'resources/<page:\d+>', 'defaultParams' => array('page' => 1)),
@@ -108,4 +111,9 @@ return array(
   // captcha
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
+
+  //region
+  'region' => array('region/index', 'pattern' => 'region'),
+  'regionSearch' => array('region/search', 'pattern' => 'region/search'),
+  'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),
 );

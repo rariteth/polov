@@ -15,6 +15,12 @@
     float: left;
   }
 
+  @media only screen and (max-width: $tablet-width)
+                     and (min-width: $mobile-width + 1px) {
+    width: 63%;
+    float: left;
+  }
+
   // @media only screen and (max-width: $mobile-width) {
   //   padding-right: 40px;
   // }
@@ -27,8 +33,14 @@
   }
 
   @media only screen and (max-width: $notebook-width)
-                     and (min-width: $mobile-width + 1px) {
+                     and (min-width: $tablet-width + 1px) {
     width: 49%;
+    float: right;
+  }
+
+  @media only screen and (max-width: $tablet-width)
+                     and (min-width: $mobile-width + 1px) {
+    width: 35%;
     float: right;
   }
 }
@@ -212,21 +224,52 @@
     display: block;
     @include size(36px);
     border: 1px solid #8f8f8f;
+    position: relative;
 
     + .btn {
       margin-top: 15px;
     }
+
+    &.active {
+      border-color: $black;
+    }
   }
 
   .compare-btn {
-    position: relative;
     background: $white url(/i/icon-compare-black.png) no-repeat 50%;
+
+    &:before {
+      content: 'В сравнение';
+    }
 
     &.active {
       background: $black url(/i/icon-compare-white.png) no-repeat 50%;
+
+      &:before {
+        content: 'В сравнении';
+      }
+    }
+  }
+
+  .fav-btn {
+    background: $white url(/i/icon-fav-black.png) no-repeat 50% 60%;
+
+    &:before {
+      content: 'В избранное';
     }
 
-    span {
+    &.active {
+      background: $black url(/i/icon-fav-white.png) no-repeat 50% 60%;
+
+      &:before {
+        content: 'В избранном';
+      }
+    }
+  }
+
+  .compare-btn,
+  .fav-btn {
+    &:before {
       position: absolute;
       right: 100%;
       top: -1px;
@@ -239,19 +282,13 @@
       visibility: hidden;
       white-space: nowrap;
       transition: all .25s ease;
+      font-size: .77rem;
+      z-index: 10;
     }
 
-    &:hover span {
+    &:hover:before {
       visibility: visible;
       opacity: 1;
-    }
-  }
-
-  .fav-btn {
-    background: $white url(/i/icon-fav-black.png) no-repeat 50% 60%;
-
-    &.active {
-      background: $black url(/i/icon-fav-white.png) no-repeat 50% 60%;
     }
   }
 
@@ -271,6 +308,32 @@
 
   .ya-share2__container_size_m .ya-share2__popup {
     top: 37px;
+  }
+
+  .ya-share2__link.ya-share2__link_more {
+    &:before {
+      content: 'Поделиться';
+      position: absolute;
+      right: 100%;
+      top: 0;
+      margin-right: -1px;
+      height: 100%;
+      line-height: 36px;
+      padding: 0 10px;
+      background: $black;
+      color: $white;
+      opacity: 0;
+      visibility: hidden;
+      white-space: nowrap;
+      transition: all .25s ease;
+      // font-size: .77rem;
+      z-index: 10;
+    }
+
+    &:hover:before {
+      visibility: visible;
+      opacity: 1;
+    }
   }
 }
 
@@ -387,17 +450,30 @@
 }
 
 .product-card--sizes {
-  font-size: .77rem;
+  font-size: .88rem;
   line-height: 1.5;
   margin: .5rem 0;
+  @include flexbox;
+  flex-wrap: wrap;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  text-align: left;
 
   .size {
-    display: inline-block;
+    width: calc(50% - 10px);
+    display: block;
     vertical-align: top;
     font-weight: $light;
     padding-left: 30px;
     position: relative;
-    margin: .35em 1em;
+    margin: .35em 0;
+    @include borderbox;
+
+    @media only screen and (max-width: $small-mobile-width),
+           only screen and (min-width: $mobile-width + 1px)
+                       and (max-width: $tablet-width) {
+      width: 100%;
+    }
 
     &:before {
       content: '';
@@ -457,9 +533,23 @@
     }
   }
 
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .one-click-btn {
+      height: 50px;
+      line-height: 46px;
+      font-size: 1rem;
+      width: 100%;
+    }
+  }
+
   @media only screen and (max-width: $notebook-width) {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  @media only screen and (max-width: $tablet-width)
+                     and (min-width: $mobile-width + 1px) {
+    padding-left: 0;
   }
 
   .btn {
@@ -503,6 +593,23 @@
         display: inline-block;
         line-height: 1;
         vertical-align: middle;
+      }
+    }
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    .buy-btn {
+      float: none;
+      width: 100%;
+    }
+
+    .one-click-btn {
+      float: none;
+      width: 100%;
+      margin-top: .5rem;
+
+      br {
+        display: none !important;
       }
     }
   }
@@ -639,10 +746,7 @@
 
   @media only screen and (max-width: $mobile-width) {
     padding: 0;
-
-    ~ .product-card--section {
-      margin-top: -1px;
-    }
+    margin-bottom: -1px;
 
     .mobile-toggler--body > :last-child {
       margin-bottom: 1rem;
@@ -656,6 +760,9 @@
   font-size: 0;
   padding: 0 38px;
   position: relative;
+  width: 340px;
+  max-width: 100%;
+  @include borderbox;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     display: inline-block;
@@ -677,7 +784,8 @@
     // }
 
     img {
-      width: 100%;
+      max-width: 100%;
+      max-height: 46px;
     }
   }
 
@@ -691,9 +799,11 @@
     top: 50%;
     @include transform(translateY(-50%));
     margin: 0;
+    cursor: pointer;
 
     &.tos-disabled {
       opacity: .2 !important;
+      cursor: default;
     }
 
     span {
@@ -720,6 +830,7 @@
   @media only screen and (min-width: $mobile-width + 1px) {
     @include flexbox;
     justify-content: space-between;
+    -webkit-justify-content: space-between;
     margin: -1rem 0 -.5rem;
 
     .inner {
@@ -794,15 +905,48 @@
   line-height: 38px;
 }
 
+@media only screen and (min-width: $mobile-width + 1px) {
+  .params-container {
+    @include flexbox;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    -webkit-justify-content: space-between;
+  }
+}
+
+.params-section {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    width: calc(50% - 40px);
+  }
+
+  &:nth-child(2) ~ .params-section {
+    border-top: 1px solid #d3d3d3;
+    padding-top: 1.5rem;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    &:first-child {
+      margin-top: 1rem;
+    }
+
+    + .params-section {
+      border-top: 1px solid #d3d3d3;
+      padding-top: 0;
+    }
+  }
+}
+
 .params-table {
   font-size: 1.11rem;
   line-height: 1.2;
-  max-width: 670px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
 
   td, th {
     padding: .7rem 2rem;
+  }
+
+  th {
+    padding-left: 0;
   }
 
   tr + tr {
@@ -820,13 +964,13 @@
     font-weight: $light;
   }
 
-  @media only screen and (min-width: $mobile-width + 1px) {
-    &:not(.expanded) {
-      tr:nth-child(5) ~ tr {
-        display: none;
-      }
-    }
-  }
+  // @media only screen and (min-width: $mobile-width + 1px) {
+  //   &:not(.expanded) {
+  //     tr:nth-child(5) ~ tr {
+  //       display: none;
+  //     }
+  //   }
+  // }
 
   @media only screen and (max-width: $mobile-width) {
     font-size: .83rem;

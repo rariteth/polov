@@ -14,6 +14,9 @@ class ParameterWriter extends AbstractLogClass
 
   protected $parentIdField = 'product_id';
 
+  /**
+   * @var AssignmentContainer[]
+   */
   protected $assignment;
 
   protected $legacyParameters = array();
@@ -94,7 +97,7 @@ class ParameterWriter extends AbstractLogClass
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->parentIdField, $productsIdList);
 
-    $parametersGropedByParent = $this->dao->getParametersByCriteria($criteria, true, $this->parentIdField);
+    $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria, true), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->legacyParameters = array();
 
     foreach($parametersGropedByParent as $parentId => $group)
@@ -218,6 +221,9 @@ class ParameterWriter extends AbstractLogClass
   protected function getParameterName(ParamContainer $paramContainer)
   {
     $attributes = array();
+
+    if( $parentId = $paramContainer->getParamGroup()->getId() )
+      $attributes['parent'] = $parentId;
 
     if( !empty($paramContainer->getParamNameSyncId()) )
     {

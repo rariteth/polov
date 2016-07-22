@@ -37,6 +37,7 @@ class CompareController extends FController
     {
       $this->renderPartial('_compare_header');
       $this->renderPartial('compare', $data);
+      $this->forward('basket/ajax');
     }
     else
       $this->render('compare', $data);
@@ -62,6 +63,8 @@ class CompareController extends FController
       $this->compare->add($data);
 
     $this->renderPartial('_compare_header');
+
+    $this->forward('basket/ajax');
 
     Yii::app()->end();
   }

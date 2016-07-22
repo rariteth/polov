@@ -8,27 +8,55 @@
  */
 class ActionController extends FController
 {
-  public function actionIndex()
+  private $currentPartition;
+
+  public function getCurrentPartition()
   {
+    return $this->currentPartition;
+  }
+
+  public function actionPartition($partition)
+  {
+    $model = ProductPartition::model()->findByAttributes(array('url' => $partition));
+    if( !$model )
+      throw new Http404Exception();
+
+    $this->currentPartition = $model->id;
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->url),
+    );
+
     $this->render('index', array(
-      'actions' => Action::model()->active()->findAll(),
+      'actions' => Action::model()->active()->partition($model->id)->findAll(),
     ));
   }
 
   public function actionOne($url)
   {
+    /**
+     * @var Action
+     */
     $model = Action::model()->active()->findByAttributes(array('url' => $url));
 
     if( $model === null )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array(
-      'Акции' => array('action/index'),
+      'Акции' => array('action/partition', 'partition' => $model->partition->url),
       $model->name
     );
 
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $model->partition->url),
+    );
+
+    $this->currentPartition = $model->partition->id;
+    $actions = $model->active()->partition($model->partition->id)->last()->findAll();
+
     $this->render('action', array(
       'model' => $model,
+      'actions' => $actions,
+      'dataProvider' => $model->getDataProvider(Action::PRODUCTS_LIMIT),
     ));
   }
 }

@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.behaviors
- *
  * @property ProductOffer $owner
  */
 class ProductOfferParametersBehavior extends CModelBehavior
@@ -20,7 +19,9 @@ class ProductOfferParametersBehavior extends CModelBehavior
     if( !isset($this->parameters) )
     {
       foreach($this->buildParameters(array($this->owner->id)) as $parameter)
+      {
         $this->addParameter($parameter);
+      }
     }
   }
 
@@ -45,6 +46,7 @@ class ProductOfferParametersBehavior extends CModelBehavior
     $criteria->join = implode(' ', $join);
 
     $command = Yii::app()->db->commandBuilder->createFindCommand(ProductOfferParam::model()->tableName(), $criteria);
+
     return $command->queryAll();
   }
 
@@ -64,12 +66,34 @@ class ProductOfferParametersBehavior extends CModelBehavior
     return Arr::get($this->parameters, $parameterId);
   }
 
-  public function getOfferName()
+  public function getOfferNameArray()
   {
-    $name = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL), 'variant_name');
+    $name = array();
 
-    if( $parameter = $this->getParameter(ProductOfferParam::SIZE_PRODUCER) )
-      $name .= ' ('.$parameter['variant_name'].')';
+    if( $sizeProducerBike = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
+    {
+      $name[0] = $sizeProducerBike;
+    }
+
+    if( empty($name[0]) )
+    {
+      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+    }
+
+    if( !empty($name[0]) )
+    {
+      $heightFrom = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_FROM_BIKES_OFFER), 'value');
+      $heightTo = Arr::get($this->getParameter(ProductOfferParam::HEIGHT_TO_BIKES_OFFER), 'value');
+      if( !empty($heightFrom) && !empty($heightTo) )
+      {
+        $name[1] = $heightFrom.' - '.$heightTo;
+      }
+    }
+
+    if( $sizeProducerWinter = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER), 'variant_name') )
+    {
+      $name[0] = $sizeProducerWinter;
+    }
 
     return $name;
   }

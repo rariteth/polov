@@ -28,8 +28,11 @@ class CsvImageWriter extends Writer
     $this->productDaoBehavior->init();
   }
 
-  public function report()
+  protected function prepareData(array $data)
   {
+    $this->setLegacyProduct($data);
+
+    return $data;
   }
 
   protected function writeItem(array $itemData)
@@ -49,5 +52,9 @@ class CsvImageWriter extends Writer
   protected function saveImage($images, $productId)
   {
     $this->imageWriter->writeData($images, $productId);
+  }
+
+  public function report()
+  {
   }
 }

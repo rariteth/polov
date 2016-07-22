@@ -360,6 +360,10 @@ a[href^="tel:"] {
       display: inline-block;
       margin-right: .5em;
     }
+
+    p {
+      display: inline;
+    }
   }
 
   li {
@@ -427,5 +431,28 @@ hr {
   > iframe {
     @include size(100%);
     @include position(absolute, 0 null null 0);
+  }
+}
+
+
+// Tables
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.info-table {
+  th {
+    background: $blue;
+    color: $white;
+    line-height: 1.2;
+    padding: 15px 10px;
+    border: 1px solid $blue;
+    border-bottom: none;
+  }
+
+  td {
+    border: 1px solid $black;
+    padding: 10px;
   }
 }

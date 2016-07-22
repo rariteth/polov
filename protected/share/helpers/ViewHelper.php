@@ -158,10 +158,42 @@ class ViewHelper
     return Yii::app()->controller->basket->buttonAdd($offer, $buttonText, $options);
   }
 
+  public static function getCardBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
+  {
+    return self::getBasketButtonByType('card', $product, $options, $buttonText);
+  }
+
   public static function getBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
-     if( $product->isSetOffers() )
-      return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
+    return self::getBasketButtonByType('noCard', $product, $options, $buttonText);
+  }
+
+  protected static function getBasketButtonByType($type, Product $product, array $options, $buttonText)
+  {
+    if( $product->dump == ProductDump::NOT_AVAILABLE )
+    {
+      $options['class'] = 'btn green-contour-btn h33btn w142btn s14 one-click-btn';
+
+      return self::getFastOrderButton($product, $options, 'Оставить заявку');
+    }
+    if( $product->status_call )
+    {
+      return self::getFastOrderButton($product, $options, 'Купить');
+    }
+
+    if( $product->isSetOffers() )
+    {
+      if( $product->isMoreOneOffer() )
+      {
+        if( $type == 'card' )
+          return Yii::app()->controller->basket->buttonAddEmpty($buttonText, $options);
+        else
+          return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
+      }
+
+      else
+        self::getBasketButtonForOffer(Arr::reset($product->getOffers()), $options, $buttonText);
+    }
 
     return Yii::app()->controller->basket->buttonAdd($product, $buttonText, $options);
   }
@@ -180,14 +212,14 @@ class ViewHelper
 
   public static function getOfferElement(ProductOffer $offer, $options = array(), $content)
   {
-    $options['data-name'] = CHtml::encode($offer->getName(true));
+    $options['data-name'] = CHtml::encode($offer->getShortName());
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
 
-    Yii::app()->clientScript->registerScript("selectOfferScript", "
+    /*Yii::app()->clientScript->registerScript("selectOfferScript", "
       $('.js-offer-element').on('click', function(e) {
         $('.product-card--active-size').text($('<textarea />').html($(this).data('name')).text());
       });
-    ");
+    ");*/
 
     return CHtml::tag('span', $options, $content);
   }

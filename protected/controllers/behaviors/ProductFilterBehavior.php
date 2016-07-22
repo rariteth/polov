@@ -6,10 +6,10 @@
  * @license http://argilla.ru/LICENSE
  */
 
-
 /**
  * Class ProductFilterBehavior
  * @property Filter $filter
+ * @property ProductController $owner
  */
 class ProductFilterBehavior extends SBehavior
 {
@@ -65,7 +65,7 @@ class ProductFilterBehavior extends SBehavior
       'position'    => 40,
       'showPopular' => true,
       'type'        => 'category',
-      'models'      => ProductCategory::model()->filterSorted()->findAll(),
+      'models'      => ProductCategory::model()->sorted(Arr::get($this->owner->currentSection, 'id'))->findAll(),
     ));
 
     $this->filter->addElement(array(

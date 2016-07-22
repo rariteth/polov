@@ -188,7 +188,7 @@ class BProductParamName extends BActiveRecord
         $config = array(
           'position' => array('class' => 'span1'),
           'name',
-          'notice' => array('label' => 'Изображение', 'class' => 'span2'),
+          'notice' => array('label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'),
         );
         break;
 

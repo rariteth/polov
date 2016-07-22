@@ -9,44 +9,12 @@
   </div>
 
   <div class="group double-m">
-    <aside class="right-aside actions-aside">
-      <div class="extended-m">
-        <div class="action-announce">
-          <div class="half-m">
-            <a href="">
-              <img src="/f/images/index-link-4.jpg" alt="" />
-            </a>
-          </div>
-          <div class="normal-m bb">до 30 апреля 2016</div>
-          <div class="text-container">
-            <p>
-              Купите велосипед и выберите бесплатно аксессуары на 10% от его стоимости.
-            </p>
-          </div>
-        </div>
-
-        <div class="action-announce">
-          <div class="half-m">
-            <a href="">
-              <img src="/f/images/index-link-6.jpg" alt="" />
-            </a>
-          </div>
-          <div class="normal-m bb">до 19 апреля 2016</div>
-          <div class="text-container">
-            <p>
-              Покупайте больше - платите меньше! Только в мае.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center">
-        <a href="" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
-      </div>
-    </aside>
-
-    <section class="main-section">
+    <section class="main-section actions-section">
       <div class="action-header extended-m">
+        <div class="action-image">
+          <img src="/f/images/action-1.jpg" alt="" />
+        </div>
+
         <div class="action-timer-block">
           <div class="s20 uppercase light text-center normal-m">До окончания акции осталось</div>
 
@@ -65,10 +33,6 @@
 
             <div class="action-timer--val"><span class="seconds">02</span><span class="units">сек</span></div>
           </div>
-        </div>
-
-        <div class="action-image">
-          <img src="/f/images/index-link-1.jpg" alt="" />
         </div>
       </div>
 
@@ -92,6 +56,40 @@
         </p>
       </div>
     </section>
+
+    <aside class="right-aside actions-aside">
+      <div class="action-announce">
+        <div class="half-m">
+          <a href="">
+            <img src="/f/images/action-2.jpg" alt="" />
+          </a>
+        </div>
+        <div class="half-m dark-gray">до 31.07.2016 23:59:00</div>
+        <div class="text-container">
+          <p>
+            Купите велосипед и выберите бесплатно аксессуары на 10% от его стоимости.
+          </p>
+        </div>
+      </div>
+
+      <div class="action-announce">
+        <div class="half-m">
+          <a href="">
+            <img src="/f/images/action-3.jpg" alt="" />
+          </a>
+        </div>
+        <div class="half-m dark-gray">до 31.07.2016 23:59:00</div>
+        <div class="text-container">
+          <p>
+            Покупайте больше - платите меньше! Только в мае.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="" class="btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все акции</a>
+      </div>
+    </aside>
   </div>
 </div>
 

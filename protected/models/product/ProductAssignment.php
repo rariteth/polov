@@ -72,8 +72,9 @@ class ProductAssignment extends FActiveRecord
    * @param CDbCriteria $criteria
    * @param bool $distinct
    * @param string $on default 'product_id'
+   * @param bool $addVisibleCondition
    */
-  public function addAssignmentCondition(CDbCriteria $criteria, $distinct = true, $on = 'product_id')
+  public function addAssignmentCondition(CDbCriteria $criteria, $distinct = true, $on = 'product_id', $addVisibleCondition = true)
   {
     $tableName = self::table();
 
@@ -81,7 +82,9 @@ class ProductAssignment extends FActiveRecord
     {
       $criteria->join = "JOIN {$this->dbConnection->schema->quoteTableName($tableName)} AS a ON a.{$on} = t.id {$criteria->join}";
       $criteria->distinct = $distinct;
-      $criteria->compare('a.visible', 1);
+
+      if( $addVisibleCondition )
+        $criteria->compare('a.visible', 1);
     }
   }
 

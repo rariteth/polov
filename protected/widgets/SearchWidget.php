@@ -46,6 +46,8 @@ class SearchWidget extends CWidget
   private function registerPredictiveSearchScript()
   {
     Yii::app()->clientScript->registerScript('PredictiveSearchScript#'.$this->id, "
+      if ( IS_MOBILE_WIDTH() ) return;
+
       autocompletePatch();
 
       $('#".$this->id."').autocomplete({
@@ -76,7 +78,7 @@ class SearchWidget extends CWidget
         open: function(event, ui) {
           $(this).autocomplete('widget').css({
             width: $('.footer--search .inp').outerWidth()
-          });
+          }).addClass('flipped');
         }
       });");
 

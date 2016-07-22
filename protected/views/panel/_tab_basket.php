@@ -23,6 +23,8 @@
     <div class="fl">
       <a href="<?php echo $this->createUrl('order/firstStep')?>" class="btn green-btn h33btn p15btn s15 uppercase">Оформить заказ</a>
     </div>
+
+    <?php /*
     <form class="fr form one-line-form" action="/" method="post">
       <div class="form-row">
         <label class="form-label" for="phone100">Телефон</label>
@@ -34,5 +36,6 @@
         </div>
       </div>
     </form>
+ */?>
   </div>
 </div>

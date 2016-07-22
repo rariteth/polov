@@ -17,6 +17,7 @@ class ConfigAttributeList
   public function setConfigAttributes($configAttributes)
   {
     $this->configAttributes = $configAttributes;
+    $this->invalidateCache();
   }
 
   /**
@@ -25,6 +26,7 @@ class ConfigAttributeList
   public function addConfigAttribute(ConfigAttribute $configAttribute)
   {
     $this->configAttributes[$configAttribute->getAttribute()] = $configAttribute;
+    $this->invalidateCache();
   }
 
   /**
@@ -36,13 +38,11 @@ class ConfigAttributeList
   }
 
   /**
-   * @param bool $refresh
-   *
    * @return array
    */
-  public function getIndexList($refresh = false)
+  public function getIndexList()
   {
-    if( is_null($this->indexListCache) || $refresh )
+    if( is_null($this->indexListCache) )
     {
       $this->indexListCache = array();
       foreach($this->getConfigAttributes() as $configAttribute)
@@ -55,5 +55,10 @@ class ConfigAttributeList
     }
 
     return $this->indexListCache;
+  }
+
+  protected function invalidateCache()
+  {
+    $this->indexListCache = null;
   }
 }

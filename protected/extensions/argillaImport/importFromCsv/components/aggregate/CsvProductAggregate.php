@@ -10,7 +10,7 @@ class CsvProductAggregate extends ProductAggregate
   public function prepareData(array $data)
   {
     $productsData = Arr::extractColumns($data, $this->configAttrList->getIndexList());
-    $mergedData = Arr::mergeByColumn($productsData);
+    $mergedData = Arr::isNested($productsData) ? Arr::mergeByColumn($productsData) : $productsData;
 
     return parent::prepareData($mergedData);
   }

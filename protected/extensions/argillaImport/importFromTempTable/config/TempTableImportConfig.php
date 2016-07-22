@@ -34,6 +34,8 @@ class TempTableImportConfig extends AbstractImportConfig
       '{{product_param_name}}',
       '{{product_offer_param}}',
       '{{product_offer}}',
+      '{{warehouse}}',
+      '{{remainder}}',
     );
     $clearTable->clear();
   }
@@ -84,10 +86,7 @@ class TempTableImportConfig extends AbstractImportConfig
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('sale', 'sale'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('action', 'action'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('gift', 'gift'));
-    //weight
-    //unit
-    //code
-
+    //weight //unit //code
 
     $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('partition_id', 'level_0'));
     $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('section_id', 'level_1'));

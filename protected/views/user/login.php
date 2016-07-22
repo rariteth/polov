@@ -2,27 +2,25 @@
 /**
  * @var UserController $this
  * @var FForm $loginForm
+ * @var array $_data_
  */
 ?>
-<div class="wrapper">
-    <div class="breadcrumbs-offset m15">
-      <?php $this->renderOverride('_breadcrumbs');?>
-    </div>
 
-  <div class="auth-popup inline">
-    <div class="auth-tabs" id="auth-tabs">
-      <ul class="ui-tabs-nav">
-        <li class="ui-tabs-active"><a>Вход</a></li>
-        <li><a href="<?php echo $this->createUrl('user/registration')?>">Регистрация</a></li>
-      </ul>
+<div class="wrapper level-1-paddings">
+  <div class="normal-m">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+  <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader('Авторизация')?></h1>
+</div>
 
-      <div id="login" class="tabs-inner">
-        <div class="center s20 light m20">Войти через соц. сети</div>
-        <?php $this->renderPartial('/user/_login_social', $_data_);?>
-        <div class="center s25 light m20">или</div>
-        <?php echo $loginForm->render();?>
+<div class="light-gray-body profile-section">
+  <div class="wrapper level-1-paddings group">
+    <section class="main-section profile-page double-m">
+      <div class="callback-form centered-form extended-m">
+        <div class="gray-caption">Вход</div>
+        <div class="gray-caption"><a href="<?php echo $this->createUrl('user/registration')?>">Регистрация</a></div>
       </div>
-
-    </div>
+      <?php echo $loginForm->render();?>
+    </section>
   </div>
 </div>

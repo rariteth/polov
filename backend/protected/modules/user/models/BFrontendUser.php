@@ -24,6 +24,7 @@ Yii::import('frontend.components.auth.FUserIdentity');
  * @property string $restore_code
  * @property string $type
  * @property integer $visible
+ * @property integer $callcenter_operator
  * @property BUserProfile $profile
  */
 class BFrontendUser extends BActiveRecord
@@ -59,6 +60,7 @@ class BFrontendUser extends BActiveRecord
       array('confirmPassword', 'compare', 'compareAttribute' => 'password'),
       array('password', 'doHashPassword'),
       array('visible', 'safe'),
+      array('callcenter_operator', 'numerical', 'integerOnly' => true),
       array('fullName, userPhone', 'safe', 'on' => 'search'),
     );
   }
@@ -102,7 +104,8 @@ class BFrontendUser extends BActiveRecord
       'fullName' => 'Имя',
       'userPhone' => 'Телефон',
       'confirmPassword' => 'Подтверждение пароля',
-      'ordersUrl' => 'Заказы'
+      'ordersUrl' => 'Заказы',
+      'callcenter_operator' => 'Оператор колцентра'
     ));
   }
 
@@ -130,6 +133,7 @@ class BFrontendUser extends BActiveRecord
     $criteria->compare('visible', $this->visible);
     $criteria->compare('login', $this->login, true);
     $criteria->compare('email', $this->email, true);
+    $criteria->compare('callcenter_operator', $this->callcenter_operator);
 
     $criteria->compare('profile.phone', $this->userPhone, true);
 

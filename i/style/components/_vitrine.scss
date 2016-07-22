@@ -105,6 +105,11 @@
       @include position(absolute, -1px null null -1px);
       z-index: -1;
     }
+
+    .h33btn.green-contour-btn {
+      @include borderbox;
+      line-height: 29px;
+    }
   }
 
   &:not(.catalogue) {
@@ -137,7 +142,7 @@
         width: 49%;
       }
 
-      @media only screen and (max-width: $mobile-width) {
+      @media only screen and (max-width: $small-mobile-width) {
         width: 100%;
 
         + .product:not(.product-dummy) {

@@ -34,7 +34,7 @@ class CsvOfferAggregator extends AbstractAggregator
     $this->productAggregator = $this->config->createProductAggregate();
     $this->parameterAggregator = $this->config->createParameterAggregate();
 
-    $this->groupCollector = new GroupCollector('productId');
+    $this->groupCollector = new GroupCollector($this->config->getGroupBy());
     $this->groupCollector->setOnFinishCollectionHandler(array($this, 'process'));
   }
 
@@ -43,25 +43,34 @@ class CsvOfferAggregator extends AbstractAggregator
     $data = $container->getRawData();
 
     $idList = explode('#', $data[$this->config->getGroupBy()]);
-    $data['productId'] = Arr::get($idList, 0);
-    $data['offerId'] = Arr::get($idList, 1);
+    $data['productSyncId'] = Arr::get($idList, 0);
+    $data['offerSyncId'] = Arr::get($idList, 1);
 
     $this->groupCollector->check($data);
   }
 
   public function process($data)
   {
+    if( count($data) > 1 )
+    {
+      $data = array(Arr::mergeByColumn($data));
+    }
+
     $offers = array();
     foreach($data as $offer)
     {
       $offerData = $this->productAggregator->prepareData($offer);
-      $offerData['offer_id'] = $offer['offerId'];
+      Arr::insertIfExistsList($offer, $offerData, array(
+        'productSyncId' => 'product_sync_id',
+        'offerSyncId' => 'sync_id',
+      ));
+
       $offerData['parameters'] = $this->parameterAggregator->prepareData($offer);
       $offers[] = $offerData;
     }
 
     $processedData = array(
-      'product' => array('sync_id' => reset($data)['productId']),
+      'product' => array('sync_id' => reset($data)['productSyncId']),
       'offers' => $offers
     );
 

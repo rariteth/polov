@@ -17,9 +17,11 @@ class BannerModule extends BModule
   public static $bannerLocations = array(
     'all' => 'Не важно', // Для доступа по url без привязки к локации
     'rotator' => 'Ротатор на главной',
+    'main_banner' => 'Банеры на главной',
     'catalog' => 'Каталог верх',
     'catalog_left' => 'Каталог слева',
     'partition' => 'Основной раздел',
+    'partition_rotator' => 'Ротатор в основных разделах',
   );
 
   public function getUploadPath()
@@ -30,5 +32,12 @@ class BannerModule extends BModule
   public function getUploadUrl()
   {
     return Yii::app()->getFrontendUrl().$this->defaultUploadDir.'images'.'/';
+  }
+
+  protected function getExtraDirectoriesToImport()
+  {
+    return array(
+      'backend.modules.product.models.*',
+    );
   }
 }

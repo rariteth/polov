@@ -28,6 +28,7 @@
  * @property integer $dump
  * @property integer $archive
  * @property integer $xml
+ * @property integer $status_call
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -50,10 +51,16 @@
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
+ * @mixin FeatureBehavior
  */
 class Product extends FActiveRecord
 {
   protected $offers;
+
+  /**
+   * @var RemainderList
+   */
+  protected $reminderList;
 
   public function __get($name)
   {
@@ -73,6 +80,7 @@ class Product extends FActiveRecord
       'productDumpBehavior' => array('class' => 'ProductDumpBehavior'),
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior', 'groupRelatedThrough' => 'type'),
       'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
+      'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
     );
   }
 
@@ -136,20 +144,49 @@ class Product extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
-    return $absolute ? Yii::app()->createAbsoluteUrl('product/one', array('url' => $this->url)) : Yii::app()->createUrl('product/one', array('url' => $this->url));
+    $route = 'product/one';
+    $data = array(
+      //'partition' => $this->partition->url,
+      //'section' => $this->section->url,
+      //'type' => $this->type->url,
+      'url' => $this->url,
+    );
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
+  }
+
+  public function validateUrl($partition, $section, $type)
+  {
+    if( $partition->id != $this->partition->id ||
+        $section->id != $this->section->id ||
+        $type->id != $this->type->id )
+    {
+      return false;
+    }
+    else
+    {
+      return true;
+    }
   }
 
   /**
-   * ProductOffer[]
+   * @param bool $filterNotAvailable
+   *
+   * @return array|ProductOffer[]
    */
-  public function getOffers()
+  public function getOffers($filterNotAvailable = true)
   {
     if( is_null($this->offers) )
     {
       $this->offers = $this->offerRelations;
     }
 
-    return $this->offers;
+    if( !$filterNotAvailable )
+      return $this->offers;
+
+    return array_filter($this->offers, function($value){
+      return $value->dump == 1;
+    });
   }
 
   public function setOffers($offers)
@@ -157,8 +194,83 @@ class Product extends FActiveRecord
     $this->offers = $offers;
   }
 
-  public function isSetOffers()
+  public function isSetOffers($filterNotAvailable = true)
   {
-    return count($this->getOffers()) > 0;
+    return count($this->getOffers($filterNotAvailable)) > 0;
+  }
+
+  public function isMoreOneOffer($filterNotAvailable = true)
+  {
+    return count($this->getOffers($filterNotAvailable)) > 1;
+  }
+
+  public function hasSizeParameters($filterNotAvailable = true)
+  {
+    foreach($this->getOffers($filterNotAvailable) as $offer)
+      foreach(array(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER) as $id)
+        if( ($parameter = $offer->getParameter($id)) && !empty($parameter['variant_name']) )
+          return true;
+
+    return false;
+  }
+
+  public function setRemainderList($reminderList)
+  {
+    $this->reminderList = $reminderList;
+  }
+
+  public function getRemainderList()
+  {
+    if( !$this->isSetOffers() )
+      return null;
+
+    if( !isset($this->reminderList) )
+    {
+      $remainderManager = new RemainderManager();
+      $this->reminderList = $remainderManager->createByOffers($this->getOffers(false));
+    }
+
+    if( $this->reminderList->isEmpty() )
+      return null;
+
+    return $this->reminderList;
+  }
+
+  public function isCreditAvailable()
+  {
+    return $this->getPrice() > 3000;
+  }
+
+  public function getCreditPrice()
+  {
+    return $this->getPrice() * 0.1;
+  }
+
+  public function innerCollectionItems()
+  {
+    $parameters = array();
+
+    if( $this->status_call )
+    {
+      $parameters[] = new FCollectionHiddenParameter('Статус звоните', 'status_call');
+    }
+
+    return $parameters;
+  }
+
+  public function getName()
+  {
+    return $this->name;
+  }
+
+  /**
+   * @return Product[]
+   */
+  public function getServices()
+  {
+    if( !isset($this->type) )
+      return array();
+
+    return $this->type->getAssociationForMe('Product')->getModels();
   }
 }

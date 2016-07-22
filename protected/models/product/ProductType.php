@@ -16,6 +16,7 @@
  * @property FActiveImage $image
  *
  * @method static ProductType model(string $class = __CLASS__)
+ * @mixin AssociationBehavior
  */
 class ProductType extends FActiveRecord
 {
@@ -34,6 +35,7 @@ class ProductType extends FActiveRecord
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior'),
+      'associationBehavior' => array('class' => 'AssociationBehavior'),
     );
   }
 
@@ -43,25 +45,5 @@ class ProductType extends FActiveRecord
       'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="type"'),
       'section' => array(self::HAS_ONE, 'ProductSection', 'dst_id', 'condition' => 'dst="section"', 'through' => 'assignment'),
     );
-  }
-
-  public function getMenu(CDbCriteria $criteria = null)
-  {
-    /**
-     * @var ProductType[] $types
-     */
-    $menu = array();
-    $types = ProductAssignment::model()->getModels('ProductType', $criteria);
-
-    foreach($types as $type)
-    {
-      $menu[$type->id] = array(
-        'id' => $type->id,
-        'label' => $type->name,
-        'url' => array('product/type', 'type' => $type->url),
-      );
-    }
-
-    return $menu;
   }
 }

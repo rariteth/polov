@@ -18,6 +18,7 @@
  * @property string $restore_code
  * @property string $type
  * @property integer $visible
+ * @property integer $callcenter_operator
  *
  * @property UserProfile $profile
  * @property UserSocial[] $socials

@@ -23,6 +23,8 @@
  */
 class ProductSection extends FActiveRecord
 {
+  const BIKES_ID = 3;
+
   public function behaviors()
   {
     return array(

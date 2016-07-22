@@ -14,6 +14,7 @@ return array(
     'share.*',
     'share.exception.*',
     'share.behaviors.*',
+    'share.behaviors.dao.*',
     'share.formatters.*',
     'share.helpers.*',
     'share.validators.*',
@@ -47,5 +48,12 @@ return array(
     'notification' => array(
       'class' => 'share.SNotification',
     ),
+
+    'dbGeoIp' => array(
+      'class'            => 'system.db.CDbConnection',
+      'connectionString' => 'sqlite:/usr/local/share/geoip/sng.sqlite3',
+      'charset'          => 'utf8',
+    ),
+
   ),
 );

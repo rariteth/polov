@@ -73,7 +73,7 @@
       </div>
 
       <div class="only-mobile footer--menu-block">
-        <a href="" class="footer--caption green">Авторизация</a>
+        <a href="<?php echo $this->createUrl('user/login')?>" class="footer--caption green">Авторизация</a>
       </div>
     </div>
 
@@ -87,7 +87,7 @@
     <div class="wrapper group">
       <div class="menu horizontal-menu footer-menu">
         <?php $this->widget('FMenu', array(
-          'items' => $this->getMenuBuilder()->getPartitionsMenu(),
+          'items' => $this->getMenuBuilder()->getPartitionsMenu(false),
         ))?>
       </div>
 

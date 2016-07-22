@@ -23,8 +23,9 @@
  * @property boolean $visible
  *
  * @property FSingleImage $image
- * @property BannerPeriod[] $periods
+ * @property FSingleImage $mobileImage
  *
+ * @property BannerPeriod[] $periods
  * @method Banner active() scope
  */
 
@@ -40,6 +41,7 @@ class Banner extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'images'),
+      'imageMobileBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'images', 'imagePathProperty' => 'mobileImage', 'imageNameProperty' => 'img_mobile'),
     );
   }
 

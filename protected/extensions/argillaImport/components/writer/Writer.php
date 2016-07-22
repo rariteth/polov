@@ -29,6 +29,11 @@ class Writer extends AbstractWriter
    */
   protected $report;
 
+  /**
+   * @var RemainderWriter
+   */
+  protected $remainderWriter;
+
   public function init()
   {
     $this->productDaoBehavior = new DaoProductBehavior();
@@ -40,12 +45,14 @@ class Writer extends AbstractWriter
     $this->itemUpdater = new ItemUpdater($this->logger);
     $this->itemUpdater->setConfig($this->config);
 
+    $this->remainderWriter = new RemainderWriter($this->logger);
+
     $this->report = new WriterReport($this->logger);
   }
 
   protected function prepareData(array $data)
   {
-    $this->legacyProducts = $this->getLegacyProducts($data);
+    $this->setLegacyProduct($data);
 
     $this->itemUpdater->setProductsIdList($this->createProductsIdList($this->legacyProducts));
     $this->itemUpdater->loadLegacyData();
@@ -66,6 +73,8 @@ class Writer extends AbstractWriter
     {
       $this->addProduct($itemData);
     }
+
+    $this->refreshRemainders($itemData);
   }
 
   protected function addProduct($itemData)
@@ -80,7 +89,7 @@ class Writer extends AbstractWriter
     $this->report->increaseUpdateRecords();
   }
 
-  protected function getLegacyProducts(array $data)
+  protected function setLegacyProduct(array $data)
   {
     $uniqueIndexList = array();
     foreach($data as $item)
@@ -89,7 +98,16 @@ class Writer extends AbstractWriter
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
 
-    return Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
+    $this->legacyProducts = Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());;
+  }
+
+  protected function refreshRemainders(array $itemData)
+  {
+    if( empty($itemData['remainders']) )
+      return;
+
+    $this->remainderWriter->setWarehouses($itemData['warehouses']);
+    $this->remainderWriter->refreshRemainders($itemData['remainders']);
   }
 
   protected function createProductsIdList(array $productsList)
@@ -99,6 +117,7 @@ class Writer extends AbstractWriter
 
   public function report()
   {
+    $this->remainderWriter->finish();
     $this->report->showReport();
   }
 }

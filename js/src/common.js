@@ -162,6 +162,17 @@
     });
   }).trigger('initSelectric');
 
+  $DOCUMENT.on('yiiListViewUpdated', function() {
+    var $products = $('#product_list');
+    if ( $products.length ) {
+      $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
+    }
+
+    $('.js-lazy-load-img').unveil(200);
+  });
+
+  $('.js-lazy-load-img').unveil(200);
+
 
   // Scroll to
   // ---------
@@ -225,6 +236,19 @@
   }());
 
 
+  $('.js-menu-link').click(function(e) {
+    e.preventDefault();
+
+    var $menu = $( $(this).attr('href') );
+
+    $.overlayLoader( true, { node: $menu, onShow: function() {
+      $BODY.addClass('menu-is-visible');
+    }, onHide: function() {
+      $BODY.removeClass('menu-is-visible');
+    }});
+  });
+
+
   // Tabs
   // ----
 
@@ -264,8 +288,8 @@
     effect: 'slide',
 
     buttons: {
-      next: '#card-gallery-prev',
-      prev: '#card-gallery-next'
+      next: '#card-gallery-next',
+      prev: '#card-gallery-prev'
     },
 
     slides: {
@@ -473,17 +497,23 @@
 
   if ( IS_MOBILE_WIDTH() ) {
     $('.js-vitrine-swiper').each(function() {
-      var $vitrine = $(this);
+      var $vitrine = $(this),
+          size = 2;
+
+      if ( IS_SMALL_MOBILE_WIDTH() ) {
+        size = 1;
+      }
 
       $vitrine.find('.product-dummy').remove();
 
       $vitrine.tosrus({
         slides: {
-          visible: 1
+          visible: size
         },
 
         wrapper: {
-          classes: 'vitrine-swiper'
+          classes: 'vitrine-swiper',
+          onClick: null
         },
 
         buttons: {
@@ -499,6 +529,15 @@
       });
     });
   }
+
+
+  // Mobile category selector
+  // ------------------------
+
+  $('.js-category-selector').change(function() {
+    var url = $(this).val();
+    document.location = url;
+  });
 
 
   // Mobile blocks toggler
@@ -583,56 +622,111 @@
   // Compare tables
   // --------------
 
-  $('.js-compare').each(function() {
-    // Выравниваем высоту ячеек в таблицах сравнения
-    var $self = $(this),
-        $compareHeaderRows = $self.find('.params-half tr'),
-        $compareBodyRows = $self.find('.values-half tr'),
-        $panel = $self.closest('.tabs-panel'),
-        isHidden = false;
-    if ( $panel.is(':hidden') ) {
-      $panel.show();
-      isHidden = true;
-    }
-    $compareHeaderRows.each(function(index) {
-      var $cells = $(this).add( $compareBodyRows.filter(':eq(' + index + ')') ).find('td'),
-          maxHeight = Math.max.apply(null, $cells.map(function() { return $(this).outerHeight() }));
-      $cells.innerHeight( maxHeight );
-    });
-    if ( isHidden ) {
-      $panel.hide();
-    }
+  window.initCompare = function() {
+    $('.js-compare').each(function() {
+      // Выравниваем высоту ячеек в таблицах сравнения
+      var $self = $(this),
+          $compareHeaderRows = $self.find('.params-half tr'),
+          $compareBodyRows = $self.find('.values-half tr'),
+          $panel = $self.closest('.tabs-panel'),
+          $compareBody = $('.compare-body'),
+          isHidden = false;
+      if ( $panel.is(':hidden') ) {
+        $panel.show();
+        isHidden = true;
+      }
+      // $compareHeaderRows.each(function(index) {
+      //   var $cells = $(this).add( $compareBodyRows.filter(':eq(' + index + ')') ).find('td'),
+      //       maxHeight = Math.max.apply(null, $cells.map(function() { return $(this).outerHeight() }));
+      //   $cells.innerHeight( maxHeight );
+      // });
+      if ( isHidden ) {
+        $panel.hide();
+      }
 
-    // Горизонтальный скролл
-    $self.find('.values-half').perfectScrollbar({
-      useBothWheelAxes: true,
-      suppressScrollY: true
-    });
+      // Горизонтальный скролл
+      // $self.find('.values-half').perfectScrollbar({
+      //   useBothWheelAxes: true,
+      //   suppressScrollY: true
+      // });
 
-    // Показ только различающихся параметров
-    var $paramsToggler = $self.find('[name="compare-params-toggler"]');
-    $paramsToggler.change(function() {
-      if ( $paramsToggler.filter(':checked').val() == 'different' ) {
-        $compareBodyRows.each(function(index) {
-          if ( index == 0 ) return; // Для шапки таблицы сравнение пропускаем
+      // Карусель
+      var carouselSize = 4;
+
+      if ( IS_SMALL_NOTEBOOK_WIDTH() ) {
+        carouselSize = 3;
+      } else if ( IS_TABLET_WIDTH() || IS_MOBILE_WIDTH() ) {
+        carouselSize = 2;
+      }
+
+      var compareCarousel = $self.find('.values-half .vitrine').tosrus({
+        effect: 'slide',
+
+        wrapper: {
+          onClick: null
+        },
+
+        slides: {
+          visible: carouselSize,
+          slide: 1
+        }
+      });
+
+      compareCarousel.bind('sliding.tos', function(e, index) {
+        $compareBody.find('tr').each(function() {
+          var $row = $(this).find('td:not(.compare-table-icon):not(.compare-table-caption)');
+          $row.hide().slice(index, index + carouselSize).show();
+        });
+      });
+
+      // Показ всех параметров
+      $('.js-compare-params-all').click(function() {
+        $('.toggle-compare-params').removeClass('active');
+        $(this).addClass('active');
+
+        $('.compare-body tr').stop(true, true).fadeIn();
+      });
+
+      // Показ только различающихся параметров
+      $('.js-compare-params-different').click(function() {
+        $('.toggle-compare-params').removeClass('active');
+        $(this).addClass('active');
+
+        $('.compare-body tr').each(function(index) {
+          // if ( index == 0 ) return; // Для шапки таблицы сравнение пропускаем
           var $self = $(this),
-              $cells = $self.find('td'),
+              $cells = $self.find('td:not(.compare-table-icon):not(.compare-table-caption):not(.dummy)'),
               different = false;
-          for ( var i = 1; i < $cells.length - 1; i++ ) {
+          for ( var i = 1; i < $cells.length; i++ ) {
             if ( $( $cells[0] ).text() != $( $cells[i] ).text() ) {
               different = true;
               break;
             }
           }
           if ( !different ) {
-            $self.add( $compareHeaderRows.filter(':eq(' + index + ')') ).stop(true, true).fadeOut();
+            $self.stop(true, true).fadeOut();
           }
         });
-      } else {
-        $compareHeaderRows.add( $compareBodyRows ).stop(true, true).fadeIn();
+      });
+
+      if ( $WINDOW.width() > TABLET_WIDTH ) {
+        var $compareHeader = $('.compare-header'),
+            compareHeaderOffset = $compareHeader.offset().top;
+
+        $WINDOW.scroll(function() {
+          var scrollTop = $WINDOW.scrollTop();
+
+          if ( scrollTop > compareHeaderOffset ) {
+            $compareHeader.addClass('fixed');
+          } else {
+            $compareHeader.removeClass('fixed');
+          }
+        });
       }
     });
-  });
+  }
+
+  initCompare();
 
 
   // Basket float block
@@ -665,13 +759,14 @@
   }
 
   var setRadio = function( radio ) {
-    var $self = radio,
+    var $self = $(radio),
         $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
         $group = $('[name="' + $self.attr('name') + '"]'),
-        $groupLabels = $group.closest('label');
+        $groupLabels = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
+        $checkedInput = $groupLabels.find(':checked');
 
     $groupLabels.removeClass('checked');
-    $groupLabels.find(':checked').closest('label').addClass('checked');
+    $checkedInput.closest('label').length ? $checkedInput.closest('label').addClass('checked') : $('[for="' + $checkedInput.attr('id') + '"]').addClass('checked');
 
     // if ( $self.prop('checked') ) {
     //   $label.addClass('checked');
@@ -680,24 +775,20 @@
     // }
   }
 
-  $('.basket-radio-field input, .radio-field input').each(function() {
-    var $self = $(this);
+  $('.radio-field :radio').on('change init', function() {
+    setRadio( this );
+  }).trigger('init');
 
-    $self.change(function() {
-      setRadio( $self );
-    }).trigger('change');
-  });
+  // $('.js-popup-trigger-input').click(function(e) {
+  //   e.preventDefault();
 
-  $('.js-popup-trigger-input').click(function(e) {
-    e.preventDefault();
+  //   var $self = $(this),
+  //       $target = $( $self.attr('href') );
 
-    var $self = $(this),
-        $target = $( $self.attr('href') );
+  //   $target.trigger('click');
 
-    $target.trigger('click');
-
-    $.overlayLoader(false, $self.closest('.js-popup'));
-  });
+  //   $.overlayLoader(false, $self.closest('.js-popup'));
+  // });
 
 
   // News layout

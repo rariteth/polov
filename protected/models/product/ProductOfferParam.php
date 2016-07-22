@@ -17,7 +17,13 @@
  */
 class ProductOfferParam extends FActiveRecord
 {
-  const SIZE_PRODUCER = 15;
+  const SIZE_PRODUCER_BIKES_OFFER = 305;
 
-  const SIZE_UNIVERSAL = 16;
+  const SIZE_UNIVERSAL_BIKES_OFFER = 304;
+
+  const HEIGHT_FROM_BIKES_OFFER = 307;
+
+  const HEIGHT_TO_BIKES_OFFER = 308;
+
+  const SIZE_PRODUCER_WINTER_OFFER = 313;
 }

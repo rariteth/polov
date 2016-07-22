@@ -10,8 +10,11 @@
 #structure {
   margin: auto;
   position: relative;
-  min-height: 100%;
   overflow-x: hidden;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    min-height: 100%;
+  }
 }
 
 #content {
@@ -102,6 +105,7 @@
 
 .header {
   position: relative;
+  z-index: 2000;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     height: $header-height;
@@ -178,7 +182,7 @@
   position: relative;
 
   @media only screen and (min-width: $notebook-width + 1px) {
-    width: 20%;
+    width: 18%;
   }
 }
 
@@ -190,12 +194,16 @@
   background: url(/i/burger-icon.png) no-repeat 50%;
   @include position(absolute, 50% null null 0);
   @include transform(translateY(-50%));
+
+  @media only screen and (min-width: $mobile-width) {
+    display: none;
+  }
 }
 
 .header--logo {
   display: inline-block;
   vertical-align: middle;
-  @include size(162px 100%);
+  @include size(133px 100%);
   margin-top: -4px;
   background: url(/i/sportiv-logo.png) no-repeat 50% / contain;
   font-size: 0;
@@ -207,6 +215,7 @@
 
   @media only screen and (max-width: $mobile-width) {
     width: 100px;
+    // margin-left: 0;
   }
 }
 
@@ -255,7 +264,11 @@
   vertical-align: middle;
   @include size(25px 30px);
   margin-left: 20px;
-  background: url(/i/phone-icon.png) no-repeat 50%;
+  background: url(/i/phone-icon.png) no-repeat 50% / auto 28px;
+
+  @media only screen and (-webkit-min-device-pixel-ratio: 2) {
+    background-image: url(/i/phone-icon@2x.png);
+  }
 
   @media only screen and (max-width: $mobile-width) {
     display: none;
@@ -268,14 +281,14 @@
   text-align: right;
 
   @media only screen and (min-width: $notebook-width + 1px) {
-    width: 40%;
+    width: 46%;
   }
 }
 
 .header--links-block {
   display: inline-block;
   vertical-align: middle;
-  margin-right: 15px;
+  margin-right: 40px;
 
   a {
     display: block;
@@ -296,6 +309,7 @@
   vertical-align: middle;
   @include size(45px);
   background: url(/i/search-icon.png) no-repeat 50%;
+  margin-right: 20px;
 }
 
 .header--compare-link {
@@ -340,22 +354,26 @@
   }
 
   .basket-bonus-text {
-    height: 18px;
-    line-height: 18px;
+    // height: 18px;
+    // line-height: 18px;
+    height: 2px; // temp
+    line-height: 2px; // temp
     padding: 0 6px;
     font-size: .72rem;
-    background: #129dde;
+    // background: #129dde;
+    border: 1px solid #aaa; // temp
+    border-bottom: none; // temp
     color: $white;
     text-decoration: underline;
     position: relative;
 
-    &:after {
-      content: '';
-      display: block;
-      @include size(20px);
-      background: url(/i/basket-corner.png) no-repeat;
-      @include position(absolute, 100% null null 36px);
-    }
+    // &:after {
+    //   content: '';
+    //   display: block;
+    //   @include size(20px);
+    //   background: url(/i/basket-corner.png) no-repeat;
+    //   @include position(absolute, 100% null null 36px);
+    // }
 
     @media only screen and (max-width: $small-notebook-width) {
       display: none;
@@ -392,6 +410,7 @@
 
     @media only screen and (min-width: $small-notebook-width + 1px) {
       @include position(absolute, 22px null null 6px);
+      top: 6px; // temp
     }
   }
 }
@@ -596,6 +615,7 @@ $socials: 'vk', 'fb', 'utb', 'inst';
     background-position: 50%;
     background-repeat: no-repeat;
     transition: opacity .25s ease;
+    font-size: 0;
 
     &:hover {
       opacity: .65;

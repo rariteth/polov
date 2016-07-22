@@ -21,13 +21,17 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'section_id', CHtml::listData(BNewsSection::model()->findAll(), 'id', 'name')); ?>
 
+  <?php echo $form->dropDownListRow($model, 'partition_id', BProductPartition::listData()); ?>
+
   <?php echo $form->datePickerRow($model, 'date'); ?>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
-  <?php echo $form->uploadRow($model, 'news_img')?>
+  <?php echo $form->uploadRow($model, 'img', false);?>
+
+  <?php echo $form->uploadRow($model, 'news_img');?>
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 

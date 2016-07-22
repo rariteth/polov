@@ -86,14 +86,17 @@
 // Top menu
 
 .top-menu {
+  position: relative;
+  z-index: 1000;
+
   @media only screen and (max-width: $tablet-width) {
-    ul {
+    > ul {
       display: table;
       width: 100%;
     }
   }
 
-  li {
+  > ul > li {
     text-align: center;
     border-right: 1px solid #13303a;
 
@@ -101,8 +104,8 @@
       border-left: 1px solid #13303a;
     }
 
-    a, span {
-      text-transform: uppercase;
+    > a, > span {
+      display: block;
       color: $white;
       font-size: .66rem;
       font-weight: $light;
@@ -111,20 +114,85 @@
       padding: 0 12px;
     }
 
-    a:hover {
+    > a:hover {
       color: $blue;
+    }
+
+    &.active {
+      > a, > span {
+        color: $blue;
+      }
     }
   }
 
-  li.auth-link {
-    a:not(:hover) {
+  > li.auth-link {
+    > a:not(:hover) {
       color: $green;
     }
   }
 
-  li.active {
-    a, span {
+  > li.active {
+    > a, > span {
       color: $blue;
+    }
+  }
+
+  .with-dropdown {
+    position: relative;
+
+    > a, > span {
+      padding-right: 45px;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 13px;
+        background: url(/i/dropdown-arrow.png) no-repeat 50%;
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        @include transform(translateY(-50%));
+      }
+    }
+
+    &:hover {
+      .dropdown {
+        opacity: 1;
+        max-height: 300px;
+        padding-bottom: 5px;
+      }
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: $black;
+    opacity: 0;
+    max-height: 0;
+    transition: all .25s ease;
+    overflow: hidden;
+
+    li {
+      display: block;
+      float: none;
+      text-align: left;
+
+      a {
+        display: block;
+        font-size: .66rem;
+        line-height: 2;
+        color: $white;
+        white-space: nowrap;
+        text-align: left;
+        padding: 0 12px;
+
+        &:hover {
+          color: $blue;
+        }
+      }
     }
   }
 }
@@ -137,12 +205,20 @@
   height: 52px;
   margin-bottom: 1rem;
   position: relative;
-  z-index: 100;
+  z-index: 1020;
 
   .wrapper {
     margin-left: auto;
     margin-right: auto;
     position: relative;
+  }
+
+  &.short-menu > ul {
+    display: block;
+
+    > li {
+      min-width: 250px;
+    }
   }
 
   @media only screen and (max-width: $mobile-width) {
@@ -152,18 +228,19 @@
   > ul {
     > li {
       border-right: 1px solid #6ac2e9;
+      position: relative;
 
       &:first-child {
         border-left: 1px solid #6ac2e9;
       }
 
-      > span > a {
+      > span > a,
+      > span > span {
         display: block;
         line-height: 52px;
-        text-transform: uppercase;
         text-align: center;
         font-size: .83rem;
-        font-weight: $medium;
+        // font-weight: $medium;
         color: $white;
         transition: background-color .25s ease;
         white-space: nowrap;
@@ -182,7 +259,8 @@
         // position: relative;
       }
 
-      &:hover > span > a {
+      &:hover > span > a,
+      &:hover > span > span {
         background: #006493;
       }
     }
@@ -190,47 +268,134 @@
 
   .dropdown {
     display: none;
-    @include position(absolute, 100% null null 19px);
-    background: #006493;
+    @include position(absolute, 100% null null 0);
+    background: $black;
     opacity: 0;
     transition: all .25s ease;
     // white-space: nowrap;
-    max-width: calc(#{$wrapper-width} - 38px);
+    // max-width: $wrapper-width - 38px;
+    // flex-wrap: wrap;
+    // flex-direction: column;
+    // max-height: 150px;
+    width: 100%;
+    @include flexdirection(column);
 
     li {
-      display: inline-block;
-      vertical-align: top;
+      // display: inline-block;
+      // vertical-align: top;
+      // max-width: 200px;
+      display: block;
     }
 
     a {
       display: block;
-      height: 32px;
-      line-height: 32px;
-      padding: 0 .5rem;
+      line-height: 1.2;
+      padding: 15px 10px 15px 40px;
       color: $white;
       font-size: .72rem;
-      text-transform: uppercase;
       font-weight: $light;
-      transition: background-color .25s ease;
+      transition: all .25s ease;
+      transition-property: background-color, color;
+
+      @media only screen and (max-width: $small-notebook-width) {
+        padding-left: 10px;
+      }
 
       &:hover {
-        background: darken(#006493, 10);
+        background: #222;
+        color: $blue;
       }
     }
 
-    li:first-child a {
-      padding-left: 1rem;
-    }
+    // li:first-child a {
+    //   padding-left: 1rem;
+    // }
 
-    li:last-child a {
-      padding-right: 1rem;
-    }
+    // li:last-child a {
+    //   padding-right: 1rem;
+    // }
   }
 
   .with-dropdown:hover .dropdown {
-    display: block;
+    @include flexbox;
     opacity: 1;
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    @include position(fixed, 50px 0 0 0);
+    top: 50px !important;
+    left: 0 !important;
+    z-index: 9999;
+    height: auto;
+    overflow-y: auto;
+    margin-bottom: 0;
+    background: $black;
+
+    > ul {
+      display: block;
+      padding: 0;
+
+      > li {
+        display: block;
+        border: none;
+
+        > span > a,
+        > span > span {
+          text-align: left;
+          padding: 0 10px;
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .dropdown {
+      position: static;
+      background: #272727;
+
+      li {
+        display: block;
+        max-width: none;
+      }
+
+      a {
+        line-height: 1.2;
+        font-size: .88rem;
+      }
+    }
+
+    .with-dropdown {
+      position: relative;
+
+      &:after {
+        content: '';
+        display: block;
+        @include size(25px 25px);
+        @include position(absolute, 14px 15px null null);
+        background: url(/i/dropdown-arrow-right.png) no-repeat 50% / contain;
+      }
+
+      &.is-hovered {
+        > span > a,
+        > span > span {
+          background: #272727;
+        }
+
+        &:after {
+          background-image: url(/i/dropdown-arrow-down.png);
+        }
+
+        .dropdown {
+          display: block;
+          max-height: none;
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+body.menu-is-visible {
+  overflow: hidden;
 }
 
 
@@ -447,8 +612,8 @@
     + li {
       margin-left: 1rem;
 
-      @media only screen and (max-width: $mobile-width) {
-        margin-left: .5rem;
+      @media only screen and (max-width: $tablet-width) {
+        margin-left: .2rem;
       }
     }
   }
@@ -493,6 +658,66 @@
     &.hidden {
       opacity: .5;
       cursor: default;
+    }
+  }
+}
+
+
+.categories-list {
+  a {
+    display: inline-block;
+    margin-right: 1.5rem;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+    text-decoration: none;
+    border-bottom: 3px solid $blue;
+    margin-bottom: .5rem;
+  }
+}
+
+.main-menu ul.mobile-categories-menu {
+  @include flexbox;
+  justify-content: space-around;
+
+  li {
+    @include flex(1);
+
+    a {
+      display: block;
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: auto 60%;
+      font-size: 0;
+      height: 60px;
+    }
+
+    &.active a {
+      @include filter(grayscale, 1);
+    }
+
+    &.icon-1 a {
+      background-image: url(/i/menu-icon-1.png);
+    }
+
+    &.icon-2 a {
+      background-image: url(/i/menu-icon-4.png);
+    }
+
+    &.icon-3 a {
+      background-image: url(/i/menu-icon-5.png);
+    }
+
+    &.icon-4 a {
+      background-image: url(/i/menu-icon-2.png);
+    }
+
+    &.icon-5 a {
+      background-image: url(/i/menu-icon-3.png);
+    }
+
+    &.with-dropdown {
+      display: none;
     }
   }
 }

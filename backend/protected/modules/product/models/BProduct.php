@@ -38,6 +38,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $category_id
  * @property integer $collection_id
  *
+ * @property string $sync_id
+ *
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  */
@@ -91,7 +93,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
       array('notice, content, video, rating', 'safe'),
       array('price, price_old', 'numerical'),
@@ -107,8 +109,12 @@ class BProduct extends BActiveRecord
       array('name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('url', 'filter', 'filter' => array(Yii::app()->format, 'toLower')),
 
-      array('section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
+      array('partition_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
+
+      array('hit, action, gift, better_price, rent, position_novelty, position_sale, position_hit', 'safe'),
+      array('position_brand, available_amount, rating, mark_sum, voter_amount, comment_amount, blog_post_id, price_min', 'safe'),
+      array('price_max, price_by_card, video, name_site, barcode, unit, name_full, name_1c, model', 'safe')
     );
   }
 
@@ -186,6 +192,39 @@ class BProduct extends BActiveRecord
       'spec' => 'Лидер продаж',
       'price_raw' => 'Цена',
       'sync_id' => '1с id',
+      'popular' => 'Популярный',
+
+      'status_call' => 'Статус звоните',
+
+      'hit' => 'Хит_продаж',
+      'action' => 'Акция',
+      'gift' => 'Подарок',
+      'better_price' => 'Лучшая цена',
+      'rent' => 'Аренда',
+
+      'position_novelty' => 'Сортировка Новинка',
+      'position_sale' => 'Сортировка Распродажа',
+      'position_hit' => 'Сортировка Хит продаж',
+      'position_brand' => 'Сортировка в брендах',
+      'available_amount' => 'В наличии',
+      'rating' => 'Рейтинг',
+      'mark_sum' => 'Сумма оценок',
+      'voter_amount' => 'Количество проголосовавших',
+      'comment_amount' => 'Количество комментариев',
+      'blog_post_id' => 'ID поста блога для комментариев',
+      'price_min' => 'Минимальная цена',
+      'price_max' => 'Максимальная цена',
+
+      'price_by_card' => 'Цена по карте',
+      'video' => 'Видео',
+      'name_site' => 'Наименование_сайт',
+      'barcode' => 'ШтрихКод',
+      'unit' => 'Базовая единица',
+
+      'name_full' => 'Полное название(из 1C)',
+      'name_1c' => 'Номенклатура_сайта',
+      'model' => 'Модель',
+      'name_market' => 'Модель_Маркет(из 1C)',     
       'videos' => 'Видео'
     ));
   }
@@ -228,7 +267,26 @@ class BProduct extends BActiveRecord
 
   protected function getSearchParams()
   {
-    return array('sort' => array('defaultOrder' => 't.id ASC'));
+    $sortAttributes = array('*');
+
+    foreach(BProductAssignment::model()->getFields() as $key => $field)
+    {
+      if( !is_array($this->$key) )
+      {
+        $sortAttributes[AssignmentHelper::fieldToRelation($key)] = array(
+          'asc' => "assignment.{$key} ASC",
+          'desc' => "assignment.{$key} DESC",
+        );
+      }
+    }
+
+    $sort = new CSort();
+    $sort->defaultOrder = 't.id ASC';
+    $sort->attributes = $sortAttributes;
+
+    return array(
+      'sort' => $sort,
+    );
   }
 
   /**

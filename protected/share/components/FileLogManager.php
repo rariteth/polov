@@ -13,6 +13,8 @@ class FileLogManager extends ConsoleFileLogger
 {
   protected $logEnvironmentsData = false;
 
+  protected $backtraceLevel = 5;
+
   public function __construct($logFileName, $catchErrors = false, $logEnvironmentsData = false)
   {
     parent::__construct($logFileName);
@@ -76,7 +78,6 @@ class FileLogManager extends ConsoleFileLogger
     if( !empty($errorLine) )
       $message .= PHP_EOL.'line: '.$errorLine;
     if( $this->logEnvironmentsData && !empty($errorContext) )
-
     {
       $details = '';
       foreach($errorContext as $key => $error)
@@ -92,6 +93,9 @@ class FileLogManager extends ConsoleFileLogger
       }
 
       $message .= PHP_EOL.'details: '.PHP_EOL.$details;
+      ob_start();
+      debug_print_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, $this->backtraceLevel);
+      $message .= PHP_EOL.'backtrace: '.PHP_EOL.ob_get_clean();
     }
     if( $errNo == E_ERROR )
       $this->error($message, true, $writeMemoryInfo);

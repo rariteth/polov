@@ -18,12 +18,12 @@ class FilterElementCategory extends FilterElementCheckbox
     $this->itemLabels = CHtml::listData($this->models, 'id', 'name');
     parent::buildItems($items);
 
+    $fieldName = Arr::reset(ProductCategory::FILTER_SORTED_KEYS);
+    if( isset(Yii::app()->controller->currentSection) )
+      $fieldName = Arr::get(ProductCategory::FILTER_SORTED_KEYS, Yii::app()->controller->currentSection->id, $fieldName);
+
     foreach($this->models as $model)
-    {
       if( isset($this->items[$model->id]) )
-      {
-        $this->items[$model->id]->setPopularPosition($model->filter_position);
-      }
-    }
+        $this->items[$model->id]->setPopularPosition($model->{$fieldName});
   }
 }

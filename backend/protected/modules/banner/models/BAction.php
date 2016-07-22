@@ -26,7 +26,7 @@ class BAction extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name, url', 'required'),
+      array('name, url, partition_id', 'required'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('timer_until, notice, content', 'safe'),
       array('name', 'length', 'max' => 255),
@@ -50,6 +50,7 @@ class BAction extends BActiveRecord
   {
     return array(
       'periods' => array(self::HAS_MANY, 'BActionPeriod', 'action_id'),
+      'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }
 
@@ -64,11 +65,18 @@ class BAction extends BActiveRecord
     }
   }
 
+  public function getPeriod()
+  {
+    return BActionPeriod::model()->periodsToString($this->periods);
+  }
+
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'periods' => 'Временные интервалы',
       'timer_until' => 'Таймер до...',
+      'partition_id' => 'Основной раздел',
+      'period' => 'Срок действия',
     ));
   }
 

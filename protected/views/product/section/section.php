@@ -1,9 +1,10 @@
 <?php
 /**
  * @var ProductController $this
- * @var array $types
+ * @var ProductType[] $types
  * @var DataProviderList $dataProviderList
  * @var array $tags
+ * @var array $_data_
  */
 ?>
 
@@ -11,6 +12,21 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
+</div>
+
+
+<div class="wrapper categories-list normal-m not-mobile">
+  <?php foreach($types as $type) { ?>
+    <a href="<?php echo $this->createUrl('product/type', array('partition' => $type->section->partition->url, 'type' => $type->url))?>"><?php echo $type->name?></a>
+  <?php } ?>
+</div>
+
+<div class="wrapper categories-list normal-m gray-select only-mobile">
+  <select class="js-category-selector h36btn">
+    <?php foreach($types as $type) { ?>
+      <option value="<?php echo $this->createUrl('product/type', array('partition' => $type->section->partition->url, 'type' => $type->url))?>"><?php echo $type->name?></option>
+    <?php } ?>
+  </select>
 </div>
 
 <?php if( !empty($banners) ) { ?>
@@ -25,33 +41,35 @@
   </div>
 <?php } ?>
 
-<?php $this->renderPartial('section/_filters_horizontal')?>
+<?php //$this->renderPartial('section/_filters_horizontal', array('filter' => $this->getFilter()))?>
 
 <div class="light-gray-body mobile-white-body">
   <div class="wrapper">
 
-    <?php foreach($types as $typeId => $type) { ?>
-      <?php if( $dataProvider = $dataProviderList->getDataProvider($typeId) ) { ?>
+    <?php foreach($types as $type) { ?>
+      <?php if( $dataProvider = $dataProviderList->getDataProvider($type->id) ) { ?>
 
       <section class="bikes-category">
-        <div class="bikes-category--header">
+        <div class="bikes-category--header<?php if( !empty($tags[$type->id]) ) echo " with-tags" ?>">
           <div class="caption-half">
+            <?php if( $image = $type->image ) { ?>
             <div class="bikes-category--pic">
-              <img src="/i/bikes-cat-1.png" alt="" />
+              <img src="<?php echo $type->image?>" alt="" />
             </div>
+            <?php } ?>
             <div class="bikes-category--caption">
-              <?php echo $type['label'];?>
+              <?php echo $type->name;?>
             </div>
             <div class="bikes-category--link">
-              <?php echo CHtml::link('Все модели', $type['url'])?>
+              <?php echo CHtml::link('Все модели', array('product/type', 'partition' => $type->section->partition->url, 'type' => $type->url))?>
             </div>
           </div>
 
-          <?php if( !empty($tags[$typeId]) ) { ?>
+          <?php if( !empty($tags[$type->id]) ) { ?>
           <div class="tags-half">
             <div class="inner">
               Популярные запросы:
-              <?php foreach($tags[$typeId] as $tag) { ?>
+              <?php foreach($tags[$type->id] as $tag) { ?>
                 <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag['id']))?>"><?php echo $tag['name']?></a>
               <?php } ?>
               <?php /*?><a href="" class="more-tags js-more-tags">Еще...</a><?php */?>
@@ -79,66 +97,6 @@
   </div>
 </div>
 
-<section class="product-card--section mobile-toggler js-mobile-toggler" id="reviews">
-  <div class="wrapper">
-    <div class="level-1-paddings">
-      <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption">Обзор модельного ряда велосипедов-2016 в Sportiv</div>
+<?php //$this->renderPartial('/_shop_features')?>
 
-      <div class="mobile-toggler--body">
-        <div class="text-container review-text-container normal-m">
-          <a href="" class="product-card--review-image">
-            <img src="/f/images/review-1.jpg" alt="" />
-          </a>
-          <p>
-            Самый главный и самый лучший продукт Kona. Я рад и горд, что купил его с такой
-            большой скидкой. Они воплотили все мои мечты в этот трактор. Самые лучшие покрышки
-            и обода, Schwinn Cruiser One Womens 2015 года разработан специально для женщин.
-            В классе круизеров это начальная модель, которая предназначена для комфортного и
-            удобного передвижения в условиях города и ровных дорог. Велосипед простой и удобный
-            в управлении, без переключения передач. Бренд Schwinn основывается на традиционных
-            и классических идеях, представленных в современном, улучшенном варианте. Модель
-            доступна в трех цветах.
-          </p>
-          <p>
-            Преимущества модели:
-          </p>
-          <ul>
-            <li>
-              Прочная стальная рама была создана с учетом особенностей, благодаря которым
-              женщины чувствуют себя в седле более уверенно и естественно.
-            </li>
-            <li>
-              Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят
-              для городских и пригородных условий.
-            </li>
-            <li>
-              Тормоз задний ножной, 1-скоростной режим. Это добавляет велосипеду надежность и
-              простоту в использовании.
-            </li>
-            <li>
-              Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с
-              регулируемым подъемом, благодаря чему велосипед имеет повышенную
-              комфортабельность.
-            </li>
-            <li>
-              Модель оснащена длинными крыльями, подножкой, защитой цепи и педалями с
-              отражателями.
-            </li>
-          </ul>
-        </div>
-
-        <div class="text-right">
-          <a href="" class="btn gray-contour-btn h36btn p12btn more-btn s20">Читать дальше</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="extended-m">
-  <?php $this->renderPartial('/product/_services')?>
-</div>
-
-<?php $this->renderPartial('/_shop_features')?>
-
-<?php $this->renderPartial('/product/_seen')?>
+<?php //$this->renderPartial('/product/_seen')?>

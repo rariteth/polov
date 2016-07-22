@@ -43,7 +43,7 @@ class CsvOfferAggregatorConfig extends AbstractCsvAggregatorConfig
 
     $configParams = new CsvParamConfigSection($this);
     $configParams->setName(self::PARAMETER_CONF_SECTION);
-    $configParams->setFormatDescription('Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id][@paramNameSyncId:value][@paramNameId:value]');
+    $configParams->setFormatDescription('Название по умолчанию = [новое название][@type:(text|checkbox)][@groupAssignment:section_id][@groupName:sectionName][@paramNameSyncId:value][@paramNameId:value]');
     $configParams->addExample('Вес = text');
     $configParams->addExample('Размер = checkbox');
     $this->addConfigSection($configParams);

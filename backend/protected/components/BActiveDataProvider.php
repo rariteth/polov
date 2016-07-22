@@ -25,7 +25,11 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.components
  */
-class BActiveDataProvider extends CActiveDataProvider
+Yii::import('frontend.share.components.SActiveDataProvider');
+/**
+ * Class BActiveDataProvider
+ */
+class BActiveDataProvider extends SActiveDataProvider
 {
   const PAGINATION_PAGE_SIZE = 10;
 

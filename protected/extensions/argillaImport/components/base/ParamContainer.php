@@ -171,6 +171,11 @@ class ParamContainer
           $paramGroup->groupByAssignment($optionValue);
           break;
 
+        case 'groupName':
+          $paramGroup = new ParamGroup();
+          $paramGroup->groupByName($optionValue);
+          break;
+
         default:
           throw new RuntimeException('Не известное свойство '.$optionName);
           break;

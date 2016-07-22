@@ -11,19 +11,19 @@ class IndexController extends FController
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();
-    $banners = Banner::model()->active()->getByLocationAll('rotator');
-    $categories = ProductCategory::model()->main()->findAll();
+    $banners = Banner::model()->active()->getByLocationAll('main_banner');
+    $rotator = Banner::model()->active()->getByLocationAll('rotator');
 
     $this->render('index', array(
       'banners' => $banners,
+      'rotator' => $rotator,
       'news' => $news,
-      'categories' => $categories,
     ));
   }
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 12));
+    $criteria = new CDbCriteria(array('limit' => 10));
     $criteria->compare('t.main', 1);
 
     $showcase = new Showcase($criteria);
@@ -33,10 +33,5 @@ class IndexController extends FController
     $showcase->createTabByCondition('Хиты продаж<span class="not-mobile">. Самое популярное</span>', 't.spec', 1);
 
     return $showcase;
-  }
-
-  public function getPartitionMenu()
-  {
-    return $this->getMenuBuilder()->getPartitionsMenu();
   }
 }

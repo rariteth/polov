@@ -10,20 +10,25 @@
  * @property integer $id
  * @property integer $position
  * @property string $name
+ * @property string $url
  * @property string $notice
  * @property string $content
  * @property string $timer_until
  * @property boolean $visible
  *
+ * @property ProductPartition $partition
  * @property FSingleImage $image
  * @property ActionPeriod[] periods
  *
  * @method Action active() scope
+ * @method Action last() scope
  * @mixin AssociationBehavior
  *
  */
 class Action extends FActiveRecord
 {
+  const PRODUCTS_LIMIT = 15;
+
   /**
    * @var FActiveDataProvider
    */
@@ -41,6 +46,7 @@ class Action extends FActiveRecord
   {
     return array(
       'periods' => array(self::HAS_MANY, 'ActionPeriod', 'action_id'),
+      'partition' => array(self::BELONGS_TO, 'ProductPartition', 'partition_id'),
     );
   }
 
@@ -52,6 +58,7 @@ class Action extends FActiveRecord
       'condition' => $alias.'.visible=1',
       'order' => $alias.'.position',
       'with' => 'periods',
+      'together' => true,
     );
   }
 
@@ -60,25 +67,51 @@ class Action extends FActiveRecord
     return array(
       'active' => array(
         'condition' => 'NOW() > periods.date_from AND NOW() < periods.date_to',
+      ),
+      'last' => array(
+        'order' => 't.id DESC',
+        'limit' => 2,
+        'condition' => 't.id != '.$this->getPrimaryKey(),
       )
     );
   }
 
   /**
+   * @param $partitionId
+   *
+   * @return $this
+   */
+  public function partition($partitionId)
+  {
+    $this->getDbCriteria()->compare('partition_id', $partitionId);
+    return $this;
+  }
+
+  /**
+   * @param int $limit
+   *
    * @return FActiveDataProvider
    */
-  public function getDataProvider()
+  public function getDataProvider($limit)
   {
     if( !isset($this->dataProvider) )
     {
-      $criteria = new CDbCriteria();
-      $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
-
-      $productList = $this->getAssociationForMe('Product')->getList($criteria);
+      $productList = new ProductList($this->getActionCriteria($limit), null, false, null);
       $this->dataProvider = $productList->getDataProvider();
     }
 
     return $this->dataProvider;
+  }
+
+  public function getActionCriteria($limit)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('t.dump', '>'.ProductDump::NOT_AVAILABLE);
+
+    if( isset($limit) )
+      $criteria->limit = $limit;
+
+    return $this->getAssociationForMe('Product')->getAssociationCriteria($criteria);
   }
 
   /**

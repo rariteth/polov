@@ -19,4 +19,11 @@
 class ProductPartition extends FActiveRecord
 {
   const BIKE_ID = 1;
+
+  const SERVICE_ID = 6;
+
+  public function getShowcaseHashPath()
+  {
+    return 'partition/showcase'.$this->id;
+  }
 }

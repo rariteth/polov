@@ -387,12 +387,25 @@ abstract class BActiveRecord extends CActiveRecord implements IHasFrontendModel
   }
 
   /**
-   * @param CDbCriteria $criteria
+   * Фильтр по умолчанию, при необходимости переопределить
    *
+   * @param CDbCriteria $criteria
    * @return CDbCriteria
    */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
+    foreach($this->attributes as $attribute => $value)
+    {
+      /**
+       * @var CMysqlColumnSchema $column
+       */
+      $column = Arr::get($this->getMetaData()->columns, $attribute);
+      if( strpos($column->dbType, 'varchar') !== false || strpos($column->dbType, 'text') !== false )
+        $criteria->compare('t.'.$attribute, trim($value), true);
+      else
+        $criteria->compare('t.'.$attribute, trim($value));
+    }
+
     return $criteria;
   }
 

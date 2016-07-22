@@ -13,6 +13,8 @@ abstract class AbstractBuffer implements InterfaceBuffer
 
   protected $callback;
 
+  protected $callbackParameters;
+
   public function __construct($maxSize)
   {
     $this->maxSize = $maxSize;
@@ -26,14 +28,16 @@ abstract class AbstractBuffer implements InterfaceBuffer
       $this->riseEventOnFull();
   }
 
-  public final function setOnFullEventHandler($callback)
+  public final function setOnFullEventHandler($callback, $callbackParameters = array())
   {
     $this->callback = $callback;
+    $this->callbackParameters = $callbackParameters;
   }
 
   public final function riseEventOnFull()
   {
-    call_user_func_array($this->callback, array('data' => $this->data));
+    $parameters = CMap::mergeArray(array('data' => $this->data), $this->callbackParameters);
+    call_user_func_array($this->callback, $parameters);
     $this->clear();
   }
 

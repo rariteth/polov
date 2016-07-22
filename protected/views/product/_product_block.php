@@ -25,7 +25,8 @@
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
-      <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
+      <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+      <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
     <?php } ?>
   </a>
 
@@ -39,7 +40,7 @@
     <?php } ?>
   </div>
 
-  <div class="product--price-block">
+  <div class="product--price-block half-m">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
       <div class="old-price">
         <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
@@ -50,23 +51,21 @@
     </div>
   </div>
 
+  <?php /* ?>
   <div class="product--gift-link">
-    <?php if ( true ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-      <a href="">+ подарок на 2 000 руб.</a>
-    <?php } ?>
+    <a href="">+ подарок на 2 000 руб.</a>
   </div>
+  <?php */ ?>
 
   <div class="text-center">
-    <?php if($data->dump == ProductDump::NOT_AVAILABLE) { ?>
-      <?php echo ViewHelper::getFastOrderButton($data, ['class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn one-click-btn'], 'Купить'); ?>
-    <?php } else { ?>
-      <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-    <?php } ?>
+      <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
   </div>
 
-  <div class="product--credit-link">
-    <a href="">Кредит от 100 000 руб.</a>
-  </div>
+  <?php if( $data->isCreditAvailable() ) { ?>
+    <div class="product--credit-link">
+      <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
+    </div>
+  <?php } ?>
 
   <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
   <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>

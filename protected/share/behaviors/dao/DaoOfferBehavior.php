@@ -17,7 +17,7 @@ class DaoOfferBehavior extends AbstractDaoBehavior
    *
    * @return array
    */
-  public function getOffersByAttributes($attributes, $useCache, $indexBy = null)
+  public function getOffersByAttributes($attributes, $useCache = false, $indexBy = null)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
 
@@ -27,5 +27,12 @@ class DaoOfferBehavior extends AbstractDaoBehavior
   public function insertOffer($data)
   {
     return $this->insertData(self::OFFER_TABLE, $data);
+  }
+
+  public function updateOffer($data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(array('id' => $id));
+
+    return $this->updateData(self::OFFER_TABLE, $data, $criteria);
   }
 }

@@ -15,7 +15,7 @@ class CsvParameterAggregate extends ParameterAggregate
   public function prepareData(array $data)
   {
     $paramData = Arr::extractColumns($data, array_keys($this->configAttrList->getConfigAttributes()));
-    $mergedData = Arr::mergeByColumn($paramData);
+    $mergedData = Arr::isNested($paramData) ? Arr::mergeByColumn($paramData) : $paramData;
 
     $parametersData = array();
 

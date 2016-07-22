@@ -22,6 +22,11 @@ class ParamGroup
     $this->groupByAssignments[$assignment] = $assignment;
   }
 
+  public function groupByName($name)
+  {
+    $this->name = $name;
+  }
+
   /**
    * @param AssignmentContainer[] $assignmentContainerList
    *
@@ -30,7 +35,7 @@ class ParamGroup
   public function setAssignment($assignmentContainerList)
   {
     if( empty($this->groupByAssignments) )
-      return $this->commonGroupName;
+      return;
 
     $groupName = array();
     $this->assignmentTreeAttributes = array();

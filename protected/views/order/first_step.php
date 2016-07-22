@@ -4,7 +4,6 @@
  * @var array $_data_
  */
 ?>
-
 <div class="wrapper">
   <div class="normal-m">
     <?php $this->renderOverride('_breadcrumbs');?>
@@ -50,10 +49,12 @@
             <td class="green">10 500 руб.</td>
           </tr>
  */?>
+          <?php /*
           <tr>
             <td>Доставка:</td>
             <td>500 руб.</td>
           </tr>
+
           <tr>
             <td>Заказ:</td>
             <td class="price">360 000 руб.</td>
@@ -63,11 +64,14 @@
             <td>Подарки!</td>
             <td>на сумму 500 руб.</td>
           </tr>
+ */?>
         </table>
 
+        <?php /*
         <div class="text-center">
-          <a href="" class="btn green-btn h33btn p12btn uppercase s19 medium">Оформить заказ</a>
+          <a href="<?php echo $this->getCurrentUrl()?>#button-block" class="btn green-btn h33btn p12btn uppercase s19 medium">Оформить заказ</a>
         </div>
+        */?>
       </div>
     </div>
   </div>

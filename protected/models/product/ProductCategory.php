@@ -14,7 +14,10 @@
  * @property integer $visible
  *
  * @property integer $position
- * @property integer $filter_position
+ * @property integer $position_bikes
+ * @property integer $position_equipment
+ * @property integer $position_repair_parts
+ * @property integer $position_accessories
  *
  * @property FActiveImage $image
  * @property ProductCollection[] $collections
@@ -25,6 +28,16 @@
  */
 class ProductCategory extends FActiveRecord
 {
+  /**
+   * Поля из таблицы брендов, по которым происходит сортировка на страницах разных разделов
+   */
+  const FILTER_SORTED_KEYS = array(
+    3 => 'position_bikes',
+    5 => 'position_equipment',
+    4 => 'position_accessories',
+    6 => 'position_repair_parts',
+  );
+
   public function behaviors()
   {
     return array(
@@ -51,10 +64,20 @@ class ProductCategory extends FActiveRecord
         'condition' => $alias.'.main=1',
         'limit' => 20,
       ),
-      'filterSorted' => array(
-        'order' => "IF($alias.filter_position=0, 99999, $alias.filter_position), $alias.name",
-      ),
     );
+  }
+
+  public function sorted($sectionId = 1)
+  {
+    if( $fieldName = Arr::get(self::FILTER_SORTED_KEYS, $sectionId) )
+    {
+      $alias = $this->getTableAlias();
+      $this->getDbCriteria()->mergeWith(array(
+        'order' => "IF($alias.{$fieldName}=0, 99999, $alias.{$fieldName}), $alias.name",
+      ));
+    }
+
+    return $this;
   }
 
   public function relations()
@@ -63,5 +86,18 @@ class ProductCategory extends FActiveRecord
       'assignment' => array(self::HAS_MANY, 'ProductTreeAssignment', 'dst_id', 'condition' => 'dst = "category"'),
       'collections' => array(self::HAS_MANY, 'ProductCollection', array('src_id' => 'id'), 'through' => 'assignment', 'condition' => 'src = "collection"'),
     );
+  }
+
+  public function sortByLetters(array $categories)
+  {
+    $result = array();
+    usort($categories, function($a, $b){
+      return strcmp($a->name, $b->name);
+    });
+
+    foreach($categories as $category)
+      Arr::push($result, mb_substr($category->name, 0, 1), $category);
+
+    return $result;
   }
 }

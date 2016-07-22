@@ -7,7 +7,7 @@
 <article class="news-announce">
   <?php if( $data->image ) { ?>
     <a href="<?php echo $data->getUrl()?>" class="news-announce--image">
-      <img src="<?php echo $data->image->pre?>" alt="" />
+      <img src="<?php echo $data->image?>" alt="" />
     </a>
   <?php } ?>
   <div class="inner">

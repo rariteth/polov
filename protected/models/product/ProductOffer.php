@@ -62,7 +62,7 @@ class ProductOffer extends FActiveRecord
 
   public function getHeader()
   {
-    return $this->name;
+    return $this->getName();
   }
 
   public function setProduct(Product $product)
@@ -71,15 +71,56 @@ class ProductOffer extends FActiveRecord
   }
 
   /**
-   * @param bool $full
+   * @param string $prefix
    *
-   * @return string
+   * @return mixed|null|string
    */
-  public function getName($full = false)
+  public function getShortName($prefix = '')
   {
-    if( $full === false && $this->asa('offerParameters') )
-      return $this->getOfferName();
-    else
-      return $this->name;
+    $name = null;
+
+    if( $this->asa('offerParameters') )
+    {
+      $name = $this->getShortNamePart(1);
+
+      if( $height = $this->getShortNamePart(2, $prefix) )
+      {
+        $name = $name.' '.$height;
+      }
+    }
+
+    return $name;
+  }
+
+  public function getName()
+  {
+      return $this->product->getName();
+  }
+
+  public function innerCollectionItems()
+  {
+    return $this->product->innerCollectionItems();
+  }
+
+  public function getShortNamePart($part = 1, $prefix = '')
+  {
+    $part = $part - 1;
+
+    $nameArray = array();
+
+    if( $this->asa('offerParameters') )
+      $nameArray = $this->getOfferNameArray();
+
+    $name = Arr::get($nameArray, $part, '');
+
+    if( !empty($name) )
+    {
+      $name = $prefix.$name;
+
+      if( $part == 1 )
+        $name = '('.$name.')';
+    }
+
+    return $name;
   }
 }

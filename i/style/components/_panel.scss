@@ -3,17 +3,34 @@
 
 .products-panel {
   @include position(fixed, null 0 0 0);
-  z-index: 100;
+  z-index: 1000;
   background: $light-gray;
   transition: all .25s ease;
 
-  @media only screen and (max-width: $mobile-width) {
-    display: none;
+  @media only screen and (max-width: $small-mobile-width) {
+    display: none !important;
   }
 
   &.collapsed {
     margin-bottom: $products-panel-header;
     @include transform(translateY(100%));
+  }
+
+  .tos-slider {
+    @include flexbox;
+    padding: 1rem 0;
+
+    .tos-slide {
+      height: auto;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    .product {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
   }
 }
 
@@ -96,9 +113,17 @@
 
   .basket {
     margin-left: 10px;
+    position: relative;
 
     &:before {
       content: url(/i/basket-counter-icon-dark-gray.png);
+    }
+
+    .counter {
+      @include position(absolute, 50% null null 50%);
+      @include transform(translate(-50%, -50%));
+      color: $white;
+      margin-top: -.25em;
     }
   }
 
@@ -114,6 +139,11 @@
     .basket:before {
       content: url(/i/basket-counter-icon-white.png);
     }
+
+    .counter {
+      color: $blue;
+      margin-top: -.35em;
+    }
   }
 
   .basket-text {
@@ -128,11 +158,16 @@
   @include size(45px);
   @include position(absolute, 0 0 null null);
   cursor: pointer;
-  background: url(/i/remove-cross-big.png) no-repeat 50%;
+  background: url(/i/remove-cross-big.png) no-repeat 50% / 28px 28px;
 }
 
 .products-panel--footer {
   height: 50px;
   line-height: 50px;
   @include clearfix;
+}
+
+.movin-to-basket {
+  transition:all .75s ease;
+  z-index: 10000;
 }

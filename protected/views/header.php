@@ -8,30 +8,38 @@
   <div class="header--top-stripe">
     <div class="wrapper level-1-paddings group">
 
-      <?php if( $this->id != 'index' ) { ?>
-        <div class="menu horizontal-menu top-menu fl">
-          <?php $this->widget('FMenu', array(
-            'items' => $this->getMenuBuilder()->getPartitionsMenu(),
-          ))?>
-        </div>
-      <?php } ?>
+      <?php $this->renderOverride('_top_menu')?>
 
       <div class="menu horizontal-menu top-menu fr">
         <ul>
-          <li class="auth-link"><a href="">Авторизация</a></li>
+          <?php if( Yii::app()->user->isGuest ) { ?>
+            <li class="auth-link"><a href="<?php echo $this->createUrl('user/login')?>">Авторизация</a></li>
+          <?php } else { ?>
+            <li class="auth-link">
+              <a href="<?php echo $this->createUrl('user/data'); ?>">
+                <span class="username"><?php echo Yii::app()->user->profile->name?></span>
+              </a>
+            </li>
+            <li>
+              <a href="<?php echo $this->createUrl('user/logout') ?>" class="hd-login-btn"><span>Выйти</span></a>
+            </li>
+          <?php } ?>
         </ul>
       </div>
 
       <div class="user-city fr">
         Ваш город:
-        <a href="#" class="user-city--current js-change-user-city">Москва</a>
+        <span class="user-city--current"><?php echo Yii::app()->location->getName();?></span>
+        <?php /*?>
+        <a href="#" class="user-city--current js-change-user-city region-choice-link"><?php echo Yii::app()->location->getName();?></a>
+        <?php */?>
       </div>
     </div>
   </div>
 
   <div class="header--inner">
     <div class="wrapper level-1-paddings">
-      <div class="header--block text-center">
+      <div class="header--block">
         <a href="#main-menu" class="header--menu-link js-menu-link"></a>
 
         <a href="<?php echo $this->createUrl('index/index')?>" rel="home" class="header--logo">Спортив</a>
@@ -62,7 +70,7 @@
         </div>
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--search-link"></a>
-        <a href="" class="header--compare-link"></a>
+        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--compare-link"></a>
 
         <?php $this->renderOverride('_basket_header');?>
       </div>
@@ -70,11 +78,4 @@
   </div>
 </header>
 
-<div class="menu table-menu main-menu js-menu">
-  <?php $this->widget('FMenu', array(
-    'items' => $this->getPartitionMenu(),
-    'htmlOptions' => array('class' => 'wrapper level-1-paddings'),
-    'itemWrapperTag' => 'span',
-    'submenuHtmlOptions' => array('class' => 'dropdown menu'),
-  ))?>
-</div>
+<?php $this->renderOverride('_partition_menu')?>

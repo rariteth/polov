@@ -12,7 +12,7 @@
 <div class="wrapper">
   <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
-  <?php if($this->beginCache('partition/showcase', array('duration' => 300))) { ?>
+  <?php if($this->beginCache($model->getShowcaseHashPath(), array('duration' => 300))) { ?>
     <?php $this->renderPartial('/index/_showcase', array('showcase' => $this->getShowCase($model->id))); ?>
   <?php $this->endCache(); } ?>
 
@@ -24,7 +24,7 @@
         <ul class="js-brands-carousel">
           <?php foreach($categories as $category) { ?>
             <?php if( !empty($category->image) ) { ?>
-              <li><a href="<?php echo $this->createUrl('product/category', array('category' => $category->url))?>"><img src="<?php echo $category->image?>" alt="" /></a></li>
+              <li><a href="<?php echo $this->createUrl('product/category', array('partition' => $model->url, 'category' => $category->url))?>"><img src="<?php echo $category->image?>" alt="" /></a></li>
             <?php } ?>
           <?php } ?>
         </ul>
@@ -33,7 +33,7 @@
   <?php } ?>
 
   <?php if( ($text = $this->getText()) ) { ?>
-    <div class="m30"><?php echo $text?></div>
+    <div class="text-container normal-m"><?php echo $text?></div>
   <?php } ?>
 
 </div>

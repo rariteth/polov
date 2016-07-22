@@ -29,14 +29,20 @@ Yii::import('frontend.share.helpers.DevTool');
 
 class ImportCommand extends LoggingCommand
 {
-  public $loggingEnvironmentsByError = false;
+  public $loggingEnvironmentsByError = true;
 
   public function actionIndex()
   {
     //$this->importFrom1C();
+
     //$this->importFromTempTables();
-    //$this->importFromCsv();
-    $this->importImages();
+
+    //$this->importProductsFromCsv();
+    $this->importOffersFromCsv();
+
+    //$this->importImages();
+
+    //$this->importNews();
   }
 
   protected function importFrom1C()
@@ -54,9 +60,9 @@ class ImportCommand extends LoggingCommand
     $import->run();
   }
 
-  protected function importFromCsv()
+  protected function importProductsFromCsv()
   {
-    /*$clearTable = new ClearTable($this->logger);
+    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product}}',
@@ -67,15 +73,27 @@ class ImportCommand extends LoggingCommand
       '{{product_year}}',
       '{{product_type}}',
       '{{product_category}}',
+      '{{product_section}}',
       '{{product_collection}}',
       '{{product_param_name}}',
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();*/
+    $clearTable->clear();
 
     $import = new ImportManager(new CsvImportConfig($this->logger));
     $import->run();
+  }
+
+  protected function importOffersFromCsv()
+  {
+    /*    $clearTable = new ClearTable($this->logger);
+    $clearTable->clear = true;
+    $clearTable->clearTables = array(
+      '{{product_offer_param}}',
+      '{{product_offer}}',
+    );
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvOfferImportConfig($this->logger));
     $import->run();
@@ -83,14 +101,25 @@ class ImportCommand extends LoggingCommand
 
   protected function importImages()
   {
-    $clearTable = new ClearTable($this->logger);
+    /*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product_img}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
     $import = new ImportManager(new CsvImageImportConfig($this->logger));
+    $import->run();
+  }
+
+  protected function importNews()
+  {
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.*');
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.config.*');
+    Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.components.*');
+    Yii::import('frontend.extensions.argillaImport.components.writer.*');
+
+    $import = new ImportManager(new CsvNewsImportConfig($this->logger));
     $import->run();
   }
 }

@@ -19,5 +19,9 @@
     ?>
   </div>
 
-  <div class="products-panel--footer"></div>
+  <div class="products-panel--footer" id="js-panel-footer-left">
+    <div class="fl">
+      <?php echo $this->favorite->ajaxUpdate('header-basket-block')->buttonMergeWithBasket('Переместить в корзину', array('class' => 'btn green-btn h33btn p15btn s15 uppercase'))?>
+    </div>
+  </div>
 </div>

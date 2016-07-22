@@ -30,7 +30,8 @@ class News extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'NewsImage'),
+      //'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'NewsImage'),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'news', 'defaultImage' => '/i/default.png'),
     );
   }
 

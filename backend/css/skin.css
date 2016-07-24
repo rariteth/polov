@@ -680,3 +680,8 @@ span.cke_skin_kama table.cke_editor td {
   border-color: #999;
   background: rgba(255, 255, 255, .75); }
 #dropzone.fade {}
+
+/** поля изменяющиеся автоматически */
+.auto-change {
+  background-color: #F5FFCB !important;
+}

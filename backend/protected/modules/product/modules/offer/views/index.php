@@ -14,9 +14,22 @@ $columns = array(
   array('name' => 'name'),
   array('name' => 'sync_id'),
   array('name' => 'productSyncId'),
-  array('name' => 'product_id'),
+  array('name' => 'product_id', 'hideColumn' => true),
+  array(
+    'class' => 'CLinkColumn',
+    'labelExpression' => '$data->product_id',
+    'header' => 'Id продукта',
+    'urlExpression' => '"/backend/product/product/update/".$data->product_id',
+    'linkHtmlOptions' => array('target' => '__blank')
+  ),
   array('name' => 'price', 'class' => 'OnFlyEditField', 'filter' => false),
   array('name' => 'price_old', 'class' => 'OnFlyEditField', 'filter' => false),
+  array(
+    'name' => 'dump',
+    'header' => 'В наличии',
+    'value' => '$data->dump == 0 ? "Нет" : "Да"',
+    'filter' => array(0 => 'Нет', 1 => 'Да')
+  ),
 );
 
 foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)

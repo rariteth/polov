@@ -21,7 +21,7 @@
   <div class="inner">
     <div class="product-card--main-info-top">
       <div class="product-card--price-block half-m">
-        <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
+        <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
           <div class="discount half-m">
             <div class="discount-percent"><?php echo $economy?>%</div>
             <div class="old-price"><?php echo PriceHelper::price($model->getPriceOld(), ' руб.')?></div>

@@ -65,6 +65,18 @@ class OfferWidget extends CWidget
         'htmlOptions' => array('class' => 'span2'),
       ),
       array(
+        'name' => 'price_old',
+        'header' => 'Старая цена',
+        'class' => 'OnFlyEditField',
+        'ajaxUrl' => Yii::app()->controller->createUrl('offer/offer/onflyedit'),
+        'htmlOptions' => array('class' => 'span2'),
+      ),
+      array(
+        'name' => 'dump',
+        'header' => 'В наличии',
+        'value' => '$data->dump > 0 ? "Да" : "Нет"'
+      ),
+      array(
         'class' => 'BButtonColumn',
         'updateButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/update", array("id" => $data->primaryKey, "popup" => true))',
         'updateButtonOptions' => array('class' => 'update ' . $updateButtonClass),

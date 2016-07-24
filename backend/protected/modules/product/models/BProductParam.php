@@ -76,7 +76,7 @@ class BProductParam extends BActiveRecord
 
   public function saveParameters(BProduct $product, array $parameters)
   {
-    $types    = BProductParamName::model()->getParameterTypes(array_keys($parameters));
+    $types = BProductParamName::model()->getParameterTypes(array_keys($parameters));
     $savedIds = array();
 
     foreach($parameters as $id => $param)

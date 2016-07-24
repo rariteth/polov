@@ -83,9 +83,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'year_id', BProductYear::listData()); ?>
 
-  <?php echo $form->textFieldRow($model, 'price', array('class' => 'span4')); ?>
+  <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
-  <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span4')); ?>
+  <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
 
   <?php //*************************************************** ?>
 

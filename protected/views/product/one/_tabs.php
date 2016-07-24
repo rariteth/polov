@@ -8,6 +8,7 @@
  * @var News[] | array $reviews  Обзоры продукта
  * @var FActiveImage[] | array $documents Документы и инструкции
  * @var Product[] $services
+ * @var ProductVideo[] | array $videos Видеоролики
  */
 ?>
 
@@ -118,7 +119,7 @@
 </div>
 <?php } ?>
 
-<?php //$this->renderPartial('one/_video')?>
+<?php $this->renderPartial('one/_video', ['videos' => $videos])?>
 <?php //$this->renderPartial('one/_responses')?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>

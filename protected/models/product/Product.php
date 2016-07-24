@@ -38,6 +38,7 @@
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
  * @property News[] $reviews
+ * @property ProductVideo[] $videos
  *
  * @mixin FCollectionElementBehavior
  * @property integer $collectionIndex
@@ -99,6 +100,7 @@ class Product extends FActiveRecord
         'condition' => "reviews.section_id = :section",
         'params' => [':section' => NewsSection::ID_REVIEW]
       ),
+      'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
     );
   }
 

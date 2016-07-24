@@ -149,6 +149,7 @@ class BProduct extends BActiveRecord
       'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
       'year' => array(self::HAS_ONE, 'BProductYear', 'year_id', 'through' => 'assignment'),
+      'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }
 
@@ -226,7 +227,8 @@ class BProduct extends BActiveRecord
       'name_full' => 'Полное название(из 1C)',
       'name_1c' => 'Номенклатура_сайта',
       'model' => 'Модель',
-      'name_market' => 'Модель_Маркет(из 1C)'
+      'name_market' => 'Модель_Маркет(из 1C)',     
+      'videos' => 'Видео'
     ));
   }
 

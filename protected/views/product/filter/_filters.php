@@ -46,7 +46,7 @@
       <?php if( $element->type == 'slider' ) { ?>
         <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter++))?>
       <?php } else { ?>
-        <div class="filter-item<?php echo $counter++ > ProductFilterBehavior::DETAILED_ELEMENTS ? ' collapsed' : ''?><?php echo $element->getShowPopular() ? ' show-popular' : ' show-all'?>">
+        <div class="filter-item<?php echo $counter++ > ProductFilterBehavior::DETAILED_ELEMENTS && !$element->isSelected() ? ' collapsed' : ''?><?php echo $element->getShowPopular() ? ' show-popular' : ' show-all'?>">
           <div class="filter-caption">
             <span>
               <span class="filter-caption-text"><?php echo $element->label?></span>

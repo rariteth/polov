@@ -100,4 +100,9 @@ class BProductController extends BController
     if( !empty($parameters) )
       BProductParam::model()->saveParameters($event->sender, $parameters);
   }
+
+  protected function getModelsAllowedForSave()
+  {
+    return ['videos' => 'BProductVideo'];
+  }
 }

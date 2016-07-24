@@ -30,5 +30,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   </tbody>
 </table>
 
+<?php $this->widget('tag.BTagItemsWidget', array('model' => $model));?>
+
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

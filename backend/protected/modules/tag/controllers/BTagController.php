@@ -49,9 +49,33 @@ class BTagController extends BController
     }
   }
 
+  public function actionAssignmentTag()
+  {
+    if( !$tag = BTag::model()->findByAttributes(array('id' => Yii::app()->request->getQuery('id'))) )
+      throw new Http404Exception(500, "Не найден tag c id = ".$this->id);
+
+    if( $selectedElements = Yii::app()->request->getPost('elements') )
+    {
+      foreach($selectedElements as $itemId => $value)
+      {
+        if( $value == "true" )
+        {
+          $tagItem = new TagItem();
+          $tagItem->setAttributes(array(
+            'tag_id' => $tag->id,
+            'group' => $tag->group,
+            'item_id' => $itemId
+          ));
+
+          $tagItem->save();
+        }
+      }
+    }
+  }
+
   public function actionDeleteTagItem()
   {
-    if( $data = Yii::app()->request->getPost('deleteTag') )
+    if( $data = Yii::app()->request->getParam('deleteTag') )
     {
       if( $model = TagItem::model()->findByAttributes(array('tag_id' => $data['id'], 'group' => $data['group'], 'item_id' => $data['itemId'])) )
       {

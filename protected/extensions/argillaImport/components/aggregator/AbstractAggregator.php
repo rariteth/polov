@@ -45,7 +45,8 @@ abstract class AbstractAggregator extends AbstractLogClass implements InterfaceA
     $this->writer->init();
     $this->buffer = $this->config->createBuffer();
     $this->buffer->setOnFullEventHandler(function($data) {
-      $this->writer->writeData($data);
+      if( !is_null($data) )
+        $this->writer->writeData($data);
     });
   }
 

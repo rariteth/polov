@@ -343,10 +343,10 @@ class TemporaryDbManager
     return new ManyRecordInserter(self::WAREHOUSE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
-  public function findProductPrices(array $idList, $type = 'Розница')
+  public function findProductPrices(array $idList, $type = 'Розница', $conditionAttribute = 'product_id')
   {
     $criteria = new CDbCriteria();
-    $criteria->addInCondition('product_id', $idList);
+    $criteria->addInCondition($conditionAttribute, $idList);
     $criteria->compare('price_type', $type);
 
     return $this->find(self::PRODUCT_PRICE_TABLE, $criteria);

@@ -24,7 +24,7 @@ Yii::import('frontend.commands.components.*');
 /**
  * Class IndexerCommand
  *
- * Комана для индексирования паарметров фасеточного поиска
+ * Комана для индексирования парметров фасеточного поиска
  */
 class IndexerCommand extends LoggingCommand
 {

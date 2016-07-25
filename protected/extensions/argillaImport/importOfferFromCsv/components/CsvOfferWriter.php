@@ -49,7 +49,7 @@ class CsvOfferWriter extends Writer
   {
     $this->setLegacyProduct($data);
 
-/*    $productIdList = $this->createProductsIdList($this->legacyProducts);
+    /*  $productIdList = $this->createProductsIdList($this->legacyProducts);
 
     $criteria = new CDbCriteria();
     $criteria->addInCondition('product_id', $productIdList);
@@ -59,7 +59,6 @@ class CsvOfferWriter extends Writer
       $assignment = new AssignmentContainer('partition_id');
       $assignment->setId($assignment['partition_id']);
     }*/
-
     //$this->legacyProducts
     //$this->legacyAssignments = array();
 

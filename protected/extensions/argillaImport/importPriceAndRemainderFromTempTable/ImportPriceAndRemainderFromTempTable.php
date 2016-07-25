@@ -9,20 +9,23 @@ Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.aggregate.*');
 
-class ImportFromTempTable extends AbstractImport
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.components.*');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.*');
+
+class ImportPriceAndRemainderFromTempTable extends AbstractImport
 {
   protected function createWriter()
   {
-    return new Writer($this->logger);
+    return new PriceAndRemainderWriter($this->logger);
   }
 
   protected function createAggregator()
   {
-    return new TempTableAggregator($this->logger);
+    return new PriceAndRemainderAggregator($this->logger);
   }
 
   protected function createReader()
   {
-    return new TempTableReader($this->logger);
+    return new PriceAndRemainderReader($this->logger);
   }
 }

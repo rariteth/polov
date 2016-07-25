@@ -31,6 +31,10 @@ class CatalogImport
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Время импорта: '));
     }
+    catch(WarningException $e)
+    {
+      $this->logger->warning($e->getMessage());
+    }
     catch(Exception $e)
     {
       $this->logger->error($e->getMessage());

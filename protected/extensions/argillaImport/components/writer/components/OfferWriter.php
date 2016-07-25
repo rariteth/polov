@@ -53,6 +53,11 @@ class OfferWriter extends AbstractLogClass
     }
   }
 
+  public function updateOffer($data, $offerId)
+  {
+    $this->update($data, $offerId);
+  }
+
   protected function insert($data, $offerParameters = array())
   {
     $offerId = $this->dao->insertOffer($data);

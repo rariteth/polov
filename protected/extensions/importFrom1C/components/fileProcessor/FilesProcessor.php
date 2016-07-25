@@ -13,11 +13,15 @@ Yii::import('frontend.share.helpers.Arr');
  */
 class FilesProcessor
 {
-  public $path = 'f/1c';
+  public $path = 'f/1c/catalog';
 
-  public $backupPath = 'f/1c/backup';
+  public $workDir = 'temp';
+
+  public $backupPath = 'f/1c/catalog/backup';
 
   public $fileName = 'webdata.zip';
+
+  public $makeBackup = false;
 
   /**
    * @var FileLogManager $logger
@@ -47,16 +51,39 @@ class FilesProcessor
     $files = ImportHelper::getFiles($workDir, 'xml');
     $sortedFiles = $this->sortFiles($files);
     $this->processFiles($sortedFiles);
+    $this->endProcess($workDir);
   }
 
   protected function unpack()
   {
     $file = ImportHelper::wrapInSlashEnd($this->path).$this->fileName;
     if( !file_exists($file) )
-      throw new Exception('Файл '.$file.' не найден');
+      throw new WarningException('Файл '.$file.' не найден');
 
-    $unpackDir = ImportHelper::unzip($file, $this->backupPath);
-    $this->logger->log('Файл '.$file.' распакован в '.$this->backupPath);
+    $workDir = ImportHelper::createPath($this->path, $this->workDir);
+
+    if( file_exists($workDir) )
+      throw new WarningException('Ошибка. Перед началом импорта необходимо удалить директорию '.$workDir);
+
+    $unpackDir = ImportHelper::unzip($file, $workDir);
+    $this->logger->log('Файл '.$file.' распакован в '.$unpackDir);
+
+    if( $this->makeBackup )
+    {
+
+      if( !file_exists($this->backupPath) )
+        CFileHelper::createDirectory($this->backupPath);
+
+      $backupDir = ImportHelper::createPath($this->backupPath, date('Y-m'));
+
+      if( !file_exists($backupDir) )
+        CFileHelper::createDirectory($backupDir);
+
+      $backupFile = $this->fileName.'.'.date('Y-m-d_\hH\mi\ss');
+
+      rename($file, ImportHelper::createPath($backupDir, $backupFile));
+    }
+
     return $unpackDir;
   }
 
@@ -99,69 +126,8 @@ class FilesProcessor
     return $files;
   }
 
-
-/*  public $syncFolders = 'f/sync';
-
-  public $fileName = '1cbitrix.zip';
-
-  /**
-   * @var ConsoleFileLogger $logger
-   */
-  /*
-  protected $logger;
-
-  public function setLogger($logger)
+  protected function endProcess($workDir)
   {
-    $this->logger = $logger;
+    CFileHelper::removeDirectory($workDir);
   }
-
-  public function getFiles()
-  {
-    if( !$dataDir = $this->unpack() )
-    {
-      return array();
-    }
-
-    $files = CFileHelper::findFiles($dataDir, array(
-      'level' => 2,
-      'fileTypes' => array('xml'),
-    ));
-
-    $fileList = array();
-    foreach($files as $file)
-    {
-      $fileName = pathinfo($file, PATHINFO_FILENAME);
-      $fileList[$fileName] = $file;
-    }
-
-    return $fileList;
-  }
-
-  protected function unpack()
-  {
-    $zip = new ZipArchive;
-    $src = $this->syncFolders . '/' . $this->fileName;
-    $dstDir = $this->syncFolders.'/'.date('Y-m-d_H-i-s');
-
-    if(!file_exists($src))
-    {
-      $this->logger->log('Не найден файл '.$src);
-      return null;
-    }
-
-    if( $zip->open($src) === true )
-    {
-      $zip->extractTo($dstDir);
-      $zip->close();
-      $this->logger->log('Unpack archive');
-      rename($src, $dstDir . '/' . $this->fileName);
-      return $dstDir;
-    }
-    else
-    {
-      $this->logger->log('Can`t open archive');
-    }
-
-    return null;
-  }*/
 }

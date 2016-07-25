@@ -76,7 +76,16 @@ var assigner = {
 
     $('#main-assign .popup_select').on('click', function(e) {
       e.preventDefault();
-      $('iframe').contents().find('input[type=checkbox].select').prop('checked', true);
+
+      var $checkboxes = $('iframe').contents().find('input[type=checkbox].select');
+
+      if ( $(this).hasClass('active') ) {
+        $checkboxes.prop('checked', false);
+      } else {
+        $checkboxes.prop('checked', true);
+      }
+
+      $('.popup_select').toggleClass('active');
     });
 
     $('iframe').load(function()
@@ -174,7 +183,7 @@ var assigner = {
     $('#main-assign-inner').append('<div id="main-assign-buttons-bottom" style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
 
     var buttonSelect = '<a href="#" class="btn btn-primary popup_add">Выбрать</a>';
-    var buttonSelectAll = '<a href="#" class="btn btn-info popup_select">Выделить все</a>';
+    var buttonSelectAll = '<a href="#" class="btn btn-info popup_select"><span>Выделить все</span><span>Снять выделение</span></a>';
     var buttonClose = '<a href="#" class="btn btn-danger popup_close">Закрыть</a>';
 
     if( options.addButton )

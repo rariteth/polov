@@ -209,6 +209,13 @@ td.button-column a.print:before,
 .btn-print:before {
   left: 2px; }
 
+.popup_select span + span {
+  display: none; }
+.popup_select.active span:first-child {
+  display: none; }
+.popup_select.active span + span {
+  display: inline; }
+
 /*   -=========== Tables and Pagination ===========-   */
 .table thead th {
   background: #c8daec;

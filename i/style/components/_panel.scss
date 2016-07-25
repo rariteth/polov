@@ -111,19 +111,31 @@
     content: url(/i/icon-fav.png);
   }
 
+  .counter-icon {
+    display: inline-block;
+    vertical-align: middle;
+    background: $blue;
+    @include size(20px);
+    line-height: 20px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: .72rem;
+    margin-left: 5px;
+  }
+
   .basket {
     margin-left: 10px;
     position: relative;
 
     &:before {
-      content: url(/i/basket-counter-icon-dark-gray.png);
+      content: url(/i/basket-counter-icon.png);
     }
 
     .counter {
       @include position(absolute, 50% null null 50%);
       @include transform(translate(-50%, -50%));
       color: $white;
-      margin-top: -.25em;
+      margin-top: -.35em;
     }
   }
 

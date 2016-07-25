@@ -106,7 +106,7 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
         <span class="icon compare"></span>
         <span class="uppercase">Сравнение</span>
         <span class="white s16 light">
-          (<span class="s18 medium"><?php echo $this->compare->count()?></span>)
+          <span class="s18 medium counter-icon"><?php echo $this->compare->count()?></span>
         </span>
       </div>
 
@@ -114,7 +114,7 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
         <span class="icon fav"></span>
         <span class="uppercase">Избранное</span>
         <span class="white s16 light">
-          (<span class="s18 medium"><?php echo $this->favorite->count()?></span>)
+          <span class="s18 medium counter-icon"><?php echo $this->favorite->count()?></span>
         </span>
       </div>
 

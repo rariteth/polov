@@ -173,6 +173,10 @@
 
   $('.js-lazy-load-img').unveil(200);
 
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.js-lazy-load-img').trigger('unveil');
+  }
+
 
   // Scroll to
   // ---------
@@ -268,6 +272,8 @@
     $self.closest('li').addClass('active').siblings().removeClass('active');
     $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
+
+    $WINDOW.trigger('lookup'); // images search trigger for unveil plugin
   });
 
 

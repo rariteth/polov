@@ -600,6 +600,9 @@
       @include position(absolute, 50% null null 50%);
       @include transform(translate(-50%, -60%));
       margin-top: -5%;
+      @include borderbox;
+      padding: 0 10px;
+      max-width: 100%;
     }
   }
 }

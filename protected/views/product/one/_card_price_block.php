@@ -83,7 +83,7 @@
 
       <?php if( $model->dump == ProductDump::NOT_AVAILABLE ) {?>
         <div class="text-center normal-m">
-          <div class="btn gray-btn p20btn h33btn static-btn">Нет в наличии</div>
+          <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
         </div>
       <?php }?>
 

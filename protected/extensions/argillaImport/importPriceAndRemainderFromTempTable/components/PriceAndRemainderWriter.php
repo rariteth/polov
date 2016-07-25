@@ -33,7 +33,7 @@ class PriceAndRemainderWriter extends AbstractWriter
   {
     if( $offerData = Arr::get($itemData, 'offer') )
     {
-      $this->offerWriter->updateOffer($offerData, Arr::get($offerData, 'id'));
+      $this->offerWriter->updateOffer($offerData, Arr::get($offerData, 'sync_id'));
     }
 
     $this->refreshRemainders($itemData);
@@ -48,7 +48,7 @@ class PriceAndRemainderWriter extends AbstractWriter
     if( empty($itemData['remainders']) )
       return;
 
-    $this->remainderWriter->setWarehouses($itemData['warehouses']);
+    //$this->remainderWriter->setWarehouses($itemData['warehouses']);
     $this->remainderWriter->refreshRemainders($itemData['remainders']);
   }
 }

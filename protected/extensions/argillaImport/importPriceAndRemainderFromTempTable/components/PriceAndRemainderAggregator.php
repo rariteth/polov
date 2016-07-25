@@ -12,6 +12,7 @@ class PriceAndRemainderAggregator extends AbstractAggregator
    */
   protected $config;
 
+
   /**
    * @var RemaindersAggregate
    */
@@ -34,7 +35,7 @@ class PriceAndRemainderAggregator extends AbstractAggregator
     $data = array(
       'offer' => $container->getRawData(),
       'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
-      'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
+      //'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
 
     return $data;

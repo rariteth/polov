@@ -45,7 +45,7 @@ class OfferIterator extends AbstractSqlIterator
       $remainders[$offer['sync_id']] = $remainder;
 
     $dataContainer->setRemainders($remainders);
-    $dataContainer->setWarehouses($this->warehouses);
+    //$dataContainer->setWarehouses($this->warehouses);
 
     $out = array();
     Arr::insertIfExistsList($offer, $out, array('id', 'sync_id', 'price', 'price_old'));

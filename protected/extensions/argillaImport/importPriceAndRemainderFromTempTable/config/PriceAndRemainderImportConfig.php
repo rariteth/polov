@@ -20,7 +20,6 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
     $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
-      '{{warehouse}}',
       '{{remainder}}',
     );
     $clearTable->clear();

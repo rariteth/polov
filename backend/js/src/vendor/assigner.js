@@ -74,6 +74,11 @@ var assigner = {
       assigner._destroy(options);
     });
 
+    $('#main-assign .popup_select').on('click', function(e) {
+      e.preventDefault();
+      $('iframe').contents().find('input[type=checkbox].select').prop('checked', true);
+    });
+
     $('iframe').load(function()
     {
       if( options.afterLoad )
@@ -146,7 +151,7 @@ var assigner = {
   _getScreenSizes : function() {
       return [$(window).width(), $(window).height(), $(document).width(), $(document).height()];
   },
-  
+
   _cretePopup : function(options) {
 
     var ie = $.browser.ie;
@@ -169,12 +174,13 @@ var assigner = {
     $('#main-assign-inner').append('<div id="main-assign-buttons-bottom" style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
 
     var buttonSelect = '<a href="#" class="btn btn-primary popup_add">Выбрать</a>';
+    var buttonSelectAll = '<a href="#" class="btn btn-info popup_select">Выделить все</a>';
     var buttonClose = '<a href="#" class="btn btn-danger popup_close">Закрыть</a>';
 
     if( options.addButton )
     {
-      $('#main-assign-buttons-top').append(buttonSelect);
-      $('#main-assign-buttons-bottom').append(buttonSelect);
+      $('#main-assign-buttons-top').append(buttonSelectAll).append(buttonSelect);
+      $('#main-assign-buttons-bottom').append(buttonSelectAll).append(buttonSelect);
     }
 
     $('#main-assign-buttons-top').append(buttonClose);

@@ -17,7 +17,7 @@
   );
 
   $button = $this->widget('BButton', array(
-    'htmlOptions' => array('class' => 'add-tag'),
+    'htmlOptions' => array('class' => 'add-tag btn btn-info'),
     'label' => 'Добавить',
     'popupDepended' => true,
   ));

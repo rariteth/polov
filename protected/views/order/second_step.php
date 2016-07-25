@@ -12,7 +12,7 @@
 
       <?php echo $form->renderBegin()?>
 
-        <fieldset class="level-1-paddings">
+        <fieldset class="level-1-paddings" id="phone-number">
           <legend class="h1 extended-m">Информация о покупателе</legend>
 
           <?php foreach(array('name', 'phone', 'email') as $element) {?>
@@ -24,7 +24,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="level-1-paddings">
+        <fieldset class="level-1-paddings" id="delivery">
           <legend class="h1">Выберите вариант доставки</legend>
           <?php echo $form->getDeliveryForm()->renderElement('delivery_type_id');?>
 
@@ -33,13 +33,13 @@
           </div>
         </fieldset>
 
-        <fieldset class="level-1-paddings">
+        <fieldset class="level-1-paddings" id="payment">
           <legend class="h1">Выберите вариант оплаты</legend>
           <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
         </fieldset>
 
       <?php /*
-        <fieldset class="level-1-paddings">
+        <fieldset class="level-1-paddings" id="terms">
           <legend class="h1">Пользовательское соглашение*</legend>
 
           <div class="form-row">

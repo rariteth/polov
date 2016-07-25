@@ -153,6 +153,13 @@ class Banner extends FActiveRecord
     echo CHtml::link($image, $this->url, $linkOptions);
   }
 
+  public function filterMobile(array $banners)
+  {
+    return array_filter($banners, function(Banner $item){
+      return !empty($item->mobileImage);
+    });
+  }
+
   private function containUrl($urlList, $url)
   {
     if( empty($urlList) )

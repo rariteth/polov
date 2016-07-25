@@ -12,7 +12,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($partition->name)?></h1>
+  <h1 class="h1 bb normal-m"><?php echo Yii::app()->meta->setHeader($partition->name)?></h1>
 
   <div class="news-sections-list normal-m">
     <?php foreach($sections as $item) { ?>

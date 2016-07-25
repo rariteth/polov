@@ -16,7 +16,7 @@
 <?php foreach($models as $i => $model) { ?>
 <div class="contact-wrap">
   <div class="wrapper level-1-paddings">
-    <div class="h1 uppercase normal-m"><?php echo $model->name?></div>
+    <div class="h1 bb normal-m"><?php echo $model->name?></div>
   </div>
 
   <div class="contact-tabs tabs js-tabs">

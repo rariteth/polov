@@ -43,7 +43,7 @@
   </div>
 
   <div class="basket-services-container r-main">
-    <div class="h1 half-m uppercase">Услуги сборки и хранения</div>
+    <div class="h1 half-m bb">Услуги сборки и хранения</div>
 
     <div class="service">
       <div class="service--name">

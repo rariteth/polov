@@ -86,7 +86,7 @@ class ProductFilterBehavior extends SBehavior
 
     $this->filter->addElement(array(
       'id'          => self::FILTER_PRICE,
-      'label'       => 'Цена <span class="nocase">руб.</span>',
+      'label'       => 'Цена руб.',
       'position'    => 10,
       'type'        => 'slider',
       'borderRange' => 100,

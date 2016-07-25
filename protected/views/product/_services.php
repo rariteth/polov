@@ -9,7 +9,7 @@
     <div class="wrapper">
       <div class="group level-1-paddings">
         <div class="product-card--services">
-          <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Услуги сборки и хранения</div>
+          <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Услуги сборки и хранения</div>
 
             <div class="services-container mobile-toggler--body">
               <?php foreach($services as $service) {?>

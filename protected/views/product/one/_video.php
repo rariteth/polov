@@ -2,7 +2,7 @@
   <section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="video">
     <div class="wrapper">
       <div class="level-1-paddings">
-        <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption">Видео по теме</div>
+        <div class="h3 bb half-m mobile-m0 mobile-toggler--caption">Видео по теме</div>
       </div>
     </div>
 

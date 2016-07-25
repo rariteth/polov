@@ -1,7 +1,7 @@
 <section class="product-card--section mobile-toggler js-mobile-toggler" id="reviews">
   <div class="wrapper">
     <div class="level-1-paddings">
-      <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption">Обзор модельного ряда велосипедов-2016 в Sportiv</div>
+      <div class="h3 bb half-m mobile-m0 mobile-toggler--caption">Обзор модельного ряда велосипедов-2016 в Sportiv</div>
 
       <div class="mobile-toggler--body">
         <div class="text-container review-text-container normal-m">

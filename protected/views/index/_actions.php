@@ -1,5 +1,5 @@
 <div class="not-mobile wrapper level-1-paddings">
-  <div class="h3 uppercase normal-m">Акции и скидки</div>
+  <div class="h3 bb normal-m">Акции и скидки</div>
 
   <div class="actions-block normal-m">
     <div class="action">
@@ -34,7 +34,7 @@
             <span class="old-price">320 500 <span class="currency">руб.</span></span>
             <span class="price">229 500 <span class="currency">руб.</span></span>
           </div>
-          <a href="" class="btn gray-btn h33btn p15btn s14 uppercase ll">Подробнее</a>
+          <a href="" class="btn gray-btn h33btn p15btn s14 ll">Подробнее</a>
         </div>
       </div>
 
@@ -45,7 +45,7 @@
         <div class="action--bonus-image">
           <a href=""><img src="/f/product/product-2.jpg" alt="" /></a>
         </div>
-        <div class="blue uppercase bb s18 text-center">в подарок!</div>
+        <div class="blue bb s18 text-center">в подарок!</div>
       </div>
     </div>
 
@@ -77,7 +77,7 @@
             <span class="old-price">320 500 <span class="currency">руб.</span></span>
             <span class="price">229 500 <span class="currency">руб.</span></span>
           </div>
-          <a href="" class="btn gray-btn h33btn p15btn s14 uppercase ll">Подробнее</a>
+          <a href="" class="btn gray-btn h33btn p15btn s14 ll">Подробнее</a>
         </div>
       </div>
 
@@ -88,7 +88,7 @@
         <div class="action--bonus-image">
           <a href=""><img src="/f/product/product-4.jpg" alt="" /></a>
         </div>
-        <div class="blue uppercase bb s18 text-center">в подарок!</div>
+        <div class="blue bb s18 text-center">в подарок!</div>
       </div>
     </div>
   </div>

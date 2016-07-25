@@ -9,7 +9,7 @@
 </div>
 <div class="white-body pre-footer">
   <div class="wrapper">
-    <h1 class="uppercase s33 m20"><?php echo Yii::app()->meta->setHeader('Личный кабинет') ?></h1>
+    <h1 class="bb s33 m20"><?php echo Yii::app()->meta->setHeader('Личный кабинет') ?></h1>
 
     <div class="nofloat">
       <?php $this->renderPartial('_menu', $_data_) ?>

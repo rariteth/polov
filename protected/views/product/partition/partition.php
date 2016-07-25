@@ -10,7 +10,7 @@
 <?php $this->renderPartial('partition/_banners', $_data_)?>
 
 <div class="wrapper">
-  <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
   <?php if($this->beginCache($model->getShowcaseHashPath(), array('duration' => 300))) { ?>
     <?php $this->renderPartial('/index/_showcase', array('showcase' => $this->getShowCase($model->id))); ?>
@@ -18,7 +18,7 @@
 
   <?php if( !empty($categories) ) { ?>
     <div class="wrapper level-1-paddings normal-m mobile-m0 mobile-toggler js-mobile-toggler">
-      <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Популярные бренды</div>
+      <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Популярные бренды</div>
 
       <div class="brands-carousel mobile-toggler--body">
         <ul class="js-brands-carousel">

@@ -1,5 +1,5 @@
 <div class="wrapper level-1-paddings not-mobile double-m mobile-m0">
-  <div class="h3 uppercase normal-m">Отзывы</div>
+  <div class="h3 bb normal-m">Отзывы</div>
 
   <div class="responses-container">
     <div class="response">

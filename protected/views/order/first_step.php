@@ -9,7 +9,7 @@
     <?php $this->renderOverride('_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 uppercase"><?php echo Yii::app()->meta->setHeader('Корзина')?></h1>
+  <h1 class="h1 bb"><?php echo Yii::app()->meta->setHeader('Корзина')?></h1>
 </div>
 
 <div class="relative">

@@ -6,7 +6,7 @@
 <?php if( Yii::app()->user->isCallcenterOperator() ) { ?>
   <?php if( $reminderList = $data->getRemainderList() ) {?>
     <div class="callcenter-block">
-      <div class="s19 uppercase bb half-m">Наличие товаров в магазинах</div>
+      <div class="s19 bb half-m">Наличие товаров в магазинах</div>
       <table class="callcenter-table">
         <tr>
           <th></th>

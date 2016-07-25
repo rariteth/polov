@@ -459,7 +459,7 @@ class FCollectionUI extends FCollection
 
       $.post('{$url}', {'id' : $(this).data('id')}, function(resp) {
         var popup = $('#add-through-popup');
-        popup.find('.add-through-popup-block').replaceWith('<div class=\"add-through-popup-block\">' + resp + '</div>');
+        popup.find('.add-through-popup-block').replaceWith('<div class=\"add-through-popup-block product-card--sizes\">' + resp + '</div>');
         $.overlayLoader(true, popup);
         setTimeout(function() {
           popup.find('#{$this->popupAutofocusFieldId}').focus();

@@ -467,6 +467,7 @@
     padding-left: 30px;
     position: relative;
     margin: .35em 0;
+    text-decoration: none;
     @include borderbox;
 
     @media only screen and (max-width: $small-mobile-width),
@@ -495,6 +496,10 @@
         background: $green;
         border-color: $green;
       }
+    }
+
+    .popup & {
+      white-space: nowrap;
     }
   }
 

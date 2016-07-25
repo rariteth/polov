@@ -859,7 +859,7 @@ span.cke_skin_kama table.cke_editor td {
   letter-spacing: .5px;
   padding: 4px 5px; }
 
-#main-assign .popup_close, #main-assign .popup_add {
+#main-assign .popup_close, #main-assign .popup_add, #main-assign .popup_select {
   margin-right: 5px; }
 
 #main-assign-inner {

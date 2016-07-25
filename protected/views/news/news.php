@@ -9,7 +9,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
   <article class="news extended-m">
     <div class="news--content">

@@ -20,6 +20,7 @@
 
   .filter-caption {
     font-size: 1rem;
+    font-weight: bold;
     @include flexbox;
     justify-content: space-between;
     align-items: center;
@@ -58,7 +59,7 @@
 
   .filter-body {
     padding-top: 8px;
-    font-size: .88rem;
+    font-size: .77rem;
 
     &:not(.static-filters) {
       max-height: 4000px;
@@ -70,12 +71,13 @@
         margin-right: -20px;
         padding-left: 20px;
         padding-right: 20px;
+        padding-top: 20px;
       }
     }
   }
 
   .collapsed .filter-body {
-    padding-top: 0;
+    padding-top: 0 !important;
     max-height: 0;
   }
 
@@ -133,7 +135,7 @@
   .slider-inp-label {
     display: inline-block;
     margin-right: 10px;
-    font-size: .88rem;
+    font-size: .77rem;
   }
 
   .slider-inp {
@@ -162,7 +164,7 @@
 
   .slider-range {
     color: #b1b1b1;
-    font-size: .88rem;
+    font-size: .77rem;
     margin-top: 1rem;
   }
 
@@ -181,7 +183,7 @@
       min-height: 24px;
       padding-top: .2em;
       @include borderbox;
-      font-size: .88rem;
+      font-size: .77rem;
       @include flex(1);
 
       &:before {
@@ -302,7 +304,7 @@
   }
 
   .amount {
-    font-size: .88rem;
+    font-size: .77rem;
     min-width: 34px;
     text-align: center;
   }

@@ -6,7 +6,7 @@
 
 <section class="mobile-toggler js-mobile-toggler" id="seen">
   <div class="wrapper level-1-paddings">
-    <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Просмотренные товары</div>
+    <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Просмотренные товары</div>
   </div>
 
   <div class="gray-card-section">

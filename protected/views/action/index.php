@@ -9,7 +9,7 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
-  <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader('Акции и скидки')?></h1>
+  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader('Акции и скидки')?></h1>
 
   <div class="actions-list">
     <?php foreach($actions as $action) { ?>

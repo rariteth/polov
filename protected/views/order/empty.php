@@ -9,7 +9,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 uppercase double-m"><?php echo Yii::app()->meta->setHeader('Корзина пуста');?></h1>
+  <h1 class="h1 bb double-m"><?php echo Yii::app()->meta->setHeader('Корзина пуста');?></h1>
 
   <div class="double-m">
     <?php echo $this->textBlockRegister('Корзина пуста', 'Корзина пуста')?>

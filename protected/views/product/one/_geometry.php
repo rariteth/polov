@@ -1,7 +1,7 @@
 <section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="geometry">
   <div class="wrapper">
     <div class="group level-1-paddings">
-      <div class="h3 uppercase normal-m mobile-m0 mobile-toggler--caption">Геометрия</div>
+      <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Геометрия</div>
 
       <?php /*
       <div class="product-card--geometry-text">

@@ -405,38 +405,44 @@ class ProductController extends FController
     $this->renderPage(array($model), $criteria);
   }
 
-  public function actionOne($url)
+  public function actionOne($partition, $url)
   {
     /**
-     * @var Product $model
+     * @var ProductPartition $partitionModel
+     * @var Product $productModel
      */
-    $model = Product::model()->visible()->findByUrl($url);
-    $this->currentPartition = $model->section->partition->id;
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $productModel = Product::model()->visible()->findByUrl($url);
+
+    if( $partitionModel->id != $productModel->partition->id )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->currentPartition = $productModel->section->partition->id;
 
     $this->breadcrumbs = array(
-      $model->partition->name => array('product/partition', 'partition' => $model->partition->url),
-      $model->section->name => array('product/section', 'partition' => $model->partition->url, 'section' => $model->section->url),
-      $model->type->name => array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
-      $model->name,
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      $productModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $partitionModel->url),
+      $productModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
+      $productModel->name,
     );
 
     $this->activeUrl = array(
-      array('product/partition', 'partition' => $model->partition->url),
-      array('product/type', 'partition' => $model->partition->url, 'type' => $model->type->url),
+      array('product/partition', 'partition' => $partitionModel->url),
+      array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
     );
 
     $data = array(
-      'model' => $model,
-      'similarDataProvider' => $model->getSimilarProducts(5),
-      'relatedDataProvider' => $model->getRelatedProducts(5),
-      'documents' => $model->getImages('document'),
-      'reviews' => $model->reviews,
-      'services' => $model->getServices(),
-      'videos' => $model->videos,
+      'model' => $productModel,
+      'similarDataProvider' => $productModel->getSimilarProducts(5),
+      'relatedDataProvider' => $productModel->getRelatedProducts(5),
+      'documents' => $productModel->getImages('document'),
+      'reviews' => $productModel->reviews,
+      'services' => $productModel->getServices(),
+      'videos' => $productModel->videos,
     );
 
     if( Yii::app()->request->isAjaxRequest )
-      $this->renderPartial('_details', array('data' => $model));
+      $this->renderPartial('_details', array('data' => $productModel));
     else
       $this->render('one/product', $data);
   }

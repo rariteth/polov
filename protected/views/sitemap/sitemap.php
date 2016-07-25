@@ -7,7 +7,7 @@
   <section id="main" class="wide">
     <?php $this->renderPartial('/_breadcrumbs') ?>
 
-    <h1 class="uppercase"><?php echo Yii::app()->meta->setHeader('Карта сайта') ?></h1>
+    <h1 class="h1 bb"><?php echo Yii::app()->meta->setHeader('Карта сайта') ?></h1>
 
     <div class="text-container m30 sitemap">
       <div class="l-main unhova">

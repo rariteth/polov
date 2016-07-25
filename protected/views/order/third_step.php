@@ -8,7 +8,7 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
-  <h1 class="h1 uppercase half-m">Корзина</h1>
+  <h1 class="h1 bb half-m">Корзина</h1>
 </div>
 
 <?php $phonesText = array();?>

@@ -228,6 +228,10 @@
     .old-price + .price {
       padding-top: 0;
     }
+
+    .discount {
+      white-space: nowrap;
+    }
   }
 
   .product--gift-link {
@@ -760,7 +764,6 @@
 
   tr td:first-child {
     padding-left: 0;
-    text-transform: uppercase;
     border-left: none;
     text-align: left;
   }

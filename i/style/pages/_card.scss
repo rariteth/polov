@@ -467,6 +467,7 @@
     padding-left: 30px;
     position: relative;
     margin: .35em 0;
+    text-decoration: none;
     @include borderbox;
 
     @media only screen and (max-width: $small-mobile-width),
@@ -495,6 +496,10 @@
         background: $green;
         border-color: $green;
       }
+    }
+
+    .popup & {
+      white-space: nowrap;
     }
   }
 
@@ -536,7 +541,7 @@
   @media only screen and (min-width: $mobile-width + 1px) {
     .one-click-btn {
       height: 50px;
-      line-height: 46px;
+      line-height: 46px !important;
       font-size: 1rem;
       width: 100%;
     }
@@ -840,7 +845,7 @@
   }
 
   .text-container {
-    font-size: .94rem;
+    font-size: .88rem;
 
     @media only screen and (max-width: $mobile-width) {
       line-height: 1.5;
@@ -937,7 +942,7 @@
 }
 
 .params-table {
-  font-size: 1.11rem;
+  font-size: .88rem;
   line-height: 1.2;
   width: 100%;
 

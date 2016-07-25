@@ -27,6 +27,7 @@
   <div class="compare extended-m js-compare">
     <?php if( isset($selectedSection) ) {?>
     <div class="compare-tabs">
+      <?php if( count($this->compare->getGroups()) > 1 ) { ?>
       <span class="compare-tabs-caption">Что сравниваем?</span>
       <ul>
         <?php foreach($this->compare->getGroups() as $group) {?>
@@ -37,6 +38,7 @@
           )?>
         <?php } ?>
       </ul>
+      <?php } ?>
     </div>
     <?php } else { ?>
       <div class="text-container infopage-text-container extended-m wrapper level-1-paddings">

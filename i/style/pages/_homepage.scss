@@ -600,6 +600,9 @@
       @include position(absolute, 50% null null 50%);
       @include transform(translate(-50%, -60%));
       margin-top: -5%;
+      @include borderbox;
+      padding: 0 10px;
+      max-width: 100%;
     }
   }
 }
@@ -611,6 +614,8 @@
     padding: .5rem 42px .5rem 1rem;
     position: relative;
     background: $white;
+    text-transform: uppercase;
+    font-weight: normal;
 
     .level-1-paddings & {
       margin-left: -10px;

@@ -173,6 +173,10 @@
 
   $('.js-lazy-load-img').unveil(200);
 
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.js-lazy-load-img').trigger('unveil');
+  }
+
 
   // Scroll to
   // ---------
@@ -268,6 +272,8 @@
     $self.closest('li').addClass('active').siblings().removeClass('active');
     $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
+
+    $WINDOW.trigger('lookup'); // images search trigger for unveil plugin
   });
 
 
@@ -762,10 +768,16 @@
     var $self = $(radio),
         $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
         $group = $('[name="' + $self.attr('name') + '"]'),
-        $groupLabels = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]'),
-        $checkedInput = $groupLabels.find(':checked');
+        // $groupLabels = $group.closest('label').length ? $group.closest('label') : $('[for="' + $self.attr('id') + '"]'),
+        $checkedInput = $group.filter(':checked');
 
-    $groupLabels.removeClass('checked');
+    $group.each(function() {
+      var $self = $(this),
+          $label = $self.closest('label').length ? $self.closest('label') : $('[for="' + $self.attr('id') + '"]');
+
+      $label.removeClass('checked');
+    });
+
     $checkedInput.closest('label').length ? $checkedInput.closest('label').addClass('checked') : $('[for="' + $checkedInput.attr('id') + '"]').addClass('checked');
 
     // if ( $self.prop('checked') ) {

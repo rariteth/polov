@@ -46,7 +46,7 @@
       <?php if( !empty($model->content) ) { ?>
         <div class="product-card--description mobile-toggler js-mobile-toggler collapsed">
           <div class="inner">
-            <div class="h3 uppercase half-m mobile-toggler--caption mobile-m0">Описание</div>
+            <div class="h2 bb half-m mobile-toggler--caption mobile-m0">Описание</div>
             <div class="mobile-toggler--body">
               <div class="text-container normal-m">
                 <?php echo $model->content?>
@@ -93,7 +93,7 @@
   <div class="wrapper">
     <?php foreach($reviews as $review) { ?>
       <div class="level-1-paddings">
-        <div class="h3 uppercase half-m mobile-m0 mobile-toggler--caption"><?php echo $review->name ?></div>
+        <div class="h3 half-m mobile-m0 mobile-toggler--caption"><?php echo $review->name ?></div>
 
         <div class="mobile-toggler--body">
           <div class="text-container review-text-container normal-m">
@@ -125,7 +125,7 @@
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
   <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
     <div class="wrapper level-1-paddings">
-      <div class="h4 uppercase dark-gray mobile-toggler--caption">Похожие модели</div>
+      <div class="h4 dark-gray mobile-toggler--caption">Похожие модели</div>
       <div class="mobile-toggler--body">
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
@@ -142,7 +142,7 @@
 <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
   <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="accessories">
     <div class="wrapper level-1-paddings">
-      <div class="h4 uppercase dark-gray mobile-toggler--caption">Аксессуары</div>
+      <div class="h4 dark-gray mobile-toggler--caption">Аксессуары</div>
       <div class="mobile-toggler--body">
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',

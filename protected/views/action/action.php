@@ -37,7 +37,7 @@
         <?php } ?>
       </div>
 
-      <h1 class="h1 uppercase normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+      <h1 class="h1 bb normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
       <div class="text-container infopage-text-container extended-m">
         <?php echo $model->content?>
       </div>
@@ -66,7 +66,7 @@
 
 <?php if( $dataProvider->totalItemCount > 0 ) { ?>
   <div class="wrapper level-1-paddings">
-    <div class="h1 uppercase half-m">Товары, участвующие в акции</div>
+    <div class="h1 bb half-m">Товары, участвующие в акции</div>
   </div>
 
   <div class="light-gray-body">

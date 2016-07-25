@@ -88,7 +88,7 @@
     </div>
     <?php echo */ ?>
 
-    <div class="h1 uppercase normal-m">Все бренды</div>
+    <div class="h1 bb normal-m">Все бренды</div>
 
     <ul class="alphabet-list">
       <?php foreach($categories as $letter => $data) { ?>

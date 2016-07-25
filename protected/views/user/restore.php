@@ -4,17 +4,11 @@
  * @var UserController $this
  */
 ?>
-<div class="wrapper level-1-paddings">
-  <div class="normal-m">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
-  <h1 class="h1 uppercase half-m"><?php echo Yii::app()->meta->setHeader('Восстановление пароля') ?></h1>
-</div>
 
-<div class="light-gray-body profile-section">
-  <div class="wrapper level-1-paddings group">
-    <section class="main-section profile-page double-m">
-      <?php echo $restoreForm; ?>
-    </section>
+<div class="inner">
+  <div class="text-center normal-m">
+    <a href="<?php echo $this->createUrl('index/index')?>" rel="home"><img src="/i/sportiv-alternative-logo.png" alt="Sportiv" /></a>
   </div>
+
+  <?php echo $restoreForm; ?>
 </div>

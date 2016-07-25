@@ -1,6 +1,52 @@
 
 /*   -=========== Profile ===========-   */
 
+.auth-page {
+  height: 100%;
+  min-height: 100%;
+
+  .inner {
+    @include position(absolute, 50% null null 50%);
+    @include transform(translate(-50%, -50%));
+    width: 200px;
+    padding: 20px 0;
+
+    @media only screen and (max-height: 800px) {
+      &.relative-inner {
+        position: relative;
+        top: 0;
+        @include transform(translateX(-50%));
+      }
+    }
+  }
+
+  .form-label {
+    display: none;
+
+    + .form-field {
+      margin-left: 0;
+    }
+  }
+
+  .form-row + .form-row {
+    margin-top: .75rem;
+  }
+
+  .inp {
+    border: 2px solid $gray;
+    height: 45px;
+    line-height: 45px;
+  }
+
+  .form-submit {
+    float: none;
+  }
+
+  .form input[type="checkbox"] {
+    margin: 0 5px 0 0;
+  }
+}
+
 .profile-section {
   padding: 1rem 0;
 

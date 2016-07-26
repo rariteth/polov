@@ -254,4 +254,15 @@ class Product extends FActiveRecord
 
     return $this->type->getAssociationForMe('Product')->getModels();
   }
+
+  public function isService()
+  {
+    if( !isset($this->section) )
+      return false;
+
+    if( in_array($this->section->id, ProductSection::SERVICES_ID_LIST) )
+      return true;
+
+    return false;
+  }
 }

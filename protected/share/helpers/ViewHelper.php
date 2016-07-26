@@ -9,12 +9,12 @@ class ViewHelper
 {
   /**
    * Строит виджет FMenu по входному массиву или масииву объектов
+   *
    * @param CComponent[]|array $elements
    * @param array $attributeOptions атрибуты для построения эламента массива из объектов
    * @param array $menuOptions опции виджета FMenu
    *
    * @return array
-   *
    * Пример использования:
    * ViewHelper::menu($part, array('label' => 'name', 'url' => 'url'), array('itemTemplate' => '{menu} ({linkCount})'))
    */
@@ -55,6 +55,7 @@ class ViewHelper
 
   /**
    * Заменяет содержащиеся в $template выражения вида {выражение} на своиства или заначения $data
+   *
    * @param string $template шаблон
    * @param array|CComponent $data источник данных для замены объект или массив
    * @param bool $clearNotReplaced очистить не замененные выражения default false
@@ -145,6 +146,7 @@ class ViewHelper
 
   /**
    * Показать flash сообщение
+   *
    * @param $message
    * @param string $key
    */
@@ -222,5 +224,40 @@ class ViewHelper
     ");*/
 
     return CHtml::tag('span', $options, $content);
+  }
+
+  public static function getBasketSumWithoutDiscount()
+  {
+    $sum = 0;
+    /**
+     * @var Product|ProductOffer $basketElement
+     */
+    foreach(Yii::app()->controller->basket as $basketElement)
+    {
+      $price = PriceHelper::isNotEmpty($basketElement->getPriceOld()) ? $basketElement->getPriceOld() : $basketElement->getPrice();
+      $sum += $basketElement->collectionAmount * $price;
+    }
+
+    return $sum - self::getBasketServicesSum();
+  }
+
+  public static function getBasketServicesSum()
+  {
+    $sum = 0;
+    /**
+     * @var Product|ProductOffer $basketElement
+     */
+    foreach(Yii::app()->controller->basket as $basketElement)
+    {
+      if( $basketElement instanceof Product && $basketElement->isService() )
+        $sum += $basketElement->collectionAmount * $basketElement->getPrice();
+    }
+
+    return $sum;
+  }
+
+  public static function getUserAgreement()
+  {
+    return Info::model()->findByPk(Info::USER_AGREEMENT_ID)->content;
   }
 }

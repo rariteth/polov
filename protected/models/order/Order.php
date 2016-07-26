@@ -8,9 +8,7 @@
  */
 /**
  * Class Order
- *
  * @method static Order model(string $className = __CLASS__)
- *
  * @property integer $id
  * @property integer $user_id
  * @property string $name
@@ -28,12 +26,10 @@
  * @property Product[]|FBasket $basket
  * @property string $totalSum
  * @property string $deliveryPrice
- *
  * @property OrderPayment $payment
  * @property OrderDelivery $delivery
  * @property OrderProduct[] $products
  * @property OrderStatus $status
- *
  * @mixin PlatronPaymentBehavior
  */
 class Order extends FActiveRecord
@@ -42,16 +38,21 @@ class Order extends FActiveRecord
 
   const TYPE_BASKET = 'basket';
 
+  public $agreementConfirmed;
+
   protected $fastOrderBasket;
 
   public function rules()
   {
     return array(
-      array('name, phone', 'required', 'except' => 'fastOrder'),
+      array('phone', 'required', 'except' => 'fastOrder'),
       array('phone', 'required', 'on' => 'fastOrder'),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum', 'safe'),
+
+      array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder', 'message' => 'Необходимо принять пользовательское соглашение'),
+      array('agreementConfirmed', 'numerical', 'integerOnly' => true)
     );
   }
 
@@ -185,6 +186,7 @@ class Order extends FActiveRecord
   /**
    * @param FCollectionElementBehavior $product
    * @param FActiveRecord $orderProduct
+   *
    * @throws CHttpException
    */
   protected function saveCollectionItems($product, $orderProduct)
@@ -266,7 +268,6 @@ class Order extends FActiveRecord
     }
     catch(Exception $e)
     {
-
     }
 
     return $discountPrice;

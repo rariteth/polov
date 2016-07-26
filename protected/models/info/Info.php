@@ -31,6 +31,8 @@ class Info extends FActiveRecord implements IMenuItem
 {
   const ROOT_ID = 1;
 
+  const USER_AGREEMENT_ID = 13;
+
   public function behaviors()
   {
     return array(

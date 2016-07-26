@@ -38,27 +38,27 @@
           <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
         </fieldset>
 
-      <?php /*
         <fieldset class="level-1-paddings" id="terms">
           <legend class="h1">Пользовательское соглашение*</legend>
-
           <div class="form-row">
             <div class="form-field">
-              <div class="checkbox-field">
-                <input type="checkbox" id="terms-accept" />
-                <label for="terms-accept">Я ознакомлен и согласен с пользовательским соглашением</label>
-              </div>
+              <?php echo $form->renderElement('agreementConfirmed');?>
             </div>
           </div>
+
+         <div class="popup mobile-full-size-popup js-popup" id="agreement">
+            <span class="popup--close js-popup-close"></span><div class="s18 bb uppercase m15 popup--caption">Пользовательское соглашение</div>
+            <div class="text-container normal-m s14"><?php echo ViewHelper::getUserAgreement();?></div>
+            <span class="btn green-btn h33btn p12btn uppercase s19 medium js-popup-close">Закрыть</span>
+         </div>
         </fieldset>
-        */?>
 
         <fieldset class="level-1-paddings">
           <legend class="h1">Комментарии к заказу</legend>
-
           <?php echo $form->renderElement('comment');?>
-          <div class="m20"></div>
+
           <div class="button-block" id="button-block">
+            <div class="m20"></div>
             <?php echo $form->renderButtons()?>
           </div>
         </fieldset>
@@ -69,6 +69,7 @@
 </div>
 
 <script>
+
   document.addEventListener('DOMContentLoaded', function() {
     $(function() {
       var city = '<?php echo Yii::app()->location->getName()?>, ';
@@ -92,6 +93,31 @@
 
       //paymentMethodBlock.find('input:radio[value=' + paymentEPay + ']').closest(radioBlockContainer).hide();
 
+      var updateStatusBlock = function () {
+        $('.js-status-tick').map(function() {
+
+          var target = $('#' + $(this).data('target-id'));
+
+          if( target.closest('.form-field, .checkbox-field').hasClass('success') ) {
+            $(this).addClass('active');
+          }
+          else{
+            $(this).removeClass('active');
+          }
+        });
+
+        if( $('.js-status-tick:visible').length == $('.js-status-tick.active').length )
+          $('.js-fake-order-submit').removeClass('dark-gray-btn').addClass('green-btn');
+        else
+          $('.js-fake-order-submit').removeClass('green-btn').addClass('dark-gray-btn');
+      };
+
+      updateStatusBlock();
+
+      $(document).ajaxSuccess(function() {
+        updateStatusBlock();
+      });
+
       form.relatedFields({rules : [
         {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
         {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
@@ -99,11 +125,13 @@
           {
             $('.selfdelivery-block').stop(true, true).fadeIn();
             element.closest('fieldset').addClass('with-map');
+            $('.js-status-tick.address').hide();
           }
           else
           {
             $('.selfdelivery-block').stop(true, true).fadeOut();
             element.closest('fieldset').removeClass('with-map');
+            $('.js-status-tick.address').show();
           }
 
           if( value == deliveryRegion )

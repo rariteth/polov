@@ -25,6 +25,13 @@ return array(
 
     FOrderForm::DELIVERY_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderDeliveryForm').'.php',
 
+    'agreementConfirmed' => array(
+      'type' => 'checkbox',
+      'required' => false,
+      'layout' => '<div class="checkbox-field">{input}{label}</div>{error}',
+      'label' => 'Я ознакомлен и согласен с <a href="#agreement" class="js-overlay">пользовательским соглашением</a>'
+    ),
+
     'comment' => array(
       'type' => 'textarea',
       'class' => 'textarea',

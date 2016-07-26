@@ -85,7 +85,7 @@
               <div class="js-card-gallery-slider">
                 <?php foreach($images as $image) { ?>
                   <a href="<?php echo $image?>" class="item js-gallery-item">
-                    <img src="<?php echo $image->pre?>" alt="" />
+                    <img src="<?php echo $image->small?>" alt="" />
                   </a>
                 <?php } ?>
               </div>

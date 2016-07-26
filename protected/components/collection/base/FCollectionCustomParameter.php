@@ -18,4 +18,9 @@ class FCollectionCustomParameter extends AbstractCollectionCustomParameter
   {
     parent::__construct($name, $value, $type, $pk);
   }
+
+  public function isHidden()
+  {
+    return false;
+  }
 } 

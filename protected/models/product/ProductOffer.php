@@ -99,7 +99,14 @@ class ProductOffer extends FActiveRecord
 
   public function innerCollectionItems()
   {
-    return $this->product->innerCollectionItems();
+    $items = $this->product->innerCollectionItems();
+
+    if( $shortName = $this->getShortName() )
+    {
+      $items[] = new FCollectionCustomParameter('Размер', $shortName, 'size');
+    }
+
+    return $items;
   }
 
   public function getShortNamePart($part = 1, $prefix = '')

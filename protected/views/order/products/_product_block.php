@@ -3,6 +3,7 @@
  * @var BasketController $this
  * @var Product $data
  * @var integer $index
+ * @var AbstractCollectionCustomParameter[] $items
  */
 ?>
 <tr class="order-table--product">
@@ -34,6 +35,12 @@
     <a href="<?php echo $data->getUrl()?>" class="product--name">
       <?php echo $data->getName()?>
     </a>
+    <?php if( $items = $data->innerCollectionItems() ) {?>
+      <?php foreach($items as $item) {?>
+        <?php if( $item->isHidden() ) continue;?>
+        <div class="s12 m3"><?php echo $item->getOrderItemName();?>: <?php echo $item->getOrderItemValue();?></div>
+       <?php }?>
+    <?php }?>
   </td>
   <td class="product--params">
     <?php //this->renderPartial('products/_product_parameters', $_data_);?>

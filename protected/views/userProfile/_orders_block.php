@@ -21,7 +21,7 @@
       <?php foreach($data->products as $product) {?>
         <tr class="order--product">
           <td style="width: 20%">
-            <a href=""><img src="/f/product/product-1.jpg" alt="" /></a>
+            <a href="<?php echo $product->history->url;?>"><img src="<?php echo $product->history->img;?>" alt="" /></a>
           </td>
           <td style="width: 25%">
             <?php if( isset($product->history) ) {?>
@@ -34,7 +34,9 @@
             </div>
           </td>
           <td>
-            Размер рамы: 24"
+            <?php foreach($product->getItems(null, array('hiddenParameter')) as $item) {?>
+              <?php echo $item->name;?>: <?php echo $item->value;?>
+            <?php }?>
           </td>
           <td><div class="s12 m3">Количество:</div><?php echo $product->count?></td>
           <td><div class="price"><?php echo PriceHelper::price($product->sum, ' <span class="currency">руб.</span>')?></div></td>

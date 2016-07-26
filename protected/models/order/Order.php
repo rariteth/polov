@@ -163,7 +163,7 @@ class Order extends FActiveRecord
       $discountPrice = $this->getDiscountPrice($product);
       $orderProduct = $this->saveModel(new OrderProduct(), array(
         'order_id' => $this->primaryKey,
-        'name' => $product->name,
+        'name' => $product->getName(),
         'price' => $product->getPrice() + $discountPrice,
         'count' => $product->collectionAmount,
         'discount' => $discountPrice,

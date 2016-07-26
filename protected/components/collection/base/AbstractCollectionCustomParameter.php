@@ -44,4 +44,6 @@ abstract class AbstractCollectionCustomParameter extends CComponent
   {
     return $this->itemValue;
   }
+
+  public abstract function isHidden();
 }

@@ -7,12 +7,14 @@
   @media only screen and (min-width: $notebook-width + 1px) {
     width: 70%;
     float: left;
+    max-width: calc(100% - 440px);
   }
 
   @media only screen and (max-width: $notebook-width)
                      and (min-width: $mobile-width + 1px) {
     width: 49%;
     float: left;
+    min-width: calc(100% - 440px);
   }
 
   @media only screen and (max-width: $tablet-width)
@@ -30,12 +32,14 @@
   @media only screen and (min-width: $notebook-width + 1px) {
     width: 29%;
     float: right;
+    min-width: 420px;
   }
 
   @media only screen and (max-width: $notebook-width)
                      and (min-width: $tablet-width + 1px) {
     width: 49%;
     float: right;
+    max-width: 420px;
   }
 
   @media only screen and (max-width: $tablet-width)
@@ -547,7 +551,7 @@
     }
   }
 
-  @media only screen and (max-width: $notebook-width) {
+  @media only screen and (max-width: $tablet-width) {
     margin-left: auto;
     margin-right: auto;
   }

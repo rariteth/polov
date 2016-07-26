@@ -180,10 +180,6 @@
   display: inline-block;
   vertical-align: middle;
   position: relative;
-
-  @media only screen and (min-width: $notebook-width + 1px) {
-    width: 18%;
-  }
 }
 
 .header--menu-link {
@@ -207,15 +203,15 @@
   margin-top: -4px;
   background: url(/i/sportiv-logo.png) no-repeat 50% / contain;
   font-size: 0;
-  margin-left: 20px;
+  // margin-left: 20px;
 
-  @media only screen and (max-width: $notebook-width) {
-    margin-left: 35px;
-  }
+  // @media only screen and (max-width: $notebook-width) {
+  //   margin-left: 0;
+  // }
 
   @media only screen and (max-width: $mobile-width) {
     width: 100px;
-    // margin-left: 0;
+    margin-left: 35px;
   }
 }
 
@@ -224,13 +220,19 @@
   font-weight: $light;
   line-height: 1.4;
   text-align: center;
+  margin: 0 20px;
+
+  @media only screen and (min-width: $tablet-width + 1px)
+                     and (max-width: $notebook-width) {
+    margin: 0;
+  }
 
   span {
     display: inline-block;
     text-align: left;
   }
 
-  @media only screen and (max-width: $mobile-width) {
+  @media only screen and (max-width: $tablet-width) {
     display: none;
   }
 }
@@ -275,13 +277,17 @@
   }
 }
 
-.header--right {
-  display: inline-block;
-  vertical-align: top;
-  text-align: right;
+@media only screen and (min-width: $tablet-width + 1px) {
+  .header--right {
+    display: inline;
+  }
+}
 
-  @media only screen and (min-width: $notebook-width + 1px) {
-    width: 46%;
+@media only screen and (max-width: $tablet-width) {
+  .header--right {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: right;
   }
 }
 
@@ -299,8 +305,39 @@
     line-height: 1.35;
   }
 
+  @media only screen and (max-width: $notebook-width) {
+    margin-left: 40px;
+  }
+
   @media only screen and (max-width: $mobile-width) {
     display: none;
+  }
+}
+
+.header--search {
+  width: 16%;
+  position: relative;
+
+  @media only screen and (max-width: $notebook-width) {
+    display: none;
+  }
+
+  .inp {
+    display: inline-block;
+    vertical-align: middle;
+    height: 36px;
+    line-height: 36px;
+    font-size: .77rem;
+    padding-right: 45px;
+  }
+
+  .search-submit {
+    display: block;
+    width: 45px;
+    height: 36px;
+    @include position(absolute, 50% 0 null null);
+    margin-top: -18px;
+    background: url(/i/search-icon.png) no-repeat 50% / auto 28px;
   }
 }
 
@@ -309,7 +346,14 @@
   vertical-align: middle;
   @include size(45px);
   background: url(/i/search-icon.png) no-repeat 50%;
-  margin-right: 20px;
+
+  @media only screen and (min-width: $tablet-width + 1px) {
+    margin-right: 20px;
+  }
+
+  @media only screen and (min-width: $notebook-width + 1px) {
+    display: none;
+  }
 }
 
 .header--compare-link {
@@ -318,8 +362,13 @@
   @include size(45px);
   background: url(/i/compare-icon.png) no-repeat 50%;
 
-  @media only screen and (max-width: $mobile-width) {
-    display: none;
+  // @media only screen and (max-width: $mobile-width) {
+  //   display: none;
+  // }
+
+  @media only screen and (max-width: $mobile-width)
+                     and (min-width: $small-notebook-width + 1px) {
+    margin-left: 30px;
   }
 }
 
@@ -332,17 +381,23 @@
   position: relative;
   text-align: left;
 
+
+  @media only screen and (max-width: $mobile-width)
+                     and (min-width: $small-notebook-width + 1px) {
+    margin-left: 30px;
+  }
+
   &.empty {
     text-align: center;
   }
 
   @media only screen and (min-width: $small-notebook-width + 1px) {
-    min-width: 300px;
-    margin-left: 20px;
+    min-width: 260px;
+    // margin-left: 20px;
   }
 
   @media only screen and (max-width: $small-notebook-width) {
-    margin-left: 10px;
+    // margin-left: 10px;
     margin-top: 8px;
 
     &.empty {

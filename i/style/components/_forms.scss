@@ -91,6 +91,32 @@ textarea {
   }
 }
 
+.checkbox {
+  padding-left: 44px;
+  padding-top: 10px;
+  position: relative;
+  cursor: pointer !important;
+
+  input {
+    display: none;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    @include size(34px);
+    line-height: 34px;
+    border-radius: 50%;
+    background: $white;
+    border: 2px solid #ced2d3;
+    @include position(absolute, 0 null null 0);
+  }
+
+  &.checked:before {
+    background: lighten($blue, 10);
+  }
+}
+
 .form-row {
   @include clearfix;
 
@@ -241,9 +267,10 @@ $label-width: 180px;
   .btn {
     width: 120px;
     padding: 0 25px 0 45px;
-    background-image: url(/i/search-icon.png);
-    background-repeat: no-repeat;
-    background-position: 10px 50%;
+    background-image: url(/i/search-icon.png) !important;
+    background-repeat: no-repeat !important;
+    background-position: 10px 50% !important;
+    background-size: auto 80% !important;
   }
 }
 

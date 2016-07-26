@@ -46,7 +46,7 @@
       </div>
 
       <div class="header--block header--tagline">
-        <span>Взрослые технологии<br />детских ощущений</span>
+        <span>Взрослые технологии детских ощущений</span>
       </div>
 
       <div class="header--block text-center nowrap">
@@ -63,14 +63,19 @@
         <a href="#callback-popup" class="header--callback-link js-overlay"></a>
       </div>
 
-      <div class="header--block header--right">
-        <div class="header--links-block">
+      <div class="header--right">
+        <div class="header--block header--links-block">
           <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
           <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
         </div>
 
-        <a href="<?php echo $this->createUrl('search/index')?>" class="header--search-link"></a>
-        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--compare-link"></a>
+        <form class="header--block header--search" action="/" method="post">
+          <input type="text" class="inp" placeholder="Я ищу..." />
+          <input type="submit" class="search-submit" />
+        </form>
+
+        <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
+        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--block header--compare-link"></a>
 
         <?php $this->renderOverride('_basket_header');?>
       </div>

@@ -392,6 +392,32 @@
       }
     }
   }
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .dropdown.pics-menu {
+      background: $white;
+      border: 1px solid $blue;
+      @include flexdirection(row);
+      flex-wrap: wrap;
+      width: 715px;
+
+      li {
+        @include flex(1);
+
+        a {
+          color: $black;
+          font-weight: bold;
+          font-size: 1.11rem;
+          text-align: center;
+
+          &:hover {
+            color: $blue;
+            background: transparent;
+          }
+        }
+      }
+    }
+  }
 }
 
 body.menu-is-visible {
@@ -667,7 +693,7 @@ body.menu-is-visible {
   a {
     display: inline-block;
     margin-right: 1.5rem;
-    font-size: 24px;
+    font-size: .94rem;
     font-weight: bold;
     line-height: 1;
     text-decoration: none;

@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.widgets
- *
  * Examples:
  * <pre>
  * echo $form->relatedItemsRow($model, 'steps', array(
@@ -17,15 +16,15 @@
  *   'value' =>  array('tag' => 'dropdownlist', 'defaultItem' => false, 'items' => array(1 => 'value 1', 2 => 'value 2'),
  *   'description' => array('type' => 'textarea'),
  *   'color' => array('tag' => 'color')
+ *   'date' => array('tag' => 'date')
+ *   'dateTime' => array('tag' => 'date', 'format' => 'dd.mm.yy 12:00:00')
  * ));
- *
  * echo $form->relatedItemsRow($model, 'steps', array(
  *   'content' => array('tag' => function($model, $options) use($form) {
  *     $options['class'] = 'span10';
  *     echo CHtml::textArea(Arr::cut($options, 'name'), Arr::cut($options, 'value'), $options);
  *   }),
  * ));
- *
  * echo $form->relatedItemsRow($model, 'steps', array(
  *   'sections' => array('tag' => function($model, $options) use($form) {
  *     echo CHtml::dropDownList(Arr::cut($options, 'name'), Arr::cut($options, 'value'), CHtml::listData(Section::model()->findAll(), 'id', 'name'), $options);
@@ -160,6 +159,23 @@ class RelatedItemsWidget extends CWidget
             echo CHtml::textArea($options['name'], $options['value'], $options);
           break;
 
+          case 'date':
+            $format = isset($attributeOptions['format']) ? $attributeOptions['format'] : 'dd.mm.yy';
+            $this->widget('zii.widgets.jui.CJuiDatePicker', array(
+              'language' => 'ru',
+              'name' => $options['name'],
+              'value' => $options['value'],
+              'options' => array(
+                'showAnim' => 'fold',
+                'dateFormat' => $format
+              ),
+              'htmlOptions' => array(
+                'style' => 'width: 170px'
+              )
+            ));
+
+          break;
+
           case 'color':
             $this->renderColorPickerScript();
             echo CHtml::colorField('color', $options['value'], array('class' => 'input-color', ''));
@@ -196,15 +212,15 @@ class RelatedItemsWidget extends CWidget
   {
     echo CHtml::ajaxLink('', $this->controller->createUrl('deleteRelated'),
       array(
-       'type' => 'post',
-       'data' => array('id' => $id, 'relation' => $this->relation),
-       'update' => '#'.$this->className.'-'.$id,
-       'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
-       'error' => 'function(){alert("Невозможно удалить элемент!")}'),
+        'type' => 'post',
+        'data' => array('id' => $id, 'relation' => $this->relation),
+        'update' => '#'.$this->className.'-'.$id,
+        'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
+        'error' => 'function(){alert("Невозможно удалить элемент!")}'),
       array(
-       'class' => 'btn btn-alone delete',
-       'rel' => 'tooltip',
-       'data-original-title' => 'Удалить элемент'
+        'class' => 'btn btn-alone delete',
+        'rel' => 'tooltip',
+        'data-original-title' => 'Удалить элемент'
       )
     );
   }

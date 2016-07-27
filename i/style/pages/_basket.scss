@@ -579,3 +579,73 @@
     background: url(/i/grad-line.png) repeat-y 50% / 100% auto;
   }
 }
+
+.basket-gifts {
+  @include flexbox;
+  flex-wrap: wrap;
+  padding-bottom: 2rem;
+
+  .gift {
+    @include borderbox;
+    width: 300px;
+    margin-right: 17px;
+    border: 6px solid $green;
+    background: $white;
+    text-align: center;
+    padding: 8px 8px 12px;
+
+    @media only screen and (max-width: $mobile-width)
+                       and (min-width: $small-mobile-width + 1px) {
+      width: calc(50% - 10px);
+      margin-right: 0;
+      margin-bottom: 20px;
+
+      &:nth-child(even) {
+        margin-left: 20px;
+      }
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      width: 100%;
+      margin-right: 0;
+
+      + .gift {
+        margin-top: .5rem;
+      }
+    }
+  }
+
+  .gift--image {
+    height: 150px;
+    line-height: 150px;
+    margin-bottom: 15px;
+  }
+
+  .gift--caption {
+    font-size: 19px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    font-weight: bold;
+    min-height: 48px;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .gift--article {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .gift--price {
+    text-decoration: line-through;
+    font-size: 21px;
+    line-height: 1.2;
+    color: #a6a6a5;
+
+    span {
+      font-size: 23px;
+    }
+  }
+}

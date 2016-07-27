@@ -34,7 +34,38 @@
               <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>')?>
             </div>
             <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-              <a href="" class="green s14 bb gift-link">+ подарок на 2 000 руб.</a>
+              <a href="#gift-popup" class="green s14 bb gift-link js-gift-link">+ подарок на 2 000 руб.</a>
+              <div class="gift-popup" id="gift-popup">
+                <span class="popup--close js-gift-popup-close"></span>
+
+                <div class="gift">
+                  <div class="gift--image-block">
+                    <div class="gift--article">арт. 32323</div>
+                    <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
+                  </div>
+                  <div class="gift--info">
+                    <div class="gift--caption">
+                      <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
+                    </div>
+                    <div class="gift--price"><span>320 500</span> руб.</div>
+                    <div class="s20 bb">Бесплатно</div>
+                  </div>
+                </div>
+
+                <div class="gift">
+                  <div class="gift--image-block">
+                    <div class="gift--article">арт. 32323</div>
+                    <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
+                  </div>
+                  <div class="gift--info">
+                    <div class="gift--caption">
+                      <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
+                    </div>
+                    <div class="gift--price"><span>320 500</span> руб.</div>
+                    <div class="s20 bb">Бесплатно</div>
+                  </div>
+                </div>
+              </div>
             <?php } ?>
           </div>
         </div>

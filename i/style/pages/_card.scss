@@ -409,6 +409,15 @@
     font-weight: $medium;
   }
 
+  .price-wrapper {
+    position: relative;
+
+    .gift-popup {
+      bottom: auto;
+      top: 0;
+    }
+  }
+
   // .price-wrapper {
   //   @media only screen and (min-width: $notebook-width + 1px) {
   //     float: left;

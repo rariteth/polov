@@ -498,6 +498,22 @@
   });
 
 
+  // Gift popup
+  // ----------
+
+  $('.js-gift-link').click(function(e) {
+    e.preventDefault();
+
+    var $popup = $( $(this).attr('href') );
+
+    $popup.stop(true, true).fadeIn();
+  });
+
+  $('.js-gift-popup-close').click(function() {
+    $(this).closest('.gift-popup').stop(true, true).fadeOut();
+  });
+
+
   // Mobile vitrine swiper
   // ---------------------
 

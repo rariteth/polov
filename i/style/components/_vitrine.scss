@@ -1160,3 +1160,75 @@
   padding-top: .5rem;
   margin-bottom: -.5rem;
 }
+
+.gift-popup {
+  display: none;
+  @include position(absolute, null null 0 0);
+  z-index: 10;
+
+  .gift {
+    position: relative;
+    border: 6px solid $green;
+    background: $white;
+    padding: 10px;
+    @include clearfix;
+    @include borderbox;
+
+    + .gift {
+      margin-top: -6px;
+    }
+  }
+
+  .popup--close {
+    z-index: 10;
+  }
+
+  .gift--image-block {
+    float: left;
+    width: 60px;
+    text-align: center;
+
+    img {
+      max-height: 80px;
+    }
+
+    + .gift--info {
+      margin-left: 70px;
+    }
+  }
+
+  .gift--info {
+    text-align: left;
+  }
+
+  .gift--article {
+    font-size: 12px;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+
+  .gift--caption {
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+    padding-right: 36px;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .gift--price {
+    text-decoration: line-through;
+    color: #a6a6a5;
+    font-size: 21px;
+    font-weight: $medium;
+    margin-bottom: 5px;
+
+    span {
+      font-size: 23px;
+    }
+  }
+}

@@ -11,7 +11,11 @@
   padding: 25px;
   border: 1px solid $blue;
   @include borderbox;
-  max-width: 100%;
+  max-width: 800px;
+
+  @media only screen and (max-width: $mobile-width) {
+    max-width: 100%;
+  }
 }
 
 .popup--close {
@@ -37,6 +41,16 @@
     bottom: 0;
     overflow-y: auto;
     margin: 0;
+  }
+}
+
+
+// Agreement popup
+
+.agreement-popup {
+  .text-container {
+    position: relative;
+    max-height: 600px;
   }
 }
 

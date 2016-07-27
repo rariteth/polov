@@ -46,11 +46,16 @@
             </div>
           </div>
 
-         <div class="popup mobile-full-size-popup js-popup" id="agreement">
+          <div class="popup mobile-full-size-popup agreement-popup js-popup" id="agreement">
             <span class="popup--close js-popup-close"></span><div class="s18 bb uppercase m15 popup--caption">Пользовательское соглашение</div>
             <div class="text-container normal-m s14"><?php echo ViewHelper::getUserAgreement();?></div>
             <span class="btn green-btn h33btn p12btn uppercase s19 medium js-popup-close">Закрыть</span>
-         </div>
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              $('.agreement-popup .text-container').perfectScrollbar();
+            });
+          </script>
         </fieldset>
 
         <fieldset class="level-1-paddings">

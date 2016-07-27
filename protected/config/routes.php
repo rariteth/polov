@@ -57,6 +57,7 @@ return array(
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
   'orderSecondStep' => array('order/secondStep', 'pattern' => 'order_second_step'),
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
+  'orderCompleteCode' => array('order/completeCode', 'pattern' => 'order_complete_code'),
 
   // basket
   'basket'  => array('basket/ajax', 'pattern' => 'basket/ajax'),
@@ -95,6 +96,8 @@ return array(
   'productTypeCategoryYear' => array('product/typeCategoryYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
   'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType', 'year' => 'ProductYear')),
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
+  'productTypePopup' => array('product/typePopup', 'pattern' => 'type/<typeId:\w+>'),
+  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => '<partition:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'url' => 'Product'), 'class' => 'DBRule'),
 
   // news

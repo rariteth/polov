@@ -98,4 +98,11 @@ class DaoProductBehavior extends AbstractDaoBehavior
   {
     return $this->insertData(self::PRODUCT_TABLE, $data);
   }
+
+  public function countProducts(CDbCriteria $criteria)
+  {
+    $criteria->join = 'JOIN '.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE.' AS a ON t.id = a.product_id '.$criteria->join;
+
+    return $this->count(self::PRODUCT_TABLE, $criteria);
+  }
 }

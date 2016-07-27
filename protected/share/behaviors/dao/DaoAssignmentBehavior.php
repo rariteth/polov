@@ -25,7 +25,6 @@ class DaoAssignmentBehavior extends AbstractDaoBehavior
 
   protected $assignments;
 
-
   /**
    * @param $table
    * @param $attributes

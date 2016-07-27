@@ -219,6 +219,69 @@ class MenuBuilder
     return $menu;
   }
 
+  public function getTypeMenu($sectionId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) ) return $this->getCache($key);
+
+    $menu = array();
+    $assignments = $this->assignment->getAssignments();
+
+    $daoProduct = new DaoProductBehavior();
+    $daoProduct->init();
+
+    foreach($assignments as $item)
+    {
+      if( $item['section_id'] != $sectionId )
+        continue;
+
+      if( !empty($item['type_id']) && !isset($menu[$item['type_id']]) )
+      {
+        $menu[$item['type_id']] = $this->buildTypeItem($item);
+        $menu[$item['type_id']]['normalizedUrl'] = CHtml::normalizeUrl($menu[$item['type_id']]['url']);
+        $menu[$item['type_id']]['icon'] = $this->buildImage($item['type_icon']);
+        $menu[$item['type_id']]['img'] = $this->buildImage($item['type_img']);
+        $menu[$item['type_id']]['ajaxUrl'] = Yii::app()->controller->createUrl('product/typePopup', array('typeId' => $item['type_id']));
+
+        $criteria = new CDbCriteria();
+        $criteria->compare('a.type_id', $item['type_id']);
+        $criteria->compare('a.visible', 1);
+        $criteria->compare('t.visible', 1);
+        $menu[$item['type_id']]['productsAmount'] = $daoProduct->countProducts($criteria);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  public function getCollectionMenu($typeId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) ) return $this->getCache($key);
+
+    $menu = array();
+    $assignments = $this->assignment->getAssignments();
+
+    foreach($assignments as $item)
+    {
+      if( $item['type_id'] != $typeId )
+        continue;
+
+      if( !empty($item['collection_id']) && !isset($menu[$item['collection_id']]) )
+      {
+        $menu[$item['collection_id']] = $this->buildCollectionItem($item);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
   private function buildPartitionItem($item)
   {
     return array(
@@ -246,6 +309,15 @@ class MenuBuilder
       'label' => $item['type_name'],
       'position' => $item['type_position'],
       'url' => array('product/type', 'partition' => $item['partition_url'], 'type' => $item['type_url']),
+    );
+  }
+
+  private function buildCollectionItem($item)
+  {
+    return array(
+      'label' => $item['collection_name'],
+      'position' => $item['collection_position'],
+      'url' => array('product/collection', 'partition' => $item['partition_url'], 'collection' => $item['collection_url']),
     );
   }
 

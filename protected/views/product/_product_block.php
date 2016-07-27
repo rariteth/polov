@@ -25,7 +25,11 @@
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
-      <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+      <?php if( empty($widget->skin['lazyLoaderDisabled']) ) {?>
+        <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+      <?php } else {?>
+        <img class="animate-image" src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+      <?php }?>
       <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
     <?php } ?>
   </a>

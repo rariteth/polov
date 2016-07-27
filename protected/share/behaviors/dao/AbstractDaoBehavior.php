@@ -121,6 +121,11 @@ class AbstractDaoBehavior extends SBehavior
     return $this->builder->createUpdateCommand($table, $data, $criteria)->execute();
   }
 
+  protected final function count($table, CDbCriteria $criteria)
+  {
+    return Arr::reset($this->builder->createCountCommand($table, $criteria)->queryRow());
+  }
+
   /**
    * @param $table
    * @param CDbCriteria $criteria

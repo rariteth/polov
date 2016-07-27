@@ -140,20 +140,51 @@ class ProductController extends FController
     );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('a.partition_id', $partitionModel->id);
     $criteria->compare('a.section_id', $sectionModel->id);
-    $dataProviderList = new DataProviderList('ProductType', $criteria, 5);
-    $types = ProductAssignment::model()->getModels('ProductType', $criteria);
 
-    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
-    $productList->getDataProvider();
+    $criteria->addCondition('t.price_old > 0');
+    $criteria->compare('t.dump', '<>'.ProductDump::NOT_AVAILABLE);
+    $criteria->limit = 10;
+    $actionProductList = new ProductList($criteria, false, false);
 
     $this->render('section/section', array(
       'model' => $sectionModel,
-      'dataProviderList' => $dataProviderList,
-      'types' => $types,
-      'tags' => Product::model()->getTagGroupedByType(),
-      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'tags' => Product::model()->getTagBySection($sectionModel->id),
+      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left_selection'),
+      'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
+      'actionDataProvider' => $actionProductList->getDataProvider(),
+      'services' => $sectionModel->getAssociationForMe('Product')->getModels()
+    ));
+  }
+
+  public function actionTypePopup($typeId)
+  {
+    $typeModel = ProductType::model()->findByPk($typeId);
+
+    if( !$typeModel )
+      throw new Http404Exception();
+
+    $daoProduct = new DaoProductBehavior();
+    $daoProduct->init();
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.type_id', $typeModel->id);
+    $criteria->compare('a.visible', 1);
+    $criteria->compare('t.visible', 1);
+    $productsAmount = $daoProduct->countProducts($criteria);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.type_id', $typeModel->id);
+    $criteria->addCondition('t.price_old > 0');
+    $criteria->compare('t.dump', '<>'.ProductDump::NOT_AVAILABLE);
+    $criteria->limit = 3;
+    $productList = new ProductList($criteria, false, false);
+
+    $this->renderPartial('section/type_popup', array(
+      'model' => $typeModel,
+      'productsAmount' => $productsAmount,
+      'collectionMenu' => $this->getMenuBuilder()->getCollectionMenu($typeModel->id),
+      'dataProvider' => $productList->getDataProvider()
     ));
   }
 
@@ -279,7 +310,7 @@ class ProductController extends FController
     $categoryModel = ProductCategory::model()->findByUrl($category);
     $yearModel = ProductYear::model()->findByUrl($year);
 
-    if( $partitionModel->id != $typeModel->section->partition->id  )
+    if( $partitionModel->id != $typeModel->section->partition->id )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->currentPartition = $partitionModel->id;
@@ -318,7 +349,7 @@ class ProductController extends FController
     $typeModel = ProductType::model()->findByUrl($type);
     $yearModel = ProductYear::model()->findByUrl($year);
 
-    if( $partitionModel->id != $typeModel->section->partition->id  )
+    if( $partitionModel->id != $typeModel->section->partition->id )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->currentPartition = $partitionModel->id;
@@ -483,7 +514,7 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $productList  = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 

@@ -20,6 +20,7 @@ class BannerModule extends BModule
     'main_banner' => 'Банеры на главной',
     'catalog' => 'Каталог верх',
     'catalog_left' => 'Каталог слева',
+    'catalog_left_selection' => 'Каталог слева от подбора',
     'partition' => 'Основной раздел',
     'partition_rotator' => 'Ротатор в основных разделах',
   );

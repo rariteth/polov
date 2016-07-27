@@ -17,6 +17,7 @@
  *
  * @method static ProductType model(string $class = __CLASS__)
  * @mixin AssociationBehavior
+ * @mixin SingleImageBehavior
  */
 class ProductType extends FActiveRecord
 {

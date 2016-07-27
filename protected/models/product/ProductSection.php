@@ -20,6 +20,7 @@
  * @method static ProductSection model(string $class = __CLASS__)
  *
  * @property FActiveImage $image
+ * @mixin AssociationBehavior
  */
 class ProductSection extends FActiveRecord
 {
@@ -33,6 +34,7 @@ class ProductSection extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'associationBehavior' => array('class' => 'AssociationBehavior'),
     );
   }
 

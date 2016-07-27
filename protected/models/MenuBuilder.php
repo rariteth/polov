@@ -126,6 +126,7 @@ class MenuBuilder
     ));
 
     $this->setCache($key, $menu);
+
     return $menu;
   }
 
@@ -153,9 +154,19 @@ class MenuBuilder
 
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
-        $menu[$item['section_id']]['items'][$item['type_id']] = $this->buildTypeItem($item);
+        $menuItem = $this->buildTypeItem($item);
+        $menuItem['label'] .= $menuItem['label'].'<img src="'.$menuItem['img'].'"/>';
+        $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }
+
+    /*    foreach($menu as $sectionId => $sectionItem)
+        {
+          if( !empty($sectionItem['items']) )
+          {
+            $menu[$sectionId]['items'][] = array('label' => '60000', 'position' => 999999, 'url' => array());
+          }
+        }*/
 
     $this->sortRecursive($menu);
     $this->setCache($key, $menu);
@@ -195,7 +206,8 @@ class MenuBuilder
   public function getSectionTypeMenu()
   {
     $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) ) return $this->getCache($key);
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
 
     $menu = array();
     $assignments = $this->assignment->getAssignments();
@@ -222,7 +234,8 @@ class MenuBuilder
   public function getTypeMenu($sectionId)
   {
     $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) ) return $this->getCache($key);
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
 
     $menu = array();
     $assignments = $this->assignment->getAssignments();
@@ -240,7 +253,7 @@ class MenuBuilder
         $menu[$item['type_id']] = $this->buildTypeItem($item);
         $menu[$item['type_id']]['normalizedUrl'] = CHtml::normalizeUrl($menu[$item['type_id']]['url']);
         $menu[$item['type_id']]['icon'] = $this->buildImage($item['type_icon']);
-        $menu[$item['type_id']]['img'] = $this->buildImage($item['type_img']);
+
         $menu[$item['type_id']]['ajaxUrl'] = Yii::app()->controller->createUrl('product/typePopup', array('typeId' => $item['type_id']));
 
         $criteria = new CDbCriteria();
@@ -260,7 +273,8 @@ class MenuBuilder
   public function getCollectionMenu($typeId)
   {
     $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) ) return $this->getCache($key);
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
 
     $menu = array();
     $assignments = $this->assignment->getAssignments();
@@ -309,6 +323,7 @@ class MenuBuilder
       'label' => $item['type_name'],
       'position' => $item['type_position'],
       'url' => array('product/type', 'partition' => $item['partition_url'], 'type' => $item['type_url']),
+      'img' => $this->buildImage($item['type_img'])
     );
   }
 

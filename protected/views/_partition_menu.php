@@ -14,6 +14,7 @@
     ))?>
 
     <?php $this->widget('FMenu', array(
+      'encodeLabel' => false,
       'items' => $items,
       'htmlOptions' => array('class' => 'wrapper level-1-paddings'),
       'itemWrapperTag' => 'span',

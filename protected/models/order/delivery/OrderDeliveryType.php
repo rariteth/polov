@@ -73,15 +73,13 @@ class OrderDeliveryType extends FActiveRecord
 
   public function getLabel()
   {
-    $html = '<div style="margin-left: 15px"><span class="bb item--name">'.$this->name.'</span>';
+    $html = '<span class="bb item--name">'.$this->name.'</span>';
     $html .= ViewHelper::replace($this->short_text, array('price' => PriceHelper::price($this->price, ' руб.')));
-    $html .= '&nbsp;&nbsp;<a href="#delivery-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';
-
+    $html .= '<a href="#delivery-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';
     $html .= '<div class="popup mobile-full-size-popup js-popup" id="delivery-popup-'.$this->id.'">
               <span class="popup--close js-popup-close"></span><div class="s18 bb uppercase m15 popup--caption">'.$this->name.'</div>
               <div class="text-container normal-m s14">'.$this->notice.'</div></div>';
 
-    $html .= '</div>';
     return $html;
   }
 

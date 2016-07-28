@@ -244,6 +244,9 @@
 <?php if( $actionDataProvider->totalItemCount > 0 ) {?>
 
   <div class="light-gray-body">
+    <div class="wrapper">
+      <div class="h3 bb" style="padding-top: .75rem">Велосипеды со скидкой</div>
+    </div>
     <div class="wrapper level-1-paddings">
       <?php $this->widget('FListView', array(
         'id' => 'product_list',

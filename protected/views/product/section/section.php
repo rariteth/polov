@@ -8,6 +8,7 @@
  * @var array $typeMenu
  * @var Banner[] $banners
  * @var Product[] $services
+ * @var ProductSection $model
  */
 ?>
 
@@ -245,7 +246,7 @@
 
   <div class="light-gray-body">
     <div class="wrapper">
-      <div class="h3 bb" style="padding-top: .75rem">Велосипеды со скидкой</div>
+      <div class="h3 bb" style="padding-top: .75rem"><?php echo $model->name;?> со скидкой</div>
     </div>
     <div class="wrapper level-1-paddings">
       <?php $this->widget('FListView', array(

@@ -85,6 +85,8 @@
         <script language="JavaScript">
 
           window.validatePopup = function() {
+            selfDeliveryConst = '<?php echo OrderDeliveryType::SELF_DELIVERY?>';
+
             if( $('#Order_phone').val().length > 0 )
               $('.js-status-tick.phone').addClass('active');
             else
@@ -94,6 +96,13 @@
               $('.js-status-tick.address').addClass('active');
             else
               $('.js-status-tick.address').removeClass('active');
+
+            var delivery = $('[name=OrderDelivery\\[delivery_type_id\\]]:checked');
+
+            if( delivery.length == 0 || delivery.val() == selfDeliveryConst )
+              $('.js-status-tick.address').hide();
+            else
+              $('.js-status-tick.address').show();
 
             if( $('.js-status-tick:visible').length == $('.js-status-tick.active').length )
               $('.js-fake-order-submit').removeClass('dark-gray-btn').addClass('green-btn');

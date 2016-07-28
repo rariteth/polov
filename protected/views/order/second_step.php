@@ -101,15 +101,6 @@
       form.relatedFields({rules : [
         {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
         {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
-
-          if( value == undefined || value == deliverySelf )
-          {
-            $('.js-status-tick.address').hide();
-          }
-          else
-          {
-            $('.js-status-tick.address').show();
-          }
           validatePopup();
 
           if( value == deliverySelf )
@@ -195,8 +186,6 @@
           }
         }}
       ]});
-
-      validatePopup();
     });
   });
 </script>

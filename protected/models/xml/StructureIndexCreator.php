@@ -1,0 +1,24 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+class StructureIndexCreator
+{
+  protected $structureIndexPrefix = array(
+    'section' => 'section',
+    'type' => 'type',
+    'category' => 'category',
+    'collection' => 'collection'
+  );
+
+  public function create($elementType, $index)
+  {
+    if( !($prefix = Arr::get($this->structureIndexPrefix, $elementType)) )
+      throw new RuntimeException('Структурный элемент '.$elementType.' не найден');
+
+    return $prefix.$index;
+  }
+}

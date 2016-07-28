@@ -6,21 +6,34 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.xml
  */
-class YandexDataProvider
+
+/**
+ * Class YandexDataProvider
+ */
+class YandexDataProvider extends CComponent
 {
+  public $catalogStructure = array('section', 'type');
+
+  public $vendorStructure = array('category', 'collection');
+
+  protected $offersIterator;
+
+  protected $productCounter;
+
   /**
-   * @var CDbCriteria
+   * @var CDbCriteria $criteria
    */
   protected $criteria;
 
-  protected $products = array();
+  /**
+   * @var StructureTreeCreator $structureTreeCreator
+   */
+  protected $structureTreeCreator;
 
-  protected $categories = array();
-
-  public function __construct(CDbCriteria $criteria)
+  public function __construct(CDbCriteria $productCriteria, CDbCriteria $structureCriteria)
   {
-    $this->criteria = $criteria;
-    $this->buildOffers();
+    $this->criteria = $productCriteria;
+    $this->structureTreeCreator = new StructureTreeCreator($structureCriteria);
   }
 
   /**
@@ -29,26 +42,10 @@ class YandexDataProvider
   public function getShop()
   {
     return array(
-      'name'    => 'argilla.ru',
-      'company' => 'Интернет-магазин',
-      'url'     => 'http://www.argilla.ru/'
+      'name'    => 'sportiv.ru',
+      'company' => 'Спортивный магазин Sportiv.ru',
+      'url'     => 'http://www.sportiv.ru/'
     );
-  }
-
-  /**
-   * @return array
-   */
-  public function getCurrencies()
-  {
-    return array('RUR' => 1);
-  }
-
-  /**
-   * @return array
-   */
-  public function getOffers()
-  {
-    return $this->products;
   }
 
   /**
@@ -56,104 +53,43 @@ class YandexDataProvider
    */
   public function getCategories()
   {
-    return $this->categories;
+    return $this->structureTreeCreator->createTree($this->catalogStructure);
   }
 
-  protected function buildOffers()
+  /**
+   * @return array
+   */
+  public function getVendors()
   {
-    $list = new ProductList($this->criteria, null, false);
-    $list->fetchContent = false;
-    $iterator = new CDataProviderIterator($list->getDataProvider(), 200);
+    $data = $this->structureTreeCreator->createTree($this->vendorStructure);
 
-    foreach($iterator as $offer)
+    unset($this->structureTreeCreator);
+
+    return $data;
+  }
+
+  /**
+   * @param int $iteratorSize
+   *
+   * @return YandexOfferIterator
+   */
+  public function getOffers($iteratorSize = 100)
+  {
+    if( is_null($this->offersIterator) )
     {
-      $this->buildCategory($offer);
-      $this->buildOffer($offer);
+      $this->offersIterator = new YandexOfferIterator($this->criteria, DaoProductBehavior::PRODUCT_TABLE, $iteratorSize);
+      $this->offersIterator->init();
+      $this->offersIterator->catalogStructure = $this->catalogStructure;
+      $this->offersIterator->vendorStructure = $this->vendorStructure;
+
+      $this->onInitIterator(new CEvent($this, array('iterator' => $this->offersIterator)));
     }
+
+    return $this->offersIterator;
   }
 
-  protected function buildOffer(Product $product)
+  public function onInitIterator(CEvent $event)
   {
-    $this->products[] = array(
-      'id'          => $product->id,
-      'price'       => $product->getPrice(),
-      'currencyId'  => 'RUR',
-      'url'         => $this->getUrl($product),
-      'categoryId'  => $product->section->id,
-      'vendor'      => $this->getVendor($product),
-      'vendorCode'  => $this->getVendorCode($product),
-      'model'       => XmlHelper::escape($product->name),
-      'description' => XmlHelper::escape(strip_tags($product->content)),
-      'picture'     => $this->getImage($product),
-      'available'   => $this->getAvailable($product),
-      'typePrefix'  => $product->section->name,
-      'delivery'    => 'true',
-      'manufacturer_warranty' => 'true',
-    );
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return bool
-   */
-  protected function getUrl(Product $product)
-  {
-    return Yii::app()->homeUrl.trim($product->url, '/').'/?mrkt=true';
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return bool
-   */
-  protected function getAvailable(Product $product)
-  {
-    return !empty($product['dump']) ? true : false;
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return string
-   */
-  protected function getVendor(Product $product)
-  {
-    return Arr::get($product->category, 'name');
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return string
-   */
-  protected function getVendorCode(Product $product)
-  {
-    return Arr::get($product, 'vendor_code');
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return string
-   */
-  protected function getImage(Product $product)
-  {
-    $image = Arr::reset($product->getImages('main'));
-
-    return $image ? Yii::app()->homeUrl.$image->getPath().rawurlencode($image->name) : '';
-  }
-
-  /**
-   * @param Product $product
-   */
-  protected function buildCategory(Product $product)
-  {
-    if( isset($product->section) )
-    {
-      $this->categories[$product->section->id] = array(
-        'name' => XmlHelper::escape($product->section->name),
-      );
-    }
+    $this->raiseEvent('onInitIterator', $event);
   }
 }

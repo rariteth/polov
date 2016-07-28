@@ -21,8 +21,6 @@ class DaoAssignmentBehavior extends AbstractDaoBehavior
 
   const PRODUCT_COLLECTION_TABLE = '{{product_collection}}';
 
-  const PRODUCT_SUBTYPE_TABLE = '{{product_subtype}}';
-
   protected $assignments;
 
 
@@ -125,18 +123,16 @@ class DaoAssignmentBehavior extends AbstractDaoBehavior
     $criteria = new CDbCriteria(array('distinct' => true));
 
     $criteria->select = array(
-      'a.section_id, a.collection_id, a.category_id, a.type_id, a.subtype_id',
-      'section.name AS section_name, section.url AS section_url, section.img AS section_img, section.position AS section_position',
+      'a.section_id, a.collection_id, a.category_id, a.type_id',
+      'section.name AS section_name, section.url AS section_url, section.position AS section_position',
       'type.name AS type_name, type.url AS type_url, type.position AS type_position',
-      'subtype.name AS subtype_name, subtype.url AS subtype_url, subtype.position AS sub_type_position',
-      'category.name AS category_name, category.url AS category_url, category.img AS category_img, category.show_in_menu AS category_show_in_menu',
-      'collection.name AS collection_name, collection.url AS collection_url, collection.img AS collection_img, collection.position AS collection_position',
+      'category.name AS category_name, category.url AS category_url, category.position AS category_position',
+      'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
     );
 
     $join = array(
       'section' => self::PRODUCT_SECTION_TABLE,
       'type' => self::PRODUCT_TYPE_TABLE,
-      'subtype' => self::PRODUCT_SUBTYPE_TABLE,
       'category' => self::PRODUCT_CATEGORY_TABLE,
       'collection' => self::PRODUCT_COLLECTION_TABLE,
       'product' => DaoProductBehavior::PRODUCT_TABLE,

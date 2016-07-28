@@ -486,7 +486,7 @@ class ProductController extends FController
 
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
-      $productModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $partitionModel->url),
+      $productModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $productModel->section->url),
       $productModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
       $productModel->name,
     );

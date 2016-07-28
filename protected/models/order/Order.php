@@ -137,7 +137,7 @@ class Order extends FActiveRecord
     if( $this->type == self::TYPE_FAST )
       return false;
 
-    if( !isset($this->delivery) || isset($this->delivery->deliveryType) )
+    if( !isset($this->delivery, $this->delivery->deliveryType) )
       return false;
 
     return PriceHelper::isNotEmpty($this->getDeliveryPrice()) || $this->delivery->deliveryType->isFreeDelivery($this->sum);

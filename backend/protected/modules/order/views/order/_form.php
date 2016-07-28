@@ -36,11 +36,11 @@
 
     <?php echo $form->textFieldRow($model, 'phone'); ?>
 
-    <?php echo $form->dropDownListRow($modelPayment, 'payment_type_id', BOrderPaymentType::model()->listData()); ?>
+    <?php echo $form->dropDownListDefaultRow($modelPayment, 'payment_type_id', BOrderPaymentType::model()->listData()); ?>
 
     <?php echo $form->textAreaRow($model, 'comment'); ?>
 
-    <?php echo $form->dropDownListRow($modelDelivery, 'delivery_type_id', BOrderDeliveryType::model()->listData()); ?>
+    <?php echo $form->dropDownListDefaultRow($modelDelivery, 'delivery_type_id', BOrderDeliveryType::model()->listData()); ?>
 
     <?php echo $form->textFieldRow($modelDelivery, 'address'); ?>
 

@@ -8,7 +8,6 @@
 
 /**
  * Class OrderPayment
- *
  * @property integer $id
  * @property integer $order_id
  * @property integer $payment_type_id
@@ -16,11 +15,9 @@
  * @property integer $system_payment_type_id
  * @property integer $payment_id
  * @property integer $captured_status
- *
  * @property Order $order
  * @property OrderPaymentType $paymentType
  * @property PlatronPaymentType $systemPaymentType
- *
  * @mixin PlatronPaymentBehavior
  */
 class OrderPayment extends FActiveRecord
@@ -50,8 +47,8 @@ class OrderPayment extends FActiveRecord
 
   protected function beforeSave()
   {
-    if( $this->order_id && $this->payment_type_id == $this->getPaymentSystemTypeId() && empty($this->payment_type_id) )
-      throw new CHttpException(500, 'Не задано обязательное свойство system_payment_type_id');
+    /*    if( $this->order_id && $this->payment_type_id == $this->getPaymentSystemTypeId() && empty($this->payment_type_id) )
+          throw new CHttpException(500, 'Не задано обязательное свойство system_payment_type_id');*/
 
     return parent::beforeSave();
   }

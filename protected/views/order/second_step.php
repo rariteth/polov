@@ -98,50 +98,34 @@
 
       //paymentMethodBlock.find('input:radio[value=' + paymentEPay + ']').closest(radioBlockContainer).hide();
 
-      var updateStatusBlock = function () {
-        $('.js-status-tick').map(function() {
-
-          var target = $('#' + $(this).data('target-id'));
-
-          if( target.closest('.form-field, .checkbox-field').hasClass('success') ) {
-            $(this).addClass('active');
-          }
-          else{
-            $(this).removeClass('active');
-          }
-        });
-
-        if( $('.js-status-tick:visible').length == $('.js-status-tick.active').length )
-          $('.js-fake-order-submit').removeClass('dark-gray-btn').addClass('green-btn');
-        else
-          $('.js-fake-order-submit').removeClass('green-btn').addClass('dark-gray-btn');
-      };
-
-      updateStatusBlock();
-
-      $(document).ajaxSuccess(function() {
-        updateStatusBlock();
-      });
-
       form.relatedFields({rules : [
         {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
         {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
+
+          if( value == undefined || value == deliverySelf )
+          {
+            $('.js-status-tick.address').hide();
+          }
+          else
+          {
+            $('.js-status-tick.address').show();
+          }
+          validatePopup();
+
           if( value == deliverySelf )
           {
             $('.selfdelivery-block').stop(true, true).fadeIn();
             element.closest('fieldset').addClass('with-map');
-            $('.js-status-tick.address').hide();
           }
           else
           {
             $('.selfdelivery-block').stop(true, true).fadeOut();
             element.closest('fieldset').removeClass('with-map');
-            $('.js-status-tick.address').show();
           }
 
           if( value == deliveryRegion )
           {
-            $('#OrderDelivery_address').val(city);
+            $('#OrderDelivery_address').val(city).trigger('change');
 
             var paymentCashElement = paymentMethodBlock.find('input:radio[value=' + paymentCash + ']');
             paymentCashElement.prop('checked', false).change();
@@ -153,7 +137,7 @@
           else
           {
             if( $('#OrderDelivery_address').val() == city )
-              $('#OrderDelivery_address').val('');
+              $('#OrderDelivery_address').val('').trigger('change');
 
             paymentMethodBlock.find('input:radio[value=' + paymentCash + ']').closest(radioBlockContainer).show();
             $('#block-cash-pay').show();
@@ -211,6 +195,8 @@
           }
         }}
       ]});
+
+      validatePopup();
     });
   });
 </script>

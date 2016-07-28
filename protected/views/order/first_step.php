@@ -32,7 +32,6 @@
     </div>
   </div>
 
-
   <div class="basket-right-panel-wrapper js-basket-right">
     <div class="wrapper relative">
       <div class="basket-right-panel">
@@ -73,11 +72,8 @@
               Для оформления заказа заполните:
             </div>
             <div class="basket-checked-steps">
-              <div class="step js-status-tick" data-target-id="Order_phone"><a class="js-scroll-to" href="#phone-number">Номер телефона</a></div>
-              <div class="step js-status-tick" data-target-id="ytOrderDelivery_delivery_type_id"><a class="js-scroll-to" href="#delivery">Вариант доставки</a></div>
+              <div class="step js-status-tick phone" data-target-id="Order_phone"><a class="js-scroll-to" href="#phone-number">Номер телефона</a></div>
               <div class="step js-status-tick address" data-target-id="OrderDelivery_address"><a class="js-scroll-to" href="#delivery">Адрес</a></div>
-              <div class="step js-status-tick" data-target-id="ytOrderPayment_payment_type_id"><a class="js-scroll-to" href="#payment">Вариант оплаты</a></div>
-              <div class="step js-status-tick" data-target-id="Order_agreementConfirmed"><a class="js-scroll-to" href="#terms">Ознакомиться с соглашением</a></div>
             </div>
           </div>
 
@@ -87,13 +83,48 @@
         </div>
 
         <script language="JavaScript">
-          document.addEventListener('DOMContentLoaded', function() {
+
+          window.validatePopup = function() {
+            if( $('#Order_phone').val().length > 0 )
+              $('.js-status-tick.phone').addClass('active');
+            else
+              $('.js-status-tick.phone').removeClass('active');
+
+            if( $('#OrderDelivery_address').val().length > 0 )
+              $('.js-status-tick.address').addClass('active');
+            else
+              $('.js-status-tick.address').removeClass('active');
+
+            if( $('.js-status-tick:visible').length == $('.js-status-tick.active').length )
+              $('.js-fake-order-submit').removeClass('dark-gray-btn').addClass('green-btn');
+            else
+              $('.js-fake-order-submit').removeClass('green-btn').addClass('dark-gray-btn');
+          };
+
+          window.initBasketScript = function() {
+            console.log('ready');
+            window.initBasketRight();
+
             $(function() {
               $('.js-fake-order-submit').on('click', function(e) {
                 e.preventDefault();
                 $('.js-order-submit-button').trigger('click');
               });
+
+              $('#Order_phone, #OrderDelivery_address').on('change', function(){
+                validatePopup();
+              });
+
+              validatePopup();
             });
+          };
+
+          document.addEventListener('DOMContentLoaded', function() {
+            $(document).on('afterReplaceWith', function() {
+              window.initBasketScript();
+            });
+
+            $(document).trigger('afterReplaceWith');
           });
         </script>
       </div>

@@ -9,6 +9,41 @@ class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
 
+  public function filter()
+  {
+    return array('ajaxOnly + ajax, completeCode');
+  }
+
+  public function actionCompleteCode()
+  {
+    $request = Yii::app()->request;
+    $data = $request->getPost($this->basket->keyCollection);
+    $promoCode = Arr::cut($data, 'promoCode');
+
+    $errorMessage = null;
+    $discount = 0;
+
+    if( $promoCode )
+    {
+      $promo = PromoCode::model()->findByAttributes(array('code' => $promoCode));
+
+      if( !$promo )
+      {
+        $errorMessage = 'ПРОМО-КОД НЕ ВЕРНЫЙ';
+        Yii::app()->session->remove(PromoCodeWidget::PROMO_KEY);
+      }
+      else
+        $this->basket->completePromoCode($promo);
+    }
+    else
+    {
+      $errorMessage = 'ПРОМО-КОД НЕ УКАЗАН';
+    }
+
+    $this->forward('basket/ajax', false);
+    $this->renderBasketFirstStep(array('errorMessage' => $errorMessage));
+  }
+
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Корзина');
@@ -25,6 +60,7 @@ class OrderController extends FController
     }
 
     $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';
+
     $this->renderBasketFirstStep(array(), $secondStepContent);
   }
 
@@ -101,6 +137,9 @@ class OrderController extends FController
       Yii::app()->session['orderId'] = $orderForm->model->id;
       Yii::app()->end();
     }
+
+    if( !isset($orderForm->model->agreementConfirmed) )
+      $orderForm->model->agreementConfirmed = 1;
 
     return $orderForm;
   }

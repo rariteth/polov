@@ -46,6 +46,17 @@ class FBasket extends FCollectionUI
 
   protected $templateId = 'template-{keyCollection}-';
 
+  public function completePromoCode($model)
+  {
+    $code = $model->code;
+    $discount = $model->discount;
+    $type = $model->type_code;
+
+    $data = array('code' => $code, 'discount' => $discount, 'type' => $type);
+
+    Yii::app()->session->add(PromoCodeWidget::PROMO_KEY, $data);
+  }
+
   public function collectionItemSum($index = null)
   {
     $sum = 0;

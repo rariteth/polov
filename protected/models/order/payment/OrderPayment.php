@@ -35,7 +35,7 @@ class OrderPayment extends FActiveRecord
   public function rules()
   {
     return array(
-      array('payment_type_id', 'required'),
+      //array('payment_type_id', 'required'),
       array('payment_type_id, system_payment_type_id', 'safe'),
     );
   }

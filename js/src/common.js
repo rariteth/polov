@@ -754,31 +754,33 @@
   // Basket float block
   // ------------------
 
-  var $basketRight = $('.js-basket-right');
-  // Плавающий блок Итого / оформить заказ в корзине
-  if ( $basketRight.length ) {
-    if ( !IS_MOBILE_WIDTH() ) {
-      var basketRightBlockHeight = $basketRight.find('.basket-right-panel').outerHeight(),
+  window.initBasketRight = function() {
+    var $basketRight = $('.js-basket-right');
+    // Плавающий блок Итого / оформить заказ в корзине
+    if ($basketRight.length) {
+      if (!IS_MOBILE_WIDTH()) {
+        var basketRightBlockHeight = $basketRight.find('.basket-right-panel').outerHeight(),
           basketRightBlockTop = $basketRight.offset().top,
           footerTop = $('.footer').offset().top;
 
-      $WINDOW.on('scroll.basket-float', function() {
-        var scrollTop = $WINDOW.scrollTop();
+        $WINDOW.on('scroll.basket-float', function () {
+          var scrollTop = $WINDOW.scrollTop();
 
-        if ( basketRightBlockTop <= scrollTop + 10 ) {
-          $basketRight.addClass('fixed');
+          if (basketRightBlockTop <= scrollTop + 10) {
+            $basketRight.addClass('fixed');
 
-          if ( basketRightBlockHeight + scrollTop + 30 >= footerTop ) {
-            $basketRight.addClass('bottom');
+            if (basketRightBlockHeight + scrollTop + 30 >= footerTop) {
+              $basketRight.addClass('bottom');
+            } else {
+              $basketRight.removeClass('bottom');
+            }
           } else {
-            $basketRight.removeClass('bottom');
+            $basketRight.removeClass('fixed');
           }
-        } else {
-          $basketRight.removeClass('fixed');
-        }
-      });
+        });
+      }
     }
-  }
+  };
 
   var setRadio = function( radio ) {
     var $self = $(radio),

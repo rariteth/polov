@@ -160,14 +160,6 @@ class MenuBuilder
       }
     }
 
-    /*    foreach($menu as $sectionId => $sectionItem)
-        {
-          if( !empty($sectionItem['items']) )
-          {
-            $menu[$sectionId]['items'][] = array('label' => '60000', 'position' => 999999, 'url' => array());
-          }
-        }*/
-
     $this->sortRecursive($menu);
     $this->setCache($key, $menu);
 

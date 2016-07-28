@@ -54,6 +54,8 @@
         for(i in settings.ajaxUpdate)
           $('#' + settings.ajaxUpdate[i]).replaceWith(content.find('#' + settings.ajaxUpdate[i]));
 
+        $(document).trigger('afterReplaceWith');
+
         if( settings.afterAjaxScript !== undefined )
           settings.afterAjaxScript(options.element, options.data, options.action, response);
 

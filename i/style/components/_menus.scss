@@ -431,6 +431,18 @@
       }
     }
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    .dropdown.pics-menu {
+      li {
+        a {
+          img, br {
+            display: none;
+          }
+        }
+      }
+    }
+  }
 }
 
 body.menu-is-visible {

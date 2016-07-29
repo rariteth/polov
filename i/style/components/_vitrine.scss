@@ -363,6 +363,7 @@
       min-height: auto;
       padding-right: 40px;
       text-align: left;
+      padding-left: 0;
     }
 
     .product--article {
@@ -517,6 +518,13 @@
   }
 
   .product-details--description {
+    margin-bottom: .5rem;
+
+    p {
+      padding-left: 15px;
+      background: url(/i/list-mark.png) no-repeat 0 0 / auto 15px;
+    }
+
     p + p {
       margin-top: .5em;
     }

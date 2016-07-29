@@ -31,6 +31,7 @@
       </div>
     </div>
   </div>
+  <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget')?>
 
   <div class="basket-right-panel-wrapper js-basket-right">
     <div class="wrapper relative">

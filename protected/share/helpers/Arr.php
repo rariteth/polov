@@ -376,6 +376,36 @@ class Arr
     return $merged;
   }
 
+  /**
+   * Обединяет 2 масива, общие илименты склеивает через $elementDelimiter
+   * @param array $a
+   * @param array $b
+   * @param string $elementDelimiter
+   *
+   * @return array
+   */
+  public static function mergeElement(array $a, array $b, $elementDelimiter = ' ')
+  {
+    $result = $a;
+    foreach($result as $key => $value)
+    {
+      if( isset($b[$key]) )
+      {
+        $result[$key] = implode($elementDelimiter, array($value, $b[$key]));
+      }
+    }
+
+    foreach($b as $key => $value)
+    {
+      if( !isset($result[$key]) )
+      {
+        $result[$key] = $value;
+      }
+    }
+
+    return $result;
+  }
+
   public static function allElementsSame($array)
   {
     foreach($array as $value)

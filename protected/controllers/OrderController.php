@@ -5,44 +5,12 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+Yii::import('frontend.extensions.promoCode.PromoCodeWidget');
+
 class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
-
-  public function filter()
-  {
-    return array('ajaxOnly + ajax, completeCode');
-  }
-
-  public function actionCompleteCode()
-  {
-    $request = Yii::app()->request;
-    $data = $request->getPost($this->basket->keyCollection);
-    $promoCode = Arr::cut($data, 'promoCode');
-
-    $errorMessage = null;
-    $discount = 0;
-
-    if( $promoCode )
-    {
-      $promo = PromoCode::model()->findByAttributes(array('code' => $promoCode));
-
-      if( !$promo )
-      {
-        $errorMessage = 'ПРОМО-КОД НЕ ВЕРНЫЙ';
-        Yii::app()->session->remove(PromoCodeWidget::PROMO_KEY);
-      }
-      else
-        $this->basket->completePromoCode($promo);
-    }
-    else
-    {
-      $errorMessage = 'ПРОМО-КОД НЕ УКАЗАН';
-    }
-
-    $this->forward('basket/ajax', false);
-    $this->renderBasketFirstStep(array('errorMessage' => $errorMessage));
-  }
 
   public function actionFirstStep()
   {

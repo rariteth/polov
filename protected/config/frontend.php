@@ -139,6 +139,10 @@ return array_merge_recursive(array(
     ),
   ),
 
+  'controllerMap' => array(
+    'promoCode' => 'frontend.extensions.promoCode.PromoCodeController'
+  ),
+
   'params' => array(
     'mode' => 'frontend',
     'salt' => 'random_salt',

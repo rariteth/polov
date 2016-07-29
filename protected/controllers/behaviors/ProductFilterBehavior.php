@@ -119,7 +119,7 @@ class ProductFilterBehavior extends SBehavior
           'position'    => $parameter->position,
           'notice'      => $parameter->notice,
           'showPopular' => $parameter->show_popular,
-          'type'        => 'parameter',
+          'type'        => $parameter->key == 'color' ? 'parameterColor' : 'parameter',
           'variants'    => $parameter->variants,
         ));
       }

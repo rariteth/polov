@@ -125,7 +125,7 @@
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
   <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
     <div class="wrapper level-1-paddings">
-      <div class="h4 dark-gray mobile-toggler--caption">Похожие модели</div>
+      <div class="h2 bb mobile-toggler--caption">Похожие модели</div>
       <div class="mobile-toggler--body">
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',

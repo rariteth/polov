@@ -725,6 +725,10 @@ body.menu-is-visible {
     text-decoration: none;
     border-bottom: 3px solid $blue;
     margin-bottom: .5rem;
+
+    &.active {
+      color: $blue;
+    }
   }
 }
 

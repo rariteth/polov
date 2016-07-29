@@ -252,6 +252,11 @@ class MenuBuilder
         $criteria->compare('t.visible', 1);
         $menu[$item['type_id']]['productsAmount'] = $daoProduct->countProducts($criteria);
       }
+
+      if( !empty($item['collection_id']) && !isset($menu[$item['type_id']]['items'][$item['collection_id']]) )
+      {
+        $menu[$item['type_id']]['items'][$item['collection_id']] = $this->buildCollectionItem($item);
+      }
     }
 
     $this->sortRecursive($menu);

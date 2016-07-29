@@ -75,6 +75,12 @@
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
 
+      <?php if( $data->dump == ProductDump::NOT_AVAILABLE ) {?>
+        <div class="text-center top-normal-m">
+          <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
+        </div>
+      <?php } ?>
+
       <?php /*
       <div class="product-details--buttons">
         <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>

@@ -132,14 +132,14 @@
 
   &.catalogue {
     .product {
-      width: 23.5%;
+      width: calc(25% - .75rem);
 
       @media only screen and (max-width: $notebook-width) {
-        width: 32%;
+        width: calc(33.33% - .66rem);
       }
 
       @media only screen and (max-width: $tablet-width) {
-        width: 49%;
+        width: calc(50% - .5rem);
       }
 
       @media only screen and (max-width: $small-mobile-width) {
@@ -192,12 +192,13 @@
 
     img {
       max-height: 100%;
+      max-width: 75%;
       vertical-align: middle;
     }
   }
 
   .product--name {
-    font-size: 1.05rem;
+    font-size: .77rem;
     font-weight: bold;
     line-height: 1.2;
     text-align: center;
@@ -660,10 +661,13 @@
 
     .product--name {
       min-height: auto;
+      text-align: left;
+      padding: 0;
     }
 
     .product--article {
       margin-bottom: 1rem;
+      text-align: left;
     }
 
     .economy {

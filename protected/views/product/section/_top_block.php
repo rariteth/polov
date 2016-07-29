@@ -12,19 +12,8 @@
  */
 ?>
 <?php if( $model->id == ProductSection::BIKES_ID ) {?>
-  <div class="wrapper categories-list half-m not-mobile">
-    <?php foreach($typeMenu as $item) {?>
-      <a href="<?php echo $item['normalizedUrl']?>"><?php echo $item['label']?></a>
-    <?php }?>
-  </div>
 
-  <div class="wrapper categories-list normal-m gray-select only-mobile">
-    <select class="js-category-selector h36btn">
-      <?php foreach($typeMenu as $item) {?>
-        <option value="<?php echo $item['normalizedUrl']?>"><?php echo $item['label']?></option>
-      <?php }?>
-    </select>
-  </div>
+  <?php $this->renderPartial('section/_type_menu', array('typeMenu' => $typeMenu));?>
 
   <div class="wrapper half-m">
     <div class="selection-group">

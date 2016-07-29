@@ -40,7 +40,10 @@
           <div class="category--image">
             <a href="<?php echo $item['normalizedUrl'];?>"><img src="<?php echo $item['img'];?>" alt="" /></a>
           </div>
-          <a href="#" class="category--details-link js-ajax-load-type" data-ajax-url="<?php echo $item['ajaxUrl'];?>"></a>
+
+          <?php if( !empty($item['items']) ) {?>
+            <a href="#" class="category--details-link js-ajax-load-type" data-ajax-url="<?php echo $item['ajaxUrl'];?>"></a>
+          <?php }?>
         </div>
       <?php }?>
 

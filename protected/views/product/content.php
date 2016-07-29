@@ -14,7 +14,8 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m"><?php if( isset($model->icon) ) {?><img src="<?php echo $model->iconImage;?>"/><?php }?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <?php if( $model instanceof ProductType) $this->renderPartial('section/_type_menu', array('typeMenu' => $this->getMenuBuilder()->getTypeMenu($model->section->id), 'typeId' => $model->id));?>
 </div>
 
 <?php if( !empty($banners) ) { ?>

@@ -155,7 +155,7 @@ class MenuBuilder
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
         $menuItem = $this->buildTypeItem($item);
-        $menuItem['label'] = '<img src="'.$menuItem['img'].'"><br><span>'.$menuItem['label'].'</span>';
+        $menuItem['label'] = '<img src="'.$menuItem['icon'].'"><br><span>'.$menuItem['label'].'</span>';
         $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }
@@ -244,8 +244,6 @@ class MenuBuilder
       {
         $menu[$item['type_id']] = $this->buildTypeItem($item);
         $menu[$item['type_id']]['normalizedUrl'] = CHtml::normalizeUrl($menu[$item['type_id']]['url']);
-        $menu[$item['type_id']]['icon'] = $this->buildImage($item['type_icon']);
-
         $menu[$item['type_id']]['ajaxUrl'] = Yii::app()->controller->createUrl('product/typePopup', array('typeId' => $item['type_id']));
 
         $criteria = new CDbCriteria();
@@ -315,7 +313,8 @@ class MenuBuilder
       'label' => $item['type_name'],
       'position' => $item['type_position'],
       'url' => array('product/type', 'partition' => $item['partition_url'], 'type' => $item['type_url']),
-      'img' => $this->buildImage($item['type_icon'])
+      'img' => $this->buildImage($item['type_img']),
+      'icon' => $this->buildImage($item['type_icon'])
     );
   }
 

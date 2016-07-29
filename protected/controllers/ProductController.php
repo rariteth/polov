@@ -150,7 +150,6 @@ class ProductController extends FController
     $this->render('section/section', array(
       'model' => $sectionModel,
       'tags' => Product::model()->getTagBySection($sectionModel->id),
-      'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left_selection'),
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
       'actionDataProvider' => $actionProductList->getDataProvider(),
       'services' => $sectionModel->getAssociationForMe('Product')->getModels()

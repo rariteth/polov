@@ -362,13 +362,24 @@
   @include size(45px);
   background: url(/i/compare-icon.png) no-repeat 50%;
 
-  // @media only screen and (max-width: $mobile-width) {
-  //   display: none;
-  // }
-
   @media only screen and (max-width: $mobile-width)
                      and (min-width: $small-notebook-width + 1px) {
     margin-left: 30px;
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    display: none;
+  }
+}
+
+.header--mobile-phone-link {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(45px);
+  background: url(/i/phone-icon.png) no-repeat 50%;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    display: none;
   }
 }
 

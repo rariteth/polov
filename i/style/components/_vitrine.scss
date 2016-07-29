@@ -1182,7 +1182,9 @@
 }
 
 .selection-checkboxes {
-  margin-left: 50px;
+  @media only screen and (min-width: $small-mobile-width + 1px) {
+    margin-left: 50px;
+  }
 
   @media only screen and (min-width: $tablet-width + 1px) {
     width: 50%;
@@ -1198,6 +1200,7 @@
     vertical-align: middle;
     width: 48%;
     max-width: 285px;
+    white-space: nowrap;
 
     @media only screen and (max-width: $mobile-width) {
       max-width: 210px;

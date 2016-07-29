@@ -400,19 +400,32 @@
       @include flexdirection(row);
       flex-wrap: wrap;
       width: 715px;
+      padding: 0 68px 30px 0;
 
       li {
-        @include flex(1);
+        width: 25%;
+        margin-bottom: 20px;
 
         a {
           color: $black;
           font-weight: bold;
           font-size: 1.11rem;
           text-align: center;
+          padding: 30px 30px 25px;
+          position: relative;
 
           &:hover {
             color: $blue;
             background: transparent;
+          }
+
+          span {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            text-align: center;
+            width: 100%;
+            margin-top: -25px;
           }
         }
       }

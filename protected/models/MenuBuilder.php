@@ -155,7 +155,7 @@ class MenuBuilder
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
         $menuItem = $this->buildTypeItem($item);
-        $menuItem['label'] = $menuItem['label'].'<img src="'.$menuItem['img'].'"/>';
+        $menuItem['label'] = '<img src="'.$menuItem['img'].'"><br><span>'.$menuItem['label'].'</span>';
         $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }
@@ -315,7 +315,7 @@ class MenuBuilder
       'label' => $item['type_name'],
       'position' => $item['type_position'],
       'url' => array('product/type', 'partition' => $item['partition_url'], 'type' => $item['type_url']),
-      'img' => $this->buildImage($item['type_img'])
+      'img' => $this->buildImage($item['type_icon'])
     );
   }
 

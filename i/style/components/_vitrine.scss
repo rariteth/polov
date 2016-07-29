@@ -1197,6 +1197,11 @@
     display: inline-block;
     vertical-align: middle;
     width: 48%;
+    max-width: 285px;
+
+    @media only screen and (max-width: $mobile-width) {
+      max-width: 210px;
+    }
   }
 }
 

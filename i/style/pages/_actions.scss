@@ -6,7 +6,7 @@
   flex-wrap: wrap;
 
   .action {
-    margin-bottom: 2rem;
+    margin-bottom: 5rem;
 
     @media only screen and (min-width: $tablet-width + 1px) {
       width: calc(33.33% - 13px);

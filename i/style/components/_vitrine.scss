@@ -790,7 +790,8 @@
 .bike-categories-list {
   text-align: justify;
   line-height: 0;
-  padding-top: 1.8rem;
+  padding-top: 20px;
+  font-size: 0;
 
   &:after {
     content: '';
@@ -824,9 +825,14 @@
   .category {
     @extend .category-dummy;
     background: $white;
-    padding: 5px 5px 10px;
-    margin-bottom: 28px;
+    padding: 5px 15px 10px;
+    margin-bottom: 20px;
     position: relative;
+    font-size: 1rem;
+
+    &:hover .category--details-link {
+      opacity: 1;
+    }
   }
 
   .category--icon {
@@ -838,15 +844,18 @@
     img {
       vertical-align: middle;
     }
+
+    + .category--caption-block {
+      text-align: left;
+      margin-left: 64px;
+      padding-right: 20px;
+    }
   }
 
   .category--caption-block {
     line-height: 60px;
     height: 60px;
-    margin-left: 64px;
     text-align: center;
-    margin-bottom: 10px;
-    padding-right: 20px;
 
     .inner {
       display: inline-block;
@@ -885,7 +894,8 @@
     @include position(absolute, 50% 0 null null);
     margin-top: -16px;
     text-decoration: none;
-    transition: background-color .25s ease;
+    transition: all .25s ease;
+    opacity: 0;
 
     &:hover {
       background: darken($blue, 10);
@@ -1140,6 +1150,8 @@
 }
 
 .selection-checkboxes {
+  margin-left: 50px;
+
   @media only screen and (min-width: $tablet-width + 1px) {
     width: 50%;
     margin-top: -15px;

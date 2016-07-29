@@ -118,7 +118,7 @@
       </div>
     </div>
 
-    <div class="text-center">
+    <div class="text-right">
       <a href="" class="btn black-btn h33btn p12btn s14">Подобрать</a>
     </div>
   </div>

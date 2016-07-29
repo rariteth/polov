@@ -20,14 +20,16 @@
 
 <?php $this->renderPartial('section/_top_block', $_data_);?>
 
-<div class="black-body normal-m">
+<div class="blue-pattern-body">
   <div class="wrapper">
     <div class="bike-categories-list">
 
       <?php foreach($typeMenu as $item) {?>
         <div class="category">
           <div class="group">
-            <a href="<?php echo $item['normalizedUrl'];?>" class="category--icon"><img src="<?php echo $item['icon'];?>" alt="" /></a>
+            <?php if ( $item['icon'] != '/i/sp.gif' ) { ?>
+              <a href="<?php echo $item['normalizedUrl'];?>" class="category--icon"><img src="<?php echo $item['icon'];?>" alt="" /></a>
+            <?php } ?>
             <div class="category--caption-block">
               <div class="inner">
                 <div class="category--caption"><a href="<?php echo $item['normalizedUrl'];?>"><?php echo $item['label'];?></a></div>
@@ -77,7 +79,7 @@
 </script>
 
 <?php if( !empty($categories) ) { ?>
-  <div class="wrapper level-1-paddings normal-m mobile-m0 mobile-toggler js-mobile-toggler">
+  <div class="wrapper level-1-paddings mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
     <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Популярные бренды</div>
 
     <div class="brands-carousel mobile-toggler--body">
@@ -93,7 +95,7 @@
 <?php } ?>
 
 <?php if( !empty($tags) ) {?>
-<div class="wrapper normal-m mobile-m0 mobile-toggler js-mobile-toggler">
+<div class="wrapper mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
   <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Часто спрашиваемые</div>
 
   <div class="mobile-toggler--body">

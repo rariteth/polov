@@ -109,6 +109,14 @@
   margin-bottom: 2rem;
 }
 
+.top-normal-m {
+  margin-top: 1rem;
+}
+
+.normal-p {
+  padding-bottom: 1rem;
+}
+
 @media only screen and (max-width: $mobile-width) {
   .mobile-m0 {
     margin-bottom: 0;
@@ -172,6 +180,10 @@
 
 .black-body {
   background: $black;
+}
+
+.blue-pattern-body {
+  background: url(/i/blue-pattern.png);
 }
 
 @media only screen and (max-width: $mobile-width) {

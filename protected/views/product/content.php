@@ -20,7 +20,7 @@
 
 <?php if( !empty($banners) ) { ?>
 <div class="not-mobile index-action-links normal-m">
-  <div class="wrapper group">
+  <div class="wrapper group js-catalogue-actions-slider">
     <?php foreach($banners as $i => $banner) { ?>
     <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
       <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>

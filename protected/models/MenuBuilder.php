@@ -155,7 +155,7 @@ class MenuBuilder
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
         $menuItem = $this->buildTypeItem($item);
-        $menuItem['label'] = '<img src="'.$menuItem['icon'].'"><br><span>'.$menuItem['label'].'</span>';
+        $menuItem['label'] = '<span class="menu-icon frames-31"><img src="'.$menuItem['icon'].'"></span><span>'.$menuItem['label'].'</span>';
         $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }

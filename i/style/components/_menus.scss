@@ -423,7 +423,17 @@
             background: transparent;
           }
 
-          span {
+          .menu-icon {
+            display: block;
+            height: 60px;
+            overflow: hidden;
+
+            img {
+              position: relative;
+            }
+          }
+
+          span:not(.menu-icon) {
             position: absolute;
             left: 0;
             top: 100%;

@@ -62,6 +62,11 @@ class Product extends FActiveRecord
    */
   protected $reminderList;
 
+  /**
+   * @var UserRemainderList
+   */
+  protected $userReminderList;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -208,13 +213,30 @@ class Product extends FActiveRecord
     if( !isset($this->reminderList) )
     {
       $remainderManager = new RemainderManager();
-      $this->reminderList = $remainderManager->createByOffers($this->getOffers(false));
+      $this->reminderList = $remainderManager->createRemainderListByOffers($this->getOffers(false));
     }
 
     if( $this->reminderList->isEmpty() )
       return null;
 
     return $this->reminderList;
+  }
+
+  public function getUserRemainderList()
+  {
+    if( !$this->isSetOffers() )
+      return null;
+
+    if( !isset($this->userReminderList) )
+    {
+      $remainderManager = new RemainderManager();
+      $this->userReminderList = $remainderManager->createUserRemainderListByOffers($this->getOffers(false));
+    }
+
+    if( $this->userReminderList->isEmpty() )
+      return null;
+
+    return $this->userReminderList;
   }
 
   public function isCreditAvailable()

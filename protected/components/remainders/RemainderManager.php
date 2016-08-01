@@ -44,11 +44,38 @@ class RemainderManager
    *
    * @return RemainderList
    */
-  public function createByOffers(array $offers, $refresh = false)
+  public function createRemainderListByOffers(array $offers, $refresh = false)
+  {
+    $remainderList = new RemainderList();
+
+    $this->fillRemainderList($remainderList, $offers, $refresh);
+
+    return $remainderList;
+  }
+
+  /**
+   * @param array $offers
+   * @param bool $refresh
+   *
+   * @return UserRemainderList
+   */
+  public function createUserRemainderListByOffers(array $offers, $refresh = false)
+  {
+    $remainderList = new UserRemainderList();
+
+    $this->fillRemainderList($remainderList, $offers, $refresh);
+
+    return $remainderList;
+  }
+
+  public function setRemindersForOffers(array $offers)
+  {
+    $this->getRemainders($offers);
+  }
+
+  protected function fillRemainderList(RemainderList $remainderList, $offers, $refresh)
   {
     $remaindersGroup = $this->getRemainders($offers, $refresh);
-
-    $remainderList = new RemainderList();
 
     foreach($offers as $offer)
     {
@@ -60,13 +87,6 @@ class RemainderManager
         $remainderList->add(new Remainder($remainder['amount'], $offer, $this->warehousesList[$remainder['warehouse_sync_id']]));
       }
     }
-
-    return $remainderList;
-  }
-
-  public function setRemindersForOffers(array $offers)
-  {
-    $this->getRemainders($offers);
   }
 
   protected function getRemainders(array $offers, $refresh = false)
@@ -86,7 +106,12 @@ class RemainderManager
     $warehousesList = array();
     foreach($this->dao->getWarehousesByAttributes(array()) as $warehouseData)
     {
-      $warehouse = new Warehouse($warehouseData['sync_id'], $warehouseData['name']);
+      $warehouse = new Warehouse(
+        $warehouseData['sync_id'],
+        $warehouseData['name'],
+        $warehouseData['name_site'],
+        $warehouseData['show_on_user_table']
+      );
       $warehousesList[$warehouse->getId()] = $warehouse;
     }
 

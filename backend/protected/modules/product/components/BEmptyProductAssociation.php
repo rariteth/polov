@@ -9,6 +9,6 @@ class BEmptyProductAssociation extends BAssociation
 {
   public function getChecked($parameters)
   {
-    return  false;
+    return false;
   }
 }

@@ -165,7 +165,7 @@ class ProductList extends BaseList
     {
       $productOffers = Arr::get($groupedOffers, $product->id, array());
       $product->setOffers($productOffers);
-      $product->setRemainderList($remainderManager->createByOffers($productOffers));
+      $product->setRemainderList($remainderManager->createRemainderListByOffers($productOffers));
     }
 
     $this->setOfferParameters($offers);

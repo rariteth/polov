@@ -37,7 +37,8 @@ class OrderPaymentType extends FActiveRecord
 
   public function getLabel()
   {
-    $html = '<span class="item--icon"><img src="/i/pay-icon-'.$this->id.'.png" alt=""></span>';
+    $html = '';
+    //$html .= '<span class="item--icon"><img src="/i/pay-icon-'.$this->id.'.png" alt=""></span>';
     $html .= '<span class="item--name bb">'.$this->name.'</span>';
     //$html .= '<div class="item--text">'.$this->notice.'</div>';
     $html .= '<a href="#payment-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';

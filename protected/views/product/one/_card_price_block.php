@@ -71,99 +71,92 @@
         </div>
       </div>
 
-      <div class="normal-m s14">
-        <span class="green">Забрать самому:</span> <a href="#availability-popup" class="js-overlay">Наличие в магазинах</a>
+      <?php if( $model->getUserRemainderList() ) { ?>
+        <div class="normal-m s14">
+          <a href="#availability-popup" class="js-overlay">Наличие в магазинах</a>
 
-        <div class="popup availability-popup" id="availability-popup">
-          <span class="popup--close js-popup-close"></span>
+          <div class="popup availability-popup" id="availability-popup">
+            <span class="popup--close js-popup-close"></span>
 
-          <div class="popup--caption">
-            Наличие <span class="uppercase">велосипед GT Aggressor Expert Stinger TOLe6' велосипед GT Aggressor Expert Stinger Toledo 26' (HYDR) (2015)</span> в магазинах Sportiv
+            <div class="popup--caption">
+              Наличие <span class="uppercase"><?php echo $model->getHeader();?></span> в магазинах Sportiv
+            </div>
+
+            <table class="availability-table">
+              <tr class="product-card--sizes">
+                <th></th>
+                <?php foreach($model->getUserRemainderList()->getOffers() as $offer) {?>
+                  <th>
+                    <?php echo $offer->getShortName();?>
+                    <?php /*
+                      <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+                    */?>
+                  </th>
+                <?php }?>
+              </tr>
+              <?php foreach($model->getUserRemainderList()->getWarehouses() as $warehouse) {?>
+              <tr>
+                <td class="shop-name eshop">
+                  <?php echo $warehouse->getSiteName();?>
+                </td>
+                <?php foreach($model->getUserRemainderList()->getOffers() as $offer) {?>
+                  <td><?php if( $model->getUserRemainderList()->isAvailable($warehouse, $offer) ) {?><span class="avail"></span><?php }?></td>
+                <?php }?>
+              </tr>
+              <?php }?>
+              <?php /*
+              <tr>
+                <td class="shop-name">
+                  Магазин Sportiv<br />
+                  на Орджоникидзе, д. 11, стр. 2
+                </td>
+                <td></td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="shop-name">
+                  Магазин Sportiv<br />
+                  на Ленинском проспекте, д. 11, стр. 2
+                </td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="shop-name">
+                  Магазин Sportiv в Воронеже
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td class="shop-name stock">
+                  Склад Sportiv<br />
+                  на Варшавском шоссе
+                </td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+                <td></td>
+                <td><span class="avail"></span></td>
+                <td></td>
+              </tr>
+            */ ?>
+            </table>
           </div>
-
-          <table class="availability-table">
-            <tr class="product-card--sizes">
-              <th></th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-              <th>
-                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-              </th>
-            </tr>
-            <tr>
-              <td class="shop-name eshop">
-                Интернет-магазин
-              </td>
-              <td><span class="avail"></span></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td class="shop-name">
-                Магазин Sportiv<br />
-                на Орджоникидзе, д. 11, стр. 2
-              </td>
-              <td></td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td class="shop-name">
-                Магазин Sportiv<br />
-                на Ленинском проспекте, д. 11, стр. 2
-              </td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td class="shop-name">
-                Магазин Sportiv в Воронеже
-              </td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td class="shop-name stock">
-                Склад Sportiv<br />
-                на Варшавском шоссе
-              </td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-              <td></td>
-              <td><span class="avail"></span></td>
-              <td></td>
-            </tr>
-          </table>
         </div>
-      </div>
+      <?php  }?>
 
       <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">

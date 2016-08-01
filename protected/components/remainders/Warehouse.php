@@ -13,11 +13,14 @@ class Warehouse
 
   protected $name;
 
-  public function __construct($id, $name, $siteName = '')
+  protected $showOnUserTable;
+
+  public function __construct($id, $name, $siteName = '', $showOnUserTable = 0)
   {
     $this->id = $id;
     $this->name = $name;
     $this->siteName = $siteName;
+    $this->showOnUserTable = $showOnUserTable;
   }
 
   public function getId()
@@ -28,5 +31,15 @@ class Warehouse
   public function getName()
   {
     return $this->name;
+  }
+
+  public function getSiteName()
+  {
+    return !empty($this->siteName) ? $this->siteName : $this->getName();
+  }
+
+  public function isShowOnUserTable()
+  {
+    return $this->showOnUserTable;
   }
 }

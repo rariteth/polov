@@ -35,7 +35,7 @@ class BOfferController extends BController
       $model->getRemainderManager()->setRemindersForOffers($offers);
       foreach($offers as $offer)
       {
-        $offer->setRemainderList($model->getRemainderManager()->createByOffers(array($offer)));
+        $offer->setRemainderList($model->getRemainderManager()->createRemainderListByOffers(array($offer)));
       }
     });
 

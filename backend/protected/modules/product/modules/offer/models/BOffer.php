@@ -120,7 +120,7 @@ class BOffer extends BActiveRecord
   {
     if( is_null($this->remainderList) )
     {
-      $this->setRemainderList($this->getRemainderManager()->createByOffers(array($this)));
+      $this->setRemainderList($this->getRemainderManager()->createRemainderListByOffers(array($this)));
     }
 
     return $this->remainderList;

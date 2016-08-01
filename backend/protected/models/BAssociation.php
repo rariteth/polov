@@ -107,8 +107,10 @@ class BAssociation extends BActiveRecord
 
     if( isset($data['srcId']) )
     {
-      $data['src_id'] = Arr::cut($data, 'srcId');
+      $data['src_id'] = Arr::get($data, 'srcId');
     }
+
+    unset($data['srcId']);
 
     return CHtml::listData(self::model()->findAllByAttributes($data), 'dst_id', 'dst_id');
   }

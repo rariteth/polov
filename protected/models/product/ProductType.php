@@ -11,6 +11,7 @@
  * @property string  $url
  * @property string  $name
  * @property string  $notice
+ * @property integer $icon_frame
  *
  * @property ProductSection $section
  * @property FActiveImage $image

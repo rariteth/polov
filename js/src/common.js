@@ -327,6 +327,27 @@
     });
   });
 
+  $('.js-catalogue-actions-slider').each(function() {
+    if ( !IS_MOBILE_WIDTH() && !IS_TABLET_WIDTH() ) return;
+
+    var $self = $(this);
+
+    var tos = $self.tosrus({
+      effect: 'slide',
+      slides: {
+        visible: 1
+      },
+      autoplay: {
+        play: true,
+        timeout: 7500
+      },
+      infinite: true,
+      pagination: {
+        add: true
+      }
+    });
+  });
+
 
   // Scrolling to top
   // ----------------

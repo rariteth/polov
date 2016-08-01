@@ -301,6 +301,10 @@
         padding-left: 10px;
       }
 
+      @media only screen and (max-width: $mobile-width) {
+        padding-left: 25px;
+      }
+
       &:hover {
         background: #222;
         color: $blue;
@@ -611,7 +615,7 @@ body.menu-is-visible {
 // Breadcrumbs
 
 .breadcrumbs {
-  font-size: .83rem;
+  font-size: .77rem;
   line-height: 1.5;
 
   li {
@@ -638,7 +642,8 @@ body.menu-is-visible {
 
   a {
     text-decoration: none;
-    border-bottom: 3px solid $blue;
+    // border-bottom: 3px solid $blue;
+    color: $blue;
 
     &:hover {
       color: $black;
@@ -724,6 +729,10 @@ body.menu-is-visible {
     text-decoration: none;
     border-bottom: 3px solid $blue;
     margin-bottom: .5rem;
+
+    &.active {
+      color: $blue;
+    }
   }
 }
 

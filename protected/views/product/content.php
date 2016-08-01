@@ -14,13 +14,13 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m"><?php if( isset($model->icon) ) {?><img src="<?php echo $model->iconImage;?>"/><?php }?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m section-caption"><?php if( isset($model->icon) ) {?><img src="<?php echo $model->iconImage;?>"/><?php }?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
   <?php if( $model instanceof ProductType) $this->renderPartial('section/_type_menu', array('typeMenu' => $this->getMenuBuilder()->getTypeMenu($model->section->id), 'typeId' => $model->id));?>
 </div>
 
 <?php if( !empty($banners) ) { ?>
 <div class="not-mobile index-action-links normal-m">
-  <div class="wrapper group">
+  <div class="wrapper group js-catalogue-actions-slider">
     <?php foreach($banners as $i => $banner) { ?>
     <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
       <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>

@@ -83,7 +83,20 @@
         </form>
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
+        <a href="#phones-popup" class="header--block header--mobile-phone-link js-overlay"></a>
         <a href="<?php echo $this->createUrl('compare/index')?>" class="header--block header--compare-link"></a>
+
+        <div class="popup phones-popup" id="phones-popup">
+          <span class="popup--close js-popup-close"></span>
+
+          <?php foreach(ViewHelper::phones() as $phone) {?>
+            <div>
+              <a href="tel:<?php echo $phone->getClearPhone();?>">
+                <span class="phone-code"><?php echo $phone->value;?></span><?php echo $phone->description;?>
+              </a>
+            </div>
+          <?php }?>
+        </div>
 
         <?php $this->renderOverride('_basket_header');?>
       </div>

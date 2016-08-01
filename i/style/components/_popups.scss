@@ -55,6 +55,21 @@
 }
 
 
+// Phones popup
+
+.phones-popup {
+  padding: 20px 50px 20px 30px;
+
+  div + div {
+    margin-top: .5rem;
+  }
+
+  a {
+    font-weight: bold;
+  }
+}
+
+
 // Features popup
 
 .product-features-popup {

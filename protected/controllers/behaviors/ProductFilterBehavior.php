@@ -77,14 +77,6 @@ class ProductFilterBehavior extends SBehavior
     ));
 
     $this->filter->addElement(array(
-      'id'          => 'type_id',
-      'label'       => 'Подраздел',
-      'position'    => 60,
-      'type'        => 'checkbox',
-      'itemLabels'  => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
-    ));
-
-    $this->filter->addElement(array(
       'id'          => self::FILTER_PRICE,
       'label'       => 'Цена руб.',
       'position'    => 10,

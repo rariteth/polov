@@ -14,6 +14,7 @@
  * @property string  $name
  * @property string  $notice
  * @property integer $visible
+ * @property integer $icon_frame
  *
  * @mixin BTreeAssignmentBehavior
  */
@@ -24,7 +25,7 @@ class BProductType extends BProductStructure
     return array(
       array('url', 'unique'),
       array('url, name', 'required'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
+      array('position, visible, icon_frame', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
       array('notice', 'safe'),
     );
@@ -42,6 +43,8 @@ class BProductType extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parent_id' => 'Раздел',
+      'icon' => 'Иконка',
+      'icon_frame' => 'Число кадров анимации иконки'
     ));
   }
 

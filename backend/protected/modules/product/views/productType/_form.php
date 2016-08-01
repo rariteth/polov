@@ -30,6 +30,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->uploadRow($model, 'icon', false)?>
 
+  <?php echo $form->textFieldRow($model, 'icon_frame')?>
+
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>

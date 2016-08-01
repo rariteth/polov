@@ -14,7 +14,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m section-caption"><?php if( isset($model->icon) ) {?><img src="<?php echo $model->iconImage;?>"/><?php }?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showIcon($model)?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
   <?php if( $model instanceof ProductType) $this->renderPartial('section/_type_menu', array('typeMenu' => $this->getMenuBuilder()->getTypeMenu($model->section->id), 'typeId' => $model->id));?>
 </div>
 
@@ -37,15 +37,15 @@
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
       <?php if( !empty($left_banners) ) { ?>
-      <?php foreach($left_banners as $banner) { ?>
-        <?php if( !empty($banner->code) ) {?>
-          <?php echo $banner->code;?>
-        <?php } else { ?>
-          <div class="m20 not-mobile">
-            <?php $banner->render();?>
-          </div>
+        <?php foreach($left_banners as $banner) { ?>
+          <?php if( !empty($banner->code) ) {?>
+            <?php echo $banner->code;?>
+          <?php } else { ?>
+            <div class="m20 not-mobile">
+              <?php $banner->render();?>
+            </div>
+          <?php } ?>
         <?php } ?>
-      <?php } ?>
       <?php } ?>
 
     </aside>

@@ -8,7 +8,7 @@
  *
  * Пример использования:
  * $this->widget('SearchWidget', array(
- *   'htmlOptions' => array(
+ *   'inputOptions' => array(
  *     'class' => 'inp',
  *     'title' => 'поиск...'
  *   )
@@ -22,14 +22,14 @@ class SearchWidget extends CWidget
 
   public $url;
 
-  public $htmlOptions = array();
+  public $inputOptions = array();
 
   public function init()
   {
-    if( isset($this->htmlOptions['id']) )
-      $this->id = $this->htmlOptions['id'];
+    if( isset($this->inputOptions['id']) )
+      $this->id = $this->inputOptions['id'];
     else
-      $this->htmlOptions['id'] = $this->id;
+      $this->inputOptions['id'] = $this->id;
 
     if( !isset($this->url) )
       $this->url = Yii::app()->createUrl('search/predictive');
@@ -40,7 +40,7 @@ class SearchWidget extends CWidget
     $this->registerPredictiveSearchScript();
 
     echo CHtml::hiddenField('searchid', Yii::app()->params['yandexSearchId']);
-    echo CHtml::searchField($this->name, $this->value, $this->htmlOptions);
+    echo CHtml::searchField($this->name, $this->value, $this->inputOptions);
   }
 
   private function registerPredictiveSearchScript()

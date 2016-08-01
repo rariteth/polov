@@ -260,4 +260,12 @@ class ViewHelper
   {
     return Info::model()->findByPk(Info::USER_AGREEMENT_ID)->content;
   }
+
+  public static function showIcon(FActiveRecord $model)
+  {
+    if( empty($model->icon) )
+      return;
+
+    echo CHtml::image($model->iconImage->__toString());
+  }
 }

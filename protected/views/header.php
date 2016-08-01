@@ -69,8 +69,16 @@
           <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
         </div>
 
-        <form class="header--block header--search" action="/" method="post">
-          <input type="text" class="inp" placeholder="Я ищу..." />
+        <form class="header--block header--search" action="/search/" method="post">
+          <?php
+          $this->widget('SearchWidget', array(
+            'inputOptions' => array(
+              'class' => 'inp',
+              'placeholder' => 'Я ищу...',
+              'title' => 'Поиск товара...',
+            )
+          ));
+          ?>
           <input type="submit" class="search-submit" />
         </form>
 

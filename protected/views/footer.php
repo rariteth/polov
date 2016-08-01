@@ -23,7 +23,7 @@
       <form action="/search/" method="get" class="footer--search">
         <?php
           $this->widget('SearchWidget', array(
-            'htmlOptions' => array(
+            'inputOptions' => array(
               'class' => 'inp'
             )
           ));

@@ -75,19 +75,6 @@ class BProductStructure extends BActiveRecord
     !empty($this->visible) ? $this->setVisible($pk) : $this->unsetVisible($pk);
   }
 
-  /**
-   * Сортировать по названияю
-   *
-   * @return $this
-   */
-  public function name()
-  {
-    $alias = $this->getTableAlias(false, false);
-    $this->getDbCriteria()->order = $alias.'.name';
-
-    return $this;
-  }
-
   protected function beforeSave()
   {
     $model = $this->findByPk($this->getPrimaryKey());

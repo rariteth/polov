@@ -15,7 +15,7 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
-    array('name' => 'parent_id', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => CHtml::listData($model->getParents(), 'id', 'name')),
+    array('name' => 'parent_id', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => $model->getParentListData()),
     array(
       'name' => 'BProductGroup',
       'header' => 'Группы',

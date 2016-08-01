@@ -122,13 +122,41 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
     $this->getModel()->delete();
   }
 
-  public function getParents()
+  /**
+   * @param string $orderBy
+   *
+   * @return BProductStructure[]
+   */
+  public function getParents($orderBy = 'name')
+  {
+    $criteria = new CDbCriteria();
+
+    /**
+     * @var BProductStructure $model
+     */
+    $model = new $this->parentModel;
+
+    if( !empty($orderBy) && $model->tableSchema->getColumn($orderBy) )
+      $criteria->order = $model->getTableAlias(false, false).'.'.$orderBy;
+
+    return $model->findAll($criteria);
+  }
+
+  /**
+   * @param string $key
+   * @param string $value
+   * @param CDbCriteria|null $criteria
+   *
+   * @return array
+   */
+  public function getParentListData($key = 'id', $value = 'name', CDbCriteria $criteria = null)
   {
     /**
      * @var BProductStructure $model
      */
     $model = new $this->parentModel;
-    return $model->findAll();
+
+    return $model::listData($key, $value, $criteria);
   }
 
   private function initAttributes()

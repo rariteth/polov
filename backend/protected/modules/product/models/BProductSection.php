@@ -17,6 +17,8 @@
  * @property integer $visible
  *
  * @property BProductAssignment[] $productAssignments
+ *
+ * @mixin BTreeAssignmentBehavior
  */
 class BProductSection extends BProductStructure
 {

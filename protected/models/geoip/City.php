@@ -21,9 +21,10 @@ class City extends FActiveRecord
     );
   }
 
-  public function showDefault()
+  public function defaultCityScope()
   {
-    $this->getDbCriteria()->order = 'IF(t.id = '.Yii::app()->location->id.', 0, 1), name';
+    $this->specialSortScope();
+
     $this->getDbCriteria()->addCondition('g.show_default = :show_default OR t.id = :id');
     $this->getDbCriteria()->params = Arr::mergeAssoc($this->getDbCriteria()->params, array(
       ':show_default' => 1,
@@ -33,7 +34,7 @@ class City extends FActiveRecord
     return $this;
   }
 
-  public function allDefault()
+  public function specialSortScope()
   {
     $this->getDbCriteria()->order = 'IF(t.id = '.Yii::app()->location->id.', 0, 1), name';
 

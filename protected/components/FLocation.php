@@ -17,6 +17,8 @@ class FLocation extends CComponent
 
   private $defaultCities;
 
+  private $groupedCities;
+
   public function init()
   {
     if( Yii::app()->params['mode'] == 'console' )
@@ -75,11 +77,37 @@ class FLocation extends CComponent
   {
     if( $this->defaultCities == null )
     {
-      $cities = City::model()->showDefault()->findAll();
+      $cities = City::model()->defaultCityScope()->findAll();
       $this->defaultCities = Arr::divide($cities, 4);
     }
 
     return $this->defaultCities;
+  }
+
+  public function getCitiesGroupedByLetter()
+  {
+    if( $this->groupedCities == null )
+    {
+      $criteria = new CDbCriteria();
+      $criteria->order = 'name';
+
+      foreach(City::model()->specialSortScope()->findAll($criteria) as $city)
+      {
+        $letter = Utils::ucfirst(substr($city->name, 0, 2));
+        $index = Utils::ordUtf8($letter);
+        if( !isset($this->groupedCities[$index]) )
+        {
+          $this->groupedCities[$index] = array(
+            'id' => $index,
+            'letter' => $letter,
+            'cities' => array()
+          );
+        }
+        $this->groupedCities[$index]['cities'][$city->id] = $city->name;
+      }
+    }
+
+    return $this->groupedCities;
   }
 
   private function resolve($ip)

@@ -362,4 +362,11 @@ class Utils
     set_time_limit($timeLimitMinutes * 60);
     ignore_user_abort($ignoreUserAbort);
   }
+
+  public static function ordUtf8($letter)
+  {
+    list(, $ord) = unpack('N', mb_convert_encoding($letter, 'UCS-4BE', 'UTF-8'));
+
+    return $ord;
+  }
 }

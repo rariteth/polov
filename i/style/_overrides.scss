@@ -24,6 +24,19 @@
     padding: 5px;
     background: $white;
   }
+
+  &.city-autocomplete {
+    z-index: 10000;
+    background: rgba($white, .85);
+
+    a {
+      padding: .5rem 1rem;
+
+      &:hover {
+        color: $blue;
+      }
+    }
+  }
 }
 .ui-menu {
   .ui-menu-item {

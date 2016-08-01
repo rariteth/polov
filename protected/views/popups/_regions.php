@@ -69,6 +69,9 @@
         },
         select: function( event, ui ) {
           changeRegion(ui.item.id);
+        },
+        open: function(event, ui) {
+          $(this).autocomplete('widget').addClass('city-autocomplete');
         }
       });
 

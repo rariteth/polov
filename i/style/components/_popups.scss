@@ -249,10 +249,7 @@
         display: inline-block;
         vertical-align: top;
         max-width: calc(24% - 4rem);
-
-        + .column {
-          margin-left: 4rem;
-        }
+        margin-right: 4rem;
       }
 
       @media only screen and (max-width: $mobile-width) {

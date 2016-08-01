@@ -145,6 +145,145 @@
 }
 
 
+// Region choice
+
+.region-choice-popup {
+  background: rgba($black, .85);
+  color: $white;
+  padding: 1rem 0;
+  @include position(fixed, 0 0 0 0);
+  left: 0 !important;
+  top: 0 !important;
+  border: none;
+  max-width: none;
+
+  @media only screen and (max-width: $mobile-width) {
+    overflow: auto;
+  }
+
+  .wrapper {
+    position: relative;
+  }
+
+  .popup--close {
+    @include size(70px);
+    background: url(/i/close-cross-big-white.png) no-repeat 50%;
+  }
+
+  .region-choice-form {
+    width: 630px;
+    max-width: calc(100% - 70px);
+    position: relative;
+    margin-bottom: 48px;
+
+    .inp {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid $white;
+      color: $white;
+      line-height: 62px;
+      line-height: 49px;
+      padding-right: 40px;
+    }
+
+    .btn {
+      @include position(absolute, 0 0 null null);
+      @include size(40px 62px);
+      background: url(/i/icon-enter.png) no-repeat 50%;
+      font-size: 0;
+    }
+  }
+
+  .alphabet-filter {
+    .letter {
+      display: inline-block;
+      @include size(33px);
+      line-height: 33px;
+      font-size: .88rem;
+      text-align: center;
+      cursor: pointer;
+      color: $white;
+      text-decoration: none;
+
+      &.active {
+        background: $white;
+        color: $black;
+      }
+    }
+  }
+
+  .cities-list-short {
+    li {
+      display: inline-block;
+      list-style: none;
+    }
+
+    a {
+      display: inline-block;
+      color: $blue;
+      font-size: 1.66rem;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      margin-right: 2.6rem;
+      font-weight: $light;
+
+      &:hover {
+        color: $white;
+      }
+    }
+  }
+
+  .cities-list-full {
+    position: relative;
+
+    @media only screen and (min-width: $mobile-width + 1px) {
+      max-height: calc(100vh - 400px);
+    }
+
+    li {
+      list-style: none;
+    }
+
+    .column {
+      @media only screen and (min-width: $mobile-width + 1px) {
+        display: inline-block;
+        vertical-align: top;
+        max-width: calc(24% - 4rem);
+
+        + .column {
+          margin-left: 4rem;
+        }
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        + .column {
+          margin-top: 2rem;
+        }
+      }
+
+      > ul > li {
+        + li {
+          margin-top: 1.2rem;
+        }
+
+        li {
+          margin-top: .5rem;
+        }
+      }
+    }
+
+    a {
+      color: $white;
+      text-decoration: none;
+
+      &:hover {
+        color: $blue;
+      }
+    }
+  }
+}
+
+
 // Tooltips
 
 .css-tooltip {

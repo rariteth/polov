@@ -149,6 +149,7 @@
 
 .user-city--current {
   color: $blue;
+  cursor: pointer;
 
   &:hover {
     color: $white;

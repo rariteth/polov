@@ -70,6 +70,101 @@
           </div>
         </div>
       </div>
+
+      <div class="normal-m s14">
+        <span class="green">Забрать самому:</span> <a href="#availability-popup" class="js-overlay">Наличие в магазинах</a>
+
+        <div class="popup availability-popup" id="availability-popup">
+          <span class="popup--close js-popup-close"></span>
+
+          <div class="popup--caption">
+            Наличие <span class="uppercase">велосипед GT Aggressor Expert Stinger TOLe6' велосипед GT Aggressor Expert Stinger Toledo 26' (HYDR) (2015)</span> в магазинах Sportiv
+          </div>
+
+          <table class="availability-table">
+            <tr class="product-card--sizes">
+              <th></th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+              <th>
+                <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
+              </th>
+            </tr>
+            <tr>
+              <td class="shop-name eshop">
+                Интернет-магазин
+              </td>
+              <td><span class="avail"></span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="shop-name">
+                Магазин Sportiv<br />
+                на Орджоникидзе, д. 11, стр. 2
+              </td>
+              <td></td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="shop-name">
+                Магазин Sportiv<br />
+                на Ленинском проспекте, д. 11, стр. 2
+              </td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="shop-name">
+                Магазин Sportiv в Воронеже
+              </td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="shop-name stock">
+                Склад Sportiv<br />
+                на Варшавском шоссе
+              </td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+              <td></td>
+              <td><span class="avail"></span></td>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
       <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">
           <div class="product-card--sizes-label light m5">Выберите размер рамы:</div>

@@ -284,6 +284,80 @@
 }
 
 
+// Availability popup
+
+.availability-popup {
+  max-width: 100%;
+
+  .popup--caption {
+    border-bottom: 2px solid $blue;
+    margin-right: 50px;
+    padding: 0 0 7px 7px;
+    margin-bottom: 12px;
+    max-width: 850px;
+  }
+
+  .availability-table {
+    tr {
+      display: table-row;
+    }
+
+    th {
+      padding: 7px;
+      border-right: 1px solid #cecece;
+    }
+
+    td {
+      border: 2px solid #cecece;
+      border-left-width: 1px;
+      border-right-width: 1px;
+      padding: 25px;
+    }
+
+    tr td:first-child {
+      border-left: none;
+
+      ~ td {
+        text-align: center;
+      }
+    }
+
+    .avail {
+      display: inline-block;
+      @include size(38px 22px);
+      background: url(/i/check-big.png) no-repeat 50%;
+    }
+
+    .shop-name {
+      padding-left: 65px;
+      background: url(/i/shop-icon.png) no-repeat 8px 50%;
+
+      &.eshop {
+        background-image: url(/i/shop-icon-green.png);
+      }
+
+      &.stock {
+        background-image: url(/i/shop-icon-gray.png);
+      }
+    }
+
+    .size {
+      width: auto;
+      text-align: center;
+
+      &:before {
+        top: 50%;
+        margin-top: -9px;
+      }
+
+      span {
+        display: block;
+      }
+    }
+  }
+}
+
+
 // Tooltips
 
 .css-tooltip {

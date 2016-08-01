@@ -72,12 +72,6 @@
       </div>
       <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">
-          <a href="#size-table" class="js-overlay">Таблица размелов</a>
-
-          <div id="size-table" class="popup">
-            <span>Таблица размеров</span><span class="popup--close js-popup-close"></span>
-            <div><?php echo $this->textBlock('size_table');?></div>
-          </div>
           <div class="product-card--sizes-label light m5">Выберите размер рамы:</div>
           <div class="tabs-content">
             <div class="tabs-panel" id="sizes-tab-1">
@@ -101,6 +95,12 @@
               <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
             </div>
             */?>
+          </div>
+
+          <a href="#size-table" class="js-overlay">Таблица размеров</a>
+          <div id="size-table" class="popup">
+            <span>Таблица размеров</span><span class="popup--close js-popup-close"></span>
+            <div><?php echo $this->textBlock('size_table');?></div>
           </div>
         </div>
       <?php }?>

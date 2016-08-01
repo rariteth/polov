@@ -799,6 +799,18 @@
   }
 }
 
+$durations: 8, 10, 11, 15, 16, 18, 19, 31;
+
+@each $duration in $durations {
+  @include keyframes(icon-animation-#{$duration}) {
+    0% { top: 0 }
+    @for $i from 1 through $duration {
+      $percent: round( 100% / $duration * $i );
+      #{$percent} { top: #{$i * -60px} }
+    }
+  }
+}
+
 .bike-categories-list {
   text-align: justify;
   line-height: 0;
@@ -852,8 +864,10 @@
     height: 60px;
     line-height: 60px;
     float: left;
+    overflow: hidden;
 
     img {
+      position: relative;
       vertical-align: middle;
     }
 
@@ -923,6 +937,31 @@
   }
 }
 
+.section-icon {
+  display: inline-block;
+  vertical-align: middle;
+  height: 60px;
+  margin-right: 1rem;
+  margin-top: -.5rem;
+  overflow: hidden;
+
+  img {
+    position: relative;
+  }
+}
+
+.bike-categories-list .category:hover .category--icon,
+.category-details .category--icon:hover,
+.dropdown.pics-menu a:hover .menu-icon,
+.section-caption:hover .section-icon {
+  &.frames-31 {
+    img {
+      @include animation(icon-animation-31 3s infinite step-end);
+    }
+  }
+}
+
+
 .category-details {
   width: $wrapper-width;
   max-width: 100%;
@@ -944,8 +983,10 @@
     -moz-flex-shrink: 0;
     -webkit-flex-shrink: 0;
     flex-shrink: 0;
+    overflow: hidden;
 
     img {
+      position: relative;
       vertical-align: middle;
     }
   }
@@ -1285,10 +1326,10 @@
   }
 }
 
-.section-caption {
-  img {
-    vertical-align: middle;
-    margin-right: 1rem;
-    margin-top: -.5rem;
-  }
-}
+// .section-caption {
+//   img {
+//     vertical-align: middle;
+//     margin-right: 1rem;
+//     margin-top: -.5rem;
+//   }
+// }

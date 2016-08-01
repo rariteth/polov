@@ -28,7 +28,7 @@
         <div class="category">
           <div class="group">
             <?php if ( $item['icon'] != '/i/sp.gif' ) { ?>
-              <a href="<?php echo $item['normalizedUrl'];?>" class="category--icon"><img src="<?php echo $item['icon'];?>" alt="" /></a>
+              <a href="<?php echo $item['normalizedUrl'];?>" class="category--icon frames-31"><img src="<?php echo $item['icon'];?>" alt="" /></a>
             <?php } ?>
             <div class="category--caption-block">
               <div class="inner">

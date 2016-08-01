@@ -9,7 +9,7 @@
 ?>
   <div class="category-details--top">
     <?php $url = $this->createUrl('product/type', array('partition' => $model->section->partition->url, 'type' => $model->url));?>
-    <a href="<?php echo $url;?>" class="category--icon"><img src="<?php echo $model->iconImage;?>" alt="" /></a>
+    <a href="<?php echo $url;?>" class="category--icon frames-31"><img src="<?php echo $model->iconImage;?>" alt="" /></a>
     <div class="category--caption-block">
       <div class="inner">
         <div class="category--caption"><a href="<?php echo $url;?>"><?php echo $model->name;?></a></div>

@@ -39,7 +39,7 @@ class SearchWidget extends CWidget
   {
     $this->registerPredictiveSearchScript();
 
-    echo CHtml::hiddenField('searchid', Yii::app()->params['yandexSearchId']);
+    //echo CHtml::hiddenField('searchid', Yii::app()->params['yandexSearchId']);
     echo CHtml::searchField($this->name, $this->value, $this->inputOptions);
   }
 

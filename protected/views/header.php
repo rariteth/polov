@@ -69,7 +69,7 @@
           <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
         </div>
 
-        <form class="header--block header--search" action="/search/" method="post">
+        <form class="header--block header--search" action="/search/" method="get">
           <?php
           $this->widget('SearchWidget', array(
             'inputOptions' => array(

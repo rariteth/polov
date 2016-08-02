@@ -28,13 +28,13 @@
 
       var changeRegion = function(id) {
         $.mouseLoader(true);
-        $.post(changeRegionUrl, {'id' : id}, function(resp){
+        $.post(changeRegionUrl, {'id' : id}, function(resp) {
           if( resp.status == 'OK' )
             location.reload();
         }, 'json');
       };
 
-      $('a.city-item').on('click', function(e){
+      $('a.city-item').on('click', function(e) {
         e.preventDefault();
         changeRegion($(this).data('id'));
       });
@@ -86,8 +86,13 @@
 
       $('body').on('click', '.change-region-button', function(e) {
         e.preventDefault();
+
+        debugger;
         if( $(this).prop('disabled') || !$(this).data('id') )
           return;
+
+        console.log('12323454');
+
 
         changeRegion($(this).data('id'));
       });
@@ -139,7 +144,7 @@
           <li>
             <ul>
               <?php foreach($cities as $city) {?>
-                <li><a href="#" class="city <?php echo Yii::app()->location->id == $city->id ? ' active' : ''?>" data-id="<?php echo $city->id?>"><?php echo $city->name?></a></li>
+                <li><a href="#" class="city city-item <?php echo Yii::app()->location->id == $city->id ? ' active' : ''?>" data-id="<?php echo $city->id?>"><?php echo $city->name?></a></li>
               <?php }?>
             </ul>
           </li>
@@ -159,8 +164,8 @@
               <li id="letter-<?php echo $list['id'];?>">
                 <span class="letter"><?php echo $list['letter'];?></span>
                 <ul>
-                  <?php foreach($list['cities'] as $city) {?>
-                    <li class="city active"><a href="#"><?php echo $city;?></a></li>
+                  <?php foreach($list['cities'] as $cityId => $city) {?>
+                    <li class="city active"><a href="#" class="city-item" data-id="<?php echo $cityId?>"><?php echo $city;?></a></li>
                   <?php }?>
                 </ul>
               </li>

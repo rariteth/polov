@@ -51,12 +51,23 @@ class ProductFilterBehavior extends SBehavior
       'itemLabels'  => CHtml::listData(ProductSection::model()->findAll(), 'id', 'name'),
     ));
 
+    if( !empty($this->owner->currentType) )
+    {
+      $collectionCriteria = new CDbCriteria();
+      $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
+      $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
+    }
+    else
+    {
+      $collections = ProductCollection::model()->findAll();
+    }
+
     $this->filter->addElement(array(
       'id'          => 'collection_id',
       'label'       => 'Тип',
       'position'    => 30,
       'type'        => 'checkbox',
-      'itemLabels'  => CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name'),
+      'itemLabels'  => CHtml::listData($collections, 'id', 'name'),
     ));
 
     $this->filter->addElement(array(

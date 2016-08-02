@@ -24,6 +24,11 @@ class ProductController extends FController
   public $currentSection;
 
   /**
+   * @var ProductType используется для в филтрах для выботки коллекций только из выбранного типа
+   */
+  public $currentType;
+
+  /**
    * @var ProductPartition используется для построения меню
    */
   private $currentPartition;
@@ -201,6 +206,7 @@ class ProductController extends FController
 
     $this->currentPartition = $partitionModel->id;
     $this->currentSection = $typeModel->section;
+    $this->currentType = $typeModel;
 
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),

@@ -488,7 +488,9 @@ body.menu-is-visible {
 }
 
 .footer--menu-container {
-  margin-top: 1.5rem;
+  @media only screen and (min-width: $mobile-width + 1px) {
+    margin-top: 1.5rem;
+  }
 
   @media only screen and (min-width: $mobile-width + 1px) {
     @include position(absolute, 247px null null 0);
@@ -499,6 +501,8 @@ body.menu-is-visible {
   }
 
   @media only screen and (max-width: $mobile-width) {
+    border-top: 1px solid #336c82;
+
     .wrapper {
       @include flexbox;
       @include flexdirection(column);

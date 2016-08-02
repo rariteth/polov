@@ -5,7 +5,7 @@
 ?>
 
 <footer class="footer">
-  <div class="wrapper level-1-paddings footer--inner normal-m">
+  <div class="wrapper level-1-paddings footer--inner normal-m mobile-m0">
     <div class="footer--block">
       <div class="extended-m footer--logo-container">
         <a href="<?php echo $this->createUrl('index/index')?>" class="footer--logo"></a>
@@ -45,7 +45,7 @@
       </div>
     </div>
 
-    <div class="footer--menu-line">
+    <div class="footer--menu-line not-mobile">
       <div class="footer--block top-aligned footer--menu-block">
         <div class="inner">
           <div class="extended-m">
@@ -77,17 +77,24 @@
       </div>
     </div>
 
-    <div class="footer--block top-aligned">
+    <div class="footer--block top-aligned not-mobile">
       <?php echo $this->textBlockRegister('Принимаем к оплате')?>
-
     </div>
   </div>
 
-  <div class="wrapper level-1-paddings s11 half-m gray" style="line-height: 2">
+  <div class="wrapper level-1-paddings s11 half-m gray not-mobile" style="line-height: 2">
     <p>Вся представленная на сайте информация, касающаяся товаров и обслуживания, носит информационный характер и не является публичной офертой, определяемой положениями ст. 437 (2) ГК РФ.</p>
     <p>Использование сервисов сайта и все активные действия пользователя на сайте sportiv. ru регулируются пользовательским соглашением между посетителем сайта и ООО "Велотрек".</p>
     <p>При републикации ссылка на sportiv. ru обязательна.</p>
     <p>ООО «Велотрек». Юр. адрес: 111024, г. Москва, ул. Авиамоторная, д. 50, стр. 2, помещ. XIV, к. 50. ОГРН 1147746545825</p>
+  </div>
+
+  <div class="main-menu only-mobile">
+    <?php $this->widget('FMenu', array(
+      'htmlOptions' => array('class' => 'mobile-categories-menu'),
+      'items' => $this->getMenuBuilder()->getPartitionsMenu(),
+      'submenuHtmlOptions' => array('class' => 'dropdown')
+    ))?>
   </div>
 
   <div class="footer--menu-container no-overflow">

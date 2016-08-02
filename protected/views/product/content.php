@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FActiveRecord $model
+ * @var FActiveRecord $model|null
  * @var array $_data_
  * @var Banner[] $banners
  * @var Banner[] $left_banners
@@ -14,20 +14,20 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showIcon($model)?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
   <?php if( $model instanceof ProductType) $this->renderPartial('section/_type_menu', array('typeMenu' => $this->getMenuBuilder()->getTypeMenu($model->section->id), 'typeId' => $model->id));?>
 </div>
 
 <?php if( !empty($banners) ) { ?>
-<div class="not-mobile index-action-links normal-m">
-  <div class="wrapper group js-catalogue-actions-slider">
-    <?php foreach($banners as $i => $banner) { ?>
-    <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
-      <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+  <div class="not-mobile index-action-links normal-m">
+    <div class="wrapper group js-catalogue-actions-slider">
+      <?php foreach($banners as $i => $banner) { ?>
+      <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
+        <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+      </div>
+      <?php } ?>
     </div>
-    <?php } ?>
   </div>
-</div>
 <?php } ?>
 
 <div class="wrapper">

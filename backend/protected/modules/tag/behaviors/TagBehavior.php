@@ -82,24 +82,26 @@ class TagBehavior extends CBehavior
 
   public function getTagBySection($sectionId)
   {
-    $criteria = new CDbCriteria();
-    $criteria->select = 'product_id';
-    $criteria->distinct = true;
-    $criteria->compare('t.section_id', $sectionId);
+    $assignmentCriteria = new CDbCriteria();
+    $assignmentCriteria->select = 'product_id';
+    $assignmentCriteria->distinct = true;
+    $assignmentCriteria->compare('t.section_id', $sectionId);
 
     $dao = new DaoAssignmentBehavior();
     $dao->init();
-    $itemIdList = array_keys(Arr::indexBy($dao->getAssignmentsRaw($criteria), 'product_id'));
+    $itemIdList = array_keys(Arr::indexBy($dao->getAssignmentsRaw($assignmentCriteria), 'product_id'));
 
-    $criteria = new CDbCriteria();
-    $criteria->select = 'tag_id';
-    $criteria->distinct = true;
-    $criteria->compare('`group`', $this->group);
-    $criteria->addInCondition('item_id', $itemIdList);
+    $tagItemCriteria = new CDbCriteria();
+    $tagItemCriteria->select = 'tag_id';
+    $tagItemCriteria->distinct = true;
+    $tagItemCriteria->compare('`group`', $this->group);
+    $tagItemCriteria->addInCondition('item_id', $itemIdList);
+    $tagIdList = array_keys(Arr::indexBy(Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $tagItemCriteria)->queryAll(), 'tag_id'));
 
-    $tagIdList = array_keys(Arr::indexBy(Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $criteria)->queryAll(), 'tag_id'));
+    $tagCriteria = new CDbCriteria();
+    $tagCriteria->addInCondition('id', $tagIdList);
 
-    return Tag::model()->findAllByAttributes(array('id' => array($tagIdList)));
+    return Tag::model()->findAll($tagCriteria);
   }
 
   public function getTagProductIds($tagId)

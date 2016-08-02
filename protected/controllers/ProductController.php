@@ -44,7 +44,7 @@ class ProductController extends FController
 
   public function getCurrentPartition()
   {
-    return $this->currentPartition;
+    return !empty($this->currentPartition) ? $this->currentPartition : $this->asa('controller')->getCurrentPartition();
   }
 
   public function actionCategories($partition)

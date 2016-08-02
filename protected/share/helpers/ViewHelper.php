@@ -261,9 +261,9 @@ class ViewHelper
     return Info::model()->findByPk(Info::USER_AGREEMENT_ID)->content;
   }
 
-  public static function showIcon(FActiveRecord $model)
+  public static function showIcon($model = null)
   {
-    if( empty($model->icon) )
+    if( empty($model) || empty($model->icon) )
       return;
 
     $frames = isset($model->icon_frame);

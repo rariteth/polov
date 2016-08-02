@@ -402,6 +402,7 @@
       background: $white;
       border: 1px solid $blue;
       @include flexdirection(row);
+      -webkit-flex-wrap: wrap;
       flex-wrap: wrap;
       width: 715px;
       padding: 0 68px 30px 0;
@@ -752,6 +753,7 @@ body.menu-is-visible {
 
 .main-menu ul.mobile-categories-menu {
   @include flexbox;
+  -webkit-justify-content: space-around;
   justify-content: space-around;
 
   li {

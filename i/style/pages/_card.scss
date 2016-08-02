@@ -1522,3 +1522,26 @@
     }
   }
 }
+
+.size-table {
+  td {
+    padding: 5px 10px;
+    border: 1px solid $gray;
+  }
+
+  tr td:not(:first-child) {
+    text-align: center;
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: 12px;
+  }
+}
+
+.popup .vitrine-tabs .tabs-nav li a {
+  min-width: 200px;
+}
+
+.popup .vitrine-tabs .tabs-nav {
+  margin-bottom: 1rem;
+}

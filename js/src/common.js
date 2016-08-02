@@ -273,6 +273,13 @@
     $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
 
+    // Вложенные табы
+    $panel.find('.js-tabs').each(function() {
+      var $self = $(this);
+      $self.find('.tabs-panel:first').show();
+      $self.find('.tabs-nav li:first').addClass('active').siblings().removeClass('active');
+    });
+
     $WINDOW.trigger('lookup'); // images search trigger for unveil plugin
   });
 

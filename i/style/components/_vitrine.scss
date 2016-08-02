@@ -183,12 +183,14 @@
     text-align: center;
   }
 
+
   .product--image {
     display: block;
     height: 156px;
     line-height: 156px;
     text-align: center;
     margin-bottom: .5rem;
+    position: relative;
 
     img {
       max-height: 100%;
@@ -332,6 +334,8 @@
   }
 
   html:not(.is-mobile) & .product:hover {
+    z-index: 2;
+
     &:before {
       border-color: $blue;
     }
@@ -723,6 +727,17 @@
   }
 }
 
+.fictive-icon {
+  @include position(absolute, 50% null null 50%);
+  @include transform(translate(-50%, -50%));
+  background: #cb4f24;
+  color: $white;
+  font-size: 13px;
+  padding: 0 7px;
+  height: 31px;
+  line-height: 31px;
+}
+
 .product--icons {
   height: 37px;
   line-height: 37px;
@@ -757,11 +772,75 @@
   .simple-icon {
     @include size(37px);
     line-height: 37px;
-    font-size: .89rem;
-    font-weight: bold;
-    text-align: center;
-    color: $white;
-    background: #cecece;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    position: relative;
+    transition: all .25s ease;
+
+    span {
+      overflow: hidden;
+      display: block;
+      @include position(absolute, 0 null null 100%);
+      background: $green;
+      max-width: 0;
+      padding: 0;
+      height: 100%;
+      font-size: 13px;
+      color: $white;
+      white-space: nowrap;
+      transition: all .05s ease;
+    }
+
+    html:not(.mobile) &:hover {
+      z-index: 10;
+      background-color: $green;
+
+      span {
+        max-width: 300px;
+        padding: 0 10px 0 5px;
+        transition-duration: .25s;
+      }
+    }
+
+    &.new {
+      background-image: url(/i/icon-new.png);
+
+      &:hover {
+        background-image: url(/i/icon-new-white.png);
+      }
+    }
+
+    &.leader {
+      background-image: url(/i/icon-best.png);
+
+      &:hover {
+        background-image: url(/i/icon-best-white.png);
+      }
+    }
+
+    &.sale {
+      background-image: url(/i/icon-discount.png);
+
+      &:hover {
+        background-image: url(/i/icon-discount-white.png);
+      }
+    }
+
+    &.action {
+      background-image: url(/i/icon-action.png);
+
+      &:hover {
+        background-image: url(/i/icon-action-white.png);
+      }
+    }
+
+    &.specialprice {
+      background-image: url(/i/icon-specialprice.png);
+
+      &:hover {
+        background-image: url(/i/icon-specialprice-white.png);
+      }
+    }
   }
 
   &.inline {

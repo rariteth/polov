@@ -256,7 +256,7 @@ $label-width: 180px;
 }
 
 .search-results-form {
-  max-width: 444px;
+  // max-width: 444px;
   @include flexbox;
   justify-content: space-between;
 

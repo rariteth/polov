@@ -267,11 +267,11 @@
   vertical-align: middle;
   @include size(25px 30px);
   margin-left: 20px;
-  background: url(/i/phone-icon.png) no-repeat 50% / auto 28px;
+  background: url(/i/phone-icon.svg) no-repeat 50% / auto 36px;
 
-  @media only screen and (-webkit-min-device-pixel-ratio: 2) {
-    background-image: url(/i/phone-icon@2x.png);
-  }
+  // @media only screen and (-webkit-min-device-pixel-ratio: 2) {
+  //   background-image: url(/i/phone-icon@2x.png);
+  // }
 
   @media only screen and (max-width: $mobile-width) {
     display: none;
@@ -338,7 +338,7 @@
     height: 36px;
     @include position(absolute, 50% 0 null null);
     margin-top: -18px;
-    background: url(/i/search-icon.png) no-repeat 50% / auto 28px;
+    background: url(/i/search-icon.svg) no-repeat 50% / auto 28px;
   }
 }
 
@@ -346,7 +346,7 @@
   display: inline-block;
   vertical-align: middle;
   @include size(45px);
-  background: url(/i/search-icon.png) no-repeat 50%;
+  background: url(/i/search-icon.svg) no-repeat 50%;
 
   @media only screen and (min-width: $tablet-width + 1px) {
     margin-right: 20px;
@@ -361,7 +361,7 @@
   display: inline-block;
   vertical-align: middle;
   @include size(45px);
-  background: url(/i/compare-icon.png) no-repeat 50%;
+  background: url(/i/compare-icon.svg) no-repeat 50% / 32px auto;
 
   @media only screen and (max-width: $mobile-width)
                      and (min-width: $small-notebook-width + 1px) {
@@ -377,7 +377,7 @@
   display: inline-block;
   vertical-align: middle;
   @include size(45px);
-  background: url(/i/phone-icon.png) no-repeat 50%;
+  background: url(/i/phone-icon.svg) no-repeat 50% / auto 36px;
 
   @media only screen and (min-width: $mobile-width + 1px) {
     display: none;
@@ -414,7 +414,7 @@
 
     &.empty {
       @include size(44px 28px);
-      background: url(/i/basket-counter-icon-gray.png) no-repeat;
+      background: url(/i/basket-counter-icon-gray.svg) no-repeat 50% -11px / 44px auto;
       font-size: 0;
       margin-top: 0;
     }
@@ -468,7 +468,7 @@
   .basket-counter {
     display: block;
     @include size(44px 28px);
-    background: url(/i/basket-counter-icon.png) no-repeat;
+    background: url(/i/basket-counter-icon.svg) no-repeat 0 -11px / 44px auto;
     color: $white;
     font-size: .7rem;
     font-weight: bold;
@@ -548,7 +548,7 @@
   .inp {
     height: 37px;
     line-height: 37px;
-    background: $white url(/i/search-icon.png) no-repeat 8px 50% / auto 60%;
+    background: $white url(/i/search-icon.svg) no-repeat 8px 50% / auto 60%;
     border: 1px solid #d9d8d8;
     font-size: .83rem;
     padding-left: 35px;
@@ -681,6 +681,7 @@ $socials: 'vk', 'fb', 'utb', 'inst';
     @include size(45px);
     background-position: 50%;
     background-repeat: no-repeat;
+    background-size: auto 70%;
     transition: opacity .25s ease;
     font-size: 0;
 
@@ -695,7 +696,7 @@ $socials: 'vk', 'fb', 'utb', 'inst';
 
   @each $social in $socials {
     .sm-#{$social} {
-      background-image: url(/i/sm-#{$social}-small-white.png);
+      background-image: url(/i/sm-#{$social}-small-white.svg);
     }
   }
 

@@ -241,14 +241,14 @@
   }
 
   .compare-btn {
-    background: $white url(/i/icon-compare-black.png) no-repeat 50%;
+    background: $white url(/i/icon-compare-black.svg) no-repeat 50% / 26px auto;
 
     &:before {
       content: 'В сравнение';
     }
 
     &.active {
-      background: $black url(/i/icon-compare-white.png) no-repeat 50%;
+      background: $black url(/i/icon-compare-white.svg) no-repeat 50% / 26px auto;
 
       &:before {
         content: 'В сравнении';
@@ -257,14 +257,14 @@
   }
 
   .fav-btn {
-    background: $white url(/i/icon-fav-black.png) no-repeat 50% 60%;
+    background: $white url(/i/icon-fav-black.svg) no-repeat 50% 40% / 26px auto;
 
     &:before {
       content: 'В избранное';
     }
 
     &.active {
-      background: $black url(/i/icon-fav-white.png) no-repeat 50% 60%;
+      background: $black url(/i/icon-fav-white.svg) no-repeat 50% 40% / 26px auto;
 
       &:before {
         content: 'В избранном';

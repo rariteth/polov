@@ -491,7 +491,7 @@ body.menu-is-visible {
   margin-top: 1.5rem;
 
   @media only screen and (min-width: $mobile-width + 1px) {
-    @include position(absolute, null null 0 0);
+    @include position(absolute, 247px null null 0);
     width: 100%;
     border-top: 1px solid #336c82;
     border-bottom: 1px solid #336c82;
@@ -767,7 +767,7 @@ body.menu-is-visible {
     }
 
     &.icon-1 a {
-      background-image: url(/i/menu-icon-1.png);
+      background-image: url(/i/menu-icon-1.svg);
     }
 
     &.icon-2 a {
@@ -775,15 +775,15 @@ body.menu-is-visible {
     }
 
     &.icon-3 a {
-      background-image: url(/i/menu-icon-5.png);
+      background-image: url(/i/menu-icon-5.svg);
     }
 
     &.icon-4 a {
-      background-image: url(/i/menu-icon-2.png);
+      background-image: url(/i/menu-icon-2.svg);
     }
 
     &.icon-5 a {
-      background-image: url(/i/menu-icon-3.png);
+      background-image: url(/i/menu-icon-3.svg);
     }
 
     &.with-dropdown {

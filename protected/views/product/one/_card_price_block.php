@@ -185,13 +185,12 @@
             */?>
           </div>
 
-          <?php /*
-          <a href="#size-table" class="js-overlay">Таблица размеров</a>
+          <a href="#size-table" class="js-overlay s14">Таблица размеров</a>
           <div id="size-table" class="popup">
-            <span>Таблица размеров</span><span class="popup--close js-popup-close"></span>
+            <span class="popup--close js-popup-close"></span>
+            <div class="h2 m15">Таблица размеров</div>
             <div><?php echo $this->textBlock('size_table');?></div>
           </div>
-          */?>
         </div>
       <?php }?>
 

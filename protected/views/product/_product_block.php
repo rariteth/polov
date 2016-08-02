@@ -13,13 +13,19 @@
       </div>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
-      <span class="simple-icon new">new</span>
+      <span class="simple-icon new"><span>Новинка</span></span>
     <?php } ?>
     <?php if( $data->spec ) { ?>
-      <span class="simple-icon leader">хит</span>
+      <span class="simple-icon leader"><span>Хит продаж</span></span>
     <?php } ?>
     <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <span class="simple-icon sale">sale</span>
+      <span class="simple-icon sale"><span>Тотальная распродажа</span></span>
+    <?php } ?>
+    <?php if ( false ) { ?>
+      <span class="simple-icon action"><span>Акция</span></span>
+    <?php } ?>
+    <?php if ( false ) { ?>
+      <span class="simple-icon specialprice"><span>Специальная цена</span></span>
     <?php } ?>
   </div>
 
@@ -32,6 +38,7 @@
       <?php }?>
       <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
     <?php } ?>
+    <?php // <span class="fictive-icon">Фиктивный товар</span> ?>
   </a>
 
   <div class="product--name">

@@ -104,6 +104,7 @@
 
 .product-card--main-image {
   display: inline-block;
+  position: relative;
 
   @media only screen and (min-width: $notebook-width + 1px) {
     margin-left: 120px;

@@ -3,34 +3,45 @@
 
 .main-brands {
   font-size: 0;
+  @include flexbox;
+  flex-wrap: wrap;
 
   .brand {
     border-bottom: 2px solid #e7e7e7;
     align-items: center;
+    padding-bottom: 33px;
 
     @media only screen and (min-width: $small-notebook-width + 1px) {
-      width: calc(50% - 9px);
-      @include flexinline;
+      // width: calc(50% - 9px);
+      // @include flexinline;
+      display: inline-flex;
       vertical-align: top;
+      width: 50%;
+      text-align: center;
 
-      &:nth-child(even) {
-        margin-left: 18px;
-      }
+      // &:nth-child(even) {
+      //   margin-left: 18px;
+      // }
 
       &:nth-child(2) ~ .brand {
         margin-top: 33px;
       }
     }
 
-    @media only screen and (max-width: $small-notebook-width)
-                       and (min-width: $small-mobile-width + 1px) {
+    @media only screen and (max-width: $small-notebook-width) {
+                       // and (min-width: $small-mobile-width + 1px) {
       @include flexbox;
+      width: 100%;
     }
 
-    @media only screen and (max-width: $small-notebook-width) {
-      ~ .brand {
-        margin-top: 33px;
-      }
+    // @media only screen and (max-width: $small-notebook-width) {
+    //   ~ .brand {
+    //     margin-top: 33px;
+    //   }
+    // }
+
+    ~ .brand {
+      margin-top: 33px;
     }
   }
 

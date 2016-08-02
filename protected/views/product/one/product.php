@@ -29,21 +29,7 @@
           <?php } ?>
 
           <div class="product--icons inline">
-            <?php if( $model->novelty ) { ?>
-              <span class="simple-icon new"><span>Новинка</span></span>
-            <?php } ?>
-            <?php if( $model->spec ) { ?>
-              <span class="simple-icon leader"><span>Хит продаж</span></span>
-            <?php } ?>
-            <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-              <span class="simple-icon sale"><span>Тотальная распродажа</span></span>
-            <?php } ?>
-            <?php if ( false ) { ?>
-              <span class="simple-icon action"><span>Акция</span></span>
-            <?php } ?>
-            <?php if ( false ) { ?>
-              <span class="simple-icon specialprice"><span>Специальная цена</span></span>
-            <?php } ?>
+            <?php ViewHelper::showProductIcons($model)?>
           </div>
         </div>
       </div>
@@ -57,7 +43,9 @@
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
               <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
 
-              <?php // <span class="fictive-icon">Фиктивный товар</span> ?>
+              <?php if( $model->status_call ) {?>
+                <span class="fictive-icon">Фиктивный товар</span>
+              <?php }?>
             </a>
 
             <?php /* ?>

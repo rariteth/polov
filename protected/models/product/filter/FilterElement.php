@@ -110,7 +110,11 @@ abstract class FilterElement extends CComponent
    */
   public function getItems()
   {
-    return array_filter($this->items, function(FilterElementItem $item){
+
+    return array_filter($this->items, function(FilterElementItem $item) {
+      if( $item->getLabel() == 'Не определено' )
+        return 0;
+
       return !$item->isDisabled();
     });
   }

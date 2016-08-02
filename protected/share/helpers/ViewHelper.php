@@ -261,7 +261,7 @@ class ViewHelper
     return Info::model()->findByPk(Info::USER_AGREEMENT_ID)->content;
   }
 
-  public static function showIcon($model = null)
+  public static function showHeaderIcon($model = null)
   {
     if( empty($model) || empty($model->icon) )
       return;
@@ -269,5 +269,27 @@ class ViewHelper
     $frames = isset($model->icon_frame);
 
     echo '<span class="section-icon frames-'.$frames.'">'.CHtml::image($model->iconImage->__toString()).'</span>';
+  }
+
+  public static function showProductIcons(Product $data)
+  {
+    $icons = array();
+
+    if( $data->special_price )
+      $icons[] = '<span class="simple-icon specialprice"><span>Специальная цена</span></span>';
+
+    if( $data->sale )
+      $icons[] = '<span class="simple-icon sale"><span>Тотальная распродажа</span></span>';
+
+    if( $data->hit )
+      $icons[] = '<span class="simple-icon leader"><span>Хит продаж</span></span>';
+
+    if( $data->action )
+      $icons[] = '<span class="simple-icon action"><span>Акция</span></span>';
+
+    if( $data->novelty )
+      $icons[] = '<span class="simple-icon new"><span>Новинка</span></span>';
+
+    echo implode(' ', $icons);
   }
 }

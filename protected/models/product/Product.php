@@ -29,6 +29,10 @@
  * @property integer $archive
  * @property integer $xml
  * @property integer $status_call
+ * @property integer $hit
+ * @property integer $action
+ * @property integer $sale
+ * @property integer $special_price
  *
  * @property ProductPartition $partition
  * @property ProductSection $section

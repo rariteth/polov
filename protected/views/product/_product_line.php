@@ -8,21 +8,7 @@
   <div class="product--inner">
     <div class="product--first-col">
       <div class="product--icons">
-        <?php if( $data->novelty ) { ?>
-          <span class="simple-icon new"><span>Новинка</span></span>
-        <?php } ?>
-        <?php if( $data->spec ) { ?>
-          <span class="simple-icon leader"><span>Хит продаж</span></span>
-        <?php } ?>
-        <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-          <span class="simple-icon sale"><span>Тотальная распродажа</span></span>
-        <?php } ?>
-        <?php if ( false ) { ?>
-          <span class="simple-icon action"><span>Акция</span></span>
-        <?php } ?>
-        <?php if ( false ) { ?>
-          <span class="simple-icon specialprice"><span>Специальная цена</span></span>
-        <?php } ?>
+        <?php ViewHelper::showProductIcons($data)?>
       </div>
 
       <a href="<?php echo $data->getUrl()?>" class="product--image">
@@ -30,7 +16,9 @@
           <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
           <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
         <?php } ?>
-        <?php // <span class="fictive-icon">Фиктивный товар</span> ?>
+        <?php if( $data->status_call ) {?>
+          <span class="fictive-icon">Фиктивный товар</span>
+        <?php }?>
       </a>
     </div>
 

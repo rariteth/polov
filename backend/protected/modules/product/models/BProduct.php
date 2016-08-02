@@ -11,7 +11,6 @@ Yii::import('backend.modules.product.models.behaviors.*');
 
 /**
  * @method static BProduct model(string $class = __CLASS__)
- *
  * @property string $id
  * @property integer $parent
  * @property integer $position
@@ -22,7 +21,6 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $price_old
  * @property string $notice
  * @property string $content
- *
  * @property integer $gift
  * @property integer $visible
  * @property integer $spec
@@ -32,14 +30,13 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $dump
  * @property integer $archive
  * @property integer $xml
-
+ * @property integer $sale
+ * @property integer $special_price
  * @property integer $section_id
  * @property integer $type_id
  * @property integer $category_id
  * @property integer $collection_id
- *
  * @property string $sync_id
- *
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  */
@@ -93,14 +90,16 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call, sale, special_price', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
       array('notice, content, video, rating', 'safe'),
       array('price, price_old', 'numerical'),
 
-      array('price_old', 'filter', 'filter' => function($value) {
+      array('price_old', 'filter', 'filter' => function ($value)
+      {
         if( PriceHelper::isEmpty($value) )
           return null;
+
         return $value;
       }),
       array('price_old', 'compare', 'allowEmpty' => true, 'compareAttribute' => 'price', 'operator' => '>'),
@@ -199,11 +198,13 @@ class BProduct extends BActiveRecord
 
       'status_call' => 'Статус звоните',
 
+      'sale' => 'Распродажа',
       'hit' => 'Хит_продаж',
       'action' => 'Акция',
       'gift' => 'Подарок',
       'better_price' => 'Лучшая цена',
       'rent' => 'Аренда',
+      'special_price' => 'Специальная цена',
 
       'position_novelty' => 'Сортировка Новинка',
       'position_sale' => 'Сортировка Распродажа',
@@ -227,7 +228,7 @@ class BProduct extends BActiveRecord
       'name_full' => 'Полное название(из 1C)',
       'name_1c' => 'Номенклатура_сайта',
       'model' => 'Модель',
-      'name_market' => 'Модель_Маркет(из 1C)',     
+      'name_market' => 'Модель_Маркет(из 1C)',
       'videos' => 'Видео'
     ));
   }

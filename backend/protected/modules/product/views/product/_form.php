@@ -161,6 +161,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'rent');?>
 
+  <?php echo $form->checkBoxRow($model, 'sale');?>
+
+  <?php echo $form->checkBoxRow($model, 'special_price');?>
+
   <?php //*************************************************** ?>
 
   <?php $this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>

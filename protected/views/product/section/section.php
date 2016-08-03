@@ -95,17 +95,17 @@
 <?php } ?>
 
 <?php if( !empty($tags) ) {?>
-<div class="wrapper mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
-  <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Часто спрашиваемые</div>
+  <div class="wrapper mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
+    <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Часто спрашиваемые</div>
 
-  <div class="mobile-toggler--body">
-    <div class="category-details--links">
-      <?php foreach($tags as $tag) {?>
-        <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag->id));?>"><?php echo $tag->name;?></a>
-      <?php }?>
+    <div class="mobile-toggler--body">
+      <div class="category-details--links">
+        <?php foreach($tags as $tag) {?>
+          <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag->id));?>"><?php echo $tag->name;?></a>
+        <?php }?>
+      </div>
     </div>
   </div>
-</div>
 <?php }?>
 
 <?php if( $actionDataProvider->totalItemCount > 0 ) {?>

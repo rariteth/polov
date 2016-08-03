@@ -290,6 +290,6 @@ class ViewHelper
     if( $data->novelty )
       $icons[] = '<span class="simple-icon new"><span>Новинка</span></span>';
 
-    echo implode(' ', $icons);
+    echo implode(' ', array_slice($icons, 0, 3));
   }
 }

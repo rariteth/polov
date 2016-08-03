@@ -494,6 +494,7 @@
 
   $BODY.on('yiiListViewUpdated updateSelectionFilter', function() {
     initFilters();
+    $BODY.removeClass('no-overflow');
   }).trigger('updateSelectionFilter');
 
   // Показ попапа с фильтрами на мобильных
@@ -503,12 +504,16 @@
     var $target = $( $(this).attr('href') );
 
     $target.stop(true, true).fadeIn();
+
+    $BODY.addClass('no-overflow');
   });
 
   $BODY.on('click', '.js-mobile-filters-close', function() {
     var $target = $(this).closest('.left-filters');
 
     $target.stop(true, true).fadeOut();
+
+    $BODY.removeClass('no-overflow');
   });
 
   $('.js-collapse-filters').click(function(e) {

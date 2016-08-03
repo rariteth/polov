@@ -84,9 +84,9 @@ class PredictiveSearchWidget extends CWidget
           $('#".$this->id."').val(ui.item.value).closest('form').submit();
         },
         open: function(event, ui) {
-          $(this).autocomplete('widget').css({
-            width: $('.search-results-form .inp').outerWidth()
-          });
+          // $(this).autocomplete('widget').css({
+          //   width: $('.search-results-form .inp').outerWidth()
+          // });
         }
       });");
 

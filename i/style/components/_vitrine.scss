@@ -283,19 +283,21 @@
 
   .product--compare-link {
     top: 80px;
-    background-image: url(/i/icon-compare.png);
+    background-image: url(/i/icon-compare.svg);
+    background-size: 26px auto;
 
     &.active {
-      background-image: url(/i/icon-compare-black.png);
+      background-image: url(/i/icon-compare-black.svg);
     }
   }
 
   .product--fav-link {
-    background-image: url(/i/icon-fav.png);
+    background-image: url(/i/icon-fav.svg);
+    background-size: 26px auto;
     top: 115px;
 
     &.active {
-      background-image: url(/i/icon-fav-black.png);
+      background-image: url(/i/icon-fav-black.svg);
     }
   }
 

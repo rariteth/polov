@@ -95,7 +95,9 @@
 
 // Tosrus
 
-.vitrine-swiper {
+.vitrine-swiper,
+.main-rotator,
+.catalogue-actions-slider {
   .tos-prev, .tos-next {
     @include size(25px 45px);
     background-repeat: no-repeat;
@@ -126,13 +128,48 @@
   }
 }
 
-.products-carousel-swiper {
+.products-carousel-swiper,
+.main-rotator,
+.catalogue-actions-slider {
   .tos-prev, .tos-next {
     top: 50%;
     @include transform(translateY(-50%));
 
     &.tos-disabled {
       opacity: 0 !important;
+    }
+  }
+}
+
+.main-rotator,
+.catalogue-actions-slider {
+  .tos-uibg {
+    display: none;
+  }
+
+  .tos-prev {
+    left: 15px;
+  }
+
+  .tos-next {
+    right: 15px;
+  }
+
+  .tos-wrapper.tos-has-bullets .tos-pagination {
+    opacity: 1;
+    @include size(auto);
+    left: 50%;
+    bottom: 15px;
+    @include transform(translateX(-50%));
+
+    a {
+      @include size(15px);
+      border-radius: 0;
+      background: $green;
+
+      &.tos-selected {
+        background: $white;
+      }
     }
   }
 }

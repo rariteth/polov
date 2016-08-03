@@ -33,12 +33,13 @@ class FPagination extends CPagination
           $pageCount = $this->getPageCount();
           if( $this->_currentPage >= $pageCount )
           {
-            throw new CHttpException(404, 'Страница не найдена');
+            $this->throwException('Указана страница больше максимальной');
           }
         }
+
         if( $this->_currentPage < 0 )
         {
-          throw new CHttpException(404, 'Страница не найдена');
+          $this->throwException('Текущая страница не определена');
         }
       }
       else
@@ -76,5 +77,10 @@ class FPagination extends CPagination
       $redirect = Yii::app()->controller->createUrl($route, $get);
       Yii::app()->controller->redirect($redirect, 301);
     }
+  }
+
+  protected function throwException($message = null)
+  {
+     throw new Http404Exception(404, $message, 500);
   }
 }

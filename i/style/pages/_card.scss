@@ -1,6 +1,14 @@
 
 /*   -=========== Product card ===========-   */
 
+.product-card {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    @include flexbox;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+}
+
 .product-card--image-block {
   position: relative;
 
@@ -105,9 +113,13 @@
 .product-card--main-image {
   display: inline-block;
   position: relative;
+}
 
-  @media only screen and (min-width: $notebook-width + 1px) {
-    margin-left: 120px;
+.product-card--features, .product-features-popup {
+  + .product-card--main-image-wrapper .product-card--main-image {
+    @media only screen and (min-width: $notebook-width + 1px) {
+      margin-left: 120px;
+    }
   }
 }
 
@@ -342,6 +354,59 @@
   }
 }
 
+.product-card--other-colors-wrapper {
+  @include position(absolute, 200px 0 null null);
+  height: calc(100% - 236px);
+}
+
+.product-card--other-colors {
+  height: 134px;
+  width: 38px;
+  @include position(absolute, 50% 0 null null);
+  @include transform(translateY(-50%));
+
+  a {
+    display: block;
+    @include size(38px);
+
+    + a {
+      margin-top: 10px;
+    }
+  }
+
+  .inner {
+    position: relative;
+  }
+
+  .carousel-prev, .carousel-next {
+    display: none;
+    @include size(38px);
+    position: absolute;
+    left: 50%;
+    @include transform(translateX(-50%));
+    cursor: pointer;
+
+    &.visible {
+      display: block;
+    }
+  }
+
+  .carousel-prev {
+    bottom: 100%;
+    background: url(/i/arrow-up.png) no-repeat 50%;
+  }
+
+  .carousel-next {
+    top: 100%;
+    background: url(/i/arrow-down.png) no-repeat 50%;
+  }
+}
+
+.product-card--other-colors-carousel {
+  @include size(100%);
+  overflow: hidden;
+}
+
 .product-card--main-info {
   @media only screen and (max-width: $mobile-width) {
     padding-top: 1rem;
@@ -372,7 +437,13 @@
   }
 
   .inner {
+    @include borderbox;
     padding-top: 1rem;
+    min-height: calc(100% - 2rem);
+    @include flexbox;
+    @include flexdirection(column);
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
 
     @media only screen and (min-width: $mobile-width + 1px) {
       border: 1px solid #959595;
@@ -542,6 +613,13 @@
   }
 }
 
+.product-card--centered-group {
+  @media only screen and (min-width: $tablet-width + 1px) {
+    width: 265px;
+    margin-left: 60px;
+  }
+}
+
 .product-card--buttons {
   @media only screen and (min-width: $mobile-width + 1px) {
     width: 265px;
@@ -638,7 +716,8 @@
   margin-top: 10px;
 }
 
-.product-card--delivery-block {
+.product-card--delivery-block,
+.product-card--credit-block {
   .item {
     font-size: 0;
     @include flexbox;
@@ -687,6 +766,7 @@
   .item--icon {
     width: 60px;
     align-self: center;
+    flex-shrink: 0;
 
     span {
       display: block;
@@ -696,26 +776,48 @@
   }
 
   .item--text {
-    font-size: .72rem;
-    line-height: 2;
+    font-size: .6rem;
+    line-height: 1.75;
 
-    &, a {
+    & {
       color: #b8b8b8;
     }
 
-    a:hover {
+    &:hover {
+      color: $black;
+    }
+
+    a {
       color: $green;
     }
   }
+}
+
+.product-card--credit-block {
+  margin-top: .5rem;
+
+  .item {
+    -webkit-justify-content: center;
+    justify-content: center;
+  }
+
+  .item--text {
+    color: $black;
+  }
+
+  .item--icon {
+    width: 40px;
+  }
 
   @media only screen and (max-width: $mobile-width) {
-    .credit-info .item--icon {
-      width: 40px;
-    }
-
-    .credit-info .item--text {
+    .item--text {
       font-size: .6rem;
+      color: $black;
     }
+  }
+
+  .css-tooltip {
+    text-decoration: underline;
   }
 }
 
@@ -1549,4 +1651,19 @@
 
 .popup .vitrine-tabs .tabs-nav {
   margin-bottom: 1rem;
+}
+
+.model-years {
+  a {
+    margin-right: 1rem;
+    color: $blue;
+
+    &:first-child {
+      margin-left: 1rem;
+    }
+
+    &:hover {
+      color: lighten($blue, 20);
+    }
+  }
 }

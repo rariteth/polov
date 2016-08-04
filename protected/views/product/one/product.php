@@ -18,7 +18,7 @@
 </div>
 
 <div class="wrapper level-1-paddings">
-  <div class="product-card group normal-m">
+  <div class="product-card normal-m">
     <div class="product-card--image-block js-gallery">
       <div class="group half-m">
         <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 uppercase medium half-m'))?>
@@ -132,6 +132,21 @@
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
         <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>
+      </div>
+
+      <div class="product-card--other-colors-wrapper">
+        <div class="product-card--other-colors js-other-colors-carousel">
+          <div class="product-card--other-colors-carousel">
+            <div class="inner">
+              <a href="" style="background: black"></a>
+              <a href="" style="background: blue"></a>
+              <a href="" style="background: green"></a>
+              <a href="" style="background: yellow"></a>
+            </div>
+          </div>
+          <span class="carousel-prev"></span>
+          <span class="carousel-next"></span>
+        </div>
       </div>
     </div>
 

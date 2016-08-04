@@ -355,6 +355,24 @@
     });
   });
 
+  $('.js-other-colors-carousel').each(function() {
+    var $self = $(this),
+        $content = $self.find('.inner'),
+        $carousel = $self.find('.product-card--other-colors-carousel');
+
+    if ( $content.height() > $carousel.height() ) {
+      $self.find('.carousel-next, .carousel-prev').addClass('visible');
+    }
+
+    $self.find('.carousel-next').click(function() {
+      $carousel.scrollTop( $carousel.scrollTop() + 48 );
+    });
+
+    $self.find('.carousel-prev').click(function() {
+      $carousel.scrollTop( $carousel.scrollTop() - 48 );
+    });
+  });
+
 
   // Scrolling to top
   // ----------------

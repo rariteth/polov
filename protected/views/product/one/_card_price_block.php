@@ -73,8 +73,6 @@
 
       <?php if( $model->getUserRemainderList() ) { ?>
         <div class="normal-m s14">
-          <a href="#availability-popup" class="js-overlay">Наличие в магазинах</a>
-
           <div class="popup availability-popup" id="availability-popup">
             <span class="popup--close js-popup-close"></span>
 
@@ -160,9 +158,17 @@
 
       <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">
-          <div class="product-card--sizes-label light m5">Выберите размер рамы:</div>
+          <div class="group product-card--centered-group">
+            <div class="product-card--sizes-label light m5 fl">Выберите размер рамы:</div>
+            <a href="#size-table" class="js-overlay s14 fr">Таблица размеров</a>
+            <div id="size-table" class="popup">
+              <span class="popup--close js-popup-close"></span>
+              <div class="h2 m15">Таблица размеров</div>
+              <div><?php echo $this->textBlock('size_table');?></div>
+            </div>
+          </div>
           <div class="tabs-content">
-            <div class="tabs-panel" id="sizes-tab-1">
+            <div class="tabs-panel" id="sizes-tab-1" style="display: block">
               <div class="product-card--sizes js-size-toggler">
                 <?php foreach($model->getOffers() as $offer) { ?>
                   <?php if( empty($offer->getShortName()) ) continue;?>
@@ -183,13 +189,6 @@
               <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
             </div>
             */?>
-          </div>
-
-          <a href="#size-table" class="js-overlay s14">Таблица размеров</a>
-          <div id="size-table" class="popup">
-            <span class="popup--close js-popup-close"></span>
-            <div class="h2 m15">Таблица размеров</div>
-            <div><?php echo $this->textBlock('size_table');?></div>
           </div>
         </div>
       <?php }?>
@@ -215,6 +214,7 @@
 
 
       <div class="product-card--buttons group">
+        <div class="extended-m">
           <?php echo ViewHelper::getCardBasketButton($model, array(
             'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
             'href' => $this->createUrl('order/firstStep'),
@@ -224,35 +224,41 @@
           <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
             <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
           <?php }?>
+
+          <div class="product-card--credit-block">
+            <div class="group credit-info text-center">
+              <div class="item">
+                <?php if( $model->isCreditAvailable() ) { ?>
+                  <div class="item--icon">
+                    <span><img src="/i/card-icon-credit.png" alt="" /></span>
+                  </div>
+                  <div class="item--text">
+                    <span class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</span> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
+                  </div>
+                <?php } ?>
+              </div>
+
+                <?php /* ?>
+                  <div class="item r-main">
+                    <div class="item--icon">
+                      <span><img src="/i/card-icon-instalments.png" alt="" /></span>
+                    </div>
+                    <div class="item--text">
+                      <a href="">Рассрочка</a> от 10 000 руб.
+                    </div>
+                  </div>
+                    <?php */ ?>
+            </div>
+          </div>
+        </div>
+
+        <a href="#availability-popup" class="js-overlay green s18">Хочу забрать в магазине!</a>
       </div>
+
     </div>
 
     <div class="product-card--main-info-bottom">
       <div class="product-card--delivery-block">
-        <div class="group credit-info">
-          <div class="item l-main">
-            <?php if( $model->isCreditAvailable() ) { ?>
-              <div class="item--icon">
-                <span><img src="/i/card-icon-credit.png" alt="" /></span>
-              </div>
-              <div class="item--text">
-                <span class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</span> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
-              </div>
-            <?php } ?>
-          </div>
-
-          <div class="item r-main">
-            <?php /* ?>
-                <div class="item--icon">
-                  <span><img src="/i/card-icon-instalments.png" alt="" /></span>
-                </div>
-                <div class="item--text">
-                  <a href="">Рассрочка</a> от 10 000 руб.
-                </div>
-                <?php */ ?>
-          </div>
-        </div>
-
         <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
           <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
           <?php echo $model->partition->text_delivery_card?>

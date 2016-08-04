@@ -98,7 +98,7 @@ class ProductList extends BaseList
 
   protected function setAssignments()
   {
-    $assignments = array('section', 'type', 'category', 'collection');
+    $assignments = array('partition', 'section', 'type', 'category', 'collection');
     $criteria = new CDbCriteria(array('select' => 'a.product_id'));
     $criteria->addInCondition('product_id', $this->dataProvider->getKeys(true));
     $productAssignments = ProductAssignment::model()->getAssignments($criteria);

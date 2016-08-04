@@ -292,4 +292,22 @@ class ViewHelper
 
     echo implode(' ', array_slice($icons, 0, 3));
   }
+
+  /**
+   * @param null|ProductType|ProductCollection $model
+   */
+  public static function showTypeNavigation($model = null)
+  {
+    if( empty($model) )
+      return;
+
+    if( $model instanceof ProductType )
+      $typeModel = $model;
+    else if( $model instanceof ProductCollection )
+      $typeModel = $model->type;
+    else
+      return;
+
+    Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id), 'typeId' => $typeModel->id));
+  }
 }

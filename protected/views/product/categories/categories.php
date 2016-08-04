@@ -13,6 +13,7 @@
 
 <div class="wrapper">
   <div class="group level-1-paddings">
+    <?php /*
     <div class="l-main">
       <h1 class="h1 extended-m">Популярные бренды</h1>
 
@@ -74,8 +75,9 @@
         </div>
       </div>
     </div>
-
     <div class="r-main">
+    */?>
+    <div class="main">
       <div class="h1 normal-m">Все бренды</div>
 
       <ul class="alphabet-list">

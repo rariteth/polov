@@ -421,6 +421,8 @@ class ProductController extends FController
       array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
     );
 
+    $this->getFilter()->removeElement('collection_id');
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
     $criteria->compare('a.collection_id', $collectionModel->id);

@@ -880,7 +880,7 @@
   }
 }
 
-$durations: 8, 10, 11, 13, 15, 16, 18, 19, 31;
+$durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 @each $duration in $durations {
   @include keyframes(icon-animation-#{$duration}) {

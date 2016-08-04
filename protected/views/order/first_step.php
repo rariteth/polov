@@ -88,6 +88,9 @@
           window.validatePopup = function() {
             selfDeliveryConst = '<?php echo OrderDeliveryType::SELF_DELIVERY?>';
 
+            if( $('.basket-second-step').length == 0 )
+              return;
+
             if( $('#Order_phone').val().length > 0 )
               $('.js-status-tick.phone').addClass('active');
             else
@@ -112,7 +115,6 @@
           };
 
           window.initBasketScript = function() {
-            console.log('ready');
             window.initBasketRight();
 
             $(function() {

@@ -199,6 +199,6 @@ class ProductFilterBehavior extends SBehavior
       ));
     }
 
-    //$this->selection->sortElements();
+    $this->selection->sortElements();
   }
 }

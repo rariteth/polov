@@ -40,10 +40,11 @@
       </div>
       <?php } ?>
 
-      <div class="vertical-group product-details--delivery">
-        <p>Бесплатная доставка в пределах<br />МКАД: <span class="green">завтра</span></p>
-        <p><span class="green">За МКАД или в регионы</span></p>
-      </div>
+      <?php if( $deliveryText = $data->partition->text_delivery_list ) {?>
+        <div class="vertical-group product-details--delivery">
+          <?php echo $deliveryText;?>
+        </div>
+      <?php }?>
     </div>
   </div>
 

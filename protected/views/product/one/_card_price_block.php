@@ -255,7 +255,7 @@
 
         <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
           <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
-          <?php echo $this->textBlockRegister('Текст о доставке в карточке')?>
+          <?php echo $model->partition->text_delivery_card?>
         </div>
       </div>
     </div>

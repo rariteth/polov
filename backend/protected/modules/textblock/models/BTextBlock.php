@@ -50,6 +50,9 @@ class BTextBlock extends BActiveRecord
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('location', $this->location, true);
+    $criteria->compare('name', $this->name, true);
+    $criteria->compare('auto_created', $this->auto_created);
+    $criteria->compare('visible', $this->visible);
 
     return $criteria;
   }

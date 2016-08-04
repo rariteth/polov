@@ -14,6 +14,8 @@
  * @property string $name
  * @property string $img
  * @property string $notice
+ * @property string $text_delivery_card
+ * @property string $text_delivery_list
  * @property integer $visible
  */
 class ProductPartition extends FActiveRecord

@@ -1,6 +1,6 @@
 <?php
-/* @var BProductSectionController $this */
-/* @var BProductSection $model */
+/* @var BProductPartitionController $this */
+/* @var BProductPartition $model */
 ?>
 
 <?php Yii::app()->breadcrumbs->show();?>
@@ -24,6 +24,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->urlRow($model, 'url'); ?>
 
     <?php echo $form->ckeditorRow($model, 'notice');?>
+
+    <?php echo $form->ckeditorRow($model, 'text_delivery_card');?>
+
+    <?php echo $form->ckeditorRow($model, 'text_delivery_list');?>
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 

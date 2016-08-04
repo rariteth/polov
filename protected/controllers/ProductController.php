@@ -593,7 +593,7 @@ class ProductController extends FController
 
   private function selection()
   {
-    $this->getSelectionDataProvider()->getData();
+    $this->getSelectionDataProvider();
 
     if( Yii::app()->request->isAjaxRequest )
     {

@@ -252,9 +252,9 @@
           </div>
         </div>
 
-        <?php /*
-        <a href="#availability-popup" class="js-overlay green s18">Хочу забрать в магазине!</a>
-        */?>
+        <?php if( $model->getUserRemainderList() ) { ?>
+          <a href="#availability-popup" class="js-overlay green s18">Хочу забрать в магазине!</a>
+        <?php }?>
       </div>
 
     </div>

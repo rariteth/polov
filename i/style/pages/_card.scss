@@ -360,6 +360,10 @@
 }
 
 .product-card--other-colors {
+  @media only screen and (max-width: $tablet-width) {
+    display: none;
+  }
+
   height: 134px;
   width: 38px;
   @include position(absolute, 50% 0 null null);

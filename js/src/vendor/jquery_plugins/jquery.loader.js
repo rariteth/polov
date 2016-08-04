@@ -62,7 +62,7 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
       // создаем узел, если его нет
       if( !$node.length )
       {
-        $node = $('<img src="'+loaders[image]+'" id="loader_'+image+'" style="display:none;left:'+x+'px;top:'+y+'px;position:absolute;z-index:9999" alt="" />');
+        $node = $('<img src="'+loaders[image]+'" class="mouse-loader" id="loader_'+image+'" style="display:none;left:'+x+'px;top:'+y+'px;position:absolute;z-index:9999" alt="" />');
         $(document.body).append($node);
         $node.data('move_handler', function(e) {
           $node.css({
@@ -92,6 +92,11 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
         $(window).off('mousemove.loader', $node.data('move_handler'));
       }
     }
+  };
+
+  $.isMouseLoaderActive = function() {
+    var node = $(document.body).find('.mouse-loader:visible');
+    return node.length > 0;
   };
 
   // Затемнение экрана (или режим вывода модального окна)

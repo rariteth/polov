@@ -10,27 +10,53 @@
  */
 class FilterRender extends CComponent
 {
+  const HISTORY_SUBMIT_TYPE = 'history';
+  const LIST_VIEW_SUBMIT_TYPE = 'listViewUpdate';
+  const CUSTOM_SUBMIT_TYPE = 'custom';
+
   /**
    * @var Filter $parent
    */
   protected $parent;
 
+  protected $clearFilterButtonId;
+
+  protected $submitType = self::HISTORY_SUBMIT_TYPE;
+
+  protected $listViewId = '';
+
+  protected $formId;
+
   public function __construct($parent)
   {
     $this->parent = $parent;
+    $this->clearFilterButtonId = 'js-clear-'.$this->parent->filterKey;
   }
 
-  public function begin($action = '')
+  public function begin($ajaxSubmitUrl = null, $postSubmitUrl = null, $formId = null, $listViewId = 'product_list')
   {
+    $this->listViewId = $listViewId;
+
+    $this->formId = isset($formId) ? $formId : CHtml::getIdByName('filter'.$this->parent->filterKey);
+
+    if( empty($ajaxSubmitUrl) )
+      $ajaxSubmitUrl = Yii::app()->controller->getCurrentUrl();
+
     $htmlOption = array(
+      'id' => $this->formId,
       'name' => $this->parent->filterKey,
-      'autocomplete' => 'off'
+      'autocomplete' => 'off',
     );
 
-    if( empty($action) )
-      $action = Yii::app()->controller->getCurrentUrl();
+    if( !empty($postSubmitUrl) )
+      $htmlOption['data-post-submit-url'] = $postSubmitUrl;
 
-    return CHtml::form($action, 'post', $htmlOption);
+    return CHtml::form($ajaxSubmitUrl, 'post', $htmlOption);
+  }
+
+  public function setSubmitType($submitType)
+  {
+    $this->submitType = $submitType;
   }
 
   public function submitProperty()
@@ -40,102 +66,48 @@ class FilterRender extends CComponent
 
   public function end()
   {
+    $this->renderScripts();
     return CHtml::endForm();
   }
 
-  public function getFinishCallback()
+  public function renderSubmitButton($text, $htmlOptions = array())
   {
-    return 'callback_'.$this->parent->filterKey;
-  }
+    $cssClass = 'js-submit-'.$this->parent->filterKey;
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => $cssClass]);
+    echo CHtml::link($text, '#', $htmlOptions);
 
-  public function registerOnChangeScript($ajaxUpdate = false, $listViewId)
-  {
-    $ajaxUpdate = intval($ajaxUpdate);
-
-    $form   = "form[name={$this->parent->filterKey}]";
-    $script = "
-      $('body').on('change', '{$form} select, {$form} input', function(e)
-      {
-        var form = $('{$form}');
-        submitForm_{$this->parent->filterKey}(form.serialize(), $(this).data('url'));
-      });
-
-      var buildUrl = function(form, data)
-      {
-        data += (data ? '&' : '') + encodeURIComponent('{$this->parent->filterKey}[submit]') + '=1';
-        var action = form.attr('action').split('?');
-        return [action[0], decodeURIComponent(data)];
-      };
-
-      var submitForm_{$this->parent->filterKey} = function(data, url)
-      {
-        url = url ? [url, ''] : buildUrl($('{$form}'), data);
-        var ajaxUpdate = {$ajaxUpdate} && window.History.enabled;
-
-        if( ajaxUpdate )
-        {
-          window.History.pushState($.deparam(url[1]), document.title, url[0]);
-        }
-        else
-        {
-          $('#{$listViewId}').yiiListView.update('{$listViewId}', {'url' : url[0], 'data' : $.deparam(url[1])});
-        }
-      };
-
-      $('body').on('submit', '{$form}', function(e) {
-        e.preventDefault();
-        submitForm_{$this->parent->filterKey}($(this).serialize());
-      });
-
-      $('body').on('click', 'a#clearFilter', function(e) {
-        e.preventDefault();
-        submitForm_{$this->parent->filterKey}('');
-      });
-    ";
-
-    Yii::app()->clientScript->registerScript('onChangeScript_'.$this->parent->filterKey, $script, CClientScript::POS_LOAD);
-  }
-
-  public function registerRemoveElementsScript()
-  {
-    $form = "form[name={$this->parent->filterKey}]";
-
-    $script = "$('body').on('click', '.remove-btn', function(e) {
+    $script = "$('body').on('click', '.{$cssClass}', function(e) {
       e.preventDefault();
-      element = $(this);
-      var id = element.data('remove');
-
-      if( $('#' + id).length && $('#' + id).attr('type') !== 'hidden' )
-      {
-        $('#' + id).click();
-      }
-      else
-      {
-        var form = $('{$form}');
-        form.find('#' + element.data('remove')).val('');
-        form.submit();
-      }
+      $('#{$this->formId}').submit();
     });";
-
-    Yii::app()->clientScript->registerScript('removeElementsScript_'.$this->parent->filterKey, $script, CClientScript::POS_READY);
+    Yii::app()->clientScript->registerScript('renderSubmitButton'.$this->parent->filterKey, $script, CClientScript::POS_LOAD);
   }
 
-  public function renderClearFilterButton($text, $htmlOptions = array())
+  public function renderClearFilterButton($text, $htmlOptions = array(), $isAllowedShow = true)
   {
-    $htmlOptions['id'] = 'clear_'.$this->parent->filterKey;
+    if( $isAllowedShow && !$this->parent->showClearButton() )
+      return;
 
+    $htmlOptions['id'] = $this->clearFilterButtonId;
     echo CHtml::link($text, '#', $htmlOptions);
   }
 
-  public function registerClearFilterButtonScript()
+  protected function renderScripts()
   {
-    $id = 'clear_'.$this->parent->filterKey;
+    $formOptions = array(
+      'showMouseLoader' => true,
+      'filterKey' => $this->parent->filterKey,
+      'submitType' => $this->submitType,
+      'clearFilterButtonId' => $this->clearFilterButtonId,
+      'listViewId' => $this->listViewId,
+      'ajaxUpdateSelectors' => ['#product_list'],
+      'debug' => false
+    );
 
-    $script = "$('body').on('click', '#{$id}', function(e) {
-      e.preventDefault();
-       submitForm_{$this->parent->filterKey}({});
-    });";
-
-    Yii::app()->clientScript->registerScript('clearFilterButtonScript_'.$this->parent->filterKey, $script, CClientScript::POS_LOAD);
+    Yii::app()->clientScript->registerScript(
+      'filterScripts'.$this->parent->filterKey,
+      "$({$this->formId})['argillaFilter'](".CJSON::encode($formOptions).");",
+      CClientScript::POS_LOAD
+    );
   }
 }

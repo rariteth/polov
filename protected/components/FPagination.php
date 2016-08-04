@@ -33,13 +33,13 @@ class FPagination extends CPagination
           $pageCount = $this->getPageCount();
           if( $this->_currentPage >= $pageCount )
           {
-            $this->throwException('Указана страница больше максимальной');
+            $this->throwException('Номер страницы больше максимальной');
           }
         }
 
         if( $this->_currentPage < 0 )
         {
-          $this->throwException('Текущая страница не определена');
+          $this->throwException('Номер страницы не определен');
         }
       }
       else

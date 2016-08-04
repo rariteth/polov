@@ -45,6 +45,8 @@ class ProductParameterName extends FActiveRecord
 
   const TYPE_RADIO = 'radio';
 
+  const SEX_ID = 79;
+
   /**
    * @var ProductParameterVariant[]
    */

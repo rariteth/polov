@@ -146,19 +146,33 @@ class ProductController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
-
     $criteria->addCondition('t.price_old > 0');
     $criteria->compare('t.dump', '<>'.ProductDump::NOT_AVAILABLE);
     $criteria->limit = 10;
     $actionProductList = new ProductList($criteria, false, false);
+
+    $this->selection();
 
     $this->render('section/section', array(
       'model' => $sectionModel,
       'tags' => Product::model()->getTagBySection($sectionModel->id),
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
       'actionDataProvider' => $actionProductList->getDataProvider(),
-      'services' => $sectionModel->getAssociationForMe('Product')->getModels()
+      'services' => $sectionModel->getAssociationForMe('Product')->getModels(),
+      'selection' => $this->getSelection()
     ));
+  }
+
+  public function actionSelection()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
+    $this->setFilter(ProductFilterBehavior::SELECTION_FILTER_KEY);
+
+    $model = new stdClass();
+    $model->name = 'Подбор велосипеда';
+
+    $this->renderPage([$model], $criteria);
   }
 
   public function actionTypePopup($typeId)
@@ -573,5 +587,31 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
+  }
+
+  private function selection()
+  {
+    $this->getSelectionDataProvider()->getData();
+
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->render('section/_selection', array(
+        'selection' => $this->getSelection()
+      ));
+
+      Yii::app()->end();
+    }
+  }
+
+  /**
+   * @return FActiveDataProvider
+   */
+  private function getSelectionDataProvider()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
+    $selectionProductList = new ProductList($criteria, $this->getSorting(), true, $this->getSelection());
+
+    return $selectionProductList->getDataProvider();
   }
 }

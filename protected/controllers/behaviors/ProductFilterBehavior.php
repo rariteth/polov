@@ -19,36 +19,51 @@ class ProductFilterBehavior extends SBehavior
 
   const DETAILED_ELEMENTS = 3;
 
+  const SELECTION_FILTER_KEY = 'selection';
+
   /**
    * @var Filter
    */
   private $filter;
+
+  protected $selection;
 
   /**
    * @param bool $autoSetFilter
    *
    * @return Filter
    */
-  public function getFilter($autoSetFilter = true)
+  public function getFilter($autoSetFilter = true, $filerKey = null)
   {
     if( is_null($this->filter) && $autoSetFilter )
-      $this->setFilter();
+      $this->setFilter($filerKey);
 
     return $this->filter;
   }
 
-  public function setFilter()
+  /**
+   * @return Filter
+   */
+  public function getSelection()
+  {
+    if( is_null($this->selection) )
+      $this->setSelection();
+
+    return $this->selection;
+  }
+
+  public function setFilter($filerKey = null)
   {
     if( !isset($this->filter) )
     {
-      $this->filter = new Filter(null, true);
+      $this->filter = new Filter($filerKey, true);
     }
 
     $this->filter->addElement(array(
-      'id'          => 'section_id',
-      'label'       => 'Раздел',
-      'position'    => 20,
-      'itemLabels'  => CHtml::listData(ProductSection::model()->findAll(), 'id', 'name'),
+      'id' => 'section_id',
+      'label' => 'Раздел',
+      'position' => 20,
+      'itemLabels' => CHtml::listData(ProductSection::model()->findAll(), 'id', 'name'),
     ));
 
     if( !empty($this->owner->currentType) )
@@ -63,35 +78,35 @@ class ProductFilterBehavior extends SBehavior
     }
 
     $this->filter->addElement(array(
-      'id'          => 'collection_id',
-      'label'       => 'Тип',
-      'position'    => 30,
-      'type'        => 'checkbox',
-      'itemLabels'  => CHtml::listData($collections, 'id', 'name'),
+      'id' => 'collection_id',
+      'label' => 'Тип',
+      'position' => 30,
+      'type' => 'checkbox',
+      'itemLabels' => CHtml::listData($collections, 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
-      'id'          => 'category_id',
-      'label'       => 'Бренд',
-      'position'    => 40,
+      'id' => 'category_id',
+      'label' => 'Бренд',
+      'position' => 40,
       'showPopular' => true,
-      'type'        => 'category',
-      'models'      => ProductCategory::model()->sorted(Arr::get($this->owner->currentSection, 'id'))->findAll(),
+      'type' => 'category',
+      'models' => ProductCategory::model()->sorted(Arr::get($this->owner->currentSection, 'id'))->findAll(),
     ));
 
     $this->filter->addElement(array(
-      'id'          => 'year_id',
-      'label'       => 'Сезон',
-      'position'    => 50,
-      'type'        => 'checkbox',
-      'itemLabels'  => CHtml::listData(ProductYear::model()->findAll(), 'id', 'name'),
+      'id' => 'year_id',
+      'label' => 'Сезон',
+      'position' => 50,
+      'type' => 'checkbox',
+      'itemLabels' => CHtml::listData(ProductYear::model()->findAll(), 'id', 'name'),
     ));
 
     $this->filter->addElement(array(
-      'id'          => self::FILTER_PRICE,
-      'label'       => 'Цена руб.',
-      'position'    => 10,
-      'type'        => 'slider',
+      'id' => self::FILTER_PRICE,
+      'label' => 'Цена руб.',
+      'position' => 10,
+      'type' => 'slider',
       'borderRange' => 100,
     ));
 
@@ -104,26 +119,26 @@ class ProductFilterBehavior extends SBehavior
       if( $parameter->type == 'slider' )
       {
         $this->filter->addElement(array(
-          'id'            => $parameter->id,
-          'label'         => $parameter->name,
-          'position'      => $parameter->position,
-          'type'          => 'slider',
-          'borderRange'   => 1,
-          'step'          => 1,
+          'id' => $parameter->id,
+          'label' => $parameter->name,
+          'position' => $parameter->position,
+          'type' => 'slider',
+          'borderRange' => 1,
+          'step' => 1,
           'roundEndLabel' => false,
         ));
       }
       else
       {
         $this->filter->addElement(array(
-          'id'          => $parameter->id,
-          'key'         => $parameter->key,
-          'label'       => $parameter->name,
-          'position'    => $parameter->position,
-          'notice'      => $parameter->notice,
+          'id' => $parameter->id,
+          'key' => $parameter->key,
+          'label' => $parameter->name,
+          'position' => $parameter->position,
+          'notice' => $parameter->notice,
           'showPopular' => $parameter->show_popular,
-          'type'        => $parameter->key == 'color' ? 'parameterColor' : 'parameter',
-          'variants'    => $parameter->variants,
+          'type' => $parameter->key == 'color' ? 'parameterColor' : 'parameter',
+          'variants' => $parameter->variants,
         ));
       }
     }
@@ -131,4 +146,59 @@ class ProductFilterBehavior extends SBehavior
     $this->filter->sortElements();
   }
 
+  protected function setSelection()
+  {
+    if( !isset($this->selection) )
+    {
+      $this->selection = new Filter(self::SELECTION_FILTER_KEY, true);
+    }
+
+    $collections = ProductCollection::model()->findAll();
+
+    $this->selection->addElement(array(
+      'id' => 'collection_id',
+      'label' => 'Тип',
+      'position' => 30,
+      'type' => 'select',
+      'itemLabels' => CHtml::listData($collections, 'id', 'name'),
+    ));
+
+    $this->selection->addElement(array(
+      'id' => 'category_id',
+      'label' => 'Бренд',
+      'position' => 40,
+      'showPopular' => true,
+      'type' => 'category',
+      'models' => ProductCategory::model()->findAll(),
+    ));
+
+    $this->selection->addElement(array(
+      'id' => self::FILTER_PRICE,
+      'label' => 'Цена руб.',
+      'position' => 10,
+      'type' => 'slider',
+      'borderRange' => 100,
+    ));
+
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID));
+
+    $parameters = ProductParameterName::model()->search($criteria);
+
+    foreach($parameters as $parameter)
+    {
+      $this->selection->addElement(array(
+        'id' => $parameter->id,
+        'key' => $parameter->key,
+        'label' => $parameter->name,
+        'position' => $parameter->position,
+        'notice' => $parameter->notice,
+        'showPopular' => $parameter->show_popular,
+        'type' => 'parameter',
+        'variants' => $parameter->variants,
+      ));
+    }
+
+    //$this->selection->sortElements();
+  }
 }

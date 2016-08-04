@@ -10,9 +10,7 @@
   <span class="popup--close mobile-filters-close js-mobile-filters-close"></span>
 
   <?php echo $filter->render->begin() ?>
-  <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
-  <?php $filter->render->registerRemoveElementsScript()?>
-  <?php $filter->render->registerClearFilterButtonScript()?>
+  <?php $filter->render->setSubmitType(FilterRender::LIST_VIEW_SUBMIT_TYPE) ?>
 
   <div class="normal-m">
     <?php if( $items = $filter->getSelectedItems() ) { ?>

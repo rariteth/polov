@@ -15,15 +15,16 @@ $.widget('argilla.filterSlider', {
     },
     keyPressDelay : 600,
     tooltipDelay : 3000,
+    ajaxSubmit : true,
     timers : {}
   },
 
   submit : function() {
     var widget = this;
-    console.log(widget);
-
     var input = widget.element.siblings('input:hidden');
-    input.val(input.data('value')).trigger('change');
+    input.val(input.data('value'));
+    var form = widget.element.siblings('input:hidden').closest('form');
+    form.submit();
   },
 
   _create: function() {

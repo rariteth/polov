@@ -30,7 +30,7 @@
   </article>
 
   <div class="extended-m group news-controls">
-    <a href="<?php echo $this->createUrl('news/section', array('section' => $model->section->url));?>" class="all-news-link fr btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все <?php echo mb_strtolower($model->section->name)?></a>
+    <a href="<?php echo $this->createUrl('news/section', array('partition' => $model->partition->url, 'section' => $model->section->url));?>" class="all-news-link fr btn black-contour-btn thick-border h31btn p15btn s14 uppercase light">Все <?php echo mb_strtolower($model->section->name)?></a>
 
     <?php /* ?>
     <div class="news-nav">

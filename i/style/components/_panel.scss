@@ -169,6 +169,7 @@
   display: block;
   @include size(45px);
   @include position(absolute, 0 0 null null);
+  z-index: 10;
   cursor: pointer;
   background: url(/i/remove-cross-big.png) no-repeat 50% / 28px 28px;
 }

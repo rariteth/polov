@@ -260,7 +260,9 @@
       }
 
       &:hover > span > a,
-      &:hover > span > span {
+      &:hover > span > span,
+      &.active > span > a,
+      &.active > span > span {
         background: #006493;
       }
     }

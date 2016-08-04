@@ -16,6 +16,7 @@
     <div class="group level-1-paddings">
       <div class="h2 bb extended-m mobile-m0 mobile-toggler--caption">Характеристики</div>
 
+      <?php /*
       <div class="normal-m model-years">
         Модельные года:
         <a href="">2016</a>
@@ -25,6 +26,7 @@
         <a href="">2012</a>
         <a href="">Архивные года</a>
       </div>
+      */ ?>
 
       <div class="mobile-toggler--body">
         <div class="params-container normal-m">

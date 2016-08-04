@@ -134,6 +134,7 @@
         <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>
       </div>
 
+      <?php /*
       <div class="product-card--other-colors-wrapper">
         <div class="product-card--other-colors js-other-colors-carousel">
           <div class="product-card--other-colors-carousel">
@@ -148,6 +149,7 @@
           <span class="carousel-next"></span>
         </div>
       </div>
+      */ ?>
     </div>
 
     <?php $this->renderPartial('one/_card_price_block', $_data_);?>

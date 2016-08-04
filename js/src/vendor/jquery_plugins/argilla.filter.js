@@ -134,6 +134,11 @@
       });
 
       $('body').on('change', this.formSelector + ' select, ' + this.formSelector + ' input', function (e) {
+        if( $(this).hasClass('js-not-submit-on-change') ) {
+          e.preventDefault();
+          return false;
+        }
+
         plugin._debugMessage('event change');
         plugin.ajaxSubmit(plugin.element.serialize(), $(this).data('url'));
       });
@@ -201,7 +206,6 @@
           $.data(this, pluginData, new Plugin(this, $.extend(options, $(this).data())));
         }
       });
-
     }
     else if (typeof options === 'string') {
       var returns;

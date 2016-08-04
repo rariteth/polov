@@ -16,7 +16,8 @@ $.widget('argilla.filterSlider', {
     keyPressDelay : 600,
     tooltipDelay : 3000,
     ajaxSubmit : true,
-    timers : {}
+    timers : {},
+    notSubmitClass: 'js-not-submit-on-change'
   },
 
   submit : function() {
@@ -45,6 +46,12 @@ $.widget('argilla.filterSlider', {
       stop: function(event, ui){$.proxy(widget._stopSlide(ui), widget)}
     });
 
+    if( !options.controls.minInput.hasClass(options.notSubmitClass) )
+      options.controls.minInput.addClass(options.notSubmitClass);
+
+    if( !options.controls.maxInput.hasClass(options.notSubmitClass) )
+      options.controls.maxInput.addClass(options.notSubmitClass);
+
     options.controls.tooltipButton.on('click', function(e) {
       e.preventDefault();
       widget.submit();
@@ -56,11 +63,14 @@ $.widget('argilla.filterSlider', {
     });
 
     options.controls.minInput.on('change', function(e) {
+      e.preventDefault();
       widget._setSliderValue();
     });
 
-    options.controls.maxInput.on('change', function(e) {
-      widget._setSliderValue();
+    options.controls.minInput.on('keypress', function(e) {
+      if( e.which == '13' ) {
+        e.preventDefault();
+      }
     });
 
     options.controls.minInput.on('keyup', function(e) {
@@ -71,6 +81,17 @@ $.widget('argilla.filterSlider', {
         },
         widget.options.keyPressDelay
       );
+    });
+
+    options.controls.maxInput.on('change', function(e) {
+      e.preventDefault();
+      widget._setSliderValue();
+    });
+
+    options.controls.maxInput.on('keypress', function(e) {
+      if( e.which == '13' ) {
+        e.preventDefault();
+      }
     });
 
     options.controls.maxInput.on('keyup', function(e) {

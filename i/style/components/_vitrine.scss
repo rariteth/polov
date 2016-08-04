@@ -1188,6 +1188,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 }
 
 .selection {
+  pointer-events: none; // temporary
   @include flex(1);
   flex-basis: calc(50% - 18px);
   flex-shrink: 0;
@@ -1237,8 +1238,16 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   .selection--filters-container {
     @include flexbox;
     @include flexdirection(column);
+    webkit-flex-wrap: wrap;
     flex-wrap: wrap;
     max-height: 114px;
+  }
+}
+
+@media only screen and (max-width: $tablet-width)
+                   and (min-width: $small-mobile-width + 1px) {
+  .selection--filters-container {
+    max-height: none;
   }
 }
 

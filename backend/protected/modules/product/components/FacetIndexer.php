@@ -36,7 +36,7 @@ class FacetIndexer extends CComponent
   {
     $this->chunkSize = $chunkSize;
     $this->builder = Yii::app()->db->commandBuilder;
-    $this->manyRecordInserter = new ManyRecordInserter($this->indexTable, $this->chunkSize);
+    $this->manyRecordInserter = new ManyRecordInserter($this->indexTable, $this->chunkSize, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
     $this->manyRecordInserter->attachEventHandler('onSave', array($this, 'onSaveRecords'));
 
     $this->attachBehaviors($this->behaviors());
@@ -121,8 +121,9 @@ class FacetIndexer extends CComponent
           return;
 
         $this->manyRecordInserter->addAttributes($attribute);
-        $this->manyRecordInserter->save();
       }
+
+      $this->manyRecordInserter->save();
     }
   }
 }

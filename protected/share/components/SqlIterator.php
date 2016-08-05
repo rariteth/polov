@@ -13,9 +13,8 @@ class SqlIterator extends CDataProviderIterator
 
   public function __construct(CDbCriteria $criteria, $table, $chunkSize)
   {
+    $count = $this->getCount($table, $criteria);
     $command = Yii::app()->db->commandBuilder->createFindCommand($table, $criteria);
-    $count = Yii::app()->db->commandBuilder->createCountCommand($table, $criteria)->queryScalar();
-
     $dataProvider = new CSqlDataProvider($command, array('params' => $criteria->params, 'totalItemCount' => $count));
 
     parent::__construct($dataProvider, $chunkSize);
@@ -50,6 +49,40 @@ class SqlIterator extends CDataProviderIterator
     {
       $this->keys[$item[$this->primaryKey]] = $item[$this->primaryKey];
     }
+  }
+
+  /**
+   * commandBuilder->createCountCommand не правильно считает, если включен distinct и есть множетыенные привязки
+   *
+   * @param string $table
+   * @param CDbCriteria $criteria
+   *
+   * @return mixed
+   */
+  private function getCount($table, CDbCriteria $criteria)
+  {
+    $command = Yii::app()->db->commandBuilder->createCountCommand($table, $criteria);
+
+    if( !$criteria->distinct )
+      return $command->queryScalar();
+
+    $query = $command->getText();
+    $count = array('COUNT(');
+    if( $criteria->distinct )
+      $count[] = 'DISTINCT';
+
+    $selectElements = array();
+    $select = !is_array($criteria->select) ? array($criteria->select) : $criteria->select;
+    foreach($select as $element)
+      $selectElements[] = $element;
+
+    $count[] = implode(', ', $selectElements);
+    $count[] = ') ';
+
+    $newQuery = preg_replace('/COUNT\([^\(\)]+\)/', implode(' ', $count), $query);
+    $command = Yii::app()->db->commandBuilder->createSqlCommand($newQuery, $criteria->params);
+
+    return $command->queryScalar();
   }
 
   /**

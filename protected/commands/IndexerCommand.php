@@ -60,7 +60,14 @@ class IndexerCommand extends LoggingCommand
   {
     $this->logger->log('Начало индексации фильтров');
 
-    $this->facetIndexer->reindexAll();
+    try
+    {
+      $this->facetIndexer->reindexAll();
+    }
+    catch(Exception $e)
+    {
+      $this->logger->error($e->getMessage());
+    }
 
     $this->showSummary();
 

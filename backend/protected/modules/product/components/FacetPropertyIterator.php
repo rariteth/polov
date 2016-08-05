@@ -57,7 +57,7 @@ class FacetPropertyIterator extends SqlIterator
   {
     $criteria = new CDbCriteria();
     $criteria->select = CMap::mergeArray(array('t.id'), $this->propertyList);
-    $criteria->distinct = true;
+    //$criteria->distinct = true;
     $criteria->join = 'JOIN '.Yii::app()->db->schema->quoteTableName($this->assignmentTable).' AS a ON a.product_id = t.id';
     $criteria->addCondition('t.parent IS NULL');
 

@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('backend.modules.product.components.FacetIndexer');
+Yii::import('backend.modules.product.components.facet.FacetIndexer');
 /**
  * Class BFacetedProductParamVariant
  * @property BProductParamVariant $owner

@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.behaviors
  */
-Yii::import('backend.modules.product.components.FacetIndexer');
+Yii::import('backend.modules.product.components.facet.FacetIndexer');
 /**
  * Class BFacetedSearchBehavior
  *

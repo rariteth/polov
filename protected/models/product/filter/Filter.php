@@ -265,7 +265,11 @@ class Filter extends CComponent
     $excludeIds = CMap::mergeArray($excludeIds, $this->hideElements);
 
     return array_filter($this->elements, function(FilterElement $element) use ($excludeIds, $onlyMultiItems) {
-      return !(in_array($element->id, $excludeIds) || in_array($element->key, $excludeIds)) && count($element->getItems()) > ($onlyMultiItems ? 1 : 0);
+      $isNotExclude = !(in_array($element->id, $excludeIds) || in_array($element->key, $excludeIds));
+      $minimalAmount = $onlyMultiItems && !$element->showOne ? 1 : 0;
+      $allowedByAmount = count($element->getItems()) > $minimalAmount;
+
+      return $isNotExclude && $allowedByAmount;
     });
   }
 
@@ -280,8 +284,11 @@ class Filter extends CComponent
     foreach($this->elements as $element)
     {
       if( $element->key == $key )
-        if( (count($element->getItems()) > 1 && $onlyActive) || $onlyActive === false )
+      {
+        $minimalAmount = !$element->showOne ? 1 : 0;
+        if( (count($element->getItems()) > $minimalAmount && $onlyActive) || $onlyActive === false )
           return $element;
+      }
     }
 
     return null;
@@ -290,7 +297,8 @@ class Filter extends CComponent
   public function getElementsByKeys(array $keys)
   {
     return array_filter($this->elements, function(FilterElement $element) use ($keys) {
-      return in_array($element->key, $keys) && count($element->getItems()) > 1;
+      $minimalAmount = !$element->showOne ? 1 : 0;
+      return in_array($element->key, $keys) && count($element->getItems()) > $minimalAmount;
     });
   }
 

@@ -29,23 +29,36 @@ class FacetPropertyIterator extends SqlIterator
     return $this->getAttributeList($row);
   }
 
-  public function getAttributeList($row)
+  protected function getAttributeList($row)
   {
     $getAttributeList = array();
 
     foreach($this->propertyList as $property)
     {
-      if( empty($row[$property]) )
-        continue;
-
-      $getAttributeList[] = array(
-        'product_id' => $row['id'],
-        'param_id' => $property,
-        'value' => $row[$property]
-      );
+      if( $attributes = $this->fillAttributes($property, $row) )
+        $getAttributeList[] = $attributes;
     }
 
     return $getAttributeList;
+  }
+
+  protected function fillAttributes($property, &$row)
+  {
+    $value = $this->prepareValue($row[$property], $property);
+
+    if( empty($value) )
+      return null;
+
+    return array(
+      'product_id' => $row['id'],
+      'param_id' => $property,
+      'value' => $value
+    );
+  }
+
+  protected function prepareValue($value, $property)
+  {
+    return $value;
   }
 
   /**

@@ -46,6 +46,12 @@ abstract class FilterElement extends CComponent
    */
   public $itemLabels = array();
 
+  /**
+   * Показывтьа если всего одно значение
+   * @var bool $showOne
+   */
+  public $showOne = false;
+
   protected $htmlOptions = array();
 
   /**

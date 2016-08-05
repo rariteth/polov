@@ -18,7 +18,7 @@ Yii::import('frontend.share.validators.*');
 Yii::import('frontend.extensions.upload.components.*');
 Yii::import('frontend.share.validators.*');
 
-Yii::import('backend.modules.product.components.FacetIndexer');
+Yii::import('backend.modules.product.components.facet.FacetIndexer');
 Yii::import('frontend.commands.components.*');
 
 /**

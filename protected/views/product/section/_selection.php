@@ -2,6 +2,7 @@
 /**
  * @var ProductController $this
  * @var Filter $selection
+ * @var FilterElementItem $item
  */
 ?>
 <?php if( isset($selection) ) { ?>
@@ -15,7 +16,7 @@
       <div class="group">
         <div class="selection--filters-container">
 
-          <?php foreach($selection->getElements(false, ['price']) as $element) { ?>
+          <?php foreach($selection->getElements(false, ['price', 'price_old', 'gift']) as $element) { ?>
             <div class="selection--filter">
               <div class="selection--label"><?php echo $element->label?></div>
               <div class="selection--input">
@@ -82,20 +83,24 @@
           <?php }?>
         </div>
 
-
         <div class="selection-checkboxes">
-          <div class="checkbox-item">
-            <label class="checkbox">
-              <input type="checkbox" />
-              Со скидкой
-            </label>
-          </div>
-          <div class="checkbox-item">
-            <label class="checkbox">
-              <input type="checkbox" />
-              С подарком
-            </label>
-          </div>
+          <?php if( $discount = $selection->getElementByKey('price_old') ) {?>
+            <?php $item = Arr::reset($discount->getItems());?>
+            <div class="checkbox-item">
+              <label class="checkbox<?php echo $item->isSelected() ? ' checked' : '';?>">
+                <?php $item->render('{input} Со скидкой');?>
+              </label>
+            </div>
+          <?php }?>
+
+          <?php if( $gift = $selection->getElementByKey('gift') ) {?>
+            <?php $item = Arr::reset($gift->getItems());?>
+            <div class="checkbox-item">
+              <label class="checkbox<?php echo $item->isSelected() ? ' checked' : '';?>">
+                <?php $item->render('{input} С подарком');?>
+              </label>
+            </div>
+          <?php }?>
         </div>
 
         <div class="text-right">

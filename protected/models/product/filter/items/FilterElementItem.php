@@ -129,11 +129,14 @@ class FilterElementItem extends CComponent
     return $this->popularPosition > 0 && $this->popularPosition < self::POPULAR_THRESHOLD;
   }
 
-  public function render()
+  public function render($template = '{input}&nbsp;{label}', $inputOptions = array(), $labelOptions = array())
   {
-    echo CHtml::checkBox($this->name, $this->isSelected(), array('id' => $this->cssId, 'value' => $this->id));
-    echo '&nbsp;';
-    echo CHtml::label($this->getLabel(), $this->cssId);
+    $html = ViewHelper::replace($template, array(
+      'input' => $this->renderInput($inputOptions),
+      'label' => $this->renderLabel($labelOptions)
+    ));
+
+    echo $html;
   }
 
   public function renderRemoveButton($content, $htmlOptions = array())
@@ -143,5 +146,20 @@ class FilterElementItem extends CComponent
     $htmlOptions['data-remove'] = $this->cssId;
 
     echo CHtml::link($content, '#', $htmlOptions);
+  }
+
+  protected function renderInput($htmlOptions = array())
+  {
+    $htmlOptions = CMap::mergeArray($htmlOptions, array(
+      'id' => $this->cssId,
+      'value' => $this->id
+    ));
+
+    return CHtml::checkBox($this->name, $this->isSelected(), $htmlOptions);
+  }
+
+  protected function renderLabel($htmlOptions = array())
+  {
+    return CHtml::label($this->getLabel(), $this->cssId, $htmlOptions);
   }
 }

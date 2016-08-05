@@ -6,9 +6,8 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
-Yii::import('backend.modules.product.components.FacetPropertyIterator');
-Yii::import('backend.modules.product.components.FacetModificationPropertyIterator');
-Yii::import('backend.modules.product.components.FacetParameterIterator');
+Yii::import('backend.modules.product.components.facet.*');
+Yii::import('backend.modules.product.components.facet.extended.*');
 
 /**
  * Class FacetIndexer
@@ -19,6 +18,8 @@ class FacetIndexer extends CComponent
   public $indexTable = '{{faceted_search}}';
 
   public $modificationList = array();
+
+  public $classFacetPropertyIterator = 'ExtFacetPropertyIterator';
 
   /**
    * @var CDbCommandBuilder
@@ -58,7 +59,12 @@ class FacetIndexer extends CComponent
       $this->clearIndexByProductIdList($productIdList);
 
       $propertyList = BFacetedParameter::model()->getProperties();
-      $this->indexIterator(new FacetPropertyIterator($propertyList, $this->chunkSize, $productIdList));
+
+      /**
+       * @var FacetPropertyIterator $facetPropertyIterator
+       */
+      $facetPropertyIterator = new $this->classFacetPropertyIterator($propertyList, $this->chunkSize, $productIdList);
+      $this->indexIterator($facetPropertyIterator);
       $this->indexIterator(new FacetModificationPropertyIterator($propertyList, $this->chunkSize, $productIdList));
 
       $parameterList = BFacetedParameter::model()->getParameters();

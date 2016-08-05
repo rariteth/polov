@@ -156,7 +156,7 @@
   // init selectric
   var disableSelectricOnMobile = IS_MOBILE_WIDTH() ? true : false;
 
-  $DOCUMENT.on('initSelectric yiiListViewUpdated', function() {
+  $DOCUMENT.on('initSelectric yiiListViewUpdated argillaFilterUpdated', function() {
     $('select').selectric({
       disableOnMobile: disableSelectricOnMobile
     });

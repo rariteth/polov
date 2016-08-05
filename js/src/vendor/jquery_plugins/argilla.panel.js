@@ -241,11 +241,13 @@
     },
 
     _invisible : function(element){
-      element.css({'opacity' : 0, 'display' : 'none'});
+      //element.css({'opacity' : 0, 'display' : 'none'});
+      element.css({'opacity' : 0, 'visibility' : 'hidden'});
     },
 
     _visible : function(element){
-      element.css({'opacity' : 1, 'display' : 'block'});
+      //element.css({'opacity' : 1, 'display' : 'block'});
+      element.css({'opacity' : 1, 'visibility' : 'visible'});
     },
 
     update : function(response)

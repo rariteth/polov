@@ -97,8 +97,10 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
     });
   });
 </script>
-
-<div class="products-panel collapsed" id="js-argilla-panel">
+<?php //Дописываем стиль чтобы панель не моргала при перезагрузке страницы
+$isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this->compare->isEmpty();
+?>
+<div class="products-panel collapsed" id="js-argilla-panel" <?php echo $isEmptyPanel ? ' style="opacity: 0; visibility: hidden;' : ''?>">
   <div class="products-panel--header">
     <div class="wrapper">
 

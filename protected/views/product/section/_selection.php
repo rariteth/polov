@@ -1,14 +1,6 @@
 <?php
 /**
  * @var ProductController $this
- * @var ProductType[] $types
- * @var FActiveDataProvider $actionDataProvider
- * @var Tag[] $tags
- * @var array $_data_
- * @var array $typeMenu
- * @var Banner[] $banners
- * @var Product[] $services
- * @var ProductSection $model
  * @var Filter $selection
  */
 ?>
@@ -16,7 +8,6 @@
   <div class="selection">
   <?php echo $selection->render->begin(null, $this->createUrl('product/selection'));?>
   <?php $selection->render->setSubmitType(FilterRender::CUSTOM_SUBMIT_TYPE) ?>
-  <?php //$selection->render->submitProperty()?>
 
     <div class="selection--caption">Подбор велосипеда</div>
     <?php $selection->render->renderClearFilterButton('Очистить', ['class' => 'selection--clear'])?>

@@ -151,7 +151,11 @@ class ProductController extends FController
     $criteria->limit = 10;
     $actionProductList = new ProductList($criteria, false, false);
 
-    $this->selection();
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->renderSelectionBlock();
+      Yii::app()->end();
+    }
 
     $this->render('section/section', array(
       'model' => $sectionModel,
@@ -159,7 +163,6 @@ class ProductController extends FController
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
       'actionDataProvider' => $actionProductList->getDataProvider(),
       'services' => $sectionModel->getAssociationForMe('Product')->getModels(),
-      'selection' => $this->getSelection()
     ));
   }
 
@@ -591,29 +594,15 @@ class ProductController extends FController
     }
   }
 
-  private function selection()
-  {
-    $this->getSelectionDataProvider();
-
-    if( Yii::app()->request->isAjaxRequest )
-    {
-      $this->render('section/_selection', array(
-        'selection' => $this->getSelection()
-      ));
-
-      Yii::app()->end();
-    }
-  }
-
-  /**
-   * @return FActiveDataProvider
-   */
-  private function getSelectionDataProvider()
+  public function renderSelectionBlock()
   {
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', ProductSection::BIKES_ID);
     $selectionProductList = new ProductList($criteria, $this->getSorting(), true, $this->getSelection());
+    $selectionProductList->getDataProvider();
 
-    return $selectionProductList->getDataProvider();
+    $this->renderPartial('section/_selection', array(
+      'selection' => $this->getSelection()
+    ));
   }
 }

@@ -27,6 +27,7 @@ class SqlHelper
       }
     });
 
-    $criteria->condition = !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
+    $condition = !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
+    $criteria->addCondition($condition);
   }
 }

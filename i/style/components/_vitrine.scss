@@ -1188,7 +1188,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 }
 
 .selection {
-  pointer-events: none; // temporary
+  //pointer-events: none; // temporary
   @include flex(1);
   flex-basis: calc(50% - 18px);
   flex-shrink: 0;

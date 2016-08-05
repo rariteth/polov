@@ -9,7 +9,6 @@
  * @var Banner[] $banners
  * @var Product[] $services
  * @var ProductSection $model
- * @var Filter $selection
  */
 ?>
 

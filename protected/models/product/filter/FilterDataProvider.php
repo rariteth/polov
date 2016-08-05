@@ -43,7 +43,10 @@ class FilterDataProvider
     $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $this->amountCounter = new FacetedDataProcessor(new FilterProcessor($state, $elements));
 
-    $this->setFacetedCriteria($actionCriteria);
+    $necessaryFields = array_keys($elements);
+    //$necessaryFields = null;
+
+    $this->setFacetedCriteria($actionCriteria, $necessaryFields);
   }
 
   /**
@@ -54,7 +57,7 @@ class FilterDataProvider
     $this->fetchData();
 
     $criteria = new CDbCriteria();
-    $this->createFastInCondition($criteria, 't.id', $this->filteredIds);
+    SqlHelper::setFastInCondition($criteria, 't.id', $this->filteredIds, SqlHelper::INT_TYPE);
 
     return $criteria;
   }
@@ -89,16 +92,23 @@ class FilterDataProvider
   }
 
   /**
-   * @param $actionCriteria
+   * @param CDbCriteria $actionCriteria
+   * @param array $necessaryFields
    */
-  private function setFacetedCriteria(CDbCriteria $actionCriteria)
+  private function setFacetedCriteria(CDbCriteria $actionCriteria, array $necessaryFields = null)
   {
     $productIds = $this->getProductsByActionCriteria($actionCriteria);
 
     $this->facetedCriteria = new CDbCriteria();
     $this->facetedCriteria->distinct = true;
     $this->facetedCriteria->select = 'product_id, param_id, value';
-    $this->createFastInCondition($this->facetedCriteria, 'product_id', $productIds);
+
+    if( !empty($necessaryFields) )
+    {
+      $this->facetedCriteria->addInCondition('param_id', $necessaryFields);
+    }
+
+    SqlHelper::setFastInCondition($this->facetedCriteria, 'product_id', $productIds, SqlHelper::INT_TYPE);
   }
 
   /**
@@ -125,18 +135,5 @@ class FilterDataProvider
     $command = $this->builder->createFindCommand(Product::model()->tableName(), $criteria);
 
     return $command->queryColumn();
-  }
-
-  private function escapeIdsArray(&$idsArray)
-  {
-    array_walk($idsArray, function(&$element) {
-      $element = intval($element);
-    });
-  }
-
-  private function createFastInCondition(CDbCriteria $criteria, $field, array $idsArray)
-  {
-    $this->escapeIdsArray($idsArray);
-    $criteria->condition = !empty($idsArray) ? $field.' IN ('.implode(', ', $idsArray).')' : 'false';
   }
 }

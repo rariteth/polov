@@ -21,13 +21,11 @@
       <?php if( $banners = Banner::model()->active()->getByCurrentUrlAll('catalog_left_selection') ) { ?>
         <div class="link-image js-slideshow">
           <?php foreach($banners as $i => $banner) { ?>
-            <?php echo $banner->render();?>
+            <?php $banner->render();?>
           <?php } ?>
         </div>
       <?php } ?>
-
-      <?php //$this->renderPartial('section/_filters_horizontal', array('filter' => $this->getFilter()))?>
-      <?php $this->renderPartial('section/_selection', $_data_);?>
+      <?php $this->renderSelectionBlock()?>
     </div>
   </div>
 <?php } else {?>

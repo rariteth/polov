@@ -13,6 +13,7 @@ $this->widget('BGridView', array(
   'dataProvider' => $dataProvider,
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
+    array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     array('name' => 'sysname', 'htmlOptions' => array('class' => 'span3')),
     array('name' => 'url', 'htmlOptions' => array('class' => 'span3')),

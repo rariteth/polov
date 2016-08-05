@@ -9,6 +9,7 @@
  * @method static BContact model(string $class = __CLASS__)
  *
  * @property integer $id
+ * @property integer $position
  * @property string $name
  * @property string $sysname
  * @property string $url
@@ -38,7 +39,7 @@ class BContact extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('visible', 'numerical', 'integerOnly' => true),
+      array('position, visible', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
       array('notice, map, address', 'length', 'max' => 65535),
       array('name, sysname, url, address, notice, map', 'safe'),
@@ -79,7 +80,7 @@ class BContact extends BActiveRecord
   {
     $criteria->compare('name', $this->name, true);
     $criteria->compare('sysname', $this->sysname, true);
-    $criteria->compare('url', $this->url);
+    $criteria->compare('url', $this->url, true);
     $criteria->compare('visible', $this->visible);
 
     return $criteria;

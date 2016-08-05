@@ -18,6 +18,7 @@ echo $form->renderRequire();
 <tbody>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
+  <?php echo $form->textFieldRow($model, 'position', ['class' => 'span1']); ?>
   <?php echo $form->textFieldRow($model, 'sysname'); ?>
   <?php echo $form->ckeditorRow($model, 'address'); ?>
   <?php echo $form->textFieldRow($model, 'url'); ?>

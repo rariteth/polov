@@ -50,6 +50,7 @@ class Contact extends FActiveRecord
 
     return array(
       'condition' => $alias.'.visible=1',
+      'order' => "IF({$alias}.position=0, 1, 0)"
     );
   }
 

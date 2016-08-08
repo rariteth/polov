@@ -9,6 +9,7 @@
  *
  * @property integer $id
  * @property integer $position
+ * @property integer $partition_id
  * @property string $name
  * @property string $notice
  * @property string $content
@@ -89,6 +90,7 @@ class BAction extends BActiveRecord
   {
     $criteria->compare('name', $this->name, true);
     $criteria->compare('visible', $this->visible);
+    $criteria->compare('partition_id', $this->partition_id);
 
     return $criteria;
   }

@@ -7,18 +7,16 @@
  * Пример использования:
  * $this->widget('frontend.extensions.promoCode.PromoCodeWidget', array('submitCssClass' => 'js-submit-code'))
  */
-
+Yii::import('frontend.extensions.promoCode.PromoErrors');
 /**
  * Class PromoCodeWidget
  * @property $submitCssClass - css class ссылок переход по которым будет перехвачен
  */
 class PromoCodeWidget extends CWidget
 {
-  const PROMO_KEY = 'promoCode';
+  public $fieldName = 'promoCode';
 
-  const ERROR_WRONG_CODE = 'wrongCode';
-
-  const ERROR_EMPTY_CODE = 'emptyCode';
+  public $template = '{input}{button}{error}';
 
   public $beforeAjaxScript = '';
 
@@ -26,32 +24,26 @@ class PromoCodeWidget extends CWidget
 
   public $htmlOptions = array('class' => 'inp');
 
-  public $nextStep = array('');
-
   public $submitCssClass = 'js-submit-promo-code';
 
-  public $wrongCodeMessage = 'ПРОМО-КОД НЕ ВЕРНЫЙ';
-
-  public $emptyCodeMessage = 'ПРОМО-КОД НЕ УКАЗАН';
+  /**
+   * @var PromoManager $promo
+   */
+  protected $promo;
 
   public function init()
   {
     if( empty($this->submitCssClass) )
       throw new RequiredPropertiesException(__CLASS__, 'submitCssClass');
-  }
 
-  public function getCode()
-  {
-    $data = Yii::app()->session->get(self::PROMO_KEY);
-
-    return ($data ? $data['code'] : '');
+    $this->promo = Yii::app()->promo;
   }
 
   public function run()
   {
     $inputOptions = Arr::mergeElement($this->htmlOptions, array('class' => 'promo-code-input'));
 
-    if( $this->getCode() )
+    if( $this->promo->getCode() )
       $inputOptions = Arr::mergeElement($inputOptions, array('class' => 'success'));
 
     $errorMessageOptions = array(
@@ -64,46 +56,42 @@ class PromoCodeWidget extends CWidget
 
   private function renderForm($inputOptions, $errorMessageOptions)
   {
-    echo CHtml::beginForm(Yii::app()->createUrl('promoCode/apply'), 'post', array('id' => $this->getId(), 'class' => 'promo-code-form'));
-    echo CHtml::textField(self::PROMO_KEY, self::getCode(), $inputOptions);
-    echo CHtml::button('Применить', array("class" => "btn green-btn promo-code-submit-btn {$this->submitCssClass}"));
-    echo CHtml::tag('div', $errorMessageOptions, '');
-    echo CHtml::endForm();
+    $html = CHtml::beginForm(Yii::app()->createUrl('promoCode/apply'), 'post', array('id' => $this->getId(), 'class' => 'promo-code-form'));
+    $html .= ViewHelper::replace($this->template, array(
+      'input' => CHtml::textField($this->fieldName, $this->promo->getCode(), $inputOptions),
+      'button' => CHtml::button('Применить', array("class" => "btn green-btn promo-code-submit-btn {$this->submitCssClass}")),
+      'error' => CHtml::tag('div', $errorMessageOptions, '')
+    ));
+    $html .= CHtml::endForm();
 
+    echo $html;
     $this->registerScript();
   }
 
   private function registerScript()
   {
-    $errors = array(
-      self::ERROR_WRONG_CODE => $this->wrongCodeMessage,
-      self::ERROR_EMPTY_CODE => $this->emptyCodeMessage,
-    );
+    $errors = (new PromoErrors)->getErrorList();
 
     Yii::app()->clientScript->registerScript(__CLASS__.'#Script', "
+
+    $('body').on('keypress', '#".$this->fieldName."', function(e) {
+      if( e.which == '13' ) {
+        e.preventDefault();
+        $('.{$this->submitCssClass}').trigger('click');
+      }
+    });
 
     $('body').on('click', '.{$this->submitCssClass}', function(e) {
       e.preventDefault();
       var form = $('#{$this->getId()}');
       var data = {
-        'promoCode' : $('#".self::PROMO_KEY."').val()
+        'promoCode' : $('#".$this->fieldName."').val()
       };
 
       $.post(form.attr('action'), data, function(data) {
-        if( data.error == null )
+        if( data.error != null )
         {
-          $('.promo-code-input').addClass('success');
-          $('.js-promo-code-message').hide();
-
-          $.fn.collection('".Yii::app()->controller->basket->keyCollection."').send({
-            'action' : 'refresh',
-            'beforeAjaxScript' : function(element, data, action) {{$this->beforeAjaxScript}},
-            'afterAjaxScript' : function(element, data, action, response) {{$this->afterAjaxScript}}
-          });
-        }
-        else
-        {
-          if( data.error == '".self::ERROR_EMPTY_CODE."' )
+          if( data.error == '".PromoErrors::ERROR_EMPTY_CODE."' )
           {
             $('.promo-code-input').removeClass('success').removeClass('error');
           }
@@ -116,17 +104,29 @@ class PromoCodeWidget extends CWidget
           $('.js-promo-code-message').html(promoCodeErrors[data.error]);
           $('.js-promo-code-message').show();
         }
+        else
+        {
+          $('.promo-code-input').removeClass('error').addClass('success');
+          $('.js-promo-code-message').hide();
+        }
+
+        $.fn.collection('".Yii::app()->controller->basket->keyCollection."').send({
+          'action' : 'refresh',
+          'beforeAjaxScript' : function(element, data, action) {{$this->beforeAjaxScript}},
+          'afterAjaxScript' : function(element, data, action, response) {{$this->afterAjaxScript}}
+        });
+
       }, 'json');
     });
     ");
 
     Yii::app()->clientScript->registerCss(__CLASS__.'#Css', "
-    .promo-code-input.success {
-      background-color: green;
-    }
-    .promo-code-input.error {
-      background-color: red;
-    }
+      .promo-code-input.success {
+        background-color: green;
+      }
+      .promo-code-input.error {
+        background-color: red;
+      }
     ");
   }
 }

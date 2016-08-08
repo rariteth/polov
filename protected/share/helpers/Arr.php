@@ -780,6 +780,33 @@ class Arr
     return $diff;
   }
 
+  /**
+   * Содает массив с теме же ключами что и значения
+   * @param $array
+   *
+   * @return array
+   */
+  public static function createWithSameKeys($array)
+  {
+    return array_combine($array, $array);
+  }
+
+  public static function arrayToString($array, $clear = true)
+  {
+    $string = print_r($array, true);
+
+    if( $clear)
+    {
+      $string = preg_replace('/\s+/', ' ', $string);
+      $string = preg_replace('/\n?Array\s\(\s|\)/', '', $string);
+      $string = preg_replace('/\s=>\s\[\d+\]/', '', $string);
+      $string = preg_replace('/(\[\w+\])/', "\n\r$1", $string);
+      $string = preg_replace('/\ +/', ' ', $string);
+    }
+
+    return $string;
+  }
+
   private static function createMatrix($countColumns, $array)
   {
     $matrix = array();

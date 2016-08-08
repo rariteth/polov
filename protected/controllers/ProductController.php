@@ -568,6 +568,18 @@ class ProductController extends FController
     return $showcase;
   }
 
+  public function renderSelectionBlock()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
+    $selectionProductList = new ProductList($criteria, $this->getSorting(), true, $this->getSelection());
+    $selectionProductList->getDataProvider();
+
+    $this->renderPartial('section/_selection', array(
+      'selection' => $this->getSelection()
+    ));
+  }
+
   private function renderPage(array $models, CDbCriteria $criteria)
   {
     Yii::app()->meta->addModels($models);
@@ -592,17 +604,5 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
-  }
-
-  public function renderSelectionBlock()
-  {
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', ProductSection::BIKES_ID);
-    $selectionProductList = new ProductList($criteria, $this->getSorting(), true, $this->getSelection());
-    $selectionProductList->getDataProvider();
-
-    $this->renderPartial('section/_selection', array(
-      'selection' => $this->getSelection()
-    ));
   }
 }

@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+/**
+ * Class ProductDiscountPriceBehavior
+ * @property Product $owner
+ */
 class ProductDiscountPriceBehavior extends CBehavior
 {
   /**
@@ -14,7 +19,7 @@ class ProductDiscountPriceBehavior extends CBehavior
   {
     if( PriceHelper::isEmpty($this->owner->getAttribute('price_old')) )
     {
-      return $this->owner->getAttribute('price') - PriceHelper::getPercent($this->owner->getAttribute('price'), $this->getDiscountPercent());;
+      return $this->owner->getAttribute('price') - PriceHelper::getPercent($this->owner->getAttribute('price'), $this->getDiscountPercent());
     }
 
     $oldPriceWithDiscount = $this->owner->getAttribute('price_old') - PriceHelper::getPercent($this->owner->getAttribute('price_old'), $this->getDiscountPercent());
@@ -31,11 +36,21 @@ class ProductDiscountPriceBehavior extends CBehavior
   }
 
   /**
-   * @return string
+   * @return mixed
    */
   public function getDiscountPercent()
   {
-    return Yii::app()->user->profile->discount;
+    $promoDiscount = 0;
+    $personalDiscount = Yii::app()->user->profile->discount;
+
+    $product = $this->owner instanceof Product ? $this->owner : $this->owner->product;
+
+    if( isset(Yii::app()->promo) )
+    {
+      $promoDiscount = Yii::app()->promo->getDiscount($product);
+    }
+
+    return max($promoDiscount, $personalDiscount);
   }
 
   /**

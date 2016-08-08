@@ -16,6 +16,7 @@
  *
  * @mixin FCollectionElementBehavior
  * @mixin ProductOfferParametersBehavior
+ * @mixin ProductDiscountPriceBehavior
  */
 class ProductOffer extends FActiveRecord
 {
@@ -23,7 +24,7 @@ class ProductOffer extends FActiveRecord
   {
     return array(
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
-      'price' => array('class' => 'ProductPriceBehavior'),
+      'price' => array('class' => 'ProductDiscountPriceBehavior'),
       'offerParameters' => array('class' => 'ProductOfferParametersBehavior'),
     );
   }

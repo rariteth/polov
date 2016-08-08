@@ -139,6 +139,10 @@ return array_merge_recursive(array(
     'location' => array(
       'class' => 'FLocation'
     ),
+
+    'promo' => array(
+      'class' => 'frontend.extensions.promoCode.PromoManager'
+    ),
   ),
 
   'controllerMap' => array(

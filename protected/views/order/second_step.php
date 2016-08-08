@@ -10,6 +10,15 @@
   <div class="wrapper">
     <div class="basket-left-col">
 
+
+      <fieldset class="level-1-paddings" id="phone-number">
+        <legend class="h1 extended-m">Промо код</legend>
+
+        <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget')?>
+      </fieldset>
+
+
+
       <?php echo $form->renderBegin()?>
 
         <fieldset class="level-1-paddings" id="phone-number">

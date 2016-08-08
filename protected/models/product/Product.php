@@ -51,7 +51,7 @@
  *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
- * @mixin ProductPriceBehavior
+ * @mixin ProductDiscountPriceBehavior
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
@@ -82,7 +82,7 @@ class Product extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'price' => array('class' => 'ProductPriceBehavior'),
+      'price' => array('class' => 'ProductDiscountPriceBehavior'),
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
       'productParametersBehavior' => array('class' => 'ProductParametersBehavior'),
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),
@@ -103,7 +103,6 @@ class Product extends FActiveRecord
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
       'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
-
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
       'reviews' => array(self::HAS_MANY, 'News', 'dst_id', 'on' => 'dst_frontend="News"', 'through' => 'associations',
         'condition' => "reviews.section_id = :section",

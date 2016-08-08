@@ -15,6 +15,7 @@
       array('name' => 'notice', 'filter' => false),
       array('name' => 'disposable', 'value' => '$data->disposable ? "Да" : "Нет"', 'filter' => array('Нет', 'Да')),
       array('name' => 'period', 'filter' => false),
+      array('name' => 'used', 'filter' => false, 'htmlOptions' => array('class' => 'span1')),
       array('name' => 'active', 'value' => '$data->active ? "Да" : "Нет"', 'filter' => array('Нет', 'Да')),
       array(
         'name' => 'BProduct',

@@ -27,6 +27,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->checkBoxRow($model, 'disposable'); ?>
 
+    <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'used', $model->used); ?>
+
     <?php echo $form->relatedItemsRow($model, 'periods', array(
       'position' => array('class' => 'span1'),
       'date_from' => array('tag' => 'date', 'format' => 'dd.mm.yy 00:00:00'),

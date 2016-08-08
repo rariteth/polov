@@ -42,6 +42,13 @@ class Order extends FActiveRecord
 
   protected $fastOrderBasket;
 
+  public function behaviors()
+  {
+    return array(
+      'promoCode' => 'frontend.extensions.promoCode.models.behaviors.OrderPromoCodeBehavior'
+    );
+  }
+
   public function rules()
   {
     return array(

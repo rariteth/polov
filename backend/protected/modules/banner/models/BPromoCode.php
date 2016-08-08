@@ -11,6 +11,7 @@
  * @property string $code
  * @property string $notice
  * @property integer $disposable
+ * @property integer $used
  * @property integer $active
  * @property string $discount
  *
@@ -48,6 +49,7 @@ class BPromoCode extends BActiveRecord
       'active' => 'Действующий',
       'periods' => 'Временные интервалы',
       'period' => 'Срок действия',
+      'used' => 'Использован (раз)',
     ));
   }
 

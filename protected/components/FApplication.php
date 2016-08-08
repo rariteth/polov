@@ -20,7 +20,7 @@
  * @property Meta $meta
  * @property CAttributeCollection $params
  * @property FLocation $location
- *
+ * @property PromoManager $promo
  */
 class FApplication extends CWebApplication
 {

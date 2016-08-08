@@ -11,9 +11,7 @@
     </h1>
 
     <div class="error-note">
-      <?php // echo CHtml::encode($this->errorMessage); ?>
-      Страница отстутствует<br />
-      или была удалена
+      <?php echo $this->textBlock('404'); ?>
     </div>
   </div>
 </div>

@@ -332,3 +332,16 @@ $label-width: 180px;
     list-style-position: inside;
   }
 }
+
+.promo-code-form {
+  .inp {
+    width: calc(100% - 140px);
+    font-size: .88rem;
+    padding: .35em .85rem;
+    vertical-align: top;
+  }
+
+  .btn {
+    float: right;
+  }
+}

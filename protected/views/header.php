@@ -84,7 +84,9 @@
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
         <a href="#phones-popup" class="header--block header--mobile-phone-link js-overlay"></a>
-        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--block header--compare-link"></a>
+        <a href="<?php echo $this->createUrl('compare/index')?>" class="header--block header--compare-link">
+          <span class="counter">3</span>
+        </a>
 
         <div class="popup phones-popup" id="phones-popup">
           <span class="popup--close js-popup-close"></span>

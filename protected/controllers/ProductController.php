@@ -103,7 +103,9 @@ class ProductController extends FController
     );
 
     $this->currentPartition = $model->id;
-    $banners = Banner::model()->active()->getByCurrentUrlAll('partition');
+    $banners = Banner::model()->active()->getByLocationAll('partition');
+    $bannerManager = new BannerManager();
+    $bannerManager->fill($banners);
     $rotator = Banner::model()->active()->getByCurrentUrlAll('partition_rotator');
 
     $criteria = new CDbCriteria();
@@ -114,7 +116,7 @@ class ProductController extends FController
 
     $this->render('partition/partition', array(
       'model' => $model,
-      'banners' => $banners,
+      'bannerManager' => $bannerManager,
       'rotator' => $rotator,
       'categories' => $categories,
     ));

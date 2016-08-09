@@ -7,7 +7,7 @@
  */
 ?>
 
-<?php $this->renderPartial('partition/_banners', $_data_)?>
+<?php $this->renderPartial('//index/_banners', $_data_)?>
 
 <div class="wrapper">
   <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>

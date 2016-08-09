@@ -56,12 +56,14 @@ class PromoCodeWidget extends CWidget
 
   private function renderForm($inputOptions, $errorMessageOptions)
   {
-    $html = CHtml::beginForm(Yii::app()->createUrl('promoCode/apply'), 'post', array('id' => $this->getId(), 'class' => 'promo-code-form'));
+    $html = CHtml::beginForm(Yii::app()->createUrl('promoCode/apply'), 'post', array('id' => $this->getId(), 'class' => 'form two-columns-form basket-form promo-code-form'));
+    $html .= '<fieldset>';
     $html .= ViewHelper::replace($this->template, array(
       'input' => CHtml::textField($this->fieldName, $this->promo->getCode(), $inputOptions),
-      'button' => CHtml::button('Применить', array("class" => "btn green-btn promo-code-submit-btn {$this->submitCssClass}")),
+      'button' => CHtml::button('Применить', array("class" => "center btn green-btn h33btn p12btn uppercase s19 medium promo-code-submit-btn {$this->submitCssClass}")),
       'error' => CHtml::tag('div', $errorMessageOptions, '')
     ));
+    $html .= '</fieldset>';
     $html .= CHtml::endForm();
 
     echo $html;

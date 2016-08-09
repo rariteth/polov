@@ -252,6 +252,22 @@
     }
   }
 
+  .zoom-btn {
+    background: $white url(/i/icon-zoom.svg) no-repeat 50% / 30px auto;
+
+    &:before {
+      content: 'Рассмотреть в деталях';
+    }
+
+    &.active {
+      background: $white url(/i/icon-zoom-close.svg) no-repeat 50% / 30px auto;
+
+      &:before {
+        content: 'Закрыть';
+      }
+    }
+  }
+
   .compare-btn {
     background: $white url(/i/icon-compare-black.svg) no-repeat 50% / 26px auto;
 
@@ -285,7 +301,8 @@
   }
 
   .compare-btn,
-  .fav-btn {
+  .fav-btn,
+  .zoom-btn {
     &:before {
       position: absolute;
       right: 100%;

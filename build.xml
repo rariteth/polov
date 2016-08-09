@@ -45,6 +45,7 @@
       </then>
     </if>
     <echo message="Cleaning assets directories"/>
+    <php expression="touch('i/style');" returnProperty="success"/>
     <delete includeemptydirs="true">
       <fileset dir="assets/">
         <include name="**"/>

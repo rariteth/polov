@@ -122,10 +122,10 @@ class PromoCodeWidget extends CWidget
 
     Yii::app()->clientScript->registerCss(__CLASS__.'#Css', "
       .promo-code-input.success {
-        background-color: green;
+        background-color: rgba(77, 243, 34, 0.45);
       }
       .promo-code-input.error {
-        background-color: red;
+        background-color: #ffc0b4;
       }
     ");
   }

@@ -11,7 +11,8 @@
  * @property integer $id
  *
  * @property integer $position
- * @property integer $location
+ * @property string $location
+ * @property string $group
  *
  * @property string $title
  * @property string $url
@@ -39,7 +40,7 @@ class BBanner extends BActiveRecord
     return array(
       array('location, title', 'required'),
       array('position, swf_w, swf_h, new_window, visible', 'numerical', 'integerOnly' => true),
-      array('title, url, location', 'length', 'max' => 255),
+      array('title, url, location, group', 'length', 'max' => 255),
       array('pagelist, pagelist_exc, code', 'safe'),
     );
   }
@@ -109,6 +110,7 @@ class BBanner extends BActiveRecord
     $criteria->compare('title', $this->title, true);
     $criteria->compare('visible', $this->visible);
     $criteria->compare('location', $this->location);
+    $criteria->compare('pagelist', $this->pagelist, true);
 
     return $criteria;
   }

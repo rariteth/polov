@@ -6,16 +6,25 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+Yii::import('frontend.components.banner.*');
+/**
+ * Class IndexController
+ */
 class IndexController extends FController
 {
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();
+
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
+
+    $bannerManager = new BannerManager();
+    $bannerManager->fill($banners);
+
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
 
     $this->render('index', array(
-      'banners' => $banners,
+      'bannerManager' => $bannerManager,
       'rotator' => $rotator,
       'news' => $news,
     ));

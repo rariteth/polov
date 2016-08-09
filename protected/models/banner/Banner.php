@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models
- *
  * @method static Banner model(string $class = __CLASS__)
- *
  * @property integer $id
  * @property integer $position
  * @property integer $location
@@ -21,14 +19,11 @@
  * @property string $pagelist_exc
  * @property boolean $new_window
  * @property boolean $visible
- *
  * @property FSingleImage $image
  * @property FSingleImage $mobileImage
- *
  * @property BannerPeriod[] $periods
  * @method Banner active() scope
  */
-
 class Banner extends FActiveRecord
 {
   protected $banners;
@@ -142,20 +137,29 @@ class Banner extends FActiveRecord
   /**
    * @param array $imageOptions
    * @param array $linkOptions
+   * @param bool $return
+   *
+   * @return string
    */
-  public function render($imageOptions = array(), $linkOptions = array())
+  public function render($imageOptions = array(), $linkOptions = array(), $return = false)
   {
     $image = CHtml::image($this->image, '', $imageOptions);
 
     if( $this->new_window )
       $linkOptions['target'] = '_blank';
 
-    echo CHtml::link($image, $this->url, $linkOptions);
+    $html = CHtml::link($image, $this->url, $linkOptions);
+
+    if( !$return )
+      echo $html;
+    else
+      return $html;
   }
 
   public function filterMobile(array $banners)
   {
-    return array_filter($banners, function(Banner $item){
+    return array_filter($banners, function (Banner $item)
+    {
       return !empty($item->mobileImage);
     });
   }

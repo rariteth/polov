@@ -25,6 +25,12 @@ class BannerModule extends BModule
     'partition_rotator' => 'Ротатор в основных разделах',
   );
 
+  public static $bannerGroups = array(
+    '1/3' => '1/3',
+    '2/3' => '2/3',
+    'line' => 'Line',
+  );
+
   public function getUploadPath()
   {
     return Yii::app()->getFrontendRoot().$this->defaultUploadDir.'images'.'/';

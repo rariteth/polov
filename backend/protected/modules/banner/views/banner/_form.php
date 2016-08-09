@@ -18,6 +18,8 @@
 
   <?php echo $form->dropDownListRow($model, 'location', BannerModule::$bannerLocations); ?>
 
+  <?php echo $form->dropDownListDefaultRow($model, 'group', BannerModule::$bannerGroups); ?>
+
   <?php echo $form->textFieldRow($model, 'title'); ?>
 
   <?php echo $form->textFieldRow($model, 'url'); ?>

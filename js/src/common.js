@@ -682,6 +682,41 @@
   });
 
 
+  // Card zoom
+  // ---------
+
+  if ( !IS_MOBILE_WIDTH() && !IS_TABLET_WIDTH() ) {
+    $('.js-card-zoom').click(function(e) {
+      e.preventDefault();
+
+      var $self = $(this);
+
+      if ( !$self.hasClass('active') ) {
+
+        var $pic = $('.product-card--main-image img');
+
+        $pic.imagezoomsl({
+          loadinggif: '/i/ajax/ajax.gif',
+          loadopacity: .5,
+          loadbackground: '#fff',
+          zoomrange: [2, 2],
+          zoomstart: 2,
+          innerzoom: true,
+          magnifierborder: 'none',
+          magnifiersize: [1000, 600]
+        });
+
+      } else {
+
+        $('.magnifier, .statusdiv, .tracker').remove();
+
+      }
+
+      $self.toggleClass('active');
+    });
+  }
+
+
   // Toggle compare params
   // ---------------------
 

@@ -107,6 +107,8 @@ class BBanner extends BActiveRecord
    */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
+    parent::getSearchCriteria($criteria);
+
     $criteria->compare('title', $this->title, true);
     $criteria->compare('visible', $this->visible);
     $criteria->compare('location', $this->location);

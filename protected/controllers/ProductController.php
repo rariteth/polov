@@ -103,7 +103,7 @@ class ProductController extends FController
     );
 
     $this->currentPartition = $model->id;
-    $banners = Banner::model()->active()->getByLocationAll('partition');
+    $banners = Banner::model()->active()->getByCurrentUrlAll('partition');
     $bannerManager = new BannerManager();
     $bannerManager->fill($banners);
     $rotator = Banner::model()->active()->getByCurrentUrlAll('partition_rotator');

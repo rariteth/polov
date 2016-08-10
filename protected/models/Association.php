@@ -19,6 +19,11 @@ class Association extends FActiveRecord
 {
   private $modelName;
 
+  public function setModelName($modelName)
+  {
+    $this->modelName = $modelName;
+  }
+
   public function getKeys()
   {
     return CHtml::listData($this->getData(), 'pk', 'pk');
@@ -67,14 +72,14 @@ class Association extends FActiveRecord
    */
   public function setSource(FActiveRecord $model, $targetModelName)
   {
-    $this->modelName = $targetModelName;
+    $this->setModelName($targetModelName);
 
     $criteria = new CDbCriteria();
     $criteria->select = 'dst_id AS pk';
 
     $criteria->compare('src_frontend', get_class($model));
     $criteria->compare('src_id', $model->primaryKey);
-    $criteria->compare('dst_frontend', $this->modelName);
+    $criteria->compare('dst_frontend', $targetModelName);
     $this->setDbCriteria($criteria);
 
     return $this;
@@ -88,14 +93,14 @@ class Association extends FActiveRecord
    */
   public function setDestination(FActiveRecord $model, $targetModelName)
   {
-    $this->modelName = $targetModelName;
+    $this->setModelName($targetModelName);
 
     $criteria = new CDbCriteria();
     $criteria->select = 'src_id AS pk';
 
     $criteria->compare('dst_frontend', get_class($model));
     $criteria->compare('dst_id', $model->primaryKey);
-    $criteria->compare('src_frontend', $this->modelName);
+    $criteria->compare('src_frontend', $targetModelName);
     $this->setDbCriteria($criteria);
 
     return $this;

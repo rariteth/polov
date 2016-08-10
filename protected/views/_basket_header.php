@@ -10,7 +10,9 @@
   <?php if( !$this->basket->isEmpty() ) {?>
     <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket" >
       <div class="js-animate">
-        <div class="basket-bonus-text"><?php /* В корзину добавлены подарки на сумму 10 000 руб. */?></div>
+        <?php if( $giftSum = ViewHelper::getBasketGiftSum() ) {?>
+          <div class="basket-bonus-text">В корзину добавлены подарки на сумму <?php echo PriceHelper::price($giftSum, ' руб.');?></div>
+        <?php }?>
 
         <div class="basket-text">
           <div class="basket-counter"><?php echo $this->basket->countAmount()?></div>

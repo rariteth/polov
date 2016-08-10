@@ -56,6 +56,7 @@
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
  * @mixin FeatureBehavior
+ * @mixin ProductGiftBehavior
  */
 class Product extends FActiveRecord
 {
@@ -90,6 +91,7 @@ class Product extends FActiveRecord
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior', 'groupRelatedThrough' => 'type'),
       'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
       'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
+      'productGiftBehavior' => array('class' => 'ProductGiftBehavior'),
     );
   }
 
@@ -259,6 +261,12 @@ class Product extends FActiveRecord
     if( $this->status_call )
     {
       $parameters[] = new FCollectionHiddenParameter('Статус звоните', 'status_call');
+    }
+
+    foreach($this->getGifts() as $product)
+    {
+      $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
+      $parameters[] = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, 'gift', $product->id);
     }
 
     return $parameters;

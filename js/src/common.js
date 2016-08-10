@@ -552,7 +552,7 @@
   // Gift popup
   // ----------
 
-  $('.js-gift-link').click(function(e) {
+  $('body').on('click', '.js-gift-link', function(e) {
     e.preventDefault();
 
     var $popup = $( $(this).attr('href') );
@@ -560,7 +560,7 @@
     $popup.stop(true, true).fadeIn();
   });
 
-  $('.js-gift-popup-close').click(function() {
+  $('body').on('click', '.js-gift-popup-close', function() {
     $(this).closest('.gift-popup').stop(true, true).fadeOut();
   });
 

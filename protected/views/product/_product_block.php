@@ -52,43 +52,11 @@
     </div>
   </div>
 
-  <?php /* ?>
+   <?php if( $data->hasGifts() ) {?>
     <div class="product--gift-link">
-      <a href="#gift-popup-<?php echo $data->id?>" class="js-gift-link">+ подарок на 2 000 руб.</a>
+      <a href="<?php echo $data->getUrl();?>" class="js-gift-ajax-link">+ подарок<?php/* на 2 000 руб.*/?></a>
     </div>
-
-    <div class="gift-popup" id="gift-popup-<?php echo $data->id?>">
-      <span class="popup--close js-gift-popup-close"></span>
-
-      <div class="gift">
-        <div class="gift--image-block">
-          <div class="gift--article">арт. 32323</div>
-          <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
-        </div>
-        <div class="gift--info">
-          <div class="gift--caption">
-            <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
-          </div>
-          <div class="gift--price"><span>320 500</span> руб.</div>
-          <div class="s20 bb">Бесплатно</div>
-        </div>
-      </div>
-
-      <div class="gift">
-        <div class="gift--image-block">
-          <div class="gift--article">арт. 32323</div>
-          <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
-        </div>
-        <div class="gift--info">
-          <div class="gift--caption">
-            <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
-          </div>
-          <div class="gift--price"><span>320 500</span> руб.</div>
-          <div class="s20 bb">Бесплатно</div>
-        </div>
-      </div>
-    </div>
-  <?php */ ?>
+   <?php }?>
 
   <div class="text-center">
       <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>

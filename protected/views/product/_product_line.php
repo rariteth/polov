@@ -55,11 +55,12 @@
           <div class="price">
             <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
           </div>
-          <div class="product--gift-link">
-            <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-              <a href="">+ подарок на 2 000 руб.</a>
-            <?php } ?>
-          </div>
+
+          <?php if( $data->hasGifts() ) {?>
+            <div class="product--gift-link">
+              <a href="<?php echo $data->getUrl();?>" class="js-gift-ajax-link">+ подарок<?php/* на 2 000 руб.*/?></a>
+            </div>
+          <?php }?>
         </div>
       </div>
 

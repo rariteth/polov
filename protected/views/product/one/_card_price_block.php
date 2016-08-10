@@ -33,38 +33,30 @@
             <div class="price">
               <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>')?>
             </div>
-            <?php if ( false ) { // тут нужна проверка, идет ли подарок в комплекте ?>
-              <a href="#gift-popup" class="green s14 bb gift-link js-gift-link">+ подарок на 2 000 руб.</a>
+            <?php if ( $model->getGifts() ) { ?>
+              <a href="#gift-popup" class="green s14 bb gift-link js-gift-link">+ подарок на <?php echo PriceHelper::price($model->getGiftPrice(), ' руб.');?></a>
               <div class="gift-popup" id="gift-popup">
                 <span class="popup--close js-gift-popup-close"></span>
 
-                <div class="gift">
-                  <div class="gift--image-block">
-                    <div class="gift--article">арт. 32323</div>
-                    <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
-                  </div>
-                  <div class="gift--info">
-                    <div class="gift--caption">
-                      <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
+                <?php foreach($model->getGifts() as $product) {?>
+                  <div class="gift">
+                    <div class="gift--image-block">
+                      <?php if( $product->articul ) {?>
+                        <div class="gift--article">арт. <?php echo $product->articul;?></div>
+                      <?php }?>
+                      <?php if( $product->image ) {?>
+                        <a href="<?php echo $product->getUrl();?>"><img src="<?php echo $product->image->pre;?>" alt="" /></a>
+                      <?php }?>
                     </div>
-                    <div class="gift--price"><span>320 500</span> руб.</div>
-                    <div class="s20 bb">Бесплатно</div>
-                  </div>
-                </div>
-
-                <div class="gift">
-                  <div class="gift--image-block">
-                    <div class="gift--article">арт. 32323</div>
-                    <a href=""><img src="/f/product/pre_11171_0.jpg" alt="" /></a>
-                  </div>
-                  <div class="gift--info">
-                    <div class="gift--caption">
-                      <a href="">Двухподвесный велосипед Stels Challenger V (2016)</a>
+                    <div class="gift--info">
+                      <div class="gift--caption">
+                        <a href="<?php echo $product->getUrl();?>"><?php echo $product->getHeader();?></a>
+                      </div>
+                      <div class="gift--price"><span><?php echo PriceHelper::price($product->getPrice());?></span> руб.</div>
+                      <div class="s20 bb">Бесплатно</div>
                     </div>
-                    <div class="gift--price"><span>320 500</span> руб.</div>
-                    <div class="s20 bb">Бесплатно</div>
                   </div>
-                </div>
+                <?php }?>
               </div>
             <?php } ?>
           </div>

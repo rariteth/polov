@@ -310,4 +310,49 @@ class ViewHelper
 
     Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id), 'typeId' => $typeModel->id));
   }
+
+  /**
+   * @return Product[]
+   */
+  public static function getBasketGiftList()
+  {
+    $gifts = array();
+
+    foreach(self::getBasketProducts() as $product)
+    {
+      $gifts = CMap::mergeArray($gifts, $product->getGifts());
+    }
+
+    return $gifts;
+  }
+
+  public static function getBasketGiftSum()
+  {
+    $sum = 0;
+
+    foreach(self::getBasketProducts() as $product)
+    {
+      $sum += $product->getGiftPrice();
+    }
+
+    return $sum;
+  }
+
+  /**
+   * @return Product[]
+   */
+  protected static function getBasketProducts()
+  {
+    $products = [];
+
+    /**
+     * @var Product|ProductOffer $element
+     */
+    foreach(Yii::app()->controller->basket as $element)
+    {
+      $products[] = $element instanceof ProductOffer ? $element->product : $element;
+    }
+
+    return $products;
+  }
 }

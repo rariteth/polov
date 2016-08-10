@@ -27,7 +27,7 @@
           ?>
         </div>
 
-        <?php // $this->renderPartial('first_step_elements/_gifts', $_data_);?>
+        <?php $this->renderPartial('first_step_elements/_gifts', $_data_);?>
       </div>
     </div>
   </div>
@@ -54,12 +54,12 @@
               <td class="bb"><?php echo PriceHelper::price($servicesSum, ' руб.');?></td>
             </tr>
           <?php }?>
-          <?php /*
-          <tr>
-            <td class="gifts-label"><div><span>Подарки!</span><span>на сумму</span></div></td>
-            <td class="bb">500 руб.</td>
-          </tr>
-          */?>
+          <?php if( ViewHelper::getBasketGiftList() ) {?>
+            <tr>
+              <td class="gifts-label"><div><span>Подарки!</span><span>на сумму</span></div></td>
+              <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketGiftSum(), ' руб.');?></td>
+            </tr>
+          <?php }?>
           <tr class="total-row">
             <td class="s28 medium">Итого</td>
             <td class="s28 medium"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>

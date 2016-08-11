@@ -5,20 +5,19 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.extensions.argillaImport.importFromCsv.components.aggregate.*');
-Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
+Yii::import('frontend.extensions.argillaImport.importAssociation.components.*');
+Yii::import('frontend.extensions.argillaImport.importAssociation.config.*');
 
-class ImportFromCsv extends AbstractImport
+class ImportAssociation extends AbstractImport
 {
   protected function createWriter()
   {
-    return new Writer($this->logger);
+    return new AssociationWriter($this->logger);
   }
 
   protected function createAggregator()
   {
-    return new CsvAggregator($this->logger);
+    return new AssociationAggregator($this->logger);
   }
 
   protected function createReader()

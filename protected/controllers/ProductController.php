@@ -533,7 +533,12 @@ class ProductController extends FController
     );
 
     if( Yii::app()->request->isAjaxRequest )
-      $this->renderPartial('_details', array('data' => $productModel));
+    {
+      if( Yii::app()->request->getPost('action') == 'giftPopup' )
+        $this->renderPartial('popup/_gift', array('data' => $productModel));
+      else
+        $this->renderPartial('popup/_details', array('data' => $productModel));
+    }
     else
       $this->render('one/product', $data);
   }

@@ -58,7 +58,14 @@
 
           <?php if( $data->hasGifts() ) {?>
             <div class="product--gift-link">
-              <a href="<?php echo $data->getUrl();?>" class="js-gift-ajax-link">+ подарок<?php/* на 2 000 руб.*/?></a>
+              <?php $this->widget('AjaxPopupWidget', [
+                'id' => 'giftPopup',
+                'ajaxData' => ['action' => 'giftPopup'],
+                'selectorClass' => 'js-popup-gift-link',
+                'text' => '+ подарок',
+                'ajaxUrl' => $data->getUrl(),
+                'ajaxBlockOptions' => ['class' => 'gift-popup popup'],
+              ]);?>
             </div>
           <?php }?>
         </div>

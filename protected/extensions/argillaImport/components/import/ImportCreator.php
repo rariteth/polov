@@ -10,6 +10,7 @@ Yii::import('frontend.extensions.argillaImport.importFromCsv.ImportFromCsv');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.ImportImageFromCsv');
 Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.ImportOffersFromCsv');
 Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.ImportPriceAndRemainderFromTempTable');
+Yii::import('frontend.extensions.argillaImport.importAssociation.ImportAssociation');
 
 class ImportCreator implements ImportCreatorInterface
 {
@@ -24,6 +25,8 @@ class ImportCreator implements ImportCreatorInterface
   const NEWS_FROM_CSV = 'newsFromCsv';
 
   const PRICE_AND_REMAINDER_TABLES = 'priceAndRemainderTemporaryTables';
+
+  const ASSOCIATION_FROM_CSV = 'associationFromCsv';
 
   /**
    * @param InterfaceImportConfig $config
@@ -61,6 +64,9 @@ class ImportCreator implements ImportCreatorInterface
         $import = new ImportPriceAndRemainderFromTempTable();
       break;
 
+      case self::ASSOCIATION_FROM_CSV:
+        $import = new ImportAssociation();
+        break;
     }
 
     if( is_null($import) )

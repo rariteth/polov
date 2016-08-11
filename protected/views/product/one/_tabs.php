@@ -84,6 +84,12 @@
   <?php */ ?>
 <?php } ?>
 
+<div class="wrapper">
+  <div class="producer-warning">
+    Производитель имеет право без предварительного уведомления вносить изменения в изделие.
+  </div>
+</div>
+
 <?php //$this->renderPartial('one/_geometry')?>
 
 <?php $this->renderPartial('/product/_services', $_data_)?>

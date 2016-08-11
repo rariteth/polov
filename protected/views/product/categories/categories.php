@@ -3,6 +3,8 @@
  * @var ProductController $this
  * @var ProductPartition $model
  * @var ProductCategory[] $categories
+ * @var ProductCategory[] $popularCategories
+ *
  */
 ?>
 <div class="wrapper level-1-paddings">
@@ -13,71 +15,21 @@
 
 <div class="wrapper">
   <div class="group level-1-paddings">
-    <?php /*
-    <div class="l-main">
-      <h1 class="h1 extended-m">Популярные бренды</h1>
 
-      <div class="main-brands m30">
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/cube.png" alt="" /></a>
-        </div>
+    <?php if( !empty($popularCategories) ) {?>
+      <div class="l-main">
+        <h1 class="h1 extended-m">Популярные бренды</h1>
 
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/scott.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/kross.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/romet.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/totem.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/cronus.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/merida.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/gt.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/smart.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/mizumi.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/forward.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/ghost.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/stels.png" alt="" /></a>
-        </div>
-
-        <div class="brand">
-          <a href="" class="brand--logo"><img src="/f/brands/stinger.png" alt="" /></a>
+        <div class="main-brands m30">
+          <?php foreach($popularCategories as $category) {?>
+            <div class="brand">
+              <a href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>" class="brand--logo"><img src="<?php echo $category->imagePopular;?>" alt="" /></a>
+            </div>
+          <?php }?>
         </div>
       </div>
-    </div>
-    <div class="r-main">
-    */?>
-    <div class="main">
+    <?php }?>
+    <div class="<?php echo !empty($popularCategories) ? 'r-main' : 'main';?>">
       <div class="h1 normal-m">Все бренды</div>
 
       <ul class="alphabet-list">

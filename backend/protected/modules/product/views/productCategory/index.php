@@ -19,6 +19,7 @@ $this->widget('BGridView', array(
     array('name' => 'position_accessories', 'class' => 'OnFlyEditField', 'filter' => false),
 
     array('class' => 'JToggleColumn', 'name' => 'main'),
+    array('class' => 'JToggleColumn', 'name' => 'popular'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

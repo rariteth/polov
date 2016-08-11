@@ -33,11 +33,15 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->uploadRow($model, 'img', false)?>
 
+    <?php echo $form->uploadRow($model, 'img_popular', false)?>
+
     <?php echo $form->ckeditorRow($model, 'notice');?>
 
     <?php echo $form->ckeditorRow($model, 'content');?>
 
     <?php echo $form->checkBoxRow($model, 'main');?>
+
+    <?php echo $form->checkBoxRow($model, 'popular');?>
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 

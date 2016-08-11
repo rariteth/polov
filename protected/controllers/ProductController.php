@@ -63,9 +63,15 @@ class ProductController extends FController
     $criteria->compare('a.partition_id', $model->id);
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
 
+    $popularCriteria = new CDbCriteria();
+    $popularCriteria->compare('a.partition_id', $model->id);
+    $popularCriteria->compare('t.popular', 1);
+    $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
+
     $this->render('categories/categories', array(
       'model' => $model,
       'categories' => ProductCategory::model()->sortByLetters($categories),
+      'popularCategories' => $popularCategories,
     ));
   }
 

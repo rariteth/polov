@@ -10,7 +10,10 @@
  * @property string  $url
  * @property string  $name
  * @property string  $img
+ * @property string  $img_popular
  * @property string  $notice
+ * @property integer $main
+ * @property integer $popular
  * @property integer $visible
  *
  * @property integer $position
@@ -20,10 +23,12 @@
  * @property integer $position_accessories
  *
  * @property FActiveImage $image
+ * @property FActiveImage $imagePopular
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)
  * @method ProductCategory main()
+ * @method ProductCategory popular()
  * @method ProductCategory filterSorted()
  */
 class ProductCategory extends FActiveRecord
@@ -42,6 +47,7 @@ class ProductCategory extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'imagePopularBehavior' => ['class' => 'SingleImageBehavior', 'path' => 'product', 'imageNameProperty' => 'img_popular', 'imagePathProperty' => 'imagePopular'],
     );
   }
 
@@ -64,6 +70,9 @@ class ProductCategory extends FActiveRecord
         'condition' => $alias.'.main=1',
         'limit' => 20,
       ),
+      'popular' => [
+        'condition' => $alias.'.popular=1',
+      ]
     );
   }
 

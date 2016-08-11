@@ -12,8 +12,10 @@
  * @property string $url
  * @property string $name
  * @property string $img
+ * @property string $img_popular
  * @property string $notice
  * @property integer $main
+ * @property integer $popular
  * @property integer $visible
  *
  * @property integer $position
@@ -26,7 +28,7 @@ class BProductCategory extends BProductStructure
 {
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'));
+    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img, img_popular'));
   }
 
   public function rules()
@@ -34,7 +36,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular', 'numerical', 'integerOnly' => true),
       array('position, position_bikes, position_equipment, position_repair_parts, position_accessories', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
@@ -46,6 +48,7 @@ class BProductCategory extends BProductStructure
     $criteria->compare('t.visible', $this->visible);
     $criteria->compare('t.main', $this->main);
     $criteria->compare('t.name', $this->name, true);
+    $criteria->compare('t.popular', $this->popular);
 
     return $criteria;
   }
@@ -58,6 +61,8 @@ class BProductCategory extends BProductStructure
       'position_repair_parts' => 'Сортировка в запчастях',
       'position_accessories' => 'Сортировка в аксессуарах',
       'main' => 'Популярный',
+      'popular' => 'Популярный на развозной брендов',
+      'img_popular' => 'Изображение на разводной брендов'
     ));
   }
 }

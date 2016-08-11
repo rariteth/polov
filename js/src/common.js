@@ -635,6 +635,10 @@
     $brandsCarousel.tosrus({
       slides: {
         visible: 6
+      },
+      buttons: {
+        prev: '.brands-carousel .carousel-prev',
+        next: '.brands-carousel .carousel-next'
       }
     });
   }

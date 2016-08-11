@@ -28,6 +28,8 @@
             <?php } ?>
           <?php } ?>
         </ul>
+        <div class="carousel-prev"></div>
+        <div class="carousel-next"></div>
       </div>
     </div>
   <?php } ?>

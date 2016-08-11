@@ -180,7 +180,7 @@ class ViewHelper
     }
     if( $product->status_call )
     {
-      return self::getFastOrderButton($product, $options, 'Купить');
+      return self::getFastOrderButton($product, $options, 'Купить', ['titleText' => Yii::app()->controller->textBlock('fake_popup_text')]);
     }
 
     if( $product->isSetOffers() )
@@ -192,7 +192,6 @@ class ViewHelper
         else
           return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
       }
-
       else
         self::getBasketButtonForOffer(Arr::reset($product->getOffers()), $options, $buttonText);
     }
@@ -200,16 +199,19 @@ class ViewHelper
     return Yii::app()->controller->basket->buttonAdd($product, $buttonText, $options);
   }
 
-  public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик')
+  public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик', $formData = array())
   {
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($product));
 
-    return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, array(
+    $formData = CMap::mergeArray([
+      'titleText' => 'Менеджер свяжется с Вами в ближайшее время',
       'url' => $product->getUrl(),
       'price' => PriceHelper::price($product->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $product->getImage()->pre,
       'name' => $product->name,
-    ));
+    ], $formData);
+
+    return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, $formData);
   }
 
   public static function getOfferElement(ProductOffer $offer, $options = array(), $content)

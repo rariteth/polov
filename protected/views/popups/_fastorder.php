@@ -6,10 +6,12 @@
 <?php $this->basket->beginFastOrderPopup(array('class' => 'one-click-popup popup'))?>
   <!--noindex-->
     <span class="popup--close js-popup-close"></span>
+    <?php $this->basket->beginTemplate()?>
     <div class="normal-m">
       <div class="uppercase bb">Заказ в 1 клик</div>
-      <div class="s12">Менеджер свяжется с Вами в ближайшее время</div>
+      <div class="s12">{titleText}</div>
     </div>
+    <?php $this->basket->endTemplate()?>
 
     <?php /*
     <?php $this->basket->beginTemplate()?>

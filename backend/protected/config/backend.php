@@ -28,6 +28,7 @@ return array_merge_recursive(array(
     'backend.models.behaviors.*',
     'backend.components.*',
     'backend.components.actions.*',
+    'backend.components.events.*',
     'backend.components.auth.*',
     'backend.components.db.*',
     'backend.components.test.*',

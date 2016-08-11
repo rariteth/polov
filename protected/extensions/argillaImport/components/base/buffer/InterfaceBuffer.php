@@ -13,5 +13,5 @@ interface InterfaceBuffer
 
   public function setOnFullEventHandler($callback);
 
-  public function riseEventOnFull();
+  public function raiseEventOnFull();
 }

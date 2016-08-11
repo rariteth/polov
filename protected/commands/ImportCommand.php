@@ -134,6 +134,7 @@ class ImportCommand extends LoggingCommand
     $import = new ImportManager(new ImportAssociationConfig($this->logger));
     $import->run();
 
-    Yii::app()->b
+    Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 0')->execute();
+    Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 1 WHERE id IN (SELECT src_id FROM `{{association}}` WHERE dst = "BGift")')->execute();
   }
 }

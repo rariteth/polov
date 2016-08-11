@@ -39,6 +39,9 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $sync_id
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
+ *
+ * @mixin BGiftsStatusBehavior
+ * @mixin BFacetedSearchBehavior
  */
 class BProduct extends BActiveRecord
 {
@@ -132,6 +135,9 @@ class BProduct extends BActiveRecord
       ),
       'updateProductPrice' => array(
         'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
+      ),
+      'giftsStatusBehavior' => array(
+        'class' => 'BGiftsStatusBehavior'
       )
     );
   }

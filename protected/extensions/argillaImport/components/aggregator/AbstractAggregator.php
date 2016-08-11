@@ -64,7 +64,7 @@ abstract class AbstractAggregator extends AbstractLogClass implements InterfaceA
 
   public function finish()
   {
-    $this->buffer->riseEventOnFull();
+    $this->buffer->raiseEventOnFull();
     $this->writer->report();
   }
 

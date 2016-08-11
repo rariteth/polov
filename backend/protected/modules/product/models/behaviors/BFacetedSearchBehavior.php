@@ -45,4 +45,9 @@ class BFacetedSearchBehavior extends SActiveRecordBehavior
 
     $this->facetIndexer->reindexProducts($productIdList);
   }
+
+  public function reindex()
+  {
+    $this->facetIndexer->reindexProducts([$this->owner->id]);
+  }
 }

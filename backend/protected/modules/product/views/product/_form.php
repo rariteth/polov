@@ -153,7 +153,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'action');?>
 
-  <?php echo $form->checkBoxRow($model, 'gift');?>
+  <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'gift', $model->gift ? 'Есть' : 'Нет');?>
 
   <?php echo $form->checkBoxRow($model, 'status_call');?>
 

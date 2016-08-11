@@ -97,7 +97,7 @@ class DumpStatusManager
       $buffer->add($id);
     }
 
-    $buffer->riseEventOnFull();
+    $buffer->raiseEventOnFull();
   }
 
   protected function setRemaindersData(CDbCriteria $criteria)

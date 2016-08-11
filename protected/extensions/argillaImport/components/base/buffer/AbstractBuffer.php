@@ -25,7 +25,7 @@ abstract class AbstractBuffer implements InterfaceBuffer
     $this->data[] = $data;
 
     if( $this->isFull() )
-      $this->riseEventOnFull();
+      $this->raiseEventOnFull();
   }
 
   public final function setOnFullEventHandler($callback, $callbackParameters = array())
@@ -34,7 +34,7 @@ abstract class AbstractBuffer implements InterfaceBuffer
     $this->callbackParameters = $callbackParameters;
   }
 
-  public final function riseEventOnFull()
+  public final function raiseEventOnFull()
   {
     $parameters = CMap::mergeArray(array('data' => $this->data), $this->callbackParameters);
     call_user_func_array($this->callback, $parameters);

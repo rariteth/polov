@@ -25,6 +25,13 @@ class DaoAssociationBehavior extends AbstractDaoBehavior
     return $this->getOneRecord(self::ASSOCIATION_TABLE, $criteria, $useCache);
   }
 
+  public function getAssociationsByAttributes($attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAllRecords(self::ASSOCIATION_TABLE, $criteria, $useCache);
+  }
+
   /**
    * @param int $insertChunkSize
    * @param string $mode

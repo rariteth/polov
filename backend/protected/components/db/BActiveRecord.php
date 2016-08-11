@@ -387,6 +387,30 @@ abstract class BActiveRecord extends CActiveRecord implements IHasFrontendModel
   }
 
   /**
+   * @param $eventName
+   *
+   * @return CComponent[]
+   */
+  public function findEventsInBehaviors($eventName)
+  {
+    $behaviors = [];
+
+    foreach($this->behaviors() as $name => $data)
+    {
+      /**
+       * @var CComponent $behavior
+       */
+      if( !($behavior = $this->asa($name)) )
+        continue;
+
+      if( $behavior->hasEvent($eventName) )
+        $behaviors[] = $behavior;
+    }
+
+    return $behaviors;
+  }
+
+  /**
    * Фильтр по умолчанию, при необходимости переопределить
    *
    * @param CDbCriteria $criteria

@@ -70,7 +70,7 @@
       });
 
       $('body').on('argillaAjaxResponse', function(e, element, data) {
-        plugin._debugMessage('rise response event');
+        plugin._debugMessage('raised response event');
       });
     },
 

@@ -5,11 +5,10 @@
  */
 ?>
 <?php $this->compare->ajaxUpdate('js-wrapper-compare-header')?>
-
-<div id="js-wrapper-compare-header">
-  <?php if( !$this->compare->isEmpty() ) {?>
-    <a href="<?php echo $this->createUrl('compare/index');?>" class="hd-compare-link">Сравнение <span><?php echo $this->compare->count();?></span></a>
-  <?php } else {?>
-
-  <?php }?>
-</div>
+<span id="js-wrapper-compare-header">
+  <a href="<?php echo $this->createUrl('compare/index')?>" class="header--block header--compare-link">
+    <?php if( $compareCount = $this->compare->count() ) {?>
+      <span class="counter"><?php echo $compareCount;?></span>
+    <?php }?>
+  </a>
+</span>

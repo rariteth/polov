@@ -55,9 +55,11 @@
               <tr>
                 <th colspan="2">
                   <div class="text-left fl">
+                    <?php /*
                     <div class="text-center m20">
                       <a href="" class="btn dark-gray-btn s14 medium p20btn h33btn">Удалить все</a>
                     </div>
+                      */?>
                     <div class="s14 bb half-m">Характеристики сравнения:</div>
                     <span class="toggle-compare-params active js-compare-params-all">Все</span>
                     <span class="toggle-compare-params js-compare-params-different">Различающиеся</span>

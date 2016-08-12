@@ -997,4 +997,24 @@
     $(this).closest('.js-order').toggleClass('active');
   });
 
+
+  // Scrolling to top
+  // ----------------
+
+  if ( !IS_MOBILE_WIDTH() ) {
+    var goTopBtn = $('<div class="go-top-btn"></div>');
+    goTopBtn.click(function() {
+      $(window).scrollTo(0, 200);
+    });
+    $(window).scroll(function() {
+      var scrollTop = $(window).scrollTop();
+      if ( scrollTop > 0 ) {
+        goTopBtn.addClass('visible');
+      } else {
+        goTopBtn.removeClass('visible');
+      }
+    });
+    $BODY.append( goTopBtn );
+  }
+
 })();

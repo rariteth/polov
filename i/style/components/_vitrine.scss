@@ -1369,8 +1369,11 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .gift-popup {
   display: none;
-  @include position(absolute, null null 0 0);
+  @include position(absolute, null 0 0 null);
   z-index: 10;
+  padding: 0;
+  border: none;
+  z-index: 1000;
 
   .gift {
     position: relative;

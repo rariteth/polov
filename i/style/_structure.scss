@@ -435,26 +435,23 @@
   }
 
   .basket-bonus-text {
-    // height: 18px;
-    // line-height: 18px;
-    height: 2px; // temp
-    line-height: 2px; // temp
+    height: 2px;
+    line-height: 2px;
     padding: 0 6px;
     font-size: .72rem;
-    // background: #129dde;
-    border: 1px solid #aaa; // temp
-    border-bottom: none; // temp
+    border: 1px solid #aaa;
+    border-bottom: none;
     color: $white;
     text-decoration: underline;
     position: relative;
 
-    // &:after {
-    //   content: '';
-    //   display: block;
-    //   @include size(20px);
-    //   background: url(/i/basket-corner.png) no-repeat;
-    //   @include position(absolute, 100% null null 36px);
-    // }
+    &:after {
+      content: '';
+      display: block;
+      @include size(20px);
+      background: url(/i/basket-corner.png) no-repeat;
+      @include position(absolute, 100% null null 36px);
+    }
 
     @media only screen and (max-width: $small-notebook-width) {
       display: none;
@@ -464,7 +461,6 @@
   .basket-text {
     padding: 0 20px 0 60px;
     border: 1px solid #aaa;
-    border-top: none;
     height: 37px;
     line-height: 40px;
 
@@ -490,8 +486,39 @@
     text-align: center;
 
     @media only screen and (min-width: $small-notebook-width + 1px) {
-      @include position(absolute, 22px null null 6px);
-      top: 6px; // temp
+      @include position(absolute, 6px null null 6px);
+    }
+  }
+
+  &.with-gift {
+    .basket-bonus-text {
+      height: 18px;
+      line-height: 18px;
+      padding: 0 6px;
+      font-size: .72rem;
+      background: #129dde;
+      color: $white;
+      text-decoration: underline;
+      position: relative;
+      border: none;
+
+      &:after {
+        content: '';
+        display: block;
+        @include size(20px);
+        background: url(/i/basket-corner.png) no-repeat;
+        @include position(absolute, 100% null null 36px);
+      }
+    }
+
+    .basket-text {
+      border-top: none;
+    }
+
+    .basket-counter {
+      @media only screen and (min-width: $small-notebook-width + 1px) {
+        top: 22px;
+      }
     }
   }
 }

@@ -7,6 +7,8 @@
  */
 class ViewHelper
 {
+  static $imageSizeCache;
+
   /**
    * Формат задание продуктов {products:1,2,4,6}
    * Формат задание продуктов {productGroups:1,2}
@@ -386,6 +388,22 @@ class ViewHelper
       return;
 
     echo CHtml::tag('span', ['class' => 'fictive-icon'], 'Фиктивный товар');
+  }
+
+  public static function isBigImage(FActiveImage $image, $minWidth = 1200, $minHeight = 800)
+  {
+    if( empty($image->name) )
+      return false;
+
+    $file = $image->getAbsolutePath();
+
+    if( !isset(self::$imageSizeCache[$file]) )
+    {
+      list($width, $height) = Utils::getImageSize($file);
+      self::$imageSizeCache[$file] = $minWidth <= $width && $minHeight <= $height;
+    }
+
+    return self::$imageSizeCache[$file];
   }
 
   /**

@@ -41,10 +41,9 @@
         <?php if( $image = $model->getImage() ) { ?>
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
-              <img src="<?php echo $image->big?>" data-large="<?php echo $image?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
+              <img src="<?php echo $image->big?>" <?php echo ViewHelper::isBigImage($image) ? " data-large='{$image}'" : ''?>  alt="<?php echo $model->getHeader()?>" class="animate-image" />
               <?php ViewHelper::showFakeIcon($model);?>
             </a>
-
             <?php /* ?>
             <div class="js-card-features" style="display: none">
               <span class="feature-point js-feature-point" style="top: 38%; left: 81%">
@@ -124,7 +123,9 @@
       <?php $this->renderPartial('_remainders', array('data' => $model));?>
 
       <div class="product-card--action-buttons">
-        <a class="btn zoom-btn js-card-zoom" href="#"></a>
+        <?php if( ViewHelper::isBigImage($model->image) ) {?>
+          <a class="btn zoom-btn js-card-zoom" href="#"></a>
+        <?php }?>
         <?php echo $this->compare->buttonAdd($model, null, array('class' => 'btn compare-btn'))?>
         <?php echo $this->favorite->buttonAdd($model, null, array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>

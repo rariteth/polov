@@ -14,6 +14,11 @@
  * echo $image;
  * echo $image->pre;
  */
+
+/**
+ * Class FActiveImage
+ * @property string $name
+ */
 class FActiveImage extends FActiveRecord implements ImageInterface
 {
   /**
@@ -103,31 +108,31 @@ class FActiveImage extends FActiveRecord implements ImageInterface
   /**
    * Создание абсолютного пути до файла
    *
-   * @param null $name
+   * @param string $prefix
    *
    * @return string
    */
-  public function getAbsolutePath($name = null)
+  public function getAbsolutePath($prefix = '')
   {
-    return Yii::app()->createAbsoluteUrl($this->getFullPath($name));
+    return Yii::app()->createAbsoluteUrl($this->getFullPath($prefix));
   }
 
   /**
    * Создание полного пути до файла
    *
-   * @param string $name
+   * @param string $prefix
    *
    * @return string
    */
-  protected function getFullPath($name = null)
+  protected function getFullPath($prefix = '')
   {
-    if( empty($name) )
+    if( empty($prefix) )
     {
       return $this->getPath() . $this->name;
     }
     else
     {
-      return $this->getPath() . $name . '_' . $this->name;
+      return $this->getPath() . $prefix . '_' . $this->name;
     }
   }
 }

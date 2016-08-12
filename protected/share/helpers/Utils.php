@@ -16,7 +16,7 @@ class Utils
       echo '<pre>';
     }
 
-    foreach( func_get_args() as $data )
+    foreach(func_get_args() as $data)
       if( is_array($data) || is_object($data) )
         print_r($data);
       else
@@ -37,7 +37,7 @@ class Utils
    */
   public static function toCamelCase($str, $methodFormat = false)
   {
-    $arr  = explode("_", $str);
+    $arr = explode("_", $str);
     $name = array_shift($arr);
 
     if( !$methodFormat )
@@ -52,6 +52,7 @@ class Utils
 
   /**
    * @param string $class
+   *
    * @return string
    */
   public static function toSnakeCase($class)
@@ -174,13 +175,13 @@ class Utils
 
   public static function buildUrl(array $parts)
   {
-    $url  = isset($parts['scheme']) ? $parts['scheme'] . '://' : '';
+    $url = isset($parts['scheme']) ? $parts['scheme'].'://' : '';
     $url .= isset($parts['host']) ? $parts['host'] : '';
-    $url .= isset($parts['user']) ? $parts['user'] . (isset($parts['pass'])) ? ':' . $parts['pass'] : '' .'@' : '';
-    $url .= isset($parts['port']) ? ':' . $parts['port'] : '';
+    $url .= isset($parts['user']) ? $parts['user'].(isset($parts['pass'])) ? ':'.$parts['pass'] : ''.'@' : '';
+    $url .= isset($parts['port']) ? ':'.$parts['port'] : '';
     $url .= isset($parts['path']) ? $parts['path'] : '';
-    $url .= !empty($parts['query']) ? '?' . (is_array($parts['query']) ? http_build_query($parts['query']) : $parts['query']) : '';
-    $url .= isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
+    $url .= !empty($parts['query']) ? '?'.(is_array($parts['query']) ? http_build_query($parts['query']) : $parts['query']) : '';
+    $url .= isset($parts['fragment']) ? '#'.$parts['fragment'] : '';
 
     return $url;
   }
@@ -203,7 +204,7 @@ class Utils
       $components['path'] = '';
 
     $components['path'] .= preg_match("/.+\.\w+$/", $components['path']) ? "" : '/';
-    $components['path']  = preg_replace("/\/+/", "/", $components['path']);
+    $components['path'] = preg_replace("/\/+/", "/", $components['path']);
 
     return self::buildUrl($components);
   }
@@ -225,9 +226,9 @@ class Utils
 
   public static function generatePassword($length = 8)
   {
-    $randKey  = "";
+    $randKey = "";
     $keyChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
-    $max      = strlen($keyChars) - 1;
+    $max = strlen($keyChars) - 1;
 
     for($i = 0; $i < $length; $i++)
       $randKey .= $keyChars{rand(0, $max)};
@@ -237,7 +238,9 @@ class Utils
 
   /**
    * Возводит первый символ строки в верхний регистр
+   *
    * @param $string
+   *
    * @return string
    */
   public static function ucfirst($string)
@@ -247,7 +250,9 @@ class Utils
 
   /**
    * Приводит первый символ строки к нижнему регистру
+   *
    * @param $string
+   *
    * @return string
    */
   public static function lcfirst($string)
@@ -257,7 +262,9 @@ class Utils
 
   /**
    * Возвращает домен
+   *
    * @param integer $level если указан уровень, то домен обрезается до указанного уровня
+   *
    * @return mixed|string
    */
   public static function getDomain($level = null)
@@ -275,6 +282,7 @@ class Utils
   /**
    * @param $number
    * @param array|string $titles
+   *
    * @return string
    */
   public static function plural($number, $titles = array())
@@ -321,6 +329,7 @@ class Utils
 
   /**
    * Результат сравнения 2-x объектов или массивов
+   *
    * @param $a
    * @param $b
    *
@@ -354,6 +363,7 @@ class Utils
 
   /**
    * Увеличивает время жизни скрипта
+   *
    * @param int $timeLimitMinutes
    * @param bool $ignoreUserAbort
    */
@@ -368,5 +378,26 @@ class Utils
     list(, $ord) = unpack('N', mb_convert_encoding($letter, 'UCS-4BE', 'UTF-8'));
 
     return $ord;
+  }
+
+  /**
+   * Возвращает данные по рамеру файла
+   * При использование memcache не буедт обращения к hhd
+   *
+   * @param $imagePath
+   *
+   * @return array|mixed
+   */
+  public static function getImageSize($imagePath)
+  {
+    $key = 'imageSize'.$imagePath;
+    if( $data = Yii::app()->getCache()->get($key) )
+    {
+      return $data;
+    }
+    $size = getimagesize($imagePath);
+    Yii::app()->getCache()->add($key, $size, 3600);
+
+    return $size;
   }
 }

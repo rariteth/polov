@@ -15,6 +15,10 @@ abstract class AbstractCollectionCustomParameter extends CComponent
 
   protected $itemName;
 
+  protected $itemAmount;
+
+  protected $itemPrice;
+
   public function __construct($name, $value, $type, $pk = null)
   {
     $this->itemName = $name;
@@ -43,6 +47,26 @@ abstract class AbstractCollectionCustomParameter extends CComponent
   public function getOrderItemValue()
   {
     return $this->itemValue;
+  }
+
+  public function getOrderItemAmount()
+  {
+    return $this->itemAmount;
+  }
+
+  public function getOrderItemPrice()
+  {
+    return $this->itemPrice;
+  }
+
+  public function setOrderItemAmount($itemAmount)
+  {
+    $this->itemAmount = $itemAmount;
+  }
+
+  public function setOrderItemPrice($itemPrice)
+  {
+    $this->itemPrice = $itemPrice;
   }
 
   public abstract function isHidden();

@@ -266,7 +266,11 @@ class Product extends FActiveRecord
     foreach($this->getGifts() as $product)
     {
       $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
-      $parameters[] = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, 'gift', $product->id);
+      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, 'gift', $product->id);
+      $parameter->setOrderItemPrice($product->getPrice());
+      $parameter->setOrderItemAmount($this->collectionAmount);
+
+      $parameters[] = $parameter;
     }
 
     return $parameters;

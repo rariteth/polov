@@ -297,6 +297,10 @@
     $(this).tosrus(TOSRUS_DEFAULTS);
   });
 
+  var visible = 3;
+  if ( !IS_SMALL_MOBILE_WIDTH() ) {
+    visible = 5;
+  }
   $('.js-card-gallery-slider').tosrus({
     effect: 'slide',
 
@@ -306,7 +310,7 @@
     },
 
     slides: {
-      visible: 3,
+      visible: visible,
       slide: 1
     }
   });

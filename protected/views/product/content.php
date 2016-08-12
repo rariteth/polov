@@ -8,7 +8,6 @@
  * @var FArrayDataProvider $dataProvider
  */
 ?>
-
 <div class="wrapper">
   <div class="half-m">
     <?php $this->renderPartial('/_breadcrumbs');?>

@@ -8,6 +8,46 @@
 class ViewHelper
 {
   /**
+   * Формат задание продуктов {products:1,2,4,6}
+   * Формат задание продуктов {productGroups:1,2}
+   * @param $content
+   * @param $productListView
+   * @param bool $sorting
+   * @param bool $pagination
+   *
+   * @return string
+   * @throws CException
+   */
+  public static function insertProductList($content, $productListView, $sorting = false, $pagination = false)
+  {
+    Yii::import('backend.modules.product.modules.group.frontend.ProductGroup');
+
+    if( preg_match_all('/{((products|productGroups):[^{}\s]*)}/', $content, $matches) )
+    {
+      $replaceArray = array();
+      foreach(Arr::reset($matches) as $matchIndex => $expression)
+      {
+        $attribute = $matches[1][$matchIndex];
+        list($dataType ,$idString) = explode(':', $attribute);
+        $idList = explode(',', $idString);
+
+        $productIdList = $dataType == 'productGroups' ? ProductGroup::model()->getProductIdList($idList) : $idList;
+
+        $criteria = new CDbCriteria();
+        $criteria->addInCondition('t.id', $productIdList);
+        $productList = new ProductList($criteria, $sorting, $pagination);
+        $dataProvider = $productList->getDataProvider();
+        $replaceArray[$expression] = Yii::app()->controller->renderPartial($productListView, ['dataProvider' => $dataProvider], true);
+      }
+
+      if( $replaceArray )
+        $content = strtr($content, $replaceArray);
+    }
+
+    return $content;
+  }
+
+  /**
    * Строит виджет FMenu по входному массиву или масииву объектов
    *
    * @param CComponent[]|array $elements

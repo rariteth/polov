@@ -13,6 +13,6 @@
   <h1 class="h1 bb normal-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
   <div class="text-container infopage-text-container extended-m">
-    <?php echo $model->content?>
+    <?php echo ViewHelper::insertProductList($model->content, '/info/_info_product_list')?>
   </div>
 </div>

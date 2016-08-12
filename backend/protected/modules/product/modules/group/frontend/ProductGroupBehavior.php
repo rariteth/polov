@@ -25,6 +25,6 @@ class ProductGroupBehavior extends AssociationBehavior
    */
   public function getProductGroupAssociation($id)
   {
-    return ProductGroup::model()->findByPk($id)->getAssociationForMe('Product');
+    return  ProductGroup::model()->getProductGroupAssociation($id);
   }
 } 

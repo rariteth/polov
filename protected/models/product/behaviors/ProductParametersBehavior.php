@@ -157,6 +157,32 @@ class ProductParametersBehavior extends CModelBehavior
     return $this->getParametersByKeys(array(ProductParameter::BASKET_KEY));
   }
 
+  /**
+   * @param ProductParameterName[] $parameters
+   *
+   * @return array
+   */
+  public function getSubgroupList(array $parameters)
+  {
+    $subgroup = array();
+    foreach($parameters as $parameter)
+    {
+      if( !isset($subgroup[$parameter->subgroup]) )
+      {
+        $subgroup[$parameter->subgroup] = [
+          'name' => $parameter->subgroup,
+          'items' => [$parameter]
+        ];
+      }
+      else
+      {
+        $subgroup[$parameter->subgroup]['items'][] = $parameter;
+      }
+    }
+
+    return $subgroup;
+  }
+
   private function getCurrentProductParameterNameIds()
   {
     $criteria = new CDbCriteria();

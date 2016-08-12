@@ -11,6 +11,8 @@
 
 <?php echo $form->dropDownListRow($model, 'type', $model->types); ?>
 
+<?php echo $form->autocompleteRow($model, 'subgroup'); ?>
+
 <?php echo $form->textFieldRow($model, 'notice'); ?>
 
 <?php if( !in_array($model->type, array('text', 'slider')) ) { ?>

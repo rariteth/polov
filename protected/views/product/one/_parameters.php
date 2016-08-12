@@ -30,27 +30,22 @@
 
       <div class="mobile-toggler--body">
         <div class="params-container normal-m">
-          <?php if( $part = Arr::divide($parameters, 2) ) { ?>
-          <?php foreach($part as $i => $params) { ?>
-          <div class="params-section">
-            <table class="params-table normal-m" id="card-params">
-              <?php foreach($params as $parameter) { ?>
-              <tr>
-                <th><?php echo $parameter->name?>:</th>
-                <td><?php echo $parameter->value?></td>
-              </tr>
-              <?php } ?>
-            </table>
-          </div>
-          <?php } ?>
+          <?php if( $subgroupList = $model->getSubgroupList($parameters) ) {?>
+            <?php foreach($subgroupList as $subgroupIndex => $subgroup) { ?>
+            <div class="params-section">
+              <div class="s27 light half-m"><?php echo $subgroup['name'];?></div>
+              <table class="params-table normal-m">
+                <?php foreach($subgroup['items'] as $parameter) { ?>
+                <tr>
+                  <th><?php echo $parameter->name?>:</th>
+                  <td><?php echo $parameter->value?></td>
+                </tr>
+                <?php } ?>
+              </table>
+            </div>
+            <?php } ?>
           <?php } ?>
         </div>
-
-        <?php /* if ( sizeof($parameters) > 5 ) { ?>
-          <div class="text-center not-mobile">
-            <a href="#card-params" class="btn gray-contour-btn h36btn p15btn s15 light js-card-params-toggler">Все характеристики</a>
-          </div>
-        <?php } */ ?>
       </div>
     </div>
   </div>

@@ -16,6 +16,7 @@
  * @property integer $product
  * @property integer $section
  * @property integer $selection
+ * @property string $subgroup
  * @property BProductParamVariant[] $variants
  * @method BProductParamName groups()
  * @property BProductParamAssignment $assignment
@@ -51,13 +52,13 @@ class BProductParamName extends BActiveRecord
       array('name, type', 'required'),
       array('parent, position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
-      array('type, key', 'length', 'max' => 50),
+      array('type, key, subgroup', 'length', 'max' => 50),
       array('notice', 'safe'),
       array('section_id, type_id', 'safe', 'on' => 'search'),
     );
   }
 
-  public function behaviors()
+  public function bXehaviors()
   {
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
@@ -101,6 +102,7 @@ class BProductParamName extends BActiveRecord
       'parent' => 'Группа',
       'selection' => 'Участвует в подборе',
       'show_popular' => 'Показывать только популярные значения',
+      'subgroup' => 'Подгруппа'
     ));
   }
 

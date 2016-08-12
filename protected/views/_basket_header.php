@@ -8,7 +8,8 @@
 
 <span id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>
-    <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket" >
+  <?php $giftSum = ViewHelper::getBasketGiftSum()?>
+    <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket<?php ViewHelper::echoIfNotEmpty($giftSum, ' with-gift')?>" >
       <div class="js-animate">
         <?php if( $giftSum = ViewHelper::getBasketGiftSum() ) {?>
           <div class="basket-bonus-text">В корзину добавлены подарки на сумму <?php echo PriceHelper::price($giftSum, ' руб.');?></div>

@@ -406,6 +406,14 @@ class ViewHelper
     return self::$imageSizeCache[$file];
   }
 
+  public static function echoIfNotEmpty($condition, $out = null)
+  {
+    if( !empty($condition) )
+    {
+      echo is_null($out) ? $condition : $out;
+    }
+  }
+
   /**
    * @return Product[]
    */

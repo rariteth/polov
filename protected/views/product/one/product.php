@@ -41,7 +41,7 @@
         <?php if( $image = $model->getImage() ) { ?>
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
-              <img src="<?php echo $image->big?>" <?php echo ViewHelper::isBigImage($image) ? " data-large='{$image}'" : ''?>  alt="<?php echo $model->getHeader()?>" class="animate-image" />
+              <img src="<?php echo $image->big?>" <?php ViewHelper::echoIfNotEmpty(ViewHelper::isBigImage($image), " data-large='{$image}'")?>  alt="<?php echo $model->getHeader()?>" class="animate-image" />
               <?php ViewHelper::showFakeIcon($model);?>
             </a>
             <?php /* ?>

@@ -26,9 +26,10 @@
 </div>
 
 <div class="light-gray-body normal-m">
-  <div class="wrapper level-1-paddings" style="padding-top: .5rem">
-
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Результаты поиска')?></h1>
+  <?php if( empty($data) && !empty($_GET['text'] ) ) { ?>
+      <div class="wrapper level-1-paddings" style="padding-top: .5rem">
+      <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Результаты поиска')?></h1>
+    <?php }?>
 
     <?php if( !empty($data) ) {?>
       <section class="product-results">

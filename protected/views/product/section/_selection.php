@@ -31,7 +31,7 @@
           <?php } ?>
 
           <?php if( $element = $selection->getElementByKey('price') ) {?>
-            <div class="selection--filter">
+            <div class="selection--filter slider-filter">
               <div class="slider-inputs group double-m">
                 <div class="fl">
                   <span class="slider-inp-label"><?php echo $element->label?> от</span>

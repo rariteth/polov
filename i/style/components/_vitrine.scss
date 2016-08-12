@@ -1254,6 +1254,12 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 .selection--filter {
   margin-bottom: 17px;
 
+  @media only screen and (min-width: $tablet-width + 1px) {
+    &:not(.slider-filter) {
+      width: 170px;
+    }
+  }
+
   @media only screen and (min-width: $small-mobile-width + 1px) {
     margin-right: 1.5rem;
 
@@ -1264,7 +1270,6 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .selectric {
     border: none;
-    width: 120px;
 
     .label {
       height: 33px;

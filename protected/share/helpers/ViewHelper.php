@@ -380,6 +380,14 @@ class ViewHelper
     return $sum;
   }
 
+  public static function showFakeIcon(Product $product)
+  {
+    if( !Yii::app()->user->isCallcenterOperator() || !$product->status_call )
+      return;
+
+    echo CHtml::tag('span', ['class' => 'fictive-icon'], 'Фиктивный товар');
+  }
+
   /**
    * @return Product[]
    */

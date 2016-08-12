@@ -26,9 +26,7 @@
       <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
     <?php } ?>
 
-    <?php if( $data->status_call ) {?>
-      <span class="fictive-icon">Фиктивный товар</span>
-    <?php }?>
+    <?php ViewHelper::showFakeIcon($data);?>
   </a>
 
   <div class="product--name">

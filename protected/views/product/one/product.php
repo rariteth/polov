@@ -42,10 +42,7 @@
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
               <img src="<?php echo $image->big?>" data-large="<?php echo $image?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
-
-              <?php if( $model->status_call ) {?>
-                <span class="fictive-icon">Фиктивный товар</span>
-              <?php }?>
+              <?php ViewHelper::showFakeIcon($model);?>
             </a>
 
             <?php /* ?>

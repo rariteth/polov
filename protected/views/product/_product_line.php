@@ -16,9 +16,7 @@
           <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
           <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
         <?php } ?>
-        <?php if( $data->status_call ) {?>
-          <span class="fictive-icon">Фиктивный товар</span>
-        <?php }?>
+        <?php ViewHelper::showFakeIcon($data);?>
       </a>
     </div>
 

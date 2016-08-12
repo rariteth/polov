@@ -196,6 +196,8 @@
 }
 
 .brands-carousel {
+  position: relative;
+
   li a {
     display: block;
     height: 118px;
@@ -219,6 +221,40 @@
 
     li a {
       line-height: 118px;
+    }
+  }
+
+  .carousel-prev, .carousel-next {
+    position: absolute;
+    top: 50%;
+    @include size(25px 45px);
+    cursor: pointer;
+    @include transform(translateY(-50%));
+
+    &:active {
+      margin-top: 1px;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      display: none;
+    }
+  }
+
+  .carousel-prev {
+    left: -20px;
+    background: url(/i/pager-prev.png) no-repeat 50%;
+
+    @media only screen and (max-width: $wrapper-width) {
+      left: 0;
+    }
+  }
+
+  .carousel-next {
+    right: -20px;
+    background: url(/i/pager-next.png) no-repeat 50%;
+
+    @media only screen and (max-width: $wrapper-width) {
+      right: 0;
     }
   }
 }

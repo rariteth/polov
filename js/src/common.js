@@ -297,6 +297,10 @@
     $(this).tosrus(TOSRUS_DEFAULTS);
   });
 
+  var visible = 3;
+  if ( !IS_SMALL_MOBILE_WIDTH() ) {
+    visible = 5;
+  }
   $('.js-card-gallery-slider').tosrus({
     effect: 'slide',
 
@@ -306,7 +310,7 @@
     },
 
     slides: {
-      visible: 3,
+      visible: visible,
       slide: 1
     }
   });
@@ -635,6 +639,10 @@
     $brandsCarousel.tosrus({
       slides: {
         visible: 6
+      },
+      buttons: {
+        prev: '.brands-carousel .carousel-prev',
+        next: '.brands-carousel .carousel-next'
       }
     });
   }
@@ -988,5 +996,25 @@
   $('.js-toggle-order').click(function() {
     $(this).closest('.js-order').toggleClass('active');
   });
+
+
+  // Scrolling to top
+  // ----------------
+
+  if ( !IS_MOBILE_WIDTH() ) {
+    var goTopBtn = $('<div class="go-top-btn"></div>');
+    goTopBtn.click(function() {
+      $(window).scrollTo(0, 200);
+    });
+    $(window).scroll(function() {
+      var scrollTop = $(window).scrollTop();
+      if ( scrollTop > 0 ) {
+        goTopBtn.addClass('visible');
+      } else {
+        goTopBtn.removeClass('visible');
+      }
+    });
+    $BODY.append( goTopBtn );
+  }
 
 })();

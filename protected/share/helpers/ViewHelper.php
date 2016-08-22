@@ -374,9 +374,10 @@ class ViewHelper
   {
     $sum = 0;
 
-    foreach(self::getBasketProducts() as $product)
+    foreach(Yii::app()->controller->basket as $element)
     {
-      $sum += $product->getGiftPrice();
+      $product = $element instanceof ProductOffer ? $element->product : $element;
+      $sum += $element->collectionAmount * $product->getGiftPrice();
     }
 
     return $sum;

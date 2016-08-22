@@ -37,46 +37,50 @@
 
   <?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
 
-  <div class="gifts-block" style="background: white; border: 6px solid #89b900; padding: 15px 10px 15px 5px;">
-    <table class="gifts-header" style="color: #89b900; text-transform: uppercase; white-space: nowrap; width: 100%;">
-      <tr>
-        <td class="s30 bb" style="font-size: 30px; font-weight: bold; line-height: 1.5; vertical-align: bottom;">
-          + Подарки
-        </td>
-        <td class="s18" style="font-size: 18px; line-height: 1.5; padding-bottom: 5px; text-align: right; vertical-align: bottom;">
-          на общую сумму 2 000 000 руб.
-        </td>
-      </tr>
-    </table>
-    <table class="gifts-table" style="text-align: center; width: 100%;">
-      <tr>
-        <td style="padding: 10px 5px;">
-          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
-            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-2.jpg" alt="" style="max-height: 100%;"></a>
-          </div>
-          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
-        </td>
-        <td style="padding: 10px 5px;">
-          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
-            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-3.jpg" alt="" style="max-height: 100%;"></a>
-          </div>
-          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding: 10px 5px;">
-          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
-            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-4.jpg" alt="" style="max-height: 100%;"></a>
-          </div>
-          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
-        </td>
-        <td style="padding: 10px 5px;">
-          <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
-            <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-5.jpg" alt="" style="max-height: 100%;"></a>
-          </div>
-          <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
-        </td>
-      </tr>
-    </table>
-  </div>
+  <?php if( $model->hasGifts() ) {?>
+    <div class="gifts-block" style="background: white; border: 6px solid #89b900; padding: 15px 10px 15px 5px;">
+      <table class="gifts-header" style="color: #89b900; text-transform: uppercase; white-space: nowrap; width: 100%;">
+        <tr>
+          <td class="s30 bb" style="font-size: 30px; font-weight: bold; line-height: 1.5; vertical-align: bottom;">
+            + Подарки
+          </td>
+          <td class="s18" style="font-size: 18px; line-height: 1.5; padding-bottom: 5px; text-align: right; vertical-align: bottom;">
+            на общую сумму <?php echo PriceHelper::price($model->getGiftPrice(), ' руб.');?>
+          </td>
+        </tr>
+      </table>
+      <?php /*
+      <table class="gifts-table" style="text-align: center; width: 100%;">
+        <tr>
+          <td style="padding: 10px 5px;">
+            <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+              <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-2.jpg" alt="" style="max-height: 100%;"></a>
+            </div>
+            <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
+          </td>
+          <td style="padding: 10px 5px;">
+            <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+              <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-3.jpg" alt="" style="max-height: 100%;"></a>
+            </div>
+            <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 5px;">
+            <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+              <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-4.jpg" alt="" style="max-height: 100%;"></a>
+            </div>
+            <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Джерси CUBE Roundneck Jersey L/S Action Team</a>
+          </td>
+          <td style="padding: 10px 5px;">
+            <div class="gift-image" style="height: 160px; line-height: 160px; max-height: 160px;">
+              <a href="" target="_blank" style="color: black; text-decoration: none;"><img src="http://sportiv-new.dev.shogo.ru/f/product/product-5.jpg" alt="" style="max-height: 100%;"></a>
+            </div>
+            <a href="" target="_blank" class="s18 bb uppercase" style="color: black; font-size: 18px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;">Носки CUBE Race Cut Sock LTD</a>
+          </td>
+        </tr>
+      </table>
+       */?>
+    </div>
+  <?php }?>
 </div>

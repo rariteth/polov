@@ -102,6 +102,8 @@ class ProductOffer extends FActiveRecord
   {
     $items = $this->product->innerCollectionItems();
 
+    $this->fixGiftAmountForOffers($items);
+
     if( $shortName = $this->getShortName() )
     {
       $items[] = new FCollectionCustomParameter('Размер', $shortName, 'size');
@@ -130,5 +132,17 @@ class ProductOffer extends FActiveRecord
     }
 
     return $name;
+  }
+
+  /**
+   * @param FCollectionCustomParameter[] $items
+   */
+  private function fixGiftAmountForOffers(array  $items)
+  {
+    foreach($items as $item)
+    {
+      if( $item->getOrderItemType() == Product::GIFT_TYPE )
+        $item->setOrderItemAmount($this->collectionAmount);
+    }
   }
 }

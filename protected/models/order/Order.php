@@ -31,6 +31,7 @@
  * @property OrderProduct[] $products
  * @property OrderStatus $status
  * @mixin PlatronPaymentBehavior
+ * @mixin OrderGiftBehavior
  */
 class Order extends FActiveRecord
 {
@@ -45,7 +46,8 @@ class Order extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'promoCode' => 'frontend.extensions.promoCode.models.behaviors.OrderPromoCodeBehavior'
+      'promoCode' => 'frontend.extensions.promoCode.models.behaviors.OrderPromoCodeBehavior',
+      'gift' => 'frontend.models.order.behaviors.OrderGiftBehavior'
     );
   }
 

@@ -55,7 +55,10 @@ class OfferWriter extends AbstractLogClass
 
   public function updateOffer($data, $offerId)
   {
-    $this->update($data, $offerId);
+    if( $attributes = $this->getAllowedUpdateAttributes($data) )
+    {
+      $this->dao->updateOffer($attributes, $offerId);
+    }
   }
 
   protected function insert($data, $offerParameters = array())
@@ -68,14 +71,9 @@ class OfferWriter extends AbstractLogClass
     }
   }
 
-  protected function update($data, $offerId)
+  protected function getAllowedUpdateAttributes($data)
   {
-    $updateProductData = Arr::extract($data, $this->config->getAllowedUpdateAttributes());
-
-    if( $updateProductData )
-    {
-      $this->dao->updateOffer($updateProductData, $offerId);
-    }
+    return Arr::extract($data, $this->config->getAllowedUpdateAttributes());
   }
 
   protected function init()

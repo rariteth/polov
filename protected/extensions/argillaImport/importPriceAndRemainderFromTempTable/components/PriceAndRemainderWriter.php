@@ -33,7 +33,7 @@ class PriceAndRemainderWriter extends AbstractWriter
   {
     if( $offerData = Arr::get($itemData, 'offer') )
     {
-      $this->offerWriter->updateOffer($offerData, Arr::get($offerData, 'sync_id'));
+      $this->offerWriter->updateOffer($offerData, Arr::get($offerData, 'id'));
     }
 
     $this->refreshRemainders($itemData);

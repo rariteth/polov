@@ -38,7 +38,7 @@ class DaoOfferBehavior extends AbstractDaoBehavior
 
   public function updateOfferBySyncId($data, $syncId)
   {
-    $criteria = $this->createCriteriaByAttributes(array('id' => $syncId));
+    $criteria = $this->createCriteriaByAttributes(array('sync_id' => $syncId));
 
     return $this->updateData(self::OFFER_TABLE, $data, $criteria);
   }

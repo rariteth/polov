@@ -70,7 +70,6 @@ class FilesProcessor
 
     if( $this->makeBackup )
     {
-
       if( !file_exists($this->backupPath) )
         CFileHelper::createDirectory($this->backupPath);
 

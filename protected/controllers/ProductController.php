@@ -327,18 +327,16 @@ class ProductController extends FController
     $this->renderPage(array($yearModel, $categoryModel, $sectionModel), $criteria);
   }
 
-  public function actionTypeCategoryYear($partition, $type, $category, $year)
+  public function actionTypeCategory($partition, $category, $type)
   {
     /**
      * @var ProductPartition $partitionModel
      * @var ProductType $typeModel
      * @var ProductCategory $categoryModel
-     * @var ProductYear $yearModel
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
     $typeModel = ProductType::model()->findByUrl($type);
     $categoryModel = ProductCategory::model()->findByUrl($category);
-    $yearModel = ProductYear::model()->findByUrl($year);
 
     if( $partitionModel->id != $typeModel->section->partition->id )
       throw new CHttpException(404, 'Страница не найдена');
@@ -349,8 +347,7 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
-      $categoryModel->name => array('product/sectionCategory', 'partition' => $partitionModel->url, 'section' => $typeModel->section->url, 'category' => $categoryModel->url),
-      $yearModel->name,
+      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -363,9 +360,8 @@ class ProductController extends FController
     $criteria->compare('a.section_id', $typeModel->section->id);
     $criteria->compare('a.type_id', $typeModel->id);
     $criteria->compare('a.category_id', $categoryModel->id);
-    $criteria->compare('a.year_id', $yearModel->id);
 
-    $this->renderPage(array($yearModel, $categoryModel, $typeModel), $criteria);
+    $this->renderPage(array($categoryModel, $typeModel), $criteria);
   }
 
   public function actionTypeYear($partition, $type, $year)

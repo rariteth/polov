@@ -44,7 +44,7 @@ class RestsDataReader extends AbstractDataReader
 
   public function finish()
   {
-    $this->restInsertor->save(false);
+    $this->restInsertor->save(true);
   }
 
   /**

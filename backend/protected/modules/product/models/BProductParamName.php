@@ -58,7 +58,7 @@ class BProductParamName extends BActiveRecord
     );
   }
 
-  public function bXehaviors()
+  public function behaviors()
   {
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),

@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('backend.modules.product.components.facet.*');
 Yii::import('backend.modules.product.components.facet.extended.*');
 
@@ -55,23 +56,9 @@ class FacetIndexer extends CComponent
     try
     {
       $this->beginTransaction();
-
       $this->clearIndexByProductIdList($productIdList);
-
-      $propertyList = BFacetedParameter::model()->getProperties();
-
-      /**
-       * @var FacetPropertyIterator $facetPropertyIterator
-       */
-      $facetPropertyIterator = new $this->classFacetPropertyIterator($propertyList, $this->chunkSize, $productIdList);
-      $this->indexIterator($facetPropertyIterator);
-      $this->indexIterator(new FacetModificationPropertyIterator($propertyList, $this->chunkSize, $productIdList));
-
-      $parameterList = BFacetedParameter::model()->getParameters();
-      $this->indexIterator(new FacetParameterIterator($parameterList, $this->chunkSize, $productIdList));
-
+      $this->index($productIdList);
       $this->manyRecordInserter->save(true);
-
       $this->commitTransaction();
     }
     catch(Exception $e)
@@ -115,6 +102,22 @@ class FacetIndexer extends CComponent
   public function onSaveRecords(CEvent $event)
   {
     $this->raiseEvent('onSaveRecords', $event);
+  }
+
+  protected function index(array $productIdList = null)
+  {
+    $propertyList = BFacetedParameter::model()->getProperties();
+
+    /**
+     * @var FacetPropertyIterator $facetPropertyIterator
+     */
+    $facetPropertyIterator = new $this->classFacetPropertyIterator($propertyList, $this->chunkSize, $productIdList);
+    $this->indexIterator($facetPropertyIterator);
+    $this->indexIterator(new FacetModificationPropertyIterator($propertyList, $this->chunkSize, $productIdList));
+
+    $parameterList = BFacetedParameter::model()->getParameters();
+    $this->indexIterator(new FacetParameterIterator($parameterList, $this->chunkSize, $productIdList));
+    $this->indexIterator(new FacetOfferIterator($parameterList, $this->chunkSize, $productIdList));
   }
 
   protected function indexIterator(SqlIterator $iterator)

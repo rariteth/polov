@@ -4,6 +4,7 @@
     <div class="basket-gifts">
       <?php foreach($gifts as $product) {?>
         <div class="gift">
+          x<?php echo ViewHelper::getBasketGiftAmount($product->id);?>
           <?php if( $product->image ) {?>
             <div class="gift--image">
               <a href="<?php echo $product->getUrl();?>"><img src="<?php echo $product->image->pre;?>" alt="" /></a>

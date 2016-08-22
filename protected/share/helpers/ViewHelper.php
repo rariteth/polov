@@ -12,6 +12,7 @@ class ViewHelper
   /**
    * Формат задание продуктов {products:1,2,4,6}
    * Формат задание продуктов {productGroups:1,2}
+   *
    * @param $content
    * @param $productListView
    * @param bool $sorting
@@ -30,7 +31,7 @@ class ViewHelper
       foreach(Arr::reset($matches) as $matchIndex => $expression)
       {
         $attribute = $matches[1][$matchIndex];
-        list($dataType ,$idString) = explode(':', $attribute);
+        list($dataType, $idString) = explode(':', $attribute);
         $idList = explode(',', $idString);
 
         $productIdList = $dataType == 'productGroups' ? ProductGroup::model()->getProductIdList($idList) : $idList;
@@ -360,11 +361,22 @@ class ViewHelper
    */
   public static function getBasketGiftList()
   {
+    /**
+     * @var Product[] $gifts
+     */
     $gifts = array();
 
-    foreach(self::getBasketProducts() as $product)
+    foreach(Yii::app()->controller->basket as $element)
     {
-      $gifts = CMap::mergeArray($gifts, $product->getGifts());
+      $product = $element instanceof ProductOffer ? $element->product : $element;
+
+      foreach($product->getGifts() as $gift)
+      {
+        if( !isset($gifts[$gift->id]) )
+        {
+          $gifts[$gift->id] = $gift;
+        }
+      }
     }
 
     return $gifts;
@@ -377,10 +389,29 @@ class ViewHelper
     foreach(Yii::app()->controller->basket as $element)
     {
       $product = $element instanceof ProductOffer ? $element->product : $element;
+
       $sum += $element->collectionAmount * $product->getGiftPrice();
     }
 
     return $sum;
+  }
+
+  public static function getBasketGiftAmount($giftId)
+  {
+    $amount = 0;
+
+    foreach(Yii::app()->controller->basket as $element)
+    {
+      $product = $element instanceof ProductOffer ? $element->product : $element;
+
+      foreach($product->getGifts() as $gift)
+      {
+        if( $gift->id == $giftId )
+          $amount += $element->collectionAmount;
+      }
+    }
+
+    return $amount;
   }
 
   public static function showFakeIcon(Product $product)

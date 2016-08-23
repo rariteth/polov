@@ -151,8 +151,7 @@
       <?php if( $model->isMoreOneOffer() ) {?>
         <div class="extended-m">
           <div class="group product-card--centered-group">
-            <div class="product-card--sizes-label light m5 fl">Выберите размер рамы:</div>
-            <a href="#size-table" class="js-overlay s14 fr">Таблица размеров</a>
+            <div class="product-card--sizes-label light m5">Выберите <a href="#size-table" class="js-overlay s14">размер рамы</a>:</div>
             <div id="size-table" class="popup">
               <span class="popup--close js-popup-close"></span>
               <div class="h2 m15">Таблица размеров</div>

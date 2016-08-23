@@ -202,13 +202,7 @@ class FCollection extends FAbstractCollection
   public function getList($listClass = 'ProductList', CDbCriteria $criteria = null)
   {
     $allowedClass = preg_replace('/List$/', '', $listClass);
-    $ids = array();
-
-    foreach($this->toArray() as $item)
-    {
-      if( Utils::toCamelCase($item['type']) == $allowedClass )
-        $ids[$item['id']] = $item['id'];
-    }
+    $ids = $this->getIds($allowedClass);
 
     if( !$criteria )
       $criteria = new CDbCriteria();
@@ -218,6 +212,19 @@ class FCollection extends FAbstractCollection
       $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $ids)."')";
 
     return Yii::createComponent($listClass, $criteria, null, false);
+  }
+
+  public function getIds($allowedClass = 'Product')
+  {
+    $ids = array();
+
+    foreach($this->toArray() as $item)
+    {
+      if( Utils::toCamelCase($item['type']) == $allowedClass )
+        $ids[$item['id']] = $item['id'];
+    }
+
+    return $ids;
   }
 
   protected function update($reindexing = false)

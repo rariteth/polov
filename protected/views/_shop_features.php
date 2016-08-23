@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var FController $this
  * @var Product $model
  */
  ?>
@@ -54,7 +55,7 @@
           взрослых, туристические рюкзаки, палатки и многое другое</p>
           <p>Своя мастерская гарантийного и послегарантийного ремонта</p>
           <p>Спорт магазин SPORTIV − официальный дилер марок CUBE, KROSS, Merida, Scott, GT, Stels,
-          Forward, Tunturi, Reebok, Intensor и многих других</p>
+          Forward, Tunturi, Reebok, Intensor и <a href="<?php echo $this->createUrl('product/categories', array('partition' => 'bikes'))?>">многих других</a></p>
           <p>Профессиональные консультации и подбор, вежливые продавцы</p>
           <p>Оплата любым удобным способом, покупки в кредит и рассрочку</p>
           <p>SMS-оповещение о статусе заказа</p>

@@ -151,7 +151,7 @@ class ProductFilterBehavior extends SBehavior
         $this->filter->addElement(array(
           'id' => $parameter->id,
           'key' => $parameter->key,
-          'label' => $parameter->name,
+          'label' => $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name,
           'position' => $parameter->position,
           'notice' => $parameter->notice,
           'showPopular' => $parameter->show_popular,
@@ -217,7 +217,7 @@ class ProductFilterBehavior extends SBehavior
     ));
 
     $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID));
+    $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID, ProductParameterName::OFFER_SIZE_ID));
 
     $parameters = ProductParameterName::model()->search($criteria);
 
@@ -226,7 +226,7 @@ class ProductFilterBehavior extends SBehavior
       $this->selection->addElement(array(
         'id' => $parameter->id,
         'key' => $parameter->key,
-        'label' => $parameter->name,
+        'label' => $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name,
         'position' => $parameter->position,
         'notice' => $parameter->notice,
         'showPopular' => $parameter->show_popular,

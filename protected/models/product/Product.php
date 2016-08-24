@@ -57,6 +57,7 @@
  * @mixin TagBehavior
  * @mixin FeatureBehavior
  * @mixin ProductGiftBehavior
+ * @mixin CommonAssociationBehavior
  */
 class Product extends FActiveRecord
 {
@@ -73,6 +74,11 @@ class Product extends FActiveRecord
    * @var UserRemainderList
    */
   protected $userReminderList;
+
+  /**
+   * @var FActiveDataProvider $colorDataProvider
+   */
+  protected $colorDataProvider;
 
   public function __get($name)
   {
@@ -94,6 +100,7 @@ class Product extends FActiveRecord
       'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
       'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
       'productGiftBehavior' => array('class' => 'ProductGiftBehavior'),
+      'commonAssociationBehavior' => array('class' => 'backend.modules.product.modules.commonAssociation.frontend.CommonAssociationBehavior'),
     );
   }
 
@@ -303,5 +310,19 @@ class Product extends FActiveRecord
       return true;
 
     return false;
+  }
+
+  /**
+   * @return FActiveDataProvider
+   * @throws CHttpException
+   */
+  public function getColorDataProvider()
+  {
+    if( is_null($this->colorDataProvider) )
+    {
+      $this->colorDataProvider = $this->getCommonAssociation('color', true)->getList()->getDataProvider();
+    }
+
+    return $this->colorDataProvider;
   }
 }

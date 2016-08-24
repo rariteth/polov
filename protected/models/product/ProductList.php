@@ -68,7 +68,6 @@ class ProductList extends BaseList
 
     $command = Yii::app()->db->commandBuilder->createFindCommand(ProductParameter::model()->tableName(), $criteria);
     $usedProductParameterIds = $command->queryColumn();
-
     $this->parametersCriteria->addInCondition('t.id', $usedProductParameterIds);
 
     $modelName = $this->parameterNameModel;

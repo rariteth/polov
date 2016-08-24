@@ -9,13 +9,13 @@
  * {
  *   return array(
  *     'commonAssociationBehavior' => array(
- *       'class' => 'backend.modules.commonAssociation.models.BCommonAssociationBehavior',
+ *       'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
  *       'associationGroup' => 'color'
  *     ),
  *   );
  * }
  */
-Yii::import('backend.modules.commonAssociation.models.BCommonAssociation');
+Yii::import('backend.modules.product.modules.commonAssociation.models.BCommonAssociation');
 /**
  * Class BCommonAssociationBehavior
  *

@@ -39,7 +39,6 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $sync_id
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
- *
  * @mixin BGiftsStatusBehavior
  * @mixin BFacetedSearchBehavior
  */
@@ -138,6 +137,10 @@ class BProduct extends BActiveRecord
       ),
       'giftsStatusBehavior' => array(
         'class' => 'BGiftsStatusBehavior'
+      ),
+      'commonAssociationBehavior' => array(
+        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+        'associationGroup' => 'color'
       )
     );
   }

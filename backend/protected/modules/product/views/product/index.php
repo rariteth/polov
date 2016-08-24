@@ -36,5 +36,11 @@ $this->widget('BCustomColumnsGridView', array(
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/feature/feature',
     ],
+    [
+      'name' => 'color',
+      'widget' => 'commonAssociation.components.BCommonAssociationButton',
+      'header' => 'Цвета',
+      'class' => 'BPopupColumn',
+    ]
   ],
 ));

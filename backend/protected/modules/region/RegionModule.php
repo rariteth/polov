@@ -1,7 +1,7 @@
 <?php
 class RegionModule extends BModule
 {
-  public $defaultController = 'TreeGeoIp';
+  public $defaultController = 'BAvailableRegion';
 
   public $name = 'Регионы';
 

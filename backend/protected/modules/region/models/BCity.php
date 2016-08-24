@@ -1,9 +1,10 @@
 <?php
 /**
- * User: tatarinov
- * Date: 30.10.12
+ * Class BCity
+ * @property integer $id
+ * @property string $name
  */
-class City extends BActiveRecord
+class BCity extends BActiveRecord
 {
   public function tableName()
   {

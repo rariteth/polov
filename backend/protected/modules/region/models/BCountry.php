@@ -1,9 +1,10 @@
 <?php
 /**
- * User: tatarinov
- * Date: 30.10.12
+ * Class BCountry
+ * @property integer $id
+ * @property string $name
  */
-class Country extends BActiveRecord
+class BCountry extends BActiveRecord
 {
   public function tableName()
   {
@@ -22,4 +23,3 @@ class Country extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array('name' => 'Страна'));
   }
 }
-?>

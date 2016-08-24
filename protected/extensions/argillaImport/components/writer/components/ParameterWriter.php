@@ -44,7 +44,7 @@ class ParameterWriter extends AbstractLogClass
         $this->addParameterVariant($paramContainer);
         $this->addParameter($parentId, $paramContainer);
       }
-      catch (CDbException $e)
+      catch(CDbException $e)
       {
         $this->logger->warning($this->crateErrorMessage($e, $parentId, $paramContainer));
       }
@@ -62,10 +62,10 @@ class ParameterWriter extends AbstractLogClass
     /**
      * @var AssignmentContainer $assignmentContainer
      */
-/*    if( !($assignmentContainer = Arr::get($assignment, $groupByAssignment)) )
-      return;
+    /*    if( !($assignmentContainer = Arr::get($assignment, $groupByAssignment)) )
+          return;
 
-    $id = $assignmentContainer->getId();*/
+        $id = $assignmentContainer->getId();*/
   }
 
   public function updateParameters($parentId, $parametersData)
@@ -85,7 +85,7 @@ class ParameterWriter extends AbstractLogClass
         $this->addParameterVariant($paramContainer);
         $this->addParameter($parentId, $paramContainer);
       }
-      catch (CDbException $e)
+      catch(CDbException $e)
       {
         $this->logger->warning($this->crateErrorMessage($e, $parentId, $paramContainer));
       }
@@ -204,7 +204,7 @@ class ParameterWriter extends AbstractLogClass
       $this->parentIdField => $parentId,
     );
 
-    if( $paramContainer->getType() == ParamContainer::TEXT  )
+    if( $paramContainer->getType() == ParamContainer::TEXT )
     {
       $data['variant_id'] = null;
       $data['value'] = $paramContainer->getValue();

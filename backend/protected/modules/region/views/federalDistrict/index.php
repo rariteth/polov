@@ -6,10 +6,9 @@ Yii::app()->breadcrumbs->show();
 ?>
 
 <?php $this->widget('BGridView', array(
-  'dataProvider'    => $dataProvider,
+  'dataProvider' => $dataProvider,
   'buttonsTemplate' => '',
-  'columns'         => array(
-    array('name' => 'name'),
-    array('class' => 'BButtonUpdateColumn'),
+  'columns' => array(
+    array('name' => 'name', 'class' => 'OnFlyEditField'),
   ),
 )); ?>

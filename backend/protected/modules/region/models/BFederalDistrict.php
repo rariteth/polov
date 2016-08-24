@@ -1,9 +1,10 @@
 <?php
 /**
- * User: tatarinov
- * Date: 30.10.12
+ * Class BFederalDistrict
+ * @property integer $id
+ * @property string $name
  */
-class FederalDistrict extends BActiveRecord
+class BFederalDistrict extends BActiveRecord
 {
   public function tableName()
   {
@@ -22,4 +23,3 @@ class FederalDistrict extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array('name' => 'Федеральный округ'));
   }
 }
-?>

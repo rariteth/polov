@@ -1,13 +1,9 @@
 <?php
-/**
- * User: tatarinov
- * Date: 30.10.12
- */
-class FederalDistrictController extends BController
+class BFederalDistrictController extends BController
 {
   public $name = 'Федеральные округа';
 
-  public $modelClass = 'FederalDistrict';
+  public $modelClass = 'BFederalDistrict';
 
   public $position = 30;
 
@@ -15,7 +11,7 @@ class FederalDistrictController extends BController
   {
     $actions = parent::actions();
     unset($actions['delete']);
+
     return $actions;
   }
 }
-?>

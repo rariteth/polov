@@ -1,13 +1,9 @@
 <?php
-/**
- * User: tatarinov
- * Date: 30.10.12
- */
-class RegionController extends BController
+class BRegionController extends BController
 {
   public $name = 'Области';
 
-  public $modelClass = 'Region';
+  public $modelClass = 'BRegion';
 
   public $position = 40;
 
@@ -15,7 +11,7 @@ class RegionController extends BController
   {
     $actions = parent::actions();
     unset($actions['delete']);
+
     return $actions;
   }
 }
-?>

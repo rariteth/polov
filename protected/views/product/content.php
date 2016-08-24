@@ -13,7 +13,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
   <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
 </div>
 

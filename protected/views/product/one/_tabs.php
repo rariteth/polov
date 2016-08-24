@@ -34,7 +34,7 @@
         <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
       <?php } ?>
       <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
-        <li><a href="#accessories" class="js-scroll-to">Аксессуары</a></li>
+        <li><a href="#accessories-list" class="js-scroll-to">Вам может понадобится</a></li>
       <?php } ?>
     </ul>
   </div>
@@ -146,9 +146,9 @@
 <?php } ?>
 
 <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
-  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="accessories">
+  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="accessories-list">
     <div class="wrapper level-1-paddings">
-      <div class="h4 dark-gray mobile-toggler--caption">Аксессуары</div>
+      <div class="h4 dark-gray mobile-toggler--caption">Вам может понадобится</div>
       <div class="mobile-toggler--body">
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',

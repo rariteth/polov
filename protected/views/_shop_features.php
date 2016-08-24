@@ -1,12 +1,13 @@
 <?php
 /**
+ * @var FController $this
  * @var Product $model
  */
  ?>
 
 <div class="mobile-toggler js-mobile-toggler">
   <div class="wrapper level-1-paddings">
-    <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Преимущества Sportiv</div>
+    <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Почему в Sportiv</div>
   </div>
   <div class="shop-features-block normal-m mobile-m0 mobile-toggler--body">
     <div class="wrapper">
@@ -48,17 +49,7 @@
         </div>
 
         <div class="shop-features-text">
-          <p>5 звезд на Яндекс.Маркет, тысячи довольных покупателей</p>
-          <p>Огромный ассортимент: велосипеды и велотовары на любой вкус и достаток, тренажеры для
-          занятий фитнесом дома, товары для зимнего спорта (лыжи, коньки), самокаты для детей и
-          взрослых, туристические рюкзаки, палатки и многое другое</p>
-          <p>Своя мастерская гарантийного и послегарантийного ремонта</p>
-          <p>Спорт магазин SPORTIV − официальный дилер марок CUBE, KROSS, Merida, Scott, GT, Stels,
-          Forward, Tunturi, Reebok, Intensor и многих других</p>
-          <p>Профессиональные консультации и подбор, вежливые продавцы</p>
-          <p>Оплата любым удобным способом, покупки в кредит и рассрочку</p>
-          <p>SMS-оповещение о статусе заказа</p>
-          <p>Гибкие условия возврата, гарантийное обслуживание, дополнительная гарантия от магазина</p>
+          <?php echo $this->textBlockRegister('shop-features-text')?>
         </div>
       </div>
     </div>

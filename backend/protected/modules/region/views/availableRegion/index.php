@@ -10,6 +10,7 @@
 $this->widget('BGridView', array(
   'filter' => $model,
   'dataProvider' => $dataProvider,
+  'buttonsTemplate' => '',
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'countryName', 'filter' => BCountry::listData('name', 'name')),

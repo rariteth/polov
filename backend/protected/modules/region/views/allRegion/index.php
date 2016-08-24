@@ -10,6 +10,7 @@
 $this->widget('BGridView', [
   'filter' => $model,
   'dataProvider' => $dataProvider,
+  'buttonsTemplate' => '',
   'columns' => [
     ['name' => 'id', 'class' => 'BPkColumn'],
     ['name' => 'countryName', 'filter' => $model->getCountryList()],
@@ -17,6 +18,5 @@ $this->widget('BGridView', [
     ['name' => 'regionName', 'filter' => $model->getRegionList()],
     ['name' => 'cityName'],
     ['class' => 'JToggleColumn', 'name' => 'enabled'],
-    ['class' => 'BButtonColumn'],
   ],
 ]);

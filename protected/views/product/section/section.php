@@ -33,7 +33,7 @@
             <div class="category--caption-block">
               <div class="inner">
                 <div class="category--caption"><a href="<?php echo $item['normalizedUrl'];?>"><?php echo $item['label'];?></a></div>
-                <div class="category--counter"><?php echo PriceHelper::price($item['productsAmount']);?> <?php echo Utils::plural($item['productsAmount'], 'модель, модели,моделей');?></div>
+                <div class="category--counter"><?php echo PriceHelper::price($item['productsAmount']);?> <?php ViewHelper::shewProductTypeBySection($model, $item['productsAmount']);?></div>
               </div>
             </div>
           </div>

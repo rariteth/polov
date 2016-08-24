@@ -447,6 +447,17 @@ class ViewHelper
   }
 
   /**
+   * @param ProductSection $model
+   * @param integer $amount
+   */
+  public static function shewProductTypeBySection($model, $amount)
+  {
+    $name = preg_match('/услуги/iu', $model->name) ? 'тариф,тарифа,тарифов' : 'модель,модели,моделей';
+
+    echo Utils::plural($amount, $name);
+  }
+
+  /**
    * @return Product[]
    */
   protected static function getBasketProducts()

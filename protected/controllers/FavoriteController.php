@@ -30,6 +30,18 @@ class FavoriteController extends FController
     $this->forward('basket/ajax');
   }
 
+  public function actionMergeWithCompare()
+  {
+    foreach($this->favorite->toArray() as $item)
+    {
+      if( !$this->compare->getIndex($item) )
+        $this->compare->add($item);
+    }
+
+    $this->renderPartial('/compare/_compare_header');
+    $this->forward('basket/ajax');
+  }
+
   protected function processFavoriteAction()
   {
     $request = Yii::app()->request;

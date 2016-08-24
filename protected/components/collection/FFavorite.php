@@ -10,9 +10,18 @@ class FFavorite extends FCollectionUI
 {
   protected $classMergeWithBasket = 'merge-{keyCollection}-with-basket';
 
+  protected $classMergeWithCompare = 'merge-{keyCollection}-with-compare';
+
   public function buttonMergeWithBasket($text = '', $htmlOptions = array())
   {
     $this->appendHtmlOption($htmlOptions, $this->classMergeWithBasket);
+
+    return CHtml::link($text, '#', $htmlOptions);
+  }
+
+  public function buttonMergeWithCompare($text = '', $htmlOptions = array())
+  {
+    $this->appendHtmlOption($htmlOptions, $this->classMergeWithCompare);
 
     return CHtml::link($text, '#', $htmlOptions);
   }
@@ -33,11 +42,27 @@ class FFavorite extends FCollectionUI
     });");
   }
 
+  protected function registerScriptButtonMergeWithCompare()
+  {
+    $url = Yii::app()->controller->createUrl('favorite/mergeWithCompare');
+
+    $this->registerScript("$('body, .{$this->classMergeWithCompare}').on('click', '.{$this->classMergeWithCompare}', function(e){
+      e.preventDefault();
+
+      var collection = $.fn.collection('{$this->keyCollection}');
+
+      collection.send({
+        'url' : '{$url}',
+        'action' : 'mergeWithCompare',
+      });
+    });");
+  }
 
   protected function registerScripts()
   {
     parent::registerScripts();
 
     $this->registerScriptButtonMergeWithBasket();
+    $this->registerScriptButtonMergeWithCompare();
   }
 }

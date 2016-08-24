@@ -84,10 +84,7 @@ class CompareController extends FController
       switch($action)
       {
         case 'remove':
-          $index = Arr::get($data, 'index');
-
-          if( is_null($index) )
-            $index = $this->compare->getIndex($data);
+          $index = $this->compare->getIndex($data);
 
           if( is_null($index) || !$this->compare->exists($index) )
             throw new CHttpException(500, 'Данный продукт уже удален. Обновите страницу.');

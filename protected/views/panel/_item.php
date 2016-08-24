@@ -67,4 +67,6 @@
     <a href="">Кредит от 100 000 руб.</a>
   </div>
  */?>
+
+  <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
 </li>

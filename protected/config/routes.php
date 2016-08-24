@@ -75,6 +75,7 @@ return array(
   // favorite
   'favorite' => array('favorite/index', 'pattern' => 'favorite'),
   'favoriteMergeWithBasket' => array('favorite/mergeWithBasket', 'pattern' => 'basket/favorite_to_basket'),
+  'favoriteMergeWithCompare' => array('favorite/mergeWithCompare', 'pattern' => 'favorite/favorite_to_compare'),
 
   // visits
   'visits' => array('visits/index', 'pattern' => 'visits'),

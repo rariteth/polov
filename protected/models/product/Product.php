@@ -358,4 +358,18 @@ class Product extends FActiveRecord
 
     return $this->yearYearList;
   }
+
+  /**
+   * @return bool
+   */
+  public function isBike()
+  {
+    if( !isset($this->section) )
+      return false;
+
+    if( $this->section->id == ProductSection::BIKES_ID )
+      return true;
+
+    return false;
+  }
 }

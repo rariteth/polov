@@ -148,39 +148,41 @@
         </div>
       <?php  }?>
 
-      <?php if( $model->isMoreOneOffer() ) {?>
+      <?php if( $model->dump && $model->isSetOffers(false) ) {?>
         <div class="extended-m">
           <div class="group product-card--centered-group">
-            <div class="product-card--sizes-label light m5">Выберите <a href="#size-table" class="js-overlay s14">размер рамы</a>:</div>
+            <div class="product-card--sizes-label light m5">Выберите <a href="#size-table" class="js-overlay s14">размер<?php ViewHelper::echoIfNotEmpty($model->isBike(), ' рамы') ?></a>:</div>
             <div id="size-table" class="popup">
               <span class="popup--close js-popup-close"></span>
               <div class="h2 m15">Таблица размеров</div>
               <div><?php echo $this->textBlock('size_table');?></div>
             </div>
           </div>
-          <div class="tabs-content">
-            <div class="tabs-panel" id="sizes-tab-1" style="display: block">
-              <div class="product-card--sizes js-size-toggler">
-                <?php foreach($model->getOffers() as $offer) { ?>
-                  <?php if( empty($offer->getShortName()) ) continue;?>
-                  <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
-                <?php } ?>
+          <?php if( $model->isSetOffers(false) ) {?>
+            <div class="tabs-content">
+              <div class="tabs-panel" id="sizes-tab-1" style="display: block">
+                <div class="product-card--sizes js-size-toggler">
+                  <?php foreach($model->getOffers() as $offer) { ?>
+                    <?php if( empty($offer->getShortName()) ) continue;?>
+                    <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
+                  <?php } ?>
+                </div>
+                <div class="s14 mm product-card--active-size"></div>
               </div>
-              <div class="s14 mm product-card--active-size"></div>
-            </div>
 
-            <?php /*
-            <div class="tabs-panel" id="sizes-tab-2">
-              <div class="product-card--sizes js-size-toggler">
-                <span class="size"><span class="bb">24""</span> (197-207 см)</span>
-                <span class="size"><span class="bb">22""</span> (185-200 см)</span>
-                <span class="size"><span class="bb">20""</span> (175-190 см)</span>
-                <span class="size"><span class="bb">18""</span> (165-180 см)</span>
+              <?php /*
+              <div class="tabs-panel" id="sizes-tab-2">
+                <div class="product-card--sizes js-size-toggler">
+                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>
+                  <span class="size"><span class="bb">22""</span> (185-200 см)</span>
+                  <span class="size"><span class="bb">20""</span> (175-190 см)</span>
+                  <span class="size"><span class="bb">18""</span> (165-180 см)</span>
+                </div>
+                <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
               </div>
-              <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
+              */?>
             </div>
-            */?>
-          </div>
+          <?php }?>
         </div>
       <?php }?>
 

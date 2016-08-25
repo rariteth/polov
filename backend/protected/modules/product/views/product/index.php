@@ -41,6 +41,12 @@ $this->widget('BCustomColumnsGridView', array(
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
       'header' => 'Цвета',
       'class' => 'BPopupColumn',
+    ],
+    [
+      'name' => 'year_association',
+      'widget' => 'commonAssociation.components.BCommonAssociationButton',
+      'header' => 'Года',
+      'class' => 'BPopupColumn',
     ]
   ],
 ));

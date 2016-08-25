@@ -13,6 +13,7 @@
  * @property int $type_id
  * @property int $category_id
  * @property int $collection_id
+ * @property int $year_id
  */
 class ProductAssignment extends FActiveRecord
 {
@@ -26,6 +27,7 @@ class ProductAssignment extends FActiveRecord
       'type' => array(self::BELONGS_TO, 'ProductType', 'type_id'),
       'category' => array(self::BELONGS_TO, 'ProductCategory', 'category_id'),
       'collection' => array(self::BELONGS_TO, 'ProductCollection', 'collection_id'),
+      'year' => array(self::BELONGS_TO, 'ProductYear', 'year_id'),
     );
   }
 
@@ -98,12 +100,13 @@ class ProductAssignment extends FActiveRecord
     $criteria = new CDbCriteria();
 
     $criteria->select = array(
-      'a.section_id, a.collection_id, a.category_id, a.type_id, a.partition_id',
+      'a.section_id, a.collection_id, a.category_id, a.type_id, a.partition_id, a.year_id',
       'section.name AS section_name, section.url AS section_url, section.position AS section_position',
       'type.name AS type_name, type.url AS type_url, type.position AS type_position, type.icon AS type_icon, type.icon_frame AS type_frame, type.img AS type_img',
       'category.name AS category_name, category.url AS category_url',
       'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
       'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
+      'year.name AS year_name'
     );
 
     $condition = implode(" AND ", array(
@@ -118,6 +121,7 @@ class ProductAssignment extends FActiveRecord
       'collection' => ProductCollection::table(),
       'partition' => ProductPartition::table(),
       'product' => Product::table(),
+      'year' => ProductYear::table()
     );
 
     array_walk($join, function(&$value, $key){

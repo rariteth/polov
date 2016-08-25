@@ -141,6 +141,10 @@ class BProduct extends BActiveRecord
       'commonAssociationBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'color'
+      ),
+      'commonAssociationYearBehavior' => array(
+        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+        'associationGroup' => 'year'
       )
     );
   }

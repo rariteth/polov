@@ -72,7 +72,12 @@ class BCustomColumnsGridView extends BGridView
         $columns[$i]['header'] = $settings['header'];
 
       if( !empty($settings['class']) )
+      {
         $columns[$i]['class'] = $settings['class'];
+
+        if( $settings['class'] == 'BEditColumn' && Yii::app()->controller->popup )
+          $columns[$i]['openInNewWindow'] = true;
+      }
 
       if( !empty($settings['type']) )
         $columns[$i]['type'] = $settings['type'];

@@ -37,8 +37,9 @@
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
- * @property ProductCategory $category
  * @property ProductCollection $collection
+ * @property ProductCategory $category
+ * @property ProductYear $year
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
  * @property News[] $reviews
@@ -80,6 +81,8 @@ class Product extends FActiveRecord
    */
   protected $colorDataProvider;
 
+  protected $yearYearList;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -111,8 +114,9 @@ class Product extends FActiveRecord
       'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
-      'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
       'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
+      'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
+      'year' => array(self::HAS_ONE, 'ProductYear', array('year_id' => 'id'), 'through' => 'assignment'),
       'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
       'reviews' => array(self::HAS_MANY, 'News', 'dst_id', 'on' => 'dst_frontend="News"', 'through' => 'associations',
@@ -324,5 +328,34 @@ class Product extends FActiveRecord
     }
 
     return $this->colorDataProvider;
+  }
+
+  /**
+   * @return FActiveDataProvider
+   * @throws CHttpException
+   */
+  public function getAssociationYearList()
+  {
+    if( is_null($this->yearYearList) )
+    {
+      $this->yearYearList = [];
+      /**
+       * @var Product $product
+       */
+      $dataProvider = $this->getCommonAssociation('year', true)->getList()->getDataProvider();
+      foreach($dataProvider->getData() as $product)
+      {
+        if( empty($product->year) )
+          continue;
+
+        if( isset($this->yearYearList[$product->year->name]) )
+          continue;
+
+        $this->yearYearList[$product->year->name] = $product->getUrl();
+        ksort($this->yearYearList);
+      }
+    }
+
+    return $this->yearYearList;
   }
 }

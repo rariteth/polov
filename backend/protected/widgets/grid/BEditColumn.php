@@ -10,6 +10,8 @@ class BEditColumn extends BDataColumn
 {
   public $type = 'html';
 
+  public $openInNewWindow = false;
+
   protected $popup = false;
 
   protected function renderDataCellContent($row, $data)
@@ -20,7 +22,12 @@ class BEditColumn extends BDataColumn
     }
     else
     {
-      echo CHtml::link($data->{$this->name}, Yii::app()->controller->createUrl('update', array('id' => $data->id)));
+      $htmlOptions = [];
+
+      if( $this->openInNewWindow )
+        $htmlOptions['target'] = '_blank';
+
+      echo CHtml::link($data->{$this->name}, Yii::app()->controller->createUrl('update', array('id' => $data->id)), $htmlOptions);
     }
   }
 }

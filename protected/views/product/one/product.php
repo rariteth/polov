@@ -68,7 +68,7 @@
       <div class="normal-m group">
 
         <?php if( $model->getFeatures() ) { ?>
-        <a href="#" class="not-mobile fl product-features-link js-toggle-product-features active"><span>Показать особенности</span><span>Скрыть особенности</span></a>
+          <a href="#" class="not-mobile fl product-features-link js-toggle-product-features active"><span>Показать особенности</span><span>Скрыть особенности</span></a>
         <?php } ?>
 
         <?php if( $images = $model->getImages('gallery') ) { ?>

@@ -13,12 +13,12 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb half-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
+  <h1 class="h1 bb normal-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
   <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
 </div>
 
 <?php if( !empty($banners) ) { ?>
-  <div class="not-mobile index-action-links normal-m">
+  <div class="not-mobile index-action-links extended-m">
     <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
       <?php foreach($banners as $i => $banner) { ?>
       <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">

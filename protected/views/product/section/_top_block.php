@@ -30,7 +30,7 @@
   </div>
 <?php } else {?>
   <?php if( $banners = Banner::model()->active()->getByCurrentUrlAll('catalog')  ) { ?>
-    <div class="not-mobile index-action-links normal-m">
+    <div class="not-mobile index-action-links extended-m">
       <div class="wrapper group">
         <?php foreach($banners as $i => $banner) { ?>
           <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">

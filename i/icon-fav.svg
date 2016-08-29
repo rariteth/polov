@@ -2,13 +2,9 @@
 <!-- Generator: Adobe Illustrator 16.2.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Слой_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 width="60px" height="60px" viewBox="0 0 60 60" enable-background="new 0 0 60 60" xml:space="preserve">
-<g>
-	<path fill="#6F6F6E" d="M54.833,58.165L29.921,45.183L4.5,58.13V10.344h50.333V58.165z M8.5,14.344v37.261l21.442-10.922
-		l20.891,10.887V14.344H8.5z"/>
-</g>
-<g>
-	<polygon fill="#6F6F6E" points="29.539,17.637 33.192,25.041 41.361,26.228 35.45,31.989 36.846,40.126 29.539,36.283 
-		22.232,40.126 23.627,31.989 17.715,26.228 25.884,25.041 	"/>
-</g>
+	 width="69px" height="63.333px" viewBox="0 0 69 63.333" enable-background="new 0 0 69 63.333" xml:space="preserve">
+<path fill="none" stroke="#706F6E" stroke-width="4" stroke-miterlimit="10" d="M42.096,53.385c0,0,31.416-15.226,22.26-29.958
+	c-7.885-12.688-22.115,1.375-22.115,1.375s-13.949-12.094-21.457-1.25C10.404,38.544,42.096,53.385,42.096,53.385z"/>
+<line fill="none" stroke="#706F6E" stroke-width="4" stroke-miterlimit="10" x1="2.971" y1="20.114" x2="15.596" y2="20.114"/>
+<line fill="none" stroke="#706F6E" stroke-width="4" stroke-miterlimit="10" x1="9.284" y1="26.739" x2="9.284" y2="14.114"/>
 </svg>

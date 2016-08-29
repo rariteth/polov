@@ -2,11 +2,13 @@
 /*   -=========== Product card ===========-   */
 
 .product-card {
-  @media only screen and (min-width: $mobile-width + 1px) {
-    @include flexbox;
-    -webkit-justify-content: space-between;
-    justify-content: space-between;
-  }
+  @include clearfix;
+
+  // @media only screen and (min-width: $mobile-width + 1px) {
+  //   @include flexbox;
+  //   -webkit-justify-content: space-between;
+  //   justify-content: space-between;
+  // }
 }
 
 .product-card--image-block {
@@ -31,9 +33,11 @@
     float: left;
   }
 
-  // @media only screen and (max-width: $mobile-width) {
-  //   padding-right: 40px;
-  // }
+  @media only screen and (max-width: $mobile-width) {
+    .h1 {
+      padding-right: 40px;
+    }
+  }
 }
 
 .product-card--main-info {
@@ -233,8 +237,8 @@
   @include position(absolute, 37px 0 null null);
 
   @media only screen and (max-width: $mobile-width) {
-    // top: 0;
-    display: none;
+    top: 0;
+    // display: none;
   }
 
   .btn {
@@ -1731,4 +1735,15 @@
   padding: 20px;
   margin-bottom: 1rem;
   margin-top: 1rem;
+}
+
+.find-cheaper-block {
+  margin-top: 7px;
+  border: 1px solid $blue;
+  padding: 15px 65px 15px 88px;
+  background: url(/i/cheaper-icon.png) no-repeat 28px 45%;
+
+  div {
+    line-height: 1.5;
+  }
 }

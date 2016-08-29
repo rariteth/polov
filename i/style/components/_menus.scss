@@ -463,6 +463,33 @@
       }
     }
   }
+
+  .compare-link,
+  .fav-link {
+    a {
+      color: $gray;
+      padding-left: 68px;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        @include size(34px 26px);
+        @include position(absolute, 10px null null 15px);
+        background-position: 50%;
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+    }
+  }
+
+  .compare-link a:before {
+    background-image: url(/i/icon-compare.png);
+  }
+
+  .fav-link a:before {
+    background-image: url(/i/icon-fav.png);
+  }
 }
 
 body.menu-is-visible {
@@ -763,6 +790,7 @@ body.menu-is-visible {
 
   li {
     @include flex(1);
+    min-width: auto;
 
     a {
       display: block;

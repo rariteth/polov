@@ -256,4 +256,15 @@
       </div>
     </div>
   </div>
+
+  <div class="find-cheaper-block not-mobile">
+    <div class="s14 bb">Видели товар дешевле?</div>
+
+    <div class="s12">
+      Отправьте ссылку на данный товар. У конкурента будет цена ниже &mdash; вернем разницу!
+      Промокод будет отправлен на телефон и e-mail.
+    </div>
+
+    <a href="" class="s14">Правила</a>
+  </div>
 </div>

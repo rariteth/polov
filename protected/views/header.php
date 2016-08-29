@@ -85,6 +85,11 @@
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
         <a href="#phones-popup" class="header--block header--mobile-phone-link js-overlay"></a>
         <?php $this->renderPartial('/compare/_compare_header', $_data_);?>
+        <span id="js-wrapper-fav-header">
+          <a href="" class="header--block header--fav-link">
+            <span class="counter">2</span>
+          </a>
+        </span>
 
         <div class="popup phones-popup" id="phones-popup">
           <span class="popup--close js-popup-close"></span>

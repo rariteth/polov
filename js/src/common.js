@@ -359,8 +359,8 @@
     });
   });
 
-  $('.js-other-colors-carousel').each(function() {
-    var $self = $(this),
+  var colorsCarouselInit = function(carousel) {
+    var $self = carousel,
         $content = $self.find('.inner'),
         $carousel = $self.find('.product-card--other-colors-carousel');
 
@@ -375,6 +375,12 @@
     $self.find('.carousel-prev').click(function() {
       $carousel.scrollTop( $carousel.scrollTop() - 48 );
     });
+  }
+
+  $('.js-other-colors-carousel').each(function() {
+    var $self = $(this);
+
+    colorsCarouselInit( $self );
   });
 
 
@@ -454,6 +460,7 @@
         $dataBlock.html( content );
         $product.addClass('active').siblings().removeClass('active');
         $.mouseLoader(false);
+        colorsCarouselInit( $dataBlock.find('.js-other-colors-carousel') );
       });
     } else {
       $product.addClass('active').siblings().removeClass('active');

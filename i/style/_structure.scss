@@ -363,6 +363,7 @@
   @include size(45px);
   background: url(/i/compare-icon.svg) no-repeat 50% / 32px auto;
   position: relative;
+  margin-right: 5px;
 
   @media only screen and (max-width: $mobile-width)
                      and (min-width: $small-notebook-width + 1px) {
@@ -370,6 +371,33 @@
   }
 
   @media only screen and (max-width: $small-mobile-width) {
+    display: none;
+  }
+
+  .counter {
+    display: block;
+    @include size(20px);
+    text-align: center;
+    line-height: 20px;
+    background: #009fe3;
+    color: $white;
+    font-size: .7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    @include position(absolute, 13px -5px null null);
+  }
+}
+
+.header--fav-link {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(45px);
+  background: url(/i/icon-fav-black.svg) no-repeat 50% / 40px auto;
+  position: relative;
+  margin: 0 7px 0 5px;
+
+  @media only screen and (max-width: $small-mobile-width),
+         only screen and (min-width: $mobile-width + 1px) {
     display: none;
   }
 

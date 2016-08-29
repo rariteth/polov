@@ -13,7 +13,7 @@
     <div class="wrapper">
       <div class="inner level-1-paddings">
         <div class="features-container">
-          <div class="feature tagline"></div>
+          <?php // <div class="feature tagline"></div> ?>
 
           <div class="feature">
             <div class="feature--inner">
@@ -26,8 +26,7 @@
           <div class="feature">
             <div class="feature--inner">
               <img src="/i/shop-feature-2.png" alt="" />
-              <div class="feature--caption">Бесплатная<br />доставка<br />велосипедов</div>
-              <div class="feature--text">по Москве</div>
+              <div class="feature--caption">Бесплатная<br />доставка<br />по Москве</div>
             </div>
           </div>
 
@@ -46,10 +45,53 @@
               <div class="feature--text">600 кв. м. велосипедов!</div>
             </div>
           </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-5.png" alt="" />
+              <div class="feature--caption">Пожизненная гарантия<br />на раму</div>
+            </div>
+          </div>
         </div>
 
         <div class="shop-features-text">
-          <?php echo $this->textBlockRegister('shop-features-text')?>
+          <div class="shop-features-text--block">
+            <div class="s24">
+              5 звезд на Яндекс.Маркет,<br />
+              тысячи довольных покупателей
+            </div>
+            <span class="s24">Огромный ассортимент:</span>
+            велосипеды и велотовары на любой вкус и достаток, тренажеры для занятий фитнесом дома,
+            товары для зимнего спорта (лыжи, коньки), самокаты для детей и взрослых,
+            туристические рюкзаки, палатки и многое другое.
+          </div>
+
+          <div class="shop-features-text--block green-skin">
+            <div class="s24">
+              Своя мастерская гарантийного<br />
+              и послегарантийного ремонта.
+            </div>
+            Спорт магазин SPORTIV &mdash; официальный дилер марок CUBE, KROSS, Merida, Scott, GT,
+            Stels, Forward, Tunturi, Reebok, Intensor и
+            <a href="http://sportiv16.dev.shogo.ru/bikes/brands/">многих других</a>.<br />
+            Профессиональные консультации и подбор, вежливые продавцы.
+          </div>
+
+          <div class="shop-features-text--block">
+            <div class="s24">
+              Оплата любым удобным способом, покупки в кредит и рассрочку<br />
+              SMS-оповещения о статусе заказа
+            </div>
+          </div>
+
+          <div class="shop-features-text--block green-skin">
+            <div class="s24">
+              Гибкие условия возврата, гарантийное обслуживание,<br />
+              дополнительная гарантия от магазина
+            </div>
+          </div>
+
+          <?php // echo $this->textBlockRegister('shop-features-text')?>
         </div>
       </div>
     </div>

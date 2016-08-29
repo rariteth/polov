@@ -518,6 +518,10 @@
       max-width: 1110px;
     }
 
+    a {
+      color: $white;
+    }
+
     @media only screen and (max-width: $tablet-width) {
       display: none;
     }

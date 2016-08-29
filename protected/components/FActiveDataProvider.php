@@ -21,9 +21,7 @@ class FActiveDataProvider extends SActiveDataProvider
     if( !isset($config['pagination']) )
       $config['pagination'] = new FPagination();
 
-    $controller = Yii::app()->controller;
-    if( isset($controller->pageSize) && $config['pagination'] )
-      $config['pagination']->pageSize = $controller->pageSize;
+    $this->setPageSize($config['pagination']);
 
     parent::__construct($modelClass, $config);
   }
@@ -34,5 +32,21 @@ class FActiveDataProvider extends SActiveDataProvider
     shuffle($data);
 
     return $data;
+  }
+
+  /**
+   * @param bool|CPagination $pagination
+   */
+  protected function setPageSize($pagination)
+  {
+    if( $pagination == false )
+      return;
+
+    $controller = Yii::app()->controller;
+
+    if( !isset($controller->pageSize) )
+      return;
+
+    $pagination->pageSize = $controller->pageSize;
   }
 }

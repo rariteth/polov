@@ -5,20 +5,33 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.widgets
- *
  * @property ProductController $owner
  */
 class FListViewPageSize extends CWidget
 {
-  public $containerClass = 'select-container';
+  public $label = 'Показывать по:';
 
   public $labelClass = 'sort-label';
 
-  public $label = 'Показывать по:';
+  public $labelTag = 'div';
 
-  public $dropDownContainerClass = 'product-list-pager';
+  public $inputCssClass = 'js-page-size-widget';
+
+  public $template = '{label}&nbsp;{input}';
+
+  /**
+   * @var string $defaultItem Первый элемент списка вместо lable
+   */
+  public $defaultItem;
+
+  public $defaultItemOptions = [
+    'disabled' => true,
+    'selected' => true
+  ];
 
   public $postUrl;
+
+  const DEFAULT_ITEM_INDEX = '-1';
 
   public function init()
   {
@@ -30,27 +43,38 @@ class FListViewPageSize extends CWidget
 
   public function run()
   {
-    echo isset($this->containerClass) ? CHtml::tag('div', array('class' => $this->containerClass), false, false) : '';
-    // echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), Yii::t('app', $this->label)) : '';
-    // echo '&nbsp;';
-    echo CHtml::tag('div', array('class' => $this->dropDownContainerClass), $this->renderDropDown());
-    echo isset($this->containerClass) ? CHtml::closeTag('div') : '';
+    echo ViewHelper::replace($this->template, [
+      'label' => CHtml::tag($this->labelTag, ['class' => $this->labelClass], Yii::t('app', $this->label)),
+      'input' => $this->renderDropDown()
+    ], true);
   }
 
   private function renderDropDown()
   {
-    return CHtml::dropDownList(
+    $items = !empty($this->defaultItem) ? [self::DEFAULT_ITEM_INDEX => Yii::t('app', $this->defaultItem)] : [];
+    $items = CMap::mergeArray($items, $this->owner->getPageSizeList());
+
+    $htmlOptions = [
+      'class' => $this->inputCssClass,
+      'data-url' => $this->postUrl,
+      'autocomplete' => 'off'
+    ];
+    if( !empty($this->defaultItemOptions) )
+      $htmlOptions['options'][self::DEFAULT_ITEM_INDEX] = $this->defaultItemOptions;
+
+    $out = CHtml::dropDownList(
       false,
-      $this->owner->pageSize,
-      CMap::mergeArray(array('-1' => 'Показывать по'), $this->owner->pageSizeRange),
-      array(
-        'onChange' => '$.fn.yiiListView.pageSizeHandler(this)',
-        'data-url' => $this->postUrl,
-        'autocomplete' => 'off',
-        'options' => array(
-          -1 => array('disabled' => true, 'selected' => true)
-        )
-      )
+      $this->owner->getCurrentPageSizeIndex(),
+      $items,
+      $htmlOptions
     );
+
+    Yii::app()->clientScript->registerScript(__CLASS__."#".$this->getId(), "
+      $('body').on('change', '.{$this->inputCssClass}', function(e){
+        $.fn.yiiListView.pageSizeHandler(this);
+      });
+    ", SClientScript::POS_LOAD);
+
+    return $out;
   }
 }

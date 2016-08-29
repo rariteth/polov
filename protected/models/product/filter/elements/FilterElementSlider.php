@@ -98,6 +98,7 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
       $this->getSelectedMin(),
       $this->getSelectedMax(),
       $this->getStep(),
+      [0, 10, 20, 30, 1250, 1500, 2000, 2500, 75000, 100000, 150000, 200000, 250000, 300000, 350000, 400000, 500000, 100000]
     );
   }
 

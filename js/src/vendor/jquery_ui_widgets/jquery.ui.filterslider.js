@@ -1,26 +1,26 @@
 $.widget('argilla.filterSlider', {
 
-  options : {
-    ajaxAction : 'getAmount',
-    ajaxUrl    : null,
-    ajaxMethod : null,
-    ranges     : [0, 100000, 0, 100000, 100],
-    controls   : {
-      minInput       : '#filter-price-min',
-      maxInput       : '#filter-price-max',
-      tooltip        : '#filter-price-tooltip',
-      tooltipButton  : '#filter-tooltip-button',
-      tooltipCounter : '#filter-tooltip-counter',
-      filterButton   : '#filter-submit'
+  options: {
+    ajaxAction: 'getAmount',
+    ajaxUrl: null,
+    ajaxMethod: null,
+    ranges: [0, 100000, 0, 100000, 100],
+    controls: {
+      minInput: '#filter-price-min',
+      maxInput: '#filter-price-max',
+      tooltip: '#filter-price-tooltip',
+      tooltipButton: '#filter-tooltip-button',
+      tooltipCounter: '#filter-tooltip-counter',
+      filterButton: '#filter-submit'
     },
-    keyPressDelay : 600,
-    tooltipDelay : 3000,
-    ajaxSubmit : true,
-    timers : {},
+    keyPressDelay: 600,
+    tooltipDelay: 3000,
+    ajaxSubmit: true,
+    timers: {},
     notSubmitClass: 'js-not-submit-on-change'
   },
 
-  submit : function() {
+  submit: function () {
     var widget = this;
     var input = widget.element.siblings('input:hidden');
     input.val(input.data('value'));
@@ -28,12 +28,12 @@ $.widget('argilla.filterSlider', {
     form.submit();
   },
 
-  _create: function() {
+  _create: function () {
     var options = this.options;
     var widget = this;
 
-    for(var i in options.controls)
-      if( options.controls.hasOwnProperty(i) )
+    for (var i in options.controls)
+      if (options.controls.hasOwnProperty(i))
         options.controls[i] = $(options.controls[i]);
 
     this.element.slider({
@@ -42,62 +42,66 @@ $.widget('argilla.filterSlider', {
       min: this.options.ranges[0],
       max: this.options.ranges[1],
       values: [this.options.ranges[2], this.options.ranges[3]],
-      slide: function(event, ui){$.proxy(widget._slide(ui), widget)},
-      stop: function(event, ui){$.proxy(widget._stopSlide(ui), widget)}
+      slide: function (event, ui) {
+        $.proxy(widget._slide(ui), widget)
+      },
+      stop: function (event, ui) {
+        $.proxy(widget._stopSlide(ui), widget)
+      }
     });
 
-    if( !options.controls.minInput.hasClass(options.notSubmitClass) )
+    if (!options.controls.minInput.hasClass(options.notSubmitClass))
       options.controls.minInput.addClass(options.notSubmitClass);
 
-    if( !options.controls.maxInput.hasClass(options.notSubmitClass) )
+    if (!options.controls.maxInput.hasClass(options.notSubmitClass))
       options.controls.maxInput.addClass(options.notSubmitClass);
 
-    options.controls.tooltipButton.on('click', function(e) {
+    options.controls.tooltipButton.on('click', function (e) {
       e.preventDefault();
       widget.submit();
     });
 
-    options.controls.filterButton.on('click', function(e) {
+    options.controls.filterButton.on('click', function (e) {
       e.preventDefault();
       widget.submit();
     });
 
-    options.controls.minInput.on('change', function(e) {
+    options.controls.minInput.on('change', function (e) {
       e.preventDefault();
       widget._setSliderValue();
     });
 
-    options.controls.minInput.on('keypress', function(e) {
-      if( e.which == '13' ) {
+    options.controls.minInput.on('keypress', function (e) {
+      if (e.which == '13') {
         e.preventDefault();
       }
     });
 
-    options.controls.minInput.on('keyup', function(e) {
+    options.controls.minInput.on('keyup', function (e) {
       widget._startTimer(
         'minInputKeyPress',
-        function(){
+        function () {
           widget._setSliderValue();
         },
         widget.options.keyPressDelay
       );
     });
 
-    options.controls.maxInput.on('change', function(e) {
+    options.controls.maxInput.on('change', function (e) {
       e.preventDefault();
       widget._setSliderValue();
     });
 
-    options.controls.maxInput.on('keypress', function(e) {
-      if( e.which == '13' ) {
+    options.controls.maxInput.on('keypress', function (e) {
+      if (e.which == '13') {
         e.preventDefault();
       }
     });
 
-    options.controls.maxInput.on('keyup', function(e) {
+    options.controls.maxInput.on('keyup', function (e) {
       widget._startTimer(
         'maxInputKeyPress',
-        function(){
+        function () {
           widget._setSliderValue();
         },
         widget.options.keyPressDelay
@@ -109,12 +113,17 @@ $.widget('argilla.filterSlider', {
    * @param ui
    * @private
    */
-  _slide : function(ui) {
-    this.options.controls.minInput.val(ui.values[0]);
-    this.options.controls.maxInput.val(ui.values[1]);
+  _slide: function (ui) {
+    var left = ui.values[0];
+    var right = ui.values[1];
+
+    this.element.slider('option', 'value', this._findNearest(left, right, ui.value));
+
+    this.options.controls.minInput.val(left);
+    this.options.controls.maxInput.val(right);
   },
 
-  _stopSlide : function() {
+  _stopSlide: function () {
     var widget = this;
     var minInput = widget.options.controls.minInput,
       maxInput = widget.options.controls.maxInput,
@@ -125,28 +134,27 @@ $.widget('argilla.filterSlider', {
     var data = form.serializeArray();
     var ajaxUrl = this.options.ajaxUrl ? this.options.ajaxUrl : form.attr('action');
 
-    for(var i in data)
-      if( data.hasOwnProperty(i) )
-        if( data[i]['name'] == hiddenInput.attr('name') )
+    for (var i in data)
+      if (data.hasOwnProperty(i))
+        if (data[i]['name'] == hiddenInput.attr('name'))
           data[i]['value'] = value;
 
-    data.push({'name' : form.attr('name') + '[submit]', 'value' : 'amount'});
+    data.push({'name': form.attr('name') + '[submit]', 'value': 'amount'});
     hiddenInput.data('value', value);
 
-    if( typeof widget.options.ajaxMethod === 'function' )
+    if (typeof widget.options.ajaxMethod === 'function')
       widget.options.ajaxMethod(data);
-    else
-    {
+    else {
       $.mouseLoader(true);
       $.ajax({
         url: ajaxUrl,
         data: data,
         dataType: 'json',
-        success: function(response) {
+        success: function (response) {
           $.mouseLoader(false);
           $.proxy(widget._slideCallback(response), widget);
         },
-        error: function(jqXHR, textStatus, errorThrown) {
+        error: function (jqXHR, textStatus, errorThrown) {
           alert("В работе фильтра водникла ошибка, поробуйте снова.");
           $.mouseLoader(false);
         }
@@ -154,20 +162,20 @@ $.widget('argilla.filterSlider', {
     }
   },
 
-  _setSliderValue : function() {
+  _setSliderValue: function () {
     this._stopTimer('minInputKeyPress');
     this._stopTimer('maxInputKeyPress');
 
     var minInput = this.options.controls.minInput,
       maxInput = this.options.controls.maxInput;
 
-    if( minInput.val() == ''|| maxInput.val() == '' )
+    if (minInput.val() == '' || maxInput.val() == '')
       return;
 
-    if ( !isNaN(minInput.val()) && !isNaN(maxInput.val()) ) {
-      if ( this._normalizeValue(minInput.val()) > this._normalizeValue(maxInput.val()) ) return;
-      this.element.slider('values', 0, minInput.val() );
-      this.element.slider('values', 1, maxInput.val() );
+    if (!isNaN(minInput.val()) && !isNaN(maxInput.val())) {
+      if (this._normalizeValue(minInput.val()) > this._normalizeValue(maxInput.val())) return;
+      this.element.slider('values', 0, minInput.val());
+      this.element.slider('values', 1, maxInput.val());
       this._stopSlide();
     }
   },
@@ -176,7 +184,7 @@ $.widget('argilla.filterSlider', {
    * @param response
    * @private
    */
-  _slideCallback : function(response) {
+  _slideCallback: function (response) {
     var tooltip = this.options.controls.tooltip;
     var toggle = response && response['amount'] > 0;
 
@@ -184,7 +192,7 @@ $.widget('argilla.filterSlider', {
     this.options.controls.tooltipButton.toggle(toggle);
     this.options.controls.tooltipCounter.html(response['amount']);
 
-    if( tooltip.length ) {
+    if (tooltip.length) {
       var self = this;
       tooltip.stop(true, true).fadeIn(function () {
         self._startTimer(
@@ -199,23 +207,43 @@ $.widget('argilla.filterSlider', {
     }
   },
 
-  _startTimer : function(timerIndex, callback, delay) {
+  _startTimer: function (timerIndex, callback, delay) {
     this._stopTimer(timerIndex);
     this.options.timers[timerIndex] = setTimeout(callback, delay);
   },
 
-  _stopTimer : function(timerIndex) {
-    if( this.options.timers[timerIndex] !== undefined ) {
+  _stopTimer: function (timerIndex) {
+    if (this.options.timers[timerIndex] !== undefined) {
       clearTimeout(this.options.timers[timerIndex]);
       delete this.options.timers[timerIndex];
     }
   },
 
-  _normalizeValue : function(value) {
+  _normalizeValue: function (value) {
     return parseFloat(value)
   },
 
-  destroy: function() {
+  _findNearest: function(left, right, value) {
+
+    if( this.options.ranges[5] == undefined )
+    var nearest = null;
+    var diff = null;
+    for (var i = 0; i < values.length; i++)
+    {
+      if ((left && values[i] <= value) || (right && values[i] >= value))
+      {
+        var newDiff = Math.abs(value - values[i]);
+        if (diff == null || newDiff < diff)
+        {
+          nearest = values[i];
+          diff = newDiff;
+        }
+      }
+    }
+    return nearest;
+  },
+
+  destroy: function () {
     $.Widget.prototype.destroy.call(this);
   }
 });

@@ -15,7 +15,9 @@
      */
     $.fn.yiiListView.pageSizeHandler = function (dropDown) {
       var url = $(dropDown).data('url');
-      var params = {'setSorting': 1, 'pageSize': $(dropDown).val()};
+      var params = {'actionPagination': 1, 'pageSize': $(dropDown).val()};
+
+      $('body').trigger('beforeChangePageSize', [dropDown, $(dropDown).val()]);
 
       if (window.History.enabled) {
         window.History.pushState(params, document.title, url);
@@ -44,7 +46,7 @@
      */
     $.fn.yiiListView.sortingHandler = function (dropDown) {
       var sorting = $(dropDown).val() == '0' ? '' : $(dropDown).val();
-      var params = {'data' : {'setSorting' : 1, 'sorting' : sorting}};
+      var params = {'data' : {'actionSort' : 1, 'sorting' : sorting}};
       var list = $('#' + $(dropDown).data('list-id'));
       list.yiiListView.update(list.attr('id'), params);
     };

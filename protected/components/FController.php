@@ -22,6 +22,11 @@
  * @property FForm $fastOrderForm
  * @property FForm $callbackForm
  * @property FForm $loginPopupForm
+ *
+ * @mixin SeoBehavior
+ * @mixin FControllerBehavior
+ * @mixin TextBlockBehavior
+ * @mixin CommonBehavior
  */
 class FController extends CController
 {

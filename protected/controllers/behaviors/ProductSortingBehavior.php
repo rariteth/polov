@@ -4,12 +4,12 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
+ *
  * Пример подключения:
- * 'productSortingBehavior' => array(
+ * 'productSortingBehavior' => [
  *    'class' => 'ProductSortingBehavior',
- *    'defaultSorting' => 'default',
- *    'pageSizeRange' => array(20, 40, 60)
- * )
+ *    'defaultSorting' => 'default'
+ * ]
  */
 
 /**
@@ -22,14 +22,8 @@ class ProductSortingBehavior extends SBehavior
 {
   public $defaultSorting = 'default';
 
-  public $pageSizeRange;
-
   public function init()
   {
-    $params = Yii::app()->session->get($this->owner->id);
-    $this->owner->pageSize = Arr::get($params, 'pageSize', $this->owner->getSettings('product_page_size', $this->owner->pageSize));
-    $this->pageSizeRange = Arr::reflect($this->pageSizeRange);
-
     $this->setSorting();
   }
 
@@ -38,23 +32,19 @@ class ProductSortingBehavior extends SBehavior
    */
   public function getSorting()
   {
-    $params = Yii::app()->session->get($this->owner->id);
-    return Arr::get($params, 'sorting', $this->defaultSorting);
+    return Yii::app()->session->get($this->getKey(), $this->defaultSorting);
   }
 
   protected function setSorting()
   {
-    if( Yii::app()->request->isPostRequest && isset($_POST['setSorting']) )
-    {
-      $sessionParams = Yii::app()->session[$this->owner->id];
+    if( !Yii::app()->request->getPost('actionSort') )
+      return;
 
-      $sorting = Yii::app()->request->getPost('sorting');
-      $sessionParams['sorting'] = !empty($sorting) ? $sorting : null;
-
-      $this->owner->pageSize = Yii::app()->request->getPost('pageSize', $this->owner->pageSize);
-      $sessionParams['pageSize'] = $this->owner->pageSize;
-
-      Yii::app()->session[$this->owner->id] = $sessionParams;
-    }
+    Yii::app()->session[$this->getKey()] = Yii::app()->request->getPost('sorting', $this->defaultSorting);
   }
-} 
+
+  protected function getKey()
+  {
+    return implode('#', [$this->owner->id, 'sorting']);
+  }
+}

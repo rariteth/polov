@@ -14,8 +14,8 @@
 
 <div class="sort-item not-mobile">
   <?php $this->widget('FListViewPageSize', array(
-    'containerClass' => null,
-    'dropDownContainerClass' => 'select-container gray-select amount-select',
+    'template' => '<div class="select-container gray-select amount-select">{input}</div>',
+    'defaultItem' => 'Показывать по'
   )); ?>
 </div>
 

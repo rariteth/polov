@@ -13,6 +13,7 @@
  * @mixin ProductFilterBehavior
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
+ * @mixin PaginationBehavior
  */
 class ProductController extends FController
 {
@@ -41,7 +42,10 @@ class ProductController extends FController
       'productSortingBehavior' => array(
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
-        'pageSizeRange' => array(24, 48, 96)
+      ),
+      'paginationBehavior' => array(
+        'class' => 'PaginationBehavior',
+        'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]]
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
     ));

@@ -24,6 +24,7 @@ class FLinkPager extends CLinkPager
   {
     if( !isset($this->htmlOptions['id']) )
       $this->htmlOptions['id'] = $this->getId();
+
     if( !isset($this->htmlOptions['class']) )
       $this->htmlOptions['class'] = 'pager';
   }

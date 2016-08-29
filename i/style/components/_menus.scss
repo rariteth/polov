@@ -226,9 +226,12 @@
   }
 
   > ul {
+    table-layout: auto;
+
     > li {
       border-right: 1px solid #6ac2e9;
       position: relative;
+      min-width: 100px;
 
       &:first-child {
         border-left: 1px solid #6ac2e9;

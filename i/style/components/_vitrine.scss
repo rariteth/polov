@@ -826,6 +826,12 @@
         line-height: 29px;
       }
     }
+
+    .product-details--features {
+      .feature {
+        display: inline-block;
+      }
+    }
   }
 }
 

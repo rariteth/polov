@@ -1363,6 +1363,16 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 }
 
+.selection--video-link {
+  display: inline-block;
+  @include position(absolute, null null 10px 10px);
+
+  @media only screen and (max-width: $mobile-width) {
+    max-width: 55%;
+    bottom: 15px;
+  }
+}
+
 .services-section .h3 {
   padding-top: .5rem;
   margin-bottom: -.5rem;

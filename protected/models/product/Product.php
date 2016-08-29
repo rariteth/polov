@@ -157,7 +157,7 @@ class Product extends FActiveRecord
    */
   public function getHeader()
   {
-    return $this->name;
+    return !empty($this->name_site) ? $this->name_site : $this->name;
   }
 
   /**

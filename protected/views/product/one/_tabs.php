@@ -31,7 +31,7 @@
         <li><a href="#responses" class="js-scroll-to">Отзывы</a></li>
       <?php */ ?>
       <?php if( $similarDataProvider->totalItemCount ) { ?>
-        <li><a href="#similar" class="js-scroll-to">Похожие товары</a></li>
+        <li><a href="#similar" class="js-scroll-to">Похожие <?php echo $model->isBike() ? 'велосипеды' : 'модели'?></a></li>
       <?php } ?>
       <?php if( $relatedDataProvider->totalItemCount > 0 ) { ?>
         <li><a href="#accessories-list" class="js-scroll-to">Вам может понадобится</a></li>

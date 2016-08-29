@@ -569,6 +569,10 @@
   justify-content: space-between;
   text-align: left;
 
+  @media only screen and (min-width: $tablet-width + 1px) {
+    padding-left: 27px;
+  }
+
   .size {
     width: calc(50% - 10px);
     display: block;

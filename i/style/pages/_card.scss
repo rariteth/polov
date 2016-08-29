@@ -457,7 +457,7 @@
     }
   }
 
-  .inner {
+  > .inner {
     @include borderbox;
     padding-top: 1rem;
     min-height: calc(100% - 2rem);
@@ -837,8 +837,43 @@
     }
   }
 
-  .css-tooltip {
-    text-decoration: underline;
+  .credit-btn, .instalments-btn {
+    color: $blue;
+    font-size: 1rem;
+    text-align: left;
+    padding-top: .1rem;
+
+    .inner {
+      display: inline-block;
+      line-height: 1;
+      border-bottom: 1px solid $blue;
+    }
+
+    .min-price {
+      display: block;
+      color: $black;
+      font-size: .66rem;
+      line-height: 1.2;
+      margin-top: .1rem;
+    }
+  }
+
+  .one-item {
+    .min-price {
+      display: inline-block;
+      margin-left: 5px;
+    }
+  }
+
+  .credit-btn {
+    padding-left: 36px;
+    background: url(/i/icon-credit.png) no-repeat;
+    min-height: 26px;
+  }
+
+  .instalments-btn {
+    padding-left: 32px;
+    background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
   }
 }
 

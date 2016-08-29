@@ -220,14 +220,9 @@
 
           <div class="product-card--credit-block">
             <div class="group credit-info text-center">
-              <div class="item">
+              <div class="item one-item">
                 <?php if( $model->isCreditAvailable() ) { ?>
-                  <div class="item--icon">
-                    <span><img src="/i/card-icon-credit.png" alt="" /></span>
-                  </div>
-                  <div class="item--text">
-                    <span class="css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">Кредит</span> от <?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?>
-                  </div>
+                  <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span></div>
                 <?php } ?>
               </div>
 

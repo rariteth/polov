@@ -1730,11 +1730,12 @@
 }
 
 .producer-warning {
-  border: 1px solid lighten($red, 10);
+  // border: 1px solid lighten($red, 10);
   text-align: center;
   padding: 20px;
   margin-bottom: 1rem;
   margin-top: 1rem;
+  font-size: .88rem;
 }
 
 .find-cheaper-block {

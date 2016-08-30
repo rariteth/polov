@@ -658,8 +658,18 @@
   // Product card size choice
   // ------------------------
 
-  $('.js-size-toggler .size').click(function() {
+  $('.js-size-toggler:not(.table-view) .size').click(function() {
     $(this).addClass('active').siblings().removeClass('active');
+  });
+
+  $('.js-size-toggler.table-view .size').click(function() {
+    $(this).addClass('active').closest('tr').addClass('active')
+      .siblings().removeClass('active').find('.size').removeClass('active');
+  });
+
+  $('.js-size-toggler.table-view tr').click(function(e) {
+    if ( $( e.target ).hasClass('size') ) return;
+    $(this).find('.size').click();
   });
 
 

@@ -11,12 +11,10 @@
 ?>
 
 <div class="product-card--main-info tabs js-tabs">
-  <?php /*
   <ul class="tabs-nav">
-    <li><a href="#sizes-tab-1">Магазин</a></li>
-    <li><a href="#sizes-tab-2">Склад (самовывоз)</a></li>
+    <li><a href="#sizes-tab-1">Куплю с доставкой</a></li>
+    <li><a href="#sizes-tab-2">Заберу в магазине</a></li>
   </ul>
-  */?>
 
   <div class="inner">
     <div class="product-card--main-info-top">
@@ -149,7 +147,7 @@
       <?php  }?>
 
       <?php if( $model->dump && $model->isSetOffers(false) ) {?>
-        <div class="extended-m">
+        <div class="normal-m">
           <div class="group product-card--centered-group">
             <div class="product-card--sizes-label light m5">Выберите <a href="#size-table" class="js-overlay s14">размер<?php ViewHelper::echoIfNotEmpty($model->isBike(), ' рамы') ?></a>:</div>
             <div id="size-table" class="popup">
@@ -167,20 +165,127 @@
                     <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
                   <?php } ?>
                 </div>
-                <div class="s14 mm product-card--active-size"></div>
+
+                <?php // <div class="s14 mm product-card--active-size"></div> ?>
+
+                <?php if( $model->dump == ProductDump::NOT_AVAILABLE ) {?>
+                  <div class="text-center normal-m">
+                    <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
+                  </div>
+                <?php }?>
+
+
+                <div class="product-card--buttons group">
+                  <div class="extended-m">
+                    <div class="group">
+                      <?php echo ViewHelper::getCardBasketButton($model, array(
+                        'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
+                        'href' => $this->createUrl('order/firstStep'),
+                        'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
+                      ))?>
+
+                      <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
+                        <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
+                      <?php }?>
+                    </div>
+
+                    <div class="product-card--credit-block">
+                      <div class="group credit-info text-center">
+                        <div class="item one-item">
+                          <?php if( $model->isCreditAvailable() ) { ?>
+                            <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span></div>
+                          <?php } ?>
+                        </div>
+
+                          <?php /* ?>
+                            <div class="item r-main">
+                              <div class="item--icon">
+                                <span><img src="/i/card-icon-instalments.png" alt="" /></span>
+                              </div>
+                              <div class="item--text">
+                                <a href="">Рассрочка</a> от 10 000 руб.
+                              </div>
+                            </div>
+                              <?php */ ?>
+                      </div>
+                    </div>
+                  </div>
+
+                  <?php /* if( $model->getUserRemainderList() ) { ?>
+                    <a href="#availability-popup" class="js-overlay green s18">Хочу забрать в магазине!</a>
+                  <?php } */ ?>
+                </div>
+
+                <div class="product-card--main-info-bottom">
+                  <div class="product-card--delivery-block">
+                    <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
+                      <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
+                      <?php echo $model->partition->text_delivery_card?>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <?php /*
               <div class="tabs-panel" id="sizes-tab-2">
-                <div class="product-card--sizes js-size-toggler">
-                  <span class="size"><span class="bb">24""</span> (197-207 см)</span>
-                  <span class="size"><span class="bb">22""</span> (185-200 см)</span>
-                  <span class="size"><span class="bb">20""</span> (175-190 см)</span>
-                  <span class="size"><span class="bb">18""</span> (165-180 см)</span>
+                <table class="product-card--sizes table-view js-size-toggler">
+                  <tr>
+                    <th>Рама</th>
+                    <th>Рост</th>
+                    <th>Наличие</th>
+                    <th class="extra">Самовывоз</th>
+                    <th></th>
+                  </tr>
+                  <tr>
+                    <td class="bb">24"</td>
+                    <td>(197-207 см)</td>
+                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
+                    <td class="text-center extra"><span class="icon-yes"></span></td>
+                    <td><span class="size"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="bb">22"</td>
+                    <td>(185-200 см)</td>
+                    <td><a href="#availability-popup" class="js-overlay">в 2-х магазинах</a></td>
+                    <td class="text-center extra"><span class="icon-yes"></span></td>
+                    <td><span class="size"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="bb">20"</td>
+                    <td>(175-190 см)</td>
+                    <td>Нет в наличии</td>
+                    <td class="text-center extra"><span class="icon-no"></span></td>
+                    <td><span class="size disabled"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="bb">18"</td>
+                    <td>(165-180 см)</td>
+                    <td>Нет в наличии</td>
+                    <td class="text-center extra"><span class="icon-no"></span></td>
+                    <td><span class="size disabled"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="bb">17"</td>
+                    <td>(155-170 см)</td>
+                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
+                    <td class="text-center extra"><span class="icon-yes"></span></td>
+                    <td><span class="size"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="bb">16"</td>
+                    <td>(145-160 см)</td>
+                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
+                    <td class="text-center extra"><span class="icon-yes"></span></td>
+                    <td><span class="size"></span></td>
+                  </tr>
+                </table>
+
+                <div class="product-card--buttons group half-m">
+                  <a class="btn blue-btn h70btn wide-btn s34 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);" data-not-added-text="Забронировать" data-added-text="Забронировано">Забронировать*</a>
                 </div>
-                <div class="s14 mm product-card--active-size">Выбрана рама: 17" для роста 155-170 см</div>
+                <div class="product-card--buttons wide s12">
+                  <span class="blue s30 reserv-hint">*</span> Бронь снимается через 20 минут после назначенного времени
+                </div>
               </div>
-              */?>
             </div>
           <?php }?>
         </div>
@@ -193,67 +298,15 @@
             $('.js-size-toggler .size').on('click', function() {
               $('.product-card--buttons .to-basket').data($(this).data());
             });
+
+            $('.availability-popup').on('click', '.avail', function() {
+              $.overlayLoader(false, $(this).closest('.popup'));
+            });
           });
         });
         //]]>
       </script>
 
-
-      <?php if( $model->dump == ProductDump::NOT_AVAILABLE ) {?>
-        <div class="text-center normal-m">
-          <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
-        </div>
-      <?php }?>
-
-
-      <div class="product-card--buttons group">
-        <div class="extended-m">
-          <?php echo ViewHelper::getCardBasketButton($model, array(
-            'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
-            'href' => $this->createUrl('order/firstStep'),
-            'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
-          ))?>
-
-          <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
-            <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
-          <?php }?>
-
-          <div class="product-card--credit-block">
-            <div class="group credit-info text-center">
-              <div class="item one-item">
-                <?php if( $model->isCreditAvailable() ) { ?>
-                  <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span></div>
-                <?php } ?>
-              </div>
-
-                <?php /* ?>
-                  <div class="item r-main">
-                    <div class="item--icon">
-                      <span><img src="/i/card-icon-instalments.png" alt="" /></span>
-                    </div>
-                    <div class="item--text">
-                      <a href="">Рассрочка</a> от 10 000 руб.
-                    </div>
-                  </div>
-                    <?php */ ?>
-            </div>
-          </div>
-        </div>
-
-        <?php if( $model->getUserRemainderList() ) { ?>
-          <a href="#availability-popup" class="js-overlay green s18">Хочу забрать в магазине!</a>
-        <?php }?>
-      </div>
-
-    </div>
-
-    <div class="product-card--main-info-bottom">
-      <div class="product-card--delivery-block">
-        <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
-          <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
-          <?php echo $model->partition->text_delivery_card?>
-        </div>
-      </div>
     </div>
   </div>
 

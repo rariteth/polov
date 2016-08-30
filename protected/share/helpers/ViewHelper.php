@@ -457,6 +457,17 @@ class ViewHelper
     echo Utils::plural($amount, $name);
   }
 
+  public static function isSubgroupEmpty($subgroupList)
+  {
+    if( empty($subgroupList) )
+      return true;
+
+    if( count($subgroupList) == 1 && empty(key($subgroupList)) )
+      return true;
+
+    return false;
+  }
+
   /**
    * @return Product[]
    */

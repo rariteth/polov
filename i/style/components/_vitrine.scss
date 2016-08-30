@@ -1470,11 +1470,18 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .selection--video-link {
   display: inline-block;
-  @include position(absolute, null null 10px 10px);
+  @include position(absolute, 17px 20px null null);
+  color: $white;
+  text-decoration: none;
+  border-bottom: 1px dashed $white;
+  transition: all .25s ease;
+
+  &:hover {
+    border-bottom-color: $black;
+  }
 
   @media only screen and (max-width: $mobile-width) {
-    max-width: 55%;
-    bottom: 15px;
+    display: none;
   }
 }
 

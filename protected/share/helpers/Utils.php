@@ -395,7 +395,7 @@ class Utils
     {
       return $data;
     }
-    $size = getimagesize($imagePath);
+    $size = file_exists($imagePath) ? getimagesize($imagePath) : [0, 0];
     Yii::app()->getCache()->add($key, $size, 3600);
 
     return $size;

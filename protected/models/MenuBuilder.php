@@ -121,12 +121,12 @@ class MenuBuilder
       998 => array(
         'label' => 'Авторизация',
         'itemOptions' => array('class' => 'only-mobile'),
-        'url' => 'user/login',
+        'url' => array('user/login'),
       ),
       999 => array(
         'label' => 'Сравнение',
         'itemOptions' => array('class' => 'only-small-mobile compare-link'),
-        'url' => 'compare/index',
+        'url' => array('compare/index'),
       ),
       1000 => array(
         'label' => 'Избранное',

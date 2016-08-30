@@ -66,7 +66,7 @@ class IASPager extends FLinkPager
 
     $triggerOptions = CJavaScript::encode([
       'offset' => 10,
-      'text' => 'Загрузить еще',
+      'text' => Yii::t('template', 'Загрузить еще'),
       'html' => '<div class=\"ias-trigger ias-trigger-next s14\" style=\"text-align: center; cursor: pointer;\"><a>{text}</a></div>',
       'textPrev' => Yii::t('template', 'Загрузить предыдущие'),
       'htmlPrev' => '<div class=\"ias-trigger ias-trigger-prev s14 m10\" style=\"text-align: center; cursor: pointer;\"><a>{text}</a></div>'

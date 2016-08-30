@@ -3,7 +3,6 @@
  * @var Product $model
  */
  ?>
-
 <?php if( $parameters ) { ?>
   <?php if( !empty($model->content) ) { ?>
     <div class="wrapper not-mobile">
@@ -28,19 +27,11 @@
       <div class="mobile-toggler--body">
         <div class="params-container normal-m">
           <?php if( $subgroupList = $model->getSubgroupList($parameters) ) {?>
-            <?php foreach($subgroupList as $subgroupIndex => $subgroup) { ?>
-            <div class="params-section">
-              <div class="s27 light half-m"><?php echo $subgroup['name'];?></div>
-              <table class="params-table normal-m">
-                <?php foreach($subgroup['items'] as $parameter) { ?>
-                <tr>
-                  <th><?php echo $parameter->name?>:</th>
-                  <td><?php echo $parameter->value?></td>
-                </tr>
-                <?php } ?>
-              </table>
-            </div>
-            <?php } ?>
+            <?php if( ViewHelper::isSubgroupEmpty($subgroupList) ) {?>
+              <?php $this->renderPartial('one/parameters/_two_columns', ['parameters' => Arr::reset($subgroupList)['items']]);?>
+            <?php } else {?>
+                <?php $this->renderPartial('one/parameters/_subgroups', ['subgroupList' => $subgroupList]);?>
+            <?php }?>
           <?php } ?>
         </div>
       </div>

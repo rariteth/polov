@@ -183,6 +183,8 @@ class ProductParametersBehavior extends CModelBehavior
     return $subgroup;
   }
 
+
+
   private function getCurrentProductParameterNameIds()
   {
     $criteria = new CDbCriteria();

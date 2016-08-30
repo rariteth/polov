@@ -31,7 +31,25 @@
         <?php } ?>
       </div>
 
-      <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
+      <?php // $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
+
+      <?php if( ($parameter = $data->getParameterByKey('product_features')) && ($values = $parameter->getValues()) ) { ?>
+      <div class="vertical-group product-details--description">
+        <?php foreach(array_slice($values, 0, 5) as $variant) { ?>
+        <p><?php echo $variant->name?></p>
+        <?php } ?>
+      </div>
+      <?php } ?>
+
+      <?php if( $features = $data->getFeatures() ) { ?>
+      <div class="product-details--features">
+        <?php foreach($features as $feature) { ?>
+        <span class="feature">
+          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" />
+        </span>
+        <?php } ?>
+      </div>
+      <?php } ?>
     </div>
 
     <div class="product--third-col">

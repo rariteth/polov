@@ -17,7 +17,7 @@ class ProductFilterBehavior extends SBehavior
 
   const FILTER_COLOR = 'color';
 
-  const DETAILED_ELEMENTS = 3;
+  const DETAILED_ELEMENTS = 0;
 
   const SELECTION_FILTER_KEY = 'selection';
 

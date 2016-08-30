@@ -113,15 +113,25 @@ class MenuBuilder
     }
 
     $menu = CMap::mergeArray($menu, array(
-      999 => array(
+      997 => array(
         'label' => 'Покупателям',
         'itemOptions' => array('class' => 'only-mobile with-dropdown'),
         'items' => $this->getMenu('top-'.$partitionId)
       ),
-      1000 => array(
+      998 => array(
         'label' => 'Авторизация',
         'itemOptions' => array('class' => 'only-mobile'),
         'url' => 'user/login',
+      ),
+      999 => array(
+        'label' => 'Сравнение',
+        'itemOptions' => array('class' => 'only-small-mobile compare-link'),
+        'url' => 'compare/index',
+      ),
+      1000 => array(
+        'label' => 'Избранное',
+        'itemOptions' => array('class' => 'only-small-mobile fav-link'),
+        'url' => '',
       )
     ));
 

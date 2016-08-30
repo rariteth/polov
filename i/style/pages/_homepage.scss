@@ -366,7 +366,7 @@
   background: url(/i/features-bg.jpg) no-repeat 50%;
 
   @media only screen and (min-width: $tablet-width + 1px) {
-    height: 773px;
+    height: 750px;
   }
 
   @media only screen and (max-width: $tablet-width) {
@@ -465,7 +465,6 @@
     font-size: 1.7rem;
     font-weight: bold;
     line-height: 1.2;
-    text-transform: uppercase;
     margin-top: .5rem;
 
     @media only screen and (max-width: $notebook-width) {
@@ -507,19 +506,64 @@
   }
 
   .shop-features-text {
-    background: #51b9e5;
-    padding: 1rem;
-    color: $white;
-    font-weight: $medium;
-    font-size: 1.16rem;
-    line-height: 1.6;
+    @include flexbox;
+    flex-wrap: wrap;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
 
-    p {
-      max-width: 1110px;
+    a {
+      color: $white;
     }
 
     @media only screen and (max-width: $tablet-width) {
       display: none;
+    }
+  }
+
+  .shop-features-text--block {
+    @include borderbox;
+    width: calc(50% - 9px);
+    margin-bottom: 19px;
+    position: relative;
+    color: $white;
+    font-size: 19px;
+    line-height: 1.8;
+    padding: 20px 20px 25px;
+    text-align: center;
+
+    @media only screen and (min-width: $small-notebook-width) {
+      padding-right: 40px;
+      padding-left: 30px;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: calc(100% - 72px);
+      height: 100%;
+      background: #00bae7;
+      @include position(absolute, 0 null null 0);
+      z-index: -1;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 72px;
+      height: 100%;
+      background: url(/i/feature-right-bg-blue.png) no-repeat;
+      @include position(absolute, 0 0 null null);
+      z-index: -1;
+    }
+
+    &.green-skin {
+      &:before {
+        background: #6fba00;
+      }
+
+      &:after {
+        background-image: url(/i/feature-right-bg-green.png);
+      }
     }
   }
 }

@@ -80,7 +80,7 @@
   <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
   <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>
 
-  <a href="<?php echo $data->getUrl();?>" class="product--details-link js-show-product-details">+</a>
+  <a href="<?php echo $data->getUrl();?>" class="product--details-link js-show-product-details"><span>Подробнее</span></a>
   <div class="product-details js-product-details">
     <span class="product-details--close js-hide-product-details"></span>
     <div class="product-details--inner js-product-details-data"></div>

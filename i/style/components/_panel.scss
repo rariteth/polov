@@ -98,17 +98,22 @@
     margin-right: 10px;
 
     &:before {
+      content: '';
       display: inline-block;
       vertical-align: middle;
+      margin-top: -7px;
+      @include size(30px);
+      background-position: 50%;
+      background-size: contain;
     }
   }
 
   .compare:before {
-    content: url(/i/icon-compare.png);
+    background-image: url(/i/icon-compare.svg);
   }
 
   .fav:before {
-    content: url(/i/icon-fav.png);
+    background-image: url(/i/icon-fav.svg);
   }
 
   .counter-icon {
@@ -141,11 +146,11 @@
 
   &.active {
     .compare:before {
-      content: url(/i/icon-compare-white.png);
+      background-image: url(/i/icon-compare-white.svg);
     }
 
     .fav:before {
-      content: url(/i/icon-fav-white.png);
+      background-image: url(/i/icon-fav-white.svg);
     }
 
     .basket:before {

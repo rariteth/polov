@@ -140,7 +140,7 @@
               <div class="inner">
                 <?php foreach($model->getColorDataProvider()->getData() as $product) {?>
                   <?php if( $color = $product->getParameterByKey('color') ) {?>
-                    <a href="<?php echo $product->getUrl();?>" style="background: <?php echo $color->variant->notice?>"></a>
+                    <a href="<?php echo $product->getUrl();?>" style="background: <?php echo $color->variant->notice?>" title="<?php echo $product->getHeader()?>"></a>
                   <?php }?>
                 <?php }?>
               </div>

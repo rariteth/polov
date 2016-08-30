@@ -109,5 +109,7 @@
       </div>
 
     <?php echo $selection->render->end();?>
+
+    <a href="https://www.youtube.com/watch?v=dn1BU3Zx0KQ" class="selection--video-link js-zoom">Sportiv и НТВ показывают, как подобрать велосипед</a>
   </div>
 <?php }?>

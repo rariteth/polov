@@ -279,11 +279,19 @@
                   </tr>
                 </table>
 
-                <div class="product-card--buttons group half-m">
-                  <a class="btn blue-btn h70btn wide-btn s34 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);" data-not-added-text="Забронировать" data-added-text="Забронировано">Забронировать*</a>
+                <div class="avail-buttons">
+                  <div class="product-card--buttons group half-m">
+                    <a class="btn blue-btn h70btn wide-btn s34 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);" data-not-added-text="Забронировать" data-added-text="Забронировано">Забронировать*</a>
+                  </div>
+                  <div class="product-card--buttons wide s12">
+                    <span class="blue s30 reserv-hint">*</span> Бронь снимается через 20 минут после назначенного времени
+                  </div>
                 </div>
-                <div class="product-card--buttons wide s12">
-                  <span class="blue s30 reserv-hint">*</span> Бронь снимается через 20 минут после назначенного времени
+
+                <div class="not-avail-buttons" style="display: none">
+                  <div class="product-card--buttons group half-m">
+                    <a class="btn blue-btn h70btn wide-btn s20 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);">Сообщить о поступлении</a>
+                  </div>
                 </div>
               </div>
             </div>

@@ -667,6 +667,19 @@
       .siblings().removeClass('active').find('.size').removeClass('active');
   });
 
+  $('.js-size-toggler .size').click(function() {
+    var $self = $(this),
+        $panel = $self.closest('.tabs-panel');
+
+    if ( $self.hasClass('disabled') ) {
+      $panel.find('.avail-buttons').stop(true, true).hide();
+      $panel.find('.not-avail-buttons').stop(true, true).fadeIn();
+    } else {
+      $panel.find('.avail-buttons').stop(true, true).fadeIn();
+      $panel.find('.not-avail-buttons').stop(true, true).hide();
+    }
+  });
+
   $('.js-size-toggler.table-view tr').click(function(e) {
     if ( $( e.target ).hasClass('size') ) return;
     $(this).find('.size').click();

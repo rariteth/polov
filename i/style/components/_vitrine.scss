@@ -1572,3 +1572,33 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 //     margin-top: -.5rem;
 //   }
 // }
+
+#product_list {
+  position: relative;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .ias-trigger-prev {
+      @include position(absolute, 0 0 null null);
+    }
+  }
+
+  .ias-trigger a {
+    @include borderbox;
+    display: inline-block;
+    @include size(160px 33px);
+    line-height: 33px;
+    border: 1px solid $black;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .25s ease;
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 100%;
+    }
+
+    &:hover {
+      color: $white;
+      background: $black;
+    }
+  }
+}

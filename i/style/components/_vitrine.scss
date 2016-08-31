@@ -578,7 +578,7 @@
   .product-details--description-block {
     @include flexbox;
     @include flexdirection(column);
-    justify-content: space-between;
+    // justify-content: space-between;
   }
 
   .product-details--description {

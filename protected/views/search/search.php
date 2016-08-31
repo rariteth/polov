@@ -5,7 +5,7 @@
  * @var string $query
  */
 ?>
-<div class="wrapper level-1-paddings">
+<div class="wrapper level-1-paddings group double-m">
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>

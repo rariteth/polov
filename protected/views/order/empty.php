@@ -4,7 +4,7 @@
  * @var array $_data_
  */
 ?>
-<div class="wrapper">
+<div class="wrapper normal-m">
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>

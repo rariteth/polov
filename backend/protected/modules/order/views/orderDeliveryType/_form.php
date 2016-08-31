@@ -25,7 +25,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'price'); ?>
 
-    <?php echo $form->textAreaRow($model, 'notice'); ?>
+    <?php echo $form->ckeditorRow($model, 'notice'); ?>
+
+    <?php echo $form->ckeditorRow($model, 'short_text'); ?>
+
+    <?php echo $form->relatedItemsRow($model, 'items', ['name']); ?>
 
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 

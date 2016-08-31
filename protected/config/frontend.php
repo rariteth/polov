@@ -70,7 +70,7 @@ return array_merge_recursive(array(
     'frontend.widgets.ajax.*',
     'frontend.widgets.basket.*',
     'frontend.forms.FormLayouts',
-    'frontend.components.banner.*'
+    'frontend.components.banner.*',
   ),
 
   'modules' => array(),
@@ -144,6 +144,14 @@ return array_merge_recursive(array(
 
     'promo' => array(
       'class' => 'frontend.extensions.promoCode.PromoManager'
+    ),
+
+    'eauth' => array(
+      'class' => 'ext.eauth.EAuth',
+      'popup' => true, // Use the popup window instead of redirecting.
+      'cache' => false, // Cache component name or false to disable cache. Defaults to 'cache'.
+      'cacheExpire' => 0, // Cache lifetime. Defaults to 0 - means unlimited.
+      'services' => require(__DIR__.'/oauth.php'),
     ),
   ),
 

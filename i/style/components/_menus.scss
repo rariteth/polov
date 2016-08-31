@@ -262,8 +262,10 @@
         // position: relative;
       }
 
-      &:hover > span > a,
-      &:hover > span > span,
+      // &:hover > span > a,
+      // &:hover > span > span,
+      &.is-hovered > span > a,
+      &.is-hovered > span > span,
       &.active > span > a,
       &.active > span > span {
         background: #006493;
@@ -325,7 +327,8 @@
     // }
   }
 
-  .with-dropdown:hover .dropdown {
+  // .with-dropdown:hover .dropdown,
+  .with-dropdown.is-hovered .dropdown {
     @include flexbox;
     opacity: 1;
   }
@@ -381,6 +384,7 @@
         @include size(25px 25px);
         @include position(absolute, 14px 15px null null);
         background: url(/i/dropdown-arrow-right.png) no-repeat 50% / contain;
+        pointer-events: none;
       }
 
       &.is-hovered {

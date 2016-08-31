@@ -215,11 +215,12 @@
     }
 
     if (IS_MOBILE) {
-      $menus.on('click.js-m-menu', 'a', function(e) {
+      $menus.on('click.js-m-menu', 'a, span > span', function(e) {
         e.preventDefault();
 
         var $anchor = $(this);
         var $parent = $anchor.closest('li');
+        var link = $anchor.attr('href');
 
         var isWithDropdown = $parent.hasClass('with-dropdown');
         var isOnHover = $parent.hasClass('is-hovered');
@@ -230,7 +231,8 @@
           location.href = $anchor.attr('href');
         } else {
           if (isOnHover) {
-            location.href = $anchor.attr('href');
+            $parent.removeClass('is-hovered');
+            if ( link ) location.href = link;
           } else {
             $parent.addClass('is-hovered');
           }

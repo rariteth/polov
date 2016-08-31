@@ -323,6 +323,7 @@
       display: inline-block;
       @include size(38px 22px);
       background: url(/i/check-big.png) no-repeat 50%;
+      cursor: pointer;
     }
 
     .shop-name {

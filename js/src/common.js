@@ -215,11 +215,12 @@
     }
 
     if (IS_MOBILE) {
-      $menus.on('click.js-m-menu', 'a', function(e) {
+      $menus.on('click.js-m-menu', 'a, span > span', function(e) {
         e.preventDefault();
 
         var $anchor = $(this);
         var $parent = $anchor.closest('li');
+        var link = $anchor.attr('href');
 
         var isWithDropdown = $parent.hasClass('with-dropdown');
         var isOnHover = $parent.hasClass('is-hovered');
@@ -230,7 +231,8 @@
           location.href = $anchor.attr('href');
         } else {
           if (isOnHover) {
-            location.href = $anchor.attr('href');
+            $parent.removeClass('is-hovered');
+            if ( link ) location.href = link;
           } else {
             $parent.addClass('is-hovered');
           }
@@ -658,8 +660,31 @@
   // Product card size choice
   // ------------------------
 
-  $('.js-size-toggler .size').click(function() {
+  $('.js-size-toggler:not(.table-view) .size').click(function() {
     $(this).addClass('active').siblings().removeClass('active');
+  });
+
+  $('.js-size-toggler.table-view .size').click(function() {
+    $(this).addClass('active').closest('tr').addClass('active')
+      .siblings().removeClass('active').find('.size').removeClass('active');
+  });
+
+  $('.js-size-toggler .size').click(function() {
+    var $self = $(this),
+        $panel = $self.closest('.tabs-panel');
+
+    if ( $self.hasClass('disabled') ) {
+      $panel.find('.avail-buttons').stop(true, true).hide();
+      $panel.find('.not-avail-buttons').stop(true, true).fadeIn();
+    } else {
+      $panel.find('.avail-buttons').stop(true, true).fadeIn();
+      $panel.find('.not-avail-buttons').stop(true, true).hide();
+    }
+  });
+
+  $('.js-size-toggler.table-view tr').click(function(e) {
+    if ( $( e.target ).hasClass('size') ) return;
+    $(this).find('.size').click();
   });
 
 

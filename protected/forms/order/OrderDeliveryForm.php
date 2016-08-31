@@ -9,9 +9,22 @@ return array(
     'delivery_type_id' => array(
       'type' => 'radiolist',
       'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
-      //'template' => '<div class="radio-field">{input}{label}</div>',
       'template' => '<div class="radio-field">{input}{label}</div>',
-      'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'label'),
+      'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),
+    ),
+
+    'delivery_type_item_id' => array(
+      'type' => 'FormInputWidget',
+      'visible' => true,
+      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
+
+      'coreType' => 'radiolist',
+      'options' => [
+        'template' => '<div class="radio-field">{input}{label}{childrenForm}</div>',
+        'attributeValue' => 'id',
+        'attributeLabel' => 'label'
+      ],
+      'elementItems' => OrderDeliveryType::model()->regionScope()->findAll(),
     ),
 
     'address' => array(

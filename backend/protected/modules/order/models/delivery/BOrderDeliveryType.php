@@ -18,6 +18,7 @@
  * @property integer $visible
  *
  * @property BOrder[] $orders
+ * @property BOrderDeliveryTypeItem[] $items
  */
 class BOrderDeliveryType extends BActiveRecord
 {
@@ -28,8 +29,9 @@ class BOrderDeliveryType extends BActiveRecord
       array('position, visible, always_free_delivery', 'numerical', 'integerOnly' => true),
       array('name', 'length', 'max' => 128),
       array('price, free_delivery_price_limit, minimal_price', 'length', 'max' => 10),
-      array('notice', 'safe'),
-      array('id, name, position, price, notice, visible', 'safe', 'on' => 'search'),
+      array('notice, short_text', 'safe'),
+
+      array('id, name, position, price, visible', 'safe', 'on' => 'search'),
     );
   }
 
@@ -37,17 +39,16 @@ class BOrderDeliveryType extends BActiveRecord
   {
     return array(
       'orders' => array(self::HAS_MANY, 'BOrder', 'delivery_id'),
+      'items' => array(self::HAS_MANY, 'BOrderDeliveryTypeItem', 'order_delivery_type_id'),
     );
   }
 
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'name' => 'Name',
-      'position' => 'Position',
-      'price' => 'Price',
-      'notice' => 'Notice',
-      'visible' => 'Visible',
+      'notice' => 'Описание',
+      'short_text' => 'Примечание',
+      'items' => 'Зависимые поля'
     ));
   }
 

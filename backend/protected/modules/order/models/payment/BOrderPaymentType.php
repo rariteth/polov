@@ -13,6 +13,8 @@
  * @property int $position
  * @property string $notice
  * @property int $visible
+ *
+ * @property BOrderPaymentTypeItem
  */
 class BOrderPaymentType extends BActiveRecord
 {
@@ -30,6 +32,13 @@ class BOrderPaymentType extends BActiveRecord
     return array(
       array('name', 'required'),
       array('notice, position, visible', 'safe'),
+    );
+  }
+
+  public function relations()
+  {
+    return array(
+      'items' => array(self::HAS_MANY, 'BOrderPaymentTypeItem', 'order_delivery_type_id'),
     );
   }
 

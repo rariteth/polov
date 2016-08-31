@@ -33,6 +33,8 @@
           <legend class="h1">Выберите вариант доставки</legend>
           <?php echo $form->getDeliveryForm()->renderElement('delivery_type_id');?>
 
+          <?php //echo $form->getDeliveryForm()->renderElement('delivery_type_item_id');?>
+
           <div class="address-field">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
           </div>
@@ -86,12 +88,7 @@
       var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
       var deliverySelf = <?php echo OrderDeliveryType::SELF_DELIVERY?>;
       var deliveryRegion = <?php echo OrderDeliveryType::DELIVERY_REGION?>;
-      var delivery = <?php echo CJavaScript::encode(array(
-          OrderDeliveryType::DELIVERY_MOSCOW,
-          OrderDeliveryType::DELIVERY_MOSCOW_REGION,
-          OrderDeliveryType::DELIVERY_REGION
-        ))?>;
-
+      var delivery = <?php echo CJavaScript::encode(OrderDeliveryType::getAddressAvailableList())?>;
       var deliveryData = <?php echo OrderDeliveryType::getJsonDeliveryData();?>;
       var currencySuffix = ' <span class="s16 grey">руб.</span>';
 

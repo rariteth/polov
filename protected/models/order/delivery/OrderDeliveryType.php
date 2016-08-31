@@ -9,9 +9,7 @@
 
 /**
  * Class OrderDeliveryType
- *
  * @method static OrderDeliveryType model(string $className = __CLASS__)
- *
  * @property int $id
  * @property string $name
  * @property int $position
@@ -22,6 +20,7 @@
  * @property string $free_delivery_price_limit
  * @property bool $always_free_delivery
  * @property bool $visible
+ * @property OrderDeliveryTypeItem[] $childrenItems
  */
 class OrderDeliveryType extends FActiveRecord
 {
@@ -33,6 +32,10 @@ class OrderDeliveryType extends FActiveRecord
 
   const DELIVERY_REGION = 4;
 
+  const DELIVERY_FAST = 5;
+
+  public $order_delivery_type_id;
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -43,6 +46,23 @@ class OrderDeliveryType extends FActiveRecord
       'params' => [
         ':visible' => '1',
       ],
+    ];
+  }
+
+  public function regionScope()
+  {
+    if( isset(Yii::app()->location) && !Yii::app()->location->isMoscow() )
+    {
+      $this->getDbCriteria()->addInCondition('id', [self::DELIVERY_REGION]);
+    }
+
+    return $this;
+  }
+
+  public function relations()
+  {
+    return [
+      'childrenItems' => [self::HAS_MANY, 'OrderDeliveryTypeItem', 'order_delivery_type_id']
     ];
   }
 
@@ -75,12 +95,35 @@ class OrderDeliveryType extends FActiveRecord
   {
     $html = '<span class="bb item--name">'.$this->name.'</span>';
     $html .= ViewHelper::replace($this->short_text, array('price' => PriceHelper::price($this->price, ' руб.')));
-    $html .= '<a href="#delivery-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';
-    $html .= '<div class="popup mobile-full-size-popup js-popup" id="delivery-popup-'.$this->id.'">
+
+    if( !empty($this->notice) )
+    {
+      $html .= '<a href="#delivery-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';
+      $html .= '<div class="popup mobile-full-size-popup js-popup" id="delivery-popup-'.$this->id.'">
               <span class="popup--close js-popup-close"></span><div class="s18 bb uppercase m15 popup--caption">'.$this->name.'</div>
               <div class="text-container normal-m s14">'.$this->notice.'</div></div>';
+    }
 
     return $html;
+  }
+
+  public function getChildrenForm()
+  {
+    if( empty($this->childrenItems) )
+      return '';
+
+    return Yii::app()->controller->widget('FormInputWidget', [
+      'attribute' => 'order_delivery_type_id',
+      'model' => $this,
+      'coreType' => 'radiolist',
+      'options' => [
+        'template' => '<div class="radio-field">{input}{label}</div>',
+        'attributeValue' => 'id',
+        'attributeLabel' => 'name'
+      ],
+      'elementItems' => $this->childrenItems,
+    ], true);
+    //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
   }
 
   /**
@@ -90,12 +133,23 @@ class OrderDeliveryType extends FActiveRecord
   {
     $orderPrice = Yii::app()->controller->basket->getSum();
 
-    return CJSON::encode(CHtml::listData(self::model()->findAll(), 'id', function(OrderDeliveryType $deliveryType) use($orderPrice) {
+    return CJSON::encode(CHtml::listData(self::model()->findAll(), 'id', function (OrderDeliveryType $deliveryType) use ($orderPrice)
+    {
       return array(
         'price' => floatval($deliveryType->price),
         'minimalPrice' => floatval($deliveryType->minimal_price),
         'freeDeliveryPrice' => $deliveryType->isFreeDelivery($orderPrice) ? 'free' : floatval($deliveryType->free_delivery_price_limit),
       );
     }));
+  }
+
+  public static function getAddressAvailableList()
+  {
+    return [
+      self::DELIVERY_MOSCOW,
+      self::DELIVERY_MOSCOW_REGION,
+      self::DELIVERY_REGION,
+      self::DELIVERY_FAST
+    ];
   }
 }

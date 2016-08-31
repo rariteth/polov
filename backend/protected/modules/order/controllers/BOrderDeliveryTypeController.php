@@ -7,9 +7,14 @@
  */
 class BOrderDeliveryTypeController extends BController
 {
-  public $position = 70;
+  public $position = 20;
 
   public $name = 'Доставка';
 
   public $modelClass = 'BOrderDeliveryType';
+
+  public function getModelsAllowedForSave()
+  {
+    return ['items' => 'BOrderDeliveryTypeItem'];
+  }
 }

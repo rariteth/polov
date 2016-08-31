@@ -17,6 +17,8 @@
  */
 class OrderDelivery extends FActiveRecord
 {
+  public $delivery_type_item_id;
+
   public function rules()
   {
     return array(

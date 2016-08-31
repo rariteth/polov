@@ -1487,6 +1487,10 @@
       height: 2.65rem;
     }
 
+    @media only screen and (max-width: $small-mobile-width) {
+      height: 3rem;
+    }
+
     .service-page & {
       @media only screen and (max-width: $small-mobile-width) {
         font-size: 1.11rem;

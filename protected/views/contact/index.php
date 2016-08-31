@@ -11,10 +11,16 @@
   </div>
 </div>
 
+<div class="wrapper level-1-paddings categories-list normal-m not-mobile">
+  <?php foreach($models as $i => $model) { ?>
+    <a href="#city-<?php echo $i?>" class="js-scroll-to" data-offset="-10"><?php echo $model->name?></a>
+  <?php } ?>
+</div>
+
 <script src="http://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 
 <?php foreach($models as $i => $model) { ?>
-<div class="contact-wrap">
+<div class="contact-wrap" id="city-<?php echo $i?>">
   <div class="wrapper level-1-paddings">
     <div class="h1 bb normal-m"><?php echo $model->name?></div>
   </div>

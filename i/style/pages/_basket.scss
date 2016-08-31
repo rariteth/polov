@@ -372,6 +372,10 @@
       padding: .35em 0 .35em 50px;
       position: relative;
 
+      @media only screen and (max-width: $small-mobile-width) {
+        font-size: .88rem;
+      }
+
       &:before {
         content: '';
         display: block;
@@ -411,6 +415,30 @@
       font-size: 1.33rem;
       line-height: 0;
       margin: 0 .5rem;
+
+      @media only screen and (max-width: $small-mobile-width) {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    #payment {
+      .radio-field .item--name {
+        max-width: calc(100% - 74px);
+
+        + a {
+          float: right;
+        }
+      }
+    }
+  }
+
+  #terms {
+    .errorMessage {
+      background: transparent;
+      color: $red;
+      padding: 5px 0;
     }
   }
 
@@ -649,5 +677,13 @@
     span {
       font-size: 23px;
     }
+  }
+}
+
+.promo-code-hint {
+  margin-top: 5px;
+
+  @media only screen and (max-width: $mobile-width) {
+    font-size: 14px;
   }
 }

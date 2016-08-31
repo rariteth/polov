@@ -64,7 +64,17 @@
 
   <div class="not-avail-buttons" style="display: none">
     <div class="product-card--buttons group half-m">
-      <a class="btn blue-btn h70btn wide-btn s20 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);">Сообщить о поступлении</a>
+      <a class="btn blue-btn h70btn wide-btn s20 light not-empty-validation js-overlay" href="#wait-incoming-popup" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);">Сообщить о поступлении</a>
     </div>
   </div>
+
+  <div class="popup" id="wait-incoming-popup">
+    <span class="popup--close js-popup-close"></span>
+    <div class="uppercase bb normal-m">Сообщить о поступлении</div>
+    <div class="s12 normal-m">
+      <?php echo $this->textBlockRegister('Текст в попапе сообщить о поступлении');?>
+    </div>
+    <?php echo $this->getWaitIncomingForm()->render();?>
+  </div>
+
 <?php }?>

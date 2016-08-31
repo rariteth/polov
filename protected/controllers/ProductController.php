@@ -14,6 +14,7 @@
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
  * @mixin PaginationBehavior
+ * @mixin WaitIncomingFormBehavior
  */
 class ProductController extends FController
 {
@@ -48,6 +49,7 @@ class ProductController extends FController
         'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]]
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
+      'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior')
     ));
   }
 

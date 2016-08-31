@@ -243,6 +243,10 @@
           $(function () {
             $('.js-size-toggler .size').on('click', function() {
               $('.product-card--buttons .to-basket').data($(this).data());
+
+              // Собщить о поступлении
+              if( $('#WaitIncoming_offer_id').length > 0 )
+                $('#WaitIncoming_offer_id').val($(this).data('id'));
             });
 
             $('.availability-popup').on('click', '.avail', function() {

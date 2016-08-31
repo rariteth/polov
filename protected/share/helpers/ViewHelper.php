@@ -257,16 +257,10 @@ class ViewHelper
     return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, $formData);
   }
 
-  public static function getOfferElement(ProductOffer $offer, $options = array(), $content)
+  public static function getOfferElement(ProductOffer $offer, $options = array(), $content = '')
   {
     $options['data-name'] = CHtml::encode($offer->getShortName());
     $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
-
-    /*Yii::app()->clientScript->registerScript("selectOfferScript", "
-      $('.js-offer-element').on('click', function(e) {
-        $('.product-card--active-size').text($('<textarea />').html($(this).data('name')).text());
-      });
-    ");*/
 
     return CHtml::tag('span', $options, $content);
   }
@@ -464,6 +458,37 @@ class ViewHelper
 
     if( count($subgroupList) == 1 && empty(key($subgroupList)) )
       return true;
+
+    return false;
+  }
+
+  public static function getAmountDetails(RemainderList $remainderList, $offer)
+  {
+    $allWarehousesAvailableAmount = 0;
+    $shopsAvailableAmount = 0;
+    foreach($remainderList->getWarehouses() as $warehouse)
+    {
+      if( $amount = $remainderList->getAmount($warehouse, $offer) )
+      {
+        $allWarehousesAvailableAmount++;
+        if( $warehouse->isShowOnUserTable() )
+          $shopsAvailableAmount++;
+      }
+    }
+
+    return [
+      'allWarehousesAvailableAmount' => $allWarehousesAvailableAmount,
+      'shopsAvailableAmount' => $shopsAvailableAmount,
+    ];
+  }
+
+  public static function isSetNamePart(RemainderList $remainderList, $part)
+  {
+    foreach($remainderList->getOffers() as $offer)
+    {
+      if( !empty($offer->getShortNamePart(2)) )
+        return true;
+    }
 
     return false;
   }

@@ -9,7 +9,6 @@
  * @var Product $product
  */
 ?>
-
 <div class="product-card--main-info tabs js-tabs">
   <ul class="tabs-nav">
     <li><a href="#sizes-tab-1">Куплю с доставкой</a></li>
@@ -162,7 +161,7 @@
                 <div class="product-card--sizes js-size-toggler">
                   <?php foreach($model->getOffers() as $offer) { ?>
                     <?php if( empty($offer->getShortName()) ) continue;?>
-                    <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size js-offer-element'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
+                    <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size'), '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
                   <?php } ?>
                 </div>
 
@@ -193,7 +192,11 @@
                       <div class="group credit-info text-center">
                         <div class="item one-item">
                           <?php if( $model->isCreditAvailable() ) { ?>
-                            <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span></div>
+                            <div class="btn credit-btn css-tooltip"
+                                 data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
+                              <span class="inner">Кредит</span>
+                              <span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span>
+                            </div>
                           <?php } ?>
                         </div>
 
@@ -227,72 +230,7 @@
               </div>
 
               <div class="tabs-panel" id="sizes-tab-2">
-                <table class="product-card--sizes table-view js-size-toggler">
-                  <tr>
-                    <th>Рама</th>
-                    <th>Рост</th>
-                    <th>Наличие</th>
-                    <th class="extra">Самовывоз</th>
-                    <th></th>
-                  </tr>
-                  <tr>
-                    <td class="bb">24"</td>
-                    <td>(197-207 см)</td>
-                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
-                    <td class="text-center extra"><span class="icon-yes"></span></td>
-                    <td><span class="size"></span></td>
-                  </tr>
-                  <tr>
-                    <td class="bb">22"</td>
-                    <td>(185-200 см)</td>
-                    <td><a href="#availability-popup" class="js-overlay">в 2-х магазинах</a></td>
-                    <td class="text-center extra"><span class="icon-yes"></span></td>
-                    <td><span class="size"></span></td>
-                  </tr>
-                  <tr>
-                    <td class="bb">20"</td>
-                    <td>(175-190 см)</td>
-                    <td>Нет в наличии</td>
-                    <td class="text-center extra"><span class="icon-no"></span></td>
-                    <td><span class="size disabled"></span></td>
-                  </tr>
-                  <tr>
-                    <td class="bb">18"</td>
-                    <td>(165-180 см)</td>
-                    <td>Нет в наличии</td>
-                    <td class="text-center extra"><span class="icon-no"></span></td>
-                    <td><span class="size disabled"></span></td>
-                  </tr>
-                  <tr>
-                    <td class="bb">17"</td>
-                    <td>(155-170 см)</td>
-                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
-                    <td class="text-center extra"><span class="icon-yes"></span></td>
-                    <td><span class="size"></span></td>
-                  </tr>
-                  <tr>
-                    <td class="bb">16"</td>
-                    <td>(145-160 см)</td>
-                    <td><a href="#availability-popup" class="js-overlay">в 4-х магазинах</a></td>
-                    <td class="text-center extra"><span class="icon-yes"></span></td>
-                    <td><span class="size"></span></td>
-                  </tr>
-                </table>
-
-                <div class="avail-buttons">
-                  <div class="product-card--buttons group half-m">
-                    <a class="btn blue-btn h70btn wide-btn s34 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);" data-not-added-text="Забронировать" data-added-text="Забронировано">Забронировать*</a>
-                  </div>
-                  <div class="product-card--buttons wide s12">
-                    <span class="blue s30 reserv-hint">*</span> Бронь снимается через 20 минут после назначенного времени
-                  </div>
-                </div>
-
-                <div class="not-avail-buttons" style="display: none">
-                  <div class="product-card--buttons group half-m">
-                    <a class="btn blue-btn h70btn wide-btn s20 light not-empty-validation to-basket" href="#" data-action-no-valid="$(&quot;.product-card--active-size&quot;).text(&quot;Выберите размер&quot;);">Сообщить о поступлении</a>
-                  </div>
-                </div>
+                <?php $this->renderPartial('one/_shop_available', $_data_);?>
               </div>
             </div>
           <?php }?>
@@ -318,14 +256,9 @@
     </div>
   </div>
 
-  <div class="find-cheaper-block not-mobile">
-    <div class="s14 bb">Видели товар дешевле?</div>
-
-    <div class="s12">
-      Отправьте ссылку на данный товар. У конкурента будет цена ниже &mdash; вернем разницу!
-      Промокод будет отправлен на телефон и e-mail.
+  <?php if( $text = $this->textBlockRegister('Видели товар дешевле?', '') ) {?>
+    <div class="find-cheaper-block not-mobile">
+      <?php echo $text;?>
     </div>
-
-    <a href="" class="s14">Правила</a>
-  </div>
+  <?php }?>
 </div>

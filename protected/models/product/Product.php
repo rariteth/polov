@@ -331,7 +331,7 @@ class Product extends FActiveRecord
       if( !$withOwner )
         $criteria->compare('t.id', '<>'.$this->id);
 
-      $this->colorDataProvider = $this->getCommonAssociation('color', true)->getList($criteria)->getDataProvider();
+      $this->colorDataProvider = $this->getCommonAssociation('color')->getList($criteria)->getDataProvider();
     }
 
     return $this->colorDataProvider;
@@ -349,7 +349,7 @@ class Product extends FActiveRecord
       /**
        * @var Product $product
        */
-      $dataProvider = $this->getCommonAssociation('year', true)->getList()->getDataProvider();
+      $dataProvider = $this->getCommonAssociation('year_association')->getList()->getDataProvider();
       foreach($dataProvider->getData() as $product)
       {
         if( empty($product->year) )

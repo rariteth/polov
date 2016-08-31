@@ -106,11 +106,14 @@
         <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
           <?php echo ViewHelper::getFastOrderButton($data)?>
         <?php }?>
-        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr js-basket-button', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
       <?php if( $data->isCreditAvailable() ) { ?>
       <div class="product-details--buttons">
-        <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк."><span class="inner">Кредит</span><span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></span></div>
+        <div class="btn credit-btn css-tooltip" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
+          <?php echo $this->basket->buttonOnCredit('Кредит', ['class' => 'inner'],  '.vertical-group .js-basket-button');?>
+          <span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.')?></span>
+        </div>
         <?php /*<a href="#" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>*/?>
       </div>
       <?php } ?>

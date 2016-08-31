@@ -46,6 +46,8 @@ class FBasket extends FCollectionUI
 
   protected $templateId = 'template-{keyCollection}-';
 
+  protected $classOnCreditButton = 'js-on-credit-button';
+
   public function collectionItemSum($index = null)
   {
     $sum = 0;
@@ -145,6 +147,13 @@ class FBasket extends FCollectionUI
     return CHtml::link($text, '#', $htmlOptions);
   }
 
+  public function buttonOnCredit($content = 'Кредит', $htmlOptions = [], $basketButtonSelector)
+  {
+    $htmlOptions['data-dependence-selector'] = $basketButtonSelector;
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => $this->classOnCreditButton]);
+    return CHtml::tag('span', $htmlOptions, $content);
+  }
+
   public function beginFastOrderPopup($htmlOptions = array())
   {
     $this->appendHtmlOption($htmlOptions, $this->fastOrderFormPopupId, 'id');
@@ -183,6 +192,7 @@ class FBasket extends FCollectionUI
     $this->registerScriptButtonFastOrderClose();
     $this->registerScriptButtonSubmitFastOrder();
     $this->registerScriptButtonRepeatOrder();
+    $this->registerScriptButtonOnCredit();
   }
 
   protected function registerScriptButtonFastOrder()
@@ -300,5 +310,15 @@ class FBasket extends FCollectionUI
         'data' : {'order-id' : $(this).data('order-id')}
       });
     });");
+  }
+
+  protected function registerScriptButtonOnCredit()
+  {
+    $this->registerScript("$('body').on('click', '.{$this->classOnCreditButton}', function(e){
+      e.preventDefault();
+      var selector = $(this).data('dependence-selector');
+      $(selector).data('onCredit', 1);
+      $(selector).trigger('click');
+    });", SClientScript::POS_LOAD);
   }
 }

@@ -178,7 +178,7 @@
                   <div class="extended-m">
                     <div class="group">
                       <?php echo ViewHelper::getCardBasketButton($model, array(
-                        'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn',
+                        'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn js-card-basket-button',
                         'href' => $this->createUrl('order/firstStep'),
                         'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
                       ))?>
@@ -194,7 +194,7 @@
                           <?php if( $model->isCreditAvailable() ) { ?>
                             <div class="btn credit-btn css-tooltip"
                                  data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
-                              <span class="inner">Кредит</span>
+                              <?php echo $this->basket->buttonOnCredit('Кредит', ['class' => 'inner'],  '.product-card--buttons .js-card-basket-button');?>
                               <span class="min-price"><?php echo PriceHelper::price($model->getCreditPrice(), ' руб.', '')?></span>
                             </div>
                           <?php } ?>

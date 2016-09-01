@@ -110,24 +110,6 @@ class ProductFilterBehavior extends SBehavior
       'borderRange' => 100,
     ));
 
-    $this->filter->addElement(array(
-      'id' => 'price_old',
-      'label' => 'Скидка',
-      'position' => 50,
-      'type' => 'checkbox',
-      'showOne' => true,
-      'itemLabels' => array('1' => 'Да'),
-    ));
-
-    $this->filter->addElement(array(
-      'id' => 'gift',
-      'label' => 'Подарок',
-      'position' => 60,
-      'type' => 'checkbox',
-      'showOne' => true,
-      'itemLabels' => array('1' => 'Да'),
-    ));
-
     $criteria = new CDbCriteria();
     $criteria->compare('t.selection', 1);
     $parameters = ProductParameterName::model()->search($criteria);
@@ -159,6 +141,27 @@ class ProductFilterBehavior extends SBehavior
           'variants' => $parameter->variants,
         ));
       }
+    }
+
+    if( $this->owner->action->id == 'selection')
+    {
+      $this->filter->addElement(array(
+        'id' => 'price_old',
+        'label' => 'Скидка',
+        'position' => 200,
+        'type' => 'checkbox',
+        'showOne' => true,
+        'itemLabels' => array('1' => 'Да'),
+      ));
+
+      $this->filter->addElement(array(
+        'id' => 'gift',
+        'label' => 'Подарок',
+        'position' => 210,
+        'type' => 'checkbox',
+        'showOne' => true,
+        'itemLabels' => array('1' => 'Да'),
+      ));
     }
 
     $this->filter->sortElements();

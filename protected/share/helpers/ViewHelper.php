@@ -506,7 +506,7 @@ class ViewHelper
 
     if( $offers = $model->getOffers(false) )
     {
-      if( !self::isSetNamePart($offers, 1) || !self::isSetNamePart($offers, 2) )
+      if( !self::isSetNamePart($offers, 1) && !self::isSetNamePart($offers, 2) )
         return false;
     }
 

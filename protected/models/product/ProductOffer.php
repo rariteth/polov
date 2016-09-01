@@ -12,6 +12,7 @@
  * @property string $price
  * @property string $price_old
  * @property string $sync_id
+ * @property integer $dump
  * @property Product|null $product
  *
  * @mixin FCollectionElementBehavior
@@ -132,6 +133,16 @@ class ProductOffer extends FActiveRecord
     }
 
     return $name;
+  }
+
+  public function isAvailable()
+  {
+    return $this->dump == 1;
+  }
+
+  public function isNotAvailable()
+  {
+    return $this->dump == 0;
   }
 
   /**

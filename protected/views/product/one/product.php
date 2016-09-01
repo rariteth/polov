@@ -153,7 +153,7 @@
 
     </div>
 
-    <?php $this->renderPartial('one/price_block/_card_price_block', $_data_);?>
+    <?php $this->renderPartial('one/price_block/_price_block', $_data_);?>
   </div>
 </div>
 

@@ -42,17 +42,27 @@
           <div class="tabs-content">
             <div class="tabs-panel" id="sizes-tab-1" style="display: block">
 
-              <?php $this->renderPartial('one/price_block/_select_size_for_delivery', $_data_);?>
-
-              <?php // <div class="s14 mm product-card--active-size"></div> ?>
-
-              <?php if( $model->isNotAvailable() ) {?>
-                <div class="text-center normal-m">
-                  <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
+              <?php if( $model->isAvailable() && $model->isSetOffers(false) ) {?>
+                <div class="product-card--sizes js-size-toggler">
+                  <?php foreach($model->getOffers(false) as $offer) { ?>
+                    <?php if( empty($offer->getShortName()) ) continue;?>
+                    <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size';?>
+                    <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
+                  <?php } ?>
                 </div>
               <?php }?>
 
-              <div class="product-card--buttons group">
+              <?php // <div class="s14 mm product-card--active-size"></div> ?>
+
+              <div class="text-center normal-m js-not-available-block" style="display: <?php  echo $model->isNotAvailable() ? 'block' : 'none'?>">
+                <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
+              </div>
+
+              <div class="product-card--buttons js-wait-incoming-block" style="display: <?php echo $model->isNotAvailable() ? 'block' : 'none'?>">
+                <a class="btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay" href="#wait-incoming-popup"><span>Сообщить о поступлении</span></a>
+              </div>
+
+              <div class="product-card--buttons group js-card-buttons-block">
                 <div class="extended-m">
                   <div class="group">
                     <?php echo ViewHelper::getCardBasketButton($model, array(
@@ -74,6 +84,37 @@
                 <?php } */ ?>
               </div>
 
+              <script type="text/javascript">
+                //<![CDATA[
+                document.addEventListener('DOMContentLoaded', function() {
+                  $(function () {
+                    $('.js-size-toggler .size').on('click', function() {
+                      $('.js-card-buttons-block .to-basket').data($(this).data());
+
+                      if( $(this).hasClass('disabled') ) {
+                        $('.js-card-buttons-block').hide();
+                        $('.js-not-available-block').show();
+                        $('.js-wait-incoming-block').show();
+                      }
+                      else {
+                        $('.js-card-buttons-block').show();
+                        $('.js-not-available-block').hide();
+                        $('.js-wait-incoming-block').hide();
+                      }
+
+                      // Собщить о поступлении
+                      if( $('#WaitIncoming_offer_id').length > 0 )
+                        $('#WaitIncoming_offer_id').val($(this).data('id'));
+                    });
+
+                    $('.availability-popup').on('click', '.avail', function() {
+                      $.overlayLoader(false, $(this).closest('.popup'));
+                    });
+                  });
+                });
+                //]]>
+              </script>
+
               <?php if( $model->isAvailable() ) {?>
                 <div class="product-card--main-info-bottom">
                   <div class="product-card--delivery-block">
@@ -88,9 +129,18 @@
 
             <?php if( $model->isAvailable() ) {?>
               <div class="tabs-panel" id="sizes-tab-2">
-                <?php $this->renderPartial('one/_shop_available', $_data_);?>
+                <?php $this->renderPartial('one/price_block/_select_size_for_shop', $_data_);?>
               </div>
             <?php }?>
+          </div>
+
+          <div class="popup" id="wait-incoming-popup">
+            <span class="popup--close js-popup-close"></span>
+            <div class="uppercase bb normal-m">Сообщить о поступлении</div>
+            <div class="s12 normal-m">
+              <?php echo $this->textBlockRegister('Текст в попапе сообщить о поступлении');?>
+            </div>
+            <?php echo $this->getWaitIncomingForm()->render();?>
           </div>
       </div>
     </div>

@@ -68,13 +68,4 @@
     </div>
   </div>
 
-  <div class="popup" id="wait-incoming-popup">
-    <span class="popup--close js-popup-close"></span>
-    <div class="uppercase bb normal-m">Сообщить о поступлении</div>
-    <div class="s12 normal-m">
-      <?php echo $this->textBlockRegister('Текст в попапе сообщить о поступлении');?>
-    </div>
-    <?php echo $this->getWaitIncomingForm()->render();?>
-  </div>
-
 <?php }?>

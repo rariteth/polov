@@ -188,8 +188,8 @@ class Product extends FActiveRecord
     if( !$filterNotAvailable )
       return $this->offers;
 
-    return array_filter($this->offers, function($value){
-      return $value->dump == 1;
+    return array_filter($this->offers, function(ProductOffer $value){
+      return $value->isAvailable();
     });
   }
 

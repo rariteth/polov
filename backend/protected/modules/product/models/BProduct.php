@@ -37,6 +37,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $category_id
  * @property integer $collection_id
  * @property string $sync_id
+ * @property string $found_cheaper
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BGiftsStatusBehavior
@@ -92,7 +93,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call, sale, special_price', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call, sale, special_price, found_cheaper', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
       array('notice, content, video, rating', 'safe'),
       array('price, price_old', 'numerical'),
@@ -208,6 +209,7 @@ class BProduct extends BActiveRecord
       'price_raw' => 'Цена',
       'sync_id' => '1с id',
       'popular' => 'Популярный',
+      'found_cheaper' => 'Найти дешевле',
 
       'status_call' => 'Статус звоните',
 

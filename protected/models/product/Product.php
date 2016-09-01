@@ -33,6 +33,7 @@
  * @property integer $action
  * @property integer $sale
  * @property integer $special_price
+ * @property integer $found_cheaper
  *
  * @property ProductPartition $partition
  * @property ProductSection $section

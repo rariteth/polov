@@ -146,9 +146,9 @@
     </div>
   </div>
 
-  <?php if( $text = $this->textBlockRegister('Видели товар дешевле?', '') ) {?>
+  <?php if( $model->found_cheaper ) {?>
     <div class="find-cheaper-block not-mobile">
-      <?php echo $text;?>
+      <?php echo $this->textBlockRegister('Видели товар дешевле?', '');?>
     </div>
   <?php }?>
 </div>

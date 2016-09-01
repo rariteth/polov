@@ -11,7 +11,7 @@
     align-items: center;
     padding-bottom: 33px;
 
-    @media only screen and (min-width: $small-notebook-width + 1px) {
+    // @media only screen and (min-width: $small-notebook-width + 1px) {
       // width: calc(50% - 9px);
       // @include flexinline;
       display: inline-flex;
@@ -26,13 +26,13 @@
       &:nth-child(2) ~ .brand {
         margin-top: 33px;
       }
-    }
+    // }
 
-    @media only screen and (max-width: $small-notebook-width) {
-                       // and (min-width: $small-mobile-width + 1px) {
-      @include flexbox;
-      width: 100%;
-    }
+    // @media only screen and (max-width: $small-notebook-width) {
+    //                    // and (min-width: $small-mobile-width + 1px) {
+    //   @include flexbox;
+    //   width: 100%;
+    // }
 
     // @media only screen and (max-width: $small-notebook-width) {
     //   ~ .brand {
@@ -40,9 +40,9 @@
     //   }
     // }
 
-    ~ .brand {
-      margin-top: 33px;
-    }
+    // ~ .brand {
+    //   margin-top: 33px;
+    // }
   }
 
   .brand--logo {
@@ -56,6 +56,7 @@
     img {
       margin: 0 15px;
       max-height: 90%;
+      max-width: calc(100% - 30px);
     }
   }
 

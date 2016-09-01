@@ -88,6 +88,7 @@
         <?php } ?>
       </div>
 
+      <?php /*
       <div class="product-card--shop-features not-mobile">
         <div class="feature">
           <div class="feature--icon">
@@ -119,7 +120,8 @@
           </div>
         </div>
       </div>
-
+       */ ?>
+      
       <?php $this->renderPartial('_remainders', array('data' => $model));?>
 
       <div class="product-card--action-buttons">

@@ -393,9 +393,14 @@
   a {
     display: block;
     @include size(38px);
+    @include borderbox;
 
     + a {
       margin-top: 10px;
+    }
+
+    &.active {
+      border: 2px dashed #006493;
     }
   }
 

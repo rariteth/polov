@@ -530,7 +530,7 @@ body.menu-is-visible {
   }
 
   @media only screen and (min-width: $mobile-width + 1px) {
-    @include position(absolute, 247px null null 0);
+    @include position(absolute, 270px null null 0);
     width: 100%;
     border-top: 1px solid #336c82;
     border-bottom: 1px solid #336c82;

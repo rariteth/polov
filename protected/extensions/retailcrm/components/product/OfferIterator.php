@@ -64,7 +64,7 @@ class OfferIterator extends CDataProviderIterator
       'productName' =>XmlHelper::escape($product->getHeader()),
       'picture' => $product->image ? Yii::app()->request->hostInfo.$product->image : '',
       'vendor' => isset($parent->category) ? $parent->category->name : '',
-      'quantity' => $product->dump == 1 ? 1000 : 0,
+      'quantity' => $product->dump == ProductDump::AVAILABLE ? 1000 : 0,
     );
 
     $offer['params'] = $this->getParameters($product, $product->getParameters());
@@ -86,7 +86,7 @@ class OfferIterator extends CDataProviderIterator
       'productName' =>XmlHelper::escape($product->getHeader()),
       'picture' => $product->image ? Yii::app()->request->hostInfo.$product->image : '',
       'vendor' => isset($product->category) ? $product->category->name : '',
-      'quantity' => $product->dump == 1 ? 1000 : 0,
+      'quantity' => $product->dump == ProductDump::AVAILABLE ? 1000 : 0,
     );
 
     $offer['params'] = $this->getParameters($product, $product->getParametersCard());

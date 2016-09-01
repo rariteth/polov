@@ -37,6 +37,8 @@ class FController extends CController
    */
   public $activeUrl = array();
 
+  public $pageSize;
+
   /**
    * @var bool
    */

@@ -10,8 +10,8 @@
  */
 ?>
 <?php if( !$model->getRemainderList()->isEmpty() ) {?>
-  <?php $isSetNamePartOne = ViewHelper::isSetNamePart($model->getRemainderList(), 1)?>
-  <?php $isSetNamePartTwo = ViewHelper::isSetNamePart($model->getRemainderList(), 2)?>
+  <?php $isSetNamePartOne = ViewHelper::isSetNamePart($model->getRemainderList()->getOffers(), 1)?>
+  <?php $isSetNamePartTwo = ViewHelper::isSetNamePart($model->getRemainderList()->getOffers(), 2)?>
   <table class="product-card--sizes table-view js-size-toggler">
     <tr>
       <?php if( $isSetNamePartOne ) {?><th>Рама</th><?php }?>

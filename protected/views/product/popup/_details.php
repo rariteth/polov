@@ -103,7 +103,7 @@
 
     <div class="vertical-group">
       <div class="product-details--buttons">
-        <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
+        <?php if( $data->isAvailable() ) {?>
           <?php echo ViewHelper::getFastOrderButton($data)?>
         <?php }?>
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr js-basket-button', 'href' => $this->createUrl('order/firstStep')))?>

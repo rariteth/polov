@@ -215,7 +215,7 @@ class ViewHelper
 
   protected static function getBasketButtonByType($type, Product $product, array $options, $buttonText)
   {
-    if( $product->dump == ProductDump::NOT_AVAILABLE )
+    if( $product->isNotAvailable())
     {
       $options['class'] = 'btn green-contour-btn h33btn w142btn s14 one-click-btn';
 
@@ -482,17 +482,36 @@ class ViewHelper
     ];
   }
 
-  public static function isSetNamePart(RemainderList $remainderList, $part)
+  /**
+   * @param ProductOffer[] $offers
+   * @param $part
+   *
+   * @return bool
+   */
+  public static function isSetNamePart($offers = [], $part)
   {
-    foreach($remainderList->getOffers() as $offer)
+    foreach($offers as $offer)
     {
-      if( !empty($offer->getShortNamePart(2)) )
+      if( !empty($offer->getShortNamePart($part)) )
         return true;
     }
 
     return false;
   }
 
+  public static function allowedShowTableSize(Product $model)
+  {
+    if( $model->isNotAvailable() || !$model->isSetOffers(false) )
+      return false;
+
+    if( $offers = $model->getOffers(false) )
+    {
+      if( !self::isSetNamePart($offers, 1) || !self::isSetNamePart($offers, 2) )
+        return false;
+    }
+
+    return true;
+  }
   /**
    * @return Product[]
    */

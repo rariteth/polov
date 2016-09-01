@@ -20,13 +20,13 @@ class FListViewPageSize extends CWidget
   public $template = '{label}&nbsp;{input}';
 
   /**
-   * @var string $defaultItem Первый элемент списка вместо lable
+   * @var string $defaultItem Первый элемент списка вместо label
    */
   public $defaultItem;
 
   public $defaultItemOptions = [
     'disabled' => true,
-    'selected' => true
+    'selected' => false
   ];
 
   public $postUrl;

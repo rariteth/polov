@@ -18,8 +18,6 @@
  */
 class ProductController extends FController
 {
-  public $pageSize = 24;
-
   /**
    * @var ProductSection используется для сортировки фльтра по брендам
    */
@@ -46,7 +44,8 @@ class ProductController extends FController
       ),
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]]
+        'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]],
+        'defaultIndex' => PaginationBehavior::IAS
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior')

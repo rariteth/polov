@@ -4,6 +4,12 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
+ * Пример подключения
+ * 'paginationBehavior' => array(
+ *   'class' => 'PaginationBehavior',
+ *   'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]],
+ *'   defaultIndex' => 0
+ * ),
  */
 /**
  * Class PaginationBehavior
@@ -19,6 +25,8 @@ class PaginationBehavior extends SBehavior
   const IAS = 'ias';
 
   public $pageSizeRange;
+
+  public $defaultIndex = 0;
 
   public function init()
   {
@@ -37,15 +45,17 @@ class PaginationBehavior extends SBehavior
   {
     $index = $this->getCurrentPageSizeIndex();
 
-    if( is_null($index) )
-      return $this->owner->getSettings('product_page_size', $this->owner->pageSize);
-
     return isset($this->pageSizeRange[$index]['size']) ? $this->pageSizeRange[$index]['size'] : $this->pageSizeRange[$index];
   }
 
   public function getCurrentPageSizeIndex()
   {
-    return Yii::app()->session->get($this->getKey());
+    $index = Yii::app()->session->get($this->getKey());
+
+    if( is_null($index) )
+      $index = $this->defaultIndex;
+
+    return $index;
   }
 
   /**
@@ -53,7 +63,7 @@ class PaginationBehavior extends SBehavior
    */
   public function isIas()
   {
-    return $this->getCurrentPageSizeIndex() == self::IAS;
+    return $this->getCurrentPageSizeIndex() === static::IAS;
   }
 
   protected function setPagination()

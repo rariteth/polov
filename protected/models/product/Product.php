@@ -379,4 +379,14 @@ class Product extends FActiveRecord
 
     return false;
   }
+
+  public function isNotAvailable()
+  {
+    return $this->dump == ProductDump::NOT_AVAILABLE;
+  }
+
+  public function isAvailable()
+  {
+    return !$this->isNotAvailable();
+  }
 }

@@ -121,7 +121,7 @@
         </div>
       </div>
        */ ?>
-      
+
       <?php $this->renderPartial('_remainders', array('data' => $model));?>
 
       <div class="product-card--action-buttons">

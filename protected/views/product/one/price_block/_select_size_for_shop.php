@@ -9,7 +9,7 @@
  * @var Product $product
  */
 ?>
-<?php if( !$model->getRemainderList()->isEmpty() ) {?>
+<?php if( $model->getRemainderList() && !$model->getRemainderList()->isEmpty() ) {?>
   <?php $isSetNamePartOne = ViewHelper::isSetNamePart($model->getRemainderList()->getOffers(), 1)?>
   <?php $isSetNamePartTwo = ViewHelper::isSetNamePart($model->getRemainderList()->getOffers(), 2)?>
   <table class="product-card--sizes table-view js-size-toggler">

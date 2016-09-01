@@ -613,12 +613,13 @@
 .basket-gifts {
   @include flexbox;
   flex-wrap: wrap;
-  padding-bottom: 2rem;
+  padding-bottom: 1rem;
 
   .gift {
     @include borderbox;
     width: 300px;
     margin-right: 17px;
+    margin-bottom: 17px;
     border: 6px solid $green;
     background: $white;
     text-align: center;

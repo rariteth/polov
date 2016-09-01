@@ -1368,6 +1368,12 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     &:not(.slider-filter) {
       width: 170px;
     }
+
+    .slider-tooltip {
+      float: left;
+      padding: 5px 20px !important;
+      margin: 16px 0 0 -18px !important;
+    }
   }
 
   @media only screen and (min-width: $small-mobile-width + 1px) {
@@ -1474,7 +1480,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .selection--video-link {
   display: inline-block;
-  @include position(absolute, 17px 20px null null);
+  @include position(absolute, 17px null null 190px);
   color: $white;
   text-decoration: none;
   border-bottom: 1px dashed $white;

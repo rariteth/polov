@@ -91,7 +91,7 @@ class ProductController extends FController
 
     $this->currentPartition = $modelPartition->id;
     $this->breadcrumbs = array(
-      'Бренды' => $this->createUrl('product/categories'),
+      'Бренды' => $this->createUrl('product/categories', ['partition' => $partition]),
       $modelCategory->name,
     );
 

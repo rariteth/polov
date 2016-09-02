@@ -660,26 +660,50 @@
   // Product card size choice
   // ------------------------
 
-  $('.js-size-toggler:not(.table-view) .size').click(function() {
-    $(this).addClass('active').siblings().removeClass('active');
-  });
+  $('body').on('changeCardSize', function(event, sendor, shopElement, type) {
 
-  $('.js-size-toggler.table-view .size').click(function() {
-    $(this).addClass('active').closest('tr').addClass('active')
-      .siblings().removeClass('active').find('.size').removeClass('active');
-  });
+    if( sendor.hasClass('disabled') ) {
+      $('.js-card-buttons-block').hide();
+      $('.js-not-available-block').show();
+      $('.js-wait-incoming-block').show();
+    }
+    else {
+      $('.js-card-buttons-block').show();
+      $('.js-not-available-block').hide();
+      $('.js-wait-incoming-block').hide();
+    }
 
-  $('.js-size-toggler .size').click(function() {
-    var $self = $(this),
-        $panel = $self.closest('.tabs-panel');
-
-    if ( $self.hasClass('disabled') ) {
+    var $panel = shopElement.closest('.tabs-panel');
+    if ( shopElement.hasClass('disabled') ) {
       $panel.find('.avail-buttons').stop(true, true).hide();
       $panel.find('.not-avail-buttons').stop(true, true).fadeIn();
     } else {
       $panel.find('.avail-buttons').stop(true, true).fadeIn();
       $panel.find('.not-avail-buttons').stop(true, true).hide();
     }
+
+    $('.js-card-buttons-block .to-basket').data(sendor.data());
+
+    // Собщить о поступлении
+    if( $('#WaitIncoming_offer_id').length > 0 )
+      $('#WaitIncoming_offer_id').val(sendor.data('id'));
+  });
+
+
+  $('.js-size-toggler:not(.table-view) .size').click(function() {
+    $(this).addClass('active').siblings().removeClass('active');
+    var shopElement = $('.js-size-toggler.table-view .size[data-id=' + $(this).data('id') + ']');
+    shopElement.addClass('active').closest('tr').addClass('active').siblings().removeClass('active').find('.size').removeClass('active');
+
+    $('body').trigger('changeCardSize', [$(this), shopElement, 'delivery']);
+  });
+
+  $('.js-size-toggler.table-view .size').click(function() {
+    $(this).addClass('active').closest('tr').addClass('active').siblings().removeClass('active').find('.size').removeClass('active');
+    var deliveryElement = $('.js-size-toggler:not(.table-view) .size[data-id=' + $(this).data('id') + ']');
+    deliveryElement.addClass('active').siblings().removeClass('active');
+
+    $('body').trigger('changeCardSize', [$(this), $(this), 'shop']);
   });
 
   $('.js-size-toggler.table-view tr').click(function(e) {
@@ -687,6 +711,10 @@
     $(this).find('.size').click();
   });
 
+  $('.js-basket-button-mirror').click(function(e){
+    e.preventDefault();
+    $('.js-card-buttons-block .to-basket').trigger('click');
+  });
 
   // More card params toggler
   // ------------------------

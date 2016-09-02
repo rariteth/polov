@@ -157,7 +157,7 @@ class ProductFilterBehavior extends SBehavior
       $this->filter->addElement(array(
         'id' => 'gift',
         'label' => 'Подарок',
-        'position' => 210,
+        'position' => 20,
         'type' => 'checkbox',
         'showOne' => true,
         'itemLabels' => array('1' => 'Да'),

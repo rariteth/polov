@@ -127,7 +127,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php if( $model->asa('modificationBehavior') ) $this->renderPartial('product.views.product.modification._modification_grid', $_data_)?>
 
-  <?php  if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
+  <?php if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
 
   <?php $this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Предложения'))?>
 
@@ -141,7 +141,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'discount');?>
 
-  <?php echo $form->checkBoxRow($model, 'dump');?>
+  <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
 
   <?php echo $form->checkBoxRow($model, 'xml');?>
 

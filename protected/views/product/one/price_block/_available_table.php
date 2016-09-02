@@ -40,4 +40,16 @@
       </table>
     </div>
   </div>
+
+  <script type="text/javascript">
+    //<![CDATA[
+    document.addEventListener('DOMContentLoaded', function() {
+      $(function () {
+        $('.availability-popup').on('click', '.avail', function() {
+          $.overlayLoader(false, $(this).closest('.popup'));
+        });
+      });
+    });
+    //]]>
+  </script>
 <?php  }?>

@@ -84,37 +84,6 @@
                 <?php } */ ?>
               </div>
 
-              <script type="text/javascript">
-                //<![CDATA[
-                document.addEventListener('DOMContentLoaded', function() {
-                  $(function () {
-                    $('.js-size-toggler .size').on('click', function() {
-                      $('.js-card-buttons-block .to-basket').data($(this).data());
-
-                      if( $(this).hasClass('disabled') ) {
-                        $('.js-card-buttons-block').hide();
-                        $('.js-not-available-block').show();
-                        $('.js-wait-incoming-block').show();
-                      }
-                      else {
-                        $('.js-card-buttons-block').show();
-                        $('.js-not-available-block').hide();
-                        $('.js-wait-incoming-block').hide();
-                      }
-
-                      // Собщить о поступлении
-                      if( $('#WaitIncoming_offer_id').length > 0 )
-                        $('#WaitIncoming_offer_id').val($(this).data('id'));
-                    });
-
-                    $('.availability-popup').on('click', '.avail', function() {
-                      $.overlayLoader(false, $(this).closest('.popup'));
-                    });
-                  });
-                });
-                //]]>
-              </script>
-
               <?php if( $model->isAvailable() ) {?>
                 <div class="product-card--main-info-bottom">
                   <div class="product-card--delivery-block">

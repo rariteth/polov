@@ -40,6 +40,9 @@ class DumpStatusManager
   {
     $this->setRemaindersData($criteria);
 
+    //to-do: Нельзя так делать для товаров у которых есть предложения
+    Yii::app()->db->commandBuilder->createUpdateCommand(DaoProductBehavior::PRODUCT_TABLE, array('dump' => 0), new CDbCriteria())->execute();
+
     if( !empty($this->availableProduct) )
       $this->updateRecords($this->availableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProductBehavior::PRODUCT_TABLE, 'dumpValue' => 1));
 
@@ -70,7 +73,7 @@ class DumpStatusManager
     $offerId = Arr::get($item, 'offer_sync_id');
     $productId = Arr::get($item, 'product_sync_id');
 
-    if( $item['amount'] )
+    if( $item['amount'] > 0 )
     {
       $this->availableOffers[$offerId] = $offerId;
       $this->availableProduct[$productId] = $productId;
@@ -103,7 +106,7 @@ class DumpStatusManager
   protected function setRemaindersData(CDbCriteria $criteria)
   {
     $remainderIterator = new ReminderIterator($criteria, DaoWarehousesBehaviors::REMAINDER_TABLE, 1000);
-    $remainderIterator->primaryKey = 'offer_sync_id';
+    $remainderIterator->primaryKey = null;
 
     foreach($remainderIterator as $item)
     {

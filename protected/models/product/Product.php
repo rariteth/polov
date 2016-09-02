@@ -323,16 +323,11 @@ class Product extends FActiveRecord
    * @return FActiveDataProvider
    * @throws CHttpException
    */
-  public function getColorDataProvider($withOwner = false)
+  public function getColorDataProvider()
   {
     if( is_null($this->colorDataProvider) )
     {
-      $criteria = new CDbCriteria();
-
-      if( !$withOwner )
-        $criteria->compare('t.id', '<>'.$this->id);
-
-      $this->colorDataProvider = $this->getCommonAssociation('color')->getList($criteria)->getDataProvider();
+      $this->colorDataProvider = $this->getCommonAssociation('color', true)->getList(new CDbCriteria())->getDataProvider();
     }
 
     return $this->colorDataProvider;

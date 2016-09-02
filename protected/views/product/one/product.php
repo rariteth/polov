@@ -140,9 +140,11 @@
           <div class="product-card--other-colors js-other-colors-carousel">
             <div class="product-card--other-colors-carousel">
               <div class="inner">
+                <?php $currentColorParameter = $model->getParameterByKey('color')?>
+                <?php $currentColor = isset($currentColorParameter->variant) ? $currentColorParameter->variant->id : null ?>
                 <?php foreach($model->getColorDataProvider()->getData() as $product) {?>
                   <?php if( $color = $product->getParameterByKey('color') ) {?>
-                    <a href="<?php echo $product->getUrl();?>" style="background: <?php echo $color->variant->notice?>" title="<?php echo $product->getHeader()?>"></a>
+                    <a href="<?php echo $product->getUrl();?>" class="<?php echo $color->variant->id == $currentColor ? 'active' : ''?>" style="background: <?php echo $color->variant->notice?>" title="<?php echo $product->getHeader()?>"></a>
                   <?php }?>
                 <?php }?>
               </div>

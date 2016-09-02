@@ -171,6 +171,12 @@
     $('.js-lazy-load-img').unveil(200);
   });
 
+  $DOCUMENT.on('iasRender', function() {
+    console.log('test');
+    $('.js-lazy-load-img').unveil(200);
+  });
+
+
   $('.js-lazy-load-img').unveil(200);
 
   if ( IS_MOBILE_WIDTH() ) {

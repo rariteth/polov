@@ -1,5 +1,6 @@
 /**
  * Created by tatarinov on 29.08.16.
+ * Событиея: iasRender
  */
 ;(function($, undefined) {
   'use strict';
@@ -87,6 +88,7 @@
 
       this.ias.on('rendered', function() {
         $(plugin.config.iasOptions.item).not(plugin.config.productDummySelector).prevAll(plugin.config.productDummySelector).remove();
+        $('body').trigger('iasRender');
       })
     },
 

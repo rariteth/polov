@@ -191,17 +191,6 @@ class ProductController extends FController
     $this->renderPage([$model], $criteria);
   }
 
-  public function actionFavorites()
-  {
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.id', $this->favorite->getIds());
-
-    $model = new stdClass();
-    $model->name = 'Избранное';
-
-    $this->renderPage([$model], $criteria);
-  }
-
   public function actionTypePopup($typeId)
   {
     $typeModel = ProductType::model()->findByPk($typeId);

@@ -131,7 +131,7 @@ class MenuBuilder
       1000 => array(
         'label' => 'Избранное',
         'itemOptions' => array('class' => 'only-small-mobile fav-link'),
-        'url' => '',
+        'url' => array('favorite/index'),
       )
     ));
 

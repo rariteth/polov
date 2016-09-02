@@ -15,7 +15,17 @@ class FavoriteController extends FController
 
   public function actionIndex()
   {
-    $this->forward('basket/ajax');
+    $productList = $this->favorite->getList();
+
+    if( Yii::app()->request->isAjaxRequest )
+    {
+      $this->renderPartial('favorite', ['dataProvider' => $productList->getDataProvider()]);
+      $this->forward('basket/ajax');
+    }
+    else
+    {
+      $this->render('favorite', ['dataProvider' => $productList->getDataProvider()]);
+    }
   }
 
   public function actionMergeWithBasket()

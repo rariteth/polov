@@ -20,7 +20,7 @@ class SearchController extends FController
       $dataSearch = $this->getData($this->query);
     }
 
-    return $this->render('search', array('data' => $dataSearch, 'query' => htmlspecialchars($this->query)));
+    $this->render('search', array('data' => $dataSearch, 'query' => htmlspecialchars($this->query)));
   }
 
   public function actionPredictive()

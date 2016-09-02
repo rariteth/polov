@@ -257,6 +257,7 @@ class MenuBuilder
         $menu[$item['type_id']]['ajaxUrl'] = Yii::app()->controller->createUrl('product/typePopup', array('typeId' => $item['type_id']));
 
         $criteria = new CDbCriteria();
+        $criteria->distinct = true;
         $criteria->compare('a.type_id', $item['type_id']);
         $criteria->compare('a.visible', 1);
         $criteria->compare('t.visible', 1);

@@ -9,6 +9,7 @@
  * @property integer $id
  * @property string $param_id
  * @property string $name
+ * @property string $hint
  * @property string $position
  * @property string $url
  * @property string $notice

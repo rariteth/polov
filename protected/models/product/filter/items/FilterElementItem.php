@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
- *
  * @property string $amount
  * @property string $label
  * @property string $name
@@ -35,6 +34,8 @@ class FilterElementItem extends CComponent
    */
   protected $parent;
 
+  protected $hint;
+
   public function getFilter()
   {
     return $this->parent->parent;
@@ -58,6 +59,16 @@ class FilterElementItem extends CComponent
   public function setParent($parent)
   {
     $this->parent = $parent;
+  }
+
+  public function getHint()
+  {
+    return $this->hint;
+  }
+
+  public function setHint($hint)
+  {
+    $this->hint = $hint;
   }
 
   public function getParent()
@@ -129,16 +140,6 @@ class FilterElementItem extends CComponent
     return $this->popularPosition > 0 && $this->popularPosition < self::POPULAR_THRESHOLD;
   }
 
-  public function render($template = '{input}&nbsp;{label}', $inputOptions = array(), $labelOptions = array())
-  {
-    $html = ViewHelper::replace($template, array(
-      'input' => $this->renderInput($inputOptions),
-      'label' => $this->renderLabel($labelOptions)
-    ));
-
-    echo $html;
-  }
-
   public function renderRemoveButton($content, $htmlOptions = array())
   {
     $htmlOptions['id'] = 'remove_'.$this->cssId;
@@ -146,6 +147,29 @@ class FilterElementItem extends CComponent
     $htmlOptions['data-remove'] = $this->cssId;
 
     echo CHtml::link($content, '#', $htmlOptions);
+  }
+
+  /**
+   * Переменные шаблона {input} {label} {beginLabel} {labelTitle} {endLabel} {hint}
+   *
+   * @param string $template
+   * @param array $inputOptions
+   * @param array $labelOptions
+   * @param string $hintTemplate
+   */
+  public function render($template = '{input}&nbsp;{label}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    $html = ViewHelper::replace($template, [
+      'input' => $this->renderInput($inputOptions),
+      'label' => CHtml::label($this->getLabel(), $this->cssId, $labelOptions),
+      'beginLabel' => CHtml::tag('label', CMap::mergeArray($labelOptions, ['for' => $this->cssId]), false, false),
+      'labelTitle' => $this->getLabel(),
+      'endLabel' => CHtml::closeTag('label'),
+      'hint' => $this->renderHint($hintTemplate),
+      'amount' => $this->amount
+    ], true);
+
+    echo $html;
   }
 
   protected function renderInput($htmlOptions = array())
@@ -158,8 +182,13 @@ class FilterElementItem extends CComponent
     return CHtml::checkBox($this->name, $this->isSelected(), $htmlOptions);
   }
 
-  protected function renderLabel($htmlOptions = array())
+  protected function renderHint($hitTemplate = '')
   {
-    return CHtml::label($this->getLabel(), $this->cssId, $htmlOptions);
+    if( !($hint = $this->getHint()) )
+      return '';
+
+    return ViewHelper::replace($hitTemplate, [
+      'hint' => $hint
+    ]);
   }
 }

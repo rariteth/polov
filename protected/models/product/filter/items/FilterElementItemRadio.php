@@ -7,10 +7,14 @@
  */
 class FilterElementItemRadio extends FilterElementItem
 {
-  public function render()
+  protected function renderInput($htmlOptions = array())
   {
-    echo CHtml::radioButton($this->name, $this->isSelected(), array('id' => $this->cssId, 'value' => $this->id, 'class' => 'hidden'));
-    echo '&nbsp;';
-    echo CHtml::label($this->getLabel(), $this->cssId);
+    $htmlOptions = CMap::mergeArray($htmlOptions, array(
+      'id' => $this->cssId,
+      'value' => $this->id,
+      'class' => 'hidden'
+    ));
+
+    return CHtml::radioButton($this->name, $this->isSelected(), $htmlOptions);
   }
 }

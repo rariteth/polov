@@ -10,11 +10,11 @@
  * echo $form->relatedItemsRow($model, 'steps', array(
  *   'position' => array('class' => 'span1'),
  *   'content' => array('class' => 'span8', 'label' => 'Текст'),
- *   'visible' => array('type' => 'checkbox'),
+ *   'visible' => array('tag' => 'checkbox'),
  *   'image' =>  array('tag' => 'image'),
  *   'coating_id' =>  array('tag' => 'dropdownlist', 'items' => CHtml::listData(BProductParamVariant::model()->findAllByAttributes(array('param_id' => self::COATING_ID)), 'id', 'name')),
  *   'value' =>  array('tag' => 'dropdownlist', 'defaultItem' => false, 'items' => array(1 => 'value 1', 2 => 'value 2'),
- *   'description' => array('type' => 'textarea'),
+ *   'description' => array('tag' => 'textarea'),
  *   'color' => array('tag' => 'color')
  *   'date' => array('tag' => 'date')
  *   'dateTime' => array('tag' => 'date', 'format' => 'dd.mm.yy 12:00:00')
@@ -155,7 +155,7 @@ class RelatedItemsWidget extends CWidget
           break;
 
           case 'textarea':
-            $options['class'] = isset($options['class']) ? $options['class'].' related-item-textarea' : '';
+            $options = Arr::mergeElement($options, ['class' => 'related-item-textarea']);
             echo CHtml::textArea($options['name'], $options['value'], $options);
           break;
 
@@ -181,18 +181,24 @@ class RelatedItemsWidget extends CWidget
             echo CHtml::colorField('color', $options['value'], array('class' => 'input-color', ''));
             $tag = 'input';
             $options['style'] = 'width: 70px';
+            echo CHtml::tag($tag, $options);
+          break;
+
+          case 'checkbox':
+            $options['type'] = 'checkbox';
+            $options['value'] = CheckBoxBehavior::CHECKED_VALUE;
+            if( !empty($element->$attribute) )
+              $options['checked'] = 'checked';
+            echo CHtml::tag('input', $options);
+          break;
 
           case 'input':
-            $options['type'] = Arr::get($options, 'type', $type);
-
-            if( $options['type'] == 'checkbox' )
-            {
-              $options['value'] = CheckBoxBehavior::CHECKED_VALUE;
-              if( !empty($element->$attribute) )
-                $options['checked'] = 'checked';
-            }
+            $options['type'] = 'input';
+            echo CHtml::tag('input', $options);
+          break;
 
           default:
+            $options['type'] = Arr::get($options, 'type', $type);
             echo CHtml::tag($tag, $options);
         }
       }

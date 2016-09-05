@@ -32,6 +32,7 @@ class FilterElementParameter extends FilterElementCheckbox
       {
         $this->items[$variant->id]->notice = $variant->notice;
         $this->items[$variant->id]->setPopularPosition($variant->position);
+        $this->items[$variant->id]->setHint($variant->hint);
       }
     }
   }

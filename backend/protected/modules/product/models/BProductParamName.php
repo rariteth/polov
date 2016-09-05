@@ -189,23 +189,26 @@ class BProductParamName extends BActiveRecord
       case 'color':
         $config = array(
           'position' => array('class' => 'span1'),
-          'name',
+          'name' => array('class' => 'span2'),
           'notice' => array('label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'),
+          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
         );
         break;
 
       case 'url':
         $config = array(
           'position' => array('class' => 'span1'),
-          'name',
+          'name' => array('class' => 'span2'),
           'notice' => array('label' => 'Url'),
+          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
         );
         break;
 
       default:
         $config = array(
           'position' => array('class' => 'span1'),
-          'name'
+          'name'  => array('class' => 'span2'),
+          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
         );
     }
 

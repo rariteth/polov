@@ -15,6 +15,8 @@
 
 <body>
 
+<?php $this->widget('FlashMessageWidget')?>
+
 <div id="structure">
 
   <?php $this->renderOverride('header');?>

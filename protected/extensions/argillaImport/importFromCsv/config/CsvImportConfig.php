@@ -10,6 +10,10 @@ Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.aggregate.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
+
 class CsvImportConfig extends AbstractImportConfig
 {
   public function createAggregatorConfig()
@@ -58,10 +62,5 @@ class CsvImportConfig extends AbstractImportConfig
     $readerConfig->setSkipTopRowAmount(1);
 
     return $readerConfig;
-  }
-
-  public function getImportType()
-  {
-    return ImportCreator::FROM_CSV;
   }
 }

@@ -62,8 +62,7 @@ class CatalogImport
 
   protected function createArgillaData()
   {
-    $importManager = new ImportManager($this->logger);
-    $importManager->createImport(ImportCreator::FROM_TEMPORARY_TABLES);
+    $importManager = new ImportManager(new ImportFromTempTable($this->logger));
     $importManager->run();
   }
 }

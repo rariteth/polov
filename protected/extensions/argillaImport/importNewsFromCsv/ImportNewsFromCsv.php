@@ -5,14 +5,15 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.extensions.argillaImport.importFromCsv.components.aggregate.*');
-Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
-
-Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*');
+Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.config.CsvNewsImportConfig');
 
 class ImportNewsFromCsv extends AbstractImport
 {
+  protected function createConfig()
+  {
+    return new CsvNewsImportConfig($this->logger);
+  }
+
   protected function createWriter()
   {
     $clear = new ClearTable($this->logger);

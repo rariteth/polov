@@ -81,7 +81,13 @@ class ImportImageFromCsvTest extends CDbTestCase
     $this->daoImage = new DaoProductImageBehavior();
     $this->daoImage->init();
 
-    $this->import = new ImportManager(new TestCsvImageImportConfig($this->logger));
+    $importConfig = new TestCsvImageImportConfig($this->logger);
+    $mock = $this->getMock('ImportImageFromCsv', ['createConfig'], [$this->logger]);
+    $mock->expects($this->once())->method('createConfig')->will(
+      $this->returnValue($importConfig)
+    );
+    $this->import = new ImportManager($mock);
+
     parent::setUp();
   }
 

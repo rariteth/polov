@@ -99,8 +99,13 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->logger = new DummyConsoleFileLogger('test.log');
 
     $importConfig = new TempTableImportConfig($this->logger);
+    $mock = $this->getMock('ImportFromTempTable', ['createConfig'], [$this->logger]);
+    $mock->expects($this->once())->method('createConfig')->will(
+      $this->returnValue($importConfig)
+    );
+
     $importConfig->init();
-    $this->importManager = new ImportManager($importConfig);
+    $this->importManager = new ImportManager($mock);
 
     foreach(array_keys($importConfig->getAggregatorConfig()->getAttributes(TempTableAggregatorConfig::ASSIGNMENT_CONF_SECTION)->getConfigAttributes()) as $value)
     {

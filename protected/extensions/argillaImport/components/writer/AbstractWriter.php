@@ -19,6 +19,14 @@ abstract class AbstractWriter extends AbstractLogClass implements InterfaceWrite
     $this->config = $config;
   }
 
+  /**
+   * @return AbstractWriterConfig $config
+   */
+  public function getConfig()
+  {
+    return $this->config;
+  }
+
   final public function writeData(array $data)
   {
     $preparedData = $this->prepareData($data);

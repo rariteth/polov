@@ -49,7 +49,6 @@ class CsvConfigurator
     if( !($configSections = $aggregator->getConfigSections()) )
       return;
 
-
     $configTemplate = '';
     if( !empty($this->fileName) )
       $configTemplate .= ';Кофиг создан по файлу '.$this->fileName.PHP_EOL.PHP_EOL;
@@ -77,5 +76,7 @@ class CsvConfigurator
     }
 
     file_put_contents($this->configFile, $configTemplate);
+
+    throw new WarningException('Создан конфигурационный файл '.$this->configFile);
   }
 }

@@ -49,9 +49,4 @@ class CsvImageImportConfig extends AbstractImportConfig
 
     return $readerConfig;
   }
-
-  public function getImportType()
-  {
-    return ImportCreator::IMAGE_BY_CSV;
-  }
 }

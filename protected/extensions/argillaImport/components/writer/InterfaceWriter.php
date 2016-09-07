@@ -11,6 +11,11 @@ interface InterfaceWriter
 
   public function setConfig(AbstractWriterConfig $config);
 
+  /**
+   * @return AbstractWriterConfig
+   */
+  public function getConfig();
+
   public function writeData(array $data);
 
   public function report();

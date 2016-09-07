@@ -38,9 +38,4 @@ class TestCsvImportConfig extends CsvImportConfig
 
     return $writerConfig;
   }
-
-  public function getImportType()
-  {
-    return ImportCreator::FROM_CSV;
-  }
 }

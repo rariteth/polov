@@ -94,7 +94,12 @@ class ImportOffersFromCsvTest extends CDbTestCase
     $this->logger = new DummyConsoleFileLogger('test.log');
 
     $this->importConfig = new TestCsvOfferImportConfig($this->logger);
-    $this->importManager = new ImportManager($this->importConfig);
+    $mock = $this->getMock('ImportOffersFromCsv', ['createConfig'], [$this->logger]);
+    $mock->expects($this->once())->method('createConfig')->will(
+      $this->returnValue($this->importConfig)
+    );
+
+    $this->importManager = new ImportManager($mock);
 
     parent::setUp();
   }

@@ -31,7 +31,7 @@ class ImportCommand extends LoggingCommand
 {
   public $loggingEnvironmentsByError = true;
 
-  public function actionIndex()
+  public function actionIndex($t)
   {
     //$this->importFrom1C();
 
@@ -43,7 +43,20 @@ class ImportCommand extends LoggingCommand
     //$this->importImages();
 
     //$this->importNews();
-    $this->importAssociation();
+    switch( $t )
+    {
+      case 'simple':
+        $this->simpleImport();
+      break;
+
+      case 'association':
+        $this->importAssociation();
+      break;
+
+      default:
+        echo 'Не правильный тип импорта '.$t.PHP_EOL;
+        echo 'Допустимые значения: simple, association'.PHP_EOL;
+    }
   }
 
   protected function importFrom1C()
@@ -57,7 +70,7 @@ class ImportCommand extends LoggingCommand
 
   protected function importFromTempTables()
   {
-    $import = new ImportManager(new TempTableImportConfig($this->logger));
+    $import = new ImportManager(new ImportFromTempTable($this->logger));
     $import->run();
   }
 
@@ -82,7 +95,7 @@ class ImportCommand extends LoggingCommand
     );
     $clearTable->clear();
 
-    $import = new ImportManager(new CsvImportConfig($this->logger));
+    $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();
   }
 
@@ -96,7 +109,7 @@ class ImportCommand extends LoggingCommand
     );
     $clearTable->clear();*/
 
-    $import = new ImportManager(new CsvOfferImportConfig($this->logger));
+    $import = new ImportManager(new  ImportOffersFromCsv($this->logger));
     $import->run();
   }
 
@@ -109,7 +122,7 @@ class ImportCommand extends LoggingCommand
     );
     $clearTable->clear();*/
 
-    $import = new ImportManager(new CsvImageImportConfig($this->logger));
+    $import = new ImportManager(new ImportImageFromCsv($this->logger));
     $import->run();
   }
 
@@ -120,7 +133,7 @@ class ImportCommand extends LoggingCommand
     Yii::import('frontend.extensions.argillaImport.importNewsFromCsv.components.*');
     Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
-    $import = new ImportManager(new CsvNewsImportConfig($this->logger));
+    $import = new ImportManager(new ImportNewsFromCsv($this->logger));
     $import->run();
   }
 
@@ -131,10 +144,18 @@ class ImportCommand extends LoggingCommand
     Yii::import('frontend.extensions.argillaImport.importAssociation.components.*');
     Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
-    $import = new ImportManager(new ImportAssociationConfig($this->logger));
+    $import = new ImportManager(new ImportAssociation($this->logger));
     $import->run();
 
     Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 0')->execute();
     Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 1 WHERE id IN (SELECT src_id FROM `{{association}}` WHERE dst = "BGift")')->execute();
+  }
+
+  protected function simpleImport()
+  {
+    Yii::import('frontend.extensions.argillaImport.importSimple.ImportSimple');
+
+    $import = new ImportManager(new ImportSimple($this->logger));
+    $import->run();
   }
 }

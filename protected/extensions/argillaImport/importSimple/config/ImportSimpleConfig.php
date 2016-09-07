@@ -1,0 +1,46 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.extensions.argillaImport.components.config.*');
+Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
+Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
+Yii::import('frontend.extensions.argillaImport.components.import.*');
+
+Yii::import('frontend.extensions.argillaImport.importSimple.*');
+Yii::import('frontend.extensions.argillaImport.importSimple.config.*');
+Yii::import('frontend.extensions.argillaImport.importSimple.components.*');
+
+class ImportSimpleConfig extends AbstractImportConfig
+{
+  public function createAggregatorConfig()
+  {
+    $aggregatorConfig = new SimpleAggregatorConfig();
+    //$aggregatorConfig->setGroutIndex(1);
+
+    return $aggregatorConfig;
+  }
+
+  public function createWriterConfig()
+  {
+    $writerConfig = new SimpleWriterConfig();
+    //$writerConfig->setUniqueAttribute('id');
+
+    return $writerConfig;
+  }
+
+  public function createReaderConfig()
+  {
+    $readerConfig = new CsvReaderConfig();
+    $readerConfig->setPartSize(1000);
+    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setImportDirectory('f/simple_csv');
+    $readerConfig->setHeaderRowIndex(1);
+    $readerConfig->setSkipTopRowAmount(1);
+
+    return $readerConfig;
+  }
+}

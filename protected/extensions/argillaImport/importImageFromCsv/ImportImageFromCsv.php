@@ -13,6 +13,11 @@ Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*')
 
 class ImportImageFromCsv extends AbstractImport
 {
+  protected function createConfig()
+  {
+    return new CsvImageImportConfig($this->logger);
+  }
+
   protected function createWriter()
   {
     return new CsvImageWriter($this->logger);

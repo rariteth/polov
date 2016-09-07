@@ -46,6 +46,6 @@ class AssociationWriter extends AbstractWriter
 
   public function report()
   {
-
+    $this->insertor->save(true);
   }
 }

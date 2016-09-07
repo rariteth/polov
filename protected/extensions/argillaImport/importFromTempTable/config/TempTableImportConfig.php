@@ -40,11 +40,6 @@ class TempTableImportConfig extends AbstractImportConfig
     $clearTable->clear();
   }
 
-  public function getImportType()
-  {
-    return ImportCreator::FROM_TEMPORARY_TABLES;
-  }
-
   public function createWriterConfig()
   {
     $writerConfig = new ProductWriterConfig();

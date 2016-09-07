@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.components.aggregate.*');
+Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
+Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*');
+
 Yii::import('frontend.extensions.argillaImport.components.config.*');
 Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
@@ -36,10 +41,5 @@ class CsvNewsImportConfig extends AbstractImportConfig
     $readerConfig->setSkipTopRowAmount(1);
 
     return $readerConfig;
-  }
-
-  public function getImportType()
-  {
-    return ImportCreator::NEWS_FROM_CSV;
   }
 }

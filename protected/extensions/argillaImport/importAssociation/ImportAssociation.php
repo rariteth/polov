@@ -5,11 +5,15 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importAssociation.components.*');
-Yii::import('frontend.extensions.argillaImport.importAssociation.config.*');
+Yii::import('frontend.extensions.argillaImport.importAssociation.config.ImportAssociationConfig');
 
 class ImportAssociation extends AbstractImport
 {
+  protected function createConfig()
+  {
+    return new ImportAssociationConfig($this->logger);
+  }
+
   protected function createWriter()
   {
     return new AssociationWriter($this->logger);

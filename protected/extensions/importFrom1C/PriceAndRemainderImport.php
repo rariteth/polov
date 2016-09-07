@@ -70,7 +70,7 @@ class PriceAndRemainderImport
 
   protected function importToArgilla()
   {
-    $importManager = new ImportManager(new PriceAndRemainderImportConfig($this->logger));
+    $importManager = new ImportManager(new ImportPriceAndRemainderFromTempTable($this->logger));
     $importManager->run();
   }
 }

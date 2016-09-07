@@ -30,8 +30,7 @@ class ImagesImportCommand extends AbstractImagesImportCommand
 
   public function actionImportFromCsv()
   {
-    $importManager = new ImportManager($this->logger);
-    $importManager->createImport(ImportCreator::IMAGE_BY_CSV);
+    $importManager = new ImportManager(new ImportImageFromCsv($this->logger));
     $importManager->run();
   }
 

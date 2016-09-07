@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-abstract class AbstractImport implements ImportInterface
+abstract class AbstractImport implements ImportInterface, InterfaceLogClass
 {
   /**
    * @var AbstractAggregator
@@ -32,16 +32,15 @@ abstract class AbstractImport implements ImportInterface
    */
   protected $config;
 
-  public function setConfig(InterfaceImportConfig $config)
+  public function __construct(FileLogManager $logger)
   {
-    $this->config = $config;
+    $this->logger = $logger;
   }
 
   public function init()
   {
+    $this->config = $this->createConfig();
     $this->config->init();
-
-    $this->logger = $this->config->getLogger();
 
     $this->writer = $this->createWriter();
     $this->writer->setConfig($this->config->getWriterConfig());
@@ -59,6 +58,11 @@ abstract class AbstractImport implements ImportInterface
   {
     $this->reader->run();
   }
+
+  /**
+   * @return InterfaceImportConfig
+   */
+  abstract protected function createConfig();
 
   /**
    * @return InterfaceWriter

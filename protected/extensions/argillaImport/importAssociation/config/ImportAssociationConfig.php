@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.extensions.argillaImport.importAssociation.components.*');
+Yii::import('frontend.extensions.argillaImport.importAssociation.config.*');
+
 Yii::import('frontend.extensions.argillaImport.components.config.*');
 Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
@@ -38,10 +41,5 @@ class ImportAssociationConfig extends AbstractImportConfig
     $readerConfig->setSkipTopRowAmount(1);
 
     return $readerConfig;
-  }
-
-  public function getImportType()
-  {
-    return ImportCreator::ASSOCIATION_FROM_CSV;
   }
 }

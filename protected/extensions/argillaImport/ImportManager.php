@@ -36,10 +36,9 @@ class ImportManager implements ImportManagerInterface
    */
   private $import;
 
-  public function __construct(AbstractImportConfig $config)
+  public function __construct(ImportInterface $import)
   {
-    $importCreator = new ImportCreator();
-    $this->import = $importCreator->creteImport($config);
+    $this->import = $import;
     $this->import->init();
   }
 

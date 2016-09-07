@@ -116,6 +116,9 @@ class ProductFilterBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
+      if( $parameter->key != 'color' )
+        continue;
+
       if( $parameter->type == 'slider' )
       {
         $this->filter->addElement(array(

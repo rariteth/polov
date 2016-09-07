@@ -7,8 +7,6 @@
  */
 interface ImportInterface
 {
-  public function setConfig(InterfaceImportConfig $config);
-
   public function init();
 
   public function run();

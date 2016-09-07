@@ -25,11 +25,11 @@ class AssociationAggregatorConfig extends AbstractCsvAggregatorConfig
     $config->setName(self::ASSOCIATION_CONF_SECTION);
     $config->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
     $config->addExample('src_id = IE_ID');
-    $config->addExample('src = @value=BProduct');
-    $config->addExample('src_frontend = @value=Product');
+    $config->addExample('src = @value:BProduct');
+    $config->addExample('src_frontend = @value:Product');
     $config->addExample('dst_id = IP_PROP4584');
-    $config->addExample('dst = @value=BGift');
-    $config->addExample('dst_frontend = @value=Gift');
+    $config->addExample('dst = @value:BGift');
+    $config->addExample('dst_frontend = @value:Gift');
     $this->addConfigSection($config);
   }
 }

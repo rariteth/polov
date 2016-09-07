@@ -63,27 +63,4 @@ class CsvAggregatorConfig extends AbstractCsvAggregatorConfig
     $configParams->addExample('Размер = checkbox');
     $this->addConfigSection($configParams);
   }
-
-  /*
-  private $productAttributesCache;
-  private $assignmentAttributesCache;
-  public function getProductAttributes()
-  {
-    if( !isset($this->productAttributesCache) )
-    {
-      $this->productAttributesCache = ImportHelper::convertColumnIndexes($this->productAttributes);
-    }
-
-    return $this->productAttributesCache;
-  }
-
-  public function getAssignmentAttributes()
-  {
-    if( !isset($this->assignmentAttributesCache) )
-    {
-      $this->assignmentAttributesCache = ImportHelper::convertColumnIndexes($this->assignmentAttributes);
-    }
-
-    return $this->assignmentAttributesCache;
-  }*/
 }

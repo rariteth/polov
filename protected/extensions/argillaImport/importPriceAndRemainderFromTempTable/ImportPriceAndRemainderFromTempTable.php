@@ -5,15 +5,15 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
-Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
-Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.aggregate.*');
-
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.components.*');
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.*');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.config.PriceAndRemainderImportConfig');
 
 class ImportPriceAndRemainderFromTempTable extends AbstractImport
 {
+  protected function createConfig()
+  {
+    return new PriceAndRemainderImportConfig($this->logger);
+  }
+
   protected function createWriter()
   {
     return new PriceAndRemainderWriter($this->logger);

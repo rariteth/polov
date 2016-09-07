@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.components.base.logClass.InterfaceLogClass');
+
 class AbstractLogClass implements InterfaceLogClass
 {
   protected $logger;

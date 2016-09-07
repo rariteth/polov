@@ -11,8 +11,6 @@ interface InterfaceImportConfig
 
   public function getLogger();
 
-  public function getImportType();
-
   public function getWriterConfig();
 
   public function getAggregatorConfig();

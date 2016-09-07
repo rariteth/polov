@@ -5,6 +5,13 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
+Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.aggregate.*');
+
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.components.*');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.*');
+
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.aggregator.config.*');
@@ -23,11 +30,6 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
       '{{remainder}}',
     );
     $clearTable->clear();
-  }
-
-  public function getImportType()
-  {
-    return ImportCreator::PRICE_AND_REMAINDER_TABLES;
   }
 
   public function createWriterConfig()

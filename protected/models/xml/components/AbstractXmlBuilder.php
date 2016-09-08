@@ -1,0 +1,149 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2015 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.exception.*');
+Yii::import('frontend.models.xml.components.XMLWriterComponent');
+
+/**
+ * Class AbstractXmlBuilder
+ * @mixin ProcessBehavior
+ */
+abstract class AbstractXmlBuilder extends CComponent
+{
+  public $charset = 'windows-1251';
+
+  public $filePath;
+
+  public $itemsBufferSize = 1000;
+
+  public $offerAttributes;
+
+  public $cacheDurationInSeconds;
+
+  public $iteratorSize = 1000;
+
+  public $alwaysForce = false;
+
+  /**
+   * @var XMLWriterComponent
+   */
+  protected $xmlWriter;
+
+  /**
+   * @var CDataProviderIterator
+   */
+  protected $dataProvider;
+
+  /**
+   * @var bool $outCashedXml отдавать кэшированый файл
+   */
+  protected $outCashedXml = false;
+
+  private $itemsBufferCounter = 0;
+
+  abstract public function buildXml();
+
+  public function __construct()
+  {
+    $this->attachBehavior('processBehavior', 'frontend.share.behaviors.ProcessBehavior');
+  }
+
+  public function build()
+  {
+    $this->checkConfiguration();
+
+    $this->xmlWriter = new XMLWriterComponent($this->filePath);
+
+    if( $this->isCacheValid() )
+    {
+      $this->outCashedXml = true;
+      return;
+    }
+
+    Utils::longLife(120);
+    $this->xmlWriter->setIndent(true);
+    $this->buildXml();
+    $this->xmlWriter->renameSafeFile();
+    $this->onFinish();
+  }
+
+  public function render()
+  {
+    header('Content-Type: text/xml; charset='.$this->charset);
+    readfile($this->filePath);
+  }
+
+  protected function checkConfiguration()
+  {
+    if( is_null($this->dataProvider) )
+      throw new RequiredPropertiesException(__CLASS__, 'dataProvider');
+
+    if( is_null($this->filePath) )
+      throw new RequiredPropertiesException(__CLASS__, 'filePath');
+
+    if( $this->dataProvider->hasEvent('onInitIterator') )
+    {
+      $this->dataProvider->attachEventHandler('onInitIterator', function(CEvent $event) {
+
+        /**
+         * @var CDataProviderIterator $iterator
+         */
+        if( $iterator = Arr::get($event->params, 'iterator') )
+        {
+          $this->onStart($iterator->getTotalItemCount());
+          $iterator->attachEventHandler('onReadItem', function(CEvent $event) {
+            $this->onUpdate($event->params['item']['id']);
+          });
+        }
+      });
+    }
+  }
+
+  /**
+   * Следить за буфером, при необходимост и обнулить
+   */
+  protected function watchBuffer()
+  {
+    if( $this->increaseBufferCounter() == $this->itemsBufferSize )
+      $this->flushItemsBuffer();
+  }
+
+  private function flushItemsBuffer()
+  {
+    $this->xmlWriter->flush();
+    $this->itemsBufferSize = 0;
+  }
+
+  private function increaseBufferCounter()
+  {
+    return $this->itemsBufferCounter++;
+  }
+
+  private function isCacheValid()
+  {
+    if( $this->alwaysForce )
+      return false;
+
+    if( file_exists($this->xmlWriter->getSafeFilePath())  )
+      return true;
+
+    if( Yii::app()->request->getQuery('force') === 'force'  )
+      return false;
+
+    $fileName = $this->filePath;
+
+    if( file_exists($fileName) )
+    {
+      if( !empty($this->cacheDurationInSeconds) && (time() - filemtime($fileName) > $this->cacheDurationInSeconds) )
+        return false;
+
+      return true;
+    }
+
+    return false;
+  }
+}

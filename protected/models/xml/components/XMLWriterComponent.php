@@ -1,0 +1,59 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+
+class XMLWriterComponent extends XMLWriter
+{
+  protected $safeFilePath;
+
+  protected $filePath;
+
+  public function __construct($filePath)
+  {
+    $this->filePath = $filePath;
+    $this->safeFilePath = $this->filePath.'.new';
+
+    $this->prepareDir();
+    $this->createFile();
+  }
+
+  public function renameSafeFile()
+  {
+    $this->flush();
+
+    $file = $this->getFileName();
+    rename($this->safeFilePath, $file);
+    @chmod($file, 0777);
+  }
+
+  public function getFileName()
+  {
+    return preg_replace('/(.new)$/', '', $this->safeFilePath);
+  }
+
+  public function getSafeFilePath()
+  {
+    return $this->safeFilePath;
+  }
+
+  protected function prepareDir()
+  {
+    $dir = pathinfo($this->safeFilePath, PATHINFO_DIRNAME);
+    if( !file_exists($dir) )
+    {
+      mkdir($dir);
+      @chmod($dir, 0777);
+    }
+  }
+
+  protected function createFile()
+  {
+    $this->openURI($this->safeFilePath);
+    $this->flush();
+    @chmod($this->safeFilePath, 0777);
+  }
+}

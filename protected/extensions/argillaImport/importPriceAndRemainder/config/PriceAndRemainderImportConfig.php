@@ -9,8 +9,8 @@ Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.aggregate.*');
 
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.components.*');
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.*');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.components.*');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.config.*');
 
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
@@ -24,12 +24,12 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
   {
     parent::init();
 
-    $clearTable = new ClearTable($this->logger);
+/*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{remainder}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
   }
 
   public function createWriterConfig()

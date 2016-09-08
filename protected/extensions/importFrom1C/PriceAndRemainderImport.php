@@ -12,8 +12,6 @@ Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.argillaImport.importFromFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromFromTempTable.config.*');
 
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.config.*');
-
 class PriceAndRemainderImport
 {
   /**
@@ -70,7 +68,9 @@ class PriceAndRemainderImport
 
   protected function importToArgilla()
   {
-    $importManager = new ImportManager(new ImportPriceAndRemainderFromTempTable($this->logger));
+    Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.ImportPriceAndRemainder');
+
+    $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
     $importManager->run();
   }
 }

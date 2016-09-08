@@ -121,7 +121,7 @@
 <?php } ?>
 
 <?php $this->renderPartial('one/_video', ['videos' => $videos])?>
-<?php //$this->renderPartial('one/_responses')?>
+<?php $this->renderPartial('one/_responses', ['model' => $model])?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
   <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">

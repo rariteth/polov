@@ -6,6 +6,6 @@
   </div>
 
   <div class="mobile-toggler--body">
-    <?php //echo Yii::app()->cackle->comments($model);?>
+    <?php echo Yii::app()->cackle->comments($model);?>
   </div>
 </section>

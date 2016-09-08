@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainderFromTempTable.config.PriceAndRemainderImportConfig');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.config.PriceAndRemainderImportConfig');
 
-class ImportPriceAndRemainderFromTempTable extends AbstractImport
+class ImportPriceAndRemainder extends AbstractImport
 {
   protected function createConfig()
   {

@@ -26,9 +26,9 @@ class SimpleAggregatorConfig extends AbstractCsvAggregatorConfig
     $config = new CsvConfigSection($this);
     $config->setName(self::WRITER_CONFIG_SECTION);
     $config->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
-    $config->addExample('table = @value:{{product_feature}}');
-    $config->addExample('groupIndex = @value:0');
-    $config->addExample('uniqueAttribute = @value:id');
+    $config->addExample('table = @value:{{product_feature}} ;таблица импорта');
+    $config->addExample('groupIndex = @value:0 ;номер колонки с индексом для группировки записей');
+    $config->addExample('uniqueAttribute = @value:id ;уникальный аттибут');
     $this->addConfigSection($config);
 
     $config = new CsvConfigSection($this);

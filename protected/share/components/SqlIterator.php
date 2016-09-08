@@ -45,12 +45,13 @@ class SqlIterator extends CDataProviderIterator
   {
     $this->keys = array();
 
+    if( is_null($this->primaryKey) )
+      return;
+
     foreach($data as $item)
     {
       if( isset($this->primaryKey) )
         $this->keys[$item[$this->primaryKey]] = $item[$this->primaryKey];
-      else
-        $this->keys[] = $item[$this->primaryKey];
     }
   }
 

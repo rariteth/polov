@@ -34,10 +34,7 @@
         </div>
       </div>
 
-      <div class="product-card--main-image-container">
-
-        <?php $this->renderPartial('one/_features', $_data_)?>
-
+      <div class="product-card--main-image-container<?php if( $features = $model->getFeatures() ) echo " with-features" ?>">
         <?php if( $image = $model->getImage() ) { ?>
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
@@ -63,6 +60,8 @@
             <?php */ ?>
           </div>
         <?php } ?>
+
+        <?php $this->renderPartial('one/_features', $_data_)?>
       </div>
 
       <div class="normal-m group">

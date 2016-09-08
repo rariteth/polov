@@ -47,7 +47,7 @@
           'itemView' => '/product/_product_block',
           'pager' => array(
             'class' => 'FLinkPager',
-            'maxButtonCount' => 10,
+            'maxButtonCount' => 5,
           )));
         ?>
 

@@ -127,6 +127,12 @@
   }
 }
 
+.product-card--main-image-container.with-features .product-card--main-image {
+  @media only screen and (min-width: $notebook-width + 1px) {
+    margin-left: 120px;
+  }
+}
+
 .product-card--features {
   @include position(absolute, 0 null null 0);
   z-index: 15;
@@ -147,6 +153,11 @@
     img {
       vertical-align: middle;
     }
+  }
+
+  @media only screen and (max-width: $tablet-width) {
+    position: relative;
+    @include flexdirection(row);
   }
 }
 

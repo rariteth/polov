@@ -18,7 +18,7 @@
       <span>Важнейшие преимущества модели</span>
     </div>
 
-    <div class="popup-features-container">
+    <div class="popup-features-container js-scrollbar">
       <?php foreach($features as $feature) { ?>
       <div class="feature">
         <div class="feature--icon"><img src="<?php echo $feature->blackImage?>" alt="" /></div>

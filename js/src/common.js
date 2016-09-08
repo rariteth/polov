@@ -1083,4 +1083,10 @@
     $BODY.append( goTopBtn );
   }
 
+
+  // Custom scrollbar
+  // ----------------
+
+  $('.js-scrollbar').perfectScrollbar();
+
 })();

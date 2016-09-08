@@ -76,6 +76,11 @@
   background: $black;
   color: $white;
   max-width: 860px;
+  max-height: 80vh;
+
+  @media only screen and (max-width: $mobile-width) {
+    left: 0 !important;
+  }
 
   .popup--caption {
     margin-bottom: 1rem;
@@ -90,7 +95,14 @@
   }
 
   .popup-features-container {
-    @media only screen and (min-width: $mobile-width + 1px) {
+    max-height: calc(80vh - 100px);
+    position: relative;
+
+    @media only screen and (max-width: $small-mobile-width) {
+      max-height: calc(80vh - 120px);
+    }
+
+    @media only screen and (min-width: $small-mobile-width + 1px) {
       @include flexbox;
       flex-wrap: wrap;
     }
@@ -107,7 +119,9 @@
         border-top: 2px solid #13384a;
       }
 
-      @media only screen and (max-width: $mobile-width) {
+      @media only screen and (max-width: $small-mobile-width) {
+        width: 100%;
+
         &:nth-child(2) {
           border-top: 2px solid #13384a;
         }

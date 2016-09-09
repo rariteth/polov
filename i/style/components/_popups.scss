@@ -60,9 +60,13 @@
 .phones-popup {
   padding: 20px 50px 20px 30px;
 
-  div + div {
-    margin-top: .5rem;
+  div {
+    padding: 1rem 0;
   }
+
+  // div + div {
+  //   margin-top: .5rem;
+  // }
 
   a {
     font-weight: bold;

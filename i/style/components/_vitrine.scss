@@ -116,6 +116,12 @@
     .product {
       width: 19.2%;
 
+      @media only screen and (min-width: 1600px) {
+        .product-results & {
+          width: 15.85%;
+        }
+      }
+
       @media only screen and (max-width: $notebook-width) {
         width: 23.5%;
       }

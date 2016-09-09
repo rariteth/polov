@@ -871,6 +871,7 @@
 }
 
 .product-card--main-info-bottom {
+  @include clearfix;
   text-align: left;
   margin-top: 10px;
 }

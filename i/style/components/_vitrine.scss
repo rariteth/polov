@@ -558,7 +558,7 @@
       display: block;
       @include size(34px);
       line-height: 30px;
-      border: 1px solid #dbdbdb;
+      // border: 1px solid #dbdbdb;
       text-align: center;
 
       + .feature {

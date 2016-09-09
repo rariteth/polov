@@ -145,19 +145,20 @@
     display: block;
     @include size(48px);
     line-height: 48px;
-    border: 1px solid #dbdbdb;
+    // border: 1px solid #dbdbdb;
     text-align: center;
     margin: 0 16px 16px 0;
     background: $white;
 
     img {
-      vertical-align: middle;
+      vertical-align: top;
     }
   }
 
   @media only screen and (max-width: $tablet-width) {
-    position: relative;
-    @include flexdirection(row);
+    display: none;
+    // position: relative;
+    // @include flexdirection(row);
   }
 }
 
@@ -195,6 +196,10 @@
     &:before {
       background-image: url(/i/features-toggler-minus.png);
     }
+  }
+
+  @media only screen and (max-width: $tablet-width) {
+    display: none;
   }
 }
 

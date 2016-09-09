@@ -505,13 +505,18 @@
   }
 
   .product-details--inner {
-    padding: 15px;
+    @include borderbox;
+    padding: 15px 15px 45px;
     font-size: .66rem;
     line-height: 1.2;
+    height: 100%;
 
     > .group {
       @include flexbox;
       justify-content: space-between;
+      height: calc(100% - 30px);
+      overflow: hidden;
+
       a:not(.btn) {
        color: $green;
 

@@ -976,7 +976,7 @@
     }
   }
 
-  .credit-btn, .instalments-btn {
+  .credit-btn, .instalments-btn, .rent-btn {
     color: $blue;
     font-size: 1rem;
     text-align: left;
@@ -1006,13 +1006,18 @@
 
   .credit-btn {
     padding-left: 36px;
-    background: url(/i/icon-credit.png) no-repeat;
+    background: url(/i/icon-credit.png) no-repeat 0 50%;
     min-height: 26px;
   }
 
   .instalments-btn {
     padding-left: 32px;
     background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
+  }
+
+  .rent-btn {
+    padding-left: 32px;
+    background: url(/i/icon-rent.png) no-repeat 0 50%;
   }
 }
 

@@ -58,8 +58,8 @@
                 <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
               </div>
 
-              <div class="product-card--buttons js-wait-incoming-block" style="display: none;">
-                <a class="btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay" href="#wait-incoming-popup"><span>Сообщить о поступлении</span></a>
+              <div class="product-card--buttons js-wait-incoming-block text-center" style="display: none;">
+                <a class="btn green-contour-btn h36btn wide-btn s19 one-click-btn js-overlay" href="#wait-incoming-popup" style="float: none"><span>Сообщить о поступлении</span></a>
               </div>
 
               <div class="product-card--buttons group js-card-buttons-block">

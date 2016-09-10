@@ -153,6 +153,10 @@ return array_merge_recursive(array(
       'cacheExpire' => 0, // Cache lifetime. Defaults to 0 - means unlimited.
       'services' => require(__DIR__.'/oauth.php'),
     ),
+
+    'cackle' => array(
+      'class' => 'ext.cackle.Cackle',
+    )
   ),
 
   'controllerMap' => array(

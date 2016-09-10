@@ -116,6 +116,12 @@
     .product {
       width: 19.2%;
 
+      @media only screen and (min-width: 1600px) {
+        .product-results & {
+          width: 15.85%;
+        }
+      }
+
       @media only screen and (max-width: $notebook-width) {
         width: 23.5%;
       }
@@ -505,13 +511,18 @@
   }
 
   .product-details--inner {
-    padding: 15px;
+    @include borderbox;
+    padding: 15px 15px 45px;
     font-size: .66rem;
     line-height: 1.2;
+    height: 100%;
 
     > .group {
       @include flexbox;
       justify-content: space-between;
+      height: calc(100% - 30px);
+      overflow: hidden;
+
       a:not(.btn) {
        color: $green;
 
@@ -558,7 +569,7 @@
       display: block;
       @include size(34px);
       line-height: 30px;
-      border: 1px solid #dbdbdb;
+      // border: 1px solid #dbdbdb;
       text-align: center;
 
       + .feature {

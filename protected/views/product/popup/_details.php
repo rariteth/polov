@@ -119,8 +119,8 @@
       <?php } ?>
     </div>
 
-    <?php // <div class="vertical-group"> ?>
-      <a href="<?php echo $data->getUrl()?>" class="product-details--card-link s18"><span>Перейти в карточку товара</span></a>
-    <?php // </div> ?>
   </div>
+  <?php // <div class="vertical-group"> ?>
+    <a href="<?php echo $data->getUrl()?>" class="product-details--card-link s18"><span>Перейти в карточку товара</span></a>
+  <?php // </div> ?>
 </div>

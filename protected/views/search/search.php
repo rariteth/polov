@@ -32,7 +32,7 @@
     <?php }?>
 
     <?php if( !empty($data) ) {?>
-      <section class="product-results">
+      <section class="product-results level-1-paddings">
 
         <?php $this->widget('FListView', array(
           'itemsCssClass' => 'vitrine normal-m',
@@ -47,7 +47,7 @@
           'itemView' => '/product/_product_block',
           'pager' => array(
             'class' => 'FLinkPager',
-            'maxButtonCount' => 10,
+            'maxButtonCount' => 5,
           )));
         ?>
 

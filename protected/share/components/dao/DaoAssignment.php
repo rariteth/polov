@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
-
-class DaoAssignmentBehavior extends AbstractDaoBehavior
+class DaoAssignment extends AbstractDao
 {
   const PRODUCT_ASSIGNMENT_TABLE = '{{product_assignment}}';
 
@@ -134,7 +132,7 @@ class DaoAssignmentBehavior extends AbstractDaoBehavior
       'type' => self::PRODUCT_TYPE_TABLE,
       'category' => self::PRODUCT_CATEGORY_TABLE,
       'collection' => self::PRODUCT_COLLECTION_TABLE,
-      'product' => DaoProductBehavior::PRODUCT_TABLE,
+      'product' => DaoProduct::PRODUCT_TABLE,
     );
 
     array_walk($join, function(&$value, $key) {

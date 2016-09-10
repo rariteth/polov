@@ -21,7 +21,7 @@ class OfferIterator extends AbstractSqlIterator
    */
   protected $dbManager;
 
-  public function __construct(CDbCriteria $criteria, $table = DaoOfferBehavior::OFFER_TABLE, $chunkSize = 1000)
+  public function __construct(CDbCriteria $criteria, $table = DaoOffer::OFFER_TABLE, $chunkSize = 1000)
   {
     parent::__construct($criteria, $table, $chunkSize);
 

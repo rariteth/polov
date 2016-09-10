@@ -7,7 +7,7 @@
  */
 class ProductSqlIterator extends AbstractSqlIterator
 {
-  public function __construct(CDbCriteria $criteria, $table = DaoProductBehavior::PRODUCT_TABLE, $chunkSize = 1000)
+  public function __construct(CDbCriteria $criteria, $table = DaoProduct::PRODUCT_TABLE, $chunkSize = 1000)
   {
     parent::__construct($criteria, $table, $chunkSize);
   }

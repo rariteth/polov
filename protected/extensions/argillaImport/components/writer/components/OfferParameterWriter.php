@@ -11,7 +11,6 @@ class OfferParameterWriter extends ParameterWriter
 
   protected function init()
   {
-    $this->dao = new DaoOfferParametersBehavior();
-    $this->dao->init();
+    $this->dao = new DaoOfferParameters();
   }
 }

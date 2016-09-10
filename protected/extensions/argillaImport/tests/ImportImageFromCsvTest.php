@@ -11,7 +11,6 @@ Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFile
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.extensions.argillaImport.tests.config.*');
 
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.*');
@@ -20,21 +19,23 @@ Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*')
 
 Yii::import('frontend.extensions.argillaImport.components.base.*');
 Yii::import('frontend.extensions.argillaImport.components.base.logClass.*');
+
+Yii::import('frontend.share.components.dao.*');
 class ImportImageFromCsvTest extends CDbTestCase
 {
   protected $fixtures = array(
-    ':'.DaoAssignmentBehavior::PRODUCT_SECTION_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TYPE_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_CATEGORY_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TREE_ASSIGNMENT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
-    ':'.DaoParametersBehavior::VARIANT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_ASSIGNMENT_TABLE,
-    ':'.DaoProductBehavior::PRODUCT_TABLE,
-    ':'.DaoOfferBehavior::OFFER_TABLE,
-    ':'.DaoOfferParametersBehavior::PARAMETER_TABLE,
+    ':'.DaoAssignment::PRODUCT_SECTION_TABLE,
+    ':'.DaoAssignment::PRODUCT_TYPE_TABLE,
+    ':'.DaoAssignment::PRODUCT_CATEGORY_TABLE,
+    ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoAssignment::PRODUCT_TREE_ASSIGNMENT_TABLE,
+    ':'.DaoParameters::PARAMETER_NAME_TABLE,
+    ':'.DaoParameters::VARIANT_TABLE,
+    ':'.DaoParameters::PARAMETER_TABLE,
+    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoProduct::PRODUCT_TABLE,
+    ':'.DaoOffer::OFFER_TABLE,
+    ':'.DaoOfferParameters::PARAMETER_TABLE,
   );
 
   /**
@@ -52,7 +53,7 @@ class ImportImageFromCsvTest extends CDbTestCase
   protected $import;
 
   /**
-   * @var DaoProductImageBehavior
+   * @var DaoProductImage
    */
   protected $daoImage;
 
@@ -78,8 +79,7 @@ class ImportImageFromCsvTest extends CDbTestCase
 
     $this->logger = new DummyConsoleFileLogger('test.log');
 
-    $this->daoImage = new DaoProductImageBehavior();
-    $this->daoImage->init();
+    $this->daoImage = new DaoProductImage();
 
     $importConfig = new TestCsvImageImportConfig($this->logger);
     $mock = $this->getMock('ImportImageFromCsv', ['createConfig'], [$this->logger]);

@@ -18,16 +18,14 @@ class StructureTreeCreator
   protected $criteria;
 
   /**
-   * @var DaoParametersBehavior
+   * @var DaoAssignment
    */
   protected $daoAssignment;
 
   public function __construct(CDbCriteria $criteria)
   {
     $this->criteria = $criteria;
-    $this->daoAssignment = new DaoAssignmentBehavior();
-    $this->daoAssignment->init();
-
+    $this->daoAssignment = new DaoAssignment();
     $this->structureIndexCreator = new StructureIndexCreator();
   }
 

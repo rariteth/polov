@@ -242,8 +242,7 @@ class MenuBuilder
     $menu = array();
     $assignments = $this->assignment->getAssignments();
 
-    $daoProduct = new DaoProductBehavior();
-    $daoProduct->init();
+    $daoProduct = new DaoProduct();
 
     foreach($assignments as $item)
     {

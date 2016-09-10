@@ -5,8 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
-class DaoOfferBehavior extends AbstractDaoBehavior
+class DaoOffer extends AbstractDao
 {
   const OFFER_TABLE = '{{product_offer}}';
 

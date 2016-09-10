@@ -8,24 +8,25 @@
 /**
  * Class BGiftsStatusBehavior
  * @property BProduct $owner
- * @mixin DaoProductBehavior
- * @mixin DaoAssociationBehavior
  */
 class BGiftsStatusBehavior extends SActiveRecordBehavior
 {
   /**
-   * @var DaoProductBehavior
+   * @var DaoProduct
    */
   protected $daoProduct;
+
+  /**
+   * @var DaoAssociation
+   */
+  protected $daoAssociation;
 
   public function init()
   {
     parent::init();
 
-    $this->attachBehaviors([
-      'daoProductBehavior' => ['class' => 'DaoProductBehavior'],
-      'daoAssociationBehavior' => ['class' => 'DaoAssociationBehavior']
-    ]);
+    $this->daoProduct = new DaoProduct();
+    $this->daoAssociation = new DaoAssociation();
   }
 
   public function onAfterAssociation(AssociationEvent $event)
@@ -33,10 +34,10 @@ class BGiftsStatusBehavior extends SActiveRecordBehavior
     if( $event->destination != 'BGift' )
       return;
 
-    $associationData = $this->getAssociationsByAttributes(array('src' => get_class($this->owner), 'src_id' => $this->owner->id, 'dst' => 'BGift'));
+    $associationData = $this->daoAssociation->getAssociationsByAttributes(array('src' => get_class($this->owner), 'src_id' => $this->owner->id, 'dst' => 'BGift'));
 
     $updateData = ['gift' => empty($associationData) ? 0 : 1];
-    $this->updateProduct($updateData, $this->owner->id);
+    $this->daoProduct->updateProduct($updateData, $this->owner->id);
 
     $this->owner->reindex();
   }

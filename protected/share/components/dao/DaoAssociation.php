@@ -7,9 +7,9 @@
  */
 Yii::import('frontend.share.components.*');
 /**
- * Class DaoAssociationBehavior
+ * Class DaoAssociation
  */
-class DaoAssociationBehavior extends AbstractDaoBehavior
+class DaoAssociation extends AbstractDao
 {
   const ASSOCIATION_TABLE = '{{association}}';
 

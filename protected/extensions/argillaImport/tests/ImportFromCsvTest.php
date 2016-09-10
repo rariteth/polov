@@ -12,24 +12,24 @@ Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFile
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.extensions.argillaImport.tests.config.*');
 
+Yii::import('frontend.share.components.dao.*');
 class ImportFromCsvTest extends CDbTestCase
 {
   protected $fixtures = array(
-    ':'.DaoAssignmentBehavior::PRODUCT_SECTION_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TYPE_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_CATEGORY_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TREE_ASSIGNMENT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
-    ':'.DaoParametersBehavior::VARIANT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_ASSIGNMENT_TABLE,
-    ':'.DaoProductBehavior::PRODUCT_TABLE,
-    ':'.DaoOfferBehavior::OFFER_TABLE,
-    ':'.DaoOfferParametersBehavior::PARAMETER_TABLE,
+    ':'.DaoAssignment::PRODUCT_SECTION_TABLE,
+    ':'.DaoAssignment::PRODUCT_TYPE_TABLE,
+    ':'.DaoAssignment::PRODUCT_CATEGORY_TABLE,
+    ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoAssignment::PRODUCT_TREE_ASSIGNMENT_TABLE,
+    ':'.DaoParameters::PARAMETER_NAME_TABLE,
+    ':'.DaoParameters::VARIANT_TABLE,
+    ':'.DaoParameters::PARAMETER_TABLE,
+    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoProduct::PRODUCT_TABLE,
+    ':'.DaoOffer::OFFER_TABLE,
+    ':'.DaoOfferParameters::PARAMETER_TABLE,
   );
 
   /**
@@ -38,19 +38,19 @@ class ImportFromCsvTest extends CDbTestCase
   protected $dbManager;
 
   /**
-   * @var DaoProductBehavior $behavior
+   * @var DaoProduct $daoProduct
    */
-  protected $productBehavior;
+  protected $daoProduct;
 
   /**
-   * @var DaoParametersBehavior $parameterBehavior
+   * @var DaoParameters $daoParameter
    */
-  protected $parameterBehavior;
+  protected $daoParameter;
 
   /**
-   * @var DaoAssignmentBehavior $assignmentBehavior
+   * @var DaoAssignment $daoAssignment
    */
-  protected $assignmentBehavior;
+  protected $daoAssignment;
 
   /**
    * @var ImportManager
@@ -81,14 +81,9 @@ class ImportFromCsvTest extends CDbTestCase
     ));
     Yii::app()->setComponent('fixture', $fixtureManager, false);
 
-    $this->productBehavior = new DaoProductBehavior();
-    $this->productBehavior->init();
-
-    $this->parameterBehavior = new DaoParametersBehavior();
-    $this->parameterBehavior->init();
-
-    $this->assignmentBehavior = new DaoAssignmentBehavior();
-    $this->assignmentBehavior->init();
+    $this->daoProduct = new DaoProduct();
+    $this->daoParameter = new DaoParameters();
+    $this->daoAssignment = new DaoAssignment();
 
     $this->logger = new DummyConsoleFileLogger('test.log');
 
@@ -108,7 +103,7 @@ class ImportFromCsvTest extends CDbTestCase
   {
     $this->makeImport();
 
-    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $products = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
 
     $bikeCube = $products[1];
     $this->assertEquals('Велосипед Cube', $bikeCube['name']);
@@ -130,24 +125,24 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals('7777', $bikeKross['articul']);
     $this->assertEquals('222222222', $bikeKross['sync_id']);
 
-    $partition = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[0], array()), 'name');
+    $partition = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[0], array()), 'name');
     $this->assertTrue(isset($partition['Каталог']));
 
-    $sections = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[1], array()), 'name');
+    $sections = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[1], array()), 'name');
     $this->assertTrue(isset($sections['Велосипеды']));
     $this->assertTrue(isset($sections['Самокаты']));
 
-    $types = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[2], array()), 'name');
+    $types = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[2], array()), 'name');
     $this->assertTrue(isset($types['Хардтейлы']));
     $this->assertTrue(isset($types['Двухподвесы']));
 
-    $categories = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[3], array()), 'name');
+    $categories = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[3], array()), 'name');
     $this->assertTrue(isset($categories['Cube']));
     $this->assertTrue(isset($categories['Kross']));
 
     //$assignmentsTree = $this->assignmentBehavior->getAssignmentsTree(array());
 
-    $assignments = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
     $assignmentBikeCube = $assignments[$bikeCube['id']];
     $this->assertEquals($assignmentBikeCube[$this->structureFields[0]], $partition['Каталог']['id']);
     $this->assertEquals($assignmentBikeCube[$this->structureFields[1]], $sections['Велосипеды']['id']);
@@ -161,15 +156,15 @@ class ImportFromCsvTest extends CDbTestCase
 
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
-    $paramsName = $this->parameterBehavior->getParametersNameByCriteria($criteria, false, 'name');
+    $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'name');
 
     $this->assertEquals('text', $paramsName['Вес']['type']);
     $this->assertEquals('checkbox', $paramsName['Размер']['type']);
 
-    $variants = $this->parameterBehavior->getVariantsByAttributes(array(), false, 'param_id');
+    $variants = $this->daoParameter->getVariantsByAttributes(array(), false, 'param_id');
     $this->assertFalse(isset($variants[$paramsName['Вес']['id']]));
 
-    $parameters = $this->parameterBehavior->getParametersByAttributes(array(), false, 'product_id');
+    $parameters = $this->daoParameter->getParametersByAttributes(array(), false, 'product_id');
     $parametersBikeCube = Arr::indexBy($parameters[$bikeCube['id']], 'param_id');
 
     $variantsSize = Arr::indexBy($variants[$paramsName['Размер']['id']], 'name');
@@ -181,7 +176,7 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals($parametersBikeCube[$paramsName['Гуппировка по названию']['id']]['value'], 'значение 1');
     $this->assertNull($parametersBikeCube[$paramsName['Гуппировка по названию']['id']]['variant_id']);
 
-    $paramsGroup = $this->parameterBehavior->getParameterGroupsByAttributes(array(''), false, 'name');
+    $paramsGroup = $this->daoParameter->getParameterGroupsByAttributes(array(''), false, 'name');
     $this->assertTrue(isset($paramsGroup['Общие']));
     $this->assertTrue(isset($paramsGroup['Велосипеды']));
     $this->assertTrue(isset($paramsGroup['Самокаты']));
@@ -198,28 +193,28 @@ class ImportFromCsvTest extends CDbTestCase
 
   public function testMultiSection()
   {
-    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $products = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
     unset($products['1000']);
     $this->assertEmpty($products);
 
-    $assignmentsScooter = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignmentsScooter = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
     $this->assertEmpty($assignmentsScooter);
 
     $this->makeImport();
 
-    $products = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $products = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
 
     $scooter2wheel = $products[6];
     $this->assertEquals('Самокат 2к', $scooter2wheel['name']);
 
-    $sections = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[1], array()), 'name');
+    $sections = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[1], array()), 'name');
     $this->assertTrue(isset($sections['Самокаты']));
 
-    $types = Arr::indexBy($this->assignmentBehavior->getStructureElements($this->structureTables[2], array()), 'name');
+    $types = Arr::indexBy($this->daoAssignment->getStructureElements($this->structureTables[2], array()), 'name');
     $this->assertTrue(isset($types['Двухколесный']));
     $this->assertTrue(isset($types['Трехколесный']));
 
-    $assignmentsScooter = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignmentsScooter = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
 
     $assignmentScooterOne = Arr::get($assignmentsScooter[$scooter2wheel['id']], 0);
     $this->assertEquals($assignmentScooterOne[$this->structureFields[1]], $sections['Самокаты']['id']);
@@ -232,7 +227,7 @@ class ImportFromCsvTest extends CDbTestCase
     $bikeScooter = $products[7];
     $this->assertEquals('Велосипед-самокат', $bikeScooter['name']);
 
-    $assignmentsScooterBike = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignmentsScooterBike = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
 
     $assignmentsScooterOne = Arr::get($assignmentsScooterBike[$bikeScooter['id']], 0);
     $this->assertEquals($assignmentsScooterOne[$this->structureFields[1]], $sections['Велосипеды']['id']);
@@ -246,8 +241,8 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEquals($assignmentsScooterThree[$this->structureFields[1]], $sections['Самокаты']['id']);
     $this->assertEquals($assignmentsScooterThree[$this->structureFields[2]], $types['Трехколесный']['id']);
 
-    $paramGroupParamsName = $this->parameterBehavior->getParameterNameByAttributes(array('name' => 'param_group'));
-    $bikeScooterParameters = $this->parameterBehavior->getParametersByAttributes(array('product_id' => $bikeScooter['id'], 'param_id' => $paramGroupParamsName['id']), false, 'value');
+    $paramGroupParamsName = $this->daoParameter->getParameterNameByAttributes(array('name' => 'param_group'));
+    $bikeScooterParameters = $this->daoParameter->getParametersByAttributes(array('product_id' => $bikeScooter['id'], 'param_id' => $paramGroupParamsName['id']), false, 'value');
 
     $this->assertEquals('вел', $bikeScooterParameters['вел']['value']);
     $this->assertEquals('сам', $bikeScooterParameters['сам']['value']);
@@ -265,12 +260,12 @@ class ImportFromCsvTest extends CDbTestCase
 
   public function testUpdateProducts()
   {
-    $productsBeforeUpdate = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $productsBeforeUpdate = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
     $this->assertEquals('Елка зеленая', $productsBeforeUpdate['1000']['name']);
 
     $this->makeImport();
 
-    $productsAfterUpdate = $this->productBehavior->getProductsByAttributes(array(), false, 'id');
+    $productsAfterUpdate = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
     $this->assertEquals('Елка черная', $productsAfterUpdate['1000']['name']);
   }
 

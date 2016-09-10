@@ -14,7 +14,7 @@ return array(
     'share.*',
     'share.exception.*',
     'share.behaviors.*',
-    'share.behaviors.dao.*',
+    'share.components.dao.*',
     'share.formatters.*',
     'share.helpers.*',
     'share.validators.*',

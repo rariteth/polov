@@ -6,8 +6,6 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.xml
  */
-Yii::import('frontend.models.xml.components.*');
-
 /**
  * @property YandexDataProvider $dataProvider
  */

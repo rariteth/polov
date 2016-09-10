@@ -8,7 +8,7 @@
 class OfferWriter extends AbstractLogClass
 {
   /**
-   * @var DaoOfferBehavior
+   * @var DaoOffer
    */
   protected $dao;
 
@@ -78,9 +78,7 @@ class OfferWriter extends AbstractLogClass
 
   protected function init()
   {
-    $this->dao = new DaoOfferBehavior();
-    $this->dao->init();
-
+    $this->dao = new DaoOffer();
     $this->offerParameterWriter = new OfferParameterWriter($this->logger);
   }
 }

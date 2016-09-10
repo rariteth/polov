@@ -10,7 +10,6 @@ Yii::import('backend.modules.product.components.facet.FacetIndexer');
 /**
  * Class BFacetedParameterBehavior
  * @property BProductParamName $owner
- * @mixin DaoParametersBehavior
  */
 class BFacetedParameterBehavior extends SActiveRecordBehavior
 {
@@ -19,11 +18,16 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
    */
   private $selection;
 
+  /**
+   * @var DaoParameters $daoParameters
+   */
+  protected $daoParameters;
+
   public function init()
   {
     parent::init();
 
-    $this->attachBehavior('daoParametersBehavior', 'frontend.share.behaviors.dao.DaoParametersBehavior');
+    $this->daoParameters = new DaoParameters();
   }
 
   public function beforeSave($event)
@@ -112,6 +116,6 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
     $criteria->select = 'product_id';
     $criteria->compare('param_id', $parameterNameId);
 
-    return CHtml::listData($this->getParametersByCriteria($criteria, false, 'product_id'), 'product_id', 'product_id');
+    return CHtml::listData($this->daoParameters->getParametersByCriteria($criteria, false, 'product_id'), 'product_id', 'product_id');
   }
 }

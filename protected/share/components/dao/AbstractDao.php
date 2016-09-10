@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.share.helpers.Arr');
 
-class AbstractDaoBehavior extends SBehavior
+class AbstractDao
 {
   /**
    * @var CDbCommandBuilder $builder
@@ -16,10 +16,8 @@ class AbstractDaoBehavior extends SBehavior
 
   private $cache;
 
-  public function init()
+  public function __construct()
   {
-    parent::init();
-
     $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
   }
 

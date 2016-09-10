@@ -77,7 +77,7 @@ class YandexDataProvider extends CComponent
   {
     if( is_null($this->offersIterator) )
     {
-      $this->offersIterator = new YandexOfferIterator($this->criteria, DaoProductBehavior::PRODUCT_TABLE, $iteratorSize);
+      $this->offersIterator = new YandexOfferIterator($this->criteria, DaoProduct::PRODUCT_TABLE, $iteratorSize);
       $this->offersIterator->init();
       $this->offersIterator->catalogStructure = $this->catalogStructure;
       $this->offersIterator->vendorStructure = $this->vendorStructure;

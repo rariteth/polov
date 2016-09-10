@@ -20,17 +20,14 @@ class CsvOfferWriter extends Writer
   protected $legacyAssignments;
 
   /**
-   * @var DaoAssignmentBehavior
+   * @var DaoAssignment
    */
-  protected $assignmentDaoBehavior;
+  protected $assignmentDao;
 
   public function init()
   {
-    $this->productDaoBehavior = new DaoProductBehavior();
-    $this->productDaoBehavior->init();
-
-    $this->assignmentDaoBehavior = new DaoAssignmentBehavior();
-    $this->assignmentDaoBehavior->init();
+    $this->daoProduct = new DaoProduct();
+    $this->assignmentDao = new DaoAssignment();
 
     $this->itemWriter = new ItemWriter($this->logger);
     $this->itemWriter->setConfig($this->config);

@@ -198,8 +198,7 @@ class ProductController extends FController
     if( !$typeModel )
       throw new Http404Exception();
 
-    $daoProduct = new DaoProductBehavior();
-    $daoProduct->init();
+    $daoProduct = new DaoProduct();
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.type_id', $typeModel->id);

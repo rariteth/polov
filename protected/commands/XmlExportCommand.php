@@ -5,13 +5,12 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.commands.components.*');
+Yii::import('frontend.models.xml.*');
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.behaviors.*');
 Yii::import('frontend.share.components.*');
-
-Yii::import('frontend.models.xml.*');
-Yii::import('frontend.share.behaviors.dao.*');
+Yii::import('frontend.share.components.dao.*');
+Yii::import('frontend.commands.components.*');
 
 class XmlExportCommand extends LoggingCommand
 {

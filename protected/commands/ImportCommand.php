@@ -12,7 +12,6 @@ Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFile
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.extensions.argillaImport.tests.config.*');
 
 Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.*');
@@ -26,6 +25,7 @@ Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*')
 Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
 Yii::import('frontend.share.helpers.DevTool');
+Yii::import('frontend.share.components.dao.*');
 
 class ImportCommand extends LoggingCommand
 {

@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class DaoNewsBehavior extends AbstractDaoBehavior
+class DaoNews extends AbstractDao
 {
   const NEWS_TABLE = '{{news}}';
 

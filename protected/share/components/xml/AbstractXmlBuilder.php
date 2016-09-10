@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.*');
-Yii::import('frontend.models.xml.components.XMLWriterComponent');
+Yii::import('frontend.share.components.xml.XMLWriterComponent');
 
 /**
  * Class AbstractXmlBuilder

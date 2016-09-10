@@ -35,8 +35,7 @@ class BTagItemDataManager
 
   protected function getProductData(array $idList)
   {
-    $daoProduct = new DaoProductBehavior();
-    $daoProduct->init();
+    $daoProduct = new DaoProduct();
 
     return $daoProduct->getProductsByAttributes(array('id' => $idList));
   }

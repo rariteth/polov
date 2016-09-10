@@ -12,25 +12,24 @@ Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFile
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.components.*');
-Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.extensions.argillaImport.tests.config.*');
 
-
+Yii::import('frontend.share.components.dao.*');
 class ImportOffersFromCsvTest extends CDbTestCase
 {
   protected $fixtures = array(
-    ':'.DaoAssignmentBehavior::PRODUCT_SECTION_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TYPE_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_CATEGORY_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_TREE_ASSIGNMENT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
-    ':'.DaoParametersBehavior::VARIANT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_ASSIGNMENT_TABLE,
-    ':'.DaoProductBehavior::PRODUCT_TABLE,
-    ':'.DaoOfferBehavior::OFFER_TABLE,
-    ':'.DaoOfferParametersBehavior::PARAMETER_TABLE,
+    ':'.DaoAssignment::PRODUCT_SECTION_TABLE,
+    ':'.DaoAssignment::PRODUCT_TYPE_TABLE,
+    ':'.DaoAssignment::PRODUCT_CATEGORY_TABLE,
+    ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoAssignment::PRODUCT_TREE_ASSIGNMENT_TABLE,
+    ':'.DaoParameters::PARAMETER_NAME_TABLE,
+    ':'.DaoParameters::VARIANT_TABLE,
+    ':'.DaoParameters::PARAMETER_TABLE,
+    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoProduct::PRODUCT_TABLE,
+    ':'.DaoOffer::OFFER_TABLE,
+    ':'.DaoOfferParameters::PARAMETER_TABLE,
   );
 
   /**
@@ -39,19 +38,19 @@ class ImportOffersFromCsvTest extends CDbTestCase
   protected $dbManager;
 
   /**
-   * @var DaoProductBehavior $behavior
+   * @var DaoProduct $daoProduct
    */
-  protected $productBehavior;
+  protected $daoProduct;
 
   /**
-   * @var DaoParametersBehavior $parameterBehavior
+   * @var DaoParameters $daoParameter
    */
-  protected $parameterBehavior;
+  protected $daoParameter;
 
   /**
-   * @var DaoAssignmentBehavior $assignmentBehavior
+   * @var DaoAssignment $daoAssignment
    */
-  protected $assignmentBehavior;
+  protected $daoAssignment;
 
   /**
    * @var ImportManager
@@ -82,14 +81,9 @@ class ImportOffersFromCsvTest extends CDbTestCase
     ));
     Yii::app()->setComponent('fixture', $fixtureManager, false);
 
-    $this->productBehavior = new DaoProductBehavior();
-    $this->productBehavior->init();
-
-    $this->parameterBehavior = new DaoParametersBehavior();
-    $this->parameterBehavior->init();
-
-    $this->assignmentBehavior = new DaoAssignmentBehavior();
-    $this->assignmentBehavior->init();
+    $this->daoProduct = new DaoProduct();
+    $this->daoParameter = new DaoParameters();
+    $this->daoAssignment = new DaoAssignment();
 
     $this->logger = new DummyConsoleFileLogger('test.log');
 

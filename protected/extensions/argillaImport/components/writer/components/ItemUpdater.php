@@ -8,7 +8,7 @@
 class ItemUpdater extends AbstractLogClass
 {
   /**
-   * @var DaoProductBehavior $dao
+   * @var DaoProduct $dao
    */
   protected $dao;
 
@@ -73,9 +73,7 @@ class ItemUpdater extends AbstractLogClass
 
   protected function init()
   {
-    $this->dao = new DaoProductBehavior();
-    $this->dao->init();
-
+    $this->dao = new DaoProduct();
     $this->parameterWriter = new ParameterWriter($this->logger);
 
     /*    $this->assignmentWriter = new AssignmentWriter($this->logger);

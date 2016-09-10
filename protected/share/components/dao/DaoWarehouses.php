@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.components.*');
+Yii::import('frontend.share.components.ManyRecordInserter');
 
-class DaoWarehousesBehaviors extends AbstractDaoBehavior
+class DaoWarehouses extends AbstractDao
 {
   const WAREHOUSE_TABLE = '{{warehouse}}';
 

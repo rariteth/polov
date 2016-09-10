@@ -12,9 +12,9 @@ Yii::import('frontend.share.components.*');
 class AssociationWriter extends AbstractWriter
 {
   /**
-   * @var DaoAssociationBehavior
+   * @var DaoAssociation
    */
-  protected $daoAssociationBehavior;
+  protected $daoAssociation;
 
   /**
    * @var ManyRecordInserter
@@ -23,9 +23,8 @@ class AssociationWriter extends AbstractWriter
 
   public function init()
   {
-    $this->daoAssociationBehavior = new DaoAssociationBehavior();
-    $this->daoAssociationBehavior->init();
-    $this->insertor = $this->daoAssociationBehavior->createInsertor();
+    $this->daoAssociation = new DaoAssociation();
+    $this->insertor = $this->daoAssociation->createInsertor();
   }
 
   protected function prepareData(array $data)

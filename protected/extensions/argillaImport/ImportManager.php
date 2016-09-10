@@ -27,7 +27,7 @@ Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*'
 
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.behaviors.*');
-Yii::import('frontend.share.behaviors.dao.*');
+Yii::import('frontend.share.components.dao.*');
 
 class ImportManager implements ImportManagerInterface
 {

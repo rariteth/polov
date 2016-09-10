@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class DaoOfferParametersBehavior extends DaoParametersBehavior
+class DaoOfferParameters extends DaoParameters
 {
   const PARAMETER_TABLE = '{{product_offer_param}}';
 }

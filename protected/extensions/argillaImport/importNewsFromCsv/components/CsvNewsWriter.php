@@ -11,7 +11,7 @@ Yii::import('frontend.share.exception.*');
 class CsvNewsWriter extends AbstractWriter
 {
   /**
-   * @var DaoNewsBehavior
+   * @var DaoNews
    */
   protected $daoNews;
 
@@ -26,8 +26,7 @@ class CsvNewsWriter extends AbstractWriter
 
   public function init()
   {
-    $this->daoNews = new DaoNewsBehavior();
-    $this->daoNews->init();
+    $this->daoNews = new DaoNews();
 
     $this->outputPath = ImportHelper::createPath(GlobalConfig::instance()->rootPath, 'f/news');
     $this->previews = array(

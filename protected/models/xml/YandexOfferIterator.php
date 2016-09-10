@@ -5,12 +5,9 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
+Yii::import('frontend.share.components.dao.*');
 /**
  * Class YandexOfferIterator
- *
- * @mixin DaoAssignmentBehavior
- * @mixin DaoProductImageBehavior
  */
 class YandexOfferIterator extends SqlIterator
 {
@@ -29,10 +26,20 @@ class YandexOfferIterator extends SqlIterator
    */
   protected $structureIndexerCreator;
 
+  /**
+   * @var DaoProductImage
+   */
+  protected $daoProductImage;
+
+  /**
+   * @var DaoAssignment
+   */
+  protected $daoAssignment;
+
   public function init()
   {
-    $this->attachBehavior('daoAssignmentBehavior', array('class' => 'frontend.share.behaviors.dao.DaoAssignmentBehavior'));
-    $this->attachBehavior('daoProductImageBehavior', array('class' => 'frontend.share.behaviors.dao.DaoProductImageBehavior'));
+    $this->daoProductImage = new DaoProductImage();
+    $this->daoAssignment = new DaoAssignment();
     $this->structureIndexerCreator = new StructureIndexCreator();
   }
 
@@ -187,12 +194,12 @@ class YandexOfferIterator extends SqlIterator
     $this->assignmentsGroupByProduct = array();
     $this->imagesGroupByProduct = array();
 
-    foreach($this->getAssignments($criteria) as $assignment)
+    foreach($this->daoAssignment->getAssignments($criteria) as $assignment)
     {
       $this->assignmentsGroupByProduct[$assignment['product_id']][$assignment['id']] = $assignment;
     }
 
-    /*foreach($this->getImagesByProductIdList($this->keys, 'main') as $image)
+    /*foreach($this->daoProductImage->getImagesByProductIdList($this->keys, 'main') as $image)
     {
       $this->imagesGroupByProduct[$image['parent']][$image['id']] = $image;
     }*/
@@ -200,7 +207,7 @@ class YandexOfferIterator extends SqlIterator
 
   protected function clearCache()
   {
-    $this->clearAssignmentsCache();
+    $this->daoAssignment->clearAssignmentsCache();
     $this->keys = array();
     $this->assignmentsGroupByProduct = array();
     $this->imagesGroupByProduct = array();

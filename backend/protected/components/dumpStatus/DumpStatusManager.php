@@ -5,8 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.behaviors.dao.*');
 Yii::import('frontend.share.helpers.*');
+Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.*');
 
 class DumpStatusManager
@@ -92,7 +92,7 @@ class DumpStatusManager
 
   protected function setRemaindersData(CDbCriteria $criteria)
   {
-    $remainderIterator = new ReminderIterator($criteria, DaoWarehousesBehaviors::REMAINDER_TABLE, 1000);
+    $remainderIterator = new ReminderIterator($criteria, DaoWarehouses::REMAINDER_TABLE, 1000);
     $remainderIterator->primaryKey = null;
 
     foreach($remainderIterator as $item)
@@ -106,16 +106,16 @@ class DumpStatusManager
     $this->updateAvailableProducts();
 
     if( !empty($this->availableOffers) )
-      $this->updateRecords($this->availableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOfferBehavior::OFFER_TABLE, 'dumpValue' => 1));
+      $this->updateRecords($this->availableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOffer::OFFER_TABLE, 'dumpValue' => 1));
 
     if( !empty($this->notAvailableOffers) )
-      $this->updateRecords($this->notAvailableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOfferBehavior::OFFER_TABLE, 'dumpValue' => 0));
+      $this->updateRecords($this->notAvailableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOffer::OFFER_TABLE, 'dumpValue' => 0));
   }
 
   protected function updateAvailableProducts()
   {
     if( !empty($this->notAvailableProduct) )
-      $this->updateRecords($this->notAvailableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProductBehavior::PRODUCT_TABLE, 'dumpValue' => 0));
+      $this->updateRecords($this->notAvailableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProduct::PRODUCT_TABLE, 'dumpValue' => 0));
 
     if( !empty($this->offersWithEmptyProducts) )
     {
@@ -133,7 +133,7 @@ class DumpStatusManager
     }
 
     if( !empty($this->availableProduct) )
-      $this->updateRecords($this->availableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProductBehavior::PRODUCT_TABLE, 'dumpValue' => 1));
+      $this->updateRecords($this->availableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProduct::PRODUCT_TABLE, 'dumpValue' => 1));
   }
 
   protected function getProductIdListByOffersSyncId()
@@ -142,7 +142,7 @@ class DumpStatusManager
     $criteria->select = 'product_id, sync_id';
     $criteria->distinct = true;
     SqlHelper::setFastInCondition($criteria, 'sync_id', $this->offersWithEmptyProducts, SqlHelper::STRING_TYPE);
-    $command = Yii::app()->db->schema->commandBuilder->createFindCommand(DaoOfferBehavior::OFFER_TABLE, $criteria);
+    $command = Yii::app()->db->schema->commandBuilder->createFindCommand(DaoOffer::OFFER_TABLE, $criteria);
 
     return CHtml::listData($command->queryAll(), 'sync_id', 'product_id');
   }
@@ -151,12 +151,11 @@ class DumpStatusManager
   {
     $criteria = new CDbCriteria();
     SqlHelper::setFastInCondition($criteria, 'id', $productIdList, SqlHelper::INT_TYPE);
-    Yii::app()->db->commandBuilder->createUpdateCommand(DaoProductBehavior::PRODUCT_TABLE, array('dump' => $available), $criteria)->execute();
+    Yii::app()->db->commandBuilder->createUpdateCommand(DaoProduct::PRODUCT_TABLE, array('dump' => $available), $criteria)->execute();
   }
 
   protected function init()
   {
-    $this->daoWarehouse = new DaoWarehousesBehaviors();
-    $this->daoWarehouse->init();
+    $this->daoWarehouse = new DaoWarehouses();
   }
 }

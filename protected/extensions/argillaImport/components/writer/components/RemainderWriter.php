@@ -10,7 +10,7 @@ class RemainderWriter extends AbstractLogClass
   protected $warehouses;
 
   /**
-   * @var DaoWarehousesBehaviors
+   * @var DaoWarehouses
    */
   protected $dao;
 
@@ -51,9 +51,7 @@ class RemainderWriter extends AbstractLogClass
 
   public function init()
   {
-    $this->dao = new DaoWarehousesBehaviors();
-    $this->dao->init();
-
+    $this->dao = new DaoWarehouses();
     $this->remaindersInsertor = $this->dao->createRemaindersInsertor();
     $this->warehousesInsertor = $this->dao->createWarehousedInsertor();
   }

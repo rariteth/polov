@@ -14,7 +14,7 @@ class AssignmentWriter extends AbstractLogClass
   protected $structure;
 
   /**
-   * @var DaoAssignmentBehavior
+   * @var DaoAssignment
    */
   protected $dao;
 
@@ -114,9 +114,7 @@ class AssignmentWriter extends AbstractLogClass
 
   protected function init()
   {
-    $this->dao = new DaoAssignmentBehavior();
-    $this->dao->init();
-
+    $this->dao = new DaoAssignment();
     $this->cache = new WriterCache();
 
     foreach($this->dao->getAssignmentsTree(array(), true) as $assignmentTree)

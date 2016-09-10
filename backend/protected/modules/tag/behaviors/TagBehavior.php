@@ -87,8 +87,7 @@ class TagBehavior extends CBehavior
     $assignmentCriteria->distinct = true;
     $assignmentCriteria->compare('t.section_id', $sectionId);
 
-    $dao = new DaoAssignmentBehavior();
-    $dao->init();
+    $dao = new DaoAssignment();
     $itemIdList = array_keys(Arr::indexBy($dao->getAssignmentsRaw($assignmentCriteria), 'product_id'));
 
     $tagItemCriteria = new CDbCriteria();

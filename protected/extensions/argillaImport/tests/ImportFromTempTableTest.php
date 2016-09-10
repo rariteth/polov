@@ -12,7 +12,7 @@ Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFile
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.components.*');
-Yii::import('frontend.share.behaviors.dao.*');
+Yii::import('frontend.share.components.dao.*');
 
 /**
  * Class ImportFromTempTableTest
@@ -29,14 +29,14 @@ class ImportFromTempTableTest extends CDbTestCase
     ':'.TemporaryDbManager::GROUP_TABLE,
     ':'.TemporaryDbManager::PRODUCT_OFFER_TABLE,
     ':'.TemporaryDbManager::PRODUCT_OFFER_PARAMETER_TABLE,
-    ':'.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_NAME_TABLE,
-    ':'.DaoParametersBehavior::VARIANT_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_TABLE,
-    ':'.DaoParametersBehavior::PARAMETER_ASSIGNMENT_TABLE,
-    ':'.DaoProductBehavior::PRODUCT_TABLE,
-    ':'.DaoOfferBehavior::OFFER_TABLE,
-    ':'.DaoOfferParametersBehavior::PARAMETER_TABLE,
+    ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
+    ':'.DaoParameters::PARAMETER_NAME_TABLE,
+    ':'.DaoParameters::VARIANT_TABLE,
+    ':'.DaoParameters::PARAMETER_TABLE,
+    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoProduct::PRODUCT_TABLE,
+    ':'.DaoOffer::OFFER_TABLE,
+    ':'.DaoOfferParameters::PARAMETER_TABLE,
   );
 
   /**
@@ -45,19 +45,19 @@ class ImportFromTempTableTest extends CDbTestCase
   protected $dbManager;
 
   /**
-   * @var DaoProductBehavior $behavior
+   * @var DaoProduct $daoProduct
    */
-  protected $productBehavior;
+  protected $daoProduct;
 
   /**
-   * @var DaoParametersBehavior $parameterBehavior
+   * @var DaoParameters $daoParameter
    */
-  protected $parameterBehavior;
+  protected $daoParameter;
 
   /**
-   * @var DaoAssignmentBehavior $assignmentBehavior
+   * @var DaoAssignment $daoAssignment
    */
-  protected $assignmentBehavior;
+  protected $daoAssignment;
 
   /**
    * @var ImportManager
@@ -87,14 +87,9 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->dbManager->clearTable();
     $this->dbManager->createTable();
 
-    $this->productBehavior = new DaoProductBehavior();
-    $this->productBehavior->init();
-
-    $this->parameterBehavior = new DaoParametersBehavior();
-    $this->parameterBehavior->init();
-
-    $this->assignmentBehavior = new DaoAssignmentBehavior();
-    $this->assignmentBehavior->init();
+    $this->daoProduct = new DaoProduct();
+    $this->daoParameter = new DaoParameters();
+    $this->daoAssignment = new DaoAssignment();
 
     $this->logger = new DummyConsoleFileLogger('test.log');
 
@@ -121,7 +116,7 @@ class ImportFromTempTableTest extends CDbTestCase
   {
     $this->makeImport();
 
-    $products = Arr::indexBy($this->productBehavior->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+    $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
 
     $productBikeCube = $products['00000000-0000-0000-0000-000000000001'];
     $this->assertEquals('00000000-0000-0000-0000-000000000001', $productBikeCube['sync_id']);
@@ -152,28 +147,28 @@ class ImportFromTempTableTest extends CDbTestCase
     $productUpdate = $products['00000000-0000-0000-0000-000000001000'];
     $this->assertEquals('Елка черая', $productUpdate['name']);
 
-    $bikesCatalog = $this->assignmentBehavior->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0001-0000-000000000000'));
+    $bikesCatalog = $this->daoAssignment->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0001-0000-000000000000'));
     $this->assertEquals('Каталог Велосипедов', $bikesCatalog['name']);
 
-    $bikes = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0002-0000-000000000000'));
+    $bikes = $this->daoAssignment->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0002-0000-000000000000'));
     $this->assertEquals('Велосипеды', $bikes['name']);
 
-    $scooters = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0006-0000-000000000000'));
+    $scooters = $this->daoAssignment->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0006-0000-000000000000'));
     $this->assertEquals('Самокаты', $scooters['name']);
 
-    $twoSuspension = $this->assignmentBehavior->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0003-0000-000000000000'));
+    $twoSuspension = $this->daoAssignment->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0003-0000-000000000000'));
     $this->assertEquals('Двухподвесы', $twoSuspension['name']);
 
-    $hardtails = $this->assignmentBehavior->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0007-0000-000000000000'));
+    $hardtails = $this->daoAssignment->getStructureElement($this->structureTables[2], array('sync_id' => '00000000-1111-0007-0000-000000000000'));
     $this->assertEquals('Хардтеилы', $hardtails['name']);
 
-    $trainersCatalog = $this->assignmentBehavior->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0004-0000-000000000000'));
+    $trainersCatalog = $this->daoAssignment->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0004-0000-000000000000'));
     $this->assertEquals('Каталог Тренажеров', $trainersCatalog['name']);
 
-    $cardio = $this->assignmentBehavior->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0005-0000-000000000000'));
+    $cardio = $this->daoAssignment->getStructureElement($this->structureTables[1], array('sync_id' => '00000000-1111-0005-0000-000000000000'));
     $this->assertEquals('Кардио', $cardio['name']);
 
-    $assignmentsTree = $this->assignmentBehavior->getAssignmentsTree(array());
+    $assignmentsTree = $this->daoAssignment->getAssignmentsTree(array());
 
     $assignmentsArray = array();
     foreach($assignmentsTree as $assignment)
@@ -201,7 +196,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $treeParent5 = $this->structureRelation[1].'_'.$bikes['id'];
     $this->assertEquals($tree5, $treeParent5);
 
-    $assignments = Arr::indexBy($this->assignmentBehavior->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
 
     $pa1 = $assignments[$productBikeCube['id']];
     $this->assertEquals($pa1[$this->structureFields[0]], $bikesCatalog['id']);
@@ -235,11 +230,11 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals($pa6[1][$this->structureFields[2]], $hardtails['id']);
 
 
-    $paramsGroup = $this->parameterBehavior->getParameterGroupsByAttributes(array(''), false, 'name');
+    $paramsGroup = $this->daoParameter->getParameterGroupsByAttributes(array(''), false, 'name');
 
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
-    $paramsName = $this->parameterBehavior->getParametersNameByCriteria($criteria, false, 'sync_id');
+    $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'sync_id');
 
     $paramFrameMaterial = $paramsName['00000000-0000-0000-0001-00000000000'];
     $this->assertEquals('Материал_рамы', $paramFrameMaterial['name']);
@@ -266,7 +261,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('checkbox', $paramSex['type']);
     $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramSex['parent']);
 
-    $variants = $this->parameterBehavior->getVariantsByAttributes(array(), false, 'sync_id');
+    $variants = $this->daoParameter->getVariantsByAttributes(array(), false, 'sync_id');
     $variantBrake = $variants['00000000-0000-0001-0000-00000000001'];
     $this->assertEquals('Дисковые гидравлические', $variantBrake['name']);
     $this->assertEquals($paramBrakes['id'], $variantBrake['param_id']);
@@ -291,7 +286,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('23', $variant23['name']);
     $this->assertEquals($paramDiameterWheel['id'], $variant23['param_id']);
 
-    $parameters = $this->parameterBehavior->getParametersByAttributes(array(), false, 'product_id');
+    $parameters = $this->daoParameter->getParametersByAttributes(array(), false, 'product_id');
     $parametersBikeCube = Arr::indexBy($parameters[$productBikeCube['id']], 'param_id');
     $this->assertEquals($parametersBikeCube[$paramFrameMaterial['id']]['variant_id'], $variantAluminium['id']);
     $this->assertEquals($parametersBikeCube[$paramBrakes['id']]['variant_id'], $variantBrake['id']);
@@ -322,10 +317,9 @@ class ImportFromTempTableTest extends CDbTestCase
   {
     $this->makeImport();
 
-    $offerBehavior = new DaoOfferBehavior();
-    $offerBehavior->init();
+    $offer = new DaoOffer();
 
-    $offers = $offerBehavior->getOffersByAttributes(array(), false, 'sync_id');
+    $offers = $offer->getOffersByAttributes(array(), false, 'sync_id');
     $offerBlack = $offers['00000000-0000-0000-0000-50000000001'];
     $this->assertEquals('Велосипед3 черный', $offerBlack['name']);
     $this->assertEquals('10000.00', $offerBlack['price']);
@@ -335,18 +329,17 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('12000.00', $offerBlue['price']);
     $this->assertEquals('15000.00', $offerBlue['price_old']);
 
-    $offerParamBehavior = new DaoOfferParametersBehavior();
-    $offerParamBehavior->init();
+    $offerParam = new DaoOfferParameters();
 
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
-    $paramsName = $this->parameterBehavior->getParametersNameByCriteria($criteria, false, 'sync_id');
+    $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'sync_id');
     $paramModel = $paramsName['00000000-0000-0000-0001-00000000003'];
     $this->assertEquals('Модель', $paramModel['name']);
     $this->assertEquals('text', $paramModel['type']);
 
-    $variants = $this->parameterBehavior->getVariantsByAttributes(array(), false, 'sync_id');
-    $offerParams = $offerParamBehavior->getParametersByAttributes(array(), false, 'offer_id');
+    $variants = $this->daoParameter->getVariantsByAttributes(array(), false, 'sync_id');
+    $offerParams = $offerParam->getParametersByAttributes(array(), false, 'offer_id');
     $offerBlackParams = Arr::indexBy($offerParams[$offerBlack['id']], 'param_id');
     $this->assertEquals('велосипед3 черный модель', $offerBlackParams[$paramModel['id']]['value']);
 

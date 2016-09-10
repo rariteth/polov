@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.behaviors.dao.AbstractDaoBehavior');
-
-class DaoProductBehavior extends AbstractDaoBehavior
+class DaoProduct extends AbstractDao
 {
   const PRODUCT_TABLE = '{{product}}';
 
@@ -101,7 +99,7 @@ class DaoProductBehavior extends AbstractDaoBehavior
 
   public function countProducts(CDbCriteria $criteria)
   {
-    $criteria->join = 'JOIN '.DaoAssignmentBehavior::PRODUCT_ASSIGNMENT_TABLE.' AS a ON t.id = a.product_id '.$criteria->join;
+    $criteria->join = 'JOIN '.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE.' AS a ON t.id = a.product_id '.$criteria->join;
 
     return $this->count(self::PRODUCT_TABLE, $criteria);
   }

@@ -8,9 +8,9 @@
 class Writer extends AbstractWriter
 {
   /**
-   * @var DaoProductBehavior
+   * @var DaoProduct
    */
-  protected $productDaoBehavior;
+  protected $daoProduct;
 
   protected $legacyProducts;
 
@@ -36,9 +36,7 @@ class Writer extends AbstractWriter
 
   public function init()
   {
-    $this->productDaoBehavior = new DaoProductBehavior();
-    $this->productDaoBehavior->init();
-
+    $this->daoProduct = new DaoProduct();
     $this->itemWriter = new ItemWriter($this->logger);
     $this->itemWriter->setConfig($this->config);
 
@@ -98,7 +96,7 @@ class Writer extends AbstractWriter
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
 
-    $this->legacyProducts = Arr::indexBy($this->productDaoBehavior->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());;
+    $this->legacyProducts = Arr::indexBy($this->daoProduct->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());;
   }
 
   protected function refreshRemainders(array $itemData)

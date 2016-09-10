@@ -32,7 +32,7 @@ class ImageWriter extends AbstractLogClass
   protected $outputPath;
 
   /**
-   * @var DaoProductImageBehavior
+   * @var DaoProductImage
    */
   protected $daoImage;
 
@@ -75,8 +75,7 @@ class ImageWriter extends AbstractLogClass
 
   protected function init()
   {
-    $this->daoImage = new DaoProductImageBehavior();
-    $this->daoImage->init();
+    $this->daoImage = new DaoProductImage();
 
     $this->outputPath = $this->config->getUploadPath();
 

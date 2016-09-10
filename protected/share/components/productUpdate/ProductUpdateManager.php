@@ -6,19 +6,19 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.behaviors.*');
-Yii::import('frontend.share.behaviors.dao.*');
+Yii::import('frontend.share.components.dao.*');
 
 Yii::import('frontend.share.helpers.*');
 
 class ProductUpdateManager
 {
   /**
-   * @var DaoOfferBehavior
+   * @var DaoOffer
    */
   protected $daoOffers;
 
   /**
-   * @var DaoProductBehavior
+   * @var DaoProduct
    */
   protected $daoProduct;
 
@@ -63,10 +63,7 @@ class ProductUpdateManager
 
   protected function init()
   {
-    $this->daoOffers = new DaoOfferBehavior();
-    $this->daoOffers->init();
-
-    $this->daoProduct = new DaoProductBehavior();
-    $this->daoProduct->init();
+    $this->daoOffers = new DaoOffer();
+    $this->daoProduct = new DaoProduct();
   }
 }

@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class DaoParameters extends AbstractDao
+class DaoParameter extends AbstractDao
 {
   const GROUP_ROOT_ID = 1;
 

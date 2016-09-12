@@ -29,13 +29,13 @@ class ImportImageFromCsvTest extends CDbTestCase
     ':'.DaoAssignment::PRODUCT_CATEGORY_TABLE,
     ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
     ':'.DaoAssignment::PRODUCT_TREE_ASSIGNMENT_TABLE,
-    ':'.DaoParameters::PARAMETER_NAME_TABLE,
-    ':'.DaoParameters::VARIANT_TABLE,
-    ':'.DaoParameters::PARAMETER_TABLE,
-    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoParameter::PARAMETER_NAME_TABLE,
+    ':'.DaoParameter::VARIANT_TABLE,
+    ':'.DaoParameter::PARAMETER_TABLE,
+    ':'.DaoParameter::PARAMETER_ASSIGNMENT_TABLE,
     ':'.DaoProduct::PRODUCT_TABLE,
     ':'.DaoOffer::OFFER_TABLE,
-    ':'.DaoOfferParameters::PARAMETER_TABLE,
+    ':'.DaoOfferParameter::PARAMETER_TABLE,
   );
 
   /**

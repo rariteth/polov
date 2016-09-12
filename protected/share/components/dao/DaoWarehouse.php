@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
 
-class DaoWarehouses extends AbstractDao
+class DaoWarehouse extends AbstractDao
 {
   const WAREHOUSE_TABLE = '{{warehouse}}';
 

@@ -1,0 +1,67 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.components.*');
+Yii::import('frontend.share.components.dao.*');
+/**
+ * Class OrderIterator
+ */
+class OrderIterator extends AbstractSqlIterator
+{
+  protected $products = [];
+
+  protected $orderProducts = [];
+
+  protected $orderProductHistories = [];
+
+  /**
+   * @var DaoOrder
+   */
+  protected $daoOrder;
+
+  /**
+   * @var DaoProduct
+   */
+  protected $daoProduct;
+
+  public function __construct(CDbCriteria $criteria, $table = DaoOrder::ORDER_TABLE, $chunkSize = 1000)
+  {
+    parent::__construct($criteria, $table, $chunkSize);
+    $this->init();
+
+    $this->daoOrder = new DaoOrder();
+    $this->daoProduct = new DaoProduct();
+  }
+
+  public function current()
+  {
+    $orderContainer = new OrderContainer(parent::current());
+    $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
+    $orderContainer->setProductHistories($this->orderProductHistories);
+
+    return $orderContainer;
+  }
+
+  public function clearCache()
+  {
+    $this->products = [];
+    $this->orderProducts = [];
+    $this->orderProductHistories = [];
+  }
+
+  public function afterFetchData()
+  {
+    $orderProductData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $this->getKeys()]);
+    $this->orderProducts = Arr::indexBy($orderProductData, 'order_id');
+
+    $orderProductIdList = Arr::extractColumns($orderProductData, 'id');
+    $this->orderProductHistories = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
+
+    $productIdList = Arr::extractColumns($this->orderProductHistories, 'product_id');
+    $this->products = $this->daoProduct->getProductsByAttributes(['id' => $productIdList], false, 'id');
+  }
+}

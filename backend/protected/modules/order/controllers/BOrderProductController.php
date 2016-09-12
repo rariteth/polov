@@ -97,7 +97,8 @@ class BOrderProductController extends BController
     $orderProductHistory = new OrderProductHistory();
     $orderProductHistory->setAttributes(array(
       'order_product_id' => $orderProduct->getPrimaryKey(),
-      'product_id' => $product->id,
+      'id' => $product->id,
+      'type' => $product->getFrontendModelName(),
       'url' => '/'.$product->url.'/',
       'img' => $image ? Yii::app()->request->hostInfo.'/f/product/pre_'.$image->name : '',
       'articul' => $product->articul

@@ -19,7 +19,7 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
   private $selection;
 
   /**
-   * @var DaoParameters $daoParameters
+   * @var DaoParameter $daoParameters
    */
   protected $daoParameters;
 
@@ -27,7 +27,7 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
   {
     parent::init();
 
-    $this->daoParameters = new DaoParameters();
+    $this->daoParameters = new DaoParameter();
   }
 
   public function beforeSave($event)

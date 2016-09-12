@@ -183,4 +183,22 @@ class XmlHelper
 
     return null;
   }
+
+  public static function writeProperties(XMLWriter $writer, $properties = [], $containerName = 'ЗначениеРеквизита', $elementName = 'Наименование', $elementValue = 'Значение')
+  {
+    foreach($properties as $name => $value)
+    {
+      $writer->startElement($containerName);
+      $writer->writeElement($elementName, $name);
+      $writer->writeElement($elementValue, $value);
+      $writer->endElement();
+    }
+  }
+
+  public static function writeGroupProperties(XMLWriter $writer, $properties = [], $group = 'ЗначенияРеквизитов', $containerName = 'ЗначениеРеквизита', $elementName = 'Наименование', $elementValue = 'Значение')
+  {
+    $writer->startElement($group);
+    self::writeProperties($writer, $properties, $containerName, $elementName);
+    $writer->endElement();
+  }
 }

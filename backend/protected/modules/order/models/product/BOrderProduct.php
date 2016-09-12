@@ -122,7 +122,7 @@ class BOrderProduct extends BActiveRecord
   {
     $criteria = new CDbCriteria();
     $criteria->with = array('param', 'variant');
-    $criteria->compare('product_id', $this->history->product_id);
+    $criteria->compare('product_id', $this->history->id);
     $criteria->compare('param.key', self::ORDER_PARAMETER_KEY);
 
     return new BActiveDataProvider('BProductParam', array('criteria' => $criteria));

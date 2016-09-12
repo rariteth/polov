@@ -15,7 +15,7 @@ class BFacetedProductParamVariant extends SActiveRecordBehavior
   protected $oldName;
 
   /**
-   * @var DaoParameters $daoParameters
+   * @var DaoParameter $daoParameters
    */
   protected $daoParameters;
 
@@ -23,7 +23,7 @@ class BFacetedProductParamVariant extends SActiveRecordBehavior
   {
     parent::init();
 
-    $this->daoParameters = new DaoParameters();
+    $this->daoParameters = new DaoParameter();
   }
 
   public function afterFind($event)

@@ -268,28 +268,6 @@ class Product extends FActiveRecord
     return $this->getPrice() * 0.1;
   }
 
-  public function innerCollectionItems()
-  {
-    $parameters = array();
-
-    if( $this->status_call )
-    {
-      $parameters[] = new FCollectionHiddenParameter('Статус звоните', 'status_call');
-    }
-
-    foreach($this->getGifts() as $product)
-    {
-      $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
-      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, self::GIFT_TYPE, $product->id);
-      $parameter->setOrderItemPrice($product->getPrice());
-      $parameter->setOrderItemAmount($this->collectionAmount);
-
-      $parameters[] = $parameter;
-    }
-
-    return $parameters;
-  }
-
   public function getName()
   {
     return $this->name;
@@ -384,5 +362,36 @@ class Product extends FActiveRecord
   public function isAvailable()
   {
     return !$this->isNotAvailable();
+  }
+
+
+  public function innerCollectionItems()
+  {
+    $parameters = array();
+
+    if( $this->status_call )
+    {
+      $parameters[] = new FCollectionHiddenParameter('Статус звоните', 'status_call');
+    }
+
+    foreach($this->getGifts() as $product)
+    {
+      $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
+      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, self::GIFT_TYPE, $product->id);
+      $parameter->setOrderItemPrice($product->getPrice());
+      $parameter->setOrderItemAmount($this->collectionAmount);
+
+      $parameters[] = $parameter;
+    }
+
+    return $parameters;
+  }
+
+  public function getOtherParams()
+  {
+    return [
+      'productSyncId' => $this->sync_id,
+      'catalogSyncId' => $this->partition->sync_id
+    ];
   }
 }

@@ -111,5 +111,11 @@
     <?php echo $selection->render->end();?>
 
     <a href="https://www.youtube.com/watch?v=dn1BU3Zx0KQ" class="selection--video-link js-zoom">Sportiv и НТВ рассказывают, как подобрать велосипед</a>
+
+    <div class="selection--tags">
+      Часто ищут:
+      <a href="">Складные велосипеды</a>
+      <a href="">Недорогие велосипеды</a>
+    </div>
   </div>
 <?php }?>

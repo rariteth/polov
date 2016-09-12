@@ -923,7 +923,8 @@
       transition: all .05s ease;
     }
 
-    html:not(.mobile) &:hover {
+    html:not(.mobile) &:hover,
+    &.static-icon {
       z-index: 10;
       background-color: $green;
 
@@ -969,8 +970,12 @@
     &.specialprice {
       background-image: url(/i/icon-specialprice.png);
 
-      &:hover {
+      &:hover, &.static-icon {
         background-image: url(/i/icon-specialprice-white.png);
+      }
+
+      &.static-icon {
+        margin-right: 120px;
       }
     }
   }

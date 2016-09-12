@@ -8,7 +8,7 @@
 class ParameterWriter extends AbstractLogClass
 {
   /**
-   * @var DaoParameters
+   * @var DaoParameter
    */
   protected $dao;
 
@@ -256,7 +256,7 @@ class ParameterWriter extends AbstractLogClass
 
   protected function init()
   {
-    $this->dao = new DaoParameters();
+    $this->dao = new DaoParameter();
   }
 
   /**
@@ -272,9 +272,9 @@ class ParameterWriter extends AbstractLogClass
 
     if( strpos($e->getMessage(), 'Duplicate entry') )
     {
-      if( strpos($e->getMessage(), trim(DaoParameters::VARIANT_TABLE, '{}')) )
+      if( strpos($e->getMessage(), trim(DaoParameter::VARIANT_TABLE, '{}')) )
         $message .= "Дублирование ключа варианта".PHP_EOL;
-      else if( strpos($e->getMessage(), trim(DaoParameters::PARAMETER_TABLE, '{}')) )
+      else if( strpos($e->getMessage(), trim(DaoParameter::PARAMETER_TABLE, '{}')) )
         $message .= "Дублирование ключа праметра ".PHP_EOL;
       else
         $message .= $e->getMessage().PHP_EOL;

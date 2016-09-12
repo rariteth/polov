@@ -92,7 +92,7 @@ class DumpStatusManager
 
   protected function setRemaindersData(CDbCriteria $criteria)
   {
-    $remainderIterator = new ReminderIterator($criteria, DaoWarehouses::REMAINDER_TABLE, 1000);
+    $remainderIterator = new ReminderIterator($criteria, DaoWarehouse::REMAINDER_TABLE, 1000);
     $remainderIterator->primaryKey = null;
 
     foreach($remainderIterator as $item)
@@ -156,6 +156,6 @@ class DumpStatusManager
 
   protected function init()
   {
-    $this->daoWarehouse = new DaoWarehouses();
+    $this->daoWarehouse = new DaoWarehouse();
   }
 }

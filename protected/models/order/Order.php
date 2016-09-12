@@ -110,7 +110,8 @@ class Order extends FActiveRecord
       return;
 
     parent::afterSave();
-    $this->saveProducts();
+
+    $this->saveBasketElements();
   }
 
   public function getBackendUrl()
@@ -165,43 +166,48 @@ class Order extends FActiveRecord
     return Yii::app()->controller->basket;
   }
 
-  protected function saveProducts()
+  protected function saveBasketElements()
   {
-    foreach($this->basket as $product)
+    /**
+     * @var $element FCollectionElementBehavior
+     */
+    foreach($this->basket as $element)
     {
-      $discountPrice = $this->getDiscountPrice($product);
+      $discountPrice = $this->getDiscountPrice($element);
       $orderProduct = $this->saveModel(new OrderProduct(), array(
         'order_id' => $this->primaryKey,
-        'name' => $product->getName(),
-        'price' => $product->getPrice() + $discountPrice,
-        'count' => $product->collectionAmount,
+        'name' => $element->getName(),
+        'price' => $element->getPrice() + $discountPrice,
+        'count' => $element->collectionAmount,
         'discount' => $discountPrice,
-        'sum' => $product->getSumTotal(),
+        'sum' => $element->getSumTotal(),
       ));
 
-      $image = $product->getImage();
+      $image = $element->getImage();
       $this->saveModel(new OrderProductHistory(), array(
         'order_product_id' => $orderProduct->getPrimaryKey(),
-        'product_id' => $product->id,
-        'url' => $product->getUrl(),
+        'id' => $element->id,
+        'type' => get_class($element),
+        'url' => $element->getUrl(),
         'img' => $image ? $image->pre : '',
-        'articul' => $product->articul
+        'articul' => $element->articul,
+        'other_json' => CJSON::encode($element->getOtherParams())
       ));
 
-      $this->saveCollectionItems($product, $orderProduct);
+      $this->saveCollectionItems($element, $orderProduct);
     }
   }
 
   /**
-   * @param FCollectionElementBehavior $product
+   * @param FCollectionElementBehavior $element
    * @param FActiveRecord $orderProduct
    *
    * @throws CHttpException
    */
-  protected function saveCollectionItems($product, $orderProduct)
+  protected function saveCollectionItems($element, $orderProduct)
   {
-    $this->saveItems($product->collectionItems, $orderProduct);
-    $this->saveItems($product->innerCollectionItems(), $orderProduct);
+    $this->saveItems($element->collectionItems, $orderProduct);
+    $this->saveItems($element->innerCollectionItems(), $orderProduct);
   }
 
   /**
@@ -268,12 +274,12 @@ class Order extends FActiveRecord
     }
   }
 
-  private function getDiscountPrice($product)
+  private function getDiscountPrice($element)
   {
     $discountPrice = 0;
     try
     {
-      $discountPrice = $product->getRealDiscountPrice();
+      $discountPrice = $element->getRealDiscountPrice();
     }
     catch(Exception $e)
     {

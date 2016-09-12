@@ -742,6 +742,15 @@ class Arr
     return $uniqueKey;
   }
 
+  /**
+   * Извлекает колонки $columns( может быть сторокой) из массива $array
+   *
+   * @param $array
+   * @param string |array $columns
+   * @param null $defaultValue
+   *
+   * @return array
+   */
   public static function extractColumns($array, $columns, $defaultValue = null)
   {
     $out = array();

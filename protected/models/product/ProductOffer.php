@@ -99,20 +99,6 @@ class ProductOffer extends FActiveRecord
       return $this->product->getName();
   }
 
-  public function innerCollectionItems()
-  {
-    $items = $this->product->innerCollectionItems();
-
-    $this->fixGiftAmountForOffers($items);
-
-    if( $shortName = $this->getShortName() )
-    {
-      $items[] = new FCollectionCustomParameter('Размер', $shortName, 'size');
-    }
-
-    return $items;
-  }
-
   public function getShortNamePart($part = 1, $prefix = '')
   {
     $part = $part - 1;
@@ -143,6 +129,29 @@ class ProductOffer extends FActiveRecord
   public function isNotAvailable()
   {
     return $this->dump == 0;
+  }
+
+  public function innerCollectionItems()
+  {
+    $items = $this->product->innerCollectionItems();
+
+    $this->fixGiftAmountForOffers($items);
+
+    if( $shortName = $this->getShortName() )
+    {
+      $items[] = new FCollectionCustomParameter('Размер', $shortName, 'size');
+    }
+
+    return $items;
+  }
+
+  public function getOtherParams()
+  {
+    return [
+      'productSyncId' => $this->product->sync_id,
+      'offerSyncId' => $this->sync_id,
+      'catalogSyncId' => $this->product->partition->sync_id
+    ];
   }
 
   /**

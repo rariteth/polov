@@ -30,13 +30,13 @@ class ImportFromTempTableTest extends CDbTestCase
     ':'.TemporaryDbManager::PRODUCT_OFFER_TABLE,
     ':'.TemporaryDbManager::PRODUCT_OFFER_PARAMETER_TABLE,
     ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
-    ':'.DaoParameters::PARAMETER_NAME_TABLE,
-    ':'.DaoParameters::VARIANT_TABLE,
-    ':'.DaoParameters::PARAMETER_TABLE,
-    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoParameter::PARAMETER_NAME_TABLE,
+    ':'.DaoParameter::VARIANT_TABLE,
+    ':'.DaoParameter::PARAMETER_TABLE,
+    ':'.DaoParameter::PARAMETER_ASSIGNMENT_TABLE,
     ':'.DaoProduct::PRODUCT_TABLE,
     ':'.DaoOffer::OFFER_TABLE,
-    ':'.DaoOfferParameters::PARAMETER_TABLE,
+    ':'.DaoOfferParameter::PARAMETER_TABLE,
   );
 
   /**
@@ -50,7 +50,7 @@ class ImportFromTempTableTest extends CDbTestCase
   protected $daoProduct;
 
   /**
-   * @var DaoParameters $daoParameter
+   * @var DaoParameter $daoParameter
    */
   protected $daoParameter;
 
@@ -88,7 +88,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->dbManager->createTable();
 
     $this->daoProduct = new DaoProduct();
-    $this->daoParameter = new DaoParameters();
+    $this->daoParameter = new DaoParameter();
     $this->daoAssignment = new DaoAssignment();
 
     $this->logger = new DummyConsoleFileLogger('test.log');
@@ -329,7 +329,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('12000.00', $offerBlue['price']);
     $this->assertEquals('15000.00', $offerBlue['price_old']);
 
-    $offerParam = new DaoOfferParameters();
+    $offerParam = new DaoOfferParameter();
 
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');

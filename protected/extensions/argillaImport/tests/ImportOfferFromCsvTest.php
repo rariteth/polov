@@ -23,13 +23,13 @@ class ImportOffersFromCsvTest extends CDbTestCase
     ':'.DaoAssignment::PRODUCT_CATEGORY_TABLE,
     ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
     ':'.DaoAssignment::PRODUCT_TREE_ASSIGNMENT_TABLE,
-    ':'.DaoParameters::PARAMETER_NAME_TABLE,
-    ':'.DaoParameters::VARIANT_TABLE,
-    ':'.DaoParameters::PARAMETER_TABLE,
-    ':'.DaoParameters::PARAMETER_ASSIGNMENT_TABLE,
+    ':'.DaoParameter::PARAMETER_NAME_TABLE,
+    ':'.DaoParameter::VARIANT_TABLE,
+    ':'.DaoParameter::PARAMETER_TABLE,
+    ':'.DaoParameter::PARAMETER_ASSIGNMENT_TABLE,
     ':'.DaoProduct::PRODUCT_TABLE,
     ':'.DaoOffer::OFFER_TABLE,
-    ':'.DaoOfferParameters::PARAMETER_TABLE,
+    ':'.DaoOfferParameter::PARAMETER_TABLE,
   );
 
   /**
@@ -43,7 +43,7 @@ class ImportOffersFromCsvTest extends CDbTestCase
   protected $daoProduct;
 
   /**
-   * @var DaoParameters $daoParameter
+   * @var DaoParameter $daoParameter
    */
   protected $daoParameter;
 
@@ -82,7 +82,7 @@ class ImportOffersFromCsvTest extends CDbTestCase
     Yii::app()->setComponent('fixture', $fixtureManager, false);
 
     $this->daoProduct = new DaoProduct();
-    $this->daoParameter = new DaoParameters();
+    $this->daoParameter = new DaoParameter();
     $this->daoAssignment = new DaoAssignment();
 
     $this->logger = new DummyConsoleFileLogger('test.log');

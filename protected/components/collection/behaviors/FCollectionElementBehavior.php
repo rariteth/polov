@@ -176,6 +176,11 @@ class FCollectionElementBehavior extends CBehavior
     return 0;
   }
 
+  public function getOtherParams()
+  {
+    return [];
+  }
+
   protected function getCollectionIndex()
   {
     return isset($this->collectionElement) ? $this->collectionElement->index : null;

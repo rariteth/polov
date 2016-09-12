@@ -9,10 +9,12 @@
  * @method static OrderProductHistory model(string $class = __CLASS__)
  *
  * @property integer $order_product_id
- * @property integer $product_id
+ * @property integer $id
+ * @property integer $type
  * @property string $url
  * @property string $img
  * @property string $articul
+ * @property string $other_json
  */
 class BOrderProductHistory extends BActiveRecord
 {

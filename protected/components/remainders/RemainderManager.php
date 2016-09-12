@@ -8,7 +8,7 @@
 class RemainderManager
 {
   /**
-   * @var DaoWarehouses
+   * @var DaoWarehouse
    */
   protected $dao;
 
@@ -23,7 +23,7 @@ class RemainderManager
 
   public function __construct()
   {
-    $this->dao = new DaoWarehouses();
+    $this->dao = new DaoWarehouse();
     $this->remainderList = new RemainderList();
     $this->warehousesList = $this->setWarehouses();
   }

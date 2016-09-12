@@ -90,29 +90,31 @@ $this->widget('BGridView', array(
   ),
 )); ?>
     <script language="JavaScript">
-      $(function() {
-        jQuery.fn.yiiGridView.addObserver('<?php echo $widgetId?>', function(id, data) {
-          var content = $('<div>' + data + '</div>');
-          $('#js-order-sum').replaceWith(content.find('#js-order-sum'));
-          $('#js-total-sum').replaceWith(content.find('#js-total-sum'));
-          $('#js-top-price').replaceWith(content.find('#js-top-price'));
-        });
+      document.addEventListener('DOMContentLoaded', function() {
+        $(function() {
+          jQuery.fn.yiiGridView.addObserver('<?php echo $widgetId?>', function(id, data) {
+            var content = $('<div>' + data + '</div>');
+            $('#js-order-sum').replaceWith(content.find('#js-order-sum'));
+            $('#js-total-sum').replaceWith(content.find('#js-total-sum'));
+            $('#js-top-price').replaceWith(content.find('#js-top-price'));
+          });
 
-        jQuery(document).on('click', '.js-add-order-product-item', function(e) {
-          e.preventDefault();
-          assigner.apply(this, {
-            addButton : true,
-            submitUrl : this.href,
-            iframeUrl : this.href,
-            multiSelect : false,
-            ajaxSubmitOnChange : false,
-            updateGridId : '<?php echo $widgetId?>',
-            width : 800,
-            height : 400,
-            left : '50%',
-            top : '50%',
-            marginTop : '-250px',
-            marginLeft: '-400px'
+          jQuery(document).on('click', '.js-add-order-product-item', function(e) {
+            e.preventDefault();
+            assigner.apply(this, {
+              addButton : true,
+              submitUrl : this.href,
+              iframeUrl : this.href,
+              multiSelect : false,
+              ajaxSubmitOnChange : false,
+              updateGridId : '<?php echo $widgetId?>',
+              width : 800,
+              height : 400,
+              left : '50%',
+              top : '50%',
+              marginTop : '-250px',
+              marginLeft: '-400px'
+            });
           });
         });
       });

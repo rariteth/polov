@@ -9,10 +9,12 @@
  * Class OrderProductHistory
  *
  * @property int $order_product_id
- * @property int $product_id
+ * @property int $id
+ * @property integer $type
  * @property string $url
  * @property string $img
  * @property string $articul
+ * @property string $other_json
  *
  * @property Product $product
  */
@@ -21,8 +23,8 @@ class OrderProductHistory extends FActiveRecord
   public function rules()
   {
     return [
-      ['order_product_id, product_id', 'required'],
-      ['url, img, articul', 'safe'],
+      ['order_product_id, id, type', 'required'],
+      ['url, img, articul, other_json', 'safe'],
     ];
   }
 

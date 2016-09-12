@@ -5,7 +5,9 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.models
- * @method static BProductParamName model(string $class = __CLASS__)
+ */
+/**
+ * Class BProductParamName
  * @property string $id
  * @property integer $parent
  * @property integer $position
@@ -18,22 +20,16 @@
  * @property integer $selection
  * @property string $subgroup
  * @property BProductParamVariant[] $variants
- * @method BProductParamName groups()
  * @property BProductParamAssignment $assignment
+ *
+ * @method static BProductParamName model(string $class = __CLASS__)
+ * @method BProductParamName groups()
+ *
+ * @mixin BStructureFilterBehavior
  */
 class BProductParamName extends BActiveRecord
 {
   const ROOT_ID = 1;
-
-  /**
-   * @var integer $section_id Привязка параметра к дереву каталога
-   */
-  public $section_id;
-
-  /**
-   * @var mixed $value Значение параметров
-   */
-  public $value;
 
   public static function getTypes()
   {
@@ -54,7 +50,6 @@ class BProductParamName extends BActiveRecord
       array('name, notice', 'length', 'max' => 1024),
       array('type, key, subgroup', 'length', 'max' => 50),
       array('notice', 'safe'),
-      array('section_id, type_id', 'safe', 'on' => 'search'),
     );
   }
 
@@ -63,6 +58,7 @@ class BProductParamName extends BActiveRecord
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
       'facetedParameterBehavior' => array('class' => 'backend.modules.product.models.behaviors.BFacetedParameterBehavior'),
+      'structureFilterBehavior' => array('class' => 'BStructureFilterBehavior', 'filterByAttribute' => 'partition_id', 'label' => 'Раздел')
     );
   }
 
@@ -137,49 +133,20 @@ class BProductParamName extends BActiveRecord
     if( !isset($criteria) )
       $criteria = new CDbCriteria();
 
-    $this->onBeforeSearch(new CEvent($this, array('criteria' => $criteria)));
+    $event = new CEvent($this, array('criteria' => $criteria));
+    $this->onBeforeSearch($event);
+    foreach($this->findEventsInBehaviors('onBeforeSearch') as $behavior)
+    {
+      $behavior->onBeforeSearch($event);
+    }
 
-    $criteria = new CDbCriteria;
     $criteria->together = true;
     $criteria->with = array('assignment', 'variants');
     $criteria->order = 't.position';
-
-    $assignmentCondition = '';
-    switch($this->section_id)
-    {
-      case '':
-        break;
-
-      case 'common':
-        $assignmentCondition .= '(assignment.section_id IS NULL OR assignment.section_id = 0)';
-        break;
-
-      default:
-        $assignmentCondition .= ' assignment.section_id = :section_id';
-        $criteria->params[':section_id'] = $this->section_id;
-        break;
-    }
-
     $criteria->compare('t.id', '<>'.self::ROOT_ID);
-    $criteria->compare('parent', '='.self::ROOT_ID);
-    if( !empty($assignmentCondition) )
-      $criteria->addCondition($assignmentCondition);
+    $criteria->compare('parent', self::ROOT_ID);
 
     return $this->buildParams($criteria);
-  }
-
-  public function getSectionName()
-  {
-    if( $this->isGroup() )
-    {
-      if( isset($this->assignment) && isset($this->assignment->section) )
-        return $this->assignment->section->name;
-
-      if( empty($this->assignment) )
-        return '[Общий]';
-    }
-
-    return '';
   }
 
   public function getRelatedItems()

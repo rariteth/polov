@@ -19,24 +19,4 @@
  */
 class BProductParamAssignment extends BActiveRecord
 {
-  public function rules()
-  {
-    return array(
-      array('param_id, section_id, type_id, collection_id', 'length', 'max' => 10),
-    );
-  }
-
-  public function relations()
-  {
-    return array(
-      'section' => array(self::BELONGS_TO, 'BProductSection', 'section_id')
-    );
-  }
-
-  public function attributeLabels()
-  {
-    return CMap::mergeArray(parent::attributeLabels(), array(
-
-    ));
-  }
 }

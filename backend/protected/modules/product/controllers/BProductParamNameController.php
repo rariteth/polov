@@ -64,9 +64,7 @@ class BProductParamNameController extends BController
   protected function saveGroup($model)
   {
     $assignmentModel = $model->assignment ? $model->assignment : new BProductParamAssignment();
-
-    if( $model->isNewRecord )
-      $assignmentModel->type_id = Yii::app()->request->getQuery('type_id');
+    $assignmentModel->setAttributes(Yii::app()->request->getPost(get_class($assignmentModel)), false);
 
     $this->saveModels(array($model, $assignmentModel));
     $this->render('_form', array(

@@ -12,7 +12,7 @@ class CommerceMLOrder extends AbstractXmlBuilder
 {
   public $charset = 'UTF-8';
 
-  public $version = '2.05';
+  public $version = '2.08';
 
   public $alwaysForce = true;
 

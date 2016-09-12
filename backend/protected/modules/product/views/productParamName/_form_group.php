@@ -8,6 +8,6 @@
 
 <?php echo $form->textFieldRow($model, 'name'); ?>
 
-<?php echo $form->dropDownListDefaultRow($assignmentModel, 'section_id', CHtml::listData(BProductSection::model()->findAll(), 'id', 'name')); ?>
+<?php echo $form->dropDownListDefaultRow($assignmentModel, $model->filterByAttribute, $model->getFilterModel()->listData(), ['label' => $model->label]); ?>
 
 <?php echo $form->textFieldRow($model, 'key', array('class' => 'span4'));?>

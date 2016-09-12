@@ -15,23 +15,12 @@ $this->widget('BGridView', array(
   'rowCssClassExpression' => '$data->isGroup() ? "group" : ($row % 2 ? "odd" : "even" )',
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
-    array('name' => 'position', 'htmlOptions' => array('class' => 'span1'), 'class' => 'OnFlyEditField', 'header' => 'Позиция'),
+    array('name' => 'position', 'htmlOptions' => array('class' => 'span1'), 'class' => 'OnFlyEditField', 'header' => 'Позиция', 'filter' => false),
     array('name' => 'name', 'header' => 'Название', 'filter' => false),
-
-    array(
-      'name' => 'section_id',
-      'filter' => CMap::mergeArray(array(
-        'common' => '[Общие]',
-      ),
-        BProductSection::listData()
-      ),
-      'htmlOptions' => array('prompt' => '[Все]'),
-      'header' => 'Раздел',
-      'value' => '$data->sectionName'
-    ),
+    BProductParamName::model()->createGridColumn(),
     array('name' => 'type', 'header' => 'Тип', 'filter' => false, 'value' => '$data->isGroup() ? "" : $data->types[$data->type]'),
-    array('name' => 'key', 'htmlOptions' => array('class' => 'span3'), 'class' => 'OnFlyEditField', 'header' => 'Ключ'),
-    array('class' => 'ParamToggleColumn', 'name' => 'visible', 'header' => 'Вид'),
+    array('name' => 'key', 'htmlOptions' => array('class' => 'span3'), 'class' => 'OnFlyEditField', 'header' => 'Ключ', 'filter' => false),
+    array('class' => 'ParamToggleColumn', 'name' => 'visible', 'header' => 'Вид', 'filter' => false),
     array('class' => 'ParamToggleColumn', 'name' => 'product', 'header' => '<span data-original-title="Параметр отображается в карточке товара">Карточка</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),
     array('class' => 'ParamToggleColumn', 'name' => 'section', 'header' => '<span data-original-title="Параметр отображается на разводной в режиме \'Плитка\'">Плитка</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),
     array('class' => 'ParamToggleColumn', 'name' => 'section_list', 'header' => '<span data-original-title="Параметр отображается на разводной в режиме \'Список\'">Список</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),

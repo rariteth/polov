@@ -236,25 +236,30 @@ class ImportFromTempTableTest extends CDbTestCase
     $criteria->compare('parent', '<>1');
     $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'sync_id');
 
-    $paramFrameMaterial = $paramsName['00000000-0000-0000-0001-00000000000'];
-    $this->assertEquals('Материал_рамы', $paramFrameMaterial['name']);
-    $this->assertEquals('checkbox', $paramFrameMaterial['type']);
-    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramFrameMaterial['parent']);
+    $paramFrameMaterial = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000000'], 'parent');
+    $paramFrameMaterialGroupBike = $paramFrameMaterial[$paramsGroup['Каталог Велосипедов']['id']];
+    $this->assertEquals('Материал_рамы', $paramFrameMaterialGroupBike['name']);
+    $this->assertEquals('checkbox', $paramFrameMaterialGroupBike['type']);
+    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramFrameMaterialGroupBike['parent']);
 
-    $paramBrakes = $paramsName['00000000-0000-0000-0001-00000000001'];
-    $this->assertEquals('Тормоза', $paramBrakes['name']);
-    $this->assertEquals('checkbox', $paramBrakes['type']);
-    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramBrakes['parent']);
+    $paramBrakes = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000001'], 'parent');
+    $paramBrakesGroupBike = $paramBrakes[$paramsGroup['Каталог Велосипедов']['id']];
+    $this->assertEquals('Тормоза', $paramBrakesGroupBike['name']);
+    $this->assertEquals('checkbox', $paramBrakesGroupBike['type']);
+    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramBrakesGroupBike['parent']);
 
-    $paramModel = $paramsName['00000000-0000-0000-0001-00000000003'];
-    $this->assertEquals('Модель', $paramModel['name']);
-    $this->assertEquals('text', $paramModel['type']);
-    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramModel['parent']);
+    $paramModel = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000003'], 'parent');
+    $paramModelGroupBike = $paramModel[$paramsGroup['Каталог Велосипедов']['id']];
+    $this->assertEquals('Модель', $paramModelGroupBike['name']);
+    $this->assertEquals('text', $paramModelGroupBike['type']);
+    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramModelGroupBike['parent']);
 
-    $paramDiameterWheel = $paramsName['00000000-0000-0000-0001-00000000004'];
-    $this->assertEquals('Диаметр_колеса', $paramDiameterWheel['name']);
-    $this->assertEquals('checkbox', $paramDiameterWheel['type']);
-    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramDiameterWheel['parent']);
+    $paramDiameterWheel = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000004'], 'parent');
+    $paramDiameterWheelGroupBike = $paramDiameterWheel[$paramsGroup['Каталог Велосипедов']['id']];
+    $paramDiameterWheelGroupTrainer = $paramDiameterWheel[$paramsGroup['Каталог Тренажеров']['id']];
+    $this->assertEquals('Диаметр_колеса', $paramDiameterWheelGroupBike['name']);
+    $this->assertEquals('checkbox', $paramDiameterWheelGroupBike['type']);
+    $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramDiameterWheelGroupBike['parent']);
 
     $paramSex = $paramsName['00000000-0000-0000-0001-00000000005'];
     $this->assertEquals('Пол', $paramSex['name']);
@@ -262,17 +267,17 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals($paramsGroup['Каталог Велосипедов']['id'], $paramSex['parent']);
 
     $variants = $this->daoParameter->getVariantsByAttributes(array(), false, 'sync_id');
-    $variantBrake = $variants['00000000-0000-0001-0000-00000000001'];
+    $variantBrake = Arr::indexBy($variants['00000000-0000-0001-0000-00000000001'], 'param_id')[$paramBrakesGroupBike['id']];
     $this->assertEquals('Дисковые гидравлические', $variantBrake['name']);
-    $this->assertEquals($paramBrakes['id'], $variantBrake['param_id']);
+    $this->assertEquals($paramBrakesGroupBike['id'], $variantBrake['param_id']);
 
-    $variantAluminium = $variants['00000000-0000-0001-0000-00000000000'];
+    $variantAluminium = Arr::indexBy($variants['00000000-0000-0001-0000-00000000000'], 'param_id')[$paramFrameMaterialGroupBike['id']];
     $this->assertEquals('Алюминий', $variantAluminium['name']);
-    $this->assertEquals($paramFrameMaterial['id'], $variantAluminium['param_id']);
+    $this->assertEquals($paramFrameMaterialGroupBike['id'], $variantAluminium['param_id']);
 
     $variant2_75 = $variants['00000000-0000-0001-0000-00000000003'];
     $this->assertEquals('27,5', $variant2_75['name']);
-    $this->assertEquals($paramDiameterWheel['id'], $variant2_75['param_id']);
+    $this->assertEquals($paramDiameterWheelGroupBike['id'], $variant2_75['param_id']);
 
     $variantMan = $variants['00000000-0000-0001-0000-00000000004'];
     $this->assertEquals('Мужской', $variantMan['name']);
@@ -280,33 +285,35 @@ class ImportFromTempTableTest extends CDbTestCase
 
     $variant26 = $variants['00000000-0000-0001-0000-00000000005'];
     $this->assertEquals('26', $variant26['name']);
-    $this->assertEquals($paramDiameterWheel['id'], $variant26['param_id']);
+    $this->assertEquals($paramDiameterWheelGroupBike['id'], $variant26['param_id']);
 
-    $variant23 = $variants['00000000-0000-0001-0000-00000000006'];
-    $this->assertEquals('23', $variant23['name']);
-    $this->assertEquals($paramDiameterWheel['id'], $variant23['param_id']);
+    $variant23 = Arr::indexBy($variants['00000000-0000-0001-0000-00000000006'], 'param_id');
+    $variant23GroupBike = $variant23[$paramDiameterWheelGroupBike['id']];
+    $this->assertEquals('23', $variant23GroupBike['name']);
+    $this->assertEquals($paramDiameterWheelGroupBike['id'], $variant23GroupBike['param_id']);
 
     $parameters = $this->daoParameter->getParametersByAttributes(array(), false, 'product_id');
     $parametersBikeCube = Arr::indexBy($parameters[$productBikeCube['id']], 'param_id');
-    $this->assertEquals($parametersBikeCube[$paramFrameMaterial['id']]['variant_id'], $variantAluminium['id']);
-    $this->assertEquals($parametersBikeCube[$paramBrakes['id']]['variant_id'], $variantBrake['id']);
+    $this->assertEquals($parametersBikeCube[$paramFrameMaterialGroupBike['id']]['variant_id'], $variantAluminium['id']);
+    $this->assertEquals($parametersBikeCube[$paramBrakesGroupBike['id']]['variant_id'], $variantBrake['id']);
 
     //text
-    $this->assertEquals($parametersBikeCube[$paramModel['id']]['value'], 'AIM DISC 27.5');
-    $this->assertNull($parametersBikeCube[$paramModel['id']]['variant_id']);
+    $this->assertEquals($parametersBikeCube[$paramModelGroupBike['id']]['value'], 'AIM DISC 27.5');
+    $this->assertNull($parametersBikeCube[$paramModelGroupBike['id']]['variant_id']);
 
-    $variantsBikeCube = Arr::indexBy($parametersBikeCube[$paramDiameterWheel['id']], 'variant_id');
+    $variantsBikeCube = Arr::indexBy($parametersBikeCube[$paramDiameterWheelGroupBike['id']], 'variant_id');
     $this->assertTrue(isset($variantsBikeCube[$variant2_75['id']]));
     $this->assertTrue(isset($variantsBikeCube[$variant26['id']]));
-    $this->assertTrue(isset($variantsBikeCube[$variant23['id']]));
+    $this->assertTrue(isset($variantsBikeCube[$variant23GroupBike['id']]));
 
     $this->assertEquals($parametersBikeCube[$paramSex['id']]['variant_id'], $variantMan['id']);
 
     $paramFeature = $paramsName['00000000-0000-0000-0001-00000000007'];
     $this->assertEquals($paramFeature['parent'], $paramsGroup['Каталог Тренажеров']['id']);
 
+    $variant23GroupTrainer = $variant23[$paramDiameterWheelGroupTrainer['id']];
     $parametersTrack = Arr::indexBy($parameters[$productTrack['id']], 'param_id');
-    $this->assertEquals($parametersTrack[$paramDiameterWheel['id']]['variant_id'], $variant23['id']);
+    $this->assertEquals($parametersTrack[$paramDiameterWheelGroupTrainer['id']]['variant_id'], $variant23GroupTrainer['id']);
     $this->assertEquals($parametersTrack[$paramFeature['id']]['value'], 'простая установка');
 
     $this->assertTrue(empty($this->logger->testLog['warning']));
@@ -331,10 +338,13 @@ class ImportFromTempTableTest extends CDbTestCase
 
     $offerParam = new DaoOfferParameter();
 
+    $paramsGroup = $this->daoParameter->getParameterGroupsByAttributes(array(''), false, 'name');
+
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
     $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'sync_id');
-    $paramModel = $paramsName['00000000-0000-0000-0001-00000000003'];
+    $paramsNameModel = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000003'], 'parent');
+    $paramModel = $paramsNameModel[$paramsGroup['Общие']['id']];
     $this->assertEquals('Модель', $paramModel['name']);
     $this->assertEquals('text', $paramModel['type']);
 
@@ -343,23 +353,28 @@ class ImportFromTempTableTest extends CDbTestCase
     $offerBlackParams = Arr::indexBy($offerParams[$offerBlack['id']], 'param_id');
     $this->assertEquals('велосипед3 черный модель', $offerBlackParams[$paramModel['id']]['value']);
 
-    $paramFrameMaterial = $paramsName['00000000-0000-0000-0001-00000000000'];
-    $this->assertEquals('Материал_рамы', $paramFrameMaterial['name']);
-    $this->assertEquals('checkbox', $paramFrameMaterial['type']);
+    $paramFrameMaterial = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000000'], 'parent');
+    $paramFrameMaterialCommon = $paramFrameMaterial[$paramsGroup['Общие']['id']];
+    $this->assertEquals('Материал_рамы', $paramFrameMaterialCommon['name']);
+    $this->assertEquals('checkbox', $paramFrameMaterialCommon['type']);
 
-    $variantAluminium = $variants['00000000-0000-0001-0000-00000000000'];
-    $this->assertEquals('Алюминий', $variantAluminium['name']);
-    $this->assertEquals($paramFrameMaterial['id'], $variantAluminium['param_id']);
-    $this->assertEquals($variantAluminium['id'], $offerBlackParams[$paramFrameMaterial['id']]['variant_id']);
+    $variantAluminium = Arr::indexBy($variants['00000000-0000-0001-0000-00000000000'], 'param_id');
 
-    $paramBrakes = $paramsName['00000000-0000-0000-0001-00000000001'];
-    $this->assertEquals('Тормоза', $paramBrakes['name']);
-    $this->assertEquals('checkbox', $paramBrakes['type']);
-    $variantBrake = $variants['00000000-0000-0001-0000-00000000001'];
-    $this->assertEquals('Дисковые гидравлические', $variantBrake['name']);
-    $this->assertEquals($paramBrakes['id'], $variantBrake['param_id']);
+    $variantAluminiumGroupCommon = $variantAluminium[$paramFrameMaterialCommon['id']];
+    $this->assertEquals('Алюминий', $variantAluminiumGroupCommon['name']);
+    $this->assertEquals($paramFrameMaterialCommon['id'], $variantAluminiumGroupCommon['param_id']);
+    $this->assertEquals($variantAluminiumGroupCommon['id'], $offerBlackParams[$paramFrameMaterialCommon['id']]['variant_id']);
 
-    $this->assertEquals($variantBrake['id'], $offerBlackParams[$paramBrakes['id']]['variant_id']);
+    $paramBrakes = Arr::indexBy($paramsName['00000000-0000-0000-0001-00000000001'], 'parent');
+    $paramBrakesCommonGroup = $paramBrakes[$paramsGroup['Общие']['id']];
+    $this->assertEquals('Тормоза', $paramBrakesCommonGroup['name']);
+    $this->assertEquals('checkbox', $paramBrakesCommonGroup['type']);
+
+    $variantBrake = Arr::indexBy($variants['00000000-0000-0001-0000-00000000001'], 'param_id');
+    $variantBrakeCommonGroup = $variantBrake[$paramBrakesCommonGroup['id']];
+    $this->assertEquals('Дисковые гидравлические', $variantBrakeCommonGroup['name']);
+    $this->assertEquals($paramBrakesCommonGroup['id'], $variantBrakeCommonGroup['param_id']);
+    $this->assertEquals($variantBrakeCommonGroup['id'], $offerBlackParams[$paramBrakesCommonGroup['id']]['variant_id']);
   }
 
   public function tearDown()

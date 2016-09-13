@@ -21,10 +21,8 @@
  * @property string $subgroup
  * @property BProductParamVariant[] $variants
  * @property BProductParamAssignment $assignment
- *
  * @method static BProductParamName model(string $class = __CLASS__)
  * @method BProductParamName groups()
- *
  * @mixin BStructureFilterBehavior
  */
 class BProductParamName extends BActiveRecord
@@ -159,30 +157,32 @@ class BProductParamName extends BActiveRecord
     switch($this->key)
     {
       case 'color':
-        $config = array(
-          'position' => array('class' => 'span1'),
-          'name' => array('class' => 'span2'),
-          'notice' => array('label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'),
-          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
-        );
+        $config = [
+          'position' => ['class' => 'span1'],
+          'name' => ['class' => 'span2'],
+          'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
+          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
+        ];
         break;
 
       case 'url':
-        $config = array(
-          'position' => array('class' => 'span1'),
-          'name' => array('class' => 'span2'),
-          'notice' => array('label' => 'Url'),
-          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
-        );
+        $config = [
+          'position' => ['class' => 'span1'],
+          'name' => ['class' => 'span2'],
+          'notice' => ['label' => 'Url'],
+          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
+        ];
         break;
 
       default:
-        $config = array(
-          'position' => array('class' => 'span1'),
-          'name'  => array('class' => 'span2'),
-          'hint' => array('tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'),
-        );
+        $config = [
+          'position' => ['class' => 'span1'],
+          'name' => ['class' => 'span2'],
+          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
+        ];
     }
+
+    $config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
 
     return $config;
   }

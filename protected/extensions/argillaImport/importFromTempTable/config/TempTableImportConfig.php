@@ -13,31 +13,36 @@ Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 
 class TempTableImportConfig extends AbstractImportConfig
 {
+  public $clearAll = false;
+
   public function init()
   {
     parent::init();
 
-    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{product}}',
-      '{{product_assignment}}',
-      '{{product_param}}',
-      '{{product_param_variant}}',
-      '{{product_tree_assignment}}',
-      '{{product_partition}}',
-      '{{product_section}}',
-      '{{product_year}}',
-      '{{product_type}}',
-      '{{product_category}}',
-      '{{product_collection}}',
-      '{{product_param_name}}',
-      '{{product_offer_param}}',
-      '{{product_offer}}',
-      '{{warehouse}}',
-      '{{remainder}}',
-    );
-    $clearTable->clear();
+    if( $this->clearAll )
+    {
+      $clearTable = new ClearTable($this->logger);
+      $clearTable->clear = true;
+      $clearTable->clearTables = array(
+        '{{product}}',
+        '{{product_assignment}}',
+        '{{product_param}}',
+        '{{product_param_variant}}',
+        '{{product_tree_assignment}}',
+        '{{product_partition}}',
+        '{{product_section}}',
+        '{{product_year}}',
+        '{{product_type}}',
+        '{{product_category}}',
+        '{{product_collection}}',
+        '{{product_param_name}}',
+        '{{product_offer_param}}',
+        '{{product_offer}}',
+        '{{warehouse}}',
+        '{{remainder}}',
+      );
+      $clearTable->clear();
+    }
   }
 
   public function createWriterConfig()

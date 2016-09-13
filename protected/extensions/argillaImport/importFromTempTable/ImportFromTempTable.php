@@ -13,7 +13,9 @@ class ImportFromTempTable extends AbstractImport
 {
   protected function createConfig()
   {
-    return new TempTableImportConfig($this->logger);
+    $config = new TempTableImportConfig($this->logger);
+    $config->clearAll = false;
+    return $config;
   }
 
   protected function createWriter()

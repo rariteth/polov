@@ -182,12 +182,15 @@ class ParameterWriter extends AbstractLogClass
   {
     $attributes = array();
 
+    $attributes['param_id'] = $paramContainer->getParamNameId();
+
     if( !empty($paramContainer->getVariantSyncId()) )
+    {
       $attributes['sync_id'] = $paramContainer->getVariantSyncId();
+    }
     else
     {
       $attributes['name'] = $paramContainer->getValue();
-      $attributes['param_id'] = $paramContainer->getParamNameId();
     }
 
     return $this->dao->getVariantByAttributes($attributes, true);

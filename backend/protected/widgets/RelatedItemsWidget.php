@@ -177,11 +177,13 @@ class RelatedItemsWidget extends CWidget
           break;
 
           case 'color':
+            echo '<span>';
             $this->renderColorPickerScript();
             echo CHtml::colorField('color', $options['value'], array('class' => 'input-color', ''));
             $tag = 'input';
             $options['style'] = 'width: 70px';
             echo CHtml::tag($tag, $options);
+            echo '</span>';
           break;
 
           case 'checkbox':
@@ -193,7 +195,7 @@ class RelatedItemsWidget extends CWidget
           break;
 
           case 'input':
-            $options['type'] = 'input';
+            $options['type'] = 'text';
             echo CHtml::tag('input', $options);
           break;
 
@@ -268,7 +270,7 @@ class RelatedItemsWidget extends CWidget
         });
       };
 
-      setHeaderSizes();
+     setHeaderSizes();
 
       $(window).on('resize', function() {
         setHeaderSizes()

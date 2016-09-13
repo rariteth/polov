@@ -9,6 +9,12 @@ class OfferAggregate extends AbstractAggregate
 {
   public function prepareData(array $data)
   {
+    foreach($data as $key => $offer)
+    {
+      if( isset($offer['offer_id']) )
+        $data[$key]['sync_id'] = $offer['offer_id'];
+    }
+
     return $data;
   }
 }

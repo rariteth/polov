@@ -174,7 +174,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   </tbody>
 </table>
 
-<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form, 'filterByAttribute' => 'partition_id'));?>
+<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

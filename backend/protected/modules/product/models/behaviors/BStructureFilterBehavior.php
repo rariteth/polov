@@ -4,9 +4,16 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
+ * Пример использования:
+ *
+ * 'structureFilterBehavior' => [
+ *   'class' => 'BStructureFilterBehavior',
+ *   'filterByAttribute' => 'partition_id',
+ *   'label' => 'Раздел'
+ * ]
  */
 /**
- * Class BStructureFilterBehavior
+ * Class BStructureFilterBehavior Поведение для фильтрации параметром по атрибуту структуры (section_id и т.п.)
  * @property BProductParamName $owner
  */
 class BStructureFilterBehavior extends SBehavior

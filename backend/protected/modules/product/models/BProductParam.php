@@ -37,12 +37,10 @@ class BProductParam extends BActiveRecord
   }
 
 
-  public function getParameters(BProduct $product, $filterByAttribute = 'section_id')
+  public function getParameters(BProduct $product)
   {
     $paramName = new BProductParamName();
-
-    $criteria = $this->getParameterCriteria($filterByAttribute, $product->{$filterByAttribute});
-    $criteria->compare('assignment.offer', 0);
+    $criteria = $this->getParameterCriteria($paramName, $product);
 
     $parameters = array();
     foreach($paramName->buildParams($criteria)->getData() as $name)
@@ -103,17 +101,21 @@ class BProductParam extends BActiveRecord
     $this->deleteProductParameters($product, $savedIds);
   }
 
-  protected function getParameterCriteria($filterByAttribute = 'section_id', $attributeValue)
+  protected function getParameterCriteria($paramName, $product)
   {
+    $filterByAttribute = $paramName->filterByAttribute;
+    $attributeValue = $product->{$paramName->filterByAttribute};
+
     $criteria = new CDbCriteria();
     $criteria->order = 't.position';
-
     $criteria->with = array('assignment', 'variants');
     $criteria->addInCondition('assignment.'.$filterByAttribute, is_array($attributeValue) ? $attributeValue : array($attributeValue));
     $criteria->addCondition('(assignment.'.$filterByAttribute.' IS NULL OR assignment.'.$filterByAttribute.' = 0)', 'OR');
 
     $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
     $criteria->compare('parent', BProductParamName::ROOT_ID);
+
+    $criteria->compare('assignment.offer', 0);
 
     return $criteria;
   }

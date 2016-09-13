@@ -31,6 +31,11 @@ class BProductParamName extends BActiveRecord
 {
   const ROOT_ID = 1;
 
+  /**
+   * @var mixed Занчение параметра
+   */
+  public $value;
+
   public static function getTypes()
   {
     return array(

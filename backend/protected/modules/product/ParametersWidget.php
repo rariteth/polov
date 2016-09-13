@@ -13,8 +13,6 @@ class ParametersWidget extends CWidget
    */
   public $model;
 
-  public $filterByAttribute = 'section_id';
-
   public $form;
 
   /**
@@ -59,7 +57,7 @@ class ParametersWidget extends CWidget
 
   private function renderBody()
   {
-    foreach(BProductParam::model()->getParameters($this->model, $this->filterByAttribute) as $parameter)
+    foreach(BProductParam::model()->getParameters($this->model) as $parameter)
     {
       if( $parameter->isGroup() )
       {

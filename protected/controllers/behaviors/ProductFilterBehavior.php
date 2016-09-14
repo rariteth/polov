@@ -193,7 +193,7 @@ class ProductFilterBehavior extends SBehavior
       'position' => 40,
       'showPopular' => true,
       'type' => 'category',
-      'models' => ProductCategory::model()->findAll(),
+      'models' => ProductCategory::model()->resetScope()->visible()->byName()->findAll(),
     ));
 
     $this->selection->addElement(array(

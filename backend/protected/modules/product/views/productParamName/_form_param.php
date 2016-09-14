@@ -13,7 +13,7 @@
 
 <?php echo $form->autocompleteRow($model, 'subgroup'); ?>
 
-<?php echo $form->textFieldRow($model, 'notice'); ?>
+<?php echo $form->ckeditorRow($model, 'notice'); ?>
 
 <?php if( !in_array($model->type, array('text', 'slider')) ) { ?>
   <?php echo $form->relatedItemsRow($model, 'variants', $model->getRelatedItems() ) ?>

@@ -29,7 +29,7 @@
           <?php } ?>
 
           <div class="product--icons inline">
-            <?php ViewHelper::showProductIcons($model)?>
+            <?php ViewHelper::showProductIcons($model, true)?>
           </div>
         </div>
       </div>

@@ -91,12 +91,17 @@
         <?php if( $data->isAvailable() ) {?>
           <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s14 one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
         <?php }?>
+        
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+
+        <?php if( $data->isNotAvailable()) {?>
+          <div class="btn gray-btn h33btn static-btn s14">Нет в наличии</div>
+        <?php } ?>
       </div>
 
-      <?php if( $data->isNotAvailable()) {?>
-        <div class="text-center top-normal-m">
-          <div class="btn gray-btn p20btn h33btn static-btn s14">Нет в наличии</div>
+      <?php if( $data->isAvailable() && $data->isCreditAvailable() ) { ?>
+        <div class="product--credit-link">
+          <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
         </div>
       <?php } ?>
 

@@ -315,7 +315,7 @@ class ViewHelper
     $icons = array();
 
     if( $data->special_price )
-      $icons[] = '<span class="simple-icon specialprice"><span>Специальная цена</span></span>';
+      $icons[] = '<span class="simple-icon specialprice static-icon"><span>Специальная цена</span></span>';
 
     if( $data->sale )
       $icons[] = '<span class="simple-icon sale"><span>Тотальная распродажа</span></span>';

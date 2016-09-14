@@ -91,7 +91,7 @@
         <?php if( $data->isAvailable() ) {?>
           <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s14 one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
         <?php }?>
-        
+
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
 
         <?php if( $data->isNotAvailable()) {?>

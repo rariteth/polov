@@ -207,7 +207,7 @@ class BFrontendMenu extends BAbstractMenuEntry
   /**
    * @return CArrayDataProvider
    */
-  public function getGridData()
+  public function getDataProvider()
   {
     $data = array();
 

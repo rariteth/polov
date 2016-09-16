@@ -222,7 +222,9 @@ class BFrontendMenu extends BAbstractMenuEntry
       $data[] = new BFrontendMenuGridAdapter($entry, false);
     }
 
-    return new CArrayDataProvider($data);
+    $dataProvider = new CArrayDataProvider($data);
+    $dataProvider->getPagination()->pageSize = 30;
+    return $dataProvider;
   }
 
   /**

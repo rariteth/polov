@@ -17,6 +17,8 @@ class ParamGroup
 
   protected $assignmentTreeAttributes;
 
+  protected $syncId;
+
   public function groupByAssignment($assignment)
   {
     $this->groupByAssignments[$assignment] = $assignment;
@@ -43,6 +45,7 @@ class ParamGroup
     {
       $groupName[$assignment] = $assignmentContainerList[$assignment]->getName();
       $this->assignmentTreeAttributes[$assignment] = $assignmentContainerList[$assignment]->getId();
+      $this->syncId = $assignmentContainerList[$assignment]->getSyncId();
     }
 
     $this->name = implode(' - ', $groupName);
@@ -66,5 +69,10 @@ class ParamGroup
   public function getAssignmentTreeAttributes()
   {
     return $this->assignmentTreeAttributes;
+  }
+
+  public function getSyncId()
+  {
+    return $this->syncId;
   }
 }

@@ -37,6 +37,13 @@ class ImportFromTempTableTest extends CDbTestCase
     ':'.DaoProduct::PRODUCT_TABLE,
     ':'.DaoOffer::OFFER_TABLE,
     ':'.DaoOfferParameter::PARAMETER_TABLE,
+    ':{{product}}',
+    ':{{product_assignment}}',
+    ':{{product_tree_assignment}}',
+    ':{{product_param_name}}',
+    ':{{product_param}}',
+    ':{{product_section}}',
+    ':{{product_type}}',
   );
 
   /**
@@ -143,9 +150,6 @@ class ImportFromTempTableTest extends CDbTestCase
     $productBikeScooter = $products['00000000-0000-0000-0000-000000000006'];
     $this->assertEquals('00000000-0000-0000-0000-000000000006', $productBikeScooter['sync_id']);
     $this->assertEquals('СамокатоВелосипед', $productBikeScooter['name']);
-
-    $productUpdate = $products['00000000-0000-0000-0000-000000001000'];
-    $this->assertEquals('Елка черая', $productUpdate['name']);
 
     $bikesCatalog = $this->daoAssignment->getStructureElement($this->structureTables[0], array('sync_id' => '00000000-1111-0001-0000-000000000000'));
     $this->assertEquals('Каталог Велосипедов', $bikesCatalog['name']);
@@ -375,6 +379,59 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('Дисковые гидравлические', $variantBrakeCommonGroup['name']);
     $this->assertEquals($paramBrakesCommonGroup['id'], $variantBrakeCommonGroup['param_id']);
     $this->assertEquals($variantBrakeCommonGroup['id'], $offerBlackParams[$paramBrakesCommonGroup['id']]['variant_id']);
+  }
+
+  public function testUpdateProducts()
+  {
+    // before import
+    $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+    $product = $products['00000000-0000-0000-0000-000000001000'];
+    $this->assertEquals('00000000-0000-0000-0000-000000001000', $product['sync_id']);
+    $this->assertEquals('Елка зеленая', $product['name']);
+    $this->assertEquals('', $product['articul']);
+
+    $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $this->assertEquals(1, $assignments['1000']['partition_id']);
+    $this->assertEquals(1, $assignments['1000']['section_id']);
+
+    $parameters = $this->daoParameter->getParametersByAttributes(array(), false, 'product_id');
+    $parameters = Arr::indexBy($parameters[$product['id']], 'param_id');
+    $this->assertEquals(null, $parameters[4]['variant_id']);
+    $this->assertEquals(100, $parameters[4]['value']);
+
+    $this->assertEquals(1, $parameters[5]['variant_id']);
+    $this->assertEquals(null, $parameters[5]['value']);
+
+    $variantsHandlebar = $this->daoParameter->getVariantsByAttributes(array(), false, 'id');
+    $this->assertEquals('V образный', $variantsHandlebar[2]['name']);
+
+    $this->makeImport();
+
+    // after import
+    $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+    $product = $products['00000000-0000-0000-0000-000000001000'];
+    $this->assertEquals('00000000-0000-0000-0000-000000001000', $product['sync_id']);
+    $this->assertEquals('Елка черная', $product['name']);
+    $this->assertEquals('50000', $product['articul']);
+
+    $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    $this->assertEquals(1, $assignments['1000']['partition_id']);
+    $this->assertEquals(1, $assignments['1000']['section_id']);
+
+    $parameters = $this->daoParameter->getParametersByAttributes(array(), false, 'product_id');
+    $parameters = Arr::indexBy($parameters[$product['id']], 'param_id');
+    $this->assertEquals($parameters[4]['variant_id'], null);
+    $this->assertEquals($parameters[4]['value'], 500);
+
+    $variantsHandlebar = $this->daoParameter->getVariantsByAttributes(array(), false, 'sync_id');
+    $variants = Arr::indexBy($parameters[5], 'variant_id');
+
+    $this->assertTrue(isset($variants[$variantsHandlebar['00000000-0000-0001-0000-00000000007']['id']]));
+    $this->assertTrue(isset($variants[$variantsHandlebar['00000000-0000-0001-0000-00000000008']['id']]));
+    $this->assertEquals(2, count($variants));
+
+    $this->assertEquals('T образный', $variantsHandlebar['00000000-0000-0001-0000-00000000007']['name']);
+    $this->assertEquals('Z образный', $variantsHandlebar['00000000-0000-0001-0000-00000000008']['name']);
   }
 
   public function tearDown()

@@ -51,7 +51,7 @@ class BProductParamName extends BActiveRecord
       array('name, type', 'required'),
       array('parent, position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
-      array('type, key, subgroup', 'length', 'max' => 50),
+      array('type, key, subgroup, sync_id', 'length', 'max' => 50),
       array('notice', 'safe'),
     );
   }

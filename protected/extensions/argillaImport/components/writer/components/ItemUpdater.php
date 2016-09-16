@@ -18,9 +18,9 @@ class ItemUpdater extends AbstractLogClass
   protected $config;
 
   /**
-   * @var ParameterWriter
+   * @var ParameterUpdater
    */
-  protected $parameterWriter;
+  protected $parameterUpdater;
 
   protected $productsIdList;
 
@@ -43,7 +43,7 @@ class ItemUpdater extends AbstractLogClass
 
   public function loadLegacyData()
   {
-    $this->parameterWriter->loadLegacyParameters($this->productsIdList);
+    $this->parameterUpdater->loadLegacyParameters($this->productsIdList);
   }
 
   public function updateData($newData, $oldProductData)
@@ -67,14 +67,14 @@ class ItemUpdater extends AbstractLogClass
 
   protected function updateParameters($productId, array $parametersData, $assignmentsData)
   {
-    $this->parameterWriter->setAssignments($assignmentsData);
-    $this->parameterWriter->updateParameters($productId, $parametersData);
+    $this->parameterUpdater->setAssignments($assignmentsData);
+    $this->parameterUpdater->updateParameters($productId, $parametersData);
   }
 
   protected function init()
   {
     $this->dao = new DaoProduct();
-    $this->parameterWriter = new ParameterWriter($this->logger);
+    $this->parameterUpdater = new ParameterUpdater($this->logger);
 
     /*    $this->assignmentWriter = new AssignmentWriter($this->logger);
     $this->parameterWriter = new ParameterWriter($this->logger);

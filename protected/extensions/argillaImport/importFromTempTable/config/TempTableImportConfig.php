@@ -59,6 +59,18 @@ class TempTableImportConfig extends AbstractImportConfig
     );
 
     $writerConfig->addAllowedUpdateAttribute('name');
+    $writerConfig->addAllowedUpdateAttribute('articul');
+    $writerConfig->addAllowedUpdateAttribute('name_1c');
+    $writerConfig->addAllowedUpdateAttribute('model');
+    $writerConfig->addAllowedUpdateAttribute('name_site');
+    $writerConfig->addAllowedUpdateAttribute('name_market');
+    $writerConfig->addAllowedUpdateAttribute('name_full');
+
+    $writerConfig->addAllowedUpdateAttribute('novelty');
+    $writerConfig->addAllowedUpdateAttribute('hit');
+    $writerConfig->addAllowedUpdateAttribute('sale');
+    $writerConfig->addAllowedUpdateAttribute('action');
+    $writerConfig->addAllowedUpdateAttribute('gift');
 
     return $writerConfig;
   }

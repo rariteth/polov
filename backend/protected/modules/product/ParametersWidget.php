@@ -20,6 +20,8 @@ class ParametersWidget extends CWidget
    */
   public $hideParameters = array();
 
+  protected $parameters;
+
   public function init()
   {
     if( is_null($this->model) )
@@ -33,6 +35,8 @@ class ParametersWidget extends CWidget
       $parent = $this->model->getParentModel();
       $this->model->section_id = $parent->section_id;
     }
+
+    $this->parameters = BProductParam::model()->getParameters($this->model);
   }
 
   public function run()
@@ -57,7 +61,7 @@ class ParametersWidget extends CWidget
 
   private function renderBody()
   {
-    foreach(BProductParam::model()->getParameters($this->model) as $parameter)
+    foreach($this->parameters as $parameter)
     {
       if( $parameter->isGroup() )
       {

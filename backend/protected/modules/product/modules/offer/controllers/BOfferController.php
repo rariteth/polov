@@ -10,7 +10,7 @@ Yii::import('frontend.components.remainders.*');
 
 class BOfferController extends BController
 {
-  public $name = 'Опции';
+  public $name = 'Предложения';
 
   public $modelClass = 'BOffer';
 

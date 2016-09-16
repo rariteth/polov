@@ -69,7 +69,7 @@ class AbstractDao
   }
 
   /**
-   * @param $table
+   * @param string $table
    * @param CDbCriteria $criteria
    * @param bool $cache
    *
@@ -92,8 +92,8 @@ class AbstractDao
   }
 
   /**
-   * @param $table
-   * @param $data
+   * @param string $table
+   * @param array $data
    *
    * @return mixed
    * @throws CDbException
@@ -106,8 +106,8 @@ class AbstractDao
   }
 
   /**
-   * @param $table
-   * @param $data
+   * @param string $table
+   * @param array $data
    * @param CDbCriteria $criteria
    *
    * @return int
@@ -119,13 +119,26 @@ class AbstractDao
     return $this->builder->createUpdateCommand($table, $data, $criteria)->execute();
   }
 
+  /**
+   * @param string $table
+   * @param CDbCriteria $criteria
+   *
+   * @return int
+   * @throws CDbException
+   */
+  protected final function deleteData($table, CDbCriteria $criteria)
+  {
+    $this->clearCache($table);
+    return $this->builder->createDeleteCommand($table, $criteria)->execute();
+  }
+
   protected final function count($table, CDbCriteria $criteria)
   {
     return Arr::reset($this->builder->createCountCommand($table, $criteria)->queryRow());
   }
 
   /**
-   * @param $table
+   * @param string $table
    * @param CDbCriteria $criteria
    * @param bool $cache
    * @param $getDataMethod

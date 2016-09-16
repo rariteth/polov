@@ -19,8 +19,6 @@ class ParameterWriter extends AbstractLogClass
    */
   protected $assignment;
 
-  protected $legacyParameters = array();
-
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
@@ -68,44 +66,6 @@ class ParameterWriter extends AbstractLogClass
         $id = $assignmentContainer->getId();*/
   }
 
-  public function updateParameters($parentId, $parametersData)
-  {
-    foreach($parametersData as $paramContainer)
-    {
-      try
-      {
-        $this->checkParameter($paramContainer);
-        $this->addParameterNameGroup($paramContainer);
-        $this->addParameterName($paramContainer);
-
-        // Пропускаем сеществующие параметры
-        if( isset($this->legacyParameters[$parentId][$paramContainer->getParamNameId()]) )
-          continue;
-
-        $this->addParameterVariant($paramContainer);
-        $this->addParameter($parentId, $paramContainer);
-      }
-      catch(CDbException $e)
-      {
-        $this->logger->warning($this->crateErrorMessage($e, $parentId, $paramContainer));
-      }
-    }
-  }
-
-  public function loadLegacyParameters($productsIdList)
-  {
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition($this->parentIdField, $productsIdList);
-
-    $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria, true), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
-    $this->legacyParameters = array();
-
-    foreach($parametersGropedByParent as $parentId => $group)
-    {
-      $this->legacyParameters[$parentId] = Arr::indexBy($group, 'param_id');
-    }
-  }
-
   protected function addParameterNameGroup(ParamContainer $paramContainer)
   {
     $paramGroup = $paramContainer->getParamGroup();
@@ -114,21 +74,33 @@ class ParameterWriter extends AbstractLogClass
     if( $paramGroup->getId() )
       return;
 
-    $paramGroupName = $paramGroup->getName();
-
-    if( ($data = $this->dao->getParameterGroupByAttributes(array('name' => $paramGroupName))) )
+    if( $parameterGroupData = $this->getParameterGroup($paramGroup) )
     {
-      $paramGroup->setId($data['id']);
+      $paramGroup->setId($parameterGroupData['id']);
     }
     else
     {
-      $id = $this->dao->insertParameterGroup(array('name' => $paramGroupName));
+      $id = $this->dao->insertParameterGroup(array('name' => $paramGroup->getName(), 'sync_id' => $paramGroup->getSyncId()));
       $paramGroup->setId($id);
 
       $tree = $paramGroup->getAssignmentTreeAttributes();
       $tree['param_id'] = $id;
       $this->dao->insertParameterAssignment($tree);
     }
+  }
+
+  protected function getParameterGroup(ParamGroup $paramGroup)
+  {
+    if( !empty($paramGroup->getSyncId()) )
+    {
+      if( $data = $this->dao->getParameterGroupByAttributes(['sync_id' => $paramGroup->getSyncId()]) )
+        return $data;
+    }
+
+    if( $data = $this->dao->getParameterGroupByAttributes(['name' => $paramGroup->getName()]) )
+      return $data;
+
+    return null;
   }
 
   /**
@@ -162,6 +134,19 @@ class ParameterWriter extends AbstractLogClass
     if( $variant = $this->getParameterVariant($paramContainer) )
     {
       $paramContainer->setVariantId($variant['id']);
+
+      $updateAttributes = [];
+
+      if( $variant['name'] != $paramContainer->getValue() )
+        $updateAttributes['name'] = $paramContainer->getValue();
+
+      if( empty($variant['sync_id']) && !empty($paramContainer->getVariantSyncId()) )
+        $updateAttributes['sync_id'] = $paramContainer->getVariantSyncId();
+
+      if( !empty($updateAttributes) )
+      {
+          $this->dao->updateVariant($updateAttributes, $variant['id']);
+      }
     }
     else
     {
@@ -180,18 +165,21 @@ class ParameterWriter extends AbstractLogClass
 
   protected function getParameterVariant(ParamContainer $paramContainer)
   {
-    $attributes = array();
-
-    $attributes['param_id'] = $paramContainer->getParamNameId();
-
     if( !empty($paramContainer->getVariantSyncId()) )
     {
-      $attributes['sync_id'] = $paramContainer->getVariantSyncId();
+      $attributes = [
+        'param_id' => $paramContainer->getParamNameId(),
+        'sync_id' => $paramContainer->getVariantSyncId()
+      ];
+
+      if( $data =$this->dao->getVariantByAttributes($attributes, true))
+        return $data;
     }
-    else
-    {
-      $attributes['name'] = $paramContainer->getValue();
-    }
+
+    $attributes = [
+      'param_id' => $paramContainer->getParamNameId(),
+      'name' => $paramContainer->getValue()
+    ];
 
     return $this->dao->getVariantByAttributes($attributes, true);
   }
@@ -219,6 +207,28 @@ class ParameterWriter extends AbstractLogClass
     }
 
     $this->dao->insertParameter($data);
+  }
+
+  protected function updateParameter($parentId, ParamContainer $paramContainer, $oldData)
+  {
+    $data = array(
+      'param_id' => $paramContainer->getParamNameId(),
+      $this->parentIdField => $parentId,
+    );
+
+    if( $paramContainer->getType() == ParamContainer::TEXT )
+    {
+      $data['variant_id'] = null;
+      $data['value'] = $paramContainer->getValue();
+
+      $this->dao->updateParameter($data, $oldData['id']);
+    }
+    else
+    {
+      $e = 4 ;
+      $data['variant_id'] = $paramContainer->getVariantId();
+      $data['value'] = null;
+    }
   }
 
   protected function getParameterName(ParamContainer $paramContainer)
@@ -293,7 +303,7 @@ class ParameterWriter extends AbstractLogClass
 
   protected function checkParameter(ParamContainer $paramContainer)
   {
-    if( empty(($paramContainer->getValue())) )
+    if( empty($paramContainer->getValue()) )
       throw new RuntimeException('Пустой параметер'.PHP_EOL.print_r($paramContainer, true));
   }
 }

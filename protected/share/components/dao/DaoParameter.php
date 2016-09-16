@@ -65,6 +65,16 @@ class DaoParameter extends AbstractDao
     return $this->insertData(self::VARIANT_TABLE, $data);
   }
 
+  /**
+   * @param array $data
+   * @param string $id
+   */
+  public function updateVariant(array $data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+
+    $this->updateData(self::VARIANT_TABLE, $data, $criteria);
+  }
 
   /**
    * @param array $attributes
@@ -102,7 +112,6 @@ class DaoParameter extends AbstractDao
   {
     return $this->indexData($this->getAllRecords(self::PARAMETER_NAME_TABLE, $criteria, $useCache), $indexBy);
   }
-
 
   /**
    * @param $data
@@ -160,6 +169,20 @@ class DaoParameter extends AbstractDao
   public function insertParameter($data)
   {
     return $this->insertData(static::PARAMETER_TABLE, $data);
+  }
+
+  public function updateParameter($data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(array('id' => $id));
+
+    $this->updateData(static::PARAMETER_TABLE, $data, $criteria);
+  }
+
+  public function deleteParameters(array $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    $this->deleteData(static::PARAMETER_TABLE, $criteria);
   }
 
   /**

@@ -164,15 +164,20 @@ class ProductController extends FController
     $criteria->limit = 10;
     $actionProductList = new ProductList($criteria, false, false);
 
+    $tags = Product::model()->getTagBySection($sectionModel->id);
+    $catalogTags = Arr::filter($tags, 'catalog_visible', '1');
+    $selectionTags = Arr::filter($tags, 'selection_visible', '1');
+
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderSelectionBlock();
+      $this->renderSelectionBlock(array('selectionTags' => $selectionTags));
       Yii::app()->end();
     }
 
     $this->render('section/section', array(
       'model' => $sectionModel,
-      'tags' => Product::model()->getTagBySection($sectionModel->id),
+      'catalogTags' => $catalogTags,
+      'selectionTags' => $selectionTags,
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
       'actionDataProvider' => $actionProductList->getDataProvider(),
       'services' => $sectionModel->getAssociationForMe('Product')->getModels(),
@@ -579,16 +584,16 @@ class ProductController extends FController
     return $showcase;
   }
 
-  public function renderSelectionBlock()
+  public function renderSelectionBlock(array $data)
   {
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', ProductSection::BIKES_ID);
     $selectionProductList = new ProductList($criteria, $this->getSorting(), true, $this->getSelection());
     $selectionProductList->getDataProvider();
 
-    $this->renderPartial('section/_selection', array(
+    $this->renderPartial('section/_selection', CMap::mergeArray($data, array(
       'selection' => $this->getSelection()
-    ));
+    )));
   }
 
   private function renderPage(array $models, CDbCriteria $criteria)

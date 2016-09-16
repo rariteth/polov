@@ -40,7 +40,7 @@
       <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
     <?php } ?>
 
-    <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE), true) as $element) { ?>
+    <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
       <?php if( $element->type == 'slider' ) { ?>
         <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter++))?>
       <?php } else { ?>
@@ -49,7 +49,7 @@
             <span>
               <span class="filter-caption-text"><?php echo $element->label?></span>
               <?php if( !empty($element->notice) ) { ?>
-              <span class="question-tooltip css-tooltip" data-tooltip="<?php echo $element->notice?>"></span>
+              <span class="question-tooltip css-tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
               <?php } ?>
             </span>
             <span class="toggler js-toggle-filter"></span>

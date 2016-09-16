@@ -284,11 +284,16 @@
     // Вложенные табы
     $panel.find('.js-tabs').each(function() {
       var $self = $(this);
-      $self.find('.tabs-panel:first').show();
+      $self.find('.tabs-panel:first').show().siblings().hide();
       $self.find('.tabs-nav li:first').addClass('active').siblings().removeClass('active');
     });
 
     $WINDOW.trigger('lookup'); // images search trigger for unveil plugin
+  });
+
+  $('.js-size-table-link').click(function(e) {
+    $('#size-table .js-tabs .tabs-panel:first')
+      .add( $('#size-table .js-tabs .js-tabs .tabs-panel:first') ).show().siblings().hide();
   });
 
 

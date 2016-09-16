@@ -1,6 +1,7 @@
 <?php
 /**
  * @var ProductController $this
+ * @var Tag[] $selectionTags
  * @var Filter $selection
  * @var FilterElementItem $item
  */
@@ -112,10 +113,13 @@
 
     <a href="https://www.youtube.com/watch?v=dn1BU3Zx0KQ" class="selection--video-link js-zoom">Sportiv и НТВ рассказывают, как подобрать велосипед</a>
 
+    <?php if( !empty($selectionTags) ) { ?>
     <div class="selection--tags">
       Часто ищут:
-      <a href="">Складные велосипеды</a>
-      <a href="">Недорогие велосипеды</a>
+      <?php foreach($selectionTags as $tag) {?>
+        <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag->id));?>"><?php echo $tag->name;?></a>
+      <?php }?>
     </div>
+    <?php } ?>
   </div>
 <?php }?>

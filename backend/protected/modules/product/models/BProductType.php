@@ -27,7 +27,7 @@ class BProductType extends BProductStructure
       array('url, name', 'required'),
       array('position, visible, icon_frame', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
-      array('notice', 'safe'),
+      array('notice, filter_notice', 'safe'),
     );
   }
 
@@ -44,7 +44,8 @@ class BProductType extends BProductStructure
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parent_id' => 'Раздел',
       'icon' => 'Иконка',
-      'icon_frame' => 'Число кадров анимации иконки'
+      'icon_frame' => 'Число кадров анимации иконки',
+      'filter_notice' => 'Подсказка для фильтра',
     ));
   }
 

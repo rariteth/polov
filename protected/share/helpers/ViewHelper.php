@@ -310,12 +310,12 @@ class ViewHelper
     echo '<span class="section-icon frames-'.$frames.'">'.CHtml::image($model->iconImage->__toString()).'</span>';
   }
 
-  public static function showProductIcons(Product $data)
+  public static function showProductIcons(Product $data, $withStatic = false)
   {
     $icons = array();
 
     if( $data->special_price )
-      $icons[] = '<span class="simple-icon specialprice"><span>Специальная цена</span></span>';
+      $icons[] = '<span class="simple-icon specialprice'.($withStatic ? ' static-icon' : '').'"><span>Специальная цена</span></span>';
 
     if( $data->sale )
       $icons[] = '<span class="simple-icon sale"><span>Тотальная распродажа</span></span>';
@@ -421,7 +421,7 @@ class ViewHelper
     if( empty($image->name) )
       return false;
 
-    $file = $image->getAbsolutePath();
+    $file = trim((string)$image, '/');
 
     if( !isset(self::$imageSizeCache[$file]) )
     {

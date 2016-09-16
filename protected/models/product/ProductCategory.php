@@ -27,9 +27,10 @@
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)
+ * @method ProductCategory visible()
  * @method ProductCategory main()
  * @method ProductCategory popular()
- * @method ProductCategory filterSorted()
+ * @method ProductCategory byName()
  */
 class ProductCategory extends FActiveRecord
 {
@@ -66,12 +67,18 @@ class ProductCategory extends FActiveRecord
     $alias = $this->getTableAlias();
 
     return array(
+      'visible' => array(
+        'condition' => $alias.'.visible=1',
+      ),
       'main' => array(
         'condition' => $alias.'.main=1',
         'limit' => 20,
       ),
       'popular' => [
         'condition' => $alias.'.popular=1',
+      ],
+      'byName' => [
+        'order' => $alias.'.name',
       ]
     );
   }

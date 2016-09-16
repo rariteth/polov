@@ -83,6 +83,7 @@ class ProductFilterBehavior extends SBehavior
       'position' => 30,
       'type' => 'checkbox',
       'itemLabels' => CHtml::listData($collections, 'id', 'name'),
+      'notice' => Arr::get($this->owner->currentType, 'filter_notice'),
     ));
 
     $this->filter->addElement(array(
@@ -116,9 +117,6 @@ class ProductFilterBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
-      if( $parameter->key != 'color' )
-        continue;
-
       if( $parameter->type == 'slider' )
       {
         $this->filter->addElement(array(
@@ -193,7 +191,7 @@ class ProductFilterBehavior extends SBehavior
       'position' => 40,
       'showPopular' => true,
       'type' => 'category',
-      'models' => ProductCategory::model()->findAll(),
+      'models' => ProductCategory::model()->resetScope()->visible()->byName()->findAll(),
     ));
 
     $this->selection->addElement(array(

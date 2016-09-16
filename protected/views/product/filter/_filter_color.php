@@ -6,7 +6,15 @@
 ?>
 
 <div class="filter-item<?php echo !$element->isSelected() ? ' collapsed' : ''?>">
-  <div class="filter-caption">Цвет <span class="toggler js-toggle-filter"></span></div>
+  <div class="filter-caption">
+    <span>
+      <span class="filter-caption-text">Цвет </span>
+      <?php if( !empty($element->notice) ) { ?>
+        <span class="question-tooltip css-tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
+      <?php } ?>
+    </span>
+    <span class="toggler js-toggle-filter"></span>
+  </div>
   <div class="filter-body color-filter">
     <?php foreach($element->getItems() as $item) { ?>
       <label class="color-box" style="background: <?php echo $item->notice?>" title="<?php echo $item->label?>">

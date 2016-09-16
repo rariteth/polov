@@ -90,11 +90,16 @@ class TagBehavior extends CBehavior
     $dao = new DaoAssignment();
     $itemIdList = array_keys(Arr::indexBy($dao->getAssignmentsRaw($assignmentCriteria), 'product_id'));
 
+    $join = array(
+      'JOIN '.Tag::model()->tableName().' AS tag ON tag.id = t.tag_id',
+    );
+
     $tagItemCriteria = new CDbCriteria();
     $tagItemCriteria->select = 'tag_id';
     $tagItemCriteria->distinct = true;
-    $tagItemCriteria->compare('`group`', $this->group);
+    $tagItemCriteria->compare('tag.`group`', $this->group);
     $tagItemCriteria->addInCondition('item_id', $itemIdList);
+    $tagItemCriteria->join = implode(' ', $join);
     $tagIdList = array_keys(Arr::indexBy(Yii::app()->db->commandBuilder->createFindCommand(TagItem::model()->tableName(), $tagItemCriteria)->queryAll(), 'tag_id'));
 
     $tagCriteria = new CDbCriteria();

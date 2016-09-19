@@ -15,20 +15,20 @@ class TempTableAggregator extends AbstractAggregator
   /**
    * @var ProductAggregate
    */
-  protected $productAggregator;
+  protected $productAggregate;
 
   /**
    * @var ParameterAggregate
    */
-  protected $parameterAggregator;
+  protected $parameterAggregate;
 
   /**
    * @var AssignmentAggregate
    */
-  protected $assignmentAggregator;
+  protected $assignmentAggregate;
 
   /**
-   * @var OfferAggregate
+   * @var TempTableOfferAggregate
    */
   protected $offerAggregate;
 
@@ -37,14 +37,21 @@ class TempTableAggregator extends AbstractAggregator
    */
   protected $remaindersAggregate;
 
+  /**
+   * @var ParameterConverter
+   */
+  protected $parameterConverter;
+
   public function init()
   {
     parent::init();
 
-    $this->productAggregator = $this->config->createProductAggregate();
-    $this->parameterAggregator = $this->config->createParameterAggregate();
-    $this->assignmentAggregator = $this->config->createAssignmentAggregate();
+    $this->productAggregate = $this->config->createProductAggregate();
+    $this->parameterAggregate = $this->config->createParameterAggregate();
+    $this->assignmentAggregate = $this->config->createAssignmentAggregate();
     $this->offerAggregate = $this->config->crateOfferAggregate();
+    $this->offerAggregate->setParameterAggregate($this->parameterAggregate, $this->config->cutOfferPropertiesConfig());
+
     $this->remaindersAggregate = $this->config->createRemaindersAggregate();
   }
 
@@ -55,60 +62,25 @@ class TempTableAggregator extends AbstractAggregator
    */
   protected function processData(AggregatorContainer $container)
   {
-    $paramToProperty = array(
-      'af4a39c0-ad29-11e4-80fc-448a5b5dd583' => 'name_site', // Наименование_сайт
-      '655cef65-3819-11e4-80dc-6805ca04632d' => 'name_1c', // Номенклатура_сайта
-      'c14a5248-bd9b-11e4-80fc-448a5b5dd583' => 'name_market', // Модель_Маркет
-      '6a5a9b9d-5502-11e4-80f8-448a5b5dd583' => 'model',
-      'f23a2cb9-5502-11e4-80f8-448a5b5dd583' => 'novelty', //Новинка
-      'fd07f0de-5502-11e4-80f8-448a5b5dd583' => 'hit', //Хит_продаж
-      '18d6fadc-5503-11e4-80f8-448a5b5dd583' => 'sale', //Распродажа
-      '218d9e8f-5503-11e4-80f8-448a5b5dd583' => 'action',  //Акция
-      '341bd238-5503-11e4-80f8-448a5b5dd583' => 'gift'  //Подарок
-    );
-
-    $paramToAssignments = array(
-      'ac60909c-585e-11e4-80f9-448a5b5dd583' => 'year',
-    );
-
-    $commonParameters = array();
-    $groupByAssignment = 'partition_id';
-
     $parameters = $container->getParameters();
-    $mergeAssignments = array();
-    foreach($parameters as $key => $parameter)
+    $properties = $this->parameterAggregate->cutParameters($this->config->cutProductPropertiesConfig(), $parameters);
+    foreach($properties as $attribute => $value)
     {
-      $id = $parameter->getParamNameSyncId();
-
-      if( isset($paramToProperty[$id]) )
-      {
-        $container->setProductAttribute($paramToProperty[$id], $parameter->getValue());
-        unset($parameters[$key]);
-      }
-      if( isset($paramToAssignments[$id]) )
-      {
-        $mergeAssignments[$paramToAssignments[$id]] = $parameter->getValue();
-        unset($parameters[$key]);
-      }
-
-      if( !isset($commonParameters[$id]) )
-      {
-        $parameter->getParamGroup()->groupByAssignment($groupByAssignment);
-      }
+      $container->setProductAttribute($attribute, $value);
     }
 
-    $mergeAssignments['brand'] = $container->getProductAttribute('brand');
-
-    $assignments = array();
+    $assignments = $this->parameterAggregate->cutParameters($this->config->cutProductAssignmentsConfig(), $parameters);
+    $assignments['brand'] = $container->getProductAttribute('brand');
+    $mergedAssignments = array();
     foreach($container->getAssignments() as $assignment)
     {
-      $assignments[] = CMap::mergeArray($assignment, $mergeAssignments);
+      $mergedAssignments[] = CMap::mergeArray($assignment, $assignments);
     }
 
     $data = array(
-      'product' => $this->productAggregator->prepareData($container->getProduct()),
-      'assignments' => $this->assignmentAggregator->prepareData($assignments),
-      'parameters' => $this->parameterAggregator->prepareData($parameters),
+      'product' => $this->productAggregate->prepareData($container->getProduct()),
+      'assignments' => $this->assignmentAggregate->prepareData($mergedAssignments),
+      'parameters' => $this->parameterAggregate->prepareData($parameters),
       'offers' => $this->offerAggregate->prepareData($container->getOffers()),
       'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
       'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())

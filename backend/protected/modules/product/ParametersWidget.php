@@ -20,6 +20,8 @@ class ParametersWidget extends CWidget
    */
   public $hideParameters = array();
 
+  public $productParameterClass = 'BProductParam';
+
   protected $parameters;
 
   public function init()
@@ -36,7 +38,8 @@ class ParametersWidget extends CWidget
       $this->model->section_id = $parent->section_id;
     }
 
-    $this->parameters = BProductParam::model()->getParameters($this->model);
+    $parameterModel = $this->productParameterClass;
+    $this->parameters = $parameterModel::model()->getParameters($this->model);
   }
 
   public function run()

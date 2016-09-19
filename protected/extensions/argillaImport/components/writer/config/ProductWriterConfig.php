@@ -7,5 +7,22 @@
  */
 class ProductWriterConfig extends AbstractWriterConfig
 {
+  /**
+   * @var AbstractWriterConfig
+   */
+  protected $offerWriterConfig;
 
+
+  public function setOfferWriterConfig(AbstractWriterConfig $offerWriterConfig)
+  {
+    $this->offerWriterConfig = $offerWriterConfig;
+  }
+
+  /**
+   * @return AbstractWriterConfig
+   */
+  public function getOfferWriterConfig()
+  {
+    return $this->offerWriterConfig;
+  }
 }

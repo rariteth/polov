@@ -47,6 +47,7 @@ class BOfferController extends BController
 
   protected function actionSave($model)
   {
+    $model->getEventHandlers('onAfterSave')->insertAt(0, array($this, 'saveParameters'));
     $model->product_id = Yii::app()->request->getQuery('product_id', $model->product_id);
     parent::actionSave($model);
   }
@@ -64,5 +65,13 @@ class BOfferController extends BController
     }
 
     parent::redirectAfterSave($model);
+  }
+
+  protected function saveParameters(CEvent $event)
+  {
+    $parameters = Yii::app()->request->getPost('BProductParamName');
+
+    if( !empty($parameters) )
+      BOfferParam::model()->saveParameters($event->sender, $parameters);
   }
 }

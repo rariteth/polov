@@ -43,6 +43,11 @@ class ParamGroup
     $this->assignmentTreeAttributes = array();
     foreach($this->groupByAssignments as $assignment)
     {
+      if( !isset($assignmentContainerList[$assignment]) )
+      {
+        $e = 4;
+      }
+
       $groupName[$assignment] = $assignmentContainerList[$assignment]->getName();
       $this->assignmentTreeAttributes[$assignment] = $assignmentContainerList[$assignment]->getId();
       $this->syncId = $assignmentContainerList[$assignment]->getSyncId();

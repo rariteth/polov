@@ -36,7 +36,7 @@ class ParameterWriter extends AbstractLogClass
     {
       try
       {
-        $this->checkParameter($paramContainer);
+        //$this->checkParameter($paramContainer);
         $this->addParameterNameGroup($paramContainer);
         $this->addParameterName($paramContainer);
         $this->addParameterVariant($paramContainer);
@@ -131,6 +131,9 @@ class ParameterWriter extends AbstractLogClass
     if( $paramContainer->getVariantId() || $paramContainer->getType() == ParamContainer::TEXT )
       return;
 
+    if( empty($paramContainer->getValue()) )
+      return;
+
     if( $variant = $this->getParameterVariant($paramContainer) )
     {
       $paramContainer->setVariantId($variant['id']);
@@ -190,6 +193,9 @@ class ParameterWriter extends AbstractLogClass
    */
   protected function addParameter($parentId, ParamContainer $paramContainer)
   {
+    if( empty($paramContainer->getValue()) )
+      return;
+
     $data = array(
       'param_id' => $paramContainer->getParamNameId(),
       $this->parentIdField => $parentId,

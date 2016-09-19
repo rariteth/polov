@@ -11,4 +11,41 @@ class ParameterAggregate extends AbstractAggregate
   {
     return $data;
   }
+
+  /**
+   * @param $config ['attribute' => 'guid']
+   * @param ParamContainer[] $parameters
+   *
+   * @return array|void
+   */
+  public function cutParameters($config, $parameters)
+  {
+    if( empty($parameters) )
+      return [];
+
+    $cutParameters = [];
+
+    foreach($config as $property => $guid)
+    {
+      foreach($parameters as $paramIndex => $paramContainer)
+      {
+        $propertyValue = null;
+        if( $guid == $paramContainer->getParamNameSyncId() )
+        {
+          $cutParameters[$property] = $this->cutParameter($parameters, $paramIndex);
+        }
+      }
+    }
+
+    return $cutParameters;
+  }
+
+  protected function cutParameter($parameters, $paramIndex)
+  {
+    /**
+     * @var ParamContainer $paramContainer
+     */
+    $paramContainer = Arr::cut($parameters, $paramIndex);
+    return $paramContainer->getValue();
+  }
 }

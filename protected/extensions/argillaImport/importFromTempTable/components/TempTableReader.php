@@ -11,7 +11,7 @@ Yii::import('frontend.share.components.SqlIterator');
 class TempTableReader extends AbstractReader
 {
   /**
-   * @var DataIterator
+   * @var TempTableDataIterator
    */
   protected $productSqlIterator;
 
@@ -25,7 +25,7 @@ class TempTableReader extends AbstractReader
     $this->logger->startTimer(get_class($this));
     $this->logger->log('Начало импорта из временных таблиц', true);
 
-    $this->productSqlIterator = new DataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, $this->config->getPartSize());
+    $this->productSqlIterator = new TempTableDataIterator(new CDbCriteria(), TemporaryDbManager::PRODUCT_TABLE, $this->config->getPartSize());
     $this->productSqlIterator->setLogger($this->logger);
 
     $this->aggregator->start();

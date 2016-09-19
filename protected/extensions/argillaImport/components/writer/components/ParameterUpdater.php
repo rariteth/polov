@@ -47,7 +47,7 @@ class ParameterUpdater extends ParameterWriter
     {
       try
       {
-        $this->checkParameter($paramContainer);
+        //$this->checkParameter($paramContainer);
         $this->addParameterNameGroup($paramContainer);
         $this->addParameterName($paramContainer);
         $this->addParameterVariant($paramContainer);

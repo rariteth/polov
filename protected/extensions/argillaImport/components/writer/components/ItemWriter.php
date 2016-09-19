@@ -28,11 +28,6 @@ class ItemWriter extends AbstractLogClass
   protected $offerWriter;
 
   /**
-   * @var OfferParameterWriter
-   */
-  protected $offerParameterWriter;
-
-  /**
    * @var AbstractWriterConfig
    */
   protected $config;
@@ -60,7 +55,7 @@ class ItemWriter extends AbstractLogClass
       $this->addParameters($productId, $parametersData, $assignmentsData);
 
     if( $offersData = Arr::extract($data, 'offers') )
-      $this->addOffers($productId, $offersData);
+      $this->addOffers($productId, $offersData, $assignmentsData);
   }
 
   protected function addProduct(array $productData)
@@ -81,9 +76,10 @@ class ItemWriter extends AbstractLogClass
     $this->parameterWriter->addParameters($productId, $parametersData);
   }
 
-  protected function addOffers($productId, array $offersData)
+  protected function addOffers($productId, array $offersData, $assignmentsData)
   {
-    $this->offerWriter->addOffers($productId, $offersData);
+    $this->offerWriter->getOfferParameterWriter()->setAssignments($assignmentsData);
+    $this->offerWriter->processOffers($productId, $offersData);
   }
 
   protected function init()
@@ -92,6 +88,5 @@ class ItemWriter extends AbstractLogClass
     $this->assignmentWriter = new AssignmentWriter($this->logger);
     $this->parameterWriter = new ParameterWriter($this->logger);
     $this->offerWriter = new OfferWriter($this->logger);
-    $this->offerParameterWriter = new OfferParameterWriter($this->logger);
   }
 }

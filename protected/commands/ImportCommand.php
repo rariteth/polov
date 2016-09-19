@@ -33,8 +33,6 @@ class ImportCommand extends LoggingCommand
 
   public function actionIndex($t)
   {
-    //$this->importFrom1C();
-
     //$this->importFromTempTables();
 
     //$this->importProductsFromCsv();
@@ -45,6 +43,11 @@ class ImportCommand extends LoggingCommand
     //$this->importNews();
     switch( $t )
     {
+      case 'catalog':
+        //$this->importFrom1C();
+        $this->importFromTempTables();
+      break;
+
       case 'simple':
         $this->simpleImport();
       break;
@@ -55,7 +58,7 @@ class ImportCommand extends LoggingCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, catalog'.PHP_EOL;
     }
   }
 

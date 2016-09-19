@@ -10,7 +10,7 @@ Yii::import('frontend.share.exception.WarningException');
 Yii::import('frontend.share.components.AbstractSqlIterator');
 Yii::import('frontend.share.helpers.Arr');
 
-class DataIterator extends AbstractSqlIterator
+class TempTableDataIterator extends AbstractSqlIterator
 {
   const EMPTY_LIST_VALUE = '00000000-0000-0000-0000-000000000000';
 
@@ -120,6 +120,10 @@ class DataIterator extends AbstractSqlIterator
     $paramName->setParamNameSyncId($parameter['property_id']);
     if( $parameter['is_last_value'] != 1 )
       $paramName->setVariantSyncId($parameter['property_value']);
+
+
+    //to-do: Вынести в конфиг
+    $paramName->getParamGroup()->groupByAssignment('partition_id');
 
     return $paramName;
   }

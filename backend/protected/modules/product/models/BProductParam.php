@@ -36,7 +36,6 @@ class BProductParam extends BActiveRecord
     );
   }
 
-
   public function getParameters(BProduct $product)
   {
     $paramName = new BProductParamName();

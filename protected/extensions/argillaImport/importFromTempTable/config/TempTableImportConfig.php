@@ -72,6 +72,12 @@ class TempTableImportConfig extends AbstractImportConfig
     $writerConfig->addAllowedUpdateAttribute('action');
     $writerConfig->addAllowedUpdateAttribute('gift');
 
+
+    $offerWriterConfig = new ProductWriterConfig();
+    $offerWriterConfig->addAllowedUpdateAttribute('name');
+
+    $writerConfig->setOfferWriterConfig($offerWriterConfig);
+
     return $writerConfig;
   }
 
@@ -84,8 +90,6 @@ class TempTableImportConfig extends AbstractImportConfig
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('articul', 'articul'));
     $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('url', 'id', array('url'))); // по названию);
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('notice', 'notice'));
-    //$aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price', 'price', array('price')));
-    //$aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('price_old', 'price_old', array('price')));
     $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('visible', null, array('value' => 1)));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('sync_id', 'id'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name_1c', 'name_1c'));

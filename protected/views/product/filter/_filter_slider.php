@@ -7,7 +7,13 @@
 
 <div class="filter-item<?php echo $element->key == 'price' ? ' always-visible' : ' collapsed'?>">
   <div class="filter-caption">
-    <?php echo $element->label?>
+
+    <span>
+      <span class="filter-caption-text"><?php echo $element->label?></span>
+      <?php if( !empty($element->notice) ) { ?>
+        <span class="question-tooltip css-tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
+      <?php } ?>
+    </span>
     <span class="toggler js-toggle-filter"></span>
   </div>
   <div class="filter-body slider-filter-body">

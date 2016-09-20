@@ -78,6 +78,16 @@ class FBasket extends FCollectionUI
     return $sum;
   }
 
+  public function hasSpecialProducts()
+  {
+    $hasSpecial = false;
+    foreach($this as $item)
+      if( $item->getSpec() )
+        $hasSpecial = true;
+
+    return $hasSpecial;
+  }
+
   /**
    * Строит кнопку для быстрого заказа
    * Пример:

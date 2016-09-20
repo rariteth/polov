@@ -123,6 +123,7 @@ class ProductFilterBehavior extends SBehavior
           'id' => $parameter->id,
           'label' => $parameter->name,
           'position' => $parameter->position,
+          'notice' => $parameter->notice,
           'type' => 'slider',
           'borderRange' => 1,
           'step' => 1,

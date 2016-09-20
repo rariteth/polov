@@ -305,7 +305,7 @@ class ViewHelper
     if( empty($model) || empty($model->icon) )
       return;
 
-    $frames = isset($model->icon_frame);
+    $frames = isset($model->icon_frame) ? $model->icon_frame : 1;
 
     echo '<span class="section-icon frames-'.$frames.'">'.CHtml::image($model->iconImage->__toString()).'</span>';
   }

@@ -18,7 +18,7 @@ class ParameterAggregate extends AbstractAggregate
    *
    * @return array|void
    */
-  public function cutParameters($config, $parameters)
+  public function cutParameters($config, &$parameters)
   {
     if( empty($parameters) )
       return [];
@@ -40,7 +40,7 @@ class ParameterAggregate extends AbstractAggregate
     return $cutParameters;
   }
 
-  protected function cutParameter($parameters, $paramIndex)
+  protected function cutParameter(&$parameters, $paramIndex)
   {
     /**
      * @var ParamContainer $paramContainer

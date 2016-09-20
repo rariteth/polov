@@ -463,7 +463,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('Елка потрепанная', $offerSmall['name']);
     $this->assertEquals('4000.00', $offerSmall['price']);
     $this->assertEquals('6000.00', $offerSmall['price_old']);
-    $this->assertEquals('7000', $offerSmall['articul']);
+    $this->assertEquals('7005', $offerSmall['articul']);
   }
 
   public function tearDown()

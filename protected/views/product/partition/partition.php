@@ -13,7 +13,7 @@
   <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
   <?php if($this->beginCache($model->getShowcaseHashPath(), array('duration' => 300))) { ?>
-    <?php $this->renderPartial('/index/_showcase', array('showcase' => $this->getShowCase($model->id))); ?>
+    <?php $this->renderPartial('/index/_showcase', array('showcase' => $this->getShowCase($model->id, 0))); ?>
   <?php $this->endCache(); } ?>
 
   <?php if( !empty($categories) ) { ?>

@@ -23,11 +23,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
 
+    <?php echo $form->dropDownListDefaultRow($model, 'section_id', BProductSection::listData()); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->textFieldRow($model, 'alt_name'); ?>
-
-    <?php echo $form->textFieldRow($model, 'url'); ?>
 
     <?php if( !$model->isNewRecord ) { ?>
     <tr class="">

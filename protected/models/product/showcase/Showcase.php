@@ -22,6 +22,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   {
     $this->criteria = $defaultCriteria;
     $this->criteria->compare('t.visible', 1);
+    $this->criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
   }
 
   /**
@@ -33,11 +34,16 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   public function createTabByCondition($name, $column, $value, $parameters = array())
   {
     $criteria = new CDbCriteria();
+    $criteria->compare($column, $value);
 
-    if( is_array($value) )
-      $criteria->addInCondition($column, $value);
-    else
-      $criteria->compare($column, $value);
+    $this->createTabByCriteria($name, $criteria, $parameters);
+  }
+
+  public function createTabByInCondition($name, $column, $values, $parameters)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition($column, $values);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $values)."')";
 
     $this->createTabByCriteria($name, $criteria, $parameters);
   }

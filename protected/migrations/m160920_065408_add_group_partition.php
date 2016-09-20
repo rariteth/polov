@@ -9,7 +9,7 @@ class m160920_065408_add_group_partition extends CDbMigration
 		$this->execute("ALTER TABLE `{{sportiv_association}}` DROP PRIMARY KEY , ADD UNIQUE (`src` ,`src_id` ,`dst` ,`dst_id`)");
 		$this->execute("ALTER TABLE `{{association}}` ADD `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST");
 		$this->execute("ALTER TABLE `{{product_group}}` ADD `alt_name` VARCHAR( 255 ) NOT NULL AFTER `name`");
-		$this->execute("ALTER TABLE `{{product_group}}` ADD `url` VARCHAR( 255 ) NOT NULL AFTER `alt_name`");
+		$this->execute("ALTER TABLE `{{product_group}}` ADD `section_id` INT NOT NULL AFTER `partition_id`");
 	}
 
 	public function down()

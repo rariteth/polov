@@ -32,7 +32,7 @@
 
           <?php if( !empty($tab->getAltName()) ) { ?>
             <div class="text-center">
-              <a class="btn blue-btn h33btn p15btn s11 center m15" href="<?php echo $tab->getMoreUrl()?>"><?php echo $tab->getAltName()?></a>
+              <a class="btn blue-btn h33btn p15btn s16 center m15" href="<?php echo $this->createUrl('product/vitrine', array('vitrine' => $tab->getGroupId()))?>"><?php echo $tab->getAltName()?></a>
             </div>
           <?php } ?>
 

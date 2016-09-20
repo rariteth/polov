@@ -31,9 +31,9 @@ class ShowcaseTab extends CComponent
   private $altName;
 
   /**
-   * @var string
+   * @var integer
    */
-  private $moreUrl;
+  private $groupId;
 
   /**
    * @var FActiveDataProvider
@@ -86,9 +86,9 @@ class ShowcaseTab extends CComponent
   /**
    * @return string
    */
-  public function getMoreUrl()
+  public function getGroupId()
   {
-    return $this->moreUrl;
+    return $this->groupId;
   }
 
   /**

@@ -28,20 +28,26 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
    * @param $name
    * @param $column
    * @param $value
+   * @param $parameters
    */
-  public function createTabByCondition($name, $column, $value)
+  public function createTabByCondition($name, $column, $value, $parameters = array())
   {
     $criteria = new CDbCriteria();
-    $criteria->compare($column, $value);
 
-    $this->createTabByCriteria($name, $criteria);
+    if( is_array($value) )
+      $criteria->addInCondition($column, $value);
+    else
+      $criteria->compare($column, $value);
+
+    $this->createTabByCriteria($name, $criteria, $parameters);
   }
 
   /**
    * @param $name
    * @param CDbCriteria $criteria
+   * @param $parameters
    */
-  public function createTabByCriteria($name, CDbCriteria $criteria)
+  public function createTabByCriteria($name, CDbCriteria $criteria, $parameters = array())
   {
     $criteria->mergeWith($this->criteria);
 
@@ -50,7 +56,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
 
     if( $dataProvider && $dataProvider->totalItemCount )
     {
-      $this->tabs[$name] = new ShowcaseTab($name, $dataProvider, $this->count());
+      $this->tabs[$name] = new ShowcaseTab($name, $dataProvider, $this->count(), $parameters);
     }
   }
 

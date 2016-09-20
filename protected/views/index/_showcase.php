@@ -23,12 +23,19 @@
         <div id="<?php echo $tab->prefix?>" class="tabs-panel">
           <?php $this->widget('FListView', array(
             'id' => 'showcase-list-'.$tab->index,
-            'dataProvider' => $tab->getRandomDataProvider(),
+            'dataProvider' => $tab->getDataProvider(),
             'itemView' => '/product/_product_block',
             'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
             'columnsCount' => 5,
             'productDummy' => '<div class="product product-dummy"></div>'
           ));?>
+
+          <?php if( !empty($tab->getAltName()) ) { ?>
+            <div class="">
+              <a class="btn blue-btn h33btn w142btn s11 center m15" href="<?php echo $tab->getMoreUrl()?>"><?php echo $tab->getAltName()?></a>
+            </div>
+          <?php } ?>
+
         </div>
       <?php } ?>
     </div>

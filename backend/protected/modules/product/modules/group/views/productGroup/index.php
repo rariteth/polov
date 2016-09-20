@@ -14,6 +14,9 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
+    array('name' => 'alt_name'),
+    array('name' => 'url'),
+    array('name' => 'partition_id', 'value' => 'isset($data->partition) ? $data->partition->name : ""', 'filter' => BProductPartition::listData()),
     array(
       'name' => 'BProduct',
       'header' => 'Продукты',

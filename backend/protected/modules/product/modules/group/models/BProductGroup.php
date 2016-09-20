@@ -20,6 +20,7 @@
  *
  * @property integer $id
  * @property integer $position
+ * @property integer $partition_id
  * @property string $name
  */
 class BProductGroup extends BActiveRecord implements IHasFrontendModel
@@ -28,12 +29,42 @@ class BProductGroup extends BActiveRecord implements IHasFrontendModel
   {
     return array(
       array('name', 'required'),
-      array('position', 'numerical', 'integerOnly' => true)
+      array('position, partition_id', 'numerical', 'integerOnly' => true),
+      array('alt_name, url', 'length', 'max' => 255),
+    );
+  }
+
+  public function relations()
+  {
+    return array(
+      'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }
 
   public function getFrontendModelName()
   {
     return 'ProductGroup';
+  }
+
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'partition_id' => 'Раздел',
+      'alt_name' => 'Альтернативное название',
+    ));
+  }
+
+  /**
+   * @return array
+   */
+  public function getAssociations()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('src', 'BProductGroup');
+    $criteria->compare('src_id', $this->id);
+    $criteria->compare('dst', 'BProduct');
+    $criteria->order = 'IF(t.position=0, 1, 0), t.position ASC';
+
+    return BAssociation::model()->with('product')->findAll($criteria);
   }
 }

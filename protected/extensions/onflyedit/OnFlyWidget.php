@@ -44,7 +44,7 @@ class OnFlyWidget extends CWidget
   public function run()
   {
     $htmlOptions = CMap::mergeArray($this->htmlOptions, array(
-      'data-onflyedit' => implode('-', array($this->attribute, $this->primaryKey)),
+      'data-onflyedit' => implode('-', array($this->attribute, is_array($this->primaryKey) ? implode('-', $this->primaryKey) : $this->primaryKey)),
       'data-ajax-url' => $this->ajaxUrl,
     ));
 

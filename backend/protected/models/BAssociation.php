@@ -25,6 +25,20 @@ class BAssociation extends BActiveRecord
     return '{{association}}';
   }
 
+  public function relations()
+  {
+    return array(
+      'product' => array(self::BELONGS_TO, 'BProduct', 'dst_id', 'on' => 'src = "BProductGroup" AND dst="BProduct"'),
+    );
+  }
+
+  public function rules()
+  {
+    return array(
+      array('position', 'numerical', 'integerOnly' => true)
+    );
+  }
+
   /**
    * @param BActiveRecord $model
    * @param string        $dst

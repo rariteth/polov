@@ -26,6 +26,16 @@ class ShowcaseTab extends CComponent
   private $name;
 
   /**
+   * @var string
+   */
+  private $altName;
+
+  /**
+   * @var string
+   */
+  private $moreUrl;
+
+  /**
    * @var FActiveDataProvider
    */
   private $dataProvider;
@@ -44,12 +54,17 @@ class ShowcaseTab extends CComponent
    * @param string $name
    * @param FActiveDataProvider $dataProvider
    * @param integer $index
+   * @param array $parameters
    */
-  public function __construct($name, FActiveDataProvider $dataProvider, $index)
+  public function __construct($name, FActiveDataProvider $dataProvider, $index, $parameters = array())
   {
     $this->name = $name;
     $this->index = $index;
     $this->dataProvider = $dataProvider;
+
+    foreach($parameters as $param => $value)
+      if( property_exists($this, $param) )
+        $this->$param = $value;
   }
 
   /**
@@ -58,6 +73,22 @@ class ShowcaseTab extends CComponent
   public function getName()
   {
     return $this->name;
+  }
+
+  /**
+   * @return string
+   */
+  public function getAltName()
+  {
+    return $this->altName;
+  }
+
+  /**
+   * @return string
+   */
+  public function getMoreUrl()
+  {
+    return $this->moreUrl;
   }
 
   /**

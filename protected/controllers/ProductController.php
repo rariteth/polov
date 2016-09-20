@@ -48,7 +48,8 @@ class ProductController extends FController
         'defaultIndex' => PaginationBehavior::IAS
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
-      'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior')
+      'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior'),
+      'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
     ));
   }
 
@@ -571,15 +572,27 @@ class ProductController extends FController
 
   public function getShowCase($partitionId)
   {
-    $criteria = new CDbCriteria(array('limit' => 10));
-    $criteria->compare('a.partition_id', $partitionId);
-    $criteria->compare('t.popular', 1);
+    $criteria = new CDbCriteria();
+    $criteria->compare('partition_id', $partitionId);
+    $groups = ProductGroup::model()->findAll($criteria);
 
+    $criteria = new CDbCriteria(array('limit' => 10));
+    $criteria->compare('dump', ProductDump::AVAILABLE);
     $showcase = new Showcase($criteria);
 
-    $showcase->createTabByCondition('Распродажа', 't.discount', 1);
-    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
-    $showcase->createTabByCondition('Хиты продаж<span class="not-mobile">. Самое популярное</span>', 't.spec', 1);
+    foreach($groups as $group)
+    {
+      $parameters = array(
+        'moreUrl' => $group->url,
+        'altName' => $group->alt_name,
+      );
+
+      $criteria = new CDbCriteria();
+      $ids = $group->getProducts();
+      $criteria->addInCondition('t.id', $ids);
+      $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $ids)."')";
+      $showcase->createTabByCriteria($group->name, $criteria, $parameters);
+    }
 
     return $showcase;
   }

@@ -167,7 +167,7 @@
           if( deliveryData[value] ) {
             if( $('#js-total-price').data('price') < Number(deliveryData[value].minimalPrice) )
             {
-              $('#js-minimal-price').html(number_format(deliveryData[value].minimalPrice) + currencySuffix)
+              $('#js-minimal-price').html(number_format(deliveryData[value].minimalPrice) + currencySuffix);
               $('#js-minimal-price-block').show();
               $('.js-order-submit-button').prop('disabled', true);
             }

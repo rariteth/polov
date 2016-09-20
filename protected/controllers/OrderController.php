@@ -45,7 +45,7 @@ class OrderController extends FController
       'form' => $orderForm,
       'model' => $orderForm->model,
       'deliveryTypes' => OrderDeliveryType::model()->findAll(),
-      'platronPaymentTypes' => PlatronPaymentType::model()->findAll() //OrderPaymentType::model()->findAll()
+      'platronPaymentTypes' => PlatronPaymentType::model()->findAll(),
     ));
   }
 

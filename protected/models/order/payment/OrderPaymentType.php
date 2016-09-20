@@ -22,6 +22,8 @@ class OrderPaymentType extends FActiveRecord
 
   const E_PAY = 3;
 
+  const RUSSIAN_STANDART = 5;
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -52,5 +54,18 @@ class OrderPaymentType extends FActiveRecord
     }
 
     return $html;
+  }
+
+  public function getTypesByBasketContent()
+  {
+    $criteria = new CDbCriteria();
+
+    if( $controller = Yii::app()->controller )
+    {
+      if( $controller->basket->hasSpecialProducts() )
+        $criteria->compare('id', '<>'.self::RUSSIAN_STANDART);
+    }
+
+    return $this->findAll($criteria);
   }
 }

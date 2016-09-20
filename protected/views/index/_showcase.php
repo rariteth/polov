@@ -31,8 +31,8 @@
           ));?>
 
           <?php if( !empty($tab->getAltName()) ) { ?>
-            <div class="">
-              <a class="btn blue-btn h33btn w142btn s11 center m15" href="<?php echo $tab->getMoreUrl()?>"><?php echo $tab->getAltName()?></a>
+            <div class="text-center">
+              <a class="btn blue-btn h33btn p15btn s11 center m15" href="<?php echo $tab->getMoreUrl()?>"><?php echo $tab->getAltName()?></a>
             </div>
           <?php } ?>
 

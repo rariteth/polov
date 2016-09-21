@@ -33,6 +33,13 @@ class BOrderStatus extends BActiveRecord
     'failed'  => 'Отказ',
   );
 
+  public function defaultScope()
+  {
+    return [
+      'condition' => 'visible = 1'
+    ];
+  }
+
   public function getPlatronStatus($status)
   {
     return $this->platronStatus[$status];

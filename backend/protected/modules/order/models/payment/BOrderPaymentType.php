@@ -32,6 +32,7 @@ class BOrderPaymentType extends BActiveRecord
     return array(
       array('name', 'required'),
       array('notice, position, visible', 'safe'),
+      array('1c_id, 1c_name', 'safe')
     );
   }
 

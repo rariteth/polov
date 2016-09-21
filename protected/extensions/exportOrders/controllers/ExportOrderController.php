@@ -46,6 +46,7 @@ class ExportOrderController extends FController
        throw new ExchangeErrorException("Allow only type = sale");
     }
 
+    $this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
     $this->logger->log('Get: '.print_r($_GET, true), true);
 
     switch(Yii::app()->request->getQuery('mode'))
@@ -91,7 +92,7 @@ class ExportOrderController extends FController
     echo "zip=no\nfile_limit=500000\n";
 
     if( Yii::app()->request->getQuery('version') )
-      echo "sessid=".Yii::app()->session['sessid']."\nversion=2.08\n";
+      echo "sessid=".Yii::app()->session->get('sessid')."\nversion=2.08\n";
 
     Yii::app()->end();
   }
@@ -104,6 +105,7 @@ class ExportOrderController extends FController
     $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
+    Yii::app()->session->close();
     $exportOrderManager->render();
     Yii::app()->end();
   }
@@ -133,7 +135,20 @@ class ExportOrderController extends FController
 
   protected function checkAuth()
   {
-    if( Yii::app()->session['sessid'] != Yii::app()->request->getQuery('sessid') )
+    $sessionId = Yii::app()->session->get('sessid');
+    if( empty($sessionId) || $sessionId != Yii::app()->request->getQuery('sessid') )
       throw new ExchangeErrorException("Authorization error");
+  }
+
+  protected function getHeaders()
+  {
+    $headers = array();
+    foreach ($_SERVER as $key => $value) {
+      if (strpos($key, 'HTTP_') === 0) {
+        $headers[str_replace(' ', '', ucwords(str_replace('_', ' ', strtolower(substr($key, 5)))))] = $value;
+      }
+    }
+
+    return $headers;
   }
 }

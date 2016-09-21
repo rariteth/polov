@@ -47,12 +47,6 @@ class OrderContainer
 
   public $comment;
 
-  public $paymentType = 'Наличные';
-
-  public $paymentTypeId = 1;
-
-  public $deliveryType = 'Самовывоз';
-
   public $idPayment = 'false';
 
   public $idDelivery = 'false';
@@ -69,7 +63,15 @@ class OrderContainer
 
   public $site = '[s1] Sportiv';
 
+  public $deliveryType = 'Самовывоз';
+
   public $deliveryCode = '';
+
+  public $deliveryAddress = '';
+
+  public $paymentType = 'Наличные';
+
+  public $paymentTypeId = 1;
 
   /**
    * @var OrderProductContainer[]
@@ -100,12 +102,27 @@ class OrderContainer
 
   public function setDeliveryData(&$deliveryData, &$deliveryTypeData)
   {
-    $e = 4;
+    if( !isset($deliveryData[$this->id]) )
+      return;
+
+    if( !($type = Arr::get($deliveryTypeData, $deliveryData[$this->id]['delivery_type_id'])) )
+      return;
+
+    $this->deliveryType = $type['name'];
+    $this->deliveryCode = '';
+    $this->deliveryAddress = $this->address;
   }
 
   public function setPaymentData(&$paymentData, &$paymentTypeData)
   {
-    $e = 4;
+    if( !isset($paymentData[$this->id]) )
+      return;
+
+    if( !($type = Arr::get($paymentTypeData, $paymentData[$this->id]['payment_type_id'])) )
+      return;
+
+    $this->paymentType = $type['name'];
+    $this->paymentTypeId = '';
   }
 
   protected function setOrderAttributes(array $data)

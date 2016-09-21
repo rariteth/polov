@@ -128,7 +128,7 @@ class CommerceMLOrderDocument implements IXmlDocument
       'Комментарий покупателя' => $this->order->userComment,
       'Сайт' => $this->order->site,
       //'Код службы доставки' => $this->order->deliveryCode,
-      'Адрес доставки' => $this->order->address
+      'Адрес доставки' => $this->order->deliveryAddress
     ]);
   }
 }

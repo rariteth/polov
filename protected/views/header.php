@@ -17,7 +17,7 @@
           <?php } else { ?>
             <li class="auth-link">
               <a href="<?php echo $this->createUrl('user/data'); ?>">
-                <span class="username"><?php echo Yii::app()->user->profile->name?></span>
+                <span class="username"><?php echo Yii::app()->user->getName()?></span>
               </a>
             </li>
             <li>
@@ -64,7 +64,7 @@
       </div>
 
       <div class="header--right">
-        <?php if( $this->id != 'order' ) { ?>
+        <?php if( $this->id != 'basket' ) { ?>
           <div class="header--block header--links-block">
             <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
             <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>

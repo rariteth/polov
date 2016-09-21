@@ -18,6 +18,14 @@ class OrderIterator extends AbstractSqlIterator
 
   protected $orderProductHistories = [];
 
+  protected $orderPayments = [];
+
+  protected $orderDeliveries = [];
+
+  protected $orderPaymentTypes = [];
+
+  protected $orderDeliveryTypes = [];
+
   /**
    * @var DaoOrder
    */
@@ -35,13 +43,21 @@ class OrderIterator extends AbstractSqlIterator
 
     $this->daoOrder = new DaoOrder();
     $this->daoProduct = new DaoProduct();
+    $this->orderPaymentTypes = $this->daoOrder->getOrderPaymentTypesByAttributes([], true, 'id');
+    $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypesByAttributes([], true, 'id');
   }
 
   public function current()
   {
     $orderContainer = new OrderContainer(parent::current());
-    $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
-    $orderContainer->setProductHistories($this->orderProductHistories);
+    if( isset($this->orderProducts[$orderContainer->id]) )
+    {
+      $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
+      $orderContainer->setProductHistories($this->orderProductHistories);
+    }
+
+    $orderContainer->setDeliveryData($this->orderDeliveries, $this->orderDeliveryTypes);
+    $orderContainer->setPaymentData($this->orderPayments, $this->orderPaymentTypes);
 
     return $orderContainer;
   }
@@ -51,17 +67,22 @@ class OrderIterator extends AbstractSqlIterator
     $this->products = [];
     $this->orderProducts = [];
     $this->orderProductHistories = [];
+    $this->orderDeliveries = [];
+    $this->orderPayments = [];
   }
 
   public function afterFetchData()
   {
     $orderProductData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $this->getKeys()]);
-    $this->orderProducts = Arr::indexBy($orderProductData, 'order_id');
+    $this->orderProducts = Arr::indexBy($orderProductData, 'order_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
     $orderProductIdList = Arr::extractColumns($orderProductData, 'id');
     $this->orderProductHistories = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
 
     $productIdList = Arr::extractColumns($this->orderProductHistories, 'product_id');
     $this->products = $this->daoProduct->getProductsByAttributes(['id' => $productIdList], false, 'id');
+
+    $this->orderDeliveries = $this->daoOrder->getOrderDeliveriesByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
+    $this->orderPayments = $this->daoOrder->getOrderPaymentsByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
   }
 }

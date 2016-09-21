@@ -160,7 +160,8 @@ return array_merge_recursive(array(
   ),
 
   'controllerMap' => array(
-    'promoCode' => 'frontend.extensions.promoCode.PromoCodeController'
+    'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
+    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController'
   ),
 
   'params' => array(

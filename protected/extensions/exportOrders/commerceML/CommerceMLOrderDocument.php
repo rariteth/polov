@@ -44,7 +44,6 @@ class CommerceMLOrderDocument implements IXmlDocument
     $writer->endElement();
   }
 
-
   protected function writeAgents(XMLWriterComponent $writer)
   {
     $writer->startElement('Контрагенты');
@@ -113,21 +112,32 @@ class CommerceMLOrderDocument implements IXmlDocument
 
   protected function writerOrderProperties(XMLWriterComponent $writer)
   {
-    XmlHelper::writeGroupProperties($writer, [
+
+    $data = [
       'Метод оплаты' => $this->order->paymentType,
       'Метод оплаты ИД' => $this->order->paymentTypeId,
       'Способ доставки' => $this->order->deliveryType,
+
       'Заказ оплачен' =>  $this->order->idPayment,
       'Доставка разрешена' => $this->order->idDelivery,
       'Отменен' => $this->order->idCanceled,
       'Финальный статус' => $this->order->idFinished,
+
       'Статус заказа' => $this->order->status,
       'Статуса заказа ИД' => $this->order->statusId,
       'Дата изменения статуса' => $this->order->changeStatusDate,
-      'Сайт' => $this->order->site,
       'Комментарий покупателя' => $this->order->userComment,
-      'Код службы доставки' => $this->order->deliveryCode,
-      'Значение' => $this->order->address
-    ]);
+      'Сайт' => $this->order->site,
+      //'Код службы доставки' => $this->order->deliveryCode,
+      'Адрес доставки' => $this->order->deliveryAddress
+    ];
+
+    if( $this->order->isFastOrder() )
+    {
+      unset($data['Метод оплаты'], $data['Метод оплаты ИД']);
+      unset($data['Адрес доставки'], $data['Код службы доставки'], $data['Способ доставки']);
+    }
+
+    XmlHelper::writeGroupProperties($writer, $data);
   }
 }

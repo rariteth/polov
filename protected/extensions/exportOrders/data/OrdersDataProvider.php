@@ -12,11 +12,15 @@ Yii::import('frontend.models.order.*');
  */
 class OrdersDataProvider extends CComponent
 {
-  protected $criteria;
+  const STATUS_WAIT = 'wait';
 
-  public function __construct(CDbCriteria $criteria)
+  const STATUS_EXPORTED = 'exported';
+
+  protected $daoOrder;
+
+  public function __construct()
   {
-    $this->criteria = $criteria;
+    $this->daoOrder = new DaoOrder();
   }
 
   /**
@@ -24,7 +28,25 @@ class OrdersDataProvider extends CComponent
    */
   public function orderData()
   {
-    $orderIterator = new OrderIterator($this->criteria);
+    $criteria = new CDbCriteria();
+    $criteria->compare('status_export', self::STATUS_WAIT);
+
+    $orderIterator = new OrderIterator($criteria);
     return $orderIterator;
+  }
+
+  public function setStatusWait()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('status_export', '<>'.self::STATUS_EXPORTED);
+    $this->daoOrder->updateOrdersByCriteria(['status_export' => self::STATUS_WAIT], $criteria);
+  }
+
+  public function setStatusExported()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('status_export', self::STATUS_WAIT);
+
+    $this->daoOrder->updateOrdersByCriteria(['status_export' => self::STATUS_EXPORTED, 'date_export' => date('Y-m-d H:i:s')], $criteria);
   }
 }

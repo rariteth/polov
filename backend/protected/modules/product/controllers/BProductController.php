@@ -14,6 +14,18 @@ class BProductController extends BController
 
   public $modelClass = 'BProduct';
 
+  public function actionIndex()
+  {
+    $model = $this->createFilterModel();
+    $dataProvider = $model->search();
+    $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setFetchData']);
+
+    $this->render('index', array(
+      'model' => $model,
+      'dataProvider' => $dataProvider,
+    ));
+  }
+
   /**
    * @throws CHttpException
    */
@@ -57,6 +69,11 @@ class BProductController extends BController
     $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     $this->render('_tags', array('model' => $model, 'form' => $form));
+  }
+
+  public function setFetchData(CEvent $event)
+  {
+
   }
 
   /**

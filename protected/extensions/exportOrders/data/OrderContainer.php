@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.models.order.Order');
+
 class OrderContainer
 {
   public $dateFormat = "Y-m-d";
@@ -47,12 +49,6 @@ class OrderContainer
 
   public $comment;
 
-  public $paymentType = 'Наличные';
-
-  public $paymentTypeId = 1;
-
-  public $deliveryType = 'Самовывоз';
-
   public $idPayment = 'false';
 
   public $idDelivery = 'false';
@@ -65,16 +61,26 @@ class OrderContainer
 
   public $statusId = 'N';
 
-  public $changeStatusDate = '01.09.2015 19:12:49';
+  public $changeStatusDate; // '01.09.2015 19:12:49';
 
   public $site = '[s1] Sportiv';
 
+  public $deliveryType = 'Самовывоз';
+
   public $deliveryCode = '';
+
+  public $deliveryAddress = '';
+
+  public $paymentType = 'Наличные';
+
+  public $paymentTypeId = 1;
 
   /**
    * @var OrderProductContainer[]
    */
   public $products = [];
+
+  protected $fastOrder;
 
   public function __construct(array $data)
   {
@@ -98,10 +104,42 @@ class OrderContainer
     }
   }
 
-  protected function setOrderAttributes(array$data)
+  public function setDeliveryData(&$deliveryData, &$deliveryTypeData)
+  {
+    if( !isset($deliveryData[$this->id]) )
+      return;
+
+    if( !($type = Arr::get($deliveryTypeData, $deliveryData[$this->id]['delivery_type_id'])) )
+      return;
+
+    $this->deliveryType = $type['name'];
+    $this->deliveryCode = '';
+    $this->deliveryAddress = $this->address;
+  }
+
+  public function setPaymentData(&$paymentData, &$paymentTypeData)
+  {
+    if( !isset($paymentData[$this->id]) )
+      return;
+
+    if( !($type = Arr::get($paymentTypeData, $paymentData[$this->id]['payment_type_id'])) )
+      return;
+
+    $this->paymentType = $type['1c_name'];
+    $this->paymentTypeId = $type['1c_id'];
+  }
+
+  public function isFastOrder()
+  {
+    return $this->fastOrder;
+  }
+
+  protected function setOrderAttributes(array $data)
   {
     $this->id = $data['id'];
     $this->userId = $data['user_id'];
+    $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));;
+
     $this->name = $data['name'];
     $this->email = $data['email'];
     $this->phone = $data['phone'];
@@ -112,5 +150,9 @@ class OrderContainer
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];
+
+    $this->fastOrder = $data['type'] == Order::TYPE_FAST;
+
+    $this->changeStatusDate = date('d.m.Y H:i:s', strtotime($data['date_create']));
   }
 }

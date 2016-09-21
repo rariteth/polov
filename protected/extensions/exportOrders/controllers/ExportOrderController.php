@@ -89,7 +89,7 @@ class ExportOrderController extends FController
   protected function configure()
   {
     $this->checkAuth();
-    echo "zip=no\nfile_limit=500000\n";
+    echo "zip=no\nfile_limit=204800\n";
 
     if( Yii::app()->request->getQuery('version') )
       echo "sessid=".Yii::app()->session->get('sessid')."\nversion=2.08\n";
@@ -105,7 +105,6 @@ class ExportOrderController extends FController
     $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
-    Yii::app()->session->close();
     $exportOrderManager->render();
     Yii::app()->end();
   }
@@ -126,7 +125,6 @@ class ExportOrderController extends FController
     $this->logger->log('File: '.print_r($_FILES, true), true);
     $this->logger->log('Post: '.print_r($_POST, true), true);
     $this->logger->log('Raw: '.print_r(Yii::app()->request->getRawBody(), true), true);
-    $this->logger->log('Globals: '.print_r($GLOBALS, true), true);
 
     //$file = CUploadedFile::getInstanceByName($filename);
     echo "success\n";

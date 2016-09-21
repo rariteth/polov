@@ -140,7 +140,6 @@ class OrderContainer
     $this->userId = $data['user_id'];
     $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));;
 
-
     $this->name = $data['name'];
     $this->email = $data['email'];
     $this->phone = $data['phone'];

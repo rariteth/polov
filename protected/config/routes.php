@@ -126,4 +126,6 @@ return array(
   'region' => array('region/index', 'pattern' => 'region'),
   'regionSearch' => array('region/search', 'pattern' => 'region/search'),
   'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),
+
+  'exportOrders' => array('exportOrder/index', 'pattern' => 'orders_export'),
 );

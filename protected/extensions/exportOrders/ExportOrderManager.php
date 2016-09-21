@@ -15,14 +15,32 @@ Yii::import('frontend.extensions.exportOrders.data.*');
  */
 class ExportOrderManager
 {
-  public function exportOrders()
-  {
-    $criteria = new CDbCriteria();
-    $criteria->compare('id', 113);
+  protected $order;
 
-    $order = new CommerceMLOrder();
-    $order->filePath = 'f/orders/orders_'.date("Y_m_d_H_i_s").'.xml';
-    $order->dataProvider = new OrdersDataProvider($criteria);
-    $order->build();
+  public function __construct()
+  {
+    $this->order = new CommerceMLOrder();
+    $this->order->filePath = 'f/orders/orders_'.date("Y_m_d_H_i_s").'.xml';
+    $this->order->dataProvider = new OrdersDataProvider();
+  }
+
+  public function prepareExport()
+  {
+    $this->order->dataProvider->setStatusWait();
+  }
+
+  public function export()
+  {
+    $this->order->build();
+  }
+
+  public function render()
+  {
+    $this->order->render();
+  }
+
+  public function finishExport()
+  {
+    $this->order->dataProvider->setStatusExported();
   }
 }

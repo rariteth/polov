@@ -26,4 +26,9 @@ class DaoOrder extends AbstractDao
 
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria, $useCache), $indexBy);
   }
+
+  public function updateOrdersByCriteria($data, CDbCriteria $criteria)
+  {
+    $this->updateData(self::ORDER_TABLE, $data, $criteria);
+  }
 }

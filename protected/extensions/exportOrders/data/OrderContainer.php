@@ -98,7 +98,7 @@ class OrderContainer
     }
   }
 
-  protected function setOrderAttributes(array$data)
+  protected function setOrderAttributes(array $data)
   {
     $this->id = $data['id'];
     $this->userId = $data['user_id'];

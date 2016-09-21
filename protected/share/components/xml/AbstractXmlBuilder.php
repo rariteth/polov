@@ -73,7 +73,8 @@ abstract class AbstractXmlBuilder extends CComponent
 
   public function render()
   {
-    header('Content-Type: text/xml; charset='.$this->charset);
+    header('Content-Type: application/xml; charset='.$this->charset);
+    header('Content-Length: ' . filesize($this->filePath));
     readfile($this->filePath);
   }
 

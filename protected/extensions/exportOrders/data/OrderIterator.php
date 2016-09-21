@@ -40,8 +40,11 @@ class OrderIterator extends AbstractSqlIterator
   public function current()
   {
     $orderContainer = new OrderContainer(parent::current());
-    $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
-    $orderContainer->setProductHistories($this->orderProductHistories);
+    if( isset($this->orderProducts[$orderContainer->id]) )
+    {
+      $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
+      $orderContainer->setProductHistories($this->orderProductHistories);
+    }
 
     return $orderContainer;
   }
@@ -56,7 +59,7 @@ class OrderIterator extends AbstractSqlIterator
   public function afterFetchData()
   {
     $orderProductData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $this->getKeys()]);
-    $this->orderProducts = Arr::indexBy($orderProductData, 'order_id');
+    $this->orderProducts = Arr::indexBy($orderProductData, 'order_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
     $orderProductIdList = Arr::extractColumns($orderProductData, 'id');
     $this->orderProductHistories = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');

@@ -8,7 +8,7 @@
   <div class="normal-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
-  <h1 class="h1 bb half-m">Корзина</h1>
+  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader('Заказ оформлен')?></h1>
 </div>
 
 <?php $phonesText = array();?>

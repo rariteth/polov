@@ -64,10 +64,12 @@
       </div>
 
       <div class="header--right">
-        <div class="header--block header--links-block">
-          <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
-          <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
-        </div>
+        <?php if( $this->id != 'order' ) { ?>
+          <div class="header--block header--links-block">
+            <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
+            <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
+          </div>
+        <?php } ?>
 
         <form class="header--block header--search" action="/search/" method="get">
           <?php

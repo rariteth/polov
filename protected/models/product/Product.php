@@ -364,7 +364,6 @@ class Product extends FActiveRecord
     return !$this->isNotAvailable();
   }
 
-
   public function innerCollectionItems()
   {
     $parameters = array();

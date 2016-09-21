@@ -65,7 +65,7 @@ class OrderContainer
 
   public $statusId = 'N';
 
-  public $changeStatusDate = '01.09.2015 19:12:49';
+  public $changeStatusDate; // '01.09.2015 19:12:49';
 
   public $site = '[s1] Sportiv';
 
@@ -98,6 +98,16 @@ class OrderContainer
     }
   }
 
+  public function setDeliveryData(&$deliveryData, &$deliveryTypeData)
+  {
+    $e = 4;
+  }
+
+  public function setPaymentData(&$paymentData, &$paymentTypeData)
+  {
+    $e = 4;
+  }
+
   protected function setOrderAttributes(array $data)
   {
     $this->id = $data['id'];
@@ -112,5 +122,7 @@ class OrderContainer
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];
+
+    $this->changeStatusDate = date('d.m.Y H:i:s', strtotime($data['date_create']));
   }
 }

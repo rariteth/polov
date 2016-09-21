@@ -116,11 +116,12 @@ class CommerceMLOrderDocument implements IXmlDocument
       'Метод оплаты' => $this->order->paymentType,
       'Метод оплаты ИД' => $this->order->paymentTypeId,
       'Способ доставки' => $this->order->deliveryType,
+
       'Заказ оплачен' =>  $this->order->idPayment,
       'Доставка разрешена' => $this->order->idDelivery,
-
       'Отменен' => $this->order->idCanceled,
       'Финальный статус' => $this->order->idFinished,
+
       'Статус заказа' => $this->order->status,
       'Статуса заказа ИД' => $this->order->statusId,
       'Дата изменения статуса' => $this->order->changeStatusDate,

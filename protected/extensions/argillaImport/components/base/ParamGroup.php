@@ -43,9 +43,19 @@ class ParamGroup
     $this->assignmentTreeAttributes = array();
     foreach($this->groupByAssignments as $assignment)
     {
-      if( !isset($assignmentContainerList[$assignment]) )
+      if( empty($assignmentContainerList[$assignment]) || !is_object($assignmentContainerList[$assignment]) )
       {
-        $e = 4;
+        $e1234 = 123;
+      }
+
+      if( !method_exists($assignmentContainerList[$assignment], 'getName'))
+      {
+        $ewq = 4;
+      }
+
+      if( !($assignmentContainerList[$assignment] instanceof AssignmentContainer) )
+      {
+        $qer = 1234;
       }
 
       $groupName[$assignment] = $assignmentContainerList[$assignment]->getName();

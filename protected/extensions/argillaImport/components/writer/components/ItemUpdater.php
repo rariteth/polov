@@ -74,7 +74,7 @@ class ItemUpdater extends AbstractLogClass
     }
 
     if( $offersData = Arr::extract($newData, 'offers') )
-      $this->updateOffers($productId, $offersData);
+      $this->updateOffers($productId, $offersData, $assignmentsData);
   }
 
   protected function updateParameters($productId, array $parametersData, $assignmentsData)
@@ -83,8 +83,9 @@ class ItemUpdater extends AbstractLogClass
     $this->parameterUpdater->updateParameters($productId, $parametersData);
   }
 
-  protected function updateOffers($productId, array $offersData)
+  protected function updateOffers($productId, array $offersData, $assignmentsData)
   {
+    $this->offerWriter->getOfferParameterWriter()->setAssignments($assignmentsData);
     $this->offerWriter->processOffers($productId, $offersData);
   }
 

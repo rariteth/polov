@@ -75,6 +75,7 @@ class TempTableImportConfig extends AbstractImportConfig
 
     $offerWriterConfig = new ProductWriterConfig();
     $offerWriterConfig->addAllowedUpdateAttribute('name');
+    $offerWriterConfig->addAllowedUpdateAttribute('articul');
 
     $writerConfig->setOfferWriterConfig($offerWriterConfig);
 

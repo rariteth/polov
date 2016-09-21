@@ -27,10 +27,10 @@ class TempTableOfferAggregate extends OfferAggregate
       if( isset($offer['offer_id']) )
         $data[$key]['sync_id'] = $offer['offer_id'];
 
-      $properties = $this->parameterAggregate->cutParameters($this->config, $offer['parameters']);
+      $properties = $this->parameterAggregate->cutParameters($this->config, $data[$key]['parameters']);
       foreach($properties as $propertyAttribute => $value)
       {
-        $offer[$propertyAttribute] = $value;
+        $data[$key][$propertyAttribute] = $value;
       }
     }
 

@@ -2,7 +2,7 @@
 /**
  * @var ProductController $this
  * @var ProductType[] $types
- * @var FActiveDataProvider $actionDataProvider
+ * @var Showcase $showcase
  * @var Tag[] $catalogTags
  * @var array $_data_
  * @var array $typeMenu
@@ -110,11 +110,11 @@
   </div>
 <?php }?>
 
-<?php if( $actionDataProvider->totalItemCount > 0 ) {?>
-
+<?php if( $showcase->count() ) { ?>
+  <?php foreach($showcase as $tab) { ?>
   <div class="light-gray-body">
     <div class="wrapper">
-      <div class="h3 bb" style="padding-top: .75rem"><?php echo $model->name;?> со скидкой</div>
+      <div class="h3 bb" style="padding-top: .75rem"><?php echo $tab->name?></div>
     </div>
     <div class="wrapper level-1-paddings">
       <?php $this->widget('FListView', array(
@@ -122,13 +122,20 @@
         'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
         'columnsCount' => 5,
         'productDummy' => '<div class="product product-dummy"></div>',
-        'dataProvider' => $actionDataProvider,
+        'dataProvider' => $tab->getDataProvider(),
         'itemView' => '_product_block',
       ));
       ?>
+
+      <?php if( !empty($tab->getAltName()) ) { ?>
+        <div class="text-center">
+          <a class="btn blue-btn h33btn p15btn s16 center m15" href="<?php echo $this->createUrl('product/vitrine', array('vitrine' => $tab->getGroupId()))?>"><?php echo $tab->getAltName()?></a>
+        </div>
+      <?php } ?>
+
     </div>
   </div>
-
+  <?php } ?>
 <?php }?>
 
 <?php if( !empty($services) ) {?>

@@ -13,7 +13,7 @@
 
 <?php $this->renderPartial('/layouts/head');?>
 
-<body>
+<body<?php $this->renderOverride('_body_attributes');?>>
 
 <?php $this->widget('FlashMessageWidget')?>
 

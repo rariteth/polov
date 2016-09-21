@@ -88,6 +88,8 @@ return array(
   'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
   'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productVitrine' => array('product/vitrine', 'pattern' => 'vitrine/<vitrine:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
@@ -101,8 +103,6 @@ return array(
   'productTypePopup' => array('product/typePopup', 'pattern' => 'type/<typeId:\w+>'),
   'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => '<partition:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'url' => 'Product'), 'class' => 'DBRule'),
-
-  'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // news
   'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),

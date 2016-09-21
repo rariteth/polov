@@ -82,7 +82,7 @@ class FBasket extends FCollectionUI
   {
     $hasSpecial = false;
     foreach($this as $item)
-      if( $item->getSpec() )
+      if( ($item instanceof ProductOffer && $item->getSpec()) || $item instanceof Product && $item->spec )
         $hasSpecial = true;
 
     return $hasSpecial;

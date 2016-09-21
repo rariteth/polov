@@ -48,7 +48,8 @@ class ProductController extends FController
         'defaultIndex' => PaginationBehavior::IAS
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
-      'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior')
+      'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior'),
+      'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
     ));
   }
 
@@ -157,13 +158,6 @@ class ProductController extends FController
       array('product/section', 'partition' => $sectionModel->partition->url, 'section' => $sectionModel->url),
     );
 
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', $sectionModel->id);
-    $criteria->addCondition('t.price_old > 0');
-    $criteria->compare('t.dump', '<>'.ProductDump::NOT_AVAILABLE);
-    $criteria->limit = 10;
-    $actionProductList = new ProductList($criteria, false, false);
-
     $tags = Product::model()->getTagBySection($sectionModel->id);
     $catalogTags = Arr::filter($tags, 'catalog_visible', '1');
     $selectionTags = Arr::filter($tags, 'selection_visible', '1');
@@ -179,7 +173,7 @@ class ProductController extends FController
       'catalogTags' => $catalogTags,
       'selectionTags' => $selectionTags,
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
-      'actionDataProvider' => $actionProductList->getDataProvider(),
+      'showcase' => $this->getShowCase($sectionModel->partition->id, $sectionModel->id),
       'services' => $sectionModel->getAssociationForMe('Product')->getModels(),
     ));
   }
@@ -471,6 +465,24 @@ class ProductController extends FController
     $this->renderPage(array($actionModel), $criteria);
   }
 
+  public function actionVitrine($vitrine)
+  {
+    /**
+     * @var ProductGroup $model
+     */
+    $group = ProductGroup::model()->findByPk($vitrine);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
+    $criteria->addInCondition('t.id', $group->getProducts());
+    $this->setFilter(ProductFilterBehavior::SELECTION_FILTER_KEY);
+
+    $model = new stdClass();
+    $model->name = $group->alt_name;
+
+    $this->renderPage([$model], $criteria);
+  }
+
   public function actionVip()
   {
     $partitionModel = ProductPartition::model()->findByPk(ProductPartition::BIKE_ID);
@@ -569,17 +581,20 @@ class ProductController extends FController
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
   }
 
-  public function getShowCase($partitionId)
+  public function getShowCase($partitionId, $sectionId)
   {
-    $criteria = new CDbCriteria(array('limit' => 10));
-    $criteria->compare('a.partition_id', $partitionId);
-    $criteria->compare('t.popular', 1);
+    /**
+     * @var ProductGroup[] $groups
+     */
+    $groups = ProductGroup::model()->getGroupsByPartitionSection($partitionId, $sectionId);
+    $showcase = new Showcase(new CDbCriteria(array('limit' => 10)));
 
-    $showcase = new Showcase($criteria);
-
-    $showcase->createTabByCondition('Распродажа', 't.discount', 1);
-    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
-    $showcase->createTabByCondition('Хиты продаж<span class="not-mobile">. Самое популярное</span>', 't.spec', 1);
+    foreach($groups as $group)
+    {
+      $ids = $group->getProducts();
+      $parameters = array('groupId' => $group->id, 'altName' => $group->alt_name);
+      $showcase->createTabByInCondition($group->name, 't.id', $ids, $parameters);
+    }
 
     return $showcase;
   }

@@ -31,7 +31,6 @@ class FListViewSorting extends CWidget
           'popular_up' => Yii::t('app', 'Сначала популярные'),
           'price_up' => Yii::t('app', 'Сначала дешевые'),
           'price_down' => Yii::t('app', 'Сначала дорогие'),
-          'available_up' => Yii::t('app', 'Сначала "В наличии"'),
         )
       )
     );
@@ -44,7 +43,6 @@ class FListViewSorting extends CWidget
     foreach($this->dropDowns as $dropDown)
     {
       echo isset($this->containerClass) ? CHtml::tag('div', array('class' => $this->containerClass), false, false) : '';
-      // echo isset($this->labelClass) ? CHtml::tag('div', array('class' => $this->labelClass), $dropDown['label']) : $dropDown['label'];
       echo CHtml::tag('div', array('class' => $this->dropDownContainerClass), $this->renderDropDown($dropDown));
       echo isset($this->containerClass) ? CHtml::closeTag('div') : '';
     }

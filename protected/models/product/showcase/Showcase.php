@@ -22,26 +22,38 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   {
     $this->criteria = $defaultCriteria;
     $this->criteria->compare('t.visible', 1);
+    $this->criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
   }
 
   /**
    * @param $name
    * @param $column
    * @param $value
+   * @param $parameters
    */
-  public function createTabByCondition($name, $column, $value)
+  public function createTabByCondition($name, $column, $value, $parameters = array())
   {
     $criteria = new CDbCriteria();
     $criteria->compare($column, $value);
 
-    $this->createTabByCriteria($name, $criteria);
+    $this->createTabByCriteria($name, $criteria, $parameters);
+  }
+
+  public function createTabByInCondition($name, $column, $values, $parameters)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition($column, $values);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $values)."')";
+
+    $this->createTabByCriteria($name, $criteria, $parameters);
   }
 
   /**
    * @param $name
    * @param CDbCriteria $criteria
+   * @param $parameters
    */
-  public function createTabByCriteria($name, CDbCriteria $criteria)
+  public function createTabByCriteria($name, CDbCriteria $criteria, $parameters = array())
   {
     $criteria->mergeWith($this->criteria);
 
@@ -50,7 +62,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
 
     if( $dataProvider && $dataProvider->totalItemCount )
     {
-      $this->tabs[$name] = new ShowcaseTab($name, $dataProvider, $this->count());
+      $this->tabs[$name] = new ShowcaseTab($name, $dataProvider, $this->count(), $parameters);
     }
   }
 

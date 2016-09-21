@@ -21,7 +21,32 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
+    <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
+
+    <?php echo $form->dropDownListDefaultRow($model, 'section_id', BProductSection::listData()); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
+
+    <?php echo $form->textFieldRow($model, 'alt_name'); ?>
+
+    <?php if( !$model->isNewRecord ) { ?>
+    <tr class="">
+      <th class=""><label>Продукты</label></th>
+      <td>
+        <?php $this->widget('BGridView', array(
+          'id' => 'BAssociations',
+          'template' => "{items}\n{scripts}",
+          'dataProvider' => new CArrayDataProvider($model->getAssociations()),
+          'columns' => array(
+            array('name' => '#', 'value' => '$data->dst_id'),
+            array('name' => 'position', 'class' => 'OnFlyEditField', 'header' => 'Позиция', 'ajaxUrl' => Yii::app()->controller->createUrl("association/onflyedit")),
+            array('name' => 'articul', 'value' => '$data->product->articul', 'header' => 'Артикул'),
+            array('name' => 'name', 'value' => '$data->product->name_site', 'header' => 'Заголовок'),
+          ),
+        )); ?>
+      </td>
+    </tr>
+    <?php } ?>
 
   </tbody>
 </table>

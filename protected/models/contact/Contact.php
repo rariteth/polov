@@ -33,7 +33,7 @@ class Contact extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ContactImage'),
+      'imagesBehavior' => array('class' => 'frontend.models.behaviors.ActiveImageBehavior', 'imageClass' => 'ContactImage'),
     );
   }
 

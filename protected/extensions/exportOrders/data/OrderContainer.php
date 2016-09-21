@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.models.order.Order');
+
 class OrderContainer
 {
   public $dateFormat = "Y-m-d";
@@ -78,6 +80,8 @@ class OrderContainer
    */
   public $products = [];
 
+  protected $fastOrder;
+
   public function __construct(array $data)
   {
     $this->setOrderAttributes($data);
@@ -121,14 +125,22 @@ class OrderContainer
     if( !($type = Arr::get($paymentTypeData, $paymentData[$this->id]['payment_type_id'])) )
       return;
 
-    $this->paymentType = $type['name'];
-    $this->paymentTypeId = '';
+    $this->paymentType = $type['1c_name'];
+    $this->paymentTypeId = $type['1c_id'];
+  }
+
+  public function isFastOrder()
+  {
+    return $this->fastOrder;
   }
 
   protected function setOrderAttributes(array $data)
   {
     $this->id = $data['id'];
     $this->userId = $data['user_id'];
+    $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));;
+
+
     $this->name = $data['name'];
     $this->email = $data['email'];
     $this->phone = $data['phone'];
@@ -139,6 +151,8 @@ class OrderContainer
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];
+
+    $this->fastOrder = $data['type'] == Order::TYPE_FAST;
 
     $this->changeStatusDate = date('d.m.Y H:i:s', strtotime($data['date_create']));
   }

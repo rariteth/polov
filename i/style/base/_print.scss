@@ -1,6 +1,12 @@
 
 /*   -=========== Print ===========-   */
 
+@media only screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
 @media print {
   * {
     text-shadow: none !important;
@@ -45,5 +51,22 @@
 
   .no-print, aside, .header, .footer, .menu {
     display: none !important;
+  }
+
+  .wrapper {
+    width: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    @include transform(none !important);
+  }
+
+  .error-page .error-text {
+    position: static !important;
+    @include transform(none !important);
+  }
+
+  .error-page .error-info {
+    padding: 0;
   }
 }

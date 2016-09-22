@@ -24,6 +24,26 @@ class ProductPartition extends FActiveRecord
 
   const SERVICE_ID = 6;
 
+  const ID_BIKES = 1;
+
+  const ID_ACTIVE = 2;
+
+  const ID_TOURISM = 3;
+
+  const ID_FITNESS = 4;
+
+  const ID_WINTER = 5;
+
+  const SYNC_ID_BIKES = 'aad5723f-92e3-4dce-a7d1-681e1c34af55';
+
+  const SYNC_ID_ACTIVE = 'ff7310d7-2a90-4951-946c-db5d55a53b16';
+
+  const SYNC_ID_TOURISM = '3bdd897e-dac7-4ddb-9fc9-f5df45381d52';
+
+  const SYNC_ID_FITNESS = 'aefd82a7-9d85-42c1-85bd-7fef40f33bfe';
+
+  const SYNC_ID_WINTER = '2091104e-d85e-4c44-96a1-6087c3f9be26';
+
   public function getShowcaseHashPath()
   {
     return 'partition/showcase'.$this->id;

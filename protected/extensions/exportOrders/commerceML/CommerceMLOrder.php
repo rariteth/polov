@@ -38,11 +38,21 @@ class CommerceMLOrder extends AbstractXmlBuilder
 
   protected function begin()
   {
-    $this->xmlWriter->writeElement('КоммерческаяИнформация', null, array(
+    $this->xmlWriter->writeElement('КоммерческаяИнформация', null, [
+      'ВерсияСхемы' => $this->version,
+      'ДатаФормирования' => date("Y-m-d\TH:i:s"),
+      'ФорматДаты' =>  'ДФ=yyyy-MM-dd; ДЛФ=DT',
+      'ФорматВремени' => 'ДФ=ЧЧ:мм:сс; ДЛФ=T',
+      'РазделительДатаВремя' => 'T',
+      'ФорматСуммы' => 'ЧЦ=18; ЧДЦ=2; ЧРД=.',
+      'ФорматКоличества' => 'ЧЦ=18; ЧДЦ=2; ЧРД=.'
+    ], false);
+
+/*    $this->xmlWriter->writeElement('КоммерческаяИнформация', null, array(
       'xmlns' => 'urn:1C.ru:commerceml_2',
       'ВерсияСхемы' => $this->version,
       'ДатаФормирования' => date("Y-m-d\TH:i:s")
-    ), false);
+    ), false);*/
   }
 
   protected function end()

@@ -9,9 +9,12 @@ class CommerceMLOrderProduct implements IXmlDocument
 {
   protected $productContainer;
 
-  public function __construct(OrderProductContainer $productContainer)
+  protected $contractor;
+
+  public function __construct(OrderProductContainer $productContainer, Contractor $contractor)
   {
     $this->productContainer = $productContainer;
+    $this->contractor = $contractor;
   }
 
   public function writeXml(XMLWriterComponent $writer)
@@ -22,18 +25,28 @@ class CommerceMLOrderProduct implements IXmlDocument
   protected function writeProduct(XMLWriterComponent $writer, OrderProductContainer $product)
   {
     $writer->startElement('Товар');
+
     $writer->writeElements(XmlElementList::createByArray([
       'Ид' => $product->id,
       'ИдКаталога' => $product->catalogId,
       'Наименование' => $product->name,
     ]));
-    $writer->writeRaw('<Единица><Код>796</Код><НаименованиеПолное>Штука</НаименованиеПолное></Единица>');
+
+    $writer->startElement('Единица');
+    $writer->writeElement('Код', 796);
+    $writer->writeElement('НаименованиеПолное', 'Штука');
+    $writer->endElement();
+
+
     $writer->writeElements(XmlElementList::createByArray([
+      'Коэффициент' => 1,
       'ЦенаЗаЕдиницу' => $product->price,
-      'Количество' => $product->count,
-      'Сумма' => $product->sum
+      'Количество' => $product->count.'.00',
+      'Сумма' => $product->sum,
     ]));
+
     $this->writeProductProperties($writer, $product);
+
     $writer->endElement();
   }
 
@@ -42,9 +55,9 @@ class CommerceMLOrderProduct implements IXmlDocument
     XmlHelper::writeGroupProperties($writer, [
       'ВидНоменклатуры' => $product->type,
       'ТипНоменклатуры' => $product->type,
-      'Телефон' => '',
-      'Емейл' => '',
-      'Имя' => '',
+      'Телефон' => $this->contractor->phone,
+      'Емейл' => $this->contractor->email,
+      'Имя' => $this->contractor->fullName,
     ]);
   }
 }

@@ -14,7 +14,11 @@ Yii::import('frontend.share.components.xml.XMLWriterComponent');
  */
 abstract class AbstractXmlBuilder extends CComponent
 {
-  public $charset = 'windows-1251';
+  const CP1251 = 'windows-1251';
+
+  const UTF8 = 'UTF-8';
+
+  public $charset = self::CP1251;
 
   public $filePath;
 

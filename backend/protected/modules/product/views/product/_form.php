@@ -131,29 +131,27 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php $this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Предложения'))?>
 
-  <?php echo $form->checkBoxRow($model, 'main');?>
-
-  <?php echo $form->checkBoxRow($model, 'popular');?>
-
-  <?php echo $form->checkBoxRow($model, 'novelty');?>
-
-  <?php echo $form->checkBoxRow($model, 'spec');?>
-
-  <?php echo $form->checkBoxRow($model, 'discount');?>
-
-  <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
-
-  <?php echo $form->checkBoxRow($model, 'xml');?>
-
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
   <?php //*************************************************** ?>
+
+  <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
+
+  <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'gift', $model->gift ? 'Есть' : 'Нет');?>
+
+  <?php //*************************************************** ?>
+
+  <?php echo $form->checkBoxRow($model, 'special_price');?>
+
+  <?php echo $form->checkBoxRow($model, 'sale');?>
 
   <?php echo $form->checkBoxRow($model, 'hit');?>
 
   <?php echo $form->checkBoxRow($model, 'action');?>
 
-  <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'gift', $model->gift ? 'Есть' : 'Нет');?>
+  <?php echo $form->checkBoxRow($model, 'novelty');?>
+
+  <?php //*************************************************** ?>
 
   <?php echo $form->checkBoxRow($model, 'status_call');?>
 
@@ -161,11 +159,19 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'rent');?>
 
-  <?php echo $form->checkBoxRow($model, 'sale');?>
-
-  <?php echo $form->checkBoxRow($model, 'special_price');?>
-
   <?php echo $form->checkBoxRow($model, 'found_cheaper');?>
+
+  <?php //*************************************************** ?>
+
+  <?php //echo $form->checkBoxRow($model, 'main');?>
+
+  <?php //echo $form->checkBoxRow($model, 'popular');?>
+
+  <?php //echo $form->checkBoxRow($model, 'spec');?>
+
+  <?php //echo $form->checkBoxRow($model, 'discount');?>
+
+  <?php //echo $form->checkBoxRow($model, 'xml');?>
 
   <?php //*************************************************** ?>
 

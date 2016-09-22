@@ -19,7 +19,8 @@
   }
 
   .filter-caption {
-    font-size: 1rem;
+    // font-size: 1rem;
+    font-size: .88rem;
     font-weight: bold;
     @include flexbox;
     justify-content: space-between;

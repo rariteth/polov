@@ -28,6 +28,15 @@ class ProductController extends FController
    */
   public $currentType;
 
+  public $productIcons = array(
+    'novinka' => array('label' => 'Новинки', 'condition' => 'novelty'),
+    'akciya' => array('label' => 'Акция', 'condition' => 'action'),
+    'hit-prodazh' => array('label' => 'Хиты продаж', 'condition' => 'hit'),
+    'rasprodazha' => array('label' => 'Тотальная распродажа', 'condition' => 'sale'),
+    'specialnaya-tsena' => array('label' => 'Специальная цена', 'condition' => 'special_price'),
+    'podarok' => array('label' => 'Подарок', 'condition' => 'gift'),
+  );
+
   /**
    * @var ProductPartition используется для построения меню
    */
@@ -472,6 +481,9 @@ class ProductController extends FController
      */
     $group = ProductGroup::model()->findByPk($vitrine);
 
+    if( !$group )
+      throw new Http404Exception();
+
     $criteria = new CDbCriteria();
     $criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
     $criteria->addInCondition('t.id', $group->getProducts());
@@ -481,6 +493,29 @@ class ProductController extends FController
     $model->name = $group->alt_name;
 
     $this->renderPage([$model], $criteria);
+  }
+
+  public function actionIcon($partition, $icon)
+  {
+    if( !in_array($icon, array_keys($this->productIcons)) )
+      throw new Http404Exception();
+
+    /**
+     * @var ProductPartition $partitionModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $this->currentPartition = $partitionModel->id;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      $this->productIcons[$icon]['label'],
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('t.'.$this->productIcons[$icon]['condition'], 1);
+
+    $this->renderPage(array($partitionModel), $criteria);
   }
 
   public function actionVip()

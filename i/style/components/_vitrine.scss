@@ -909,7 +909,7 @@
     position: relative;
     transition: all .25s ease;
 
-    span {
+    a {
       overflow: hidden;
       display: block;
       @include position(absolute, 0 null null 100%);
@@ -921,6 +921,7 @@
       color: $white;
       white-space: nowrap;
       transition: all .05s ease;
+      text-decoration: none;
     }
 
     html:not(.mobile) &:hover,
@@ -928,14 +929,14 @@
       z-index: 10;
       background-color: $green;
 
-      span {
+      a {
         max-width: 300px;
         padding: 0 10px 0 5px;
         transition-duration: .25s;
       }
     }
 
-    &.new {
+    &.novinka {
       background-image: url(/i/icon-new.png);
 
       &:hover {
@@ -943,7 +944,7 @@
       }
     }
 
-    &.leader {
+    &.hit {
       background-image: url(/i/icon-best.png);
 
       &:hover {
@@ -951,7 +952,7 @@
       }
     }
 
-    &.sale {
+    &.rasprodazha {
       background-image: url(/i/icon-discount.png);
 
       &:hover {
@@ -959,7 +960,7 @@
       }
     }
 
-    &.action {
+    &.akciya {
       background-image: url(/i/icon-action.png);
 
       &:hover {
@@ -967,7 +968,7 @@
       }
     }
 
-    &.specialprice {
+    &.specialnaya-tsena {
       background-image: url(/i/icon-specialprice.png);
 
       &:hover, &.static-icon {

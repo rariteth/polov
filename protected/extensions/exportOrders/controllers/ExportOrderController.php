@@ -24,6 +24,10 @@ class ExportOrderController extends FController
    */
   protected $logger;
 
+  protected $importBufferPath = 'f/import_from_1c/order/input_buffer/';
+
+  protected $importPath = 'f/import_from_1c/order/';
+
   public function actionIndex()
   {
     $this->logger = new FileLogManager('export_orders', true, false);
@@ -65,14 +69,19 @@ class ExportOrderController extends FController
 
       case 'success':
         $this->success();
-        break;
+      break;
 
       case 'file':
-        $this->import(Yii::app()->request->getQuery('filename'));
-        break;
-    }
+        $this->readFile(Yii::app()->request->getQuery('filename'));
+      break;
 
-    throw new ExchangeErrorException("Bad request");
+      case 'import':
+        $this->importFile(Yii::app()->request->getQuery('filename'));
+      break;
+
+      default:
+        throw new ExchangeErrorException("Bad request");
+    }
   }
 
   protected function auth()
@@ -118,17 +127,43 @@ class ExportOrderController extends FController
     Yii::app()->end();
   }
 
-  protected function import($filename)
+  protected function readFile($filename)
   {
-    //$this->checkAuth();
+    $this->checkAuth();
     $this->logger->log('Получение файла '.$filename, true);
     $this->logger->log('File: '.print_r($_FILES, true), true);
     $this->logger->log('Post: '.print_r($_POST, true), true);
     $this->logger->log('Raw: '.print_r(Yii::app()->request->getRawBody(), true), true);
 
-    //$file = CUploadedFile::getInstanceByName($filename);
+    $filePath = ImportHelper::createPath(
+      GlobalConfig::instance()->rootPath,
+      $this->importBufferPath,
+      $filename
+    );
+
+    file_put_contents($filePath, Yii::app()->request->getRawBody(), FILE_APPEND);
     echo "success\n";
     Yii::app()->end();
+  }
+
+  protected function importFile($filename)
+  {
+    $this->checkAuth();
+    $this->logger->log('Импорт файла '.$filename, true);
+
+    $filePath = ImportHelper::createPath(
+      GlobalConfig::instance()->rootPath,
+      $this->importBufferPath,
+      $filename
+    );
+
+    $newFilePath = ImportHelper::createPath(
+      GlobalConfig::instance()->rootPath,
+      $this->importPath,
+      $filename
+    );
+
+    ImportHelper::removeFile($filePath, $newFilePath);
   }
 
   protected function checkAuth()

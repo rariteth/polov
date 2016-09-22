@@ -13,11 +13,11 @@ Yii::import('frontend.share.helpers.Arr');
  */
 class FilesProcessor
 {
-  public $path = 'f/1c/catalog';
+  public $path = 'f/import_from_1c/catalog';
 
   public $workDir = 'temp';
 
-  public $backupPath = 'f/1c/catalog/backup';
+  public $backupPath = 'f/import_from_1c/catalog/backup';
 
   public $fileName = 'webdata.zip';
 

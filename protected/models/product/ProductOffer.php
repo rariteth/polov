@@ -74,16 +74,20 @@ class ProductOffer extends FActiveRecord
 
   /**
    * @param string $prefix
+   * @param bool $forOperator
    *
-   * @return mixed|null|string
+   * @return string
    */
-  public function getShortName($prefix = '')
+  public function getShortName($prefix = '', $forOperator = true)
   {
     $name = null;
 
     if( $this->asa('offerParameters') )
     {
       $name = $this->getShortNamePart(1);
+
+      if( $forOperator )
+        $name .= $this->getShortNamePart(3, '/');
 
       if( $height = $this->getShortNamePart(2, $prefix) )
       {

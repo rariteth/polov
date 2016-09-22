@@ -11,7 +11,7 @@
         <tr>
           <th></th>
           <?php foreach($reminderList->getOffers() as $offer) {?>
-            <th><?php echo $offer->getShortName();?></th>
+            <th><?php echo $offer->getShortName('', true);?></th>
           <?php }?>
         </tr>
         <?php foreach($reminderList->getWarehouses() as $warehouse) {?>

@@ -237,6 +237,11 @@ a[href^="tel:"] {
   }
 }
 
+.s50 {
+  font-size: #{1px / $font-size * 50}rem;
+  line-height: 1.2;
+}
+
 
 // Font weight
 

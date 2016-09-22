@@ -7,7 +7,7 @@
  */
 class Http404Exception extends CHttpException
 {
-  public function __construct($status = 404, $message = 'Страница не найдена',$code = 0)
+  public function __construct($status = 404, $message = 'Страница не найдена', $code = 0)
   {
     parent::__construct($status, $message, $code);
   }

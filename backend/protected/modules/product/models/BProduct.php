@@ -213,7 +213,7 @@ class BProduct extends BActiveRecord
 
       'status_call' => 'Статус звоните',
 
-      'sale' => 'Распродажа',
+      'sale' => 'Тотальная распродажа',
       'hit' => 'Хит_продаж',
       'action' => 'Акция',
       'gift' => 'Подарок',

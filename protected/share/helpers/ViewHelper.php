@@ -313,21 +313,26 @@ class ViewHelper
   public static function showProductIcons(Product $data, $withStatic = false)
   {
     $icons = array();
+    $url = Yii::app()->controller->createUrl('product/icon', array('partition' => $data->partition->url, 'icon' => ''));
 
     if( $data->special_price )
-      $icons[] = '<span class="simple-icon specialprice'.($withStatic ? ' static-icon' : '').'"><span>Специальная цена</span></span>';
+      $icons[] = '<span class="simple-icon specialnaya-tsena'.($withStatic ? ' static-icon' : '').'"><a href="{specialnaya-tsena}">Специальная цена</a></span>';
 
     if( $data->sale )
-      $icons[] = '<span class="simple-icon sale"><span>Тотальная распродажа</span></span>';
+      $icons[] = '<span class="simple-icon rasprodazha"><a href="{rasprodazha}">Тотальная распродажа</a></span>';
 
     if( $data->hit )
-      $icons[] = '<span class="simple-icon leader"><span>Хит продаж</span></span>';
+      $icons[] = '<span class="simple-icon hit"><a href="{hit}">Хит продаж</a></span>';
 
     if( $data->action )
-      $icons[] = '<span class="simple-icon action"><span>Акция</span></span>';
+      $icons[] = '<span class="simple-icon akciya"><a href="{akciya}">Акция</a></span>';
 
     if( $data->novelty )
-      $icons[] = '<span class="simple-icon new"><span>Новинка</span></span>';
+      $icons[] = '<span class="simple-icon novinka"><a href="{novinka}">Новинка</a></span>';
+
+    array_walk($icons, function(&$icon) use ($data, $url) {
+      $icon = preg_replace('/{([\w\-]+)}/', $url.'$1/', $icon);
+    });
 
     echo implode(' ', array_slice($icons, 0, 3));
   }

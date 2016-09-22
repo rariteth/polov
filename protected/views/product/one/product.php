@@ -187,6 +187,8 @@
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     $(function() {
+      if ( IS_MOBILE_WIDTH() ) return;
+
       setTimeout(function() {
         $('.cheaper-popup').fadeIn();
       }, 20000);

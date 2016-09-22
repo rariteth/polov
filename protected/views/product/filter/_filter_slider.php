@@ -11,7 +11,11 @@
     <span>
       <span class="filter-caption-text"><?php echo $element->label?></span>
       <?php if( !empty($element->notice) ) { ?>
-        <span class="question-tooltip css-tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
+        <span class="question-tooltip css-tooltip tooltip-inside">
+          <span class="tooltip">
+            <?php echo $element->notice?>
+          </span>
+        </span>
       <?php } ?>
     </span>
     <span class="toggler js-toggle-filter"></span>

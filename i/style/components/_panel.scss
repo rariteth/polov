@@ -53,9 +53,9 @@
   padding: 0 25px 0 35px;
   position: relative;
 
-  &.fav-trigger {
-    min-width: 180px;
-  }
+  // &.fav-trigger {
+  //   min-width: 180px;
+  // }
 
   &.active {
     background: $blue;
@@ -98,7 +98,7 @@
     margin-right: 10px;
   }
 
-  .compare, .fav {
+  .compare, .fav, .seen {
     &:before {
       content: '';
       display: inline-block;
@@ -107,6 +107,7 @@
       @include size(30px);
       background-position: 50%;
       background-size: contain;
+      background-repeat: no-repeat;
     }
   }
 
@@ -116,6 +117,11 @@
 
   .fav:before {
     background-image: url(/i/icon-fav.svg);
+  }
+
+  .seen:before {
+    background-image: url(/i/icon-seen.svg);
+    background-position: 50% 70%;
   }
 
   .counter-icon {
@@ -153,6 +159,10 @@
 
     .fav:before {
       background-image: url(/i/icon-fav-white.svg);
+    }
+
+    .seen:before {
+      background-image: url(/i/icon-seen-white.svg);
     }
 
     .basket:before {

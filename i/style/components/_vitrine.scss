@@ -590,6 +590,7 @@
     @include flexbox;
     @include flexdirection(column);
     // justify-content: space-between;
+    position: relative;
   }
 
   .product-details--description {

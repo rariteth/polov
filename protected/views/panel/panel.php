@@ -100,7 +100,7 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
 <?php //Дописываем стиль чтобы панель не моргала при перезагрузке страницы
 $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this->compare->isEmpty();
 ?>
-<div class="products-panel collapsed" id="js-argilla-panel" <?php echo $isEmptyPanel ? ' style="opacity: 0; visibility: hidden;' : ''?>">
+<div class="products-panel collapsed" id="js-argilla-panel" <?php echo $isEmptyPanel ? ' style="opacity: 0; visibility: hidden;"' : ''?>>
   <div class="products-panel--header">
     <div class="wrapper">
 
@@ -119,6 +119,27 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
           <span class="s18 medium counter-icon"><?php echo $this->favorite->count()?></span>
         </span>
       </div>
+
+      <div class="products-panel--trigger seen-trigger fl" id="js-panel-header-seen">
+        <span class="icon seen"></span>
+        <span class="uppercase">Просмотренные товары</span>
+        <span class="white s16 light">
+          <span class="s18 medium counter-icon">10</span>
+        </span>
+      </div>
+
+      <div class="products-panel--trigger common-trigger fr js-panel-trigger"></div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          $('.js-panel-trigger').click(function() {
+            if ( $('.products-panel.collapsed').length ) {
+              $(this).siblings().filter(':visible').first().click();
+            } else {
+              $('.products-panel--trigger.active').click();
+            }
+          });
+        });
+      </script>
 
       <div class="products-panel--trigger fr" id="js-panel-header-right">
         <span class="uppercase">Корзина</span>

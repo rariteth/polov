@@ -415,6 +415,33 @@
   }
 }
 
+.header--seen-link {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(45px);
+  background: url(/i/icon-seen-black.svg) no-repeat 50% 55% / 35px auto;
+  position: relative;
+  margin: 0 7px 0 5px;
+
+  @media only screen and (max-width: $small-mobile-width),
+         only screen and (min-width: $mobile-width + 1px) {
+    display: none;
+  }
+
+  .counter {
+    display: block;
+    @include size(20px);
+    text-align: center;
+    line-height: 20px;
+    background: #009fe3;
+    color: $white;
+    font-size: .7rem;
+    font-weight: bold;
+    border-radius: 50%;
+    @include position(absolute, 13px -5px null null);
+  }
+}
+
 .header--mobile-phone-link {
   display: inline-block;
   vertical-align: middle;

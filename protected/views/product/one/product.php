@@ -161,3 +161,39 @@
 </div>
 
 <?php $this->renderPartial('one/_tabs', $_data_)?>
+
+<div class="cheaper-popup">
+  <span class="cheaper-popup--close"></span>
+
+  <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот велосипед дешевле!</div>
+  <div class="s16 m15">
+    Подробная информация<br>
+    у наших консультантов.
+  </div>
+  <form class="cheaper-form" action="/" method="post">
+    <div class="form-row">
+      <div class="form-label">
+        <label for="cheaper-phone">Телефон</label>
+      </div>
+      <div class="form-field">
+        <input type="tel" class="inp" id="cheaper-phone">
+      </div>
+    </div>
+    <div class="form-submit">
+      <input type="submit" value="Жду звонка" class="btn blue-btn h33btn">
+    </div>
+  </form>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    $(function() {
+      setTimeout(function() {
+        $('.cheaper-popup').fadeIn();
+      }, 20000);
+
+      $('.cheaper-popup--close').click(function() {
+        $('.cheaper-popup').fadeOut();
+      });
+    });
+  });
+</script>

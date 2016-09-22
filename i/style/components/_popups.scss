@@ -373,6 +373,69 @@
   }
 }
 
+.cheaper-popup {
+  display: none;
+  @include position(fixed, 20% null null 0);
+  z-index: 9998;
+  @include borderbox;
+  width: 265px;
+  padding: 10px 10px 15px;
+  background: $green;
+  color: $white;
+
+  .form-row {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    float: left;
+    padding-top: 5px;
+  }
+
+  .form-field {
+    margin-left: 70px;
+  }
+
+  .inp {
+    background: transparent;
+    border: 1px solid $white;
+    color: $white;
+  }
+
+  .btn {
+    width: 200px;
+    border: 1px solid $white;
+    line-height: 31px;
+  }
+}
+
+.cheaper-popup--caption {
+  padding-right: 50px;
+}
+
+.cheaper-popup--close {
+  display: block;
+  @include position(absolute, 0 0 null null);
+  cursor: pointer;
+  @include size(40px);
+
+  &:before, &:after {
+    content: '';
+    display: block;
+    @include size(2px 36px);
+    background: $white;
+    @include position(absolute, 50% null null 50%);
+  }
+
+  &:before {
+    @include transform(translate(-50%, -50%) rotate(45deg));
+  }
+
+  &:after {
+    @include transform(translate(-50%, -50%) rotate(-45deg));
+  }
+}
+
 
 // Tooltips
 

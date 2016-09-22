@@ -28,6 +28,10 @@ class ExportOrderController extends FController
 
   protected $importPath = 'f/import_from_1c/order/';
 
+  protected $fileLimit = '204800';
+
+  protected $commerceMLVersion = '2.08';
+
   public function actionIndex()
   {
     $this->logger = new FileLogManager('export_orders', true, false);
@@ -45,6 +49,8 @@ class ExportOrderController extends FController
 
   protected function process()
   {
+    //throw new ExchangeErrorException("Bad request");
+
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
       throw new ExchangeErrorException("Allow only type = sale");
@@ -82,6 +88,8 @@ class ExportOrderController extends FController
       default:
         throw new ExchangeErrorException("Bad request");
     }
+
+    throw new ExchangeErrorException("Bad request");
   }
 
   protected function auth()
@@ -98,10 +106,10 @@ class ExportOrderController extends FController
   protected function configure()
   {
     $this->checkAuth();
-    echo "zip=no\nfile_limit=204800\n";
+    echo "zip=no\nfile_limit=".trim($this->fileLimit, ' ')."\n";
 
     if( Yii::app()->request->getQuery('version') )
-      echo "sessid=".Yii::app()->session->get('sessid')."\nversion=2.08\n";
+      echo "sessid=".Yii::app()->session->get('sessid')."\nversion=".$this->commerceMLVersion."\n";
 
     Yii::app()->end();
   }

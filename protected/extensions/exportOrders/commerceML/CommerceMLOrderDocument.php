@@ -24,6 +24,8 @@ class CommerceMLOrderDocument implements IXmlDocument
     $writer->writeElements(XmlElementList::createByArray([
       'Ид' => $this->order->id,
       'Номер' => $this->order->number,
+      //'Ид' => $this->order->id + 100004,
+      //'Номер' =>  ($this->order->id + 100004).'_16',
       'Дата' => $this->order->date,
       'ХозОперация' => $this->order->operation,
       'Роль' => $this->order->roleSeller,
@@ -32,7 +34,9 @@ class CommerceMLOrderDocument implements IXmlDocument
       'Сумма' => $this->order->sum,
     ]));
 
-    $this->writeAgents($writer);
+    $writer->writeElement('НомерВерсии', 1);
+    $contractor = new CommerceMLContractor($this->order->getContractor());
+    $contractor->writeXml($writer);
 
     $writer->writeElements(XmlElementList::createByArray([
       'Время' => $this->order->time,
@@ -44,67 +48,12 @@ class CommerceMLOrderDocument implements IXmlDocument
     $writer->endElement();
   }
 
-  protected function writeAgents(XMLWriterComponent $writer)
-  {
-    $writer->startElement('Контрагенты');
-    $writer->startElement('Контрагент');
-    $writer->writeElement(new XmlElement('Ид', $this->order->userId));
-    $writer->writeElement(new XmlElement('Наименование', $this->order->name));
-    $writer->writeElement(new XmlElement('ПолноеНаименование', $this->order->name));
-    $this->writeAgentAddress($writer);
-    $this->writeAgentContacts($writer);
-    $writer->writeElement(new XmlElement('Роль', $this->order->roleBuyer));
-    $writer->endElement();
-    $writer->endElement();
-  }
-
-  protected function writeAgentAddress(XMLWriterComponent $writer)
-  {
-    $writer->startElement('АдресРегистрации');
-    $writer->writeElement(new XmlElement('Представление', $this->order->address));
-    $writer->endElement();
-  }
-
-  protected function writeAgentContacts(XMLWriterComponent $writer)
-  {
-    $writer->startElement('Контакты');
-    $this->writePhone($writer);
-    $this->writeEmail($writer);
-    $writer->endElement();
-  }
-
-  protected function writePhone(XMLWriterComponent $writer)
-  {
-    if( empty($this->order->phone) )
-      return;
-
-    $writer->startElement('Контакт');
-    $writer->writeElements(XmlElementList::createByArray([
-      'Тип' => 'Телефон',
-      'Значение' => $this->order->phone
-    ]));
-    $writer->endElement();
-  }
-
-  protected function writeEmail(XMLWriterComponent $writer)
-  {
-    if( empty($this->order->email) )
-      return;
-
-    $writer->startElement('Контакт');
-    $writer->writeElements(XmlElementList::createByArray([
-      'Тип' => 'Почта',
-      'Значение' => $this->order->email
-    ]));
-    $writer->endElement();
-  }
-
   protected function writeProducts(XMLWriterComponent $writer)
   {
     $writer->startElement('Товары');
     foreach($this->order->products as $product)
     {
-      $product = new CommerceMLOrderProduct($product);
+      $product = new CommerceMLOrderProduct($product, $this->order->getContractor());
       $product->writeXml($writer);
     }
     $writer->endElement();
@@ -112,13 +61,12 @@ class CommerceMLOrderDocument implements IXmlDocument
 
   protected function writerOrderProperties(XMLWriterComponent $writer)
   {
-
     $data = [
       'Метод оплаты' => $this->order->paymentType,
       'Метод оплаты ИД' => $this->order->paymentTypeId,
       'Способ доставки' => $this->order->deliveryType,
 
-      'Заказ оплачен' =>  $this->order->idPayment,
+      'Заказ оплачен' => $this->order->idPayment,
       'Доставка разрешена' => $this->order->idDelivery,
       'Отменен' => $this->order->idCanceled,
       'Финальный статус' => $this->order->idFinished,
@@ -126,8 +74,9 @@ class CommerceMLOrderDocument implements IXmlDocument
       'Статус заказа' => $this->order->status,
       'Статуса заказа ИД' => $this->order->statusId,
       'Дата изменения статуса' => $this->order->changeStatusDate,
-      'Комментарий покупателя' => $this->order->userComment,
+      'Комментарии покупателя' => $this->order->userComment,
       'Сайт' => $this->order->site,
+      'Комментарий покупателя' => $this->order->userComment,
       //'Код службы доставки' => $this->order->deliveryCode,
       'Адрес доставки' => $this->order->deliveryAddress
     ];

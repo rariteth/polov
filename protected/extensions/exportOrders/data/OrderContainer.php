@@ -17,8 +17,6 @@ class OrderContainer
 
   public $roleSeller = 'Продавец';
 
-  public $roleBuyer = 'Покупатель';
-
   public $currency = 'руб';
 
   public $currencyIndex = 1;
@@ -26,16 +24,6 @@ class OrderContainer
   public $id;
 
   public $number;
-
-  public $userId;
-
-  public $name;
-
-  public $email;
-
-  public $phone;
-
-  public $address;
 
   public $userComment;
 
@@ -82,9 +70,12 @@ class OrderContainer
 
   protected $fastOrder;
 
+  protected $contractor;
+
   public function __construct(array $data)
   {
     $this->setOrderAttributes($data);
+    $this->contractor = new Contractor($data);
   }
 
   public function setProducts($productsData)
@@ -114,7 +105,7 @@ class OrderContainer
 
     $this->deliveryType = $type['name'];
     $this->deliveryCode = '';
-    $this->deliveryAddress = $this->address;
+    $this->deliveryAddress = $this->getContractor()->address;
   }
 
   public function setPaymentData(&$paymentData, &$paymentTypeData)
@@ -134,19 +125,19 @@ class OrderContainer
     return $this->fastOrder;
   }
 
+  public function getContractor()
+  {
+    return $this->contractor;
+  }
+
   protected function setOrderAttributes(array $data)
   {
     $this->id = $data['id'];
-    $this->userId = $data['user_id'];
-    $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));;
+    $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));
 
-    $this->name = $data['name'];
-    $this->email = $data['email'];
-    $this->phone = $data['phone'];
     $this->userComment = $data['comment'];
     $this->date = date($this->dateFormat, strtotime($data['date_create']));
     $this->time = date($this->timeFormat, strtotime($data['date_create']));
-    $this->address = $data['address'];
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];

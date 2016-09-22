@@ -498,7 +498,7 @@ class FForm extends CForm
    */
   public function setUserData()
   {
-    if( Yii::app()->user->isGuest )
+    if( Yii::app()->user->isGuest || Yii::app()->user->isCallcenterOperator() )
       return;
 
     /**

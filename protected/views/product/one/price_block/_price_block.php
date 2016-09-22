@@ -68,9 +68,7 @@
                     <?php echo ViewHelper::getCardBasketButton($model, array(
                       'class' => 'btn green-btn h70btn wide-btn s36 light buy-btn js-card-basket-button',
                       'href' => $this->createUrl('order/firstStep'),
-                      'data-action-no-valid' => '$(".product-card--active-size").text("Выберите размер");'
-                    ))?>
-
+                    )) ?>
                     <?php if( $model->isAvailable() ) {?>
                       <?php echo ViewHelper::getFastOrderButton($model, array('class' => 'btn green-contour-btn h36btn wide-btn s19 one-click-btn'), '<span>Купить<br class="only-mobile" /> в 1 клик</span>');?>
                     <?php }?>

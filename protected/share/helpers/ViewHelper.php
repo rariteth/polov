@@ -215,12 +215,14 @@ class ViewHelper
 
   protected static function getBasketButtonByType($type, Product $product, array $options, $buttonText)
   {
+    $basket = Yii::app()->controller->basket;
+
     if( $product->isNotAvailable())
     {
       $options['class'] = 'btn green-contour-btn h33btn w142btn s14 one-click-btn';
-
       return self::getFastOrderButton($product, $options, 'Оставить заявку');
     }
+
     if( $product->status_call )
     {
       return self::getFastOrderButton($product, $options, 'Купить', ['titleText' => Yii::app()->controller->textBlock('fake_popup_text')]);
@@ -231,15 +233,20 @@ class ViewHelper
       if( $product->isMoreOneOffer() )
       {
         if( $type == 'card' )
-          return Yii::app()->controller->basket->buttonAddEmpty($buttonText, $options);
+        {
+          $button = $basket->buttonAddThroughPopup($product, $buttonText, $options);
+          return '<div>'.$button.'</div>'.$basket->buttonAddEmpty($buttonText, CMap::mergeArray(array('style' => 'display: none'), $options));
+        }
         else
-          return Yii::app()->controller->basket->buttonAddThroughPopup($product, $buttonText, $options);
+        {
+          return $basket->buttonAddThroughPopup($product, $buttonText, $options);
+        }
       }
       else
         self::getBasketButtonForOffer(Arr::reset($product->getOffers()), $options, $buttonText);
     }
 
-    return Yii::app()->controller->basket->buttonAdd($product, $buttonText, $options);
+    return $basket->buttonAdd($product, $buttonText, $options);
   }
 
   public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик', $formData = array())

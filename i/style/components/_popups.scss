@@ -405,4 +405,39 @@
     opacity: 1;
     visibility: visible;
   }
+
+  &.tooltip-inside {
+    &:after {
+      display: none;
+    }
+
+    .tooltip {
+      visibility: hidden;
+      opacity: 0;
+      padding: 5px;
+      background: $white;
+      border: 1px solid $blue;
+      @include position(absolute, null null 100% 0);
+      margin-bottom: 3px;
+      font-size: .66rem;
+      font-weight: normal;
+      line-height: 1.2;
+      transition: all .25s ease;
+      min-width: 280px;
+
+      .bb {
+        font-size: .77rem;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        left: 50%;
+        @include transform(translateX(-50%));
+      }
+    }
+
+    &:hover .tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
 }

@@ -10,7 +10,7 @@ Yii::import('frontend.share.helpers.*');
 
 class CommerceMLOrder extends AbstractXmlBuilder
 {
-  public $charset = 'UTF-8';
+  public $charset = self::UTF8;
 
   public $version = '2.08';
 

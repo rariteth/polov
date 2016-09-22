@@ -128,6 +128,19 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
         </span>
       </div>
 
+      <div class="products-panel--trigger common-trigger fr js-panel-trigger"></div>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          $('.js-panel-trigger').click(function() {
+            if ( $('.products-panel.collapsed').length ) {
+              $(this).siblings().filter(':visible').first().click();
+            } else {
+              $('.products-panel--trigger.active').click();
+            }
+          });
+        });
+      </script>
+
       <div class="products-panel--trigger fr" id="js-panel-header-right">
         <span class="uppercase">Корзина</span>
         <span class="icon basket"><span class="counter"><?php echo $this->basket->countAmount()?></span></span>

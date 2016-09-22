@@ -180,6 +180,15 @@
     text-decoration: underline;
     text-transform: none;
   }
+
+  &.common-trigger {
+    background: url(/i/panel-arrow.png) no-repeat 50%;
+    transition: all .5s ease;
+  }
+}
+
+.products-panel:not(.collapsed) .common-trigger {
+  @include transform(rotate(180deg));
 }
 
 .products-panel--remove {

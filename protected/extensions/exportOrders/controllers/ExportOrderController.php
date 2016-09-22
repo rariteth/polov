@@ -164,6 +164,8 @@ class ExportOrderController extends FController
     );
 
     ImportHelper::removeFile($filePath, $newFilePath);
+    echo "success\n";
+    Yii::app()->end();
   }
 
   protected function checkAuth()

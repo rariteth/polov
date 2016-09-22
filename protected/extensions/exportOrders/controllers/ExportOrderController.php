@@ -43,7 +43,7 @@ class ExportOrderController extends FController
   {
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
-       throw new ExchangeErrorException("Allow only type = sale");
+      throw new ExchangeErrorException("Allow only type = sale");
     }
 
     $this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
@@ -141,8 +141,10 @@ class ExportOrderController extends FController
   protected function getHeaders()
   {
     $headers = array();
-    foreach ($_SERVER as $key => $value) {
-      if (strpos($key, 'HTTP_') === 0) {
+    foreach($_SERVER as $key => $value)
+    {
+      if( strpos($key, 'HTTP_') === 0 )
+      {
         $headers[str_replace(' ', '', ucwords(str_replace('_', ' ', strtolower(substr($key, 5)))))] = $value;
       }
     }

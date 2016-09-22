@@ -340,6 +340,11 @@ class ImportHelper
     return intval(substr($result, 0, strpos($result, ' ')));
   }
 
+  public static function removeFile($oldFilePath, $newFilePath)
+  {
+    rename($oldFilePath, $newFilePath);
+  }
+
   private static function getUrls($table, $url = null)
   {
     $criteria = new CDbCriteria();

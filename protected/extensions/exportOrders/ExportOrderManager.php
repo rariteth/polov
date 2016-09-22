@@ -20,7 +20,7 @@ class ExportOrderManager
   public function __construct()
   {
     $this->order = new CommerceMLOrder();
-    $this->order->filePath = 'f/orders/orders_'.date("Y_m_d_H_i_s").'.xml';
+    $this->order->filePath = 'f/export_to_1c/order/orders_'.date("Y_m_d_H_i_s").'.xml';
     $this->order->dataProvider = new OrdersDataProvider();
   }
 

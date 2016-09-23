@@ -60,6 +60,10 @@
               <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketGiftSum(), ' руб.');?></td>
             </tr>
           <?php }?>
+          <tr>
+            <td>Доставка:</td>
+            <td class="bb">Бесплатно</td>
+          </tr>
           <tr class="total-row">
             <td class="s28 medium">Итого</td>
             <td class="s28 medium"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>

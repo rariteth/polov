@@ -1031,6 +1031,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .bike-categories-list {
   text-align: justify;
+  text-justify: distribute;
   line-height: 0;
   padding-top: 20px;
   font-size: 0;
@@ -1321,6 +1322,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .link-image {
     line-height: 0;
+    flex-basis: calc(50% - 18px);
   }
 }
 
@@ -1378,6 +1380,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     webkit-flex-wrap: wrap;
     flex-wrap: wrap;
     max-height: 114px;
+    height: 114px;
   }
 }
 

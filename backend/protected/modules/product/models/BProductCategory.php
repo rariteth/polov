@@ -16,6 +16,7 @@
  * @property string $notice
  * @property integer $main
  * @property integer $popular
+ * @property integer $warranty
  * @property integer $visible
  *
  * @property integer $position
@@ -36,7 +37,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
       array('position, position_bikes, position_equipment, position_repair_parts, position_accessories', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
@@ -62,7 +63,8 @@ class BProductCategory extends BProductStructure
       'position_accessories' => 'Сортировка в аксессуарах',
       'main' => 'Популярный',
       'popular' => 'Популярный на развозной брендов',
-      'img_popular' => 'Изображение на разводной брендов'
+      'img_popular' => 'Изображение на разводной брендов',
+      'warranty' => 'Гарантия производителя',
     ));
   }
 }

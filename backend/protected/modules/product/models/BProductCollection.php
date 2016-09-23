@@ -16,6 +16,7 @@
  * @property string $url
  * @property string $img
  * @property string $notice
+ * @property string $market_category
  * @property integer $visible
  *
  * @mixin BTreeAssignmentBehavior
@@ -37,7 +38,7 @@ class BProductCollection extends BProductStructure
       array('url', 'unique'),
       array('position, visible, bitrix_id', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, sync_id', 'safe'),
+      array('name, notice, sync_id, market_category', 'safe'),
     );
   }
 
@@ -46,7 +47,8 @@ class BProductCollection extends BProductStructure
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parent_id' => 'Тип',
       'bitrix_id' => 'id 1С-Битрикс',
-      'sync_id' => 'id для синхр.'
+      'sync_id' => 'id для синхр.',
+      'market_category' => 'Категория в ЯМаркет',
     ));
   }
 

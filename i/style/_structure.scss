@@ -33,6 +33,10 @@
       }
     }
   }
+
+  .basket-page & {
+    padding-bottom: 100px;
+  }
 }
 
 .footer {
@@ -57,6 +61,11 @@
         height: $footer-height + $products-panel-header + 55px;
       }
     }
+  }
+
+  .basket-page & {
+    height: 100px;
+    margin-top: -100px;
   }
 }
 

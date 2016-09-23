@@ -464,6 +464,11 @@
     }
   }
 
+  &.tooltip-bottom:after {
+    top: 100%;
+    bottom: auto;
+  }
+
   &:hover:after {
     opacity: 1;
     visibility: visible;

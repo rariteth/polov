@@ -15,15 +15,6 @@
     <div class="group level-1-paddings">
       <div class="h2 bb extended-m mobile-m0 mobile-toggler--caption">Характеристики</div>
 
-      <?php if( $yearList = $model->getAssociationYearList() ) {?>
-        <div class="normal-m model-years">
-          Модельные года:
-          <?php foreach($yearList as $year => $url) {?>
-            <a href="<?php echo $url;?>"><?php echo $year;?></a>
-          <?php }?>
-        </div>
-      <?php }?>
-
       <div class="mobile-toggler--body">
         <div class="params-container normal-m">
           <?php if( $subgroupList = $model->getSubgroupList($parameters) ) {?>

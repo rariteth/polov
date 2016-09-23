@@ -67,26 +67,24 @@
   // Masked input
   // ------------
 
-  if (IS_DESKTOP) {
-    $('input[type="date"]').attr('type', 'text');
+  $('input[type="date"]').attr('type', 'text');
 
-    // Phone
-    $('input[type="tel"]').mask('+7 (999) 999-99-99', {
-      autoclear: false
-    });
+  // Phone
+  $('input[type="tel"]').mask('+7 (999) 999-99-99', {
+    autoclear: false
+  });
 
-    // Date
-    $('.js-date-mask').mask('99/99/9999', {
-      placeholder: 'дд.мм.гггг',
-      autoclear: false
-    });
+  // Date
+  $('.js-date-mask').mask('99/99/9999', {
+    placeholder: 'дд.мм.гггг',
+    autoclear: false
+  });
 
-    // Time
-    $('.js-time-mask').mask('99:99', {
-      placeholder: 'чч:мм',
-      autoclear: false
-    });
-  }
+  // Time
+  $('.js-time-mask').mask('99:99', {
+    placeholder: 'чч:мм',
+    autoclear: false
+  });
 
 
   // Spinners

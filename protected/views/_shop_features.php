@@ -52,42 +52,64 @@
               <div class="feature--caption">Пожизненная гарантия<br />на раму</div>
             </div>
           </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-6.png" alt="" />
+              <div class="feature--caption">5 звезд<br />на Яндекс Маркет</div>
+              <div class="feature--text">Тысячи довольных<br />покупателей</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-7.png" alt="" />
+              <div class="feature--caption">Своя мастерская ремонта</div>
+              <div class="feature--text">гарантийного<br />и послегарантийного</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-8.png" alt="" />
+              <div class="feature--caption">Гибкие условия возврата,</div>
+              <div class="feature--text">гарантийное обслуживание</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-9.png" alt="" />
+              <div class="feature--caption">Оплата любым удобным способом</div>
+              <div class="feature--text">покупки в кредит и рассрочку</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature--inner">
+              <img src="/i/shop-feature-10.png" alt="" />
+              <div class="feature--caption">SMS-<br />оповещения<br />о статусе<br />заказа</div>
+            </div>
+          </div>
         </div>
 
         <div class="shop-features-text">
           <div class="shop-features-text--block">
-            <div class="s24">
-              5 звезд на Яндекс.Маркет,<br />
-              тысячи довольных покупателей
+            <div class="inner">
+              <span class="bb uppercase green">Огромный ассортимент:</span>
+              велосипеды и велотовары на любой вкус и достаток, тренажеры для занятий фитнесом
+              дома, товары для зимнего спорта (лыжи, коньки), самокаты для детей и взрослых,
+              туристические рюкзаки, палатки и многое другое.
             </div>
-            <span class="s24">Огромный ассортимент:</span>
-            велосипеды и велотовары на любой вкус и достаток, тренажеры для занятий фитнесом дома,
-            товары для зимнего спорта (лыжи, коньки), самокаты для детей и взрослых,
-            туристические рюкзаки, палатки и многое другое.
-          </div>
-
-          <div class="shop-features-text--block green-skin">
-            <div class="s24">
-              Своя мастерская гарантийного<br />
-              и послегарантийного ремонта.
-            </div>
-            Спорт магазин SPORTIV &mdash; официальный дилер марок CUBE, KROSS, Merida, Scott, GT,
-            Stels, Forward, Tunturi, Reebok, Intensor и
-            <a href="http://sportiv16.dev.shogo.ru/bikes/brands/">многих других</a>.<br />
-            Профессиональные консультации и подбор, вежливые продавцы.
           </div>
 
           <div class="shop-features-text--block">
-            <div class="s24">
-              Оплата любым удобным способом, покупки в кредит и рассрочку<br />
-              SMS-оповещения о статусе заказа
-            </div>
-          </div>
-
-          <div class="shop-features-text--block green-skin">
-            <div class="s24">
-              Гибкие условия возврата, гарантийное обслуживание,<br />
-              дополнительная гарантия от магазина
+            <div class="inner">
+              <span class="bb uppercase green">Спорт магазин SPORTIV &mdash;</span>
+              официальный дилер марок CUBE, KROSS, Merida, Scott, GT,
+              Stels, Forward, Tunturi, Reebok, Intensor и
+              <a href="http://sportiv16.dev.shogo.ru/bikes/brands/">многих других</a>.
+              Профессиональные консультации и подбор, вежливые продавцы.
             </div>
           </div>
 

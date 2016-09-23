@@ -133,7 +133,9 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
         document.addEventListener('DOMContentLoaded', function() {
           $('.js-panel-trigger').click(function() {
             if ( $('.products-panel.collapsed').length ) {
-              $(this).siblings().filter(':visible').first().click();
+              $(this).siblings().filter(function() {
+                return $(this).css('visibility') == 'visible';
+              }).last().click();
             } else {
               $('.products-panel--trigger.active').click();
             }

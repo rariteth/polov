@@ -271,7 +271,8 @@
         background: #006493;
       }
 
-      &.icn-menu-custom5 {
+      &.icn-menu-custom5,
+      &.icn-menu-custom6 {
         background: $green;
 
         &.is-hovered > span > a,

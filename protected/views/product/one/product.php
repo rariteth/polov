@@ -34,7 +34,7 @@
         </div>
       </div>
 
-      <div class="product-card--main-image-container<?php if( $features = $model->getFeatures() ) echo " with-features" ?>">
+      <div class="product-card--main-image-container m30<?php if( $features = $model->getFeatures() ) echo " with-features" ?>">
         <?php if( $image = $model->getImage() ) { ?>
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">

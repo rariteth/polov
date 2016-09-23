@@ -8,7 +8,9 @@
  *
  * @method static BProductSection model(string $class = __CLASS__)
  *
- * @property string $id
+ * @property integer $id
+ * @property string $sync_id
+ * @property integer $bitrix_id
  * @property integer $position
  * @property string $url
  * @property string $name
@@ -35,9 +37,9 @@ class BProductSection extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
+      array('position, visible, bitrix_id', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice', 'safe'),
+      array('name, notice, sync_id', 'safe'),
     );
   }
 
@@ -45,6 +47,8 @@ class BProductSection extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parent_id' => 'Основной раздел',
+      'bitrix_id' => 'id 1С-Битрикс',
+      'sync_id' => 'id для синхр.'
     ));
   }
 

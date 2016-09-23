@@ -337,6 +337,9 @@ class ViewHelper
     if( $data->novelty )
       $icons[] = '<span class="simple-icon novinka"><a href="{novinka}">Новинка</a></span>';
 
+    if( $data->gift )
+      $icons[] = '<span class="simple-icon podarok"><a href="{podarok}">Подарок</a></span>';
+
     array_walk($icons, function(&$icon) use ($data, $url) {
       $icon = preg_replace('/{([\w\-]+)}/', $url.'$1/', $icon);
     });

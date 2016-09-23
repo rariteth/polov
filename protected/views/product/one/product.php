@@ -30,6 +30,15 @@
 
           <div class="product--icons inline">
             <?php ViewHelper::showProductIcons($model, true)?>
+
+            <?php if( $yearList = $model->getAssociationYearList() ) {?>
+              <div class="model-years">
+                Модельные года:
+                <?php foreach($yearList as $year => $url) {?>
+                  <a href="<?php echo $url;?>"><?php echo $year;?></a>
+                <?php }?>
+              </div>
+            <?php }?>
           </div>
         </div>
       </div>

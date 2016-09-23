@@ -132,10 +132,24 @@
   // Overlay loader
   // --------------
 
+  var disableScrolling = function() {
+    $WINDOW.on('scroll.disableScroll', function() {
+      $WINDOW.scrollTo( document.body.scrollTop );
+    });
+  }
+
+  var enableScrolling = function() {
+    $WINDOW.off('scroll.disableScroll');
+  }
+
   // open popup
   $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
-    $.overlayLoader(true, $($(this).attr('href')));
+    $.overlayLoader(true, {
+      node: $($(this).attr('href')),
+      onShow: disableScrolling(),
+      onHide: enableScrolling
+    });
   });
 
   // autofocus

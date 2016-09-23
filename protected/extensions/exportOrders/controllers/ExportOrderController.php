@@ -123,6 +123,10 @@ class ExportOrderController extends FController
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
     $exportOrderManager->render();
+
+    //Костыль который убирает зацикливание 1С
+    $this->fix1CLoop();
+
     Yii::app()->end();
   }
 
@@ -195,5 +199,16 @@ class ExportOrderController extends FController
     }
 
     return $headers;
+  }
+
+  protected function fix1CLoop()
+  {
+    if( Yii::app()->session->get('attemptCounter', 0)  >= 3 )
+    {
+      Yii::app()->session['counter'] = 0;
+      $this->success();
+    }
+
+    Yii::app()->session['counter']++;
   }
 }

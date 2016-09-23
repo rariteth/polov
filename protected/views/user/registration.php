@@ -15,11 +15,6 @@
       <div class="text-container"><?php echo $this->textBlock('registration_text');?></div>
     <?php } ?>
 
-    <div class="center s18 text-center light normal-m">Регистрация через соц. сети</div>
-    <div class="normal-m">
-      <?php $this->renderPartial('/user/_login_social', $_data_);?>
-    </div>
-    <div class="center s18 text-center light normal-m">или</div>
     <?php echo $registrationForm->render();?>
 
   <?php } else {?>

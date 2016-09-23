@@ -980,6 +980,14 @@
         margin-right: 120px;
       }
     }
+
+    &.podarok {
+      background-image: url(/i/icon-gift.png);
+
+      &:hover {
+        background-image: url(/i/icon-gift-white.png);
+      }
+    }
   }
 
   &.inline {

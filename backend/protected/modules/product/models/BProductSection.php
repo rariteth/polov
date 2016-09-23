@@ -49,7 +49,7 @@ class BProductSection extends BProductStructure
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parent_id' => 'Основной раздел',
       'bitrix_id' => 'id 1С-Битрикс',
-      'sync_id' => 'id для синхр.'
+      'sync_id' => 'id для синхр.',
       'market_category' => 'Категория в ЯМаркет',
     ));
   }

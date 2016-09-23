@@ -618,6 +618,10 @@
     }
   }
 
+  .popup & {
+    padding-left: 0;
+  }
+
   &.table-view {
     width: 100%;
     font-size: .77rem;

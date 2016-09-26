@@ -34,15 +34,17 @@ class ImportHelper
   /**
    * @param $folder
    * @param array $extensions
+   * @param int $level
    *
    * @return array
    */
-  public static function getFiles($folder, $extensions = array('csv'))
+  public static function getFiles($folder, $extensions = array('csv'), $level = -1)
   {
     $extensions = is_array($extensions) ? $extensions : array($extensions);
 
     $files = array_reverse(CFileHelper::findFiles($folder, array(
-      'fileTypes' => $extensions
+      'fileTypes' => $extensions,
+      'level' => $level
     )));
 
     asort($files, SORT_NATURAL);
@@ -343,6 +345,11 @@ class ImportHelper
   public static function removeFile($oldFilePath, $newFilePath)
   {
     rename($oldFilePath, $newFilePath);
+  }
+
+  public static function delete($filePath)
+  {
+    unlink($filePath);
   }
 
   private static function getUrls($table, $url = null)

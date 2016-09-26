@@ -27,14 +27,18 @@ class FileProcessCreator implements FileProcessCreatorInterface
    */
   public function createFileProcessor($file)
   {
-    if( $this->isImportFile($file) )
+    $fileName = basename($file);
+
+    if( $this->isImportFile($fileName) )
       return new ImportFileProcessor($this->logger);
-    else if( $this->isPricesFile($file) )
+    else if( $this->isPricesFile($fileName) )
       return new PricesFileProcessor($this->logger);
-    else if( $this->isOffersFile($file) )
+    else if( $this->isOffersFile($fileName) )
       return new OffersFileProcessor($this->logger);
-    else if( $this->isRestsFile($file) )
+    else if( $this->isRestsFile($fileName) )
       return new RestsFileProcessor($this->logger);
+    else if( $this->isOrdersFile($fileName) )
+      return new OrdersFileProcessor($this->logger);
 
     throw new WarningException("Не известный файл ".$file);
   }
@@ -57,5 +61,10 @@ class FileProcessCreator implements FileProcessCreatorInterface
   private function isRestsFile($file)
   {
     return strpos($file, 'rests') !== false ;
+  }
+
+  private function isOrdersFile($file)
+  {
+    return strpos($file, 'Documents') !== false ;
   }
 }

@@ -14,6 +14,8 @@
 Yii::import('frontend.extensions.exportOrders.ExportOrderManager');
 Yii::import('frontend.extensions.exportOrders.components.*');
 Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.extensions.importFrom1C.OrderImport');
+Yii::import('frontend.share.components.*');
 /**
  * Class ExportOrderController
  */
@@ -24,13 +26,16 @@ class ExportOrderController extends FController
    */
   protected $logger;
 
-  protected $importBufferPath = 'f/import_from_1c/order/input_buffer/';
+  protected $importBufferPath = 'f/import_from_1c/order_input_buffer/';
 
   protected $importPath = 'f/import_from_1c/order/';
 
   protected $fileLimit = '204800';
 
-  protected $commerceMLVersion = '2.08';
+  protected $commerceMLVersion = '2.09';
+
+  // Схема работы с zip пока не рабочая
+  protected $willProcessZip = false;
 
   public function actionIndex()
   {
@@ -56,7 +61,7 @@ class ExportOrderController extends FController
       throw new ExchangeErrorException("Allow only type = sale");
     }
 
-    $this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
+    //$this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
     $this->logger->log('Get: '.print_r($_GET, true), true);
 
     switch(Yii::app()->request->getQuery('mode'))
@@ -94,7 +99,8 @@ class ExportOrderController extends FController
 
   protected function auth()
   {
-    Yii::app()->session['sessid'] = md5(microtime().'1234412341234');
+    Yii::app()->session['sessid'] = md5('1234412341234');
+    //Yii::app()->session['sessid'] = md5(microtime().'1234412341234');
 
     echo "success\n";
     echo "PHPSESSID\n";
@@ -106,7 +112,7 @@ class ExportOrderController extends FController
   protected function configure()
   {
     $this->checkAuth();
-    echo "zip=no\nfile_limit=".trim($this->fileLimit, ' ')."\n";
+    echo "zip=".($this->willProcessZip ? 'yes': 'no')."\nfile_limit=".trim($this->fileLimit, ' ')."\n";
 
     if( Yii::app()->request->getQuery('version') )
       echo "sessid=".Yii::app()->session->get('sessid')."\nversion=".$this->commerceMLVersion."\n";
@@ -143,9 +149,9 @@ class ExportOrderController extends FController
   {
     $this->checkAuth();
     $this->logger->log('Получение файла '.$filename, true);
-    $this->logger->log('File: '.print_r($_FILES, true), true);
-    $this->logger->log('Post: '.print_r($_POST, true), true);
-    $this->logger->log('Raw: '.print_r(Yii::app()->request->getRawBody(), true), true);
+    //$this->logger->log('File: '.print_r($_FILES, true), true);
+    //$this->logger->log('Post: '.print_r($_POST, true), true);
+    //$this->logger->log('Raw: '.print_r(Yii::app()->request->getRawBody(), true), true);
 
     $filePath = ImportHelper::createPath(
       GlobalConfig::instance()->rootPath,
@@ -178,6 +184,10 @@ class ExportOrderController extends FController
     ImportHelper::removeFile($filePath, $newFilePath);
     echo "success\n";
     Yii::app()->end();
+
+    $import = new OrderImport();
+    $import->logger = $this->logger;
+    $import->run();
   }
 
   protected function checkAuth()
@@ -203,12 +213,14 @@ class ExportOrderController extends FController
 
   protected function fix1CLoop()
   {
-    if( Yii::app()->session->get('attemptCounter', 0)  >= 3 )
+    $step = 2;
+    if( Yii::app()->session->get('attemptCounter', 0) >= $step )
     {
-      Yii::app()->session['counter'] = 0;
+      Yii::app()->session['attemptCounter'] = 0;
+      $this->logger->log("Прервана цикличность запросов на ".$step."-м обращение");
       $this->success();
     }
 
-    Yii::app()->session['counter']++;
+    Yii::app()->session['attemptCounter'] = Yii::app()->session['attemptCounter'] + 1;
   }
 }

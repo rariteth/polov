@@ -24,8 +24,6 @@ class CommerceMLOrderDocument implements IXmlDocument
     $writer->writeElements(XmlElementList::createByArray([
       'Ид' => $this->order->id,
       'Номер' => $this->order->number,
-      //'Ид' => $this->order->id + 100004,
-      //'Номер' =>  ($this->order->id + 100004).'_16',
       'Дата' => $this->order->date,
       'ХозОперация' => $this->order->operation,
       'Роль' => $this->order->roleSeller,

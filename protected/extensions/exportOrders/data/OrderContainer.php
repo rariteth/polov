@@ -9,6 +9,8 @@ Yii::import('frontend.models.order.Order');
 
 class OrderContainer
 {
+  const ORDER_PREFIX = 'S';
+
   public $dateFormat = "Y-m-d";
 
   public $timeFormat = "H:i:s";
@@ -132,8 +134,8 @@ class OrderContainer
 
   protected function setOrderAttributes(array $data)
   {
-    $this->id = $data['id'];
-    $this->number = $data['id'].'_'.date("y", strtotime($data['date_create']));
+    $this->id = self::ORDER_PREFIX.$data['id'];
+    $this->number = self::ORDER_PREFIX.$data['id'].'_'.date("y", strtotime($data['date_create']));
 
     $this->userComment = $data['comment'];
     $this->date = date($this->dateFormat, strtotime($data['date_create']));

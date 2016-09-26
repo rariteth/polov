@@ -44,7 +44,7 @@ class ImportCommand extends LoggingCommand
     switch( $t )
     {
       case 'catalog':
-        //$this->importFrom1C();
+        $this->importFrom1C();
         $this->importFromTempTables();
       break;
 

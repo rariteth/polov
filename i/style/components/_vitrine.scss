@@ -521,7 +521,7 @@
       @include flexbox;
       justify-content: space-between;
       height: calc(100% - 30px);
-      overflow: hidden;
+      // overflow: hidden;
 
       a:not(.btn) {
        color: $green;
@@ -980,6 +980,14 @@
         margin-right: 120px;
       }
     }
+
+    &.podarok {
+      background-image: url(/i/icon-gift.png);
+
+      &:hover {
+        background-image: url(/i/icon-gift-white.png);
+      }
+    }
   }
 
   &.inline {
@@ -1031,6 +1039,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .bike-categories-list {
   text-align: justify;
+  text-justify: distribute;
   line-height: 0;
   padding-top: 20px;
   font-size: 0;
@@ -1321,6 +1330,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .link-image {
     line-height: 0;
+    flex-basis: calc(50% - 18px);
   }
 }
 
@@ -1378,6 +1388,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     webkit-flex-wrap: wrap;
     flex-wrap: wrap;
     max-height: 114px;
+    height: 114px;
   }
 }
 
@@ -1679,6 +1690,114 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
       .product {
         margin-top: 0;
       }
+    }
+  }
+}
+
+.shop-mini-features {
+  .feature {
+    @include flexbox;
+    text-decoration: none;
+    align-items: center;
+    line-height: 0;
+
+    + .feature {
+      margin-top: 28px;
+    }
+  }
+
+  .feature--icon {
+    flex-shrink: 0;
+  }
+
+  .feature--content {
+    margin-left: 15px;
+  }
+
+  .feature--caption {
+    font-size: .83rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  a.feature .feature--caption {
+    text-decoration: underline;
+  }
+
+  .feature--text {
+    font-size: .83rem;
+    line-height: 1.2;
+  }
+
+  &.line {
+    .feature {
+      @include flexinline;
+      margin-right: 28px;
+      max-width: 280px;
+
+      + .feature {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.sportiv-features {
+  @include flexbox;
+  @include justifycontent(space-between);
+  flex-wrap: wrap;
+
+  .feature,
+  .feature-dummy {
+    width: 16.6%;
+    @include borderbox;
+    padding-right: 40px;
+
+    @media only screen and (max-width: $small-notebook-width) {
+      width: 20%;
+      padding-right: 30px;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      width: 25%;
+      padding-right: 40px;
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      width: 50%;
+      padding-right: 10px;
+
+      &:nth-child(even) {
+        padding-right: 0;
+        padding-left: 10px;
+      }
+    }
+  }
+
+  .feature {
+    margin-bottom: 35px;
+  }
+
+  .feature--icon {
+    margin-bottom: 5px;
+  }
+
+  .feature--caption {
+    font-size: .88rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $blue;
+  }
+
+  .feature--text {
+    font-size: .88rem;
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    .feature--caption, .feature--text {
+      font-size: .77rem;
     }
   }
 }

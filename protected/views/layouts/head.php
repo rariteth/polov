@@ -24,13 +24,15 @@
 
       var HTML = document.documentElement;
 
-      HTML.classList.remove("no-js");
+      if ( HTML.classList ) {
+        HTML.classList.remove("no-js");
 
-      if (IS_MOBILE) HTML.classList.add("is-mobile");
-      if (IS_DESKTOP) HTML.classList.add("is-desktop");
-      if (IS_IOS) HTML.classList.add("is-ios");
-      if (IS_IE) HTML.classList.add("is-ie");
-      if (IS_IE8) HTML.classList.add("is-ie8");
+        if (IS_MOBILE) HTML.classList.add("is-mobile");
+        if (IS_DESKTOP) HTML.classList.add("is-desktop");
+        if (IS_IOS) HTML.classList.add("is-ios");
+        if (IS_IE) HTML.classList.add("is-ie");
+        if (IS_IE8) HTML.classList.add("is-ie8");
+      }
     })();
   </script>
 </head>

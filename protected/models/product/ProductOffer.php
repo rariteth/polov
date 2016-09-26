@@ -78,7 +78,7 @@ class ProductOffer extends FActiveRecord
    *
    * @return string
    */
-  public function getShortName($prefix = '', $forOperator = true)
+  public function getShortName($prefix = '', $forOperator = false)
   {
     $name = null;
 

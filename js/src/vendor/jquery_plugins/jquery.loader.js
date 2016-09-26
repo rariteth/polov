@@ -24,16 +24,15 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
   }
 
   var path   = '/i/ajax/';
-  var isIE = navigator.userAgent.match(/msie/);
-  var loaders = {'loader': path + 'loader.gif', 'ajax': path + 'ajax.' + (isIE ? 'gif' : 'png')};
+  var loaders = {'loader': path + 'ajax-cursor.png', 'ajax': path + 'ajax-cursor.png'};
   var x = 0,
       y = 0;
 
   // Отслеживание последнего клика мышью
   var click_handler = function(e)
   {
-    x = e.pageX - 16;
-    y = e.pageY - 16;
+    x = e.pageX;
+    y = e.pageY;
   };
   $(function()
   {
@@ -66,8 +65,8 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
         $(document.body).append($node);
         $node.data('move_handler', function(e) {
           $node.css({
-            'left' : e.pageX - 16,
-            'top'  : e.pageY - 16
+            'left' : e.pageX,
+            'top'  : e.pageY
           });
         });
         $node.data('depth', 0);
@@ -75,8 +74,8 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
       if( !$node.data('depth') )
       {
         $node.css({
-          'left' : x - 16,
-          'top'  : y - 16
+          'left' : x,
+          'top'  : y
         });
         $node.show();
         $(window).on('mousemove.loader', $node.data('move_handler'));

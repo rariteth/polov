@@ -618,6 +618,10 @@
     }
   }
 
+  .popup & {
+    padding-left: 0;
+  }
+
   &.table-view {
     width: 100%;
     font-size: .77rem;
@@ -1860,13 +1864,21 @@
 }
 
 .model-years {
+  font-size: .77rem;
+  line-height: 37px;
+  margin-left: 1rem;
+
+  @media only screen and (max-width: $mobile-width) {
+    display: none;
+  }
+
   a {
-    margin-right: 1rem;
+    margin-right: .5rem;
     color: $blue;
 
-    &:first-child {
-      margin-left: 1rem;
-    }
+    // &:first-child {
+    //   margin-left: 1rem;
+    // }
 
     &:hover {
       color: lighten($blue, 20);

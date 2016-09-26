@@ -67,26 +67,24 @@
   // Masked input
   // ------------
 
-  if (IS_DESKTOP) {
-    $('input[type="date"]').attr('type', 'text');
+  $('input[type="date"]').attr('type', 'text');
 
-    // Phone
-    $('input[type="tel"]').mask('+7 (999) 999-99-99', {
-      autoclear: false
-    });
+  // Phone
+  $('input[type="tel"]').mask('+7 (999) 999-99-99', {
+    autoclear: false
+  });
 
-    // Date
-    $('.js-date-mask').mask('99/99/9999', {
-      placeholder: 'дд.мм.гггг',
-      autoclear: false
-    });
+  // Date
+  $('.js-date-mask').mask('99/99/9999', {
+    placeholder: 'дд.мм.гггг',
+    autoclear: false
+  });
 
-    // Time
-    $('.js-time-mask').mask('99:99', {
-      placeholder: 'чч:мм',
-      autoclear: false
-    });
-  }
+  // Time
+  $('.js-time-mask').mask('99:99', {
+    placeholder: 'чч:мм',
+    autoclear: false
+  });
 
 
   // Spinners
@@ -132,10 +130,24 @@
   // Overlay loader
   // --------------
 
+  var disableScrolling = function() {
+    $WINDOW.on('scroll.disableScroll', function() {
+      $WINDOW.scrollTo( document.body.scrollTop );
+    });
+  }
+
+  var enableScrolling = function() {
+    $WINDOW.off('scroll.disableScroll');
+  }
+
   // open popup
   $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
-    $.overlayLoader(true, $($(this).attr('href')));
+    $.overlayLoader(true, {
+      node: $($(this).attr('href')),
+      onShow: disableScrolling(),
+      onHide: enableScrolling
+    });
   });
 
   // autofocus
@@ -172,7 +184,6 @@
   });
 
   $DOCUMENT.on('iasRender', function() {
-    console.log('test');
     $('.js-lazy-load-img').unveil(200);
   });
 
@@ -671,9 +682,9 @@
   // Product card size choice
   // ------------------------
 
-  $('body').on('changeCardSize', function(event, sendor, shopElement, type) {
+  $('body').on('changeCardSize', function(event, sender, shopElement, type) {
 
-    if( sendor.hasClass('disabled') ) {
+    if( sender.hasClass('disabled') ) {
       $('.js-card-buttons-block').hide();
       $('.js-not-available-block').show();
       $('.js-wait-incoming-block').show();
@@ -682,6 +693,9 @@
       $('.js-card-buttons-block').show();
       $('.js-not-available-block').hide();
       $('.js-wait-incoming-block').hide();
+
+      $('.js-card-basket-button.add-through-popup-basket').hide();
+      $('.js-card-basket-button:not(.add-through-popup-basket)').show();
     }
 
     var $panel = shopElement.closest('.tabs-panel');
@@ -693,11 +707,11 @@
       $panel.find('.not-avail-buttons').stop(true, true).hide();
     }
 
-    $('.js-card-buttons-block .to-basket').data(sendor.data());
+    $('.js-card-buttons-block .to-basket').data(sender.data());
 
     // Собщить о поступлении
     if( $('#WaitIncoming_offer_id').length > 0 )
-      $('#WaitIncoming_offer_id').val(sendor.data('id'));
+      $('#WaitIncoming_offer_id').val(sender.data('id'));
   });
 
 
@@ -724,7 +738,10 @@
 
   $('.js-basket-button-mirror').click(function(e){
     e.preventDefault();
-    $('.js-card-buttons-block .to-basket').trigger('click');
+    if( $('.js-size-toggler .size.active').length )
+      $('.js-card-buttons-block .to-basket').trigger('click');
+    else
+      $('.js-card-buttons-block .add-through-popup-basket').trigger('click');
   });
 
   // More card params toggler

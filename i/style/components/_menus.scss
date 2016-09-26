@@ -270,6 +270,18 @@
       &.active > span > span {
         background: #006493;
       }
+
+      &.icn-menu-custom5,
+      &.icn-menu-custom6 {
+        background: $green;
+
+        &.is-hovered > span > a,
+        &.is-hovered > span > span,
+        &.active > span > a,
+        &.active > span > span {
+          background: darken($green, 10);
+        }
+      }
     }
   }
 

@@ -9,10 +9,13 @@
  * @method static BProductType model(string $class = __CLASS__)
  *
  * @property integer $id
+ * @property string $sync_id
+ * @property integer $bitrix_id
  * @property integer $position
  * @property string  $url
  * @property string  $name
  * @property string  $notice
+ * @property string $market_category
  * @property integer $visible
  * @property integer $icon_frame
  *
@@ -25,9 +28,9 @@ class BProductType extends BProductStructure
     return array(
       array('url', 'unique'),
       array('url, name', 'required'),
-      array('position, visible, icon_frame', 'numerical', 'integerOnly' => true),
+      array('position, visible, icon_frame, bitrix_id', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
-      array('notice, filter_notice', 'safe'),
+      array('notice, filter_notice, sync_id, market_category', 'safe'),
     );
   }
 
@@ -46,6 +49,9 @@ class BProductType extends BProductStructure
       'icon' => 'Иконка',
       'icon_frame' => 'Число кадров анимации иконки',
       'filter_notice' => 'Подсказка для фильтра',
+      'bitrix_id' => 'id 1С-Битрикс',
+      'sync_id' => 'id для синхр.',
+      'market_category' => 'Категория в ЯМаркет',
     ));
   }
 

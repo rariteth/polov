@@ -2,20 +2,6 @@
 <script>
   //<![CDATA[
   document.addEventListener('DOMContentLoaded', function() {
-    $(function(){
-      $('body').on('click', '.js-region-choice-link', function(e) {
-        e.preventDefault();
-
-        var $target = $('#region-choice-popup');
-        $.overlayLoader(true, $target);
-      })
-    });
-  });
-  //]]>
-</script>
-<script>
-  //<![CDATA[
-  document.addEventListener('DOMContentLoaded', function() {
     $(function() {
 
       function autocompletePatch() {

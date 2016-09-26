@@ -1693,3 +1693,52 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     }
   }
 }
+
+.shop-mini-features {
+  .feature {
+    @include flexbox;
+    text-decoration: none;
+    align-items: center;
+    line-height: 0;
+
+    + .feature {
+      margin-top: 28px;
+    }
+  }
+
+  .feature--icon {
+    flex-shrink: 0;
+  }
+
+  .feature--content {
+    margin-left: 15px;
+  }
+
+  .feature--caption {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  a.feature .feature--caption {
+    text-decoration: underline;
+  }
+
+  .feature--text {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  &.line {
+    .feature {
+      @include flexinline;
+      margin-right: 28px;
+      max-width: 280px;
+
+      + .feature {
+        margin-top: 0;
+      }
+    }
+  }
+}

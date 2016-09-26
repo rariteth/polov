@@ -1715,7 +1715,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 
   .feature--caption {
-    font-size: 15px;
+    font-size: .83rem;
     font-weight: bold;
     line-height: 1.2;
     text-transform: uppercase;
@@ -1726,7 +1726,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 
   .feature--text {
-    font-size: 15px;
+    font-size: .83rem;
     line-height: 1.2;
   }
 
@@ -1739,6 +1739,65 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
       + .feature {
         margin-top: 0;
       }
+    }
+  }
+}
+
+.sportiv-features {
+  @include flexbox;
+  @include justifycontent(space-between);
+  flex-wrap: wrap;
+
+  .feature,
+  .feature-dummy {
+    width: 16.6%;
+    @include borderbox;
+    padding-right: 40px;
+
+    @media only screen and (max-width: $small-notebook-width) {
+      width: 20%;
+      padding-right: 30px;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      width: 25%;
+      padding-right: 40px;
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      width: 50%;
+      padding-right: 10px;
+
+      &:nth-child(even) {
+        padding-right: 0;
+        padding-left: 10px;
+      }
+    }
+  }
+
+  .feature {
+    margin-bottom: 35px;
+  }
+
+  .feature--icon {
+    margin-bottom: 5px;
+  }
+
+  .feature--caption {
+    font-size: .88rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: $blue;
+  }
+
+  .feature--text {
+    font-size: .88rem;
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    .feature--caption, .feature--text {
+      font-size: .77rem;
     }
   }
 }

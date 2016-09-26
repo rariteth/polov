@@ -243,7 +243,9 @@ class ViewHelper
         }
       }
       else
-        self::getBasketButtonForOffer(Arr::reset($product->getOffers()), $options, $buttonText);
+      {
+        return self::getBasketButtonForOffer(Arr::reset($product->getOffers()), $options, $buttonText);
+      }
     }
 
     return $basket->buttonAdd($product, $buttonText, $options);

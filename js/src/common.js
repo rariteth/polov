@@ -184,7 +184,6 @@
   });
 
   $DOCUMENT.on('iasRender', function() {
-    console.log('test');
     $('.js-lazy-load-img').unveil(200);
   });
 

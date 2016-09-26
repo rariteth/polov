@@ -525,3 +525,12 @@
     }
   }
 }
+
+@include keyframes(mouse-loader) {
+  0%   { @include transform(rotate(0)) }
+  100% { @include transform(rotate(360deg)) }
+}
+
+.mouse-loader {
+  @include animation(mouse-loader 1s linear infinite);
+}

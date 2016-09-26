@@ -77,8 +77,8 @@ class FilesProcessor
       }
       else
       {
-        //ImportHelper::removeFile($file, ImportHelper::createPath($workDir, basename($file)));
-        copy($file, ImportHelper::createPath($workDir, basename($file)));
+        ImportHelper::removeFile($file, ImportHelper::createPath($workDir, basename($file)));
+        //copy($file, ImportHelper::createPath($workDir, basename($file)));
       }
     }
 

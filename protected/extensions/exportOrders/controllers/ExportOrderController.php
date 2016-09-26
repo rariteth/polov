@@ -183,11 +183,14 @@ class ExportOrderController extends FController
 
     ImportHelper::removeFile($filePath, $newFilePath);
     echo "success\n";
-    Yii::app()->end();
+
+    Utils::finishRequest();
 
     $import = new OrderImport();
     $import->logger = $this->logger;
     $import->run();
+
+    Yii::app()->end();
   }
 
   protected function checkAuth()

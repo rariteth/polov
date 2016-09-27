@@ -47,7 +47,8 @@ class ProductDiscountPriceBehavior extends CBehavior
 
     if( isset(Yii::app()->promo) )
     {
-      $promoDiscount = Yii::app()->promo->getDiscount($product);
+      if( !empty($this->owner->special_price) )
+        $promoDiscount = Yii::app()->promo->getDiscount($product);
     }
 
     return max($promoDiscount, $personalDiscount);

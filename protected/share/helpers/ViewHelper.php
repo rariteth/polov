@@ -253,17 +253,23 @@ class ViewHelper
 
   public static function getFastOrderButton(Product $product, array $options = array('class' => 'btn green-contour-btn h33btn s13 uppercase one-click-btn fl'), $buttonText = 'Купить в 1 клик', $formData = array())
   {
-    $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($product));
 
-    $formData = CMap::mergeArray([
+    $formData = [];
+    /*    $formData = CMap::mergeArray([
       'titleText' => 'Менеджер свяжется с Вами в ближайшее время',
       'url' => $product->getUrl(),
       'price' => PriceHelper::price($product->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $product->getImage()->pre,
       'name' => $product->name,
-    ], $formData);
+    ], $formData);*/
 
-    return Yii::app()->controller->basket->buttonFastOrder($product, $buttonText, $options, $formData);
+    $element = $product;
+    if( $product->isSetOffers() )
+    {
+      $element = Arr::reset($product->getOffers());
+    }
+
+    return Yii::app()->controller->basket->buttonFastOrder($element, $buttonText, $options, $formData);
   }
 
   public static function getOfferElement(ProductOffer $offer, $options = array(), $content = '')

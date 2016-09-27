@@ -146,7 +146,7 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
       // создаем узел, если его нет
       if( !$overlay.length )
       {
-        $overlay = $('<div id="loader_overlay" style="display:none;position:'+(isIE ? 'absolute' : 'fixed')+';top:0;left:0;z-index:9998;background:#000000;width:'+(isIE ? ssz[2]+'px' : '100%')+';height:'+(isIE ? ssz[3]+'px' : '100%')+'" />').css('opacity', 0).on('click', function() {
+        $overlay = $('<div id="loader_overlay" style="display:none;position:fixed;top:0;left:0;z-index:9998;background:#000000;width:100%;height:100%" />').css('opacity', 0).on('click', function() {
           $.overlayLoader(false, $overlay.data('loader_node'));
         });
         if( !$node.length )

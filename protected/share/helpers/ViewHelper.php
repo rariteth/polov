@@ -542,6 +542,11 @@ class ViewHelper
       echo $controller->textBlockRegister('Тексторый блок в каталоге слева '.$controller->getCurrentPartition());
   }
 
+  public static function showBottomPartitionTextBlock(FController $controller, ProductPartition $model)
+  {
+     echo $controller->textBlockRegister('Тексторый блок раздела "'.$model->name.'" (низ)');
+  }
+
   /**
    * @return Product[]
    */

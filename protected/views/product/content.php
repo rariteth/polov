@@ -47,7 +47,7 @@
         <?php } ?>
       <?php } ?>
 
-      <?php echo ViewHelper::showLeftCatalogTextBlock($this);?>
+      <?php ViewHelper::showLeftCatalogTextBlock($this);?>
     </aside>
 
     <section class="main-section">

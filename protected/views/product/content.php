@@ -47,56 +47,7 @@
         <?php } ?>
       <?php } ?>
 
-      <div class="shop-mini-features">
-        <a href="" class="feature">
-          <div class="feature--icon">
-            <img src="/i/mini-feature-1.png">
-          </div>
-          <div class="feature--content">
-            <div class="feature--caption">Гарантия низких цен</div>
-            <div class="feature--text">Скидки и подарки<br>с первой покупки!</div>
-          </div>
-        </a>
-
-        <a href="" class="feature">
-          <div class="feature--icon">
-            <img src="/i/mini-feature-2.png">
-          </div>
-          <div class="feature--content">
-            <div class="feature--caption">Бесплатная доставка велосипедов</div>
-            <div class="feature--text">по Москве</div>
-          </div>
-        </a>
-
-        <a href="" class="feature">
-          <div class="feature--icon">
-            <img src="/i/mini-feature-3.png">
-          </div>
-          <div class="feature--content">
-            <div class="feature--caption">Доставка по всей России</div>
-            <div class="feature--text">Со скидкой или<br>наложенным платежом</div>
-          </div>
-        </a>
-
-        <a href="" class="feature">
-          <div class="feature--icon">
-            <img src="/i/mini-feature-4.png">
-          </div>
-          <div class="feature--content">
-            <div class="feature--caption">Крупнейший веломагазин в Москве</div>
-            <div class="feature--text">600 кв. м велосипедов</div>
-          </div>
-        </a>
-
-        <a href="" class="feature">
-          <div class="feature--icon">
-            <img src="/i/mini-feature-5.png">
-          </div>
-          <div class="feature--content">
-            <div class="feature--caption">Статьи<br>и полезные видео</div>
-          </div>
-        </a>
-      </div>
+      <?php echo ViewHelper::showLeftCatalogTextBlock($this);?>
     </aside>
 
     <section class="main-section">

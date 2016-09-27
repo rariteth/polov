@@ -535,6 +535,13 @@ class ViewHelper
 
     return true;
   }
+
+  public static function showLeftCatalogTextBlock(FController $controller)
+  {
+    if( $controller instanceof ProductController )
+      echo $controller->textBlockRegister('Тексторый блок в каталоге слева '.$controller->getCurrentPartition());
+  }
+
   /**
    * @return Product[]
    */

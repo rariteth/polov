@@ -41,7 +41,9 @@ class ItemUpdater extends AbstractLogClass
   public function setConfig(AbstractWriterConfig $config)
   {
     $this->config = $config;
-    $this->offerWriter->setConfig($config->getOfferWriterConfig());
+
+    if( $config->getOfferWriterConfig() )
+      $this->offerWriter->setConfig($config->getOfferWriterConfig());
     //$this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
   }
 

@@ -33,16 +33,24 @@ class ImportCommand extends LoggingCommand
 
   public function actionIndex($t)
   {
-    //$this->importFromTempTables();
-
-    //$this->importProductsFromCsv();
-    //$this->importOffersFromCsv();
-
-    //$this->importImages();
-
-    //$this->importNews();
-    switch( $t )
+    switch( mb_strtolower($t) )
     {
+      case 'productscsv':
+        $this->importProductsFromCsv();
+      break;
+
+      case 'offerscsv':
+        $this->importOffersFromCsv();
+      break;
+
+      case 'images':
+        $this->importImages();
+      break;
+
+      case 'news':
+        $this->importNews();
+      break;
+
       case 'catalog':
         $this->importFrom1C();
         $this->importFromTempTables();
@@ -58,7 +66,7 @@ class ImportCommand extends LoggingCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, catalog'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, catalog, productscsv, offerscsv, images, news'.PHP_EOL;
     }
   }
 
@@ -79,7 +87,7 @@ class ImportCommand extends LoggingCommand
 
   protected function importProductsFromCsv()
   {
-    $clearTable = new ClearTable($this->logger);
+    /*    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product}}',
@@ -96,7 +104,7 @@ class ImportCommand extends LoggingCommand
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();
+    $clearTable->clear();*/
 
     $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();

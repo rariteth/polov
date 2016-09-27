@@ -198,6 +198,7 @@ class ImportFromCsvTest extends CDbTestCase
     $this->assertEmpty($products);
 
     $assignmentsScooter = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
+    unset($assignmentsScooter['1000']);
     $this->assertEmpty($assignmentsScooter);
 
     $this->makeImport();

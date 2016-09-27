@@ -35,19 +35,45 @@ class CsvImportConfig extends AbstractImportConfig
 
     $writerConfig->setUniqueAttribute('sync_id');
 
-    $writerConfig->addAllowedUpdateAttribute('url');
+    $writerConfig->addAllowedUpdateAttribute('name');
+    $writerConfig->addAllowedUpdateAttribute('visible');
     $writerConfig->addAllowedUpdateAttribute('notice');
     $writerConfig->addAllowedUpdateAttribute('content');
+    $writerConfig->addAllowedUpdateAttribute('url');
+    //$writerConfig->addAllowedUpdateAttribute('position');
+    $writerConfig->addAllowedUpdateAttribute('articul');
     $writerConfig->addAllowedUpdateAttribute('price');
-    $writerConfig->addAllowedUpdateAttribute('visible');
-    $writerConfig->addAllowedUpdateAttribute('position');
+    $writerConfig->addAllowedUpdateAttribute('unit');
     $writerConfig->addAllowedUpdateAttribute('name_1c');
     $writerConfig->addAllowedUpdateAttribute('name_market');
     $writerConfig->addAllowedUpdateAttribute('novelty');
     $writerConfig->addAllowedUpdateAttribute('hit');
     $writerConfig->addAllowedUpdateAttribute('sale');
     $writerConfig->addAllowedUpdateAttribute('action');
-    $writerConfig->addAllowedUpdateAttribute('gift');
+    //$writerConfig->addAllowedUpdateAttribute('gift');
+
+    $writerConfig->addAllowedUpdateAttribute('status_call');
+    $writerConfig->addAllowedUpdateAttribute('special_price');
+    $writerConfig->addAllowedUpdateAttribute('better_price');
+    $writerConfig->addAllowedUpdateAttribute('barcode');
+    $writerConfig->addAllowedUpdateAttribute('name_site');
+    $writerConfig->addAllowedUpdateAttribute('price_max');
+    $writerConfig->addAllowedUpdateAttribute('price_min');
+    $writerConfig->addAllowedUpdateAttribute('blog_post_id');
+    $writerConfig->addAllowedUpdateAttribute('comment_amount');
+    $writerConfig->addAllowedUpdateAttribute('video');
+    $writerConfig->addAllowedUpdateAttribute('voter_amount');
+    $writerConfig->addAllowedUpdateAttribute('mark_sum');
+    $writerConfig->addAllowedUpdateAttribute('rating');
+    $writerConfig->addAllowedUpdateAttribute('available_amount');
+    $writerConfig->addAllowedUpdateAttribute('price_by_card');
+    //$writerConfig->addAllowedUpdateAttribute('dump');
+    $writerConfig->addAllowedUpdateAttribute('text_fast_view');
+    $writerConfig->addAllowedUpdateAttribute('position_brand');
+    $writerConfig->addAllowedUpdateAttribute('position_hit');
+    $writerConfig->addAllowedUpdateAttribute('position_sale');
+    $writerConfig->addAllowedUpdateAttribute('position_novelty');
+    $writerConfig->addAllowedUpdateAttribute('model');
 
     return $writerConfig;
   }

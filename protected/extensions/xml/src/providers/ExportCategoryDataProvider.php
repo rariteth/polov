@@ -3,7 +3,7 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-class YmlCategoryDataProvider extends CComponent
+class ExportCategoryDataProvider extends CComponent
 {
   private $tree;
 

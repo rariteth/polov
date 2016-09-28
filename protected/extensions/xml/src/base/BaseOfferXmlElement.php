@@ -6,12 +6,6 @@
  */
 class BaseOfferXmlElement implements IXmlElement
 {
-  /** @var array Список разрешенных аттрибутов */
-  public $availableAttributes = [];
-
-  /** @var array Список разрешенных значений */
-  public $availableProperties = [];
-
   /** @var  string Имя элементы */
   protected $name = 'offer';
 
@@ -20,21 +14,6 @@ class BaseOfferXmlElement implements IXmlElement
 
   /** @var  array | null массив значений */
   protected $properties = null;
-
-  public function set($name, $value)
-  {
-    $method = 'set' . ucfirst($name);
-    if(method_exists($this, $method)) {
-      return call_user_func_array([$this, $method], is_array($value) ? $value : [$value]);
-    }
-    if($this->isAttribute($name)) {
-      return $this->setAttribute($name, $value);
-    }
-    if($this->isProperty($name)) {
-      return $this->setProperty($name, $value);
-    }
-    throw new Exception('\$name can\'t be set in ' . __CLASS__);
-  }
 
   public function getName()
   {
@@ -57,7 +36,7 @@ class BaseOfferXmlElement implements IXmlElement
     if($value === false)
       return $this;
     
-    $this->properties[$name] = [
+    $this->properties[] = [
       'name' => $name,
       'value' => $value,
       'attributes' => $attributes,
@@ -73,35 +52,5 @@ class BaseOfferXmlElement implements IXmlElement
   public function getValue()
   {
     return $this->properties;
-  }
-
-  public function isAttribute($name)
-  {
-    return array_key_exists($name, $this->availableAttributes) || in_array($name, $this->availableAttributes);
-  }
-
-  public function isProperty($name)
-  {
-    return array_key_exists($name, $this->availableProperties) || in_array($name, $this->availableProperties);
-  }
-
-  /**
-   * @alias self::isAttribute($name)
-   * @param $name
-   * @return bool
-   */
-  public function attributeOffsetExist($name)
-  {
-    return $this->isAttribute($name);
-  }
-
-  /**
-   * @alias self::isProperty($name)
-   * @param $name
-   * @return bool
-   */
-  public function propertyOffsetExist($name)
-  {
-    return $this->isProperty($name);
   }
 }

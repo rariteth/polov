@@ -16,13 +16,13 @@ class ExportOfferDataProvider extends BaseExportDataProvider
       $images = $this->getForProduct('images', $pid);
       $remainders = $this->getForProduct('remainders', $pid);
       $parameters = $this->getForProduct('parameters', $pid);
-
       $offers = $this->getForProduct('offers', $pid);
+
       foreach($offers as $offer)
       {
-        yield call_user_func_array($this->offerHandler, [$offer, $assignments, $product, $images, $remainders, $parameters]);
+        $offerParameters = $this->getForProduct('offerParameters', $offer['id']);
+        yield call_user_func_array($this->offerHandler, [$offer, $product, $assignments, $images, $remainders, $offerParameters, $parameters]);
       }
     }
-
   }
 }

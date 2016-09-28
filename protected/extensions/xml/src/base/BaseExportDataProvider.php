@@ -16,7 +16,7 @@ abstract class BaseExportDataProvider extends CComponent
    * Указывается, какие дополнительные сущности надо подгрузить для текущего списка товаров
    * на каждой странице итератора
    */
-  private $fetch;
+  protected $fetch;
 
   /**
    * @var  array
@@ -25,7 +25,7 @@ abstract class BaseExportDataProvider extends CComponent
   protected $storage;
 
   /** @var  SqlIterator */
-  private $iterator;
+  protected $iterator;
 
   public function setIterator($iterator)
   {
@@ -132,6 +132,26 @@ abstract class BaseExportDataProvider extends CComponent
     $this->storage['parameters'] = $parameters;
   }
 
+  public function fetchOfferParameters(array $keys)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = "
+    param.id, param.offer_id as offer_id,  param.param_id, pname.name as param_name, pname.sync_id as param_sync_id,
+    param.variant_id, param.value as param_value, IF(param.variant_id is not null, pvar.name, param.value) AS value
+    ";
+    $criteria->join = '
+      LEFT JOIN sportiv_product_param_name AS pname ON pname.id = param.param_id
+      LEFT JOIN sportiv_product_param_variant AS pvar ON pvar.id = param.variant_id
+      LEFT JOIN sportiv_product_offer AS offer ON offer.id = param.offer_id
+    ';
+    $criteria->addInCondition('offer.product_id', $keys);
+    $criteria->order = 'offer.product_id, param.param_id';
+
+    $parameters = $this->getCommand()->createFindCommand('{{product_offer_param}}', $criteria, 'param')->queryAll();
+    $parameters = Arr::index($parameters, 'id', ['offer_id', 'param_id']);
+    $this->storage['offerParameters'] = $parameters;
+  }
+
   public function fetchRemainders(array $keys)
   {
     $criteria = new CDbCriteria();
@@ -164,6 +184,11 @@ abstract class BaseExportDataProvider extends CComponent
   protected function onFetchParameters(CEvent $e)
   {
     $this->fetchParameters($e->sender['keys']);
+  }
+
+  protected function onFetchOfferParameters(CEvent $e)
+  {
+    $this->fetchOfferParameters($e->sender['keys']);
   }
 
   protected function onFetchRemainders(CEvent $e)

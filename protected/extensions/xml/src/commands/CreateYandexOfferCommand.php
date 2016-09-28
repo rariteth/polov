@@ -3,7 +3,7 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-class CreateYandexOfferCommand extends CreateOfferCommand
+class CreateYandexOfferCommand extends BaseCreateOfferCommand
 {
   protected $data;
 

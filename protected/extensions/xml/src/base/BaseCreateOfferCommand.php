@@ -3,68 +3,10 @@
 
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
+ *
  */
-class CreateOfferCommand
+abstract class BaseCreateOfferCommand
 {
-  protected $data;
-
-  protected $assignments;
-
-  protected $offer;
-
-  protected $product;
-
-  protected $images;
-
-  protected $remainders;
-
-  protected $parameters;
-
-  /**
-   * CreateOfferCommand constructor.
-   */
-  public function __construct($data, $assignments, $offer, $product, $images = [], $remainders = [], $parameters = [])
-  {
-    $this->data = $data;
-    $this->assignments = array_shift($assignments);
-    $this->offer = $offer;
-    $this->product = $product;
-    $this->images = array_shift($images);
-    $this->remainders = $remainders;
-    $this->parameters = $parameters;
-  }
-
-  public static function create($offer, $assignments, $product, $images, $remainders, $parameters)
-  {
-    $data = [
-      'id' => $offer['id'],
-      'dump' => $offer['dump'],
-      'url' => $product['url'],
-      'price' => $offer['price'],
-      'price_old' => $offer['price_old'],
-      'name' => $offer['name'],
-      'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
-      'articul' => $product['articul'],
-    ];
-
-    $command = new static($data, $assignments, $offer, $product, $images, $remainders, $parameters);
-
-    $element = new BaseOfferXmlElement();
-    $element->setAttribute('id', $command->getId());
-    $element->setAttribute('available', $command->getAvailable());
-    $element->setProperty('url', $command->getUrl(['#' => $command->getId()]));
-    $element->setProperty('price', $command->getPrice());
-    $element->setProperty('oldprice', $command->getOldPrice());
-    $element->setProperty('categoryId', $command->getCategoryId());
-    $element->setProperty('picture', $command->getPicture());
-    $element->setProperty('vendor', $command->getVendor());
-    $element->setProperty('name', $command->getName());
-    $element->setProperty('description', $command->getDescription());
-
-    return $element;
-  }
-
-
   public function getId()
   {
     return (int)$this->get('id');

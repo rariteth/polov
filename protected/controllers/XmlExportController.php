@@ -43,7 +43,7 @@ class XmlExportController extends FController
   {
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
 
-    $categories = new YmlCategoryDataProvider();
+    $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -72,7 +72,7 @@ class XmlExportController extends FController
     $categoryCriteria = new CDbCriteria();
     $categoryCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
 
-    $categories = new YmlCategoryDataProvider();
+    $categories = new ExportCategoryDataProvider();
     $categories->criteria = $categoryCriteria;
 
     $offers = Yii::createComponent([
@@ -96,18 +96,42 @@ class XmlExportController extends FController
   {
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
 
-    $categories = new YmlCategoryDataProvider();
+    $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
-      'offerHandler' => 'CreateOfferCommand::create',
+      'offerHandler' => 'CreateWikimartOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'wikimart_all',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+
+  protected function activizmXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateActivizmOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
 
     ]);
 
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
-      'file' => 'yandex_all',
+      'file' => 'activizm_all',
       'writer' => new YmlWriter(new XMLWriter()),
       'categories' => $categories->getData(),
       'offers' => $offers->getData(),

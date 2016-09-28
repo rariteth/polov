@@ -56,6 +56,7 @@ class XmlExportController extends FController
       'class' => 'YandexXmlBuilder',
       'file' => 'yandex_all',
       'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
       'offers' => $offers->getData(),
       'force' => Yii::app()->request->getParam('force') === 'force',
@@ -86,6 +87,7 @@ class XmlExportController extends FController
       'class' => 'YandexXmlBuilder',
       'file' => 'yandex_all_double',
       'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
       'offers' => $offers->getData(),
       'force' => Yii::app()->request->getParam('force') === 'force',
@@ -102,19 +104,20 @@ class XmlExportController extends FController
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
       'offerHandler' => 'CreateWikimartOfferCommand::createOffer',
       'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
-
     ]);
+
+    $shop = array_merge($this->getShopInfo(), ['delivery' => XmlElement::create('local_delivery_cost', 0)]);
 
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'wikimart_all',
       'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $shop,
       'categories' => $categories->getData(),
       'offers' => $offers->getData(),
       'force' => Yii::app()->request->getParam('force') === 'force',
     ));
   }
-
 
   protected function activizmXml()
   {
@@ -125,7 +128,7 @@ class XmlExportController extends FController
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
       'offerHandler' => 'CreateActivizmOfferCommand::createProduct',
-      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
 
     ]);
 
@@ -149,6 +152,28 @@ class XmlExportController extends FController
       'criteria' => $criteria,
       'dataProviderClass' => 'YandexPriceDataProvider',
     ));
+  }
+
+  protected function getShopInfo()
+  {
+    return [
+      'name' => ['name' => 'name', 'value' => 'Sportiv'],
+      'company' => ['name' => 'company', 'value' => 'Sportiv'],
+      'url' => ['name' => 'url', 'value' => 'http://www.sportiv.ru/'],
+      'currencies' => [
+        'name' => 'currencies',
+        'value' => [
+          ['name' => 'currency', 'attributes' => ['id' => 'RUR', 'rate' => '1']],
+        ]
+      ],
+      'delivery' => [
+        'name' => 'delivery-options',
+        'value' => [
+          ['name' => 'option', 'attributes' => ['cost' => '0', 'days' => '1-2', 'order-before' => 16]],
+          ['name' => 'option', 'attributes' => ['cost' => '400', 'days' => '1-2', 'order-before' => 16]],
+        ]
+      ],
+    ];
   }
 
   protected function sitemapXml()

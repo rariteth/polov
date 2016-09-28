@@ -30,13 +30,18 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $this->parameters = $parameters;
   }
 
-  public static function createProduct($product)
+  public static function createProduct($product, $storage)
   {
     $data = array_merge($product, [
       'name' => empty($product['name_site']) ? $product['name'] : $product['name_site'],
     ]);
+    $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
+    $images = Arr::getValue($storage, ['images', $product['id']], []);
+    $offers = Arr::getValue($storage, ['offers', $product['id']], []);
+    $remainders = Arr::getValue($storage, ['remainders', $product['id']], []);
+    $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
-    $command = new static($product, $product['assignments'], $product['images'], $product['offers'], $product['remainders'], $product['parameters']);
+    $command = new static($product, $assignments, $images, $offers, $remainders, $parameters);
 
     $element = new BaseOfferXmlElement();
     $element->setAttribute('id', $command->getId());
@@ -61,6 +66,10 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('sales_notes', $command->getSalesNotes());
     $element->setProperty('manufacturer_warranty', $command->getManufacturerWarranty());
     $element->setProperty('country_of_origin', $command->getCountryOfOrigin());
+
+    $colors = $command->getColors();
+    foreach($colors as $color)
+      $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
 
     return $element;
   }
@@ -156,6 +165,16 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
       $note = $specialPrice ? 'Рассрочка, кредит, карты без %. Акции на сайте' : $note;
     }
     return empty($note) ? false : $note;
+  }
+
+  public function getColors()
+  {
+    //Выбираем только параметры цвета
+    $colors = array_filter($this->parameters, function($key){
+      return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
+    }, ARRAY_FILTER_USE_KEY);
+
+    return empty($colors) ? [] : reset($colors);
   }
 
   /**

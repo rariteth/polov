@@ -54,6 +54,18 @@ class SportivHelper
 
   const PARAM_ID_WINTER_COLOR_UNIVERSAL = 297;
 
+  const PARAM_LIST_PRODUCT_COLORS = [
+    self::PARAM_ID_BIKES_COLOR_UNIVERSAL,
+    self::PARAM_ID_TOURISM_COLOR_UNIVERSAL,
+    self::PARAM_ID_WINTER_COLOR_UNIVERSAL,
+  ];
+
+  //параметр предложения - Размер универсал
+  const PARAM_OFFER_SIZE_UNIVERSAL = 304;
+
+  //Параметр предложения - Размер производителя
+  const PARAM_OFFER_SIZE_MANUFACTURER = 305;
+
   /**
    * @param $id
    * @return bool

@@ -18,7 +18,16 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
 
   protected $parameters;
 
-  public static function createOffer($offer, $product, $assignments, $images, $remainders, $offerParameters, $parameters)
+  public function __construct($data, $assignments, $images, $remainders, $offerParameters, $parameters)
+  {
+    $this->data = $data;
+    $this->assignments = array_shift($assignments);
+    $this->images = array_shift($images);
+    $this->remainders = $remainders;
+    $this->parameters = $parameters;
+  }
+
+  public static function createOffer($offer, $product, $storage)
   {
     $data = [
       'id' => $offer['id'],
@@ -30,6 +39,16 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
       'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
       'articul' => $product['articul'],
     ];
+
+    $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
+    $images = Arr::getValue($storage, ['images', $product['id']], []);
+    $remainders = Arr::getValue($storage, ['remainders', $product['id']], []);
+
+    $offerParameters = array_filter($storage['offerParameters'], function($key) use ($offer){
+      return $key == $offer['id'];
+    }, ARRAY_FILTER_USE_KEY);
+
+    $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
     $command = new static($data, $assignments, $images, $remainders, $offerParameters, $parameters);
 
@@ -50,16 +69,10 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('manufacturer_warranty', $command->getManufacturerWarranty());
     $element->setProperty('country_of_origin', $command->getCountryOfOrigin());
 
-    return $element;
-  }
+    foreach($command->getParamColors() as $color)
+      $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
 
-  public function __construct($data, $assignments, $images, $remainders, $parameters)
-  {
-    $this->data = $data;
-    $this->assignments = array_shift($assignments);
-    $this->images = array_shift($images);
-    $this->remainders = $remainders;
-    $this->parameters = $parameters;
+    return $element;
   }
 
   public function getDeliveryOptions()
@@ -67,6 +80,6 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
     if($this->assignments['partition_id'] == SportivHelper::PARTITION_ID_FITNESS)
       return 400;
 
-    return (int) $this->get('price') > 10000 ? 0 : 400;
+    return (int) $this->get('price') > 10000 ? false : 400;
   }
 }

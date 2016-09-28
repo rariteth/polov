@@ -33,7 +33,7 @@ abstract class BaseCreateOfferCommand
   public function getOldPrice()
   {
     $price = (float) $this->get('price');
-    $oldprice = (float) $this->get('price');
+    $oldprice = (float) $this->get('oldprice');
     return $oldprice > $price ? $oldprice : false;
   }
 
@@ -129,10 +129,20 @@ abstract class BaseCreateOfferCommand
     $parameters = $this->parameters;
     if(!empty($parameters[SportivHelper::PARAM_ID_BIKES_MANUFACTURER]))
     {
-      $countryParam = array_shift($parameters[SportivHelper::PARAM_ID_BIKES_MANUFACTURER]);
+      $countryParam = reset($parameters[SportivHelper::PARAM_ID_BIKES_MANUFACTURER]);
       return empty($countryParam['value']) ? false : $countryParam['value'];
     }
     return false;
+  }
+
+  public function getParamColors()
+  {
+    //Выбираем только параметры цвета
+    $colors = array_filter($this->parameters, function($key){
+      return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
+    }, ARRAY_FILTER_USE_KEY);
+
+    return empty($colors) ? [] : reset($colors);
   }
 
   public function get($property)

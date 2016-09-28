@@ -22,6 +22,9 @@ class YandexXmlBuilder extends CComponent
   public $writer;
 
   /** @var  array */
+  public $shop;
+
+  /** @var  array */
   public $categories;
 
   /** @var  array */
@@ -30,25 +33,7 @@ class YandexXmlBuilder extends CComponent
   public function buildXml()
   {
     $this->writer->writeHeader();
-    $this->writer->writeElements([
-      ['name' => 'name', 'value' => 'Sportiv'],
-      ['name' => 'company', 'value' => 'Sportiv'],
-      ['name' => 'url', 'value' => 'http://www.sportiv.ru/'],
-      [
-        'name' => 'currencies',
-        'value' => [
-          ['name' => 'currency', 'attributes' => ['id' => 'RUR', 'rate' => '1']],
-        ]
-      ],
-      [
-        'name' => 'delivery-options',
-        'value' => [
-          ['name' => 'option', 'attributes' => ['cost' => 0, 'days' => '1-2', 'order-before' => 16]],
-          ['name' => 'option', 'attributes' => ['cost' => 400, 'days' => '1-2', 'order-before' => 16]],
-        ]
-      ],
-    ]);
-
+    $this->writer->writeElements($this->shop);
     $this->writer->writeCategories($this->categories);
     $this->writer->writeOffers($this->offers);
     $this->writer->writeFooter();

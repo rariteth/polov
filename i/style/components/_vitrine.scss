@@ -1795,9 +1795,9 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     font-size: .88rem;
   }
 
-  @media only screen and (max-width: $small-mobile-width) {
+  @media only screen and (max-width: $mobile-width) {
     .feature--caption, .feature--text {
-      font-size: .77rem;
+      font-size: .66rem;
     }
   }
 }

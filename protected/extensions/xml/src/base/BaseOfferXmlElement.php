@@ -13,7 +13,7 @@ class BaseOfferXmlElement implements IXmlElement
   public $availableProperties = [];
 
   /** @var  string Имя элементы */
-  protected $name;
+  protected $name = 'offer';
 
   /** @var  array массив аттрибутов */
   protected $attributes = [];
@@ -54,6 +54,9 @@ class BaseOfferXmlElement implements IXmlElement
 
   public function setProperty($name, $value = null, $attributes = [])
   {
+    if($value === false)
+      return $this;
+    
     $this->properties[$name] = [
       'name' => $name,
       'value' => $value,

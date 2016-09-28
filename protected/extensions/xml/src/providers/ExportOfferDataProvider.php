@@ -8,16 +8,19 @@ class ExportOfferDataProvider extends BaseExportDataProvider
 {
   public function getData()
   {
-    foreach($this->iterator as $item)
+    foreach($this->iterator as $product)
     {
-      $pid = $item['id'];
-      foreach($this->fetch as $key => $fetch)
+      $pid = $product['id'];
+
+      $assignments = $this->getForProduct('assignments', $pid);
+      $images = $this->getForProduct('images', $pid);
+      $remainders = $this->getForProduct('remainders', $pid);
+      $parameters = $this->getForProduct('parameters', $pid);
+
+      $offers = $this->getForProduct('offers', $pid);
+      foreach($offers as $offer)
       {
-        $item[$key] = $this->getForProduct($key, $pid);
-      }
-      foreach($item['offers'] as $offer)
-      {
-        yield call_user_func_array($this->offerHandler, ['offer' => $offer, 'product' => $item]);
+        yield call_user_func_array($this->offerHandler, [$offer, $assignments, $product, $images, $remainders, $parameters]);
       }
     }
 

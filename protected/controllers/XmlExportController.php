@@ -47,7 +47,7 @@ class XmlExportController extends FController
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
-      'offerHandler' => 'CreateYandexOfferElementCommand::create',
+      'offerHandler' => 'CreateYandexOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
 
     ]);
@@ -78,7 +78,7 @@ class XmlExportController extends FController
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
-      'offerHandler' => 'CreateYandexOfferElementCommand::create',
+      'offerHandler' => 'CreateYandexOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
     ]);
 
@@ -100,7 +100,7 @@ class XmlExportController extends FController
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
-      'offerHandler' => 'CreateWikimartOfferElementCommand::create',
+      'offerHandler' => 'CreateOfferCommand::create',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
 
     ]);

@@ -12,7 +12,11 @@ class ExportOfferDataProvider extends BaseExportDataProvider
     {
       $offers = Arr::getValue($this->storage, ['offers', $product['id']], []);
       foreach($offers as $offer)
-        yield call_user_func_array($this->offerHandler, [$offer, $product, $this->storage]);
+      {
+        $xmlElement = call_user_func_array($this->offerHandler, [$offer, $product, $this->storage]);
+        if($xmlElement !== false)
+          yield $xmlElement;
+      }
     }
   }
 }

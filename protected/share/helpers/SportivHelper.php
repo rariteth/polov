@@ -48,6 +48,9 @@ class SportivHelper
 
   const PARAM_ID_BIKES_MANUFACTURER = 38;
 
+  //Внешний код параметров <Цвет универсал>. У различных параметров единый внешний код.
+  const PARAM_SYNC_ID_COLOR_UNIVERSAL = 'ad42f9bd-5502-11e4-80f8-448a5b5dd583';
+
   const PARAM_ID_BIKES_COLOR_UNIVERSAL = 83;
 
   const PARAM_ID_TOURISM_COLOR_UNIVERSAL = 175;
@@ -67,11 +70,25 @@ class SportivHelper
   const PARAM_OFFER_SIZE_MANUFACTURER = 305;
 
   /**
-   * @param $id
+   * Является ли склад главным
+   * @param $syncid
    * @return bool
    */
-  public static function isMainWarehouse($id)
+  public static function isMainWarehouse($syncid)
   {
-    return in_array($id, [static::WAREHOUSE_SYNC_ID_MAIN_MS, static::WAREHOUSE_SYNC_ID_MAIN_SP, static::WAREHOUSE_SYNC_ID_ORDZHONIKIDZE]);
+    return in_array($syncid, [static::WAREHOUSE_SYNC_ID_MAIN_MS, static::WAREHOUSE_SYNC_ID_MAIN_SP, static::WAREHOUSE_SYNC_ID_ORDZHONIKIDZE]);
+  }
+
+  /**
+   * Проверяет переданный список остатков на наличие, на главных складах
+   * @param array $remainders
+   * @return bool
+   */
+  public static function isRemaindersOnMainStock(array $remainders)
+  {
+    $inMain = array_filter($remainders, function($remainder) {
+      return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && (int)$remainder['amount'] > 0;
+    });
+    return empty($inMain);
   }
 }

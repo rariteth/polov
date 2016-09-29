@@ -33,7 +33,7 @@ abstract class BaseCreateOfferCommand
   public function getOldPrice()
   {
     $price = (float) $this->get('price');
-    $oldprice = (float) $this->get('oldprice');
+    $oldprice = (float) $this->get('price_old');
     return $oldprice > $price ? $oldprice : false;
   }
 
@@ -87,7 +87,10 @@ abstract class BaseCreateOfferCommand
 
   public function getDeliveryOptions()
   {
-    return false;
+    if($this->assignments['partition_id'] == SportivHelper::PARTITION_ID_FITNESS)
+      return 400;
+
+    return (int) $this->get('price') > 10000 ? false : 400;
   }
 
   public function getName()
@@ -96,6 +99,10 @@ abstract class BaseCreateOfferCommand
     return XmlHelper::htmlentities($name);
   }
 
+  /**
+   * Производитель
+   * @return bool|string
+   */
   public function getVendor()
   {
     $vendor = empty($this->assignments['category_name']) ? false : $this->assignments['category_name'];
@@ -119,11 +126,19 @@ abstract class BaseCreateOfferCommand
     return false;
   }
 
+  /**
+   * Гарантия производителя
+   * @return bool|string
+   */
   public function getManufacturerWarranty()
   {
     return empty($this->assignments['category_warranty']) ? false : 'true';
   }
 
+  /**
+   * Страна производителя
+   * @return bool
+   */
   public function getCountryOfOrigin()
   {
     $parameters = $this->parameters;
@@ -135,14 +150,45 @@ abstract class BaseCreateOfferCommand
     return false;
   }
 
+  /**
+   * Возвращает параметр цвета товара
+   * @return array|mixed
+   */
   public function getParamColors()
   {
-    //Выбираем только параметры цвета
     $colors = array_filter($this->parameters, function($key){
       return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
     }, ARRAY_FILTER_USE_KEY);
 
     return empty($colors) ? [] : reset($colors);
+  }
+
+  /**
+   * Возвращает параметр <Размер производителя>
+   * Параметр задается для торговых предложений
+   * @return array|mixed
+   */
+  public function getOfferSizeManufacturer()
+  {
+    $sizes = array_filter($this->offerParameters, function($key){
+      return $key == SportivHelper::PARAM_OFFER_SIZE_MANUFACTURER;
+    }, ARRAY_FILTER_USE_KEY);
+
+    return empty($sizes) ? [] : reset($sizes);
+  }
+
+  /**
+   * Возвращает параметр <Цвет универсал>
+   * Параметр задается для торговых предложений
+   * @return array|mixed
+   */
+  public function getOfferSizeUniversal()
+  {
+    $sizes = array_filter($this->offerParameters, function($key){
+      return $key == SportivHelper::PARAM_OFFER_SIZE_UNIVERSAL;
+    }, ARRAY_FILTER_USE_KEY);
+
+    return empty($sizes) ? [] : reset($sizes);
   }
 
   public function get($property)

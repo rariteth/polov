@@ -50,6 +50,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
       'utm_source' => 'market',
       'utm_medium' => 'cpc',
       'utm_campaign' => $product['url'],
+      'utm_term' => $product['id'],
     ]));
     $element->setProperty('price', $command->getPrice());
     $element->setProperty('oldprice', $command->getOldPrice());
@@ -67,8 +68,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('manufacturer_warranty', $command->getManufacturerWarranty());
     $element->setProperty('country_of_origin', $command->getCountryOfOrigin());
 
-    $colors = $command->getColors();
-    foreach($colors as $color)
+    foreach($command->getParamColors() as $color)
       $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
 
     return $element;
@@ -76,7 +76,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
 
   public function getPickup()
   {
-    $offers = $this->offers;
+    $offers = $this->remainders;
     foreach($offers as $offer)
     {
       if(isset($offer[SportivHelper::WAREHOUSE_SYNC_ID_ORDZHONIKIDZE]['amount']) && $offer[SportivHelper::WAREHOUSE_SYNC_ID_ORDZHONIKIDZE]['amount'] > 0)
@@ -86,6 +86,33 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     }
 
     return 'false';
+  }
+
+  public function getSalesNotes()
+  {
+    $partition = $this->assignments['partition_id'];
+    $section = $this->assignments['section_id'];
+    $specialPrice = $this->get('special_price');
+    $gift = $this->get('gift');
+    $price = $this->get('price');
+
+    $note = null;
+    if($section == SportivHelper::SECTION_ID_BIKE) {
+      //Велосипеды
+      $note = $specialPrice ? 'Финальные скидки сезона. Доставка без предоплаты' : 'Вернем 10% цены. Доставка без предоплаты';
+    } elseif (in_array($section, [SportivHelper::SECTION_ID_EQUIPMENT, SportivHelper::SECTION_ID_ACCESSORY])) {
+      $note = $specialPrice ? 'Финальные скидки сезона' : 'Нал., б/н, Visa/Mastercard без комиссии, кредит';
+    } elseif($partition == SportivHelper::PARTITION_ID_FITNESS) {
+      //Для тренажеров с признаком - Подарок ( в зависимости от цены)
+      if($gift)
+        $note = (int)$price < 15000 ? 'Вернем до 15% цены. Нал., б/н, карта без %,кредит' : 'Вернем до 15% цены. Доставка по Москве бесплатно';
+      else
+        $note = (int)$price < 1500 ? 'Нал., б/н, Visa/Mastercard без комиссии, кредит' : 'Доставка по Москве бесплатно.';
+
+      //Для тренажеров с признаком Специальная цена. Если есть то перезаписывает.
+      $note = $specialPrice ? 'Рассрочка, кредит, карты без %. Акции на сайте' : $note;
+    }
+    return empty($note) ? false : $note;
   }
 
   /**
@@ -138,43 +165,6 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
       $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
     }
     return [['name' => 'option', 'value' => null, 'attributes' => $delivery]];
-  }
-
-  public function getSalesNotes()
-  {
-    $partition = $this->assignments['partition_id'];
-    $section = $this->assignments['section_id'];
-    $specialPrice = $this->get('special_price');
-    $gift = $this->get('gift');
-    $price = $this->get('price');
-
-    $note = null;
-    if($section == SportivHelper::SECTION_ID_BIKE) {
-      //Велосипеды
-      $note = $specialPrice ? 'Финальные скидки сезона. Доставка без предоплаты' : 'Вернем 10% цены. Доставка без предоплаты';
-    } elseif (in_array($section, [SportivHelper::SECTION_ID_EQUIPMENT, SportivHelper::SECTION_ID_ACCESSORY])) {
-      $note = $specialPrice ? 'Финальные скидки сезона' : 'Нал., б/н, Visa/Mastercard без комиссии, кредит';
-    } elseif($partition == SportivHelper::PARTITION_ID_FITNESS) {
-      //Для тренажеров с признаком - Подарок ( в зависимости от цены)
-      if($gift)
-        $note = (int)$price < 15000 ? 'Вернем до 15% цены. Нал., б/н, карта без %,кредит' : 'Вернем до 15% цены. Доставка по Москве бесплатно';
-      else
-        $note = (int)$price < 1500 ? 'Нал., б/н, Visa/Mastercard без комиссии, кредит' : 'Доставка по Москве бесплатно.';
-
-      //Для тренажеров с признаком Специальная цена. Если есть то перезаписывает.
-      $note = $specialPrice ? 'Рассрочка, кредит, карты без %. Акции на сайте' : $note;
-    }
-    return empty($note) ? false : $note;
-  }
-
-  public function getColors()
-  {
-    //Выбираем только параметры цвета
-    $colors = array_filter($this->parameters, function($key){
-      return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
-    }, ARRAY_FILTER_USE_KEY);
-
-    return empty($colors) ? [] : reset($colors);
   }
 
   /**

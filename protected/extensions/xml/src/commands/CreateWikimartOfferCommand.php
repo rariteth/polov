@@ -24,6 +24,7 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
     $this->assignments = array_shift($assignments);
     $this->images = array_shift($images);
     $this->remainders = $remainders;
+    $this->offerParameters = $offerParameters;
     $this->parameters = $parameters;
   }
 
@@ -37,17 +38,13 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
       'price_old' => $offer['price_old'],
       'name' => !empty($offer['name']) ? $offer['name'] : empty($product['name_site']) ? $product['name'] : $product['name_site'],
       'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
-      'articul' => $product['articul'],
+      'articul' => empty($offer['articul']) ? $product['articul'] : $offer['articul'],
     ];
 
     $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
     $images = Arr::getValue($storage, ['images', $product['id']], []);
     $remainders = Arr::getValue($storage, ['remainders', $product['id']], []);
-
-    $offerParameters = array_filter($storage['offerParameters'], function($key) use ($offer){
-      return $key == $offer['id'];
-    }, ARRAY_FILTER_USE_KEY);
-
+    $offerParameters = Arr::getValue($storage, ['offerParameters', $offer['id']], []);
     $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
     $command = new static($data, $assignments, $images, $remainders, $offerParameters, $parameters);
@@ -71,6 +68,9 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
 
     foreach($command->getParamColors() as $color)
       $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
+
+    foreach($command->getOfferSizeUniversal() as $size)
+      $element->setProperty('param', $size['value'], ['name' => 'Размер', 'unit' => 'INT']);
 
     return $element;
   }

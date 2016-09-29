@@ -138,7 +138,7 @@ class FilesProcessor
       'import' => 1,
       'offers' => 2,
       'prices' => 3,
-      'rests' => 4
+      'rests' => 4,
     );
 
     uasort($files, function ($a, $b) use ($positionArray)

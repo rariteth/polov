@@ -60,8 +60,8 @@ class PriceAndRemainderImport
     $this->logger->log('Начало обработки xml данных');
     $fileProcessor = new FilesProcessor($this->logger);
     $fileProcessor->path = 'f/import_from_1c/price';
-    $fileProcessor->backupPath = 'f/import_from_1c/price/backup';
-    $fileProcessor->makeBackup = false;
+    //$fileProcessor->backupPath = 'f/import_from_1c/price/backup';
+    //$fileProcessor->makeBackup = false;
     $fileProcessor->process();
     $this->logger->log('Завершение обработка xml данных', true, true);
   }

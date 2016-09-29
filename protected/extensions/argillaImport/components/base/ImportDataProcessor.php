@@ -11,6 +11,8 @@ class ImportDataProcessor
 
   public $assigner = ':';
 
+  public $tempDelimiter = '`';
+
   public function process(ConfigAttribute $configAttribute, $data)
   {
     $index = $configAttribute->getIndex();
@@ -68,6 +70,10 @@ class ImportDataProcessor
     {
       $value = ViewHelper::replace($filter['template'], array('value' => $value));
     }
+    if( isset($filter['formatDate']) )
+    {
+      $value = DateTime::createFromFormat($filter['formatDate'], $value)->format('Y-m-d H:i:s');
+    }
 
     return $value;
   }
@@ -88,9 +94,11 @@ class ImportDataProcessor
 
       foreach($data as $item)
       {
+        $item = strtr($item, ['\:' => $this->tempDelimiter]);
         $data = explode($this->assigner, $item);
         $filter = Arr::get($data, 0);
         $value = Arr::get($data, 1);
+        $value = strtr($value, [$this->tempDelimiter => ':']);
 
         if( isset($value) )
           $columnProperty[$filter] = $value;
@@ -114,7 +122,8 @@ class ImportDataProcessor
       'int',
       'replace:from->to,from2->to2',
       'template:begin{value}end',
-      'isset'
+      'isset',
+      'formatDate:inputFormat'
     );
 
     return implode('|', $help);

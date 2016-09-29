@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.exportOrders.data.OrderContainer');
+Yii::import('frontend.share.components.dao.*');
 
 class OrderWriter
 {

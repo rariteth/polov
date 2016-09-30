@@ -136,7 +136,7 @@ class OrderContainer
   {
     $date = DateTime::createFromFormat('Y-m-d H:i:s', $data['date_create']);
 
-    $this->id = self::ORDER_PREFIX.$data['id'];
+    $this->id = $data['id'];
     $this->number = self::ORDER_PREFIX.$data['id'].$date->format('_y');
     $this->date = $date->format($this->dateFormat);
     $this->time = $date->format($this->timeFormat);

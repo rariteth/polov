@@ -62,14 +62,13 @@ class CsvOfferWriter extends Writer
     return $data;
   }
 
-
   protected function addProduct($itemData)
   {
   }
 
   protected function updateProduct($newData, $oldProductData)
   {
-    $this->offerWriter->addOffers($oldProductData['id'], $newData['offers']);
+    $this->offerWriter->processOffers($oldProductData['id'], $newData['offers']);
     //$this->report->increaseUpdateRecords();
   }
 

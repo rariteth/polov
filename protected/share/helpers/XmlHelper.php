@@ -201,4 +201,30 @@ class XmlHelper
     self::writeProperties($writer, $properties, $containerName, $elementName);
     $writer->endElement();
   }
+
+  /**
+   * @param $string
+   *
+   * @return string
+   */
+  public static function htmlentities($string)
+  {
+    $string = strip_tags($string);
+    $string = html_entity_decode($string, ENT_QUOTES | ENT_HTML401);
+    $string = htmlentities($string, ENT_QUOTES | ENT_XML1);
+    return $string;
+  }
+
+  /**
+   * @param $sid
+   * @param $tid
+   * @param $cid
+   * @param $bid
+   *
+   * @return string
+   */
+  public static function getCategoryId($sid, $tid, $cid, $bid = null)
+  {
+    return empty($bid) ? sprintf("1%'.05d%'.05d%'.05d", $sid, $tid, $cid) : $bid;
+  }
 }

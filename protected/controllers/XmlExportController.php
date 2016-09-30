@@ -283,6 +283,27 @@ class XmlExportController extends FController
     ));
   }
 
+  protected function googleXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportOfferDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateGoogleOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'GoogleXmlBuilder',
+      'file' => 'google',
+      'writer' => new BaseXmlWriter(new XMLWriter()),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
   protected function mailXml()
   {
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
@@ -402,8 +423,6 @@ class XmlExportController extends FController
       'force' => Yii::app()->request->getParam('force') === 'force',
     ));
   }
-
-
 
   protected function getShopInfo()
   {

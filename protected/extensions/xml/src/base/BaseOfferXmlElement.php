@@ -15,6 +15,16 @@ class BaseOfferXmlElement implements IXmlElement
   /** @var  array | null массив значений */
   protected $properties = null;
 
+  /**
+   * @param $name
+   * @return $this
+   */
+  public function setName($name = 'offer')
+  {
+    $this->name = $name;
+    return $this;
+  }
+
   public function getName()
   {
     return $this->name;

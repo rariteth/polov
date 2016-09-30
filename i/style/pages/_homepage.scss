@@ -201,9 +201,11 @@
   li a {
     display: block;
     height: 118px;
+    line-height: 118px;
 
     img {
       max-height: 100%;
+      vertical-align: middle;
     }
   }
 

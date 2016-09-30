@@ -134,18 +134,17 @@ class OrderContainer
 
   protected function setOrderAttributes(array $data)
   {
-    $this->id = self::ORDER_PREFIX.$data['id'];
-    $this->number = self::ORDER_PREFIX.$data['id'].'_'.date("y", strtotime($data['date_create']));
+    $date = DateTime::createFromFormat('Y-m-d H:i:s', $data['date_create']);
 
+    $this->id = self::ORDER_PREFIX.$data['id'];
+    $this->number = self::ORDER_PREFIX.$data['id'].$date->format('_y');
+    $this->date = $date->format($this->dateFormat);
+    $this->time = $date->format($this->timeFormat);
     $this->userComment = $data['comment'];
-    $this->date = date($this->dateFormat, strtotime($data['date_create']));
-    $this->time = date($this->timeFormat, strtotime($data['date_create']));
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];
-
     $this->fastOrder = $data['type'] == Order::TYPE_FAST;
-
-    $this->changeStatusDate = date('d.m.Y H:i:s', strtotime($data['date_create']));
+    $this->changeStatusDate = $date->format('d.m.Y H:i:s');
   }
 }

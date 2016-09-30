@@ -6,6 +6,11 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+
+Yii::import('frontend.share.components.SqlIterator');
+Yii::import('ext.xml.src.XmlLoader');
+XmlLoader::load();
+
 class XmlExportController extends FController
 {
   protected function beforeAction($action)
@@ -33,27 +38,393 @@ class XmlExportController extends FController
     }
   }
 
+  //Выгружаются товары
   protected function yandexXml()
   {
-    $criteria = new CDbCriteria();
-    $criteria->compare('xml', 1);
-    $criteria->compare('price', '>0');
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
 
     return Yii::createComponent(array(
-      'class' => 'YandexMarketXml',
-      'criteria' => $criteria
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_all',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгружаем торговые предложения
+  protected function wikimartXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportOfferDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateWikimartOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+    ]);
+
+    $shop = array_merge($this->getShopInfo(), ['delivery' => XmlElement::create('local_delivery_cost', 0)]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'wikimart_all',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $shop,
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгружаем товары. Торговые предложения прикрепляются к товару, в <variantList>
+  protected function activizmXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateActivizmOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'activizm_all',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+
+  }
+
+  //Выгружаются товары. только велосипеды и беговелы
+  protected function yandex_doubleXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    $offerCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
+
+    $categoryCriteria = new CDbCriteria();
+    $categoryCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $categoryCriteria;
+
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_all_double',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгрузка торговых предложений. Только велосипеды.
+  protected function admitad_bikesXml()
+  {
+    $categoryCriteria = new CDbCriteria();
+    $categoryCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BIKE]);
+
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    $offerCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BIKE]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $categoryCriteria;
+    $offers = Yii::createComponent([
+      'class' => 'ExportOfferDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateAdmitadOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+    ]);
+
+    $shop = array_merge($this->getShopInfo(), ['delivery' => XmlElement::create('local_delivery_cost', 0)]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'admitad_bikex',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $shop,
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгрузка торговых предложений. Все кроме велосипедов.
+  protected function admitadXml()
+  {
+    $categoryCriteria = new CDbCriteria();
+    $categoryCriteria->addInCondition('a.section_id', [4, 5, 7, 8, 9, 10]);
+
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    $offerCriteria->addInCondition('a.section_id', [4, 5, 7, 8, 9, 10]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $categoryCriteria;
+    $offers = Yii::createComponent([
+      'class' => 'ExportOfferDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateAdmitadOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+    ]);
+
+    $shop = array_merge($this->getShopInfo(), ['delivery' => XmlElement::create('local_delivery_cost', 0)]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'admitad',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $shop,
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгружаются торговые предложения
+  protected function dochkiXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportOfferDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateDochkiOfferCommand::createOffer',
+      'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
+    ]);
+
+    $shop = array_merge($this->getShopInfo(), ['delivery' => XmlElement::create('local_delivery_cost', 0)]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'dochki',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $shop,
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  protected function nadaviXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateNadaviOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'nadavi',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
     ));
   }
 
   protected function priceXml()
   {
-    $criteria = new CDbCriteria();
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreatePriceOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
 
     return Yii::createComponent(array(
-      'class' => 'YandexMarketXml',
-      'criteria' => $criteria,
-      'dataProviderClass' => 'YandexPriceDataProvider',
+      'class' => 'YandexXmlBuilder',
+      'file' => 'price',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
     ));
+  }
+
+  protected function mailXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateMailOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'mail',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  protected function recreativeXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateRecreativeOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'recreative',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  protected function sravniXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateSravniOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'sravni',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  protected function poiskXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreatePoiskOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'poisk',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  protected function tuiXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateTuiOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'tui',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+
+
+  protected function getShopInfo()
+  {
+    return [
+      'name' => ['name' => 'name', 'value' => 'Sportiv'],
+      'company' => ['name' => 'company', 'value' => 'Sportiv'],
+      'url' => ['name' => 'url', 'value' => 'http://www.sportiv.ru/'],
+      'currencies' => [
+        'name' => 'currencies',
+        'value' => [
+          ['name' => 'currency', 'attributes' => ['id' => 'RUR', 'rate' => '1']],
+        ]
+      ],
+      'delivery' => [
+        'name' => 'delivery-options',
+        'value' => [
+          ['name' => 'option', 'attributes' => ['cost' => '0', 'days' => '1-2', 'order-before' => 16]],
+          ['name' => 'option', 'attributes' => ['cost' => '400', 'days' => '1-2', 'order-before' => 16]],
+        ]
+      ],
+    ];
   }
 
   protected function sitemapXml()

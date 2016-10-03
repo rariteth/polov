@@ -17,18 +17,6 @@
   <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
 </div>
 
-<?php if( !empty($banners) ) { ?>
-  <div class="not-mobile index-action-links extended-m">
-    <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
-      <?php foreach($banners as $i => $banner) { ?>
-      <div class="half-width <?php echo $i % 2 ? 'fl' : 'fr'?>">
-        <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
-      </div>
-      <?php } ?>
-    </div>
-  </div>
-<?php } ?>
-
 <div class="wrapper">
   <div class="nofloat">
     <aside class="left-aside">
@@ -51,6 +39,16 @@
     </aside>
 
     <section class="main-section">
+      <?php if( !empty($banners) ) { ?>
+        <div class="not-mobile index-action-links extended-m">
+          <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
+            <?php foreach($banners as $i => $banner) { ?>
+              <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+            <?php } ?>
+          </div>
+        </div>
+      <?php } ?>
+
       <?php $this->widget('FListView', [
         'id' => 'product_list',
         'itemsCssClass' => 'vitrine catalogue',

@@ -7,15 +7,15 @@
  */
 class PromoErrors
 {
-  public $wrongCodeMessage = 'ПРОМО-КОД НЕ ВЕРНЫЙ';
+  public $wrongCodeMessage = 'ПРОМОКОД НЕ ВЕРНЫЙ';
 
-  public $emptyCodeMessage = 'ПРОМО-КОД НЕ УКАЗАН';
+  public $emptyCodeMessage = 'ПРОМОКОД НЕ УКАЗАН';
 
-  public $timeEndMessage = 'ПРОМО-КОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
+  public $timeEndMessage = 'ПРОМОКОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
 
-  public $disabledCodeMessage = 'ПРОМО-КОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
+  public $disabledCodeMessage = 'ПРОМОКОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
 
-  public $usedMessage = 'ПРОМО-КОД УЖЕ БЫЛ ИСПОЛЬЗОВАН';
+  public $usedMessage = 'ПРОМОКОД УЖЕ БЫЛ ИСПОЛЬЗОВАН';
 
   const ERROR_WRONG_CODE = 'wrongCode';
 

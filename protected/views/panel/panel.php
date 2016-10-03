@@ -120,6 +120,7 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
         </span>
       </div>
 
+      <?php /*?>
       <div class="products-panel--trigger seen-trigger fl" id="js-panel-header-seen">
         <span class="icon seen"></span>
         <span class="uppercase">Просмотренные товары</span>
@@ -127,6 +128,7 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
           <span class="s18 medium counter-icon">10</span>
         </span>
       </div>
+      <?php */?>
 
       <div class="products-panel--trigger common-trigger fr js-panel-trigger"></div>
       <script>

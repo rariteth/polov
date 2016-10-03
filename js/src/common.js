@@ -363,8 +363,6 @@
   });
 
   $('.js-catalogue-actions-slider').each(function() {
-    if ( !IS_MOBILE_WIDTH() && !IS_TABLET_WIDTH() ) return;
-
     var $self = $(this);
 
     var tos = $self.tosrus({

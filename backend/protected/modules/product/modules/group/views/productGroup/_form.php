@@ -42,6 +42,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
             array('name' => 'position', 'class' => 'OnFlyEditField', 'header' => 'Позиция', 'ajaxUrl' => Yii::app()->controller->createUrl("association/onflyedit")),
             array('name' => 'articul', 'value' => '$data->product->articul', 'header' => 'Артикул'),
             array('name' => 'name', 'value' => '$data->product->name_site', 'header' => 'Заголовок'),
+            array('name' => 'sync_id', 'value' => '$data->product->sync_id', 'header' => '1с id'),
           ),
         )); ?>
       </td>

@@ -15,10 +15,9 @@ class ProductList extends BaseList
   public $parameterModel = 'ProductParameter';
 
   public static $sortingRange = array(
-    'popular_up' => 'IF(t.position=0, 1, 0), t.position DESC, dump DESC, IF(price=0, 1, 0), price ASC',
-    'popular_down' => 'IF(t.position=0, 1, 0), t.position ASC, dump DESC, IF(price=0, 1, 0), price ASC',
-    'price_up' => 'IF(price=0, 1, 0), price ASC',
-    'price_down' => 'IF(price=0, 1, 0), price DESC',
+    'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
+    'price_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
+    'price_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
     'name_up' => 'name ASC',
     'name_down' => 'name DESC',
     'available_up' => 'dump DESC',

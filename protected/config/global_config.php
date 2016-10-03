@@ -94,12 +94,7 @@ class GlobalConfig
 
   protected function setPsrAutoloader()
   {
-    require_once($this->frontendPath.'/components/Psr4AutoloaderClass.php');
-
-    $loader = new Psr4AutoloaderClass();
-    $loader->register();
-
-    $this->loader = $loader;
+    $this->loader = require_once($this->rootPath . '/vendor/autoload.php');
   }
 }
 

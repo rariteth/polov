@@ -1,0 +1,6 @@
+{
+    "name": "sportiv/sportiv",
+    "require": {
+        "nixsolutions/yandex-php-library": "^2.0"
+    }
+}

@@ -19,12 +19,14 @@
         </div>
       <?php } ?>
 
+      <?php /*?>
       <div class="item r-main">
         <div class="btn rent-btn">
           <span class="inner js-rent-button">Аренда</span>
           <span class="min-price">от 10 000 руб.</span>
         </div>
       </div>
+      <?php */?>
     </div>
   </div>
 <?php }?>

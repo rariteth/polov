@@ -10,7 +10,7 @@
   <div class="wrapper">
     <div class="basket-left-col">
       <div class="level-1-paddings nofloat m30">
-        <legend class="h1 half-m">Промо код</legend>
+        <legend class="h1 half-m">Промокод</legend>
 
         <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget')?>
       </div>

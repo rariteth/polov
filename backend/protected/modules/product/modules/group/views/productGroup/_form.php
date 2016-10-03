@@ -35,7 +35,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
       <td>
         <?php $this->widget('BGridView', array(
           'id' => 'BAssociations',
-          'template' => "{items}\n{scripts}",
+          'template' => "{items}\n{scripts}\n{pager}",
           'dataProvider' => new CArrayDataProvider($model->getAssociations()),
           'columns' => array(
             array('name' => '#', 'value' => '$data->dst_id'),

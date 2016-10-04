@@ -25,6 +25,10 @@ return array(
   // sitemap
   'sitemap' => array('sitemap/index'),
 
+  //market
+  'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
+  'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
+
   // compare
   'compare'           => array('compare/index',      'pattern' => 'compare'),
   'compareAdd'        => array('compare/add',        'pattern' => 'compare/add'),

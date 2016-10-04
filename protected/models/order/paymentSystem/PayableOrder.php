@@ -63,7 +63,12 @@ class PayableOrder implements IPayableOrder
    */
   public function getProducts()
   {
-    return $this->order->products;
+    $products = [];
+
+    foreach($this->order->products as $product)
+      $products[] = new PayableOrderProduct($product);
+
+    return $products;
   }
 
   /**

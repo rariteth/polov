@@ -155,4 +155,4 @@
   </section>
 <?php } ?>
 
-<?php $this->renderPartial('/product/_services', $_data_)?>
+<?php $this->renderPartial('/product/_services', array('services' => $services, 'buyButton' => true))?>

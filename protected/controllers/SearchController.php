@@ -53,16 +53,18 @@ class SearchController extends FController
    */
   public function getData($query = null, $limit = 500)
   {
+    $query = mb_strtolower(trim($query));
     $query = (preg_replace('/(\s)/', '$1+', '+'.trim($query)));
 
     $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
       "SELECT product_id, MATCH (name) AGAINST (:query IN BOOLEAN MODE) AS score FROM {{fulltext_search}}
       WHERE MATCH (name) AGAINST (:query IN BOOLEAN MODE) > 0
       ORDER BY score DESC LIMIT ".$limit, array(':query' => $query));
-
     $ids = $command->queryColumn();
 
-    return Product::model()->visible()->findAllByPk($ids);
+    $criteria = new CDbCriteria();
+    $criteria->order = 'dump DESC';
+    return Product::model()->visible()->findAllByPk($ids, $criteria);
   }
 
   private function createIndexTable()

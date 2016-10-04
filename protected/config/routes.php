@@ -133,4 +133,5 @@ return array(
   'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),
 
   'exportOrders' => array('exportOrder/index', 'pattern' => 'orders_export'),
+  'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
 );

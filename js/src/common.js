@@ -112,10 +112,16 @@
     }
 
     function incVal() {
+      if( $.isMouseLoaderActive() )
+        return;
+
       $input.val(parseInt($input.val()) + 1).change();
     }
 
     function decVal() {
+      if( $.isMouseLoaderActive() )
+        return;
+
       if (parseInt($spinnerControl.siblings('.inp').val()) > 1) {
         $input.val(parseInt($input.val()) - 1).change();
       }

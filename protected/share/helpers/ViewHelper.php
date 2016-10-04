@@ -337,7 +337,7 @@ class ViewHelper
       $icons[] = '<span class="simple-icon rasprodazha"><a href="{rasprodazha}">Тотальная распродажа</a></span>';
 
     if( $data->hit )
-      $icons[] = '<span class="simple-icon hit"><a href="{hit}">Хит продаж</a></span>';
+      $icons[] = '<span class="simple-icon hit"><a href="{hit-prodazh}">Хит продаж</a></span>';
 
     if( $data->action )
       $icons[] = '<span class="simple-icon akciya"><a href="{akciya}">Акция</a></span>';

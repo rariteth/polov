@@ -145,7 +145,15 @@ class ProductFilterBehavior extends SBehavior
       }
     }
 
-    if( $this->owner->action->id == 'selection')
+    $this->filter->addElement(array(
+      'id' => 'dump',
+      'label' => 'В наличии',
+      'position' => 190,
+      'showOne' => true,
+      'itemLabels' => [0 => 'Нет', 1 => 'Есть'],
+    ));
+
+    if( $this->owner->action->id == 'selection' )
     {
       $this->filter->addElement(array(
         'id' => 'price_old',

@@ -45,10 +45,29 @@ class OrderPayment extends FActiveRecord
     );
   }
 
+  public function isCredit()
+  {
+    if( !isset($this->paymentType) )
+      return false;
+
+    return in_array($this->payment_type_id, [OrderPaymentType::RUSSIAN_STANDARD, OrderPaymentType::BUY_ON_CREDIT ]);
+  }
+
+  public function getPaymentTypeName()
+  {
+    if( $this->payment_type_id == OrderPaymentType::RUSSIAN_STANDARD )
+      return CreditSystem::RUSSIAN_STANDARD;
+
+    if( $this->payment_type_id == OrderPaymentType::BUY_ON_CREDIT )
+      return CreditSystem::BUY_ON_CREDIT;
+
+    return null;
+  }
+
   protected function beforeSave()
   {
-    /*    if( $this->order_id && $this->payment_type_id == $this->getPaymentSystemTypeId() && empty($this->payment_type_id) )
-          throw new CHttpException(500, 'Не задано обязательное свойство system_payment_type_id');*/
+    /*if( $this->order_id && $this->payment_type_id == $this->getPaymentSystemTypeId() && empty($this->payment_type_id) )
+        throw new CHttpException(500, 'Не задано обязательное свойство system_payment_type_id');*/
 
     return parent::beforeSave();
   }

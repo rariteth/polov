@@ -57,6 +57,7 @@ class Order extends FActiveRecord
     return array(
       array('phone', 'required', 'except' => 'fastOrder, market'),
       array('phone', 'required', 'on' => 'fastOrder'),
+      array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum, market_id', 'safe'),

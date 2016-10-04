@@ -41,7 +41,7 @@
           'productDummy' => '<div class="product product-dummy"></div>',
           'dataProvider' => new FArrayDataProvider($data, array(
             'pagination' => array(
-              'pageSize' => 10,
+              'pageSize' => 12,
             ))),
           'template' => '<div class="sort-block group">{pager}</div>{items}<div class="sort-block sort-block-bottom group normal-m"></div>',
           'itemView' => '/product/_product_block',

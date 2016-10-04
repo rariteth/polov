@@ -138,9 +138,17 @@
         <?php }?>
         <?php echo $this->compare->buttonAdd($model, null, array('class' => 'btn compare-btn'))?>
         <?php echo $this->favorite->buttonAdd($model, null, array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
+
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
-        <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>
+        <div class="ya-share2"
+             data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj"
+             data-title="<?php echo CHtml::encode($model->getHeader())?>"
+             data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
+             data-description="<?php echo CHtml::encode($model->content)?>"
+             data-limit="0">
+        </div>
+
       </div>
 
       <?php if( $model->getColorDataProvider()->totalItemCount ) {?>

@@ -83,4 +83,11 @@
        */?>
     </div>
   <?php }?>
+
+  <?php if( $model->payment->isCredit() ) {?>
+    Ссылки покупки в кредит:
+    <div><?php echo Yii::app()->credit->createUrl(CreditSystem::BUY_ON_CREDIT, $model->id, true);?></div>
+    <div><?php echo Yii::app()->credit->createUrl(CreditSystem::RUSSIAN_STANDARD, $model->id, true);?></div>
+  <?php }?>
+
 </div>

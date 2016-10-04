@@ -227,6 +227,11 @@ class FCollection extends FAbstractCollection
     return $ids;
   }
 
+  public function refresh()
+  {
+    $this->load();
+  }
+
   protected function update($reindexing = false)
   {
     if( $reindexing )

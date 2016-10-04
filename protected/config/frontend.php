@@ -12,7 +12,7 @@ return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
   'name' => 'sportiv.ru',
   'defaultController' => 'index',
-  'preload' => array('requestRedirect'),
+  'preload' => array('eventsManager', 'requestRedirect'),
 
   'aliases' => array(
     'backend' => $globalConfig->backendPath,
@@ -118,6 +118,10 @@ return array_merge_recursive(array(
       'class' => 'frontend.components.Meta',
     ),
 
+    'eventsManager' => array(
+      'class' => 'frontend.components.event.EventsManager',
+    ),
+
     'log' => array(
       'class' => 'CLogRouter',
       'enabled' => true,
@@ -156,17 +160,22 @@ return array_merge_recursive(array(
 
     'cackle' => array(
       'class' => 'ext.cackle.Cackle',
+    ),
+
+    'credit' => array(
+      'class' => 'frontend.extensions.creditSystem.CreditSystem',
     )
   ),
 
   'controllerMap' => array(
     'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
-    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController'
+    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
+    'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
   ),
 
   'params' => array(
     'mode' => 'frontend',
-    'salt' => 'random_salt',
+    'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
     'yandexSearchId' => '2193125'
   ),
 

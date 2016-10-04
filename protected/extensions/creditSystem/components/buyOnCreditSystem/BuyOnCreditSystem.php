@@ -1,0 +1,165 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+class BuyOnCreditSystem implements CreditSystemInterface
+{
+  /**
+   * @var BuyOnCreditConfig
+   */
+  protected $config;
+
+  /**
+   * @var PayableOrder
+   */
+  protected $payableOrder;
+
+  public function getName()
+  {
+    return $this->config->getName();
+  }
+
+  public function setConfig(AbstractCreditSystemConfig $config)
+  {
+    $this->config = $config;
+  }
+
+  public function setOrder(PayableOrder $order)
+  {
+    $this->payableOrder = $order;
+  }
+
+  public function render()
+  {
+    $preparedData = $this->prepareOrderData();
+    $jsonData = json_encode($preparedData);
+    $encodedData = base64_encode($jsonData);
+
+    $sign = $this->signMessage($encodedData, $this->config->getSecret());
+    $this->renderWidget($encodedData, $sign);
+
+    return '';
+  }
+
+  protected function prepareOrderData()
+  {
+    $orderData = [];
+    $orderData['partnerId'] = $this->config->getShopId();
+
+    $orderPrefix = $this->config->isDebug() ? 'test_order_' : 'order_';
+    $orderData['partnerOrderId'] = $orderPrefix.$this->payableOrder->getId();
+
+    if( $firstName = $this->payableOrder->getUserFirstName() )
+      $orderData['details']['firstName'] = $firstName;
+
+    $orderData['details']['email'] = $this->payableOrder->getUserEmail();
+    $orderData['details']['cellphone'] = $this->payableOrder->getUserPhone();
+
+    foreach($this->payableOrder->getProducts() as $product)
+    {
+      $orderData['items'][] = [
+        'title' => $product->getName(),
+        'category' => $product->getSection(),
+        'qty' => $product->getAmount(),
+        'price' => round($product->getPrice())
+      ];
+    }
+
+    return $orderData;
+  }
+
+  private function signMessage($message, $secretPhrase)
+  {
+    $message = $message.$secretPhrase;
+    $result = md5($message).sha1($message);
+    for($i = 0; $i < 1102; $i++)
+    {
+      $result = md5($result);
+    }
+
+    return $result;
+  }
+
+  public function renderWidget($data, $sign)
+  {
+    Yii::app()->getClientScript()->registerScriptFile($this->config->getUrl());
+
+    $scriptOpen = '
+      $("body").append(\'<div id="credit-popup" class="popup credit-popup"><a class="close" href=""></a><div class="h2">Заявка на кредит</div><div class="credit-content"></div></div>\');
+
+      $("#credit-popup .close").click(function(e) {
+       e.preventDefault();
+       $.overlayLoader(false, "credit-popup");
+      });
+
+       //отображаем результат
+       function setText(decision)
+       {
+          var result = "";
+
+          switch(decision) {
+            case "agr":
+              result = "Для дальнейших действий про кредиту</br>наш менеджер свяжется с Вами в ближайшее время.";
+            break;
+
+            case "ver":
+              result = "Для дальнейших действий про кредиту</br>наш менеджер свяжется с Вами в ближайшее время.";
+            break;
+
+            case "rej":
+              result = "К сожалению кредит не подтвержден,</br>наш менеджер свяжется с Вами в ближайшее время для подбора других способов оплаты.";
+            break;
+
+            case "escape":
+              result = "Вы не закончили оформление. С Вами свяжется менеджер для выбора другого метода оплаты!";
+            break;
+
+            case "deny":
+              result = "Вы отказывается от условий по кредиту. С Вами свяжется менеджер для выбора другого метода оплаты!";
+            break;
+
+            default:
+              result = null;
+            break;
+          }
+
+          if(result)
+          {
+            $("#credit-popup .credit-content").html(result);
+            $.overlayLoader(true, "credit-popup");
+          }
+        };
+
+        //оформление кредита
+        var formCredit = KVK.ui("form", {
+          order:"'.$data.'",
+          sign: "'.$sign.'",
+          type: "full"
+        });
+
+        //открываем форму
+        formCredit.open();
+
+        //получаем результат
+        formCredit.on("decision", function(form, decision) {
+          setText(decision);
+        });
+
+        //выход из заполнения формы
+        formCredit.on("escape", function(form, action) {
+          if(action == 1)
+            setText("escape");
+        });
+
+        //выход из заполнения формы
+        formCredit.on("deny", function(form) {
+          setText("deny");
+        });
+    ';
+
+    Yii::app()->getClientScript()->registerScript(__CLASS__.'#Script', $scriptOpen, CClientScript::POS_LOAD);
+  }
+}

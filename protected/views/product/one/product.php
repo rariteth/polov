@@ -138,9 +138,17 @@
         <?php }?>
         <?php echo $this->compare->buttonAdd($model, null, array('class' => 'btn compare-btn'))?>
         <?php echo $this->favorite->buttonAdd($model, null, array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
+
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
-        <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj" data-limit="0"></div>
+        <div class="ya-share2"
+             data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj"
+             data-title="<?php echo CHtml::encode($model->getHeader())?>"
+             data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
+             data-description="<?php echo CHtml::encode($model->content)?>"
+             data-limit="0">
+        </div>
+
       </div>
 
       <?php if( $model->getColorDataProvider()->totalItemCount ) {?>
@@ -171,43 +179,45 @@
 
 <?php $this->renderPartial('one/_tabs', $_data_)?>
 
-<div class="cheaper-popup">
-  <span class="cheaper-popup--close"></span>
+<?php /*if( $model->better_price ) { ?>
+  <div class="cheaper-popup">
+    <span class="cheaper-popup--close"></span>
 
-  <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот велосипед дешевле!</div>
-  <div class="s16 m15">
-    Подробная информация<br>
-    у наших консультантов.
+    <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот велосипед дешевле!</div>
+    <div class="s16 m15">
+      Подробная информация<br>
+      у наших консультантов.
+    </div>
+    <form class="cheaper-form" action="/" method="post">
+      <div class="form-row">
+        <div class="form-label">
+          <label for="cheaper-phone">Телефон</label>
+        </div>
+        <div class="form-field">
+          <input type="tel" class="inp" id="cheaper-phone">
+        </div>
+      </div>
+      <div class="form-submit">
+        <input type="submit" value="Жду звонка" class="btn blue-btn h33btn">
+      </div>
+    </form>
   </div>
-  <form class="cheaper-form" action="/" method="post">
-    <div class="form-row">
-      <div class="form-label">
-        <label for="cheaper-phone">Телефон</label>
-      </div>
-      <div class="form-field">
-        <input type="tel" class="inp" id="cheaper-phone">
-      </div>
-    </div>
-    <div class="form-submit">
-      <input type="submit" value="Жду звонка" class="btn blue-btn h33btn">
-    </div>
-  </form>
-</div>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    $(function() {
-      if ( IS_MOBILE_WIDTH() ) return;
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      $(function() {
+        if ( IS_MOBILE_WIDTH() ) return;
 
-      setTimeout(function() {
-        $('.cheaper-popup').fadeIn();
-      }, 20000);
+        setTimeout(function() {
+          $('.cheaper-popup').fadeIn();
+        }, 20000);
 
-      $('.cheaper-popup--close').click(function() {
-        $('.cheaper-popup').fadeOut();
+        $('.cheaper-popup--close').click(function() {
+          $('.cheaper-popup').fadeOut();
+        });
       });
     });
-  });
-</script>
+  </script>
+<?php } */?>
 
 <div class="popup delivery-calc-popup" id="delivery-calc-popup">
   <span class="popup--close js-popup-close"></span>

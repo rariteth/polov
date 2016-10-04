@@ -56,7 +56,9 @@ class CackleImportCommand extends CConsoleCommand
 
   public function sendComments()
   {
-    if( $data = $this->getCommentsModels() )
+    //$data = $this->getCommentsModels()
+    $data = CackleComment::model()->findAll();
+    if( $data )
     {
       foreach($data as $item)
         $this->sendComment($item, end($data) == $item);

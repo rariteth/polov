@@ -139,39 +139,5 @@
 <?php }?>
 
 <?php if( !empty($services) ) {?>
-  <div class="services-section">
-    <div class="wrapper">
-      <div class="h3 bb">Услуги</div>
-    </div>
-    <div class="wrapper level-1-paddings">
-      <div class="vitrine js-vitrine-swiper">
-        <?php foreach($services as $service) {?>
-          <div class="product">
-            <div class="product--icons"></div>
-            <a href="<?php echo $service->getUrl();?>" class="product--image">
-              <img class="animate-image js-lazy-load-img" src="/f/product/pre_khranenie_kartochka.jpg" data-src="<?php echo $service->getImage()->pre;?>" alt="<?php echo CHtml::encode($service->name);?>">
-              <noscript><img src="<?php echo $service->getImage()->pre;?>" alt="<?php echo CHtml::encode($service->name);?>" /></noscript>
-            </a>
-            <div class="product--name">
-              <a href="<?php echo $service->getUrl();?>"><?php echo $service->name;?></a>
-            </div>
-            <?php if( !empty($service->articul) ) {?>
-              <div class="product--article">арт. <?php echo $service->articul;?></div>
-            <?php }?>
-            <div class="product--price-block half-m">
-              <div class="price"><?php echo PriceHelper::price($service->getPrice(), ' <span class="currency">руб.</span>');?></div>
-            </div>
-            <div class="text-center">
-              <a  class="btn green-btn h33btn w142btn s20" href="<?php echo $service->getUrl();?>">Подробнее</a>
-            </div>
-          </div>
-        <?php }?>
-
-        <div class="product product-dummy"></div>
-        <div class="product product-dummy"></div>
-        <div class="product product-dummy"></div>
-        <div class="product product-dummy"></div>
-      </div>
-    </div>
-  </div>
+  <?php $this->renderPartial('/product/_services', array('services' => $services, 'buyButton' => false))?>
 <?php }?>

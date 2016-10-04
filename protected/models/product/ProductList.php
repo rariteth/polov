@@ -15,12 +15,11 @@ class ProductList extends BaseList
   public $parameterModel = 'ProductParameter';
 
   public static $sortingRange = array(
-    'popular_up' => 'dump DESC, IF(t.position=0, 1, 0), t.position DESC, IF(price=0, 1, 0), price ASC',
-    'popular_down' => 'dump DESC, IF(t.position=0, 1, 0), t.position ASC, IF(price=0, 1, 0), price ASC',
+    'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
     'price_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
     'price_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
-    'name_up' => 'dump DESC, name ASC',
-    'name_down' => 'dump DESC, name DESC',
+    'name_up' => 'name ASC',
+    'name_down' => 'name DESC',
     'available_up' => 'dump DESC',
     'available_down' => 'dump ASC',
   );

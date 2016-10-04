@@ -136,7 +136,7 @@
 <?php } ?>
 
 <?php $this->renderPartial('one/_video', ['videos' => $videos])?>
-<?php $this->renderPartial('one/_responses', ['model' => $model])?>
+<?php //$this->renderPartial('one/_responses', ['model' => $model])?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
   <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
@@ -155,4 +155,4 @@
   </section>
 <?php } ?>
 
-<?php $this->renderPartial('/product/_services', $_data_)?>
+<?php $this->renderPartial('/product/_services', array('services' => $services, 'buyButton' => true))?>

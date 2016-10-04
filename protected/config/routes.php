@@ -28,6 +28,7 @@ return array(
   //market
   'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
   'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
+  'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
 
   // compare
   'compare'           => array('compare/index',      'pattern' => 'compare'),

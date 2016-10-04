@@ -28,12 +28,10 @@ class MarketController extends FController
    */
   public function actionCart()
   {
-
     $json = file_get_contents("php://input");
-    //$json = '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"233550","feedCategoryId":"2707","offerName":"Велосипед Kross Lea F3 (2016)","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}}}}}';
+    //$json = '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","count":1},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}}}}';
 
-    $request = new \Yandex\Market\Partner\Models\PostCartRequest();
-    $request->fromJson($json);
+    $request = (new \Yandex\Market\Partner\Models\PostCartRequest())->fromJson($json);
 
     //Ответ магазина Маркету
     $cart = new \Yandex\Market\Partner\Models\CartResponse();
@@ -57,12 +55,15 @@ class MarketController extends FController
     foreach($request->getCart()->getItems() as $i )
     {
       $product = $this->getProductById($i->getOfferId());
+      if($product === false)
+        continue;
+
       $item = new \Yandex\Market\Partner\Models\Item();
       $deliveryOption = new \Yandex\Market\Partner\Models\DeliveryOption();
 
       if($product['delivery']['pickup']) {
         $deliveryOptions->add([
-          'id' => OrderDeliveryType::SELF_DELIVERY,
+          'id' => (string)OrderDeliveryType::SELF_DELIVERY,
           'type' => \Yandex\Market\Partner\PartnerClient::DELIVERY_TYPE_PICKUP,
           'serviceName' => 'Самовывоз из магазина',
           'price' => 0,
@@ -84,7 +85,7 @@ class MarketController extends FController
         $dateRange->setToDate(date( 'd-m-Y', strtotime('+4 day')));
       }
       $deliveryOptions->add([
-        'id' => OrderDeliveryType::DELIVERY_REGION,
+        'id' => (string)OrderDeliveryType::DELIVERY_REGION,
         'type' => \Yandex\Market\Partner\PartnerClient::DELIVERY_TYPE_DELIVERY,
         'serviceName' => (int)$product['delivery']['price'] === 0 ? 'Курьерская доставка бесплатно' : 'Курьерская доставка',
         'price' => $product['delivery']['price'],
@@ -120,18 +121,19 @@ class MarketController extends FController
   public function actionOrderAccept()
   {
     $json = file_get_contents("php://input");
-    $json = '{"order":{"id":940680,"fake":true,"currency":"RUR","delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}},"items":[{"feedId":325514,"offerId":"233550","feedCategoryId":"2707","offerName":"Велосипед Kross Lea F3 (2016)","price":28990,"count":1,"delivery":true}]}}';
+    //$json = '{"order":{"id":943035,"fake":true,"currency":"RUR","delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","id":"4","shopDeliveryId":"4","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}},"items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","price":26490,"count":1,"delivery":true},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","price":1190,"count":1,"delivery":true}]}}';
     $response = new \Yandex\Market\Partner\Models\PostOrderAcceptResponse();
     $request = new \Yandex\Market\Partner\Models\PostOrderAccept();
     $request->fromJson($json);
     $acceptOrder = new \Yandex\Market\Partner\Models\AcceptOrder();
 
-    $order = Order::model()->findByAttributes(['id' => $request->getOrder()->getId()]);
+    $order = Order::model()->findByAttributes(['market_id' => $request->getOrder()->getId()]);
     if(!$order)
       $order = new Order();
     $order->setScenario('market');
     $address = implode(' ', $request->getOrder()->getDelivery()->getAddress()->toArray());
     $order->setAttributes([
+      'market_id' => $request->getOrder()->getId(),
       'type' => 'market',
       'address' => $address,
     ]);
@@ -171,10 +173,21 @@ class MarketController extends FController
   public function actionOrderStatus()
   {
     $json = file_get_contents("php://input");
-    $request = new \Yandex\Market\Partner\Models\PostOrderStatus();
-    $request->fromJson($json);
-  }
+    //$json = '{"order":{"id":943035,"fake":true,"currency":"RUR","status":"PROCESSING","creationDate":"04-10-2016 17:53:42","itemsTotal":27680,"total":27680,"delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","id":"4","shopDeliveryId":"4","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016","reservedUntil":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1","recipient":"TEST SHOGO","phone":"+7 (953) 424-3567"}},"buyer":{"id":"ThWb0rOFvauAVZMPXiclUQ==","lastName":"SHOGO","firstName":"TEST","phone":"+7 (953) 424-3567","email":"magsportiv@yandex.ru"},"items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","price":26490,"count":1},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","price":1190,"count":1}]}}';
+    $request = (new \Yandex\Market\Partner\Models\PostOrderStatus())->fromJson($json);
 
+    $order = Order::model()->findByAttributes(['market_id' => $request->getOrder()->getId()]);
+    if(!$order)
+      throw new CHttpException(404, 'Заказ не найден');
+
+    $order->setScenario('market');
+
+    $user = $request->getOrder()->getBuyer();
+    $order->email = $user->getEmail();
+    $order->phone = $user->getPhone();
+    $order->name = $user->getLastName() . ' ' . $user->getFirstName();
+    $order->save();
+  }
 
   public function filterMarketAccessControl($filterChain)
   {

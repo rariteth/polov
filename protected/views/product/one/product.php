@@ -143,7 +143,7 @@
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
         <div class="ya-share2"
              data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj"
-             data-title="<?php echo echo CHtml::encode($model->getHeader())?>"
+             data-title="<?php echo CHtml::encode($model->getHeader())?>"
              data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
              data-description="<?php echo CHtml::encode($model->content)?>"
              data-limit="0">

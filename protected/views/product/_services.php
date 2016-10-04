@@ -33,8 +33,9 @@
                 </div>
               <?php }?>
 
-              <div class="service-dummy"></div>
-              <div class="service-dummy"></div>
+              <?php if( count($services) < 4 && count($services) > 6 ): ?>
+                <div class="service-dummy"></div>
+              <?php endif ?>
           </div>
         </div>
       </div>

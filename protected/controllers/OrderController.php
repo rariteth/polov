@@ -20,6 +20,7 @@ class OrderController extends FController
     {
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
+      $this->basket->refresh();
     }
     else
     {

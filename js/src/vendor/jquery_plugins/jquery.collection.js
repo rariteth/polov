@@ -37,10 +37,10 @@
       data[keyCollection] = options.data;
       data['action'] = options.action;
 
-      if( !$('#loader_ajax').is('show') )
-        $.mouseLoader(true);
-      else
+      if( $.isMouseLoaderActive() )
         return;
+
+      $.mouseLoader(true);
 
       if( settings.beforeAjaxScript !== undefined && settings.beforeAjaxScript(options.element, options.data, options.action) === false )
         return;

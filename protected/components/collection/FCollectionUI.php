@@ -472,6 +472,10 @@ class FCollectionUI extends FCollection
   {
     $this->registerScript("$('body').on('change', '.{$this->classAmount}', function(e){
       e.preventDefault();
+
+      if( $.isMouseLoaderActive() )
+        return false;
+
       var targetSelector = $(this).data('target-selector');
       var buttonSelector = $(this).data('button-selector');
       if( buttonSelector )

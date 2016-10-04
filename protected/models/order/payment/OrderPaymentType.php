@@ -22,7 +22,9 @@ class OrderPaymentType extends FActiveRecord
 
   const E_PAY = 3;
 
-  const RUSSIAN_STANDART = 5;
+  const BUY_ON_CREDIT = 4;
+
+  const RUSSIAN_STANDARD = 5;
 
   public function defaultScope()
   {
@@ -63,7 +65,7 @@ class OrderPaymentType extends FActiveRecord
     if( $controller = Yii::app()->controller )
     {
       if( $controller->basket->hasSpecialProducts() )
-        $criteria->compare('id', '<>'.self::RUSSIAN_STANDART);
+        $criteria->compare('id', '<>'.self::RUSSIAN_STANDARD);
     }
 
     return $this->findAll($criteria);

@@ -21,6 +21,8 @@
  * @property CAttributeCollection $params
  * @property FLocation $location
  * @property PromoManager $promo
+ * @property EventsManager $eventsManager
+ * @property CreditSystem $credit
  */
 class FApplication extends CWebApplication
 {

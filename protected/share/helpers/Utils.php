@@ -400,4 +400,20 @@ class Utils
 
     return $size;
   }
+
+  public static function encrypt($text, $key = 'defaultKey', $method = 'AES256')
+  {
+    return base64_encode(openssl_encrypt($text, $method, $key, false, self::getInitializationVector()));
+  }
+
+  public static function decrypt($text, $key = 'defaultKey', $method = 'AES256')
+  {
+    return openssl_decrypt(base64_decode($text), $method, $key, false, self::getInitializationVector());
+  }
+
+  private static function getInitializationVector()
+  {
+    $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';
+    return substr(md5($config['params']['salt']), 0, 16);
+  }
 }

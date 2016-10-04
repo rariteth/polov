@@ -2,6 +2,7 @@
 /**
  * @var ProductController $this
  * @var Product[] $services
+ * @var bool $buyButton
  */
  ?>
 <?php if( !empty($services) ) {?>
@@ -21,7 +22,13 @@
                     <div class="service--price">
                       <?php echo $service->notice;?> <span><?php echo PriceHelper::price($service->getPrice());?> руб.</span>
                     </div>
-                    <?php echo $this->basket->buttonAdd($service, array('Купить', 'В корзине'), array('class' => 'btn'));?>
+                    <?php if( isset($buyButton) && $buyButton ) { ?>
+                      <?php echo $this->basket->buttonAdd($service, array('Купить', 'В корзине'), array('class' => 'btn'));?>
+                    <?php } else { ?>
+                      <div class="text-center">
+                        <a class="btn h33btn w142btn s20" href="<?php echo $service->getUrl();?>">Подробнее</a>
+                      </div>
+                    <?php } ?>
                   </div>
                 </div>
               <?php }?>

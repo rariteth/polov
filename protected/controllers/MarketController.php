@@ -29,7 +29,7 @@ class MarketController extends FController
   public function actionCart()
   {
     $json = file_get_contents("php://input");
-    //$json = '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","count":1},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}}}}';
+    //$json = '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"167307","feedCategoryId":"2910","offerName":"Бандана Cube Multi Headband Blackline","count":1},{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","count":1},{"feedId":325514,"offerId":"229597","feedCategoryId":"2697","offerName":"Велосипед Cube Aim Pro 27,5 (2016)","count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","count":1},{"feedId":325514,"offerId":"112989","feedCategoryId":"2896","offerName":"Ботинки для беговых лыж Fischer Xc Comfort","count":1},{"feedId":325514,"offerId":"167403","feedCategoryId":"2910","offerName":"Бандана Buff Original","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}}}}';
 
     $request = (new \Yandex\Market\Partner\Models\PostCartRequest())->fromJson($json);
 
@@ -48,18 +48,28 @@ class MarketController extends FController
 
     //Опции доставки, доступные для корзины.
     $deliveryOptions = new \Yandex\Market\Partner\Models\DeliveryOptions();
-
     $items = new \Yandex\Market\Partner\Models\Items();
 
     /** @var \Yandex\Market\Partner\Models\Item $i */
-    foreach($request->getCart()->getItems() as $i )
+    foreach($request->getCart()->getItems() as $key => $i )
     {
       $product = $this->getProductById($i->getOfferId());
       if($product === false)
         continue;
 
-      $item = new \Yandex\Market\Partner\Models\Item();
-      $deliveryOption = new \Yandex\Market\Partner\Models\DeliveryOption();
+      $items->add([
+        'feedId' => (int)$i->getFeedId(),
+        'offerId' => $product['id'],
+        'price' => (int)$product['price'],
+        'offerName' => $i->getOfferName(),
+        'count' => $product['totalAmount'],
+        'delivery' => true,
+      ]);
+
+      //Информацию о доставке добавляем только 1 раз
+      //По-хорошему вынести это в отдельный OrderDeliveryCalc
+      if($deliveryOptions->count() > 0)
+        continue;
 
       if($product['delivery']['pickup']) {
         $deliveryOptions->add([
@@ -90,15 +100,6 @@ class MarketController extends FController
         'serviceName' => (int)$product['delivery']['price'] === 0 ? 'Курьерская доставка бесплатно' : 'Курьерская доставка',
         'price' => $product['delivery']['price'],
         'dates' => $dateRange,
-      ]);
-
-      $items->add([
-        'feedId' => (int)$i->getFeedId(),
-        'offerId' => $product['id'],
-        'price' => (int)$product['price'],
-        'offerName' => $i->getOfferName(),
-        'count' => $product['totalAmount'],
-        'delivery' => true,
       ]);
     }
 
@@ -173,20 +174,23 @@ class MarketController extends FController
   public function actionOrderStatus()
   {
     $json = file_get_contents("php://input");
-    //$json = '{"order":{"id":943035,"fake":true,"currency":"RUR","status":"PROCESSING","creationDate":"04-10-2016 17:53:42","itemsTotal":27680,"total":27680,"delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","id":"4","shopDeliveryId":"4","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016","reservedUntil":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1","recipient":"TEST SHOGO","phone":"+7 (953) 424-3567"}},"buyer":{"id":"ThWb0rOFvauAVZMPXiclUQ==","lastName":"SHOGO","firstName":"TEST","phone":"+7 (953) 424-3567","email":"magsportiv@yandex.ru"},"items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","price":26490,"count":1},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","price":1190,"count":1}]}}';
+    //$json = '{"order":{"id":945705,"fake":true,"currency":"RUR","status":"PROCESSING","creationDate":"05-10-2016 10:48:33","itemsTotal":31980,"total":32380,"delivery":{"type":"DELIVERY","price":400,"serviceName":"Курьерская доставка","id":"4","shopDeliveryId":"4","dates":{"fromDate":"07-10-2016","toDate":"09-10-2016","reservedUntil":"09-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"SHOGO ","house":"1","block":"1","entrance":"4","floor":"3","apartment":"803","recipient":"TEST SHOGO","phone":"+7 (953) 424-3567"}},"buyer":{"id":"ThWb0rOFvauAVZMPXiclUQ==","lastName":"SHOGO","firstName":"TEST","phone":"+7 (953) 424-3567","email":"magsportiv@yandex.ru"},"items":[{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","price":3990,"count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","price":27990,"count":1}],"notes":"эйяфьядлайёкюдль"}}';
     $request = (new \Yandex\Market\Partner\Models\PostOrderStatus())->fromJson($json);
 
-    $order = Order::model()->findByAttributes(['market_id' => $request->getOrder()->getId()]);
+    $user = $request->getOrder()->getBuyer();
+    $order = (new DaoOrder())->getOrderByAttribute(['market_id' => $request->getOrder()->getId()]);
+
     if(!$order)
       throw new CHttpException(404, 'Заказ не найден');
 
-    $order->setScenario('market');
+    $data = [
+      'email' => $user->getEmail(),
+      'phone' => $user->getPhone(),
+      'name' => $user->getLastName() . ' ' . $user->getFirstName(),
+      'status_export' => 'wait',
+    ];
 
-    $user = $request->getOrder()->getBuyer();
-    $order->email = $user->getEmail();
-    $order->phone = $user->getPhone();
-    $order->name = $user->getLastName() . ' ' . $user->getFirstName();
-    $order->save();
+    (new DaoOrder())->updateOrder($data, $order['id']);
   }
 
   public function filterMarketAccessControl($filterChain)
@@ -208,7 +212,7 @@ class MarketController extends FController
     $product = Yii::app()->db->createCommand()
       ->select('*')
       ->from('{{product}}')
-      ->where('id = :id', [':id' => $id])
+      ->where('id = :id AND price > 0 AND dump = 1', [':id' => $id])
       ->queryRow();
     if(empty($product))
       return false;

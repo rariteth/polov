@@ -9,6 +9,7 @@
  * @method static BOrder model(string $class = __CLASS__)
  *
  * @property integer $id
+ * @property integer $market_id
  * @property integer $user_id
  * @property string $name
  * @property string $email
@@ -70,7 +71,7 @@ class BOrder extends BActiveRecord
       array('sum', 'numerical'),
       array('order_comment', 'safe'),
 
-      array('id, type, sum, date_create_from, date_create_to, user_id, userProfile', 'safe', 'on' => 'search'),
+      array('id, market_id, type, sum, date_create_from, date_create_to, user_id, userProfile', 'safe', 'on' => 'search'),
     );
   }
 

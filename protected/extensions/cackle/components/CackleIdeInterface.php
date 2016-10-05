@@ -8,8 +8,8 @@
  */
 
 /**
- * Interface CackleResponseReviews
- * @property CackleResponseReview[] $content
+ * Interface CackleReviewsInterface
+ * @property CackleReviewInterface[] $content
  * @property integer $size
  * @property integer $number
  * @property array $sort
@@ -18,41 +18,39 @@
  * @property boolean $firstPage
  * @property boolean $lastPage
  */
-interface CackleResponseReviews
+interface CackleReviewsInterface
 {
 }
 
 /**
- * Interface CackleResponseReview
+ * Interface CackleReviewInterface
  * @property integer $id
  * @property integer $siteId
  * @property integer $scoreId
  * @property integer $sum
  * @property integer $count
  * @property integer $stars
+ * @property integer $up
+ * @property integer $down
  * @property string $dignity
  * @property string $lack
  * @property string $comment
- * @property string $title
- * @property string $url
- * @property CackleResponseAuthor $author
- * @property CackleAnonym $anonym
+ * @property CackleAuthorInterface $author
+ * @property CackleAnonymInterface $anonym
  * @property string $ip
- * @property integer $rating
- * @property integer $nrating
  * @property integer $created
  * @property string $modified
  * @property string $status
- * @property string $channel
+ * @property CackleChanelInterface $chan
  */
-interface CackleResponseReview
+interface CackleReviewInterface
 {
 
 }
 
 
 /**
- * Interface CackleResponseAuthor
+ * Interface CackleAuthorInterface
  * @property integer $id
  * @property string|null $email
  * @property string $name
@@ -68,28 +66,28 @@ interface CackleResponseReview
  * @property boolean $signature
  * @property boolean $avatarSrc
  */
-interface CackleResponseAuthor
+interface CackleAuthorInterface
 {
 
 }
 
 
 /**
- * Interface CackleAnonym
+ * Interface CackleAnonymInterface
  * @property integer $id
  * @property string $name
  * @property string $email
  * @property string $hash
  */
-interface CackleAnonym
+interface CackleAnonymInterface
 {
 
 }
 
 
 /**
- * Interface CackleResponseComments
- * @property CackleResponseComment[] $content
+ * Interface CackleCommentsInterface
+ * @property CackleCommentInterface[] $content
  * @property integer $size
  * @property integer $number
  * @property array $sort
@@ -98,31 +96,43 @@ interface CackleAnonym
  * @property boolean $firstPage
  * @property boolean $lastPage
  */
-interface CackleResponseComments
+interface CackleCommentsInterface
 {
 
 }
 
 /**
- * Interface CackleResponseComment
+ * Interface CackleCommentInterface
  * @property integer $id
  * @property integer $siteId
  * @property integer $siteForumId
  * @property integer $sitePageId
- * @property string $url
- * @property string $title
- * @property string $channel
+ * @property CackleChanelInterface $chan
  * @property string $message
  * @property integer $rating
  * @property string $status
  * @property integer $created
- * @property CackleResponseAuthor $author
- * @property CackleAnonym $anonym
+ * @property CackleAuthorInterface $author
+ * @property CackleAnonymInterface $anonym
  * @property string $ip
  * @property string $userAgent
  * @property string $modified
  */
-interface CackleResponseComment
+interface CackleCommentInterface
+{
+
+}
+
+/**
+ * Interface CackleChanelInterface
+ * @property integer $id
+ * @property string $channel
+ * @property string $url
+ * @property string $title
+ * @property string $ip
+ * @property integer $modified
+ */
+interface CackleChanelInterface
 {
 
 }

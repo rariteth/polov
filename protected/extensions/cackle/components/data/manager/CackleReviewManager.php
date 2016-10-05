@@ -25,18 +25,21 @@ class CackleReviewManager extends CackleAbstractManager implements CackleManager
 
   /**
    * @param CackleReview|FActiveRecord $review
-   * @param $item
+   * @param CackleReviewInterface $item
    *
    * @throws CHttpException
    */
   protected function save(FActiveRecord $review, $item)
   {
     $review->id = $item->id;
-    $review->url = $item->url;
-    $review->channel = $item->channel;
+    $review->url = $item->chan->url;
+    $review->channel = $item->chan->channel;
     $review->dignity = $item->dignity;
     $review->lack = $item->lack;
     $review->comment = $item->comment;
+    $review->like = $item->up;
+    $review->dislike = $item->down;
+
     $review->date = date('Y-m-d H:i:s', $item->created / 1000);
 
     if( isset($item->author) )
@@ -47,13 +50,15 @@ class CackleReviewManager extends CackleAbstractManager implements CackleManager
     }
     else if( isset($item->anonym) )
     {
-      $review->author = $item->anonym->name;
-      $review->email = isset($item->anonym->email) ? $item->anonym->email : null;
+      if( isset($item->anonym->name) )
+        $review->author = $item->anonym->name;
+
+      if( isset($item->anonym->email) )
+        $review->email = $item->anonym->email;
     }
 
     $review->ip = $item->ip;
     $review->stars = $item->stars;
-    $review->rating = $item->rating;
     $review->status = $item->status;
     $review->modified = $item->modified;
 

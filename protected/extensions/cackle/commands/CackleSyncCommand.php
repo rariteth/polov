@@ -9,8 +9,11 @@
 Yii::import('frontend.components.ar.*');
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.*');
-Yii::import('ext.cackle.*');
+
+Yii::import('ext.cackle.models.*');
 Yii::import('ext.cackle.components.*');
+Yii::import('ext.cackle.components.api.*');
+Yii::import('ext.cackle.components.data.manager.*');
 
 class CackleSyncCommand extends CConsoleCommand
 {

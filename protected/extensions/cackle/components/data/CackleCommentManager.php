@@ -31,12 +31,12 @@ class CackleCommentManager extends CackleAbstractManager implements CackleManage
   }
 
   /**
-   * @param CackleComment|FActiveRecord $comment
+   * @param CackleComment|CActiveRecord $comment
    * @param CackleCommentInterface $item
    *
    * @throws CHttpException
    */
-  protected function save(FActiveRecord $comment, $item)
+  protected function save(CActiveRecord $comment, $item)
   {
     $comment->id = $item->id;
 

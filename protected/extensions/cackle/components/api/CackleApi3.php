@@ -33,19 +33,14 @@ class CackleApi3
     }
   }
 
-  /**
-   * @param string $reviews
-   *
-   * @return mixed
-   */
   public function exportReviews($reviews)
   {
-    return $this->exportData($this->exportReviewsUrl, ['reviews' => $reviews]);
+    $this->exportData($this->exportReviewsUrl, ['reviews' => $reviews]);
   }
 
   public function exportComments($comments)
   {
-    return $this->exportData($this->exportCommentsUrl, ['comments' => $comments]);
+    $this->exportData($this->exportCommentsUrl, ['comments' => $comments]);
   }
 
   private function exportData($url, $data)
@@ -57,8 +52,13 @@ class CackleApi3
     );
 
     $params = CMap::mergeArray($params, $data);
+    $json = $this->sendPostData($url, $params);
+    $response = CJSON::decode($json);
 
-    return $this->sendPostData($url, $params);
+    if( isset($response['responseApi']['status']) && $response['responseApi']['status'] != 'ok' )
+    {
+      throw new RuntimeException(500, $json);
+    }
   }
 
   private function sendPostData($url, $data, $header = ["Content-type" => "multipart/form-data; charset='utf-8'"])

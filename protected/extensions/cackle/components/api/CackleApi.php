@@ -12,8 +12,6 @@ class CackleApi
 
   protected $reviewsUrl = 'http://cackle.me/api/2.0/review/list.json';
 
-  protected $importCommentsUrl = 'http://import.cackle.me/api/import-wordpress-comments';
-
   protected $siteId;
 
   protected $accountApiKey;

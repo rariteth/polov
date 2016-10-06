@@ -55,14 +55,14 @@ abstract class CackleAbstractManager
   }
 
   /**
-   * @return FActiveRecord
+   * @return CActiveRecord
    */
   abstract protected function getModel();
 
   /**
-   * @return FActiveRecord
+   * @return CActiveRecord
    */
   abstract protected function getNewModel();
 
-  abstract protected  function save(FActiveRecord $comment, $item);
+  abstract protected  function save(CActiveRecord $comment, $item);
 } 

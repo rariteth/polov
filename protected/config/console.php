@@ -53,11 +53,8 @@ $config['commandMap'] = array(
     'class' => 'system.cli.commands.MigrateCommand',
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
   ),
-  'cacklesync' => array(
-    'class' => 'frontend.extensions.cackle.commands.CackleSyncCommand',
-  ),
-  'cackleexport' => array(
-    'class' => 'frontend.extensions.cackle.commands.CackleExportCommand',
+  'cackle' => array(
+    'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
 );
 

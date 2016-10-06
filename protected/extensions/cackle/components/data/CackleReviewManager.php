@@ -24,12 +24,12 @@ class CackleReviewManager extends CackleAbstractManager implements CackleManager
   }
 
   /**
-   * @param CackleReview|FActiveRecord $review
+   * @param CackleReview|CActiveRecord $review
    * @param CackleReviewInterface $item
    *
    * @throws CHttpException
    */
-  protected function save(FActiveRecord $review, $item)
+  protected function save(CActiveRecord $review, $item)
   {
     $review->id = $item->id;
     $review->url = $item->chan->url;
@@ -39,7 +39,6 @@ class CackleReviewManager extends CackleAbstractManager implements CackleManager
     $review->comment = $item->comment;
     $review->like = $item->up;
     $review->dislike = $item->down;
-
     $review->date = date('Y-m-d H:i:s', $item->created / 1000);
 
     if( isset($item->author) )

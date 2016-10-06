@@ -8,7 +8,7 @@
  */
 Yii::import('frontend.extensions.cackle.models.*');
 Yii::import('frontend.extensions.cackle.components.*');
-Yii::import('frontend.extensions.cackle.components.data.manager.*');
+Yii::import('frontend.extensions.cackle.components.data.*');
 
 class Cackle extends CApplicationComponent
 {

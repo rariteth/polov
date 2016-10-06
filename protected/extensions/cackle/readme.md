@@ -30,19 +30,25 @@
 
     $config['commandMap'] = array(
       ....
-      'cacklesync' => array(
-        'class' => 'frontend.extensions.cackle.commands.CackleSyncCommand',
+      'cackle' => array(
+        'class' => 'frontend.extensions.cackle.commands.CackleCommand',
       ),
       ....
     );
 
     команда по новой импортирует все записи:
-      protected/yiic cacklesync --mode=clear
+      protected/yiic cackle sync --mode=clear
 
     команды обновляют только измененные:
-      protected/yiic cacklesync --mode=update
+      protected/yiic cackle sync --mode=update
     или
-      protected/yiic cacklesync
+      protected/yiic cackle sync
+
+    команда экспоитирует все коментарии в cackle:
+      protected/yiic cackle export --t=comments
+
+    команда экспоитирует все отзывы в cackle:
+      protected/yiic cackle export --t=reviews
 
 5) Прописываем команду обновления в cron
-  0 4 */1 * * /usr/local/bin/php /usr/www/проект/html/protected/yiic cacklesync 1>/dev/null
+  0 4 */1 * * /usr/local/bin/php /usr/www/проект/html/protected/yiic cackle sync 1>/dev/null

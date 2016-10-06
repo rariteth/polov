@@ -6,27 +6,21 @@
  * @license http://argilla.ru/LICENSE
  * @package
  */
-Yii::import('frontend.components.ar.*');
+Yii::import('ext.cackle.models.*');
+Yii::import('ext.cackle.components.export.*');
+
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.*');
 
 Yii::import('ext.cackle.models.*');
 Yii::import('ext.cackle.components.*');
 Yii::import('ext.cackle.components.api.*');
-Yii::import('ext.cackle.components.data.export.*');
+Yii::import('ext.cackle.components.data.*');
 
-
-class CackleExportCommand extends LoggingCommand
+class CackleCommand extends LoggingCommand
 {
-  /**
-   * @var CackleApi3 $api
-   */
-  private $api;
-
-  public function actionIndex($t)
+  public function actionExport($t)
   {
-    $this->api = new CackleApi3();
-
     switch($t)
     {
       case 'reviews':
@@ -42,22 +36,35 @@ class CackleExportCommand extends LoggingCommand
     }
   }
 
+  public function actionSync($mode = 'update')
+  {
+    $cackleReviews = new CackleSync(new CackleReviewManager());
+    $cackleComments = new CackleSync(new CackleCommentManager());
+
+    if( $mode === 'clear' )
+    {
+      if( !$this->confirm("Вы дейстивительно хотите очистить данные?".PHP_EOL."Все текущие записи будут потеряны!") )
+        return;
+
+      $cackleReviews->create();
+      $cackleComments->create();
+    }
+    else
+    {
+      $cackleReviews->update();
+      $cackleComments->update();
+    }
+  }
+
   protected function reviewsExport()
   {
     $this->logger->log('Экспорт отзывов');
 
+    $export = new ReviewExport($this->logger);
     $criteria = new CDbCriteria();
 
     $reviews = CackleReview::model()->findAll($criteria);
-    foreach($reviews as $review)
-    {
-      $export = new ReviewExport();
-      $export->addReview($review);
-      $json = $this->api->exportReviews($export->getJson());
-      $result = CJSON::decode($json);
-      $this->logger->log(Arr::arrayToString($result));
-      sleep(5);
-    }
+    $export->export($reviews);
 
     $this->logger->log('Экспорт завершен');
   }
@@ -67,21 +74,11 @@ class CackleExportCommand extends LoggingCommand
     $this->logger->log('Экспорт коментариев');
 
     $criteria = new CDbCriteria();
-    $criteria->limit = 5;
+    $comments = CackleComment::model()->findAll($criteria);
 
-    $reviews = CackleComment::model()->findAll($criteria);
-    foreach($reviews as $review)
-    {
-      $export = new CommentExport();
-      $export->addComment($review);
-      $json = $this->api->exportComments($export->getJson());
-      $result = CJSON::decode($json);
-      $this->logger->log(Arr::arrayToString($result));
-      sleep(5);
-    }
+    $export = new CommentExport($this->logger);
+    $export->export($comments);
 
     $this->logger->log('Экспорт завершен');
-
-    echo 'Пока не реализовано'.PHP_EOL;
   }
 }

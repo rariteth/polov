@@ -32,11 +32,6 @@ class SimpleWriter extends AbstractWriter
 
   protected function writeItem(array $itemData)
   {
-    $this->saveAssociation($itemData);
-  }
-
-  protected function saveAssociation($itemData)
-  {
     $this->insertor->addAttributes($itemData);
     $this->insertor->save();
   }

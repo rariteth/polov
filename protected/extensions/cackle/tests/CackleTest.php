@@ -6,7 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package 
  */
-Yii::import('ext.cackle.models.*');
+Yii::import('frontend.extensions.cackle.*');
+Yii::import('frontend.extensions.cackle.models.*');
 
 class CackleTest extends CTestCase
 {

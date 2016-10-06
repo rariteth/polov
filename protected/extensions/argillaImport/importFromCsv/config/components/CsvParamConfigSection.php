@@ -13,6 +13,10 @@ class CsvParamConfigSection extends AbstractConfigSection
     foreach($parameterConfigAttributes as $key => $value)
     {
       $index = array_search($key, $this->header);
+
+      if( $index === false  )
+        continue;
+
       $preparedAttributes[$index] = ParamContainer::createByString($value, $key);
     }
 

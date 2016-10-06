@@ -94,6 +94,9 @@ class GlobalConfig
 
   protected function setPsrAutoloader()
   {
+    if(!file_exists($this->rootPath . '/vendor/autoload.php'))
+      throw new Exception('Файл autoload.php не найден. Необходимо выполнить composer install');
+
     $this->loader = require_once($this->rootPath . '/vendor/autoload.php');
   }
 }

@@ -10,6 +10,7 @@
  * Class Order
  * @method static Order model(string $className = __CLASS__)
  * @property integer $id
+ * @property integer $market_id
  * @property integer $user_id
  * @property string $name
  * @property string $email
@@ -54,14 +55,14 @@ class Order extends FActiveRecord
   public function rules()
   {
     return array(
-      array('phone', 'required', 'except' => 'fastOrder'),
+      array('phone', 'required', 'except' => 'fastOrder, market'),
       array('phone', 'required', 'on' => 'fastOrder'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
-      array('sum', 'safe'),
+      array('sum, market_id', 'safe'),
 
-      array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder', 'message' => 'Необходимо принять пользовательское соглашение'),
+      array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
       array('agreementConfirmed', 'numerical', 'integerOnly' => true)
     );
   }

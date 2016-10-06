@@ -191,6 +191,12 @@ class FCollectionElementBehavior extends CBehavior
     return isset($this->collectionElement) ? $this->collectionElement->amount : 1;
   }
 
+  public function setCollectionAmount($amount)
+  {
+    if(isset($this->collectionElement))
+      $this->collectionElement->amount = $amount;
+  }
+
   protected function setCollectionElement($link)
   {
     $this->collectionElement = $link;

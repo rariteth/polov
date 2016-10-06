@@ -8,7 +8,13 @@ class SportivHelper
 {
   const PARTITION_ID_BIKES = 1;
 
+  const PARTITION_ID_ACTIVE = 2;
+
+  const PARTITION_ID_TOURISM = 3;
+
   const PARTITION_ID_FITNESS = 4;
+
+  const PARTITION_ID_WINTER = 5;
 
   //Самокаты и беговелы
   const SECTION_ID_BEGOVEL = 1;

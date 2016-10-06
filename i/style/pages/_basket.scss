@@ -316,6 +316,26 @@
     }
   }
 
+  .radio-field {
+    position: relative;
+    height: 60px;
+
+    label {
+      position: static;
+
+      &:before {
+        top: 50%;
+      }
+
+      .js-overlay {
+        @include size(32px);
+        @include position(absolute, 2px -40px null null);
+        font-size: 0;
+        background: url(/i/icon-question.png) no-repeat 50% #dadada;
+      }
+    }
+  }
+
   .address-field {
     max-width: 640px;
 

@@ -31,7 +31,7 @@
     $config['commandMap'] = array(
       ....
       'cacklesync' => array(
-        'class' => 'frontend.extensions.cackle.CackleSyncCommand',
+        'class' => 'frontend.extensions.cackle.commands.CackleSyncCommand',
       ),
       ....
     );

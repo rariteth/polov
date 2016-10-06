@@ -52,7 +52,7 @@ final class CackleSync
 
   /**
    * @param CackleManagerInterface $manager
-   * @param CackleResponseReview[] $items
+   * @param CackleReviewInterface[] $items
    * @param array $idsForUpdate
    */
   protected function saveItems($manager, array $items, $idsForUpdate = array())

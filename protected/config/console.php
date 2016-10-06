@@ -54,10 +54,10 @@ $config['commandMap'] = array(
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
   ),
   'cacklesync' => array(
-    'class' => 'frontend.extensions.cackle.CackleSyncCommand',
+    'class' => 'frontend.extensions.cackle.commands.CackleSyncCommand',
   ),
-  'cackleimport' => array(
-    'class' => 'frontend.extensions.cackle.CackleImportCommand',
+  'cackleexport' => array(
+    'class' => 'frontend.extensions.cackle.commands.CackleExportCommand',
   ),
 );
 

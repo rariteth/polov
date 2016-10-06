@@ -23,6 +23,7 @@
  * @property PromoManager $promo
  * @property EventsManager $eventsManager
  * @property CreditSystem $credit
+ * @property Cackle $cackle
  */
 class FApplication extends CWebApplication
 {

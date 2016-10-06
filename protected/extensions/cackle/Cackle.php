@@ -6,8 +6,9 @@
  * @license http://argilla.ru/LICENSE
  * @package 
  */
-Yii::import('ext.cackle.models.*');
-Yii::import('ext.cackle.*');
+Yii::import('frontend.extensions.cackle.models.*');
+Yii::import('frontend.extensions.cackle.components.*');
+Yii::import('frontend.extensions.cackle.components.data.manager.*');
 
 class Cackle extends CApplicationComponent
 {

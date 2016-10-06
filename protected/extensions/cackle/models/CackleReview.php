@@ -20,7 +20,9 @@
  * @property string $ip
  * @property string $status
  * @property integer $stars
- * @property integer $rating
+ * @property integer $like
+ * @property integer $dislike
+ * @property integer $recommended
  * @property integer $modified
  */
 class CackleReview extends FActiveRecord
@@ -31,7 +33,7 @@ class CackleReview extends FActiveRecord
   {
     return array(
       array('channel', 'required'),
-      array('stars, rating, modified', 'numerical', 'integerOnly' => true),
+      array('stars, modified, like, dislike, recommended', 'numerical', 'integerOnly' => true),
       array('author, email, avatar, avatar, status, ip', 'length', 'max' => 255),
       array('date, comment, dignity, lack, comment', 'safe'),
     );

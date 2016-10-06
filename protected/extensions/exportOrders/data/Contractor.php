@@ -22,21 +22,18 @@ class Contractor
   public function __construct($data)
   {
     $this->id = $data['user_id'];
-
     $this->name = $data['name'];
     $this->fullName = $data['name'];
-
     $this->email = $data['email'];
-
-    //$this->phone = $data['phone'];
-    $this->phone = '8(123)456-78-90';
+    $this->phone = $data['phone'];
+    //$this->phone = '8(123)456-78-90';
 
   $this->address = $data['address'];
   }
 
   public function getId()
   {
-    return '1#admin#Отдел Тест';
+    //return '1#admin#Отдел Тест';
 
     if( !empty($this->id) )
       return $this->id;

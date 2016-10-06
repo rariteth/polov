@@ -39,7 +39,7 @@ class ExportOrderController extends FController
 
   public function actionIndex()
   {
-    $this->logger = new FileLogManager('export_orders', true, false);
+    $this->logger = new FileLogManager('export_orders.log', true, false);
     $this->logger->showLog = false;
 
     try

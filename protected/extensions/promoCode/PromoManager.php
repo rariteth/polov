@@ -63,6 +63,10 @@ class PromoManager extends CApplicationComponent
     if( empty($this->promoCode) )
       return 0;
 
+    // Для продуктов со спец ценой промопод не действует
+    if( !empty($product->special_price) )
+      return 0;
+
     return $this->promoCode->getDiscount($product);
   }
 

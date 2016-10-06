@@ -8,6 +8,7 @@
  * @var FArrayDataProvider $dataProvider
  */
 ?>
+
 <div class="wrapper">
   <div class="half-m">
     <?php $this->renderPartial('/_breadcrumbs');?>
@@ -15,6 +16,7 @@
 
   <h1 class="h1 bb normal-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
   <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
+  <?php // $this->renderPartial('_tag_nav');?>
 </div>
 
 <div class="wrapper">

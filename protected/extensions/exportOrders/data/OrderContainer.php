@@ -72,6 +72,9 @@ class OrderContainer
 
   protected $fastOrder;
 
+  /**
+   * @var Contractor
+   */
   protected $contractor;
 
   public function __construct(array $data)
@@ -107,7 +110,7 @@ class OrderContainer
 
     $this->deliveryType = $type['name'];
     $this->deliveryCode = '';
-    $this->deliveryAddress = $this->getContractor()->address;
+    $this->deliveryAddress = $deliveryData[$this->id]['address'];
   }
 
   public function setPaymentData(&$paymentData, &$paymentTypeData)

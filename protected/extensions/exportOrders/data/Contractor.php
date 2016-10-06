@@ -27,8 +27,7 @@ class Contractor
     $this->email = $data['email'];
     $this->phone = $data['phone'];
     //$this->phone = '8(123)456-78-90';
-
-  $this->address = $data['address'];
+    $this->address = $data['address'];
   }
 
   public function getId()

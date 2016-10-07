@@ -26,7 +26,6 @@
             ));
           ?>
         </div>
-
         <?php $this->renderPartial('first_step_elements/_gifts', $_data_);?>
       </div>
     </div>

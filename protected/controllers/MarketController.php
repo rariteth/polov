@@ -4,6 +4,7 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
 
+use \Yandex\Market\Partner\Models\PostOrderAccept;
 use \Yandex\Market\Partner\Models\Region as MarketRegion;
 use SportivHelper as h;
 
@@ -203,6 +204,54 @@ class MarketController extends FController
       throw new CHttpException(400,Yii::t('yii','Your request is invalid.'));
 
     $filterChain->run();
+  }
+
+  /**
+   * @param integer $marketId
+   * @param \Yandex\Market\Partner\Models\Items $items
+   * @param \Yandex\Market\Partner\Models\Address $address
+   * @param \Yandex\Market\Partner\Models\Buyer $buyer
+   * @return bool
+   */
+  protected function saveOrder($marketId, $items, $address = null, $buyer = null)
+  {
+    $this->basket->clear();
+
+
+    $order = new Order();
+    $order->setScenario('market');
+    $order->setAttributes([
+      'market_id' => $marketId,
+      'type' => 'market',
+      'status_export' => 'exported',
+    ]);
+
+    foreach($items as $item)
+    {
+      $model = Product::model()->with('offerRelations')->findByPk($item->getOfferId());
+      $offers = array_filter($model->offerRelations, function($offer) use ($item){
+        return $offer->price == $item->getPrice();
+      });
+      $offer = empty($offers) ? $model : reset($offers);
+      $offer->collectionElement->setCollectionAmount($item->getCount());
+      $this->basket->add($offer);
+    }
+
+    if($buyer)
+    {
+      $order->setAttributes([
+        'email' => $buyer->getEmail(),
+        'phone' => $buyer->getPhone(),
+        'name' => $buyer->getLastName() . ' ' . $buyer->getFirstName(),
+      ]);
+    }
+    if($address)
+    {
+      $order->setAttributes([
+        'address' => implode(' ', $address->toArray()),
+      ]);
+    }
+    return $order->save();
   }
 
   protected function getProductById($id)

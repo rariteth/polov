@@ -15,9 +15,9 @@ class ReviewExport extends AbstractCackleExport
     $data = [
       'id' => $model->id,
       'star' => $model->stars,
-      'pros' => $model->dignity,
-      'cons' => $model->lack,
-      'comment' => $model->comment,
+      'pros' => $this->clearContent($model->dignity),
+      'cons' => $this->clearContent($model->lack),
+      'comment' => $this->clearContent($model->comment),
       'recom' => $model->recommended ? 'true' : 'false',
       'up' => $model->like,
       'down' => $model->dislike,

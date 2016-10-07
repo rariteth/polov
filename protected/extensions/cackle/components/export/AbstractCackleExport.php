@@ -124,4 +124,12 @@ abstract class AbstractCackleExport
   {
     return round(DateTime::createFromFormat('Y-m-d H:i:s', $date)->getTimestamp() * 1000);
   }
+
+  protected function clearContent($string)
+  {
+    $string = ViewHelper::brToEndLine($string);
+    $string = strip_tags($string);
+
+    return $string;
+  }
 }

@@ -9,6 +9,11 @@ class ViewHelper
 {
   static $imageSizeCache;
 
+  public static function brToEndLine($string, $endLine = "\r\n")
+  {
+    return preg_replace('/(<\s*br\s*\/?>)/i', $endLine, $string);
+  }
+
   /**
    * Формат задание продуктов {products:1,2,4,6}
    * Формат задание продуктов {productGroups:1,2}

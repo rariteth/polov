@@ -57,7 +57,7 @@ class CackleApi3
 
     if( isset($response['responseApi']['status']) && $response['responseApi']['status'] != 'ok' )
     {
-      throw new RuntimeException(500, $json);
+      throw new RuntimeException($json);
     }
   }
 

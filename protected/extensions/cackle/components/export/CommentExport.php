@@ -14,7 +14,7 @@ class CommentExport extends AbstractCackleExport
   {
     $data = [
       'id' => $model->id,
-      'msg' => $model->comment,
+      'msg' => $this->clearContent($model->comment),
       //'parent' => '',
       //'media' => '',
       'ip' => $model->ip,

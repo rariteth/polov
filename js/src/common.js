@@ -604,6 +604,17 @@
   });
 
 
+  // Catalogue tag nav
+  // -----------------
+  (function() {
+    var $nav = $('.js-tag-nav');
+
+    $nav.on('click', '.js-toggle', function() {
+      $nav.toggleClass('is-expanded is-collapsed');
+    });
+  }());
+
+
   // Mobile vitrine swiper
   // ---------------------
 

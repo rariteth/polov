@@ -98,18 +98,105 @@
   }
 }
 
+.tag-nav {
+  position: relative;
+  padding: 10px;
+  letter-spacing: 1em;
+  line-height: 30px;
+  border: solid $black;
+  border-width: 1px 0;
+  transition: all .5s ease;
+  overflow: hidden;
+
+  > span, > a {
+    display: inline-block;
+    letter-spacing: 0;
+  }
+
+  &.is-collapsed {
+    max-height: 55px;
+    padding-right: 60px;
+
+    .tag-nav--collapse {
+      @include transform(scale(0));
+      opacity: .1;
+    }
+  }
+
+  &.is-expanded {
+    max-height: 435px;
+
+    .tag-nav--expand {
+      @include transform(scale(0));
+      opacity: .1;
+    }
+  }
+
+  @media screen and (max-width: $small-mobile-width) {
+    display: none;
+  }
+}
+
+.tag-nav--caption,
+.tag-nav--expand,
+.tag-nav--collapse {
+  color: $blue;
+}
+
+.tag-nav--expand,
+.tag-nav--collapse {
+  @include transform(scale(1));
+  padding: 0 30px 0 0;
+  font-size: 14px;
+  text-decoration: underline;
+  transition: all .35s .15s ease;
+  cursor: pointer;
+
+  &:before {
+    @include size(30px 30px);
+    @include position(absolute, 1px 0 null null);
+    content: "";
+    background: url(/i/dropdown-arrow.png) 50% no-repeat;
+    background-size: 40%;
+  }
+}
+
+.tag-nav--expand {
+  @include position(absolute, 10px 0 null null);
+}
+
+.tag-nav--collapse {
+  &:before {
+    @include transform(rotate(180deg));
+  }
+}
+
+
+.tag-nav--link {
+  position: relative;
+  font-size: 14px;
+
+  &:hover {
+    color: $blue;
+  }
+}
+
 .catalogue-main-section {
+  .sort-block {
+    z-index: 5;
+  }
+
   .list-view {
-    $loader-size: 90px;
+    padding-bottom: 0;
+    transition: padding-bottom .35s ease;
 
     &:after {
       content: "";
-      @include size($loader-size);
-      @include position(absolute, 165px null null 50%);
-      @include transform(translateX(-50%));
+      @include size(90px);
+      @include transform(translateX(-50%) scale(0.1));
       @include animation(110s linear infinite listViewLoaderAnim);
       background: url(/i/ajax/ajax-cursor.png) 50% no-repeat;
-      transition: opacity .35s ease;
+      transition: all .35s ease;
       opacity: 0;
       z-index: -10;
     }
@@ -122,12 +209,25 @@
 
     &.list-view-loading {
       &:after {
+        @include position(absolute, 165px null null 50%);
+        @include transform(translateX(-50%) scale(1));
         opacity: 1;
         z-index: 10;
       }
 
       > * {
         filter: blur(3px);
+      }
+    }
+
+    &.list-view-loading-bottom {
+      padding-bottom: 90px;
+
+      &:after {
+        @include position(absolute, null null 5px 50%);
+        @include transform(translateX(-50%) scale(1));
+        opacity: 1;
+        z-index: 10;
       }
     }
   }

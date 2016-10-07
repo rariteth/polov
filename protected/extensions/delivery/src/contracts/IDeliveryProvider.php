@@ -11,5 +11,5 @@ interface IDeliveryProvider
    * @param IDeliveryRequest $request
    * @return IDeliveryResponse
    */
-  public function calc(IDeliveryRequest $request);
+  public function calc(IDeliveryRequest $request, IDeliveryResponse $response);
 }

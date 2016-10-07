@@ -440,6 +440,11 @@
   padding-right: 50px;
 }
 
+.delivery-calc-popup {
+  width: 505px;
+  min-height: 230px;
+}
+
 .delivery-calc-table {
   td {
     border-bottom: 1px solid #e1e1e1;
@@ -525,6 +530,8 @@
     }
   }
 }
+
+
 
 @include keyframes(mouse-loader) {
   0%   { @include transform(rotate(0)) }

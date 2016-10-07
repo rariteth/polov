@@ -167,6 +167,48 @@
     $.overlayLoader(false, $(this).closest('.js-popup'));
   });
 
+  // popups with ajax content
+  $DOCUMENT.on('click.overlay-open', '.js-ajax-overlay', function(e) {
+    e.preventDefault();
+
+    var $self = $(this);
+    var $node = $($self.attr('href'));
+
+    $.overlayLoader(true, {
+      node: $node,
+      onShow: disableScrolling(),
+      onHide: enableScrolling
+    });
+
+    $.ajax({
+      type: $self.data('type'),
+      url: $self.data('ajax-url'),
+      data: _parseAjaxOverlayParams($self.data('ajax-params')),
+
+      success: function(data) {
+        $node.find('.js-ajax-data').html(data);
+        console.log(data)
+      },
+
+      // TODO: допилить
+      error: function(data) {
+        console.log('ERROR!', data);
+      }
+    });
+  });
+
+  function _parseAjaxOverlayParams(str) {
+    var obj = {};
+    var array = str.split('&');
+
+    array.forEach(function(value) {
+      var _a = value.split('=');
+      obj[_a[0]] = _a[1]
+    });
+
+    return obj;
+  }
+
 
   // Selectric
   // ---------

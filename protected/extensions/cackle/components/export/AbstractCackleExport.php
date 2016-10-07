@@ -9,7 +9,7 @@ Yii::import('ext.cackle.models.*');
 Yii::import('ext.cackle.components.api.*');
 abstract class AbstractCackleExport
 {
-  protected $delayInSeconds = 5;
+  protected $delayInSeconds;
 
   /**
    * @var FileLogManager
@@ -23,7 +23,7 @@ abstract class AbstractCackleExport
    */
   protected $api;
 
-  public function __construct(FileLogManager $logger, $delayInSeconds = 5)
+  public function __construct(FileLogManager $logger, $delayInSeconds = 6)
   {
     $this->api = new CackleApi3();
     $this->logger = $logger;

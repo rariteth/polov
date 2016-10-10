@@ -31,6 +31,7 @@
 Yii::import('frontend.share.components.SActiveDataProvider');
 /**
  * Class BActiveDataProvider
+ * @property BPagination $pagination
  */
 class BActiveDataProvider extends SActiveDataProvider
 {

@@ -184,31 +184,5 @@
 <div class="popup delivery-calc-popup" id="delivery-calc-popup">
   <span class="popup--close js-popup-close"></span>
 
-  <div class="s19 bb uppercase m20">
-    Стоимость доставки в <a href="#region-choice-popup" class="blue js-overlay">Севастополь</a>
-  </div>
-
-  <table class="delivery-calc-table m20">
-    <tr>
-      <td><img src="/i/delivery-company-1.png"></td>
-      <td>6 дней <span class="s24 bb">от 800 руб.</span></td>
-    </tr>
-    <tr>
-      <td><img src="/i/delivery-company-2.png"></td>
-      <td>5 дней <span class="s24 bb">от 850 руб.</span></td>
-    </tr>
-    <tr>
-      <td><img src="/i/delivery-company-3.png"></td>
-      <td>2 дня <span class="s24 bb">от 1 150 руб.</span></td>
-    </tr>
-  </table>
-
-  <div class="s12">
-    <p class="m5">
-      Точную стоимость доставки и сроки Вам сообщит наш менеджер в ближайшее время
-    </p>
-    <p>
-      Оплата доставки осуществляется во время получения товара от транспортной компании
-    </p>
-  </div>
+  <div class="js-ajax-data"></div>
 </div>

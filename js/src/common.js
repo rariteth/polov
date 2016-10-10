@@ -152,7 +152,7 @@
   };
 
   // open popup
-  $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
+  $BODY.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
     $.overlayLoader(true, {
       node: $($(this).attr('href')),
@@ -321,6 +321,10 @@
     }, onHide: function() {
       $BODY.removeClass('menu-is-visible');
     }});
+
+    $menu.find('.js-overlay').click(function() {
+      $.overlayLoader( false, $menu );
+    });
   });
 
 
@@ -1176,7 +1180,7 @@
         $seconds.text( '0' + seconds );
       } else {
         $seconds.text( seconds );
-      } 
+      }
     }, 1000);
   }
 

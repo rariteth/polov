@@ -95,6 +95,10 @@
         $self.addClass('active').siblings().removeClass('active');
 
         $letterGroup.add( $letterGroup.closest('.column') ).stop(true, true).fadeIn();
+
+        if ( IS_MOBILE_WIDTH() ) {
+          $('.region-choice-popup').scrollTo($('.cities-list-full'), 200);
+        }
       });
 
       $('.cities-list .city').click(function(e) {

@@ -138,4 +138,5 @@ return array(
 
   //delivery calc
   'deliveryCalc' => array('delivery/calc', 'pattern' => 'delivery/calc'),
+  'deliveryBasket' => array('delivery/basket', 'pattern' => 'delivery/basket'),
 );

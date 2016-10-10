@@ -9,6 +9,13 @@ use argilla\ext\delivery\domain\Package;
 
 class DeliveryController extends FController
 {
+  public function filters()
+  {
+    return [
+      'ajaxOnly + calc, basket',
+    ];
+  }
+
   public function actionCalc()
   {
     $productId = Yii::app()->request->getParam('productId');
@@ -18,9 +25,7 @@ class DeliveryController extends FController
 
     $from = City::create(null, 'Москва');
     $to = City::create(null, Yii::app()->location->getName());
-    $pack = new Package();
-    $pack->setWeight($this->getParam($product, 'weight'));
-    $pack->setVolume(1);
+    $pack = $this->createPackageFromProduct($product);
     $request = \argilla\ext\delivery\domain\DeliveryRequest::create($from, $to, [$pack]);
 
 
@@ -35,6 +40,53 @@ class DeliveryController extends FController
     }
 
     $this->renderPartial('services', ['deliveryServices' => $deliveryServices]);
+  }
+
+  public function actionBasket()
+  {
+    $basket = $this->basket;
+
+    if($basket->isEmpty())
+      throw new CHttpException(404);
+
+    $from = City::create(null, 'Москва');
+    $to = City::create(null, Yii::app()->location->getName());
+    $packageCollection = [];
+    foreach($this->basket as $item)
+    {
+      $packageCollection[] = $item instanceof ProductOffer ? $this->createPackageFromOffer($item) : $this->createPackageFromProduct($item);
+    }
+
+    $request = \argilla\ext\delivery\domain\DeliveryRequest::create($from, $to, $packageCollection);
+
+    $client = new \argilla\ext\delivery\clients\DpdClient('1001027795', '182A17BD6FC5557D1FCA30FA1D56593EB21AEF88', true);
+    $dpdResponse = new \argilla\ext\delivery\domain\DeliveryResponse();
+    $dpd = new \argilla\ext\delivery\providers\DpdProvider($client);
+    $response = $dpd->calc($request, $dpdResponse);
+    $deliveryServices = [];
+    if(!$response->hasErrors())
+    {
+      $deliveryServices[] = \argilla\ext\delivery\domain\DeliveryService::create('DPD', $dpdResponse->get('dpd.tariffs'), '/i/delivery-company-3.png');
+    }
+
+    $this->renderPartial('services', ['deliveryServices' => $deliveryServices]);
+  }
+
+  protected function createPackageFromOffer(ProductOffer $offer)
+  {
+    $product = $offer->product;
+    $package = new Package();
+    $package->setWeight($this->getParam($product, 'weight'));
+    $package->setVolume(1);
+    return $package;
+  }
+
+  protected function createPackageFromProduct(Product $product)
+  {
+    $package = new Package();
+    $package->setWeight($this->getParam($product, 'weight'));
+    $package->setVolume(1);
+    return $package;
   }
 
   protected function getParam(Product $product, $key)

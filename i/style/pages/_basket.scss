@@ -637,7 +637,7 @@
 
 .basket-gifts {
   @include flexbox;
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
   padding-bottom: 1rem;
 
   .gift {

@@ -5,9 +5,10 @@
 
 namespace argilla\ext\delivery\domain;
 
+use argilla\ext\delivery\contracts\IDeliveryService;
 use argilla\ext\delivery\contracts\IDeliveryTariff;
 
-class DeliveryService
+class DeliveryService implements IDeliveryService
 {
   private $name;
 

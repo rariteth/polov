@@ -6,110 +6,94 @@
 
 namespace argilla\ext\delivery\providers;
 
-
+use argilla\ext\delivery\contracts\IDeliveryClient;
+use argilla\ext\delivery\contracts\IDeliveryProvider;
 use argilla\ext\delivery\contracts\IDeliveryRequest;
 use argilla\ext\delivery\contracts\IDeliveryResponse;
-use argilla\ext\delivery\domain\DeliveryResponse;
-use argilla\ext\delivery\domain\DeliveryService;
 use argilla\ext\delivery\domain\Tariff;
 
-class DpdProvider
+class DpdProvider implements IDeliveryProvider
 {
-  private $login = '1001027795';
+  /** @var  \argilla\ext\delivery\clients\DpdClient */
+  private $client;
 
-  private $key = '182A17BD6FC5557D1FCA30FA1D56593EB21AEF88';
+  /** @var array  */
+  private $cities;
 
   /**
-   * @param IDeliveryRequest $request
+   * Provider constructor.
    *
-   * @return IDeliveryResponse
-   * @throws CityException
+   * @param $client
    */
-  public function calc(IDeliveryRequest $request)
+  public function __construct(IDeliveryClient $client)
   {
-    $service = DeliveryService::create('DPD', null, '/i/delivery-company-3.png');
-
-    $deliveryResponse = new DeliveryResponse();
-
-    $deliveryId = $request->getDeliveryTo()->getId();
-    if(empty($request->getDeliveryTo()->getId()))
-    {
-      $deliveryId = $this->getDeliveryCityId($request->getDeliveryTo()->getName());
-      if($deliveryId === null)
-        $deliveryResponse->addError('Нет доставки для выбранного города.');
-    }
-
-    $query = [
-      'request' =>[
-        'auth' => [
-          'clientNumber' => $this->login,
-          'clientKey' => $this->key,
-        ],
-        'pickup' => [
-          'cityName' => $request->getDeliveryFrom()->getName(),
-        ],
-        'delivery' => [
-          'cityId' => $deliveryId, //Идентификатор города доставки
-          'cityName' => $request->getDeliveryTo()->getName(),
-        ],
-        'selfPickup' => true,
-        'selfDelivery' => true, //Доставка до терминала. Самовывоз с терминала.
-        'weight' => $request->getWeight(),
-        'volume' => $request->getVolume(),
-      ]
-    ];
-
-    $client = new \SoapClient($this->getApiHost());
-    $deliveryResponse->setRaw($client->getServiceCost2($query));
-
-    if(empty($deliveryResponse->getRaw()->return))
-    {
-      $deliveryResponse->addError('От сервиса доставки не полученны данные');
-    }
-    else
-    {
-      $tariffs = json_decode(json_encode($deliveryResponse->getRaw()->return));
-      foreach($tariffs as $t)
-      {
-        $tarif = new Tariff();
-        $tarif->setName($t['serviceName']);
-        $tarif->setMinCost($t['cost'])->setMaxCost($t['cost']);
-
-        $date = (new \DateTime())->modify("+{$t['days']} day");
-        $tarif->setMinDate($date)->setMaxDate($date);
-
-        $deliveryResponse->addTariff($tarif);
-        $service->addTariff($tarif);
-      }
-    }
-
-    return $service;
+    $this->client = $client;
   }
 
-  public function getDeliveryCityId($name)
+  public function calc(IDeliveryRequest $request, IDeliveryResponse $response)
   {
-    $query = [
-      'request' => [
-        'auth' => [
-          'clientNumber' => $this->login,
-          'clientKey' => $this->key,
-        ],
-      ],
-    ];
-    $client = new \SoapClient('http://wstest.dpd.ru/services/geography2?wsdl');
-    $response = $client->getCitiesCashPay($query);
-    if(empty($response->return))
-      return [];
+    $deliveryCityId = $request->getDeliveryTo()->getId();
+    $deliveryCityId =  $deliveryCityId == false ? $this->getCityId($request->getDeliveryTo()->getName()) : $deliveryCityId;
 
-    $response = json_decode(json_encode($response->return), true);
-    $response = array_filter($response, function($value) use ($name) {
+    $query = [
+      'pickup' => [
+        'cityName' => $request->getDeliveryFrom()->getName(),
+      ],
+      'delivery' => [
+        'cityId' => $deliveryCityId,
+        'cityName' => $request->getDeliveryTo()->getName(),
+      ],
+      'selfPickup' => true,
+      'selfDelivery' => true, //Доставка до терминала. Самовывоз с терминала.
+      'weight' => $request->getWeight(),
+      'volume' => $request->getVolume(),
+    ];
+
+    $data = $this->client->getCost($query);
+    $response->setRaw($data);
+
+    if(empty($data)) {
+      $response->addError('service', 'От сервиса доставки не полученны данные');
+      return $response;
+    }
+
+    $tariffs = [];
+    foreach($data as $item)
+    {
+      $date = (new \DateTime())->modify("+{$item['days']} day");
+
+      $tariffs[] = (new Tariff())
+        ->setName($item['serviceName'])
+        ->setMinCost($item['cost'])
+        ->setMaxCost($item['cost'])
+        ->setMinDate($date)
+        ->setMaxDate($date);
+    }
+    $response->set('dpd.tariffs', $tariffs);
+    return $response;
+  }
+
+  public function getCityId($name)
+  {
+    $cities = $this->getCities();
+    $city = array_filter($cities, function($value) use ($name) {
       return $value['cityName'] == $name;
     });
-    return empty($response) ? null : reset($response)['cityId'];
+    return empty($city) ? null : reset($city)['cityId'];
   }
 
-  public function getApiHost()
+  protected function getCities()
   {
-    return 'http://wstest.dpd.ru/services/calculator2?wsdl';
+    if($this->cities === null)
+    {
+      $cities = \Yii::app()->cache->get('delivery.dpd.cities');
+      if($cities === false)
+      {
+        $cities = $this->client->getCities();
+        \Yii::app()->cache->set('delivery.dpd.cities', $cities, 86400);
+      }
+      $this->cities = $cities;
+    }
+    return $this->cities;
   }
 }

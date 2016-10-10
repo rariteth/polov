@@ -6,24 +6,25 @@
 namespace argilla\ext\delivery\domain;
 
 use argilla\ext\delivery\contracts\IDeliveryResponse;
-use argilla\ext\delivery\contracts\IDeliveryTariff;
 
 class DeliveryResponse implements IDeliveryResponse
 {
   /** @var  mixed */
-  private $errors;
-
-  /** @var  mixed */
-  private $status;
-
-  /** @var  mixed */
   private $raw;
 
   /** @var  mixed */
-  private $service;
+  private $errors;
 
-  /** @var  IDeliveryTariff[] */
-  private $tariffs;
+  /** @var  array */
+  private $data;
+
+  /**
+   * @param $message
+   */
+  public function addError($id, $message)
+  {
+    $this->errors[] = $message;
+  }
 
   /**
    * @return mixed
@@ -34,11 +35,11 @@ class DeliveryResponse implements IDeliveryResponse
   }
 
   /**
-   * @return mixed
+   * @return bool
    */
-  public function getStatus()
+  public function hasErrors()
   {
-    return $this->status;
+    return !empty($this->errors);
   }
 
   /**
@@ -60,26 +61,22 @@ class DeliveryResponse implements IDeliveryResponse
   }
 
   /**
-   * @return IDeliveryTariff[]
+   * @param $property
+   * @param $value
+   * @return $this
    */
-  public function getTariffs()
+  public function set($property, $value)
   {
-    return $this->tariffs;
+    $this->data[$property] = $value;
+    return $this;
   }
 
   /**
-   * @param IDeliveryTariff $tariff
+   * @param $property
+   * @return bool
    */
-  public function addTariff(IDeliveryTariff $tariff)
+  public function get($property)
   {
-    $this->tariffs[] = $tariff;
-  }
-
-  /**
-   * @param $message
-   */
-  public function addError($message)
-  {
-    $this->errors[] = $message;
+    return isset($this->data[$property]) ? $this->data[$property] : false;
   }
 }

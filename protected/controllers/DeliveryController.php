@@ -7,8 +7,6 @@
 use argilla\ext\delivery\domain\City;
 use argilla\ext\delivery\domain\Package;
 
-
-
 class DeliveryController extends FController
 {
   public function actionCalc()
@@ -23,18 +21,21 @@ class DeliveryController extends FController
     $pack = new Package();
     $pack->setWeight($this->getParam($product, 'weight'));
     $pack->setVolume(1);
-
     $request = \argilla\ext\delivery\domain\DeliveryRequest::create($from, $to, [$pack]);
-    $provider = new \argilla\ext\delivery\providers\DpdProvider();
 
-    //$s = $this->getTestServices();
 
-    //$min = $this->getTestServices()->getMinimalTariff();
+    $client = new \argilla\ext\delivery\clients\DpdClient('1001027795', '182A17BD6FC5557D1FCA30FA1D56593EB21AEF88', true);
+    $dpdResponse = new \argilla\ext\delivery\domain\DeliveryResponse();
+    $dpd = new \argilla\ext\delivery\providers\DpdProvider($client);
+    $response = $dpd->calc($request, $dpdResponse);
+    $deliveryServices = [];
+    if(!$response->hasErrors())
+    {
+      $deliveryServices[] = \argilla\ext\delivery\domain\DeliveryService::create('DPD', $dpdResponse->get('dpd.tariffs'), '/i/delivery-company-3.png');
+    }
 
-    $deliveryServices[] = $this->getTestServices();
     $this->renderPartial('services', ['deliveryServices' => $deliveryServices]);
   }
-
 
   protected function getParam(Product $product, $key)
   {
@@ -95,5 +96,4 @@ class DeliveryController extends FController
     $service->addTariff($tarif5);
     return $service;
   }
-
 }

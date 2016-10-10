@@ -69,8 +69,7 @@
 
   @media only screen and (min-width: $mobile-width + 1px) {
     @include flexbox;
-    -webkit-flex-wrap: wrap;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     justify-content: space-between;
   }
 
@@ -1289,7 +1288,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   font-size: 16px;
   line-height: 1.2;
   @include flexbox;
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
   margin-bottom: .5rem;
 
   > div {
@@ -1385,8 +1384,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   .selection--filters-container {
     @include flexbox;
     @include flexdirection(column);
-    webkit-flex-wrap: wrap;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     max-height: 114px;
     height: 114px;
   }
@@ -1746,7 +1744,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 .sportiv-features {
   @include flexbox;
   @include justifycontent(space-between);
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
 
   .feature,
   .feature-dummy {

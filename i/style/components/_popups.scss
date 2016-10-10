@@ -108,7 +108,7 @@
 
     @media only screen and (min-width: $small-mobile-width + 1px) {
       @include flexbox;
-      flex-wrap: wrap;
+      @include flexwrap(wrap);
     }
 
     .feature {

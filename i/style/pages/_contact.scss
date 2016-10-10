@@ -179,7 +179,7 @@
   font-size: 0;
   line-height: 0;
   @include flexbox;
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
   margin-left: -2px;
 
   .gallery-item {

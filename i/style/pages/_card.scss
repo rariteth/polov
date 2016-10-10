@@ -139,7 +139,7 @@
   height: 100%;
   @include flexbox;
   @include flexdirection(column);
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
 
   .feature {
     display: block;
@@ -609,7 +609,7 @@
 
   &:not(.table-view) {
     @include flexbox;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     -webkit-justify-content: space-between;
     justify-content: space-between;
 
@@ -1235,7 +1235,7 @@
 @media only screen and (min-width: $mobile-width + 1px) {
   .params-container {
     @include flexbox;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     justify-content: space-between;
     -webkit-justify-content: space-between;
   }
@@ -1612,7 +1612,7 @@
 
 .video-list {
   @include flexbox;
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
   -webkit-justify-content: space-between;
   justify-content: space-between;
 

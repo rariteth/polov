@@ -345,6 +345,11 @@
     }
   }
 
+  .address-field--delivery-helper {
+    display: inline-block;
+    margin-left: 7em;
+  }
+
   .form-label + .form-field, .form-hint {
     @media only screen and (min-width: $mobile-width + 1px) {
       margin-left: 82px;

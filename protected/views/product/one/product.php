@@ -17,15 +17,6 @@
   </div>
 </div>
 
-<a style="font-size: 5em" 
-   href="#delivery-calc-popup"
-   data-ajax-type="GET"
-   data-ajax-url="http://sportiv16.dev.shogo.ru/delivery/calc"
-   data-ajax-params="productId=<?php echo $model->id ?>"
-   class="js-ajax-overlay">
-  XHR Popup
-</a>
-
 <div class="wrapper level-1-paddings">
   <div class="product-card normal-m">
     <div class="product-card--image-block js-gallery">
@@ -227,9 +218,3 @@
     });
   </script>
 <?php } */?>
-
-<div class="popup delivery-calc-popup" id="delivery-calc-popup">
-  <span class="popup--close js-popup-close"></span>
-  
-  <div class="js-ajax-data"></div>
-</div>

@@ -23,6 +23,7 @@ class BuyCheaper extends FActiveRecord
   {
     return array(
       array('phone', 'required'),
+      array('phone', 'PhoneValidator'),
       array('phone', 'length', 'max' => 255),
     );
   }

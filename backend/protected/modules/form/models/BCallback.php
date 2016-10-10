@@ -29,7 +29,7 @@ class BCallback extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name, phone', 'required'),
+      array('phone', 'required'),
       array('time, content, result', 'safe'),
     );
   }

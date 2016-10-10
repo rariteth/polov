@@ -152,7 +152,7 @@
   };
 
   // open popup
-  $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
+  $BODY.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
     $.overlayLoader(true, {
       node: $($(this).attr('href')),
@@ -321,6 +321,10 @@
     }, onHide: function() {
       $BODY.removeClass('menu-is-visible');
     }});
+
+    $menu.find('.js-overlay').click(function() {
+      $.overlayLoader( false, $menu );
+    });
   });
 
 
@@ -496,7 +500,7 @@
       } else {
         $('.vitrine:visible:first');
       }
-      
+
       $vitrineFirstItem = $vitrine.find('.product:first');
 
       vitrineProductWidth = $vitrineFirstItem.width();
@@ -729,15 +733,15 @@
   // Brands carousel
   // ---------------
 
-  var $brandsCarousel = $('.js-brands-carousel');          
+  var $brandsCarousel = $('.js-brands-carousel');
 
-  if ( $brandsCarousel.length && !IS_MOBILE_WIDTH() ) {    
-    $brandsCarousel.tosrus({                               
-      slides: {                                            
-        visible: 6                                         
-      },                                                   
-      buttons: {                                           
-        prev: '.brands-carousel .carousel-prev', 
+  if ( $brandsCarousel.length && !IS_MOBILE_WIDTH() ) {
+    $brandsCarousel.tosrus({
+      slides: {
+        visible: 6
+      },
+      buttons: {
+        prev: '.brands-carousel .carousel-prev',
         next: '.brands-carousel .carousel-next'
       }
     });
@@ -1143,7 +1147,7 @@
         $seconds.text( '0' + seconds );
       } else {
         $seconds.text( seconds );
-      } 
+      }
     }, 1000);
   }
 

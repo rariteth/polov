@@ -186,6 +186,11 @@
   .popup--close {
     @include size(70px);
     background: url(/i/close-cross-big-white.png) no-repeat 50%;
+
+    @media only screen and (max-width: $mobile-width) {
+      @include size(40px);
+      right: 10px;
+    }
   }
 
   .region-choice-form {
@@ -247,6 +252,10 @@
 
       &:hover {
         color: $white;
+      }
+
+      @media only screen and (max-width: $mobile-width) {
+        font-size: 1rem;
       }
     }
   }

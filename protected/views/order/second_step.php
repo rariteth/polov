@@ -37,6 +37,7 @@
 
           <div class="address-field">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
+            <!-- Рассчитывать доставку для корзины
             <a href="#delivery-calc-popup"
                data-ajax-type="GET"
                data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/calc') ?>"
@@ -44,6 +45,7 @@
                class="address-field--delivery-helper s12 green js-ajax-overlay">
               Узнать стоимость доставки
             </a>
+            !-->
           </div>
         </fieldset>
 

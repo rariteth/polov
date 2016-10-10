@@ -69,7 +69,6 @@
 
   @media only screen and (min-width: $mobile-width + 1px) {
     @include flexbox;
-    -webkit-@include flexwrap(wrap);
     @include flexwrap(wrap);
     justify-content: space-between;
   }
@@ -1385,7 +1384,6 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   .selection--filters-container {
     @include flexbox;
     @include flexdirection(column);
-    webkit-@include flexwrap(wrap);
     @include flexwrap(wrap);
     max-height: 114px;
     height: 114px;

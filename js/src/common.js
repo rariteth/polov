@@ -484,7 +484,7 @@
   if ( $vitrineFirstItem.next().length ) {
     var calcDetailsWidth = function( vitrine ) {
       // Расчет ширины блока с деталями товара на витрине
-      $vitrine = vitrine || $('.vitrine:visible:first'),
+      $vitrine = $vitrine || $('.vitrine:visible:first'),
       $vitrineFirstItem = $vitrine.find('.product:first');
 
       var vitrineProductWidth = $vitrineFirstItem.width(),

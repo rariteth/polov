@@ -82,7 +82,7 @@
   <div class="wrapper level-1-paddings mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
     <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Популярные бренды</div>
 
-    <div class="brands-carousel mobile-toggler--body">
+    <div class="brands-carousel mobile-toggler--body" id="js-brands-carousel-tmpl">
       <ul class="js-brands-carousel">
         <?php foreach($categories as $category) { ?>
           <?php if( !empty($category->image) ) { ?>

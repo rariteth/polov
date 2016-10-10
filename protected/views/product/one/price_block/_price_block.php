@@ -87,7 +87,47 @@
                   <div class="product-card--delivery-block">
                     <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
-                      <?php echo $model->partition->text_delivery_card?>
+                      <?php // echo $model->partition->text_delivery_card?>
+                      <div class="mobile-toggler--body">
+                        <div class="item">
+                          <div class="item--icon">
+                            <span><img alt="" src="/i/card-icon-delivery.png"></span>
+                          </div>
+                          <div class="item--text">
+                            <?php if(Yii::app()->location->isMoscow()) { ?>
+                              Доставка по Москве <span class="green">1 день <span class="bb">от 300 руб.</span></span>
+                              <span class="green">Срок доставки — завтра</span>
+                            <?php } else { ?>
+                              <a href="#delivery-calc-popup"
+                                 data-ajax-type="GET"
+                                 data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/calc') ?>"
+                                 data-ajax-params="productId=<?php echo $model->id ?>"
+                                 class="js-ajax-overlay">
+                                Узнать стоимость доставки
+                              </a>
+                            <?php } ?>
+                          </div>
+                        </div>
+
+                        <div class="item">
+                          <div class="item--icon">
+                            <span><img alt="" src="/i/card-icon-gift.png"></span>
+                          </div>
+                          <div class="item--text">
+                            <a href="/actions/oplati-dostavku-i-poluchi-podarok/" target="blank">АКЦИЯ</a> Оплати доставку и получи полезный подарок!
+                          </div>
+                        </div>
+
+                        <?php /* ?>
+                        <div class="item">
+                          <div class="item--icon">
+                            <span><img alt="" src="/i/card-icon-delivery-cost.png"></span>
+                          </div>
+                          <div class="item--text">Стоимость доставки по России:<br>
+                          <a href="/actions/skidka-do-3000-rubley-na-dostavku-po-rossii/" target="blank">бесплатно или со скидкой до 1 сентября!</a></div>
+                        </div>
+                        <?php */ ?>
+                      </div>
                     </div>
                   </div>
                 </div>

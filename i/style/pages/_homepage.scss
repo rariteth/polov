@@ -521,7 +521,7 @@
 
   .shop-features-text {
     @include flexbox;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     -webkit-justify-content: space-between;
     justify-content: space-between;
 

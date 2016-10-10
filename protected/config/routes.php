@@ -135,4 +135,8 @@ return array(
 
   'exportOrders' => array('exportOrder/index', 'pattern' => 'orders_export'),
   'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
+
+  //delivery calc
+  'deliveryCalc' => array('delivery/calc', 'pattern' => 'delivery/calc'),
+  'deliveryBasket' => array('delivery/basket', 'pattern' => 'delivery/basket'),
 );

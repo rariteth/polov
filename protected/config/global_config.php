@@ -41,9 +41,7 @@ class GlobalConfig
    */
   protected $frameworkVersion;
 
-  /**
-   * @var Psr4AutoloaderClass $loader
-   */
+  /** @var  Composer\Autoload\ClassLoader $loader */
   protected $loader;
 
   public function __construct()

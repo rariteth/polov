@@ -3,7 +3,7 @@
 
 .actions-list {
   @include flexbox;
-  flex-wrap: wrap;
+  @include flexwrap(wrap);
 
   .action {
     margin-bottom: 5rem;
@@ -74,7 +74,7 @@
     width: 100%;
     float: none;
     @include flexbox;
-    flex-wrap: wrap;
+    @include flexwrap(wrap);
     -webkit-justify-content: space-between;
     justify-content: space-between;
     padding-top: 1rem;

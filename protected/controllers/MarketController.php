@@ -4,6 +4,7 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
 
+use \Yandex\Market\Partner\Models\PostOrderAccept;
 use \Yandex\Market\Partner\Models\Region as MarketRegion;
 use SportivHelper as h;
 
@@ -44,17 +45,20 @@ class MarketController extends FController
     {
       if( $request->getCart()->getDelivery()->getRegion()->getName() == 'Москва' )
         $paymentMethods[] = \Yandex\Market\Partner\PartnerClient::PAYMENT_METHOD_CASH_ON_DELIVERY;
-    } catch(Exception $e) {}
+    }
+    catch(Exception $e)
+    {
+    }
 
     //Опции доставки, доступные для корзины.
     $deliveryOptions = new \Yandex\Market\Partner\Models\DeliveryOptions();
     $items = new \Yandex\Market\Partner\Models\Items();
 
     /** @var \Yandex\Market\Partner\Models\Item $i */
-    foreach($request->getCart()->getItems() as $key => $i )
+    foreach($request->getCart()->getItems() as $key => $i)
     {
       $product = $this->getProductById($i->getOfferId());
-      if($product === false)
+      if( $product === false )
         continue;
 
       $items->add([
@@ -68,10 +72,11 @@ class MarketController extends FController
 
       //Информацию о доставке добавляем только 1 раз
       //По-хорошему вынести это в отдельный OrderDeliveryCalc
-      if($deliveryOptions->count() > 0)
+      if( $deliveryOptions->count() > 0 )
         continue;
 
-      if($product['delivery']['pickup']) {
+      if( $product['delivery']['pickup'] )
+      {
         $deliveryOptions->add([
           'id' => (string)OrderDeliveryType::SELF_DELIVERY,
           'type' => \Yandex\Market\Partner\PartnerClient::DELIVERY_TYPE_PICKUP,
@@ -88,11 +93,14 @@ class MarketController extends FController
 
       $availableOnMainStock = SportivHelper::isRemaindersOnMainStock($product['remainders']);
       $dateRange = new \Yandex\Market\Partner\Models\DatesRange();
-      if($availableOnMainStock) {
+      if( $availableOnMainStock )
+      {
         $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
-      } else {
-        $dateRange->setFromDate(date( 'd-m-Y', strtotime('+2 day')));
-        $dateRange->setToDate(date( 'd-m-Y', strtotime('+4 day')));
+      }
+      else
+      {
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')));
+        $dateRange->setToDate(date('d-m-Y', strtotime('+4 day')));
       }
       $deliveryOptions->add([
         'id' => (string)OrderDeliveryType::DELIVERY_REGION,
@@ -129,7 +137,7 @@ class MarketController extends FController
     $acceptOrder = new \Yandex\Market\Partner\Models\AcceptOrder();
 
     $order = Order::model()->findByAttributes(['market_id' => $request->getOrder()->getId()]);
-    if(!$order)
+    if( !$order )
       $order = new Order();
     $order->setScenario('market');
     $address = implode(' ', $request->getOrder()->getDelivery()->getAddress()->toArray());
@@ -146,7 +154,8 @@ class MarketController extends FController
     {
       $model = Product::model()->with('offerRelations')->findByPk((int)$i->getOfferId());
 
-      $offers = array_filter($model->offerRelations, function($offer) use ($i){
+      $offers = array_filter($model->offerRelations, function ($offer) use ($i)
+      {
         return $offer->price == $i->getPrice();
       });
 
@@ -156,10 +165,13 @@ class MarketController extends FController
       $this->basket->add($offer);
     }
 
-    if($order->save()) {
+    if( $order->save() )
+    {
       $acceptOrder->setId($order->id);
       $acceptOrder->setAccepted(true);
-    } else {
+    }
+    else
+    {
       $acceptOrder->setAccepted(false);
     }
 
@@ -180,13 +192,13 @@ class MarketController extends FController
     $user = $request->getOrder()->getBuyer();
     $order = (new DaoOrder())->getOrderByAttribute(['market_id' => $request->getOrder()->getId()]);
 
-    if(!$order)
+    if( !$order )
       throw new CHttpException(404, 'Заказ не найден');
 
     $data = [
       'email' => $user->getEmail(),
       'phone' => $user->getPhone(),
-      'name' => $user->getLastName() . ' ' . $user->getFirstName(),
+      'name' => $user->getLastName().' '.$user->getFirstName(),
       'status_export' => 'wait',
     ];
 
@@ -195,14 +207,64 @@ class MarketController extends FController
 
   public function filterMarketAccessControl($filterChain)
   {
-    if(!Yii::app()->getRequest()->getIsPostRequest())
-      throw new CHttpException(400,Yii::t('yii','Your request is invalid.'));
+    if( !Yii::app()->getRequest()->getIsPostRequest() )
+      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
 
     $token = Yii::app()->getRequest()->getParam('auth-token');
-    if($token !== '54000001F651202A')
-      throw new CHttpException(400,Yii::t('yii','Your request is invalid.'));
+    if( $token !== '54000001F651202A' )
+      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
 
     $filterChain->run();
+  }
+
+  /**
+   * @param integer $marketId
+   * @param \Yandex\Market\Partner\Models\Items $items
+   * @param \Yandex\Market\Partner\Models\Address $address
+   * @param \Yandex\Market\Partner\Models\Buyer $buyer
+   *
+   * @return bool
+   */
+  protected function saveOrder($marketId, $items, $address = null, $buyer = null)
+  {
+    $this->basket->clear();
+
+    $order = new Order();
+    $order->setScenario('market');
+    $order->setAttributes([
+      'market_id' => $marketId,
+      'type' => 'market',
+      'status_export' => 'exported',
+    ]);
+
+    foreach($items as $item)
+    {
+      $model = Product::model()->with('offerRelations')->findByPk($item->getOfferId());
+      $offers = array_filter($model->offerRelations, function ($offer) use ($item)
+      {
+        return $offer->price == $item->getPrice();
+      });
+      $offer = empty($offers) ? $model : reset($offers);
+      $offer->collectionElement->setCollectionAmount($item->getCount());
+      $this->basket->add($offer);
+    }
+
+    if( $buyer )
+    {
+      $order->setAttributes([
+        'email' => $buyer->getEmail(),
+        'phone' => $buyer->getPhone(),
+        'name' => $buyer->getLastName().' '.$buyer->getFirstName(),
+      ]);
+    }
+    if( $address )
+    {
+      $order->setAttributes([
+        'address' => implode(' ', $address->toArray()),
+      ]);
+    }
+
+    return $order->save();
   }
 
   protected function getProductById($id)
@@ -214,7 +276,7 @@ class MarketController extends FController
       ->from('{{product}}')
       ->where('id = :id AND price > 0 AND dump = 1', [':id' => $id])
       ->queryRow();
-    if(empty($product))
+    if( empty($product) )
       return false;
 
     //Привязки
@@ -232,7 +294,7 @@ class MarketController extends FController
       ->from('{{product_offer}}')
       ->where('product_id = :id', [':id' => $id])
       ->queryAll();
-    if(empty($offers))
+    if( empty($offers) )
       return false;
     $product['offers'] = $offers;
     unset($offers);
@@ -246,7 +308,8 @@ class MarketController extends FController
       ->where('o.product_id = :id', [':id' => $id])
       ->queryAll();
     //Забираем только то что в наличии.
-    $remainders = array_filter($remainders, function($value) {
+    $remainders = array_filter($remainders, function ($value)
+    {
       return (int)$value['amount'] > 0;
     });
     $product['remainders'] = $remainders;
@@ -254,7 +317,8 @@ class MarketController extends FController
 
     //Общее количество товара на складах
     $totalAmount = 0;
-    array_map(function($remainder) use (&$totalAmount){
+    array_map(function ($remainder) use (&$totalAmount)
+    {
       $totalAmount += (int)$remainder['amount'];
     }, $product['remainders']);
     $product['totalAmount'] = $totalAmount;
@@ -262,10 +326,11 @@ class MarketController extends FController
 
     //Если товар есть на Орджоникидзе, то отмечаем возможность самовывоза
     $isPickup = false;
-    array_map(function($remainder) use (&$isPickup){
+    array_map(function ($remainder) use (&$isPickup)
+    {
       $isPickup |= in_array($remainder['warehouse_id'], [SportivHelper::WAREHOUSE_SYNC_ID_ORDZHONIKIDZE]);
     }, $product['remainders']);
-    $delivery['pickup'] = (bool) $isPickup;
+    $delivery['pickup'] = (bool)$isPickup;
     unset($isPickup);
     $delivery['price'] = $this->getDeliveryPrice($product['assignment'], $product['price']);
     $product['delivery'] = $delivery;
@@ -279,25 +344,26 @@ class MarketController extends FController
     $deliveryPrice = 400;
 
     //если товар относится к зима, акт.отд или туризм
-    if(in_array($a['partition_id'], [h::PARTITION_ID_WINTER, h::PARTITION_ID_ACTIVE, h::PARTITION_ID_TOURISM]))
+    if( in_array($a['partition_id'], [h::PARTITION_ID_WINTER, h::PARTITION_ID_ACTIVE, h::PARTITION_ID_TOURISM]) )
     {
       return (int)$price >= 7500 ? 0 : $deliveryPrice;
     }
 
     //раздел фитнес
-    if(in_array($a['partition_id'], [h::PARTITION_ID_FITNESS]))
+    if( in_array($a['partition_id'], [h::PARTITION_ID_FITNESS]) )
     {
       return (int)$price >= 15000 ? 0 : $deliveryPrice;
     }
 
     //велосипеды доставляются бесплатно. Сопутка от 10 т.р.
-    if(in_array($a['partition_id'], [h::PARTITION_ID_BIKES]))
+    if( in_array($a['partition_id'], [h::PARTITION_ID_BIKES]) )
     {
-      if($a['section_id'] == h::SECTION_ID_BIKE)
+      if( $a['section_id'] == h::SECTION_ID_BIKE )
         return 0;
 
       return (int)$price >= 10000 ? 0 : $deliveryPrice;
     }
+
     return $deliveryPrice;
   }
 }

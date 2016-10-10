@@ -125,6 +125,9 @@
   @include box-sizing(border-box);
 }
 
+
+// Flexbox ()
+
 @mixin flexbox() {
   display: -ms-flex;
   display: -webkit-flex;
@@ -148,6 +151,13 @@
   -webkit-flex-direction: $direction;
   flex-direction: $direction;
 }
+
+@mixin flexwrap($value) {
+  -ms-flex-wrap: $value;
+  -webkit-flex-wrap: $value;
+  flex-wrap: $value;
+}
+
 
 @mixin justifycontent($value) {
   -webkit-justify-content: $value;

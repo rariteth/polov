@@ -4,9 +4,9 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- *
- * @method static CackleReview model(string $class = __CLASS__)
- *
+ */
+/**
+ * Class CackleReview
  * @property string $id
  * @property string $url
  * @property string $channel
@@ -20,18 +20,30 @@
  * @property string $ip
  * @property string $status
  * @property integer $stars
- * @property integer $rating
+ * @property integer $like
+ * @property integer $dislike
+ * @property integer $recommended
  * @property integer $modified
  */
-class CackleReview extends FActiveRecord
+class CackleReview extends CActiveRecord
 {
   const STATUS_APPROVED = 'approved';
+
+  public static function model($className = __CLASS__)
+  {
+    return parent::model(get_called_class());
+  }
+
+  public function tableName()
+  {
+    return '{{'.Utils::toSnakeCase(get_class($this)).'}}';
+  }
 
   public function rules()
   {
     return array(
       array('channel', 'required'),
-      array('stars, rating, modified', 'numerical', 'integerOnly' => true),
+      array('stars, modified, like, dislike, recommended', 'numerical', 'integerOnly' => true),
       array('author, email, avatar, avatar, status, ip', 'length', 'max' => 255),
       array('date, comment, dignity, lack, comment', 'safe'),
     );

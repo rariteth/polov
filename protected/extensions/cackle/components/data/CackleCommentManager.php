@@ -31,16 +31,18 @@ class CackleCommentManager extends CackleAbstractManager implements CackleManage
   }
 
   /**
-   * @param CackleComment|FActiveRecord $comment
-   * @param CackleResponseComment $item
+   * @param CackleComment|CActiveRecord $comment
+   * @param CackleCommentInterface $item
    *
    * @throws CHttpException
    */
-  protected function save(FActiveRecord $comment, $item)
+  protected function save(CActiveRecord $comment, $item)
   {
     $comment->id = $item->id;
-    $comment->url = $item->url;
-    $comment->channel = $item->channel;
+
+    $comment->url = $item->chan->url;
+    $comment->channel = $item->chan->channel;
+
     $comment->date = date('Y-m-d H:i:s', $item->created / 1000);
     $comment->comment = $item->message;
     $comment->rating = $item->rating;
@@ -53,8 +55,11 @@ class CackleCommentManager extends CackleAbstractManager implements CackleManage
     }
     else if( isset($item->anonym) )
     {
-      $comment->author = $item->anonym->name;
-      $comment->email = isset($item->anonym->email) ? $item->anonym->email : null;
+      if( isset($item->anonym->name) )
+        $comment->author = $item->anonym->name;
+
+      if( isset($item->anonym->email) )
+        $comment->email = $item->anonym->email;
     }
 
     $comment->ip = $item->ip;

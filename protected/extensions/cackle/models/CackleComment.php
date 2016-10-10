@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models
- *
- * @method static CackleComment model(string $class = __CLASS__)
- *
+ */
+/**
+ * Class CackleComment
  * @property integer $id
  * @property string $channel
  * @property string $url
@@ -21,9 +21,19 @@
  * @property string $status
  * @property integer $modified
  */
-class CackleComment extends FActiveRecord
+class CackleComment extends CActiveRecord
 {
   const STATUS_APPROVED = 'approved';
+
+  public static function model($className = __CLASS__)
+  {
+    return parent::model(get_called_class());
+  }
+
+  public function tableName()
+  {
+    return '{{'.Utils::toSnakeCase(get_class($this)).'}}';
+  }
 
   public function rules()
   {

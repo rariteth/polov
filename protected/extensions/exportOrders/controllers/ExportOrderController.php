@@ -39,7 +39,7 @@ class ExportOrderController extends FController
 
   public function actionIndex()
   {
-    $this->logger = new FileLogManager('export_orders', true, false);
+    $this->logger = new FileLogManager('export_orders.log', true, false);
     $this->logger->showLog = false;
 
     try
@@ -166,6 +166,7 @@ class ExportOrderController extends FController
 
   protected function importFile($filename)
   {
+
     $this->checkAuth();
     $this->logger->log('Импорт файла '.$filename, true);
 
@@ -181,15 +182,21 @@ class ExportOrderController extends FController
       $filename
     );
 
-    ImportHelper::removeFile($filePath, $newFilePath);
-    echo "success\n";
+    try
+    {
+      ImportHelper::removeFile($filePath, $newFilePath);
+      echo "success\n";
+    }
+    catch(Exception $e)
+    {
+      echo "failure\n";
+      throw $e;
+    }
 
     Utils::finishRequest();
-
     $import = new OrderImport();
     $import->logger = $this->logger;
     $import->run();
-
     Yii::app()->end();
   }
 

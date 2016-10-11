@@ -15,6 +15,8 @@
 /protected/config/production.php
 /protected/config/platron.php
 /protected/config/retail_crm.php
+/protected/config/boccredit.php
+/protected/config/rscredit.php
 
 /vendor
 ngrok

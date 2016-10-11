@@ -8,7 +8,7 @@
 ?>
 
 <?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container infopage-text-container extended-m"><?php echo $text?></div>
+  <div class="text-container infopage-text-container extended-m not-mobile"><?php echo $text?></div>
 <?php } ?>
 
   <div class="sort-block sort-block-top group normal-m">

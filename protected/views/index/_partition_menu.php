@@ -11,6 +11,11 @@
       'itemWrapperTag' => 'span',
       'submenuHtmlOptions' => array('class' => 'dropdown menu'),
     ))?>
+
+    <div class="only-mobile user-city">
+      Ваш город:
+      <a href="#region-choice-popup" class="user-city--current js-overlay"><?php echo Yii::app()->location->getName();?></a>
+    </div>
   </div>
 <?php } ?>
 

@@ -46,22 +46,27 @@
 
   window.IS_DESKTOP_WIDTH = function() {
     return WINDOW_WIDTH > NOTEBOOK_WIDTH;
-  }
+  };
+
   window.IS_NOTEBOOK_WIDTH = function() {
     return ( WINDOW_WIDTH > SMALL_NOTEBOOK_WIDTH && WINDOW_WIDTH <= NOTEBOOK_WIDTH );
-  }
+  };
+
   window.IS_SMALL_NOTEBOOK_WIDTH = function() {
     return ( WINDOW_WIDTH > TABLET_WIDTH && WINDOW_WIDTH <= SMALL_NOTEBOOK_WIDTH );
-  }
+  };
+
   window.IS_TABLET_WIDTH = function() {
     return ( WINDOW_WIDTH > MOBILE_WIDTH && WINDOW_WIDTH <= TABLET_WIDTH );
-  }
+  };
+
   window.IS_MOBILE_WIDTH = function() {
     return WINDOW_WIDTH <= MOBILE_WIDTH;
-  }
+  };
+
   window.IS_SMALL_MOBILE_WIDTH = function() {
     return WINDOW_WIDTH <= SMALL_MOBILE_WIDTH;
-  }
+  };
 
 
   // Masked input
@@ -140,14 +145,14 @@
     $WINDOW.on('scroll.disableScroll', function() {
       $WINDOW.scrollTo( document.body.scrollTop );
     });
-  }
+  };
 
   var enableScrolling = function() {
     $WINDOW.off('scroll.disableScroll');
-  }
+  };
 
   // open popup
-  $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
+  $BODY.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
     $.overlayLoader(true, {
       node: $($(this).attr('href')),
@@ -187,7 +192,6 @@
 
       success: function(data) {
         $node.find('.js-ajax-data').html(data);
-        console.log(data)
       },
 
       // TODO: допилить
@@ -203,7 +207,7 @@
 
     array.forEach(function(value) {
       var _a = value.split('=');
-      obj[_a[0]] = _a[1]
+      obj[_a[0]] = _a[1];
     });
 
     return obj;
@@ -317,6 +321,10 @@
     }, onHide: function() {
       $BODY.removeClass('menu-is-visible');
     }});
+
+    $menu.find('.js-overlay').click(function() {
+      $.overlayLoader( false, $menu );
+    });
   });
 
 
@@ -445,7 +453,7 @@
     $self.find('.carousel-prev').click(function() {
       $carousel.scrollTop( $carousel.scrollTop() - 48 );
     });
-  }
+  };
 
   $('.js-other-colors-carousel').each(function() {
     var $self = $(this);
@@ -479,28 +487,34 @@
 
   var $vitrine = $('.vitrine:visible:first'),
       $vitrineFirstItem = $vitrine.find('.product:first'),
+      calcDetailsWidth = $.noop(),
+      vitrineProductWidth,
+      vitrineGutter,
       detailsWidth;
 
   if ( $vitrineFirstItem.next().length ) {
-    var calcDetailsWidth = function( vitrine ) {
+    calcDetailsWidth = (function(vitrine) {
+      console.log(212121);
       // Расчет ширины блока с деталями товара на витрине
-      $vitrine = $vitrine || $('.vitrine:visible:first'),
+      if (vitrine) {
+        $vitrine = vitrine;
+      } else {
+        $('.vitrine:visible:first');
+      }
+
       $vitrineFirstItem = $vitrine.find('.product:first');
 
-      var vitrineProductWidth = $vitrineFirstItem.width(),
-          vitrineGutter = $vitrineFirstItem.next().offset().left
-                      - $vitrineFirstItem.offset().left
-                      - vitrineProductWidth;
-
-          detailsWidth = vitrineProductWidth * 2 + vitrineGutter;
-    }
-
-    calcDetailsWidth();
-
-    $WINDOW.resize(function() {
-      calcDetailsWidth();
-    });
+      vitrineProductWidth = $vitrineFirstItem.width();
+      vitrineGutter = $vitrineFirstItem.next().offset().left - $vitrineFirstItem.offset().left - vitrineProductWidth;
+      detailsWidth = vitrineProductWidth * 2 + vitrineGutter;
+    }());
   }
+
+  else {
+    calcDetailsWidth = $.noop();
+  }
+
+  $WINDOW.resize(calcDetailsWidth); 
 
 
   $BODY.on('click', '.js-show-product-details', function(e) {
@@ -523,9 +537,8 @@
       });
     }
 
-    if ( $dataBlock.html() == '' ) {
+    if ( $dataBlock.html() === '' ) {
       $.mouseLoader(true);
-      var $self = $(this);
       $.post($self.attr('href'), null, function (content) {
         $dataBlock.html( content );
         $product.addClass('active').siblings().removeClass('active');
@@ -720,20 +733,51 @@
 
   // Brands carousel
   // ---------------
+  (function() {
+    var $container = $('#js-brands-carousel-tmpl');
+    var tmpl = $container.html();
+    var selector = '.js-brands-carousel';
 
-  var $brandsCarousel = $('.js-brands-carousel');
+    if (!$container.length) return;
 
-  if ( $brandsCarousel.length && !IS_MOBILE_WIDTH() ) {
-    $brandsCarousel.tosrus({
-      slides: {
-        visible: 6
-      },
-      buttons: {
-        prev: '.brands-carousel .carousel-prev',
-        next: '.brands-carousel .carousel-next'
+    // initialize tosrus
+
+    function init() {
+      if (isLargeScreen()) {
+        if (isInitialized()) return;
+
+        return $(selector).tosrus({
+          slides: {
+            visible: 6
+          },
+
+          buttons: {
+            prev: '.brands-carousel .carousel-prev', 
+            next: '.brands-carousel .carousel-next'
+          }
+        });
+      } 
+
+      else if (isInitialized()) {
+        return $container.html(tmpl);
       }
-    });
-  }
+    } init();
+
+    // add event listeners
+
+    $WINDOW.on('resize', init);
+
+
+    // helper functions
+
+    function isInitialized() {
+      return Boolean($.data($(selector).get(0), 'tosrus'));
+    }
+
+    function isLargeScreen() {
+      return $(window).width() > MOBILE_WIDTH;
+    }
+  }());
 
 
   // Product card size choice
@@ -850,7 +894,7 @@
 
         $pic.imagezoomsl({
           loadinggif: '/i/ajax/ajax.gif',
-          loadopacity: .5,
+          loadopacity: 0.5,
           loadbackground: '#fff',
           zoomrange: [2, 2],
           zoomstart: 2,
@@ -985,7 +1029,7 @@
         });
       }
     });
-  }
+  };
 
   initCompare();
 
@@ -1035,14 +1079,18 @@
       $label.removeClass('checked');
     });
 
-    $checkedInput.closest('label').length ? $checkedInput.closest('label').addClass('checked') : $('[for="' + $checkedInput.attr('id') + '"]').addClass('checked');
+    if ($checkedInput.closest('label').length) {
+      $checkedInput.closest('label').addClass('checked');
+    } else {
+       $('[for="' + $checkedInput.attr('id') + '"]').addClass('checked');
+    }
 
     // if ( $self.prop('checked') ) {
     //   $label.addClass('checked');
     // } else {
     //   $label.removeClass('checked');
     // }
-  }
+  };
 
   $('.radio-field :radio').on('change init', function() {
     setRadio( this );
@@ -1120,18 +1168,28 @@
           }
           $hours.text( hours );
         }
-        minutes < 10 ? $minutes.text( '0' + minutes ) : $minutes.text( minutes );
-      }
-      seconds < 10 ? $seconds.text( '0' + seconds ) : $seconds.text( seconds );
-    }, 1000);
 
-    function stopActionTimer() {
-      clearInterval( actionTimer );
-      $days.text( 0 );
-      $hours.text( 0 );
-      $minutes.text( '00' );
-      $seconds.text( '00' );
-    }
+        if (minutes < 10) {
+          $minutes.text( '0' + minutes );
+        } else {
+          $minutes.text( minutes );
+        }
+      }
+
+      if (seconds < 10) {
+        $seconds.text( '0' + seconds );
+      } else {
+        $seconds.text( seconds );
+      }
+    }, 1000);
+  }
+
+  function stopActionTimer() {
+    clearInterval( actionTimer );
+    $days.text( 0 );
+    $hours.text( 0 );
+    $minutes.text( '00' );
+    $seconds.text( '00' );
   }
 
 
@@ -1145,21 +1203,23 @@
 
   // Scrolling to top
   // ----------------
+  var $goTopBtn = $('<div class="go-top-btn"></div>');
 
   if ( !IS_MOBILE_WIDTH() ) {
-    var goTopBtn = $('<div class="go-top-btn"></div>');
-    goTopBtn.click(function() {
+    $goTopBtn.click(function() {
       $(window).scrollTo(0, 200);
     });
+
     $(window).scroll(function() {
       var scrollTop = $(window).scrollTop();
       if ( scrollTop > 0 ) {
-        goTopBtn.addClass('visible');
+        $goTopBtn.addClass('visible');
       } else {
-        goTopBtn.removeClass('visible');
+        $goTopBtn.removeClass('visible');
       }
     });
-    $BODY.append( goTopBtn );
+
+    $BODY.append( $goTopBtn );
   }
 
 

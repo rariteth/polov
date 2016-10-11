@@ -10,15 +10,34 @@ use SportivHelper as h;
 
 class MarketController extends FController
 {
-  //TODO: Вхреначить фильтры HTTP запросов
+  /** @var bool режим отладки */
+  private $test = false;
+
+  /**
+   * Тестовые данные
+   * @var array
+   */
+  private $testData = [
+    'cart' => '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"167307","feedCategoryId":"2910","offerName":"Бандана Cube Multi Headband Blackline","count":1},{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","count":1},{"feedId":325514,"offerId":"229597","feedCategoryId":"2697","offerName":"Велосипед Cube Aim Pro 27,5 (2016)","count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","count":1},{"feedId":325514,"offerId":"112989","feedCategoryId":"2896","offerName":"Ботинки для беговых лыж Fischer Xc Comfort","count":1},{"feedId":325514,"offerId":"167403","feedCategoryId":"2910","offerName":"Бандана Buff Original","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}}}}',
+    'accept' => '{"order":{"id":943035,"fake":true,"currency":"RUR","delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","id":"4","shopDeliveryId":"4","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}},"items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","price":26490,"count":1,"delivery":true},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","price":1190,"count":1,"delivery":true}]}}',
+    'status' => '{"order":{"id":945705,"fake":true,"currency":"RUR","status":"PROCESSING","creationDate":"05-10-2016 10:48:33","itemsTotal":31980,"total":32380,"delivery":{"type":"DELIVERY","price":400,"serviceName":"Курьерская доставка","id":"4","shopDeliveryId":"4","dates":{"fromDate":"07-10-2016","toDate":"09-10-2016","reservedUntil":"09-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"SHOGO ","house":"1","block":"1","entrance":"4","floor":"3","apartment":"803","recipient":"TEST SHOGO","phone":"+7 (953) 424-3567"}},"buyer":{"id":"ThWb0rOFvauAVZMPXiclUQ==","lastName":"SHOGO","firstName":"TEST","phone":"+7 (953) 424-3567","email":"magsportiv@yandex.ru"},"items":[{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","price":3990,"count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","price":27990,"count":1}],"notes":"эйяфьядлайёкюдль"}}',
+  ];
+
   public function filters()
   {
-    parent::filters();
-    /*
-    return [
-      'marketAccessControl + cart, orderAccept, orderStatus',
-    ];
-    */
+    return $this->test ? [] : ['marketAccessControl + cart, orderAccept, orderStatus'];
+  }
+
+  public function filterMarketAccessControl($filterChain)
+  {
+    if( !Yii::app()->getRequest()->getIsPostRequest() )
+      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
+
+    $token = Yii::app()->getRequest()->getParam('auth-token');
+    if( $token !== '54000001F651202A' )
+      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
+
+    $filterChain->run();
   }
 
   /**
@@ -29,14 +48,11 @@ class MarketController extends FController
    */
   public function actionCart()
   {
-    $json = file_get_contents("php://input");
-    //$json = '{"cart":{"currency":"RUR","items":[{"feedId":325514,"offerId":"167307","feedCategoryId":"2910","offerName":"Бандана Cube Multi Headband Blackline","count":1},{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","count":1},{"feedId":325514,"offerId":"229597","feedCategoryId":"2697","offerName":"Велосипед Cube Aim Pro 27,5 (2016)","count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","count":1},{"feedId":325514,"offerId":"112989","feedCategoryId":"2896","offerName":"Ботинки для беговых лыж Fischer Xc Comfort","count":1},{"feedId":325514,"offerId":"167403","feedCategoryId":"2910","offerName":"Бандана Buff Original","count":1}],"delivery":{"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}}}}';
-
+    $json = $this->test ? $this->testData['cart'] : file_get_contents("php://input");
     $request = (new \Yandex\Market\Partner\Models\PostCartRequest())->fromJson($json);
 
     //Ответ магазина Маркету
     $cart = new \Yandex\Market\Partner\Models\CartResponse();
-
     $paymentMethods = [];
     $paymentMethods[] = \Yandex\Market\Partner\PartnerClient::PAYMENT_METHOD_YANDEX;
 
@@ -129,50 +145,20 @@ class MarketController extends FController
    */
   public function actionOrderAccept()
   {
-    $json = file_get_contents("php://input");
-    //$json = '{"order":{"id":943035,"fake":true,"currency":"RUR","delivery":{"type":"DELIVERY","price":0,"serviceName":"Курьерская доставка бесплатно","id":"4","shopDeliveryId":"4","dates":{"fromDate":"06-10-2016","toDate":"08-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"ленина","house":"1"}},"items":[{"feedId":325514,"offerId":"233534","feedCategoryId":"2696","offerName":"Велосипед Kross Hexagon X6 (2016)","price":26490,"count":1,"delivery":true},{"feedId":325514,"offerId":"231165","feedCategoryId":"2830","offerName":"Гриф прямой 4007lw 120 см d-26","price":1190,"count":1,"delivery":true}]}}';
+    $json = $this->test ? $this->testData['accept'] : file_get_contents("php://input");
+    $request = (new \Yandex\Market\Partner\Models\PostOrderAccept())->fromJson($json);
     $response = new \Yandex\Market\Partner\Models\PostOrderAcceptResponse();
-    $request = new \Yandex\Market\Partner\Models\PostOrderAccept();
-    $request->fromJson($json);
     $acceptOrder = new \Yandex\Market\Partner\Models\AcceptOrder();
 
-    $order = Order::model()->findByAttributes(['market_id' => $request->getOrder()->getId()]);
-    if( !$order )
-      $order = new Order();
-    $order->setScenario('market');
-    $address = implode(' ', $request->getOrder()->getDelivery()->getAddress()->toArray());
-    $order->setAttributes([
-      'market_id' => $request->getOrder()->getId(),
-      'type' => 'market',
-      'address' => $address,
-    ]);
-
-    $this->basket->clear();
-
-    /** @var \Yandex\Market\Partner\Models\Item $i */
-    foreach($request->getOrder()->getItems() as $i)
+    $order = $this->saveOrder($request);
+    if( $order == false )
     {
-      $model = Product::model()->with('offerRelations')->findByPk((int)$i->getOfferId());
-
-      $offers = array_filter($model->offerRelations, function ($offer) use ($i)
-      {
-        return $offer->price == $i->getPrice();
-      });
-
-      /** @var Product $offer */
-      $offer = empty($offers) ? $model : reset($offers);
-      $offer->collectionElement->setCollectionAmount($i->getCount());
-      $this->basket->add($offer);
-    }
-
-    if( $order->save() )
-    {
-      $acceptOrder->setId($order->id);
-      $acceptOrder->setAccepted(true);
+      $acceptOrder->setAccepted(false);
     }
     else
     {
-      $acceptOrder->setAccepted(false);
+      $acceptOrder->setId($order->id);
+      $acceptOrder->setAccepted(true);
     }
 
     $response->setOrder($acceptOrder);
@@ -185,69 +171,54 @@ class MarketController extends FController
    */
   public function actionOrderStatus()
   {
-    $json = file_get_contents("php://input");
-    //$json = '{"order":{"id":945705,"fake":true,"currency":"RUR","status":"PROCESSING","creationDate":"05-10-2016 10:48:33","itemsTotal":31980,"total":32380,"delivery":{"type":"DELIVERY","price":400,"serviceName":"Курьерская доставка","id":"4","shopDeliveryId":"4","dates":{"fromDate":"07-10-2016","toDate":"09-10-2016","reservedUntil":"09-10-2016"},"region":{"id":213,"name":"Москва","type":"CITY","parent":{"id":1,"name":"Москва и Московская область","type":"SUBJECT_FEDERATION","parent":{"id":3,"name":"Центральный федеральный округ","type":"COUNTRY_DISTRICT","parent":{"id":225,"name":"Россия","type":"COUNTRY"}}}},"address":{"country":"Россия","city":"Москва","street":"SHOGO ","house":"1","block":"1","entrance":"4","floor":"3","apartment":"803","recipient":"TEST SHOGO","phone":"+7 (953) 424-3567"}},"buyer":{"id":"ThWb0rOFvauAVZMPXiclUQ==","lastName":"SHOGO","firstName":"TEST","phone":"+7 (953) 424-3567","email":"magsportiv@yandex.ru"},"items":[{"feedId":325514,"offerId":"217767","feedCategoryId":"3725","offerName":"Рюкзак Novatour Витим 80 V2 рюкзак Синий","price":3990,"count":1},{"feedId":325514,"offerId":"236851","feedCategoryId":"2709","offerName":"Велосипед Le Grand Pave 1 (2016)","price":27990,"count":1}],"notes":"эйяфьядлайёкюдль"}}';
+    $json = $this->test ? $this->testData['status'] : file_get_contents("php://input");
     $request = (new \Yandex\Market\Partner\Models\PostOrderStatus())->fromJson($json);
 
-    $user = $request->getOrder()->getBuyer();
-    $order = (new DaoOrder())->getOrderByAttribute(['market_id' => $request->getOrder()->getId()]);
-
-    if( !$order )
-      throw new CHttpException(404, 'Заказ не найден');
-
-    $data = [
-      'email' => $user->getEmail(),
-      'phone' => $user->getPhone(),
-      'name' => $user->getLastName().' '.$user->getFirstName(),
-      'status_export' => 'wait',
-    ];
-
-    (new DaoOrder())->updateOrder($data, $order['id']);
-  }
-
-  public function filterMarketAccessControl($filterChain)
-  {
-    if( !Yii::app()->getRequest()->getIsPostRequest() )
-      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
-
-    $token = Yii::app()->getRequest()->getParam('auth-token');
-    if( $token !== '54000001F651202A' )
-      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
-
-    $filterChain->run();
+    $order = $this->saveOrder($request);
+    if($order)
+    {
+      $order->status_export = 'wait';
+      $order->save(false);
+    }
   }
 
   /**
-   * @param integer $marketId
-   * @param \Yandex\Market\Partner\Models\Items $items
-   * @param \Yandex\Market\Partner\Models\Address $address
-   * @param \Yandex\Market\Partner\Models\Buyer $buyer
-   *
-   * @return bool
+   * @param \Yandex\Market\Partner\Models\PostOrderStatus | \Yandex\Market\Partner\Models\PostOrderAccept $request
+   * @return Order | false
    */
-  protected function saveOrder($marketId, $items, $address = null, $buyer = null)
+  protected function saveOrder($request)
   {
+    $marketId = $request->getOrder()->getId();
+    $items = $request->getOrder()->getItems();
+    $delivery = $request->getOrder()->getDelivery();
+    $buyer = $request->getOrder()->getBuyer();
+
     $this->basket->clear();
 
-    $order = new Order();
+    $order = Order::model()->findByAttributes(['market_id' => $marketId]);
+    //Если заказ не существует, создаем модель, заполняем корзину
+    if( $order === null )
+    {
+      $order = new Order();
+      foreach($items as $item)
+      {
+        $model = Product::model()->with('offerRelations')->findByPk($item->getOfferId());
+        $offers = array_filter($model->offerRelations, function ($offer) use ($item)
+        {
+          return $offer->price == $item->getPrice();
+        });
+        $offer = empty($offers) ? $model : reset($offers);
+        $offer->collectionElement->setCollectionAmount($item->getCount());
+        $this->basket->add($offer);
+      }
+    }
+
     $order->setScenario('market');
     $order->setAttributes([
       'market_id' => $marketId,
       'type' => 'market',
       'status_export' => 'exported',
     ]);
-
-    foreach($items as $item)
-    {
-      $model = Product::model()->with('offerRelations')->findByPk($item->getOfferId());
-      $offers = array_filter($model->offerRelations, function ($offer) use ($item)
-      {
-        return $offer->price == $item->getPrice();
-      });
-      $offer = empty($offers) ? $model : reset($offers);
-      $offer->collectionElement->setCollectionAmount($item->getCount());
-      $this->basket->add($offer);
-    }
 
     if( $buyer )
     {
@@ -257,14 +228,26 @@ class MarketController extends FController
         'name' => $buyer->getLastName().' '.$buyer->getFirstName(),
       ]);
     }
-    if( $address )
+
+    if( $order->save() && $delivery )
     {
-      $order->setAttributes([
-        'address' => implode(' ', $address->toArray()),
+      $orderDelivery = OrderDelivery::model()->findByAttributes(['order_id' => $order->id]);
+      if( $orderDelivery === null )
+      {
+        $orderDelivery = new OrderDelivery();
+        $orderDelivery->order_id = $order->id;
+      }
+      $orderDelivery->setAttributes([
+        'delivery_type_id' => $delivery->getId(),
+        'delivery_price' => floatval($delivery->getPrice()),
+        'address' => empty($delivery->getAddress()) ? '' : implode(' ', $delivery->getAddress()->toArray()),
       ]);
+      $orderDelivery->save();
+
+      return $order;
     }
 
-    return $order->save();
+    return false;
   }
 
   protected function getProductById($id)

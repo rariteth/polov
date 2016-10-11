@@ -22,6 +22,7 @@
  * @property integer $ip
  * @property string $date_create
  * @property integer $status_id
+ * @property string $status_export
  * @property string $order_comment
  * @property bool $deleted
  * @property Product[]|FBasket $basket
@@ -63,7 +64,9 @@ class Order extends FActiveRecord
       array('sum, market_id', 'safe'),
 
       array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
-      array('agreementConfirmed', 'numerical', 'integerOnly' => true)
+      array('agreementConfirmed', 'numerical', 'integerOnly' => true),
+
+      array('status_export', 'safe', 'on' => 'market'),
     );
   }
 

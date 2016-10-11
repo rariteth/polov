@@ -166,7 +166,6 @@ class ExportOrderController extends FController
 
   protected function importFile($filename)
   {
-
     $this->checkAuth();
     $this->logger->log('Импорт файла '.$filename, true);
 

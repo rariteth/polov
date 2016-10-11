@@ -5,7 +5,8 @@
     },
     "autoload": {
         "psr-4": {
-            "argilla\\ext\\delivery\\": "protected/extensions/delivery/src/"
+            "argilla\\ext\\delivery\\": "protected/extensions/delivery/src/",
+            "argilla\\ext\\order\\": "protected/extensions/order/src/"
         }
     }
 }

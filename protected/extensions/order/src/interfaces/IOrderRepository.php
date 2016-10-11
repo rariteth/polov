@@ -1,0 +1,98 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\order\interfaces;
+
+interface IOrderRepository
+{
+  /**
+   * @param integer $orderId
+   * @return IOrder
+   */
+  public function getOrderById($orderId);
+
+  /**
+   * @param integer $orderId
+   * @return IProduct[]
+   */
+  //public function getProductsByOrderId($orderId);
+
+  /**
+   * @param integer $orderId
+   * @return IBuyer
+   */
+  //public function getBuyerByOrderId($orderId);
+
+  /**
+   * @param integer $orderId
+   * @return IDelivery
+   */
+  //public function getDeliveryByOrderId($orderId);
+
+  /**
+   * @param IOrder $order
+   * @return IOrder
+   */
+  //public function createOrder(IOrder $order);
+
+  /**
+   * @param IProduct $product
+   * @return IProduct
+   */
+  //public function createProduct(IProduct $product);
+
+  /**
+   * @param IBuyer $buyer
+   * @return IBuyer
+   */
+  //public function createBuyer(IBuyer $buyer);
+
+  /**
+   * @param IDelivery $delivery
+   * @return IDelivery
+   */
+  //public function createDelivery(IDelivery $delivery);
+
+  /**
+   * @param IOrder $order
+   * @return IOrder
+   */
+  //public function updateOrder(IOrder $order);
+
+  /**
+   * @param IProduct $product
+   * @return IProduct
+   */
+  //public function updateProduct(IProduct $product);
+
+  /**
+   * @param IBuyer $buyer
+   * @return IBuyer
+   */
+  //public function updateBuyer(IBuyer $buyer);
+
+  /**
+   * @param IDelivery $delivery
+   * @return IDelivery
+   */
+  //public function updateDelivery(IDelivery $delivery);
+
+
+
+
+
+
+
+
+
+
+  //public function updateUpdate(IOrder $order);
+
+  //public function createProduct(IProduct $product, $orderId);
+
+  //public function createBuyer(IBuyer $buyer, $orderId);
+}

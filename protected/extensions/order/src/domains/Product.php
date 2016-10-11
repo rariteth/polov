@@ -1,0 +1,348 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\order\domains;
+
+use argilla\ext\order\interfaces\IProduct;
+
+class Product implements IProduct
+{
+  /** @var integer */
+  protected $id;
+
+  /** @var integer */
+  protected $orderId;
+
+  /** @var integer */
+  protected $ownerId;
+
+  /** @var string */
+  protected $type;
+
+  /** @var string */
+  protected $sum;
+
+  /** @var string */
+  protected $name;
+
+  /** @var float */
+  protected $price;
+
+  /** @var integer */
+  protected $count;
+
+  /** @var string */
+  protected $url;
+
+  /** @var string */
+  protected $image;
+
+  /** @var string */
+  protected $articul;
+
+  /** @var string */
+  protected $productGuid;
+
+  /** @var string */
+  protected $offerGuid;
+
+  public static function createFromArray(array $data)
+  {
+    $product = new static;
+
+    foreach($data as $property => $value)
+    {
+      $methodName = 'set'.ucfirst($property);
+      if( method_exists($product, $methodName) )
+        $product->{$methodName}($value);
+    }
+
+    return $product;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getId()
+  {
+    return $this->id;
+  }
+
+  /**
+   * @param integer $id
+   *
+   * @return $this
+   */
+  public function setId($id)
+  {
+    $this->id = (int) $id;
+
+    return $this;
+  }
+
+  /**
+   * @return int
+   */
+  public function getOrderId()
+  {
+    return $this->orderId;
+  }
+
+  /**
+   * @param int $orderId
+   *
+   * @return Product
+   */
+  public function setOrderId($orderId)
+  {
+    $this->orderId = (int) $orderId;
+
+    return $this;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getSum()
+  {
+    return $this->sum;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getProductId()
+  {
+    return $this->ownerId;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getName()
+  {
+    return $this->name;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPrice()
+  {
+    return $this->price;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getCount()
+  {
+    return $this->count;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getType()
+  {
+    return $this->type;
+  }
+
+
+
+  /**
+   * @param mixed $sum
+   *
+   * @return Product
+   */
+  public function setSum($sum)
+  {
+    $this->sum = (float) $sum;
+
+    return $this;
+  }
+
+  /**
+   * @param mixed $productId
+   *
+   * @return Product
+   */
+  public function setProductId($productId)
+  {
+    $this->productId = $productId;
+
+    return $this;
+  }
+
+  /**
+   * @param mixed $name
+   *
+   * @return Product
+   */
+  public function setName($name)
+  {
+    $this->name = $name;
+
+    return $this;
+  }
+
+  /**
+   * @param mixed $price
+   *
+   * @return Product
+   */
+  public function setPrice($price)
+  {
+    $this->price = (float) $price;
+
+    return $this;
+  }
+
+  /**
+   * @param mixed $count
+   *
+   * @return Product
+   */
+  public function setCount($count)
+  {
+    $this->count = (int) $count;
+
+    return $this;
+  }
+
+  /**
+   * @return int
+   */
+  public function getOwnerId()
+  {
+    return $this->ownerId;
+  }
+
+  /**
+   * @param int $ownerId
+   *
+   * @return Product
+   */
+  public function setOwnerId($ownerId)
+  {
+    $this->ownerId = (int) $ownerId;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getUrl()
+  {
+    return $this->url;
+  }
+
+  /**
+   * @param string $url
+   *
+   * @return Product
+   */
+  public function setUrl($url)
+  {
+    $this->url = $url;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getImage()
+  {
+    return $this->image;
+  }
+
+  /**
+   * @param string $image
+   *
+   * @return Product
+   */
+  public function setImage($image)
+  {
+    $this->image = $image;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getArticul()
+  {
+    return $this->articul;
+  }
+
+  /**
+   * @param string $articul
+   *
+   * @return Product
+   */
+  public function setArticul($articul)
+  {
+    $this->articul = $articul;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getProductGuid()
+  {
+    return $this->productGuid;
+  }
+
+  /**
+   * @param string $productGuid
+   *
+   * @return Product
+   */
+  public function setProductGuid($productGuid)
+  {
+    $this->productGuid = $productGuid;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getOfferGuid()
+  {
+    return $this->offerGuid;
+  }
+
+  /**
+   * @param string $offerGuid
+   *
+   * @return Product
+   */
+  public function setOfferGuid($offerGuid)
+  {
+    $this->offerGuid = $offerGuid;
+
+    return $this;
+  }
+
+  /**
+   * @param mixed $type
+   *
+   * @return Product
+   */
+  public function setType($type)
+  {
+    $this->type = $type;
+
+    return $this;
+  }
+}

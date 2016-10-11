@@ -8,6 +8,8 @@
 Yii::import('frontend.extensions.exportOrders.data.OrderContainer');
 Yii::import('frontend.share.components.dao.*');
 
+use argilla\ext\order\repository\OrderRepository;
+
 class OrderWriter
 {
   /**
@@ -30,8 +32,16 @@ class OrderWriter
 
     $orderId = $matches[1];
 
-    if( !$this->daoOrder->getOrderByAttribute(['id' => $orderId]) )
+
+    $repository = new OrderRepository();
+    $order = $repository->getOrderById($orderId);
+    $order->setId(null);
+    $repository->createOrder($order);
+
+    //if( !$this->daoOrder->getOrderByAttribute(['id' => $orderId]) )
+    if( !$repository->isSetOrder($orderId) )
       throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
+
 
     $orderData = [
       'status_id' => $this->statuses[$data['status_id']]['id']

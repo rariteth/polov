@@ -19,8 +19,6 @@ class OrderImport
 
   public function run()
   {
-    Utils::longLife(60);
-
     try
     {
       $this->logger->startTimer(__CLASS__);

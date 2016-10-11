@@ -10,12 +10,12 @@ class IndexController extends FController
 {
   public function actionIndex()
   {
-    Yii::import('frontend.extensions.importFrom1C.OrderImport');
+    /*    Yii::import('frontend.extensions.importFrom1C.OrderImport');
     Yii::import('frontend.share.components.FileLogManager');
     $import = new OrderImport();
     $import->logger = new FileLogManager('test');
     $import->run();
-    die();
+    die();*/
 
     $news = News::model()->main()->findAll();
 

@@ -39,6 +39,13 @@ class DaoOrder extends AbstractDao
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria, $useCache), $indexBy);
   }
 
+  public function getOrderDeliveryByAttributes($attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache);
+  }
+
   public function getOrderDeliveriesByAttributes($attributes, $useCache = false, $indexBy = null)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
@@ -86,6 +93,11 @@ class DaoOrder extends AbstractDao
     return $this->getOneRecord(self::ORDER_TABLE, $criteria, $useCache);
   }
 
+  public function insertOrder($data)
+  {
+    return $this->insertData(self::ORDER_TABLE, $data);
+  }
+
   public function updateOrder($data, $id)
   {
     $criteria = $this->createCriteriaByAttributes(['id' => $id]);
@@ -113,5 +125,10 @@ class DaoOrder extends AbstractDao
   public function insertOrderProductHistory($data)
   {
     return $this->insertData(self::ORDER_PRODUCT_HISTORY_TABLE, $data);
+  }
+
+  public function insertDelivery($data)
+  {
+    return $this->insertData(self::ORDER_PRODUCT_DELIVERY_TABLE, $data);
   }
 }

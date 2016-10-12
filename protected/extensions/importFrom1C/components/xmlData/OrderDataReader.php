@@ -16,6 +16,7 @@ class OrderDataReader extends AbstractDataReader
    * @var FileLogManager
    */
   protected $logger;
+
   /**
    * @var OrderWriter
    */

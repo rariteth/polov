@@ -154,6 +154,11 @@
   color: $white;
   font-size: .66rem;
   line-height: $header-top-stripe-height;
+
+  @media only screen and (max-width: $mobile-width) {
+    padding: 10px;
+    font-size: .88rem;
+  }
 }
 
 .user-city--current {

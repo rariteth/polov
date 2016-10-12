@@ -171,7 +171,7 @@
   &.one-line {
     @media only screen and (max-width: $notebook-width)
                        and (min-width: $tablet-width + 1px) {
-      .product:nth-child(4) ~ .product {
+      .product:nth-child(8) ~ .product {
         display: none;
       }
     }
@@ -1021,6 +1021,11 @@
 
   tr td:last-child, th:last-child {
     border-right: none;
+  }
+
+  .is-avail {
+    background: $green;
+    color: white;
   }
 }
 

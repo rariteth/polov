@@ -152,7 +152,7 @@
   };
 
   // open popup
-  $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {
+  $BODY.on('click.overlay-open', '.js-overlay', function(e) {
     e.preventDefault();
     $.overlayLoader(true, {
       node: $($(this).attr('href')),
@@ -321,6 +321,10 @@
     }, onHide: function() {
       $BODY.removeClass('menu-is-visible');
     }});
+
+    $menu.find('.js-overlay').click(function() {
+      $.overlayLoader( false, $menu );
+    });
   });
 
 
@@ -489,27 +493,28 @@
       detailsWidth;
 
   if ( $vitrineFirstItem.next().length ) {
-    calcDetailsWidth = function( vitrine ) {
+    calcDetailsWidth = (function(vitrine) {
+      console.log(212121);
       // Расчет ширины блока с деталями товара на витрине
       if (vitrine) {
         $vitrine = vitrine;
       } else {
         $('.vitrine:visible:first');
       }
-      
+
       $vitrineFirstItem = $vitrine.find('.product:first');
 
       vitrineProductWidth = $vitrineFirstItem.width();
       vitrineGutter = $vitrineFirstItem.next().offset().left - $vitrineFirstItem.offset().left - vitrineProductWidth;
       detailsWidth = vitrineProductWidth * 2 + vitrineGutter;
-    };
-
-    calcDetailsWidth();
-
-    $WINDOW.resize(function() {
-      calcDetailsWidth();
-    });
+    }());
   }
+
+  else {
+    calcDetailsWidth = $.noop();
+  }
+
+  $WINDOW.resize(calcDetailsWidth); 
 
 
   $BODY.on('click', '.js-show-product-details', function(e) {
@@ -728,20 +733,52 @@
 
   // Brands carousel
   // ---------------
+  (function() {
+    var $container = $('#js-brands-carousel-tmpl');
+    var tmpl = $container.html();
+    var selector = '.js-brands-carousel';
 
-  var $brandsCarousel = $('.js-brands-carousel');          
+    if (!$container.length) return;
 
-  if ( $brandsCarousel.length && !IS_MOBILE_WIDTH() ) {    
-    $brandsCarousel.tosrus({                               
-      slides: {                                            
-        visible: 6                                         
-      },                                                   
-      buttons: {                                           
-        prev: '.brands-carousel .carousel-prev', 
-        next: '.brands-carousel .carousel-next'
+    // initialize tosrus
+
+    function init() {
+      if (isLargeScreen()) {
+        if (isInitialized()) return;
+
+        return $(selector).tosrus({
+          slides: {
+            visible: 6
+          },
+
+          buttons: {
+            prev: '.brands-carousel .carousel-prev', 
+            next: '.brands-carousel .carousel-next'
+          }
+        });
+      } 
+
+      else if (isInitialized()) {
+        return $container.html(tmpl);
       }
-    });
-  }
+    } init();
+
+    // add event listeners
+
+    $WINDOW.on('resize', init);
+
+
+    // helper functions
+
+    function isInitialized() {
+      return Boolean($.data($(selector).get(0), 'tosrus'));
+    }
+
+    function isLargeScreen() {
+      return $(window).width() > MOBILE_WIDTH;
+    }
+  }());
+
 
   // Product card size choice
   // ------------------------
@@ -1143,7 +1180,7 @@
         $seconds.text( '0' + seconds );
       } else {
         $seconds.text( seconds );
-      } 
+      }
     }, 1000);
   }
 

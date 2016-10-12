@@ -97,13 +97,9 @@
   }
 
   .ui-slider {
-    height: 6px;
+    @include size(100% 6px);
+    margin: auto;
     background: $black;
-
-    @media only screen and (max-width: $mobile-width) {
-      margin-left: 10px;
-      margin-right: 10px;
-    }
 
     &:before, &:after {
       content: '';
@@ -120,20 +116,31 @@
     &:after {
       right: 0;
     }
-
-    .ui-slider-handle {
-
-    }
   }
 
   .ui-slider-handle {
-    @include size(36px);
-    background: $blue;
+    @include size(1px 36px);
     top: -16px;
+    margin: 0;
+    background: $blue;
+
+    &:before {
+      @include size(36px);
+      @include position(absolute, 0 null null 0);
+      content: "";
+      background: $blue;
+    }
 
     + .ui-slider-handle {
-      margin-left: -36px;
+      &:before {
+        left: -36px;
+        background: $blue;
+      }
     }
+  }
+
+  .ui-slider-range {
+    background: $green;
   }
 
   .slider-inp-label {

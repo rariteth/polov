@@ -18,7 +18,9 @@
           <tr>
             <td><?php echo $warehouse->getName();?></td>
             <?php foreach($reminderList->getOffers() as $offer) {?>
-              <th><?php echo $reminderList->getAmount($warehouse, $offer)?></th>
+              <th <?php echo ($reminderList->getAmount($warehouse, $offer) > 0) ? 'class="is-avail"' : '' ?>>
+                <?php echo $reminderList->getAmount($warehouse, $offer)?>
+              </th>
             <?php }?>
           </tr>
         <?php }?>

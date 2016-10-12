@@ -1022,6 +1022,11 @@
   tr td:last-child, th:last-child {
     border-right: none;
   }
+
+  .is-avail {
+    background: $green;
+    color: white;
+  }
 }
 
 $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;

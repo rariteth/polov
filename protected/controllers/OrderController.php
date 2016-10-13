@@ -56,11 +56,17 @@ class OrderController extends FController
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
     $orderId = Yii::app()->session['orderId'];
+    $order = Order::model()->findByPk($orderId);
+
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');
 
     $this->breadcrumbs = array('Корзина');
-    $this->render('third_step', array('orderId' => $orderId));
+
+    $this->render('third_step', array(
+      'orderId' => $orderId,
+      'order' => $order
+    ));
   }
 
   private function renderBasketFirstStep($data = array(), $concatContent = '')
@@ -97,7 +103,7 @@ class OrderController extends FController
       $this->basket->clear();
 
       //Обработка контроллера может быть прервана в событии
-      Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_SUCCESS, new EventOrder($orderForm->model));
+      //Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_SUCCESS, new EventOrder($orderForm->model));
 
       echo CJSON::encode(array(
         'status' => 'ok',

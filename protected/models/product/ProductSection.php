@@ -7,6 +7,7 @@
  * @package frontend.models.product
  *
  * @property integer $id
+ * @property integer $bitrix_id
  * @property integer $position
  * @property string $name
  * @property string $url

@@ -9,42 +9,52 @@ class ArgillaEvents extends CComponent
 {
   const ORDER_SUCCESS = 'onOrderSuccess';
 
+  const BEFORE_RENDER = 'onBeforeRender';
+
+  private $config;
+
   public function init()
   {
-    $this->setDefaultHandlers();
-    $this->loadEventConfig();
-  }
-
-  public function onOrderSuccess(EventOrder $event)
-  {
+    if( !isset($this->config) )
+      $this->loadEventConfig();
   }
 
   private function loadEventConfig()
   {
-    $configPath = GlobalConfig::instance()->frontendConfigPath.DIRECTORY_SEPARATOR.'events.php';
-    if( file_exists($configPath) )
+    $path = GlobalConfig::instance()->frontendConfigPath.DIRECTORY_SEPARATOR.'events.php';
+
+    if( file_exists($path) )
     {
-      $config = require($configPath);
+      $this->config = require($path);
 
-      foreach($config as $classPath => $events)
+      foreach($this->config as $class => $events)
       {
-        Yii::import($classPath);
-
-        $className = strpos($classPath, '.') !== false ? substr($classPath, strrpos($classPath, '.') + 1) : $classPath;
-
-        foreach($events as $event => $handler)
-        {
-          if( is_numeric($event) )
-            $event = $handler;
-
-          $this->attachEventHandler($event, [$className, $handler]);
-        }
+        $this->loadEvents($class, $events);
       }
     }
   }
 
-  private function setDefaultHandlers()
+  private function loadEvents($class, $events)
   {
-    $this->attachEventHandler(self::ORDER_SUCCESS, [$this, 'onOrderSuccess']);
+    foreach($events as $event => $parameters)
+    {
+      $controller = Yii::app()->getController();
+      $action = $controller->getAction();
+
+      if( $this->isEventAttached($parameters, $controller, $action) )
+      {
+        $handler = array_slice($parameters, -1, 1);
+        $controller->attachEventHandler(key($handler), [Yii::createComponent($class), current($handler)]);
+      }
+    }
+  }
+
+  private function isEventAttached($parameters, $controller, $action)
+  {
+    if( $parameters[0] == $controller->id || $parameters[0] === '*' )
+      if( $parameters[1] == $action->id || $parameters[1] === '*' )
+        return true;
+
+    return false;
   }
 }

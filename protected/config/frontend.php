@@ -12,7 +12,7 @@ return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
   'name' => 'sportiv.ru',
   'defaultController' => 'index',
-  'preload' => array('eventsManager', 'requestRedirect'),
+  'preload' => array('requestRedirect'),
 
   'aliases' => array(
     'backend' => $globalConfig->backendPath,

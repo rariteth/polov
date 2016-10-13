@@ -21,6 +21,18 @@ interface IStatus
   public function setStatusExport($statusExport);
 
   /**
+   * @return string
+   */
+  public function getStatusForUser();
+
+  /**
+   * @param string $statusForUser
+   *
+   * @return Status
+   */
+  public function setStatusForUser($statusForUser);
+
+  /**
    * @return boolean
    */
   public function isDeleted();

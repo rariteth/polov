@@ -14,7 +14,6 @@ use argilla\ext\order\domains\Product;
 use argilla\ext\order\domains\Status;
 use argilla\ext\order\interfaces\IOrder;
 use argilla\ext\order\interfaces\IOrderRepository;
-use argilla\ext\order\interfaces\IBuyer;
 use argilla\ext\order\interfaces\IProduct;
 
 class OrderRepository implements IOrderRepository
@@ -26,6 +25,11 @@ class OrderRepository implements IOrderRepository
     $this->daoOrder = new \DaoOrder();
   }
 
+  public function isSetOrder($orderId)
+  {
+    return $this->daoOrder->getOrderByAttribute(['id' => $orderId], true) ? true : false;
+  }
+
   /**
    * @param $orderId
    *
@@ -33,7 +37,7 @@ class OrderRepository implements IOrderRepository
    */
   public function getOrderById($orderId)
   {
-    if( !$orderData = $this->daoOrder->getOrderByAttribute(['id' => $orderId]) )
+    if( !$orderData = $this->daoOrder->getOrderByAttribute(['id' => $orderId], true) )
       return null;
 
     $order = new Order();
@@ -79,7 +83,67 @@ class OrderRepository implements IOrderRepository
     return $order;
   }
 
-  public function getProducts($orderId)
+  public function createOrder(IOrder $order)
+  {
+    $orderData = $this->getOrderData($order);
+    $orderId = $this->daoOrder->insertOrder($orderData);
+    $order->setId($orderId);
+
+    if( $delivery = $order->getDelivery() )
+    {
+      $this->daoOrder->insertDelivery($this->getOrderDelivery($order));
+    }
+
+    foreach($order->getProducts() as $product)
+    {
+      $productId = $this->daoOrder->insertOrderProduct($this->getOrderProductData($product, $order));
+      $product->setId($productId);
+      $this->daoOrder->insertOrderProductHistory($this->getOrderProductHistoryData($product));
+    }
+
+    return $order;
+  }
+
+  public function updateOrder(IOrder $order)
+  {
+    $oldOrder = $this->getOrderById($order->getId());
+
+    $orderData = $this->getOrderData($order);
+    $this->daoOrder->updateOrder($orderData, $order->getId());
+
+    if( $delivery = $order->getDelivery() )
+    {
+      $this->daoOrder->updateDelivery($this->getOrderDelivery($order), $order->getId());
+    }
+
+    $doNotDeleteProductIdList = [];
+    foreach($order->getProducts() as $product)
+    {
+      if( $product->getId() )
+      {
+        $this->daoOrder->updateOrderProduct($this->getOrderProductData($product, $order), $product->getId());
+        $this->daoOrder->updateOrderProductHistory($this->getOrderProductHistoryData($product), $product->getId());
+        $doNotDeleteProductIdList[$product->getId()] = $product->getId();
+      }
+      else
+      {
+        $productId = $this->daoOrder->insertOrderProduct($this->getOrderProductData($product, $order));
+        $product->setId($productId);
+        $this->daoOrder->insertOrderProductHistory($this->getOrderProductHistoryData($product));
+      }
+    }
+
+    foreach($oldOrder->getProducts() as $product)
+    {
+      if( isset($doNotDeleteProductIdList[$product->getId()]) )
+        continue;
+
+      $this->daoOrder->deleteOrderProduct($product->getId());
+      $this->daoOrder->deleteOrderProductHistory($product->getId());
+    }
+  }
+
+  private function getProducts($orderId)
   {
     $productsData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $orderId], false, 'id');
     $productsHistoryData = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => array_keys($productsData)], false, 'order_product_id');
@@ -113,12 +177,7 @@ class OrderRepository implements IOrderRepository
     return $products;
   }
 
-  public function isSetOrder($orderId)
-  {
-    return $this->daoOrder->getOrderByAttribute(['id' => $orderId]) ? true : false;
-  }
-
-  public function createOrder(IOrder $order)
+  private function getOrderData(IOrder $order)
   {
     $orderData = [
       'external_id' => $order->getExternalId(),
@@ -132,6 +191,7 @@ class OrderRepository implements IOrderRepository
     {
       $orderData['status_id'] = $status->getId();
       $orderData['status_export'] = $status->getStatusExport();
+      $orderData['status_for_user'] = $status->getStatusForUser();
       $orderData['deleted'] = (int)$status->isDeleted();
     }
 
@@ -143,59 +203,49 @@ class OrderRepository implements IOrderRepository
       $orderData['ip'] = $buyer->getIp();
     }
 
-    $orderId = $this->daoOrder->insertOrder($orderData);
-
-    if( $delivery = $order->getDelivery() )
-    {
-      $this->daoOrder->insertDelivery([
-        'order_id' => $orderId,
-        'delivery_type_id' => $order->getDelivery()->getTypeId(),
-        'delivery_price' => $order->getDelivery()->getSum(),
-        'address' => $order->getDelivery()->getAddress(),
-      ]);
-    }
-
-    foreach($order->getProducts() as $product)
-    {
-      $productId = $this->daoOrder->insertOrderProduct([
-        'order_id' => $orderId,
-        'name' => $product->getName(),
-        'price' => $product->getPrice(),
-        'count' => $product->getCount(),
-        'sum' => $product->getSum()
-      ]);
-
-      $product->setId($productId);
-
-      $productHistoryData = [
-        'order_product_id' => $productId,
-        'id' => $product->getOwnerId(),
-        'type' => $product->getType(),
-        'url' => $product->getUrl(),
-        'img' => $product->getImage(),
-        'articul' => $product->getArticul(),
-      ];
-
-      $otherData = [];
-      if( $productGuid = $product->getProductGuid() )
-        $otherData['productSyncId'] = $productGuid;
-      if( $offerGuid = $product->getOfferGuid() )
-        $otherData['offerSyncId'] = $offerGuid;
-
-      $productHistoryData['other_json'] = json_encode($otherData);
-      $this->daoOrder->insertOrderProductHistory($productHistoryData);
-    }
-
-    $r = 4;
+    return $orderData;
   }
 
-  public function createBuyer(IBuyer $buyer, $orderId)
+  private function getOrderDelivery(IOrder $order)
   {
-    // TODO: Implement createBuyer() method.
+    return [
+      'order_id' => $order->getId(),
+      'delivery_type_id' => $order->getDelivery()->getTypeId(),
+      'delivery_price' => $order->getDelivery()->getSum(),
+      'address' => $order->getDelivery()->getAddress(),
+    ];
   }
 
-  public function createProduct(IProduct $product, $orderId)
+  private function getOrderProductData(IProduct $product, IOrder $order)
   {
-    // TODO: Implement createProduct() method.
+    return [
+      'order_id' => $order->getId(),
+      'name' => $product->getName(),
+      'price' => $product->getPrice(),
+      'count' => $product->getCount(),
+      'sum' => $product->getSum()
+    ];
+  }
+
+  private function getOrderProductHistoryData(IProduct $product)
+  {
+    $productHistoryData = [
+      'order_product_id' => $product->getId(),
+      'id' => $product->getOwnerId(),
+      'type' => $product->getType(),
+      'url' => $product->getUrl(),
+      'img' => $product->getImage(),
+      'articul' => $product->getArticul(),
+    ];
+
+    $otherData = [];
+    if( $productGuid = $product->getProductGuid() )
+      $otherData['productSyncId'] = $productGuid;
+    if( $offerGuid = $product->getOfferGuid() )
+      $otherData['offerSyncId'] = $offerGuid;
+
+    $productHistoryData['other_json'] = json_encode($otherData);
+
+    return $productHistoryData;
   }
 }

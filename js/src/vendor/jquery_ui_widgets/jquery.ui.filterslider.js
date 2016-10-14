@@ -2,9 +2,11 @@
 
   // Helper functions
   function _ease(v, min, max, d) {
-    v /= max; return Math.round((max - 1) * Math.pow(v, d) + min);
+    d = d || 3.6;
+    v /= max; return Math.round(
+      ((max - 1) * Math.pow(v, d) + min) / 500
+    ) * 500;
   }
-
 
   $.widget('argilla.filterSlider', {
     originalValues: [],
@@ -13,7 +15,7 @@
       ajaxAction: 'getAmount',
       ajaxUrl: null,
       ajaxMethod: null,
-      ranges: [0, 100000, 0, 100000, 100],
+      ranges: [1, 100000, 1, 100000, 100],
       controls: {
         minInput: '#filter-price-min',
         maxInput: '#filter-price-max',
@@ -41,9 +43,11 @@
       var options = this.options;
       var widget = this;
 
-      for(var i in options.controls)
-        if(options.controls.hasOwnProperty(i))
+      for (var i in options.controls) {
+        if (options.controls.hasOwnProperty(i)) {
           options.controls[i] = $(options.controls[i]);
+        }
+      }
 
       this.element.slider({
         range: true,
@@ -129,15 +133,13 @@
       var min = opt.ranges[0] > 0 ? opt.ranges[0] : 1;
       var max = opt.ranges[1];
 
-      this.originalValues = ui.values;
+      var easeMin = _ease(ui.values[0], min, max, 3.6);
+      var easeMax = _ease(ui.values[1], min, max, 3.6);
 
-      opt.controls.minInput.val(_ease(
-        ui.values[0], min, max, 3.6
-      ));
+      opt.controls.minInput.val(easeMin);
+      opt.controls.maxInput.val(easeMax);
 
-      opt.controls.maxInput.val(_ease(
-        ui.values[1], min, max, 3.6
-      ));
+      this._saveOriginalValues(ui.values, easeMin, easeMax);
     },
 
     _stopSlide: function() {
@@ -186,9 +188,69 @@
       }
     },
 
-    _setSliderValue: function() {
-
+    _saveOriginalValues: function(values, min, max) {
+      storage('session', min, values[0]);
+      storage('session', max, values[1]);
     },
+
+    _setSliderValue: function() {
+      var widget = this;
+
+      widget._stopTimer('minInputKeyPress');
+      widget._stopTimer('maxInputKeyPress');
+
+      function _getUiMinVal() {
+        return _ease(widget.element.slider('values', 0), min, max);
+      }
+
+      function _getUiMaxVal() {
+        return _ease(widget.element.slider('values', 1), min, max);
+      }
+
+      var min = this.options.ranges[0];
+      var max = this.options.ranges[1];
+
+      var minInpValue = this.options.controls.minInput.val();
+      var maxInpValue = this.options.controls.maxInput.val();
+
+      this.element.slider('values', 0, minInpValue);
+      this.element.slider('values', 1, maxInpValue);
+
+      if (_getUiMinVal() < minInpValue) {
+        while (_getUiMinVal() < minInpValue) {
+          this.element.slider('values', 0, this.element.slider('values', 0) + 500);
+        }
+      }
+
+      if (_getUiMinVal() > minInpValue) {
+        while (_getUiMinVal() > minInpValue) {
+          this.element.slider('values', 0, this.element.slider('values', 0) - 500);
+        }
+      }
+
+      if (_getUiMaxVal() < maxInpValue) {
+        while (_getUiMinVal() > maxInpValue) {
+          this.element.slider('values', 0, this.element.slider('values', 1) + 500);
+        }
+      }
+
+      if (_getUiMaxVal() > maxInpValue) {
+        while (_getUiMinVal() > maxInpValue) {
+          this.element.slider('values', 0, this.element.slider('values', 1) - 500);
+        }
+      }
+
+
+
+      // var min = parseInt(storage('session', minInpValue), 10) || parseInt(minInpValue, 10);
+      // var max = parseInt(storage('session', maxInpValue), 10) || parseInt(maxInpValue, 10);
+      //
+      // if (!min || !max || isNaN(min) || isNaN(max)) return;
+      //
+      // this.element.slider('values', 0, min);
+      // this.element.slider('values', 1, max);
+    },
+
 
     /**
      * @param response

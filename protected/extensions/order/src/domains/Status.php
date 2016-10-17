@@ -13,10 +13,7 @@ class Status extends \argilla\ext\order\entity\Status
   {
     $this->setDeleted(false);
     $this->setId(7);
-    $this->setStatusExport('wait');
+    $this->setStatusExport('');
     $this->setStatusForUser('');
-    $this->setName('Ожидает согласования');
-    $this->setSysname('N');
-    $this->setVisible(true);
   }
 }

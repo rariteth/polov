@@ -33,4 +33,9 @@ class Order extends \argilla\ext\order\entity\Order
     }, 0);
     $this->setSum($sum);
   }
+
+  public function setExternal($type, $id)
+  {
+    return $this->setType($type)->setExternalId($id);
+  }
 }

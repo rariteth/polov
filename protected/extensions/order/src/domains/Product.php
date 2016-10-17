@@ -25,4 +25,10 @@ class Product extends \argilla\ext\order\entity\Product
     $this->setProductGuid(null);
     $this->setOfferGuid(null);
   }
+
+  public function calcSum()
+  {
+    $sum = $this->getPrice() * $this->getCount();
+    $this->setSum($sum);
+  }
 }

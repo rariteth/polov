@@ -2,10 +2,30 @@
 
   // Helper functions
   function _ease(v, min, max, d) {
-    d = d || 3.6;
+    d = d || 4.15;
     v /= max; return Math.round(
       ((max - 1) * Math.pow(v, d) + min) / 500
     ) * 500;
+  }
+
+  function _conver(mv, nv, min, max, d, acc) {
+    var value = nv, co, ao, env = _ease(nv, min, max, d);
+    
+    if (mv > env) {
+      co = '<'; ao = '+';
+    } else if (mv < env) {
+      co = '>'; ao = '-';
+    } else {
+      return nv;
+    }
+
+    return convert(value, env);
+    
+    function convert(v, nv) {
+      if (eval('mnv' + co + 'mv')) return value;
+      eval('value' + ao + '= acc');
+      return convert(value, nv);
+    }
   }
 
   $.widget('argilla.filterSlider', {
@@ -122,6 +142,8 @@
           widget.options.keyPressDelay
         );
       });
+
+      widget._setSliderValue();
     },
 
     /**
@@ -133,8 +155,8 @@
       var min = opt.ranges[0] > 0 ? opt.ranges[0] : 1;
       var max = opt.ranges[1];
 
-      var easeMin = _ease(ui.values[0], min, max, 3.6);
-      var easeMax = _ease(ui.values[1], min, max, 3.6);
+      var easeMin = _ease(ui.values[0], min, max);
+      var easeMax = _ease(ui.values[1], min, max);
 
       opt.controls.minInput.val(easeMin);
       opt.controls.maxInput.val(easeMax);
@@ -199,56 +221,39 @@
       widget._stopTimer('minInputKeyPress');
       widget._stopTimer('maxInputKeyPress');
 
-      function _getUiMinVal() {
-        return _ease(widget.element.slider('values', 0), min, max);
-      }
-
-      function _getUiMaxVal() {
-        return _ease(widget.element.slider('values', 1), min, max);
-      }
-
       var min = this.options.ranges[0];
       var max = this.options.ranges[1];
 
-      var minInpValue = this.options.controls.minInput.val();
-      var maxInpValue = this.options.controls.maxInput.val();
+      var inpMinVal = this.options.controls.minInput.val();
+      var inpMaxVal = this.options.controls.maxInput.val();
+      var uiMinVal = this.element.slider('values', 0);
+      var uiMaxVal = this.element.slider('values', 1);
 
-      this.element.slider('values', 0, minInpValue);
-      this.element.slider('values', 1, maxInpValue);
-
-      if (_getUiMinVal() < minInpValue) {
-        while (_getUiMinVal() < minInpValue) {
-          this.element.slider('values', 0, this.element.slider('values', 0) + 500);
-        }
+      while (_ease(uiMinVal, min, max) < inpMinVal) {
+        uiMinVal += 500;
       }
 
-      if (_getUiMinVal() > minInpValue) {
-        while (_getUiMinVal() > minInpValue) {
-          this.element.slider('values', 0, this.element.slider('values', 0) - 500);
-        }
+      while (_ease(uiMinVal, min, max) > inpMinVal) {
+        uiMinVal -= 500;
       }
 
-      if (_getUiMaxVal() < maxInpValue) {
-        while (_getUiMinVal() > maxInpValue) {
-          this.element.slider('values', 0, this.element.slider('values', 1) + 500);
-        }
+      while (_ease(uiMaxVal, min, max) < inpMaxVal) {
+        uiMaxVal += 500;
       }
 
-      if (_getUiMaxVal() > maxInpValue) {
-        while (_getUiMinVal() > maxInpValue) {
-          this.element.slider('values', 0, this.element.slider('values', 1) - 500);
-        }
+      while (_ease(uiMaxVal, min, max) > inpMaxVal) {
+        uiMaxVal -= 500;
       }
 
+      setTimeout(function() {
+        if (!uiMinVal || !uiMaxVal || isNaN(uiMinVal) || isNaN(uiMaxVal)) {
+          widget.element.slider('values', 0, min);
+          widget.element.slider('values', 1, max);
+        }
 
-
-      // var min = parseInt(storage('session', minInpValue), 10) || parseInt(minInpValue, 10);
-      // var max = parseInt(storage('session', maxInpValue), 10) || parseInt(maxInpValue, 10);
-      //
-      // if (!min || !max || isNaN(min) || isNaN(max)) return;
-      //
-      // this.element.slider('values', 0, min);
-      // this.element.slider('values', 1, max);
+        widget.element.slider('values', 0, uiMinVal);
+        widget.element.slider('values', 1, uiMaxVal);
+      }, 10);
     },
 
 

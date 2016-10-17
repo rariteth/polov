@@ -37,7 +37,7 @@
 
           <div class="address-field">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
-            <a href="#delivery-calc-popup"
+            <a href="#delivery-calc-popup" class="<?php Yii::app()->location->isMoscow() ? '' : ' active ' ?>"
                data-ajax-type="GET"
                data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/basket') ?>"
                data-ajax-params=""

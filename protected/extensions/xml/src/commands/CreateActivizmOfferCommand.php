@@ -83,13 +83,36 @@ class CreateActivizmOfferCommand extends BaseCreateOfferCommand
       $colors = array_filter($this->parameters, function($key){
         return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
       }, ARRAY_FILTER_USE_KEY);
+      $colors = empty($colors) ? [] : reset($colors);
 
       //Ищем размер варианта в параметрах варианта
-      $offerParams = Arr::get($this->offerParameters, $offer['id'], []);
-      $sizes = array_filter($offerParams, function($key){
-        return in_array($key, [SportivHelper::PARAM_OFFER_SIZE_UNIVERSAL, SportivHelper::PARAM_OFFER_SIZE_MANUFACTURER]);
+      $sizes = Arr::get($this->offerParameters, $offer['id'], []);
+      $sizes = array_filter($sizes, function($key){
+        return in_array($key, [SportivHelper::PARAM_OFFER_SIZE_UNIVERSAL]);
       }, ARRAY_FILTER_USE_KEY);
+      $sizes = empty($sizes) ? [] : reset($sizes);
+
+      if(empty($colors) && empty($sizes))
+        continue;
+
+      $variants[] = $this->getVariant($offer['id'], $this->assignments['type_id'], reset($colors), reset($sizes));
     }
     return empty($variants) ? false : $variants;
+  }
+
+  protected function getVariant($id, $type, $color, $size = null)
+  {
+    $variant = new ActivizmVariant($id, $type, $color, $size);
+    $values = [];
+
+    if(!empty($variant->getColor()))
+      $values[] = XmlElement::create('color', $variant->getColor());
+
+    if(!empty($variant->getSize()))
+      $values[] = XmlElement::create('size', $variant->getSize(), ['category' => $variant->getCategory(), 'system' => $variant->getSystem()]);
+
+    $values[] = new XmlElement('offerId', $variant->getId());
+
+    return XmlElement::create('variant', $values, ['type' => $variant->getType()]);
   }
 }

@@ -70,7 +70,11 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
       $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
 
     foreach($command->getOfferSizeUniversal() as $size)
-      $element->setProperty('param', $size['value'], ['name' => 'Размер', 'unit' => 'INT']);
+    {
+      $units = $command->getUnits();
+      $unit = isset($units[$command->assignments['type_id']]) ? $units[$command->assignments['type_id']]['unit'] : 'INT';
+      $element->setProperty('param', $size['value'], ['name' => 'Размер', 'unit' => $unit]);
+    }
 
     return $element;
   }
@@ -81,5 +85,17 @@ class CreateWikimartOfferCommand extends BaseCreateOfferCommand
       return 400;
 
     return (int) $this->get('price') > 10000 ? false : 400;
+  }
+
+  private static $units;
+
+  protected function getUnits()
+  {
+    if(static::$units === null)
+    {
+      $data = Yii::app()->db->createCommand()->from('{{product_unit}}')->queryAll();
+      static::$units = Arr::index($data, 'type_id');
+    }
+    return static::$units;
   }
 }

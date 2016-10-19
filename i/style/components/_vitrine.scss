@@ -125,11 +125,11 @@
         width: 23.5%;
       }
 
-      @media only screen and (max-width: $tablet-width) {
-        width: 32%;
-      }
+      // @media only screen and (max-width: $tablet-width) {
+      //   width: 32%;
+      // }
 
-      @media only screen and (max-width: $mobile-width) {
+      @media only screen and (max-width: $tablet-width) {
         width: 100%;
       }
     }

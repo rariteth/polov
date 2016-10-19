@@ -673,10 +673,14 @@
   // Mobile vitrine swiper
   // ---------------------
 
-  if ( IS_MOBILE_WIDTH() ) {
+  if ( IS_TABLET_WIDTH() || IS_MOBILE_WIDTH() ) {
     $('.js-vitrine-swiper').each(function() {
       var $vitrine = $(this),
-          size = 2;
+          size = 3;
+
+      if ( IS_MOBILE_WIDTH() ) {
+        size = 2;
+      }
 
       if ( IS_SMALL_MOBILE_WIDTH() ) {
         size = 1;

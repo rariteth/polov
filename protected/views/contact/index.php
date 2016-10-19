@@ -42,6 +42,14 @@
     <div class="contact-tabs-content">
       <div class="tabs-panel" id="contact-<?php echo $i?>-tab-0">
         <div class="contact--map">
+          <div class="only-mobile line-height-zero">
+            <?php if( $i == 0 ) { ?>
+              <a href="/i/moscow-map.jpg" class="js-zoom"><img src="/i/moscow-map.jpg"></a>
+            <?php } else { ?>
+              <a href="<?php echo $model->img_big; ?>" class="js-zoom"><img src="<?php echo $model->img_big; ?>"></a>
+            <?php } ?>
+          </div>
+
           <?php echo $model->map?>
 
           <div class="contacts--panel-wrapper">
@@ -94,7 +102,11 @@
       <?php if( $i == 0 ) { ?>
       <div class="tabs-panel" id="contact-<?php echo $i?>-tab-1">
         <div class="contact--map">
-          <div id="contact-<?php echo $i?>-route" class="map scheme"></div>
+          <div class="only-mobile line-height-zero">
+            <a href="/i/moscow-map-2.jpg" class="js-zoom"><img src="/i/moscow-map-2.jpg"></a>
+          </div>
+
+          <div id="contact-<?php echo $i?>-route" class="map scheme not-mobile"></div>
           <script>
             ymaps.ready(function () {
               var moscowMap = new ymaps.Map('contact-<?php echo $i?>-route', {
@@ -158,7 +170,11 @@
 
       <div class="tabs-panel" id="contact-<?php echo $i?>-tab-2">
         <div class="contact--map">
-          <div id="contact-<?php echo $i?>-auto-route" class="map scheme"></div>
+          <div class="only-mobile line-height-zero">
+            <a href="/i/moscow-map-3.jpg" class="js-zoom"><img src="/i/moscow-map-3.jpg"></a>
+          </div>
+
+          <div id="contact-<?php echo $i?>-auto-route" class="map scheme not-mobile"></div>
           <script>
             ymaps.ready(function () {
               var moscowMap = new ymaps.Map('contact-<?php echo $i?>-auto-route', {

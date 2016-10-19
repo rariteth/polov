@@ -29,31 +29,33 @@ class OrderWriter
   {
     if( !preg_match('/'.OrderContainer::ORDER_PREFIX.'(\d+)_(\d+)/', $data['id'], $matches) )
       throw new WarningException('Не изветный id = '.$data['id']);
-
     $orderId = $matches[1];
 
-
     $repository = new OrderRepository();
-    $order = $repository->getOrderById($orderId);
-    $order->setId(null);
-    $repository->createOrder($order);
 
-    //if( !$this->daoOrder->getOrderByAttribute(['id' => $orderId]) )
     if( !$repository->isSetOrder($orderId) )
       throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
 
+    $order = $repository->getOrderById($orderId);
 
+/*
     $orderData = [
       'status_id' => $this->statuses[$data['status_id']]['id']
     ];
     Arr::insertIfExistsList($data, $orderData, [
       'sum',
       'status_for_user',
-    ]);
+    ]);*/
 
-    $this->daoOrder->updateOrder($orderData, $orderId);
+    $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
+    $order->getStatus()->setId($data['status_for_user']);
+    $order->setSum($data['sum']);
 
-    $this->writeOrderElements($orderId, $data['elements']);
+    //удаление продуктов
+
+    $repository->updateOrder($order);
+    //$this->daoOrder->updateOrder($orderData, $orderId);
+    //$this->writeOrderElements($orderId, $data['elements']);
   }
 
   protected function writeOrderElements($orderId, $orderElements)

@@ -110,8 +110,7 @@ class Order implements IOrder
    */
   public function setProducts(array $products)
   {
-    foreach($products as $product)
-      $this->addProduct($product);
+    $this->products = $products;
 
     return $this;
   }

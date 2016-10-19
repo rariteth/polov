@@ -1385,7 +1385,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   color: $white;
 }
 
-@media only screen and (min-width: $small-mobile-width + 1px) {
+@media only screen and (min-width: $mobile-width + 1px) {
   .selection--filters-container {
     @include flexbox;
     @include flexdirection(column);
@@ -1396,7 +1396,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 }
 
 @media only screen and (max-width: $tablet-width)
-                   and (min-width: $small-mobile-width + 1px) {
+                   and (min-width: $mobile-width + 1px) {
   .selection--filters-container {
     max-height: none;
   }
@@ -1417,7 +1417,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     }
   }
 
-  @media only screen and (min-width: $small-mobile-width + 1px) {
+  @media only screen and (min-width: $mobile-width + 1px) {
     margin-right: 1.5rem;
 
     &:last-child {
@@ -1454,6 +1454,8 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   .slider-inp {
     padding-top: 0;
     padding-bottom: 0;
+    padding-left: .75rem;
+    padding-right: .75rem;
     height: 33px;
     line-height: 33px;
     border: none;
@@ -1503,7 +1505,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 }
 
 .selection-checkboxes {
-  @media only screen and (min-width: $small-mobile-width + 1px) {
+  @media only screen and (min-width: $mobile-width + 1px) {
     margin-left: 50px;
   }
 
@@ -1512,7 +1514,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     margin-top: -15px;
   }
 
-  @media only screen and (max-width: $small-mobile-width) {
+  @media only screen and (max-width: $mobile-width) {
     margin-bottom: 1.5rem;
   }
 

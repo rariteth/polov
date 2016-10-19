@@ -1473,6 +1473,16 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .ui-slider-handle {
     background: $black;
+
+    &:before {
+      background: $black;
+    }
+
+    + .ui-slider-handle {
+      &:before {
+        background: $black;
+      }
+    }
   }
 
   .slider-range {

@@ -352,6 +352,36 @@ class ImportHelper
     unlink($filePath);
   }
 
+  public static function copy($file, $newFile)
+  {
+    copy($file, $newFile);
+  }
+
+  public static function backup($file, $backupPath, $deleteOriginal = true, $subDirTemplate = 'Y-m', $suffixTemplate = '.Y-m-d_\hH\mi\ss')
+  {
+    $fileName = basename($file);
+    $fileName .= date($suffixTemplate);
+
+    if( !file_exists($backupPath))
+      CFileHelper::createDirectory($backupPath);
+
+    if( $subDirTemplate )
+    {
+      $backupPath = self::createPath($backupPath, date($subDirTemplate));
+
+      if( !file_exists($backupPath) )
+        CFileHelper::createDirectory($backupPath);
+    }
+
+    if( $deleteOriginal )
+      $result = rename($file, self::createPath($backupPath, $fileName));
+    else
+      $result = copy($file, self::createPath($backupPath, $fileName));
+
+    if( !$result )
+      throw new ErrorException('Не удалось создать резервную копию файла '.$file);
+  }
+
   private static function getUrls($table, $url = null)
   {
     $criteria = new CDbCriteria();

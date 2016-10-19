@@ -32,17 +32,18 @@ class OrderWriter
     $orderId = $this->getSiteOrderId($data);
     $repository = new OrderRepository();
 
-    if( !$repository->isSetOrder($orderId) )
+    if( !($order = $repository->getOrderById(($orderId))) )
       throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
-
-    $order = $repository->getOrderById($orderId);
 
     $this->refreshOrderItems($order, $data['elements']);
     $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
     $order->getStatus()->setStatusForUser($data['status_for_user']);
     $order->setSum($data['sum']);
 
+    $oldOrder = $repository->getOrderById($orderId);
     $repository->updateOrder($order);
+    $newOrder = $repository->getOrderById($orderId);
+    Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $oldOrder]));
   }
 
   protected function getSiteOrderId($data)

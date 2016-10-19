@@ -17,11 +17,9 @@ class FilesProcessor
 
   public $workDir = 'temp';
 
-  //public $backupPath = 'f/import_from_1c/catalog/backup';
+  public $backupPath;
 
   //public $fileName = 'webdata.zip';
-
-  //public $makeBackup = false;
 
   /**
    * @var FileLogManager $logger
@@ -73,13 +71,18 @@ class FilesProcessor
       if( $ext == 'zip' )
       {
         $this->unpack($file, $workDir);
+
         ImportHelper::delete($file);
       }
       else
       {
-        ImportHelper::removeFile($file, ImportHelper::createPath($workDir, basename($file)));
-        copy($file, ImportHelper::createPath($workDir, basename($file)));
+        ImportHelper::copy($file, ImportHelper::createPath($workDir, basename($file)));
       }
+
+      if( $this->backupPath )
+        ImportHelper::backup($file, $this->backupPath);
+      else
+        ImportHelper::delete($file);
     }
 
     return $workDir;
@@ -92,23 +95,6 @@ class FilesProcessor
 
     $unpackDir = ImportHelper::unzip($file, $workDir);
     $this->logger->log('Файл '.$file.' распакован в '.$unpackDir);
-
-    /*
-    $fileName = basename($file);
-     if( $this->makeBackup )
-      {
-        if( !file_exists($this->backupPath) )
-          CFileHelper::createDirectory($this->backupPath);
-
-        $backupDir = ImportHelper::createPath($this->backupPath, date('Y-m'));
-
-        if( !file_exists($backupDir) )
-          CFileHelper::createDirectory($backupDir);
-
-        $backupFile = $fileName.'.'.date('Y-m-d_\hH\mi\ss');
-
-        rename($file, ImportHelper::createPath($backupDir, $backupFile));
-      }*/
 
     return $unpackDir;
   }

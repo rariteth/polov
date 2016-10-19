@@ -37,11 +37,11 @@
 
           <div class="address-field">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
-            <a href="#delivery-calc-popup"
+            <a href="#delivery-calc-popup"<?php if (Yii::app()->location->isMoscow()) echo ' style="display: none"' ?>
                data-ajax-type="GET"
                data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/basket') ?>"
                data-ajax-params=""
-               class="address-field--delivery-helper s12 green js-ajax-overlay">
+               class="address-field--delivery-helper s12 green js-ajax-overlay js-delivery-calc-link">
               Узнать стоимость доставки
             </a>
           </div>
@@ -133,6 +133,8 @@
             $('#block-cash-pay').hide();
             $('#input-cash-pay').prop('checked', false);
             $('#input-cash-pay').closest('label').removeClass('checked');
+
+            $('.js-delivery-calc-link').show();
           }
           else
           {
@@ -141,6 +143,8 @@
 
             paymentMethodBlock.find('input:radio[value=' + paymentCash + ']').closest(radioBlockContainer).show();
             $('#block-cash-pay').show();
+
+            $('.js-delivery-calc-link').hide();
           }
 
           var setTotalPrice = function(price) {

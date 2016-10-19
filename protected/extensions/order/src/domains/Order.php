@@ -7,261 +7,35 @@
  */
 namespace argilla\ext\order\domains;
 
-use argilla\ext\order\interfaces\IBuyer;
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\interfaces\IStatus;
-
-class Order implements IOrder
+class Order extends \argilla\ext\order\entity\Order
 {
-  const TYPE_FAST = 'fast';
-
-  const TYPE_FULL = 'basket';
-
-  /** @var integer */
-  private $id;
-
-  /** @var string */
-  private $externalId;
-
-  /** @var string */
-  private $type;
-
-  /** @var float */
-  private $sum;
-
-  /** @var \DateTime */
-  private $createdAt;
-
-  /** @var string */
-  private $comment;
-
-  /** @var string */
-  private $managerComment;
-
-  /** @var IProduct[] */
-  private $products = [];
-
-  /** @var IBuyer */
-  private $buyer;
-
-  /** @var IDelivery */
-  private $delivery;
-
-  /** @var IStatus */
-  private $status;
-
-  /**
-   * @return int
-   */
-  public function getId()
+  public function __construct()
   {
-    return $this->id;
+    $this->setId(null);
+    $this->setExternalId('');
+    $this->setType(static::TYPE_FULL);
+    $this->setSum(0);
+    $this->setCreatedAt(new \DateTime());
+    $this->setComment('');
+    $this->setManagerComment('');
+
+    $this->setStatus(new Status());
+    $this->setDelivery(new Delivery());
+    $this->setBuyer(new Buyer());
+    $this->setProducts([]);
   }
 
-  /**
-   * @param int $id
-   *
-   * @return Order
-   */
-  public function setId($id)
+  public function calcSum()
   {
-    $this->id = $id;
-
-    return $this;
+    $sum = array_reduce($this->getProducts(), function($sum, $product) {
+      $sum += $product->getPrice() * $product->getCount();
+      return $sum;
+    }, 0);
+    $this->setSum($sum);
   }
 
-  /**
-   * @return string
-   */
-  public function getExternalId()
+  public function setExternal($type, $id)
   {
-    return $this->externalId;
-  }
-
-  /**
-   * @param string $externalId
-   *
-   * @return Order
-   */
-  public function setExternalId($externalId)
-  {
-    $this->externalId = $externalId;
-
-    return $this;
-  }
-
-  /**
-   * @return IProduct[]
-   */
-  public function getProducts()
-  {
-    return $this->products;
-  }
-
-  /**
-   * @param IProduct $product
-   *
-   * @return $this
-   */
-  public function addProduct(IProduct $product)
-  {
-    $this->products[] = $product;
-
-    return $this;
-  }
-
-  /**
-   * @return IStatus
-   */
-  public function getStatus()
-  {
-    return $this->status;
-  }
-
-  /**
-   * @param IStatus $status
-   */
-  public function setStatus($status)
-  {
-    $this->status = $status;
-  }
-
-  /**
-   * @return mixed
-   */
-  public function getManagerComment()
-  {
-    return $this->managerComment;
-  }
-
-  /**
-   * @param string $managerComment
-   *
-   * @return $this
-   */
-  public function setManagerComment($managerComment)
-  {
-    $this->managerComment = $managerComment;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getComment()
-  {
-    return $this->comment;
-  }
-
-  /**
-   * @param string $comment
-   *
-   * @return $this
-   */
-  public function setComment($comment)
-  {
-    $this->comment = $comment;
-
-    return $this;
-  }
-
-  /**
-   * @return IBuyer
-   */
-  public function getBuyer()
-  {
-    return $this->buyer;
-  }
-
-  /**
-   * @param IBuyer $buyer
-   *
-   * @return $this
-   */
-  public function setBuyer(IBuyer $buyer)
-  {
-    $this->buyer = $buyer;
-
-    return $this;
-  }
-
-  /**
-   * @return IDelivery
-   */
-  public function getDelivery()
-  {
-    return $this->delivery;
-  }
-
-  /**
-   * @param IDelivery $delivery
-   *
-   * @return $this
-   */
-  public function setDelivery(IDelivery $delivery)
-  {
-    $this->delivery = $delivery;
-
-    return $this;
-  }
-
-  /**
-   * @param \DateTime $dateTime
-   */
-  public function setCreatedAt(\DateTime $dateTime)
-  {
-    $this->createdAt = $dateTime;
-  }
-
-  /**
-   * @return \DateTime
-   */
-  public function getCreatedAt()
-  {
-    return $this->createdAt;
-  }
-
-
-  /**
-   * @return float
-   */
-  public function getSum()
-  {
-    return $this->sum;
-  }
-
-  /**
-   * @param string $sum
-   *
-   * @return $this
-   */
-  public function setSum($sum)
-  {
-    $this->sum = (float) $sum;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getType()
-  {
-    return $this->type;
-  }
-
-  /**
-   * @param string $type
-   *
-   * @return $this
-   */
-  public function setType($type)
-  {
-    $this->type = $type;
-
-    return $this;
+    return $this->setType($type)->setExternalId($id);
   }
 }

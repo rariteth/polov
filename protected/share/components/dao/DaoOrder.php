@@ -122,13 +122,48 @@ class DaoOrder extends AbstractDao
     return $this->insertData(self::ORDER_PRODUCT_TABLE, $data);
   }
 
+  public function updateOrderProduct($data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+
+    return $this->updateData(self::ORDER_PRODUCT_TABLE, $data, $criteria);
+  }
+
+  public function deleteOrderProduct($id)
+  {
+    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+
+    return $this->deleteData(self::ORDER_PRODUCT_TABLE, $criteria);
+  }
+
   public function insertOrderProductHistory($data)
   {
     return $this->insertData(self::ORDER_PRODUCT_HISTORY_TABLE, $data);
   }
 
+  public function updateOrderProductHistory($data, $id)
+  {
+    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+
+    return $this->updateData(self::ORDER_PRODUCT_HISTORY_TABLE, $data, $criteria);
+  }
+
+  public function deleteOrderProductHistory($id)
+  {
+    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+
+    return $this->deleteData(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria);
+  }
+
   public function insertDelivery($data)
   {
     return $this->insertData(self::ORDER_PRODUCT_DELIVERY_TABLE, $data);
+  }
+
+  public function updateDelivery($data, $orderId)
+  {
+    $criteria = $this->createCriteriaByAttributes(['order_id' => $orderId]);
+
+    $this->updateData(self::ORDER_PRODUCT_DELIVERY_TABLE, $data, $criteria);
   }
 }

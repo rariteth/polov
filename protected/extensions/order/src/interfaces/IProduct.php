@@ -62,6 +62,11 @@ interface IProduct
   public function getSum();
 
   /**
+   * @return float
+   */
+  public function getDiscount();
+
+  /**
    * @return integer
    */
   public function getCount();

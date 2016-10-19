@@ -7,76 +7,12 @@
  */
 namespace argilla\ext\order\domains;
 
-use argilla\ext\order\interfaces\IDelivery;
-
-class Delivery implements  IDelivery
+class Delivery extends \argilla\ext\order\entity\Delivery
 {
-  /** @var  string */
-  private $typeId;
-
-  /** @var  string */
-  private $address;
-
-  /** @var  string */
-  private $sum;
-
-  /**
-   * @return string
-   */
-  public function getTypeId()
+  public function __construct()
   {
-    return $this->typeId;
-  }
-
-  /**
-   * @param string $typeId
-   *
-*@return Delivery
-   */
-  public function setTypeId($typeId)
-  {
-    $this->typeId = $typeId;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getAddress()
-  {
-    return $this->address;
-  }
-
-  /**
-   * @param string $address
-   *
-   * @return Delivery
-   */
-  public function setAddress($address)
-  {
-    $this->address = $address;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getSum()
-  {
-    return $this->sum;
-  }
-
-  /**
-   * @param string $sum
-   *
-   * @return Delivery
-   */
-  public function setSum($sum)
-  {
-    $this->sum = (float) $sum;
-
-    return $this;
+    $this->setTypeId(2);
+    $this->setAddress('');
+    $this->setSum(400);
   }
 }

@@ -75,6 +75,9 @@ class SportivHelper
   //Параметр предложения - Размер производителя
   const PARAM_OFFER_SIZE_MANUFACTURER = 305;
 
+  //параметр предложения - Цвет универсал
+  const PARAM_OFFER_COLOR_UNIVERSAL = 306;
+
   /**
    * Является ли склад главным
    * @param $syncid

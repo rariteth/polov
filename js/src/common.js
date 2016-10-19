@@ -492,9 +492,8 @@
       vitrineGutter,
       detailsWidth;
 
-  if ( $vitrineFirstItem.next().length ) {
-    calcDetailsWidth = (function(vitrine) {
-      console.log(212121);
+  // if ( $vitrineFirstItem.next().length ) {
+    calcDetailsWidth = function(vitrine) {
       // Расчет ширины блока с деталями товара на витрине
       if (vitrine) {
         $vitrine = vitrine;
@@ -504,18 +503,19 @@
 
       $vitrineFirstItem = $vitrine.find('.product:first');
 
+      console.log($vitrineFirstItem);
+
       vitrineProductWidth = $vitrineFirstItem.width();
       vitrineGutter = $vitrineFirstItem.next().offset().left - $vitrineFirstItem.offset().left - vitrineProductWidth;
       detailsWidth = vitrineProductWidth * 2 + vitrineGutter;
-    }());
-  }
+    }
+  // }
 
-  else {
-    calcDetailsWidth = $.noop();
-  }
+  // else {
+  //   calcDetailsWidth = $.noop();
+  // }
 
-  $WINDOW.resize(calcDetailsWidth); 
-
+  // $WINDOW.resize(calcDetailsWidth);
 
   $BODY.on('click', '.js-show-product-details', function(e) {
     // Показ деталей товара на разводных
@@ -752,11 +752,11 @@
           },
 
           buttons: {
-            prev: '.brands-carousel .carousel-prev', 
+            prev: '.brands-carousel .carousel-prev',
             next: '.brands-carousel .carousel-next'
           }
         });
-      } 
+      }
 
       else if (isInitialized()) {
         return $container.html(tmpl);

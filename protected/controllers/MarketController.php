@@ -195,7 +195,7 @@ class MarketController extends FController
 
     $this->basket->clear();
 
-    $order = Order::model()->findByAttributes(['market_id' => $marketId]);
+    $order = Order::model()->findByAttributes(['external_id' => $marketId]);
     //Если заказ не существует, создаем модель, заполняем корзину
     if( $order === null )
     {
@@ -215,7 +215,7 @@ class MarketController extends FController
 
     $order->setScenario('market');
     $order->setAttributes([
-      'market_id' => $marketId,
+      'external_id' => $marketId,
       'type' => 'market',
       'status_export' => 'exported',
     ]);

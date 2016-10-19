@@ -61,7 +61,7 @@ class Order extends FActiveRecord
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
-      array('sum, market_id', 'safe'),
+      array('sum, external_id', 'safe'),
 
       array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
       array('agreementConfirmed', 'numerical', 'integerOnly' => true),

@@ -1323,6 +1323,10 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
       color: #000;
     }
   }
+
+  @media only screen and (max-width: $mobile-width) {
+    padding-top: 1rem;
+  }
 }
 
 .selection-group {

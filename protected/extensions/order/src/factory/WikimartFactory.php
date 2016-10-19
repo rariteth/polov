@@ -1,0 +1,94 @@
+<?php
+/**
+ * @author Dmitriy Ostashev <ostashev@shogo.ru>
+ */
+namespace argilla\ext\order\factory;
+
+use argilla\ext\order\domains\Order;
+use argilla\ext\order\domains\Product;
+use argilla\ext\order\domains\Delivery;
+use argilla\ext\order\domains\Buyer;
+
+class WikimartFactory
+{
+  public static function createBuyer($buyer)
+  {
+    if(!isset($buyer))
+      return new Buyer();
+    $data = [
+      'name' => $buyer->name,
+      'email' => $buyer->email,
+      'phone' => empty($buyer->phones) ? null : reset($buyer->phones),
+    ];
+    return Buyer::createFromArray($data);
+  }
+
+  public static function createDelivery($delivery)
+  {
+    $data = [
+      'typeId' => 2,
+      'address' => $delivery->region . ' ' . $delivery->city . ' ' . $delivery->address
+    ];
+    return Delivery::createFromArray($data);
+  }
+
+  public static function createProduct($item)
+  {
+    $offer = static::getOffer($item->offerId);
+    $product = static::getProduct($offer['product_id']);
+
+    $data = [
+      'type' => 'ProductOffer',
+      'ownerId' => $offer['id'],
+      'name' => $offer['name'],
+      'articul' => $offer['articul'],
+      'price' => $item->price,
+      'count' => $item->quantity,
+      'productGuid' => isset($product) ? $product['sync_id'] : null,
+      'offerGuid' => isset($offer) ? $offer['sync_id'] : null,
+    ];
+
+    $product = Product::createFromArray($data);
+    $product->calcSum();
+    return $product;
+  }
+
+  public static function createOrder($orderData)
+  {
+    $buyer = static::createBuyer($orderData->buyer);
+    $delivery = static::createDelivery($orderData->delivery);
+    $products = array_map(function($position){
+      return static::createProduct($position);
+    }, $orderData->positions);
+
+    $data = [
+      'buyer' => $buyer,
+      'delivery' => $delivery,
+      'products' => $products,
+    ];
+    $order = Order::createFromArray($data);
+    $order->setExternal('wikimart', $orderData->id);
+    $order->setCreatedAt(\DateTime::createFromFormat(\DateTime::ISO8601, $orderData->createTime));
+    $order->getStatus()->setStatusExport('wait');
+    $order->calcSum();
+    return $order;
+  }
+
+  public static function getProduct($productId)
+  {
+    $command = \Yii::app()->getDb()->createCommand();
+    $command->from('{{product}} AS product');
+    $command->where('product.dump = 1 AND product.id = :id', [':id' => $productId]);
+    $product = $command->queryRow();
+    return empty($product) ? null : $product;
+  }
+
+  public static function getOffer($productId)
+  {
+    $command = \Yii::app()->getDb()->createCommand();
+    $command->from('{{product_offer}} AS offer');
+    $command->where('offer.dump = 1 AND offer.id = :id', [':id' => $productId]);
+    $offers = $command->queryAll();
+    return empty($offers) ? null : current($offers);
+  }
+}

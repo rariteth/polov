@@ -17,6 +17,7 @@
 /protected/config/retail_crm.php
 /protected/config/boccredit.php
 /protected/config/rscredit.php
+/protected/config/services.php
 
 /vendor
 ngrok

@@ -11,12 +11,24 @@ class ArgillaEvents extends CComponent
 
   const BEFORE_RENDER = 'onBeforeRender';
 
+  const ORDER_UPDATE = 'onOrderUpdate';
+
   private $config;
 
   public function init()
   {
     if( !isset($this->config) )
       $this->loadEventConfig();
+  }
+
+  public function onOrderSuccess()
+  {
+
+  }
+
+  public function onOrderUpdate()
+  {
+
   }
 
   private function loadEventConfig()

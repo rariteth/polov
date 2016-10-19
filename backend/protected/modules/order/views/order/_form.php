@@ -56,6 +56,8 @@
 
   <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id')))); ?>
 
+  <?php echo $form->dropDownListRow($model, 'status_export', ['' => 'Не экспортирован', 'exported' => 'Экспортирован']); ?>
+
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 
   <tr><td colspan="2" style="text-align: center">

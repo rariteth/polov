@@ -117,6 +117,12 @@ class RbacCommand extends CConsoleCommand
     }
   }
 
+  public function actionReset($username = 'admin', $password = '123')
+  {
+    $this->actionClear();
+    $this->actionBuild($username, $password);
+  }
+
   protected function findModules($basePath)
   {
     $modulesPath = $basePath.DIRECTORY_SEPARATOR.'modules';

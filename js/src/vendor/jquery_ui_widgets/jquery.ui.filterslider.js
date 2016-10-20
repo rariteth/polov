@@ -2,30 +2,11 @@
 
   // Helper functions
   function _ease(v, min, max, d) {
-    d = d || 4.15;
-    v /= max; return Math.round(
+    d = d || 4.15, v /= max;
+
+    return Math.round(
       ((max - 1) * Math.pow(v, d) + min) / 500
     ) * 500;
-  }
-
-  function _conver(mv, nv, min, max, d, acc) {
-    var value = nv, co, ao, env = _ease(nv, min, max, d);
-    
-    if (mv > env) {
-      co = '<'; ao = '+';
-    } else if (mv < env) {
-      co = '>'; ao = '-';
-    } else {
-      return nv;
-    }
-
-    return convert(value, env);
-    
-    function convert(v, nv) {
-      if (eval('mnv' + co + 'mv')) return value;
-      eval('value' + ao + '= acc');
-      return convert(value, nv);
-    }
   }
 
   $.widget('argilla.filterSlider', {
@@ -230,6 +211,7 @@
       var uiMaxVal = this.element.slider('values', 1);
 
       while (_ease(uiMinVal, min, max) < inpMinVal) {
+        console.log(uiMinVal);
         uiMinVal += 500;
       }
 
@@ -245,15 +227,13 @@
         uiMaxVal -= 500;
       }
 
-      setTimeout(function() {
-        if (!uiMinVal || !uiMaxVal || isNaN(uiMinVal) || isNaN(uiMaxVal)) {
-          widget.element.slider('values', 0, min);
-          widget.element.slider('values', 1, max);
-        }
+      if (!uiMinVal || !uiMaxVal || isNaN(uiMinVal) || isNaN(uiMaxVal)) {
+        widget.element.slider('values', 0, min);
+        widget.element.slider('values', 1, max);
+      }
 
-        widget.element.slider('values', 0, uiMinVal);
-        widget.element.slider('values', 1, uiMaxVal);
-      }, 10);
+      widget.element.slider('values', 0, uiMinVal);
+      widget.element.slider('values', 1, uiMaxVal);
     },
 
 

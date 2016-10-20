@@ -503,8 +503,6 @@
 
       $vitrineFirstItem = $vitrine.find('.product:first');
 
-      console.log($vitrineFirstItem);
-
       vitrineProductWidth = $vitrineFirstItem.width();
       vitrineGutter = $vitrineFirstItem.next().offset().left - $vitrineFirstItem.offset().left - vitrineProductWidth;
       detailsWidth = vitrineProductWidth * 2 + vitrineGutter;

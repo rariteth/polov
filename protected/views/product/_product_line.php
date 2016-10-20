@@ -45,7 +45,7 @@
       <div class="product-details--features">
         <?php foreach($features as $feature) { ?>
         <span class="feature">
-          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" />
+          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" title="<?php echo $feature->name?>" />
         </span>
         <?php } ?>
       </div>

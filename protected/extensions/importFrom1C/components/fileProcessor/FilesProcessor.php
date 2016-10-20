@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.WarningException');
+Yii::import('frontend.share.exception.RequiredPropertiesException');
 Yii::import('frontend.share.helpers.SortingHelper');
 Yii::import('frontend.share.helpers.Arr');
 /**
@@ -13,13 +14,17 @@ Yii::import('frontend.share.helpers.Arr');
  */
 class FilesProcessor
 {
-  public $path = 'f/import_from_1c/catalog';
+  /**
+   * @var string пример 'f/import_from_1c/catalog'
+   */
+  public $path;
 
-  public $workDir = 'temp';
+  /**
+   * @var string пример 'f/import_from_1c/catalog_temp'
+   */
+  public $workDir;
 
   public $backupPath;
-
-  //public $fileName = 'webdata.zip';
 
   /**
    * @var FileLogManager $logger
@@ -35,6 +40,8 @@ class FilesProcessor
    * FilesProcessor constructor.
    *
    * @param FileLogManager $logger
+   *
+   * @throws RequiredPropertiesException
    */
   public function __construct($logger)
   {
@@ -44,6 +51,12 @@ class FilesProcessor
 
   public function process()
   {
+    if( empty($this->path) )
+      throw new RequiredPropertiesException(__CLASS__, 'path');
+
+    if( empty($this->workDir) )
+      throw new RequiredPropertiesException(__CLASS__, 'workDir');
+
     $workDir = $this->prepareFiles($this->path);
 
     $files = ImportHelper::getFiles($workDir, 'xml');
@@ -54,13 +67,15 @@ class FilesProcessor
 
   protected function prepareFiles($dir)
   {
-    $workDir = ImportHelper::createPath($this->path, $this->workDir);
+    $workDir = $this->workDir;
 
     /*    if( file_exists($workDir) )
       throw new WarningException('Ошибка. Перед началом импорта необходимо удалить директорию '.$workDir);*/
 
     if( !file_exists($workDir) )
       CFileHelper::createDirectory($workDir, 0777, true);
+
+    ImportHelper::concatFiles($dir);
 
     $files = ImportHelper::getFiles($dir, ['xml', 'zip']);
 

@@ -11,22 +11,48 @@
     align-items: center;
     padding-bottom: 33px;
 
-    // @media only screen and (min-width: $small-notebook-width + 1px) {
       // width: calc(50% - 9px);
       // @include flexinline;
       display: inline-flex;
       vertical-align: top;
-      width: 50%;
       text-align: center;
+
+    @media only screen and (min-width: $small-notebook-width + 1px) {
+      width: 14.28%;
+
+      &:nth-child(7) ~ .brand {
+        margin-top: 33px;
+      }
+    }
+
+    @media only screen and (max-width: $small-notebook-width) {
+      width: 20%;
+
+      &:nth-child(5) ~ .brand {
+        margin-top: 33px;
+      }
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 33.33%;
+
+      &:nth-child(3) ~ .brand {
+        margin-top: 33px;
+      }
+    }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      width: 50%;
+
+      &:nth-child(2) ~ .brand {
+        margin-top: 33px;
+      }
+    }
 
       // &:nth-child(even) {
       //   margin-left: 18px;
       // }
 
-      &:nth-child(2) ~ .brand {
-        margin-top: 33px;
-      }
-    // }
 
     // @media only screen and (max-width: $small-notebook-width) {
     //                    // and (min-width: $small-mobile-width + 1px) {
@@ -123,10 +149,11 @@
 
     li {
       display: block;
-      font-size: 24px;
+      font-size: 16px;
+      line-height: 1.4;
 
       @media only screen and (max-width: $small-mobile-width) {
-        font-size: 16px;
+        font-size: 14px;
       }
 
       + li {
@@ -150,8 +177,8 @@
     line-height: 60px;
     background: url(/i/letter-bg.png) no-repeat;
     text-align: center;
-    font-size: 56px;
-    font-weight: $light;
+    font-size: 30px;
+    font-weight: bold;
     color: $blue;
     margin-bottom: 25px;
   }

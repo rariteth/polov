@@ -15,7 +15,7 @@
 
 <div class="group">
   <div class="product-details--left">
-    <?php if( $features = $data->getFeatures() ) { ?>
+    <?php if( $features = array_slice($data->getFeatures(), 0, 6) ) { ?>
     <div class="product-details--features">
       <?php foreach($features as $feature) { ?>
       <span class="feature">
@@ -71,7 +71,7 @@
     <?php $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data, 'short' => true))?>
 
     <div class="vertical-group">
-      <div class="product-details--price-block">
+      <div class="product-details--price-block m10">
         <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
           <div class="discount-half">
             <div class="discount-percent"><?php echo $economy?>%</div>
@@ -99,9 +99,7 @@
           <?php } ?>
         </div>
       </div>
-    </div>
 
-    <div class="vertical-group">
       <div class="product-details--buttons">
         <?php if( $data->isAvailable() ) {?>
           <?php echo ViewHelper::getFastOrderButton($data)?>

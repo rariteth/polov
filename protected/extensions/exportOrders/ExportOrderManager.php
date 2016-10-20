@@ -49,4 +49,9 @@ class ExportOrderManager
   {
     $this->order->dataProvider->setStatusExported();
   }
+
+  public function getFileName()
+  {
+    return $this->order->filePath;
+  }
 }

@@ -48,6 +48,7 @@ class ExportOrderController extends FController
     }
     catch(ExchangeErrorException $e)
     {
+      $this->logger->error($e->getMessage());
       echo $e->getMessage();
     }
   }
@@ -62,7 +63,7 @@ class ExportOrderController extends FController
     }
 
     //$this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
-    $this->logger->log('Get: '.print_r($_GET, true), true);
+    //$this->logger->log('Get: '.print_r($_GET, true), true);
 
     switch(Yii::app()->request->getQuery('mode'))
     {
@@ -102,28 +103,29 @@ class ExportOrderController extends FController
     Yii::app()->session['sessid'] = md5('1234412341234');
     //Yii::app()->session['sessid'] = md5(microtime().'1234412341234');
 
-    echo "success\n";
-    echo "PHPSESSID\n";
-    echo Yii::app()->session->sessionID."\n";
-    echo "sessid=".Yii::app()->session['sessid']."\n";
-    Yii::app()->end();
+    $response = "success\n";
+    $response .= "PHPSESSID\n";
+    $response .= Yii::app()->session->sessionID."\n";
+    $response .= "sessid=".Yii::app()->session['sessid']."\n";
+
+    $this->response('Авторизация', $response);
   }
 
   protected function configure()
   {
     $this->checkAuth();
-    echo "zip=".($this->willProcessZip ? 'yes': 'no')."\nfile_limit=".trim($this->fileLimit, ' ')."\n";
+
+    $response = "zip=".($this->willProcessZip ? 'yes': 'no')."\nfile_limit=".trim($this->fileLimit, ' ')."\n";
 
     if( Yii::app()->request->getQuery('version') )
-      echo "sessid=".Yii::app()->session->get('sessid')."\nversion=".$this->commerceMLVersion."\n";
+      $response .= "sessid=".Yii::app()->session->get('sessid')."\nversion=".$this->commerceMLVersion."\n";
 
-    Yii::app()->end();
+    $this->response('Инициализация обмена', $response);
   }
 
   protected function export()
   {
-    $this->logger->log('Выгрузка заказов', true);
-
+    $this->logger->log('Начало выгрузки', true);
     $this->checkAuth();
     $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->prepareExport();
@@ -133,7 +135,7 @@ class ExportOrderController extends FController
     //Костыль который убирает зацикливание 1С
     $this->fix1CLoop();
 
-    Yii::app()->end();
+    $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }
 
   protected function success()
@@ -141,17 +143,13 @@ class ExportOrderController extends FController
     $this->checkAuth();
     $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->finishExport();
-    echo "success\n";
-    Yii::app()->end();
+    $response = "success\n";
+    $this->response('Говорим об успешной выгрузке', $response);
   }
 
   protected function readFile($filename)
   {
     $this->checkAuth();
-    $this->logger->log('Получение файла '.$filename, true);
-    //$this->logger->log('File: '.print_r($_FILES, true), true);
-    //$this->logger->log('Post: '.print_r($_POST, true), true);
-    //$this->logger->log('Raw: '.print_r(Yii::app()->request->getRawBody(), true), true);
 
     $filePath = ImportHelper::createPath(
       GlobalConfig::instance()->rootPath,
@@ -160,14 +158,14 @@ class ExportOrderController extends FController
     );
 
     file_put_contents($filePath, Yii::app()->request->getRawBody(), FILE_APPEND);
-    echo "success\n";
-    Yii::app()->end();
+
+    $response = "success\n";
+    $this->response('Получение файла '.$filename, $response);
   }
 
   protected function importFile($filename)
   {
     $this->checkAuth();
-    $this->logger->log('Импорт файла '.$filename, true);
 
     $filePath = ImportHelper::createPath(
       GlobalConfig::instance()->rootPath,
@@ -181,14 +179,17 @@ class ExportOrderController extends FController
       $filename
     );
 
+    $message = 'Импорт файла '.$filename;
+
     try
     {
       ImportHelper::removeFile($filePath, $newFilePath);
-      echo "success\n";
+      $this->response($message, "success\n", false, false);
     }
     catch(Exception $e)
     {
-      echo "failure\n";
+      $message .= PHP_EOL.'Ошибка: '.$e->getMessage();
+      $this->response($message, "failure\n", true, false);
       throw $e;
     }
 
@@ -231,5 +232,20 @@ class ExportOrderController extends FController
     }
 
     Yii::app()->session['attemptCounter'] = Yii::app()->session['attemptCounter'] + 1;
+  }
+
+  protected function response($message, $response = '', $outResponse = true, $end = true)
+  {
+    if( !empty($outResponse) )
+      echo $response;
+
+    $message .= PHP_EOL.'Запрос: '.PHP_EOL.print_r($_GET, true);
+    if( !empty($response) )
+      $message .= PHP_EOL.'Ответ: '.PHP_EOL.$response;
+
+    $this->logger->log($message, true);
+
+    if( $end )
+      Yii::app()->end();
   }
 }

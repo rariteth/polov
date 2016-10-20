@@ -56,7 +56,12 @@
 
   <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id')))); ?>
 
-  <?php echo $form->dropDownListRow($model, 'status_export', ['' => 'Не экспортирован', 'exported' => 'Экспортирован']); ?>
+  <?php echo $form->dropDownListRow($model, 'status_export', [
+    \argilla\ext\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',
+    \argilla\ext\order\domains\Status::EXPORT_STATUS_WAITING => 'Ожидает экспорта',
+    \argilla\ext\order\domains\Status::EXPORT_STATUS_PROCESSING => 'Экспортируется',
+    \argilla\ext\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
+  ]); ?>
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 

@@ -15,6 +15,9 @@ Yii::import('frontend.extensions.exportOrders.data.*');
  */
 class ExportOrderManager
 {
+  /**
+   * @var CommerceMLOrder
+   */
   protected $order;
 
   public function __construct()
@@ -29,7 +32,7 @@ class ExportOrderManager
 
   public function prepareExport()
   {
-    $this->order->dataProvider->setStatusWait();
+    $this->order->dataProvider->setStatusProcessing();
   }
 
   public function export()

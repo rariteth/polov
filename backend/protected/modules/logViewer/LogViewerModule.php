@@ -12,4 +12,11 @@ class LogViewerModule extends BModule
   public $name = 'Просмотр логов';
 
   public $group = 'settings';
+
+  protected function loadControllerMap()
+  {
+    parent::loadControllerMap();
+
+    $t = 4;
+  }
 }

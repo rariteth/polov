@@ -37,7 +37,7 @@ class OrderWriter
 
     $this->refreshOrderItems($order, $data['elements']);
     $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
-    $order->getStatus()->setStatusForUser($data['status_for_user']);
+    $order->getStatus()->setStatusForUser(Arr::get($data, 'status_for_user', ''));
     $order->setSum($data['sum']);
 
     $oldOrder = $repository->getOrderById($orderId);

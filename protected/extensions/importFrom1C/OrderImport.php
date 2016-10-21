@@ -44,6 +44,7 @@ class OrderImport
     $this->logger->log('Начало обработки xml данных');
     $fileProcessor = new FilesProcessor($this->logger);
     $fileProcessor->path = 'f/import_from_1c/catalog';
+    $fileProcessor->workDir = 'f/import_from_1c/catalog_temp';
     $fileProcessor->backupPath = 'f/import_from_1c/catalog_backup';
     $fileProcessor->process();
     $this->logger->log('Завершение обработка xml данных', true, true);

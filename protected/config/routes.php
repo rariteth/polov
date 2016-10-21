@@ -30,9 +30,6 @@ return array(
   'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
   'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
 
-  //wikimart
-  'wikimarketIndex' => array('wikimart/index', 'pattern' => 'wikimart/index'),
-
   // compare
   'compare'           => array('compare/index',      'pattern' => 'compare'),
   'compareAdd'        => array('compare/add',        'pattern' => 'compare/add'),

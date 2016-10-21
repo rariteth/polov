@@ -139,6 +139,6 @@ class OrderDataMapper
 
   private function v($data, $key, $defaultValue = null)
   {
-    return \Arr::getValue($data, $key, $defaultValue);
+    return empty($data[$key]) ? $defaultValue : $data[$key];
   }
 }

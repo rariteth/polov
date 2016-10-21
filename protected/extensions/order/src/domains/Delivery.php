@@ -11,8 +11,8 @@ class Delivery extends \argilla\ext\order\entity\Delivery
 {
   public function __construct()
   {
-    $this->setTypeId(2);
+    $this->setTypeId(0);
     $this->setAddress('');
-    $this->setSum(400);
+    $this->setSum(0);
   }
 }

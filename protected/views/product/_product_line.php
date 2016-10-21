@@ -13,7 +13,7 @@
 
       <a href="<?php echo $data->getUrl()?>" class="product--image">
         <?php if( $image = $data->getImage() ) { ?>
-          <img class="animate-image js-lazy-load-img" src="/i/default.png" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
+          <img class="animate-image js-lazy-load-img" src="/i/default.gif" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
           <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
         <?php } ?>
         <?php ViewHelper::showFakeIcon($data);?>
@@ -45,7 +45,7 @@
       <div class="product-details--features">
         <?php foreach($features as $feature) { ?>
         <span class="feature">
-          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" />
+          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" title="<?php echo $feature->name?>" />
         </span>
         <?php } ?>
       </div>

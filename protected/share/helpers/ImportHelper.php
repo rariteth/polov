@@ -352,6 +352,65 @@ class ImportHelper
     unlink($filePath);
   }
 
+  public static function copy($file, $newFile)
+  {
+    copy($file, $newFile);
+  }
+
+  public static function backup($file, $backupPath, $deleteOriginal = true, $subDirTemplate = 'Y-m', $suffixTemplate = '.Y-m-d_\hH\mi\ss')
+  {
+    $fileName = basename($file);
+    $fileName .= date($suffixTemplate);
+
+    if( !file_exists($backupPath))
+      CFileHelper::createDirectory($backupPath);
+
+    if( $subDirTemplate )
+    {
+      $backupPath = self::createPath($backupPath, date($subDirTemplate));
+
+      if( !file_exists($backupPath) )
+        CFileHelper::createDirectory($backupPath);
+    }
+
+    if( $deleteOriginal )
+      $result = rename($file, self::createPath($backupPath, $fileName));
+    else
+      $result = copy($file, self::createPath($backupPath, $fileName));
+
+    if( !$result )
+      throw new ErrorException('Не удалось создать резервную копию файла '.$file);
+  }
+
+  public static function concatFiles($path, $pregExpression = '/^(.*)\.(\d+)$/')
+  {
+    if( !($files = self::getFiles($path, [])) )
+      return;
+
+    $groped = [];
+    foreach($files as $file)
+    {
+      if( preg_match($pregExpression, $file, $match) )
+      {
+        $groped[$match[1]][$match[2]] = $match[0];
+      }
+    }
+
+    if( empty($groped) )
+      return;
+
+    foreach($groped as $outputFile => $group)
+    {
+      ksort($group);
+
+      foreach($group as $partNumber => $partFile)
+      {
+        file_put_contents($outputFile, file_get_contents($partFile), FILE_APPEND);
+        self::delete($partFile);
+      }
+    }
+  }
+
   private static function getUrls($table, $url = null)
   {
     $criteria = new CDbCriteria();

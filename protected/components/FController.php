@@ -262,6 +262,12 @@ class FController extends CController
     return parent::createUrl($route, $params, $ampersand);
   }
 
+  protected function beforeAction($action)
+  {
+    Yii::app()->getComponent('eventsManager');
+    return parent::beforeAction($action);
+  }
+
   /**
    * @param CAction $action
    *

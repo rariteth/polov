@@ -39,6 +39,8 @@ $this->widget('BGridView', array(
       'filter' => BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id'))),
     ),
 
+    array('name' => 'date_export', 'header' => 'Дата выгрузки', 'filter' => false),
+
     array(
       'class' => 'BOrderButtonColumn',
       'template' => '{setUser} {print} {update} {delete}',

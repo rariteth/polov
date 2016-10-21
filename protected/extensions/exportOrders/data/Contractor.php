@@ -26,7 +26,6 @@ class Contractor
     $this->fullName = $data['name'];
     $this->email = $data['email'];
     $this->phone = $data['phone'];
-    //$this->phone = '8(123)456-78-90';
     $this->address = $data['address'];
   }
 

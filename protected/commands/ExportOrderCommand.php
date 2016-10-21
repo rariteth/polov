@@ -14,6 +14,8 @@ class ExportOrderCommand extends LoggingCommand
   public function actionIndex()
   {
     $exportOrderManager = new ExportOrderManager();
-    $exportOrderManager->exportOrders();
+    $exportOrderManager->prepareExport();
+    $exportOrderManager->export();
+    $exportOrderManager->finishExport();
   }
 }

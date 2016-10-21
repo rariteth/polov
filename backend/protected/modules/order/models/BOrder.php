@@ -9,7 +9,7 @@
  * @method static BOrder model(string $class = __CLASS__)
  *
  * @property integer $id
- * @property integer $market_id
+ * @property integer $external_id
  * @property integer $user_id
  * @property string $name
  * @property string $email
@@ -30,6 +30,7 @@
  * @property BOrderPayment $payment
  * @property BOrderDelivery $delivery
  * @property string $totalSum
+ * @property string $status_export
  */
 class BOrder extends BActiveRecord
 {
@@ -69,9 +70,9 @@ class BOrder extends BActiveRecord
       array('comment, phone', 'safe'),
       array('status_id', 'numerical', 'integerOnly' => true),
       array('sum', 'numerical'),
-      array('order_comment', 'safe'),
+      array('order_comment, status_export', 'safe'),
 
-      array('id, market_id, type, sum, date_create_from, date_create_to, user_id, userProfile', 'safe', 'on' => 'search'),
+      array('id, external_id, type, sum, date_create_from, date_create_to, user_id, userProfile', 'safe', 'on' => 'search'),
     );
   }
 
@@ -86,7 +87,8 @@ class BOrder extends BActiveRecord
       'status_id' => 'Статус',
       'order_comment' => 'Комментарий менеджера',
       'sum' => 'Стоимость заказа',
-      'totalSum' => 'Итого (с доставкой)'
+      'totalSum' => 'Итого (с доставкой)',
+      'status_export' => 'Статус экспорта (1С)'
     ));
   }
 

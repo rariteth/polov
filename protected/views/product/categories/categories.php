@@ -17,20 +17,22 @@
   <div class="group level-1-paddings">
 
     <?php if( !empty($popularCategories) ) {?>
-      <div class="l-main">
-        <h1 class="h1 extended-m">Популярные бренды</h1>
+      <div class="m50">
+        <h1 class="h1 bb extended-m">Популярные бренды</h1>
 
-        <div class="main-brands m30">
-          <?php foreach($popularCategories as $category) {?>
-            <div class="brand">
-              <a href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>" class="brand--logo"><img src="<?php echo $category->imagePopular;?>" alt="" /></a>
-            </div>
-          <?php }?>
+        <div class="group">
+          <div class="main-brands m30">
+            <?php foreach($popularCategories as $category) {?>
+              <div class="brand">
+                <a href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>" class="brand--logo"><img src="<?php echo $category->image;?>" alt="" /></a>
+              </div>
+            <?php }?>
+          </div>
         </div>
       </div>
     <?php }?>
-    <div class="<?php echo !empty($popularCategories) ? 'r-main' : 'main';?>">
-      <div class="h1 normal-m">Все бренды</div>
+    <div class="group">
+      <div class="h2 bb normal-m">Все бренды</div>
 
       <ul class="alphabet-list">
         <?php foreach($categories as $letter => $data) { ?>

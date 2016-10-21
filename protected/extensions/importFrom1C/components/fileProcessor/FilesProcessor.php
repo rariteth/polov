@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.WarningException');
+Yii::import('frontend.share.exception.RequiredPropertiesException');
 Yii::import('frontend.share.helpers.SortingHelper');
 Yii::import('frontend.share.helpers.Arr');
 /**
@@ -13,15 +14,17 @@ Yii::import('frontend.share.helpers.Arr');
  */
 class FilesProcessor
 {
-  public $path = 'f/import_from_1c/catalog';
+  /**
+   * @var string пример 'f/import_from_1c/catalog'
+   */
+  public $path;
 
-  public $workDir = 'temp';
+  /**
+   * @var string пример 'f/import_from_1c/catalog_temp'
+   */
+  public $workDir;
 
-  //public $backupPath = 'f/import_from_1c/catalog/backup';
-
-  //public $fileName = 'webdata.zip';
-
-  //public $makeBackup = false;
+  public $backupPath;
 
   /**
    * @var FileLogManager $logger
@@ -37,6 +40,8 @@ class FilesProcessor
    * FilesProcessor constructor.
    *
    * @param FileLogManager $logger
+   *
+   * @throws RequiredPropertiesException
    */
   public function __construct($logger)
   {
@@ -46,25 +51,36 @@ class FilesProcessor
 
   public function process()
   {
-    $workDir = $this->prepareFiles($this->path);
+    if( empty($this->path) )
+      throw new RequiredPropertiesException(__CLASS__, 'path');
 
-    $files = ImportHelper::getFiles($workDir, 'xml');
+    if( empty($this->workDir) )
+      throw new RequiredPropertiesException(__CLASS__, 'workDir');
+
+    $this->path = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->path);
+    $this->workDir = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->workDir);
+
+    if( !empty($this->backupPath) )
+      $this->backupPath = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->backupPath);
+
+    $this->prepareFiles();
+    $files = ImportHelper::getFiles($this->workDir, 'xml');
     $sortedFiles = $this->sortFiles($files);
     $this->processFiles($sortedFiles);
-    $this->endProcess($workDir);
+    $this->endProcess($this->workDir);
   }
 
-  protected function prepareFiles($dir)
+  protected function prepareFiles()
   {
-    $workDir = ImportHelper::createPath($this->path, $this->workDir);
-
     /*    if( file_exists($workDir) )
       throw new WarningException('Ошибка. Перед началом импорта необходимо удалить директорию '.$workDir);*/
 
-    if( !file_exists($workDir) )
-      CFileHelper::createDirectory($workDir, 0777, true);
+    if( !file_exists($this->workDir) )
+      CFileHelper::createDirectory($this->workDir, 0777, true);
 
-    $files = ImportHelper::getFiles($dir, ['xml', 'zip']);
+    ImportHelper::concatFiles($this->path);
+
+    $files = ImportHelper::getFiles($this->path, ['xml', 'zip']);
 
     foreach($files as $file)
     {
@@ -72,17 +88,20 @@ class FilesProcessor
 
       if( $ext == 'zip' )
       {
-        $this->unpack($file, $workDir);
+        $this->unpack($file, $this->workDir);
+
         ImportHelper::delete($file);
       }
       else
       {
-        //ImportHelper::removeFile($file, ImportHelper::createPath($workDir, basename($file)));
-        //copy($file, ImportHelper::createPath($workDir, basename($file)));
+        ImportHelper::copy($file, ImportHelper::createPath($this->workDir, basename($file)));
       }
-    }
 
-    return $workDir;
+      if( $this->backupPath )
+        ImportHelper::backup($file, $this->backupPath);
+      else
+        ImportHelper::delete($file);
+    }
   }
 
   protected function unpack($file, $workDir)
@@ -92,23 +111,6 @@ class FilesProcessor
 
     $unpackDir = ImportHelper::unzip($file, $workDir);
     $this->logger->log('Файл '.$file.' распакован в '.$unpackDir);
-
-    /*
-    $fileName = basename($file);
-     if( $this->makeBackup )
-      {
-        if( !file_exists($this->backupPath) )
-          CFileHelper::createDirectory($this->backupPath);
-
-        $backupDir = ImportHelper::createPath($this->backupPath, date('Y-m'));
-
-        if( !file_exists($backupDir) )
-          CFileHelper::createDirectory($backupDir);
-
-        $backupFile = $fileName.'.'.date('Y-m-d_\hH\mi\ss');
-
-        rename($file, ImportHelper::createPath($backupDir, $backupFile));
-      }*/
 
     return $unpackDir;
   }

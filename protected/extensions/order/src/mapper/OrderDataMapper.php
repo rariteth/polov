@@ -4,10 +4,16 @@
  */
 namespace argilla\ext\order\mapper;
 
-use argilla\ext\order\domains\Order;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
 use argilla\ext\order\interfaces\IProduct;
+
+use argilla\ext\order\domains\Delivery;
+use argilla\ext\order\domains\Buyer;
+use argilla\ext\order\domains\Status;
+use argilla\ext\order\domains\Product;
+
+use argilla\ext\order\domains\Order;
 
 class OrderDataMapper
 {
@@ -58,6 +64,7 @@ class OrderDataMapper
   public function getProductHistoryValues(IProduct $product)
   {
     return [
+      'order_product_id' => $product->getId(),
       'id' => $product->getOwnerId(),
       'type' => $product->getType(),
       'url' => $product->getUrl(),
@@ -76,7 +83,7 @@ class OrderDataMapper
       'phone' => empty($data['phone']) ? null : $data['phone'],
       'ip' => empty($data['ip']) ? null : $data['ip'],
     ];
-    $buyer = \argilla\ext\order\domains\Buyer::createFromArray($data);
+    $buyer = Buyer::createFromArray($data);
     return $buyer;
   }
 
@@ -87,7 +94,7 @@ class OrderDataMapper
       'address' => empty($data['address']) ? null : $data['address'],
       'price' => empty($data['sum']) ? null : $data['sum'],
     ];
-    $delivery = \argilla\ext\order\domains\Delivery::createFromArray($data);
+    $delivery = Delivery::createFromArray($data);
     return $delivery;
   }
 
@@ -103,14 +110,13 @@ class OrderDataMapper
       'deleted' => empty($data['deleted']) ? null : $data['deleted'],
     ];
 
-    $status = \argilla\ext\order\domains\Status::createFromArray($data);
+    $status = Status::createFromArray($data);
     return $status;
   }
 
   public function getProduct($data)
   {
-    $json = json_decode($data['json'], true);
-    $product = \argilla\ext\order\domains\Product::createFromArray($data);
+    $product = Product::createFromArray($data);
     return $product;
   }
 

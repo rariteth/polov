@@ -36,7 +36,20 @@ class BBaseLogViewController extends BController
       $dataLog = "Нет данных";
     }
 
+    Yii::app()->user->setReturnUrl($this->createUrl('//'.$this->route));
     $this->render('index', array('dataLog' => $dataLog));
+  }
+
+  public function actionClear()
+  {
+    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDirPath).$this->logFileName;
+
+    if( file_exists($logPath) )
+    {
+      unlink($logPath);
+    }
+
+    Yii::app()->request->redirect(Yii::app()->user->returnUrl);
   }
 
   protected function formatLog($log)

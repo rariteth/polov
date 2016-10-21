@@ -9,11 +9,19 @@ namespace argilla\ext\order\domains;
 
 class Status extends \argilla\ext\order\entity\Status
 {
+  const EXPORT_STATUS_NOT_READY = 'notReady';
+
+  const EXPORT_STATUS_WAITING = 'waiting';
+
+  const EXPORT_STATUS_PROCESSING = 'processing';
+
+  const EXPORT_STATUS_EXPORTED = 'exported';
+
   public function __construct()
   {
     $this->setDeleted(false);
     $this->setId(7);
-    $this->setStatusExport('');
+    $this->setStatusExport(self::EXPORT_STATUS_WAITING);
     $this->setStatusForUser('');
   }
 }

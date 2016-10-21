@@ -9,6 +9,8 @@ Yii::import('frontend.extensions.exportOrders.data.OrderContainer');
 Yii::import('frontend.share.components.dao.*');
 
 use argilla\ext\order\repository\OrderRepository;
+use argilla\ext\order\domains\Order;
+use argilla\ext\order\domains\Product;
 
 class OrderWriter
 {
@@ -27,72 +29,51 @@ class OrderWriter
 
   public function writeData(array $data)
   {
+    $orderId = $this->getSiteOrderId($data);
+    $repository = new OrderRepository();
+
+    if( !($order = $repository->getOrderById(($orderId))) )
+      throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
+
+    $this->refreshOrderItems($order, $data['elements']);
+    $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
+    $order->getStatus()->setStatusForUser(Arr::get($data, 'status_for_user', ''));
+    $order->setSum($data['sum']);
+
+    $oldOrder = $repository->getOrderById($orderId);
+    $repository->updateOrder($order);
+    $newOrder = $repository->getOrderById($orderId);
+    Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $oldOrder]));
+  }
+
+  protected function getSiteOrderId($data)
+  {
     if( !preg_match('/'.OrderContainer::ORDER_PREFIX.'(\d+)_(\d+)/', $data['id'], $matches) )
       throw new WarningException('Не изветный id = '.$data['id']);
 
-    $orderId = $matches[1];
-
-
-    $repository = new OrderRepository();
-    $order = $repository->getOrderById($orderId);
-    $order->setId(null);
-    $repository->createOrder($order);
-
-    //if( !$this->daoOrder->getOrderByAttribute(['id' => $orderId]) )
-    if( !$repository->isSetOrder($orderId) )
-      throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
-
-
-    $orderData = [
-      'status_id' => $this->statuses[$data['status_id']]['id']
-    ];
-    Arr::insertIfExistsList($data, $orderData, [
-      'sum',
-      'status_for_user',
-    ]);
-
-    $this->daoOrder->updateOrder($orderData, $orderId);
-
-    $this->writeOrderElements($orderId, $data['elements']);
+    return $matches[1];
   }
 
-  protected function writeOrderElements($orderId, $orderElements)
+  protected function refreshOrderItems(Order $order, $items)
   {
-    $this->clearOldOrderElements($orderId);
-    $this->addNewElements($orderId, $orderElements);
-  }
-
-  protected function clearOldOrderElements($orderId)
-  {
-    $orderProducts = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $orderId], false, 'id');
-    $this->daoOrder->deleteOrderProductsWithRelations(array_keys($orderProducts));
-  }
-
-  protected function addNewElements($orderId, $orderElements)
-  {
-    foreach($orderElements as $element)
+    $products = [];
+    foreach($items as $item)
     {
-      list($productId, $offerId) = explode('#', $element['id']);
+      $product = new Product();
+      $product->setName($item['name']);
+      $product->setPrice($item['price']);
+      $product->setCount($item['amount']);
+      $product->setSum($item['sum']);
 
-      $orderProductData = [
-        'order_id' => $orderId,
-        'name' => $element['name'],
-        'price' => $element['price'],
-        'count' => $element['amount'],
-        'sum' => $element['sum']
-      ];
-      $orderProductId = $this->daoOrder->insertOrderProduct($orderProductData);
+      list($productGuid, $offerGuid) = explode('#', $item['id']);
+      if( !empty($productGuid) )
+        $product->setProductGuid($productGuid);
+      if( !empty($offerGuid) )
+        $product->setOfferGuid($offerGuid);
 
-      $orderProductHistoryData = [
-        'order_product_id' => $orderProductId,
-        'type' => !empty($offerId) ? 'ProductOffer' : 'Product',
-        'other_json' => CJSON::encode([
-          'productSyncId' => $productId,
-          'offerSyncId' => $offerId,
-        ])
-      ];
-
-      $this->daoOrder->insertOrderProductHistory($orderProductHistoryData);
+      $products[] = $product;
     }
+
+    $order->setProducts($products);
   }
 }

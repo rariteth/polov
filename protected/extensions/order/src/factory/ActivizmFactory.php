@@ -94,7 +94,7 @@ class ActivizmFactory
     $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $response['createdAt']));
     $order->calcSum();
     $order->setExternal('activizm', $response['orderNumber']);
-    $order->getStatus()->setStatusExport('wait');
+    $order->getStatus()->setStatusExport('waiting');
     return $order;
   }
 

@@ -38,19 +38,19 @@ class OrderCommandRepository implements IOrderRepository
 
   public function createDelivery(IDelivery $delivery, $orderId)
   {
-    $data = array_merge(['order_id' => $orderId], $this->mapper->getDeliveryValues($delivery));
+    $data = array_merge($this->mapper->getDeliveryValues($delivery), ['order_id' => $orderId]);
     return $this->create('{{order_delivery}}', $data);
   }
 
   public function createProduct(IProduct $product, $orderId)
   {
-    $data = array_merge(['order_id' => $orderId], $this->mapper->getProductValues($product));
+    $data = array_merge($this->mapper->getProductValues($product), ['order_id' => $orderId]);
     return $this->create('{{order_product}}', $data);
   }
 
   public function createProductHistory(IProduct $product, $productId)
   {
-    $data = array_merge(['order_product_id' => $productId], $this->mapper->getProductHistoryValues($product));
+    $data = array_merge($this->mapper->getProductHistoryValues($product), ['order_product_id' => $productId]);
     return $this->create('{{order_product_history}}', $data);
   }
 

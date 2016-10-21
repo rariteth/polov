@@ -87,7 +87,12 @@ class SyncOrdersCommand extends CConsoleCommand
         continue;
 
       $order = \argilla\ext\order\factory\WikimartFactory::createOrder($applyOrder);
+      $transaction = Yii::app()->getDb()->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
+      if($saveOrder)
+        $transaction->commit();
+      else
+        $transaction->rollback();
     }
   }
 

@@ -69,7 +69,7 @@ class WikimartFactory
     $order = Order::createFromArray($data);
     $order->setExternal('wikimart', $orderData->id);
     $order->setCreatedAt(\DateTime::createFromFormat(\DateTime::ISO8601, $orderData->createTime));
-    $order->getStatus()->setStatusExport('wait');
+    $order->getStatus()->setStatusExport('waiting');
     $order->calcSum();
     return $order;
   }

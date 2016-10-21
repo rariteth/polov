@@ -57,27 +57,30 @@ class FilesProcessor
     if( empty($this->workDir) )
       throw new RequiredPropertiesException(__CLASS__, 'workDir');
 
-    $workDir = $this->prepareFiles($this->path);
+    $this->path = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->path);
+    $this->workDir = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->workDir);
 
-    $files = ImportHelper::getFiles($workDir, 'xml');
+    if( !empty($this->backupPath) )
+      $this->backupPath = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->backupPath);
+
+    $this->prepareFiles();
+    $files = ImportHelper::getFiles($this->workDir, 'xml');
     $sortedFiles = $this->sortFiles($files);
     $this->processFiles($sortedFiles);
-    $this->endProcess($workDir);
+    $this->endProcess($this->workDir);
   }
 
-  protected function prepareFiles($dir)
+  protected function prepareFiles()
   {
-    $workDir = $this->workDir;
-
     /*    if( file_exists($workDir) )
       throw new WarningException('Ошибка. Перед началом импорта необходимо удалить директорию '.$workDir);*/
 
-    if( !file_exists($workDir) )
-      CFileHelper::createDirectory($workDir, 0777, true);
+    if( !file_exists($this->workDir) )
+      CFileHelper::createDirectory($this->workDir, 0777, true);
 
-    ImportHelper::concatFiles($dir);
+    ImportHelper::concatFiles($this->path);
 
-    $files = ImportHelper::getFiles($dir, ['xml', 'zip']);
+    $files = ImportHelper::getFiles($this->path, ['xml', 'zip']);
 
     foreach($files as $file)
     {
@@ -85,13 +88,13 @@ class FilesProcessor
 
       if( $ext == 'zip' )
       {
-        $this->unpack($file, $workDir);
+        $this->unpack($file, $this->workDir);
 
         ImportHelper::delete($file);
       }
       else
       {
-        ImportHelper::copy($file, ImportHelper::createPath($workDir, basename($file)));
+        ImportHelper::copy($file, ImportHelper::createPath($this->workDir, basename($file)));
       }
 
       if( $this->backupPath )
@@ -99,8 +102,6 @@ class FilesProcessor
       else
         ImportHelper::delete($file);
     }
-
-    return $workDir;
   }
 
   protected function unpack($file, $workDir)

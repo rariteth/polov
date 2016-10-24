@@ -44,6 +44,50 @@ class SyncOrdersCommand extends CConsoleCommand
     return parent::init();
   }
 
+  public function actionPing()
+  {
+    $config = $this->getConfig();
+    //НАСТРОЙКИ ПОДКЛЮЧЕНИЯ
+    $url = 'https://activizm.ru/api/v1';
+    $login = $config['activizm']['login'];
+    $pass = $config['activizm']['password'];
+    //МЕТОД API
+    $request['method'] = 'ping';
+    //ЗАПРОС
+    $headers = array();
+    $headers[] = 'Content-Type: application/json';
+    $headers[] = sprintf("Authorization: Basic %s",
+      base64_encode(sprintf("%s:%s", $login, $pass)));
+    $request['jsonrpc'] = '2.0';
+    $request['id'] = 1;
+    $json = json_encode($request);
+    $opts = array(
+      'http' => array(
+        'method'  => 'POST',
+        'header'  => implode("\r\n", $headers),
+        'content' => $json,
+      ),
+      /* СТОИТ ВКЛЮЧИТЬ SSL верификацию и все падает
+      'ssl' => array(
+        'verify_peer' => true,
+        'verify_peer_name' => true,
+      )
+      //*/
+    );
+    $context = stream_context_create($opts);
+    $response = file_get_contents($url, false, $context);
+
+    // ОБРАБОТКА ОТВЕТА
+    if ($response === false) {
+      echo 'Unable to connect to ' . $url;
+    }
+    $decodedResponse = json_decode($response, true);
+    if( isset($decodedResponse['result']['status']) && $decodedResponse['result']['status'] == 'OK' )
+      echo 'Ping successful!!!';
+    else
+      echo 'Ping failed ;(';
+  }
+
   /**
    * Получение новых заказов из активизма
    */
@@ -116,7 +160,7 @@ class SyncOrdersCommand extends CConsoleCommand
       else
       {
         $transaction->commit();
-        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} сохранен. (id $saveOrder->getId())");
+        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} сохранен. (id {$saveOrder->getId()}");
       }
     }
   }
@@ -132,6 +176,7 @@ class SyncOrdersCommand extends CConsoleCommand
     if( !file_exists($configPath) )
       throw new CException('Файл конфигурации сервисов не найден');
 
-    return require_once($configPath);
+    $config = require($configPath);
+    return $config;
   }
 }

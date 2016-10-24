@@ -30,6 +30,10 @@ return array(
   'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
   'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
 
+  //syncOrders
+  'updateWikimart' => array('syncOrders/wikimart', 'pattern' => 'syncOrder/wikimart'),
+  'updateActivizm' => array('syncOrders/activizm', 'pattern' => 'syncOrder/activizm'),
+
   // compare
   'compare'           => array('compare/index',      'pattern' => 'compare'),
   'compareAdd'        => array('compare/add',        'pattern' => 'compare/add'),

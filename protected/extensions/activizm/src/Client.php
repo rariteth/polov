@@ -40,6 +40,8 @@ class Client
   {
     $this->client = new \JsonRPC\Client($apiUrl);
     $this->client->authentication($login, $password);
+    //TODO: на продакшене в консоли не проходит ssl верификация
+    $this->client->getHttpClient()->withoutSslVerification();
   }
 
 

@@ -60,7 +60,20 @@ class SyncOrdersCommand extends CConsoleCommand
       //Если заказа ещё нет, обрабатываем и сохраняем
       $response = $this->activizmClient->getOrderDetails($orderNumber);
       $order = \argilla\ext\order\factory\ActivizmFactory::createOrder($response);
+
+      $transaction = Yii::app()->db->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
+      if( !$saveOrder->getId() )
+      {
+        $transaction->rollback();
+        $this->logger->error("Activizm. Заказ #{$orderNumber} не сохранен.");
+      }
+      else
+      {
+        $transaction->commit();
+        $this->logger->log("Activizm. Заказ #{$orderNumber} сохранен. (id {$saveOrder->getId()})");
+        $this->activizmClient->setOrderStatus($orderNumber, ActivizmClient::STATUS_PROCESSED, null, '');
+      }
     }
   }
 
@@ -86,13 +99,25 @@ class SyncOrdersCommand extends CConsoleCommand
       if( $isOrderExist )
         continue;
 
+      //Необходимо принять заказ, чтобы получить данные о покупателе
+      $this->logger->log("Wikimart. Принят заказ #{$applyOrder->id}");
+      $this->wikimartClient->methodSetOrderStatus($applyOrder->id, WikimartClient::STATUS_CONFIRMED, null, 'done');
+      $applyOrder = $this->wikimartClient->methodGetOrder($applyOrder->id)->getData();
+
       $order = \argilla\ext\order\factory\WikimartFactory::createOrder($applyOrder);
       $transaction = Yii::app()->getDb()->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
-      if($saveOrder)
-        $transaction->commit();
-      else
+
+      if( !$saveOrder->getId() )
+      {
         $transaction->rollback();
+        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} не сохранен.");
+      }
+      else
+      {
+        $transaction->commit();
+        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} сохранен. (id $saveOrder->getId())");
+      }
     }
   }
 

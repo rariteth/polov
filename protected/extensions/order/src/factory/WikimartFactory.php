@@ -8,6 +8,7 @@ use argilla\ext\order\domains\Order;
 use argilla\ext\order\domains\Product;
 use argilla\ext\order\domains\Delivery;
 use argilla\ext\order\domains\Buyer;
+use argilla\ext\order\domains\Status;
 
 class WikimartFactory
 {
@@ -61,15 +62,19 @@ class WikimartFactory
       return static::createProduct($position);
     }, $orderData->positions);
 
+    $comment = 'Заказ от партнера: ' . PHP_EOL . "Wikimart  id: {$orderData->id} " . PHP_EOL . '---------' . PHP_EOL;
+    $comment .= 'Комментарий покупателя:' . PHP_EOL . $orderData->delivery->comment . PHP_EOL . '---------' . PHP_EOL;
+
     $data = [
       'buyer' => $buyer,
       'delivery' => $delivery,
       'products' => $products,
+      'comment' => $comment,
     ];
     $order = Order::createFromArray($data);
     $order->setExternal('wikimart', $orderData->id);
     $order->setCreatedAt(\DateTime::createFromFormat(\DateTime::ISO8601, $orderData->createTime));
-    $order->getStatus()->setStatusExport('waiting');
+    $order->getStatus()->setStatusExport(Status::EXPORT_STATUS_WAITING);
     $order->calcSum();
     return $order;
   }

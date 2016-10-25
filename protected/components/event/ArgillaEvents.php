@@ -19,6 +19,8 @@ class ArgillaEvents extends CComponent
   {
     if( !isset($this->config) )
       $this->loadEventConfig();
+
+    Yii::app()->getController()->attachEventHandler(self::BEFORE_RENDER, [$this, 'onBeforeRender']);
   }
 
   public function onOrderSuccess()
@@ -29,6 +31,11 @@ class ArgillaEvents extends CComponent
   public function onOrderUpdate()
   {
 
+  }
+
+  public function onBeforeRender(CEvent $event)
+  {
+    $this->raiseEvent(self::BEFORE_RENDER, $event);
   }
 
   private function loadEventConfig()
@@ -56,7 +63,7 @@ class ArgillaEvents extends CComponent
       if( $this->isEventAttached($parameters, $controller, $action) )
       {
         $handler = array_slice($parameters, -1, 1);
-        $controller->attachEventHandler(key($handler), [Yii::createComponent($class), current($handler)]);
+        $this->attachEventHandler(key($handler), [Yii::createComponent($class), current($handler)]);
       }
     }
   }

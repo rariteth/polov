@@ -17,6 +17,10 @@ class Status extends \argilla\ext\order\entity\Status
 
   const EXPORT_STATUS_EXPORTED = 'exported';
 
+  const ORDER_STATUS_CANCEL = 6;
+
+  const ORDER_STATUS_COMPLETE = 10;
+
   public function __construct()
   {
     $this->setDeleted(false);

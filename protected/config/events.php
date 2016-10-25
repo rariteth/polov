@@ -20,4 +20,8 @@ return [
     ['order', 'firstStep', ArgillaEvents::BEFORE_RENDER => 'onBeforeBasketFirstStep'],
     ['order', 'thirdStep', ArgillaEvents::BEFORE_RENDER => 'onBeforeThirdStepRender'],
   ],
+  // обновление заказа в сторонних системах
+  '\\argilla\\ext\\order\\services\\ExternalOrderService' => [
+    ['*', '*', ArgillaEvents::ORDER_UPDATE => 'onOrderAfterUpdate'],
+  ],
 ];

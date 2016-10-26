@@ -7,6 +7,7 @@
  */
 Yii::import('frontend.share.components.*');
 Yii::import('frontend.share.components.dao.*');
+Yii::import('frontend.extensions.promoCode.DaoOrderPromoCode');
 /**
  * Class OrderIterator
  */
@@ -26,6 +27,8 @@ class OrderIterator extends AbstractSqlIterator
 
   protected $orderDeliveryTypes = [];
 
+  protected $promoCodesData = [];
+
   /**
    * @var DaoOrder
    */
@@ -36,6 +39,11 @@ class OrderIterator extends AbstractSqlIterator
    */
   protected $daoProduct;
 
+  /**
+   * @var DaoOrderPromoCode
+   */
+  protected $daoOrderPromoCode;
+
   public function __construct(CDbCriteria $criteria, $table = DaoOrder::ORDER_TABLE, $chunkSize = 1000)
   {
     parent::__construct($criteria, $table, $chunkSize);
@@ -45,6 +53,7 @@ class OrderIterator extends AbstractSqlIterator
     $this->daoProduct = new DaoProduct();
     $this->orderPaymentTypes = $this->daoOrder->getOrderPaymentTypesByAttributes([], true, 'id');
     $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypesByAttributes([], true, 'id');
+    $this->daoOrderPromoCode = new DaoOrderPromoCode();
   }
 
   public function current()
@@ -59,6 +68,9 @@ class OrderIterator extends AbstractSqlIterator
     $orderContainer->setDeliveryData($this->orderDeliveries, $this->orderDeliveryTypes);
     $orderContainer->setPaymentData($this->orderPayments, $this->orderPaymentTypes);
 
+    if( isset($this->promoCodesData[$orderContainer->id]) )
+      $orderContainer->setPromoCode(Arr::get($this->promoCodesData[$orderContainer->id], 'promo_code'));
+
     return $orderContainer;
   }
 
@@ -69,6 +81,7 @@ class OrderIterator extends AbstractSqlIterator
     $this->orderProductHistories = [];
     $this->orderDeliveries = [];
     $this->orderPayments = [];
+    $this->promoCodesData = [];
   }
 
   public function afterFetchData()
@@ -84,5 +97,7 @@ class OrderIterator extends AbstractSqlIterator
 
     $this->orderDeliveries = $this->daoOrder->getOrderDeliveriesByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
     $this->orderPayments = $this->daoOrder->getOrderPaymentsByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
+
+    $this->promoCodesData = $this->daoOrderPromoCode->getOrderPromoCodes(['order_id' => $this->getKeys()], false, 'order_id');
   }
 }

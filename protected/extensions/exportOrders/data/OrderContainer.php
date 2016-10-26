@@ -77,6 +77,8 @@ class OrderContainer
    */
   protected $contractor;
 
+  protected $promoCode = '';
+
   public function __construct(array $data)
   {
     $this->setOrderAttributes($data);
@@ -133,6 +135,16 @@ class OrderContainer
   public function getContractor()
   {
     return $this->contractor;
+  }
+
+  public function setPromoCode($promoCode = '')
+  {
+    $this->promoCode = $promoCode;
+  }
+
+  public function getPromoCode()
+  {
+    return $this->promoCode;
   }
 
   protected function setOrderAttributes(array $data)

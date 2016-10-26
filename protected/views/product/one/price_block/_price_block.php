@@ -74,7 +74,7 @@
                     <?php }?>
                   </div>
 
-                  <?php $this->renderPartial('one/price_block/_credit', $_data_);?>
+                  <?php $this->widget('PurchaseOptions', ['model' => $model]) ?>
                 </div>
 
                 <?php /* if( $model->getUserRemainderList() ) { ?>

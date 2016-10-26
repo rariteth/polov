@@ -97,10 +97,10 @@ class FilesProcessor
         ImportHelper::copy($file, ImportHelper::createPath($this->workDir, basename($file)));
       }
 
-      if( $this->backupPath )
+/*      if( $this->backupPath )
         ImportHelper::backup($file, $this->backupPath);
       else
-        ImportHelper::delete($file);
+        ImportHelper::delete($file);*/
     }
   }
 

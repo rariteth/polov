@@ -121,7 +121,6 @@ class TempTableDataIterator extends AbstractSqlIterator
     if( $parameter['is_last_value'] != 1 )
       $paramName->setVariantSyncId($parameter['property_value']);
 
-
     //to-do: Вынести в конфиг
     $paramName->getParamGroup()->groupByAssignment('partition_id');
 

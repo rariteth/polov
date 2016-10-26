@@ -70,7 +70,7 @@ class OrderDataMapper
       'url' => $product->getUrl(),
       'img' => $product->getImage(),
       'articul' => $product->getArticul(),
-      'other_json' => json_encode(['productSyncId' => $product->getProductGuid(), 'offerSyncId' => $product->getOfferGuid()]),
+      'external_id' => $product->getGuid(),
     ];
   }
 

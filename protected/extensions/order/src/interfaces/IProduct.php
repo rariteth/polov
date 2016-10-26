@@ -89,24 +89,10 @@ interface IProduct
   /**
    * @return string
    */
-  public function getProductGuid();
+  public function getGuid();
 
   /**
-   * @param string $productGuid
-   *
-   * @return Product
+   * @param string $guid
    */
-  public function setProductGuid($productGuid);
-
-  /**
-   * @return string
-   */
-  public function getOfferGuid();
-
-  /**
-   * @param string $offerGuid
-   *
-   * @return Product
-   */
-  public function setOfferGuid($offerGuid);
+  public function setGuid($guid);
 }

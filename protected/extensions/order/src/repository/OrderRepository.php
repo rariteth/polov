@@ -168,10 +168,10 @@ class OrderRepository implements IOrderRepository
         $product->setImage($productsHistoryData[$orderProductId]['img']);
         $product->setArticul($productsHistoryData[$orderProductId]['articul']);
 
-        $otherData = json_decode($productsHistoryData[$orderProductId]['other_json'], true);
+        $otherData = $productsHistoryData[$orderProductId]['guid'];
 
         if( $productGuid = \Arr::get($otherData, 'productSyncId') )
-          $product->setProductGuid($productGuid);
+          $product->setGuid($productGuid);
 
         if( $offerGuid = \Arr::get($otherData, 'offerSyncId') )
           $product->setOfferGuid($offerGuid);

@@ -64,12 +64,7 @@ class OrderWriter
       $product->setPrice($item['price']);
       $product->setCount($item['amount']);
       $product->setSum($item['sum']);
-
-      list($productGuid, $offerGuid) = explode('#', $item['id']);
-      if( !empty($productGuid) )
-        $product->setProductGuid($productGuid);
-      if( !empty($offerGuid) )
-        $product->setOfferGuid($offerGuid);
+      $product->setGuid( $item['id']);
 
       $products[] = $product;
     }

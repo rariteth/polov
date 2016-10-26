@@ -387,11 +387,8 @@ class Product extends FActiveRecord
     return $parameters;
   }
 
-  public function getOtherParams()
+  public function getGetExternalId()
   {
-    return [
-      'productSyncId' => $this->sync_id,
-      'catalogSyncId' => $this->partition->sync_id
-    ];
+    return $this->sync_id;
   }
 }

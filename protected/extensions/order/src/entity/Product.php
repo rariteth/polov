@@ -302,39 +302,19 @@ class Product implements IProduct
   /**
    * @return string
    */
-  public function getProductGuid()
+  public function getGuid()
   {
     return $this->productGuid;
   }
 
   /**
-   * @param string $productGuid
+   * @param string $guid
    *
-   * @return Product
+*@return Product
    */
-  public function setProductGuid($productGuid)
+  public function setGuid($guid)
   {
-    $this->productGuid = $productGuid;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getOfferGuid()
-  {
-    return $this->offerGuid;
-  }
-
-  /**
-   * @param string $offerGuid
-   *
-   * @return Product
-   */
-  public function setOfferGuid($offerGuid)
-  {
-    $this->offerGuid = $offerGuid;
+    $this->productGuid = $guid;
 
     return $this;
   }

@@ -14,7 +14,7 @@
  * @property string $url
  * @property string $img
  * @property string $articul
- * @property string $other_json
+ * @property string $external_id
  */
 class BOrderProductHistory extends BActiveRecord
 {

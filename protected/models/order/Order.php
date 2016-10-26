@@ -196,7 +196,7 @@ class Order extends FActiveRecord
         'url' => $element->getUrl(),
         'img' => $image ? $image->pre : '',
         'articul' => $element->articul,
-        'other_json' => CJSON::encode($element->getOtherParams())
+        'external_id' => $element->getGetExternalId()
       ));
 
       $this->saveCollectionItems($element, $orderProduct);

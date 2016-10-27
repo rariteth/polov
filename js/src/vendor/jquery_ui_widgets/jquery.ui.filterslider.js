@@ -13,6 +13,7 @@
     originalValues: [],
 
     options: {
+      easing: false,
       ajaxAction: 'getAmount',
       ajaxUrl: null,
       ajaxMethod: null,
@@ -132,17 +133,21 @@
      * @private
      */
     _slide: function(ui) {
+      var min, max;
       var opt = this.options;
-      var min = opt.ranges[0] > 0 ? opt.ranges[0] : 1;
-      var max = opt.ranges[1];
+      var minValue = ui.values[0];
+      var maxValue = ui.values[1];
 
-      var easeMin = _ease(ui.values[0], min, max);
-      var easeMax = _ease(ui.values[1], min, max);
+      if (opt.easing) {
+        min = opt.ranges[0] > 0 ? opt.ranges[0] : 1;
+        max = opt.ranges[1];
 
-      opt.controls.minInput.val(easeMin);
-      opt.controls.maxInput.val(easeMax);
+        minValue = _ease(minValue, min, max);
+        maxValue = _ease(maxValue, min, max);
+      }
 
-      this._saveOriginalValues(ui.values, easeMin, easeMax);
+      opt.controls.minInput.val(minValue);
+      opt.controls.maxInput.val(maxValue);
     },
 
     _stopSlide: function() {
@@ -191,40 +196,39 @@
       }
     },
 
-    _saveOriginalValues: function(values, min, max) {
-      storage('session', min, values[0]);
-      storage('session', max, values[1]);
-    },
-
     _setSliderValue: function() {
       var widget = this;
+      var opt = widget.options;
+
+      var min = opt.ranges[0];
+      var max = opt.ranges[1];
+
+      var inpMinVal = opt.controls.minInput.val();
+      var inpMaxVal = opt.controls.maxInput.val();
+      var uiMinVal = widget.element.slider('values', 0);
+      var uiMaxVal = widget.element.slider('values', 1);
 
       widget._stopTimer('minInputKeyPress');
       widget._stopTimer('maxInputKeyPress');
 
-      var min = this.options.ranges[0];
-      var max = this.options.ranges[1];
+      if (opt.easing) {
 
-      var inpMinVal = this.options.controls.minInput.val();
-      var inpMaxVal = this.options.controls.maxInput.val();
-      var uiMinVal = this.element.slider('values', 0);
-      var uiMaxVal = this.element.slider('values', 1);
+        while (_ease(uiMinVal, min, max) < inpMinVal) {
+          console.log(uiMinVal);
+          uiMinVal += 500;
+        }
 
-      while (_ease(uiMinVal, min, max) < inpMinVal) {
-        console.log(uiMinVal);
-        uiMinVal += 500;
-      }
+        while (_ease(uiMinVal, min, max) > inpMinVal) {
+          uiMinVal -= 500;
+        }
 
-      while (_ease(uiMinVal, min, max) > inpMinVal) {
-        uiMinVal -= 500;
-      }
+        while (_ease(uiMaxVal, min, max) < inpMaxVal) {
+          uiMaxVal += 500;
+        }
 
-      while (_ease(uiMaxVal, min, max) < inpMaxVal) {
-        uiMaxVal += 500;
-      }
-
-      while (_ease(uiMaxVal, min, max) > inpMaxVal) {
-        uiMaxVal -= 500;
+        while (_ease(uiMaxVal, min, max) > inpMaxVal) {
+          uiMaxVal -= 500;
+        }
       }
 
       if (!uiMinVal || !uiMaxVal || isNaN(uiMinVal) || isNaN(uiMaxVal)) {

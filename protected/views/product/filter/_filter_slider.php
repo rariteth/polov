@@ -46,9 +46,12 @@
     <script>
       var initFilter_<?php echo $element->key?> = function(){
         var key = '<?php echo $element->key?>';
-        $('#filter-<?php echo $element->key?>-slider').filterSlider({
-          'ranges' :  <?php echo json_encode($element)?>,
-          'controls' : {
+        var easing = key === 'price';
+
+        $('#filter-' + key + '-slider').filterSlider({
+          easing: easing,
+          ranges :  <?php echo json_encode($element)?>,
+          controls : {
             hiddenInput    : '#filter-'+key+'-input',
             minInput       : '#filter-'+key+'-min',
             maxInput       : '#filter-'+key+'-max',
@@ -59,6 +62,7 @@
           }
         });
       };
+
       document.addEventListener('DOMContentLoaded', function() {
         $DOCUMENT.on('ready yiiListViewUpdated', function() {
           initFilter_<?php echo $element->key?>();

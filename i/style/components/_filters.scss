@@ -7,6 +7,16 @@
     padding-bottom: 15px;
   }
 
+  .filters-block-caption {
+    background: #e7e7e7;
+    padding: 15px 17px;
+    font-weight: bold;
+
+    + .filter-item {
+      padding-top: 17px;
+    }
+  }
+
   .filter-item {
     padding-left: 17px;
     padding-right: 17px;
@@ -14,7 +24,7 @@
 
     + .filter-item {
       padding-top: 17px;
-      border-top: 3px solid $light-gray;
+      border-top: 1px solid $light-gray;
     }
   }
 
@@ -29,7 +39,7 @@
     .toggler {
       display: block;
       @include size(30px);
-      border: 2px solid #dadada;
+      // border: 2px solid #dadada;
       margin-left: 5px;
       position: relative;
       cursor: pointer;

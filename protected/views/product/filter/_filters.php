@@ -36,6 +36,10 @@
       </div>
     <?php } ?>
 
+    <div class="filters-block-caption">
+      Фильтры
+    </div>
+
     <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
       <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
     <?php } ?>

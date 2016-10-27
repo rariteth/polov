@@ -73,7 +73,7 @@ class Order extends FActiveRecord
   public function attributeLabels()
   {
     return array(
-      'name' => $this->isFast() ? 'Ваше имя' : 'Имя',
+      'name' => $this->isFast() ? 'Ваше имя' : 'ФИО',
       'email' => 'E-mail',
       'phone' => 'Телефон',
       'comment' => 'Комментарии к заказу'

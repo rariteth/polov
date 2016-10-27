@@ -44,6 +44,13 @@ class OrderIterator extends AbstractSqlIterator
    */
   protected $daoOrderPromoCode;
 
+  /**
+   * @var DaoUser
+   */
+  protected $daoUser;
+
+  protected $callcenterOperators;
+
   public function __construct(CDbCriteria $criteria, $table = DaoOrder::ORDER_TABLE, $chunkSize = 1000)
   {
     parent::__construct($criteria, $table, $chunkSize);
@@ -54,6 +61,8 @@ class OrderIterator extends AbstractSqlIterator
     $this->orderPaymentTypes = $this->daoOrder->getOrderPaymentTypesByAttributes([], true, 'id');
     $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypesByAttributes([], true, 'id');
     $this->daoOrderPromoCode = new DaoOrderPromoCode();
+    $this->daoUser = new DaoUser();
+    $this->callcenterOperators = $this->daoUser->getUsersByAttributes(['callcenter_operator' => 1], false, 'id');
   }
 
   public function current()
@@ -70,6 +79,12 @@ class OrderIterator extends AbstractSqlIterator
 
     if( isset($this->promoCodesData[$orderContainer->id]) )
       $orderContainer->setPromoCode(Arr::get($this->promoCodesData[$orderContainer->id], 'promo_code'));
+
+    if( $callcenterOperator = Arr::get($this->callcenterOperators, $orderContainer->getContractor()->getInnerId()) )
+    {
+      if( $operatorCode =  Arr::get($callcenterOperator, 'callcenter_operator_id') )
+        $orderContainer->setOperatorCode($operatorCode);
+    }
 
     return $orderContainer;
   }

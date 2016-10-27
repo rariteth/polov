@@ -17,3 +17,5 @@ if( $this->isUpdate() )
 <?php echo $form->textFieldRow($model, 'email'); ?>
 
 <?php echo $form->checkBoxRow($model, 'callcenter_operator'); ?>
+
+<?php echo $form->textFieldRow($model, 'callcenter_operator_id'); ?>

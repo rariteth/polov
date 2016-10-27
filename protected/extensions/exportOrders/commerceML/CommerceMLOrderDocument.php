@@ -85,8 +85,11 @@ class CommerceMLOrderDocument implements IXmlDocument
       unset($data['Адрес доставки'], $data['Код службы доставки'], $data['Способ доставки']);
     }
 
-    if( $promoCode = $this->order->getPromoCode() )
-      $data['Купон'] = $promoCode;
+    if( !empty($this->order->getPromoCode()) )
+      $data['Купон'] = $this->order->getPromoCode();
+
+    if( !empty($this->order->getOperatorCode()) )
+      $data['Логин менеджера'] = $this->order->getOperatorCode();
 
     XmlHelper::writeGroupProperties($writer, $data);
   }

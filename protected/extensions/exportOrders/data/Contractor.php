@@ -19,9 +19,12 @@ class Contractor
 
   protected $id;
 
+  protected $innerId;
+
   public function __construct($data)
   {
     $this->id = $data['user_id'];
+    $this->innerId = $data['user_id'];
     $this->name = $data['name'];
     $this->fullName = $data['name'];
     $this->email = $data['email'];
@@ -44,5 +47,10 @@ class Contractor
       return $phone;
 
     return $this->fullName;
+  }
+
+  public function getInnerId()
+  {
+    return $this->innerId;
   }
 }

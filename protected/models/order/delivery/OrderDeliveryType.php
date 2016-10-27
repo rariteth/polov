@@ -51,7 +51,11 @@ class OrderDeliveryType extends FActiveRecord
 
   public function regionScope()
   {
-    if( isset(Yii::app()->location) && !Yii::app()->location->isMoscow() )
+    if( isset(Yii::app()->location) && Yii::app()->location->isMoscow() )
+    {
+      $this->getDbCriteria()->addNotInCondition('id', [self::DELIVERY_REGION]);
+    }
+    else
     {
       $this->getDbCriteria()->addInCondition('id', [self::DELIVERY_REGION]);
     }

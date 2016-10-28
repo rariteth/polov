@@ -50,7 +50,12 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
 
   protected function setMinMaxValue($value)
   {
-    $this->minValue = min($this->minValue !== null && $this->minValue > 0 ? $this->minValue : $value, $value);
+    if( $this->minValue === null )
+      $this->minValue = $value;
+
+    if( $value > 0 )
+      $this->minValue = min($this->minValue, $value);
+
     $this->maxValue = max($this->maxValue, $value);
   }
 

@@ -298,6 +298,17 @@
     }
   }
 
+  .product-details {
+    .product--gift-link {
+      position: static;
+      width: auto;
+    }
+
+    .gift-popup {
+      top: 0;
+    }
+  }
+
   .product--credit-link {
     font-size: .61rem;
     margin-top: .5rem;

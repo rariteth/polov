@@ -28,4 +28,12 @@ interface IBuyer
    * @return string
    */
   public function getIp();
+
+  public function setName($name);
+
+  public function setEmail($email);
+
+  public function setPhone($phone);
+
+  public function setIp($ip);
 }

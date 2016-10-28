@@ -64,8 +64,6 @@
  */
 class Product extends FActiveRecord
 {
-  const GIFT_TYPE = 'gift';
-
   protected $offers;
 
   /**
@@ -198,6 +196,13 @@ class Product extends FActiveRecord
   public function setOffers($offers)
   {
     $this->offers = $offers;
+  }
+
+  public function getSomeOffer()
+  {
+    $offers = $this->getOffers(false);
+
+    return empty($offers) ? null : Arr::reset($offers);
   }
 
   public function isSetOffers($filterNotAvailable = true)
@@ -376,8 +381,10 @@ class Product extends FActiveRecord
 
     foreach($this->getGifts() as $product)
     {
-      $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
-      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, self::GIFT_TYPE, $product->id);
+      $offer = $product->getSomeOffer();
+
+      $articul = !empty($product->articul) ? " (артикул {$offer->articul})" : '';
+      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, SportivHelper::GIFT_OFFER_TYPE, $offer->id);
       $parameter->setOrderItemPrice($product->getPrice());
       $parameter->setOrderItemAmount($this->collectionAmount);
 

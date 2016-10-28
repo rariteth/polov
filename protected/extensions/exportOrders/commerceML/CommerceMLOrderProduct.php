@@ -40,9 +40,9 @@ class CommerceMLOrderProduct implements IXmlDocument
 
     $writer->writeElements(XmlElementList::createByArray([
       'Коэффициент' => 1,
-      'ЦенаЗаЕдиницу' => $product->price,
-      'Количество' => $product->count.'.00',
-      'Сумма' => $product->sum,
+      'ЦенаЗаЕдиницу' => PriceHelper::toDecimal($product->price),
+      'Количество' => PriceHelper::toDecimal($product->count),
+      'Сумма' => PriceHelper::toDecimal($product->sum),
     ]));
 
     $this->writeProductProperties($writer, $product);

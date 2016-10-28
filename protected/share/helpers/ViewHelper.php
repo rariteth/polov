@@ -181,13 +181,15 @@ class ViewHelper
 
   /**
    * @param $phone
+   * @param string $flReplace менять начало номера на +7 или 8
    *
    * @return mixed
    */
-  public static function getClearPhone($phone)
+  public static function getClearPhone($phone, $flReplace = '+7')
   {
     $clearPhone = preg_replace('/[^\d\+]/', '', $phone);
-    $clearPhone = preg_replace('/^8(\d\d\d\d\d\d\d\d\d\d)$/', '+7$1', $clearPhone);
+    $clearPhone = preg_replace('/^8(\d\d\d\d\d\d\d\d\d\d)$/', $flReplace.'$1', $clearPhone);
+    $clearPhone = preg_replace('/^\+7(\d\d\d\d\d\d\d\d\d\d)$/', $flReplace.'$1', $clearPhone);
 
     return $clearPhone;
   }

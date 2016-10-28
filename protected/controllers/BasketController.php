@@ -37,8 +37,8 @@ class BasketController extends FController
 
       echo CJSON::encode(array(
         'status' => 'ok',
-        'hideElements' => array($form->id),
-        'showElements' => array($this->basket->fastOrderFormSuccessId)
+        'hideElements' => array($form->id, 'rent-form'),
+        'showElements' => array($this->basket->fastOrderFormSuccessId, 'rent-form-success'),
       ));
       Yii::app()->end();
     }

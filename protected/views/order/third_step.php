@@ -4,13 +4,6 @@
  * @var integer $orderId
  */
 ?>
-<div class="wrapper level-1-paddings">
-  <div class="normal-m">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
-  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader('Заказ оформлен')?></h1>
-</div>
-
 <?php $phonesText = array();?>
 <?php foreach(ViewHelper::phones() as $phone) {?>
   <?php $phonesText[] = '<a href="tel:'.$phone->value.$phone->description.'" class="phone-number">'.$phone->value.$phone->description.'</a>';?>

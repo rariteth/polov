@@ -499,6 +499,10 @@
     }
   }
 
+  &.compact-tooltip:after {
+    min-width: 0;
+  }
+
   &.tooltip-bottom:after {
     top: 100%;
     bottom: auto;

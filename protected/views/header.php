@@ -60,7 +60,7 @@
           </div>
         <?php }?>
 
-        <a href="#callback-popup" class="header--callback-link js-overlay"></a>
+        <a href="#callback-popup" class="header--callback-link js-overlay css-tooltip compact-tooltip" data-tooltip="Обратный звонок"></a>
       </div>
 
       <div class="header--right">

@@ -35,6 +35,7 @@
  * @property integer $special_price
  * @property integer $found_cheaper
  * @property integer $better_price
+ * @property integer $rent
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -64,8 +65,6 @@
  */
 class Product extends FActiveRecord
 {
-  const GIFT_TYPE = 'gift';
-
   protected $offers;
 
   /**
@@ -200,6 +199,13 @@ class Product extends FActiveRecord
     $this->offers = $offers;
   }
 
+  public function getSomeOffer()
+  {
+    $offers = $this->getOffers(false);
+
+    return empty($offers) ? null : Arr::reset($offers);
+  }
+
   public function isSetOffers($filterNotAvailable = true)
   {
     return count($this->getOffers($filterNotAvailable)) > 0;
@@ -267,6 +273,16 @@ class Product extends FActiveRecord
   public function getCreditPrice()
   {
     return $this->getPrice() * 0.1;
+  }
+
+  public function isRentAvailable()
+  {
+    return (bool) $this->rent;
+  }
+
+  public function getRentPrice()
+  {
+    return $this->getPrice() / 5;
   }
 
   public function getName()
@@ -376,8 +392,10 @@ class Product extends FActiveRecord
 
     foreach($this->getGifts() as $product)
     {
-      $articul = !empty($product->articul) ? " (артикул {$product->articul})" : '';
-      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, self::GIFT_TYPE, $product->id);
+      $offer = $product->getSomeOffer();
+
+      $articul = !empty($product->articul) ? " (артикул {$offer->articul})" : '';
+      $parameter = new FCollectionCustomParameter('Подарок: ', $product->getHeader().$articul, SportivHelper::GIFT_OFFER_TYPE, $offer->id);
       $parameter->setOrderItemPrice($product->getPrice());
       $parameter->setOrderItemAmount($this->collectionAmount);
 

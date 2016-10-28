@@ -207,6 +207,10 @@
   position: relative;
   z-index: 1020;
 
+  .basket-page & {
+    margin-bottom: 0;
+  }
+
   .wrapper {
     margin-left: auto;
     margin-right: auto;
@@ -740,11 +744,12 @@ body.menu-is-visible {
     display: block;
     @include size(29px);
     line-height: 29px;
-    border: 2px solid #dadada;
+    border: 1px solid #dadada;
     color: $black;
     text-decoration: none;
     text-align: center;
-    font-size: 1.11rem;
+    font-size: .77rem;
+    font-weight: $light;
 
     &:hover {
       border-color: $green;
@@ -789,7 +794,7 @@ body.menu-is-visible {
     font-weight: bold;
     line-height: 1;
     text-decoration: none;
-    border-bottom: 3px solid $blue;
+    border-bottom: 1px solid $blue;
     margin-bottom: .5rem;
 
     &.active {

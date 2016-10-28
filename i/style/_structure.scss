@@ -374,10 +374,15 @@
 .header--compare-link {
   display: inline-block;
   vertical-align: middle;
-  @include size(45px);
+  @include size(40px);
   background: url(/i/compare-icon.svg) no-repeat 50% / 32px auto;
   position: relative;
   margin-right: 5px;
+
+  &:after { // tooltip
+    margin-bottom: -3px;
+    margin-left: 7px;
+  }
 
   @media only screen and (max-width: $mobile-width)
                      and (min-width: $small-notebook-width + 1px) {

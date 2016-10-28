@@ -28,7 +28,7 @@ class Contractor
     $this->name = $data['name'];
     $this->fullName = $data['name'];
     $this->email = $data['email'];
-    $this->phone = $data['phone'];
+    $this->phone = ViewHelper::getClearPhone($data['phone'], 8);
     $this->address = $data['address'];
   }
 

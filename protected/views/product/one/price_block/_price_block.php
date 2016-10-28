@@ -74,7 +74,10 @@
                     <?php }?>
                   </div>
 
-                  <?php $this->renderPartial('one/price_block/_credit', $_data_);?>
+                  <?php if($model->isAvailable()) { ?>
+                  <?php $this->renderPartial('one/price_block/_purchase_options', $_data_) ?>
+                  <?php } ?>
+
                 </div>
 
                 <?php /* if( $model->getUserRemainderList() ) { ?>

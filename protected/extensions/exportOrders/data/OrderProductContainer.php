@@ -27,6 +27,7 @@ class OrderProductContainer
     $this->price = $productData['price'];
     $this->sum = $productData['sum'];
     $this->count = $productData['count'];
+
   }
 
   public function setExtendedData($historyData)

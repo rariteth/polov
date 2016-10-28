@@ -44,7 +44,7 @@
 
     <section class="main-section catalogue-main-section">
       <?php if( !empty($banners) ) { ?>
-        <div class="not-mobile index-action-links extended-m">
+        <div class="not-mobile index-action-links double-m">
           <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
             <?php foreach($banners as $i => $banner) { ?>
               <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>

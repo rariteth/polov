@@ -95,4 +95,8 @@ interface IProduct
    * @param string $guid
    */
   public function setGuid($guid);
+
+  public function addItem(IProductItem $item);
+
+  public function getItems();
 }

@@ -10,6 +10,8 @@
 
     <span>
       <span class="filter-caption-text"><?php echo $element->label?></span>
+    </span>
+    <span>
       <?php if( !empty($element->notice) ) { ?>
         <span class="question-tooltip css-tooltip tooltip-inside">
           <span class="tooltip">
@@ -17,8 +19,8 @@
           </span>
         </span>
       <?php } ?>
+      <span class="toggler js-toggle-filter"></span>
     </span>
-    <span class="toggler js-toggle-filter"></span>
   </div>
   <div class="filter-body slider-filter-body">
     <div class="slider-inputs group double-m">

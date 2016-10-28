@@ -422,6 +422,10 @@ a[href^="tel:"] {
     height: 2px;
     margin: 2em 0;
   }
+
+  .list-view & {
+    padding-left: 30px;
+  }
 }
 
 

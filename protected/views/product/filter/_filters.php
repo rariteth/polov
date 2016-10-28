@@ -29,12 +29,16 @@
           </div>
           <?php if( $filter->showClearButton() ) { ?>
           <div class="text-center half-m">
-            <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 uppercase js-clear-filters'))?>
+            <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 js-clear-filters'))?>
           </div>
           <?php } ?>
         </div>
       </div>
     <?php } ?>
+
+    <div class="filters-block-caption">
+      Фильтры
+    </div>
 
     <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
       <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
@@ -48,6 +52,8 @@
           <div class="filter-caption">
             <span>
               <span class="filter-caption-text"><?php echo $element->label?></span>
+            </span>
+            <span>
               <?php if( !empty($element->notice) ) { ?>
               <span class="question-tooltip css-tooltip tooltip-inside">
                 <span class="tooltip">
@@ -55,8 +61,8 @@
                 </span>
               </span>
               <?php } ?>
+              <span class="toggler js-toggle-filter"></span>
             </span>
-            <span class="toggler js-toggle-filter"></span>
           </div>
           <fieldset class="filter-body">
             <?php foreach($element->getItems() as $item) { ?>
@@ -66,7 +72,7 @@
             <?php } ?>
             <?php if( $element->getShowPopular() ) { ?>
             <div class="toggle-more-block">
-              <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-more-filter-items"><span>Еще</span><span>Свернуть</span></a>
+              <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 js-more-filter-items"><span>Еще</span><span>Свернуть</span></a>
             </div>
             <?php } ?>
           </fieldset>
@@ -80,7 +86,7 @@
   </div>
 
   <div class="text-center half-m">
-    <a href="#" class="btn collapse-filters-btn gray-contour-btn h33btn p30btn s14 uppercase js-collapse-filters"><span>Развернуть все</span><span>Свернуть все</span></a>
+    <a href="#" class="btn collapse-filters-btn gray-contour-btn h33btn p30btn s14 js-collapse-filters"><span>Развернуть все</span><span>Свернуть все</span></a>
   </div>
 
   <?php echo $filter->render->end()?>

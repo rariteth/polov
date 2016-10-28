@@ -60,7 +60,7 @@
           </div>
         <?php }?>
 
-        <a href="#callback-popup" class="header--callback-link js-overlay"></a>
+        <a href="#callback-popup" class="header--callback-link js-overlay css-tooltip compact-tooltip" data-tooltip="Обратный звонок"></a>
       </div>
 
       <div class="header--right">
@@ -93,7 +93,7 @@
         </span>
         <?php $this->renderPartial('/compare/_compare_header', $_data_);?>
         <span id="js-wrapper-fav-header">
-          <a href="" class="header--block header--fav-link">
+          <a href="<?php echo $this->createUrl('favorite/index')?>" class="header--block header--fav-link">
             <span class="counter">2</span>
           </a>
         </span>

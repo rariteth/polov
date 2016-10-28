@@ -74,7 +74,10 @@
                     <?php }?>
                   </div>
 
-                  <?php $this->widget('PurchaseOptions', ['model' => $model]) ?>
+                  <?php if($model->isAvailable()) { ?>
+                  <?php $this->renderPartial('one/price_block/_purchase_options', $_data_) ?>
+                  <?php } ?>
+
                 </div>
 
                 <?php /* if( $model->getUserRemainderList() ) { ?>

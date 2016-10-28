@@ -277,7 +277,7 @@ class Product extends FActiveRecord
 
   public function getRentPrice()
   {
-    return $this->getPrice() / 7;
+    return $this->getPrice() / 5;
   }
 
   public function getName()

@@ -156,6 +156,11 @@ class PriceHelper
     return $array;
   }
 
+  public static function toDecimal($number, $decimals = 2)
+  {
+    return number_format($number, $decimals, '.', '');
+  }
+
   /**
    * Удалает из цены все символы кроме 0-9 и "."
    * @param $price

@@ -78,6 +78,8 @@ class SportivHelper
   //параметр предложения - Цвет универсал
   const PARAM_OFFER_COLOR_UNIVERSAL = 306;
 
+  const GIFT_OFFER_TYPE = 'giftOffer';
+
   /**
    * Является ли склад главным
    * @param $syncid

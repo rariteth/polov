@@ -29,6 +29,12 @@ class ProductGiftBehavior extends SBehavior
       $association = $this->owner->getAssociationForMe('Gift');
       $association->setModelName('Product');
       $productList = $association->getList();
+
+      foreach($productList->getDataProvider()->getData() as $product)
+      {
+        if( $product->isSetOffers(false) )
+          $this->gifts[] = $product;
+      }
       $this->gifts = $productList->getDataProvider()->getData();
     }
 

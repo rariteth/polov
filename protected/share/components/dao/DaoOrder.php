@@ -167,6 +167,14 @@ class DaoOrder extends AbstractDao
     $this->updateData(self::ORDER_PRODUCT_DELIVERY_TABLE, $data, $criteria);
   }
 
+
+  public function getOrderProductItemsByAttributes($attributes, $useCache = false, $indexBy = null)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return Arr::indexBy($this->getAllRecords(self::ORDER_PRODUCT_ITEM_TABLE, $criteria, $useCache), $indexBy, Arr::ALWAYS_ARRAY_INDEX_TYPE);
+  }
+
   public function insertProductItem($data)
   {
     return $this->insertData(self::ORDER_PRODUCT_ITEM_TABLE, $data);

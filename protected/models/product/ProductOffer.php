@@ -4,9 +4,7 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
-
  * @method static ProductOffer model($class = __CLASS__)
- *
  * @property integer $id
  * @property string $name
  * @property string $price
@@ -14,7 +12,6 @@
  * @property string $sync_id
  * @property integer $dump
  * @property Product|null $product
- *
  * @mixin FCollectionElementBehavior
  * @mixin ProductOfferParametersBehavior
  * @mixin ProductDiscountPriceBehavior
@@ -100,7 +97,7 @@ class ProductOffer extends FActiveRecord
 
   public function getName()
   {
-      return $this->product->getName();
+    return $this->product->getName();
   }
 
   public function getShortNamePart($part = 1, $prefix = '')
@@ -157,11 +154,11 @@ class ProductOffer extends FActiveRecord
   /**
    * @param FCollectionCustomParameter[] $items
    */
-  private function fixGiftAmountForOffers(array  $items)
+  private function fixGiftAmountForOffers(array $items)
   {
     foreach($items as $item)
     {
-      if( $item->getOrderItemType() == Product::GIFT_TYPE )
+      if( $item->getOrderItemType() == SportivHelper::GIFT_OFFER_TYPE )
         $item->setOrderItemAmount($this->collectionAmount);
     }
   }

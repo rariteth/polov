@@ -55,15 +55,10 @@ class ExportOrderController extends FController
 
   protected function process()
   {
-    //throw new ExchangeErrorException("Bad request");
-
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
       throw new ExchangeErrorException("Allow only type = sale");
     }
-
-    //$this->logger->log('Header: '.print_r($this->getHeaders(), true), true);
-    //$this->logger->log('Get: '.print_r($_GET, true), true);
 
     switch(Yii::app()->request->getQuery('mode'))
     {
@@ -133,7 +128,7 @@ class ExportOrderController extends FController
     $exportOrderManager->render();
 
     //Костыль который убирает зацикливание 1С
-    $this->fix1CLoop();
+    //$this->fix1CLoop();
 
     $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }

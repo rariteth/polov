@@ -744,11 +744,12 @@ body.menu-is-visible {
     display: block;
     @include size(29px);
     line-height: 29px;
-    border: 2px solid #dadada;
+    border: 1px solid #dadada;
     color: $black;
     text-decoration: none;
     text-align: center;
-    font-size: 1.11rem;
+    font-size: .77rem;
+    font-weight: $light;
 
     &:hover {
       border-color: $green;

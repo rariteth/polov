@@ -93,7 +93,7 @@
         </span>
         <?php $this->renderPartial('/compare/_compare_header', $_data_);?>
         <span id="js-wrapper-fav-header">
-          <a href="" class="header--block header--fav-link">
+          <a href="<?php echo $this->createUrl('favorite/index')?>" class="header--block header--fav-link">
             <span class="counter">2</span>
           </a>
         </span>

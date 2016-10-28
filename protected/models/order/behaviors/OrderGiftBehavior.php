@@ -30,7 +30,7 @@ class OrderGiftBehavior extends SBehavior
     {
       foreach($this->owner->products as $orderProduct)
       {
-        foreach($orderProduct->getItems(Product::GIFT_TYPE) as $item)
+        foreach($orderProduct->getItems(SportivHelper::GIFT_OFFER_TYPE) as $item)
         {
           $this->gifts[] = $item;
         }

@@ -14,5 +14,12 @@ class ViewHelperTest extends CTestCase
     $this->assertEquals('+302106742949', ViewHelper::getClearPhone('+30 (210) 6742949'));
     $this->assertEquals('+74996491734', ViewHelper::getClearPhone('+7 (499) 649-17-34'));
     $this->assertEquals('6491635', ViewHelper::getClearPhone('649-16-35'));
+    $this->assertEquals('8491635', ViewHelper::getClearPhone('849-16-35'));
+
+    $this->assertEquals('84954567890', ViewHelper::getClearPhone('8(495)456-78-90', 8));
+    $this->assertEquals('88124567890', ViewHelper::getClearPhone('8(812)456-78-90', 8));
+    $this->assertEquals('+302106742949', ViewHelper::getClearPhone('+30 (210) 6742949', 8));
+    $this->assertEquals('84996491734', ViewHelper::getClearPhone('+7 (499) 649-17-34', 8));
+    $this->assertEquals('8491635', ViewHelper::getClearPhone('849-16-35', 8));
   }
 }

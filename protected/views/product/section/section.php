@@ -114,9 +114,9 @@
   <?php foreach($showcase as $tab) { ?>
   <div class="light-gray-body">
     <div class="wrapper">
-      <div class="h3 bb" style="padding-top: .75rem"><?php echo $tab->name?></div>
+      <div class="h3 bb normal-m" style="padding-top: .75rem"><?php echo $tab->name?></div>
     </div>
-    <div class="wrapper level-1-paddings">
+    <div class="wrapper">
       <?php $this->widget('FListView', array(
         'id' => 'product_list',
         'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',

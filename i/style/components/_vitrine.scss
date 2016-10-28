@@ -121,16 +121,16 @@
 
   &:not(.catalogue) {
     .product {
-      width: 19.2%;
+      width: 20%;
 
       @media only screen and (min-width: 1600px) {
         .product-results & {
-          width: 15.85%;
+          width: 16.6%;
         }
       }
 
       @media only screen and (max-width: $notebook-width) {
-        width: 23.5%;
+        width: 25%;
       }
 
       // @media only screen and (max-width: $tablet-width) {
@@ -286,6 +286,8 @@
   }
 
   .product--gift-link {
+    @include position(absolute, 7px null null 0);
+    width: 100%;
     font-size: .67rem;
     line-height: 1rem;
     margin-bottom: .5rem;
@@ -1617,7 +1619,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
 .gift-popup {
   display: none;
-  @include position(absolute, null 0 0 null);
+  @include position(absolute, 100% 0 null null);
   z-index: 10;
   padding: 0;
   border: none;

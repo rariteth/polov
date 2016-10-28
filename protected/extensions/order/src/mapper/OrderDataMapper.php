@@ -136,7 +136,6 @@ class OrderDataMapper
     return $order;
   }
 
-
   private function v($data, $key, $defaultValue = null)
   {
     return empty($data[$key]) ? $defaultValue : $data[$key];

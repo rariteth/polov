@@ -207,6 +207,10 @@
   position: relative;
   z-index: 1020;
 
+  .basket-page & {
+    margin-bottom: 0;
+  }
+
   .wrapper {
     margin-left: auto;
     margin-right: auto;
@@ -789,7 +793,7 @@ body.menu-is-visible {
     font-weight: bold;
     line-height: 1;
     text-decoration: none;
-    border-bottom: 3px solid $blue;
+    border-bottom: 1px solid $blue;
     margin-bottom: .5rem;
 
     &.active {

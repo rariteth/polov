@@ -98,6 +98,16 @@ class OrderController extends FController
 
     if( Yii::app()->request->getParam('Order') && $orderForm->save() )
     {
+      /*$repository = new \argilla\ext\order\repository\OrderRepository();
+      $order = new \argilla\ext\order\domains\Order();
+      $dataMapper = new \argilla\ext\order\factory\BasketOrderFactory();
+      $dataMapper->setOrderData($order, $orderForm->model);
+      $dataMapper->setBayer($order->getBuyer(), $orderForm->model);
+      $dataMapper->setDelivery($order->getDelivery(), $orderForm->getDeliveryForm()->model);
+      $dataMapper->setProducts($order, $this->basket);
+      $order->setSum($this->basket->getSumTotal() + $order->getDelivery()->getSum());
+      $repository->createOrder($order);*/
+
       $orderForm->sendNotificationBackend();
       $orderForm->sendNotification($orderForm->model->email);
       $this->basket->clear();
@@ -127,6 +137,7 @@ class OrderController extends FController
     $this->forward('secondStep', false);
     $content = ob_get_contents();
     ob_end_clean();
+
     return $content;
   }
 }

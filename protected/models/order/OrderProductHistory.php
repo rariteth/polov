@@ -14,7 +14,7 @@
  * @property string $url
  * @property string $img
  * @property string $articul
- * @property string $other_json
+ * @property string $external_id
  *
  * @property Product $product
  */
@@ -24,7 +24,7 @@ class OrderProductHistory extends FActiveRecord
   {
     return [
       ['order_product_id, id, type', 'required'],
-      ['url, img, articul, other_json', 'safe'],
+      ['url, img, articul, external_id', 'safe'],
     ];
   }
 

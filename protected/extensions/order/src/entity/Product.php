@@ -9,6 +9,7 @@ namespace argilla\ext\order\entity;
 
 use argilla\ext\order\factory\ConfigurationTrait;
 use argilla\ext\order\interfaces\IProduct;
+use argilla\ext\order\interfaces\IProductItem;
 
 class Product implements IProduct
 {
@@ -51,10 +52,9 @@ class Product implements IProduct
   protected $articul;
 
   /** @var string */
-  protected $productGuid;
+  protected $guid;
 
-  /** @var string */
-  protected $offerGuid;
+  protected $items;
 
   /**
    * @return mixed
@@ -302,39 +302,19 @@ class Product implements IProduct
   /**
    * @return string
    */
-  public function getProductGuid()
+  public function getGuid()
   {
-    return $this->productGuid;
+    return $this->guid;
   }
 
   /**
-   * @param string $productGuid
+   * @param string $guid
    *
-   * @return Product
+*@return Product
    */
-  public function setProductGuid($productGuid)
+  public function setGuid($guid)
   {
-    $this->productGuid = $productGuid;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getOfferGuid()
-  {
-    return $this->offerGuid;
-  }
-
-  /**
-   * @param string $offerGuid
-   *
-   * @return Product
-   */
-  public function setOfferGuid($offerGuid)
-  {
-    $this->offerGuid = $offerGuid;
+    $this->guid = $guid;
 
     return $this;
   }
@@ -349,5 +329,15 @@ class Product implements IProduct
     $this->type = $type;
 
     return $this;
+  }
+
+  public function addItem(IProductItem $item)
+  {
+    $this->items[] = $item;
+  }
+
+  public function getItems()
+  {
+    return $this->items;
   }
 }

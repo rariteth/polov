@@ -26,4 +26,10 @@ interface IDelivery
    * @return mixed
    */
   public function getSum();
+
+  public function setAddress($address);
+
+  public function setSum($sum);
+
+  public function setTypeId($typeId);
 }

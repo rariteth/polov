@@ -176,9 +176,9 @@ class FCollectionElementBehavior extends CBehavior
     return 0;
   }
 
-  public function getOtherParams()
+  public function getGetExternalId()
   {
-    return [];
+    return '';
   }
 
   protected function getCollectionIndex()

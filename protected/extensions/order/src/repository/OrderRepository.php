@@ -17,16 +17,30 @@ use argilla\ext\order\interfaces\IOrderRepository;
 use argilla\ext\order\interfaces\IProduct;
 use argilla\ext\order\mapper\OrderDataMapper;
 
+\Yii::import('frontend.share.components.CurrentTransaction');
+
 class OrderRepository implements IOrderRepository
 {
+  protected $mapper;
+
   private $daoOrder;
 
-  protected $mapper;
+  /**
+   * @var \CurrentTransaction
+   */
+  private $transaction;
+
+  /**
+   * @var \ManyRecordInserter
+   */
+  private $productItemInsertor;
 
   public function __construct()
   {
     $this->daoOrder = new \DaoOrder();
     $this->mapper = new OrderDataMapper();
+    $this->transaction = new \CurrentTransaction();
+    $this->productItemInsertor = $this->daoOrder->createProductItemIterator();
   }
 
   public function isSetOrder($orderId)
@@ -89,12 +103,16 @@ class OrderRepository implements IOrderRepository
 
   public function createOrder(IOrder $order)
   {
+    $this->transaction->beginTransaction();
+
     $orderId = $this->daoOrder->insertOrder($this->mapper->getOrderValues($order));
     $order->setId($orderId);
 
     if( $delivery = $order->getDelivery() )
     {
-      $this->daoOrder->insertDelivery($this->mapper->getDeliveryValues($delivery));
+      $deliveryData = $this->mapper->getDeliveryValues($delivery);
+      $deliveryData['order_id'] = $order->getId();
+      $this->daoOrder->insertDelivery($deliveryData);
     }
 
     foreach($order->getProducts() as $product)
@@ -105,7 +123,17 @@ class OrderRepository implements IOrderRepository
       $productId = $this->daoOrder->insertOrderProduct($productData);
       $product->setId($productId);
       $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
+
+/*      foreach($product->getItems() as $item)
+      {
+        $item['order_product_id'] = $product->getId();
+        $this->productItemInsertor->addAttributes($item);
+      }*/
     }
+
+    //$this->productItemInsertor->save(true);
+
+    $this->transaction->commitTransaction();
 
     return $order;
   }
@@ -168,10 +196,10 @@ class OrderRepository implements IOrderRepository
         $product->setImage($productsHistoryData[$orderProductId]['img']);
         $product->setArticul($productsHistoryData[$orderProductId]['articul']);
 
-        $otherData = json_decode($productsHistoryData[$orderProductId]['other_json'], true);
+        $otherData = $productsHistoryData[$orderProductId]['guid'];
 
         if( $productGuid = \Arr::get($otherData, 'productSyncId') )
-          $product->setProductGuid($productGuid);
+          $product->setGuid($productGuid);
 
         if( $offerGuid = \Arr::get($otherData, 'offerSyncId') )
           $product->setOfferGuid($offerGuid);

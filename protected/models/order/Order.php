@@ -73,7 +73,7 @@ class Order extends FActiveRecord
   public function attributeLabels()
   {
     return array(
-      'name' => $this->isFast() ? 'Ваше имя' : 'Имя',
+      'name' => $this->isFast() ? 'Ваше имя' : 'ФИО',
       'email' => 'E-mail',
       'phone' => 'Телефон',
       'comment' => 'Комментарии к заказу'
@@ -196,7 +196,7 @@ class Order extends FActiveRecord
         'url' => $element->getUrl(),
         'img' => $image ? $image->pre : '',
         'articul' => $element->articul,
-        'other_json' => CJSON::encode($element->getOtherParams())
+        'external_id' => $element->getGetExternalId()
       ));
 
       $this->saveCollectionItems($element, $orderProduct);

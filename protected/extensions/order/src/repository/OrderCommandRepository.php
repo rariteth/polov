@@ -62,7 +62,7 @@ class OrderCommandRepository implements IOrderRepository
   public function getProductsForOrder($orderId)
   {
     $criteria = new \CDbCriteria([
-      'select' => 't.id, t.order_id as orderId, t.name, t.price, t.count, t.discount, t.sum, h.id as ownerId, h.type, h.url, h.img, h.articul, h.other_json AS json',
+      'select' => 't.id, t.order_id as orderId, t.name, t.price, t.count, t.discount, t.sum, h.id as ownerId, h.type, h.url, h.img, h.articul, h.external_id AS guid',
       'join' => 'LEFT JOIN {{order_product_history}} AS h ON h.order_product_id = t.id',
       'condition' => 't.order_id = :order',
       'params' => [':order' => $orderId],

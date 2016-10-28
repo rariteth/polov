@@ -27,7 +27,7 @@ class SqlIterator extends CDataProviderIterator
   protected function fetchData(array $data)
   {
     $this->setKeys($data);
-    $this->raiseEvent('onFetchData', new CEvent(array('keys' => $this->keys)));
+    $this->raiseEvent('onFetchData', new CEvent($this, ['keys' => $this->keys]));
   }
 
   protected function loadPage()

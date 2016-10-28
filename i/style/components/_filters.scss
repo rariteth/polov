@@ -7,14 +7,24 @@
     padding-bottom: 15px;
   }
 
-  .filter-item {
-    padding-left: 17px;
-    padding-right: 17px;
-    padding-bottom: 17px;
+  .filters-block-caption {
+    background: #e7e7e7;
+    padding: 15px 17px;
+    font-weight: bold;
 
     + .filter-item {
       padding-top: 17px;
-      border-top: 3px solid $light-gray;
+    }
+  }
+
+  .filter-item {
+    padding-left: 17px;
+    padding-right: 17px;
+    padding-bottom: 10px;
+
+    + .filter-item {
+      padding-top: 10px;
+      border-top: 1px solid $light-gray;
     }
   }
 
@@ -27,10 +37,10 @@
     align-items: center;
 
     .toggler {
-      display: block;
+      display: inline-block;
+      vertical-align: middle;
       @include size(30px);
-      border: 2px solid #dadada;
-      margin-left: 5px;
+      // border: 2px solid #dadada;
       position: relative;
       cursor: pointer;
 
@@ -41,14 +51,14 @@
       }
 
       &:before {
-        @include size(2px 22px);
-        margin: -11px 0 0 -1px;
+        @include size(2px 14px);
+        margin: -7px 0 0 -1px;
         display: none;
       }
 
       &:after {
-        @include size(22px 2px);
-        margin: -1px 0 0 -11px;
+        @include size(14px 2px);
+        margin: -1px 0 0 -7px;
         display: block;
       }
     }
@@ -150,7 +160,7 @@
   }
 
   .slider-inp {
-    border: 2px solid #dadada;
+    border: 1px solid #dadada;
     width: 89px;
     font-size: .77rem;
 
@@ -201,7 +211,7 @@
         content: '';
         display: block;
         @include size(20px);
-        border: 2px solid #dadada;
+        border: 1px solid #dadada;
         @include position(absolute, 0 null null 0);
       }
 
@@ -311,9 +321,23 @@
   .question-tooltip {
     display: inline-block;
     vertical-align: middle;
-    @include size(36px);
-    background: url(/i/icon-question.png) no-repeat 50% #dadada;
-    margin-left: .5rem;
+    @include size(30px);
+    position: relative;
+
+    &:before {
+      content: '';
+      display: block;
+      @include position(absolute, 50% null null 50%);
+      @include size(20px);
+      margin-top: -10px;
+      margin-left: -10px;
+      background: #dadada url(/i/icon-question.png) no-repeat 50% / auto 10px;
+    }
+
+    .tooltip {
+      margin-left: 5px;
+      margin-bottom: -2px;
+    }
   }
 
   .amount {
@@ -445,6 +469,8 @@
 }
 
 .collapse-filters-btn {
+  border-width: 1px;
+
   span + span {
     display: none;
   }

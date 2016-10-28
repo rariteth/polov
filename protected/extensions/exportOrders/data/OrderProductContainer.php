@@ -31,16 +31,7 @@ class OrderProductContainer
 
   public function setExtendedData($historyData)
   {
-    $otherData = CJSON::decode($historyData['other_json']);
-    $this->id = implode('', [
-      Arr::get($otherData, 'productSyncId', ''),
-      '#',
-      Arr::get($otherData, 'offerSyncId', '')
-    ]);
-
-    $this->catalogId = implode('', [
-      Arr::get($otherData, 'catalogSyncId', ''),
-      '#'
-    ]);
+    $this->id = $historyData['external_id'];
+    $this->catalogId = '';
   }
 }

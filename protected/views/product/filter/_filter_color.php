@@ -9,6 +9,8 @@
   <div class="filter-caption">
     <span>
       <span class="filter-caption-text">Цвет </span>
+    </span>
+    <span>
       <?php if( !empty($element->notice) ) { ?>
         <span class="question-tooltip css-tooltip tooltip-inside">
           <span class="tooltip">
@@ -16,8 +18,8 @@
           </span>
         </span>
       <?php } ?>
+      <span class="toggler js-toggle-filter"></span>
     </span>
-    <span class="toggler js-toggle-filter"></span>
   </div>
   <div class="filter-body color-filter">
     <?php foreach($element->getItems() as $item) { ?>

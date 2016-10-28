@@ -149,13 +149,9 @@ class ProductOffer extends FActiveRecord
     return $items;
   }
 
-  public function getOtherParams()
+  public function getGetExternalId()
   {
-    return [
-      'productSyncId' => $this->product->sync_id,
-      'offerSyncId' => $this->sync_id,
-      'catalogSyncId' => $this->product->partition->sync_id
-    ];
+    return $this->sync_id;
   }
 
   /**

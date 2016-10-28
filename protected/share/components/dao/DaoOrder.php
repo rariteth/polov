@@ -166,4 +166,17 @@ class DaoOrder extends AbstractDao
 
     $this->updateData(self::ORDER_PRODUCT_DELIVERY_TABLE, $data, $criteria);
   }
+
+  public function insertProductItem($data)
+  {
+    return $this->insertData(self::ORDER_PRODUCT_ITEM_TABLE, $data);
+  }
+
+  /**
+   * @return ManyRecordInserter
+   */
+  public function createProductItemIterator()
+  {
+    return new ManyRecordInserter(self::ORDER_PRODUCT_ITEM_TABLE);
+  }
 }

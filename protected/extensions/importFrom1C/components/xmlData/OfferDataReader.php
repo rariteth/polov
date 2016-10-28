@@ -49,8 +49,9 @@ class OfferDataReader extends AbstractDataReader
       'barcode' => 'Штрихкод',
     ), $node);
 
-    $id = XmlHelper::extractOne('Ид', $node);
-    list($productId, $offerId) = explode('#', $id);
+    $offerId = XmlHelper::extractOne('Ид', $node);
+    $productId = Arr::get($offerId, 0, explode('#', $offerId));
+
     $items['product_id'] = $productId;
     $items['offer_id'] = $offerId;
 

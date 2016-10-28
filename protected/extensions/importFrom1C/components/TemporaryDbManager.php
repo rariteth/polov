@@ -21,13 +21,13 @@ class TemporaryDbManager
 
   const PRODUCT_PARAMETER_TABLE = '{{__product_parameter}}';
 
-  const PRODUCT_PRICE_TABLE = '{{__product_price}}';
-
   const PRODUCT_OFFER_TABLE = '{{__offer}}';
 
-  const PRODUCT_OFFER_PARAMETER_TABLE = '{{__offer_parameter}}';
+  const OFFER_PRICE_TABLE = '{{__offer_price}}';
 
-  const PRODUCT_OFFER_CHARACTERISTICS_TABLE = '{{__offer_characteristics}}';
+  const OFFER_PARAMETER_TABLE = '{{__offer_parameter}}';
+
+  const OFFER_CHARACTERISTICS_TABLE = '{{__offer_characteristics}}';
 
   const GROUP_TABLE = '{{__group}}';
 
@@ -127,7 +127,7 @@ class TemporaryDbManager
     $sqlIndex = $this->schema->createIndex('id', self::PRODUCT_PARAMETER_TABLE, 'product_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = $this->schema->createTable(self::PRODUCT_PRICE_TABLE, array(
+    $sql = $this->schema->createTable(self::OFFER_PRICE_TABLE, array(
       'product_id' => 'VARCHAR(255)',
       'offer_id' => 'VARCHAR(255)',
       'price_view' => 'VARCHAR(255)',
@@ -136,11 +136,11 @@ class TemporaryDbManager
       'currency' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('product_id', self::PRODUCT_PRICE_TABLE, 'product_id');
+    $sqlIndex = $this->schema->createIndex('product_id', self::OFFER_PRICE_TABLE, 'product_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_PRICE_TABLE, 'offer_id');
+    $sqlIndex = $this->schema->createIndex('offer_id', self::OFFER_PRICE_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id__product_id__price_type', self::PRODUCT_PRICE_TABLE, array('product_id', 'offer_id', 'price_type'), true);
+    $sqlIndex = $this->schema->createIndex('offer_id__product_id__price_type', self::OFFER_PRICE_TABLE, array('product_id', 'offer_id', 'price_type'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
@@ -157,31 +157,31 @@ class TemporaryDbManager
     $sqlIndex = $this->schema->createIndex('product_id__offer_id', self::PRODUCT_OFFER_TABLE, array('offer_id', 'product_id'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = $this->schema->createTable(self::PRODUCT_OFFER_PARAMETER_TABLE, array(
+    $sql = $this->schema->createTable(self::OFFER_PARAMETER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id__property_id__property_value', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id', 'property_value'), true);
+    $sqlIndex = $this->schema->createIndex('offer_id__property_id__property_value', self::OFFER_PARAMETER_TABLE, array('offer_id', 'property_id', 'property_value'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('property_id', self::PRODUCT_OFFER_PARAMETER_TABLE, 'property_id');
+    $sqlIndex = $this->schema->createIndex('property_id', self::OFFER_PARAMETER_TABLE, 'property_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_PARAMETER_TABLE, 'offer_id');
+    $sqlIndex = $this->schema->createIndex('offer_id', self::OFFER_PARAMETER_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('property_id__offer_id', self::PRODUCT_OFFER_PARAMETER_TABLE, array('offer_id', 'property_id'));
+    $sqlIndex = $this->schema->createIndex('property_id__offer_id', self::OFFER_PARAMETER_TABLE, array('offer_id', 'property_id'));
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
-    $sql = $this->schema->createTable(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array(
+    $sql = $this->schema->createTable(self::OFFER_CHARACTERISTICS_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'value' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id__name__value', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, array('offer_id', 'name', 'value'), true);
+    $sqlIndex = $this->schema->createIndex('offer_id__name__value', self::OFFER_CHARACTERISTICS_TABLE, array('offer_id', 'name', 'value'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 'offer_id');
+    $sqlIndex = $this->schema->createIndex('offer_id', self::OFFER_CHARACTERISTICS_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::REST_TABLE, array(
@@ -227,16 +227,16 @@ class TemporaryDbManager
     $sql = $this->dropTableIfExist(self::PRODUCT_PARAMETER_TABLE);
     $this->builder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_PRICE_TABLE);
+    $sql = $this->dropTableIfExist(self::OFFER_PRICE_TABLE);
     $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_TABLE);
     $this->builder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_PARAMETER_TABLE);
+    $sql = $this->dropTableIfExist(self::OFFER_PARAMETER_TABLE);
     $this->builder->createSqlCommand($sql)->execute();
 
-    $sql = $this->dropTableIfExist(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE);
+    $sql = $this->dropTableIfExist(self::OFFER_CHARACTERISTICS_TABLE);
     $this->builder->createSqlCommand($sql)->execute();
 
     $sql = $this->dropTableIfExist(self::REST_TABLE);
@@ -300,7 +300,7 @@ class TemporaryDbManager
    */
   public function createTmpProductPriceInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_PRICE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+    return new ManyRecordInserter(self::OFFER_PRICE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -316,7 +316,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferParameterInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_PARAMETER_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+    return new ManyRecordInserter(self::OFFER_PARAMETER_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -324,7 +324,7 @@ class TemporaryDbManager
    */
   public function createTmpOfferCharacteristicsInsertor()
   {
-    return new ManyRecordInserter(self::PRODUCT_OFFER_CHARACTERISTICS_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+    return new ManyRecordInserter(self::OFFER_CHARACTERISTICS_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**
@@ -349,7 +349,7 @@ class TemporaryDbManager
     $criteria->addInCondition($conditionAttribute, $idList);
     $criteria->compare('price_type', $type);
 
-    return $this->find(self::PRODUCT_PRICE_TABLE, $criteria);
+    return $this->find(self::OFFER_PRICE_TABLE, $criteria);
   }
 
   public function findProductParameters(array $idList)
@@ -407,7 +407,7 @@ class TemporaryDbManager
     $criteria = new CDbCriteria();
     $criteria->addInCondition('offer_id', $idList);
 
-    return Arr::indexBy($this->find(self::PRODUCT_OFFER_PARAMETER_TABLE, $criteria), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+    return Arr::indexBy($this->find(self::OFFER_PARAMETER_TABLE, $criteria), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 
   public function findWarehouses()

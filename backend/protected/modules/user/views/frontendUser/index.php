@@ -19,6 +19,7 @@ $this->widget('BGridView', array(
     array('name' => 'ordersUrl', 'type' => 'html', 'filter' => false),
     array('name' => 'discount'),
     array('name' => 'callcenter_operator', 'class' => 'JToggleColumn'),
+    array('name' => 'callcenter_operator_id', 'class' => 'OnFlyEditField'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonUpdateColumn'),
   ),

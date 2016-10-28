@@ -24,11 +24,11 @@ class ImportFromTempTableTest extends CDbTestCase
     ':'.TemporaryDbManager::PRODUCT_PARAMETER_TABLE,
     ':'.TemporaryDbManager::PROPERTY_TABLE,
     ':'.TemporaryDbManager::VARIANT_TABLE,
-    ':'.TemporaryDbManager::PRODUCT_PRICE_TABLE,
+    ':'.TemporaryDbManager::OFFER_PRICE_TABLE,
     ':'.TemporaryDbManager::PRODUCT_ASSIGNMENT_TABLE,
     ':'.TemporaryDbManager::GROUP_TABLE,
     ':'.TemporaryDbManager::PRODUCT_OFFER_TABLE,
-    ':'.TemporaryDbManager::PRODUCT_OFFER_PARAMETER_TABLE,
+    ':'.TemporaryDbManager::OFFER_PARAMETER_TABLE,
     ':'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE,
     ':'.DaoParameter::PARAMETER_NAME_TABLE,
     ':'.DaoParameter::VARIANT_TABLE,
@@ -334,11 +334,11 @@ class ImportFromTempTableTest extends CDbTestCase
     $offer = new DaoOffer();
 
     $offers = $offer->getOffersByAttributes(array(), false, 'sync_id');
-    $offerBlack = $offers['00000000-0000-0000-0000-50000000001'];
+    $offerBlack = $offers['00000000-0000-0000-0000-000000000005#00000000-0000-0000-0000-50000000001'];
     $this->assertEquals('Велосипед3 черный', $offerBlack['name']);
     $this->assertEquals('10000.00', $offerBlack['price']);
 
-    $offerBlue = $offers['00000000-0000-0000-0000-50000000002'];
+    $offerBlue = $offers['00000000-0000-0000-0000-000000000005#00000000-0000-0000-0000-50000000002'];
     $this->assertEquals('Велосипед3 синий', $offerBlue['name']);
     $this->assertEquals('12000.00', $offerBlue['price']);
     $this->assertEquals('15000.00', $offerBlue['price_old']);
@@ -439,7 +439,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $offer = new DaoOffer();
 
     $offers = $offer->getOffersByAttributes(array(), false, 'sync_id');
-    $offerSmall = $offers['00000000-0000-0000-0000-50000001000'];
+    $offerSmall = $offers['00000000-0000-0000-0000-000000001000#00000000-0000-0000-0000-50000001000'];
     $this->assertEquals('Елка молодая', $offerSmall['name']);
     $this->assertEquals('4000.00', $offerSmall['price']);
     $this->assertEquals('6000.00', $offerSmall['price_old']);
@@ -459,7 +459,7 @@ class ImportFromTempTableTest extends CDbTestCase
 
     //after update
     $offers = $offer->getOffersByAttributes(array(), false, 'sync_id');
-    $offerSmall = $offers['00000000-0000-0000-0000-50000001000'];
+    $offerSmall = $offers['00000000-0000-0000-0000-000000001000#00000000-0000-0000-0000-50000001000'];
     $this->assertEquals('Елка потрепанная', $offerSmall['name']);
     $this->assertEquals('4000.00', $offerSmall['price']);
     $this->assertEquals('6000.00', $offerSmall['price_old']);

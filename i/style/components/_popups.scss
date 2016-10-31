@@ -264,7 +264,7 @@
     position: relative;
 
     @media only screen and (min-width: $mobile-width + 1px) {
-      max-height: calc(100vh - 400px);
+      max-height: calc(100vh - 324px);
     }
 
     li {
@@ -302,6 +302,27 @@
 
       &:hover {
         color: $blue;
+      }
+    }
+
+    &.regions-list {
+      width: calc(20% - 4rem);
+      float: left;
+
+      a {
+        text-transform: uppercase;
+      }
+
+      li {
+        margin-top: .5rem;
+      }
+
+      .active a {
+        color: $blue;
+      }
+
+      + .cities-list-full {
+        margin-left: 20%;
       }
     }
   }

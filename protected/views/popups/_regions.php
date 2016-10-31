@@ -77,14 +77,12 @@
         if( $(this).prop('disabled') || !$(this).data('id') )
           return;
 
-        console.log('12323454');
-
-
         changeRegion($(this).data('id'));
       });
 
       $('.cities-list-full').perfectScrollbar();
 
+      <?php /*
       $('.js-alphabet-filter .letter').click(function(e) {
         e.preventDefault();
         var $self = $(this),
@@ -99,6 +97,17 @@
         if ( IS_MOBILE_WIDTH() ) {
           $('.region-choice-popup').scrollTo($('.cities-list-full'), 200);
         }
+      });
+      */ ?>
+
+      $('.js-regions-list a').click(function(e) {
+        var $this = $(this),
+            region = $this.data('region'),
+            $citiesList = $('.js-cities-list');
+
+        $citiesList.find('li').stop(true, true).hide();
+        $citiesList.find('li[data-region="' + region + '"]').fadeIn().parents('li').fadeIn();
+        $this.closest('li').addClass('active').siblings().removeClass('active');
       });
 
       $('.cities-list .city').click(function(e) {
@@ -122,11 +131,13 @@
       <input type="submit" class="btn change-region-button" value="Сохранить" />
     </form>
 
+    <?php /*
     <div class="alphabet-filter js-alphabet-filter normal-m">
       <?php foreach(Yii::app()->location->getCitiesGroupedByLetter() as $group) {?>
         <a href="#letter-<?php echo $group['id'];?>" class="letter"><?php echo $group['letter'];?></a>
       <?php }?>
     </div>
+    */ ?>
 
     <div class="cities-list-short">
       <ul class="cities-list">
@@ -144,26 +155,37 @@
 
     <?php $chunks = Arr::divide(Yii::app()->location->getCitiesGroupedByLetter(), 4);?>
 
+    <div class="group">
+      <?php /*
+      <div class="cities-list-full regions-list js-regions-list">
+        <ul class="cities-list">
+          <li><a href="#" class="region-item" data-region="region-1">Московская область</a></li>
+          <li><a href="#" class="region-item" data-region="region-2">Тульская область</a></li>
+          <li><a href="#" class="region-item" data-region="region-3">Приморский край</a></li>
+        </ul>
+      </div>
+      */ ?>
 
-    <div class="cities-list-full">
-      <ul class="cities-list">
-        <?php foreach($chunks as $chunk) {?>
-          <li class="column">
-          <ul>
-            <?php foreach($chunk as $list) {?>
-              <li id="letter-<?php echo $list['id'];?>">
-                <span class="letter"><?php echo $list['letter'];?></span>
-                <ul>
-                  <?php foreach($list['cities'] as $cityId => $city) {?>
-                    <li class="city active"><a href="#" class="city-item" data-id="<?php echo $cityId?>"><?php echo $city;?></a></li>
-                  <?php }?>
-                </ul>
-              </li>
-            <?php }?>
-          </ul>
-        </li>
-        <?php }?>
-      </ul>
+      <div class="cities-list-full js-cities-list">
+        <ul class="cities-list">
+          <?php foreach($chunks as $chunk) {?>
+            <li class="column">
+            <ul>
+              <?php foreach($chunk as $list) {?>
+                <li id="letter-<?php echo $list['id'];?>">
+                  <span class="letter"><?php echo $list['letter'];?></span>
+                  <ul>
+                    <?php foreach($list['cities'] as $cityId => $city) {?>
+                      <li class="city active" data-region="region-1"><a href="#" class="city-item" data-id="<?php echo $cityId?>"><?php echo $city;?></a></li>
+                    <?php }?>
+                  </ul>
+                </li>
+              <?php }?>
+            </ul>
+          </li>
+          <?php }?>
+        </ul>
+      </div>
     </div>
   </div>
 </div>

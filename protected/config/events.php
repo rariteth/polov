@@ -17,6 +17,7 @@ return [
     ['index', 'index', ArgillaEvents::BEFORE_RENDER => 'eventIndexPage'],
     ['product', 'one',  ArgillaEvents::BEFORE_RENDER => 'eventProductPage'],
     ['product', 'section',  ArgillaEvents::BEFORE_RENDER => 'eventSectionPage'],
+    ['product', 'type',  ArgillaEvents::BEFORE_RENDER => 'eventSectionPage'],
     ['order', 'firstStep',  ArgillaEvents::BEFORE_RENDER => 'eventOrderPage'],
     ['order', 'thirdStep',  ArgillaEvents::BEFORE_RENDER => 'eventOrderSuccess'],
   ],

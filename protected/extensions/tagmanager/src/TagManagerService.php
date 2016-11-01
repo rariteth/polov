@@ -17,7 +17,7 @@ class TagManagerService
 
     /** @var \ProductSection $model*/
     $model = $event->params['data']['model'];
-    \Yii::app()->tagmanager->set('section.id', $model->id);
+    \Yii::app()->tagmanager->set('section.id', $model->bitrix_id);
   }
 
   public function eventProductPage(\CEvent $event)

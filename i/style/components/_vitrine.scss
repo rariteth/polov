@@ -311,7 +311,7 @@
 
   .product--credit-link,
   .product--rent-link {
-    display: inline-block;
+    display: block;
     vertical-align: middle;
     font-size: .61rem;
     margin-top: .5rem;
@@ -913,6 +913,11 @@
           margin-top: 0;
         }
       }
+    }
+
+    .product--credit-link,
+    .product--rent-link {
+      display: inline-block;
     }
   }
 }

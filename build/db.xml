@@ -26,7 +26,8 @@
         <replaceregexp><regexp pattern="DB_NAME" replace="${db.dbname}"/></replaceregexp>
       </filterchain>
     </copy>
-    <pdosqlexec url="${db.driver}:host=${db.host}" userid="${db.username}" password="${db.password}">
+
+    <pdosqlexec url="${db.dsn}" userid="${db.username}" password="${db.password}">
       <fileset dir="build/tmp">
         <include name="create_db.sql"/>
       </fileset>
@@ -39,7 +40,7 @@
         <replaceregexp><regexp pattern="DB_NAME" replace="${db.dbname}_test"/></replaceregexp>
       </filterchain>
     </copy>
-    <pdosqlexec url="${db.driver}:host=${db.host}" userid="${db.username}" password="${db.password}">
+    <pdosqlexec url="${db.dsn}" userid="${db.username}" password="${db.password}">
       <fileset dir="build/tmp">
         <include name="create_db_test.sql"/>
       </fileset>
@@ -218,7 +219,7 @@
       </filterchain>
     </copy>
 
-    <pdosqlexec url="${db.driver}:host=${db.host}" userid="${db.username}" password="${db.password}">
+    <pdosqlexec url="${db.dsn}" userid="${db.username}" password="${db.password}">
       <fileset dir="build/tmp" >
         <include name="show_tables.sql"/>
       </fileset>
@@ -233,7 +234,7 @@
       </filterchain>
     </copy>
 
-    <pdosqlexec url="${db.driver}:host=${db.host};dbname=${db.dbname}" userid="${db.username}" password="${db.password}">
+    <pdosqlexec url="${db.dsn};dbname=${db.dbname}" userid="${db.username}" password="${db.password}">
       <filelist dir="build" files="tmp/use.sql, sql/checks_off.sql, tmp/drop_table_list.sql, sql/checks_on.sql"/>
     </pdosqlexec>
 

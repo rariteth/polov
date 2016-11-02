@@ -7,30 +7,43 @@
  */
 class PdoConnect
 {
-  public function connect(Project $project, $parentClass)
+  /**
+   * @var Project
+   */
+  private $project;
+
+  private $parenClass;
+
+  public function __construct(Project $project, $parentClass)
   {
-    $dsn = $this->getDsn($project);
+    $this->project = $project;
+    $this->parenClass = $parentClass;
+  }
+
+  public function connect()
+  {
+    $dsn = $this->getDsn();
 
     try
     {
       return new PDO($dsn,
-        $project->getProperty('db.username'),
-        $project->getProperty('db.password')
+        $this->project->getProperty('db.username'),
+        $this->project->getProperty('db.password')
       );
     }
     catch(PDOException $e)
     {
-      throw new BuildException($parentClass.": Could not connect to PDO: $dsn");
+      throw new BuildException($this->parentClass.": Could not connect to PDO: $dsn");
     }
   }
 
-  private function getDsn(Project $project)
+  public function getDsn()
   {
-    $dsn = $project->getProperty('db.driver');
-    $dsn .= ':host='.$project->getProperty('db.host');
+    $dsn = $this->project->getProperty('db.driver');
+    $dsn .= ':host='.$this->project->getProperty('db.host');
 
-    if( $socket = $project->getProperty('db.unix_socket') )
-      $dsn .= ';unix_socket='.$project->getProperty('db.unix_socket');
+    if( $socket = $this->project->getProperty('db.unix_socket') )
+      $dsn .= ';unix_socket='.$this->project->getProperty('db.unix_socket');
 
     return $dsn;
   }

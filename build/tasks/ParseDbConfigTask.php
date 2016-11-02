@@ -56,8 +56,9 @@ class ParseDbConfigTask extends Task
       $this->project->setProperty('db.'.$key, $value);
     }
 
-    $pdoConnect = new PdoConnect();
-    $this->pdo = $pdoConnect->connect($this->project, __CLASS__);
+    $pdoConnect = new PdoConnect($this->project, __CLASS__);
+    $this->pdo = $pdoConnect->connect();
+    $this->project->setProperty('db.dsn', $pdoConnect->getDsn());
     $this->connected = true;
     $this->getMysqlUserHost();
   }

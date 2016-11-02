@@ -98,8 +98,8 @@ class CheckDbTask extends Task
   {
     if( !$this->_connected )
     {
-      $pdoConnect = new PdoConnect();
-      $this->pdo = $pdoConnect->connect($this->project, __CLASS__);
+      $pdoConnect = new PdoConnect($this->project, __CLASS__);
+      $this->pdo = $pdoConnect->connect();
 
       $this->_connected = true;
       $this->_user = $this->project->getProperty('db.mysqlUser');

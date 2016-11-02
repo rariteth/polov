@@ -9,7 +9,12 @@
  * @package build.tasks.ParseDbConfigTask
  */
 require_once "phing/Task.php";
+require_once __DIR__."/PdoConnect.php";
 
+/**
+ * Class ParseDbConfigTask
+ * @property Project $project
+ */
 class ParseDbConfigTask extends Task
 {
   private $file;
@@ -51,7 +56,9 @@ class ParseDbConfigTask extends Task
       $this->project->setProperty('db.'.$key, $value);
     }
 
-    $this->connect();
+    $pdoConnect = new PdoConnect();
+    $this->pdo = $pdoConnect->connect($this->project, __CLASS__);
+    $this->connected = true;
     $this->getMysqlUserHost();
   }
 
@@ -68,32 +75,5 @@ class ParseDbConfigTask extends Task
     $this->project->setProperty('db.mysqlHost', $host);
   }
 
-  private function connect()
-  {
-    $dsn = $this->getDsn();
 
-    try
-    {
-      $this->pdo = new PDO($dsn,
-        $this->project->getProperty('db.username'),
-        $this->project->getProperty('db.password')
-      );
-    }
-    catch(PDOException $e)
-    {
-      throw new BuildException("ParseDbConfigTask: Could not connect to PDO: $dsn");
-    }
-    $this->connected = true;
-  }
-
-  private function getDsn()
-  {
-    $dsn = $this->project->getProperty('db.driver');
-    $dsn .= ':host='.$this->project->getProperty('db.host');
-
-    if( $socket = $this->project->getProperty('db.unix_socket') )
-      $dsn .= ';unix_socket='.$this->project->getProperty('db.unix_socket');
-
-    return $dsn;
-  }
 }

@@ -51,7 +51,8 @@ return array(
 
     'dbGeoIp' => array(
       'class'            => 'system.db.CDbConnection',
-      'connectionString' => 'sqlite:/usr/local/share/geoip/sng.sqlite3',
+      //'connectionString' => 'sqlite:/usr/local/share/geoip/sng.sqlite3',
+      'connectionString' => 'sqlite:/usr/www/sportiv16-tatarinov/sng.sqlite3',
       'charset'          => 'utf8',
     ),
 

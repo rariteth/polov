@@ -69,8 +69,8 @@ class PurchaseRentBehavior extends CBehavior
       var target = $('#popup-rent');
       var data = $(this).data();
 
-      var body = $(target).find('.popup-body');
-      $(body).replaceWith($(body).nano(data));
+      var template = $(target).find('.popup-body-template').html();
+      $(target).find('.popup-body').html($(template).nano(data));
 
       var showFastOrderPopup = function() {
         $.overlayLoader(true, {

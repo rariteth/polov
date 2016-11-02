@@ -735,6 +735,7 @@
 
   // Brands carousel
   // ---------------
+
   (function() {
     var $container = $('#js-brands-carousel-tmpl');
     var tmpl = $container.html();
@@ -780,6 +781,27 @@
       return $(window).width() > MOBILE_WIDTH;
     }
   }());
+
+
+  // Brand info popups
+  // -----------------
+
+  $('.js-brand-info-link').click(function() {
+    var $this = $(this),
+        $brand = $this.closest('.js-brand');
+    $brand.toggleClass('active').find('.js-popup').toggle();
+    $brand.siblings().removeClass('active').find('.js-popup').hide();
+  });
+
+  $('.js-brand-popup-close').click(function() {
+    var $this = $(this),
+        $brand = $this.closest('.js-brand');
+    $brand.removeClass('active').find('.js-popup').hide();
+  });
+
+  $('.js-page-selector').change(function() {
+    window.location = $(this).val();
+  });
 
 
   // Product card size choice

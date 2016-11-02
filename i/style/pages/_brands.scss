@@ -10,6 +10,7 @@
     border-bottom: 2px solid #e7e7e7;
     align-items: center;
     padding-bottom: 33px;
+    position: relative;
 
       // width: calc(50% - 9px);
       // @include flexinline;
@@ -74,6 +75,11 @@
   .brand--logo {
     @include flex(1);
     text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    background: $white;
+    z-index: 10;
 
     @media only screen and (max-width: $small-notebook-width) {
       display: block;
@@ -83,6 +89,14 @@
       margin: 0 15px;
       max-height: 90%;
       max-width: calc(100% - 30px);
+    }
+  }
+
+  .brand.active {
+    z-index: 20;
+
+    .brand--logo {
+      border-color: $blue;
     }
   }
 
@@ -109,6 +123,138 @@
         @include position(absolute, 0 null null 100%);
         background: $white;
       }
+    }
+  }
+
+  .brand--popup {
+    display: none;
+    @include position(absolute, 100% null null 0);
+    z-index: 5;
+    margin-top: -34px;
+    border: 1px solid $blue;
+    padding: 20px;
+    text-align: left;
+    background: $white;
+    @include borderbox;
+    max-width: calc(100vw - 37px);
+  }
+
+  @media only screen and (min-width: $small-notebook-width + 1px) {
+    .brand:nth-child(7n + 5),
+    .brand:nth-child(7n + 6),
+    .brand:nth-child(7n + 7) {
+      .brand--popup {
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  @media only screen and (max-width: $small-notebook-width)
+                     and (min-width: $mobile-width + 1px) {
+    .brand:nth-child(5n + 4),
+    .brand:nth-child(5n + 5) {
+      .brand--popup {
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width)
+                     and (min-width: $small-mobile-width + 1px) {
+    .brand:nth-child(3n + 3) {
+      .brand--popup {
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    .brand:nth-child(even) {
+      .brand--popup {
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  .brand-popup--close {
+    display: block;
+    @include size(64px);
+    @include position(absolute, 0 0 null null);
+    background: url(/i/close-cross.png) no-repeat 50%;
+    cursor: pointer;
+  }
+
+  .brand-popup--inner {
+    @media only screen and (min-width: $notebook-width + 1px) {
+      @include flexbox;
+    }
+  }
+
+  .brand-popup--sections {
+    .row {
+      @media only screen and (min-width: $small-mobile-width + 1px) {
+        @include flexbox;
+      }
+    }
+
+    .column {
+      + .column {
+        @media only screen and (min-width: $small-mobile-width + 1px) {
+          margin-left: 40px;
+        }
+
+        @media only screen and (max-width: $small-mobile-width) {
+          margin-top: 7px;
+        }
+      }
+    }
+
+    .column li {
+      height: 25px;
+      line-height: 25px;
+      padding-top: 5px;
+      overflow: hidden;
+      list-style: none;
+
+      + li {
+        margin-top: 7px;
+      }
+    }
+
+    .column li a {
+      font-size: 18px;
+      line-height: 1.2;
+      color: $blue;
+      white-space: nowrap;
+
+      img {
+        width: 30px;
+        margin-right: 10px;
+        vertical-align: top;
+        margin-top: -5px;
+      }
+    }
+
+    .select-container + .select-container {
+      margin-top: 7px;
+    }
+  }
+
+  .brand-popup--text {
+    width: 420px;
+    max-width: 100%;
+    padding-top: 5px;
+
+    @media only screen and (min-width: $notebook-width + 1px) {
+      margin-left: 40px;
+    }
+
+    @media only screen and (max-width: $notebook-width) {
+      margin-top: 30px;
     }
   }
 }

@@ -168,32 +168,32 @@ abstract class BaseExportDataProvider extends CComponent
 
   protected function onFetchAssignments(CEvent $e)
   {
-    $this->fetchAssignments($e->sender['keys']);
+    $this->fetchAssignments($e->params['keys']);
   }
 
   protected function onFetchImages(CEvent $e)
   {
-    $this->fetchImages($e->sender['keys']);
+    $this->fetchImages($e->params['keys']);
   }
 
   protected function onFetchOffers(CEvent $e)
   {
-    $this->fetchOffers($e->sender['keys']);
+    $this->fetchOffers($e->params['keys']);
   }
 
   protected function onFetchParameters(CEvent $e)
   {
-    $this->fetchParameters($e->sender['keys']);
+    $this->fetchParameters($e->params['keys']);
   }
 
   protected function onFetchOfferParameters(CEvent $e)
   {
-    $this->fetchOfferParameters($e->sender['keys']);
+    $this->fetchOfferParameters($e->params['keys']);
   }
 
   protected function onFetchRemainders(CEvent $e)
   {
-    $this->fetchRemainders($e->sender['keys']);
+    $this->fetchRemainders($e->params['keys']);
   }
 
   protected function onFlushStorage(CEvent $e)

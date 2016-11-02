@@ -78,7 +78,7 @@ class CsvDataIterator extends CsvStreamIterator
   {
     foreach($row as $key => $value)
     {
-      $item[$key] = trim($value, "\"' ");
+      $item[$key] = trim($value);
     }
 
     return $item;

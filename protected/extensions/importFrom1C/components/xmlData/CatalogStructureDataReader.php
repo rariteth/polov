@@ -30,6 +30,23 @@ class CatalogStructureDataReader extends AbstractDataReader
     $this->groupInsertor->save(true);
   }
 
+
+  /**
+   * @param FilterXmlReader $reader
+   */
+  public function readingOfferParentSection($reader)
+  {
+    $items = $this->getGroup($reader);
+
+    $this->parentSection = array(
+      'id' => $items['id'],
+      'name' => $items['name']
+    );
+
+    $this->groupInsertor->addAttributes($items);
+    $this->groupInsertor->save();
+  }
+
   /**
    * @param FilterXmlReader $reader
    */

@@ -146,6 +146,7 @@ class TemporaryDbManager
     $sql = $this->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'product_id' => 'VARCHAR(255)',
+      'offer_partition_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'barcode' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
@@ -154,12 +155,15 @@ class TemporaryDbManager
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('offer_id', self::PRODUCT_OFFER_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('offer_partition_id', self::PRODUCT_OFFER_TABLE, 'offer_partition_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('product_id__offer_id', self::PRODUCT_OFFER_TABLE, array('offer_id', 'product_id'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::OFFER_PARAMETER_TABLE, array(
       'offer_id' => 'VARCHAR(255)',
       'property_id' => 'VARCHAR(255)',
+      'partition_id' => 'VARCHAR(255)',
       'property_value' => 'VARCHAR(255)',
       'is_last_value' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
@@ -169,6 +173,8 @@ class TemporaryDbManager
     $sqlIndex = $this->schema->createIndex('property_id', self::OFFER_PARAMETER_TABLE, 'property_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('offer_id', self::OFFER_PARAMETER_TABLE, 'offer_id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('partition_id', self::OFFER_PARAMETER_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('property_id__offer_id', self::OFFER_PARAMETER_TABLE, array('offer_id', 'property_id'));
     $this->builder->createSqlCommand($sqlIndex)->execute();

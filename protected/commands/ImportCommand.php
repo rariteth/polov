@@ -18,7 +18,6 @@ Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importOfferFromCsv.components.*');
 
-
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.components.*');

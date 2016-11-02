@@ -18,6 +18,7 @@
 /protected/config/boccredit.php
 /protected/config/rscredit.php
 /protected/config/services.php
+/protected/config/db_geo_ip.php
 
 /vendor
 ngrok

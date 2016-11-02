@@ -128,7 +128,7 @@ class ExportOrderController extends FController
     $exportOrderManager->render();
 
     //Костыль который убирает зацикливание 1С
-    //$this->fix1CLoop();
+    $this->fix1CLoop();
 
     $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }

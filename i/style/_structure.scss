@@ -209,6 +209,10 @@
   @media only screen and (min-width: $mobile-width) {
     display: none;
   }
+
+  .basket-page & {
+    display: none;
+  }
 }
 
 .header--logo {

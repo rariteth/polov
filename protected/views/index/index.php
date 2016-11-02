@@ -5,6 +5,10 @@
  */
 ?>
 
+<div class="wrapper m15">
+  <h1 class="h1 bb">Интернет-магазин спортивных товаров</h1>
+</div>
+
 <?php $this->renderPartial('_banners', $_data_)?>
 
 <?php if( $items = $this->getMenuBuilder()->getPartitionsMenu(null, false) ) { ?>

@@ -84,7 +84,7 @@
   <?php */ ?>
 <?php } ?>
 
-<div class="light-gray-body" style="padding: 30px 0">
+<div class="light-gray-body only desktop" style="padding: 30px 0">
   <div class="wrapper">
     <div class="h2 bb normal-m">Преимущества Sportiv</div>
 

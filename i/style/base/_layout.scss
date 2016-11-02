@@ -173,6 +173,12 @@
   }
 }
 
+.only-desktop {
+  @media only screen and (max-width: $tablet-width) {
+    display: none !important;
+  }
+}
+
 
 // Backgrounds
 

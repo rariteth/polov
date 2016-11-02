@@ -472,8 +472,9 @@
     }
 
     &.feature-dummy {
-      height: 0;
-      margin-bottom: 0;
+      height: 0 !important;
+      margin-bottom: 0 !important;
+      padding: 0 !important;
     }
   }
 

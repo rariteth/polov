@@ -106,12 +106,28 @@
         <?php }?>
         <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn s19 uppercase buy-btn fr js-basket-button', 'href' => $this->createUrl('order/firstStep')))?>
       </div>
-      <?php if( $data->isCreditAvailable() ) { ?>
+
+      <?php /* if($data->isAvailable()) { ?>
+        <?php $this->renderPartial('one/price_block/_purchase_options', ['model' => $data]) ?>
+      <?php } */ ?>
+
+      <?php if( $data->isCreditAvailable() || $data->isRentAvailable() ) { ?>
       <div class="product-details--buttons">
-        <div class="btn credit-btn css-tooltip tooltip-bottom" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
-          <?php echo $this->basket->buttonOnCredit('Кредит', ['class' => 'inner'],  '.vertical-group .js-basket-button');?>
-          <span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.')?></span>
-        </div>
+
+        <?php if($data->isCreditAvailable()) { ?>
+          <div class="btn credit-btn css-tooltip tooltip-bottom" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
+            <?php echo $this->basket->buttonOnCredit('Кредит', ['class' => 'inner'],  '.vertical-group .js-basket-button');?>
+            <span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.')?></span>
+          </div>
+        <?php } ?>
+
+        <?php if($data->isRentAvailable()) { ?>
+          <div class="btn rent-btn">
+            <span class="inner js-rent-button" data-id="<?php echo $data->id ?>" data-type="Product" data-name="<?php echo $data->getName() ?>">Аренда</span>
+            <span class="min-price">от <?php echo PriceHelper::price($data->getRentPrice(), ' руб.', '') ?></span>
+          </div>
+        <?php } ?>
+
         <?php /*<a href="#" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>*/?>
       </div>
       <?php } ?>

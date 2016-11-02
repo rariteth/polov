@@ -1327,7 +1327,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   background-repeat: no-repeat;
   background-position: 0 50%;
   background-size: cover;
-  padding: 18px 0;
+  padding: 18px 0 0;
   @include clearfix;
 
   .h3 {
@@ -1336,10 +1336,10 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .inner {
     @include borderbox;
-    max-width: 974px;
-    padding: 20px;
+    // max-width: 974px;
+    padding: 20px 20px 50px;
     background: rgba($white, .9);
-    float: right;
+    // float: right;
   }
 
   .vitrine {
@@ -1359,16 +1359,8 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   @include flexwrap(wrap);
   margin-bottom: .5rem;
 
-  > div {
-    width: 32%;
-
-    + div {
-      margin-left: 2%;
-    }
-
-    &:nth-child(3n + 1) {
-      margin-left: 0;
-    }
+  > div:first-child {
+    margin-right: 30px;
   }
 
   a {

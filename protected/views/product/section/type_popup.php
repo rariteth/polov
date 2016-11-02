@@ -25,6 +25,7 @@
     <div class="category-details--bottom" style="background-image: url(/f/images/category-1-bg.jpg">
       <div class="inner">
         <div class="category-details--links">
+          <div class="bb">Типы велосипедов</div>
           <?php foreach($collectionMenu as $item) {?>
             <div>
               <a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></a>
@@ -32,10 +33,10 @@
           <?php }?>
         </div>
 
-        <div class="s18 light h3">Популярные модели</div>
+        <?php // <div class="s18 light h3">Популярные модели</div> ?>
         <?php $this->widget('FListView', array(
           'id' => 'product_list',
-          'itemsCssClass' => 'vitrine popup-catalogue one-line js-vitrine-swiper',
+          'itemsCssClass' => 'vitrine one-line js-vitrine-swiper',
           'dataProvider' => $dataProvider,
           'itemView' => '_product_block',
           'skin' => array('lazyLoaderDisabled' => true)

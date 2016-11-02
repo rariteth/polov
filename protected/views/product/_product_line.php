@@ -99,11 +99,19 @@
         <?php } ?>
       </div>
 
-      <?php if( $data->isAvailable() && $data->isCreditAvailable() ) { ?>
-        <div class="product--credit-link">
-          <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
-        </div>
-      <?php } ?>
+      <div class="text-center">
+        <?php if( $data->isAvailable() && $data->isCreditAvailable() ) { ?>
+          <div class="product--credit-link">
+            <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
+          </div>
+        <?php } ?>
+
+        <?php if($data->isRentAvailable()) { ?>
+          <div class="product--rent-link">
+            <a href="<?php echo $data->getUrl()?>">Аренда от <?php echo PriceHelper::price($data->getRentPrice(), ' руб.', '')?></a>
+          </div>
+        <?php } ?>
+      </div>
 
       <?php /*
       <div class="product-details--buttons">

@@ -309,7 +309,10 @@
     }
   }
 
-  .product--credit-link {
+  .product--credit-link,
+  .product--rent-link {
+    display: inline-block;
+    vertical-align: middle;
     font-size: .61rem;
     margin-top: .5rem;
     text-align: center;
@@ -317,6 +320,10 @@
     a {
       text-decoration: none;
     }
+  }
+
+  .product--credit-link + .product--rent-link {
+    margin-left: 15px;
   }
 
   .product--compare-link,
@@ -720,7 +727,7 @@
       line-height: 29px;
     }
 
-    .credit-btn, .instalments-btn {
+    .credit-btn, .instalments-btn, .rent-btn {
       color: $blue;
       font-size: 1rem;
       text-align: left;
@@ -750,6 +757,11 @@
     .instalments-btn {
       padding-left: 32px;
       background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
+    }
+
+    .rent-btn {
+      padding-left: 32px;
+      background: url(/i/icon-rent.png) no-repeat 0 50%;
     }
   }
 

@@ -470,6 +470,12 @@
         height: 25px;
       }
     }
+
+    &.feature-dummy {
+      height: 0 !important;
+      margin-bottom: 0 !important;
+      padding: 0 !important;
+    }
   }
 
   .feature--inner {
@@ -485,21 +491,21 @@
   }
 
   .feature--caption {
-    font-size: 1.7rem;
+    font-size: 1.35rem;
     font-weight: bold;
     line-height: 1.2;
     margin-top: .5rem;
 
     @media only screen and (max-width: $notebook-width) {
-      font-size: 1.4rem;
-    }
-
-    @media only screen and (max-width: $small-notebook-width) {
       font-size: 1.2rem;
     }
 
-    @media only screen and (max-width: $tablet-width) {
+    @media only screen and (max-width: $small-notebook-width) {
       font-size: 1rem;
+    }
+
+    @media only screen and (max-width: $tablet-width) {
+      font-size: .88rem;
     }
 
     @media only screen and (max-width: $mobile-width) {
@@ -513,6 +519,7 @@
     font-weight: $light;
     line-height: 1.2;
     margin-top: .5rem;
+    padding: 0 10px;
 
     @media only screen and (max-width: $notebook-width) {
       font-size: .8rem;
@@ -579,8 +586,12 @@
       display: block;
       width: 74px;
       height: 100%;
-      background: url(/i/feature-item-bg-green-border.png) no-repeat 100% 0;
+      background: url(/i/feature-item-bg-green-border-white-bg.png) no-repeat 100% 0;
       @include position(absolute, -4px -4px null null);
+
+      .light-gray-body & {
+        background-image: url(/i/feature-item-bg-green-border.png);
+      }
     }
 
     .inner {

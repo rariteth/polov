@@ -24,6 +24,7 @@
  * @property EventsManager $eventsManager
  * @property CreditSystem $credit
  * @property Cackle $cackle
+ * @property \argilla\ext\tagmanager\GoogleTagManager $tagmanager
  */
 class FApplication extends CWebApplication
 {

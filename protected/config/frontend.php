@@ -164,7 +164,11 @@ return array_merge_recursive(array(
 
     'credit' => array(
       'class' => 'frontend.extensions.creditSystem.CreditSystem',
-    )
+    ),
+
+    'tagmanager' => array(
+      'class' => '\\argilla\\ext\\tagmanager\\GoogleTagManager',
+    ),
   ),
 
   'controllerMap' => array(

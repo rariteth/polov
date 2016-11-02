@@ -27,6 +27,8 @@
  * @mixin FControllerBehavior
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
+ *
+ * @property PurchaseRentBehavior $purchaseRent
  */
 class FController extends CController
 {
@@ -53,6 +55,9 @@ class FController extends CController
       'controller' => array('class' => 'FControllerBehavior'),
       'textBlock' => array('class' => 'TextBlockBehavior'),
       'common' => array('class' => 'CommonBehavior'),
+      'purchaseRent' => [
+        'class' => 'PurchaseRentBehavior'
+      ],
     );
   }
 

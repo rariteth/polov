@@ -15,6 +15,11 @@
 
 <body<?php $this->renderOverride('_body_attributes');?>>
 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54WGKZ"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <?php $this->widget('FlashMessageWidget')?>
 
 <div id="structure">

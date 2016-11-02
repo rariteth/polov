@@ -35,6 +35,7 @@
  * @property integer $special_price
  * @property integer $found_cheaper
  * @property integer $better_price
+ * @property integer $rent
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -272,6 +273,16 @@ class Product extends FActiveRecord
   public function getCreditPrice()
   {
     return $this->getPrice() * 0.1;
+  }
+
+  public function isRentAvailable()
+  {
+    return (bool) $this->rent;
+  }
+
+  public function getRentPrice()
+  {
+    return $this->getPrice() / 5;
   }
 
   public function getName()

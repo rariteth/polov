@@ -298,7 +298,21 @@
     }
   }
 
-  .product--credit-link {
+  .product-details {
+    .product--gift-link {
+      position: static;
+      width: auto;
+    }
+
+    .gift-popup {
+      top: 0;
+    }
+  }
+
+  .product--credit-link,
+  .product--rent-link {
+    display: inline-block;
+    vertical-align: middle;
     font-size: .61rem;
     margin-top: .5rem;
     text-align: center;
@@ -306,6 +320,10 @@
     a {
       text-decoration: none;
     }
+  }
+
+  .product--credit-link + .product--rent-link {
+    margin-left: 15px;
   }
 
   .product--compare-link,
@@ -581,7 +599,7 @@
     margin-left: 22px;
     @include flexbox;
     @include flexdirection(column);
-    justify-content: space-between;
+    // justify-content: space-between;
 
     .vertical-group {
       + .vertical-group {
@@ -709,7 +727,7 @@
       line-height: 29px;
     }
 
-    .credit-btn, .instalments-btn {
+    .credit-btn, .instalments-btn, .rent-btn {
       color: $blue;
       font-size: 1rem;
       text-align: left;
@@ -739,6 +757,11 @@
     .instalments-btn {
       padding-left: 32px;
       background: url(/i/icon-instalments.png) no-repeat 0 .3rem;
+    }
+
+    .rent-btn {
+      padding-left: 32px;
+      background: url(/i/icon-rent.png) no-repeat 0 50%;
     }
   }
 
@@ -1780,7 +1803,7 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 
   .feature--text {
-    font-size: .83rem;
+    font-size: .63rem;
     line-height: 1.2;
   }
 

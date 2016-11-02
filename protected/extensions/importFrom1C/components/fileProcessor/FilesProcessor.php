@@ -78,7 +78,8 @@ class FilesProcessor
     if( !file_exists($this->workDir) )
       CFileHelper::createDirectory($this->workDir, 0777, true);
 
-    ImportHelper::concatFiles($this->path);
+    // Склеивает разбитые файлы на части
+    //ImportHelper::concatFiles($this->path);
 
     $files = ImportHelper::getFiles($this->path, ['xml', 'zip']);
 

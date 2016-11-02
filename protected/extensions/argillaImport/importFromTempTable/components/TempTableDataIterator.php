@@ -71,7 +71,7 @@ class TempTableDataIterator extends AbstractSqlIterator
     parent::init();
 
     $this->dbManager = new TemporaryDbManager();
-    $properties = Arr::indexBy($this->dbManager->findProperties(), 'partition_id');
+    $properties = Arr::indexBy($this->dbManager->findProperties(), 'partition_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
     foreach($properties as $groupId => $propertyList)
     {
@@ -96,13 +96,13 @@ class TempTableDataIterator extends AbstractSqlIterator
       {
         $resultParameters[] = $this->createParamContainer($parameter, $productId, $partitionId);
       }
-      catch(WarningException $w)
-      {
-        $this->logger->warning($w->getMessage());
-      }
       catch(Exception $e)
       {
-        $this->logger->error($e->getMessage());
+        if( $e instanceof WarningException )
+          $this->logger->warning($e->getMessage());
+        else if( $e instanceof SilentException );
+        else
+          $this->logger->error($e->getMessage());
       }
     }
 
@@ -112,7 +112,10 @@ class TempTableDataIterator extends AbstractSqlIterator
   protected function createParamContainer($parameter, $productId, $partitionId)
   {
     if( !($property = Arr::get($this->properties[$partitionId], $parameter['property_id'])) )
+    {
+      //throw new SilentException();
       throw new WarningException("Не найдено свойство с id = ".$parameter['property_id']." product_id = ".$productId);
+    }
 
     $paramName = new ParamContainer($property['name'], $property['type'] == 'Справочник' ? ParamContainer::CHECKBOX : ParamContainer::TEXT);
     $value = $this->getParameterValue($parameter, $productId, $partitionId);
@@ -122,7 +125,18 @@ class TempTableDataIterator extends AbstractSqlIterator
       $paramName->setVariantSyncId($parameter['property_value']);
 
     //to-do: Вынести в конфиг
-    $paramName->getParamGroup()->groupByAssignment('partition_id');
+
+    if( !empty($partitionId) )
+    {
+      if( !($partition = Arr::get($this->groups, $partitionId)) )
+      {
+        throw new CException('Не найдена группа торгового предложения partition_id = '.$partitionId);
+      }
+
+      $paramName->getParamGroup()->initByPartition($partition['id'], $partition['name']);
+    }
+    else
+      $paramName->getParamGroup()->groupByAssignment('partition_id');
 
     return $paramName;
   }
@@ -210,7 +224,7 @@ class TempTableDataIterator extends AbstractSqlIterator
       if( $oldPrice = Arr::get($oldPrices, $offer['offer_id']) )
         $offer['price_old'] = $oldPrice['unit_price'];
 
-      $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id'], $dataContainer->getProductAttribute('partition_id'));
+      $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id'], $offer['offer_partition_id']);
       $offersData[] = $offer;
 
       if( $remainder = Arr::get($this->remainders, $offer['offer_id']) )

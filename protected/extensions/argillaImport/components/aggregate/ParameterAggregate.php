@@ -13,7 +13,7 @@ class ParameterAggregate extends AbstractAggregate
   }
 
   /**
-   * @param $config ['attribute' => 'guid']
+   * @param $config ['guid' => 'attribute']
    * @param ParamContainer[] $parameters
    *
    * @return array|void
@@ -25,7 +25,7 @@ class ParameterAggregate extends AbstractAggregate
 
     $cutParameters = [];
 
-    foreach($config as $property => $guid)
+    foreach($config as $guid => $property)
     {
       foreach($parameters as $paramIndex => $paramContainer)
       {

@@ -349,13 +349,16 @@ class ImportFromTempTableTest extends CDbTestCase
 
     $criteria = new CDbCriteria();
     $criteria->compare('parent', '<>1');
+    $criteria->compare('parent', '>=16'); // костыль для параметров прежложений
     $paramsName = $this->daoParameter->getParametersNameByCriteria($criteria, false, 'sync_id');
+
     $paramModel = $paramsName['00000000-0000-0000-0001-00000000003'];
     //$paramModel = $paramsNameModel[$paramsGroup['Общие']['id']];
     $this->assertEquals('Модель', $paramModel['name']);
     $this->assertEquals('text', $paramModel['type']);
 
-    $variants = $this->daoParameter->getVariantsByAttributes(array(), false, 'sync_id');
+    $paramNameIdList = Arr::extractColumns($paramsName, 'id');
+    $variants = $this->daoParameter->getVariantsByAttributes(array('param_id' => $paramNameIdList), false, 'sync_id');
     $offerParams = $offerParam->getParametersByAttributes(array(), false, 'offer_id');
     $offerBlackParams = Arr::indexBy($offerParams[$offerBlack['id']], 'param_id');
     $this->assertEquals('велосипед3 черный модель', $offerBlackParams[$paramModel['id']]['value']);

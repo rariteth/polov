@@ -66,6 +66,12 @@ class ParamGroup
     $this->name = implode(' - ', $groupName);
   }
 
+  public function initByPartition($syncId, $partitionName)
+  {
+    $this->syncId = $syncId;
+    $this->name = $partitionName;
+  }
+
   public function getName()
   {
     return empty($this->name) ? $this->commonGroupName : $this->name;

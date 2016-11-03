@@ -49,4 +49,9 @@ class ProductPartition extends FActiveRecord
   {
     return 'partition/showcase'.$this->id;
   }
+
+  public function isBikes()
+  {
+    return $this->id == self::BIKE_ID;
+  }
 }

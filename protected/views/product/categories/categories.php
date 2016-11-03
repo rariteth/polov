@@ -19,6 +19,7 @@
     <?php if( !empty($popularCategories) ) {?>
       <div class="m50">
         <h1 class="h1 bb extended-m">Популярные бренды</h1>
+       </div>
 
         <div class="group">
           <div class="main-brands m30">
@@ -28,120 +29,42 @@
                 <div class="brand--popup js-popup">
                   <span class="brand-popup--close js-brand-popup-close"></span>
                   <div class="brand-popup--inner">
-                    <?php // для велосипедов ?>
-                    <div class="brand-popup--sections">
-                      <ul class="row">
-                        <li class="column">
-                          <ul>
-                            <li><a href=""><img src="/f/product/end_2.png" alt="" />Горные</a></li>
-                            <li><a href=""><img src="/f/product/gorod13.png" alt="" />Городские</a></li>
-                            <li><a href=""><img src="/f/product/woman_16.png" alt="" />Женские</a></li>
-                            <li><a href=""><img src="/f/product/detskie18.png" alt="" />Детские / Подростковые</a></li>
-                            <li><a href=""><img src="/f/product/sklad12.png" alt="" />Складные</a></li>
-                          </ul>
-                        </li>
-                        <li class="column">
-                          <ul>
-                            <li><a href=""><img src="/f/product/uni16.png" alt="" />Универсальные</a></li>
-                            <li><a href=""><img src="/f/product/gonki13.png" alt="" />Гоночные</a></li>
-                            <li><a href=""><img src="/f/product/electro16.png" alt="" />Электровелосипеды</a></li>
-                            <li><a href=""><img src="/f/product/ucsen12.png" alt="" />Уцененные велосипеды</a></li>
-                            <li><a href=""><img src="/f/product/fat8.png" alt="" />Фэт байки</a></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </div>
-                    <?php // конец блока для велосипедов ?>
-
-                    <?php /*
-                    <?php // для фитнеса ?>
-                    <div class="brand-popup--sections">
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кардиотренажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Наборы для фитнеса</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Пульсометры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Скакалки</option>
-                        </select>
+                    <?php if( $model->isBikes() ) {?>
+                      <?php $menu = Arr::divide($this->getMenuBuilder()->getTypeMenu(ProductSection::BIKES_ID), 2)?>
+                      <div class="brand-popup--sections">
+                        <ul class="row">
+                          <?php foreach($menu as $part) {?>
+                            <li class="column">
+                              <ul>
+                                <?php foreach($part as $item) {?>
+                                  <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><img src="<?php echo $item['img'];?>" alt="<?php echo CHtml::encode($item['label']);?>" /><?php echo $item['label'];?></a></li>
+                                <?php }?>
+                               </ul>
+                            </li>
+                          <?php }?>
+                        </ul>
                       </div>
-
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Силовое оборудование</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                        </select>
+                    <?php } else {?>
+                      <div class="brand-popup--sections">
+                        <?php $menus = $this->getMenuBuilder()->getSectionTypeByPartitionMenu($model->id)?>
+                        <?php foreach($menus as $menu) {?>
+                          <div class="select-container">
+                            <select class="js-page-selector">
+                              <option value="<?php echo CHtml::normalizeUrl($menu['url']);?>"><?php echo $menu['label'];?></option>
+                              <?php foreach($menu['items'] as $item) {?>
+                                <option value="<?php echo CHtml::normalizeUrl($item['url']);?>"><?php echo $item['label'];?></option>
+                              <?php }?>
+                            </select>
+                          </div>
+                        <?php }?>
                       </div>
-
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Фитнес</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                        </select>
-                      </div>
-
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Железо</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                        </select>
-                      </div>
-
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аренда тренажеров</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                        </select>
-                      </div>
-
-                      <div class="select-container">
-                        <select class="js-page-selector">
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Единоборства</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Аксессуары</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Вибромассажеры</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Виброплатформы</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастические мячи</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Гимнастический ролик</option>
-                          <option value="http://sportiv16.dev.shogo.ru/bikes/brands/">Кроссфит</option>
-                        </select>
-                      </div>
-                    </div>
-                    <?php // конец блока для фитнеса ?>
-                    <?php */ ?>
+                    <?php }?>
                     <div class="brand-popup--text">
-                      <div class="s18 bb uppercase normal-m">CUBE</div>
+                      <div class="s18 bb uppercase normal-m"><?php echo $category->name;?></div>
                       <div class="normal-m s15">
-                        Компания CUBE – всемирно известный производитель велосипедов и
-                        аксессуаров премиум-класса. Разработка, конструирование и сборка
-                        велосипедов CUBE производится в штаб-квартире и на собственном заводе
-                        CUBE в немецком городе Вальдерсхоф в Баварии.
+                        <?php echo $category->notice;?>
                       </div>
-                      <a class="s18 blue" href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>">Все велосипеды Cube</a>
+                      <a class="s18 blue" href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>">Все велосипеды <?php echo $category->name;?></a>
                     </div>
                   </div>
                 </div>

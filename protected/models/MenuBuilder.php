@@ -103,7 +103,7 @@ class MenuBuilder
     if( $this->cacheExists($key) )
       return $this->getCache($key);
 
-    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID));
+    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span class="menu-icon frames-{typeFrame}"><img src="{icon}"></span><span>{label}</span>');
     $menu = CMap::mergeArray($menu, $this->getMenu('partition-'.$partitionId.'-menu'));
 
     foreach($menu as $i => $item)
@@ -140,7 +140,7 @@ class MenuBuilder
     return $menu;
   }
 
-  protected function getSectionTypeByPartitionMenu($partitionId, array $filterTypesBySections = null)
+  public function getSectionTypeByPartitionMenu($partitionId, array $filterTypesBySections = null, $labelTemplate = '{label}')
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) )
@@ -165,7 +165,11 @@ class MenuBuilder
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
         $menuItem = $this->buildTypeItem($item);
-        $menuItem['label'] = '<span class="menu-icon frames-'.$menuItem['type_frame'].'"><img src="'.$menuItem['icon'].'"></span><span>'.$menuItem['label'].'</span>';
+        $menuItem['label'] = ViewHelper::replace($labelTemplate, [
+          'typeFrame' => $menuItem['type_frame'],
+          'icon' => $menuItem['icon'],
+          'label' => $menuItem['label'],
+        ]);
         $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }

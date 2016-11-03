@@ -25,6 +25,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textAreaRow($model, 'notice'); ?>
 
+    <?php echo $form->textAreaRow($model, 'hint'); ?>
+
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
   </tbody>

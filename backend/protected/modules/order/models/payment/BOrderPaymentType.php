@@ -12,6 +12,7 @@
  * @property string $name
  * @property int $position
  * @property string $notice
+ * @property string $hint
  * @property int $visible
  *
  * @property BOrderPaymentTypeItem
@@ -31,7 +32,7 @@ class BOrderPaymentType extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('notice, position, visible', 'safe'),
+      array('notice, hint, position, visible', 'safe'),
       array('1c_id, 1c_name', 'safe')
     );
   }
@@ -41,6 +42,11 @@ class BOrderPaymentType extends BActiveRecord
     return array(
       'items' => array(self::HAS_MANY, 'BOrderPaymentTypeItem', 'order_delivery_type_id'),
     );
+  }
+
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), ['hint' => 'Подсказка']);
   }
 
   /**

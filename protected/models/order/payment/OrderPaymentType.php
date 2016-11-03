@@ -12,6 +12,7 @@
  * @property string $name
  * @property int $position
  * @property string $notice
+ * @property string $hint
  * @property bool $visible
  */
 class OrderPaymentType extends FActiveRecord
@@ -43,16 +44,15 @@ class OrderPaymentType extends FActiveRecord
   {
     $html = '';
     $html .= '<span class="item--icon"><img src="/i/pay-icon-'.$this->id.'.png" alt=""></span>';
-    $html .= '<span class="item--name bb">'.$this->name.'</span>';
-    //$html .= '<div class="item--text">'.$this->notice.'</div>';
+    $html .= '<span class="item--name bb">'.$this->name.$this->notice.'</span>';
 
-    if( !empty($this->notice) )
+    if( !empty($this->hint) )
     {
       $html .= '<a href="#payment-popup-'.$this->id.'" class="js-overlay">Подробнее</a>';
 
       $html .= '<div class="popup mobile-full-size-popup js-popup" id="payment-popup-'.$this->id.'">
               <span class="popup--close js-popup-close"></span><div class="s18 bb uppercase m15 popup--caption">'.$this->name.'</div>
-              <div class="text-container normal-m s14">'.$this->notice.'</div></div>';
+              <div class="text-container normal-m s14">'.$this->hint.'</div></div>';
     }
 
     return $html;

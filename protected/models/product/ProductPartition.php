@@ -16,6 +16,7 @@
  * @property string $notice
  * @property string $text_delivery_card
  * @property string $text_delivery_list
+ * @property string $features
  * @property integer $visible
  */
 class ProductPartition extends FActiveRecord

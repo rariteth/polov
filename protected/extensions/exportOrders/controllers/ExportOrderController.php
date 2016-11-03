@@ -126,6 +126,7 @@ class ExportOrderController extends FController
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
     $exportOrderManager->render();
+    //$this->success();
 
     //Костыль который убирает зацикливание 1С
     $this->fix1CLoop();
@@ -234,11 +235,11 @@ class ExportOrderController extends FController
     if( !empty($outResponse) )
       echo $response;
 
-    $message .= PHP_EOL.'Запрос: '.PHP_EOL.print_r($_GET, true);
+    $message .= PHP_EOL.'Запрос: '.$_GET;
     if( !empty($response) )
       $message .= PHP_EOL.'Ответ: '.PHP_EOL.$response;
 
-    $this->logger->log($message, true);
+    $this->logger->log($message.PHP_EOL, true);
 
     if( $end )
       Yii::app()->end();

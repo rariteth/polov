@@ -16,6 +16,7 @@
  * @property string $notice
  * @property string $text_delivery_card
  * @property string $text_delivery_list
+ * @property string $features
  * @property integer $visible
  *
  * @property BProductAssignment[] $productAssignments
@@ -31,7 +32,7 @@ class BProductPartition extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, text_delivery_card, text_delivery_list', 'safe'),
+      array('name, notice, text_delivery_card, text_delivery_list, features', 'safe'),
     );
   }
 
@@ -41,6 +42,7 @@ class BProductPartition extends BProductStructure
       'parent_id' => 'Основной раздел',
       'text_delivery_card' => 'Текст доставки в карточке',
       'text_delivery_list' => 'Текст доставки на разводных',
+      'features' => 'Преимущества в карточке',
     ));
   }
 

@@ -87,8 +87,8 @@ class UpdateGeoipCommand extends CConsoleCommand
   {
     $connection = new CDbConnection('sqlite:'.$this->tmpDatabase);
     $this->builder = $connection->getCommandBuilder();
-    $this->builder->createSqlCommand('DROP TABLE cities')->execute();
-    $this->builder->createSqlCommand('DROP TABLE ips')->execute();
+    $this->builder->createSqlCommand('DROP TABLE IF EXISTS cities')->execute();
+    $this->builder->createSqlCommand('DROP TABLE IF EXISTS ips')->execute();
     $this->builder->createSqlCommand('CREATE TABLE cities (id INTEGER PRIMARY KEY, country TEXT, city TEXT, oblast TEXT, okrug TEXT, x REAL, y REAL);')->execute();
     $this->builder->createSqlCommand('CREATE TABLE ips (num INTEGER PRIMARY KEY, start INTEGER, stop INTEGER, country TEXT, cityId INTEGER);')->execute();
   }

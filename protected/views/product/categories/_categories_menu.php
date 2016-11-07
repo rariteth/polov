@@ -9,7 +9,11 @@
 
 <?php if( !empty($popularCategories) ) {?>
   <div class="m50">
-    <h1 class="h1 bb extended-m">Популярные бренды</h1>
+    <?php if( $model->isBikes() ) {?>
+      <h1 class="h1 bb extended-m">Популярные велобренды</h1>
+    <?php } else {?>
+      <h1 class="h1 bb extended-m">Популярные бренды</h1>
+    <?php }?>
   </div>
 
   <?php $categoryMenu = $this->getMenuBuilder()->getCategorySectionTypeByPartitionMenu($model->id, Arr::extractColumns($popularCategories, 'id'))?>

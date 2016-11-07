@@ -1906,3 +1906,17 @@
     line-height: 1.5;
   }
 }
+
+.product-card--shop-features-section {
+  @media only screen and (min-width: $mobile-width + 1px) {
+    .light-gray-body {
+      padding-top: 30px;
+    }
+  }
+
+  @media only screen and (max-width: $mobile-width) {
+    .mobile-toggler--body {
+      padding-top: 15px;
+    }
+  }
+}

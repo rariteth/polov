@@ -40,7 +40,7 @@
   </div>
 </div>
 
-<section class="product-card--section" id="description">
+<section class="product-card--section collapsed" id="description">
   <div class="wrapper">
     <div class="group level-1-paddings">
       <?php if( !empty($model->content) ) { ?>
@@ -86,11 +86,17 @@
 
 <?php if( !empty($model->partition->features) ) {?>
 
-<div class="light-gray-body only desktop" style="padding: 30px 0">
-  <div class="wrapper">
-    <div class="h2 bb normal-m">Преимущества Sportiv</div>
 
-     <?php echo $model->partition->features;?>
+<div class="product-card--section product-card--shop-features-section mobile-toggler js-mobile-toggler collapsed">
+  <div class="light-gray-body">
+    <div class="wrapper">
+      <div class="level-1-paddings">
+        <div class="h2 bb normal-m mobile-toggler--caption mobile-m0">Преимущества Sportiv</div>
+        <div class="mobile-toggler--body">
+          <?php echo $model->partition->features;?>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -150,7 +156,7 @@
 <?php $this->renderPartial('one/_responses', ['model' => $model])?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
-  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
+  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent collapsed" id="similar">
     <div class="wrapper level-1-paddings">
       <div class="h2 bb mobile-toggler--caption">Похожие модели</div>
       <div class="mobile-toggler--body">

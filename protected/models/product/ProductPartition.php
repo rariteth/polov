@@ -16,6 +16,7 @@
  * @property string $notice
  * @property string $text_delivery_card
  * @property string $text_delivery_list
+ * @property string $features
  * @property integer $visible
  */
 class ProductPartition extends FActiveRecord
@@ -47,5 +48,10 @@ class ProductPartition extends FActiveRecord
   public function getShowcaseHashPath()
   {
     return 'partition/showcase'.$this->id;
+  }
+
+  public function isBikes()
+  {
+    return $this->id == self::BIKE_ID;
   }
 }

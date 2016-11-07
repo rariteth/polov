@@ -31,6 +31,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->ckeditorRow($model, 'text_delivery_list');?>
 
+    <?php echo $form->ckeditorRow($model, 'features');?>
+
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
   </tbody>

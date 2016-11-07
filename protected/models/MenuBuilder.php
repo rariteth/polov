@@ -103,7 +103,7 @@ class MenuBuilder
     if( $this->cacheExists($key) )
       return $this->getCache($key);
 
-    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID));
+    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span class="menu-icon frames-{typeFrame}"><img src="{icon}"></span><span>{label}</span>');
     $menu = CMap::mergeArray($menu, $this->getMenu('partition-'.$partitionId.'-menu'));
 
     foreach($menu as $i => $item)
@@ -140,7 +140,7 @@ class MenuBuilder
     return $menu;
   }
 
-  protected function getSectionTypeByPartitionMenu($partitionId, array $filterTypesBySections = null)
+  protected function getSectionTypeByPartitionMenu($partitionId, array $filterTypesBySections = null, $labelTemplate = '{label}')
   {
     $key = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($key) )
@@ -165,7 +165,11 @@ class MenuBuilder
       if( !empty($item['type_id']) && !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
       {
         $menuItem = $this->buildTypeItem($item);
-        $menuItem['label'] = '<span class="menu-icon frames-'.$menuItem['type_frame'].'"><img src="'.$menuItem['icon'].'"></span><span>'.$menuItem['label'].'</span>';
+        $menuItem['label'] = ViewHelper::replace($labelTemplate, [
+          'typeFrame' => $menuItem['type_frame'],
+          'icon' => $menuItem['icon'],
+          'label' => $menuItem['label'],
+        ]);
         $menu[$item['section_id']]['items'][$item['type_id']] = $menuItem;
       }
     }
@@ -301,6 +305,51 @@ class MenuBuilder
     return $menu;
   }
 
+  public function getCategorySectionTypeByPartitionMenu($partitionId, $allowedCategoryList = [])
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionId);
+
+    if( !empty($allowedCategoryList) )
+      $allowedCategoryList = Arr::createWithSameKeys($allowedCategoryList);
+
+    $menu = array();
+    $assignments = $this->assignment->getAssignments($criteria);
+
+    foreach($assignments as $item)
+    {
+      if( empty($item['category_id']) || empty($item['section_id']) )
+        continue;
+
+      if( !empty($allowedCategoryList) && !isset($allowedCategoryList[$item['category_id']]) )
+        continue;
+
+      if( !isset($menu[$item['category_id']]) )
+      {
+        $menu[$item['category_id']] = $this->buildCategoryItem($item);
+      }
+
+      if( !isset($menu[$item['category_id']]['items'][$item['section_id']]) )
+      {
+        $menu[$item['category_id']]['items'][$item['section_id']] = $this->buildCategorySectionItem($item);
+      }
+
+      if( !empty($item['type_id']) && !isset($menu[$item['category_id']]['items'][$item['section_id']]['items'][$item['type_id']]) )
+      {
+        $menu[$item['category_id']]['items'][$item['section_id']]['items'][$item['type_id']] = $this->buildCategoryTypeItem($item);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
   private function buildPartitionItem($item)
   {
     return array(
@@ -318,6 +367,36 @@ class MenuBuilder
       'label' => $item['section_name'],
       'position' => $item['section_position'],
       'url' => array('product/section', 'partition' => $item['partition_url'], 'section' => $item['section_url']),
+      'items' => array(),
+    );
+  }
+
+  private function buildCategoryItem($item)
+  {
+    return array(
+      'label' => $item['category_name'],
+      'url' => array('product/category', 'partition' => $item['partition_url'], 'category' => $item['category_url']),
+      'items' => array(),
+    );
+  }
+
+  private function buildCategorySectionItem($item)
+  {
+    return array(
+      'label' => $item['section_name'],
+      'position' => $item['section_position'],
+      'url' => array('product/sectionCategory', 'partition' => $item['partition_url'], 'category' => $item['category_url'], 'section' => $item['section_url']),
+      'items' => array(),
+    );
+  }
+
+  private function buildCategoryTypeItem($item)
+  {
+    return array(
+      'label' => $item['type_name'],
+      'position' => $item['type_position'],
+      'url' => array('product/typeCategory', 'partition' => $item['partition_url'], 'category' => $item['category_url'], 'type' => $item['type_url']),
+      'icon' => $this->buildImage($item['type_icon']),
       'items' => array(),
     );
   }

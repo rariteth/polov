@@ -21,30 +21,34 @@ class GeoIp extends FActiveRecord
 
   public function findCityIndexByIp($ip)
   {
-    $ip     = ip2long($ip);
-    $index  = $this->findIndex($ip);
-    $record = $this->find('num=:index', array(':index' => $index));
+    $ip = ip2long($ip);
+    $index = $this->findIndex($ip);
 
-    return intval($record->cityId);
+    if( $record = $this->find('num=:index', array(':index' => $index)) )
+      return intval($record->cityId);
+
+    return null;
   }
 
   private function findIndex($ip)
   {
-    $max_index = $this->getCountRows();
-    $min_index = 1;
-    $num       = 0;
-    while($min_index < $max_index && !$num)
+    $maxIndex = $this->getCountRows();
+    $minIndex = 1;
+    $num = null;
+    while($minIndex < $maxIndex && $num === null)
     {
-      $cur_index = intval(($min_index + $max_index) / 2);
-      $record    = $this->find('num=:index', array(':index' => $cur_index));
-      $start     = $record->start;
-      $stop      = $record->stop;
+      $currentIndex = intval(($minIndex + $maxIndex) / 2);
+      $record = $this->find('num=:index', array(':index' => $currentIndex));
+      $start = $record->start;
+      $stop = $record->stop;
 
       if( $ip >= $start && $ip <= $stop )
-        $num = $cur_index;
+        $num = $currentIndex;
 
-      if( $ip < $start ) $max_index = $cur_index;
-      if( $ip > $start ) $min_index = $cur_index + 1;
+      if( $ip < $start )
+        $maxIndex = $currentIndex;
+      if( $ip > $start )
+        $minIndex = $currentIndex + 1;
     }
 
     return $num;

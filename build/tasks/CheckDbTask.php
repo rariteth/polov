@@ -9,6 +9,7 @@
  */
 
 require_once "phing/Task.php";
+require_once __DIR__."/PdoConnect.php";
 
 class CheckDbTask extends Task
 {
@@ -97,7 +98,13 @@ class CheckDbTask extends Task
   {
     if( !$this->_connected )
     {
-      $this->connect();
+      $pdoConnect = new PdoConnect($this->project, __CLASS__);
+      $this->pdo = $pdoConnect->connect();
+
+      $this->_connected = true;
+      $this->_user = $this->project->getProperty('db.mysqlUser');
+      $this->_host = $this->project->getProperty('db.mysqlHost');
+      $this->_dbName = $this->project->getProperty('db.dbname');
     }
 
     try
@@ -173,27 +180,6 @@ class CheckDbTask extends Task
   protected function hasPrivilege($privilege)
   {
     return $this->_privilegeChecker->hasPrivilege($privilege, $this->_dbName, $this->_user, $this->_host);
-  }
-
-  private function connect()
-  {
-    $dsn = $dsn = $this->project->getProperty('db.driver').':'.'host='.$this->project->getProperty('db.host');
-
-    try
-    {
-      $this->pdo = new PDO($dsn,
-        $this->project->getProperty('db.username'),
-        $this->project->getProperty('db.password'));
-    }
-    catch(PDOException $e)
-    {
-      throw new BuildException("CheckDbPermissionsTask: Could not connect to PDO: $dsn");
-    }
-
-    $this->_connected = true;
-    $this->_user = $this->project->getProperty('db.mysqlUser');
-    $this->_host = $this->project->getProperty('db.mysqlHost');
-    $this->_dbName = $this->project->getProperty('db.dbname');
   }
 }
 

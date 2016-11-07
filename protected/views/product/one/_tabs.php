@@ -40,7 +40,7 @@
   </div>
 </div>
 
-<section class="product-card--section" id="description">
+<section class="product-card--section collapsed" id="description">
   <div class="wrapper">
     <div class="group level-1-paddings">
       <?php if( !empty($model->content) ) { ?>
@@ -84,113 +84,23 @@
   <?php */ ?>
 <?php } ?>
 
-<div class="light-gray-body only desktop" style="padding: 30px 0">
-  <div class="wrapper">
-    <div class="h2 bb normal-m">Преимущества Sportiv</div>
+<?php if( !empty($model->partition->features) ) {?>
 
-    <div class="sportiv-features">
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-1.png">
+
+<div class="product-card--section product-card--shop-features-section mobile-toggler js-mobile-toggler collapsed">
+  <div class="light-gray-body">
+    <div class="wrapper">
+      <div class="level-1-paddings">
+        <div class="h2 bb normal-m mobile-toggler--caption mobile-m0">Преимущества Sportiv</div>
+        <div class="mobile-toggler--body">
+          <?php echo $model->partition->features;?>
         </div>
-        <div class="feature--caption">5 звезд на Яндекс.Маркете</div>
-        <div class="feature--text">тысячи довольных<br>покупателей</div>
       </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-2.png">
-        </div>
-        <div class="feature--caption">Бесплатная доставка, сборка и настройка</div>
-        <div class="feature--text">велосипедов по Москве</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-3.png">
-        </div>
-        <div class="feature--caption">Доставка велосипедов в любой регион России</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-4.png">
-        </div>
-        <div class="feature--caption">Очень привлекательные цены,</div>
-        <div class="feature--text">скидки, акции, подарки</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-5.png">
-        </div>
-        <div class="feature--caption">Огромный ассортимент:</div>
-        <div class="feature--text">более 1000 моделей велосипедов всех типов на любой достаток,
-          велоаксессуары, велозапчасти, велоэкипировка</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-6.png">
-        </div>
-        <div class="feature--caption">Крупнейший велосалон в Москве</div>
-        <div class="feature--text">- более 500 моделей в наличии</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-7.png">
-        </div>
-        <div class="feature--caption">Своя мастерская</div>
-        <div class="feature--text">гарантийного и послегарантийного ремонта</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-8.png">
-        </div>
-        <div class="feature--caption">Sportiv - официальный дилер многих марок</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-9.png">
-        </div>
-        <div class="feature--caption">Профессиональные консультации</div>
-        <div class="feature--text">и подбор, вежливые продавцы</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-10.png">
-        </div>
-        <div class="feature--caption">Оплата любым удобным способом</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-11.png">
-        </div>
-        <div class="feature--caption">SMS-оповещение</div>
-        <div class="feature--text">о статусе заказа</div>
-      </div>
-
-      <div class="feature">
-        <div class="feature--icon">
-          <img src="/i/new-feature-12.png">
-        </div>
-        <div class="feature--caption">Гибкие условия возврата,</div>
-        <div class="feature--text">гарантийное обслуживание, дополнительная гарантия от магазина</div>
-      </div>
-
-      <div class="feature-dummy"></div>
-      <div class="feature-dummy"></div>
-      <div class="feature-dummy"></div>
-      <div class="feature-dummy"></div>
-      <div class="feature-dummy"></div>
     </div>
   </div>
 </div>
+
+<?php }?>
 
 <?php //$this->renderPartial('one/_geometry')?>
 
@@ -246,7 +156,7 @@
 <?php $this->renderPartial('one/_responses', ['model' => $model])?>
 
 <?php if( $similarDataProvider->totalItemCount > 0 ) { ?>
-  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent" id="similar">
+  <section class="gray-card-section mobile-toggler js-mobile-toggler top-indent collapsed" id="similar">
     <div class="wrapper level-1-paddings">
       <div class="h2 bb mobile-toggler--caption">Похожие модели</div>
       <div class="mobile-toggler--body">

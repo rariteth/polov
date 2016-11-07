@@ -195,14 +195,7 @@ class OrderRepository implements IOrderRepository
         $product->setUrl($productsHistoryData[$orderProductId]['url']);
         $product->setImage($productsHistoryData[$orderProductId]['img']);
         $product->setArticul($productsHistoryData[$orderProductId]['articul']);
-
-        $otherData = $productsHistoryData[$orderProductId]['guid'];
-
-        if( $productGuid = \Arr::get($otherData, 'productSyncId') )
-          $product->setGuid($productGuid);
-
-        if( $offerGuid = \Arr::get($otherData, 'offerSyncId') )
-          $product->setOfferGuid($offerGuid);
+        $product->setGuid($productsHistoryData[$orderProductId]['external_id']);
       }
 
       $products[$orderProductId] = $product;

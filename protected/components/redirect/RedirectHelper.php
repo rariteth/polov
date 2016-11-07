@@ -40,7 +40,7 @@ class RedirectHelper
 
   public static function isAbsolute($url)
   {
-    return stripos($url, 'http://') === 0;
+    return stripos($url, 'http://') === 0 || stripos($url, 'https://') === 0;
   }
 
   /**

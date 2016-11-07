@@ -1,18 +1,21 @@
 <?php
 /**
  * ParseDbConfigTask, Получает настройки бд.
- *
  * Настройки БД берутся из файла protected/config/db.php. Устанавливаются свойства db.driver, db.host, db.username, db.pass и db.prefix
  * @author Fedor A Borshev <fedor@shogo.ru>
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package build.tasks.ParseDbConfigTask
- *
  */
 require_once "phing/Task.php";
+require_once __DIR__."/PdoConnect.php";
 
-class ParseDbConfigTask extends Task 
+/**
+ * Class ParseDbConfigTask
+ * @property Project $project
+ */
+class ParseDbConfigTask extends Task
 {
   private $file;
 
@@ -27,34 +30,36 @@ class ParseDbConfigTask extends Task
 
   public function main()
   {
-    if (!file_exists($this->file))
+    if( !file_exists($this->file) )
     {
       throw new BuildException('Cannot open db config file');
     }
-	
-    $db = require ($this->file);
 
-    $this->project->setProperty('db.username',  $db['username']);
-    $this->project->setProperty('db.password',  $db['password']);
-    $this->project->setProperty('db.prefix',    $db['tablePrefix']);
+    $db = require($this->file);
+
+    $this->project->setProperty('db.username', $db['username']);
+    $this->project->setProperty('db.password', $db['password']);
+    $this->project->setProperty('db.prefix', $db['tablePrefix']);
 
     $connectionString = preg_replace('/\s*/', '', $db['connectionString']);
 
-    $dbType = 'mysql';
     preg_match('/^([^\:]+):/', $connectionString, $q);
     $dbType = $q[1];
-					
+
     $this->project->setProperty('db.driver', $dbType);
 
-    $dsnVars = preg_split('/:|;/', preg_replace("/^$dbType:/",'',$connectionString)); // получаем список всех свойств драйвера из $dsn в виде key = value
-					
+    $dsnVars = preg_split('/:|;/', preg_replace("/^$dbType:/", '', $connectionString)); // получаем список всех свойств драйвера из $dsn в виде key = value
+
     foreach($dsnVars as $dsnVar) // переносим все свойства в проект, устанавливаем db.<свойство>
     {
       list($key, $value) = preg_split('/=/', $dsnVar);
-      $this->project->setProperty('db.' . $key, $value);
+      $this->project->setProperty('db.'.$key, $value);
     }
 
-    $this->connect();
+    $pdoConnect = new PdoConnect($this->project, __CLASS__);
+    $this->pdo = $pdoConnect->connect();
+    $this->project->setProperty('db.dsn', $pdoConnect->getDsn());
+    $this->connected = true;
     $this->getMysqlUserHost();
   }
 
@@ -71,19 +76,5 @@ class ParseDbConfigTask extends Task
     $this->project->setProperty('db.mysqlHost', $host);
   }
 
-  private function connect()
-  {
-    $dsn = $this->project->getProperty('db.driver') . ':' . 'host=' . $this->project->getProperty('db.host');
-    try
-    {
-      $this->pdo = new PDO($dsn,
-        $this->project->getProperty('db.username'),
-        $this->project->getProperty('db.password')
-      );
-    } catch (PDOException $e) {
-      throw new BuildException("ParseDbConfigTask: Could not connect to PDO: $dsn");
-    }
-    $this->connected = true;
-  }
+
 }
-?>

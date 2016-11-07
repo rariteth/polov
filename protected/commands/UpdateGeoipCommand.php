@@ -64,12 +64,14 @@ class UpdateGeoipCommand extends CConsoleCommand
   {
     $cities = $ips = array();
 
-    foreach($this->cidrOptim as $key => $value)
+    $index = 0;
+    foreach($this->cidrOptim as $value)
     {
       if( !empty($value[1]) && $value[4] !== '-' )
       {
-        $ips[$key] = array('num' => $key, 'start' => $value[0], 'stop' => $value[1], 'country' => $value[3], 'cityId' => $value[4]);
+        $ips[$index] = array('num' => $index, 'start' => $value[0], 'stop' => $value[1], 'country' => $value[3], 'cityId' => $value[4]);
         $this->countries[$value[4]] = $value[3];
+        $index++;
       }
     }
 
@@ -85,7 +87,8 @@ class UpdateGeoipCommand extends CConsoleCommand
   {
     $connection = new CDbConnection('sqlite:'.$this->tmpDatabase);
     $this->builder = $connection->getCommandBuilder();
-
+    $this->builder->createSqlCommand('DROP TABLE IF EXISTS cities')->execute();
+    $this->builder->createSqlCommand('DROP TABLE IF EXISTS ips')->execute();
     $this->builder->createSqlCommand('CREATE TABLE cities (id INTEGER PRIMARY KEY, country TEXT, city TEXT, oblast TEXT, okrug TEXT, x REAL, y REAL);')->execute();
     $this->builder->createSqlCommand('CREATE TABLE ips (num INTEGER PRIMARY KEY, start INTEGER, stop INTEGER, country TEXT, cityId INTEGER);')->execute();
   }

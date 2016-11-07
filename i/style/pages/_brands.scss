@@ -34,15 +34,15 @@
       }
     }
 
+    // @media only screen and (max-width: $mobile-width) {
+    //   width: 33.33%;
+
+    //   &:nth-child(3) ~ .brand {
+    //     margin-top: 33px;
+    //   }
+    // }
+
     @media only screen and (max-width: $mobile-width) {
-      width: 33.33%;
-
-      &:nth-child(3) ~ .brand {
-        margin-top: 33px;
-      }
-    }
-
-    @media only screen and (max-width: $small-mobile-width) {
       width: 50%;
 
       &:nth-child(2) ~ .brand {
@@ -104,12 +104,12 @@
     position: relative;
     overflow: hidden;
 
-    @media only screen and (min-width: $small-mobile-width + 1px) {
+    @media only screen and (min-width: $mobile-width + 1px) {
       max-width: 60%;
       margin-left: 30px;
     }
 
-    @media only screen and (max-width: $small-mobile-width) {
+    @media only screen and (max-width: $mobile-width) {
       display: block;
       margin-top: 15px;
     }
@@ -162,7 +162,7 @@
   }
 
   @media only screen and (max-width: $mobile-width)
-                     and (min-width: $small-mobile-width + 1px) {
+                     and (min-width: $mobile-width + 1px) {
     .brand:nth-child(3n + 3) {
       .brand--popup {
         left: auto;
@@ -171,7 +171,7 @@
     }
   }
 
-  @media only screen and (max-width: $small-mobile-width) {
+  @media only screen and (max-width: $mobile-width) {
     .brand:nth-child(even) {
       .brand--popup {
         left: auto;
@@ -195,19 +195,23 @@
   }
 
   .brand-popup--sections {
+    @media only screen and (min-width: $notebook-width + 1px) {
+      flex-shrink: 0;
+    }
+
     .row {
-      @media only screen and (min-width: $small-mobile-width + 1px) {
+      @media only screen and (min-width: $mobile-width + 1px) {
         @include flexbox;
       }
     }
 
     .column {
       + .column {
-        @media only screen and (min-width: $small-mobile-width + 1px) {
+        @media only screen and (min-width: $mobile-width + 1px) {
           margin-left: 40px;
         }
 
-        @media only screen and (max-width: $small-mobile-width) {
+        @media only screen and (max-width: $mobile-width) {
           margin-top: 7px;
         }
       }

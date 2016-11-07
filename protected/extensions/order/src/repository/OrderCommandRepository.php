@@ -126,7 +126,7 @@ class OrderCommandRepository implements IOrderRepository
    * @param $data
    *
    * @return integer|null
-   * @throws CDbException
+   * @throws \CDbException
    */
   protected function create($table, $data)
   {
@@ -176,7 +176,7 @@ class OrderCommandRepository implements IOrderRepository
    * @param $params
    *
    * @return int
-   * @throws CDbException
+   * @throws \CDbException
    */
   protected function update($table, $data, $condition = null, $params = [])
   {
@@ -190,7 +190,7 @@ class OrderCommandRepository implements IOrderRepository
    * @param $condition
    * @param $params
    *
-   * @return CDbCommand
+   * @return \CDbCommand
    */
   protected function delete($table, $condition, $params = [])
   {
@@ -204,7 +204,7 @@ class OrderCommandRepository implements IOrderRepository
    * @param array $params
    *
    * @return int
-   * @throws CDbException
+   * @throws \CDbException
    */
   public function execute($sql, $params = [])
   {

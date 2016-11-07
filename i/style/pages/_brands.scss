@@ -202,6 +202,7 @@
     .row {
       @media only screen and (min-width: $mobile-width + 1px) {
         @include flexbox;
+        min-width: 480px;
       }
     }
 

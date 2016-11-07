@@ -235,7 +235,7 @@ class ExportOrderController extends FController
     if( !empty($outResponse) )
       echo $response;
 
-    $message .= PHP_EOL.'Запрос: '.$_GET;
+    $message .= PHP_EOL.'Запрос: '.Yii::app()->request->getQueryString();
     if( !empty($response) )
       $message .= PHP_EOL.'Ответ: '.PHP_EOL.$response;
 

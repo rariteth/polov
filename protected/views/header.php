@@ -86,11 +86,13 @@
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
         <a href="#phones-popup" class="header--block header--mobile-phone-link js-overlay"></a>
+        <?php /*
         <span id="js-wrapper-seen-header">
           <a href="" class="header--block header--seen-link">
             <span class="counter">10</span>
           </a>
         </span>
+        */ ?>
         <?php $this->renderPartial('/compare/_compare_header', $_data_);?>
         <span id="js-wrapper-fav-header">
           <a href="<?php echo $this->createUrl('favorite/index')?>" class="header--block header--fav-link">

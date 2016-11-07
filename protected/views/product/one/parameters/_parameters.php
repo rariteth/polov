@@ -10,7 +10,7 @@
     </div>
   <?php } ?>
 
-<section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="params">
+<section class="product-card--section mobile-toggler js-mobile-toggler" id="params">
   <div class="wrapper">
     <div class="group level-1-paddings">
       <div class="h2 bb extended-m mobile-m0 mobile-toggler--caption">Характеристики</div>

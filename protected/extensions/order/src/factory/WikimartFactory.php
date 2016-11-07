@@ -27,7 +27,7 @@ class WikimartFactory
   public static function createDelivery($delivery)
   {
     $data = [
-      'typeId' => 2,
+      'typeId' => Delivery::TYPE_MOSCOW,
       'address' => $delivery->region . ' ' . $delivery->city . ' ' . $delivery->address
     ];
     return Delivery::createFromArray($data);

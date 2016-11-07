@@ -55,7 +55,7 @@ class ProductController extends FController
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
         'pageSizeRange' => [24, 48, 96, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 96]],
-        'defaultIndex' => PaginationBehavior::IAS
+        'defaultIndex' => 1
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior'),

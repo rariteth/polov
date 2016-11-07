@@ -31,8 +31,8 @@ class YandexMarketCartService
   public function getPaymentMethods()
   {
     $paymentMethods = [
-      PartnerClient::PAYMENT_METHOD_YANDEX,
-      PartnerClient::PAYMENT_METHOD_CASH_ON_DELIVERY
+      PartnerClient::PAYMENT_METHOD_CASH_ON_DELIVERY,
+      PartnerClient::PAYMENT_METHOD_CARD_ON_DELIVERY,
     ];
     return $paymentMethods;
   }
@@ -61,7 +61,7 @@ class YandexMarketCartService
     if( $availableOnMainStock )
       $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
     else
-      $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')))->setToDate('d-m-Y', strtotime('+4 day'));
+      $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')))->setToDate(date('d-m-Y', strtotime('+4 day')));
 
     $deliveryOptions->add([
       'id' => (string)\OrderDeliveryType::DELIVERY_REGION,

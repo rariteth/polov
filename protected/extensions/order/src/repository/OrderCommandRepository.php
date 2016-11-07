@@ -36,6 +36,16 @@ class OrderCommandRepository implements IOrderRepository
     return $order;
   }
 
+  public function updateOrder(IOrder $order)
+  {
+    $oldOrder = $this->getOrderById($order->getId());
+    $this->update('{{order}}', $this->mapper->getOrderValues($order), 'id = :id', [':id' => $order->getId()]);
+    if($delivery = $order->getDelivery())
+      $this->update('{{order_delivery}}', $this->mapper->getDeliveryValues($delivery), 'order_id = :id', [':id' => $order->getId()]);
+
+    return $order;
+  }
+
   public function createDelivery(IDelivery $delivery, $orderId)
   {
     $data = array_merge($this->mapper->getDeliveryValues($delivery), ['order_id' => $orderId]);
@@ -48,10 +58,22 @@ class OrderCommandRepository implements IOrderRepository
     return $this->create('{{order_product}}', $data);
   }
 
+  public function updateProduct(IProduct $product)
+  {
+    $data = $this->mapper->getProductValues($product);
+    return $this->update('{{order_product}}', $data, 'id = :id', [':id' => $product->getId()]);
+  }
+
   public function createProductHistory(IProduct $product, $productId)
   {
     $data = array_merge($this->mapper->getProductHistoryValues($product), ['order_product_id' => $productId]);
     return $this->create('{{order_product_history}}', $data);
+  }
+
+  public function updateProductHistory(IProduct $product)
+  {
+    $data = $this->mapper->getProductHistoryValues($product);
+    return $this->update('{{order_product_history', $data, "order_product_id = :id", [':id' => $product->getId()]);
   }
 
   public function getOrderById($orderId)

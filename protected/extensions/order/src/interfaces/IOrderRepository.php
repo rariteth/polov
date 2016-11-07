@@ -16,6 +16,10 @@ interface IOrderRepository
    */
   public function getOrderById($orderId);
 
+  public function createOrder(IOrder $order);
+
+  public function updateOrder(IOrder $order);
+
   /**
    * @param integer $orderId
    *

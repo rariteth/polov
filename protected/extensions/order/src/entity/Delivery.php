@@ -14,6 +14,10 @@ class Delivery implements  IDelivery
 {
   use ConfigurationTrait;
 
+  const TYPE_SELF = 1;
+
+  const TYPE_MOSCOW = 2;
+
   /** @var  string */
   protected $typeId;
 

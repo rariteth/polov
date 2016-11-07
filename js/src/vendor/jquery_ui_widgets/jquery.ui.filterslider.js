@@ -36,14 +36,19 @@
     submit: function() {
       var widget = this;
       var input = widget.element.siblings('input:hidden');
-      input.val(input.data('value'));
       var form = widget.element.siblings('input:hidden').closest('form');
+
+      input.val(input.data('value'));
       form.submit();
     },
 
     _create: function() {
       var options = this.options;
       var widget = this;
+
+      if (options.ranges[1] - options.ranges[0] < 100000) {
+        options.easing = false;
+      }
 
       for (var i in options.controls) {
         if (options.controls.hasOwnProperty(i)) {

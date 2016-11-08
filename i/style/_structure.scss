@@ -924,3 +924,12 @@ $socials: 'vk', 'fb', 'utb', 'inst';
     max-height: 45px;
   }
 }
+
+.footer--yamarket {
+  float: right;
+  margin: -20px 50px 0 0;
+
+  @media only screen and (max-width: $small-notebook-width) {
+    margin-right: 0;
+  }
+}

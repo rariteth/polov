@@ -3,7 +3,8 @@
     "require": {
         "nixsolutions/yandex-php-library": "^2.0",
         "wikimart/merchant-api-client": "1.3.0",
-        "fguillot/json-rpc": "@stable"
+        "fguillot/json-rpc": "@stable",
+        "league/event": "^2.1"
     },
     "autoload": {
         "psr-4": {

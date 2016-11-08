@@ -21,10 +21,10 @@
  * @property CAttributeCollection $params
  * @property FLocation $location
  * @property PromoManager $promo
- * @property EventsManager $eventsManager
  * @property CreditSystem $credit
  * @property Cackle $cackle
  * @property \argilla\ext\tagmanager\GoogleTagManager $tagmanager
+ * @property EventManager $eventManager
  */
 class FApplication extends CWebApplication
 {

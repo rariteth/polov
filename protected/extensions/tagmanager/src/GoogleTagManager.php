@@ -10,7 +10,7 @@ class GoogleTagManager extends \CApplicationComponent
 
   /**
    *
-   * Добавляет данные в dataLayer. Поддерживаются вложенные данные через .
+   * Добавляет данные в dataLayer. Поддерживаются вложенные данные через '.'
    * $dataLayer->set('offer.id', 13) == {offer: {id: 13}}
    *
    * @param array|string $key

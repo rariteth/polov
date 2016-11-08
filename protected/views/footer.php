@@ -82,7 +82,10 @@
     </div>
   </div>
 
-  <div class="wrapper level-1-paddings s11 half-m gray not-mobile" style="line-height: 2">
+  <div class="wrapper level-1-paddings s11 half-m gray not-mobile group" style="line-height: 2">
+    <div class="footer--yamarket">
+      <a href="http://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2508/*https://market.yandex.ru/shop/98015/reviews"><img src="http://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2507/*http://grade.market.yandex.ru/?id=98015&action=image&size=2" border="0" width="150" height="101" alt="Читайте отзывы покупателей и оценивайте качество магазина на Яндекс.Маркете" /></a>
+    </div>
     <p>Вся представленная на сайте информация, касающаяся товаров и обслуживания, носит информационный характер и не является публичной офертой, определяемой положениями ст. 437 (2) ГК РФ.</p>
     <p>Использование сервисов сайта и все активные действия пользователя на сайте sportiv. ru регулируются пользовательским соглашением между посетителем сайта и ООО "Велотрек".</p>
     <p>При републикации ссылка на sportiv. ru обязательна.</p>

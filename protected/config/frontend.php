@@ -12,7 +12,7 @@ return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
   'name' => 'sportiv.ru',
   'defaultController' => 'index',
-  'preload' => array('requestRedirect'),
+  'preload' => array('requestRedirect', 'eventManager'),
 
   'aliases' => array(
     'backend' => $globalConfig->backendPath,
@@ -49,6 +49,7 @@ return array_merge_recursive(array(
 
     'frontend.components.*',
     'frontend.components.common.*',
+    'frontend.components.event.listeners.*',
     'frontend.components.validators.*',
     'frontend.components.redirect.*',
     'frontend.components.image.*',
@@ -118,9 +119,9 @@ return array_merge_recursive(array(
       'class' => 'frontend.components.Meta',
     ),
 
-    'eventsManager' => array(
-      'class' => 'frontend.components.event.EventsManager',
-    ),
+    'eventManager' => [
+      'class' => 'frontend.components.event.EventManager',
+    ],
 
     'log' => array(
       'class' => 'CLogRouter',

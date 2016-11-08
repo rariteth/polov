@@ -145,6 +145,7 @@ class FController extends CController
   public function onBeforeRender(CEvent $event)
   {
     $this->raiseEvent('onBeforeRender', $event);
+    Yii::app()->eventManager->trigger(EventManager::CONTROLLER_BEFORE_RENDER, $event);
   }
 
   public function onBeforeRenderLayout(CEvent $event)
@@ -265,12 +266,6 @@ class FController extends CController
       $route = '/'.$route;
 
     return parent::createUrl($route, $params, $ampersand);
-  }
-
-  protected function beforeAction($action)
-  {
-    Yii::app()->getComponent('eventsManager');
-    return parent::beforeAction($action);
   }
 
   /**

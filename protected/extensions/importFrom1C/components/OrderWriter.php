@@ -43,7 +43,7 @@ class OrderWriter
     $oldOrder = $repository->getOrderById($orderId);
     $repository->updateOrder($order);
     $newOrder = $repository->getOrderById($orderId);
-    Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $oldOrder]));
+    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $oldOrder]));
   }
 
   protected function getSiteOrderId($data)

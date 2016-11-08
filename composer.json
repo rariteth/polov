@@ -3,14 +3,16 @@
     "require": {
         "nixsolutions/yandex-php-library": "^2.0",
         "wikimart/merchant-api-client": "1.3.0",
-        "fguillot/json-rpc": "@stable"
+        "fguillot/json-rpc": "@stable",
+        "league/event": "^2.1"
     },
     "autoload": {
         "psr-4": {
             "argilla\\ext\\delivery\\": "protected/extensions/delivery/src/",
             "argilla\\ext\\order\\": "protected/extensions/order/src/",
             "argilla\\ext\\activizm\\": "protected/extensions/activizm/src/",
-            "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/"
+            "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
+            "argilla\\ext\\event\\": "protected/extensions/event/src/"
         }
     }
 }

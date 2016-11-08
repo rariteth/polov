@@ -1,4 +1,15 @@
-var CALLBACKS = {};
+var CALLBACKS = {
+  eventFastOrderSuccess: function(data) {
+    /**
+     * Уведомляем TagManager об успешном быстром заказе
+     * и передаем параметры заказа. Остальную работу по уведомлению сторонних
+     * систем аналитики и партнеров производить в TagManager'e
+     * @see https://developers.google.com/tag-manager/devguide#events
+     */
+    dataLayer.push({'event': 'eventFastOrderSuccess'});
+    dataLayer.push({'order': data});
+  }
+};
 
 function checkResponse(response, form)
 {

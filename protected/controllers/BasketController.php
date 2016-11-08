@@ -35,10 +35,20 @@ class BasketController extends FController
       Yii::app()->notification->send('FastOrderBackend', array('model' => $form->model), null, 'backend');
       Yii::app()->notification->send('FastOrder', array('model' => $form->model), $form->model->email);
 
+      $items = array_reduce($form->model->products, function ($items, $product)
+      {
+        $items[] = ['id' => $product->id, 'price' => $product->price, 'name' => $product->name];
+        return $items;
+      }, []);
+      $order = ['id' => $form->model->id, 'totalSum' => $form->model->sum, 'items' => $items];
+
       echo CJSON::encode(array(
         'status' => 'ok',
         'hideElements' => array($form->id, 'rent-form'),
         'showElements' => array($this->basket->fastOrderFormSuccessId, 'rent-form-success'),
+        'callbacks' => [
+          'eventFastOrderSuccess' => ['order' => $order],
+        ],
       ));
       Yii::app()->end();
     }

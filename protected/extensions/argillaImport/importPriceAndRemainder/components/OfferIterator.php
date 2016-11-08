@@ -58,8 +58,8 @@ class OfferIterator extends AbstractSqlIterator
   {
     $offerIdList = array_keys(Arr::indexBy($this->getDataProvider()->getData(), 'sync_id'));
 
-    $this->prices = Arr::indexBy($this->dbManager->findProductPrices($offerIdList, 'Розница', 'offer_id'), 'offer_id', Arr::MERGE_INDEX_TYPE);
-    $this->old_prices = Arr::indexBy($this->dbManager->findProductPrices($offerIdList, 'Старая розничная цена', 'offer_id'), 'offer_id', Arr::MERGE_INDEX_TYPE);
+    $this->prices = Arr::indexBy($this->dbManager->findProductPrices($offerIdList, 'Розница'), 'offer_id', Arr::MERGE_INDEX_TYPE);
+    $this->old_prices = Arr::indexBy($this->dbManager->findProductPrices($offerIdList, 'Старая розничная цена'), 'offer_id', Arr::MERGE_INDEX_TYPE);
     $this->remainders = Arr::indexBy($this->dbManager->findRemainders($offerIdList), 'offer_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 

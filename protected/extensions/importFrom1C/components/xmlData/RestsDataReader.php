@@ -30,7 +30,7 @@ class RestsDataReader extends AbstractDataReader
 
     $items = array();
     $offerId = XmlHelper::extractOne('Ид', $node);
-    $productId = Arr::get($offerId, 0, explode('#', $offerId));
+    $productId = Arr::get(explode('#', $offerId), 0);
     $items['product_id'] = $productId;
     $items['offer_id'] = $offerId;
 

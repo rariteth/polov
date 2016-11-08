@@ -210,18 +210,15 @@ class TempTableDataIterator extends AbstractSqlIterator
     if( !($offers = Arr::get($this->offers, $dataContainer->getProductAttribute('id'))) )
       return;
 
-    $prices = Arr::indexBy(Arr::get($this->prices, $dataContainer->getProductAttribute('id'), array()), 'offer_id');
-    $oldPrices = Arr::indexBy(Arr::get($this->old_prices, $dataContainer->getProductAttribute('id'), array()), 'offer_id');
-
     $offersData = array();
     $remainders = array();
 
     foreach($offers as $offer)
     {
-      if( $price = Arr::get($prices, $offer['offer_id']) )
+      if( $price = Arr::get($this->prices, $offer['offer_id']) )
         $offer['price'] = $price['unit_price'];
 
-      if( $oldPrice = Arr::get($oldPrices, $offer['offer_id']) )
+      if( $oldPrice = Arr::get($this->old_prices, $offer['offer_id']) )
         $offer['price_old'] = $oldPrice['unit_price'];
 
       $offer['parameters'] = $this->getParamsData($this->offerParameters, $offer['offer_id'], $offer['offer_partition_id']);
@@ -251,8 +248,6 @@ class TempTableDataIterator extends AbstractSqlIterator
 
   protected function afterFetchData()
   {
-    $this->prices = Arr::indexBy($this->dbManager->findProductPrices($this->getKeys()), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
-    $this->old_prices = Arr::indexBy($this->dbManager->findProductPrices($this->getKeys(), 'Старая розничная цена'), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->parameters = $this->dbManager->findProductParameters($this->getKeys());
 
     $this->assignments = $this->dbManager->findProductAssignments($this->getKeys());
@@ -265,6 +260,8 @@ class TempTableDataIterator extends AbstractSqlIterator
         $offersIdList[$offer['offer_id']] = $offer['offer_id'];
     }
 
+    $this->prices = Arr::indexBy($this->dbManager->findProductPrices($offersIdList, 'Розница'), 'offer_id');
+    $this->old_prices = Arr::indexBy($this->dbManager->findProductPrices($offersIdList, 'Старая розничная цена'), 'offer_id');
     $this->offerParameters = $this->dbManager->findProductOfferParameters($offersIdList);
 
     $variantOffersIdList = $this->getVariantsIdList($this->offerParameters);

@@ -50,7 +50,7 @@ class OfferDataReader extends AbstractDataReader
     ), $node);
 
     $offerId = XmlHelper::extractOne('Ид', $node);
-    $productId = Arr::get($offerId, 0, explode('#', $offerId));
+    $productId = Arr::get(explode('#', $offerId), 0);
 
     $items['product_id'] = $productId;
     $items['offer_id'] = $offerId;

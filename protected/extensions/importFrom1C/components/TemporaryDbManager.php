@@ -66,18 +66,24 @@ class TemporaryDbManager
       'partition_id' => 'VARCHAR(255)',
       'type' => 'VARCHAR(255)',
       'code' => 'VARCHAR(255)',
+      'delete' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
     $sqlIndex = $this->schema->createIndex('id_primary', self::PRODUCT_TABLE, 'id', true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('delete', self::PRODUCT_TABLE, 'delete');
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::GROUP_TABLE, array(
       'id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'parent' => 'VARCHAR(255)',
+      'delete' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
     $sqlIndex = $this->schema->createIndex('id', self::GROUP_TABLE, 'id');
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('delete', self::GROUP_TABLE, 'delete');
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::PROPERTY_TABLE, array(
@@ -128,7 +134,6 @@ class TemporaryDbManager
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::OFFER_PRICE_TABLE, array(
-      'product_id' => 'VARCHAR(255)',
       'offer_id' => 'VARCHAR(255)',
       'price_view' => 'VARCHAR(255)',
       'price_type' => 'VARCHAR(255)',
@@ -136,11 +141,9 @@ class TemporaryDbManager
       'currency' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('product_id', self::OFFER_PRICE_TABLE, 'product_id');
-    $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('offer_id', self::OFFER_PRICE_TABLE, 'offer_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
-    $sqlIndex = $this->schema->createIndex('offer_id__product_id__price_type', self::OFFER_PRICE_TABLE, array('product_id', 'offer_id', 'price_type'), true);
+    $sqlIndex = $this->schema->createIndex('offer_id__price_type', self::OFFER_PRICE_TABLE, array('offer_id', 'price_type'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::PRODUCT_OFFER_TABLE, array(
@@ -149,6 +152,7 @@ class TemporaryDbManager
       'offer_partition_id' => 'VARCHAR(255)',
       'name' => 'VARCHAR(255)',
       'barcode' => 'VARCHAR(255)',
+      'delete' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
     $sqlIndex = $this->schema->createIndex('product_id', self::PRODUCT_OFFER_TABLE, 'product_id');
@@ -158,6 +162,8 @@ class TemporaryDbManager
     $sqlIndex = $this->schema->createIndex('offer_partition_id', self::PRODUCT_OFFER_TABLE, 'offer_partition_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('product_id__offer_id', self::PRODUCT_OFFER_TABLE, array('offer_id', 'product_id'), true);
+    $this->builder->createSqlCommand($sqlIndex)->execute();
+    $sqlIndex = $this->schema->createIndex('delete', self::PRODUCT_OFFER_TABLE, 'delete');
     $this->builder->createSqlCommand($sqlIndex)->execute();
 
     $sql = $this->schema->createTable(self::OFFER_PARAMETER_TABLE, array(
@@ -349,10 +355,10 @@ class TemporaryDbManager
     return new ManyRecordInserter(self::WAREHOUSE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
-  public function findProductPrices(array $idList, $type = 'Розница', $conditionAttribute = 'product_id')
+  public function findProductPrices(array $idList, $type = 'Розница')
   {
     $criteria = new CDbCriteria();
-    $criteria->addInCondition($conditionAttribute, $idList);
+    $criteria->addInCondition('offer_id', $idList);
     $criteria->compare('price_type', $type);
 
     return $this->find(self::OFFER_PRICE_TABLE, $criteria);

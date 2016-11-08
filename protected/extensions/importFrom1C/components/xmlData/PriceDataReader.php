@@ -30,11 +30,9 @@ class PriceDataReader extends AbstractDataReader
     $reader->nextAndFixPath();
 
     $offerId = XmlHelper::extractOne('Ид', $node);
-    $productId = Arr::get($offerId, 0, explode('#', $offerId));
 
     foreach($this->getPrices($node) as $priceData)
     {
-      $priceData['product_id'] = $productId;
       $priceData['offer_id'] = $offerId;
 
       $this->productPriceInsertor->addAttributes($priceData);

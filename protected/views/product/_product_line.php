@@ -108,7 +108,12 @@
 
         <?php if($data->isRentAvailable()) { ?>
           <div class="product--rent-link">
-            <a href="<?php echo $data->getUrl()?>">Аренда от <?php echo PriceHelper::price($data->getRentPrice(), ' руб.', '')?></a>
+            <a href="<?php echo $data->getUrl() ?>"
+               class="js-rent-button"
+               data-id="<?php echo $data->id ?>"
+               data-name="<?php echo $data->name ?>"
+               data-type="Product"
+              >Аренда от <?php echo PriceHelper::price($data->getRentPrice(), ' руб.', '')?></a>
           </div>
         <?php } ?>
       </div>

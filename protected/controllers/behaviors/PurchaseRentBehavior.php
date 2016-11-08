@@ -66,6 +66,7 @@ class PurchaseRentBehavior extends CBehavior
     })(jQuery);
 
     $('body').on('click', '.js-rent-button', function(e) {
+      e.preventDefault();
       var target = $('#popup-rent');
       var data = $(this).data();
 

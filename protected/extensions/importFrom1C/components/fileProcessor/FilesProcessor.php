@@ -90,8 +90,6 @@ class FilesProcessor
       if( $ext == 'zip' )
       {
         $this->unpack($file, $this->workDir);
-
-        ImportHelper::delete($file);
       }
       else
       {

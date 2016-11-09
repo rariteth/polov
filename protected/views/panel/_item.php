@@ -68,5 +68,5 @@
   </div>
  */?>
 
-  <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
+  <?php // echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
 </li>

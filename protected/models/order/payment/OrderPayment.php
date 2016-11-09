@@ -25,7 +25,7 @@ class OrderPayment extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'paymentBehavior' => 'frontend.models.order.behaviors.PlatronPaymentBehavior',
+      'paymentBehavior' => 'frontend.models.order.behaviors.AssistPaymentBehavior',
     );
   }
 

@@ -15,54 +15,13 @@ class PaymentController extends FController
     );
   }
 
-  public function actionCheck()
-  {
-    try
-    {
-      $paymentSystem = new PlatronSystem();
-      $paymentSystem->processCheckPayment();
-    }
-    catch(CException $exception)
-    {
-      throw new CHttpException(404, $exception->getMessage());
-    }
-  }
-
-  public function actionResult()
-  {
-    try
-    {
-      $paymentSystem = new PlatronSystem();
-      $paymentSystem->processResultPayment();
-    }
-    catch(CException $exception)
-    {
-      throw new CHttpException(404, $exception->getMessage());
-    }
-  }
-
-  public function actionCapture()
-  {
-    try
-    {
-      $paymentSystem = new PlatronSystem();
-      $paymentSystem->processCapturePayment();
-    }
-    catch(CException $exception)
-    {
-      throw new CHttpException(404, $exception->getMessage());
-    }
-  }
-
   public function actionSuccess()
   {
-    $this->breadcrumbs = array(
-      'Оплата успешно произведена',
-    );
+    $this->breadcrumbs = ['Оплата успешно произведена'];
 
     try
     {
-      $paymentSystem = new PlatronSystem();
+      $paymentSystem = new AssistSystem();
       $paymentSystem->successPaymentResult();
     }
     catch(CException $exception)
@@ -77,13 +36,11 @@ class PaymentController extends FController
 
   public function actionFailure()
   {
-    $this->breadcrumbs = array(
-      'Оплата не произведена',
-    );
+    $this->breadcrumbs = ['Оплата не произведена'];
 
     try
     {
-      $paymentSystem = new PlatronSystem();
+      $paymentSystem = new AssistSystem();
       $error = $paymentSystem->failurePaymentResult();
     }
     catch(CException $exception)

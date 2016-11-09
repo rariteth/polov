@@ -80,6 +80,25 @@ class GlobalConfig
   }
 
   /**
+   * Получение конфигурации сервисов
+   * @return array
+   * @throws CException
+   */
+  public function getServiceConfig($key = null)
+  {
+    $configPath = $this->frontendConfigPath.'/services.php';
+    if( !file_exists($configPath) )
+      throw new CException('Файл конфигурации сервисов не найден');
+
+    $config = require($configPath);
+    if($key === null)
+      return $config;
+    if(!isset($config[$key]))
+      throw new CException("Сервис {$key} не найден в файле конфигурации");
+    return $config[$key];
+  }
+
+  /**
    * @return GlobalConfig
    */
   public static function instance()

@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('frontend.share.components.dao.AbstractDao');
 
 class DaoWarehouse extends AbstractDao
 {
@@ -51,5 +52,11 @@ class DaoWarehouse extends AbstractDao
   public function createWarehousedInsertor()
   {
     return new ManyRecordInserter(self::WAREHOUSE_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
+  }
+
+  public function deleteRemainders($attributes = [])
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    $this->deleteData(self::REMAINDER_TABLE, $criteria);
   }
 }

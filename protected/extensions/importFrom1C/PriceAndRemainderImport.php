@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.helpers.ImportHelper');
+Yii::import('frontend.share.components.dao.DaoWarehouse');
 Yii::import('frontend.extensions.importFrom1C.components.fileProcessor.*');
 Yii::import('frontend.extensions.importFrom1C.components.DataManager');
 Yii::import('frontend.extensions.argillaImport.ImportManager');
@@ -19,6 +20,14 @@ class PriceAndRemainderImport
    */
   public $logger;
 
+  public function clear()
+  {
+    $this->logger->log('Очистка таблицы с отстатками');
+
+    $dao = new DaoWarehouse();
+    $dao->deleteRemainders([]);
+  }
+
   public function run()
   {
     Utils::longLife(60);
@@ -28,7 +37,7 @@ class PriceAndRemainderImport
       $this->logger->startTimer(__CLASS__);
       $this->logger->log('Начало импорта цен и остатков');
 
-      $this->prepareDB();
+      $this->prepareTemporaryDB();
       $this->readXmlData();
       $this->importToArgilla();
 
@@ -45,7 +54,7 @@ class PriceAndRemainderImport
     }
   }
 
-  protected function prepareDB()
+  protected function prepareTemporaryDB()
   {
     Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
 

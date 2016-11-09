@@ -15,6 +15,10 @@ Yii::import('frontend.share.components.productUpdate.*');
  */
 class PriceAndRemainderImportCommand extends LoggingCommand
 {
+  const MODE_CLEAR = 'clear';
+
+  const MODE_REFRESH = 'refresh';
+
   public $loggingEnvironmentsByError = true;
 
   public function behaviors()
@@ -24,12 +28,15 @@ class PriceAndRemainderImportCommand extends LoggingCommand
     );
   }
 
-  public function actionIndex()
+  public function actionIndex($mode = self::MODE_REFRESH)
   {
+    $this->checkMode($mode);
+
     $this->beginTransaction();
     try
     {
-      $this->updatePriceAndRemainder();
+      $clear = $mode == self::MODE_CLEAR;
+      $this->updatePriceAndRemainder($clear);
       $this->updateDumpStatus();
       $this->updateProducts();
     }
@@ -41,10 +48,24 @@ class PriceAndRemainderImportCommand extends LoggingCommand
     $this->commitTransaction();
   }
 
-  protected function updatePriceAndRemainder()
+  protected function checkMode($mode)
+  {
+    $allowedModes = [self::MODE_REFRESH, self::MODE_CLEAR];
+    if( !in_array($mode, $allowedModes) )
+    {
+      echo 'Ошибка. Доступные параметры mode: '.implode(', ', $allowedModes).PHP_EOL;
+      Yii::app()->end(1);
+    }
+  }
+
+  protected function updatePriceAndRemainder($clear)
   {
     $import = new PriceAndRemainderImport();
     $import->logger = $this->logger;
+
+    if( $clear )
+      $import->clear();
+
     $import->run();
   }
 

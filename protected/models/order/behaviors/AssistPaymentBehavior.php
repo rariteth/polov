@@ -41,6 +41,6 @@ class AssistPaymentBehavior extends CModelBehavior
 
   public function isRedirectPayment()
   {
-    return in_array($this->owner->payment_type_id, [OrderPaymentType::E_PAY]);
+    return in_array($this->owner->payment_type_id, [OrderPaymentType::E_PAY_CARD, OrderPaymentType::E_PAY]);
   }
 }

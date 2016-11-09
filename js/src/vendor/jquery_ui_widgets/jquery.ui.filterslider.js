@@ -153,6 +153,8 @@
 
       opt.controls.minInput.val(minValue);
       opt.controls.maxInput.val(maxValue);
+
+      console.log(opt.easing)
     },
 
     _stopSlide: function() {

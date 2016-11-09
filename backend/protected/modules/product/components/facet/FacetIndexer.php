@@ -9,10 +9,10 @@ Yii::import('frontend.share.components.dao.*');
 Yii::import('backend.modules.product.components.facet.*');
 Yii::import('backend.modules.product.components.facet.extended.*');
 Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('frontend.share.components.CurrentTransaction');
 
 /**
  * Class FacetIndexer
- * @mixin CurrentTransactionBehavior
  */
 class FacetIndexer extends CComponent
 {
@@ -34,36 +34,30 @@ class FacetIndexer extends CComponent
 
   private $chunkSize;
 
+  private $transaction;
+
   public function __construct($chunkSize = 25000)
   {
+    $this->transaction = new CurrentTransaction();
     $this->chunkSize = $chunkSize;
     $this->builder = Yii::app()->db->commandBuilder;
     $this->manyRecordInserter = new ManyRecordInserter($this->indexTable, $this->chunkSize, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
     $this->manyRecordInserter->attachEventHandler('onSave', array($this, 'onSaveRecords'));
-
-    $this->attachBehaviors($this->behaviors());
-  }
-
-  public function behaviors()
-  {
-    return array(
-      'currentTransactionBehavior' => array('class' => 'frontend.share.behaviors.CurrentTransactionBehavior')
-    );
   }
 
   public function reindexProducts(array $productIdList = null)
   {
     try
     {
-      $this->beginTransaction();
+      $this->transaction->beginTransaction();
       $this->clearIndexByProductIdList($productIdList);
       $this->index($productIdList);
       $this->manyRecordInserter->save(true);
-      $this->commitTransaction();
+      $this->transaction->commitTransaction();
     }
     catch(Exception $e)
     {
-      $this->rollbackTransaction();
+      $this->transaction->rollbackTransaction();
 
       throw $e;
     }

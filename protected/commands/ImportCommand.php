@@ -26,42 +26,42 @@ Yii::import('frontend.extensions.argillaImport.components.writer.*');
 Yii::import('frontend.share.helpers.DevTool');
 Yii::import('frontend.share.components.dao.*');
 
-class ImportCommand extends LoggingCommand
+class ImportCommand extends AbstractImportCommand
 {
   public $loggingEnvironmentsByError = true;
 
   public function actionIndex($t)
   {
-    switch( mb_strtolower($t) )
+    switch(mb_strtolower($t))
     {
       case 'productscsv':
         $this->importProductsFromCsv();
-      break;
+        break;
 
       case 'offerscsv':
         $this->importOffersFromCsv();
-      break;
+        break;
 
       case 'images':
         $this->importImages();
-      break;
+        break;
 
       case 'news':
         $this->importNews();
-      break;
+        break;
 
       case 'catalog':
         $this->importFrom1C();
-        $this->importFromTempTables();
-      break;
+        //$this->importFromTempTables();
+        break;
 
       case 'simple':
         $this->simpleImport();
-      break;
+        break;
 
       case 'association':
         $this->importAssociation();
-      break;
+        break;
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
@@ -73,16 +73,26 @@ class ImportCommand extends LoggingCommand
   {
     Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
-    $import = new CatalogImport();
-    $import->logger = $this->logger;
-    $import->run();
+    try
+    {
+      $this->transaction->beginTransaction();
+      $import = new CatalogImport();
+      $import->logger = $this->logger;
+      $import->run();
+      $this->transaction->commitTransaction();
+    }
+    catch(Exception $e)
+    {
+      $this->transaction->rollbackTransaction();
+      $this->logger->error('Откат транзакции');
+    }
   }
 
-  protected function importFromTempTables()
-  {
-    $import = new ImportManager(new ImportFromTempTable($this->logger));
-    $import->run();
-  }
+  /*  protected function importFromTempTables()
+    {
+      $import = new ImportManager(new ImportFromTempTable($this->logger));
+      $import->run();
+    }*/
 
   protected function importProductsFromCsv()
   {

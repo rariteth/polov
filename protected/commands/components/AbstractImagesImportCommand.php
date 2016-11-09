@@ -9,7 +9,7 @@
 Yii::import('frontend.extensions.phpthumb.*');
 Yii::import('frontend.extensions.upload.components.*');
 
-class AbstractImagesImportCommand extends LoggingCommand
+class AbstractImagesImportCommand extends AbstractImportCommand
 {
   public $logFileName = 'import_images.log';
 }

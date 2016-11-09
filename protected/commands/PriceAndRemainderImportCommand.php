@@ -11,28 +11,22 @@ Yii::import('backend.components.dumpStatus.*');
 Yii::import('frontend.share.components.productUpdate.*');
 /**
  * Class PriceAndRemainderImportCommand
- * @mixin CurrentTransactionBehavior
  */
-class PriceAndRemainderImportCommand extends LoggingCommand
+class PriceAndRemainderImportCommand extends AbstractImportCommand
 {
   const MODE_CLEAR = 'clear';
 
   const MODE_REFRESH = 'refresh';
 
-  public $loggingEnvironmentsByError = true;
+  public $logFileName = 'price_and_remainder_import.log';
 
-  public function behaviors()
-  {
-    return array(
-      'currentTransactionBehavior' => array('class' => 'frontend.share.behaviors.CurrentTransactionBehavior')
-    );
-  }
+  public $loggingEnvironmentsByError = true;
 
   public function actionIndex($mode = self::MODE_REFRESH)
   {
     $this->checkMode($mode);
 
-    $this->beginTransaction();
+    $this->transaction->beginTransaction();
     try
     {
       $clear = $mode == self::MODE_CLEAR;
@@ -42,10 +36,10 @@ class PriceAndRemainderImportCommand extends LoggingCommand
     }
     catch(Exception $e)
     {
-      $this->rollbackTransaction();
+      $this->transaction->rollbackTransaction();
       throw $e;
     }
-    $this->commitTransaction();
+    $this->transaction->commitTransaction();
   }
 
   protected function checkMode($mode)

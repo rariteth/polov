@@ -5,22 +5,22 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
+Yii::import('frontend.share.components.CurrentTransaction');
 /**
  * Class AbstractImportCommand
- * @mixin CurrentTransactionBehavior
  */
 class AbstractImportCommand extends LoggingCommand
 {
   public $logFileName = 'import.log';
 
-  public function behaviors()
+  /**
+   * @var CurrentTransaction
+   */
+  protected $transaction;
+
+  public function init()
   {
-    return CMap::mergeArray(
-      parent::behaviors(),
-      array(
-        'currentTransactionBehavior' => array('class' => 'frontend.share.behaviors.CurrentTransactionBehavior')
-      )
-    );
+    $this->transaction = new CurrentTransaction();
+    parent::init();
   }
 }

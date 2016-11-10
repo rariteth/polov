@@ -189,14 +189,17 @@
       type: $self.data('type'),
       url: $self.data('ajax-url'),
       data: _parseAjaxOverlayParams($self.data('ajax-params')),
+      timeout: 10000,
 
       success: function(data) {
         $node.find('.js-ajax-data').html(data);
       },
 
-      // TODO: допилить
       error: function(data) {
-        console.log('ERROR!', data);
+        if ( $node.hasClass('delivery-calc-popup') ) {
+          var $errorText = $('<div class="text-container text-center" style="margin-top: 20px"><p>К сожалению, в автоматическом режиме не удалось рассчитать стоимость доставки.</p><p>Позвоните нам по телефону 8 (800) 100-05-03 и мы вам рассчитаем точную стоимость</p></div>');
+          $node.find('.js-ajax-data').html( $errorText );
+        }
       }
     });
   });

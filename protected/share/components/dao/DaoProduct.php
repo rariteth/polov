@@ -89,6 +89,18 @@ class DaoProduct extends AbstractDao
 
   /**
    * @param $data
+   * @param CDbCriteria $criteria
+   *
+   * @return int
+   * @throws CDbException
+   */
+  public function updateProductByCriteria($data, CDbCriteria $criteria)
+  {
+    return $this->updateData(self::PRODUCT_TABLE, $data, $criteria);
+  }
+
+  /**
+   * @param $data
    *
    * @return mixed
    */

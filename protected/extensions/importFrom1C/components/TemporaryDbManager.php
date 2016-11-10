@@ -81,7 +81,7 @@ class TemporaryDbManager
       'delete' => 'TINYINT(1)'
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('id', self::GROUP_TABLE, 'id');
+    $sqlIndex = $this->schema->createIndex('id', self::GROUP_TABLE, 'id', true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('delete', self::GROUP_TABLE, 'delete');
     $this->builder->createSqlCommand($sqlIndex)->execute();
@@ -272,7 +272,7 @@ class TemporaryDbManager
    */
   public function createTmpGroupInsertor()
   {
-    return new ManyRecordInserter(self::GROUP_TABLE, 500);
+    return new ManyRecordInserter(self::GROUP_TABLE, 500, ManyRecordInserter::INSERT_IGNORE_INTO_MODE);
   }
 
   /**

@@ -35,10 +35,8 @@ class DaoOffer extends AbstractDao
     return $this->updateData(self::OFFER_TABLE, $data, $criteria);
   }
 
-  public function updateOfferBySyncId($data, $syncId)
+  public function updateOfferByCriteria($data, CDbCriteria $criteria)
   {
-    $criteria = $this->createCriteriaByAttributes(array('sync_id' => $syncId));
-
     return $this->updateData(self::OFFER_TABLE, $data, $criteria);
   }
 }

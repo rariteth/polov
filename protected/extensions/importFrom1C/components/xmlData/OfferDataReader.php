@@ -25,6 +25,8 @@ class OfferDataReader extends AbstractDataReader
    */
   protected $offerCharacteristicInsertor;
 
+  protected $partitionId;
+
   public function init()
   {
     $this->offerInsertor = $this->dbManager->createTmpOfferInsertor();
@@ -54,18 +56,20 @@ class OfferDataReader extends AbstractDataReader
 
     $items['product_id'] = $productId;
     $items['offer_id'] = $offerId;
+    $items['offer_partition_id'] = $this->partitionId;
 
     $this->offerInsertor->addAttributes($items);
     $this->offerInsertor->save();
 
     //  $details = $this->getDetails($node);
 
+   /* Не используется
     foreach($characteristicsList = $this->getCharacteristics($node) as $characteristics)
     {
       $characteristics['offer_id'] = $offerId;
       $this->offerCharacteristicInsertor->addAttributes($characteristics);
     }
-    $this->offerCharacteristicInsertor->save();
+    $this->offerCharacteristicInsertor->save();*/
 
     foreach($properties = $this->getProperties($node) as $parameter)
     {
@@ -76,9 +80,10 @@ class OfferDataReader extends AbstractDataReader
 
       $this->offerParameterInsertor->addAttributes(array(
         'offer_id' => $offerId,
+        'partition_id' => $this->partitionId,
         'property_id' => Arr::get($parameter, 'id'),
         'property_value' => $value,
-        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|true|false/", $value)
+        'is_last_value' => !preg_match("/\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w\#\w\w\w\w\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w-\w\w\w\w\w\w\w\w\w\w\w\w|true|false/", $value)
       ));
     }
     $this->offerParameterInsertor->save();
@@ -89,6 +94,18 @@ class OfferDataReader extends AbstractDataReader
     $this->offerInsertor->save(true);
     $this->offerParameterInsertor->save(true);
     $this->offerCharacteristicInsertor->save(true);
+  }
+
+  public function readingParentSection($reader)
+  {
+    $items = $reader->extract(array(
+      'id' => 'Ид',
+      'name' => 'Наименование',
+      'partitionId' => 'ИдКаталога',
+      'classId' => 'ИдКлассификатора'
+    ));
+
+    $this->partitionId = $items['id'];
   }
 
   /**

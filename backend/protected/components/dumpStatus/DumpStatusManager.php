@@ -11,7 +11,21 @@ Yii::import('frontend.extensions.argillaImport.components.base.buffer.*');
 
 class DumpStatusManager
 {
+  /**
+   * @var DaoWarehouse
+   */
   protected $daoWarehouse;
+
+  /**
+   * @var DaoOffer
+   */
+  protected $daoOffer;
+
+  /**
+   * @var DaoProduct
+   */
+  protected $daoProduct;
+
   protected $remainderIterator;
 
   protected $availableOffers = array();
@@ -103,6 +117,8 @@ class DumpStatusManager
 
   protected function updateAvailable()
   {
+    $this->updateNoDataOffers();
+
     $this->updateAvailableProducts();
 
     if( !empty($this->availableOffers) )
@@ -154,8 +170,28 @@ class DumpStatusManager
     Yii::app()->db->commandBuilder->createUpdateCommand(DaoProduct::PRODUCT_TABLE, array('dump' => $available), $criteria)->execute();
   }
 
+  protected function updateNoDataOffers()
+  {
+    $allOfferIsList = array_unique(array_merge($this->availableOffers, $this->notAvailableOffers));
+
+    $criteria = new CDbCriteria();
+    $criteria->addNotInCondition('sync_id', $allOfferIsList);
+    $this->daoOffer->updateOfferByCriteria(['dump' => 0], $criteria);
+  }
+
+  protected function updateNoDataProducts()
+  {
+    $allProductIsList = array_unique(array_merge($this->availableProduct, $this->notAvailableProduct));
+
+    $criteria = new CDbCriteria();
+    $criteria->addNotInCondition('sync_id', $allProductIsList);
+    $this->daoProduct->updateProductByCriteria(['dump' => 0], $criteria);
+  }
+
   protected function init()
   {
     $this->daoWarehouse = new DaoWarehouse();
+    $this->daoOffer = new DaoOffer();
+    $this->daoProduct = new DaoProduct();
   }
 }

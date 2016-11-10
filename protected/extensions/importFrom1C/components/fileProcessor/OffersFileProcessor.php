@@ -36,9 +36,9 @@ class OffersFileProcessor extends AbstractFileProcessor
   protected function readData()
   {
     $this->reader->setFilters(array(
-
       new XmlFilter('КоммерческаяИнформация.ПакетПредложений', array($this->catalogStructureDataReader, 'readingOfferParentSection')),
       new XmlFilter('КоммерческаяИнформация.ПакетПредложений', array($this->propertyDataReader, 'readingParentSection')),
+      new XmlFilter('КоммерческаяИнформация.ПакетПредложений', array($this->offerDataReader, 'readingParentSection')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Свойства.Свойство', array($this->propertyDataReader, 'readingProperty')),
       new XmlFilter('КоммерческаяИнформация.Классификатор.Свойства.Свойство.ВариантыЗначений.Справочник', array($this->propertyDataReader, 'readingVariant')),
 

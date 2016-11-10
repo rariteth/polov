@@ -9,6 +9,7 @@
 /**
  * Class OrderPayment
  * @property integer $id
+ * @property string $status
  * @property integer $order_id
  * @property integer $payment_type_id
  * @property string $system_id
@@ -22,6 +23,8 @@
  */
 class OrderPayment extends FActiveRecord
 {
+  const STATUS_SUCCESSFUL = 'successful';
+
   public function behaviors()
   {
     return array(
@@ -78,5 +81,10 @@ class OrderPayment extends FActiveRecord
       'payment_type_id' => 'Метод оплаты',
       'system_payment_type_id' => ''
     ));
+  }
+
+  public function isPayed()
+  {
+    return $this->status == static::STATUS_SUCCESSFUL;
   }
 }

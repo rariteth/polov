@@ -318,7 +318,7 @@
 
   .radio-field {
     position: relative;
-    height: 60px;
+    // height: 60px;
 
     label {
       position: static;
@@ -328,10 +328,21 @@
       }
 
       .js-overlay {
-        @include size(32px);
-        @include position(absolute, 2px -40px null null);
+        @include position(absolute, 2px -30px null null);
+        display: inline-block;
+        vertical-align: middle;
+        @include size(30px);
         font-size: 0;
-        background: url(/i/icon-question.png) no-repeat 50% #dadada;
+
+        &:before {
+          content: '';
+          display: block;
+          @include position(absolute, 50% null null 50%);
+          @include size(20px);
+          margin-top: -10px;
+          margin-left: -10px;
+          background: #dadada url(/i/icon-question.png) no-repeat 50% / auto 10px;
+        }
       }
     }
   }

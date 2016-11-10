@@ -47,7 +47,7 @@ class PayableOrder implements IPayableOrder
    */
   public function getAmount()
   {
-    return $this->order->sum;
+    return $this->order->getTotalSum();
   }
 
   /**

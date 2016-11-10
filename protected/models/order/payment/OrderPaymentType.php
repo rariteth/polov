@@ -21,11 +21,13 @@ class OrderPaymentType extends FActiveRecord
 
   const NON_CASH = 2;
 
-  const E_PAY = 3;
+  const E_PAY_CARD = 3;
 
   const BUY_ON_CREDIT = 4;
 
   const RUSSIAN_STANDARD = 5;
+
+  const E_PAY = 12;
 
   public function defaultScope()
   {

@@ -71,11 +71,11 @@
       <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
   </div>
 
-  <?php if( $data->isCreditAvailable() ) { ?>
-    <div class="product--credit-link">
+  <div class="product--credit-link">
+    <?php if( $data->isCreditAvailable() ) { ?>
       <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
-    </div>
-  <?php } ?>
+    <?php } ?>
+  </div>
 
   <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
   <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>

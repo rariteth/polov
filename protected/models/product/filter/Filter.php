@@ -108,7 +108,7 @@ class Filter extends CComponent
       $filterElement['type'] = $this->defaultElementType;
 
     if( class_exists('FilterElement'.ucfirst($filterElement['type'])) )
-      $filterElement['class'] = 'FilterElement'.$filterElement['type'];
+      $filterElement['class'] = 'FilterElement'.ucfirst($filterElement['type']);
     else
       throw new CHttpException(500, "Не удалось найти класс 'FilterElement{$filterElement['type']}.");
 

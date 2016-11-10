@@ -43,6 +43,7 @@ return array_merge_recursive(array(
     'frontend.models.order.delivery.*',
     'frontend.models.order.paymentSystem.*',
     'frontend.models.order.paymentSystem.platron.*',
+    'frontend.models.order.paymentSystem.assist.*',
     'frontend.models.xml.*',
     'frontend.models.sitemap.*',
     'frontend.models.sitemap.generators.*',

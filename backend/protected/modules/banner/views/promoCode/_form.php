@@ -25,6 +25,37 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'notice'); ?>
 
+    <tr>
+      <th><label class="checkbox">Разделы</label></th>
+      <td>
+        <div class="checkboxes-tree">
+          <div class="spoiler">
+            <span class="spoiler-anchor"></span>
+            <div><label><input type="checkbox" /> Велосипеды</label></div>
+            <div class="spoiler-body">
+              <div class="spoiler">
+                <span class="spoiler-anchor"></span>
+                <div><label><input type="checkbox" /> Горные</label></div>
+                <div class="spoiler-body">
+                  <div><label><input type="checkbox" /> Колеса 26</label></div>
+                  <div><label><input type="checkbox" /> Колеса 27</label></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div><label><input type="checkbox" /> Самокаты</label></div>
+          <div><label><input type="checkbox" /> Туризм</label></div>
+        </div>
+        <script>
+          $(function() {
+            $('.checkboxes-tree .spoiler-anchor').click(function() {
+              $(this).closest('.spoiler').toggleClass('expanded');
+            });
+          });
+        </script>
+      </td>
+    </tr>
+
     <?php echo $form->checkBoxRow($model, 'disposable'); ?>
 
     <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'used', $model->used); ?>

@@ -821,22 +821,34 @@
     }
 
     .product--first-col {
-      flex-shrink: 0;
-      width: 287px;
+      @include flexinline;
 
       @media only screen and (max-width: $small-notebook-width) {
         width: 190px;
       }
 
       .product--icons {
-        margin-top: -10px;
+        margin: 0 35px 0 0;
+
+        .simple-icon {
+          display: block;
+          margin: 0;
+        }
+      }
+    }
+
+    .product--image {
+      width: 260px;
+
+      img {
+        max-width: 100%;
       }
     }
 
     .product--second-col {
       @include flex(1);
       margin-right: 76px;
-      margin-left: 20px;
+      margin-left: 35px;
     }
 
     .product--third-col {
@@ -855,6 +867,10 @@
     .product--article {
       margin-bottom: 1rem;
       text-align: left;
+    }
+
+    .product--gift-link {
+      position: static;
     }
 
     .product-details--description {

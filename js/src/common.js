@@ -189,14 +189,17 @@
       type: $self.data('type'),
       url: $self.data('ajax-url'),
       data: _parseAjaxOverlayParams($self.data('ajax-params')),
+      timeout: 10000,
 
       success: function(data) {
         $node.find('.js-ajax-data').html(data);
       },
 
-      // TODO: допилить
       error: function(data) {
-        console.log('ERROR!', data);
+        if ( $node.hasClass('delivery-calc-popup') ) {
+          var $errorText = $('<div class="text-container text-center" style="margin-top: 20px"><p>К сожалению, в автоматическом режиме не удалось рассчитать стоимость доставки.</p><p>Позвоните нам по телефону 8 (800) 100-05-03 и мы вам рассчитаем точную стоимость</p></div>');
+          $node.find('.js-ajax-data').html( $errorText );
+        }
       }
     });
   });
@@ -228,9 +231,9 @@
 
   $DOCUMENT.on('yiiListViewUpdated', function() {
     var $products = $('#product_list');
-    if ( $products.length ) {
-      $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
-    }
+    // if ( $products.length ) {
+    //   $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
+    // }
 
     $('.js-lazy-load-img').unveil(200);
   });
@@ -626,7 +629,7 @@
     $BODY.removeClass('no-overflow');
   });
 
-  $('.js-collapse-filters').click(function(e) {
+  $BODY.on('click', '.js-collapse-filters', function(e) {
     e.preventDefault();
 
     var $self = $(this);

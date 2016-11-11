@@ -106,25 +106,28 @@
     }
   }
 
+  // UI Slider
+  $ui-slider-handle-width: 36px;
+
   .ui-slider {
-    @include size(100% 6px);
-    margin: auto;
+    height: 6px;
+    margin: auto $ui-slider-handle-width;
     background: $black;
 
     &:before, &:after {
+      @include size($ui-slider-handle-width 6px);
+      @include position(absolute, 0 null null null);
       content: '';
       display: block;
-      @include size(1px 16px);
-      background: #b1b1b1;
-      @include position(absolute, -5px null null null);
+      background: black;
     }
 
     &:before {
-      left: 0;
+      left: -( $ui-slider-handle-width );
     }
 
     &:after {
-      right: 0;
+      right: -( $ui-slider-handle-width );
     }
   }
 
@@ -139,11 +142,13 @@
       @include position(absolute, 0 null null 0);
       content: "";
       background: $blue;
+      margin-left: -36px;
     }
 
     + .ui-slider-handle {
+
       &:before {
-        left: -36px;
+        left: 37px; // магия
         background: $blue;
       }
     }

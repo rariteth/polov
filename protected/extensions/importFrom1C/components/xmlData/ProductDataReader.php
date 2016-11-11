@@ -163,7 +163,7 @@ class ProductDataReader extends AbstractDataReader
       //'image' => 'Картинка',
       'weight' => 'Вес',
     ), $node);
-
+    $items['delete'] = intval($items['delete'] === 'true');
     $items['partition_id'] = $this->partitionId;
 
     $details = $this->getDetails($node);

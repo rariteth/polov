@@ -11,6 +11,8 @@ class WriterReport extends AbstractLogClass
 
   protected $updateRecords = 0;
 
+  protected $deleteRecords = 0;
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
@@ -26,9 +28,15 @@ class WriterReport extends AbstractLogClass
     $this->updateRecords++;
   }
 
+  public function increaseDeleteRecords()
+  {
+    $this->deleteRecords++;
+  }
+
   public function showReport()
   {
     $this->logger->log('Записей сознано: '.$this->addRecords);
     $this->logger->log('Записей обновлено: '.$this->updateRecords);
+    $this->logger->log('Записей удалено: '.$this->deleteRecords);
   }
 }

@@ -15,15 +15,19 @@ class Writer extends AbstractWriter
   protected $legacyProducts;
 
   /**
-   * @var ItemWriter
+   * @var ProductWriter
    */
-  protected $itemWriter;
+  protected $productWriter;
 
   /**
-   * @var ItemUpdater
+   * @var ProductUpdater
    */
-  protected $itemUpdater;
+  protected $productUpdater;
 
+  /**
+   * @var ProductDeleter
+   */
+  protected $productDeleter;
   /**
    * @var WriterReport
    */
@@ -37,11 +41,13 @@ class Writer extends AbstractWriter
   public function init()
   {
     $this->daoProduct = new DaoProduct();
-    $this->itemWriter = new ItemWriter($this->logger);
-    $this->itemWriter->setConfig($this->config);
+    $this->productWriter = new ProductWriter($this->logger);
+    $this->productWriter->setConfig($this->config);
 
-    $this->itemUpdater = new ItemUpdater($this->logger);
-    $this->itemUpdater->setConfig($this->config);
+    $this->productUpdater = new ProductUpdater($this->logger);
+    $this->productUpdater->setConfig($this->config);
+
+    $this->productDeleter = new ProductDeleter($this->logger);
 
     $this->remainderWriter = new RemainderWriter($this->logger);
 
@@ -52,8 +58,8 @@ class Writer extends AbstractWriter
   {
     $this->setLegacyProduct($data);
 
-    $this->itemUpdater->setProductsIdList($this->createProductsIdList($this->legacyProducts));
-    $this->itemUpdater->loadLegacyData();
+    $this->productUpdater->setProductsIdList($this->createProductsIdList($this->legacyProducts));
+    $this->productUpdater->loadLegacyData();
 
     // генерация урлов только для новых продуктов
     return $data;
@@ -65,7 +71,10 @@ class Writer extends AbstractWriter
 
     if( $oldProductData = Arr::get($this->legacyProducts, $uniqueIndex) )
     {
-      $this->updateProduct($itemData, $oldProductData);
+      if( Arr::cut($itemData['product'], 'delete') )
+        $this->deleteProduct($oldProductData);
+      else
+        $this->updateProduct($itemData, $oldProductData);
     }
     else
     {
@@ -77,14 +86,20 @@ class Writer extends AbstractWriter
 
   protected function addProduct($itemData)
   {
-    $this->itemWriter->addNewData($itemData);
+    $this->productWriter->addNewData($itemData);
     $this->report->increaseAddRecords();
   }
 
   protected function updateProduct($newData, $oldProductData)
   {
-    $this->itemUpdater->updateData($newData, $oldProductData);
+    $this->productUpdater->updateData($newData, $oldProductData);
     $this->report->increaseUpdateRecords();
+  }
+
+  protected function deleteProduct($oldProductData)
+  {
+    $this->productDeleter->deleteProductById($oldProductData['id']);
+    $this->report->increaseDeleteRecords();
   }
 
   protected function setLegacyProduct(array $data)

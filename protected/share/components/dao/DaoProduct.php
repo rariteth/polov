@@ -115,4 +115,11 @@ class DaoProduct extends AbstractDao
 
     return $this->count(self::PRODUCT_TABLE, $criteria);
   }
+
+  public function deleteProductsByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->deleteData(self::PRODUCT_TABLE, $criteria);
+  }
 }

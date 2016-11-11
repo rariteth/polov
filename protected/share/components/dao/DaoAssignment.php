@@ -115,6 +115,13 @@ class DaoAssignment extends AbstractDao
     $this->assignments = null;
   }
 
+  public function deleteAssignmentsByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->deleteData(self::PRODUCT_ASSIGNMENT_TABLE, $criteria);
+  }
+
   private function buildCriteria(CDbCriteria $defaultCriteria = null)
   {
     $criteria = new CDbCriteria(array('distinct' => true));

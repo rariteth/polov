@@ -39,4 +39,11 @@ class DaoOffer extends AbstractDao
   {
     return $this->updateData(self::OFFER_TABLE, $data, $criteria);
   }
+
+  public function deleteOffersByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->deleteData(self::OFFER_TABLE, $criteria);
+  }
 }

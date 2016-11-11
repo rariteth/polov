@@ -469,6 +469,36 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->assertEquals('7005', $offerSmall['articul']);
   }
 
+  public function testDeleteProduct()
+  {
+    // before import
+    $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+    $product = $products['00000000-0000-0000-0000-000000001001'];
+    $this->assertEquals('00000000-0000-0000-0000-000000001001', $product['sync_id']);
+    $this->assertEquals('Дуб', $product['name']);
+    $this->assertEquals('', $product['articul']);
+
+    $this->makeImport();
+
+    $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
+    $this->assertTrue(!isset($products['00000000-0000-0000-0000-000000001001']));
+  }
+
+  public function testDeleteOffer()
+  {
+    $offer = new DaoOffer();
+    $offers = $offer->getOffersByAttributes(array(), false, 'id');
+
+    $this->assertTrue(isset($offers['2000']));
+    $this->assertTrue(isset($offers['3000']));
+
+    $this->makeImport();
+
+    $offers = $offer->getOffersByAttributes(array(), false, 'id');
+    $this->assertTrue(!isset($offers['2000']));
+    $this->assertTrue(!isset($offers['3000']));
+  }
+
   public function tearDown()
   {
     parent::tearDown();

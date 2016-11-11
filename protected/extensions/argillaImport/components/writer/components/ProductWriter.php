@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class ItemWriter extends AbstractLogClass
+class ProductWriter extends AbstractLogClass
 {
   /**
    * @var DaoProduct

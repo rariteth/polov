@@ -32,6 +32,11 @@ class TempTableOfferAggregate extends OfferAggregate
       {
         $data[$key][$propertyAttribute] = $value;
       }
+
+      if( $offer['delete'] )
+      {
+        $data[$key]['delete'] = 1;
+      }
     }
 
     return $data;

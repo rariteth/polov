@@ -22,10 +22,17 @@ class OfferWriter extends AbstractLogClass
    */
   protected $config;
 
+  /**
+   * @var OfferDeleter
+   */
+  protected $offerDeleter;
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
     $this->init();
+
+    $this->offerDeleter = new OfferDeleter($logger);
   }
 
   public function setConfig(AbstractWriterConfig $config)
@@ -48,7 +55,10 @@ class OfferWriter extends AbstractLogClass
       }
       else
       {
-        $this->updateOffer($offer, $legacyOffers[$offer['sync_id']]['id']);
+        if( Arr::cut($offer, 'delete') )
+          $this->deleteOffer($legacyOffers[$offer['sync_id']]['id']);
+        else
+          $this->updateOffer($offer, $legacyOffers[$offer['sync_id']]['id']);
       }
     }
   }
@@ -59,6 +69,11 @@ class OfferWriter extends AbstractLogClass
     {
       $this->dao->updateOffer($attributes, $offerId);
     }
+  }
+
+  public function deleteOffer($offerId)
+  {
+    $this->offerDeleter->deleteByOfferId($offerId);
   }
 
   /**

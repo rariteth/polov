@@ -42,4 +42,11 @@ class DaoAssociation extends AbstractDao
   {
     return new ManyRecordInserter(self::ASSOCIATION_TABLE, $insertChunkSize, $mode);
   }
+
+  public function deleteAssociationByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->deleteData(self::ASSOCIATION_TABLE, $criteria);
+  }
 }

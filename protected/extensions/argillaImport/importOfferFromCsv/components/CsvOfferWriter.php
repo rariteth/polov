@@ -29,11 +29,11 @@ class CsvOfferWriter extends Writer
     $this->daoProduct = new DaoProduct();
     $this->assignmentDao = new DaoAssignment();
 
-    $this->itemWriter = new ItemWriter($this->logger);
-    $this->itemWriter->setConfig($this->config);
+    $this->productWriter = new ProductWriter($this->logger);
+    $this->productWriter->setConfig($this->config);
 
-    $this->itemUpdater = new ItemUpdater($this->logger);
-    $this->itemUpdater->setConfig($this->config);
+    $this->productUpdater = new ProductUpdater($this->logger);
+    $this->productUpdater->setConfig($this->config);
 
     $this->report = new WriterReport($this->logger);
 

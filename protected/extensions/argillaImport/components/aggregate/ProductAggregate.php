@@ -18,6 +18,9 @@ class ProductAggregate extends AbstractAggregate
     if( isset($productAttributes['price'], $productAttributes['price_old']) && $productAttributes['price_old'] <= $productAttributes['price'] )
       $productAttributes['price_old'] = 0;
 
+    if( $data['delete'] )
+      $productAttributes['delete'] = 1;
+
     return $productAttributes;
   }
 }

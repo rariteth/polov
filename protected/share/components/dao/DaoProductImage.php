@@ -22,7 +22,6 @@ class DaoProductImage extends AbstractDao
     return $this->getOneRecord(self::PRODUCT_IMAGE_TABLE, $criteria, $useCache);
   }
 
-
   /**
    * @param $attributes
    * @param bool $useCache
@@ -59,5 +58,49 @@ class DaoProductImage extends AbstractDao
   public function insertImage($data)
   {
     return $this->insertData(self::PRODUCT_IMAGE_TABLE, $data);
+  }
+
+  public function deleteByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+     return $this->deleteData(self::PRODUCT_IMAGE_TABLE, $criteria);
+  }
+
+  /**
+   * @param $attributes
+   * @param array $prefixList ('pre', 'big', 'small')
+   *
+   * @return int
+   */
+  public function deleteByAttributesWithFiles($attributes, $prefixList = [])
+  {
+    $images = $this->getImagesByAttributes($attributes);
+
+    $files = [];
+    foreach($images as $imageData)
+    {
+      if( !($image = Arr::get($imageData, 'name')) )
+        continue;
+
+      $files[] = ImportHelper::createPath(GlobalConfig::instance()->rootPath, 'f', 'product', $image);
+      foreach($prefixList as $prefix)
+      {
+        if( empty($prefix) )
+          continue;
+
+        $files[] = ImportHelper::createPath(GlobalConfig::instance()->rootPath, 'f', 'product', $prefix.'_'.$image);
+      }
+    }
+
+    foreach($files as $file)
+    {
+      if( file_exists($file) )
+      {
+        ImportHelper::delete($file);
+      }
+    }
+
+    return $this->deleteByAttributes($attributes);
   }
 }

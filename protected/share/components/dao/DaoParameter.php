@@ -182,7 +182,7 @@ class DaoParameter extends AbstractDao
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
 
-    $this->deleteData(static::PARAMETER_TABLE, $criteria);
+    return $this->deleteData(static::PARAMETER_TABLE, $criteria);
   }
 
   /**

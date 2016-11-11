@@ -21,7 +21,7 @@
     <div class="popup-features-container js-scrollbar">
       <?php foreach($features as $feature) { ?>
       <div class="feature">
-        <div class="feature--icon"><img src="<?php echo $feature->blackImage?>" alt="" /></div>
+        <div class="feature--icon"><img src="<?php echo $feature->image?>" alt="" /></div>
         <div class="feature--text"><?php echo $feature->notice?></div>
       </div>
       <?php } ?>

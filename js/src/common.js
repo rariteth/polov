@@ -629,7 +629,7 @@
     $BODY.removeClass('no-overflow');
   });
 
-  $('.js-collapse-filters').click(function(e) {
+  $BODY.on('click', '.js-collapse-filters', function(e) {
     e.preventDefault();
 
     var $self = $(this);

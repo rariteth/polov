@@ -35,9 +35,8 @@ class OrderWriter
     if( !($order = $repository->getOrderById(($orderId))) )
       throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
 
+    $this->refreshOrderStatus($order, $data);
     $this->refreshOrderItems($order, $data['elements']);
-    $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
-    $order->getStatus()->setStatusForUser(Arr::get($data, 'status_for_user', ''));
     $order->setSum($data['sum']);
 
     $oldOrder = $repository->getOrderById($orderId);
@@ -59,6 +58,9 @@ class OrderWriter
     $products = [];
     foreach($items as $item)
     {
+      if( !$order->isCanceled() && !empty($item['canceled']) )
+        continue;
+
       $product = new Product();
       $product->setName($item['name']);
       $product->setPrice($item['price']);
@@ -70,5 +72,21 @@ class OrderWriter
     }
 
     $order->setProducts($products);
+  }
+
+  protected function refreshOrderStatus(Order $order, $data)
+  {
+    if( Arr::get($data, 'status_for_user', '') == 'Отменен' )
+      $order->cancel();
+    else
+      $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
+
+    if( $data['delete'] == 'true' )
+    {
+      $order->delete();
+      $order->cancel();
+    }
+
+    $order->getStatus()->setStatusForUser(Arr::get($data, 'status_for_user', ''));
   }
 }

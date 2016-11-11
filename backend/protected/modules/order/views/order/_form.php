@@ -54,7 +54,7 @@
 
   <?php echo $form->textRow($model, 'totalSum', array('id' => 'js-total-sum', 'style' => 'font-weight: bolder;'), array('format' => 'price')); ?>
 
-  <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'id')))); ?>
+  <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'position')))); ?>
 
   <?php echo $form->dropDownListRow($model, 'status_export', [
     \argilla\ext\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',

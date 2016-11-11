@@ -175,4 +175,9 @@ class Status implements IStatus
 
     return $this;
   }
+
+  public function setStatusDeleted($status)
+  {
+    $this->deleted = $status;
+  }
 }

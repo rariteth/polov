@@ -63,9 +63,13 @@ class ImportCommand extends AbstractImportCommand
         $this->importAssociation();
         break;
 
+      case 'orders':
+        $this->importOrders();
+        break;
+
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, catalog, productscsv, offerscsv, images, news'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, catalog, productscsv, offerscsv, images, news, orders'.PHP_EOL;
     }
   }
 
@@ -169,6 +173,15 @@ class ImportCommand extends AbstractImportCommand
 
     Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 0')->execute();
     Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 1 WHERE id IN (SELECT src_id FROM `{{association}}` WHERE dst = "BGift")')->execute();
+  }
+
+  protected function importOrders()
+  {
+    Yii::import('frontend.extensions.importFrom1C.OrderImport');
+    Yii::import('frontend.share.components.FileLogManager');
+    $import = new OrderImport();
+    $import->logger = new FileLogManager('import_orders_log.log');
+    $import->run();
   }
 
   protected function simpleImport()

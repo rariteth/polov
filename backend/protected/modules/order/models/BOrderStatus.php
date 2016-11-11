@@ -36,7 +36,8 @@ class BOrderStatus extends BActiveRecord
   public function defaultScope()
   {
     return [
-      'condition' => 'visible = 1'
+      'condition' => 'visible = 1',
+      'order' => 'IF(position = 0, 1, 0), position'
     ];
   }
 

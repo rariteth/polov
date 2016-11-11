@@ -111,13 +111,19 @@ class OrderDataReader extends AbstractDataReader
         if( $childNode->nodeType != XMLReader::ELEMENT )
           continue;
 
-        $elementsList[] = XmlHelper::extract([
+        $element = XmlHelper::extract([
           'id' => 'Ид',
           'name' => 'Наименование',
           'price' => 'Цена',
           'amount' => 'Количество',
           'sum' => 'Сумма',
         ], $childNode);
+
+        $elementProperties = $this->getProperties($childNode);
+        if( Arr::get($elementProperties, 'Отменено') === 'true' )
+          $element['canceled'] = 1;
+
+        $elementsList[] = $element;
       }
     }
 

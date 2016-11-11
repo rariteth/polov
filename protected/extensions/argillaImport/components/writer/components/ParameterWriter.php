@@ -54,7 +54,6 @@ class ParameterWriter extends AbstractLogClass
     if( !($assignment = Arr::reset($assignments)) )
       return;
 
-
     $this->assignment = $assignment;
 
     /**

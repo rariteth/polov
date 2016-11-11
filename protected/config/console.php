@@ -7,7 +7,7 @@ $globalConfig = GlobalConfig::instance();
 $config = array(
   'basePath' => $globalConfig->frontendPath,
   'name' => 'Console Application',
-  'preload' => array('log'),
+  'preload' => array('log', 'eventManager'),
 
   'aliases' => array(
     'backend' => $globalConfig->backendPath,
@@ -20,8 +20,8 @@ $config = array(
   ),
 
   'components' => array(
-      'db' => require($globalConfig->frontendConfigPath.'/db.php'
-    ),
+    'db' => require($globalConfig->frontendConfigPath.'/db.php'),
+
     'log' => array(
       'class' => 'CLogRouter',
       'routes' => array(
@@ -31,6 +31,7 @@ $config = array(
         ),
       ),
     ),
+
     'format' => array(
       'class' => 'SFormatter',
       'datetimeFormat' => 'd.m.Y H:i:s',
@@ -42,7 +43,12 @@ $config = array(
         'thousandSeparator' => ' '
       )
     ),
+
+    'eventManager' => [
+      'class' => 'frontend.components.event.EventManager',
+    ],
   ),
+
   'params' => array(
     'mode' => 'console'
   )

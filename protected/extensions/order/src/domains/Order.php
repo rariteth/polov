@@ -38,4 +38,19 @@ class Order extends \argilla\ext\order\entity\Order
   {
     return $this->setType($type)->setExternalId($id);
   }
+
+  public function isCanceled()
+  {
+    return $this->getStatus()->getId() == Status::ORDER_STATUS_CANCEL;
+  }
+
+  public function delete()
+  {
+    $this->getStatus()->setStatusDeleted(1);
+  }
+
+  public function cancel()
+  {
+    $this->getStatus()->setId(Status::ORDER_STATUS_CANCEL);
+  }
 }

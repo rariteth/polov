@@ -36,4 +36,9 @@ interface IStatus
    * @return boolean
    */
   public function isDeleted();
+
+  /**
+   * @param boolean
+   */
+  public function setStatusDeleted($status);
 }

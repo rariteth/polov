@@ -1,10 +1,10 @@
 <?php
-
-use League\Event\Emitter;
-
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
+Yii::import('frontend.components.event.listeners.*');
+use League\Event\Emitter;
+
 class EventManager extends CApplicationComponent
 {
   const CONTROLLER_BEFORE_RENDER = 'controller.beforeRender';

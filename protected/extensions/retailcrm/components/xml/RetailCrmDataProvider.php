@@ -75,7 +75,7 @@ class RetailCrmDataProvider
             array_pop($parentIdElements);
             if( !empty($parentIdElements) )
             {
-              $categories[$id]['parent'] = $id = implode('_', $parentIdElements);
+              $categories[$id]['parent'] = implode('_', $parentIdElements);
             }
           }
         }

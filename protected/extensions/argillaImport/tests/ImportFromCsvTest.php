@@ -194,11 +194,11 @@ class ImportFromCsvTest extends CDbTestCase
   public function testMultiSection()
   {
     $products = $this->daoProduct->getProductsByAttributes(array(), false, 'id');
-    unset($products['1000']);
+    unset($products['1000'], $products['2000'], $products['3000']);
     $this->assertEmpty($products);
 
     $assignmentsScooter = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
-    unset($assignmentsScooter['1000']);
+    unset($assignmentsScooter['1000'], $assignmentsScooter['2000']);
     $this->assertEmpty($assignmentsScooter);
 
     $this->makeImport();

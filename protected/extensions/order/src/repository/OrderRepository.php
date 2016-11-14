@@ -10,6 +10,8 @@ namespace argilla\ext\order\repository;
 use argilla\ext\order\domains\Buyer;
 use argilla\ext\order\domains\Delivery;
 use argilla\ext\order\domains\Order;
+use argilla\ext\order\domains\Payment;
+use argilla\ext\order\domains\PaymentType;
 use argilla\ext\order\domains\Product;
 use argilla\ext\order\domains\Status;
 use argilla\ext\order\interfaces\IOrder;
@@ -92,6 +94,17 @@ class OrderRepository implements IOrderRepository
     $delivery->setAddress($deliveryData['address']);
     $delivery->setSum($deliveryData['delivery_price']);
     $order->setDelivery($delivery);
+
+    $payment = new Payment();
+    if( $paymentData = $this->daoOrder->getOrderPaymentByAttributes(['order_id' => $orderData['id']]) )
+    {
+      $payment->setTypeId($paymentData['payment_type_id']);
+
+      $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
+      $payment->setName($paymentTypesData[$paymentData['payment_type_id']]);
+    }
+
+    $order->setPayment($payment);
 
     foreach($this->getProducts($orderId) as $product)
     {

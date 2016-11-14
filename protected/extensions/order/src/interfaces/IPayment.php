@@ -7,10 +7,9 @@ namespace argilla\ext\order\interfaces;
  */
 interface IPayment
 {
-  /**
-   * @return IPaymentType
-   */
-  public function getType();
+  public function getTypeId();
+
+  public function getName();
 
   public function getSystem();
 

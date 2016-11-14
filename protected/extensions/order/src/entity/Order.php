@@ -7,10 +7,12 @@
  */
 namespace argilla\ext\order\entity;
 
+use argilla\ext\order\domains\Payment;
 use argilla\ext\order\factory\ConfigurationTrait;
 use argilla\ext\order\interfaces\IBuyer;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
+use argilla\ext\order\interfaces\IPayment;
 use argilla\ext\order\interfaces\IProduct;
 use argilla\ext\order\interfaces\IStatus;
 
@@ -51,6 +53,9 @@ class Order implements IOrder
 
   /** @var IDelivery */
   protected $delivery;
+
+  /** @var IPayment */
+  protected $payment;
 
   /** @var IStatus */
   protected $status;
@@ -221,6 +226,22 @@ class Order implements IOrder
     $this->delivery = $delivery;
 
     return $this;
+  }
+
+  /**
+   * @return Payment
+   */
+  public function getPayment()
+  {
+    return $this->payment;
+  }
+
+  /**
+   * @param IPayment $payment
+   */
+  public function setPayment(IPayment $payment)
+  {
+    $this->payment = $payment;
   }
 
   /**

@@ -112,9 +112,6 @@ class OrderController extends FController
       $orderForm->sendNotification($orderForm->model->email);
       $this->basket->clear();
 
-      //Обработка контроллера может быть прервана в событии
-      //Yii::app()->eventsManager->raiseEvent(ArgillaEvents::ORDER_SUCCESS, new EventOrder($orderForm->model));
-
       echo CJSON::encode(array(
         'status' => 'ok',
         'redirect' => $orderForm->getSuccessUrl(),

@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.ManyRecordInserter');
+
 class DaoOrder extends AbstractDao
 {
   const ORDER_TABLE = '{{order}}';
@@ -51,6 +53,13 @@ class DaoOrder extends AbstractDao
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+  public function getOrderPaymentByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes, $useCache = false);
+
+    return $this->getOneRecord(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache);
   }
 
   public function getOrderPaymentsByAttributes($attributes, $useCache = false, $indexBy = null)

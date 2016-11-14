@@ -13,7 +13,7 @@ class CreditController extends FController
 {
   public function actionIndex($creditSystemType, $encryptedOrderId)
   {
-    echo Utils::encrypt('117');
+    //echo Utils::encrypt('117');
 
     try
     {

@@ -15,8 +15,6 @@ Yii::import('frontend.extensions.creditSystem.CreditSystem');
  */
 class CreditSystemFactory
 {
-
-
   /**
    * @param string $type
    *

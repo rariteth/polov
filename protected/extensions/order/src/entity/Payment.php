@@ -6,38 +6,52 @@ namespace argilla\ext\order\entity;
 
 use argilla\ext\order\factory\ConfigurationTrait;
 use argilla\ext\order\interfaces\IPayment;
-use argilla\ext\order\interfaces\IPaymentType;
 
 class Payment implements IPayment
 {
   use ConfigurationTrait;
 
-  /** @var  IPaymentType */
-  protected $type;
+  /** @var integer */
+  protected $typeId;
 
-  /** @var  string */
+  /** @var string */
+  protected $name;
+
+  /** @var string */
   protected $system;
 
-  /** @var  string */
+  /** @var string */
   protected $status;
 
   /**
-   * @return int
+   * @param integer $typeId
    */
-  public function getType()
+  public function setTypeId($typeId)
   {
-    return $this->type;
+    $this->typeId = $typeId;
   }
 
   /**
-   * @param IPaymentType $type
-   * @return Payment
+   * @return integer $typeId
    */
-  public function setType(IPaymentType $type)
+  public function getTypeId()
   {
-    $this->type = $type;
+    return $this->typeId;
+  }
 
-    return $this;
+  /**
+   * @param string $name
+   */
+  public function setName($name)
+  {
+    $this->name = $name;
+  }
+  /**
+   * @return string $name
+   */
+  public function getName()
+  {
+    return $this->name;
   }
 
   /**

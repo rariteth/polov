@@ -11,6 +11,8 @@ class CreditSystem
 
   const RUSSIAN_STANDARD = 'russian_standard';
 
+  const DIRECT_CREDIT = 'direct_credit';
+
   public function init()
   {
 

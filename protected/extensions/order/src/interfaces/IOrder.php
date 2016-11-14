@@ -35,6 +35,11 @@ interface IOrder
   public function getDelivery();
 
   /**
+   * @return IPayment
+   */
+  public function getPayment();
+
+  /**
    * @return IBuyer
    */
   public function getBuyer();

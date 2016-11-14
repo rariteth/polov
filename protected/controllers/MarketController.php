@@ -105,11 +105,16 @@ class MarketController extends FController
     $repository = new OrderCommandRepository(new OrderDataMapper());
     $service = new \argilla\ext\order\services\YandexMarketOrderService($request->getOrder(), $repository);
 
-    $order = $service->getOrder();
-    if(!$repository->getOrderByCondition("type = 'market' and external_id = :id", [':id' => $order->getExternalId()]))
+    $order = $repository->getOrderByCondition("type = 'market' and external_id = :id", [':id' => $request->getOrder()->getId()]);
+    if(!$order)
       $order = $repository->createOrder($service->getOrder());
+    if($buyer = $request->getOrder()->getBuyer())
+      $order->setBuyer(\argilla\ext\order\factory\YandexMarketFactory::createBuyer($buyer));
+    if($delivery = $request->getOrder()->getDelivery())
+      $order->setDelivery(\argilla\ext\order\factory\YandexMarketFactory::createDelivery($delivery));
 
     $order->getStatus()->setStatusExport(\argilla\ext\order\domains\Status::EXPORT_STATUS_WAITING);
     $repository->updateOrder($order);
+    return true;
   }
 }

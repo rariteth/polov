@@ -22,7 +22,7 @@ class CreditSystemEventHandler extends \League\Event\AbstractListener
     if( $controller->route !== 'order/thirdStep' )
       return;
 
-    if( !($orderId = Yii::app()->session['orderId']) )
+    if( !($orderId = Arr::get($param->params['data'], 'orderId')) )
       throw new RuntimeException('Не задан номер заказа');
 
     $orderRepository = new OrderRepository();

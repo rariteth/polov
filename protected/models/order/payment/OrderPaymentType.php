@@ -27,6 +27,8 @@ class OrderPaymentType extends FActiveRecord
 
   const RUSSIAN_STANDARD = 5;
 
+  const DIRECT_CREDIT = 7;
+
   const E_PAY = 12;
 
   public function defaultScope()

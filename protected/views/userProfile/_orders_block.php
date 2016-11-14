@@ -9,12 +9,15 @@
   </div>
   <div class="order--body">
     <div class="inner">
-      <div class="m3">Оплачен: <?php echo $data->payment->isPayed() ? 'Да' : 'Нет'?></div>
+      <?php if(isset($data->delivery->deliveryType->name)) { ?>
       <div class="m3">Доставка: (<?php echo $data->delivery->deliveryType->name ?>)</div>
+      <?php } ?>
       <?php if( PriceHelper::isNotEmpty($data->deliveryPrice) ) {?>
         <div class="m3">Стоимость доставки: <?php echo PriceHelper::price($data->deliveryPrice, ' руб.');?></div>
       <?php }?>
+      <?php if(isset($data->payment->paymentType->name)) { ?>
       <div class="m3">Способ оплаты: <?php echo $data->payment->paymentType->name ?></div>
+      <?php } ?>
       <div class="m3">Статус: <?php echo $data->status?></div>
     </div>
     <table class="order--table">

@@ -1,7 +1,7 @@
 <?php
   /**
-  * @var BBuyCheaperFormController $this
-  * @var BBuyCheaperForm $model
+  * @var BBuyCheaperController $this
+  * @var BBuyCheaper $model
   */
   Yii::app()->breadcrumbs->show();
 

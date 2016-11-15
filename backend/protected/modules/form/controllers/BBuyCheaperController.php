@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class BWaitIncomingFormController extends BController
+class BBuyCheaperController extends BController
 {
-  public $position = 30;
+  public $name = 'Купить дешевле';
 
-  public $name = 'Ждут поступления';
+  public $modelClass = 'BBuyCheaper';
 
-  public $modelClass = 'BWaitIncomingForm';
+  public $position = 40;
 }

@@ -4,16 +4,21 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
- *
- * @method static BBuyCheaperForm model(string $class = __CLASS__)
- *
+
+ * @method static BBuyCheaper model(string $class = __CLASS__)
+
  * @property string $id
  * @property string $phone
  * @property string $date
  * @property string $notice
  */
-class BBuyCheaperForm extends BActiveRecord
+class BBuyCheaper extends BActiveRecord
 {
+  public function tableName()
+  {
+    return '{{buy_cheaper_form}}';
+  }
+
   public function behaviors()
   {
     return array(

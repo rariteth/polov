@@ -1,7 +1,7 @@
 <?php
 /**
- * @var BBuyCheaperFormController $this
- * @var BBuyCheaperForm $model
+ * @var BWaitIncomingController $this
+ * @var BWaitIncoming $model
  * @var BActiveForm $form
 */
 ?>
@@ -19,11 +19,15 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <table class="detail-view table table-striped table-bordered">
   <tbody>
 
-    <?php echo $form->textFieldRow($model, 'phone'); ?>
+  <?php if( $this->isUpdate() ) echo $form->dateTextRow($model, 'date'); ?>
 
-    <?php if( $this->isUpdate() ) echo $form->dateTextRow($model, 'date'); ?>
+    <?php echo $form->textFieldRow($model, 'name'); ?>
 
-    <?php echo $form->textAreaRow($model, 'notice'); ?>
+    <?php echo $form->textFieldRow($model, 'email'); ?>
+
+    <?php echo $form->textFieldRow($model, 'product_name'); ?>
+
+    <?php echo $form->textAreaRow($model, 'result'); ?>
 
   </tbody>
 </table>

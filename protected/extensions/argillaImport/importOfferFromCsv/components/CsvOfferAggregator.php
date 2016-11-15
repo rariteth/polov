@@ -41,10 +41,9 @@ class CsvOfferAggregator extends AbstractAggregator
   public function collectData(AggregatorContainer $container)
   {
     $data = $container->getRawData();
-
-    $idList = explode('#', $data[$this->config->getGroupBy()]);
-    $data['productSyncId'] = Arr::get($idList, 0);
-    $data['offerSyncId'] = Arr::get($idList, 1);
+    $offerId = $data[$this->config->getGroupBy()];
+    $data['productSyncId'] =  Arr::get(explode('#', $offerId), 0);
+    $data['offerSyncId'] = $offerId;
 
     $this->groupCollector->check($data);
   }

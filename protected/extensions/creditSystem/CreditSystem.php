@@ -11,9 +11,21 @@ class CreditSystem
 
   const RUSSIAN_STANDARD = 'russian_standard';
 
+  const DIRECT_CREDIT = 'direct_credit';
+
   public function init()
   {
 
+  }
+
+  public static function getUrlList($orderId)
+  {
+    $list = [];
+    $list['Оформить кредит через систему "КупиВкредит"'] =  Yii::app()->credit->createUrl(CreditSystem::BUY_ON_CREDIT, $orderId, true);
+    $list['Оформить кредит через систему "Директ Кредит"'] =  Yii::app()->credit->createUrl(CreditSystem::DIRECT_CREDIT, $orderId, true);
+    $list['Оформить кредит в банке "Русский Стандарт"'] =  Yii::app()->credit->createUrl(CreditSystem::RUSSIAN_STANDARD, $orderId, true);
+
+    return $list;
   }
 
   /**

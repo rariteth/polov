@@ -13,8 +13,6 @@ class CreditController extends FController
 {
   public function actionIndex($creditSystemType, $encryptedOrderId)
   {
-    echo Utils::encrypt('117');
-
     try
     {
       if( !($orderId = Utils::decrypt($encryptedOrderId)) )
@@ -32,6 +30,6 @@ class CreditController extends FController
       $name = '';
     }
 
-    $this->render('frontend.extensions.creditSystem.view', ['name' => $name, 'content' => $content]);
+    $this->render('frontend.extensions.creditSystem.views.view', ['name' => $name, 'content' => $content]);
   }
 }

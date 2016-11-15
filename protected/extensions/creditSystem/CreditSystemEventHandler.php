@@ -5,22 +5,51 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class CreditSystemEventHandler
+Yii::import('frontend.extensions.creditSystem.CreditSystem');
+Yii::import('frontend.extensions.creditSystem.components.base.*');
+
+use argilla\ext\order\repository\OrderRepository;
+
+class CreditSystemEventHandler extends \League\Event\AbstractListener
 {
-  public static function doRedirectAfterSuccessOrder(EventOrder $event)
+  /**
+   * @param \League\Event\EventInterface $event
+   * @param \CEvent $param
+   */
+  public function handle(\League\Event\EventInterface $event, $param = null)
   {
-    $order = $event->getOrder();
+    $controller = $param->sender;
+    if( $controller->route !== 'order/thirdStep' )
+      return;
 
-    if( $order->payment->isCredit() )
+    if( !($orderId = Arr::get($param->params['data'], 'orderId')) )
+      throw new RuntimeException('Не задан номер заказа');
+
+    $orderRepository = new OrderRepository();
+    if( !($order = $orderRepository->getOrderById($orderId)) )
+      throw new RuntimeException('Не удалось найти заказ с номером '.$orderId);
+
+    if( !$order->getPayment()->isCredit() )
+      return;
+
+    switch($order->getPayment()->getTypeId())
     {
-      $redirectUrl = Yii::app()->credit->createUrl($order->payment->getPaymentTypeName(), $order->id);
+      case \argilla\ext\order\domains\Payment::BUY_ON_CREDIT:
+        $creditSystem = CreditSystem::BUY_ON_CREDIT;
+      break;
 
-      echo CJSON::encode(array(
-        'status' => 'ok',
-        'redirect' => $redirectUrl,
-      ));
+      case \argilla\ext\order\domains\Payment::RUSSIAN_STANDARD:
+        $creditSystem = CreditSystem::RUSSIAN_STANDARD;
+      break;
 
-      Yii::app()->end();
+      case \argilla\ext\order\domains\Payment::DIRECT_CREDIT:
+        $creditSystem = CreditSystem::DIRECT_CREDIT;
+      break;
     }
+
+    $factory = new CreditSystemFactory();
+    $creditSystem = $factory->create($creditSystem);
+    $creditSystem->setOrder(new PayableOrder($orderId));
+    $creditSystem->render();
   }
 }

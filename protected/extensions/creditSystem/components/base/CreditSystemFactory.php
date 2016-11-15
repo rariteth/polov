@@ -8,6 +8,7 @@
 Yii::import('frontend.extensions.creditSystem.components.*');
 Yii::import('frontend.extensions.creditSystem.components.base.*');
 Yii::import('frontend.extensions.creditSystem.components.buyOnCreditSystem.*');
+Yii::import('frontend.extensions.creditSystem.components.directCreditSystem.*');
 Yii::import('frontend.extensions.creditSystem.components.russianStandardCreditSystem.*');
 Yii::import('frontend.extensions.creditSystem.CreditSystem');
 /**
@@ -15,8 +16,6 @@ Yii::import('frontend.extensions.creditSystem.CreditSystem');
  */
 class CreditSystemFactory
 {
-
-
   /**
    * @param string $type
    *
@@ -34,6 +33,11 @@ class CreditSystemFactory
       case CreditSystem::RUSSIAN_STANDARD:
         $creditSystem = new RussianStandardCreditSystem();
         $creditSystem->setConfig(new RussianStandardConfig('rscredit.php'));
+        break;
+
+      case CreditSystem::DIRECT_CREDIT:
+        $creditSystem = new DirectCreditSystem();
+        $creditSystem->setConfig(new DirectCreditConfig('dcredit.php'));
         break;
 
       default:

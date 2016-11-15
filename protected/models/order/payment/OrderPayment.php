@@ -53,18 +53,7 @@ class OrderPayment extends FActiveRecord
     if( !isset($this->paymentType) )
       return false;
 
-    return in_array($this->payment_type_id, [OrderPaymentType::RUSSIAN_STANDARD, OrderPaymentType::BUY_ON_CREDIT ]);
-  }
-
-  public function getPaymentTypeName()
-  {
-    if( $this->payment_type_id == OrderPaymentType::RUSSIAN_STANDARD )
-      return CreditSystem::RUSSIAN_STANDARD;
-
-    if( $this->payment_type_id == OrderPaymentType::BUY_ON_CREDIT )
-      return CreditSystem::BUY_ON_CREDIT;
-
-    return null;
+    return in_array($this->payment_type_id, [OrderPaymentType::RUSSIAN_STANDARD, OrderPaymentType::BUY_ON_CREDIT, OrderPaymentType::DIRECT_CREDIT]);
   }
 
   protected function beforeSave()

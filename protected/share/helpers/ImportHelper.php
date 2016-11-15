@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.helpers.Arr');
+/**
+ * Class ImportHelper
+ */
 class ImportHelper
 {
   private static $urlCache;

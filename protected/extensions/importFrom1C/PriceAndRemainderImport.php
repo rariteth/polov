@@ -13,7 +13,7 @@ Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.argillaImport.importFromFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromFromTempTable.config.*');
 
-class PriceAndRemainderImport
+class PriceAndRemainderImport extends CComponent
 {
   /**
    * @var FileLogManager
@@ -54,6 +54,11 @@ class PriceAndRemainderImport
     }
   }
 
+  public function onFilesRemoved($event)
+  {
+    $this->raiseEvent('onFilesRemoved', $event);
+  }
+
   protected function prepareTemporaryDB()
   {
     Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
@@ -71,7 +76,10 @@ class PriceAndRemainderImport
     $fileProcessor->path = 'f/1c_exchange/1c_prices';
     $fileProcessor->workDir = 'f/import_from_1c/price_temp';
     $fileProcessor->backupPath = 'f/import_from_1c/price_backup';
+    $fileProcessor->attachEventHandler('onFilesRemoved', [$this, 'onFilesRemoved']);
     $fileProcessor->process();
+
+
     $this->logger->log('Завершение обработка xml данных', true, true);
   }
 
@@ -82,4 +90,6 @@ class PriceAndRemainderImport
     $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
     $importManager->run();
   }
+
+
 }

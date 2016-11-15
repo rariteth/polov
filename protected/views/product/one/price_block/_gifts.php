@@ -7,7 +7,7 @@
  */
 ?>
 <?php if ( $model->getGifts() ) { ?>
-  <a href="#gift-popup" class="green s14 bb gift-link js-gift-link">+ подарок на <?php echo PriceHelper::price($model->getGiftPrice(), ' руб.');?></a>
+  <a href="#gift-popup" class="s16 bb blue gift-link js-gift-link">+ подарок на <?php echo PriceHelper::price($model->getGiftPrice(), ' руб.');?></a>
   <div class="gift-popup" id="gift-popup">
     <span class="popup--close js-gift-popup-close"></span>
 

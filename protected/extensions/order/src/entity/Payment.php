@@ -11,6 +11,9 @@ class Payment implements IPayment
 {
   use ConfigurationTrait;
 
+  /** @var  integer */
+  protected $id;
+
   /** @var integer */
   protected $typeId;
 
@@ -22,6 +25,24 @@ class Payment implements IPayment
 
   /** @var string */
   protected $status;
+
+  /**
+   * @param $id
+   * @return $this
+   */
+  public function setId($id)
+  {
+    $this->id = (int) $id;
+    return $this;
+  }
+
+  /**
+   * @return int
+   */
+  public function getId()
+  {
+    return $this->id;
+  }
 
   /**
    * @param integer $typeId

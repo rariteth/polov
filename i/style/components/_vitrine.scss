@@ -1845,37 +1845,45 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
 
   .feature,
   .feature-dummy {
-    width: 16.6%;
+    width: 25%;
     @include borderbox;
     padding-right: 40px;
 
     @media only screen and (max-width: $small-notebook-width) {
-      width: 20%;
+      width: 33.33%;
       padding-right: 30px;
     }
 
     @media only screen and (max-width: $tablet-width) {
-      width: 25%;
-      padding-right: 40px;
-    }
-
-    @media only screen and (max-width: $small-mobile-width) {
       width: 50%;
-      padding-right: 10px;
+      padding-right: 40px;
 
       &:nth-child(even) {
         padding-right: 0;
         padding-left: 10px;
       }
     }
+
+    @media only screen and (max-width: $small-mobile-width) {
+      width: 100%;
+      padding-right: 0;
+    }
+  }
+
+  .feature-dummy {
+    height: 0;
   }
 
   .feature {
+    display: inline-flex;
+    align-items: center;
     margin-bottom: 35px;
   }
 
   .feature--icon {
     margin-bottom: 5px;
+    margin-right: 1rem;
+    flex-shrink: 0;
   }
 
   .feature--caption {
@@ -1883,7 +1891,8 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     font-weight: bold;
     line-height: 1.2;
     text-transform: uppercase;
-    color: $blue;
+    margin-bottom: .5rem;
+    // color: $blue;
   }
 
   .feature--text {

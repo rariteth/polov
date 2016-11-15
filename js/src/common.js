@@ -610,6 +610,13 @@
     $BODY.removeClass('no-overflow');
   }).trigger('updateSelectionFilter');
 
+  $BODY.on('click', '.filter-item label', function(e) {
+    if ( $.isMouseLoaderActive() ) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+
   // Показ попапа с фильтрами на мобильных
   $BODY.on('click', '.js-mobile-filters-link', function(e) {
     e.preventDefault();

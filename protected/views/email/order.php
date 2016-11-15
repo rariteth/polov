@@ -85,8 +85,13 @@
   <?php }?>
 
   <?php if( $creditUrlList = CreditSystem::getUrlList($model->id) ) {?>
-    <?php foreach($creditUrlList as $name => $url) {?>
-      <div>"<?php echo CHtml::link($name, $url, ['target' => '_blank']);?>"</div>
-    <?php }?>
+    <div style="text-align: center; font-weight: bold; padding-bottom: 20px; font-size: 16px; line-height: 1.2; padding-top: 20px">
+      Оформить кредит через систему:
+    </div>
+    <div style="text-align: center">
+      <?php foreach($creditUrlList as $name => $url) {?>
+        <?php echo CHtml::link($name, $url, ['target' => '_blank', 'style' => 'background: #89b900; color: #fff; padding: 10px 20px; font-dize: 18px; text-decoration: none; margin: 0 20px']);?>
+      <?php }?>
+    </div>
   <?php }?>
 </div>

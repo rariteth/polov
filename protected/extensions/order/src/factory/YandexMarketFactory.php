@@ -7,6 +7,7 @@ namespace argilla\ext\order\factory;
 
 use argilla\ext\order\domains\Delivery;
 use argilla\ext\order\domains\Buyer;
+use argilla\ext\order\domains\Payment;
 use argilla\ext\order\domains\Status;
 use argilla\ext\order\domains\Product;
 use argilla\ext\order\domains\Order;
@@ -15,6 +16,7 @@ use Yandex\Market\Partner\Models\Buyer as MarketBuyer;
 use Yandex\Market\Partner\Models\Delivery as MarketDelivery;
 use Yandex\Market\Partner\Models\Item as MarketItem;
 use Yandex\Market\Partner\Models\Order as MarketOrder;
+use Yandex\Market\Partner\PartnerClient;
 
 class YandexMarketFactory
 {
@@ -30,6 +32,11 @@ class YandexMarketFactory
   public static function createDelivery(MarketDelivery $delivery)
   {
     $model = new Delivery();
+    if($delivery->getType() === PartnerClient::DELIVERY_TYPE_PICKUP)
+    {
+      $model->setSum(0)->setTypeId(Delivery::TYPE_SELF);
+      return $model;
+    }
     $model->setTypeId(Delivery::TYPE_MOSCOW);
     $model->setSum($delivery->getPrice());
 
@@ -50,6 +57,18 @@ class YandexMarketFactory
     $address = join('', $address);
     $model->setAddress($address);
     return $model;
+  }
+
+  public static function createPayment($method)
+  {
+    if($method == PartnerClient::PAYMENT_METHOD_CARD_ON_DELIVERY)
+      return Payment::createFromArray(['typeId' => Payment::TYPE_CARD_ON_DELIVERY]);
+    if($method == PartnerClient::PAYMENT_METHOD_CASH_ON_DELIVERY)
+      return Payment::createFromArray(['typeId' => Payment::TYPE_CASH]);
+    if($method == PartnerClient::PAYMENT_METHOD_YANDEX)
+      return Payment::createFromArray(['typeId' => Payment::TYPE_ECASH]);
+
+    return Payment::createFromArray(['typeId' => Payment::TYPE_CASH]);
   }
 
   public static function createStatus()
@@ -84,6 +103,8 @@ class YandexMarketFactory
       $model->setDelivery(static::createDelivery($order->getDelivery()));
     if($order->getBuyer())
       $model->setBuyer(static::createBuyer($order->getBuyer()));
+    if($order->getPaymentMethod())
+      $model->setPayment(static::createPayment($order->getPaymentMethod()));
 
     foreach($order->getItems() as $item)
       $model->addProduct(static::createItem($item));

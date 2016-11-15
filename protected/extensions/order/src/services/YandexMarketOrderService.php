@@ -4,6 +4,7 @@
  */
 namespace argilla\ext\order\services;
 
+use argilla\ext\order\domains\Payment;
 use argilla\ext\order\factory\YandexMarketFactory;
 use Yandex\Market\Partner\Models\Order;
 
@@ -66,6 +67,11 @@ class YandexMarketOrderService
       $order->setDelivery($this->getOrderDelivery());
     if(!empty($this->order->getBuyer()))
       $order->setBuyer($this->getOrderBuyer());
+
+    if(!empty($this->order->getPaymentMethod()))
+      $order->setPayment(YandexMarketFactory::createPayment($this->order->getPaymentMethod()));
+    else
+      $order->setPayment(YandexMarketFactory::createPayment(['typeId' => Payment::TYPE_CASH]));
 
     $order->setProducts($this->getOrderProducts());
     $order->calcSum();

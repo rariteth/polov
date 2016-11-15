@@ -70,18 +70,18 @@ class ProductOfferParametersBehavior extends CModelBehavior
   {
     $name = array();
 
-    if( $sizeProducerBike = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
+    if( $sizeProducerBike = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name') )
     {
       $name[0] = $sizeProducerBike;
     }
 
     if( empty($name[0]) )
     {
-      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name');
     }
     else
     {
-      $name[2] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER), 'variant_name');
+      $name[2] = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name');
     }
 
     if( !empty($name[0]) )

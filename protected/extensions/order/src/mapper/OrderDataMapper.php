@@ -6,6 +6,7 @@ namespace argilla\ext\order\mapper;
 
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
+use argilla\ext\order\interfaces\IPayment;
 use argilla\ext\order\interfaces\IProduct;
 
 use argilla\ext\order\domains\Delivery;
@@ -71,6 +72,14 @@ class OrderDataMapper
       'img' => $product->getImage(),
       'articul' => $product->getArticul(),
       'external_id' => $product->getGuid(),
+    ];
+  }
+
+  public function getPaymentValues(IPayment $payment)
+  {
+    return [
+      'payment_type_id' => $payment->getTypeId(),
+      'status' => $payment->getStatus(),
     ];
   }
 

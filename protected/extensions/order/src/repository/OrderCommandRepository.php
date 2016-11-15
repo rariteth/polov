@@ -7,6 +7,7 @@ namespace argilla\ext\order\repository;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
 use argilla\ext\order\interfaces\IOrderRepository;
+use argilla\ext\order\interfaces\IPayment;
 use argilla\ext\order\interfaces\IProduct;
 use argilla\ext\order\mapper\OrderDataMapper;
 
@@ -33,6 +34,10 @@ class OrderCommandRepository implements IOrderRepository
       $productId = $this->createProduct($product, $id);
       $this->createProductHistory($product, $productId);
     }
+    if($order->getPayment())
+    {
+      $this->createPayment($order->getPayment(), $id);
+    }
     return $order;
   }
 
@@ -50,6 +55,18 @@ class OrderCommandRepository implements IOrderRepository
   {
     $data = array_merge($this->mapper->getDeliveryValues($delivery), ['order_id' => $orderId]);
     return $this->create('{{order_delivery}}', $data);
+  }
+
+  public function createPayment(IPayment $payment, $orderId)
+  {
+    $data = array_merge($this->mapper->getPaymentValues($payment), ['order_id' => $orderId]);
+    return $this->create('{{order_payment}}', $data);
+  }
+
+  public function updatePayment(IPayment $payment)
+  {
+    $data = $this->mapper->getPaymentValues($payment);
+    $this->update('{{order_payment}}', $data, 'id = :id', [':id' => $payment->getId()]);
   }
 
   public function createProduct(IProduct $product, $orderId)

@@ -36,13 +36,16 @@ class YandexMarketFactory
     $address = $delivery->getAddress();
     $address = [
       $address->getPostcode() ? " индекс: {$address->getPostcode()} " : '',
-      $address->getCountry() ? : ' ',
+      $address->getCountry() ? " {$address->getCountry()} " : ' ',
       $address->getCity() ? " г. {$address->getCity()} " : '',
       $address->getStreet() ? " ул. {$address->getStreet()} " : '',
-      $address->getHouse() ? " дом {$address->getHouse()} " : '',
       $address->getSubway() ? " ст.метро {$address->getSubway()} " : '',
+      $address->getHouse() ? " дом {$address->getHouse()} " : '',
       $address->getBlock() ? " корп. {$address->getBlock()} " : '',
+      $address->getEntrance() ? " вход {$address->getEntrance()} " : '',
+      $address->getEntryphone() ? " код домофона {$address->getEntryphone()}" : '',
       $address->getFloor() ? " этаж {$address->getFloor()} " : '',
+      $address->getApartment() ? " кв. {$address->getApartment()} " : '',
     ];
     $address = join('', $address);
     $model->setAddress($address);

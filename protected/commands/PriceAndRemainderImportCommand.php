@@ -5,9 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.importFrom1C.*');
 Yii::import('frontend.share.behaviors.*');
 Yii::import('backend.components.dumpStatus.*');
+Yii::import('frontend.extensions.importFrom1C.*');
+Yii::import('frontend.share.helpers.ImportHelper');
 Yii::import('frontend.share.components.productUpdate.*');
 /**
  * Class PriceAndRemainderImportCommand
@@ -22,9 +23,14 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
+  public $allowingFile = 'f/1c_exchange/1c_prices/completed.txt';
+
   public function actionIndex($mode = self::MODE_REFRESH)
   {
     $this->checkMode($mode);
+
+    if( !$this->allowedStart() )
+      return;
 
     $this->transaction->beginTransaction();
     try
@@ -56,6 +62,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
   {
     $import = new PriceAndRemainderImport();
     $import->logger = $this->logger;
+    $import->attachEventHandler('onFilesRemoved', [$this, 'removeAllowingFile']);
 
     if( $clear )
       $import->clear();
@@ -82,5 +89,27 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     });
 
     $productSqlIterator->run();
+  }
+
+  protected function allowedStart()
+  {
+    $file = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->allowingFile);
+
+    if( file_exists($file) )
+    {
+      return true;
+    }
+
+    return false;
+  }
+
+  protected function removeAllowingFile(CEvent $event)
+  {
+    $file = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->allowingFile);
+
+    if( file_exists($file) )
+    {
+      ImportHelper::delete($file);
+    }
   }
 }

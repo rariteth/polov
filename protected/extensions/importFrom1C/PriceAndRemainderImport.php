@@ -79,7 +79,6 @@ class PriceAndRemainderImport extends CComponent
     $fileProcessor->attachEventHandler('onFilesRemoved', [$this, 'onFilesRemoved']);
     $fileProcessor->process();
 
-
     $this->logger->log('Завершение обработка xml данных', true, true);
   }
 
@@ -90,6 +89,4 @@ class PriceAndRemainderImport extends CComponent
     $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
     $importManager->run();
   }
-
-
 }

@@ -44,7 +44,7 @@
       <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
     <?php } ?>
 
-    <?php foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
+    <?php foreach($filter->getElements(false, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
       <?php if( $element->type == 'slider' ) { ?>
         <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter++))?>
       <?php } else { ?>

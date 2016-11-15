@@ -12,7 +12,7 @@ Yii::import('frontend.share.helpers.Arr');
 /**
  * Class FilesProcessor
  */
-class FilesProcessor
+class FilesProcessor extends CComponent
 {
   /**
    * @var string пример 'f/import_from_1c/catalog'
@@ -70,6 +70,11 @@ class FilesProcessor
     $this->endProcess($this->workDir);
   }
 
+  public function onFilesRemoved($event)
+  {
+
+  }
+
   protected function prepareFiles()
   {
     /*    if( file_exists($workDir) )
@@ -101,6 +106,8 @@ class FilesProcessor
       else
         ImportHelper::delete($file);
     }
+
+    $this->raiseEvent('onFilesRemoved', new CEvent($this, ['sourcePath' => $this->path]));
   }
 
   protected function unpack($file, $workDir)
@@ -158,4 +165,5 @@ class FilesProcessor
   {
     CFileHelper::removeDirectory($workDir);
   }
+
 }

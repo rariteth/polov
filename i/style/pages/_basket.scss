@@ -29,6 +29,10 @@
   background: $white;
   position: relative;
 
+  img {
+    max-height: 270px;
+  }
+
   .discount {
     display: inline-block;
   }

@@ -17,6 +17,8 @@ class CsvImageImportConfig extends AbstractImportConfig
     $aggregatorConfig = new CsvImageAggregatorConfig();
     $aggregatorConfig->setBufferSize(100);
     $aggregatorConfig->setGroutIndex(0);
+    $aggregatorConfig->setUniqueAttribute('id');
+
 
     return $aggregatorConfig;
   }
@@ -24,7 +26,7 @@ class CsvImageImportConfig extends AbstractImportConfig
   public function createWriterConfig()
   {
     $writerConfig = new CsvImageWriterConfig();
-    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUniqueAttribute('id');
     $writerConfig->setUploadPath('f/product');
 
     $writerConfig->addPreview('origin', 4500, 4500);

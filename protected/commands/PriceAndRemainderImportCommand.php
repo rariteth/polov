@@ -35,10 +35,15 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $this->transaction->beginTransaction();
     try
     {
+      $this->logger->startTimer(__CLASS__);
+
       $clear = $mode == self::MODE_CLEAR;
       $this->updatePriceAndRemainder($clear);
       $this->updateDumpStatus();
       $this->updateProducts();
+      $this->reindex();
+
+      $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
     }
     catch(Exception $e)
     {
@@ -111,5 +116,21 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     {
       ImportHelper::delete($file);
     }
+  }
+
+  private function reindex()
+  {
+    $this->logger->log('Индексация фильтров', true);
+
+    $runner = new CConsoleCommandRunner();
+    $runner->commands = array(
+      'indexer' => array(
+        'class' => 'frontend.commands.IndexerCommand',
+      ),
+    );
+
+    ob_start();
+    $runner->run(array('yiic', 'indexer', 'refresh'));
+    return ob_get_clean();
   }
 }

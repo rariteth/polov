@@ -61,7 +61,7 @@
                   <div class="normal-m s15">
                     <?php echo $category->notice;?>
                   </div>
-                  <a class="s18 blue" href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>">Все велосипеды <?php echo $category->name;?></a>
+                  <a class="s18 blue" href="<?php echo $this->createUrl('product/category', ['partition' => $model->url, 'category' => $category->url]);?>">Все товары <?php echo $category->name;?></a>
                 </div>
               </div>
             </div>

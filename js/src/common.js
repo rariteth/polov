@@ -1262,4 +1262,46 @@
 
   $('.js-scrollbar').perfectScrollbar();
 
+
+  // User Events
+  //------------------
+  //Попап обратный звонок
+  $('body').on('click', 'a[href="#callback-popup"]', function(e){
+    window.CALLBACKS.eventCallbackShow();
+  });
+
+  $('body').on('click', '#callback-popup .js-popup-close', function(e){
+    window.CALLBACKS.eventCallbackClose();
+  });
+
+  $('body').on('click', '#callback-popup .form-submit .btn', function (e) {
+    window.CALLBACKS.eventCallbackSend();
+  });
+
+  //Попап заказа в 1 клик
+  $('body').on('click', '.one-click-btn', function(e){
+    window.CALLBACKS.eventBuyOneClickShow();
+  });
+
+  $('body').on('click', '#fast-order-popup-basket .js-popup-close', function(e) {
+    window.CALLBACKS.eventBuyOneClickClose();
+  });
+
+  $('body').on('click', '#fast-order-popup-basket .form-submit .btn', function(e) {
+    window.CALLBACKS.eventBuyOneClickSend();
+  });
+
+  //Бронирование
+  $('body').on('click', '.js-basket-button-mirror', function(e) {
+    window.CALLBACKS.eventBooking();
+  });
+
+  //Добавление товара в корзину
+  $('body').on('click', '.buy-btn', function(e) {
+    window.CALLBACKS.eventBasketAddProduct();
+  });
+
+  $('body').on('click', '.js-order-submit-button', function(e) {
+    window.CALLBACKS.eventOrderSubmit();
+  });
 })();

@@ -8,7 +8,52 @@ var CALLBACKS = {
      */
     dataLayer.push({'event': 'eventFastOrderSuccess'});
     dataLayer.push({'order': data});
+  },
+
+  /** Popup заказа обратного звонка. Открытие попапа. */
+  eventCallbackShow: function(data) {
+    dataLayer.push({event: 'eventCallbackShow'});
+  },
+
+  /** Popup заказа обратного звонка. Отправка данных. */
+  eventCallbackSend: function(data) {
+    dataLayer.push({event: 'eventCallbackSend'});
+  },
+
+  /** Popup заказа обратного звонка. Закрытие попапа. */
+  eventCallbackClose: function(data) {
+    dataLayer.push({event: 'eventCallbackClose'});
+  },
+
+  /** Товар добавлен в корзину */
+  eventBasketAddProduct: function(data) {
+    dataLayer.push({event: 'eventBasketAddProduct'});
+  },
+
+  /** Купить в 1 клик. Вызов */
+  eventBuyOneClickShow: function(data) {
+    dataLayer.push({event: 'eventBuyOneClickShow'});
+  },
+
+  /** Купить в 1 клик. Отправка */
+  eventBuyOneClickSend: function(data) {
+    dataLayer.push({event: 'eventBuyOneClickSend'});
+  },
+
+  /** Купить в 1 клик. Закрытие */
+  eventBuyOneClickClose: function(data) {
+    dataLayer.push({event: 'eventBuyOneClickClose'});
+  },
+
+  /** Бронирование товара */
+  eventBooking: function(data) {
+    dataLayer.push({event: 'eventBooking'});
+  },
+
+  eventOrderSubmit: function(data) {
+    dataLayer.push({event: 'eventOrderSubmit'});
   }
+
 };
 
 function checkResponse(response, form)

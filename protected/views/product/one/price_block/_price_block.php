@@ -90,7 +90,9 @@
                   <div class="product-card--delivery-block">
                     <div class="product-card--delivery-inner mobile-toggler js-mobile-toggler collapsed">
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
-                      <?php // echo $model->partition->text_delivery_card?>
+                      <?php echo $model->partition->text_delivery_card?>
+
+                      <?php /*
                       <div class="mobile-toggler--body">
                         <div class="item">
                           <div class="item--icon">
@@ -121,7 +123,7 @@
                           </div>
                         </div>
 
-                        <?php /* ?>
+
                         <div class="item">
                           <div class="item--icon">
                             <span><img alt="" src="/i/card-icon-delivery-cost.png"></span>
@@ -129,8 +131,10 @@
                           <div class="item--text">Стоимость доставки по России:<br>
                           <a href="/actions/skidka-do-3000-rubley-na-dostavku-po-rossii/" target="blank">бесплатно или со скидкой до 1 сентября!</a></div>
                         </div>
-                        <?php */ ?>
+
                       </div>
+                      */ ?>
+
                     </div>
                   </div>
                 </div>

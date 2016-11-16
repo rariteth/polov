@@ -96,6 +96,12 @@ class OrderController extends FController
     $orderForm = new FOrderForm('OrderForm', new Order());
     $orderForm->ajaxValidation();
 
+    if( Yii::app()->user->isCallcenterOperator() )
+    {
+      $orderForm->loadFromSession = false;
+      $orderForm->autocomplete = false;
+    }
+
     if( Yii::app()->request->getParam('Order') && $orderForm->save() )
     {
       /*$repository = new \argilla\ext\order\repository\OrderRepository();

@@ -5,6 +5,15 @@ return array(
     'phone' => array(
       'type' => 'tel',
     ),
+    'name' => array(
+      'type' => 'hidden'
+    ),
+    'articul' => array(
+      'type' => 'hidden'
+    ),
+    'url' => array(
+      'type' => 'hidden'
+    ),
   ),
 
   'buttons' => array(

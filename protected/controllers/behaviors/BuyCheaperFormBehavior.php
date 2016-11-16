@@ -15,6 +15,11 @@
 */
 class BuyCheaperFormBehavior extends SBehavior
 {
+  /**
+   * @var FForm
+   */
+  protected $form;
+
   public function init()
   {
     $this->setBuyCheaperForm();
@@ -25,15 +30,19 @@ class BuyCheaperFormBehavior extends SBehavior
    */
   public function getBuyCheaperForm()
   {
-    return new FForm('BuyCheaperForm', new BuyCheaper());
+    if( is_null($this->form) )
+    {
+      $this->form = new FForm('BuyCheaperForm', new BuyCheaper());
+    }
+
+    return $this->form;
   }
 
   public function setBuyCheaperForm()
   {
-    $form = $this->getBuyCheaperForm();
-
     if( Yii::app()->request->getPost('BuyCheaper') )
     {
+      $form = $this->getBuyCheaperForm();
       Yii::app()->setController($this->owner);
       $form->ajaxValidation();
 
@@ -47,5 +56,17 @@ class BuyCheaperFormBehavior extends SBehavior
 
       Yii::app()->end();
     }
+  }
+
+  public function setBuyCheaperFormProduct(Product $product)
+  {
+    /**
+     * @var BuyCheaper $model
+     */
+    $model = $this->getBuyCheaperForm()->model;
+
+    $model->name = $product->getHeader();
+    $model->articul = $product->articul;
+    $model->url = Yii::app()->controller->getCurrentAbsoluteUrl();
   }
 }

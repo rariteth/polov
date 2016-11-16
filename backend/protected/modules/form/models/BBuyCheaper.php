@@ -11,6 +11,9 @@
  * @property string $phone
  * @property string $date
  * @property string $notice
+ * @property string $name
+ * @property string $articul
+ * @property string $url
  */
 class BBuyCheaper extends BActiveRecord
 {
@@ -52,6 +55,9 @@ class BBuyCheaper extends BActiveRecord
       'phone' => 'Телефон',
       'date' => 'Дата',
       'notice' => 'Примечание',
+      'name' => 'Продукт',
+      'articul' => 'Артикул',
+      'url' => 'Url',
     ));
   }
 

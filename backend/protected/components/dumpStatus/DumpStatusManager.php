@@ -126,6 +126,8 @@ class DumpStatusManager
 
     if( !empty($this->notAvailableOffers) )
       $this->updateRecords($this->notAvailableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOffer::OFFER_TABLE, 'dumpValue' => 0));
+
+    $this->updateStatusCallProducts();
   }
 
   protected function updateAvailableProducts()
@@ -186,6 +188,13 @@ class DumpStatusManager
     $criteria = new CDbCriteria();
     $criteria->addNotInCondition('sync_id', $allProductIsList);
     $this->daoProduct->updateProductByCriteria(['dump' => 0], $criteria);
+  }
+
+  protected function updateStatusCallProducts()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('status_call', 1);
+    $this->daoProduct->updateProductByCriteria(['dump' => 1], $criteria);
   }
 
   protected function init()

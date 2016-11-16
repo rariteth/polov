@@ -4,9 +4,9 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
- *
- * @method static BWaitIncomingForm model(string $class = __CLASS__)
- *
+
+ * @method static BWaitIncoming model(string $class = __CLASS__)
+
  * @property string $id
  * @property string $name
  * @property string $email
@@ -16,8 +16,13 @@
  * @property string $result
  * @property string $date
  */
-class BWaitIncomingForm extends BActiveRecord
+class BWaitIncoming extends BActiveRecord
 {
+  public function tableName()
+  {
+    return '{{wait_incoming_form}}';
+  }
+
   public function behaviors()
   {
     return array(

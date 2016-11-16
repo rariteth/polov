@@ -25,11 +25,11 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $allowingFile = 'f/1c_exchange/1c_prices/completed.txt';
 
-  public function actionIndex($mode = self::MODE_REFRESH)
+  public function actionIndex($mode = self::MODE_REFRESH, $force = false)
   {
     $this->checkMode($mode);
 
-    if( !$this->allowedStart() )
+    if( !$this->allowedStart() && !$force )
       return;
 
     $this->transaction->beginTransaction();

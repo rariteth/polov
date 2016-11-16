@@ -592,6 +592,8 @@ class ProductController extends FController
       'videos' => $productModel->videos,
     );
 
+    $this->setBuyCheaperFormProduct($productModel);
+
     if( Yii::app()->request->isAjaxRequest )
     {
       if( Yii::app()->request->getPost('action') == 'giftPopup' )

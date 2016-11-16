@@ -12,6 +12,8 @@ class CsvImageAggregatorConfig extends AbstractCsvAggregatorConfig
 {
   const IMAGE_CONF_SECTION = 'images';
 
+  protected $uniqueAttribute;
+
   public function __construct()
   {
     $this->init();
@@ -20,6 +22,16 @@ class CsvImageAggregatorConfig extends AbstractCsvAggregatorConfig
   public function createImageAggregate()
   {
     return new ImageAggregate($this->getAttributes(self::IMAGE_CONF_SECTION));
+  }
+
+  public function setUniqueAttribute($uniqueAttribute)
+  {
+    $this->uniqueAttribute = $uniqueAttribute;
+  }
+
+  public function getUniqueAttribute()
+  {
+    return $this->uniqueAttribute;
   }
 
   protected function init()

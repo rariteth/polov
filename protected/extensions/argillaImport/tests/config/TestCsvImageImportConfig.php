@@ -12,8 +12,14 @@ class TestCsvImageImportConfig extends CsvImageImportConfig
 {
   public $csvPath;
 
-  //public $csvPath;
+  public function createAggregatorConfig()
+  {
+    $aggregatorConfig = parent::createAggregatorConfig();
+    $aggregatorConfig->setUniqueAttribute('sync_id');
 
+    return $aggregatorConfig;
+  }
+  
   public function createWriterConfig()
   {
     $writerConfig = new CsvImageWriterConfig();

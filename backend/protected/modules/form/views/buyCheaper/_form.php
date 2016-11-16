@@ -1,7 +1,7 @@
 <?php
 /**
- * @var BBuyCheaperFormController $this
- * @var BBuyCheaperForm $model
+ * @var BBuyCheaperController $this
+ * @var BBuyCheaper $model
  * @var BActiveForm $form
 */
 ?>
@@ -22,6 +22,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->textFieldRow($model, 'phone'); ?>
 
     <?php if( $this->isUpdate() ) echo $form->dateTextRow($model, 'date'); ?>
+
+    <?php echo $form->textRow($model, 'articul'); ?>
+
+    <?php echo $form->contentRow($model, 'name', CHtml::link($model->name, $model->url, ['target' => '_blank'])); ?>
 
     <?php echo $form->textAreaRow($model, 'notice'); ?>
 

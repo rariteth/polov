@@ -11,6 +11,9 @@
  * @property string $phone
  * @property string $date
  * @property string $notice
+ * @property string $name
+ * @property string $articul
+ * @property string $url
  */
 class BuyCheaper extends FActiveRecord
 {
@@ -24,12 +27,17 @@ class BuyCheaper extends FActiveRecord
     return array(
       array('phone', 'required'),
       array('phone', 'PhoneValidator'),
-      array('phone', 'length', 'max' => 255),
+      array('phone, name, articul, url', 'length', 'max' => 255),
     );
   }
 
   public function attributeLabels()
   {
-    return CMap::mergeArray(parent::attributeLabels(), ['phone' => 'Телефон']);
+    return CMap::mergeArray(parent::attributeLabels(), [
+      'phone' => 'Телефон',
+      'name' => 'Название',
+      'articul' => 'Артикул',
+      'url' => 'Url'
+    ]);
   }
 }

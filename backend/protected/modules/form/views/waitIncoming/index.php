@@ -1,7 +1,7 @@
 <?php
   /**
-  * @var BWaitIncomingFormController $this
-  * @var BWaitIncomingForm $model
+  * @var BWaitIncomingController $this
+  * @var BWaitIncoming $model
   */
   Yii::app()->breadcrumbs->show();
 

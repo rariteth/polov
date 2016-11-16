@@ -60,8 +60,10 @@ class CsvImageAggregator extends AbstractAggregator
       }
     }
 
+    $uniqueAttribute = $this->config->getUniqueAttribute();
+
     $processedData = array(
-      'product' => array('sync_id' => Arr::get($item, 'sync_id')),
+      'product' => array($uniqueAttribute => Arr::get($item, $uniqueAttribute)),
       'images' => $images,
     );
 

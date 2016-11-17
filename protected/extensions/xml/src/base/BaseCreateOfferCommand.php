@@ -118,8 +118,8 @@ abstract class BaseCreateOfferCommand
 
   public function getDescription()
   {
-    $description = $this->get('notice');
-    $description = empty($description) ? null : trim(strip_tags($this->data['notice']));
+    $description = $this->get('content');
+    $description = empty($description) ? null : trim(strip_tags($this->data['content']));
     return empty($description) ? false : XmlHelper::htmlentities($description);
   }
 

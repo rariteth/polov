@@ -188,3 +188,6 @@
     <img src="/i/ajax/big_loader_white.gif" alt="Загрузка" class="ajax-placeholder" />
   </div>
 </div>
+
+<?php /** МАРКЕТИНГ */ ?>
+<img style="display:none;" src="//a.marketgid.com/auto.gif?sid=95077&eid=<?php echo $product->id ?>&type=c&partner=134789">

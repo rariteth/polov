@@ -31,7 +31,14 @@ class OrderProductHistory extends FActiveRecord
   public function relations()
   {
     return array(
-      'product' => array(self::BELONGS_TO, 'Product', 'product_id'),
+      'product' => array(self::BELONGS_TO, 'Product', 'id'),
     );
+  }
+
+  public function getOwner()
+  {
+    /** @var CActiveRecord $class */
+    $class = $this->type == 'ProductOffer' ? 'ProductOffer' : 'Product';
+    return $class::model()->findByPk($this->id);
   }
 }

@@ -34,6 +34,9 @@ class FController extends CController
 {
   public $breadcrumbs = array();
 
+  /** @var array Теги ремаркетинга */
+  public $marketingTags = [];
+
   /**
    * @var array $activeUrl
    */
@@ -267,6 +270,16 @@ class FController extends CController
 
     return parent::createUrl($route, $params, $ampersand);
   }
+
+  protected function beforeAction($action)
+  {
+    if(parent::beforeAction($action))
+    {
+      Yii::app()->eventManager->trigger('controller.beforeAction');
+    }
+    return true;
+  }
+
 
   /**
    * @param CAction $action

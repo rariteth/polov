@@ -190,4 +190,4 @@
 </div>
 
 <?php /** МАРКЕТИНГ */ ?>
-<img style="display:none;" src="//a.marketgid.com/auto.gif?sid=95077&eid=<?php echo $product->id ?>&type=c&partner=134789">
+<img style="display:none;" src="//a.marketgid.com/auto.gif?sid=95077&eid=<?php echo $model->id ?>&type=c&partner=134789">

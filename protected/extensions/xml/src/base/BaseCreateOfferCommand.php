@@ -61,15 +61,17 @@ abstract class BaseCreateOfferCommand
 
   public function getMarketCategory()
   {
-    $a = $this->assignments;
-    $marketCategory = null;
+    $market = [
+      $this->assignments['section_market_category'],
+      $this->assignments['type_market_category'],
+      $this->assignments['collection_market_category'],
+    ];
 
-    array_map(function($category) use ($marketCategory){
-      if(!empty($category))
-        $marketCategory = $category;
-    },[$a['section_market_category'], $a['type_market_category'], $a['collection_market_category']]);
+    $category = array_reduce($market, function($category, $item){
+      return empty($item) ? $category : $item;
+    }, null);
 
-    return empty($marketCategory) ? false : $marketCategory;
+    return $category ? : false;
   }
 
   public function getPicture()

@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.*');
-Yii::import('frontend.share.components.productUpdate.*');
+Yii::import('frontend.share.components.product.*');
 Yii::import('frontend.share.components.dao.*');
 class ConcatOfferGuidCommand extends LoggingCommand
 {

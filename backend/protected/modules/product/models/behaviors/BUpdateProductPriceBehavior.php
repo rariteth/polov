@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.components.productUpdate.*');
+Yii::import('frontend.share.components.product.*');
 /**
  * Class BUpdateProductPriceBehavior
  * @property BProduct|BOffer $owner

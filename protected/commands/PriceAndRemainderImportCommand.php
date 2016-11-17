@@ -9,7 +9,7 @@ Yii::import('frontend.share.behaviors.*');
 Yii::import('backend.components.dumpStatus.*');
 Yii::import('frontend.extensions.importFrom1C.*');
 Yii::import('frontend.share.helpers.ImportHelper');
-Yii::import('frontend.share.components.productUpdate.*');
+Yii::import('frontend.share.components.product.*');
 /**
  * Class PriceAndRemainderImportCommand
  */

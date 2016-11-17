@@ -98,10 +98,12 @@ class OrderRepository implements IOrderRepository
     $payment = new Payment();
     if( $paymentData = $this->daoOrder->getOrderPaymentByAttributes(['order_id' => $orderData['id']]) )
     {
-      $payment->setTypeId($paymentData['payment_type_id']);
-
-      $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
-      $payment->setName($paymentTypesData[$paymentData['payment_type_id']]);
+      if( !empty($paymentData['payment_type_id']) )
+      {
+        $payment->setTypeId($paymentData['payment_type_id']);
+        $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
+        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]);
+      }
     }
 
     $order->setPayment($payment);

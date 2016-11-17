@@ -37,6 +37,12 @@ class SportivHelper
   //Фитнес
   const SECTION_ID_FITNESS = 8;
 
+  const SECTION_ID_POWER_EQUIPMENT = 9;
+
+  const SECTION_ID_IRON = 10;
+
+  const SECTION_ID_FIGHTING = 12;
+
   //Главный (SP)
   const WAREHOUSE_SYNC_ID_MAIN_SP = '02ed1431-63a0-11e1-addf-002421e58cde';
 

@@ -144,6 +144,49 @@ class XmlExportController extends FController
     ));
   }
 
+  //Выгружаются только товары из фитнеса
+  protected function yandexFitnessXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    $offerCriteria->addInCondition('a.section_id', [
+      SportivHelper::SECTION_ID_CARDIO,
+      SportivHelper::SECTION_ID_POWER_EQUIPMENT,
+      SportivHelper::SECTION_ID_FITNESS,
+      SportivHelper::SECTION_ID_IRON,
+      SportivHelper::SECTION_ID_FIGHTING,
+    ]);
+
+    $categoryCriteria = new CDbCriteria();
+    $categoryCriteria->addInCondition('a.section_id', [
+      SportivHelper::SECTION_ID_CARDIO,
+      SportivHelper::SECTION_ID_POWER_EQUIPMENT,
+      SportivHelper::SECTION_ID_FITNESS,
+      SportivHelper::SECTION_ID_IRON,
+      SportivHelper::SECTION_ID_FIGHTING,
+    ]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $categoryCriteria;
+
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexFitnessOfferCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_all_double',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
   //Выгрузка торговых предложений. Только велосипеды.
   protected function admitadBikesXml()
   {

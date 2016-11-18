@@ -466,6 +466,21 @@ class XmlExportController extends FController
     ));
   }
 
+
+  protected function admitadOrdersXml()
+  {
+    return Yii::createComponent([
+      'class' => 'AdmitadXmlBuilder',
+      'orders' => Order::model()->findAll('status_id = :canceled OR status_id = :completed', [
+        ':canceled' => 6,
+        ':completed' => 10,
+      ]),
+      'file' => 'admitad',
+      'writer' => new BaseXmlWriter(new XMLWriter()),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ]);
+  }
+
   protected function getShopInfo()
   {
     return [

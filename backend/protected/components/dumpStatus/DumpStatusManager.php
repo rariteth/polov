@@ -64,14 +64,14 @@ class DumpStatusManager
 
   protected function updateByCriteria(CDbCriteria $criteria)
   {
-    $this->setDisabledOffers();
+    //$this->setDisabledOffers();
     $this->setRemaindersData($criteria);
     $this->updateAvailable();
   }
 
   protected function setDisabledOffers()
   {
-    $this->disablesOffers = Arr::extractColumns($this->daoOffer->getOffersByAttributes(['visible' => 0]), 'sync_id');
+    $this->disablesOffers = $this->daoOffer->getOffersByAttributes(['visible' => 0], false, 'sync_id');
   }
 
   protected function process($item)
@@ -82,7 +82,7 @@ class DumpStatusManager
     if( empty($productId) )
       $this->offersWithEmptyProducts[$offerId] = $offerId;
 
-    if( $item['amount'] > 0 && !isset($this->disablesOffers[$offerId]) )
+    if( $item['amount'] > 0 /*&& !isset($this->disablesOffers[$offerId])*/ )
     {
       $this->availableOffers[$offerId] = $offerId;
       $this->availableProduct[$productId] = $productId;

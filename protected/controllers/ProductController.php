@@ -663,7 +663,7 @@ class ProductController extends FController
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
-      'left_banners' => Banner::model()->active()->getByLocationAll('catalog_left'),
+      'left_banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left'),
     );
 
     if( Yii::app()->request->isAjaxRequest )

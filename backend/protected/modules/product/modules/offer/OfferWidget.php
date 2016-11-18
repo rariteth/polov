@@ -77,6 +77,12 @@ class OfferWidget extends CWidget
         'value' => '$data->dump > 0 ? "Да" : "Нет"'
       ),
       array(
+        'name' => 'visible',
+        'header' => 'Вид',
+        'class' => 'JToggleColumn',
+        'action' => 'offer/offer/toggle',
+      ),
+      array(
         'class' => 'BButtonColumn',
         'updateButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/update", array("id" => $data->primaryKey, "popup" => true))',
         'updateButtonOptions' => array('class' => 'update ' . $updateButtonClass),

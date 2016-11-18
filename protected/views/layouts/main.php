@@ -32,7 +32,10 @@
 
 </div>
 
-<?php $this->renderOverride('footer');?>
+<!-- теги ремаркетинга !-->
+<?php echo join(PHP_EOL, $this->marketingTags) ?>
+<!--/теги ремаркетига !-->
 
+<?php $this->renderOverride('footer');?>
 </body>
 </html>

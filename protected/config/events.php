@@ -3,8 +3,12 @@ Yii::import('frontend.components.event.listeners.*');
 Yii::import('frontend.extensions.creditSystem.CreditSystemEventHandler');
 
 return [
+  'controller.beforeAction' => [
+    new AdmitadUidListener,
+  ],
   'controller.beforeRender' => [
     new TagManagerListener,
+    new AdmitadTagManager,
     new CreditSystemEventHandler,
   ],
 

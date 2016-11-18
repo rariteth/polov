@@ -34,6 +34,13 @@ class ProductOffer extends FActiveRecord
     );
   }
 
+  public function defaultScope()
+  {
+    return [
+      'condition' => 'visible = 1'
+    ];
+  }
+
   public function getImage()
   {
     return $this->product->getImage();

@@ -71,10 +71,14 @@ class ProductFilterBehavior extends SBehavior
       $collectionCriteria = new CDbCriteria();
       $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
       $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
+      $collectionLabels = CHtml::listData($collections, 'id', 'name');
     }
     else
     {
-      $collections = ProductCollection::model()->findAll();
+      $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
+      $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
+        return $collection->type->name . ': ' . $collection->name;
+      });
     }
 
     $this->filter->addElement(array(
@@ -82,7 +86,7 @@ class ProductFilterBehavior extends SBehavior
       'label' => 'Тип',
       'position' => 30,
       'type' => 'checkbox',
-      'itemLabels' => CHtml::listData($collections, 'id', 'name'),
+      'itemLabels' => $collectionLabels,
       'notice' => Arr::get($this->owner->currentType, 'filter_notice'),
     ));
 
@@ -184,14 +188,17 @@ class ProductFilterBehavior extends SBehavior
       $this->selection = new Filter(self::SELECTION_FILTER_KEY, true);
     }
 
-    $collections = ProductCollection::model()->findAll();
+    $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
+    $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
+      return $collection->type->name . ': '. $collection->name;
+    });
 
     $this->selection->addElement(array(
       'id' => 'collection_id',
       'label' => 'Тип',
       'position' => 30,
       'type' => 'select',
-      'itemLabels' => CHtml::listData($collections, 'id', 'name'),
+      'itemLabels' => $collectionLabels,
     ));
 
     $this->selection->addElement(array(

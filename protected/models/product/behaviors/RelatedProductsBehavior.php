@@ -70,9 +70,6 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( isset($this->owner->type) )
       $criteria->compare('a.type_id', $this->owner->type->id);
 
-    if( isset($this->owner->category) )
-      $criteria->compare('a.category_id', $this->owner->category->id);
-
     if( isset($this->owner->collection) )
       $criteria->compare('a.collection_id', $this->owner->collection->id);
 

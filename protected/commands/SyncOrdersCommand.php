@@ -22,20 +22,11 @@ class SyncOrdersCommand extends CConsoleCommand
 
   public function init()
   {
-    $config = $this->getConfig();
+    $amConf = GlobalConfig::instance()->getServiceConfig('activizm');
+    $this->activizmClient = new ActivizmClient($amConf['login'], $amConf['password'], $amConf['apiUrl']);
 
-    $this->activizmClient = new ActivizmClient(
-      $config['activizm']['login'],
-      $config['activizm']['password'],
-      $config['activizm']['apiUrl']
-    );
-
-    $this->wikimartClient = new WikimartClient(
-      $config['wikimart']['apiUrl'],
-      $config['wikimart']['login'],
-      $config['wikimart']['password'],
-      WikimartClient::DATA_JSON
-    );
+    $wmConf = GlobalConfig::instance()->getServiceConfig('wikimart');
+    $this->wikimartClient = new WikimartClient($wmConf['apiUrl'], $wmConf['login'], $wmConf['password'], WikimartClient::DATA_JSON);
 
     $mapper = new \argilla\ext\order\mapper\OrderDataMapper();
     $this->dbRepository = new \argilla\ext\order\repository\OrderCommandRepository($mapper);
@@ -111,12 +102,12 @@ class SyncOrdersCommand extends CConsoleCommand
       if( !$saveOrder->getId() )
       {
         $transaction->rollback();
-        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} не сохранен.");
+        $this->logger->log("Wikimart. Заказ #{$applyOrder->id} не сохранен.");
       }
       else
       {
         $transaction->commit();
-        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} сохранен. (id {$saveOrder->getId()}");
+        $this->logger->log("Wikimart. Заказ #{$applyOrder->id} сохранен. (id {$saveOrder->getId()})");
       }
     }
   }

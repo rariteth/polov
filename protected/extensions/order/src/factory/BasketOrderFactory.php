@@ -7,12 +7,13 @@
  */
 namespace argilla\ext\order\factory;
 
+use argilla\ext\order\interfaces\IBuyer;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
 
-use argilla\ext\order\domains\Buyer;
 use argilla\ext\order\domains\Product;
 use argilla\ext\order\domains\ProductItem;
+use argilla\ext\order\interfaces\IPayment;
 
 class BasketOrderFactory
 {
@@ -22,7 +23,7 @@ class BasketOrderFactory
     $order->setComment($model->comment);
   }
 
-  public function setBayer(Buyer $buyer, \Order $model)
+  public function setBayer(IBuyer $buyer, \Order $model)
   {
     $buyer->setName($model->name);
     $buyer->setPhone($model->phone);
@@ -35,6 +36,12 @@ class BasketOrderFactory
     $delivery->setTypeId($model->delivery_type_id);
     $delivery->setAddress($model->address);
     $delivery->setSum($model->deliveryType->price);
+  }
+
+  public function setPayment(IPayment $payment, \OrderPayment $model)
+  {
+    $payment->setName($model->paymentType->name);
+    $payment->setTypeId($model->payment_type_id);
   }
 
   public function setProducts(IOrder $order, \FBasket $basket)
@@ -101,12 +108,23 @@ class BasketOrderFactory
 
     $productItem = new ProductItem();
 
-    $productItem->setType($item->getOrderItemType());
-    $productItem->setPk($item->getPrimaryKey());
-    $productItem->setName($item->getOrderItemName());
-    $productItem->setValue($item->getOrderItemValue());
-    $productItem->setAmount($item->getOrderItemAmount());
-    $productItem->setPrice($item->getOrderItemPrice());
+    if( $item->getOrderItemType() )
+      $productItem->setType($item->getOrderItemType());
+
+    if( $item->getPrimaryKey() )
+      $productItem->setPk($item->getPrimaryKey());
+
+    if( $item->getOrderItemName() )
+      $productItem->setName($item->getOrderItemName());
+
+    if( $item->getOrderItemValue() )
+      $productItem->setValue($item->getOrderItemValue());
+
+    if( $item->getOrderItemAmount() )
+      $productItem->setAmount($item->getOrderItemAmount());
+
+    if( $item->getOrderItemPrice() )
+      $productItem->setPrice($item->getOrderItemPrice());
 
     $product->addItem($productItem);
   }

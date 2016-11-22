@@ -21,6 +21,7 @@ class Order extends \argilla\ext\order\entity\Order
 
     $this->setStatus(new Status());
     $this->setDelivery(new Delivery());
+    $this->setPayment(new Payment());
     $this->setBuyer(new Buyer());
     $this->setProducts([]);
   }

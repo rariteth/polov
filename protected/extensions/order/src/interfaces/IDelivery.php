@@ -32,4 +32,6 @@ interface IDelivery
   public function setSum($sum);
 
   public function setTypeId($typeId);
+
+  public function isEmpty();
 }

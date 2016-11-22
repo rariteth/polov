@@ -11,5 +11,11 @@ class ProductItem extends \argilla\ext\order\entity\ProductItem
 {
   public function __construct()
   {
+    $this->setPk('');
+    $this->setName('');
+    $this->setType('');
+    $this->setAmount('');
+    $this->setPrice('');
+    $this->setValue('');
   }
 }

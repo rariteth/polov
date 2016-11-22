@@ -123,13 +123,50 @@ class OrderRepository implements IOrderRepository
     $orderId = $this->daoOrder->insertOrder($this->mapper->getOrderValues($order));
     $order->setId($orderId);
 
-    if( $delivery = $order->getDelivery() )
-    {
-      $deliveryData = $this->mapper->getDeliveryValues($delivery);
-      $deliveryData['order_id'] = $order->getId();
-      $this->daoOrder->insertDelivery($deliveryData);
-    }
+    $this->createDelivery($order);
+    $this->createPayment($order);
+    $this->createProducts($order);
 
+    $this->transaction->commitTransaction();
+
+    return $order;
+  }
+
+  public function updateOrder(IOrder $order)
+  {
+    $this->transaction->beginTransaction();
+
+    $oldOrder = $this->getOrderById($order->getId());
+    $this->daoOrder->updateOrder($this->mapper->getOrderValues($order), $order->getId());
+
+    $this->updateDelivery($order);
+    $this->updateProducts($order, $oldOrder);
+
+    $this->transaction->commitTransaction();
+  }
+
+  protected function createDelivery(IOrder $order)
+  {
+    if( $order->getDelivery()->isEmpty() )
+      return;
+
+    $deliveryData = $this->mapper->getDeliveryValues($order->getDelivery());
+    $deliveryData['order_id'] = $order->getId();
+    $this->daoOrder->insertDelivery($deliveryData);
+  }
+
+  protected function createPayment(IOrder $order)
+  {
+    if( $order->getPayment()->isEmpty() )
+      return;
+
+    $paymentData = $this->mapper->getPaymentValues($order->getPayment());
+    $paymentData['order_id'] = $order->getId();
+    $this->daoOrder->insertPayment($paymentData);
+  }
+
+  protected function createProducts(IOrder $order)
+  {
     foreach($order->getProducts() as $product)
     {
       $productData = $this->mapper->getProductValues($product);
@@ -139,30 +176,35 @@ class OrderRepository implements IOrderRepository
       $product->setId($productId);
       $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
 
-/*      foreach($product->getItems() as $item)
-      {
-        $item['order_product_id'] = $product->getId();
-        $this->productItemInsertor->addAttributes($item);
-      }*/
+      $this->createProductItems($product);
     }
-
-    //$this->productItemInsertor->save(true);
-
-    $this->transaction->commitTransaction();
-
-    return $order;
   }
 
-  public function updateOrder(IOrder $order)
+  protected function createProductItems(IProduct $product)
   {
-    $oldOrder = $this->getOrderById($order->getId());
-    $this->daoOrder->updateOrder($this->mapper->getOrderValues($order), $order->getId());
+    if( $items = $product->getItems() )
+    {
+      foreach($items as $item)
+      {
+        $productItemData = $this->mapper->getProductItemValue($item);
+        $productItemData['order_product_id'] = $product->getId();
+        $this->productItemInsertor->addAttributes($productItemData);
+      }
 
+      $this->productItemInsertor->save(true);
+    }
+  }
+
+  protected function updateDelivery(IOrder $order)
+  {
     if( $delivery = $order->getDelivery() )
     {
       $this->daoOrder->updateDelivery($this->mapper->getDeliveryValues($order->getDelivery()), $order->getId());
     }
+  }
 
+  protected function updateProducts(IOrder $order, IOrder $oldOrder)
+  {
     $doNotDeleteProductIdList = [];
     foreach($order->getProducts() as $product)
     {

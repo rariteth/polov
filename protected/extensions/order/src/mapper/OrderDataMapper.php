@@ -4,6 +4,7 @@
  */
 namespace argilla\ext\order\mapper;
 
+use argilla\ext\order\domains\ProductItem;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
 use argilla\ext\order\interfaces\IPayment;
@@ -15,6 +16,7 @@ use argilla\ext\order\domains\Status;
 use argilla\ext\order\domains\Product;
 
 use argilla\ext\order\domains\Order;
+use argilla\ext\order\interfaces\IProductItem;
 
 class OrderDataMapper
 {
@@ -127,6 +129,18 @@ class OrderDataMapper
   {
     $product = Product::createFromArray($data);
     return $product;
+  }
+
+  public function getProductItemValue(IProductItem $productItem)
+  {
+    return [
+      'type' => $productItem->getValue(),
+      'pk' => $productItem->getPk(),
+      'name' => $productItem->getName(),
+      'amount' => $productItem->getAmount(),
+      'price' => $productItem->getPrice(),
+      'value' => $productItem->getValue(),
+    ];
   }
 
   public function getOrderObject(array $data)

@@ -112,4 +112,12 @@ class Payment implements IPayment
 
     return $this;
   }
+
+  /**
+   * @return bool
+   */
+  public function isEmpty()
+  {
+    return empty($this->getTypeId());
+  }
 }

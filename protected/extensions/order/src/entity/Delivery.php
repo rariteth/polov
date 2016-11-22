@@ -10,7 +10,7 @@ namespace argilla\ext\order\entity;
 use argilla\ext\order\factory\ConfigurationTrait;
 use argilla\ext\order\interfaces\IDelivery;
 
-class Delivery implements  IDelivery
+class Delivery implements IDelivery
 {
   use ConfigurationTrait;
 
@@ -85,5 +85,13 @@ class Delivery implements  IDelivery
     $this->sum = (float) $sum;
 
     return $this;
+  }
+
+  /**
+   * @return bool
+   */
+  public function isEmpty()
+  {
+    return empty($this->getTypeId());
   }
 }

@@ -7,10 +7,18 @@
  */
 namespace argilla\ext\order\entity;
 
+use argilla\ext\order\factory\ConfigurationTrait;
 use argilla\ext\order\interfaces\IProductItem;
 
+/**
+ * Class ProductItem
+ * @package argilla\ext\order\entity
+ * @mixin ConfigurationTrait
+ */
 class ProductItem implements IProductItem
 {
+  use ConfigurationTrait;
+
   protected $ownerId;
 
   protected $type;

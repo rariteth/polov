@@ -16,7 +16,7 @@ class Meta extends CApplicationComponent
 {
   const VARIABLE_PATTERN = "/{([\w:]+)}/";
 
-  const COMMAND_PATTERN = "/([a-z]+)\(([^()]+)\)/";
+  const COMMAND_PATTERN = "/([a-z]+)\((.+)\)/";
 
   /**
    * @var array
@@ -220,9 +220,9 @@ class Meta extends CApplicationComponent
       if( !$model = MetaRoute::model()->resetScope()->findByRoute($this->route, false) )
         $model = new MetaRoute();
 
-      $model->route  = $this->route;
+      $model->route = $this->route;
       $model->models = implode(',', array_keys($this->renderedModels));
-      $model->clips  = implode(',', array_keys($this->renderedClips));
+      $model->clips = implode(',', array_keys($this->renderedClips));
       $model->save();
     }
   }

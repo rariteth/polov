@@ -15,4 +15,8 @@ return [
   'order.afterUpdate' => [
     new ExternalOrderListener,
   ],
+
+  EventManager::CALLBACK_SAVE => [
+    new CallbackListener,
+  ],
 ];

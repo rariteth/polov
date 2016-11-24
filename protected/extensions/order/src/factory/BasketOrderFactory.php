@@ -18,9 +18,18 @@ use argilla\order\interfaces\IPayment;
 
 class BasketOrderFactory
 {
+  /**
+   * @param \Order|null $orderModel
+   * @param \OrderDelivery|null $orderDelivery
+   * @param \OrderPayment|null $orderPayment
+   * @param \FBasket $basket
+   *
+   * @return Order
+   */
   public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, \FBasket $basket)
   {
     $order = new Order();
+    $order->setType(Order::TYPE_FULL);
 
     if( isset($orderModel) )
     {
@@ -33,6 +42,29 @@ class BasketOrderFactory
 
     if( isset($orderPayment) )
       $this->setPayment($order->getPayment(), $orderPayment);
+
+    if( isset($basket) )
+      $this->setProducts($order, $basket);
+
+    return $order;
+  }
+
+  /**
+   * @param \Order|null $orderModel
+   * @param \FBasket $basket
+   *
+   * @return Order
+   */
+  public function createFastOrder(\Order $orderModel = null, \FBasket $basket)
+  {
+    $order = new Order();
+    $order->setType(Order::TYPE_FAST);
+
+    if( isset($orderModel) )
+    {
+      $this->setOrderData($order, $orderModel);
+      $this->setBayer($order->getBuyer(), $orderModel);
+    }
 
     if( isset($basket) )
       $this->setProducts($order, $basket);

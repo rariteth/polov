@@ -84,16 +84,6 @@ class Order extends FActiveRecord
     );
   }
 
-  public function getBackendUrl()
-  {
-    return Yii::app()->request->hostInfo.'/backend/order/bOrder/update/'.$this->id;
-  }
-
-  public function setFastOrderBasket(FBasket $fastOrderBasket)
-  {
-    $this->fastOrderBasket = $fastOrderBasket;
-  }
-
   public function getTotalSum()
   {
     return $this->delivery ? $this->delivery->delivery_price + $this->sum : $this->sum;

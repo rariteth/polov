@@ -2,21 +2,21 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\mapper;
+namespace argilla\order\mapper;
 
-use argilla\ext\order\domains\ProductItem;
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IPayment;
-use argilla\ext\order\interfaces\IProduct;
+use argilla\order\domains\ProductItem;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IPayment;
+use argilla\order\interfaces\IProduct;
 
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Status;
-use argilla\ext\order\domains\Product;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Status;
+use argilla\order\domains\Product;
 
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\interfaces\IProductItem;
+use argilla\order\domains\Order;
+use argilla\order\interfaces\IProductItem;
 
 class OrderDataMapper
 {

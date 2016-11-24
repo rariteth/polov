@@ -64,10 +64,10 @@
   <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'position')))); ?>
 
   <?php echo $form->dropDownListRow($model, 'status_export', [
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_WAITING => 'Ожидает экспорта',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_PROCESSING => 'Экспортируется',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
+    \argilla\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',
+    \argilla\order\domains\Status::EXPORT_STATUS_WAITING => 'Ожидает экспорта',
+    \argilla\order\domains\Status::EXPORT_STATUS_PROCESSING => 'Экспортируется',
+    \argilla\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
   ]); ?>
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>

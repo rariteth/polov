@@ -138,27 +138,27 @@ class OrderController extends FController
 
   private function getDeliveryJsonData()
   {
-    $orderFactory = new \argilla\ext\order\factory\BasketOrderFactory();
+    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create(null, null, null, $this->basket);
     $order->setSum($this->basket->getSumTotal());
-    $deliveryCalculator = new \argilla\ext\order\domains\DeliveryCalculator();
+    $deliveryCalculator = new \argilla\order\domains\DeliveryCalculator();
 
     return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));
   }
 
   private function createOrder(FOrderForm $orderForm)
   {
-    $orderFactory = new \argilla\ext\order\factory\BasketOrderFactory();
+    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
     // скидка
     $order->setSum($this->basket->getSumTotal());
     //$order->calcSum();
 
-    $deliveryCalculator = new \argilla\ext\order\domains\DeliveryCalculator();
+    $deliveryCalculator = new \argilla\order\domains\DeliveryCalculator();
     $deliveryCalculator->calculateDelivery($order);
 
-    $repository = new \argilla\ext\order\repository\OrderRepository();
+    $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
 
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $repository->getOrderById($order->getId()));

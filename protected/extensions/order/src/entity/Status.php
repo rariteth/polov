@@ -6,10 +6,10 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\factory\ConfigurationTrait;
-use argilla\ext\order\interfaces\IStatus;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IStatus;
 
 class Status implements IStatus
 {

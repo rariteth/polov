@@ -2,14 +2,14 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\repository;
+namespace argilla\order\repository;
 
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IOrderRepository;
-use argilla\ext\order\interfaces\IPayment;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\mapper\OrderDataMapper;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IOrderRepository;
+use argilla\order\interfaces\IPayment;
+use argilla\order\interfaces\IProduct;
+use argilla\order\mapper\OrderDataMapper;
 
 class OrderCommandRepository implements IOrderRepository
 {

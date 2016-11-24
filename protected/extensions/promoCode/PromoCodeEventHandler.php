@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use argilla\ext\order\domains\Order;
+use argilla\order\domains\Order;
 Yii::import('frontend.extensions.promoCode.DaoOrderPromoCode');
 
 class PromoCodeEventHandler extends \League\Event\AbstractListener

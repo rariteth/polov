@@ -9,7 +9,7 @@
     "autoload": {
         "psr-4": {
             "argilla\\ext\\delivery\\": "protected/extensions/delivery/src/",
-            "argilla\\ext\\order\\": "protected/extensions/order/src/",
+            "argilla\\order\\": "protected/extensions/order/src/",
             "argilla\\ext\\activizm\\": "protected/extensions/activizm/src/",
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/"
         }

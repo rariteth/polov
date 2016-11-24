@@ -12,7 +12,7 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var argilla\ext\order\domains\Order $order
+ * @var argilla\order\domains\Order $order
  * @var OrderGift $orderGift
  */
 ?>

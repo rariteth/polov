@@ -5,16 +5,16 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\factory;
+namespace argilla\order\factory;
 
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\interfaces\IBuyer;
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
+use argilla\order\domains\Order;
+use argilla\order\interfaces\IBuyer;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
 
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\ProductItem;
-use argilla\ext\order\interfaces\IPayment;
+use argilla\order\domains\Product;
+use argilla\order\domains\ProductItem;
+use argilla\order\interfaces\IPayment;
 
 class BasketOrderFactory
 {

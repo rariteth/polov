@@ -5,14 +5,14 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
 /**
  * Class Order
- * @package argilla\ext\order\domains
+ * @package argilla\order\domains
  * @method Delivery getDelivery()
 */
-class Order extends \argilla\ext\order\entity\Order
+class Order extends \argilla\order\entity\Order
 {
   public function __construct()
   {

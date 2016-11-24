@@ -5,19 +5,19 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\repository;
+namespace argilla\order\repository;
 
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\domains\Payment;
-use argilla\ext\order\domains\PaymentType;
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\Status;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IOrderRepository;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\mapper\OrderDataMapper;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Order;
+use argilla\order\domains\Payment;
+use argilla\order\domains\PaymentType;
+use argilla\order\domains\Product;
+use argilla\order\domains\Status;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IOrderRepository;
+use argilla\order\interfaces\IProduct;
+use argilla\order\mapper\OrderDataMapper;
 
 \Yii::import('frontend.share.components.CurrentTransaction');
 

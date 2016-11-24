@@ -2,9 +2,9 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-class Payment extends \argilla\ext\order\entity\Payment
+class Payment extends \argilla\order\entity\Payment
 {
   const BUY_ON_CREDIT = 4;
 

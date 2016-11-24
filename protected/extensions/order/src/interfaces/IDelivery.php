@@ -7,7 +7,7 @@
  */
 
 
-namespace argilla\ext\order\interfaces;
+namespace argilla\order\interfaces;
 
 
 interface IDelivery

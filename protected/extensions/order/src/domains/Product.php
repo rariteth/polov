@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-class Product extends \argilla\ext\order\entity\Product
+class Product extends \argilla\order\entity\Product
 {
   public function __construct()
   {

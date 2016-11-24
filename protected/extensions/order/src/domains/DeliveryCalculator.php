@@ -5,14 +5,14 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-use argilla\ext\order\interfaces\IProduct;
+use argilla\order\interfaces\IProduct;
 use \Arr;
 
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IDeliveryCalculator;
-use argilla\ext\order\interfaces\IOrder;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IDeliveryCalculator;
+use argilla\order\interfaces\IOrder;
 
 class DeliveryCalculator implements IDeliveryCalculator
 {
@@ -97,10 +97,10 @@ class DeliveryCalculator implements IDeliveryCalculator
 
   /**
    * @param $delivery IDelivery
-   * @param $deliveryRule DeliveryRule
+   * @param $deliveryRule DeliveryRule|null
    * @param string $sum
    */
-  protected function applyDeliveryRule(IDelivery $delivery, DeliveryRule $deliveryRule, $sum)
+  protected function applyDeliveryRule(IDelivery $delivery, DeliveryRule $deliveryRule = null, $sum)
   {
     if( is_null($deliveryRule) )
     {

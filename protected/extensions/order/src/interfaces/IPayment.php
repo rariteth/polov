@@ -1,6 +1,6 @@
 <?php
 
-namespace argilla\ext\order\interfaces;
+namespace argilla\order\interfaces;
 
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>

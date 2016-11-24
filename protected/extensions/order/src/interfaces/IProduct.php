@@ -7,10 +7,10 @@
  */
 
 
-namespace argilla\ext\order\interfaces;
+namespace argilla\order\interfaces;
 
 
-use argilla\ext\order\domains\ProductItem;
+use argilla\order\domains\ProductItem;
 
 interface IProduct
 {

@@ -11,7 +11,7 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var argilla\ext\order\domains\Order $order
+ * @var argilla\order\domains\Order $order
  */
 ?>
 <?php if( $order->getProducts() ) { ?>

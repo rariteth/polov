@@ -8,7 +8,7 @@
 Yii::import('frontend.extensions.creditSystem.CreditSystem');
 Yii::import('frontend.extensions.creditSystem.components.base.*');
 
-use argilla\ext\order\repository\OrderRepository;
+use argilla\order\repository\OrderRepository;
 
 class CreditSystemEventHandler extends \League\Event\AbstractListener
 {
@@ -34,15 +34,15 @@ class CreditSystemEventHandler extends \League\Event\AbstractListener
 
     switch($order->getPayment()->getTypeId())
     {
-      case \argilla\ext\order\domains\Payment::BUY_ON_CREDIT:
+      case \argilla\order\domains\Payment::BUY_ON_CREDIT:
         $creditSystem = CreditSystem::BUY_ON_CREDIT;
       break;
 
-      case \argilla\ext\order\domains\Payment::RUSSIAN_STANDARD:
+      case \argilla\order\domains\Payment::RUSSIAN_STANDARD:
         $creditSystem = CreditSystem::RUSSIAN_STANDARD;
       break;
 
-      case \argilla\ext\order\domains\Payment::DIRECT_CREDIT:
+      case \argilla\order\domains\Payment::DIRECT_CREDIT:
         $creditSystem = CreditSystem::DIRECT_CREDIT;
       break;
     }

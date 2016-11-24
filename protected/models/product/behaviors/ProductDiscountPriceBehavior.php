@@ -32,7 +32,10 @@ class ProductDiscountPriceBehavior extends CBehavior
    */
   public function getPriceOld()
   {
-    return PriceHelper::isNotEmpty($this->owner->getAttribute('price_old')) || PriceHelper::isEmpty($this->getDiscountPercent()) ? $this->owner->getAttribute('price_old') : $this->owner->getAttribute('price');
+    $price = $this->owner->getAttribute('price');
+    $priceOld = $this->owner->getAttribute('price_old');
+    $priceOld = PriceHelper::isNotEmpty($priceOld) || PriceHelper::isNotEmpty($this->getDiscountPercent()) ? $priceOld : $price;
+    return $priceOld > $price ? $priceOld : null;
   }
 
   /**

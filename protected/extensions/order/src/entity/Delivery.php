@@ -18,16 +18,20 @@ class Delivery implements IDelivery
 
   const TYPE_MOSCOW = 2;
 
-  /** @var  string */
+  /** @var string */
   protected $typeId;
 
-  /** @var  string */
+  /** @var string */
   protected $address;
 
-  /** @var  string */
+  /** @var string */
   protected $sum;
 
-  private $free;
+  /** @var boolean */
+  protected $free;
+
+  /** @var string */
+  protected $name;
 
   /**
    * @return string
@@ -97,5 +101,29 @@ class Delivery implements IDelivery
   public function setFree($free)
   {
     $this->free = $free;
+  }
+
+  /**
+   * @return bool
+   */
+  public function isEmpty()
+  {
+    return empty($this->getTypeId());
+  }
+
+  /**
+   * @return string
+   */
+  public function getName()
+  {
+    return $this->name;
+  }
+
+  /**
+   * @param string $name
+   */
+  public function setName($name)
+  {
+    $this->name = $name;
   }
 }

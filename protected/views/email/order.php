@@ -19,7 +19,6 @@
 <div class="caption" style="background: url(<?php echo $host?>/i/emal/caption-bg.png); color: white; font-size: 40px; font-weight: bold; height: 100px; line-height: 100px; max-height: 100px; text-align: center; text-transform: uppercase;">
   <span style="background: #129dde; padding: 8px 18px;">Ваш заказ принят.</span>
 </div>
-<?php ViewHelper::echoIfNotEmpty($order->getBuyer()->getName(), ', '.$order->getBuyer()->getName())?>
 <div class="container content" style="padding: 0 20px; padding-bottom: 20px; padding-top: 7px;">
   <div class="s21 m10" style="font-size: 21px; line-height: 1.5; margin-bottom: 1em;">Здравствуйте<?php echo !empty($order->getBuyer()->getName()) ? ', '.$order->getBuyer()->getName() : ''; ?>!</div>
   <div class="s14 m10" style="font-size: 14px; line-height: 1.5; margin-bottom: 1em;">

@@ -344,6 +344,14 @@ class Product implements IProduct
     return $this->items;
   }
 
+  /**
+   * @param IProductItem[] $items
+   */
+  public function setItems($items)
+  {
+    $this->items = $items;
+  }
+
   public function setPartitionId($partitionId)
   {
     $this->partitionId = $partitionId;

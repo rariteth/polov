@@ -39,4 +39,16 @@ interface IDelivery
    * @param boolean $free
    */
   public function setFree($free);
+
+  /**
+   * @param $name
+   */
+  public function setName($name);
+
+  /**
+   * @return string
+   */
+  public function getName();
+
+  public function isEmpty();
 }

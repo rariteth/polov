@@ -12,26 +12,43 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var Order $model
+ * @var argilla\order\domains\Order $order
  */
 ?>
 <?php
-$fields = array('Номер заказа' => $model->id);
-if( isset($model->payment, $model->payment->paymentType) )
+$fields = [
+  'Номер заказа' => $order->getId(),
+  'ФИО' => $order->getBuyer()->getName(),
+  'E-mail' => $order->getBuyer()->getEmail(),
+  'Телефон' => $order->getBuyer()->getPhone(),
+  'Комментарии к заказу' => $order->getComment(),
+];
+
+if( !$order->getPayment()->isEmpty() )
 {
-  $fields['Метод оплаты'] = $model->payment->paymentType->name;
-  if( isset($model->payment->systemPaymentType) )
-    $fields['Тип оплаты'] = $model->payment->systemPaymentType->name;
+  $fields['Метод оплаты'] = $order->getPayment()->getName();
 }
-if( isset($model->delivery, $model->delivery->deliveryType) )
+if( !$order->getDelivery()->isEmpty() )
 {
-  $fields['Способ доставки'] = $model->delivery->deliveryType->name;
+  $fields['Способ доставки'] = $order->getDelivery()->getName();
+
+  if( $address = $order->getDelivery()->getAddress() )
+  {
+    $fields['Адрес'] = $address;
+  }
 }
-if( isset($model->delivery, $model->delivery->address) )
-  $fields['Адрес'] = $model->delivery->address;
 ?>
 
-<?php $this->renderPartial('frontend.views.email.defaultBackend', CMap::mergeArray($_data_, array('fields' => $fields))); ?>
+<?php  if( !empty($fields) ) {?>
+  <table width="98%">
+    <?php foreach($fields as $label => $value) {?>
+      <tr>
+        <td nowrap="nowrap" valign="top" style="width: 150px"><?php echo $label; ?>:</td>
+        <td><?php echo $value; ?></td>
+      </tr>
+    <?php }?>
+  </table>
+<?php }?>
 
 <div style="margin-bottom: 20px">
   <?php $this->renderPartial('frontend.views.email._order_products', $_data_)?>

@@ -97,7 +97,7 @@ class DeliveryCalculator implements IDeliveryCalculator
 
   /**
    * @param $delivery IDelivery
-   * @param $deliveryRule DeliveryRule|null
+   * @param DeliveryRule|null $deliveryRule
    * @param string $sum
    */
   protected function applyDeliveryRule(IDelivery $delivery, DeliveryRule $deliveryRule = null, $sum)

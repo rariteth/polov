@@ -11,8 +11,8 @@ use argilla\order\domains\Buyer;
 use argilla\order\domains\Delivery;
 use argilla\order\domains\Order;
 use argilla\order\domains\Payment;
-use argilla\order\domains\PaymentType;
 use argilla\order\domains\Product;
+use argilla\order\domains\ProductItem;
 use argilla\order\domains\Status;
 use argilla\order\interfaces\IOrder;
 use argilla\order\interfaces\IOrderRepository;
@@ -88,11 +88,16 @@ class OrderRepository implements IOrderRepository
     $buyer->setIp($orderData['ip']);
     $order->setBuyer($buyer);
 
-    $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]);
     $delivery = new Delivery();
-    $delivery->setTypeId($deliveryData['delivery_type_id']);
-    $delivery->setAddress($deliveryData['address']);
-    $delivery->setSum($deliveryData['delivery_price']);
+    if( $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]) )
+    {
+      $delivery->setTypeId($deliveryData['delivery_type_id']);
+      $delivery->setAddress($deliveryData['address']);
+      $delivery->setSum($deliveryData['delivery_price']);
+
+      $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
+      $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
+    }
     $order->setDelivery($delivery);
 
     $payment = new Payment();
@@ -102,7 +107,7 @@ class OrderRepository implements IOrderRepository
       {
         $payment->setTypeId($paymentData['payment_type_id']);
         $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
-        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]);
+        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
       }
     }
 
@@ -239,6 +244,9 @@ class OrderRepository implements IOrderRepository
     $productsData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $orderId], false, 'id');
     $productsHistoryData = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => array_keys($productsData)], false, 'order_product_id');
 
+    /**
+     * @var Product[] $products
+     */
     $products = [];
     foreach($productsData as $orderProductId => $item)
     {
@@ -258,6 +266,22 @@ class OrderRepository implements IOrderRepository
       $products[$orderProductId] = $product;
     }
 
+    $productItemsDataList = $this->getProductItems(array_keys($products));
+
+    foreach($productItemsDataList as $productId => $productItemData)
+    {
+      foreach($productItemData as $item)
+      {
+        $productItem = ProductItem::createFromArray($item);
+        $products[$productId]->addItem($productItem);
+      }
+    }
+
     return $products;
+  }
+
+  private function getProductItems($productIdList)
+  {
+    return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
   }
 }

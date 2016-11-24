@@ -153,7 +153,6 @@ class OrderController extends FController
 
     // скидка
     $order->setSum($this->basket->getSumTotal());
-    //$order->calcSum();
 
     $deliveryCalculator = new \argilla\order\domains\DeliveryCalculator();
     $deliveryCalculator->calculateDelivery($order);
@@ -161,15 +160,14 @@ class OrderController extends FController
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
 
-    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $repository->getOrderById($order->getId()));
+    $order = $repository->getOrderById($order->getId());
+    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
 
-    $model = Order::model()->findByPk($order->getId());
-    Yii::app()->notification->send('OrderBackend', ['model' => $model, 'order' => $order], null, 'backend');
-
+    Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
     $orderGift = new OrderGift($order);
     Yii::app()->notification->send('Order', ['order' => $order, 'orderGift' => $orderGift], $order->getBuyer()->getEmail());
 
-    //$this->basket->clear();
+    $this->basket->clear();
 
     return $order;
   }

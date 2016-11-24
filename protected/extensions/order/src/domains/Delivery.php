@@ -15,14 +15,7 @@ class Delivery extends \argilla\order\entity\Delivery
     $this->setAddress('');
     $this->setSum(0);
     $this->setFree(false);
-  }
-
-  /**
-   * @return bool
-   */
-  public function isEmpty()
-  {
-    return empty($this->getTypeId());
+    $this->setName('');
   }
 
   /**

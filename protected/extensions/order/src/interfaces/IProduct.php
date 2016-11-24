@@ -110,6 +110,11 @@ interface IProduct
    */
   public function getItems();
 
+  /**
+   * @param ProductItem[] $items
+   */
+  public function setItems($items);
+
   public function setPartitionId($partitionId);
 
   public function getPartitionId();

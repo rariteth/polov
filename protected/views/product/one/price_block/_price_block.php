@@ -10,7 +10,9 @@
   <?php if( $model->isAvailable() ) {?>
     <ul class="tabs-nav">
       <li><a href="#sizes-tab-1">Куплю с доставкой</a></li>
+      <?php if(!$model->status_call) { ?>
       <li><a href="#sizes-tab-2">Заберу в магазине</a></li>
+      <?php } ?>
     </ul>
   <?php }?>
 
@@ -141,7 +143,7 @@
               <?php }?>
             </div>
 
-            <?php if( $model->isAvailable() ) {?>
+            <?php if( $model->isAvailable() && !$model->status_call ) {?>
               <div class="tabs-panel" id="sizes-tab-2">
                 <?php $this->renderPartial('one/price_block/_select_size_for_shop', $_data_);?>
               </div>

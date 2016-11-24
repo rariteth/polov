@@ -64,4 +64,18 @@ class Order extends \argilla\ext\order\entity\Order
   {
     $this->getStatus()->setId(Status::ORDER_STATUS_CANCEL);
   }
+
+  /**
+   * @return float
+   */
+  public function getDiscount()
+  {
+    $discount = 0;
+    foreach($this->getProducts() as $product)
+    {
+      $discount += $product->getDiscount();
+    }
+
+    return $discount;
+  }
 }

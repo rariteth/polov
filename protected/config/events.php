@@ -17,6 +17,10 @@ return [
     new ExternalOrderListener,
   ],
 
+  EventManager::CALLBACK_SAVE => [
+    new CallbackListener,
+  ],
+
   EventManager::ORDER_AFTER_CREATE => [
     new PromoCodeEventHandler
   ]

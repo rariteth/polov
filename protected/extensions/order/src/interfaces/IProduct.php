@@ -10,6 +10,8 @@
 namespace argilla\ext\order\interfaces;
 
 
+use argilla\ext\order\domains\ProductItem;
+
 interface IProduct
 {
   /**
@@ -67,6 +69,11 @@ interface IProduct
   public function getDiscount();
 
   /**
+   * @param $discount
+   */
+  public function setDiscount($discount);
+
+  /**
    * @return integer
    */
   public function getCount();
@@ -98,5 +105,12 @@ interface IProduct
 
   public function addItem(IProductItem $item);
 
+  /**
+   * @return ProductItem[]
+   */
   public function getItems();
+
+  public function setPartitionId($partitionId);
+
+  public function getPartitionId();
 }

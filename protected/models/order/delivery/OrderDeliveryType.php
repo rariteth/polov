@@ -70,31 +70,6 @@ class OrderDeliveryType extends FActiveRecord
     ];
   }
 
-  public function calcDelivery($orderSum)
-  {
-    if( is_null($this->id) )
-      return 0;
-
-    if( !$this->isFreeDelivery($orderSum) )
-      return floatval($this->price);
-
-    return 0;
-  }
-
-  public function isFreeDelivery($orderSum)
-  {
-    if( $this->always_free_delivery )
-      return true;
-
-    if( PriceHelper::isEmpty($this->free_delivery_price_limit) )
-      return false;
-
-    if( floatval($this->free_delivery_price_limit) <= $orderSum )
-      return true;
-
-    return false;
-  }
-
   public function getLabel()
   {
     $html = '<span class="bb item--name">'.$this->name.'</span>';
@@ -128,23 +103,6 @@ class OrderDeliveryType extends FActiveRecord
       'elementItems' => $this->childrenItems,
     ], true);
     //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
-  }
-
-  /**
-   * @return string
-   */
-  public static function getJsonDeliveryData()
-  {
-    $orderPrice = Yii::app()->controller->basket->getSum();
-
-    return CJSON::encode(CHtml::listData(self::model()->findAll(), 'id', function (OrderDeliveryType $deliveryType) use ($orderPrice)
-    {
-      return array(
-        'price' => floatval($deliveryType->price),
-        'minimalPrice' => floatval($deliveryType->minimal_price),
-        'freeDeliveryPrice' => $deliveryType->isFreeDelivery($orderPrice) ? 'free' : floatval($deliveryType->free_delivery_price_limit),
-      );
-    }));
   }
 
   public static function getAddressAvailableList()

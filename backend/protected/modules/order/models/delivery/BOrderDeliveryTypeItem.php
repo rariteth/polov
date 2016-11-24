@@ -16,7 +16,7 @@ class BOrderDeliveryTypeItem extends BActiveRecord
   public function rules()
   {
     return [
-      array('name', 'safe'),
+      array('name, assignment_id, priority, free_limit, delivery_price', 'safe'),
     ];
   }
 }

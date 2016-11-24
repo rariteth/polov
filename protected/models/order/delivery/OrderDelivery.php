@@ -39,17 +39,6 @@ class OrderDelivery extends FActiveRecord
     );
   }
 
-  public function beforeSave()
-  {
-    if( !parent::beforeSave() )
-      return false;
-
-    if( isset($this->deliveryType) )
-      $this->delivery_price = $this->deliveryType->calcDelivery($this->order->sum);
-
-    return true;
-  }
-
   public function attributeLabels()
   {
     return array(

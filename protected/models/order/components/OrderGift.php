@@ -5,16 +5,25 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-/**
- * Class OrderGiftBehavior
- * @property Order $owner
- */
-class OrderGiftBehavior extends SBehavior
+use argilla\ext\order\domains\Order;
+use argilla\ext\order\domains\ProductItem;
+
+class OrderGift
 {
   /**
-   * @var OrderProductItem[]
+   * @var ProductItem[]
    */
   protected $gifts;
+
+  /**
+   * @var Order $order
+   */
+  protected $order;
+
+  public function __construct(Order $order)
+  {
+    $this->order = $order;
+  }
 
   public function hasGifts()
   {
@@ -22,17 +31,18 @@ class OrderGiftBehavior extends SBehavior
   }
 
   /**
-   * @return OrderProductItem[]
+   * @return ProductItem[]
    */
   public function getGifts()
   {
     if( is_null($this->gifts) )
     {
-      foreach($this->owner->products as $orderProduct)
+      foreach($this->order->getProducts() as $orderProduct)
       {
-        foreach($orderProduct->getItems(SportivHelper::GIFT_OFFER_TYPE) as $item)
+        foreach($orderProduct->getItems() as $item)
         {
-          $this->gifts[] = $item;
+          if( $item->getType() == SportivHelper::GIFT_OFFER_TYPE )
+            $this->gifts[] = $item;
         }
       }
     }
@@ -45,7 +55,7 @@ class OrderGiftBehavior extends SBehavior
     $price = 0;
     foreach($this->getGifts() as $item)
     {
-      $price += floatval($item->price) * $item->amount;
+      $price += floatval($item->getPrice()) * $item->getAmount();
     }
 
     return $price;

@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\order\factory;
 
+use argilla\ext\order\domains\Order;
 use argilla\ext\order\interfaces\IBuyer;
 use argilla\ext\order\interfaces\IDelivery;
 use argilla\ext\order\interfaces\IOrder;
@@ -17,6 +18,28 @@ use argilla\ext\order\interfaces\IPayment;
 
 class BasketOrderFactory
 {
+  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, \FBasket $basket)
+  {
+    $order = new Order();
+
+    if( isset($orderModel) )
+    {
+      $this->setOrderData($order, $orderModel);
+      $this->setBayer($order->getBuyer(), $orderModel);
+    }
+
+    if( isset($orderDelivery) )
+      $this->setDelivery($order->getDelivery(), $orderDelivery);
+
+    if( isset($orderPayment) )
+      $this->setPayment($order->getPayment(), $orderPayment);
+
+    if( isset($basket) )
+      $this->setProducts($order, $basket);
+
+    return $order;
+  }
+
   public function setOrderData(IOrder $order, \Order $model)
   {
     $order->setType($model->type);
@@ -33,24 +56,34 @@ class BasketOrderFactory
 
   public function setDelivery(IDelivery $delivery, \OrderDelivery $model)
   {
-    $delivery->setTypeId($model->delivery_type_id);
-    $delivery->setAddress($model->address);
-    $delivery->setSum($model->deliveryType->price);
+    if( isset($model->deliveryType) )
+    {
+      $delivery->setTypeId($model->delivery_type_id);
+      $delivery->setAddress($model->address);
+      $delivery->setSum($model->deliveryType->price);
+    }
   }
 
   public function setPayment(IPayment $payment, \OrderPayment $model)
   {
-    $payment->setName($model->paymentType->name);
-    $payment->setTypeId($model->payment_type_id);
+    if( isset($model->paymentType) )
+    {
+      $payment->setName($model->paymentType->name);
+      $payment->setTypeId($model->payment_type_id);
+    }
   }
 
   public function setProducts(IOrder $order, \FBasket $basket)
   {
+    /**
+     * @var \Product $element
+     */
     foreach($basket as $element)
     {
       $product = new Product();
       $product->setName($element->getName());
       $product->setPrice($element->getPrice());
+      $product->setDiscount($this->getDiscountPrice($element));
       $product->setCount($element->collectionAmount);
       $product->setSum($element->getSumTotal());
 
@@ -59,6 +92,11 @@ class BasketOrderFactory
       $product->setUrl($element->getUrl());
       $product->setArticul($element->articul);
       $product->setGuid($element->getGetExternalId());
+
+      $productModel = $element instanceof \ProductOffer ? $element->product : $element;
+
+      if( isset($productModel->partition))
+        $product->setPartitionId($productModel->partition->id);
 
       $image = $element->getImage();
       $product->setImage($image ? $image->pre : '');
@@ -127,5 +165,19 @@ class BasketOrderFactory
       $productItem->setPrice($item->getOrderItemPrice());
 
     $product->addItem($productItem);
+  }
+
+  private function getDiscountPrice($element)
+  {
+    $discountPrice = 0;
+    try
+    {
+      $discountPrice = $element->getRealDiscountPrice();
+    }
+    catch(Exception $e)
+    {
+    }
+
+    return $discountPrice;
   }
 }

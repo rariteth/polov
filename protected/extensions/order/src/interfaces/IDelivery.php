@@ -33,5 +33,10 @@ interface IDelivery
 
   public function setTypeId($typeId);
 
-  public function isEmpty();
+  public function isFree();
+
+  /**
+   * @param boolean $free
+   */
+  public function setFree($free);
 }

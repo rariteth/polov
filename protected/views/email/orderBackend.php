@@ -19,7 +19,7 @@
 $fields = array('Номер заказа' => $model->id);
 if( isset($model->payment, $model->payment->paymentType) )
 {
-  $fields['Методы оплаты'] = $model->payment->paymentType->name;
+  $fields['Метод оплаты'] = $model->payment->paymentType->name;
   if( isset($model->payment->systemPaymentType) )
     $fields['Тип оплаты'] = $model->payment->systemPaymentType->name;
 }

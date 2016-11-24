@@ -33,7 +33,6 @@
  * @property OrderProduct[] $products
  * @property OrderStatus $status
  * @mixin PlatronPaymentBehavior
- * @mixin OrderGiftBehavior
  */
 class Order extends FActiveRecord
 {
@@ -44,14 +43,6 @@ class Order extends FActiveRecord
   public $agreementConfirmed;
 
   protected $fastOrderBasket;
-
-  public function behaviors()
-  {
-    return array(
-      'promoCode' => 'frontend.extensions.promoCode.models.behaviors.OrderPromoCodeBehavior',
-      'gift' => 'frontend.models.order.behaviors.OrderGiftBehavior'
-    );
-  }
 
   public function rules()
   {
@@ -93,32 +84,6 @@ class Order extends FActiveRecord
     );
   }
 
-  public function beforeSave()
-  {
-    // При update'е onBeforeSave в поведениях на вызывается
-    if( !$this->isNewRecord )
-      return true;
-
-    $this->sum = $this->basket->getSumTotal();
-    $this->ip = ip2long(Yii::app()->request->userHostAddress);
-    $this->type = $this->isFast() ? self::TYPE_FAST : self::TYPE_BASKET;
-    $this->user_id = !Yii::app()->user->isGuest ? Yii::app()->user->getId() : null;
-    $this->date_create = date('Y-m-d H:i:s');
-
-    return parent::beforeSave();
-  }
-
-  public function afterSave()
-  {
-    // При update'е onAfterSave в поведениях на вызывается
-    if( !$this->isNewRecord )
-      return;
-
-    parent::afterSave();
-
-    $this->saveBasketElements();
-  }
-
   public function getBackendUrl()
   {
     return Yii::app()->request->hostInfo.'/backend/order/bOrder/update/'.$this->id;
@@ -129,33 +94,9 @@ class Order extends FActiveRecord
     $this->fastOrderBasket = $fastOrderBasket;
   }
 
-  public function getDate($format = 'd.m.Y H:i')
-  {
-    return DateTime::createFromFormat('Y-m-d H:i:s', $this->date_create)->format($format);
-  }
-
   public function getTotalSum()
   {
     return $this->delivery ? $this->delivery->delivery_price + $this->sum : $this->sum;
-  }
-
-  public function getDeliveryPrice()
-  {
-    if( !$this->delivery )
-      return 0;
-
-    return $this->delivery->delivery_price;
-  }
-
-  public function isUseDelivery()
-  {
-    if( $this->type == self::TYPE_FAST )
-      return false;
-
-    if( !isset($this->delivery, $this->delivery->deliveryType) )
-      return false;
-
-    return PriceHelper::isNotEmpty($this->getDeliveryPrice()) || $this->delivery->deliveryType->isFreeDelivery($this->sum);
   }
 
   protected function isFast()
@@ -169,127 +110,5 @@ class Order extends FActiveRecord
       return $this->fastOrderBasket;
 
     return Yii::app()->controller->basket;
-  }
-
-  protected function saveBasketElements()
-  {
-    /**
-     * @var $element FCollectionElementBehavior
-     */
-    foreach($this->basket as $element)
-    {
-      $discountPrice = $this->getDiscountPrice($element);
-      $orderProduct = $this->saveModel(new OrderProduct(), array(
-        'order_id' => $this->primaryKey,
-        'name' => $element->getName(),
-        'price' => $element->getPrice() + $discountPrice,
-        'count' => $element->collectionAmount,
-        'discount' => $discountPrice,
-        'sum' => $element->getSumTotal(),
-      ));
-
-      $image = $element->getImage();
-      $this->saveModel(new OrderProductHistory(), array(
-        'order_product_id' => $orderProduct->getPrimaryKey(),
-        'id' => $element->id,
-        'type' => get_class($element),
-        'url' => $element->getUrl(),
-        'img' => $image ? $image->pre : '',
-        'articul' => $element->articul,
-        'external_id' => $element->getGetExternalId()
-      ));
-
-      $this->saveCollectionItems($element, $orderProduct);
-    }
-  }
-
-  /**
-   * @param FCollectionElementBehavior $element
-   * @param FActiveRecord $orderProduct
-   *
-   * @throws CHttpException
-   */
-  protected function saveCollectionItems($element, $orderProduct)
-  {
-    $this->saveItems($element->collectionItems, $orderProduct);
-    $this->saveItems($element->innerCollectionItems(), $orderProduct);
-  }
-
-  /**
-   * @param $item
-   * @param $orderProduct
-   *
-   * @throws CHttpException
-   */
-  protected function saveCollectionItem($item, $orderProduct)
-  {
-    if( empty($item) || !($item->asa('collectionElement') instanceof FCollectionElementBehavior) )
-      return;
-
-    $this->saveModel(new OrderProductItem(), array(
-      'order_product_id' => $orderProduct->primaryKey,
-      'type' => $item->getOrderItemType(),
-      'pk' => $item->getPrimaryKey(),
-      'name' => $item->getOrderItemName(),
-      'value' => $item->getOrderItemValue(),
-      'amount' => $item->getOrderItemAmount(),
-      'price' => $item->getOrderItemPrice(),
-    ));
-  }
-
-  /**
-   * @param FActiveRecord $model
-   * @param array $attributes
-   *
-   * @return FActiveRecord
-   * @throws CHttpException
-   */
-  protected function saveModel(FActiveRecord $model, array $attributes)
-  {
-    $model->attributes = $attributes;
-
-    if( !$model->save() )
-      throw new CHttpException(500, 'Can`t save '.get_class($model).' model');
-
-    return $model;
-  }
-
-  /**
-   * @param array $items
-   * @param FActiveRecord $orderProduct
-   */
-  private function saveItems($items, $orderProduct)
-  {
-    if( empty($items) )
-      return;
-
-    foreach($items as $item)
-    {
-      if( $item instanceof FCollection )
-      {
-        foreach($item as $oneItem)
-        {
-          $this->saveCollectionItem($oneItem, $orderProduct);
-        }
-      }
-      else
-      {
-        $this->saveCollectionItem($item, $orderProduct);
-      }
-    }
-  }
-
-  private function getDiscountPrice($element)
-  {
-    $discountPrice = 0;
-    try
-    {
-      $discountPrice = $element->getRealDiscountPrice();
-    }
-    catch(Exception $e)
-    {
-    }
-
-    return $discountPrice;
   }
 }

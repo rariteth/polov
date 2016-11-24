@@ -10,6 +10,8 @@ class EventManager extends CApplicationComponent
 
   const ORDER_AFTER_UPDATE = 'order.afterUpdate';
 
+  const ORDER_AFTER_CREATE = 'order.afterCreate';
+
 
   /** @var  \League\Event\Emitter */
   private $emitter;
@@ -34,6 +36,7 @@ class EventManager extends CApplicationComponent
   /**
    * Вызов события.
    * @param $event
+   *
    * @return mixed
    */
   public function trigger($event)

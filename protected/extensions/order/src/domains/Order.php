@@ -7,6 +7,11 @@
  */
 namespace argilla\ext\order\domains;
 
+/**
+ * Class Order
+ * @package argilla\ext\order\domains
+ * @method Delivery getDelivery()
+*/
 class Order extends \argilla\ext\order\entity\Order
 {
   public function __construct()
@@ -33,6 +38,11 @@ class Order extends \argilla\ext\order\entity\Order
       return $sum;
     }, 0);
     $this->setSum($sum);
+  }
+
+  public function getTotalSum()
+  {
+    return $this->getSum() + $this->getDelivery()->getSum();
   }
 
   public function setExternal($type, $id)

@@ -23,6 +23,8 @@ class DaoOrder extends AbstractDao
 
   const ORDER_PRODUCT_DELIVERY_TYPE_TABLE = '{{order_delivery_type}}';
 
+  const ORDER_PRODUCT_DELIVERY_TYPE_ITEM_TABLE = '{{order_delivery_type_item}}';
+
   const ORDER_PRODUCT_PAYMENT_TYPE_TABLE = '{{order_payment_type}}';
 
   const ORDER_STATUS_TABLE = '{{order_status}}';
@@ -55,9 +57,9 @@ class DaoOrder extends AbstractDao
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderPaymentByAttributes($attributes)
+  public function getOrderPaymentByAttributes($attributes, $useCache = false)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes, $useCache = false);
+    $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->getOneRecord(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache);
   }
@@ -74,6 +76,13 @@ class DaoOrder extends AbstractDao
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_TABLE, $criteria, $useCache), $indexBy);
+  }
+
+  public function getOrderDeliveryTypeItemsByAttributes($attributes, $useCache = false, $indexBy = null)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_ITEM_TABLE, $criteria, $useCache), $indexBy);
   }
 
   public function getOrderPaymentTypesByAttributes($attributes, $useCache = false, $indexBy = null)

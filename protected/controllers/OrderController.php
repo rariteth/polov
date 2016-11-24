@@ -30,7 +30,11 @@ class OrderController extends FController
 
     $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';
 
-    $this->renderBasketFirstStep(array(), $secondStepContent);
+    $data = [
+      'deliveryJsonData' => $this->getDeliveryJsonData(),
+    ];
+
+    $this->renderBasketFirstStep($data, $secondStepContent);
   }
 
   public function actionSecondStep()
@@ -45,8 +49,6 @@ class OrderController extends FController
     $this->renderPartial('second_step', array(
       'form' => $orderForm,
       'model' => $orderForm->model,
-      'deliveryTypes' => OrderDeliveryType::model()->findAll(),
-      'platronPaymentTypes' => PlatronPaymentType::model()->findAll(),
     ));
   }
 
@@ -55,7 +57,9 @@ class OrderController extends FController
     if( $this->basket->isEmpty() && !Yii::app()->session->get('orderSuccess', false) )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
-    $orderId = Yii::app()->session['orderId'];
+    if( !($orderId = Yii::app()->session['orderId']) )
+      Yii::app()->request->redirect($this->createUrl('order/firstStep'));
+
     $order = Order::model()->findByPk($orderId);
 
     Yii::app()->session->remove('orderId');
@@ -102,21 +106,9 @@ class OrderController extends FController
       $orderForm->autocomplete = false;
     }
 
-    if( Yii::app()->request->getParam('Order') && $orderForm->save() )
+    if( Yii::app()->request->getParam('Order') && $orderForm->process() )
     {
-      /*$repository = new \argilla\ext\order\repository\OrderRepository();
-      $order = new \argilla\ext\order\domains\Order();
-      $dataMapper = new \argilla\ext\order\factory\BasketOrderFactory();
-      $dataMapper->setOrderData($order, $orderForm->model);
-      $dataMapper->setBayer($order->getBuyer(), $orderForm->model);
-      $dataMapper->setDelivery($order->getDelivery(), $orderForm->getDeliveryForm()->model);
-      $dataMapper->setProducts($order, $this->basket);
-      $order->setSum($this->basket->getSumTotal() + $order->getDelivery()->getSum());
-      $repository->createOrder($order);*/
-
-      $orderForm->sendNotificationBackend();
-      $orderForm->sendNotification($orderForm->model->email);
-      $this->basket->clear();
+      $order = $this->createOrder($orderForm);
 
       echo CJSON::encode(array(
         'status' => 'ok',
@@ -124,7 +116,7 @@ class OrderController extends FController
       ));
 
       Yii::app()->session['orderSuccess'] = true;
-      Yii::app()->session['orderId'] = $orderForm->model->id;
+      Yii::app()->session['orderId'] = $order->getId();
       Yii::app()->end();
     }
 
@@ -142,5 +134,43 @@ class OrderController extends FController
     ob_end_clean();
 
     return $content;
+  }
+
+  private function getDeliveryJsonData()
+  {
+    $orderFactory = new \argilla\ext\order\factory\BasketOrderFactory();
+    $order = $orderFactory->create(null, null, null, $this->basket);
+    $order->setSum($this->basket->getSumTotal());
+    $deliveryCalculator = new \argilla\ext\order\domains\DeliveryCalculator();
+
+    return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));
+  }
+
+  private function createOrder(FOrderForm $orderForm)
+  {
+    $orderFactory = new \argilla\ext\order\factory\BasketOrderFactory();
+    $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
+
+    // скидка
+    $order->setSum($this->basket->getSumTotal());
+    //$order->calcSum();
+
+    $deliveryCalculator = new \argilla\ext\order\domains\DeliveryCalculator();
+    $deliveryCalculator->calculateDelivery($order);
+
+    $repository = new \argilla\ext\order\repository\OrderRepository();
+    $repository->createOrder($order);
+
+    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $repository->getOrderById($order->getId()));
+
+    $model = Order::model()->findByPk($order->getId());
+    Yii::app()->notification->send('OrderBackend', ['model' => $model, 'order' => $order], null, 'backend');
+
+    $orderGift = new OrderGift($order);
+    Yii::app()->notification->send('Order', ['order' => $order, 'orderGift' => $orderGift], $order->getBuyer()->getEmail());
+
+    //$this->basket->clear();
+
+    return $order;
   }
 }

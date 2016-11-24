@@ -27,6 +27,8 @@ class Delivery implements IDelivery
   /** @var  string */
   protected $sum;
 
+  private $free;
+
   /**
    * @return string
    */
@@ -87,11 +89,13 @@ class Delivery implements IDelivery
     return $this;
   }
 
-  /**
-   * @return bool
-   */
-  public function isEmpty()
+  public function isFree()
   {
-    return empty($this->getTypeId());
+    return $this->free;
+  }
+
+  public function setFree($free)
+  {
+    $this->free = $free;
   }
 }

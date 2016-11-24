@@ -50,6 +50,7 @@ class OrderDataMapper
       'delivery_type_id' => $delivery->getTypeId(),
       'delivery_price' => $delivery->getSum(),
       'address' => $delivery->getAddress(),
+      'free_delivery' => $delivery->isFree()
     ];
   }
 
@@ -74,6 +75,7 @@ class OrderDataMapper
       'img' => $product->getImage(),
       'articul' => $product->getArticul(),
       'external_id' => $product->getGuid(),
+      'partition_id' => $product->getPartitionId(),
     ];
   }
 
@@ -104,6 +106,7 @@ class OrderDataMapper
       'typeId' => empty($data['delivery_type_id']) ? null : $data['delivery_type_id'],
       'address' => empty($data['address']) ? null : $data['address'],
       'price' => empty($data['sum']) ? null : $data['sum'],
+      'free' => empty($data['free_delivery']) ? null : $data['free_delivery']
     ];
     $delivery = Delivery::createFromArray($data);
     return $delivery;
@@ -134,7 +137,7 @@ class OrderDataMapper
   public function getProductItemValue(IProductItem $productItem)
   {
     return [
-      'type' => $productItem->getValue(),
+      'type' => $productItem->getType(),
       'pk' => $productItem->getPk(),
       'name' => $productItem->getName(),
       'amount' => $productItem->getAmount(),

@@ -56,6 +56,9 @@ class Product implements IProduct
 
   protected $items;
 
+  /** @var integer */
+  protected $partitionId;
+
   /**
    * @return mixed
    */
@@ -310,7 +313,7 @@ class Product implements IProduct
   /**
    * @param string $guid
    *
-*@return Product
+   *@return Product
    */
   public function setGuid($guid)
   {
@@ -339,5 +342,15 @@ class Product implements IProduct
   public function getItems()
   {
     return $this->items;
+  }
+
+  public function setPartitionId($partitionId)
+  {
+    $this->partitionId = $partitionId;
+  }
+
+  public function getPartitionId()
+  {
+    return $this->partitionId;
   }
 }

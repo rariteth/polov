@@ -2,8 +2,6 @@
 /**
  * @var BasketController $this
  * @var FOrderForm $form
- * @var OrderDeliveryType[] $deliveryTypes
- * @var PlatronPaymentType[] $platronPaymentTypes
  */
 ?>
 <div class="basket-second-step">
@@ -90,13 +88,11 @@
 <script>
 
   document.addEventListener('DOMContentLoaded', function() {
-    $(function() {
       var city = '<?php echo Yii::app()->location->getName()?>, ';
       var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
       var deliverySelf = <?php echo OrderDeliveryType::SELF_DELIVERY?>;
       var deliveryRegion = <?php echo OrderDeliveryType::DELIVERY_REGION?>;
       var delivery = <?php echo CJavaScript::encode(OrderDeliveryType::getAddressAvailableList())?>;
-      var deliveryData = <?php echo OrderDeliveryType::getJsonDeliveryData();?>;
       var currencySuffix = ' <span class="s16 grey">руб.</span>';
 
       var paymentEPay = <?php echo OrderPaymentType::E_PAY?>;
@@ -155,9 +151,9 @@
               $('#js-total-price').html('Звоните');
           };
 
-          if( deliveryData[value] && ( deliveryData[value].price > 0 || deliveryData[value].freeDeliveryPrice == 'free' ) )
+          if( deliveryData[value] && ( deliveryData[value].price > 0 || deliveryData[value].freeDelivery ) )
           {
-            if( deliveryData[value].freeDeliveryPrice == 'free' )
+            if( deliveryData[value].freeDelivery )
             {
               $('#js-delivery-price').html('Бесплатно');
               setTotalPrice($('#js-total-price').data('price'));
@@ -199,6 +195,10 @@
           }
         }}
       ]});
+
+    $(document).on('afterReplaceWith', function() {
+      form['relatedFields']('refresh');
     });
   });
+
 </script>

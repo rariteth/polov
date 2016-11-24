@@ -2,6 +2,7 @@
 /**
  * @var OrderController $this
  * @var array $_data_
+ * @var string $deliveryJsonData
  */
 ?>
 <div class="wrapper">
@@ -59,13 +60,13 @@
               <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketGiftSum(), ' руб.');?></td>
             </tr>
           <?php }?>
-          <tr>
+          <tr id="js-delivery-block">
             <td>Доставка:</td>
-            <td class="bb">Бесплатно</td>
+            <td class="bb"><span id="js-delivery-price"></span></td>
           </tr>
           <tr class="total-row">
             <td class="s28 medium">Итого</td>
-            <td class="s28 medium"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></td>
+            <td class="s28 medium"><span id="js-total-price" data-price="<?php echo $this->basket->getSum()?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span></td>
           </tr>
         </table>
 
@@ -86,6 +87,8 @@
         </div>
 
         <script language="JavaScript">
+
+          var deliveryData = <?php echo $deliveryJsonData;?>;
 
           window.validatePopup = function() {
             selfDeliveryConst = '<?php echo OrderDeliveryType::SELF_DELIVERY?>';

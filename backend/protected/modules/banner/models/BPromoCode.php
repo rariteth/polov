@@ -4,7 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
- *
+ */
+Yii::import('backend.modules.filter.components.BFilterManager');
+/**
+ * Class BPromoCode
  * @method static BPromoCode model(string $class = __CLASS__)
  *
  * @property integer $id
@@ -58,6 +61,12 @@ class BPromoCode extends BActiveRecord
     return BPromoCodePeriod::model()->periodsToString($this->periods);
   }
 
+  public function refreshAssociation()
+  {
+    $filterManager = new BFilterManager();
+    $filterManager->doAssociationBySourceModel($this, 'BProduct');
+  }
+
   protected function afterSave()
   {
     parent::afterSave();
@@ -67,6 +76,8 @@ class BPromoCode extends BActiveRecord
       $period = new BPromoCodePeriod();
       $period->create($this->getPrimaryKey());
     }
+
+    $this->refreshAssociation();
   }
 
   /**

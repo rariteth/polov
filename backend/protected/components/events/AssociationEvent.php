@@ -15,5 +15,10 @@ class AssociationEvent extends CEvent
   /**
    * @var int
    */
-  public $value;
+  public $doneAssociation;
+
+  /**
+   * @var int
+   */
+  public $deletedAssociation;
 }

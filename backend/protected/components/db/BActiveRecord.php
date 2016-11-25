@@ -237,17 +237,22 @@ abstract class BActiveRecord extends CActiveRecord implements IHasFrontendModel
    */
   public function search(CDbCriteria $criteria = null)
   {
+    $searchCriteria = $this->getFinalSearchCriteria($criteria);
+    $params = $this->getSearchParams();
+
+    return new BActiveDataProvider($this, CMap::mergeArray(array('criteria' => $searchCriteria), $params));
+  }
+
+  final public function getFinalSearchCriteria(CDbCriteria $criteria = null)
+  {
     if( !isset($criteria) )
       $criteria = new CDbCriteria();
 
     $this->onBeforeSearch(new CEvent($this, array('criteria' => $criteria)));
 
     $criteria = $this->getSearchCriteria($criteria);
-    $params = $this->getSearchParams();
 
-    return new BActiveDataProvider($this, CMap::mergeArray(array(
-      'criteria' => $criteria), $params
-    ));
+    return $criteria;
   }
 
   /**

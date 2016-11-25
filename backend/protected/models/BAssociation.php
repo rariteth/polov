@@ -39,69 +39,6 @@ class BAssociation extends BActiveRecord
     );
   }
 
-  /**
-   * @param BActiveRecord $model
-   * @param string        $dst
-   * @param array         $ids
-   * @param bool          $deleteAssociations
-   */
-  public function updateAssociations(BActiveRecord $model, $dst, array $ids, $deleteAssociations = true)
-  {
-    if( $deleteAssociations )
-      self::model()->deleteAssociations($model, $dst);
-
-    foreach($ids as $id)
-    {
-      $association         = new BAssociation();
-      $association->src    = $this->getSrc($model);
-      $association->src_id = $model->getPrimaryKey();
-      $association->dst    = $dst;
-      $association->dst_id = $id;
-
-      if( $model instanceof IHasFrontendModel )
-        $association->src_frontend = $model->getFrontendModelName();
-
-      $dstModel = new $dst();
-      if( $dstModel instanceof IHasFrontendModel )
-        $association->dst_frontend = $dstModel->getFrontendModelName();
-
-      $association->save();
-    }
-  }
-
-  /**
-   * @param BActiveRecord $model
-   * @param null|string   $dst
-   * @param null|string   $dstId
-   */
-  public function deleteAssociations(BActiveRecord $model, $dst = null, $dstId = null)
-  {
-    $src   = $this->getSrc($model);
-    $srcId = $model->getPrimaryKey();
-
-    $criteria = new CDbCriteria();
-    $criteria->compare('src', $src);
-    $criteria->compare('src_id', $srcId);
-
-    if( $dst )
-      $criteria->compare('dst', $dst);
-
-    if( $dstId )
-      $criteria->compare('dst_id', $dstId);
-
-    $this->deleteAll($criteria);
-  }
-
-  /**
-   * @param BActiveRecord $model
-   *
-   * @return string
-   */
-  public function getSrc(BActiveRecord $model)
-  {
-    return get_class($model);
-  }
-
   public function getChecked($parameters)
   {
     $criteria = new CDbCriteria();

@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.components.actions
 */
+Yii::import('backend.components.AssociationManager');
+
 class BDefaultActionDelete extends CAction
 {
   public $redirectTo = 'index';
@@ -15,10 +17,16 @@ class BDefaultActionDelete extends CAction
    */
   public $model;
 
+  /**
+   * @var AssociationManager
+   */
+  protected $associationManager;
+
   public function __construct($controller, $id)
   {
     parent::__construct($controller, $id);
 
+    $this->associationManager = new AssociationManager();
     $this->model = Yii::app()->controller->loadModel(Yii::app()->request->getQuery('id'));
   }
 
@@ -33,7 +41,7 @@ class BDefaultActionDelete extends CAction
 
       if( $result )
       {
-        $this->deleteAssociations();
+        $this->associationManager->deleteAssociation(get_class($this->model), $this->model->primaryKey);
 
         Yii::app()->user->setFlash('success', 'Запись успешно удалена.');
 
@@ -48,10 +56,5 @@ class BDefaultActionDelete extends CAction
     }
     else
       throw new CHttpException(400, 'Некорректный запрос.');
-  }
-
-  protected function deleteAssociations()
-  {
-    BAssociation::model()->deleteAssociations($this->model);
   }
 }

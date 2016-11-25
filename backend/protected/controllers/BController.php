@@ -10,6 +10,11 @@
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
  */
+Yii::import('backend.components.BFilter');
+
+/**
+ * Class BController
+ */
 abstract class BController extends CController
 {
   public $enabled = true;
@@ -246,26 +251,9 @@ abstract class BController extends CController
    */
   protected function createFilterModel()
   {
-    $attributes = Yii::app()->request->getQuery($this->modelClass, array());
+    $filter = new BFilter();
 
-    /**
-     * @var BActiveRecord $model
-     */
-    $model = new $this->modelClass('search');
-    $model->unsetAttributes();
-
-    foreach($attributes as $attribute => $value)
-    {
-      try
-      {
-        $model->{$attribute} = $value;
-      }
-      catch(Exception $e)
-      {
-      }
-    }
-
-    return $model;
+    return $filter->createFilterModel($this->modelClass);
   }
 
   /**

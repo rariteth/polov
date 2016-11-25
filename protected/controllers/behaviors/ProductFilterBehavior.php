@@ -77,7 +77,7 @@ class ProductFilterBehavior extends SBehavior
     {
       $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
       $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
-        return $collection->type->name . ': ' . $collection->name;
+        return isset($collection->type->name) ? $collection->type->name . ': ' . $collection->name : $collection->name;
       });
     }
 
@@ -190,7 +190,7 @@ class ProductFilterBehavior extends SBehavior
 
     $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
     $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
-      return $collection->type->name . ': '. $collection->name;
+      return isset($collection->type->name) ? $collection->type->name . ': '. $collection->name : $collection->name;
     });
 
     $this->selection->addElement(array(

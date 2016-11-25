@@ -19,7 +19,7 @@
     <table style="height: 87px; max-height: 87px; width: 100%;">
       <tr>
         <td>
-          <a href="http://sportiv.ru" target="_blank" style="color: black; text-decoration: none;"><img src="<?php echo $host?>/i/email/sportiv-logo.png" alt="<?php echo Utils::ucfirst($project);?>"></a>
+          <a href="<?php echo $host ?>" target="_blank" style="color: black; text-decoration: none;"><img src="<?php echo $host?>/i/email/sportiv-logo.png" alt="<?php echo Utils::ucfirst($project);?>"></a>
         </td>
         <td style="text-align: right;">
           <?php foreach($phones as $phone) {?>

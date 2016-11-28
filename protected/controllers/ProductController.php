@@ -220,7 +220,7 @@ class ProductController extends FController
     $criteria->compare('a.type_id', $typeModel->id);
     $criteria->addCondition('t.price_old > 0');
     $criteria->compare('t.dump', '<>'.ProductDump::NOT_AVAILABLE);
-    $criteria->limit = 3;
+    $criteria->limit = 5;
     $productList = new ProductList($criteria, false, false);
 
     $this->renderPartial('section/type_popup', array(

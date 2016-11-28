@@ -79,7 +79,8 @@ class RequestRedirectComponent extends FRedirectComponent
    */
   public function getHost()
   {
-    return 'http://'.trim($this->host, '/').'/';
+    $http = isset(Yii::app()->request) && Yii::app()->request->getIsSecureConnection() ? 'https' : 'http';
+    return $http.'://'.trim($this->host, '/').'/';
   }
 
   /**

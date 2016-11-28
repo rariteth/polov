@@ -86,6 +86,8 @@ class AbstractDeliveryCalculator
       return;
     }
 
+    $delivery->setName($deliveryRule->getTypeName());
+
     if( $deliveryRule->isFreeDelivery() )
     {
       $delivery->setFree(true);

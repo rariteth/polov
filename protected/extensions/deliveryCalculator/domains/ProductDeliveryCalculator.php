@@ -8,13 +8,24 @@
 namespace argilla\deliveryCalculator\domains;
 
 use argilla\deliveryCalculator\interfaces\IProductDeliveryCalculator;
+use argilla\order\domains\Delivery;
 
 class ProductDeliveryCalculator extends AbstractDeliveryCalculator implements IProductDeliveryCalculator
 {
+  /**
+   * @param \Product $product
+   * @param $deliveryTypeId
+   *
+   * @return Delivery
+   */
   public function calculateDelivery(\Product $product, $deliveryTypeId)
   {
     $associationId = $product->partition->id;
 
-    return $this->getPriorityRule($deliveryTypeId, [$associationId]);
+    $rule = $this->getPriorityRule($deliveryTypeId, [$associationId]);
+    $delivery = new Delivery();
+    $this->applyDeliveryRule($delivery, $rule, $product->getPrice());
+
+    return $delivery;
   }
 }

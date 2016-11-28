@@ -60,13 +60,13 @@
               <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketGiftSum(), ' руб.');?></td>
             </tr>
           <?php }?>
-          <tr id="js-delivery-block">
+          <tr class="js-delivery-block">
             <td>Доставка:</td>
-            <td class="bb"><span id="js-delivery-price"></span></td>
+            <td class="bb"><span class="js-delivery-price"></span></td>
           </tr>
           <tr class="total-row">
             <td class="s28 medium">Итого</td>
-            <td class="s28 medium"><span id="js-total-price" data-price="<?php echo $this->basket->getSum()?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span></td>
+            <td class="s28 medium"><span class="js-total-price" data-price="<?php echo $this->basket->getSum()?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span></td>
           </tr>
         </table>
 
@@ -89,6 +89,26 @@
         <script language="JavaScript">
 
           var deliveryData = <?php echo $deliveryJsonData;?>;
+
+          var deliverListPriceUpdate = function() {
+
+            for(var i in deliveryData )
+            {
+              if( !deliveryData.hasOwnProperty(i) )
+                continue;
+
+              var deliveryListElement = $('.js-delivery-price-' + i);
+              if( deliveryListElement.length == 0 )
+                continue;
+
+              if( deliveryData[i].freeDelivery )
+                deliveryListElement.text('Бесплатно');
+              else if( deliveryData[i].freeDeliveryPrice > 0 )
+                deliveryListElement.text(deliveryData[i].freeDeliveryPrice + ' руб.');
+              else
+                deliveryListElement.text('');
+            }
+          };
 
           window.validatePopup = function() {
             selfDeliveryConst = '<?php echo OrderDeliveryType::SELF_DELIVERY?>';
@@ -134,6 +154,8 @@
 
               validatePopup();
             });
+
+            window.deliverListPriceUpdate();
           };
 
           document.addEventListener('DOMContentLoaded', function() {

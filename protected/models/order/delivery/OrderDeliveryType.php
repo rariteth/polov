@@ -73,7 +73,10 @@ class OrderDeliveryType extends FActiveRecord
   public function getLabel()
   {
     $html = '<span class="bb item--name">'.$this->name.'</span>';
-    $html .= ViewHelper::replace($this->short_text, array('price' => PriceHelper::price($this->price, ' руб.')));
+    $html .= ViewHelper::replace(
+      $this->short_text, [
+        'price' => CHtml::tag('span', ['class' => 'js-delivery-price-'.$this->id], PriceHelper::price($this->price, ' руб.'))
+    ]);
 
     if( !empty($this->notice) )
     {

@@ -35,7 +35,8 @@
 
           <div class="address-field">
             <?php echo $form->getDeliveryForm()->renderElement('address');?>
-            <a href="#delivery-calc-popup"<?php if (Yii::app()->location->isMoscow()) echo ' style="display: none"' ?>
+            <?php echo $form->getDeliveryForm()->renderElement('distance_to_mkad');?>
+            <a href="#delivery-calc-popup"<?php if(Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) echo ' style="display: none"' ?>
                data-ajax-type="GET"
                data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/basket') ?>"
                data-ajax-params=""
@@ -92,6 +93,7 @@
       var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
       var deliverySelf = <?php echo OrderDeliveryType::SELF_DELIVERY?>;
       var deliveryRegion = <?php echo OrderDeliveryType::DELIVERY_REGION?>;
+      var deliveryMoscowRegion = <?php echo OrderDeliveryType::DELIVERY_MOSCOW?>;
       var delivery = <?php echo CJavaScript::encode(OrderDeliveryType::getAddressAvailableList())?>;
       var currencySuffix = ' <span class="s16 grey">руб.</span>';
 
@@ -105,6 +107,7 @@
 
       form.relatedFields({rules : [
         {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
+        {'action' : 'show', 'dest' : 'OrderDelivery[distance_to_mkad]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : deliveryMoscowRegion},
         {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
           validatePopup();
 

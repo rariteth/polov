@@ -99,16 +99,19 @@
                             <span><img alt="" src="/i/card-icon-delivery.png"></span>
                           </div>
                           <div class="item--text">
-                            <?php if(Yii::app()->location->isMoscow()) { ?>
-                              <?php echo $model->getDelivery()->getName()?>
-                              <span class="green">от 1 до 3-х деней
+                            <?php if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) { ?>
+                              Доставка по Москве
+                              <span class="green">от 1 до 3-х дней
                                 <span class="bb"><?php echo $model->getDelivery()->isFree() ? 'Бесплатно' : PriceHelper::price($model->getDelivery()->getSum(), ' руб.');?></span>
                               </span>
+                              <?php if( Yii::app()->location->isMoscowRegion() ) {?>
+                                <br/><span class="green"> за МКАД + 20 руб за км</span>
+                              <?php }?>
                               <?php /*<span class="green">Срок доставки — завтра</span> */?>
                             <?php } else { ?>
                               <a href="#delivery-calc-popup"
                                  data-ajax-type="GET"
-                                 data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/calc') ?>"
+                                 data-ajax-url="<?php echo Yii::app()->createUrl('delivery/calc') ?>"
                                  data-ajax-params="productId=<?php echo $model->id ?>"
                                  class="js-ajax-overlay">
                                 Узнать стоимость доставки

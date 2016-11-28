@@ -9,6 +9,8 @@ class FLocation extends CComponent
 {
   const MOSCOW = 2097; //Москва
 
+  const MOSCOW_REGION = '687a3cb544818a00175a60b1402ba800';
+
   private $id;
 
   private $name;
@@ -18,6 +20,8 @@ class FLocation extends CComponent
   private $defaultCities;
 
   private $groupedCities;
+
+  private $moscowRegion;
 
   public function init()
   {
@@ -34,6 +38,8 @@ class FLocation extends CComponent
     $data = RegionTree::model()->getItem($this->id);
     $this->name = !empty($data) ? implode(', ', array($data['city'])) : '';
     $this->fullName = !empty($data) ? implode(', ', array($data['region'], $data['city'])) : '';
+
+    $this->moscowRegion = $data['region_id'] == self::MOSCOW_REGION;
   }
 
   public function getId()
@@ -61,6 +67,11 @@ class FLocation extends CComponent
   public function isMoscow()
   {
     return $this->getId() == self::MOSCOW;
+  }
+
+  public function isMoscowRegion()
+  {
+    return $this->moscowRegion;
   }
 
   public function isNotConfirmedRegion()

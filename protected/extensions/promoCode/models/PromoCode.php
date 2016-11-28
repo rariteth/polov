@@ -4,10 +4,16 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
+ */
+
+/**
+ * Class PromoCode
+ *
  * @method static PromoCode model(string $class = __CLASS__)
  * @property integer $id
  * @property string $code
  * @property string $discount
+ * @property string $max_product_discount_price
  * @property string $notice
  * @property integer $disposable
  * @property integer $used

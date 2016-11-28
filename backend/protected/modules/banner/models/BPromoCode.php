@@ -17,6 +17,7 @@ Yii::import('backend.modules.filter.components.BFilterManager');
  * @property integer $used
  * @property integer $active
  * @property string $discount
+ * @property string $max_product_discount_price
  *
  * @property BPromoCodePeriod[] $periods
  */
@@ -26,11 +27,11 @@ class BPromoCode extends BActiveRecord
   {
     return array(
       array('code', 'required'),
-      array('code', 'unique'),
+      //array('code', 'unique'),
       array('disposable, active', 'numerical', 'integerOnly' => true),
       array('code, notice', 'length', 'max' => 255),
       array('active', 'default', 'value' => 1),
-      array('discount', 'safe'),
+      array('discount, max_product_discount_price', 'safe'),
       array('id, code, notice, disposable, active', 'safe', 'on' => 'search'),
     );
   }
@@ -53,6 +54,7 @@ class BPromoCode extends BActiveRecord
       'periods' => 'Временные интервалы',
       'period' => 'Срок действия',
       'used' => 'Использован (раз)',
+      'max_product_discount_price' => 'Макс. сумма скидки (на 1 товар)'
     ));
   }
 

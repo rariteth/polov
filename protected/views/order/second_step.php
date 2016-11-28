@@ -146,41 +146,41 @@
           var setTotalPrice = function(price) {
             price = Number(price);
             if( price > 0 )
-              $('#js-total-price').html(number_format(price) + currencySuffix);
+              $('.js-total-price').html(number_format(price) + currencySuffix);
             else
-              $('#js-total-price').html('Звоните');
+              $('.js-total-price').html('Звоните');
           };
 
           if( deliveryData[value] && ( deliveryData[value].price > 0 || deliveryData[value].freeDelivery ) )
           {
             if( deliveryData[value].freeDelivery )
             {
-              $('#js-delivery-price').html('Бесплатно');
-              setTotalPrice($('#js-total-price').data('price'));
+              $('.js-delivery-price').html('Бесплатно');
+              setTotalPrice($('.js-total-price').data('price'));
             }
             else
             {
-              $('#js-delivery-price').html(number_format(deliveryData[value].price) + currencySuffix);
-              setTotalPrice(deliveryData[value].price + $('#js-total-price').data('price'));
+              $('.js-delivery-price').html(number_format(deliveryData[value].price) + currencySuffix);
+              setTotalPrice(deliveryData[value].price + $('.js-total-price').data('price'));
             }
 
-            $('#js-delivery-block').show();
+            $('.js-delivery-block').show();
           }
           else {
-            setTotalPrice($('#js-total-price').data('price'));
-            $('#js-delivery-block').hide();
+            setTotalPrice($('.js-total-price').data('price'));
+            $('.js-delivery-block').hide();
           }
 
           if( deliveryData[value] ) {
-            if( $('#js-total-price').data('price') < Number(deliveryData[value].minimalPrice) )
+            if( $('.js-total-price').data('price') < Number(deliveryData[value].minimalPrice) )
             {
-              $('#js-minimal-price').html(number_format(deliveryData[value].minimalPrice) + currencySuffix);
-              $('#js-minimal-price-block').show();
+              $('.js-minimal-price').html(number_format(deliveryData[value].minimalPrice) + currencySuffix);
+              $('.js-minimal-price-block').show();
               $('.js-order-submit-button').prop('disabled', true);
             }
             else
             {
-              $('#js-minimal-price-block').hide();
+              $('.js-minimal-price-block').hide();
               $('.js-order-submit-button').prop('disabled', false);
             }
           }

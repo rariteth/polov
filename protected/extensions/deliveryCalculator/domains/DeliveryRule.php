@@ -5,13 +5,15 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\order\domains;
+namespace argilla\deliveryCalculator\domains;
 
 class DeliveryRule implements \JsonSerializable
 {
   protected $typeId;
 
   protected $name;
+
+  protected $typeName;
 
   protected $priority;
 
@@ -63,6 +65,22 @@ class DeliveryRule implements \JsonSerializable
   public function getName()
   {
     return $this->name;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getTypeName()
+  {
+    return $this->typeName;
+  }
+
+  /**
+   * @param mixed $typeName
+   */
+  public function setTypeName($typeName)
+  {
+    $this->typeName = $typeName;
   }
 
   /**

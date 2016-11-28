@@ -5,9 +5,13 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\order\interfaces;
+namespace argilla\deliveryCalculator\interfaces;
 
-interface IDeliveryCalculator
+use argilla\order\interfaces\IOrder;
+
+interface IOrderDeliveryCalculator
 {
   public function calculateDelivery(IOrder $order);
+
+  public function getCalculatedDeliveryList(IOrder $order);
 }

@@ -1,0 +1,52 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2016 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\deliveryCalculator\domains;
+
+use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
+use argilla\order\interfaces\IOrder;
+use argilla\order\domains\Delivery;
+
+class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrderDeliveryCalculator
+{
+  public function calculateDelivery(IOrder $order)
+  {
+    $deliveryRule = $this->getPriorityRule($order->getDelivery()->getTypeId(), $this->getAssociationIdList($order));
+    $this->applyDeliveryRule($order->getDelivery(), $deliveryRule, $order->getSum());
+  }
+
+  public function getCalculatedDeliveryList(IOrder $order)
+  {
+    $list = [];
+    foreach($this->getActualDeliveryRuleList($this->getAssociationIdList($order)) as $id => $rule)
+    {
+      $delivery = new Delivery();
+      $this->applyDeliveryRule($delivery, $rule, $order->getSum());
+      $rule->setFreeDelivery($delivery->isFree());
+      $rule->setDeliveryPrice($delivery->getSum());
+      $list[$id] = $rule;
+    }
+
+    return $list;
+  }
+
+  /**
+   * @param IOrder $order
+   *
+   * @return array
+   */
+  protected function getAssociationIdList(IOrder $order)
+  {
+    $associationIdList = [];
+    foreach($order->getProducts() as $product)
+    {
+      $associationIdList[] = $product->getPartitionId();
+    }
+
+    return $associationIdList;
+  }
+}

@@ -141,7 +141,7 @@ class OrderController extends FController
     $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create(null, null, null, $this->basket);
     $order->setSum($this->basket->getSumTotal());
-    $deliveryCalculator = new \argilla\order\domains\DeliveryCalculator();
+    $deliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
 
     return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));
   }
@@ -154,7 +154,7 @@ class OrderController extends FController
     // скидка
     $order->setSum($this->basket->getSumTotal());
 
-    $deliveryCalculator = new \argilla\order\domains\DeliveryCalculator();
+    $deliveryCalculator = new \argilla\order\domains\OrderDeliveryCalculator();
     $deliveryCalculator->calculateDelivery($order);
 
     $repository = new \argilla\order\repository\OrderRepository();

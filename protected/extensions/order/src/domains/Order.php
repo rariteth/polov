@@ -5,9 +5,14 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-class Order extends \argilla\ext\order\entity\Order
+/**
+ * Class Order
+ * @package argilla\order\domains
+ * @method Delivery getDelivery()
+*/
+class Order extends \argilla\order\entity\Order
 {
   public function __construct()
   {
@@ -21,6 +26,7 @@ class Order extends \argilla\ext\order\entity\Order
 
     $this->setStatus(new Status());
     $this->setDelivery(new Delivery());
+    $this->setPayment(new Payment());
     $this->setBuyer(new Buyer());
     $this->setProducts([]);
   }
@@ -32,6 +38,11 @@ class Order extends \argilla\ext\order\entity\Order
       return $sum;
     }, 0);
     $this->setSum($sum);
+  }
+
+  public function getTotalSum()
+  {
+    return $this->getSum() + $this->getDelivery()->getSum();
   }
 
   public function setExternal($type, $id)
@@ -52,5 +63,19 @@ class Order extends \argilla\ext\order\entity\Order
   public function cancel()
   {
     $this->getStatus()->setId(Status::ORDER_STATUS_CANCEL);
+  }
+
+  /**
+   * @return float
+   */
+  public function getDiscount()
+  {
+    $discount = 0;
+    foreach($this->getProducts() as $product)
+    {
+      $discount += $product->getDiscount();
+    }
+
+    return $discount;
   }
 }

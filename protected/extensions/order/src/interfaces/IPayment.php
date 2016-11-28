@@ -1,6 +1,6 @@
 <?php
 
-namespace argilla\ext\order\interfaces;
+namespace argilla\order\interfaces;
 
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
@@ -16,4 +16,14 @@ interface IPayment
   public function getSystem();
 
   public function getStatus();
+
+  public function setTypeId($typeId);
+
+  public function setName($name);
+
+  public function setSystem($system);
+
+  public function setStatus($status);
+
+  public function isEmpty();
 }

@@ -2,14 +2,14 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\factory;
+namespace argilla\order\factory;
 
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\domains\Payment;
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Status;
+use argilla\order\domains\Order;
+use argilla\order\domains\Payment;
+use argilla\order\domains\Product;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Status;
 
 class WikimartFactory
 {

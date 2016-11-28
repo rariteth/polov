@@ -5,12 +5,20 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\interfaces\IProductItem;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IProductItem;
 
+/**
+ * Class ProductItem
+ * @package argilla\order\entity
+ * @mixin ConfigurationTrait
+ */
 class ProductItem implements IProductItem
 {
+  use ConfigurationTrait;
+
   protected $ownerId;
 
   protected $type;

@@ -1,6 +1,7 @@
 <?php
 Yii::import('frontend.components.event.listeners.*');
 Yii::import('frontend.extensions.creditSystem.CreditSystemEventHandler');
+Yii::import('frontend.extensions.promoCode.PromoCodeEventHandler');
 
 return [
   'controller.beforeAction' => [
@@ -19,4 +20,8 @@ return [
   EventManager::CALLBACK_SAVE => [
     new CallbackListener,
   ],
+
+  EventManager::ORDER_AFTER_CREATE => [
+    new PromoCodeEventHandler
+  ]
 ];

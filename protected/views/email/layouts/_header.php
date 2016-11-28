@@ -30,5 +30,5 @@
     </table>
   </div>
 </div>
-<div class="header-line" style="background: url(http://sportiv-new.dev.shogo.ru/i/email/header-line.png); height: 4px; max-height: 4px;"></div>
+<div class="header-line" style="background: url(<?php echo $host?>/i/email/header-line.png); height: 4px; max-height: 4px;"></div>
 <!-- /header -->

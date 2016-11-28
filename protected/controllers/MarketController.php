@@ -3,8 +3,8 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
 
-use argilla\ext\order\repository\OrderCommandRepository;
-use argilla\ext\order\mapper\OrderDataMapper;
+use argilla\order\repository\OrderCommandRepository;
+use argilla\order\mapper\OrderDataMapper;
 
 class MarketController extends FController
 {
@@ -48,7 +48,7 @@ class MarketController extends FController
   {
     $json = $this->test ? $this->testData['cart'] : file_get_contents("php://input");
     $request = (new \Yandex\Market\Partner\Models\PostCartRequest())->fromJson($json);
-    $service = new \argilla\ext\order\services\YandexMarketCartService($request->getCart());
+    $service = new \argilla\order\services\YandexMarketCartService($request->getCart());
 
     //Ответ магазина Маркету
     $cart = (new \Yandex\Market\Partner\Models\CartResponse())
@@ -73,7 +73,7 @@ class MarketController extends FController
     $request = (new \Yandex\Market\Partner\Models\PostOrderAccept())->fromJson($json);
 
     $repository = new OrderCommandRepository(new OrderDataMapper());
-    $service = new \argilla\ext\order\services\YandexMarketOrderService($request->getOrder(), $repository);
+    $service = new \argilla\order\services\YandexMarketOrderService($request->getOrder(), $repository);
 
     $order = $repository->getOrderByCondition("type = 'market' and external_id = :id", [':id' => $request->getOrder()->getId()]);
     if($order === false)
@@ -103,17 +103,17 @@ class MarketController extends FController
     $request = (new \Yandex\Market\Partner\Models\PostOrderStatus())->fromJson($json);
 
     $repository = new OrderCommandRepository(new OrderDataMapper());
-    $service = new \argilla\ext\order\services\YandexMarketOrderService($request->getOrder(), $repository);
+    $service = new \argilla\order\services\YandexMarketOrderService($request->getOrder(), $repository);
 
     $order = $repository->getOrderByCondition("type = 'market' and external_id = :id", [':id' => $request->getOrder()->getId()]);
     if(!$order)
       $order = $repository->createOrder($service->getOrder());
     if($buyer = $request->getOrder()->getBuyer())
-      $order->setBuyer(\argilla\ext\order\factory\YandexMarketFactory::createBuyer($buyer));
+      $order->setBuyer(\argilla\order\factory\YandexMarketFactory::createBuyer($buyer));
     if($delivery = $request->getOrder()->getDelivery())
-      $order->setDelivery(\argilla\ext\order\factory\YandexMarketFactory::createDelivery($delivery));
+      $order->setDelivery(\argilla\order\factory\YandexMarketFactory::createDelivery($delivery));
 
-    $order->getStatus()->setStatusExport(\argilla\ext\order\domains\Status::EXPORT_STATUS_WAITING);
+    $order->getStatus()->setStatusExport(\argilla\order\domains\Status::EXPORT_STATUS_WAITING);
     $repository->updateOrder($order);
     return true;
   }

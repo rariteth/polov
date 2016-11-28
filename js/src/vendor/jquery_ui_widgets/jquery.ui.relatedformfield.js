@@ -14,6 +14,9 @@
  *    'src' : 'Model[attribute]',
  *  }
  *  если в srcValues написать undefined, при отсутствии поля будет воспринято как true
+ *
+ *  Пирмер обновления:
+ *  form.['relatedFields']('refresh');
  */
 ;$.widget('argilla.relatedFields', {
 
@@ -22,6 +25,19 @@
   },
 
   bind : {},
+
+  refresh: function() {
+    var rules = this.options.rules;
+    for(var i in rules)
+    {
+      if( rules[i].action == 'show' && !$.isArray(rules[i].srcValues) ) {
+        var value = rules[i].srcValues;
+        rules[i].srcValues = [];
+        rules[i].srcValues.push(value);
+      }
+      this._checkRule(rules[i]);
+    }
+  },
 
   _create: function() {
     var rules = this.options.rules;

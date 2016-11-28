@@ -16,7 +16,7 @@ class PromoCodeController extends FController
 
   public function actionApply()
   {
-    $promoCode = Yii::app()->request->getPost('promoCode');
+    $promoCode = trim(Yii::app()->request->getPost('promoCode'));
     $errorMessage = Yii::app()->promo->checkCodeAndGetMessage($promoCode);
 
     echo CJSON::encode(array(

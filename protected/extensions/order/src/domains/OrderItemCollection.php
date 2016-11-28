@@ -2,10 +2,10 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-use argilla\ext\order\interfaces\IOrderItemCollection;
-use argilla\ext\order\interfaces\IProduct;
+use argilla\order\interfaces\IOrderItemCollection;
+use argilla\order\interfaces\IProduct;
 
 class OrderItemCollection implements IOrderItemCollection
 {

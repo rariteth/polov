@@ -32,8 +32,8 @@ class SyncOrdersController extends FController
     );
     /*
 
-    $mapper = new \argilla\ext\order\mapper\OrderDataMapper();
-    $this->dbRepository = new \argilla\ext\order\repository\OrderCommandRepository($mapper);
+    $mapper = new \argilla\order\mapper\OrderDataMapper();
+    $this->dbRepository = new \argilla\order\repository\OrderCommandRepository($mapper);
     $this->logger = new ConsoleFileLogger('sync-orders.log');
     */
     return parent::init();

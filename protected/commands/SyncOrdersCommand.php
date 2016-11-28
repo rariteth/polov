@@ -14,7 +14,7 @@ class SyncOrdersCommand extends CConsoleCommand
   /** @var \Wikimart\MerchantAPIClient\Client */
   private $wikimartClient;
 
-  /** @var \argilla\ext\order\repository\OrderCommandRepository */
+  /** @var \argilla\order\repository\OrderCommandRepository */
   private $dbRepository;
 
   /** @var  \ConsoleFileLogger */
@@ -28,8 +28,8 @@ class SyncOrdersCommand extends CConsoleCommand
     $wmConf = GlobalConfig::instance()->getServiceConfig('wikimart');
     $this->wikimartClient = new WikimartClient($wmConf['apiUrl'], $wmConf['login'], $wmConf['password'], WikimartClient::DATA_JSON);
 
-    $mapper = new \argilla\ext\order\mapper\OrderDataMapper();
-    $this->dbRepository = new \argilla\ext\order\repository\OrderCommandRepository($mapper);
+    $mapper = new \argilla\order\mapper\OrderDataMapper();
+    $this->dbRepository = new \argilla\order\repository\OrderCommandRepository($mapper);
     $this->logger = new ConsoleFileLogger('sync-orders.log');
 
     return parent::init();
@@ -50,7 +50,7 @@ class SyncOrdersCommand extends CConsoleCommand
 
       //Если заказа ещё нет, обрабатываем и сохраняем
       $response = $this->activizmClient->getOrderDetails($orderNumber);
-      $order = \argilla\ext\order\factory\ActivizmFactory::createOrder($response);
+      $order = \argilla\order\factory\ActivizmFactory::createOrder($response);
 
       $transaction = Yii::app()->db->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
@@ -95,7 +95,7 @@ class SyncOrdersCommand extends CConsoleCommand
       $this->wikimartClient->methodSetOrderStatus($applyOrder->id, WikimartClient::STATUS_CONFIRMED, null, 'done');
       $applyOrder = $this->wikimartClient->methodGetOrder($applyOrder->id)->getData();
 
-      $order = \argilla\ext\order\factory\WikimartFactory::createOrder($applyOrder);
+      $order = \argilla\order\factory\WikimartFactory::createOrder($applyOrder);
       $transaction = Yii::app()->getDb()->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
 

@@ -15,6 +15,7 @@
  * @property string $delivery_type_id
  * @property string $delivery_price
  * @property string $address
+ * @property string $free_delivery
  */
 class BOrderDelivery extends BActiveRecord
 {
@@ -23,6 +24,7 @@ class BOrderDelivery extends BActiveRecord
     return array(
       array('order_id, delivery_type_id, delivery_price', 'length', 'max' => 10),
       array('address', 'length', 'max' => 255),
+      array('free_delivery', 'numerical')
     );
   }
 

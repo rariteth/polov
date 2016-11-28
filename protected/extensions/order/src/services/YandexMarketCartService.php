@@ -2,7 +2,7 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\services;
+namespace argilla\order\services;
 
 use SportivHelper;
 

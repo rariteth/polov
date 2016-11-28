@@ -2,7 +2,7 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\factory;
+namespace argilla\order\factory;
 
 trait ConfigurationTrait
 {

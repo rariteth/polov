@@ -7,7 +7,7 @@
  */
 
 
-namespace argilla\ext\order\interfaces;
+namespace argilla\order\interfaces;
 
 
 interface IDelivery
@@ -32,4 +32,23 @@ interface IDelivery
   public function setSum($sum);
 
   public function setTypeId($typeId);
+
+  public function isFree();
+
+  /**
+   * @param boolean $free
+   */
+  public function setFree($free);
+
+  /**
+   * @param $name
+   */
+  public function setName($name);
+
+  /**
+   * @return string
+   */
+  public function getName();
+
+  public function isEmpty();
 }

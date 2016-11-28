@@ -1,12 +1,12 @@
 <?php
 
-namespace argilla\ext\order\services;
+namespace argilla\order\services;
 
 use \Yii;
 
 use Wikimart\MerchantAPIClient\Client as WikimartClient;
 use argilla\ext\activizm\Client as ActivizmClient;
-use argilla\ext\order\interfaces\IOrder;
+use argilla\order\interfaces\IOrder;
 
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
@@ -20,7 +20,7 @@ class ExternalOrderService
   /** @var \Wikimart\MerchantAPIClient\Client */
   private $wikimartClient;
 
-  /** @var \argilla\ext\order\repository\OrderCommandRepository */
+  /** @var \argilla\order\repository\OrderCommandRepository */
   private $dbRepository;
 
   /** @var  \ConsoleFileLogger */
@@ -43,8 +43,8 @@ class ExternalOrderService
       WikimartClient::DATA_JSON
     );
 
-    $mapper = new \argilla\ext\order\mapper\OrderDataMapper();
-    $this->dbRepository = new \argilla\ext\order\repository\OrderCommandRepository($mapper);
+    $mapper = new \argilla\order\mapper\OrderDataMapper();
+    $this->dbRepository = new \argilla\order\repository\OrderCommandRepository($mapper);
   }
 
   public function onOrderAfterUpdate(\CEvent $event)

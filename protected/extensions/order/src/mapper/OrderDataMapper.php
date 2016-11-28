@@ -2,19 +2,21 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\mapper;
+namespace argilla\order\mapper;
 
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IPayment;
-use argilla\ext\order\interfaces\IProduct;
+use argilla\order\domains\ProductItem;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IPayment;
+use argilla\order\interfaces\IProduct;
 
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Status;
-use argilla\ext\order\domains\Product;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Status;
+use argilla\order\domains\Product;
 
-use argilla\ext\order\domains\Order;
+use argilla\order\domains\Order;
+use argilla\order\interfaces\IProductItem;
 
 class OrderDataMapper
 {
@@ -48,6 +50,7 @@ class OrderDataMapper
       'delivery_type_id' => $delivery->getTypeId(),
       'delivery_price' => $delivery->getSum(),
       'address' => $delivery->getAddress(),
+      'free_delivery' => $delivery->isFree()
     ];
   }
 
@@ -72,6 +75,7 @@ class OrderDataMapper
       'img' => $product->getImage(),
       'articul' => $product->getArticul(),
       'external_id' => $product->getGuid(),
+      'partition_id' => $product->getPartitionId(),
     ];
   }
 
@@ -102,6 +106,7 @@ class OrderDataMapper
       'typeId' => empty($data['delivery_type_id']) ? null : $data['delivery_type_id'],
       'address' => empty($data['address']) ? null : $data['address'],
       'price' => empty($data['sum']) ? null : $data['sum'],
+      'free' => empty($data['free_delivery']) ? null : $data['free_delivery']
     ];
     $delivery = Delivery::createFromArray($data);
     return $delivery;
@@ -127,6 +132,18 @@ class OrderDataMapper
   {
     $product = Product::createFromArray($data);
     return $product;
+  }
+
+  public function getProductItemValue(IProductItem $productItem)
+  {
+    return [
+      'type' => $productItem->getType(),
+      'pk' => $productItem->getPk(),
+      'name' => $productItem->getName(),
+      'amount' => $productItem->getAmount(),
+      'price' => $productItem->getPrice(),
+      'value' => $productItem->getValue(),
+    ];
   }
 
   public function getOrderObject(array $data)

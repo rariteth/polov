@@ -19,6 +19,7 @@
  * @property string $price
  * @property string $free_delivery_price_limit
  * @property bool $always_free_delivery
+ * @property string $distance_price
  * @property bool $visible
  * @property OrderDeliveryTypeItem[] $childrenItems
  */

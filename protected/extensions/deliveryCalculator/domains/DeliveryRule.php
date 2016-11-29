@@ -27,6 +27,8 @@ class DeliveryRule implements \JsonSerializable
 
   protected $assignmentId;
 
+  protected $distancePrice;
+
   /**
    * @return mixed
    */
@@ -126,6 +128,22 @@ class DeliveryRule implements \JsonSerializable
   /**
    * @return mixed
    */
+  public function getDistancePrice()
+  {
+    return $this->distancePrice;
+  }
+
+  /**
+   * @param mixed $distancePrice
+   */
+  public function setDistancePrice($distancePrice)
+  {
+    $this->distancePrice = floatval($distancePrice);
+  }
+
+  /**
+   * @return mixed
+   */
   public function getDeliveryPrice()
   {
     return $this->deliveryPrice;
@@ -177,7 +195,8 @@ class DeliveryRule implements \JsonSerializable
       'price' => $this->getDeliveryPrice(),
       'minimalPrice' => $this->getMinimalOrderSum(),
       'freeDeliveryPrice' => $this->getDeliveryPrice(),
-      'freeDelivery' => $this->isFreeDelivery()
+      'freeDelivery' => $this->isFreeDelivery(),
+      'distancePrice' => $this->getDistancePrice()
     ];
   }
 }

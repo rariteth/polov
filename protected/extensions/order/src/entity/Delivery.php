@@ -33,6 +33,9 @@ class Delivery implements IDelivery
   /** @var string */
   protected $name;
 
+  /** @var integer */
+  protected $distance;
+
   /**
    * @return string
    */
@@ -125,5 +128,21 @@ class Delivery implements IDelivery
   public function setName($name)
   {
     $this->name = $name;
+  }
+
+  /**
+   * @return integer
+   */
+  public function getDistance()
+  {
+    return $this->distance;
+  }
+
+  /**
+   * @param integer $distance
+   */
+  public function setDistance($distance)
+  {
+    $this->distance = intval($distance);
   }
 }

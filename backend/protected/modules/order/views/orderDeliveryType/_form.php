@@ -25,6 +25,10 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'price'); ?>
 
+    <?php echo $form->textFieldRow($model, 'distance_price'); ?>
+
+    <?php echo $form->textFieldRow($model, 'free_delivery_price_limit'); ?>
+
     <?php echo $form->ckeditorRow($model, 'notice'); ?>
 
     <?php echo $form->ckeditorRow($model, 'short_text'); ?>

@@ -260,7 +260,6 @@ class Order implements IOrder
     return $this->createdAt;
   }
 
-
   /**
    * @return float
    */

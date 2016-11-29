@@ -33,8 +33,6 @@ class BasketController extends FController
     {
       $orderFactory = new \argilla\order\factory\BasketOrderFactory();
       $order = $orderFactory->createFastOrder($form->model, $fastOrderBasket);
-      $order->setSum($fastOrderBasket->getSumTotal());
-
       $repository = new \argilla\order\repository\OrderRepository();
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());

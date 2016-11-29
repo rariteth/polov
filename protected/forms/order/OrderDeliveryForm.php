@@ -32,12 +32,11 @@ return array(
       'required' => true
     ),
 
-    'distance_to_mkad' => array(
+    'distance' => array(
       'type' => 'text',
       'class' => 'inp delivery-distance-inp',
       'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
     ),
-
 
 /*    'rememberAddress' => array(
       'label' => Yii::t('template', 'Адрес доставки'),

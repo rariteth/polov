@@ -16,6 +16,7 @@ class Delivery extends \argilla\order\entity\Delivery
     $this->setSum(0);
     $this->setFree(false);
     $this->setName('');
+    $this->setDistance(0);
   }
 
   /**

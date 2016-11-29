@@ -56,7 +56,7 @@ class AbstractDeliveryCalculator
    */
   protected function getPriorityRule($deliveryTypeId, array $associationIdList)
   {
-    if( !$mainMethod = $this->getDeliveryRuleByTypeId($deliveryTypeId) )
+    if( !$mainRule = $this->getDeliveryRuleByTypeId($deliveryTypeId) )
       return null;
 
     foreach($associationIdList as $associationId)
@@ -64,11 +64,11 @@ class AbstractDeliveryCalculator
       if( !$rule = $this->getDeliveryRuleByTypeIdAndAssociationId($deliveryTypeId, $associationId) )
         continue;
 
-      if( $rule->getPriority() > $mainMethod->getPriority() )
-        $mainMethod = $rule;
+      if( $rule->getPriority() > $mainRule->getPriority() )
+        $mainRule = $rule;
     }
 
-    return $mainMethod;
+    return $mainRule;
   }
 
   /**
@@ -80,18 +80,22 @@ class AbstractDeliveryCalculator
   {
     if( is_null($deliveryRule) )
     {
-      $delivery->setTypeId(0);
-      $delivery->setFree(false);
-      $delivery->setSum(0);
       return;
     }
 
+    $this->calcDeliveryPrice($delivery, $deliveryRule, $sum);
+    $this->calcDistancePrice($delivery, $deliveryRule);
+  }
+
+  protected function calcDeliveryPrice(IDelivery $delivery, DeliveryRule $deliveryRule, $sum)
+  {
     $delivery->setName($deliveryRule->getTypeName());
 
     if( $deliveryRule->isFreeDelivery() )
     {
       $delivery->setFree(true);
       $delivery->setSum(0);
+
       return;
     }
 
@@ -99,11 +103,30 @@ class AbstractDeliveryCalculator
     {
       $delivery->setFree(true);
       $delivery->setSum(0);
+
       return;
     }
 
-    $delivery->setFree(false);
-    $delivery->setSum($deliveryRule->getDeliveryPrice());
+  $delivery->setFree(false);
+  $delivery->setSum($deliveryRule->getDeliveryPrice());
+  }
+
+  protected function calcDistancePrice(IDelivery $delivery, DeliveryRule $deliveryRule)
+  {
+    if( empty($deliveryRule->getDistancePrice()) || empty($delivery->getDistance()) )
+      return;
+
+    $distanceSum = $deliveryRule->getDistancePrice() * $delivery->getDistance();
+
+    if( $delivery->isFree() )
+    {
+      $delivery->setFree(false);
+      $delivery->setSum($distanceSum);
+    }
+    else
+    {
+      $delivery->setSum($delivery->getSum() +  $distanceSum);
+    }
   }
 
   /**
@@ -156,6 +179,7 @@ class AbstractDeliveryCalculator
       $deliveryRule->setFreeDelivery($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum($data['minimal_price']);
       $deliveryRule->setPriority(0);
+      $deliveryRule->setDistancePrice($data['distance_price']);
 
       $this->deliveryTypeRules[$id] = $deliveryRule;
     }
@@ -174,6 +198,7 @@ class AbstractDeliveryCalculator
       $deliveryRule->setMinimalOrderSum(0);
       $deliveryRule->setPriority($data['priority'] + 1);
       $deliveryRule->setAssignmentId($data['assignment_id']);
+      $deliveryRule->setDistancePrice($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getDistancePrice());
 
       $this->deliveryTypeItemRules[$deliveryRule->getTypeId()][] = $deliveryRule;
     }

@@ -243,6 +243,7 @@ class FCollectionUI extends FCollection
     {
       $preparedData['data-id'] = $data->primaryKey;
       $preparedData['data-type'] = Utils::toSnakeCase(get_class($data));
+      $preparedData['data-price'] = $data->getPrice();
 
       if( isset($data->collectionIndex) )
         $preparedData['data-index'] = $data->collectionIndex;

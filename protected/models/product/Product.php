@@ -265,6 +265,18 @@ class Product extends FActiveRecord
     return $this->userReminderList;
   }
 
+  /**
+   * @return MinishopRemainderList | null
+   */
+  public function getMinishopRemainderList()
+  {
+    if( !$this->isSetOffers() )
+      return null;
+
+    $remainders = new MinishopRemainderList($this->getOffers(false));
+    return $remainders->isEmpty() ? null : $remainders;
+  }
+
   public function isCreditAvailable()
   {
     return $this->getPrice() > 3000;

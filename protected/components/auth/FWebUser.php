@@ -89,4 +89,9 @@ class FWebUser extends CWebUser
   {
     return $this->getData()->callcenter_operator;
   }
+
+  public function isMinishopOperator()
+  {
+    return $this->getData()->minishop_operator;
+  }
 }

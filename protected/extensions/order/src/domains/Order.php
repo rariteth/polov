@@ -50,9 +50,19 @@ class Order extends \argilla\order\entity\Order
     return $this->setType($type)->setExternalId($id);
   }
 
+  public function isExternalOrder()
+  {
+    return in_array($this->getType(), [static::TYPE_YANDEX, static::TYPE_WIKIMART, static::TYPE_ACTIVIZM]);
+  }
+
   public function isCanceled()
   {
-    return $this->getStatus()->getId() == Status::ORDER_STATUS_CANCEL;
+    return (int)$this->getStatus()->getId() === Status::ORDER_STATUS_CANCEL;
+  }
+
+  public function isCompleted()
+  {
+    return (int)$this->getStatus()->getId() === Status::ORDER_STATUS_COMPLETE;
   }
 
   public function delete()

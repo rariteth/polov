@@ -18,9 +18,9 @@ class CallbackListener extends \League\Event\AbstractListener
     try
     {
       $client = new \GuzzleHttp\Client([
-        'base_uri' => 'http://176.9.151.13',
+        'base_uri' => 'http://sip.sportiv.ru',
       ]);
-      $reponse = $client->request('GET', 'webcall.php', ['query' => ['num' => $phone]]);
+      $response = $client->request('GET', 'webcall.php', ['query' => ['num' => $phone]]);
     }
     catch (Exception $e)
     {

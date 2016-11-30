@@ -92,7 +92,7 @@
 
           var deliverListPriceUpdate = function() {
 
-            for(var i in deliveryData )
+            for(var i in deliveryData)
             {
               if( !deliveryData.hasOwnProperty(i) )
                 continue;

@@ -108,14 +108,4 @@ class OrderDeliveryType extends FActiveRecord
     ], true);
     //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
   }
-
-  public static function getAddressAvailableList()
-  {
-    return [
-      self::DELIVERY_MOSCOW,
-      self::DELIVERY_MOSCOW_REGION,
-      self::DELIVERY_REGION,
-      self::DELIVERY_FAST
-    ];
-  }
 }

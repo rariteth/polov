@@ -33,7 +33,6 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
       $this->applyDeliveryRule($delivery, $rule, $order->getSum());
       $rule->setFreeDelivery($delivery->isFree());
       $rule->setDeliveryPrice($delivery->getSum());
-      //$rule->setDistancePrice($delivery->getDistancePrice());
       $list[$id] = $rule;
     }
 

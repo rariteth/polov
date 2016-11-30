@@ -8,6 +8,7 @@ return array(
 
     'delivery_type_id' => array(
       'type' => 'radiolist',
+      'separator' => '',
       'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
       'template' => '<div class="radio-field">{input}{label}</div>',
       'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),

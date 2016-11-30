@@ -8,6 +8,7 @@ return array(
       'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
       'template' => '<div class="radio-field">{input}{label}</div>',
       'type' => 'radiolist',
+      'separator' => '',
       'items' => CHtml::listData(OrderPaymentType::model()->getTypesByBasketContent(), 'id', 'label'),
       'class' => 'hidden'
     ),

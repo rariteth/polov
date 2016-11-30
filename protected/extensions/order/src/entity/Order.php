@@ -24,6 +24,12 @@ class Order implements IOrder
 
   const TYPE_FULL = 'basket';
 
+  const TYPE_YANDEX = 'yandex';
+
+  const TYPE_WIKIMART = 'wikimart';
+
+  const TYPE_ACTIVIZM = 'activizm';
+
   /** @var integer */
   protected $id;
 

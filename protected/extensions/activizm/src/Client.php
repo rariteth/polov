@@ -129,6 +129,10 @@ class Client
    */
   public function setOrderStatus($orderNumber, $statusId, $causeId = null, $comment = null)
   {
-    return $this->client->execute('setOrderStatus', ['orderNumber' => $orderNumber, 'statusId' => $statusId]);
+    $params = ['orderNumber' => $orderNumber, 'statusId' => $statusId];
+    if($causeId !== null) {
+      $params['causeId'] = $causeId;
+    }
+    return $this->client->execute('setOrderStatus', $params);
   }
 }

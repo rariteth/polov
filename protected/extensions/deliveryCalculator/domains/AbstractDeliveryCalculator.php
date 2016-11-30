@@ -5,16 +5,12 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\order\domains;
-
-use argilla\order\interfaces\IProduct;
-use \Arr;
+namespace argilla\deliveryCalculator\domains;
 
 use argilla\order\interfaces\IDelivery;
-use argilla\order\interfaces\IDeliveryCalculator;
-use argilla\order\interfaces\IOrder;
+use \Arr;
 
-class DeliveryCalculator implements IDeliveryCalculator
+class AbstractDeliveryCalculator
 {
   /**
    * @var \DaoOrder $daoOrder
@@ -31,42 +27,22 @@ class DeliveryCalculator implements IDeliveryCalculator
    */
   protected $deliveryTypeItemRules;
 
-  public function calculateDelivery(IOrder $order)
+  public function __construct()
   {
-    $this->lazyInit();
-
-    $deliveryRule = $this->getDeliveryRule($order->getDelivery()->getTypeId(), $order->getProducts());
-    $this->applyDeliveryRule($order->getDelivery(), $deliveryRule, $order->getSum());
-  }
-
-  public function getCalculatedDeliveryList(IOrder $order)
-  {
-    $list = [];
-    foreach($this->getActualDeliveryRuleList($order) as $id => $rule)
-    {
-      $delivery = new Delivery();
-      $this->applyDeliveryRule($delivery, $rule, $order->getSum());
-      $rule->setFreeDelivery($delivery->isFree());
-      $rule->setDeliveryPrice($delivery->getSum());
-      $list[$id] = $rule;
-    }
-
-    return $list;
+    $this->init();
   }
 
   /**
-   * @param IOrder $order
+   * @param array $associationIdList
    *
    * @return DeliveryRule[]
    */
-  protected function getActualDeliveryRuleList(IOrder $order)
+  protected function getActualDeliveryRuleList(array $associationIdList)
   {
-    $this->lazyInit();
-
     $deliveryRuleList = [];
     foreach($this->deliveryTypeRules as $item)
     {
-      $deliveryRuleList[$item->getTypeId()] = $this->getDeliveryRule($item->getTypeId(), $order->getProducts());
+      $deliveryRuleList[$item->getTypeId()] = $this->getPriorityRule($item->getTypeId(), $associationIdList);
     }
 
     return $deliveryRuleList;
@@ -74,25 +50,25 @@ class DeliveryCalculator implements IDeliveryCalculator
 
   /**
    * @param integer $deliveryTypeId
-   * @param IProduct[] $products
+   * @param array $associationIdList
    *
    * @return null
    */
-  protected function getDeliveryRule($deliveryTypeId, $products)
+  protected function getPriorityRule($deliveryTypeId, array $associationIdList)
   {
-    if( !$mainMethod = $this->getDeliveryRuleByTypeId($deliveryTypeId) )
+    if( !$mainRule = $this->getDeliveryRuleByTypeId($deliveryTypeId) )
       return null;
 
-    foreach($products as $product)
+    foreach($associationIdList as $associationId)
     {
-      if( !$rule = $this->getDeliveryRuleByTypeIdAndAssociationId($deliveryTypeId, $product->getPartitionId()) )
+      if( !$rule = $this->getDeliveryRuleByTypeIdAndAssociationId($deliveryTypeId, $associationId) )
         continue;
 
-      if( $rule->getPriority() > $mainMethod->getPriority() )
-        $mainMethod = $rule;
+      if( $rule->getPriority() > $mainRule->getPriority() )
+        $mainRule = $rule;
     }
 
-    return $mainMethod;
+    return $mainRule;
   }
 
   /**
@@ -104,16 +80,22 @@ class DeliveryCalculator implements IDeliveryCalculator
   {
     if( is_null($deliveryRule) )
     {
-      $delivery->setTypeId(0);
-      $delivery->setFree(false);
-      $delivery->setSum(0);
       return;
     }
+
+    $this->calcDeliveryPrice($delivery, $deliveryRule, $sum);
+    $this->calcDistancePrice($delivery, $deliveryRule);
+  }
+
+  protected function calcDeliveryPrice(IDelivery $delivery, DeliveryRule $deliveryRule, $sum)
+  {
+    $delivery->setName($deliveryRule->getTypeName());
 
     if( $deliveryRule->isFreeDelivery() )
     {
       $delivery->setFree(true);
       $delivery->setSum(0);
+
       return;
     }
 
@@ -121,11 +103,30 @@ class DeliveryCalculator implements IDeliveryCalculator
     {
       $delivery->setFree(true);
       $delivery->setSum(0);
+
       return;
     }
 
-    $delivery->setFree(false);
-    $delivery->setSum($deliveryRule->getDeliveryPrice());
+  $delivery->setFree(false);
+  $delivery->setSum($deliveryRule->getDeliveryPrice());
+  }
+
+  protected function calcDistancePrice(IDelivery $delivery, DeliveryRule $deliveryRule)
+  {
+    if( empty($deliveryRule->getDistancePrice()) || empty($delivery->getDistance()) )
+      return;
+
+    $distanceSum = $deliveryRule->getDistancePrice() * $delivery->getDistance();
+
+    if( $delivery->isFree() )
+    {
+      $delivery->setFree(false);
+      $delivery->setSum($distanceSum);
+    }
+    else
+    {
+      $delivery->setSum($delivery->getSum() +  $distanceSum);
+    }
   }
 
   /**
@@ -133,7 +134,7 @@ class DeliveryCalculator implements IDeliveryCalculator
    *
    * @return DeliveryRule
    */
-  protected function getDeliveryRuleByTypeId($typeId)
+  private function getDeliveryRuleByTypeId($typeId)
   {
     return Arr::get($this->deliveryTypeRules, $typeId);
   }
@@ -144,7 +145,7 @@ class DeliveryCalculator implements IDeliveryCalculator
    *
    * @return null|DeliveryRule
    */
-  protected function getDeliveryRuleByTypeIdAndAssociationId($typeId, $associationId)
+  private function getDeliveryRuleByTypeIdAndAssociationId($typeId, $associationId)
   {
     /**
      * @var DeliveryRule[] $deliveryTypeRules
@@ -161,7 +162,7 @@ class DeliveryCalculator implements IDeliveryCalculator
     return null;
   }
 
-  protected function lazyInit()
+  protected function init()
   {
     $this->daoOrder = new \DaoOrder();
 
@@ -171,12 +172,14 @@ class DeliveryCalculator implements IDeliveryCalculator
     {
       $deliveryRule = new DeliveryRule();
       $deliveryRule->setName($data['name']);
+      $deliveryRule->setTypeName($data['name']);
       $deliveryRule->setTypeId($data['id']);
       $deliveryRule->setDeliveryPrice($data['price']);
       $deliveryRule->setFreeLimit($data['free_delivery_price_limit']);
       $deliveryRule->setFreeDelivery($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum($data['minimal_price']);
       $deliveryRule->setPriority(0);
+      $deliveryRule->setDistancePrice($data['distance_price']);
 
       $this->deliveryTypeRules[$id] = $deliveryRule;
     }
@@ -188,12 +191,14 @@ class DeliveryCalculator implements IDeliveryCalculator
       $deliveryRule = new DeliveryRule();
       $deliveryRule->setName($data['name']);
       $deliveryRule->setTypeId($data['order_delivery_type_id']);
+      $deliveryRule->setTypeName($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getName());
       $deliveryRule->setDeliveryPrice($data['delivery_price']);
       $deliveryRule->setFreeLimit($data['free_limit']);
       $deliveryRule->setFreeDelivery(false);
       $deliveryRule->setMinimalOrderSum(0);
       $deliveryRule->setPriority($data['priority'] + 1);
       $deliveryRule->setAssignmentId($data['assignment_id']);
+      $deliveryRule->setDistancePrice($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getDistancePrice());
 
       $this->deliveryTypeItemRules[$deliveryRule->getTypeId()][] = $deliveryRule;
     }

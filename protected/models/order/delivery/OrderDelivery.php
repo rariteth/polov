@@ -11,6 +11,7 @@
  * @property string $delivery_type_id
  * @property string $delivery_price
  * @property string $address
+ * @property string $distance
  *
  * @property OrderDeliveryType $deliveryType
  * @property Order $order
@@ -27,7 +28,7 @@ class OrderDelivery extends FActiveRecord
       array('delivery_type_id', 'filter', 'filter' => function($val){ if(empty($val)) return null; return $val;}),
 
       array('address', 'ExRequiredValidator', 'dependedAttribute' => 'delivery_type_id', 'dependedValue' => array(OrderDeliveryType::DELIVERY_MOSCOW, OrderDeliveryType::DELIVERY_MOSCOW_REGION, OrderDeliveryType::DELIVERY_REGION)),
-      array('delivery_type_id, address, delivery_price', 'safe')
+      array('delivery_type_id, address, delivery_price, distance', 'safe')
     );
   }
 
@@ -44,6 +45,7 @@ class OrderDelivery extends FActiveRecord
     return array(
       'delivery_type_id' => 'Способ доставки',
       'address' => 'Адрес',
+      'distance' => 'за МКАД'
     );
   }
 }

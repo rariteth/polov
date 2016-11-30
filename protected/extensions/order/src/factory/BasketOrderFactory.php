@@ -7,6 +7,7 @@
  */
 namespace argilla\order\factory;
 
+use \Yii;
 use argilla\order\domains\Order;
 use argilla\order\interfaces\IBuyer;
 use argilla\order\interfaces\IDelivery;
@@ -15,6 +16,7 @@ use argilla\order\interfaces\IOrder;
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
 use argilla\order\interfaces\IPayment;
+use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
 
 class BasketOrderFactory
 {
@@ -43,8 +45,11 @@ class BasketOrderFactory
     if( isset($orderPayment) )
       $this->setPayment($order->getPayment(), $orderPayment);
 
-    if( isset($basket) )
-      $this->setProducts($order, $basket);
+    $this->setProducts($order, $basket);
+     // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
+
+    $this->calcDelivery($order);
 
     return $order;
   }
@@ -66,8 +71,9 @@ class BasketOrderFactory
       $this->setBayer($order->getBuyer(), $orderModel);
     }
 
-    if( isset($basket) )
-      $this->setProducts($order, $basket);
+    $this->setProducts($order, $basket);
+    // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
 
     return $order;
   }
@@ -83,7 +89,9 @@ class BasketOrderFactory
     $buyer->setName($model->name);
     $buyer->setPhone($model->phone);
     $buyer->setEmail($model->email);
-    $buyer->setIp(ip2long(\Yii::app()->request->userHostAddress));
+
+    if( isset(Yii::app()->request) )
+      $buyer->setIp(ip2long(Yii::app()->request->userHostAddress));
   }
 
   public function setDelivery(IDelivery $delivery, \OrderDelivery $model)
@@ -93,6 +101,7 @@ class BasketOrderFactory
       $delivery->setTypeId($model->delivery_type_id);
       $delivery->setAddress($model->address);
       $delivery->setSum($model->deliveryType->price);
+      $delivery->setDistance($model->distance);
     }
   }
 
@@ -127,7 +136,7 @@ class BasketOrderFactory
 
       $productModel = $element instanceof \ProductOffer ? $element->product : $element;
 
-      if( isset($productModel->partition))
+      if( isset($productModel->partition) )
         $product->setPartitionId($productModel->partition->id);
 
       $image = $element->getImage();
@@ -138,6 +147,12 @@ class BasketOrderFactory
 
       $order->addProduct($product);
     }
+  }
+
+  private function calcDelivery(IOrder $order)
+  {
+    $deliveryCalculator = new OrderDeliveryCalculator;
+    $deliveryCalculator->calculateDelivery($order);
   }
 
   /**

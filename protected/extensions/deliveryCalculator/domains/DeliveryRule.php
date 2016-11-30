@@ -5,13 +5,15 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\order\domains;
+namespace argilla\deliveryCalculator\domains;
 
 class DeliveryRule implements \JsonSerializable
 {
   protected $typeId;
 
   protected $name;
+
+  protected $typeName;
 
   protected $priority;
 
@@ -24,6 +26,8 @@ class DeliveryRule implements \JsonSerializable
   protected $minimalOrderSum;
 
   protected $assignmentId;
+
+  protected $distancePrice;
 
   /**
    * @return mixed
@@ -66,6 +70,22 @@ class DeliveryRule implements \JsonSerializable
   }
 
   /**
+   * @return mixed
+   */
+  public function getTypeName()
+  {
+    return $this->typeName;
+  }
+
+  /**
+   * @param mixed $typeName
+   */
+  public function setTypeName($typeName)
+  {
+    $this->typeName = $typeName;
+  }
+
+  /**
    * @param mixed $name
    */
   public function setName($name)
@@ -103,6 +123,22 @@ class DeliveryRule implements \JsonSerializable
   public function setFreeLimit($freeLimit)
   {
     $this->freeLimit = floatval($freeLimit);
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getDistancePrice()
+  {
+    return $this->distancePrice;
+  }
+
+  /**
+   * @param mixed $distancePrice
+   */
+  public function setDistancePrice($distancePrice)
+  {
+    $this->distancePrice = floatval($distancePrice);
   }
 
   /**
@@ -159,7 +195,8 @@ class DeliveryRule implements \JsonSerializable
       'price' => $this->getDeliveryPrice(),
       'minimalPrice' => $this->getMinimalOrderSum(),
       'freeDeliveryPrice' => $this->getDeliveryPrice(),
-      'freeDelivery' => $this->isFreeDelivery()
+      'freeDelivery' => $this->isFreeDelivery(),
+      'distancePrice' => $this->getDistancePrice()
     ];
   }
 }

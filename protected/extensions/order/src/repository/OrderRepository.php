@@ -94,6 +94,7 @@ class OrderRepository implements IOrderRepository
       $delivery->setTypeId($deliveryData['delivery_type_id']);
       $delivery->setAddress($deliveryData['address']);
       $delivery->setSum($deliveryData['delivery_price']);
+      $delivery->setDistance($deliveryData['distance']);
 
       $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
       $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);

@@ -51,4 +51,8 @@ interface IDelivery
   public function getName();
 
   public function isEmpty();
+
+  public function getDistance();
+
+  public function setDistance($distance);
 }

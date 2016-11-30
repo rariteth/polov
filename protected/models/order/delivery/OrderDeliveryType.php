@@ -19,6 +19,7 @@
  * @property string $price
  * @property string $free_delivery_price_limit
  * @property bool $always_free_delivery
+ * @property string $distance_price
  * @property bool $visible
  * @property OrderDeliveryTypeItem[] $childrenItems
  */
@@ -51,7 +52,7 @@ class OrderDeliveryType extends FActiveRecord
 
   public function regionScope()
   {
-    if( isset(Yii::app()->location) && Yii::app()->location->isMoscow() )
+    if( isset(Yii::app()->location) && (Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion()) )
     {
       $this->getDbCriteria()->addNotInCondition('id', [self::DELIVERY_REGION]);
     }
@@ -106,15 +107,5 @@ class OrderDeliveryType extends FActiveRecord
       'elementItems' => $this->childrenItems,
     ], true);
     //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
-  }
-
-  public static function getAddressAvailableList()
-  {
-    return [
-      self::DELIVERY_MOSCOW,
-      self::DELIVERY_MOSCOW_REGION,
-      self::DELIVERY_REGION,
-      self::DELIVERY_FAST
-    ];
   }
 }

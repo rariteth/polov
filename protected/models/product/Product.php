@@ -421,4 +421,13 @@ class Product extends FActiveRecord
   {
     return $this->sync_id;
   }
+
+  /**
+   * @return \argilla\order\domains\Delivery
+   */
+  public function getDelivery()
+  {
+    $deliveryCalculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
+    return $deliveryCalculator->calculateDelivery($this, OrderDeliveryType::DELIVERY_MOSCOW);
+  }
 }

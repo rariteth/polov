@@ -12,6 +12,7 @@
             "argilla\\order\\": "protected/extensions/order/src/",
             "argilla\\ext\\activizm\\": "protected/extensions/activizm/src/",
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
+            "argilla\\marketing\\": "protected/extensions/marketing/src/",
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/"
         }
     }

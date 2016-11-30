@@ -212,7 +212,7 @@
           break;
 
           case delivery.fast.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.paymentForward, pay.bankCardOnReceipt, pay.bankTransfer, pay.creditBuyOnCredit, pay.creditRussianStandard, pay.creditDirect, pay.eMany]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.creditBuyOnCredit, pay.creditRussianStandard, pay.creditDirect, pay.eMany]);
           break;
 
           default:

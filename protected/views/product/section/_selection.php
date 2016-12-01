@@ -10,7 +10,7 @@
   <div class="selection">
   <?php echo $selection->render->begin(null, $this->createUrl('product/selection'));?>
   <?php $selection->render->setSubmitType(FilterRender::CUSTOM_SUBMIT_TYPE) ?>
-
+  <?php echo $selection->render->submitProperty()?>
     <div class="selection--caption">Подбор велосипеда</div>
     <?php $selection->render->renderClearFilterButton('Очистить', ['class' => 'selection--clear'])?>
 

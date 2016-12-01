@@ -8,9 +8,9 @@
 Yii::import('frontend.extensions.exportOrders.data.OrderContainer');
 Yii::import('frontend.share.components.dao.*');
 
-use argilla\ext\order\repository\OrderRepository;
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\domains\Product;
+use argilla\order\repository\OrderRepository;
+use argilla\order\domains\Order;
+use argilla\order\domains\Product;
 
 class OrderWriter
 {

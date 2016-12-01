@@ -54,4 +54,12 @@ class ProductPartition extends FActiveRecord
   {
     return $this->id == self::BIKE_ID;
   }
+
+  public function defaultScope()
+  {
+    $alias = $this->getTableAlias(false, false);
+    return [
+      'condition' => $alias.'.visible = 1',
+    ];
+  }
 }

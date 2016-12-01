@@ -2,13 +2,14 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\factory;
+namespace argilla\order\factory;
 
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Status;
+use argilla\order\domains\Order;
+use argilla\order\domains\Payment;
+use argilla\order\domains\Product;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Status;
 
 class WikimartFactory
 {
@@ -26,11 +27,33 @@ class WikimartFactory
 
   public static function createDelivery($delivery)
   {
+    $address = [
+      !empty($delivery->region) ? " {$delivery->region} " : '',
+      !empty($delivery->city) ? " г. {$delivery->city} " : '',
+      !empty($delivery->street) ? " ул. {$delivery->street} " : '',
+      !empty($delivery->house) ? " д. {$delivery->house} " : '',
+      !empty($delivery->building) ? " стр. {$delivery->building} " : '',
+      !empty($delivery->apartment) ? " кв. {$delivery->apartment} " : '',
+    ];
+
     $data = [
       'typeId' => Delivery::TYPE_MOSCOW,
-      'address' => $delivery->region . ' ' . $delivery->city . ' ' . $delivery->address
+      'address' => implode(' ', $address),
     ];
     return Delivery::createFromArray($data);
+  }
+
+  public static function createPayment($payment)
+  {
+    $list = [
+      "cashless" => 2, //Банковский перевод
+      "cash" => 1, //Наличными
+      "card" => 8, //Оплата банковской картой при получении
+    ];
+    $type = isset($list[$payment->serviceCode]) ? $list[$payment->serviceCode] : Payment::TYPE_ECASH;
+    return Payment::createFromArray([
+      'typeId' => $type,
+    ]);
   }
 
   public static function createProduct($item)
@@ -61,6 +84,7 @@ class WikimartFactory
     $products = array_map(function($position){
       return static::createProduct($position);
     }, $orderData->positions);
+    $payment = static::createPayment($orderData->payment);
 
     $comment = 'Заказ от партнера: ' . PHP_EOL . "Wikimart  id: {$orderData->id} " . PHP_EOL . '---------' . PHP_EOL;
     $comment .= 'Комментарий покупателя:' . PHP_EOL . $orderData->delivery->comment . PHP_EOL . '---------' . PHP_EOL;
@@ -70,6 +94,7 @@ class WikimartFactory
       'delivery' => $delivery,
       'products' => $products,
       'comment' => $comment,
+      'payment' => $payment,
     ];
     $order = Order::createFromArray($data);
     $order->setExternal('wikimart', $orderData->id);

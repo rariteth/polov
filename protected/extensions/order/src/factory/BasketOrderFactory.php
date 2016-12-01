@@ -5,45 +5,126 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\factory;
+namespace argilla\order\factory;
 
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
+use \Yii;
+use argilla\order\domains\Order;
+use argilla\order\interfaces\IBuyer;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
 
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\ProductItem;
+use argilla\order\domains\Product;
+use argilla\order\domains\ProductItem;
+use argilla\order\interfaces\IPayment;
+use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
 
 class BasketOrderFactory
 {
+  /**
+   * @param \Order|null $orderModel
+   * @param \OrderDelivery|null $orderDelivery
+   * @param \OrderPayment|null $orderPayment
+   * @param \FBasket $basket
+   *
+   * @return Order
+   */
+  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, \FBasket $basket)
+  {
+    $order = new Order();
+    $order->setType(Order::TYPE_FULL);
+
+    if( isset($orderModel) )
+    {
+      $this->setOrderData($order, $orderModel);
+      $this->setBayer($order->getBuyer(), $orderModel);
+    }
+
+    if( isset($orderDelivery) )
+      $this->setDelivery($order->getDelivery(), $orderDelivery);
+
+    if( isset($orderPayment) )
+      $this->setPayment($order->getPayment(), $orderPayment);
+
+    $this->setProducts($order, $basket);
+     // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
+
+    $this->calcDelivery($order);
+
+    return $order;
+  }
+
+  /**
+   * @param \Order|null $orderModel
+   * @param \FBasket $basket
+   *
+   * @return Order
+   */
+  public function createFastOrder(\Order $orderModel = null, \FBasket $basket)
+  {
+    $order = new Order();
+    $order->setType(Order::TYPE_FAST);
+
+    if( isset($orderModel) )
+    {
+      $this->setOrderData($order, $orderModel);
+      $this->setBayer($order->getBuyer(), $orderModel);
+    }
+
+    $this->setProducts($order, $basket);
+    // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
+
+    return $order;
+  }
+
   public function setOrderData(IOrder $order, \Order $model)
   {
     $order->setType($model->type);
     $order->setComment($model->comment);
   }
 
-  public function setBayer(Buyer $buyer, \Order $model)
+  public function setBayer(IBuyer $buyer, \Order $model)
   {
     $buyer->setName($model->name);
     $buyer->setPhone($model->phone);
     $buyer->setEmail($model->email);
-    $buyer->setIp(ip2long(\Yii::app()->request->userHostAddress));
+
+    if( isset(Yii::app()->request) )
+      $buyer->setIp(ip2long(Yii::app()->request->userHostAddress));
   }
 
   public function setDelivery(IDelivery $delivery, \OrderDelivery $model)
   {
-    $delivery->setTypeId($model->delivery_type_id);
-    $delivery->setAddress($model->address);
-    $delivery->setSum($model->deliveryType->price);
+    if( isset($model->deliveryType) )
+    {
+      $delivery->setTypeId($model->delivery_type_id);
+      $delivery->setAddress($model->address);
+      $delivery->setSum($model->deliveryType->price);
+      $delivery->setDistance($model->distance);
+    }
+  }
+
+  public function setPayment(IPayment $payment, \OrderPayment $model)
+  {
+    if( isset($model->paymentType) )
+    {
+      $payment->setName($model->paymentType->name);
+      $payment->setTypeId($model->payment_type_id);
+    }
   }
 
   public function setProducts(IOrder $order, \FBasket $basket)
   {
+    /**
+     * @var \Product $element
+     */
     foreach($basket as $element)
     {
       $product = new Product();
       $product->setName($element->getName());
       $product->setPrice($element->getPrice());
+      $product->setDiscount($this->getDiscountPrice($element));
       $product->setCount($element->collectionAmount);
       $product->setSum($element->getSumTotal());
 
@@ -53,6 +134,11 @@ class BasketOrderFactory
       $product->setArticul($element->articul);
       $product->setGuid($element->getGetExternalId());
 
+      $productModel = $element instanceof \ProductOffer ? $element->product : $element;
+
+      if( isset($productModel->partition) )
+        $product->setPartitionId($productModel->partition->id);
+
       $image = $element->getImage();
       $product->setImage($image ? $image->pre : '');
 
@@ -61,6 +147,12 @@ class BasketOrderFactory
 
       $order->addProduct($product);
     }
+  }
+
+  private function calcDelivery(IOrder $order)
+  {
+    $deliveryCalculator = new OrderDeliveryCalculator;
+    $deliveryCalculator->calculateDelivery($order);
   }
 
   /**
@@ -101,13 +193,38 @@ class BasketOrderFactory
 
     $productItem = new ProductItem();
 
-    $productItem->setType($item->getOrderItemType());
-    $productItem->setPk($item->getPrimaryKey());
-    $productItem->setName($item->getOrderItemName());
-    $productItem->setValue($item->getOrderItemValue());
-    $productItem->setAmount($item->getOrderItemAmount());
-    $productItem->setPrice($item->getOrderItemPrice());
+    if( $item->getOrderItemType() )
+      $productItem->setType($item->getOrderItemType());
+
+    if( $item->getPrimaryKey() )
+      $productItem->setPk($item->getPrimaryKey());
+
+    if( $item->getOrderItemName() )
+      $productItem->setName($item->getOrderItemName());
+
+    if( $item->getOrderItemValue() )
+      $productItem->setValue($item->getOrderItemValue());
+
+    if( $item->getOrderItemAmount() )
+      $productItem->setAmount($item->getOrderItemAmount());
+
+    if( $item->getOrderItemPrice() )
+      $productItem->setPrice($item->getOrderItemPrice());
 
     $product->addItem($productItem);
+  }
+
+  private function getDiscountPrice($element)
+  {
+    $discountPrice = 0;
+    try
+    {
+      $discountPrice = $element->getRealDiscountPrice();
+    }
+    catch(Exception $e)
+    {
+    }
+
+    return $discountPrice;
   }
 }

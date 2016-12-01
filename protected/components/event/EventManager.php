@@ -10,6 +10,10 @@ class EventManager extends CApplicationComponent
 
   const ORDER_AFTER_UPDATE = 'order.afterUpdate';
 
+  /** Событие возникает при успешном сохранении Заказа звонка */
+  const ORDER_AFTER_CREATE = 'order.afterCreate';
+
+  const CALLBACK_SAVE = 'callback.save';
 
   /** @var  \League\Event\Emitter */
   private $emitter;
@@ -34,6 +38,7 @@ class EventManager extends CApplicationComponent
   /**
    * Вызов события.
    * @param $event
+   *
    * @return mixed
    */
   public function trigger($event)

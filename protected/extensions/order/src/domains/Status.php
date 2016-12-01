@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-class Status extends \argilla\ext\order\entity\Status
+class Status extends \argilla\order\entity\Status
 {
   const EXPORT_STATUS_NOT_READY = 'notReady';
 

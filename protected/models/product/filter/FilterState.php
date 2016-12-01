@@ -104,11 +104,11 @@ class FilterState extends CComponent
   }
 
   /**
-   * @param array $state
+   * @param $elementId
    */
-  public function remove(array $state)
+  public function remove($elementId)
   {
-    $this->setState(array_diff_assoc($state, $this->state));
+    unset($this->state[$elementId]);
   }
 
   /**

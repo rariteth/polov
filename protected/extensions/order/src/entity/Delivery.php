@@ -5,12 +5,12 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\factory\ConfigurationTrait;
-use argilla\ext\order\interfaces\IDelivery;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IDelivery;
 
-class Delivery implements  IDelivery
+class Delivery implements IDelivery
 {
   use ConfigurationTrait;
 
@@ -18,14 +18,23 @@ class Delivery implements  IDelivery
 
   const TYPE_MOSCOW = 2;
 
-  /** @var  string */
+  /** @var string */
   protected $typeId;
 
-  /** @var  string */
+  /** @var string */
   protected $address;
 
-  /** @var  string */
+  /** @var string */
   protected $sum;
+
+  /** @var boolean */
+  protected $free;
+
+  /** @var string */
+  protected $name;
+
+  /** @var integer */
+  protected $distance;
 
   /**
    * @return string
@@ -85,5 +94,55 @@ class Delivery implements  IDelivery
     $this->sum = (float) $sum;
 
     return $this;
+  }
+
+  public function isFree()
+  {
+    return $this->free;
+  }
+
+  public function setFree($free)
+  {
+    $this->free = $free;
+  }
+
+  /**
+   * @return bool
+   */
+  public function isEmpty()
+  {
+    return empty($this->getTypeId());
+  }
+
+  /**
+   * @return string
+   */
+  public function getName()
+  {
+    return $this->name;
+  }
+
+  /**
+   * @param string $name
+   */
+  public function setName($name)
+  {
+    $this->name = $name;
+  }
+
+  /**
+   * @return integer
+   */
+  public function getDistance()
+  {
+    return $this->distance;
+  }
+
+  /**
+   * @param integer $distance
+   */
+  public function setDistance($distance)
+  {
+    $this->distance = intval($distance);
   }
 }

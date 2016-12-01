@@ -28,6 +28,8 @@ class DumpStatusManager
 
   protected $remainderIterator;
 
+  protected $disablesOffers = array();
+
   protected $availableOffers = array();
   protected $availableProduct = array();
   protected $notAvailableOffers = array();
@@ -62,8 +64,14 @@ class DumpStatusManager
 
   protected function updateByCriteria(CDbCriteria $criteria)
   {
+    $this->setDisabledOffers();
     $this->setRemaindersData($criteria);
     $this->updateAvailable();
+  }
+
+  protected function setDisabledOffers()
+  {
+    $this->disablesOffers = $this->daoOffer->getOffersByAttributes(['visible' => 0], false, 'sync_id');
   }
 
   protected function process($item)
@@ -74,20 +82,15 @@ class DumpStatusManager
     if( empty($productId) )
       $this->offersWithEmptyProducts[$offerId] = $offerId;
 
-    if( $item['amount'] > 0 )
+    if( $item['amount'] > 0 && !$this->isDisabledOffer($offerId) )
     {
-      $this->availableOffers[$offerId] = $offerId;
-      $this->availableProduct[$productId] = $productId;
-
-      unset($this->notAvailableOffers[$offerId], $this->notAvailableProduct[$productId]);
+      $this->setAvailableOffer($offerId);
+      $this->setAvailableProduct($productId);
     }
     else
     {
-      if( !isset($this->availableOffers[$offerId]) )
-        $this->notAvailableOffers[$offerId] = $offerId;
-
-      if( !isset($this->availableProduct[$productId]) )
-        $this->notAvailableProduct[$productId] = $productId;
+      $this->setNotAvailableOffer($offerId);
+      $this->setNotAvailableProduct($productId);
     }
   }
 
@@ -195,6 +198,35 @@ class DumpStatusManager
     $criteria = new CDbCriteria();
     $criteria->compare('status_call', 1);
     $this->daoProduct->updateProductByCriteria(['dump' => 1], $criteria);
+  }
+
+  protected function isDisabledOffer($offerId)
+  {
+    return isset($this->disablesOffers[$offerId]);
+  }
+
+  protected function setAvailableOffer($offerId)
+  {
+    $this->availableOffers[$offerId] = $offerId;
+    unset($this->notAvailableOffers[$offerId]);
+  }
+
+  protected function setAvailableProduct($productId)
+  {
+    $this->availableProduct[$productId] = $productId;
+    unset($this->notAvailableProduct[$productId]);
+  }
+
+  protected function setNotAvailableOffer($offerId)
+  {
+    if( !isset($this->availableOffers[$offerId]) )
+      $this->notAvailableOffers[$offerId] = $offerId;
+  }
+
+  protected function setNotAvailableProduct($productId)
+  {
+    if( !isset($this->availableProduct[$productId]) )
+      $this->notAvailableProduct[$productId] = $productId;
   }
 
   protected function init()

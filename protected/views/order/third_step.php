@@ -2,6 +2,7 @@
 /**
  * @var BasketController $this
  * @var integer $orderId
+ * @var Order $order
  */
 ?>
 <?php $phonesText = array();?>
@@ -27,6 +28,14 @@
 <div class="basket-success">
   <div class="basket-success-inner">
     <div class="basket-success-caption"><span>Ваш заказ</span><span>принят</span></div>
+
+    <?php /* Вытащить этот блок куда нужно  ?>
+    <?php if($order->payment->isCredit()) { ?>
+      <p>Сейчас вы автоматически будете направлены на страничку банка-партнера для заполнения он-лайн заявки.</p>
+      <p>Ваш заказ будет обработан менеджером после того как Банк оповестит нас о принятом решении по вашей заявки.</p>
+    <?php } ?>
+    <?php //*/ ?>
+
     <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
       '{projectName}' => Yii::app()->params->project,
       '{orderId}' => $orderId,
@@ -35,6 +44,7 @@
     ))?>
   </div>
 </div>
+
 
 <?php /*
 <script>

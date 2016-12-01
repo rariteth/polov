@@ -19,6 +19,7 @@
  * @property string $price
  * @property string $free_delivery_price_limit
  * @property bool $always_free_delivery
+ * @property string $distance_price
  * @property bool $visible
  * @property OrderDeliveryTypeItem[] $childrenItems
  */
@@ -51,7 +52,7 @@ class OrderDeliveryType extends FActiveRecord
 
   public function regionScope()
   {
-    if( isset(Yii::app()->location) && Yii::app()->location->isMoscow() )
+    if( isset(Yii::app()->location) && (Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion()) )
     {
       $this->getDbCriteria()->addNotInCondition('id', [self::DELIVERY_REGION]);
     }
@@ -70,35 +71,13 @@ class OrderDeliveryType extends FActiveRecord
     ];
   }
 
-  public function calcDelivery($orderSum)
-  {
-    if( is_null($this->id) )
-      return 0;
-
-    if( !$this->isFreeDelivery($orderSum) )
-      return floatval($this->price);
-
-    return 0;
-  }
-
-  public function isFreeDelivery($orderSum)
-  {
-    if( $this->always_free_delivery )
-      return true;
-
-    if( PriceHelper::isEmpty($this->free_delivery_price_limit) )
-      return false;
-
-    if( floatval($this->free_delivery_price_limit) <= $orderSum )
-      return true;
-
-    return false;
-  }
-
   public function getLabel()
   {
     $html = '<span class="bb item--name">'.$this->name.'</span>';
-    $html .= ViewHelper::replace($this->short_text, array('price' => PriceHelper::price($this->price, ' руб.')));
+    $html .= ViewHelper::replace(
+      $this->short_text, [
+        'price' => CHtml::tag('span', ['class' => 'js-delivery-price-'.$this->id], PriceHelper::price($this->price, ' руб.'))
+    ]);
 
     if( !empty($this->notice) )
     {
@@ -128,32 +107,5 @@ class OrderDeliveryType extends FActiveRecord
       'elementItems' => $this->childrenItems,
     ], true);
     //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
-  }
-
-  /**
-   * @return string
-   */
-  public static function getJsonDeliveryData()
-  {
-    $orderPrice = Yii::app()->controller->basket->getSum();
-
-    return CJSON::encode(CHtml::listData(self::model()->findAll(), 'id', function (OrderDeliveryType $deliveryType) use ($orderPrice)
-    {
-      return array(
-        'price' => floatval($deliveryType->price),
-        'minimalPrice' => floatval($deliveryType->minimal_price),
-        'freeDeliveryPrice' => $deliveryType->isFreeDelivery($orderPrice) ? 'free' : floatval($deliveryType->free_delivery_price_limit),
-      );
-    }));
-  }
-
-  public static function getAddressAvailableList()
-  {
-    return [
-      self::DELIVERY_MOSCOW,
-      self::DELIVERY_MOSCOW_REGION,
-      self::DELIVERY_REGION,
-      self::DELIVERY_FAST
-    ];
   }
 }

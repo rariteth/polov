@@ -15,6 +15,7 @@
  * @property string $price
  * @property string $free_delivery_price_limit
  * @property bool $always_free_delivery
+ * @property string $distance_price
  * @property integer $visible
  *
  * @property BOrder[] $orders
@@ -28,7 +29,7 @@ class BOrderDeliveryType extends BActiveRecord
       array('name, price', 'required'),
       array('position, visible, always_free_delivery', 'numerical', 'integerOnly' => true),
       array('name', 'length', 'max' => 128),
-      array('price, free_delivery_price_limit, minimal_price', 'length', 'max' => 10),
+      array('price, free_delivery_price_limit, minimal_price, distance_price', 'length', 'max' => 10),
       array('notice, short_text', 'safe'),
 
       array('id, name, position, price, visible', 'safe', 'on' => 'search'),
@@ -48,7 +49,9 @@ class BOrderDeliveryType extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array(
       'notice' => 'Описание',
       'short_text' => 'Примечание',
-      'items' => 'Зависимые поля'
+      'items' => 'Зависимые поля',
+      'free_delivery_price_limit' => 'Лимит беспл. доставки',
+      'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)'
     ));
   }
 

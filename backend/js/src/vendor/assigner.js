@@ -24,6 +24,12 @@ var assigner = {
    *  - top
    *  - marginTop
    *  - marginLeft
+   *  - buttons [] массив кнопок параметры:
+   *      'text': 'Выделить все',
+   *      'cssClass': 'btn btn-info popup_select',
+   *      'onClick': new CJavaScriptExpression('function(e, element) {}')
+   *      'close': true,
+   *      'updateGrid': false
    */
   apply: function(element, inputOptions)
   {
@@ -51,42 +57,56 @@ var assigner = {
       height : '',
       addButton : inputOptions && inputOptions.addButton,
       multiSelect : true,
-      ajaxSubmitOnChange : true
+      ajaxSubmitOnChange : true,
+      buttons: []
     };
 
     $.extend(options, inputOptions);
 
+    if( options.addButton )
+    {
+      options.buttons.push({
+        'text': 'Выбрать',
+        'cssClass': 'btn btn-primary popup_add',
+        'onClick': function(e) {
+          e.preventDefault();
+          if( options.selectButtonClickHandler ) {
+            options.selectButtonClickHandler($('iframe').contents().find('input[type=checkbox].select'), options);
+          }
+        },
+        'close': true,
+        'updateGrid': true
+      });
+      options.buttons.push({
+          'text': '<span>Выделить все</span><span>Снять выделение</span>',
+          'cssClass': 'btn btn-info popup_select',
+          'onClick': function(e, element) {
+            e.preventDefault();
+            var checkboxes = $('iframe').contents().find('input[type=checkbox].select');
+
+            if($(element).hasClass('active')) {
+              checkboxes.prop('checked', false);
+            } else {
+              checkboxes.prop('checked', true);
+            }
+
+            $('.popup_select').toggleClass('active');
+          }
+        }
+      );
+    }
+
+    options.buttons.push({
+      'text': 'Закрыть',
+      'cssClass': 'btn btn-danger popup_close',
+      'onClick': function(e) {
+        e.preventDefault();
+      },
+      'close': true,
+      'updateGrid': true
+    });
+
     assigner._cretePopup(options);
-
-    $('#main-assign .popup_close').on('click', function(e) {
-      e.preventDefault();
-      assigner._destroy(options)
-      assigner._updateGrid(options);
-    });
-
-    $('#main-assign .popup_add').on('click', function(e) {
-      e.preventDefault();
-
-      if( options.selectButtonClickHandler ) {
-        options.selectButtonClickHandler($('iframe').contents().find('input[type=checkbox].select'), options);
-      }
-
-      assigner._destroy(options);
-    });
-
-    $('#main-assign .popup_select').on('click', function(e) {
-      e.preventDefault();
-
-      var $checkboxes = $('iframe').contents().find('input[type=checkbox].select');
-
-      if ( $(this).hasClass('active') ) {
-        $checkboxes.prop('checked', false);
-      } else {
-        $checkboxes.prop('checked', true);
-      }
-
-      $('.popup_select').toggleClass('active');
-    });
 
     $('iframe').load(function()
     {
@@ -182,18 +202,10 @@ var assigner = {
     $('#main-assign-inner').append('<div id="main-assign-buttons-top" style="position: absolute; left: 0; top : 0; width: 100%; padding: 10px 0; text-align: right; border-top: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
     $('#main-assign-inner').append('<div id="main-assign-buttons-bottom" style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
 
-    var buttonSelect = '<a href="#" class="btn btn-primary popup_add">Выбрать</a>';
-    var buttonSelectAll = '<a href="#" class="btn btn-info popup_select"><span>Выделить все</span><span>Снять выделение</span></a>';
-    var buttonClose = '<a href="#" class="btn btn-danger popup_close">Закрыть</a>';
-
-    if( options.addButton )
+    for(var i in options.buttons)
     {
-      $('#main-assign-buttons-top').append(buttonSelectAll).append(buttonSelect);
-      $('#main-assign-buttons-bottom').append(buttonSelectAll).append(buttonSelect);
+      this._appendButton(options.buttons[i], options, i);
     }
-
-    $('#main-assign-buttons-top').append(buttonClose);
-    $('#main-assign-buttons-bottom').append(buttonClose);
 
     $('#main-assign-inner').append('<iframe id="assign-frame"></iframe>');
     $('#assign-frame').attr('scrolling', 'auto');
@@ -233,6 +245,34 @@ var assigner = {
         }
       }
     });
+  },
+
+  _appendButton: function(button, options, index) {
+
+    var idTopButton = this._createButton(button, index, 'top', 'main-assign-buttons-top');
+    var idBottomButton = this._createButton(button,  index, 'bottom', 'main-assign-buttons-bottom');
+
+    $('#' + idTopButton + ', #' + idBottomButton).on('click', function(e) {
+
+      var button = options.buttons[$(this).data('index')];
+
+      button.onClick(e, this);
+
+      if( button.close === true )
+        assigner._destroy(options);
+      if( button.updateGrid === true )
+        assigner._updateGrid(options);
+
+    });
+  },
+
+  _createButton: function(button, index, prefix, parentId) {
+    var cssClass = button.cssClass !== undefined ? button.cssClass : '';
+    var id = 'assigner' + prefix + '_'+ index;
+    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
+    $('#' + parentId).append(html);
+
+    return id;
   },
 
   _updateGrid : function(options) {

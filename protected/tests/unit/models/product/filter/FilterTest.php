@@ -28,7 +28,7 @@ class FilterTest extends CDbTestCase
 
     $this->filter = new Filter('filter', false);
 
-    $this->filter->addElement(array(
+    $this->filter->createElement(array(
       'id' => 'category_id',
       'itemLabels' => array(
         8 => 'Yedoo',
@@ -36,14 +36,14 @@ class FilterTest extends CDbTestCase
       )
     ));
 
-    $this->filter->addElement(array(
+    $this->filter->createElement(array(
       'id' => '1',
       'itemLabels' => array(
         1 => 'красный',
       )
     ));
 
-    $this->filter->addElement(array(
+    $this->filter->createElement(array(
       'id' => 'price',
       'type' => 'range',
       'ranges' => array(
@@ -52,7 +52,7 @@ class FilterTest extends CDbTestCase
       )
     ));
 
-    $this->filter->addElement(array(
+    $this->filter->createElement(array(
       'id' => 'price_old',
       'type' => 'slider',
     ));

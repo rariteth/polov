@@ -203,7 +203,7 @@ class TemporaryDbManager
       'amount' => 'VARCHAR(255)',
     ), 'ENGINE=InnoDB DEFAULT CHARACTER SET utf8');
     $this->builder->createSqlCommand($sql)->execute();
-    $sqlIndex = $this->schema->createIndex('product_id__offer_id__warehouse_idt', self::REST_TABLE, array('product_id', 'offer_id', 'warehouse_id'), true);
+    $sqlIndex = $this->schema->createIndex('product_id__offer_id__warehouse_id', self::REST_TABLE, array('product_id', 'offer_id', 'warehouse_id'), true);
     $this->builder->createSqlCommand($sqlIndex)->execute();
     $sqlIndex = $this->schema->createIndex('product_id', self::REST_TABLE, 'product_id');
     $this->builder->createSqlCommand($sqlIndex)->execute();

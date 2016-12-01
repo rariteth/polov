@@ -29,3 +29,30 @@
     </div>
   <?php }?>
 <?php }?>
+
+<?php if( Yii::app()->user->isMinishopOperator() ) { ?>
+  <?php if( $reminderList = $data->getMinishopRemainderList() ) {?>
+    <div class="callcenter-block">
+      <div class="s19 bb half-m">Наличие товаров в магазинах</div>
+      <table class="callcenter-table">
+        <tr>
+          <th></th>
+          <?php foreach($reminderList->getOffers() as $offer) {?>
+            <th><?php echo $offer->getShortName('', true);?></th>
+          <?php }?>
+        </tr>
+        <?php foreach($reminderList->getRemainders() as $warehouse => $offers) {?>
+          <tr>
+            <td><?php echo $warehouse; ?></td>
+            <?php foreach($reminderList->getOffers() as $offer) {?>
+              <th class="<?php echo !empty($offers[$offer->sync_id]) ? 'is-avail' : '';  ?>" >
+                <?php echo isset($offers[$offer->sync_id]) ? $offers[$offer->sync_id] : null ?>
+              </th>
+            <?php }?>
+          </tr>
+        <?php }?>
+        <tr>
+      </table>
+    </div>
+  <?php }?>
+<?php }?>

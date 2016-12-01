@@ -50,17 +50,24 @@
 
   <?php echo $form->textRow($model, 'sum', array('id' => 'js-order-sum', 'style' => 'font-weight: bolder;'), array('format' => 'price')); ?>
 
-  <?php echo $form->textFieldRow($modelDelivery, 'delivery_price', array('class' => 'span1')); ?>
+    <tr>
+      <th>
+        <label for="BOrderDelivery_delivery_price">Стоимость доставки</label></th>
+        <td style="vertical-align: center">
+          <?php echo $form->textField($modelDelivery, 'delivery_price', array('class' => 'span1', 'style' => 'float: left;')); ?>
+          <?php echo CHtml::label($form->checkBox($modelDelivery, 'free_delivery', array('class' => 'span1')).' Бесплатрая доставка', CHtml::activeId($modelDelivery, 'free_delivery'))?>
+        </td>
+    </tr>
 
   <?php echo $form->textRow($model, 'totalSum', array('id' => 'js-total-sum', 'style' => 'font-weight: bolder;'), array('format' => 'price')); ?>
 
   <?php echo $form->dropDownListRow($model, 'status_id', BOrderStatus::model()->listData('id', 'name', new CDbCriteria(array('order' => 'position')))); ?>
 
   <?php echo $form->dropDownListRow($model, 'status_export', [
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_WAITING => 'Ожидает экспорта',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_PROCESSING => 'Экспортируется',
-    \argilla\ext\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
+    \argilla\order\domains\Status::EXPORT_STATUS_NOT_READY => 'Не готов к экспорту',
+    \argilla\order\domains\Status::EXPORT_STATUS_WAITING => 'Ожидает экспорта',
+    \argilla\order\domains\Status::EXPORT_STATUS_PROCESSING => 'Экспортируется',
+    \argilla\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
   ]); ?>
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>

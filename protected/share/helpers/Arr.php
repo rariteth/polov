@@ -377,7 +377,7 @@ class Arr
   }
 
   /**
-   * Обединяет 2 масива, общие илименты склеивает через $elementDelimiter
+   * Обединяет 2 масива, общие элементы склеивает через $elementDelimiter
    * @param array $a
    * @param array $b
    * @param string $elementDelimiter

@@ -5,10 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\factory\ConfigurationTrait;
-use argilla\ext\order\interfaces\IBuyer;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IBuyer;
 
 class Buyer implements IBuyer
 {

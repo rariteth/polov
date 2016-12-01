@@ -38,7 +38,7 @@ class BSaveAssociationActionTest extends CDbTestCase
 
     $action = new BSaveAssociationAction(Yii::app()->controller, 'saveAssociations');
 
-    $_POST['ids']   = 12;
+    $_POST['ids'] = 12;
     $_POST['value'] = 1;
     $action->run('BProduct', 11, 'BProduct');
 
@@ -50,7 +50,7 @@ class BSaveAssociationActionTest extends CDbTestCase
     $this->getFixtureManager()->truncateTable('{{association}}');
     $action = new BSaveAssociationAction(Yii::app()->controller, 'saveAssociations');
 
-    $_POST['ids']   = array(12, 13);
+    $_POST['ids'] = array(12, 13);
     $_POST['value'] = 1;
     $action->run('BProduct', 11, 'BProduct');
 
@@ -64,14 +64,14 @@ class BSaveAssociationActionTest extends CDbTestCase
     $this->getFixtureManager()->truncateTable('{{association}}');
     $action = new BSaveAssociationAction(Yii::app()->controller, 'saveAssociations');
 
-    $_POST['ids']   = 12;
+    $_POST['ids'] = 12;
     $_POST['value'] = 1;
     $action->run('BProduct', 11, 'BProduct');
 
     $model = BProduct::model()->findByPk(11);
     $this->assertEquals(12, Arr::reset($model->associations)->dst_id);
 
-    $_POST['ids']   = 12;
+    $_POST['ids'] = 12;
     $_POST['value'] = 0;
     $action->run('BProduct', 11, 'BProduct');
 

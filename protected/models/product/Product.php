@@ -265,6 +265,18 @@ class Product extends FActiveRecord
     return $this->userReminderList;
   }
 
+  /**
+   * @return MinishopRemainderList | null
+   */
+  public function getMinishopRemainderList()
+  {
+    if( !$this->isSetOffers() )
+      return null;
+
+    $remainders = new MinishopRemainderList($this->getOffers(false));
+    return $remainders->isEmpty() ? null : $remainders;
+  }
+
   public function isCreditAvailable()
   {
     return $this->getPrice() > 3000;
@@ -408,5 +420,14 @@ class Product extends FActiveRecord
   public function getGetExternalId()
   {
     return $this->sync_id;
+  }
+
+  /**
+   * @return \argilla\order\domains\Delivery
+   */
+  public function getDelivery()
+  {
+    $deliveryCalculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
+    return $deliveryCalculator->calculateDelivery($this, OrderDeliveryType::DELIVERY_MOSCOW);
   }
 }

@@ -14,7 +14,7 @@ class SyncOrdersCommand extends CConsoleCommand
   /** @var \Wikimart\MerchantAPIClient\Client */
   private $wikimartClient;
 
-  /** @var \argilla\ext\order\repository\OrderCommandRepository */
+  /** @var \argilla\order\repository\OrderCommandRepository */
   private $dbRepository;
 
   /** @var  \ConsoleFileLogger */
@@ -22,23 +22,14 @@ class SyncOrdersCommand extends CConsoleCommand
 
   public function init()
   {
-    $config = $this->getConfig();
+    $amConf = GlobalConfig::instance()->getServiceConfig('activizm');
+    $this->activizmClient = new ActivizmClient($amConf['login'], $amConf['password'], $amConf['apiUrl']);
 
-    $this->activizmClient = new ActivizmClient(
-      $config['activizm']['login'],
-      $config['activizm']['password'],
-      $config['activizm']['apiUrl']
-    );
+    $wmConf = GlobalConfig::instance()->getServiceConfig('wikimart');
+    $this->wikimartClient = new WikimartClient($wmConf['apiUrl'], $wmConf['login'], $wmConf['password'], WikimartClient::DATA_JSON);
 
-    $this->wikimartClient = new WikimartClient(
-      $config['wikimart']['apiUrl'],
-      $config['wikimart']['login'],
-      $config['wikimart']['password'],
-      WikimartClient::DATA_JSON
-    );
-
-    $mapper = new \argilla\ext\order\mapper\OrderDataMapper();
-    $this->dbRepository = new \argilla\ext\order\repository\OrderCommandRepository($mapper);
+    $mapper = new \argilla\order\mapper\OrderDataMapper();
+    $this->dbRepository = new \argilla\order\repository\OrderCommandRepository($mapper);
     $this->logger = new ConsoleFileLogger('sync-orders.log');
 
     return parent::init();
@@ -59,7 +50,7 @@ class SyncOrdersCommand extends CConsoleCommand
 
       //Если заказа ещё нет, обрабатываем и сохраняем
       $response = $this->activizmClient->getOrderDetails($orderNumber);
-      $order = \argilla\ext\order\factory\ActivizmFactory::createOrder($response);
+      $order = \argilla\order\factory\ActivizmFactory::createOrder($response);
 
       $transaction = Yii::app()->db->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
@@ -104,19 +95,19 @@ class SyncOrdersCommand extends CConsoleCommand
       $this->wikimartClient->methodSetOrderStatus($applyOrder->id, WikimartClient::STATUS_CONFIRMED, null, 'done');
       $applyOrder = $this->wikimartClient->methodGetOrder($applyOrder->id)->getData();
 
-      $order = \argilla\ext\order\factory\WikimartFactory::createOrder($applyOrder);
+      $order = \argilla\order\factory\WikimartFactory::createOrder($applyOrder);
       $transaction = Yii::app()->getDb()->beginTransaction();
       $saveOrder = $this->dbRepository->createOrder($order);
 
       if( !$saveOrder->getId() )
       {
         $transaction->rollback();
-        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} не сохранен.");
+        $this->logger->log("Wikimart. Заказ #{$applyOrder->id} не сохранен.");
       }
       else
       {
         $transaction->commit();
-        $this->logger->error("Wikimart. Заказ #{$applyOrder->id} сохранен. (id {$saveOrder->getId()}");
+        $this->logger->log("Wikimart. Заказ #{$applyOrder->id} сохранен. (id {$saveOrder->getId()})");
       }
     }
   }

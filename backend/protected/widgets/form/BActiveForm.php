@@ -292,6 +292,7 @@ class BActiveForm extends TbActiveForm
 
   /**
    * Renders related items row
+   * @var RelatedItemsWidget
    *
    * @param $model
    * @param $relation

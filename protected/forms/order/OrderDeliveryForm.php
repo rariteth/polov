@@ -8,6 +8,7 @@ return array(
 
     'delivery_type_id' => array(
       'type' => 'radiolist',
+      'separator' => '',
       'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
       'template' => '<div class="radio-field">{input}{label}</div>',
       'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),
@@ -30,6 +31,12 @@ return array(
     'address' => array(
       'type' => 'text',
       'required' => true
+    ),
+
+    'distance' => array(
+      'type' => 'text',
+      'class' => 'inp delivery-distance-inp',
+      'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
     ),
 
 /*    'rememberAddress' => array(

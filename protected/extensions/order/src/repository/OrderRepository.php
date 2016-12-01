@@ -5,19 +5,19 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\repository;
+namespace argilla\order\repository;
 
-use argilla\ext\order\domains\Buyer;
-use argilla\ext\order\domains\Delivery;
-use argilla\ext\order\domains\Order;
-use argilla\ext\order\domains\Payment;
-use argilla\ext\order\domains\PaymentType;
-use argilla\ext\order\domains\Product;
-use argilla\ext\order\domains\Status;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IOrderRepository;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\mapper\OrderDataMapper;
+use argilla\order\domains\Buyer;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Order;
+use argilla\order\domains\Payment;
+use argilla\order\domains\Product;
+use argilla\order\domains\ProductItem;
+use argilla\order\domains\Status;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IOrderRepository;
+use argilla\order\interfaces\IProduct;
+use argilla\order\mapper\OrderDataMapper;
 
 \Yii::import('frontend.share.components.CurrentTransaction');
 
@@ -88,11 +88,20 @@ class OrderRepository implements IOrderRepository
     $buyer->setIp($orderData['ip']);
     $order->setBuyer($buyer);
 
-    $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]);
     $delivery = new Delivery();
-    $delivery->setTypeId($deliveryData['delivery_type_id']);
-    $delivery->setAddress($deliveryData['address']);
-    $delivery->setSum($deliveryData['delivery_price']);
+    if( $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]) )
+    {
+      $delivery->setTypeId($deliveryData['delivery_type_id']);
+      $delivery->setAddress($deliveryData['address']);
+      $delivery->setSum($deliveryData['delivery_price']);
+      $delivery->setDistance($deliveryData['distance']);
+
+      if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка
+      {
+        $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
+        $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
+      }
+    }
     $order->setDelivery($delivery);
 
     $payment = new Payment();
@@ -102,7 +111,7 @@ class OrderRepository implements IOrderRepository
       {
         $payment->setTypeId($paymentData['payment_type_id']);
         $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
-        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]);
+        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
       }
     }
 
@@ -123,13 +132,50 @@ class OrderRepository implements IOrderRepository
     $orderId = $this->daoOrder->insertOrder($this->mapper->getOrderValues($order));
     $order->setId($orderId);
 
-    if( $delivery = $order->getDelivery() )
-    {
-      $deliveryData = $this->mapper->getDeliveryValues($delivery);
-      $deliveryData['order_id'] = $order->getId();
-      $this->daoOrder->insertDelivery($deliveryData);
-    }
+    $this->createDelivery($order);
+    $this->createPayment($order);
+    $this->createProducts($order);
 
+    $this->transaction->commitTransaction();
+
+    return $order;
+  }
+
+  public function updateOrder(IOrder $order)
+  {
+    $this->transaction->beginTransaction();
+
+    $oldOrder = $this->getOrderById($order->getId());
+    $this->daoOrder->updateOrder($this->mapper->getOrderValues($order), $order->getId());
+
+    $this->updateDelivery($order);
+    $this->updateProducts($order, $oldOrder);
+
+    $this->transaction->commitTransaction();
+  }
+
+  protected function createDelivery(IOrder $order)
+  {
+    if( $order->getDelivery()->isEmpty() )
+      return;
+
+    $deliveryData = $this->mapper->getDeliveryValues($order->getDelivery());
+    $deliveryData['order_id'] = $order->getId();
+    $this->daoOrder->insertDelivery($deliveryData);
+  }
+
+  protected function createPayment(IOrder $order)
+  {
+    if( $order->getPayment()->isEmpty() )
+      return;
+
+    $paymentData = $this->mapper->getPaymentValues($order->getPayment());
+    $paymentData['order_id'] = $order->getId();
+    $this->daoOrder->insertPayment($paymentData);
+  }
+
+  protected function createProducts(IOrder $order)
+  {
     foreach($order->getProducts() as $product)
     {
       $productData = $this->mapper->getProductValues($product);
@@ -139,30 +185,35 @@ class OrderRepository implements IOrderRepository
       $product->setId($productId);
       $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
 
-/*      foreach($product->getItems() as $item)
-      {
-        $item['order_product_id'] = $product->getId();
-        $this->productItemInsertor->addAttributes($item);
-      }*/
+      $this->createProductItems($product);
     }
-
-    //$this->productItemInsertor->save(true);
-
-    $this->transaction->commitTransaction();
-
-    return $order;
   }
 
-  public function updateOrder(IOrder $order)
+  protected function createProductItems(IProduct $product)
   {
-    $oldOrder = $this->getOrderById($order->getId());
-    $this->daoOrder->updateOrder($this->mapper->getOrderValues($order), $order->getId());
+    if( $items = $product->getItems() )
+    {
+      foreach($items as $item)
+      {
+        $productItemData = $this->mapper->getProductItemValue($item);
+        $productItemData['order_product_id'] = $product->getId();
+        $this->productItemInsertor->addAttributes($productItemData);
+      }
 
+      $this->productItemInsertor->save(true);
+    }
+  }
+
+  protected function updateDelivery(IOrder $order)
+  {
     if( $delivery = $order->getDelivery() )
     {
       $this->daoOrder->updateDelivery($this->mapper->getDeliveryValues($order->getDelivery()), $order->getId());
     }
+  }
 
+  protected function updateProducts(IOrder $order, IOrder $oldOrder)
+  {
     $doNotDeleteProductIdList = [];
     foreach($order->getProducts() as $product)
     {
@@ -197,6 +248,9 @@ class OrderRepository implements IOrderRepository
     $productsData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $orderId], false, 'id');
     $productsHistoryData = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => array_keys($productsData)], false, 'order_product_id');
 
+    /**
+     * @var Product[] $products
+     */
     $products = [];
     foreach($productsData as $orderProductId => $item)
     {
@@ -216,6 +270,22 @@ class OrderRepository implements IOrderRepository
       $products[$orderProductId] = $product;
     }
 
+    $productItemsDataList = $this->getProductItems(array_keys($products));
+
+    foreach($productItemsDataList as $productId => $productItemData)
+    {
+      foreach($productItemData as $item)
+      {
+        $productItem = ProductItem::createFromArray($item);
+        $products[$productId]->addItem($productItem);
+      }
+    }
+
     return $products;
+  }
+
+  private function getProductItems($productIdList)
+  {
+    return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
   }
 }

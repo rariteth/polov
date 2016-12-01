@@ -5,11 +5,17 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\domains;
+namespace argilla\order\domains;
 
-class ProductItem extends \argilla\ext\order\entity\ProductItem
+class ProductItem extends \argilla\order\entity\ProductItem
 {
   public function __construct()
   {
+    $this->setPk('');
+    $this->setName('');
+    $this->setType('');
+    $this->setAmount('');
+    $this->setPrice('');
+    $this->setValue('');
   }
 }

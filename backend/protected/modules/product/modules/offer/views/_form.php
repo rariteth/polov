@@ -37,7 +37,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //echo $form->textAreaRow($model, 'content'); ?>
 
-  <?php //echo $form->checkBoxRow($model, 'visible'); ?>
+  <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
 </tbody>
 </table>

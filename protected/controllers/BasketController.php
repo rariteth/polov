@@ -28,28 +28,45 @@ class BasketController extends FController
 
     $fastOrderBasket = new FBasket('fastOrderBasket', array(), false);
     $fastOrderBasket->add(Yii::app()->request->getPost($this->basket->keyCollection));
-    $form->model->setFastOrderBasket($fastOrderBasket);
 
-    if( !$fastOrderBasket->isEmpty() && $form->save() )
+    if( !$fastOrderBasket->isEmpty() && $form->process() )
     {
-      Yii::app()->notification->send('FastOrderBackend', array('model' => $form->model), null, 'backend');
-      Yii::app()->notification->send('FastOrder', array('model' => $form->model), $form->model->email);
+      $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+      $order = $orderFactory->createFastOrder($form->model, $fastOrderBasket);
+      $repository = new \argilla\order\repository\OrderRepository();
+      $repository->createOrder($order);
+      $order = $repository->getOrderById($order->getId());
 
-      $items = array_reduce($form->model->products, function ($items, $product)
-      {
-        $items[] = ['id' => $product->id, 'price' => $product->price, 'name' => $product->name];
+      Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
+      Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
+
+      $items = array_reduce($order->getProducts(), function ($items, $product) {
+        /**
+         * @var \argilla\order\interfaces\IProduct $product
+         */
+        $items[] = [
+          'id' => $product->getId(),
+          'price' => $product->getPrice(),
+          'name' => $product->getName()
+        ];
+
         return $items;
       }, []);
-      $order = ['id' => $form->model->id, 'totalSum' => $form->model->sum, 'items' => $items];
 
-      echo CJSON::encode(array(
+      $orderData = [
+        'id' => $order->getId(),
+        'totalSum' => $order->getTotalSum(),
+        'items' => $items
+      ];
+
+      echo CJSON::encode([
         'status' => 'ok',
-        'hideElements' => array($form->id, 'rent-form'),
-        'showElements' => array($this->basket->fastOrderFormSuccessId, 'rent-form-success'),
+        'hideElements' => [$form->id, 'rent-form'],
+        'showElements' => [$this->basket->fastOrderFormSuccessId, 'rent-form-success'],
         'callbacks' => [
-          'eventFastOrderSuccess' => ['order' => $order],
+          'eventFastOrderSuccess' => ['order' => $orderData],
         ],
-      ));
+      ]);
       Yii::app()->end();
     }
   }

@@ -2,10 +2,10 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-namespace argilla\ext\order\services;
+namespace argilla\order\services;
 
-use argilla\ext\order\domains\Payment;
-use argilla\ext\order\factory\YandexMarketFactory;
+use argilla\order\domains\Payment;
+use argilla\order\factory\YandexMarketFactory;
 use Yandex\Market\Partner\Models\Order;
 
 class YandexMarketOrderService

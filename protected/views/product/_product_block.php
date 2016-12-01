@@ -72,7 +72,7 @@
   </div>
 
   <div class="product--credit-link">
-    <?php if( $data->isCreditAvailable() ) { ?>
+    <?php if($data->isAvailable() && $data->isCreditAvailable() ) { ?>
       <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
     <?php } ?>
   </div>

@@ -5,16 +5,16 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\domains\Payment;
-use argilla\ext\order\factory\ConfigurationTrait;
-use argilla\ext\order\interfaces\IBuyer;
-use argilla\ext\order\interfaces\IDelivery;
-use argilla\ext\order\interfaces\IOrder;
-use argilla\ext\order\interfaces\IPayment;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\interfaces\IStatus;
+use argilla\order\domains\Payment;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IBuyer;
+use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrder;
+use argilla\order\interfaces\IPayment;
+use argilla\order\interfaces\IProduct;
+use argilla\order\interfaces\IStatus;
 
 class Order implements IOrder
 {
@@ -23,6 +23,12 @@ class Order implements IOrder
   const TYPE_FAST = 'fast';
 
   const TYPE_FULL = 'basket';
+
+  const TYPE_YANDEX = 'yandex';
+
+  const TYPE_WIKIMART = 'wikimart';
+
+  const TYPE_ACTIVIZM = 'activizm';
 
   /** @var integer */
   protected $id;
@@ -259,7 +265,6 @@ class Order implements IOrder
   {
     return $this->createdAt;
   }
-
 
   /**
    * @return float

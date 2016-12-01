@@ -486,7 +486,7 @@ class XmlExportController extends FController
     return [
       'name' => ['name' => 'name', 'value' => 'Sportiv'],
       'company' => ['name' => 'company', 'value' => 'Sportiv'],
-      'url' => ['name' => 'url', 'value' => 'http://www.sportiv.ru/'],
+      'url' => ['name' => 'url', 'value' => Yii::app()->homeUrl],
       'currencies' => [
         'name' => 'currencies',
         'value' => [

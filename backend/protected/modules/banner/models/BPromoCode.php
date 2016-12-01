@@ -4,7 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
- *
+ */
+Yii::import('backend.modules.filter.components.BFilterManager');
+/**
+ * Class BPromoCode
  * @method static BPromoCode model(string $class = __CLASS__)
  *
  * @property integer $id
@@ -14,6 +17,7 @@
  * @property integer $used
  * @property integer $active
  * @property string $discount
+ * @property string $max_product_discount_price
  *
  * @property BPromoCodePeriod[] $periods
  */
@@ -23,11 +27,11 @@ class BPromoCode extends BActiveRecord
   {
     return array(
       array('code', 'required'),
-      array('code', 'unique'),
+      //array('code', 'unique'),
       array('disposable, active', 'numerical', 'integerOnly' => true),
       array('code, notice', 'length', 'max' => 255),
       array('active', 'default', 'value' => 1),
-      array('discount', 'safe'),
+      array('discount, max_product_discount_price', 'safe'),
       array('id, code, notice, disposable, active', 'safe', 'on' => 'search'),
     );
   }
@@ -50,12 +54,19 @@ class BPromoCode extends BActiveRecord
       'periods' => 'Временные интервалы',
       'period' => 'Срок действия',
       'used' => 'Использован (раз)',
+      'max_product_discount_price' => 'Макс. сумма скидки (на 1 товар)'
     ));
   }
 
   public function getPeriod()
   {
     return BPromoCodePeriod::model()->periodsToString($this->periods);
+  }
+
+  public function refreshAssociation()
+  {
+    $filterManager = new BFilterManager();
+    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   protected function afterSave()
@@ -67,6 +78,8 @@ class BPromoCode extends BActiveRecord
       $period = new BPromoCodePeriod();
       $period->create($this->getPrimaryKey());
     }
+
+    $this->refreshAssociation();
   }
 
   /**

@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\order\entity;
+namespace argilla\order\entity;
 
-use argilla\ext\order\factory\ConfigurationTrait;
-use argilla\ext\order\interfaces\IProduct;
-use argilla\ext\order\interfaces\IProductItem;
+use argilla\order\factory\ConfigurationTrait;
+use argilla\order\interfaces\IProduct;
+use argilla\order\interfaces\IProductItem;
 
 class Product implements IProduct
 {
@@ -55,6 +55,9 @@ class Product implements IProduct
   protected $guid;
 
   protected $items;
+
+  /** @var integer */
+  protected $partitionId;
 
   /**
    * @return mixed
@@ -310,7 +313,7 @@ class Product implements IProduct
   /**
    * @param string $guid
    *
-*@return Product
+   *@return Product
    */
   public function setGuid($guid)
   {
@@ -339,5 +342,23 @@ class Product implements IProduct
   public function getItems()
   {
     return $this->items;
+  }
+
+  /**
+   * @param IProductItem[] $items
+   */
+  public function setItems($items)
+  {
+    $this->items = $items;
+  }
+
+  public function setPartitionId($partitionId)
+  {
+    $this->partitionId = $partitionId;
+  }
+
+  public function getPartitionId()
+  {
+    return $this->partitionId;
   }
 }

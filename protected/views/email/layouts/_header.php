@@ -19,7 +19,7 @@
     <table style="height: 87px; max-height: 87px; width: 100%;">
       <tr>
         <td>
-          <a href="http://sportiv.ru" target="_blank" style="color: black; text-decoration: none;"><img src="<?php echo $host?>/i/email/sportiv-logo.png" alt="<?php echo Utils::ucfirst($project);?>"></a>
+          <a href="<?php echo $host ?>" target="_blank" style="color: black; text-decoration: none;"><img src="<?php echo $host?>/i/email/sportiv-logo.png" alt="<?php echo Utils::ucfirst($project);?>"></a>
         </td>
         <td style="text-align: right;">
           <?php foreach($phones as $phone) {?>
@@ -30,5 +30,5 @@
     </table>
   </div>
 </div>
-<div class="header-line" style="background: url(http://sportiv-new.dev.shogo.ru/i/email/header-line.png); height: 4px; max-height: 4px;"></div>
+<div class="header-line" style="background: url(<?php echo $host?>/i/email/header-line.png); height: 4px; max-height: 4px;"></div>
 <!-- /header -->

@@ -23,8 +23,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'discount', array('class' => 'span1')); ?>
 
+    <?php echo $form->textFieldRow($model, 'max_product_discount_price', array('class' => 'span1')); ?>
+
     <?php echo $form->textFieldRow($model, 'notice'); ?>
 
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+
+    <?php /*
     <tr>
       <th><label class="checkbox">Разделы</label></th>
       <td>
@@ -55,6 +60,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
         </script>
       </td>
     </tr>
+    */?>
 
     <?php echo $form->checkBoxRow($model, 'disposable'); ?>
 

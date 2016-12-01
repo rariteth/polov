@@ -93,8 +93,8 @@ return array(
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
-  'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>'),
-  'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>'),
+  'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productVitrine' => array('product/vitrine', 'pattern' => 'vitrine/<vitrine:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
@@ -111,7 +111,7 @@ return array(
   'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType', 'year' => 'ProductYear')),
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   'productTypePopup' => array('product/typePopup', 'pattern' => 'type/<typeId:\w+>'),
-  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'OrderItemCollection'), 'defaultParams' => array('page' => 1)),
+  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => '<partition:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'url' => 'Product'), 'class' => 'DBRule'),
 
   // news

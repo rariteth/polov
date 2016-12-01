@@ -11,32 +11,29 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var Order $model
+ * @var argilla\order\domains\Order $order
  */
-Yii::import('frontend.models.order.delivery.OrderDeliveryType');
 ?>
-<?php if( !empty($model->products) ) { ?>
-  <table class="products-table m10" style="border-spacing: 0; margin-bottom: 1em; table-layout: fixed;">
-    <?php foreach( $model->products as $key => $product ) { ?>
+<?php if( $order->getProducts() ) { ?>
+    <table class="products-table m10" style="border-spacing: 0; margin-bottom: 1em; table-layout: fixed;">
+    <?php foreach($order->getProducts() as $key => $product) { ?>
       <tr class="product" style="background: white;">
         <td style="padding: 15px 5px;">
-          <?php if( $product->history->img ) {?>
-            <a href="<?php echo $host.$product->history->url?>" target="_blank" style="color: black; text-decoration: none;">
-              <img src="<?php echo $host.$product->history->img?>" alt="" style="max-height: 100px; max-width: 130px;">
+          <?php if( $product->getImage() ) {?>
+            <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: black; text-decoration: none;">
+              <img src="<?php echo $host.$product->getImage()?>" alt="" style="max-height: 100px; max-width: 130px;">
             </a>
           <?php } ?>
         </td>
         <td class="text-center" style="padding: 15px 5px; text-align: center;">
-          <?php if ( isset($product->history->articul) ) { ?>
-            <div class="s14 m3" style="font-size: 14px; line-height: 1.5; margin-bottom: 0.3em;">арт. <?php echo $product->history->articul?></div>
+          <?php if ( $product->getArticul() ) { ?>
+            <div class="s14 m3" style="font-size: 14px; line-height: 1.5; margin-bottom: 0.3em;">арт. <?php echo $product->getArticul()?></div>
           <?php } ?>
-          <a href="" target="_blank" class="s15 uppercase bb" style="color: black; font-size: 15px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;"><?php echo $product->name?></a>
+          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" class="s15 uppercase bb" style="color: black; font-size: 15px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;"><?php echo $product->getName()?></a>
         </td>
         <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-          <?php if( $parameters = $product->getItems('ProductParameter', array('ProductOption')) ) {?>
-            <?php foreach($parameters as $parameter) {?>
-              <div class="s14" style="font-size: 14px; line-height: 1.5;"><?php echo $parameter->name?>: <?php echo $parameter->value?></div>
-            <?php }?>
+            <?php foreach($product->getItems() as $item) {?>
+              <div class="s14" style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <?php echo $item->getValue()?></div>
           <?php }?>
           <?php if ( isset($product->count) ) {?>
             <div class="s14" style="font-size: 14px; line-height: 1.5;">
@@ -45,14 +42,13 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
           <?php }?>
         </td>
         <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->sum)?> руб.</div>
+          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
         </td>
       </tr>
       <tr class="spacer"><td colspan="4" style="padding: 4px;"></td></tr>
     <?php }?>
 
-
-    <?php if( isset($model->discount) && PriceHelper::isNotEmpty($model->discount) ) {?>
+    <?php if( $order->getDiscount() ) {?>
       <tr class="product total" style="background: white;">
         <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
         <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
@@ -62,12 +58,13 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
         </td>
         <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
           <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-            <?php echo PriceHelper::price($model->discount)?>%
+            <?php echo PriceHelper::price($order->getDiscount())?>
           </div>
         </td>
       </tr>
     <?php }?>
-    <?php if( $model->isUseDelivery() ) {?>
+
+    <?php if( $order->getDelivery()->isShow() ) {?>
       <tr class="product total" style="background: white;">
         <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
         <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
@@ -77,15 +74,16 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
         </td>
         <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
           <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-            <?php if( $model->delivery->deliveryType->isFreeDelivery($model->sum) ) {?>
+            <?php if( $order->getDelivery()->isFree() ) {?>
               Бесплатно
             <?php } else {?>
-              <?php echo PriceHelper::price($model->deliveryPrice, ' руб.')?>
+              <?php echo PriceHelper::price($order->getDelivery()->getSum(), ' руб.')?>
             <?php }?>
           </div>
         </td>
       </tr>
     <?php }?>
+
     <tr class="product total" style="background: white;">
       <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
       <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
@@ -95,7 +93,7 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
       </td>
       <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
         <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-          <?php echo PriceHelper::price($model->totalSum, ' руб.')?>
+          <?php echo PriceHelper::price($order->getTotalSum(), ' руб.')?>
         </div>
       </td>
     </tr>

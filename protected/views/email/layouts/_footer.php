@@ -33,10 +33,10 @@
       </p>
     </div>
     <div class="text-center" style="text-align: center;">
-      <a href="http://sportiv.ru" target="_blank" style="color: black; text-decoration: none;">
+      <a href="<?php echo $host ?>" target="_blank" style="color: black; text-decoration: none;">
         <img src="<?php echo $host?>/i/email/sportiv-sign.png" alt="">
       </a><br>
-      <a href="http://sportiv.ru" target="_blank" class="blue-link" style="color: #129dde; text-decoration: underline;">
+      <a href="<?php echo $host ?>" target="_blank" class="blue-link" style="color: #129dde; text-decoration: underline;">
         sportiv.ru
       </a>
     </div>

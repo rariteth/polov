@@ -8,7 +8,7 @@
 Yii::import('frontend.components.ar.*');
 Yii::import('frontend.models.order.*');
 
-use argilla\ext\order\domains\Status;
+use argilla\order\domains\Status;
 
 /**
  * Class OrdersDataProvider

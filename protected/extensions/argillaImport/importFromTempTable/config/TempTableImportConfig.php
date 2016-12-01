@@ -89,7 +89,7 @@ class TempTableImportConfig extends AbstractImportConfig
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name', 'name'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name_full', 'fullName'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('articul', 'articul'));
-    $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('url', 'id', array('url'))); // по названию);
+    //$aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('url', 'id', array('url'))); // по названию);
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('notice', 'notice'));
     $aggregatorConfig->addProductAttribute(new ConfigAttributeWithProperties('visible', null, array('value' => 1)));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('sync_id', 'id'));

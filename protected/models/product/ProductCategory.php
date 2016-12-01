@@ -85,12 +85,17 @@ class ProductCategory extends FActiveRecord
 
   public function sorted($sectionId = 1)
   {
+    $alias = $this->getTableAlias();
+
     if( $fieldName = Arr::get(self::FILTER_SORTED_KEYS, $sectionId) )
     {
-      $alias = $this->getTableAlias();
       $this->getDbCriteria()->mergeWith(array(
         'order' => "IF($alias.{$fieldName}=0, 99999, $alias.{$fieldName}), $alias.name",
       ));
+    }
+    else
+    {
+      $this->getDbCriteria()->order = "$alias.name";
     }
 
     return $this;

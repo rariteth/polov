@@ -28,6 +28,7 @@ class Writer extends AbstractWriter
    * @var ProductDeleter
    */
   protected $productDeleter;
+
   /**
    * @var WriterReport
    */
@@ -37,6 +38,11 @@ class Writer extends AbstractWriter
    * @var RemainderWriter
    */
   protected $remainderWriter;
+
+  /**
+   * @var UrlMap
+   */
+  protected $urlMap;
 
   public function init()
   {
@@ -52,6 +58,7 @@ class Writer extends AbstractWriter
     $this->remainderWriter = new RemainderWriter($this->logger);
 
     $this->report = new WriterReport($this->logger);
+    $this->urlMap = new UrlMap();
   }
 
   protected function prepareData(array $data)
@@ -62,7 +69,20 @@ class Writer extends AbstractWriter
     $this->productUpdater->loadLegacyData();
 
     // генерация урлов только для новых продуктов
+    $this->generateUrl($data);
+
     return $data;
+  }
+
+  protected function generateUrl(&$data)
+  {
+    foreach($data as $item)
+    {
+      if( !empty($item['product']['name']) )
+      {
+        $item['product']['url'] = $this->urlMap->generateUrlByName($item['product']['name']);
+      }
+    }
   }
 
   protected function writeItem(array $itemData)
@@ -111,7 +131,9 @@ class Writer extends AbstractWriter
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
 
-    $this->legacyProducts = Arr::indexBy($this->daoProduct->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());;
+    $this->legacyProducts = Arr::indexBy($this->daoProduct->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
+
+    $this->urlMap->buildUrlMap($this->legacyProducts);
   }
 
   protected function refreshRemainders(array $itemData)

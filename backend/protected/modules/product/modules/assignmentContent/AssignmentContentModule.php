@@ -9,12 +9,11 @@ Yii::import('backend.modules.product.ProductModule');
 
 class AssignmentContentModule extends ProductModule
 {
-  public $enabled = false;
+  public $enabled = true;
 
   public $defaultController = 'BAssignmentContent';
 
   public static $locations = array(
-    'product' => 'В продукте',
+    'sizes' => 'Таблица размеров',
   );
-
 }

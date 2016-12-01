@@ -70,6 +70,8 @@ class ProductUpdater extends AbstractLogClass
 
     $assignmentsData = Arr::extract($newData, 'assignments');
 
+    //  $this->addAssignments($productId, $assignmentsData);
+
     if( $parametersData = Arr::extract($newData, 'parameters') )
     {
       $this->updateParameters($productId, $parametersData, $assignmentsData);

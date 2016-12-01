@@ -59,46 +59,60 @@ class ProductFilterBehavior extends SBehavior
       $this->filter = new Filter($filerKey, true);
     }
 
-    if( !empty($this->owner->currentType) )
-    {
-      $collectionCriteria = new CDbCriteria();
-      $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
-      $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
-      $collectionLabels = CHtml::listData($collections, 'id', 'name');
-    }
-    else
-    {
-      $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
-      $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
-        return isset($collection->type->name) ? $collection->type->name . ': ' . $collection->name : $collection->name;
-      });
-    }
-
     if( $filerKey == self::SELECTION_FILTER_KEY )
     {
       $type = new FilterElementCheckbox();
       $type->id = 'type_id';
       $type->label = 'Тип';
       $type->position = 30;
-      $type->itemLabels = $collectionLabels;
+      $type->itemLabels = CHtml::listData(ProductType::model()->findAll(), 'id', 'name');
       $type->notice = Arr::get($this->owner->currentType, 'filter_notice');
       $this->filter->addElement($type);
 
       $collection = new FilterElementCheckbox();
       $collection->id = 'collection_id';
-      $collection->label = 'Коллекции';
+      $collection->label = 'Подтип';
       $collection->position = 35;
       $collection->itemLabels = CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name');
       $this->filter->addElementDependent($collection, 'type_id');
+
+      $this->filter->createElement(array(
+        'id' => 'price_old',
+        'label' => 'Скидка',
+        'position' => 200,
+        'type' => 'checkbox',
+        'showOne' => true,
+        'itemLabels' => array('1' => 'Да'),
+      ));
+
+      $this->filter->createElement(array(
+        'id' => 'gift',
+        'label' => 'Подарок',
+        'position' => 20,
+        'type' => 'checkbox',
+        'showOne' => true,
+        'itemLabels' => array('1' => 'Да'),
+      ));
     }
     else
     {
+      if( !empty($this->owner->currentType) )
+      {
+        $collectionCriteria = new CDbCriteria();
+        $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
+        $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
+      }
+      else
+      {
+        $collections = ProductCollection::model()->findAll();
+      }
+
       $this->filter->createElement(array(
         'id' => 'collection_id',
         'label' => 'Тип',
         'position' => 30,
         'type' => 'checkbox',
-        'itemLabels' => $collectionLabels,
+        'itemLabels' => CHtml::listData($collections, 'id', 'name'),
         'notice' => Arr::get($this->owner->currentType, 'filter_notice'),
       ));
     }
@@ -170,27 +184,6 @@ class ProductFilterBehavior extends SBehavior
       'itemLabels' => [0 => 'Нет', 1 => 'Есть'],
     ));
 
-    if( $this->owner->action->id == 'selection' )
-    {
-      $this->filter->createElement(array(
-        'id' => 'price_old',
-        'label' => 'Скидка',
-        'position' => 200,
-        'type' => 'checkbox',
-        'showOne' => true,
-        'itemLabels' => array('1' => 'Да'),
-      ));
-
-      $this->filter->createElement(array(
-        'id' => 'gift',
-        'label' => 'Подарок',
-        'position' => 20,
-        'type' => 'checkbox',
-        'showOne' => true,
-        'itemLabels' => array('1' => 'Да'),
-      ));
-    }
-
     $this->filter->sortElements();
   }
 
@@ -201,17 +194,12 @@ class ProductFilterBehavior extends SBehavior
       $this->selection = new Filter(self::SELECTION_FILTER_KEY, true);
     }
 
-    $collections = ProductCollection::model()->with('type')->findAll(['order' => 'type.position ASC, t.position ASC']);
-    $collectionLabels = CHtml::listData($collections, 'id', function($collection) {
-      return isset($collection->type->name) ? $collection->type->name . ': '. $collection->name : $collection->name;
-    });
-
     $this->selection->createElement(array(
-      'id' => 'collection_id',
+      'id' => 'type_id',
       'label' => 'Тип',
       'position' => 30,
       'type' => 'select',
-      'itemLabels' => $collectionLabels,
+      'itemLabels' => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
     ));
 
     $this->selection->createElement(array(

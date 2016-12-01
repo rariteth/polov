@@ -192,7 +192,8 @@
       };
 
       function _checkFormField() {
-        switch(deliveryTypeId.toString())
+
+        switch(deliveryTypeId)
         {
           // Доставка в регионы
           case delivery.region.toString():
@@ -225,13 +226,14 @@
       };
 
       function _calcDelivery() {
+        if( !deliveryTypeId ) {
+          $('.js-delivery-block').hide();
+          return;
+        }
+
         var totalPrice = $('.js-total-price').data('price');
         var deliveryPrice = 0;
         var deliveryType = deliveryData[deliveryTypeId];
-
-        if( !deliveryType ) {
-          $('.js-delivery-block').hide();
-        }
 
         if(deliveryType.price > 0 || deliveryType.freeDelivery) {
           if(deliveryType.freeDelivery) {

@@ -471,7 +471,7 @@ class XmlExportController extends FController
   {
     return Yii::createComponent([
       'class' => 'AdmitadXmlBuilder',
-      'orders' => Order::model()->findAll('status_id = :canceled OR status_id = :completed', [
+      'orders' => Order::model()->findAll('(status_id = :canceled OR status_id = :completed) and type = "admitad" ', [
         ':canceled' => 6,
         ':completed' => 10,
       ]),

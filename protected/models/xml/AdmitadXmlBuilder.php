@@ -22,6 +22,7 @@ class AdmitadXmlBuilder extends BaseXmlBuilder
 
       $this->writer->writeElement('OrderId', $order->id);
       $this->writer->writeElement('Status', $order->status_id == 10 ? 1 : 2);
+      $this->writer->writeElement('OrderAmount', $order->sum);
       if(!empty($order->order_comment))
         $this->writer->writeElement('Comment', $order->order_comment);
 

@@ -83,7 +83,7 @@ class Filter extends CComponent
     $this->state->processState(Yii::app()->request->getParam($this->filterKey, array()));
   }
 
-  public function addElement(array $filterElement, $emptyValue = false)
+  public function createElement(array $filterElement, $emptyValue = false)
   {
     $items = array();
 
@@ -119,6 +119,29 @@ class Filter extends CComponent
     $element->init($this);
 
     $this->elements[$filterElement['id']] = $element;
+  }
+
+  public function addElement(FilterElement $filterElement)
+  {
+    $filterElement->setParent($this);
+    $filterElement->init($this);
+    $this->elements[$filterElement->id] = $filterElement;
+  }
+
+  public function addElementDependent(FilterElement $filterElement, $dependentId)
+  {
+    if( !$this->getState()->isSelected($dependentId) )
+    {
+      if( $this->getState()->isSelected($filterElement->id) )
+      {
+        $this->getState()->remove($filterElement->id);
+        $this->getState()->save();
+      }
+
+      return;
+    }
+
+    $this->addElement($filterElement);
   }
 
   /**

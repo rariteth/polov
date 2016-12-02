@@ -80,9 +80,9 @@ class AssignmentWriter extends AbstractLogClass
         continue;
 
       $data = array(
-        'src' =>  AssignmentHelper::fieldToRelation($attr),
+        'src' =>  AssignmentHelper::fieldToType($attr),
         'src_id' => $element['id'],
-        'dst' => AssignmentHelper::fieldToRelation($parentAttr),
+        'dst' => AssignmentHelper::fieldToType($parentAttr),
         'dst_id' => $parentElement['id']
       );
 
@@ -132,14 +132,14 @@ class AssignmentWriter extends AbstractLogClass
     else
       $attributes['name'] = $element->getName();
 
-    $table = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($element->getStructureElement()));
+    $table = AssignmentHelper::fieldToTableName($element->getStructureElement());
 
     return $this->dao->getStructureElement($table, $attributes, true);
   }
 
   private function saveStructureElement(AssignmentContainer $element)
   {
-    $table = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($element->getStructureElement()));
+    $table = AssignmentHelper::fieldToTableName($element->getStructureElement());
     $attributes = array(
       'name' => $element->getName(),
       'url' => ImportHelper::createUniqueUrl($table, Utils::translite($element->getName())),

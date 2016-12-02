@@ -113,8 +113,8 @@ class ImportOffersFromCsvTest extends CDbTestCase
 
     foreach(array_keys($this->importConfig->getAggregatorConfig()->getAttributes(TempTableAggregatorConfig::ASSIGNMENT_CONF_SECTION)->getConfigAttributes()) as $value)
     {
-      $this->structureTables[] = AssignmentHelper::tableNameToModel(AssignmentHelper::fieldToModel($value));
-      $this->structureRelation[] = AssignmentHelper::fieldToRelation($value);
+      $this->structureTables[] = AssignmentHelper::fieldToModel($value);
+      $this->structureRelation[] = AssignmentHelper::fieldToType($value);
       $this->structureFields[] = $value;
     }
 

@@ -24,7 +24,7 @@ class AssignmentHelper
    *
    * @return string
    */
-  public static function modelToRelation($class)
+  public static function modelToType($class)
   {
     return lcfirst(str_replace(static::$classPrefix, '', $class));
   }
@@ -39,13 +39,18 @@ class AssignmentHelper
     return static::$classPrefix.ucfirst(str_replace('_id', '', $row));
   }
 
-  public static function tableNameToModel($model)
+  public static function modelToTableName($model)
   {
     return '{{'.Utils::toSnakeCase($model).'}}';
   }
 
-  public static function fieldToRelation($field)
+  public static function fieldToType($field)
   {
     return str_replace('_id', '', $field);
+  }
+
+  public static function fieldToTableName($field)
+  {
+    return self::modelToTableName(self::fieldToModel($field));
   }
 }

@@ -149,6 +149,19 @@ class OrderController extends FController
   {
     $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
+
+    $admitadCookie = Yii::app()->request->cookies['admitad_uid'];
+    if($admitadCookie)
+    {
+      $order->setExternal('admitad', $admitadCookie->value);
+    }
+
+    $actionpayCookie = Yii::app()->request->cookies['actionpay'];
+    if($actionpayCookie)
+    {
+      $order->setExternal('actionpay', $actionpayCookie->value);
+    }
+
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
 

@@ -16,6 +16,8 @@
  * @mixin PaginationBehavior
  * @mixin WaitIncomingFormBehavior
  * @mixin BuyCheaperFormBehavior
+ *
+ * @property ProductAssignmentContentBehavior $assignmentContent
  */
 class ProductController extends FController
 {
@@ -60,7 +62,8 @@ class ProductController extends FController
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'waitIncomingFormBehavior' => array('class' => 'WaitIncomingFormBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
-      'buyCheaperFormBehavior' => array('class' => 'BuyCheaperFormBehavior')
+      'buyCheaperFormBehavior' => array('class' => 'BuyCheaperFormBehavior'),
+      'assignmentContent' => 'ProductAssignmentContentBehavior',
     ));
   }
 

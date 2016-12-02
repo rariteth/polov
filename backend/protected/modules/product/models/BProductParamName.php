@@ -11,6 +11,7 @@
  * @property string $id
  * @property integer $parent
  * @property integer $position
+ * @property integer $selection_position
  * @property integer $visible
  * @property string $name
  * @property string $type
@@ -49,7 +50,7 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       array('name, type', 'required'),
-      array('parent, position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
+      array('parent, position, selection_position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
       array('type, key, subgroup, sync_id', 'length', 'max' => 50),
       array('notice', 'safe'),
@@ -101,7 +102,8 @@ class BProductParamName extends BActiveRecord
       'parent' => 'Группа',
       'selection' => 'Участвует в подборе',
       'show_popular' => 'Показывать только популярные значения',
-      'subgroup' => 'Подгруппа'
+      'subgroup' => 'Подгруппа',
+      'selection_position' => 'Позиция фильтра'
     ));
   }
 

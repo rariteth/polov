@@ -5,7 +5,10 @@
 ?>
 
 <?php echo $form->dropDownListRow($model, 'parent', CHtml::listData(BProductParamName::model()->groups()->findAll(), 'id', 'name')); ?>
+
 <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
+
+<?php echo $form->textFieldRow($model, 'selection_position', array('class' => 'span1')); ?>
 
 <?php echo $form->textFieldRow($model, 'name'); ?>
 

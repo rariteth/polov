@@ -14,9 +14,18 @@ class Payment extends \argilla\order\entity\Payment
 
   const TYPE_CASH = 1;
 
+  /** Банковской картой на сайте */
+  const TYPE_CARD = 3;
+
   const TYPE_CARD_ON_DELIVERY = 8;
 
+  /** Электронные деньги */
   const TYPE_ECASH = 12;
+
+  public function isEPay()
+  {
+    return in_array($this->getTypeId(), [self::TYPE_CARD, self::TYPE_ECASH]);
+  }
 
   public function isCredit()
   {

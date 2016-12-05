@@ -30,6 +30,10 @@ class Order implements IOrder
 
   const TYPE_ACTIVIZM = 'activizm';
 
+  const TYPE_ADMITAD = 'admitad';
+
+  const TYPE_ACTIONPAY = 'actionpay';
+
   /** @var integer */
   protected $id;
 

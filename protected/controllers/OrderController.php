@@ -112,7 +112,7 @@ class OrderController extends FController
 
       echo CJSON::encode(array(
         'status' => 'ok',
-        'redirect' => $orderForm->getSuccessUrl(),
+        'redirect' => $this->getSuccessUrl($order),
       ));
 
       Yii::app()->session['orderSuccess'] = true;
@@ -175,5 +175,15 @@ class OrderController extends FController
     $this->basket->clear();
 
     return $order;
+  }
+
+  private function getSuccessUrl(\argilla\order\domains\Order $order)
+  {
+    if(!empty($order->getPayment()) && $order->getPayment()->isEPay())
+    {
+      return (new AssistSystem($order->getId()))->renderWidget(true);
+    }
+
+    return $this->createAbsoluteUrl('order/thirdStep');
   }
 }

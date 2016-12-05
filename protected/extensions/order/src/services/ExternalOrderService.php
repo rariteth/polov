@@ -81,14 +81,14 @@ class ExternalOrderService
     if( (int)$order->getStatus()->getId() === 10 )
     {
       $comment = empty($order->getManagerComment()) ? 'Заказ принят покупателем' : $order->getManagerComment();
-      //$this->wikimartClient->methodSetOrderStatus($order->getExternalId(), WikimartClient::STATUS_CONFIRMED)
+      //$this->wikimartClient->methodSetOrderStatus(intval($order->getExternalId()), WikimartClient::STATUS_CONFIRMED)
       return false;
     }
 
     if( (int)$order->getStatus()->getId() === 6 )
     {
       $comment = empty($order->getManagerComment()) ? 'Заказ отменен покупателем' : $order->getManagerComment();
-      return $this->wikimartClient->methodSetOrderStatus($order->getExternalId(), WikimartClient::STATUS_REJECTED, null, $comment);
+      return $this->wikimartClient->methodSetOrderStatus(intval($order->getExternalId()), WikimartClient::STATUS_REJECTED, null, $comment);
     }
     return false;
   }

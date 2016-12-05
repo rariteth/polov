@@ -16,6 +16,7 @@ $this->widget('BGridView', array(
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'position', 'htmlOptions' => array('class' => 'span1'), 'class' => 'OnFlyEditField', 'header' => 'Позиция', 'filter' => false),
+    array('name' => 'selection_position', 'htmlOptions' => array('class' => 'span1'), 'class' => 'OnFlyEditField', 'header' => 'Поз. фильтра', 'filter' => false),
     array('name' => 'name', 'header' => 'Название', 'filter' => false),
     BProductParamName::model()->createGridColumn(),
     array('name' => 'sync_id','class' => 'OnFlyEditField', 'htmlOptions' => array('class' => 'span5'), 'header' => 'Guid', 'filter' => false),

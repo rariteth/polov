@@ -150,29 +150,34 @@ class ProductFilterBehavior extends SBehavior
     {
       if( $parameter->type == 'slider' )
       {
-        $this->filter->createElement(array(
-          'id' => $parameter->id,
-          'label' => $parameter->name,
-          'position' => $parameter->position,
-          'notice' => $parameter->notice,
-          'type' => 'slider',
-          'borderRange' => 1,
-          'step' => 1,
-          'roundEndLabel' => false,
-        ));
+        $slider = new FilterElementSlider();
+        $slider->id = $parameter->id;
+        $slider->label = $parameter->name;
+        $slider->position = $parameter->selection_position;
+        $slider->notice = $parameter->notice;
+        $slider->borderRange = 1;
+        $slider->step = 1;
+        $slider->roundEndLabel = false;
+
+        $this->filter->addElement($slider);
       }
       else
       {
-        $this->filter->createElement(array(
-          'id' => $parameter->id,
-          'key' => $parameter->key,
-          'label' => $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name,
-          'position' => $parameter->position,
-          'notice' => $parameter->notice,
-          'showPopular' => $parameter->show_popular,
-          'type' => $parameter->key == 'color' ? 'parameterColor' : 'parameter',
-          'variants' => $parameter->variants,
-        ));
+
+        if( $parameter->key == 'color' )
+          $parameterFilter = new FilterElementParameterColor();
+        else
+          $parameterFilter = new FilterElementParameter();
+
+        $parameterFilter->id = $parameter->id;
+        $parameterFilter->key = $parameter->key;
+        $parameterFilter->label = $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name;
+        $parameterFilter->position = $parameter->selection_position;
+        $parameterFilter->notice = $parameter->notice;
+        $parameterFilter->showPopular = $parameter->show_popular;
+        $parameterFilter->variants = $parameter->variants;
+
+        $this->filter->addElement($parameterFilter);
       }
     }
 
@@ -248,7 +253,7 @@ class ProductFilterBehavior extends SBehavior
         'id' => $parameter->id,
         'key' => $parameter->key,
         'label' => $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name,
-        'position' => $parameter->position,
+        'position' => $parameter->selection_position,
         'notice' => $parameter->notice,
         'showPopular' => $parameter->show_popular,
         'type' => 'parameter',

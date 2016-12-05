@@ -92,7 +92,7 @@ class SyncOrdersCommand extends CConsoleCommand
 
       //Необходимо принять заказ, чтобы получить данные о покупателе
       $this->logger->log("Wikimart. Принят заказ #{$applyOrder->id}");
-      $this->wikimartClient->methodSetOrderStatus($applyOrder->id, WikimartClient::STATUS_CONFIRMED, null, 'done');
+      $this->wikimartClient->methodSetOrderStatus(intval($applyOrder->id), WikimartClient::STATUS_CONFIRMED, null, 'done');
       $applyOrder = $this->wikimartClient->methodGetOrder($applyOrder->id)->getData();
 
       $order = \argilla\order\factory\WikimartFactory::createOrder($applyOrder);

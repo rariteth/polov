@@ -408,4 +408,14 @@ class BInputHorizontal extends BInput
     echo $this->data;
     echo '</td>';
   }
+
+  protected function checkboxTree()
+  {
+    $this->label = $this->attribute;
+    echo $this->getLabel();
+    echo '<td>';
+    echo $this->widget('AssociationTreeWidget', ['data' => $this->data], true);
+    echo $this->getError().$this->getHint();
+    echo '</td>';
+  }
 }

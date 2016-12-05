@@ -24,6 +24,8 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
    */
   public $roundEndLabel = true;
 
+  public $type = 'slider';
+
   protected $minValue;
 
   protected $maxValue;

@@ -163,7 +163,6 @@ class ProductFilterBehavior extends SBehavior
       }
       else
       {
-
         if( $parameter->key == 'color' )
           $parameterFilter = new FilterElementParameterColor();
         else

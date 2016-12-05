@@ -123,6 +123,8 @@ class Filter extends CComponent
 
   public function addElement(FilterElement $filterElement)
   {
+    if( empty($filterElement->key) )
+      $filterElement->key = $filterElement->id;
     $filterElement->setParent($this);
     $filterElement->init($this);
     $this->elements[$filterElement->id] = $filterElement;

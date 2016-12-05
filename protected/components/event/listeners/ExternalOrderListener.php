@@ -53,7 +53,7 @@ class ExternalOrderListener extends \League\Event\AbstractListener
     $client = new WikimartClient($config['apiUrl'], $config['login'], $config['password'], WikimartClient::DATA_JSON );
 
     if($order->isCanceled())
-      $client->methodSetOrderStatus($order->getExternalId(), WikimartClient::STATUS_REJECTED, null, null);
+      $client->methodSetOrderStatus(intval($order->getExternalId()), WikimartClient::STATUS_REJECTED, null, null);
   }
 
   public function activizmOrder(Order $order)

@@ -12,7 +12,7 @@ use argilla\order\domains\Order;
 
 class PostbackListener extends AbstractListener
 {
-  private $key = 'ActionPayKey';
+  private $key = 'oViHlWiTCGulBrWZ';
 
   private $ip = '88.212.240.220';
 
@@ -34,10 +34,17 @@ class PostbackListener extends AbstractListener
       'ip' => $this->ip,
     ];
 
-    $client = new Client([
-      'base_uri' => 'http://n.actionpay.ru',
-    ]);
 
-    $response = $client->request('GET', 'status', ['query' => $query]);
+    try
+    {
+      $client = new Client([
+        'base_uri' => 'http://n.actionpay.ru',
+      ]);
+      $response = $client->request('GET', 'status', ['query' => $query]);
+    }
+    catch( \Exception $e )
+    {
+
+    }
   }
 }

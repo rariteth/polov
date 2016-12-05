@@ -292,7 +292,7 @@ class BProduct extends BActiveRecord
     {
       if( !is_array($this->$key) )
       {
-        $sortAttributes[AssignmentHelper::fieldToRelation($key)] = array(
+        $sortAttributes[AssignmentHelper::fieldToType($key)] = array(
           'asc' => "assignment.{$key} ASC",
           'desc' => "assignment.{$key} DESC",
         );

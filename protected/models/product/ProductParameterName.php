@@ -14,6 +14,7 @@
  * @property integer $id
  * @property integer $parent
  * @property integer $position
+ * @property integer $selection_position
  * @property integer $visible
  * @property string $name
  * @property string $notice

@@ -24,6 +24,7 @@ return [
   ],
 
   EventManager::ORDER_AFTER_CREATE => [
-    new PromoCodeEventHandler
+    new PromoCodeEventHandler,
+    new OperatorOrderListener,
   ]
 ];

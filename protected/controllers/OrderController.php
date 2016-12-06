@@ -178,7 +178,7 @@ class OrderController extends FController
     $orderGift = new OrderGift($order);
     Yii::app()->notification->send('Order', ['order' => $order, 'orderGift' => $orderGift], $order->getBuyer()->getEmail());
 
-    //$this->basket->clear();
+    $this->basket->clear();
 
     return $order;
   }

@@ -21,6 +21,9 @@ class OperatorOrderListener extends \League\Event\AbstractListener
 
     $email = $order->getBuyer()->getEmail();
     $phone = $order->getBuyer()->getPhone();
+    $phone = empty($phone) ? null : $phone;
+    $name = $order->getBuyer()->getName();
+    $name = empty($name) ? null : $name;
 
     if(empty($email) || empty($phone))
       return false;
@@ -28,7 +31,7 @@ class OperatorOrderListener extends \League\Event\AbstractListener
     $user = $this->findUser($email);
     if(!$user)
     {
-      $user = $this->createUser($email);
+      $user = $this->createUser($email, $phone, $name);
       if($user == false)
         return false;
 
@@ -44,7 +47,7 @@ class OperatorOrderListener extends \League\Event\AbstractListener
     return $user;
   }
 
-  protected function createUser($email)
+  protected function createUser($email, $phone = null, $name = null)
   {
     $password = Utils::generatePassword();
     $user = new User();
@@ -60,7 +63,8 @@ class OperatorOrderListener extends \League\Event\AbstractListener
       $profile = new UserProfile();
       $profile->setAttributes([
         'user_id' => $user->id,
-        'name' => $email,
+        'name' => $name === null ? $email : $name,
+        'phone' => $phone === null ? '' : $phone,
       ], false);
       $profile->save();
       $user->profile = $profile;

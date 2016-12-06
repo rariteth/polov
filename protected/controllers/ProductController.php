@@ -217,6 +217,7 @@ class ProductController extends FController
     $criteria->compare('a.type_id', $typeModel->id);
     $criteria->compare('a.visible', 1);
     $criteria->compare('t.visible', 1);
+    $criteria->compare('t.dump', 1);
     $productsAmount = $daoProduct->countProducts($criteria);
 
     $criteria = new CDbCriteria();

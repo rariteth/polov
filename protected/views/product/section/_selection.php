@@ -51,6 +51,7 @@
                   <span class="slider-inp-label">руб.</span>
                 </div>
               </div>
+
               <div class="relative">
                 <div id="filter-<?php echo $element->key?>-slider"></div>
                 <?php $element->render()?>
@@ -64,6 +65,7 @@
                   <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a>
                 </div>
               </div>
+
               <script>
                 var initFilter_<?php echo $element->key?> = function() {
                   var key = '<?php echo $element->key?>';

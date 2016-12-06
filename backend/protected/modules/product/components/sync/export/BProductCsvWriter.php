@@ -23,6 +23,12 @@ class BProductCsvWriter
     $this->path = $path;
   }
 
+  public function __destruct()
+  {
+    if($this->fp != null)
+      $this->close();
+  }
+
   public function open()
   {
     $this->fp = fopen($this->path, 'w+');
@@ -35,7 +41,8 @@ class BProductCsvWriter
 
   public function close()
   {
-    return fclose($this->fp);
+    fclose($this->fp);
+    chmod($this->path, 0777);
   }
 
   public function render()

@@ -7,32 +7,25 @@
  */
 class AssignmentWriter extends AbstractLogClass
 {
-  protected static $assignmentTreeCacheKey = 'assignmentTree';
-  /**
-   * @var array
-   */
-  protected $structure;
-
   /**
    * @var DaoAssignment
    */
   protected $dao;
 
   /**
-   * @var WriterCache
+   * @var AssignmentTreeWriter
    */
-  private $cache;
+  protected $assignmentTreeWriter;
 
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
-
     $this->init();
   }
 
   public function setAssignmentStructure(array $structure)
   {
-    $this->structure = $structure;
+    $this->assignmentTreeWriter->setAssignmentStructure($structure);
   }
 
   public function addAssignments($productId, array $assignmentsData)
@@ -49,49 +42,28 @@ class AssignmentWriter extends AbstractLogClass
    */
   protected function createAssignmentData(&$assignmentsData)
   {
-    $newElements = array();
-    $legacyElements = array();
     foreach($assignmentsData as &$element)
     {
-      if( $structureElement = $this->getStructureElement($element) )
+      $parentElement = $this->getParent($element, $assignmentsData);
+
+      if( $structureElement = $this->getStructureElement($element, $parentElement) )
       {
         $element->setId($structureElement['id']);
-        $legacyElements[$element->getStructureElement()] = $structureElement;
       }
       else
       {
-        $newElements[$element->getStructureElement()] = $this->saveStructureElement($element);
-        $element->setId($newElements[$element->getStructureElement()]['id']);
+        $element->setId($this->saveStructureElement($element));
+        $this->assignmentTreeWriter->createAssignmentTree($element, $parentElement);
       }
     }
-
-    if( !empty($newElements) )
-      $this->createAssignmentTreeRecords(CMap::mergeArray($legacyElements, $newElements));
   }
 
-  protected function createAssignmentTreeRecords($newElements)
+  protected function getParent(AssignmentContainer $element, $assignmentsData)
   {
-    foreach($this->structure as $attr => $parentAttr)
-    {
-      $element = Arr::get($newElements, $attr);
-      $parentElement = Arr::get($newElements, $parentAttr);
+    if( !$parentType = Arr::get($this->assignmentTreeWriter->getAssignmentStructure(), $element->getStructureElement()) )
+      return null;
 
-      if( !$element || !$parentElement )
-        continue;
-
-      $data = array(
-        'src' =>  AssignmentHelper::fieldToType($attr),
-        'src_id' => $element['id'],
-        'dst' => AssignmentHelper::fieldToType($parentAttr),
-        'dst_id' => $parentElement['id']
-      );
-
-      if( $this->cache->inCache(self::$assignmentTreeCacheKey, $data) )
-        continue;
-
-      $this->dao->saveAssignmentTree($data);
-      $this->cache->add(self::$assignmentTreeCacheKey, $data);
-    }
+    return Arr::get($assignmentsData, $parentType);
   }
 
   /**
@@ -115,22 +87,25 @@ class AssignmentWriter extends AbstractLogClass
   protected function init()
   {
     $this->dao = new DaoAssignment();
-    $this->cache = new WriterCache();
-
-    foreach($this->dao->getAssignmentsTree(array(), true) as $assignmentTree)
-    {
-      $this->cache->add(self::$assignmentTreeCacheKey, $assignmentTree);
-    }
+    $this->assignmentTreeWriter = new AssignmentTreeWriter();
   }
 
-  private function getStructureElement(AssignmentContainer $element)
+  private function getStructureElement(AssignmentContainer $element, AssignmentContainer $parent = null)
   {
     $attributes = array();
 
     if( !empty($element->getSyncId()) )
       $attributes['sync_id'] = $element->getSyncId();
     else
+    {
       $attributes['name'] = $element->getName();
+
+      if( isset($parent) && !empty($parent->getId()) )
+      {
+        if( $idList = $this->assignmentTreeWriter->getAllowedIdList($element, $parent) )
+          $attributes['id'] = $idList;
+      }
+    }
 
     $table = AssignmentHelper::fieldToTableName($element->getStructureElement());
 
@@ -149,8 +124,6 @@ class AssignmentWriter extends AbstractLogClass
     if( $element->getSyncId() )
       $attributes['sync_id'] = $element->getSyncId();
 
-    $id = $this->dao->insertStructureElement($table, $attributes);
-
-    return $this->dao->getStructureElement($table, array('id' => $id), true);
+    return $this->dao->insertStructureElement($table, $attributes);
   }
 }

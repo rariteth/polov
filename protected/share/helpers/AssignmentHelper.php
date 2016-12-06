@@ -53,4 +53,14 @@ class AssignmentHelper
   {
     return self::modelToTableName(self::fieldToModel($field));
   }
+
+  public static function typeToModel($type)
+  {
+    return static::$classPrefix.ucfirst($type);
+  }
+
+  public static function typeToField($type)
+  {
+    return static::modelToField(static::typeToModel($type));
+  }
 }

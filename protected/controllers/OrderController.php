@@ -150,6 +150,12 @@ class OrderController extends FController
     $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
+    if(!empty(Yii::app()->user->getId()))
+      $order->getBuyer()->setId(Yii::app()->user->getId());
+
+    if(Yii::app()->user->isCallcenterOperator())
+      $order->setOperatorId(Yii::app()->user->getId());
+
     $admitadCookie = Yii::app()->request->cookies['admitad_uid'];
     if($admitadCookie)
     {

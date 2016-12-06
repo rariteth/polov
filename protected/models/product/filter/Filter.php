@@ -20,15 +20,6 @@ Yii::import('backend.modules.product.models.BFacetedSearch');
 class Filter extends CComponent
 {
   /**
-   * тип элемнта по умолчанию.
-   */
-  public $defaultElementType = 'checkbox';
-
-  public $emptyElementValue = array('' => 'Не задано');
-
-  public $urlPattern;
-
-  /**
    * @var string
    */
   public $modelClass = 'Product';
@@ -83,46 +74,10 @@ class Filter extends CComponent
     $this->state->processState(Yii::app()->request->getParam($this->filterKey, array()));
   }
 
-  public function createElement(array $filterElement, $emptyValue = false)
-  {
-    $items = array();
-
-    if( $emptyValue !== false )
-    {
-      $defaultItemOptions = array(
-        'id' => key($this->emptyElementValue),
-        'class' => 'FilterElementItem',
-        'label' => reset($this->emptyElementValue),
-      );
-
-      if( is_array($emptyValue) )
-        $defaultItemOptions = CMap::mergeArray($defaultItemOptions, $emptyValue);
-
-      $items[key($this->emptyElementValue)] = Yii::createComponent($defaultItemOptions);
-    }
-
-    if( empty($filterElement['key']))
-      $filterElement['key'] = $filterElement['id'];
-
-    if( empty($filterElement['type']) )
-      $filterElement['type'] = $this->defaultElementType;
-
-    if( class_exists('FilterElement'.ucfirst($filterElement['type'])) )
-      $filterElement['class'] = 'FilterElement'.ucfirst($filterElement['type']);
-    else
-      throw new CHttpException(500, "Не удалось найти класс 'FilterElement{$filterElement['type']}.");
-
-    /**
-     * @var $element FilterElement
-     */
-    $element = Yii::createComponent(CMap::mergeArray(array('parent' => $this, 'items' => $items), $filterElement), $this);
-    $element->init($this);
-
-    $this->elements[$filterElement['id']] = $element;
-  }
-
   public function addElement(FilterElement $filterElement)
   {
+    if( empty($filterElement->key) )
+      $filterElement->key = $filterElement->id;
     $filterElement->setParent($this);
     $filterElement->init($this);
     $this->elements[$filterElement->id] = $filterElement;
@@ -208,7 +163,12 @@ class Filter extends CComponent
     $selected = array();
 
     foreach($this->elements as $element)
-      $selected = CMap::mergeArray($selected, $element->getSelectedItems());
+    {
+      if( $element->getDefault() )
+        $this->defaultSelectedItems = CMap::mergeArray($this->defaultSelectedItems, $element->getSelectedItems());
+      else
+        $selected = CMap::mergeArray($selected, $element->getSelectedItems());
+    }
 
     if( $withDefault )
       $selected = CMap::mergeArray($this->defaultSelectedItems, $selected);
@@ -218,12 +178,16 @@ class Filter extends CComponent
 
   public function showClearButton()
   {
-    $selected = array();
-
     foreach($this->elements as $element)
-      $selected = CMap::mergeArray($selected, $element->getSelectedItems());
+    {
+      if( !($selectedItems = $element->getSelectedItems()) )
+        continue;
 
-    return !empty($selected);
+      if( !(Arr::reset($selectedItems)->id == $element->getDefault()) )
+        return true;
+    }
+
+    return false;
   }
 
   /**

@@ -30,14 +30,14 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
 
   protected $ranges;
 
-  public function init($parent)
+  public function init(Filter $parent)
   {
   }
 
   public function render()
   {
     $value = !empty($this->selected) ? Arr::reset($this->selected) : null;
-    echo CHtml::hiddenField($this->name, $value, array('id' => CHtml::getIdByName($this->name), 'data-value' => $value));
+    echo CHtml::hiddenField($this->name, $value, array('id' => CHtml::getIdByName($this->getName()), 'data-value' => $value));
   }
 
   public function prepareAvailableValue($value)

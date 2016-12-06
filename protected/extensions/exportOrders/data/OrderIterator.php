@@ -84,7 +84,7 @@ class OrderIterator extends AbstractSqlIterator
     if( isset($this->promoCodesData[$orderContainer->id]) )
       $orderContainer->setPromoCode(Arr::get($this->promoCodesData[$orderContainer->id], 'promo_code'));
 
-    if( $callcenterOperator = Arr::get($this->callcenterOperators, $orderContainer->getContractor()->getInnerId()) )
+    if( $callcenterOperator = Arr::get($this->callcenterOperators, $orderContainer->getContractor()->getOperatorId()) )
     {
       if( $operatorCode =  Arr::get($callcenterOperator, 'callcenter_operator_id') )
         $orderContainer->setOperatorCode($operatorCode);

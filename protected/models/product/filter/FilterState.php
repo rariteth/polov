@@ -73,12 +73,17 @@ class FilterState extends CComponent
   public function setState(array $state)
   {
     $this->state = $state;
-    $this->formatState($state);
+    $this->formatState();
 
     if( $this->useSession )
     {
       $this->save();
     }
+  }
+  public function addElementState($element, $value)
+  {
+    $this->state[$element] = $value;
+    $this->formatState();
   }
 
   /**

@@ -16,8 +16,15 @@
 
       <div class="group">
         <div class="selection--filters-container">
+          <div style="display: none">
+            <?php if( $element = $selection->getElementByKey('dump')) {?>
+              <?php foreach($element->getItems() as $item) { ?>
+                  <?php $item->render('{input}')?>
+              <?php } ?>
+            <?php }?>
+          </div>
 
-          <?php foreach($selection->getElements(false, ['price', 'price_old', 'gift']) as $element) { ?>
+          <?php foreach($selection->getElements(false, ['price', 'price_old', 'gift', 'dump']) as $element) { ?>
             <div class="selection--filter">
               <div class="selection--label"><?php echo $element->label?></div>
               <div class="selection--input">
@@ -36,14 +43,15 @@
               <div class="slider-inputs group double-m">
                 <div class="fl">
                   <span class="slider-inp-label"><?php echo $element->label?> от</span>
-                  <input id="filter-<?php echo $element->key?>-min" class="inp slider-inp" type="text" value="<?php echo $element->selectedMin?>" />
+                  <input id="filter-<?php echo $element->key?>-min" class="inp slider-inp" type="text" value="<?php echo $element->getSelectedMin()?>" />
                 </div>
                 <div class="fr">
                   <span class="slider-inp-label">до</span>
-                  <input id="filter-<?php echo $element->key?>-max" class="inp slider-inp" type="text" value="<?php echo $element->selectedMax?>" />
+                  <input id="filter-<?php echo $element->key?>-max" class="inp slider-inp" type="text" value="<?php echo $element->getSelectedMax()?>" />
                   <span class="slider-inp-label">руб.</span>
                 </div>
               </div>
+
               <div class="relative">
                 <div id="filter-<?php echo $element->key?>-slider"></div>
                 <?php $element->render()?>
@@ -57,6 +65,7 @@
                   <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a>
                 </div>
               </div>
+
               <script>
                 var initFilter_<?php echo $element->key?> = function() {
                   var key = '<?php echo $element->key?>';

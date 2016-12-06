@@ -22,8 +22,6 @@ abstract class FilterElement extends CComponent
 
   public $key;
 
-  public $type;
-
   public $label;
 
   public $notice;
@@ -64,9 +62,14 @@ abstract class FilterElement extends CComponent
    */
   protected $showPopular = false;
 
-  public function init($parent)
-  {
+  protected $default;
 
+  public function init(Filter $parent)
+  {
+    $state = $parent->getState();
+
+    if( !$state->isSelected($this->id) && !is_null($this->getDefault()) )
+      $state->addElementState($this->id, [$this->getDefault() => $this->getDefault()]);
   }
 
   public function setParent($parent)
@@ -220,6 +223,22 @@ abstract class FilterElement extends CComponent
       $maxPosition = $item->getPopularPosition() > 0 ? $item->getPopularPosition() : $maxPosition;
 
     return $this->showPopular && $maxPosition > 0;
+  }
+
+  public function setDefault($default)
+  {
+    $this->default = $default;
+  }
+
+  public function getDefault()
+  {
+    return $this->default;
+  }
+
+  public function addItem(FilterElementItem $item)
+  {
+    $item->setParent($this);
+    $this->items[$item->id] = $item;
   }
 
   protected function sortItems($items)

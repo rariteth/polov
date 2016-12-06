@@ -16,7 +16,7 @@ class FilterElementParameter extends FilterElementCheckbox
    */
   public $variants;
 
-  public function init($parent)
+  public function init(Filter $parent)
   {
     $this->itemLabels = CHtml::listData($this->variants, 'id', 'name');
     parent::init($parent);

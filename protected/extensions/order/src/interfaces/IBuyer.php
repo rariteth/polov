@@ -10,6 +10,11 @@ namespace argilla\order\interfaces;
 interface IBuyer
 {
   /**
+   * @return integer|null
+   */
+  public function getId();
+
+  /**
    * @return string | null
    */
   public function getName();

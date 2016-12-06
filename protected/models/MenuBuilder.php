@@ -58,7 +58,7 @@ class MenuBuilder
       return $this->getCache($key);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments();
+    $assignments = $this->getAssignments();
 
     foreach($assignments as $item)
     {
@@ -150,7 +150,7 @@ class MenuBuilder
     $criteria->compare('a.partition_id', $partitionId);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments($criteria);
+    $assignments = $this->getAssignments($criteria);
 
     foreach($assignments as $item)
     {
@@ -190,7 +190,7 @@ class MenuBuilder
       return $this->getCache($key);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments();
+    $assignments = $this->getAssignments();
 
     foreach($assignments as $item)
     {
@@ -216,7 +216,7 @@ class MenuBuilder
       return $this->getCache($key);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments();
+    $assignments = $this->getAssignments();
 
     foreach($assignments as $item)
     {
@@ -244,7 +244,7 @@ class MenuBuilder
       return $this->getCache($key);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments();
+    $assignments = $this->getAssignments();
 
     $daoProduct = new DaoProduct();
 
@@ -264,6 +264,7 @@ class MenuBuilder
         $criteria->compare('a.type_id', $item['type_id']);
         $criteria->compare('a.visible', 1);
         $criteria->compare('t.visible', 1);
+        $criteria->compare('t.dump', 1);
         $menu[$item['type_id']]['productsAmount'] = $daoProduct->countProducts($criteria);
       }
 
@@ -286,7 +287,7 @@ class MenuBuilder
       return $this->getCache($key);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments();
+    $assignments = $this->getAssignments();
 
     foreach($assignments as $item)
     {
@@ -318,7 +319,7 @@ class MenuBuilder
       $allowedCategoryList = Arr::createWithSameKeys($allowedCategoryList);
 
     $menu = array();
-    $assignments = $this->assignment->getAssignments($criteria);
+    $assignments = $this->getAssignments($criteria);
 
     foreach($assignments as $item)
     {
@@ -489,5 +490,13 @@ class MenuBuilder
   private function setCache($key, $data)
   {
     Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire);
+  }
+
+  private function getAssignments(CDbCriteria $criteria = null)
+  {
+    $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
+    $criteria->compare('product.dump', 1);
+
+    return $this->assignment->getAssignments($criteria);
   }
 }

@@ -142,6 +142,9 @@ class FilterElementItem extends CComponent
 
   public function renderRemoveButton($content, $htmlOptions = array())
   {
+    if( $this->parent->getDefault() )
+      return;
+
     $htmlOptions['id'] = 'remove_'.$this->cssId;
     $htmlOptions['class'] = isset($htmlOptions['class']) ? $htmlOptions['class'].' remove-btn' : 'remove-btn';
     $htmlOptions['data-remove'] = $this->cssId;

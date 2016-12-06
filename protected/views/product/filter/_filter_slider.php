@@ -26,11 +26,11 @@
     <div class="slider-inputs group double-m">
       <div class="fl">
         <span class="slider-inp-label">от</span>
-        <input id="filter-<?php echo $element->key?>-min" class="inp slider-inp" type="text" value="<?php echo $element->selectedMin?>" />
+        <input id="filter-<?php echo $element->key?>-min" class="inp slider-inp" type="text" value="<?php echo $element->getSelectedMin()?>" />
       </div>
       <div class="fr">
         <span class="slider-inp-label">до</span>
-        <input id="filter-<?php echo $element->key?>-max" class="inp slider-inp" type="text" value="<?php echo $element->selectedMax?>" />
+        <input id="filter-<?php echo $element->key?>-max" class="inp slider-inp" type="text" value="<?php echo $element->getSelectedMax()?>" />
       </div>
     </div>
     <div class="relative">

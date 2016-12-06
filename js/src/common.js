@@ -571,7 +571,7 @@
   };
 
   var initFilters = function() {
-    $('.checkbox-field, .checkbox, .color-box').find(':checkbox').on('change init', function() {
+    $('.checkbox-field, .checkbox, .color-box').find(':checkbox, :radio').on('change init', function() {
       setCheckbox( this );
     }).trigger('init');
 

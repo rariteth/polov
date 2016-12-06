@@ -22,6 +22,11 @@ class ExtFacetPropertyIterator extends FacetPropertyIterator
       $value = $value == '0.00' ? null : 1;
     }
 
+    if( $property == 'dump'  )
+    {
+      $value = $value == 1 ? [1, 'all'] : [0, 'all'];
+    }
+
     return $value;
   }
 }

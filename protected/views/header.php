@@ -46,7 +46,7 @@
       </div>
 
       <div class="header--block header--tagline">
-        <span>Взрослые технологии детских ощущений</span>
+        <span>Детство по-взрослому</span>
       </div>
 
       <div class="header--block text-center nowrap">

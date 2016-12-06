@@ -232,6 +232,16 @@ class BActiveForm extends TbActiveForm
     return implode('', $html);
   }
 
+  public function treeAssignmentsRow($model, $chain, $label = 'Рарзделы')
+  {
+    $assignmentTree = new AssignmentTree($chain);
+    $assignmentTree->setSelected($model->id);
+    $assignmentTree->buildTree();
+    $assignmentTree->sort();
+
+    return $this->inputRow('checkboxTree', $model, $label, $assignmentTree->getTree(), []);
+  }
+
   /**
    * @param $model
    * @param $attribute

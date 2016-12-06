@@ -112,7 +112,6 @@ class ProductAssignment extends FActiveRecord
     $condition = implode(" AND ", array(
       'a.visible = 1',
       'product.visible = 1',
-      'product.dump = 1'
     ));
 
     $join = array(

@@ -6,8 +6,8 @@
 ?>
 <div class="s-buttons s-buttons-top">
   <?php $this->widget('BButton', array(
-    'label' => 'Экспорт цен',
-    'url' => $this->createUrl('export', [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())]),
+    'label' => 'Экспортировать',
+    'url' => $this->createUrl('productSyncCsv/export', [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())]),
     'htmlOptions' => ['target' => '_blank'],
   )); ?>
   <?php $this->widget('BButton', array(

@@ -37,6 +37,9 @@ class Order implements IOrder
   /** @var integer */
   protected $id;
 
+  /** @var  integer */
+  protected $operatorId;
+
   /** @var string */
   protected $externalId;
 
@@ -88,6 +91,25 @@ class Order implements IOrder
     $this->id = $id;
 
     return $this;
+  }
+
+  /**
+   * @param $id
+   *
+   * @return $this
+   */
+  public function setOperatorId($id)
+  {
+    $this->operatorId = (int) $id;
+    return $this;
+  }
+
+  /**
+   * @return int
+   */
+  public function getOperatorId()
+  {
+    return $this->operatorId;
   }
 
   /**

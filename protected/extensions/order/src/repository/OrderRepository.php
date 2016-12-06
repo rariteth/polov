@@ -62,6 +62,7 @@ class OrderRepository implements IOrderRepository
 
     $order = new Order();
     $order->setId($orderData['id']);
+    $order->setOperatorId($orderData['operator_id']);
     $order->setExternalId($orderData['external_id']);
     $order->setType($orderData['type']);
     $order->setSum($orderData['sum']);

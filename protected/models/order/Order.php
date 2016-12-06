@@ -89,6 +89,11 @@ class Order extends FActiveRecord
     return $this->delivery ? $this->delivery->delivery_price + $this->sum : $this->sum;
   }
 
+  public function getDeliveryPrice()
+  {
+    return !empty($this->delivery->delivery_price) ? $this->delivery->delivery_price : null;
+  }
+
   protected function isFast()
   {
     return $this->scenario == 'fastOrder';

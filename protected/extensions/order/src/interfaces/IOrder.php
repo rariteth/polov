@@ -23,6 +23,11 @@ interface IOrder
   public function setId($id);
 
   /**
+   * @return integer
+   */
+  public function getOperatorId();
+
+  /**
    * @return IProduct[]
    */
   public function getProducts();

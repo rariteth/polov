@@ -30,11 +30,11 @@ class FacetParameterIterator extends SqlIterator
     if( !($value = !empty($row['variant_id']) ? $row['variant_id'] : $row['value']) )
       return null;
 
-    return array(array(
+    return [[
       'product_id' => $row['product_id'],
       'param_id' => $row['param_id'],
       'value' => $value
-    ));
+    ]];
   }
 
   /**

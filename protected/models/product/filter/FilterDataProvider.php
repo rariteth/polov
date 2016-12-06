@@ -44,7 +44,6 @@ class FilterDataProvider
     $this->amountCounter = new FacetedDataProcessor(new FilterProcessor($state, $elements));
 
     $necessaryFields = array_keys($elements);
-    //$necessaryFields = null;
 
     $this->setFacetedCriteria($actionCriteria, $necessaryFields);
   }

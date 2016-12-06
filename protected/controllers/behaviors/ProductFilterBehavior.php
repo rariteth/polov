@@ -76,23 +76,21 @@ class ProductFilterBehavior extends SBehavior
       $collection->itemLabels = CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name');
       $this->filter->addElementDependent($collection, 'type_id');
 
-      $this->filter->createElement(array(
-        'id' => 'price_old',
-        'label' => 'Скидка',
-        'position' => 200,
-        'type' => 'checkbox',
-        'showOne' => true,
-        'itemLabels' => array('1' => 'Да'),
-      ));
+      $discount = new FilterElementCheckbox();
+      $discount->id = 'price_old';
+      $discount->label = 'Скидка';
+      $discount->position = 200;
+      $discount->showOne = true;
+      $discount->itemLabels = ['1' => 'Да'];
+      $this->filter->addElement($discount);
 
-      $this->filter->createElement(array(
-        'id' => 'gift',
-        'label' => 'Подарок',
-        'position' => 20,
-        'type' => 'checkbox',
-        'showOne' => true,
-        'itemLabels' => array('1' => 'Да'),
-      ));
+      $gift = new FilterElementCheckbox();
+      $gift->id = 'gift';
+      $gift->label = 'Подарок';
+      $gift->position = 210;
+      $gift->showOne = true;
+      $gift->itemLabels = ['1' => 'Да'];
+      $this->filter->addElement($gift);
     }
     else
     {
@@ -107,40 +105,36 @@ class ProductFilterBehavior extends SBehavior
         $collections = ProductCollection::model()->findAll();
       }
 
-      $this->filter->createElement(array(
-        'id' => 'collection_id',
-        'label' => 'Тип',
-        'position' => 30,
-        'type' => 'checkbox',
-        'itemLabels' => CHtml::listData($collections, 'id', 'name'),
-        'notice' => Arr::get($this->owner->currentType, 'filter_notice'),
-      ));
+      $collectionElement = new FilterElementCheckbox();
+      $collectionElement->id = 'collection_id';
+      $collectionElement->label = 'Тип';
+      $collectionElement->position = 30;
+      $collectionElement->itemLabels = CHtml::listData($collections, 'id', 'name');
+      $collectionElement->notice = Arr::get($this->owner->currentType, 'filter_notice');
+      $this->filter->addElement($collectionElement);
     }
 
-    $this->filter->createElement(array(
-      'id' => 'category_id',
-      'label' => 'Бренд',
-      'position' => 40,
-      'showPopular' => true,
-      'type' => 'category',
-      'models' => ProductCategory::model()->sorted(Arr::get($this->owner->currentSection, 'id'))->findAll(),
-    ));
+    $categoryElement = new FilterElementCategory();
+    $categoryElement->id = 'category_id';
+    $categoryElement->label = 'Бренд';
+    $categoryElement->position = 40;
+    $categoryElement->setShowPopular(true);
+    $categoryElement->models = ProductCategory::model()->sorted(Arr::get($this->owner->currentSection, 'id'))->findAll();
+    $this->filter->addElement($categoryElement);
 
-    $this->filter->createElement(array(
-      'id' => 'year_id',
-      'label' => 'Сезон',
-      'position' => 50,
-      'type' => 'checkbox',
-      'itemLabels' => CHtml::listData(ProductYear::model()->findAll(), 'id', 'name'),
-    ));
+    $year = new FilterElementCheckbox();
+    $year->id = 'year_id';
+    $year->label = 'Сезон';
+    $year->position = 50;
+    $year->itemLabels = CHtml::listData(ProductYear::model()->findAll(), 'id', 'name');
+    $this->filter->addElement($year);
 
-    $this->filter->createElement(array(
-      'id' => self::FILTER_PRICE,
-      'label' => 'Цена руб.',
-      'position' => 10,
-      'type' => 'slider',
-      'borderRange' => 100,
-    ));
+    $price = new FilterElementSlider();
+    $price->id = self::FILTER_PRICE;
+    $price->label = 'Цена руб.';
+    $price->position = 10;
+    $price->borderRange = 100;
+    $this->filter->addElement($price);
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.selection', 1);
@@ -173,20 +167,21 @@ class ProductFilterBehavior extends SBehavior
         $parameterFilter->label = $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name;
         $parameterFilter->position = $parameter->selection_position;
         $parameterFilter->notice = $parameter->notice;
-        $parameterFilter->showPopular = $parameter->show_popular;
+        $parameterFilter->setShowPopular($parameter->show_popular);
         $parameterFilter->variants = $parameter->variants;
 
         $this->filter->addElement($parameterFilter);
       }
     }
 
-    $this->filter->createElement(array(
-      'id' => 'dump',
-      'label' => 'В наличии',
-      'position' => 190,
-      'showOne' => true,
-      'itemLabels' => [0 => 'Нет', 1 => 'Есть'],
-    ));
+    $dump = new FilterElementRadio();
+    $dump->id = 'dump';
+    $dump->label = 'Наличие товаров';
+    $dump->position = 99999;
+    $dump->showOne = true;
+    $dump->itemLabels = ['1' => 'Товары в наличии', 'all' => 'Все товары'];
+    $dump->setDefault('1');
+    $this->filter->addElement($dump);
 
     $this->filter->sortElements();
   }
@@ -198,48 +193,54 @@ class ProductFilterBehavior extends SBehavior
       $this->selection = new Filter(self::SELECTION_FILTER_KEY, true);
     }
 
-    $this->selection->createElement(array(
-      'id' => 'type_id',
-      'label' => 'Тип',
-      'position' => 30,
-      'type' => 'select',
-      'itemLabels' => CHtml::listData(ProductType::model()->findAll(), 'id', 'name'),
-    ));
+    $type = new FilterElementSelect();
+    $type->id = 'type_id';
+    $type->label = 'Тип';
+    $type->position = 30;
+    $type->setShowPopular(true);
+    $type->itemLabels = CHtml::listData(ProductType::model()->findAll(), 'id', 'name');
+    $this->selection->addElement($type);
 
-    $this->selection->createElement(array(
-      'id' => 'category_id',
-      'label' => 'Бренд',
-      'position' => 40,
-      'showPopular' => true,
-      'type' => 'category',
-      'models' => ProductCategory::model()->resetScope()->visible()->byName()->findAll(),
-    ));
+    $category = new FilterElementCategory();
+    $category->id = 'category_id';
+    $category->label = 'Бренд';
+    $category->position = 40;
+    $category->setShowPopular(true);
+    $category->models = ProductCategory::model()->resetScope()->visible()->byName()->findAll();
+    $this->selection->addElement($category);
 
-    $this->selection->createElement(array(
-      'id' => self::FILTER_PRICE,
-      'label' => 'Цена руб.',
-      'position' => 10,
-      'type' => 'slider',
-      'borderRange' => 100,
-    ));
+    $price = new FilterElementSlider();
+    $price->id = self::FILTER_PRICE;
+    $price->label = 'Цена руб.';
+    $price->position = 10;
+    $price->borderRange = 100;
+    $this->selection->addElement($price);
 
-    $this->selection->createElement(array(
-      'id' => 'price_old',
-      'label' => 'Скидка',
-      'position' => 50,
-      'type' => 'checkbox',
-      'showOne' => true,
-      'itemLabels' => array('1' => 'Да'),
-    ));
+    $discount = new FilterElementCheckbox();
+    $discount->id = 'price_old';
+    $discount->label = 'Скидка';
+    $discount->position = 50;
+    $discount->showOne = true;
+    $discount->itemLabels = ['1' => 'Да'];
+    $this->selection->addElement($discount);
 
-    $this->selection->createElement(array(
-      'id' => 'gift',
-      'label' => 'Подарок',
-      'position' => 60,
-      'type' => 'checkbox',
-      'showOne' => true,
-      'itemLabels' => array('1' => 'Да'),
-    ));
+    $gift = new FilterElementCheckbox();
+    $gift->id = 'gift';
+    $gift->label = 'Подарок';
+    $gift->position = 60;
+    $gift->showOne = true;
+    $gift->itemLabels = ['1' => 'Да'];
+    $this->selection->addElement($gift);
+
+    $dump = new FilterElementRadio();
+    $dump->id = 'dump';
+    $dump->label = 'Наличие товаров';
+    $dump->position = 99999;
+    $dump->showOne = true;
+    $dump->itemLabels = ['1' => 'Товары в наличии', 'all' => 'Все товары'];
+    $dump->setDefault('1');
+    $dump->htmlOptions = ['style' => 'display: none;'];
+    $this->selection->addElement($dump);
 
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID, ProductParameterName::OFFER_SIZE_ID));
@@ -248,16 +249,15 @@ class ProductFilterBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
-      $this->selection->createElement(array(
-        'id' => $parameter->id,
-        'key' => $parameter->key,
-        'label' => $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name,
-        'position' => $parameter->selection_position,
-        'notice' => $parameter->notice,
-        'showPopular' => $parameter->show_popular,
-        'type' => 'parameter',
-        'variants' => $parameter->variants,
-      ));
+      $parameterFilter = new FilterElementParameter();
+      $parameterFilter->id = $parameter->id;
+      $parameterFilter->key = $parameter->key;
+      $parameterFilter->label = $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name;
+      $parameterFilter->position = $parameter->selection_position;
+      $parameterFilter->notice = $parameter->notice;
+      $parameterFilter->setShowPopular($parameter->show_popular);
+      $parameterFilter->variants = $parameter->variants;
+      $this->selection->addElement($parameterFilter);
     }
   }
 }

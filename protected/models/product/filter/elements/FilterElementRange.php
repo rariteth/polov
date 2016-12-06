@@ -18,7 +18,7 @@ class FilterElementRange extends FilterElement
     array(50000, self::MAX_RANGE),
   );
 
-  public function init($parent)
+  public function init(Filter $parent)
   {
     if( !empty($this->itemLabels) )
     {

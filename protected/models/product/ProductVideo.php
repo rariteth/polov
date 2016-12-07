@@ -44,19 +44,19 @@ class ProductVideo extends FActiveRecord
       switch($quality)
       {
         case 'default' :
-          $scrUrl = "http://img.youtube.com/vi/{$id}/default.jpg";
+          $scrUrl = "//img.youtube.com/vi/{$id}/default.jpg";
           break;
         case 'hqdefault' :
-          $scrUrl = "http://img.youtube.com/vi/{$id}/hqdefault.jpg";
+          $scrUrl = "//img.youtube.com/vi/{$id}/hqdefault.jpg";
           break;
         case 'mqdefault' :
-          $scrUrl = "http://img.youtube.com/vi/{$id}/mqdefault.jpg";
+          $scrUrl = "//img.youtube.com/vi/{$id}/mqdefault.jpg";
           break;
         case 'maxresdefault' :
-          $scrUrl = "http://img.youtube.com/vi/{$id}/maxresdefault.jpg";
+          $scrUrl = "//img.youtube.com/vi/{$id}/maxresdefault.jpg";
           break;
         default :
-          $scrUrl = "http://img.youtube.com/vi/{$id}/default.jpg";
+          $scrUrl = "//img.youtube.com/vi/{$id}/default.jpg";
           break;
       }
       return $scrUrl;

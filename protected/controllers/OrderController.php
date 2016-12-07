@@ -98,6 +98,7 @@ class OrderController extends FController
   private function processSubmitForm()
   {
     $orderForm = new FOrderForm('OrderForm', new Order());
+    $orderForm->scrollToInvalidField = true;
     $orderForm->ajaxValidation();
 
     if( Yii::app()->user->isCallcenterOperator() )

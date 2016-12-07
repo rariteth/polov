@@ -10,6 +10,7 @@
     <td>
       <?php echo CHtml::tag('button', array('class' => 'btn btn-info copy-product-btn', 'data-id' => $model->id), 'Копировать');?>
       <?php echo CHtml::tag('button', array('class' => 'btn btn-info copy-product-btn with-images', 'data-id' => $model->id), 'Копировать c изображениями');?>
+      <?php if( isset($model->partition) ) echo CHtml::link('Показать карточку товара', '/'.$model->partition->url.'/'.$model->url, ['class' => 'btn btn-info', 'target' => '_blank']);?>
     </td>
   </tr>
 

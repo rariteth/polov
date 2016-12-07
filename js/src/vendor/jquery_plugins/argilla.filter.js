@@ -170,6 +170,7 @@
     },
 
     _removeElement: function (removeId) {
+      var plugin = this;
       var removeElement = $('#' + removeId);
 
       if (removeElement.length && removeElement.attr('type') !== 'hidden') {

@@ -84,7 +84,7 @@
         </div>
       </fieldset>
 
-      <?php $form->renderEnd() ?>
+      <?php echo $form->renderEnd() ?>
     </div>
   </div>
 </div>

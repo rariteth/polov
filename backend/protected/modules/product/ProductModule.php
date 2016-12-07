@@ -55,7 +55,10 @@ class ProductModule extends BModule
       'backend.modules.product.models.behaviors.*',
       'backend.modules.product.modules.group.models.*',
       'backend.modules.product.modules.feature.models.*',
-      'backend.modules.news.models.*'
+      'backend.modules.news.models.*',
+
+      'backend.modules.product.components.sync.export.*',
+      'backend.modules.product.components.sync.import.*',
     );
   }
 }

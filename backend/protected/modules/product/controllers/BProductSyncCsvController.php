@@ -62,20 +62,44 @@ class BProductSyncCsvController extends BController
       ['index' => 16, 'property' => 'rent', 'header' => 'Аренда'],
       ['index' => 17, 'property' => 'found_cheaper', 'header' => 'Найти дешевле'],
     ];
-
     $searchProvider = (new BFilter())->createFilterModel('BProduct')->search();
-
     $dataProvider = new BProductCsvCollection($searchProvider, $map);
 
-    $path = Yii::getPathOfAlias('frontend') . '/../f/upload/csv/export.csv';
-    $csv = new BProductCsvWriter($path);
-    $csv->open();
-    set_time_limit(0);
-    $csv->write($dataProvider->getHeader());
-    foreach($dataProvider->getRows() as $product)
-      $csv->write($product);
-    $csv->close();
-    $csv->render();
+    $dir = realpath(Yii::getPathOfAlias('frontend') .'/../f/upload/csv/');
+    $name = 'export_' . date('YmdHis') . '.csv';
+    $frontend = Yii::app()->getFrontendUrl() . 'f/upload/csv/';
+    $export = new BProductSyncExportCsv($dir, $name, $frontend);
+
+    $this->render('export', ['url' => $export->getUrl(), 'file' => $export->getFileName()]);
+    Yii::app()->session->close();
+    fastcgi_finish_request();
+    $export->export($dataProvider);
+  }
+
+  public function actionExportStatus()
+  {
+    $file = Yii::app()->request->getParam('file');
+
+    if($file === null)
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $dir = realpath(Yii::getPathOfAlias('frontend') .'/../f/upload/csv/');
+    $frontend = Yii::app()->getFrontendUrl() . 'f/upload/csv/';
+
+    $export = new BProductSyncExportCsv($dir, $file, $frontend);
+    if($export->isProcess())
+    {
+      echo json_encode(['status' => 'process']);
+      Yii::app()->end();
+    }
+
+    if($export->isComplete())
+    {
+      echo json_encode(['status' => 'complete']);
+      Yii::app()->end();
+    }
+
+    echo json_encode(['status' => 'error']);
   }
 
   protected function import($model)

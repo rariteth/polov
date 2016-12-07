@@ -10,4 +10,5 @@
 
   <title><?php echo CHtml::encode($this->pageTitle); ?></title>
 
+  <script src="https://unpkg.com/vue/dist/vue.js"></script>
 </head>

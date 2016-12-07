@@ -11,6 +11,8 @@ class BFilterController extends BController
 
   public $modelClass = 'BFilterModel';
 
+  public $showInMenu = false;
+
   public function actionCreate()
   {
     $model = new $this->modelClass;

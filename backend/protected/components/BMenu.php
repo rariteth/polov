@@ -338,6 +338,11 @@ class BMenu extends CComponent
     if( !class_exists($defaultController) )
       throw new CHttpException(500, 'Не удалось найти defaultController '.$defaultController);
 
+    // Проверяем фидимость в меню для основного раздела
+    $reflectionClass = new ReflectionClass($defaultController);
+    if( !($showInMenu = Arr::get($reflectionClass->getDefaultProperties(), 'showInMenu')) )
+      return null;
+
     if( AccessHelper::checkAccessByNameClasses(get_class($module), $defaultController) )
       return $defaultController;
 

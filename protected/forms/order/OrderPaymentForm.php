@@ -9,7 +9,7 @@ return array(
       'template' => '<div class="radio-field">{input}{label}</div>',
       'type' => 'radiolist',
       'separator' => '',
-      'items' => CHtml::listData(OrderPaymentType::model()->getTypesByBasketContent(), 'id', 'label'),
+      'items' => CHtml::listData(OrderPaymentType::model()->regionScope()->getTypesByBasketContent(), 'id', 'label'),
       'class' => 'hidden'
     ),
     /*'system_payment_type_id' => array(

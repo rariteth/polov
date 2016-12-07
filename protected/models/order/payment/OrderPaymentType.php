@@ -5,9 +5,11 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.order
- *
+ */
+
+/**
+ * Class OrderPaymentType
  * @method static OrderPaymentType model(string $className = __CLASS__)
- *
  * @property int $id
  * @property string $name
  * @property int $position
@@ -29,6 +31,8 @@ class OrderPaymentType extends FActiveRecord
 
   const DIRECT_CREDIT = 7;
 
+  const BANK_CARD_ON_RECEIPT = 8;
+
   const E_PAY = 12;
 
   public function defaultScope()
@@ -42,6 +46,16 @@ class OrderPaymentType extends FActiveRecord
         ':visible' => '1',
       ],
     ];
+  }
+
+  public function regionScope()
+  {
+    if( !(isset(Yii::app()->location) && (Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion())) )
+    {
+      $this->getDbCriteria()->addNotInCondition('id', [self::CASH, self::BANK_CARD_ON_RECEIPT]);
+    }
+
+    return $this;
   }
 
   public function getLabel()

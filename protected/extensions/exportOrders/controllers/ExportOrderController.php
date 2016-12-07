@@ -180,7 +180,7 @@ class ExportOrderController extends FController
     try
     {
       ImportHelper::removeFile($filePath, $newFilePath);
-      $this->response($message, "success\n", false, false);
+      $this->response($message, "success\n", true, false);
     }
     catch(Exception $e)
     {

@@ -20,6 +20,11 @@ class ParametersWidget extends CWidget
    */
   public $hideParameters = array();
 
+  /**
+   * @var array скрывает только контент оставляя заголовок
+   */
+  public $hideParametersContent = array();
+
   public $productParameterClass = 'BProductParam';
 
   protected $parameters;
@@ -80,8 +85,13 @@ class ParametersWidget extends CWidget
         echo CHtml::label($parameter->name, null);
         echo '</th>';
         echo '<td>';
-        $this->renderParameter($parameter);
-        echo '</td></tr>';
+
+        if( in_array($parameter->id, $this->hideParametersContent) )
+          echo '<div style="display: none">';
+          $this->renderParameter($parameter);
+        if( in_array($parameter->id, $this->hideParametersContent) )
+          echo '</div><div style="text-align: center">Параметр скрыт</div>';
+          echo '</td></tr>';
       }
     }
   }

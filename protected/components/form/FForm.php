@@ -41,6 +41,21 @@ class FForm extends CForm
 
   public $clearAfterSubmit = false;
 
+  /**
+   * @var bool Скрол к невалидним элементам
+   */
+  public $scrollToInvalidField = false;
+
+  /**
+   * @var int Время прокрутки
+   */
+  public $scrollTime = 400;
+
+  /**
+   * @var int Отступ с верху невалидного элемнта
+   */
+  public $scrollTopMargin = 50;
+
   protected $layoutViewParams = array();
 
   /**
@@ -303,7 +318,21 @@ class FForm extends CForm
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      echo json_encode(array('status' => 'ok', 'validateErrors' => json_encode($errors)));
+      $response = [
+        'status' => 'ok',
+        'validateErrors' => json_encode($errors)
+      ];
+
+      if( $this->scrollToInvalidField )
+      {
+        $response['scrollTo'] = [
+          'to' => '#'.key($errors),
+          'time' => $this->scrollTime,
+          'topMargin' => $this->scrollTopMargin
+        ];
+      }
+
+      echo json_encode($response);
       Yii::app()->end();
     }
     else

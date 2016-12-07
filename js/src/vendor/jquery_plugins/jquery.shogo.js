@@ -5,7 +5,7 @@ Version:   0.4.7 (12.09.2012)
 Author:    Grigory Zarubin, Andrey Sidorov, Sergey Glagolev (Shogo.RU)
 
 
-Различный функционал, используемый на наших сайтах.
+пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ.
 */
 
 //-----------------------------------------------------------------------------
@@ -37,7 +37,7 @@ jQuery(function() {
     el.runtimeStyle.filter = 'progid:DXImageTransform.Microsoft.AlphaImageLoader(src="' + tmp + '",sizingMethod="crop")';
   };
 
-  // Для всех ослов
+  // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
   if(navigator.userAgent.match(/msie/)) {
     jQuery('img.pngfix_all[src$=".png"], input.pngfix_all[src$=".png"]').each(function() {
       fix(this);
@@ -73,10 +73,10 @@ var gbi = function(el) { return !!document.getElementById(el); };
 //-----------------------------------------------------------------------------
 // $HAR(resp)
 //-----------------------------------------------------------------------------
-function $HAR(resp) // (handle ajax response) стандартный вывод сообщений об ошибках
+function $HAR(resp) // (handle ajax response) пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 {
   var result = false;
-  var defmsg = 'Произошла неизвестная ошибка!';
+  var defmsg = 'пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!';
   if( resp && resp.status )
   {
     switch( resp.status )
@@ -106,25 +106,25 @@ function check_required(required)
   {
     if( !jQuery('#'+required[i]['id']).val().replace(/^\s+/, '').replace(/\s+$/, '').length )
     {
-      alert(required[i]['name']+' не может быть пустым!');
+      alert(required[i]['name']+' пїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ!');
       jQuery('#'+required[i]['id']).focus();
       return false;
     }
     if( required[i]['email'] && !jQuery('#'+required[i]['id']).val().match(/\S+@\S+\.\S+/) )
     {
-      alert(required[i]['name']+' содержит некорректное значение!');
+      alert(required[i]['name']+' пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!');
       jQuery('#'+required[i]['id']).focus();
       return false;
     }
     if( required[i]['numeric'] && !jQuery('#'+required[i]['id']).val().match(/[\d]+/) )
     {
-      alert(required[i]['name']+' содержит некорректное значение!');
+      alert(required[i]['name']+' пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!');
       jQuery('#'+required[i]['id']).focus();
       return false;
     }
     if( required[i]['group_1_2_3'] && !jQuery('#'+required[i]['id']).val().match(/(1|2|3)(,(1|2|3))*/) )
     {
-      alert(required[i]['name']+' содержит некорректное значение!');
+      alert(required[i]['name']+' пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!');
       jQuery('#'+required[i]['id']).focus();
       return false;
     }
@@ -139,7 +139,7 @@ function number_format( number, decimals, dec_point, thousands_sep ) {
 
   // input sanitation & defaults
   if( isNaN(decimals = Math.abs(decimals)) ){
-    decimals = 0;//or 2 or 3...после запятой
+    decimals = 0;//or 2 or 3...пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
   }
   if( dec_point == undefined ){
     dec_point = ",";
@@ -179,11 +179,11 @@ jQuery(function() {
       var placeholder = jQuery(this).attr('title') || '';
 
       if(isPlaceholderSupported) {
-        jQuery(this).removeAttr('title').attr('placeholder', placeholder); // хак для сохранения валидности документа
+        jQuery(this).removeAttr('title').attr('placeholder', placeholder); // пїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
       } else {
-        // Хитро клонируем инпуты с паролями, чтобы для них тоже показывать подсказки :)
+        // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ :)
         if(jQuery(this).is(':password')) {
-          // Для получения правильных координат сам элемент равно как и его родители должны быть не скрыты
+          // пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
           var getCoords = function(el) {
             var hidden = null;
             if(jQuery(el).is(':hidden')) {
@@ -215,7 +215,7 @@ jQuery(function() {
           if(pid) jQuery(this).next().attr('id', pid.replace(/\[/g, '-').replace(/\]/g, '') + '-hint');
           if(pname) jQuery(this).next().attr('name', pname.replace(/\[/g, '-').replace(/\]/g, '') + '-hint');
 
-          // Узнаём координаты после загрузки всех картинок и фиксим их при ресайзе окна (сам метод будет глобальным, для простого вызова при необходимости)
+          // пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
           window.fbhandlerUpdate = function(el) {
             if(!el) return;
             var coords = getCoords(el);
@@ -231,7 +231,7 @@ jQuery(function() {
             fbhandlerUpdate(self);
           });
 
-          // Глобальный обсервер подсказок для полей с паролями (чтобы при использовании всяких автозаполнялок и менеджеров паролей всё хорошо было)
+          // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ (пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ)
           if(!('fbhandlerObserverElements' in window)) {
             window.fbhandlerObserverElements = jQuery('.fbhandler-activate').find(':password:not(.fbhandler-exclude)');
             setInterval(function() {
@@ -303,10 +303,17 @@ String.prototype.find = function(string)
 //-----------------------------------------------------------------------------
 // Scroll to selector
 //-----------------------------------------------------------------------------
-function scroll_to(selector, speed)
+function scroll_to(selector, speed, topMargin)
 {
   var isWebkit = navigator.userAgent.match(/(Chrome)|(Safari)/i);
+
   var destination = jQuery(selector).offset().top;
+
+  if( topMargin !== undefined && destination - topMargin > 0 )
+  {
+    destination = destination - topMargin;
+  }
+
   jQuery(isWebkit ? document.body : 'html').animate({scrollTop: destination}, speed ? speed : 0);
 }
 //-----------------------------------------------------------------------------

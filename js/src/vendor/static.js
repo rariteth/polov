@@ -98,6 +98,8 @@ function checkResponse(response, form)
     {
       show_yii_errors_messages(form, $.parseJSON(response.validateErrors));
       form.data("settings").submitting = false;
+      if( response.scrollTo !== undefined )
+        scroll_to(response.scrollTo.to, response.scrollTo.time, response.scrollTo.topMargin);
     }
 
     if( response.messageForm !== undefined )

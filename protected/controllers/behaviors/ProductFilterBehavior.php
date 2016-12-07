@@ -73,7 +73,7 @@ class ProductFilterBehavior extends SBehavior
       $collection->id = 'collection_id';
       $collection->label = 'Подтип';
       $collection->position = 35;
-      $collection->itemLabels = CHtml::listData(ProductCollection::model()->findAll(), 'id', 'name');
+      $collection->itemLabels = CHtml::listData($this->getCollectionList($this->filter), 'id', 'name');
       $this->filter->addElementDependent($collection, 'type_id');
 
       $discount = new FilterElementCheckbox();
@@ -94,22 +94,11 @@ class ProductFilterBehavior extends SBehavior
     }
     else
     {
-      if( !empty($this->owner->currentType) )
-      {
-        $collectionCriteria = new CDbCriteria();
-        $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
-        $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
-      }
-      else
-      {
-        $collections = ProductCollection::model()->findAll();
-      }
-
       $collectionElement = new FilterElementCheckbox();
       $collectionElement->id = 'collection_id';
       $collectionElement->label = 'Тип';
       $collectionElement->position = 30;
-      $collectionElement->itemLabels = CHtml::listData($collections, 'id', 'name');
+      $collectionElement->itemLabels = CHtml::listData($this->getCollectionList($this->filter), 'id', 'name');
       $collectionElement->notice = Arr::get($this->owner->currentType, 'filter_notice');
       $this->filter->addElement($collectionElement);
     }
@@ -259,5 +248,29 @@ class ProductFilterBehavior extends SBehavior
       $parameterFilter->variants = $parameter->variants;
       $this->selection->addElement($parameterFilter);
     }
+  }
+
+  private function getCollectionList(Filter $filter)
+  {
+    if( !empty($this->owner->currentType) )
+    {
+      $collectionCriteria = new CDbCriteria();
+      $collectionCriteria->compare('a.type_id', $this->owner->currentType->id);
+      $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
+    }
+    else if( $filter->getState()->isSelected('type_id') )
+    {
+      $selected = $filter->getState()->offsetGet('type_id');
+
+      $collectionCriteria = new CDbCriteria();
+      $collectionCriteria->addInCondition('a.type_id', $selected);
+      $collections = ProductAssignment::model()->getModels('ProductCollection', $collectionCriteria);
+    }
+    else
+    {
+      $collections = ProductCollection::model()->findAll();
+    }
+
+    return $collections;
   }
 }

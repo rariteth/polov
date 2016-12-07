@@ -79,7 +79,7 @@ class ProductFilterBehavior extends SBehavior
       $discount = new FilterElementCheckbox();
       $discount->id = 'price_old';
       $discount->label = 'Скидка';
-      $discount->position = 200;
+      $discount->position = 80000;
       $discount->showOne = true;
       $discount->itemLabels = ['1' => 'Да'];
       $this->filter->addElement($discount);
@@ -87,7 +87,7 @@ class ProductFilterBehavior extends SBehavior
       $gift = new FilterElementCheckbox();
       $gift->id = 'gift';
       $gift->label = 'Подарок';
-      $gift->position = 210;
+      $gift->position = 90000;
       $gift->showOne = true;
       $gift->itemLabels = ['1' => 'Да'];
       $this->filter->addElement($gift);

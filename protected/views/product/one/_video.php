@@ -1,3 +1,9 @@
+<?php
+/**
+ * @var ProductController $this
+ * @var ProductVideo[] | array $videos Видеоролики
+ */
+?>
 <?php if(!empty($videos)) { ?>
   <section class="product-card--section mobile-toggler js-mobile-toggler collapsed" id="video">
     <div class="wrapper">
@@ -13,7 +19,7 @@
           <div class="video-block <?php echo $video->type ?>">
             <div class="video">
               <a
-                href="http://www.youtube.com/watch?v=<?php echo $video->getVideoId() ?>"
+                href="//www.youtube.com/watch?v=<?php echo $video->getVideoId() ?>"
                 class="video--preview-link js-zoom"
                 style="background-image: url(<?php echo $video->getScreenshoot('maxresdefault') ?>)"
                 ></a>

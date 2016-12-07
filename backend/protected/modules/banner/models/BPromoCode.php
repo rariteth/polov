@@ -63,12 +63,6 @@ class BPromoCode extends BActiveRecord
     return BPromoCodePeriod::model()->periodsToString($this->periods);
   }
 
-  public function refreshAssociation()
-  {
-    $filterManager = new BFilterManager();
-    $filterManager->doAssociationBySourceModel($this, 'BProduct');
-  }
-
   protected function afterSave()
   {
     parent::afterSave();
@@ -79,7 +73,8 @@ class BPromoCode extends BActiveRecord
       $period->create($this->getPrimaryKey());
     }
 
-    $this->refreshAssociation();
+    $filterManager = new BFilterManager();
+    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   /**

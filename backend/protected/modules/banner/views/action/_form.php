@@ -35,6 +35,8 @@
 
   <?php echo $form->textFieldRow($model, 'timer_until', array('class' => 'span2')); ?>
 
+  <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
   <?php echo $form->ckeditorRow($model, 'content');?>

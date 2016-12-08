@@ -37,7 +37,7 @@
   </div>
 </div>
 
-<?php if($order->payment->isCredit()) { ?>
+<?php if( isset($order->payment) && $order->payment->isCredit()) { ?>
   <div class="popup credit-redirect-popup" id="credit-redirect-popup">
     <div class="popup--close js-popup-close"></div>
 

@@ -159,8 +159,10 @@
           };
 
           document.addEventListener('DOMContentLoaded', function() {
+
             $(document).on('afterReplaceWith', function() {
               window.initBasketScript();
+              $(window).trigger('scroll.basket-float');
             });
 
             $(document).trigger('afterReplaceWith');

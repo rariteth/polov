@@ -103,7 +103,8 @@ class MenuBuilder
     if( $this->cacheExists($key) )
       return $this->getCache($key);
 
-    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span class="menu-icon frames-{typeFrame}"><img src="{icon}"></span><span>{label}</span>');
+    // $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span class="menu-icon frames-{typeFrame}"><img src="{icon}"></span><span>{label}</span>');
+    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span>{label}</span>');
     $menu = CMap::mergeArray($menu, $this->getMenu('partition-'.$partitionId.'-menu'));
 
     foreach($menu as $i => $item)

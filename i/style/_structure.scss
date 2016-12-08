@@ -319,9 +319,10 @@
     display: block;
     float: left;
     clear: left;
-    font-size: .83rem;
-    font-weight: $light;
+    font-size: .88rem;
+    font-weight: $medium;
     line-height: 1.35;
+    color: $blue;
   }
 
   @media only screen and (max-width: $notebook-width) {

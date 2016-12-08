@@ -545,10 +545,10 @@ class ProductController extends FController
     $this->renderPage(array($partitionModel), $criteria);
   }
 
-  public function actionTag($id)
+  public function actionTag($url)
   {
     Yii::import('backend.modules.tag.models.Tag');
-    $model = Tag::model()->findByPk($id);
+    $model = Tag::model()->findByAttributes(['url' => $url]);
 
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');

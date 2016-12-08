@@ -88,6 +88,10 @@
             if ( $this.find('.checkbox-field:not(.popular) :checked').length ) {
               $this.addClass('show-all');
             }
+
+            if ( !$this.find('.checkbox-field:not(.popular)').length ) {
+              $this.find('.toggle-more-block').hide();
+            }
           });
         });
       });

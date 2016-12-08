@@ -79,6 +79,19 @@
         <?php echo CHtml::closeTag('div')?>
       <?php } ?>
     <?php } ?>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        $(document).on('yiiListViewUpdated argillaFilterUpdated ready', function() {
+          $('.filter-item.show-popular').each(function() {
+            var $this = $(this);
+
+            if ( $this.find('.checkbox-field:not(.popular) :checked').length ) {
+              $this.addClass('show-all');
+            }
+          });
+        });
+      });
+    </script>
 
     <?php if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) ) { ?>
       <?php $this->renderPartial('filter/_filter_color', array('element' => $color) )?>

@@ -626,6 +626,25 @@
   }
 }
 
+.header--work-hours {
+  float: left;
+  color: $white;
+  font-size: 11px;
+  line-height: $header-top-stripe-height;
+  padding: 0 10px;
+  border-left: 1px solid #13303a;
+  border-right: 1px solid #13303a;
+  margin-left: -1px;
+
+  @media only screen and (max-width: $small-notebook-width) {
+    font-size: 10px;
+  }
+
+  @media only screen and (max-width: 1050px) {
+    display: none;
+  }
+}
+
 
 // Footer
 

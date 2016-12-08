@@ -4,7 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
- *
+ */
+Yii::import('backend.modules.filter.components.BFilterManager');
+/**
+ * Class BAction
  * @method static BAction model($class = __CLASS__)
  *
  * @property integer $id
@@ -64,6 +67,9 @@ class BAction extends BActiveRecord
       $period = new BActionPeriod();
       $period->create($this->getPrimaryKey());
     }
+
+    $filterManager = new BFilterManager();
+    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   public function getPeriod()

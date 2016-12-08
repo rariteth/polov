@@ -11,6 +11,7 @@
  *
  * @property integer $id
  * @property string $name
+ * @property string $url
  * @property string $group
  */
 class BTag extends BActiveRecord
@@ -18,10 +19,10 @@ class BTag extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
-      array('name', 'unique'),
-      array('name, group', 'required'),
-      array('name, group', 'length', 'max' => 255),
+      array('name, url', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
+      array('name, url', 'unique'),
+      array('name, group, url', 'required'),
+      array('name, group, url', 'length', 'max' => 255),
       array('visible, catalog_visible, selection_visible', 'numerical', 'integerOnly' => true),
       array('id, name, group', 'safe', 'on' => 'search'),
     );
@@ -46,6 +47,7 @@ class BTag extends BActiveRecord
   {
     $criteria->compare('id', $this->id);
     $criteria->compare('name', $this->name, true);
+    $criteria->compare('url', $this->url, true);
     $criteria->compare('`group`', $this->group, true);
 
     return $criteria;

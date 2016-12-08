@@ -127,7 +127,7 @@
     <div class="selection--tags">
       Часто ищут:
       <?php foreach($selectionTags as $tag) {?>
-        <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag->id));?>"><?php echo $tag->name;?></a>
+        <a href="<?php echo $this->createUrl('product/tag', array('url' => $tag->url));?>"><?php echo $tag->name;?></a>
       <?php }?>
     </div>
     <?php } ?>

@@ -7,6 +7,7 @@
  *
  * @property integer $id
  * @property string $name
+ * @property string $url
  * @property string $group
  */
 class Tag extends CActiveRecord

@@ -94,7 +94,7 @@ return array(
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
   'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productTag' => array('product/tag', 'pattern' => 'tag/<id:\d+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productVitrine' => array('product/vitrine', 'pattern' => 'vitrine/<vitrine:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),

@@ -103,7 +103,7 @@
     <div class="mobile-toggler--body">
       <div class="category-details--links">
         <?php foreach($catalogTags as $tag) {?>
-          <a href="<?php echo $this->createUrl('product/tag', array('id' => $tag->id));?>"><?php echo $tag->name;?></a>
+          <a href="<?php echo $this->createUrl('product/tag', array('url' => $tag->url));?>"><?php echo $tag->name;?></a>
         <?php }?>
       </div>
     </div>

@@ -67,7 +67,7 @@
         <?php if( $this->id != 'basket' ) { ?>
           <div class="header--block header--links-block">
             <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
-            <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
+            <a href="<?php echo $this->createUrl('contact/index')?>" class="contact-link">Адреса магазинов</a>
           </div>
         <?php } ?>
 

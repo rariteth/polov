@@ -33,27 +33,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->ckeditorRow($model, 'short_text'); ?>
 
-    <?php echo $form->relatedItemsRow($model, 'items', [
-      'priority' => [
-        'label' => 'Приоритет',
-        'class' => 'span1'
-      ],
-      'name' => ['class' => 'span2'],
-      'assignment_id' => [
-        'label' => 'Основной раздел',
-        'class' => 'span2',
-        'tag' => 'dropdownlist',
-        'items' => BProductPartition::listData()
-      ],
-      'delivery_price' => [
-        'label' => 'Цена доставки',
-        'class' => 'span1',
-      ],
-      'free_limit' => [
-        'label' => 'Бесплатный порог',
-        'class' => 'span2'
-      ],
-    ]); ?>
+    <?php $form->widget('DeliveryTypeItemsWidget', ['model' => $model])?>
 
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 

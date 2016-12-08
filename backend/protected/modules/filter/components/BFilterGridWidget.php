@@ -80,6 +80,8 @@ class BFilterGridWidget extends CWidget
       ],
     ];
 
+    $state = Yii::app()->controller->popup;
+    Yii::app()->controller->popup = false;
     $grid = $this->controller->widget('BGridView', [
       'dataProvider' => new CArrayDataProvider($this->filterList, ['pagination' => false]),
       'template' => "{buttons}\n{items}\n{pager}\n{scripts}",
@@ -87,6 +89,7 @@ class BFilterGridWidget extends CWidget
       'buttonsTemplate' => 'backend.modules.filter.views.create_filter_button',
       'columns' => $offerColumns
     ]);
+    Yii::app()->controller->popup = $state;
     //$this->registerUpdateScript($grid->id, $updateButtonClass);
   }
 
@@ -102,6 +105,6 @@ class BFilterGridWidget extends CWidget
 
   private function isAvailable()
   {
-    return !$this->controller->popup && !$this->model->isNewRecord;
+    return !$this->model->isNewRecord;
   }
 }

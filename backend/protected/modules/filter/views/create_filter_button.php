@@ -5,6 +5,7 @@
  * @var BGridView $grid
  */
 ?>
+
 <div class="s-buttons s-buttons-top">
   <?php
     $this->widget('BAssignerButton', [
@@ -56,7 +57,7 @@
         ]]
       ],
       'type' => 'info',
-      'popupDepended' => true,
+      'popupDepended' => false,
     ]);
   ?>
 </div>

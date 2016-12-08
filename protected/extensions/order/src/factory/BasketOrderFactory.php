@@ -128,7 +128,7 @@ class BasketOrderFactory
       $product->setCount($element->collectionAmount);
       $product->setSum($element->getSumTotal());
 
-      $product->setProductId($element->id);
+      $product->setOwnerId($element->id);
       $product->setType(get_class($element));
       $product->setUrl($element->getUrl());
       $product->setArticul($element->articul);
@@ -138,6 +138,8 @@ class BasketOrderFactory
 
       if( isset($productModel->partition) )
         $product->setPartitionId($productModel->partition->id);
+
+      $product->setProductId($productModel->id);
 
       $image = $element->getImage();
       $product->setImage($image ? $image->pre : '');

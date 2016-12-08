@@ -20,14 +20,14 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
      */
     $delivery = $order->getDelivery();
 
-    $deliveryRule = $this->getPriorityRule($delivery->getTypeId(), $this->getAssociationIdList($order));
+    $deliveryRule = $this->getPriorityRule($delivery->getTypeId(), $this->getAssociationIdList($order), $this->getProductIdList($order));
     $this->applyDeliveryRule($delivery, $deliveryRule, $order->getSum());
   }
 
   public function getCalculatedDeliveryList(IOrder $order)
   {
     $list = [];
-    foreach($this->getActualDeliveryRuleList($this->getAssociationIdList($order)) as $id => $rule)
+    foreach($this->getActualDeliveryRuleList($this->getAssociationIdList($order), $this->getProductIdList($order)) as $id => $rule)
     {
       $delivery = new Delivery();
       $this->applyDeliveryRule($delivery, $rule, $order->getSum());
@@ -53,5 +53,21 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
     }
 
     return $associationIdList;
+  }
+
+  /**
+   * @param IOrder $order
+   *
+   * @return array
+   */
+  protected function getProductIdList(IOrder $order)
+  {
+    $productIdList = [];
+    foreach($order->getProducts() as $product)
+    {
+      $productIdList[$product->getProductId()] = $product->getProductId();
+    }
+
+    return $productIdList;
   }
 }

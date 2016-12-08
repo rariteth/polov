@@ -60,6 +60,11 @@ class Product implements IProduct
   protected $partitionId;
 
   /**
+   * @var integer
+   */
+  protected $productId;
+
+  /**
    * @return mixed
    */
   public function getId()
@@ -112,7 +117,7 @@ class Product implements IProduct
    */
   public function getProductId()
   {
-    return $this->ownerId;
+    return $this->productId;
   }
 
   /**

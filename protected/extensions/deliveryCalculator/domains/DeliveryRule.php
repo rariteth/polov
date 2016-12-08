@@ -29,6 +29,8 @@ class DeliveryRule implements \JsonSerializable
 
   protected $distancePrice;
 
+  protected $productIdList;
+
   /**
    * @return mixed
    */
@@ -187,6 +189,16 @@ class DeliveryRule implements \JsonSerializable
   public function setDeliveryPrice($deliveryPrice)
   {
     $this->deliveryPrice = floatval($deliveryPrice);
+  }
+
+  public function setProductIdList($productIdList)
+  {
+    $this->productIdList = $productIdList;
+  }
+
+  public function getProductIdList()
+  {
+    return $this->productIdList;
   }
 
   public function jsonSerialize()

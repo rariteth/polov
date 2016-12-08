@@ -283,9 +283,19 @@
 .header--callback-link {
   display: inline-block;
   vertical-align: middle;
-  @include size(25px 30px);
+  height: 30px;
+  line-height: 30px;
+  padding-left: 30px;
   margin-left: 20px;
-  background: url(/i/phone-icon.svg) no-repeat 50% / auto 36px;
+  background: url(/i/phone-icon.svg) no-repeat 0 50% / auto 32px;
+  font-size: 12px;
+  text-align: left;
+
+  span {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.1;
+  }
 
   // @media only screen and (-webkit-min-device-pixel-ratio: 2) {
   //   background-image: url(/i/phone-icon@2x.png);

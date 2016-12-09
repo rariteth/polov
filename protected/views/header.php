@@ -10,6 +10,10 @@
 
       <?php $this->renderOverride('_top_menu')?>
 
+      <div class="header--work-hours">
+        Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00
+      </div>
+
       <div class="menu horizontal-menu top-menu fr">
         <ul>
           <?php if( Yii::app()->user->isGuest ) { ?>
@@ -60,14 +64,14 @@
           </div>
         <?php }?>
 
-        <a href="#callback-popup" class="header--callback-link js-overlay css-tooltip compact-tooltip" data-tooltip="Обратный звонок"></a>
+        <a href="#callback-popup" class="header--callback-link js-overlay"><span>Обратный<br>звонок</span></a>
       </div>
 
       <div class="header--right">
         <?php if( $this->id != 'basket' ) { ?>
           <div class="header--block header--links-block">
             <a href="<?php echo $this->createUrl('info/index', array('url' => 'delivery'))?>">Оплата и доставка</a>
-            <a href="<?php echo $this->createUrl('contact/index')?>">Адреса магазинов</a>
+            <a href="<?php echo $this->createUrl('contact/index')?>" class="contact-link">Адреса магазинов</a>
           </div>
         <?php } ?>
 

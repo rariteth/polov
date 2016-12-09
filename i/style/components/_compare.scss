@@ -379,6 +379,12 @@
     &:before {
       display: none;
     }
+
+    @media only screen and (min-width: $notebook-width + 1px) {
+      .price {
+        margin-right: 10px;
+      }
+    }
   }
 
   .product--image {

@@ -428,8 +428,8 @@
       border: 1px solid $blue;
       @include flexdirection(row);
       @include flexwrap(wrap);
-      width: 715px;
-      padding: 0 68px 30px 0;
+      width: 830px;
+      padding: 10px 100px 50px 0;
 
       li {
         width: 25%;
@@ -439,7 +439,7 @@
           color: $black;
           font-weight: bold;
           font-size: 1.11rem;
-          text-align: center;
+          // text-align: center;
           padding: 30px 30px 25px;
           position: relative;
 
@@ -462,9 +462,10 @@
             position: absolute;
             left: 0;
             top: 100%;
-            text-align: center;
+            // text-align: center;
             width: 100%;
             margin-top: -25px;
+            padding-left: 50px;
           }
         }
       }

@@ -88,4 +88,29 @@ class OrderPaymentType extends FActiveRecord
 
     return $this->findAll($criteria);
   }
+
+  public function getChildrenForm()
+  {
+    $output = '';
+
+    if( empty($this->childrenItems) )
+      return $output;
+
+    $e = CHtml::activeName($this, 'id');
+    $output .= '<div class="children-form" data-parent="'.$this->id.'">';
+    $output .= Yii::app()->controller->widget('FormInputWidget', [
+      'attribute' => 'order_delivery_type_id',
+      'model' => $this,
+      'coreType' => 'radiolist',
+      'options' => [
+        'template' => '<div class="radio-field">{input}{label}</div>',
+        'attributeValue' => 'id',
+        'attributeLabel' => 'name'
+      ],
+      'elementItems' => $this->childrenItems,
+    ], true);
+    $output .= '</div>';
+
+    return $output;
+  }
 }

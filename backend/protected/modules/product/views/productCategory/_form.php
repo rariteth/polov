@@ -27,6 +27,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position_accessories', array('class' => 'span1')); ?>
 
+    <?php echo $form->textFieldRow($model, 'position_cardio', array('class' => 'span1')); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->urlRow($model, 'url'); ?>

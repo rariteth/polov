@@ -17,6 +17,7 @@ $this->widget('BGridView', array(
     array('name' => 'position_equipment', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'position_repair_parts', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'position_accessories', 'class' => 'OnFlyEditField', 'filter' => false),
+    array('name' => 'position_cardio', 'class' => 'OnFlyEditField', 'filter' => false),
 
     array('class' => 'JToggleColumn', 'name' => 'main'),
     array('class' => 'JToggleColumn', 'name' => 'popular'),

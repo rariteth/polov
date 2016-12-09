@@ -46,7 +46,7 @@
             <?php if( $i == 0 ) { ?>
               <a href="/i/moscow-map.jpg" class="js-zoom"><img src="/i/moscow-map.jpg"></a>
             <?php } else { ?>
-              <a href="<?php echo $model->img_big; ?>" class="js-zoom"><img src="<?php echo $model->img_big; ?>"></a>
+              <a href="/f/contact/<?php echo $model->img_big; ?>" class="js-zoom"><img src="/f/contact/<?php echo $model->img_big; ?>"></a>
             <?php } ?>
           </div>
 

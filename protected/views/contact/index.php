@@ -17,7 +17,7 @@
   <?php } ?>
 </div>
 
-<script src="http://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 
 <?php foreach($models as $i => $model) { ?>
 <div class="contact-wrap" id="city-<?php echo $i?>">

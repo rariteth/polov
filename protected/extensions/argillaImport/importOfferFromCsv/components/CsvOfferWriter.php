@@ -62,18 +62,6 @@ class CsvOfferWriter extends Writer
     return $data;
   }
 
-  protected function setLegacyProduct(array $data)
-  {
-    $uniqueIndexList = array();
-    foreach($data as $item)
-      $uniqueIndexList[] = $item['product'][$this->config->getUniqueAttribute()];
-
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
-
-    $this->legacyProducts = Arr::indexBy($this->daoProduct->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
-  }
-
   protected function addProduct($itemData)
   {
   }

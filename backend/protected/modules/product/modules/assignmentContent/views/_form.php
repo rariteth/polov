@@ -31,7 +31,7 @@ $sections = BProductSection::model()->with('parent')->findAll();
 $sectionList = CHtml::listData($sections, 'id', function($item) use ($recursiveName) {
   return $recursiveName($item);
 });
-usort($sectionList, function($a, $b) {
+uasort($sectionList, function($a, $b) {
   return strcmp($a, $b);
 });
 
@@ -39,7 +39,7 @@ $types = BProductType::model()->with('parent')->findAll();
 $typeList =  CHtml::listData($types, 'id', function($item) use ($recursiveName) {
   return $recursiveName($item);
 });
-usort($typeList, function($a, $b) {
+uasort($typeList, function($a, $b) {
   return strcmp($a, $b);
 });
 
@@ -47,7 +47,7 @@ $collections = BProductCollection::model()->with('parent')->findAll();
 $collectionList = CHtml::listData($collections, 'id', function($item) use ($recursiveName) {
   return $recursiveName($item);
 });
-usort($collectionList, function($a, $b) {
+uasort($collectionList, function($a, $b) {
   return strcmp($a, $b);
 });
 ?>

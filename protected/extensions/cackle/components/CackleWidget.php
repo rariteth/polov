@@ -43,7 +43,7 @@ class CackleWidget extends CWidget
       'ssoProvider' => array(
         'name' => 'Вход через сайт'.Yii::app()->params->project,
         'url' => Yii::app()->createUrl('user/login', array('light' => 'true')),
-        'logo' => '/i/logo-shogo.png ',
+        'logo' => '/i/logo.png ',
       ),
     );
 

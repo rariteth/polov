@@ -17,7 +17,7 @@
   <?php } ?>
 </div>
 
-<script src="http://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 
 <?php foreach($models as $i => $model) { ?>
 <div class="contact-wrap" id="city-<?php echo $i?>">
@@ -46,7 +46,7 @@
             <?php if( $i == 0 ) { ?>
               <a href="/i/moscow-map.jpg" class="js-zoom"><img src="/i/moscow-map.jpg"></a>
             <?php } else { ?>
-              <a href="<?php echo $model->img_big; ?>" class="js-zoom"><img src="<?php echo $model->img_big; ?>"></a>
+              <a href="/f/contact/<?php echo $model->img_big; ?>" class="js-zoom"><img src="/f/contact/<?php echo $model->img_big; ?>"></a>
             <?php } ?>
           </div>
 

@@ -109,7 +109,7 @@ class ImportCommand extends AbstractImportCommand
         '{{product_assignment}}',
         '{{product_param}}',
         //'{{product_param_variant}}',
-        '{{product_tree_assignment}}',
+        //'{{product_tree_assignment}}',
         //'{{product_year}}',
         //'{{product_type}}',
         //'{{product_category}}',
@@ -131,13 +131,13 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importOffersFromCsv()
   {
-    /*    $clearTable = new ClearTable($this->logger);
+    $clearTable = new ClearTable($this->logger);
     $clearTable->clear = true;
     $clearTable->clearTables = array(
       '{{product_offer_param}}',
       '{{product_offer}}',
     );
-    $clearTable->clear();*/
+    $clearTable->clear();
 
     $import = new ImportManager(new  ImportOffersFromCsv($this->logger));
     $import->run();

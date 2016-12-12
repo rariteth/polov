@@ -100,24 +100,30 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importProductsFromCsv()
   {
-    /*    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{product}}',
-      '{{product_assignment}}',
-      '{{product_param}}',
-      '{{product_param_variant}}',
-      '{{product_tree_assignment}}',
-      '{{product_year}}',
-      '{{product_type}}',
-      '{{product_category}}',
-      '{{product_section}}',
-      '{{product_collection}}',
-      '{{product_param_name}}',
-      '{{product_offer_param}}',
-      '{{product_offer}}',
-    );
-    $clearTable->clear();*/
+    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
+    {
+      $clearTable = new ClearTable($this->logger);
+      $clearTable->clear = true;
+      $clearTable->clearTables = array(
+        '{{product}}',
+        '{{product_assignment}}',
+        '{{product_param}}',
+        //'{{product_param_variant}}',
+        '{{product_tree_assignment}}',
+        //'{{product_year}}',
+        //'{{product_type}}',
+        //'{{product_category}}',
+        //'{{product_section}}',
+        //'{{product_collection}}',
+        //'{{product_param_name}}',
+        '{{product_offer_param}}',
+        '{{product_offer}}',
+        '{{association}}',
+        '{{product_common_association}}',
+        //'{{product_img}}',
+      );
+      $clearTable->clear();
+    }
 
     $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();

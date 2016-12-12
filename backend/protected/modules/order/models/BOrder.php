@@ -53,6 +53,7 @@ class BOrder extends BActiveRecord
     return array(
       'products' => array(self::HAS_MANY, 'BOrderProduct', 'order_id'),
       'user' => array(self::BELONGS_TO, 'BFrontendUser', 'user_id'),
+      'operator' => array(self::BELONGS_TO, 'BFrontendUser', 'operator_id'),
       'status' => array(self::BELONGS_TO, 'BOrderStatus', 'status_id'),
       'payment_type' => array(self::BELONGS_TO, 'BOrderPaymentType', 'payment_id'),
       'history' => array(self::HAS_MANY, 'BOrderStatusHistory', 'order_id'),
@@ -88,7 +89,8 @@ class BOrder extends BActiveRecord
       'order_comment' => 'Комментарий менеджера',
       'sum' => 'Стоимость заказа',
       'totalSum' => 'Итого (с доставкой)',
-      'status_export' => 'Статус экспорта (1С)'
+      'status_export' => 'Статус экспорта (1С)',
+      'operatorCode' => 'Код оператора'
     ));
   }
 
@@ -166,6 +168,15 @@ class BOrder extends BActiveRecord
     return $this->delivery->delivery_price;
   }
 
+  public function getOperatorCode()
+  {
+    if( isset($this->operator) )
+    {
+      return $this->operator->callcenter_operator_id;
+    }
+
+    return '';
+  }
 
   /**
    * @param CDbCriteria $criteria

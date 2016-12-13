@@ -87,11 +87,9 @@
       <a href="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2508/*https://market.yandex.ru/shop/98015/reviews"><img src="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2507/*https://grade.market.yandex.ru/?id=98015&action=image&size=2" border="0" width="150" height="101" alt="Читайте отзывы покупателей и оценивайте качество магазина на Яндекс.Маркете" /></a>
     </div>
     <!--noindex-->
-    <p>Вся представленная на сайте информация, касающаяся товаров и обслуживания, носит информационный характер и не является публичной офертой, определяемой положениями ст. 437 (2) ГК РФ.</p>
-    <p>Использование сервисов сайта и все активные действия пользователя на сайте sportiv. ru регулируются пользовательским соглашением между посетителем сайта и ООО "Велотрек".</p>
-    <p>При републикации ссылка на sportiv. ru обязательна.</p>
+    <?php echo $this->textBlock('soglashenie_footer')?>
     <!--/noindex-->
-    <p>ООО «Велотрек». Юр. адрес: 111024, г. Москва, ул. Авиамоторная, д. 50, стр. 2, помещ. XIV, к. 50. ОГРН 1147746545825</p>
+    <?php echo $this->textBlock('address_footer')?>
   </div>
 
   <div class="main-menu only-mobile">

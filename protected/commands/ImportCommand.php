@@ -131,13 +131,16 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importOffersFromCsv()
   {
-    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{product_offer_param}}',
-      '{{product_offer}}',
-    );
-    $clearTable->clear();
+    if( $this->confirm('Вы желаете предварительно очистить таблицы product_offer_param и product_offer?', false) )
+    {
+      $clearTable = new ClearTable($this->logger);
+      $clearTable->clear = true;
+      $clearTable->clearTables = array(
+        '{{product_offer_param}}',
+        '{{product_offer}}',
+      );
+      $clearTable->clear();
+    }
 
     $import = new ImportManager(new  ImportOffersFromCsv($this->logger));
     $import->run();

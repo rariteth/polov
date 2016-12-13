@@ -48,7 +48,7 @@
                 <div class="product-card--sizes js-size-toggler">
                   <?php foreach($model->getOffers(false) as $offer) { ?>
                     <?php if( empty($offer->getShortName()) ) continue;?>
-                    <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size';?>
+                    <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size allowedBuy';?>
                     <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
                   <?php } ?>
                 </div>
@@ -77,7 +77,7 @@
                   </div>
 
                   <?php if($model->isAvailable()) { ?>
-                  <?php $this->renderPartial('one/price_block/_purchase_options', $_data_) ?>
+                    <?php $this->renderPartial('one/price_block/_purchase_options', $_data_) ?>
                   <?php } ?>
 
                 </div>

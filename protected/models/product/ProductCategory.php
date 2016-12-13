@@ -42,6 +42,7 @@ class ProductCategory extends FActiveRecord
     5 => 'position_equipment',
     4 => 'position_accessories',
     6 => 'position_repair_parts',
+    7 => 'position_cardio',
   );
 
   public function behaviors()

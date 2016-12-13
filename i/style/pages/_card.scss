@@ -286,6 +286,14 @@
         content: 'Закрыть';
       }
     }
+
+    @media only screen and (max-width: $mobile-width) {
+      display: none;
+
+      + .btn {
+        margin-top: 0;
+      }
+    }
   }
 
   .compare-btn {

@@ -328,7 +328,7 @@ class Arr
         }
         else
         {
-          if( !isset($data[$rowIndex][$columnIndex]) )
+          if( isset($data[$rowIndex][$columnIndex]) )
           {
             if( !in_array($data[$rowIndex][$columnIndex], $merged[$columnIndex]) )
             {

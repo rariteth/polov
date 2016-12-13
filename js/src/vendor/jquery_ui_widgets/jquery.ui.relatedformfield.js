@@ -98,7 +98,7 @@
     });
   },
 
-  _getSelectorByName : function(name){
+  _getSelectorByName : function(name) {
     return '[name=' + name.replace('[', '\\[').replace(']', '\\]') + ']';
   },
 
@@ -106,8 +106,7 @@
     return this.element.find(this._getSelectorByName(name));
   },
 
-  _checkRule : function(rule)
-  {
+  _checkRule : function(rule) {
     switch (rule.action)
     {
       case 'show':
@@ -168,8 +167,7 @@
     }
   },
 
-  _checkValues : function(selector, values)
-  {
+  _checkValues : function(selector, values) {
     var value = this._getValue(selector);
 
     for(i in values)

@@ -818,20 +818,29 @@
   // ------------------------
 
   $('body').on('changeCardSize', function(event, sender, shopElement, type) {
+
+/*    console.log(event);
+    console.log(sender);
+    console.log(shopElement);
+    console.log(type);*/
+
     var $panel = shopElement.closest('.tabs-panel');
 
-    if( sender.hasClass('disabled') ) {
-      $panel.find('.js-card-buttons-block').hide();
-      $panel.find('.js-not-available-block').show();
-      $panel.find('.js-wait-incoming-block').show();
+    if( sender.hasClass('allowedBuy') )
+    {
+      $('.js-not-available-block').hide();
+      $('.js-wait-incoming-block').hide();
+      $('.js-card-buttons-block').show();
+      //$('.js-card-basket-button:not(.add-through-popup-basket)').hide();
+      //$('.js-card-basket-button.add-through-popup-basket').show();
     }
-    else {
-      $panel.find('.js-card-buttons-block').show();
-      $panel.find('.js-not-available-block').hide();
-      $panel.find('.js-wait-incoming-block').hide();
-
-      $panel.find('.js-card-basket-button.add-through-popup-basket').hide();
-      $panel.find('.js-card-basket-button:not(.add-through-popup-basket)').show();
+    else if( !sender.hasClass('allowedBuy') )
+    {
+      $('.js-not-available-block').show();
+      $('.js-wait-incoming-block').show();
+      $('.js-card-buttons-block').hide();
+      //$('.js-card-basket-button:not(.add-through-popup-basket)').show();
+      //$('.js-card-basket-button.add-through-popup-basket').hide();
     }
 
     if ( shopElement.hasClass('disabled') ) {

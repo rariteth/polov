@@ -831,16 +831,16 @@
       $('.js-not-available-block').hide();
       $('.js-wait-incoming-block').hide();
       $('.js-card-buttons-block').show();
-      //$('.js-card-basket-button:not(.add-through-popup-basket)').hide();
-      //$('.js-card-basket-button.add-through-popup-basket').show();
+      $('.js-card-basket-button:not(.add-through-popup-basket)').show();
+      $('.js-card-basket-button.add-through-popup-basket').hide();
     }
     else if( !sender.hasClass('allowedBuy') )
     {
       $('.js-not-available-block').show();
       $('.js-wait-incoming-block').show();
       $('.js-card-buttons-block').hide();
-      //$('.js-card-basket-button:not(.add-through-popup-basket)').show();
-      //$('.js-card-basket-button.add-through-popup-basket').hide();
+      $('.js-card-basket-button:not(.add-through-popup-basket)').hide();
+      $('.js-card-basket-button.add-through-popup-basket').show();
     }
 
     if ( shopElement.hasClass('disabled') ) {

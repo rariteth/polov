@@ -24,6 +24,7 @@ $this->widget('BGridView', array(
       'htmlOptions' => array('class' => 'span3')
     ),
 
+    array('name' => 'operatorCode', 'filter' => false),
     array('name' => 'email', 'filter' => false),
     array('name' => 'phone', 'filter' => false),
 

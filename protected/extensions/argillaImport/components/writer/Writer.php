@@ -69,7 +69,11 @@ class Writer extends AbstractWriter
     $this->productUpdater->loadLegacyData();
 
     // генерация урлов только для новых продуктов
-    $this->generateUrl($data);
+    if( isset($this->urlMap) )
+    {
+      $this->urlMap->buildUrlMap($this->legacyProducts);
+      $this->generateUrl($data);
+    }
 
     return $data;
   }
@@ -132,8 +136,6 @@ class Writer extends AbstractWriter
     $criteria->addInCondition($this->config->getUniqueAttribute(), $uniqueIndexList);
 
     $this->legacyProducts = Arr::indexBy($this->daoProduct->getProductsWithoutModifications($criteria), $this->config->getUniqueAttribute());
-
-    $this->urlMap->buildUrlMap($this->legacyProducts);
   }
 
   protected function refreshRemainders(array $itemData)

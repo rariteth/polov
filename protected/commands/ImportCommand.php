@@ -180,8 +180,11 @@ class ImportCommand extends AbstractImportCommand
     $import = new ImportManager(new ImportAssociation($this->logger));
     $import->run();
 
-    Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 0')->execute();
-    Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 1 WHERE id IN (SELECT src_id FROM `{{association}}` WHERE dst = "BGift")')->execute();
+    if( $this->confirm('Вы желаете проставить флажки подаркам?', false) )
+    {
+      Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 0')->execute();
+      Yii::app()->db->schema->commandBuilder->createSqlCommand('UPDATE `{{product}}` SET gift = 1 WHERE id IN (SELECT src_id FROM `{{association}}` WHERE dst = "BGift")')->execute();
+    }
   }
 
   protected function importOrders()

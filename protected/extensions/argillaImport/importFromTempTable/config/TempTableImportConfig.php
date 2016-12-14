@@ -66,12 +66,11 @@ class TempTableImportConfig extends AbstractImportConfig
     $writerConfig->addAllowedUpdateAttribute('name_market');
     $writerConfig->addAllowedUpdateAttribute('name_full');
 
-    $writerConfig->addAllowedUpdateAttribute('novelty');
-    $writerConfig->addAllowedUpdateAttribute('hit');
-    $writerConfig->addAllowedUpdateAttribute('sale');
-    $writerConfig->addAllowedUpdateAttribute('action');
-    $writerConfig->addAllowedUpdateAttribute('gift');
-
+    //$writerConfig->addAllowedUpdateAttribute('novelty');
+    //$writerConfig->addAllowedUpdateAttribute('hit');
+    //$writerConfig->addAllowedUpdateAttribute('sale');
+    //$writerConfig->addAllowedUpdateAttribute('action');
+    //$writerConfig->addAllowedUpdateAttribute('gift');
 
     $offerWriterConfig = new ProductWriterConfig();
     $offerWriterConfig->addAllowedUpdateAttribute('name');

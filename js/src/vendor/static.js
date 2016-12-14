@@ -34,6 +34,8 @@ var CALLBACKS = {
   /** Товар добавлен в корзину */
   eventBasketAddProduct: function(data) {
     dataLayer.push({event: 'eventBasketAddProduct'});
+    yaCounter27879012.reachGoal('OrderClick');
+    ga('send', 'event', 'Товары', 'Добавил');
   },
 
   /** Купить в 1 клик. Вызов */
@@ -60,10 +62,15 @@ var CALLBACKS = {
   /** Бронирование товара */
   eventBooking: function(data) {
     dataLayer.push({event: 'eventBooking'});
+    yaCounter27879012.reachGoal('Bron');
+    ga('send', 'event', 'Карточка товара', 'Забронировал');
   },
 
+  /** Оформить заказ **/
   eventOrderSubmit: function(data) {
     dataLayer.push({event: 'eventOrderSubmit'});
+    yaCounter27879012.reachGoal('OrderSend');
+    ga('send', 'event', 'Корзина', 'Заказал');
   }
 
 };

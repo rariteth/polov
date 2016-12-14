@@ -16,47 +16,24 @@ class ProductAssignmentContentBehavior extends CBehavior
   {
     $criteria = new CDbCriteria();
     $criteria->addCondition('visible = 1 and location = :location');
-    $criteria->params = [':location' => $location];
+    $params = [':location' => $location];
 
-    $data = Yii::app()->db->commandBuilder->createFindCommand('{{product_assignment_content}}', $criteria)->queryAll(true, $criteria->params);
+    $criteria->addCondition('section_id = 0 OR section_id = :section');
+    $params[':section'] = isset($section->id) ? $section->id : 0;
 
-    $text = null;
-    foreach($data as $row)
-    {
-      if(!empty($text['collection_id']))
-      {
-        continue;
-      }
+    $criteria->addCondition('type_id = 0 OR type_id = :type');
+    $params[':type'] = isset($type->id) ? $type->id : 0;
 
-      if(!empty($row['collection_id']) && !empty($collection->id) && $row['collection_id'] == $collection->id)
-      {
-        $text = $row;
-        continue;
-      }
+    $criteria->addCondition('collection_id = 0 OR collection_id = :collection');
+    $params[':collection'] = isset($collection->id) ? $collection->id : 0;
 
-      if(!empty($text['type_id']))
-      {
-        continue;
-      }
+    $criteria->order = 'collection_id DESC, type_id DESC, section_id DESC';
+    $criteria->params = $params;
 
-      if(!empty($row['type_id']) && !empty($type->id) && $row['type_id'] == $type->id)
-      {
-        $text = $row;
-        continue;
-      }
+    $data = Yii::app()->db->commandBuilder
+      ->createFindCommand('{{product_assignment_content}}', $criteria)
+      ->queryAll(true, $criteria->params);
 
-      if(!empty($text['section_id']) && !empty($section->id) && $row['section_id'] == $section->id)
-      {
-        continue;
-      }
-
-      if(!empty($row['section_id']))
-      {
-        $text = $row;
-        continue;
-      }
-    }
-
-    return $text === null ? null : $text['content'];
+    return empty($data) ? null : reset($data)['content'];
   }
 }

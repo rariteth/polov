@@ -14,63 +14,63 @@ var CALLBACKS = {
   eventCallbackShow: function(data) {
     dataLayer.push({event: 'eventCallbackShow'});
     yaCounter27879012.reachGoal('CallOpen');
-    ga('send', 'event', 'Заказ звонка', 'Вызов');
+    //ga('send', 'event', 'Заказ звонка', 'Вызов');
   },
 
   /** Popup заказа обратного звонка. Отправка данных. */
   eventCallbackSend: function(data) {
     dataLayer.push({event: 'eventCallbackSend'});
     yaCounter27879012.reachGoal('CallSend');
-    ga('send', 'event', 'Заказ звонка', 'Отправил');
+    //ga('send', 'event', 'Заказ звонка', 'Отправил');
   },
 
   /** Popup заказа обратного звонка. Закрытие попапа. */
   eventCallbackClose: function(data) {
     dataLayer.push({event: 'eventCallbackClose'});
     yaCounter27879012.reachGoal('CallClose');
-    ga('send', 'event', 'Заказ звонка', 'Закрыл');
+    //ga('send', 'event', 'Заказ звонка', 'Закрыл');
   },
 
   /** Товар добавлен в корзину */
   eventBasketAddProduct: function(data) {
     dataLayer.push({event: 'eventBasketAddProduct'});
     yaCounter27879012.reachGoal('OrderClick');
-    ga('send', 'event', 'Товары', 'Добавил');
+    //ga('send', 'event', 'Товары', 'Добавил');
   },
 
   /** Купить в 1 клик. Вызов */
   eventBuyOneClickShow: function(data) {
     dataLayer.push({event: 'eventBuyOneClickShow'});
     yaCounter27879012.reachGoal('OneClickOpen');
-    ga('send', 'event', 'Купить в 1 клик', 'Вызов');
+    //ga('send', 'event', 'Купить в 1 клик', 'Вызов');
   },
 
   /** Купить в 1 клик. Отправка */
   eventBuyOneClickSend: function(data) {
     dataLayer.push({event: 'eventBuyOneClickSend'});
     yaCounter27879012.reachGoal('OneClickClose');
-    ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
+    //ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
   },
 
   /** Купить в 1 клик. Закрытие */
   eventBuyOneClickClose: function(data) {
     dataLayer.push({event: 'eventBuyOneClickClose'});
     yaCounter27879012.reachGoal('OneClickSend');
-    ga('send', 'event', 'Купить в 1 клик', 'Отправил');
+    //ga('send', 'event', 'Купить в 1 клик', 'Отправил');
   },
 
   /** Бронирование товара */
   eventBooking: function(data) {
     dataLayer.push({event: 'eventBooking'});
     yaCounter27879012.reachGoal('Bron');
-    ga('send', 'event', 'Карточка товара', 'Забронировал');
+    //ga('send', 'event', 'Карточка товара', 'Забронировал');
   },
 
   /** Оформить заказ **/
   eventOrderSubmit: function(data) {
     dataLayer.push({event: 'eventOrderSubmit'});
     yaCounter27879012.reachGoal('OrderSend');
-    ga('send', 'event', 'Корзина', 'Заказал');
+    //ga('send', 'event', 'Корзина', 'Заказал');
   }
 
 };

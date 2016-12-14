@@ -94,10 +94,22 @@ class ProductOfferParametersBehavior extends CModelBehavior
       }
     }
 
-    if( $sizeProducerWinter = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER), 'variant_name') )
+    if( $sizeProducerActiveRest = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_ACTIVE_REST), 'variant_name') )
     {
-      $name[0] = $sizeProducerWinter;
+      $name[0] = $sizeProducerActiveRest;
     }
+
+    if( empty($name[0]) )
+    {
+      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST), 'variant_name');
+    }
+    else
+    {
+      $name[2] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST), 'variant_name');
+    }
+
+    if( isset($name[2]) && $name[2] == $name[0] )
+      unset($name[2]);
 
     return $name;
   }

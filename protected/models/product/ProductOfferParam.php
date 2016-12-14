@@ -25,5 +25,8 @@ class ProductOfferParam extends FActiveRecord
 
   const HEIGHT_TO_BIKES_OFFER = 308;
 
-  const SIZE_PRODUCER_WINTER_OFFER = 313;
+  const SIZE_PRODUCER_ACTIVE_REST = 320; // Размер_производителя активный отдых
+
+  const SIZE_UNIVERSAL_ACTIVE_REST = 322; // Размер_универсал активный отдых
+
 }

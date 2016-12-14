@@ -328,9 +328,12 @@ class Arr
         }
         else
         {
-          if( !in_array($data[$rowIndex][$columnIndex], $merged[$columnIndex]) )
+          if( isset($data[$rowIndex][$columnIndex]) )
           {
-            $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+            if( !in_array($data[$rowIndex][$columnIndex], $merged[$columnIndex]) )
+            {
+              $merged[$columnIndex][$rowIndex] = $data[$rowIndex][$columnIndex];
+            }
           }
         }
       }

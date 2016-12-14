@@ -219,7 +219,7 @@ class Product extends FActiveRecord
   public function hasSizeParameters($filterNotAvailable = true)
   {
     foreach($this->getOffers($filterNotAvailable) as $offer)
-      foreach(array(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_WINTER_OFFER) as $id)
+      foreach(array(ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER, ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST, ProductOfferParam::SIZE_PRODUCER_ACTIVE_REST) as $id)
         if( ($parameter = $offer->getParameter($id)) && !empty($parameter['variant_name']) )
           return true;
 

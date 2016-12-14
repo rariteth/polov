@@ -44,7 +44,9 @@
         </td>
         <td>
           <?php if( $details['shopsAvailableAmount'] > 0 ) {?>
-            <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size'));?>
+            <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size allowedBuy'));?>
+          <?php } else if( $details['allWarehousesAvailableAmount'] > 0 ) {?>
+            <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size disabled allowedBuy'));?>
           <?php } else {?>
             <?php echo ViewHelper::getOfferElement($offer, array('class' => 'size disabled'));?>
           <?php }?>

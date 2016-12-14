@@ -280,6 +280,7 @@ class FBasket extends FCollectionUI
 
       var classSubmitButton = '{$this->classSubmitFastOrderButton}';
       $('.' + classSubmitButton).data(data);
+      window.CALLBACKS.eventBuyOneClickShow();
     });");
   }
 
@@ -289,6 +290,7 @@ class FBasket extends FCollectionUI
       e.preventDefault();
       var target = $('#{$this->fastOrderFormPopupId}');
       $.overlayLoader(false, target);
+      window.CALLBACKS.eventBuyOneClickClose();
     });");
   }
 

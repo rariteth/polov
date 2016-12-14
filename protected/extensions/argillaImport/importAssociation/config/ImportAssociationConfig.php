@@ -26,7 +26,7 @@ class ImportAssociationConfig extends AbstractImportConfig
   public function createWriterConfig()
   {
     $writerConfig = new ProductWriterConfig();
-    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUniqueAttribute('src_id');
 
     return $writerConfig;
   }

@@ -13,22 +13,22 @@ var CALLBACKS = {
   /** Заказ обратного звонка. Вызов. */
   eventCallbackShow: function(data) {
     dataLayer.push({event: 'eventCallbackShow'});
-    ga('send', 'event', 'Заказ звонка', 'Вызов');
     yaCounter27879012.reachGoal('CallOpen');
+    ga('send', 'event', 'Заказ звонка', 'Вызов');
   },
 
   /** Popup заказа обратного звонка. Отправка данных. */
   eventCallbackSend: function(data) {
     dataLayer.push({event: 'eventCallbackSend'});
-    ga('send', 'event', 'Заказ звонка', 'Отправил');
     yaCounter27879012.reachGoal('CallSend');
+    ga('send', 'event', 'Заказ звонка', 'Отправил');
   },
 
   /** Popup заказа обратного звонка. Закрытие попапа. */
   eventCallbackClose: function(data) {
     dataLayer.push({event: 'eventCallbackClose'});
-    ga('send', 'event', 'Заказ звонка', 'Закрыл');
     yaCounter27879012.reachGoal('CallClose');
+    ga('send', 'event', 'Заказ звонка', 'Закрыл');
   },
 
   /** Товар добавлен в корзину */
@@ -39,22 +39,22 @@ var CALLBACKS = {
   /** Купить в 1 клик. Вызов */
   eventBuyOneClickShow: function(data) {
     dataLayer.push({event: 'eventBuyOneClickShow'});
-    ga('send', 'event', 'Купить в 1 клик', 'Вызов');
     yaCounter27879012.reachGoal('OneClickOpen');
+    ga('send', 'event', 'Купить в 1 клик', 'Вызов');
   },
 
   /** Купить в 1 клик. Отправка */
   eventBuyOneClickSend: function(data) {
     dataLayer.push({event: 'eventBuyOneClickSend'});
-    ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
     yaCounter27879012.reachGoal('OneClickClose');
+    ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
   },
 
   /** Купить в 1 клик. Закрытие */
   eventBuyOneClickClose: function(data) {
     dataLayer.push({event: 'eventBuyOneClickClose'});
-    ga('send', 'event', 'Купить в 1 клик', 'Отправил');
     yaCounter27879012.reachGoal('OneClickSend');
+    ga('send', 'event', 'Купить в 1 клик', 'Отправил');
   },
 
   /** Бронирование товара */

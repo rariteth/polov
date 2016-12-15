@@ -73,8 +73,8 @@ var CALLBACKS = {
   eventBuyOneClickSend: function(data) {
     try {
       dataLayer.push({event: 'eventBuyOneClickSend'});
-      yaCounter27879012.reachGoal('OneClickClose');
-      ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
+      yaCounter27879012.reachGoal('OneClickSend');
+      ga('send', 'event', 'Купить в 1 клик', 'Отправил');
     } catch (error) {
       console.log(error);
     }
@@ -84,8 +84,8 @@ var CALLBACKS = {
   eventBuyOneClickClose: function(data) {
     try {
       dataLayer.push({event: 'eventBuyOneClickClose'});
-      yaCounter27879012.reachGoal('OneClickSend');
-      ga('send', 'event', 'Купить в 1 клик', 'Отправил');
+      yaCounter27879012.reachGoal('OneClickClose');
+      ga('send', 'event', 'Купить в 1 клик', 'Закрыл');
     } catch (error) {
       console.log(error);
     }

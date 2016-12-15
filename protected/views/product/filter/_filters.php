@@ -10,7 +10,7 @@
   <span class="popup--close mobile-filters-close js-mobile-filters-close"></span>
 
   <?php echo $filter->render->begin() ?>
-  <?php $filter->render->setSubmitType(FilterRender::LIST_VIEW_SUBMIT_TYPE) ?>
+  <?php $filter->render->setSubmitType(FilterRender::HISTORY_SUBMIT_TYPE) ?>
 
   <div class="normal-m">
     <?php if( $items = $filter->getSelectedItems() ) { ?>

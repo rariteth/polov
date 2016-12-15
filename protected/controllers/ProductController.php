@@ -200,6 +200,11 @@ class ProductController extends FController
     $criteria->compare('a.section_id', ProductSection::BIKES_ID);
     $this->setFilter(ProductFilterBehavior::SELECTION_FILTER_KEY);
 
+    if( Yii::app()->request->isPostRequest && Yii::app()->request->getPost(ProductFilterBehavior::SELECTION_FILTER_KEY, ['submit'])['submit'] == 1 )
+    {
+      Yii::app()->request->redirect($this->getCurrentUrl());
+    }
+
     $model = new stdClass();
     $model->name = 'Подбор велосипеда';
 

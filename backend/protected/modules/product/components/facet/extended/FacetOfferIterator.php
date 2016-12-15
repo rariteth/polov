@@ -18,6 +18,7 @@ class FacetOfferIterator extends FacetParameterIterator
     $criteria->join = 'JOIN '.Yii::app()->db->schema->quoteTableName($this->productOfferTable).' AS o ON o.id = t.offer_id';
     $criteria->join .= ' LEFT OUTER JOIN '.Yii::app()->db->schema->quoteTableName($this->parameterVariantTable).' AS v ON v.id = t.variant_id';
     $criteria->addInCondition('t.param_id', $parameterList);
+    $criteria->compare('dump', 1);
 
     if( !is_null($productIdList) )
       $criteria->addInCondition('o.product_id', $productIdList);

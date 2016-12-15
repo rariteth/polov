@@ -36,10 +36,14 @@
       <?php if( ($parameter = $data->getParameterByKey('product_features')) && ($values = $parameter->getValues()) ) { ?>
       <div class="vertical-group product-details--description">
         <?php foreach(array_slice($values, 0, 5) as $variant) { ?>
-        <p><?php echo $variant->name?></p>
+          <p><?php echo $variant->name?></p>
         <?php } ?>
       </div>
-      <?php } ?>
+      <?php } else { ?>
+        <div class="vertical-group product-details--description">
+          <?php echo $data->notice?>
+        </div>
+      <?php }?>
 
       <?php if( $features = $data->getFeatures() ) { ?>
       <div class="product-details--features">

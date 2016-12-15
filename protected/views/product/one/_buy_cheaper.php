@@ -14,7 +14,7 @@
   <div class="cheaper-popup">
     <span class="cheaper-popup--close"></span>
 
-    <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот велосипед дешевле!</div>
+    <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот товар дешевле!</div>
     <div class="s16 m15">
       Подробная информация<br>
       у наших консультантов.

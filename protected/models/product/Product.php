@@ -55,7 +55,7 @@
  *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
- * @mixin ProductDiscountPriceBehavior
+ * @mixin ProductPriceWithPromoCodeBehavior
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
@@ -95,7 +95,7 @@ class Product extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'price' => array('class' => 'ProductDiscountPriceBehavior'),
+      'price' => array('class' => 'ProductPriceWithPromoCodeBehavior'),
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
       'productParametersBehavior' => array('class' => 'ProductParametersBehavior'),
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),

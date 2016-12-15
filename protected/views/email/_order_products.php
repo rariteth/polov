@@ -48,22 +48,6 @@
       <tr class="spacer"><td colspan="4" style="padding: 4px;"></td></tr>
     <?php }?>
 
-    <?php if( $order->getDiscount() ) {?>
-      <tr class="product total" style="background: white;">
-        <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
-        <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-            Скидка:
-          </div>
-        </td>
-        <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-            <?php echo PriceHelper::price($order->getDiscount())?>
-          </div>
-        </td>
-      </tr>
-    <?php }?>
-
     <?php if( $order->getDelivery()->isShow() ) {?>
       <tr class="product total" style="background: white;">
         <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>

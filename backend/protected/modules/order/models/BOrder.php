@@ -66,7 +66,7 @@ class BOrder extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name', 'required'),
+      //array('name', 'required'),
       array('email', 'email'),
       array('comment, phone', 'safe'),
       array('status_id', 'numerical', 'integerOnly' => true),

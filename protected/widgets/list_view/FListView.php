@@ -32,6 +32,8 @@ class FListView extends CListView
 
   public $productDummy;
 
+  public $containerTag = 'div';
+
   public function renderPager()
   {
     if( !$this->enablePagination )
@@ -41,17 +43,13 @@ class FListView extends CListView
     {
       $pager = $this->pager;
       if( isset($pager['class']) )
-        $class = Arr::cut($pager, 'class');
+        $pagerClassName = Arr::cut($pager, 'class');
     }
 
     $pager['pages'] = $this->dataProvider->getPagination();
+    $isRenderWrapper = $pager['pages']->pageCount > 1;
 
-    if( $pager['pages']->pageCount <= 1 )
-      return;
-
-    echo '<div class="'.$this->pagerCssClass.'">';
-    $this->widget($class, $pager);
-    echo '</div>';
+    $this->renderWidget($isRenderWrapper, $pagerClassName, $pager);
   }
 
   public function renderSorter()
@@ -145,5 +143,16 @@ class FListView extends CListView
       return ($this->viewData['index'] + 1) % $this->columnsCount == 0 ? 'last' : '';
     else
       return '';
+  }
+
+  protected function renderWidget($isRenderWrapper, $widgetClassName, $pager)
+  {
+    if( $isRenderWrapper && $this->containerTag )
+      echo CHtml::openTag($this->containerTag, ['class' => $this->pagerCssClass]);
+
+    $this->widget($widgetClassName, $pager);
+
+    if( $isRenderWrapper && $this->containerTag )
+      echo CHtml::closeTag($this->containerTag);
   }
 }

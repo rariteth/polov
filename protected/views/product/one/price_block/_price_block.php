@@ -120,7 +120,7 @@
                           </div>
                         </div>
 
-                        <?php echo $model->partition->text_delivery_card?>
+                        <?php if( ($model->isBike() && !$model->special_price) || !$model->isBike() ) echo $model->partition->text_delivery_card?>
                         <?php /*
                         <div class="item">
                           <div class="item--icon">

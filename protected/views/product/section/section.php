@@ -3,7 +3,7 @@
  * @var ProductController $this
  * @var ProductType[] $types
  * @var Showcase $showcase
- * @var Tag[] $catalogTags
+ * @var array $catalogTagsMenu
  * @var array $_data_
  * @var array $typeMenu
  * @var Banner[] $banners
@@ -96,14 +96,14 @@
   </div>
 <?php } ?>
 
-<?php if( !empty($catalogTags) ) {?>
+<?php if( !empty($catalogTagsMenu) ) {?>
   <div class="wrapper mobile-m0 mobile-toggler js-mobile-toggler top-normal-m normal-p">
     <div class="h3 bb normal-m mobile-m0 mobile-toggler--caption">Часто спрашиваемые</div>
 
     <div class="mobile-toggler--body">
       <div class="category-details--links">
-        <?php foreach($catalogTags as $tag) {?>
-          <a href="<?php echo $this->createUrl('product/tag', array('url' => $tag->url));?>"><?php echo $tag->name;?></a>
+        <?php foreach($catalogTagsMenu as $name => $url) {?>
+          <a href="<?php echo $url;?>"><?php echo $name;?></a>
         <?php }?>
       </div>
     </div>

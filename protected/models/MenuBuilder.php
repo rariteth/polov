@@ -352,6 +352,35 @@ class MenuBuilder
     return $menu;
   }
 
+  public function createTagMenu(&$productIcons, $partition, $selectionTags)
+  {
+    $menu = $this->createFirstPartMenu($productIcons, $partition->url);
+
+    foreach($selectionTags as $tag)
+    {
+      $menu[$tag->name] = Yii::app()->controller->createUrl('product/tag', ['url' => $tag->url]);
+    }
+
+    return $menu;
+  }
+
+  private function createFirstPartMenu(&$productIcons, $partitionUrl)
+  {
+    $iconsIdList = [
+      'hit-prodazh',
+      'novinka',
+      'rasprodazha'
+    ];
+
+    $menu = [];
+    foreach($iconsIdList as $iconId)
+    {
+      $menu[$productIcons[$iconId]['label']] = Yii::app()->controller->createUrl('product/icon', ['partition' => $partitionUrl, 'icon' => $iconId]);
+    }
+
+    return $menu;
+  }
+
   private function buildPartitionItem($item)
   {
     return array(

@@ -3,7 +3,7 @@
  * @var ProductController $this
  * @var ProductType[] $types
  * @var FActiveDataProvider $actionDataProvider
- * @var Tag[] $selectionTags
+ * @var array $selectionTagsMenu
  * @var array $_data_
  * @var array $typeMenu
  * @var Banner[] $banners
@@ -25,7 +25,7 @@
           <?php } ?>
         </div>
       <?php } ?>
-      <?php $this->renderSelectionBlock(array('selectionTags' => $selectionTags))?>
+      <?php $this->renderSelectionBlock(['selectionTagsMenu' => $selectionTagsMenu])?>
     </div>
   </div>
 <?php } else {?>

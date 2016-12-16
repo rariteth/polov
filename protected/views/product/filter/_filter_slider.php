@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="filter-item<?php echo $element->key == 'price' ? ' always-visible' : ' collapsed'?>">
+<div class="filter-item<?php echo $element->key == 'price' || $element->isSelected() ? ' always-visible' : ' collapsed'?>">
   <div class="filter-caption">
 
     <span>

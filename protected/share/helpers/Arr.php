@@ -394,7 +394,7 @@ class Arr
     {
       if( isset($b[$key]) )
       {
-        $result[$key] = implode($elementDelimiter, array($value, $b[$key]));
+        $result[$key] = implode($elementDelimiter, [$value, $b[$key]]);
       }
     }
 

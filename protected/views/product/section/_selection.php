@@ -71,7 +71,8 @@
                   var key = '<?php echo $element->key?>';
                   $('#filter-<?php echo $element->key?>-slider').filterSlider({
                     'easing' : true,
-                    'ranges' :  <?php echo json_encode($element)?>,
+                    'ranges' : <?php echo json_encode($element)?>,
+                    'tooltipDelay' : 30000,
                     'controls' : {
                       hiddenInput    : '#filter-'+key+'-input',
                       minInput       : '#filter-'+key+'-min',

@@ -149,6 +149,10 @@ class BTagWidget extends CWidget
 
     foreach($this->tagItemList as $item)
     {
+      // Пропускаем отключенные теги
+      if( is_null($item->tag) )
+        continue;
+
       echo CHtml::tag('span', array('class' => ''), $item->tag->name);
       echo '&nbsp;';
       echo CHtml::link('', '#', array(

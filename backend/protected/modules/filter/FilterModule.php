@@ -9,6 +9,10 @@ class FilterModule extends BModule
 
   protected function getExtraDirectoriesToImport()
   {
-    return ['backend.modules.filter.components.*'];
+    return [
+      'backend.modules.filter.components.*',
+      'backend.modules.product.models.*',
+      'backend.modules.banner.models.BPromoCode'
+    ];
   }
 }

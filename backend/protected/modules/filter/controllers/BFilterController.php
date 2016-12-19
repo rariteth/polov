@@ -11,7 +11,7 @@ class BFilterController extends BController
 
   public $modelClass = 'BFilterModel';
 
-  public $showInMenu = false;
+  public $showInMenu = true;
 
   public function actionCreate()
   {
@@ -23,5 +23,13 @@ class BFilterController extends BController
   public function actionSave($model)
   {
     $this->saveModels(array($model));
+  }
+
+  public function actionRefreshAll()
+  {
+    $filterManager = new BFilterManager();
+    $filterManager->refreshFilterAssociation();
+
+    Yii::app()->request->redirect('/backend/filter/filter');
   }
 }

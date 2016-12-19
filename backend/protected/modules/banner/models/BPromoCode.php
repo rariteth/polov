@@ -77,6 +77,14 @@ class BPromoCode extends BActiveRecord
     $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
+  protected function afterDelete()
+  {
+    parent::afterDelete();
+
+    $filterManager = new BFilterManager();
+    $filterManager->clearBySourceModel($this);
+  }
+
   /**
   * @param CDbCriteria $criteria
   *

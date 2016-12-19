@@ -1,7 +1,7 @@
 <?php
 /**
  * @var BController $this
- * @var BFilterModel $model
+ * @var FilterModel $model
  * @var BGridView $grid
  */
 ?>
@@ -45,11 +45,11 @@
             var description = descriptionArray.length > 0 ? descriptionArray.join(', ') : 'все';
             
            $.post(createUrl, {
-              'BFilterModel[query]': filterData,
-              'BFilterModel[destination]': 'BProduct',
-              'BFilterModel[source_id]': '{$model->id}',
-              'BFilterModel[source]': '".get_class($model)."',
-              'BFilterModel[description]': description
+              'FilterModel[query]': filterData,
+              'FilterModel[destination]': 'BProduct',
+              'FilterModel[source_id]': '{$model->id}',
+              'FilterModel[source]': '".get_class($model)."',
+              'FilterModel[description]': description
             });
           }"),
           'close' => true,

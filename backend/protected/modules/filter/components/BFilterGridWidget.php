@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('backend.modules.filter.models.BFilterModel');
+Yii::import('backend.modules.filter.models.FilterModel');
 /**
  * Class BFilterGridWidget
  */
@@ -39,7 +39,7 @@ class BFilterGridWidget extends CWidget
       $criteria->compare('source_id', $this->model->id);
       $criteria->compare('source', get_class($this->model));
       $criteria->compare('destination', $this->destination);
-      $this->filterList = BFilterModel::model()->findAll($criteria);
+      $this->filterList = FilterModel::model()->findAll($criteria);
     }
   }
 

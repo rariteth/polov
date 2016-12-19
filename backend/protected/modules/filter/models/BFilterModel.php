@@ -5,20 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
-/**
- * Class BFilterModel
- *
- * @property integer $id
- * @property string $description
- * @property string $source
- * @property string $source_id
- * @property string $destination
- * @property string $query
- * @property integer $exclude
- */
-class BFilterModel extends BActiveRecord
+class BFilterModel extends FilterModel
 {
+  use BackendActiveRecord;
+
   public function tableName()
   {
     return '{{filter}}';
@@ -31,15 +21,5 @@ class BFilterModel extends BActiveRecord
       ['source_id, exclude', 'numerical'],
       ['query', 'safe']
     ];
-  }
-
-  /**
-   * @return array
-   */
-  public function getFilterAttributes()
-  {
-    parse_str($this->query, $attributes);
-
-    return Arr::get($attributes, $this->destination, []);
   }
 }

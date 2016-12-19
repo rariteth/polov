@@ -17,15 +17,7 @@ class FActiveRecord extends CActiveRecord
     return $model->tableName();
   }
 
-  /**
-   * @param string $className
-   *
-   * @return FActiveRecord|CActiveRecord
-   */
-  public static function model($className = __CLASS__)
-  {
-    return parent::model(get_called_class());
-  }
+
 
   /**
    * @return string

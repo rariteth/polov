@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('backend.components.AssociationManager');
-Yii::import('backend.modules.filter.models.BFilterModel');
+Yii::import('backend.modules.filter.models.FilterModel');
 
 /**
  * Class BFilterManager
@@ -32,6 +32,52 @@ class BFilterManager
     $sourceModelName = get_class($sourceModel);
     $sourceId = $sourceModel->primaryKey;
 
+    $this->doAssociationBySource($sourceModelName, $sourceId, $destination);
+  }
+
+  public function clearBySourceModel(BActiveRecord $sourceModel)
+  {
+    try
+    {
+      $sourceModelName = get_class($sourceModel);
+      $sourceId = $sourceModel->primaryKey;
+
+      /**
+       * @var FilterModel[] $filters
+       */
+      $filters = FilterModel::model()->findAllByAttributes(['source' => $sourceModelName, 'source_id' => $sourceId]);
+
+      foreach($filters as $filter)
+      {
+        $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
+        $filter->delete();
+      }
+    }
+    catch(Exception $e)
+    {
+      throw $e;
+    }
+  }
+
+  public function refreshFilterAssociation()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = 'id, source, source_id, destination';
+    $criteria->distinct = true;
+
+    /**
+     * @var FilterModel[] $filters
+     */
+    $filters = FilterModel::model()->findAll($criteria);
+
+    foreach($filters as $filter)
+    {
+      $this->doAssociationBySource($filter->source, $filter->source_id, $filter->destination);
+    }
+  }
+
+  protected function doAssociationBySource($sourceModelName, $sourceId, $destination)
+  {
     try
     {
       $this->transaction->beginTransaction();
@@ -52,7 +98,7 @@ class BFilterManager
    * @param $sourceId
    * @param $destination
    *
-   * @return BFilterModel[]
+   * @return FilterModel[]
    */
   protected function getFilterList($sourceModelName, $sourceId, $destination)
   {
@@ -61,11 +107,11 @@ class BFilterManager
     $criteria->compare('source_id', $sourceId);
     $criteria->compare('destination', $destination);
 
-    return BFilterModel::model()->findAll($criteria);
+    return FilterModel::model()->findAll($criteria);
   }
 
   /**
-   * @param BFilterModel[] $filterList
+   * @param FilterModel[] $filterList
    *
    * @return array
    */

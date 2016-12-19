@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.dao.AbstractDao');
+/**
+ * Class DaoProductImage
+ */
 class DaoProductImage extends AbstractDao
 {
   const PRODUCT_IMAGE_TABLE = '{{product_img}}';

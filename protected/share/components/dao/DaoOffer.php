@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.dao.AbstractDao');
+/**
+ * Class DaoOffer
+ */
 class DaoOffer extends AbstractDao
 {
   const OFFER_TABLE = '{{product_offer}}';

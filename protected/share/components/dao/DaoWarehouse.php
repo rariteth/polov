@@ -5,9 +5,11 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.dao.AbstractDao');
-
+Yii::import('frontend.share.components.ManyRecordInserter');
+/**
+ * Class DaoWarehouse
+ */
 class DaoWarehouse extends AbstractDao
 {
   const WAREHOUSE_TABLE = '{{warehouse}}';

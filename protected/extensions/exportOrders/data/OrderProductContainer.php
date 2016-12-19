@@ -28,6 +28,8 @@ class OrderProductContainer
     $this->sum = $productData['sum'];
     $this->count = $productData['count'];
 
+    if( isset($productData['external_id']) )
+      $this->id = $productData['external_id'];
   }
 
   public function setExtendedData($historyData)

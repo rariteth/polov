@@ -21,8 +21,10 @@ class FForm extends CForm
 
   public $inputElementClass = 'FFormInputElement';
 
-  public $activeForm = array('class' => 'CActiveForm',
-    'enableAjaxValidation' => true);
+  public $activeForm = [
+    'class' => 'CActiveForm',
+    'enableAjaxValidation' => true
+  ];
 
   public $ajaxSubmit = true;
 

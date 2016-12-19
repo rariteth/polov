@@ -90,12 +90,18 @@ class OrderDeliveryType extends FActiveRecord
     return $html;
   }
 
-  public function getChildrenForm()
+  public function getChildForm()
   {
-    if( empty($this->childrenItems) )
-      return '';
+    $output = '';
 
-    return Yii::app()->controller->widget('FormInputWidget', [
+    if( empty($this->childrenItems) )
+      return $output;
+
+    $name = get_class($this).'item[' + $this->id + ']';
+    $output = CHtml::radioButtonList($name, null, CHtml::listData($this->childrenItems, 'id', 'name'));
+
+    /*    $output .= '<div class="children-form" data-parent="'.$this->id.'">';
+    $output .= Yii::app()->controller->widget('FormInputWidget', [
       'attribute' => 'order_delivery_type_id',
       'model' => $this,
       'coreType' => 'radiolist',
@@ -106,6 +112,8 @@ class OrderDeliveryType extends FActiveRecord
       ],
       'elementItems' => $this->childrenItems,
     ], true);
-    //$html .= CHtml::radioButtonList('OrderDelivery[delivery_type_item_id][]', '', array('test' => 'test'));
+    $output .= '</div>';*/
+
+    return $output;
   }
 }

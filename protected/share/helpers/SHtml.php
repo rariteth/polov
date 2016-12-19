@@ -12,6 +12,7 @@ class SHtml extends CHtml
    * The model attribute value is used as the selection.
    * If the attribute has input error, the input field's CSS class will
    * be appended with {@link errorCss}.
+   *
    * @param CModel $model the data model
    * @param string $attribute the attribute
    * @param array $data value-label pairs used to generate the radio button list.
@@ -41,15 +42,18 @@ class SHtml extends CHtml
    * returned when the radio button is not checked. By default, this value is ''. Internally, a hidden field is
    * rendered so that when the radio button is not checked, we can still obtain the posted uncheck value.
    * If 'uncheckValue' is set as NULL, the hidden field will not be rendered.
+   *
    * @return string the generated radio button list
    * @see radioButtonList
    */
   public static function activeRadioButtonList($model, $attribute, $data, $htmlOptions = array())
   {
     static::resolveNameID($model, $attribute, $htmlOptions);
+
     $selection = static::resolveValue($model, $attribute);
     if( $model->hasErrors($attribute) )
       static::addErrorCss($htmlOptions);
+
     $name = $htmlOptions['name'];
     unset($htmlOptions['name']);
 
@@ -148,7 +152,7 @@ class SHtml extends CHtml
       $beginLabel = static::openTag('label', $labelOptions);
       $endLabel = static::closeTag('label');
 
-      if( $item = static::replace($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element) )
+      if( $item = static::buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element, $htmlOptions, $name) )
         $items[] = $item;
     }
     if( empty($container) )
@@ -157,7 +161,7 @@ class SHtml extends CHtml
       return static::tag($container, array('id' => $baseID), implode($separator, $items));
   }
 
-  protected static function replace($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element = null)
+  protected static function buildItem($template, $option, $beginLabel, $label, $labelTitle, $endLabel, $element = null, $htmlOptions = [])
   {
     $replace = [
       'input' => $option,
@@ -168,7 +172,7 @@ class SHtml extends CHtml
     ];
 
     if( is_callable($template) )
-      return call_user_func($template, $replace);
+      return call_user_func_array($template, [$replace, $element, $htmlOptions]);
     else
     {
       $out = ViewHelper::replace($template, $replace);

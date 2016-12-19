@@ -6,26 +6,24 @@ return array(
 
   'elements' => array(
 
+/*    'delivery_type_id' => array(
+      'type' => 'RadioListWithChildrenWidget',
+      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
+      'options' => [
+        'template' => '<div class="radio-field">{input}{label}{childForm}</div>',
+        'attributeValue' => 'id',
+        'attributeLabel' => 'label',
+        'separator' => '',
+      ],
+      'elementItems' => OrderDeliveryType::model()->regionScope()->findAll(),
+    ),*/
+
     'delivery_type_id' => array(
       'type' => 'radiolist',
       'separator' => '',
       'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
       'template' => '<div class="radio-field">{input}{label}</div>',
       'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),
-    ),
-
-    'delivery_type_item_id' => array(
-      'type' => 'FormInputWidget',
-      'visible' => true,
-      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
-
-      'coreType' => 'radiolist',
-      'options' => [
-        'template' => '<div class="radio-field">{input}{label}{childrenForm}</div>',
-        'attributeValue' => 'id',
-        'attributeLabel' => 'label'
-      ],
-      'elementItems' => OrderDeliveryType::model()->regionScope()->findAll(),
     ),
 
     'address' => array(
@@ -39,7 +37,7 @@ return array(
       'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
     ),
 
-/*    'rememberAddress' => array(
+/*  'rememberAddress' => array(
       'label' => Yii::t('template', 'Адрес доставки'),
       'type' => 'dropdownlist',
     ),

@@ -25,27 +25,48 @@ class OrderPayment extends FActiveRecord
 {
   const STATUS_SUCCESSFUL = 'successful';
 
+  public $childValue;
+
   public function behaviors()
   {
-    return array(
+    return [
       'paymentBehavior' => 'frontend.models.order.behaviors.AssistPaymentBehavior',
-    );
+    ];
   }
 
   public function rules()
   {
-    return array(
-      //array('payment_type_id', 'required'),
-      array('payment_type_id, system_payment_type_id', 'safe'),
-    );
+    return [
+      //['payment_type_id', 'required'],
+      //['childValue', 'required'],
+      ['payment_type_id, system_payment_type_id', 'safe'],
+      ['childValue', 'validateChildItem']
+    ];
+  }
+
+  public function validateChildItem($attribute)
+  {
+    if( empty($this->paymentType) )
+      return;
+
+    if( empty($this->paymentType->childrenItems) )
+      return;
+
+    if( empty($this->{$attribute}) )
+    {
+      $this->addError('childValue', 'Выберите дочерний элемент');
+      return false;
+    }
+
+    return true;
   }
 
   public function relations()
   {
-    return array(
+    return [
       'paymentType' => array(self::BELONGS_TO, 'OrderPaymentType', 'payment_type_id'),
       'systemPaymentType' => array(self::BELONGS_TO, 'PlatronPaymentType', 'system_payment_type_id'),
-    );
+    ];
   }
 
   public function isCredit()
@@ -66,10 +87,10 @@ class OrderPayment extends FActiveRecord
 
   public function attributeLabels()
   {
-    return CMap::mergeArray(parent::attributeLabels(), array(
+    return CMap::mergeArray(parent::attributeLabels(), [
       'payment_type_id' => 'Метод оплаты',
       'system_payment_type_id' => ''
-    ));
+    ]);
   }
 
   public function isPayed()

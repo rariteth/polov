@@ -16,6 +16,8 @@
  * @property string $notice
  * @property string $hint
  * @property bool $visible
+ *
+ * @property OrderPaymentTypeItem[] $childrenItems
  */
 class OrderPaymentType extends FActiveRecord
 {
@@ -58,6 +60,13 @@ class OrderPaymentType extends FActiveRecord
     return $this;
   }
 
+  public function relations()
+  {
+    return [
+      'childrenItems' => [self::HAS_MANY, 'OrderPaymentTypeItem', 'order_payment_type_id']
+    ];
+  }
+
   public function getLabel()
   {
     $html = '';
@@ -89,27 +98,12 @@ class OrderPaymentType extends FActiveRecord
     return $this->findAll($criteria);
   }
 
-  public function getChildrenForm()
+  public function getChildForm()
   {
-    $output = '';
-
     if( empty($this->childrenItems) )
-      return $output;
+      return '';
 
-    $e = CHtml::activeName($this, 'id');
-    $output .= '<div class="children-form" data-parent="'.$this->id.'">';
-    $output .= Yii::app()->controller->widget('FormInputWidget', [
-      'attribute' => 'order_delivery_type_id',
-      'model' => $this,
-      'coreType' => 'radiolist',
-      'options' => [
-        'template' => '<div class="radio-field">{input}{label}</div>',
-        'attributeValue' => 'id',
-        'attributeLabel' => 'name'
-      ],
-      'elementItems' => $this->childrenItems,
-    ], true);
-    $output .= '</div>';
+    $output = CHtml::radioButtonList('OrderPayment[childValue]', false, CHtml::listData($this->childrenItems, 'id', 'name'));
 
     return $output;
   }

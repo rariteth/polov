@@ -6,7 +6,7 @@
 ?>
 
 <div class="wrapper m15">
-  <h1 class="h1 bb" style="margin-top: 1rem">Интернет-магазин спортивных товаров</h1>
+  <?php ViewHelper::header('Сеть экспертных магазинов велосипедов и спортивных товаров', 'h1', ['class' => 'h1 bb', 'style' => 'margin-top: 1rem'])?>
 </div>
 
 <?php $this->renderPartial('_banners', $_data_)?>

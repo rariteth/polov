@@ -352,6 +352,50 @@ class MenuBuilder
     return $menu;
   }
 
+  public function createTagMenu(&$productIcons, $partition, $selectionTags)
+  {
+    $menu = $this->createFirstPartMenu($productIcons, $partition);
+
+    foreach($selectionTags as $tag)
+    {
+      $menu[$tag->name] = Yii::app()->controller->createUrl('product/tag', ['url' => $tag->url]);
+    }
+
+    return $menu;
+  }
+
+  private function createFirstPartMenu(&$productIcons, ProductPartition $partition)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $iconsIdList = [
+      'hit-prodazh',
+      'novinka',
+      'rasprodazha'
+    ];
+
+    $baseCriteria = new CDbCriteria();
+    $baseCriteria->distinct = true;
+    $baseCriteria->compare('a.partition_id', $partition->id);
+
+    $menu = [];
+    foreach($iconsIdList as $iconId)
+    {
+      $criteria = clone $baseCriteria;
+      $criteria->compare('product.'.$productIcons[$iconId]['condition'], 1);
+
+      // to-do: не оптимальный код, при оптимизации обратить внимание
+      if( $this->getAssignments($criteria) )
+        $menu[$productIcons[$iconId]['label']] = Yii::app()->controller->createUrl('product/icon', ['partition' => $partition->url, 'icon' => $iconId]);
+    }
+
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
   private function buildPartitionItem($item)
   {
     return array(

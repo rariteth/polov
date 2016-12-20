@@ -177,20 +177,21 @@ class ProductController extends FController
     $tags = Product::model()->getTagBySection($sectionModel->id);
     $catalogTags = Arr::filter($tags, 'catalog_visible', '1');
     $selectionTags = Arr::filter($tags, 'selection_visible', '1');
+    $selectionTagsMenu = $this->getMenuBuilder()->createTagMenu($this->productIcons, $partitionModel, $selectionTags);
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->renderSelectionBlock(array('selectionTags' => $selectionTags));
+      $this->renderSelectionBlock(['selectionTagsMenu' => $selectionTagsMenu]);
       Yii::app()->end();
     }
 
     $this->render('section/section', array(
       'model' => $sectionModel,
-      'catalogTags' => $catalogTags,
-      'selectionTags' => $selectionTags,
       'typeMenu' => $this->getMenuBuilder()->getTypeMenu($sectionModel->id),
       'showcase' => $this->getShowCase($sectionModel->partition->id, $sectionModel->id),
       'services' => $sectionModel->getAssociationForMe('Product')->getModels(),
+      'selectionTagsMenu' => $selectionTagsMenu,
+      'catalogTagsMenu' => $this->getMenuBuilder()->createTagMenu($this->productIcons, $partitionModel, $catalogTags)
     ));
   }
 

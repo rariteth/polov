@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var Tag[] $selectionTags
+ * @var array $selectionTagsMenu
  * @var Filter $selection
  * @var FilterElementItem $item
  */
@@ -71,7 +71,8 @@
                   var key = '<?php echo $element->key?>';
                   $('#filter-<?php echo $element->key?>-slider').filterSlider({
                     'easing' : true,
-                    'ranges' :  <?php echo json_encode($element)?>,
+                    'ranges' : <?php echo json_encode($element)?>,
+                    'tooltipDelay' : 30000,
                     'controls' : {
                       hiddenInput    : '#filter-'+key+'-input',
                       minInput       : '#filter-'+key+'-min',
@@ -123,11 +124,12 @@
 
     <a href="https://www.youtube.com/watch?v=dn1BU3Zx0KQ" class="selection--video-link js-zoom">Sportiv и НТВ рассказывают, как подобрать велосипед</a>
 
-    <?php if( !empty($selectionTags) ) { ?>
+
+    <?php if( !empty($selectionTagsMenu) ) { ?>
     <div class="selection--tags">
       Часто ищут:
-      <?php foreach($selectionTags as $tag) {?>
-        <a href="<?php echo $this->createUrl('product/tag', array('url' => $tag->url));?>"><?php echo $tag->name;?></a>
+      <?php foreach($selectionTagsMenu as $name => $url) {?>
+        <a href="<?php echo $url;?>"><?php echo $name;?></a>
       <?php }?>
     </div>
     <?php } ?>

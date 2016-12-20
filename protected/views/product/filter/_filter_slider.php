@@ -53,6 +53,7 @@
         $('#filter-' + key + '-slider').filterSlider({
           easing: easing,
           ranges :  <?php echo json_encode($element)?>,
+          tooltipDelay : 30000,
           controls : {
             hiddenInput    : '#filter-'+key+'-input',
             minInput       : '#filter-'+key+'-min',

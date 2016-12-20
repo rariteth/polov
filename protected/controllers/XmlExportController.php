@@ -55,6 +55,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'yandex_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -105,6 +106,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'wikimart_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),
@@ -129,6 +131,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'activizm_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -235,6 +238,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'admitad_bikex',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),

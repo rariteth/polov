@@ -63,10 +63,10 @@
         max: this.options.ranges[1],
         values: [this.options.ranges[2], this.options.ranges[3]],
         slide: function(event, ui) {
-          $.proxy(widget._slide(ui), widget)
+          $.proxy(widget._slide(ui), widget);
         },
         stop: function(event, ui) {
-          $.proxy(widget._stopSlide(ui), widget)
+          $.proxy(widget._stopSlide(), widget);
         }
       });
 
@@ -104,6 +104,7 @@
           'minInputKeyPress',
           function() {
             widget._setSliderValue();
+            $.proxy(widget._stopSlide(), widget);
           },
           widget.options.keyPressDelay
         );
@@ -125,6 +126,7 @@
           'maxInputKeyPress',
           function() {
             widget._setSliderValue();
+            $.proxy(widget._stopSlide(), widget)
           },
           widget.options.keyPressDelay
         );
@@ -153,8 +155,6 @@
 
       opt.controls.minInput.val(minValue);
       opt.controls.maxInput.val(maxValue);
-
-      console.log(opt.easing)
     },
 
     _stopSlide: function() {
@@ -221,7 +221,6 @@
       if (opt.easing) {
 
         while (_ease(uiMinVal, min, max) < inpMinVal) {
-          console.log(uiMinVal);
           uiMinVal += 500;
         }
 

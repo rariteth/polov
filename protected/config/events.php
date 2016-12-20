@@ -12,6 +12,7 @@ return [
     new TagManagerListener,
     new CreditSystemEventHandler,
     new \argilla\marketing\admitad\TagManager,
+    new \argilla\marketing\kelko\TagManager,
     new \argilla\marketing\actionpay\TagListener,
   ],
 

@@ -45,7 +45,10 @@ class BFilterManager
       /**
        * @var FilterModel[] $filters
        */
-      $filters = FilterModel::model()->findAllByAttributes(['source' => $sourceModelName, 'source_id' => $sourceId]);
+      $filters = FilterModel::model()->findAllByAttributes([
+        'source' => $sourceModelName,
+        'source_id' => $sourceId
+      ]);
 
       foreach($filters as $filter)
       {

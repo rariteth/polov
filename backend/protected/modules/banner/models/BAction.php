@@ -46,7 +46,8 @@ class BAction extends BActiveRecord
       'DateFormatBehavior' => array(
         'class' => 'DateFormatBehavior',
         'attribute' => 'timer_until',
-      )
+      ),
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
     );
   }
 
@@ -67,9 +68,6 @@ class BAction extends BActiveRecord
       $period = new BActionPeriod();
       $period->create($this->getPrimaryKey());
     }
-
-    $filterManager = new BFilterManager();
-    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   public function getPeriod()

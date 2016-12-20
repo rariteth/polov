@@ -17,8 +17,6 @@ class FActiveRecord extends CActiveRecord
     return $model->tableName();
   }
 
-
-
   /**
    * @return string
    */

@@ -12,7 +12,8 @@ class FilterModule extends BModule
     return [
       'backend.modules.filter.components.*',
       'backend.modules.product.models.*',
-      'backend.modules.banner.models.BPromoCode'
+      'backend.modules.banner.models.BPromoCode',
+      'backend.modules.order.models.delivery.BOrderDeliveryTypeItem'
     ];
   }
 }

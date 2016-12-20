@@ -7,7 +7,7 @@
  */
 class BFilterModel extends FilterModel
 {
-  use BackendActiveRecord;
+  use BackendActiveRecordTrait;
 
   public function tableName()
   {

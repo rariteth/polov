@@ -440,7 +440,7 @@ abstract class BController extends CController
    *
    * @return bool
    */
-  protected function saveMaximumPostData(array $unsavedKeys, BActiveRecord $primaryModel)
+  protected function saveMaximumPostData(array $unsavedKeys, CActiveRecord $primaryModel)
   {
     foreach($unsavedKeys as $key)
     {

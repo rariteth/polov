@@ -27,6 +27,7 @@ class BFilterController extends BController
 
   public function actionRefreshAll()
   {
+    Utils::longLife(30);
     $filterManager = new BFilterManager();
     $filterManager->refreshFilterAssociation();
 

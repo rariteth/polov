@@ -63,6 +63,30 @@ class XmlExportController extends FController
     ));
   }
 
+  //Выгружаются товары без UTM меток
+  protected function yandexNoUtmXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexOfferNoUtmCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_no_utm',
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
   //Выгружаем торговые предложения
   protected function wikimartXml()
   {

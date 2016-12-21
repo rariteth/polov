@@ -16,7 +16,6 @@
  * @mixin PaginationBehavior
  * @mixin WaitIncomingFormBehavior
  * @mixin BuyCheaperFormBehavior
- *
  * @property ProductAssignmentContentBehavior $assignmentContent
  */
 class ProductController extends FController
@@ -388,6 +387,43 @@ class ProductController extends FController
     $criteria->compare('a.category_id', $categoryModel->id);
 
     $this->renderPage(array($categoryModel, $typeModel), $criteria);
+  }
+
+  public function actionCollectionCategory($partition, $category, $collection)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     * @var ProductCollection $collectionModel
+     * @var ProductCategory $categoryModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $categoryModel = ProductCategory::model()->findByUrl($category);
+    $collectionModel = ProductCollection::model()->findByUrl($collection);
+
+    if( $partitionModel->id != $collectionModel->type->section->partition->id )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->currentPartition = $partitionModel->id;
+    $this->currentSection = $collectionModel->type->section;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      $collectionModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
+      $collectionModel->name => array('product/collection', 'partition' => $partitionModel->url, 'collection' => $collectionModel->url),
+      $categoryModel->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+      array('product/section', 'partition' => $partitionModel->url, 'section' => $collectionModel->type->section->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.collection_id', $collectionModel->id);
+    $criteria->compare('a.category_id', $categoryModel->id);
+
+    $this->renderPage(array($categoryModel, $collectionModel), $criteria);
   }
 
   public function actionTypeYear($partition, $type, $year)

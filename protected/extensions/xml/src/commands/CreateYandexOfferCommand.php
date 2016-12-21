@@ -153,13 +153,14 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $section = $this->assignments['section_id'];
     $price = $this->getPrice();
     $remainders = $this->remainders;
+    $specialPrice = $this->get('special_price') ? true : false;
 
     if($partition == SportivHelper::PARTITION_ID_BIKES) {
       $delivery['cost'] = 0;
       $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
     } elseif ($partition == SportivHelper::PARTITION_ID_FITNESS) {
       $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
-      $delivery['cost'] = ($section == SportivHelper::SECTION_ID_CARDIO && (int)$price > 15000) ? 0 : 400;
+      $delivery['cost'] = ($section == SportivHelper::SECTION_ID_CARDIO && (int)$price > 15000 && $specialPrice === false) ? 0 : 400;
     } else {
       $delivery['cost'] = (int)$price > 7000 ? 0 : 300;
       $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';

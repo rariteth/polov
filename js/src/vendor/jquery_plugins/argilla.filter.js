@@ -51,9 +51,12 @@
 
       this._debugMessage('submitType ' + this.config.submitType);
 
-      if (this.config.showMouseLoader)
+      if( this.config.showMouseLoader ) {
+        if( $.isMouseLoaderActive() ) {
+          $.mouseLoader(false);
+        }
         $.mouseLoader(true);
-
+      }
       switch (this.config.submitType) {
         case 'history':
           window.History.pushState(submitData, document.title, submitUrl);

@@ -28,9 +28,10 @@
       },
       keyPressDelay: 600,
       tooltipDelay: 3000,
-      ajaxSubmit: true,
       timers: {},
-      notSubmitClass: 'js-not-submit-on-change'
+      notSubmitClass: 'js-not-submit-on-change',
+      applyImmediately: false,
+      submitImmediately: false
     },
 
     submit: function() {
@@ -182,25 +183,35 @@
       if (typeof widget.options.ajaxMethod === 'function') {
         widget.options.ajaxMethod(data);
       }
-
       else {
-        $.mouseLoader(true);
+        this._lockSlider();
+
         $.ajax({
           url: ajaxUrl,
           data: data,
           dataType: 'json',
 
           success: function(response) {
-            $.mouseLoader(false);
+            widget._unlockSlider();
             $.proxy(widget._slideCallback(response), widget);
           },
 
           error: function() {
             alert("В работе фильтра водникла ошибка, поробуйте снова.");
-            $.mouseLoader(false);
+            widget._unlockSlider();
           }
         });
       }
+    },
+
+    _lockSlider: function() {
+      $.mouseLoader(true);
+      this.element.slider( "option", "disabled", true);
+    },
+
+    _unlockSlider: function() {
+      $.mouseLoader(false);
+      this.element.slider( "option", "disabled", false);
     },
 
     _setSliderValue: function() {
@@ -246,18 +257,38 @@
       widget.element.slider('values', 1, uiMaxVal);
     },
 
-
     /**
      * @param response
      * @private
      */
     _slideCallback: function(response) {
-      var tooltip = this.options.controls.tooltip;
+      var widget = this;
       var toggle = response && response['amount'] > 0;
 
       this.options.controls.filterButton.toggle(toggle);
       this.options.controls.tooltipButton.toggle(toggle);
       this.options.controls.tooltipCounter.html(response['amount']);
+
+      if( widget.options.applyImmediately )
+      {
+        if( toggle ) {
+          widget._hideTooltip();
+
+          if( widget.options.submitImmediately )
+            widget.submit();
+
+        } else {
+          widget._showTooltip();
+        }
+      }
+      else
+      {
+        widget._showTooltip();
+      }
+    },
+
+    _showTooltip: function() {
+      var tooltip = this.options.controls.tooltip;
 
       if(tooltip.length) {
         var self = this;
@@ -272,6 +303,12 @@
           );
         });
       }
+    },
+
+    _hideTooltip: function() {
+      var tooltip = this.options.controls.tooltip;
+
+      tooltip.fadeOut();
     },
 
     _startTimer: function(timerIndex, callback, delay) {

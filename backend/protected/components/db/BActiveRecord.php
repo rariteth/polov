@@ -7,6 +7,7 @@
  * @package backend.components.db
  */
 Yii::import('frontend.share.components.SActiveRecord');
+Yii::import('backend.components.db.traits.*');
 /**
  * Class BActiveRecord
  */

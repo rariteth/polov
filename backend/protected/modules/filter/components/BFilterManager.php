@@ -8,6 +8,7 @@
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('backend.components.AssociationManager');
 Yii::import('backend.modules.filter.models.FilterModel');
+Yii::import('frontend.share.components.ProcessManager');
 
 /**
  * Class BFilterManager
@@ -27,7 +28,7 @@ class BFilterManager
     $this->transaction = new CurrentTransaction();
   }
 
-  public function doAssociationBySourceModel(BActiveRecord $sourceModel, $destination)
+  public function doAssociationBySourceModel(CActiveRecord $sourceModel, $destination)
   {
     $sourceModelName = get_class($sourceModel);
     $sourceId = $sourceModel->primaryKey;
@@ -35,7 +36,7 @@ class BFilterManager
     $this->doAssociationBySource($sourceModelName, $sourceId, $destination);
   }
 
-  public function clearBySourceModel(BActiveRecord $sourceModel)
+  public function clearBySourceModel(CActiveRecord $sourceModel)
   {
     try
     {
@@ -52,7 +53,7 @@ class BFilterManager
 
       foreach($filters as $filter)
       {
-        $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
+        $this->clearAssociationByFilterModel($filter);
         $filter->delete();
       }
     }
@@ -73,10 +74,21 @@ class BFilterManager
      */
     $filters = FilterModel::model()->findAll($criteria);
 
+    $processManager = new ProcessManager('refreshBackendFilterList');
+    $processManager->updateByPart = 1;
+
+    $processManager->onStart(count($filters));
     foreach($filters as $filter)
     {
       $this->doAssociationBySource($filter->source, $filter->source_id, $filter->destination);
+      $processManager->onUpdate($filter->id);
     }
+    $processManager->onFinish();
+  }
+
+  public function clearAssociationByFilterModel(FilterModel $filter)
+  {
+    $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
   }
 
   protected function doAssociationBySource($sourceModelName, $sourceId, $destination)

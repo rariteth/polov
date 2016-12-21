@@ -27,9 +27,13 @@ class BFilterController extends BController
 
   public function actionRefreshAll()
   {
-    Utils::longLife(30);
-    $filterManager = new BFilterManager();
-    $filterManager->refreshFilterAssociation();
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+      ViewHelper::showFlash('Обновление фильтров началось и может занять несколько минут');
+      Utils::finishRequest();
+      Utils::longLife(30);
+      $filterManager = new BFilterManager();
+      $filterManager->refreshFilterAssociation();
+    });
 
     Yii::app()->request->redirect('/backend/filter/filter');
   }

@@ -31,7 +31,6 @@ return array_merge_recursive(array(
     'backend.components.events.*',
     'backend.components.auth.*',
     'backend.components.db.*',
-    'backend.components.db.traits.*',
     'backend.components.test.*',
     'backend.components.interfaces.*',
     'backend.controllers.*',

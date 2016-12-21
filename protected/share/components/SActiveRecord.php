@@ -11,6 +11,22 @@
 class SActiveRecord extends CActiveRecord
 {
   /**
+   * @return string model table name
+   */
+  public static function table()
+  {
+    return static::model()->tableName();
+  }
+
+  /**
+   * @return string
+   */
+  public function tableName()
+  {
+    return '{{'.Utils::toSnakeCase(get_class($this)).'}}';
+  }
+
+  /**
    * @param string $className
    *
    * @return FActiveRecord|BActiveRecord|CActiveRecord

@@ -33,4 +33,12 @@ class FilterModel extends SActiveRecord
 
     return Arr::get($attributes, $this->destination, []);
   }
+
+  public function afterDelete()
+  {
+    parent::afterDelete();
+
+    $filterManager = new BFilterManager();
+    $filterManager->clearAssociationByFilterModel($this);
+  }
 }

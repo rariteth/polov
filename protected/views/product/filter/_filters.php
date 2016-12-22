@@ -41,42 +41,16 @@
     </div>
 
     <?php if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
-      <?php $this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
+      <?php ///$this->renderPartial('filter/_filter_slider', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE], 'counter' => $counter++))?>
     <?php } ?>
 
-    <?php foreach($filter->getElements(false, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
-      <?php if( $element instanceof FilterElementSlider) { ?>
+    <?php foreach($filter->getElements(false) as $element) { ?>
+      <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+        <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter++) )?>
+      <?php } else if( $element instanceof FilterElementSlider ) {?>
         <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter++))?>
       <?php } else { ?>
-        <div class="filter-item<?php echo $counter++ > ProductFilterBehavior::DETAILED_ELEMENTS && !$element->isSelected() ? ' collapsed' : ''?><?php echo $element->getShowPopular() ? ' show-popular' : ' show-all'?>">
-          <div class="filter-caption">
-            <span>
-              <span class="filter-caption-text"><?php echo $element->label?></span>
-            </span>
-            <span>
-              <?php if( !empty($element->notice) ) { ?>
-              <span class="question-tooltip css-tooltip tooltip-inside">
-                <span class="tooltip">
-                  <?php echo $element->notice?>
-                </span>
-              </span>
-              <?php } ?>
-              <span class="toggler js-toggle-filter"></span>
-            </span>
-          </div>
-          <fieldset class="filter-body">
-            <?php foreach($element->getItems() as $item) { ?>
-              <div class="checkbox-field<?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
-                <?php $item->render('{input} {beginLabel}{labelTitle}{hint}{endLabel} <span class="amount">({amount})</span>')?>
-              </div>
-            <?php } ?>
-            <?php if( $element->getShowPopular() ) { ?>
-            <div class="toggle-more-block">
-              <a href="#" class="btn more-filters-btn gray-contour-btn h33btn p30btn s14 js-more-filter-items"><span>Еще</span><span>Свернуть</span></a>
-            </div>
-            <?php } ?>
-          </fieldset>
-        <?php echo CHtml::closeTag('div')?>
+        <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter++))?>
       <?php } ?>
     <?php } ?>
     <script>
@@ -96,10 +70,6 @@
         });
       });
     </script>
-
-    <?php if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) ) { ?>
-      <?php $this->renderPartial('filter/_filter_color', array('element' => $color) )?>
-    <?php } ?>
   </div>
 
   <div class="text-center half-m">

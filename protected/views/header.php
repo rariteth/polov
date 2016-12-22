@@ -14,9 +14,13 @@
         Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00
       </div>
 
-	  <div class="header--work-hours">
-	    <a href="https://sportiv.ru?utm_source-goold" class="user-city--current">В старый интерфейс</a>
-	  </div>
+      <div class="header--work-hours">
+        <a class="user-city--current" href="<?php echo $this->createUrl('info/index', ['url' => 'contacts']) ?>">Праздничный график</a>
+      </div>
+
+      <div class="header--work-hours">
+        <a class="user-city--current" href="https://sportiv.ru?utm_source-goold">В старый интерфейс</a>
+      </div>
 	  
       <div class="menu horizontal-menu top-menu fr">
         <ul>

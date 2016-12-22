@@ -44,19 +44,7 @@ $this->widget('BGridView', array(
 
     array(
       'class' => 'BOrderButtonColumn',
-      'template' => '{setUser} {print} {update} {delete}',
-      'buttons' => array(
-        'print' => array(
-          'label' => 'Распечатать заказ',
-          'icon' => 'print',
-          'url' => 'Yii::app()->controller->createUrl("/order/bOrder/print", array(
-          "id" => $data->id
-        ))',
-        'options' => array(
-          'class' => 'print',
-          "target" => "_blank",
-        ))
-      )
+      'template' => '{setUser} {update} {delete}',
     ),
   ),
 ));

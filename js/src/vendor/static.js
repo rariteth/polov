@@ -111,8 +111,27 @@ var CALLBACKS = {
     } catch (error) {
       console.log(error);
     }
-  }
+  },
 
+  /** Купить дешевле закрыть **/
+  eventCheaperClose: function(data) {
+    try {
+      dataLayer.push({event: 'eventCheaperClose'});
+      yaCounter27879012.reachGoal('PopUpClose');
+    } catch (error) {
+      console.log(error);
+    }
+  },
+
+  /** Купить дешевле отправить **/
+  eventCheaperSend: function(data) {
+    try {
+      dataLayer.push({event: 'eventCheaperSend'});
+      yaCounter27879012.reachGoal('PopUpSend');
+    } catch (error) {
+      console.log(error);
+    }
+  },
 };
 
 function checkResponse(response, form)

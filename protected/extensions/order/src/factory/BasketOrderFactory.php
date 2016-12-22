@@ -213,7 +213,7 @@ class BasketOrderFactory
     if( $item->getOrderItemPrice() )
       $productItem->setPrice($item->getOrderItemPrice());
 
-    $product->addItem($productItem);
+    $product->items()->addItem($productItem);
   }
 
   private function getDiscountPrice($element)

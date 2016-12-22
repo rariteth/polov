@@ -32,7 +32,7 @@
           <a href="<?php echo $host.$product->getUrl()?>" target="_blank" class="s15 uppercase bb" style="color: black; font-size: 15px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;"><?php echo $product->getName()?></a>
         </td>
         <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-            <?php foreach($product->getItems() as $item) {?>
+            <?php foreach($product->items()->getItems() as $item) {?>
               <div class="s14" style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <?php echo $item->getValue()?></div>
           <?php }?>
           <?php if ( isset($product->count) ) {?>

@@ -192,7 +192,7 @@ class OrderRepository implements IOrderRepository
 
   protected function createProductItems(IProduct $product)
   {
-    if( $items = $product->items()->getItems() )
+    if( $items = $product->items()->getItems(true) )
     {
       foreach($items as $item)
       {

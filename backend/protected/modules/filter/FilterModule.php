@@ -5,7 +5,7 @@ class FilterModule extends BModule
 
   public $defaultController = 'BFilter';
 
-  public $name = 'Фильтр';
+  public $name = 'Фильтры';
 
   protected function getExtraDirectoriesToImport()
   {
@@ -13,7 +13,8 @@ class FilterModule extends BModule
       'backend.modules.filter.components.*',
       'backend.modules.product.models.*',
       'backend.modules.banner.models.BPromoCode',
-      'backend.modules.order.models.delivery.BOrderDeliveryTypeItem'
+      'backend.modules.banner.models.BAction',
+      'backend.modules.order.models.delivery.BOrderDeliveryTypeItem',
     ];
   }
 }

@@ -31,6 +31,7 @@ class BFilterController extends BController
       ViewHelper::showFlash('Обновление фильтров началось и может занять несколько минут');
       Utils::finishRequest();
       Utils::longLife(30);
+      Utils::useDummyLogger();
       $filterManager = new BFilterManager();
       $filterManager->refreshFilterAssociation();
     });

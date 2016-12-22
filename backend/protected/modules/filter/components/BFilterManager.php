@@ -78,11 +78,13 @@ class BFilterManager
     $processManager->updateByPart = 1;
 
     $processManager->onStart(count($filters));
+    $this->transaction->beginTransaction();
     foreach($filters as $filter)
     {
       $this->doAssociationBySource($filter->source, $filter->source_id, $filter->destination);
       $processManager->onUpdate($filter->id);
     }
+    $this->transaction->commitTransaction();
     $processManager->onFinish();
   }
 
@@ -95,15 +97,18 @@ class BFilterManager
   {
     try
     {
-      $this->transaction->beginTransaction();
-      $filterList = $this->getFilterList($sourceModelName, $sourceId, $destination);
-      $idList = $this->getIdListByFilterList($filterList);
-      $this->associationManager->deleteAssociation($sourceModelName, $sourceId, $destination);
-      $this->associationManager->doAssociationByModelName($sourceModelName, $sourceId, $destination, $idList);
-      $this->transaction->commitTransaction();
+      if( $filterList = $this->getFilterList($sourceModelName, $sourceId, $destination) )
+      {
+        $idList = $this->getIdListByFilterList($filterList);
+        $this->transaction->beginTransaction();
+        $this->associationManager->deleteAssociation($sourceModelName, $sourceId, $destination);
+        $this->associationManager->doAssociationByModelName($sourceModelName, $sourceId, $destination, $idList);
+        $this->transaction->commitTransaction();
+      }
     }
     catch(Exception $e)
     {
+      $this->transaction->rollbackTransaction();
       throw $e;
     }
   }

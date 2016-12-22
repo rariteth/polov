@@ -18,6 +18,8 @@ class ProcessWidget extends CJuiProgressBar
 
   public $container = 'div';
 
+  public $containerCssClass = 'argilla-process';
+
   protected $processManager;
 
   protected $hidden;
@@ -41,8 +43,16 @@ class ProcessWidget extends CJuiProgressBar
 
   public function run()
   {
-    echo CHtml::openTag($this->container, ['id' => $this->getContainerId(), 'style' => 'display: none;']);
+    echo CHtml::openTag($this->container, [
+      'id' => $this->getContainerId(),
+      'style' => 'display: none;',
+      'class' => $this->containerCssClass,
+      'data-process' => $this->processName,
+      'data-depended' => $this->dependedBlockCssClass,
+      'data-hidden' => $this->hidden,
+    ]);
     parent::run();
+    echo CHtml::tag('div', ['class' => 'process-info'], $this->getText());
     echo CHtml::closeTag($this->container);
 
     $this->registerScript();
@@ -50,21 +60,12 @@ class ProcessWidget extends CJuiProgressBar
 
   protected function registerScript()
   {
+    $options = [
+      'debug' => false,
+    ];
+    Yii::app()->clientScript->registerScriptFile('/backend/js/argillaProcess.js');
     Yii::app()->clientScript->registerScript(__CLASS__."#Script", "
-      $(function() {
-        var hidden = {$this->hidden};
-        var container = $('#{$this->getContainerId()}');
-        var dependedBlock = $('.{$this->dependedBlockCssClass}');
-        var text = '".CHtml::encode($this->getText())."';
-        if( hidden ) {
-          container.hide();
-          dependedBlock.show();
-        } else {
-          container.show();
-          dependedBlock.hide();  
-          jQuery('#yw1').children('div').append(text);
-        }              
-      });
+      $('.{$this->containerCssClass}')['argillaProcess'](".CJSON::encode($options).");
     ");
   }
 
@@ -79,8 +80,8 @@ class ProcessWidget extends CJuiProgressBar
     $text[] = $this->dataStructure->getCurrentItem();
     $text[] = '/';
     $text[] = $this->dataStructure->getTotalItems();
-    $text[] = '(mem: '.$this->dataStructure->getMemoryUsage().', maxMem: '.$this->dataStructure->getPeakMemoryUsage().')';
-    $text[] = 'updated: '.date('H:i:s', $this->dataStructure->getUpdateTime());
+    $text[] = '(mem: '.$this->dataStructure->getMemoryUsage().' | '.$this->dataStructure->getPeakMemoryUsage().')';
+    //$text[] = 'updated: '.date('H:i:s', $this->dataStructure->getUpdateTime());
 
     return implode(' ', $text);
   }

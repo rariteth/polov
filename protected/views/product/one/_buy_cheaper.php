@@ -11,7 +11,7 @@
  */
 ?>
 <?php if( $model->better_price ) { ?>
-  <div class="cheaper-popup">
+  <div class="cheaper-popup" id="cheaper-popup">
     <span class="cheaper-popup--close"></span>
 
     <div class="s18 uppercase bb m15 cheaper-popup--caption">Вы можете купить этот товар дешевле!</div>

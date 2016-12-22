@@ -23,9 +23,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo $form->textAreaRow($model, 'notice'); ?>
+    <?php echo $form->ckeditorRow($model, 'notice'); ?>
 
-    <?php echo $form->textAreaRow($model, 'hint'); ?>
+    <?php echo $form->ckeditorRow($model, 'hint'); ?>
 
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 

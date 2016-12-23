@@ -42,6 +42,8 @@ class XmlExportController extends FController
   protected function yandexXml()
   {
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    $offerCriteria->addCondition('a.section_id <> 23'); // исключаем услуги
 
     $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([

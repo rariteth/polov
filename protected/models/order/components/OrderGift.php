@@ -39,11 +39,7 @@ class OrderGift
     {
       foreach($this->order->getProducts() as $orderProduct)
       {
-        foreach($orderProduct->getItems() as $item)
-        {
-          if( $item->getType() == SportivHelper::GIFT_OFFER_TYPE )
-            $this->gifts[] = $item;
-        }
+        $this->gifts = $orderProduct->items()->getItemsByType(SportivHelper::GIFT_OFFER_TYPE);
       }
     }
 

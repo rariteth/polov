@@ -9,7 +9,7 @@ namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
 use argilla\order\interfaces\IProduct;
-use argilla\order\interfaces\IProductItem;
+use argilla\order\interfaces\IProductItemCollection;
 
 class Product implements IProduct
 {
@@ -54,7 +54,10 @@ class Product implements IProduct
   /** @var string */
   protected $guid;
 
-  protected $items;
+  /**
+   * @var IProductItemCollection
+   */
+  protected $itemCollection;
 
   /** @var integer */
   protected $partitionId;
@@ -339,22 +342,12 @@ class Product implements IProduct
     return $this;
   }
 
-  public function addItem(IProductItem $item)
-  {
-    $this->items[] = $item;
-  }
-
-  public function getItems()
-  {
-    return $this->items;
-  }
-
   /**
-   * @param IProductItem[] $items
+   * @return IProductItemCollection
    */
-  public function setItems($items)
+  public function items()
   {
-    $this->items = $items;
+    return $this->itemCollection;
   }
 
   public function setPartitionId($partitionId)

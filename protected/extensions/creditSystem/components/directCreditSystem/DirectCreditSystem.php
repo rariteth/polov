@@ -7,6 +7,10 @@
  *
  * @link http://dc2b.ru/files/dc_api.pdf
  */
+use argilla\order\domains\Order;
+/**
+ * Class DirectCreditSystem
+ */
 class DirectCreditSystem implements CreditSystemInterface
 {
   /**
@@ -34,23 +38,27 @@ class DirectCreditSystem implements CreditSystemInterface
     return $this->config->getName();
   }
 
-  public function setOrder(PayableOrder $order)
+  public function setOrder(Order $order)
   {
     $this->order = [
       'order' => $order->getId(),
-      'phone' => ViewHelper::getClearPhone($order->getUserPhone())
+      'phone' => ViewHelper::getClearPhone($order->getBuyer()->getPhone())
     ];
 
     $this->products = [];
     foreach($order->getProducts() as $key => $product)
     {
-      $this->products[] = [
+      $productData = [
         'id' => strval($key + 1),
         'price' => $product->getPrice(),
-        'count' => $product->getAmount(),
-        'name' => $product->getName(),
-        'type' => ''
+        'count' => $product->getCount(),
+        'name' => $product->getName()
       ];
+
+      if( $item = $product->items()->getItemByName('sectionName') )
+        $productData['type'] = $item->getValue();
+
+      $this->products[] = $productData;
     }
   }
 

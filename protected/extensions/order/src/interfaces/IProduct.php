@@ -5,12 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
-
 namespace argilla\order\interfaces;
-
-
-use argilla\order\domains\ProductItem;
 
 interface IProduct
 {
@@ -103,17 +98,10 @@ interface IProduct
    */
   public function setGuid($guid);
 
-  public function addItem(IProductItem $item);
-
   /**
-   * @return ProductItem[]
+   * @return IProductItemCollection
    */
-  public function getItems();
-
-  /**
-   * @param ProductItem[] $items
-   */
-  public function setItems($items);
+  public function items();
 
   public function setPartitionId($partitionId);
 

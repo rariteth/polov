@@ -87,16 +87,25 @@ class AssociationTreeWidget extends CWidget
         $(this).closest('.spoiler').toggleClass('expanded');
       });
 
-      var openSelected = function() { 
-        $('.checkboxes-tree input:checked').each(function(){
-        
+      var openSelected = function() {
+        $('.checkboxes-tree input:checked').each(function() {
+
           $(this).parents('.spoiler').each(function(){
             if( !$(this).hasClass('expanded') )
               $(this).addClass('expanded');
           });
         });
       }
-      
+
+      $('.checkboxes-tree input').change(function() {
+        var self = $(this);
+        if ( self.prop('checked') ) {
+          self.parents('.spoiler').find('> div > label > input').prop('checked', true);
+        } else {
+          self.closest('.spoiler').find('input').prop('checked', false);
+        }
+      });
+
       openSelected();
 
     });

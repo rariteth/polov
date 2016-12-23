@@ -6,11 +6,11 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.*');
+Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.share.components.xml.XMLWriterComponent');
 
 /**
  * Class AbstractXmlBuilder
- * @mixin ProcessBehavior
  */
 abstract class AbstractXmlBuilder extends CComponent
 {
@@ -32,6 +32,8 @@ abstract class AbstractXmlBuilder extends CComponent
 
   public $alwaysForce = false;
 
+  public $watchProcess = true;
+
   /**
    * @var XMLWriterComponent
    */
@@ -47,13 +49,18 @@ abstract class AbstractXmlBuilder extends CComponent
    */
   protected $outCashedXml = false;
 
+  /**
+   * @var ProcessManager
+   */
+  protected $processManager;
+
   private $itemsBufferCounter = 0;
 
   abstract public function buildXml();
 
   public function __construct()
   {
-    $this->attachBehavior('processBehavior', 'frontend.share.behaviors.ProcessBehavior');
+    $this->processManager = new ProcessManager(get_called_class());
   }
 
   public function build()
@@ -72,7 +79,7 @@ abstract class AbstractXmlBuilder extends CComponent
     $this->xmlWriter->setIndent(true);
     $this->buildXml();
     $this->xmlWriter->renameSafeFile();
-    $this->onFinish();
+    $this->processManager->onFinish();
   }
 
   public function render()
@@ -84,6 +91,8 @@ abstract class AbstractXmlBuilder extends CComponent
 
   protected function checkConfiguration()
   {
+    $this->processManager->watchProcess = $this->watchProcess;
+
     if( is_null($this->dataProvider) )
       throw new RequiredPropertiesException(__CLASS__, 'dataProvider');
 
@@ -99,9 +108,9 @@ abstract class AbstractXmlBuilder extends CComponent
          */
         if( $iterator = Arr::get($event->params, 'iterator') )
         {
-          $this->onStart($iterator->getTotalItemCount());
+          $this->processManager->onStart($iterator->getTotalItemCount());
           $iterator->attachEventHandler('onReadItem', function(CEvent $event) {
-            $this->onUpdate($event->params['item']['id']);
+            $this->processManager->onUpdate($event->params['item']['id']);
           });
         }
       });

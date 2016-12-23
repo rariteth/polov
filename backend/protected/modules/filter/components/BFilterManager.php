@@ -7,7 +7,8 @@
  */
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('backend.components.AssociationManager');
-Yii::import('backend.modules.filter.models.BFilterModel');
+Yii::import('backend.modules.filter.models.FilterModel');
+Yii::import('frontend.share.components.ProcessManager');
 
 /**
  * Class BFilterManager
@@ -27,22 +28,87 @@ class BFilterManager
     $this->transaction = new CurrentTransaction();
   }
 
-  public function doAssociationBySourceModel(BActiveRecord $sourceModel, $destination)
+  public function doAssociationBySourceModel(CActiveRecord $sourceModel, $destination)
   {
     $sourceModelName = get_class($sourceModel);
     $sourceId = $sourceModel->primaryKey;
 
+    $this->doAssociationBySource($sourceModelName, $sourceId, $destination);
+  }
+
+  public function clearBySourceModel(CActiveRecord $sourceModel)
+  {
     try
     {
-      $this->transaction->beginTransaction();
-      $filterList = $this->getFilterList($sourceModelName, $sourceId, $destination);
-      $idList = $this->getIdListByFilterList($filterList);
-      $this->associationManager->deleteAssociation($sourceModelName, $sourceId, $destination);
-      $this->associationManager->doAssociationByModelName($sourceModelName, $sourceId, $destination, $idList);
-      $this->transaction->commitTransaction();
+      $sourceModelName = get_class($sourceModel);
+      $sourceId = $sourceModel->primaryKey;
+
+      /**
+       * @var FilterModel[] $filters
+       */
+      $filters = FilterModel::model()->findAllByAttributes([
+        'source' => $sourceModelName,
+        'source_id' => $sourceId
+      ]);
+
+      foreach($filters as $filter)
+      {
+        $this->clearAssociationByFilterModel($filter);
+        $filter->delete();
+      }
     }
     catch(Exception $e)
     {
+      throw $e;
+    }
+  }
+
+  public function refreshFilterAssociation()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = 'id, source, source_id, destination';
+    $criteria->distinct = true;
+
+    /**
+     * @var FilterModel[] $filters
+     */
+    $filters = FilterModel::model()->findAll($criteria);
+
+    $processManager = new ProcessManager('refreshBackendFilterList');
+    $processManager->updateByPart = 1;
+
+    $processManager->onStart(count($filters));
+    $this->transaction->beginTransaction();
+    foreach($filters as $filter)
+    {
+      $this->doAssociationBySource($filter->source, $filter->source_id, $filter->destination);
+      $processManager->onUpdate($filter->id);
+    }
+    $this->transaction->commitTransaction();
+    $processManager->onFinish();
+  }
+
+  public function clearAssociationByFilterModel(FilterModel $filter)
+  {
+    $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
+  }
+
+  protected function doAssociationBySource($sourceModelName, $sourceId, $destination)
+  {
+    try
+    {
+      if( $filterList = $this->getFilterList($sourceModelName, $sourceId, $destination) )
+      {
+        $idList = $this->getIdListByFilterList($filterList);
+        $this->transaction->beginTransaction();
+        $this->associationManager->deleteAssociation($sourceModelName, $sourceId, $destination);
+        $this->associationManager->doAssociationByModelName($sourceModelName, $sourceId, $destination, $idList);
+        $this->transaction->commitTransaction();
+      }
+    }
+    catch(Exception $e)
+    {
+      $this->transaction->rollbackTransaction();
       throw $e;
     }
   }
@@ -52,7 +118,7 @@ class BFilterManager
    * @param $sourceId
    * @param $destination
    *
-   * @return BFilterModel[]
+   * @return FilterModel[]
    */
   protected function getFilterList($sourceModelName, $sourceId, $destination)
   {
@@ -61,11 +127,11 @@ class BFilterManager
     $criteria->compare('source_id', $sourceId);
     $criteria->compare('destination', $destination);
 
-    return BFilterModel::model()->findAll($criteria);
+    return FilterModel::model()->findAll($criteria);
   }
 
   /**
-   * @param BFilterModel[] $filterList
+   * @param FilterModel[] $filterList
    *
    * @return array
    */

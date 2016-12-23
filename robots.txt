@@ -1,2 +1,6 @@
-User-agent: *
-Disallow: /
+User-Agent: *
+Disallow: /user/login/
+Disallow: /compare/
+Disallow: /search/
+Host: https://sportiv.ru
+Sitemap: https://sportiv.ru/sitemap.xml

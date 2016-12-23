@@ -29,6 +29,7 @@ class OrdersDataProvider extends CComponent
   {
     $criteria = new CDbCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
+    $criteria->compare('deleted', 0);
 
     $orderIterator = new OrderIterator($criteria);
     return $orderIterator;
@@ -38,6 +39,8 @@ class OrdersDataProvider extends CComponent
   {
     $criteria = new CDbCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_WAITING);
+    $criteria->compare('deleted', 0);
+
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_PROCESSING], $criteria);
   }
 
@@ -45,6 +48,7 @@ class OrdersDataProvider extends CComponent
   {
     $criteria = new CDbCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
+    $criteria->compare('deleted', 0);
 
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_EXPORTED, 'date_export' => date('Y-m-d H:i:s')], $criteria);
   }

@@ -36,8 +36,9 @@ class ProductOffer extends FActiveRecord
 
   public function defaultScope()
   {
+    $alias = $this->getTableAlias(false, false);
     return [
-      'condition' => 'visible = 1'
+      'condition' => $alias.'.visible = 1'
     ];
   }
 

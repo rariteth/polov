@@ -108,7 +108,6 @@ class ProductController extends FController
     $this->currentPartition = $modelPartition->id;
     $this->breadcrumbs = array(
       'Бренды' => $this->createUrl('product/categories', ['partition' => $partition]),
-      $modelCategory->name,
     );
 
     $criteria = new CDbCriteria();
@@ -165,7 +164,6 @@ class ProductController extends FController
 
     $this->breadcrumbs = array(
       $sectionModel->partition->name => array('product/partition', 'partition' => $sectionModel->partition->url),
-      $sectionModel->name,
     );
 
     $this->activeUrl = array(
@@ -261,7 +259,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $typeModel->section->url),
-      $typeModel->name,
     );
 
     $this->activeUrl = array(
@@ -296,7 +293,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $sectionModel->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $sectionModel->url),
-      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -335,7 +331,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $sectionModel->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $sectionModel->url),
       $categoryModel->name => array('product/sectionCategory', 'partition' => $partitionModel->url, 'section' => $sectionModel->url, 'category' => $categoryModel->url),
-      $yearModel->name,
     );
 
     $this->activeUrl = array(
@@ -372,7 +367,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
-      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -410,7 +404,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $collectionModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
       $collectionModel->name => array('product/collection', 'partition' => $partitionModel->url, 'collection' => $collectionModel->url),
-      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -446,7 +439,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
-      $yearModel->name,
     );
 
     $this->activeUrl = array(
@@ -482,7 +474,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $collectionModel->type->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $collectionModel->type->section->url),
       $collectionModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
-      $collectionModel->name,
     );
 
     $this->activeUrl = array(
@@ -622,7 +613,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $productModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $productModel->section->url),
       $productModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
-      $productModel->name,
     );
 
     $this->activeUrl = array(

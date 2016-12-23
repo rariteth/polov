@@ -13,6 +13,7 @@
  *
  * @var argilla\order\domains\Order $order
  */
+Yii::import('frontend.share.helpers.SportivHelper');
 ?>
 <?php if( $order->getProducts() ) { ?>
     <table class="products-table m10" style="border-spacing: 0; margin-bottom: 1em; table-layout: fixed;">
@@ -32,7 +33,7 @@
           <a href="<?php echo $host.$product->getUrl()?>" target="_blank" class="s15 uppercase bb" style="color: black; font-size: 15px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;"><?php echo $product->getName()?></a>
         </td>
         <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-            <?php foreach($product->items()->getItems() as $item) {?>
+            <?php foreach($product->items()->getFilteredItems(['hiddenParameter', SportivHelper::GIFT_OFFER_TYPE])as $item) {?>
               <div class="s14" style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <?php echo $item->getValue()?></div>
           <?php }?>
           <?php if ( isset($product->count) ) {?>

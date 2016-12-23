@@ -19,19 +19,18 @@ Yii::import('backend.modules.filter.components.BFilterManager');
  */
 class BOrderDeliveryTypeItem extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return [
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
+    ];
+  }
+
   public function rules()
   {
     return [
       array('name, assignment_id, priority, free_limit, delivery_price, always_free_delivery', 'safe'),
     ];
-  }
-
-  public function afterSave()
-  {
-    parent::afterSave();
-
-    $filterManager = new BFilterManager();
-    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   public function attributeLabels()

@@ -190,7 +190,10 @@ class BasketOrderFactory
    */
   protected function addItem(Product &$product, $item)
   {
-    if( empty($item) || !($item->asa('collectionElement') instanceof \FCollectionElementBehavior) )
+    if( empty($item) )
+      return;
+
+    if( !($item->asa('collectionElement') instanceof \FCollectionElementBehavior) )
       return;
 
     $productItem = new ProductItem();
@@ -213,7 +216,7 @@ class BasketOrderFactory
     if( $item->getOrderItemPrice() )
       $productItem->setPrice($item->getOrderItemPrice());
 
-    $product->addItem($productItem);
+    $product->items()->addItem($productItem);
   }
 
   private function getDiscountPrice($element)

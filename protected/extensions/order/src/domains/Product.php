@@ -23,7 +23,7 @@ class Product extends \argilla\order\entity\Product
     $this->setImage('');
     $this->setArticul('');
     $this->setGuid(null);
-    $this->setItems([]);
+    $this->itemCollection = new ProductItemCollection();
   }
 
   public function calcSum()

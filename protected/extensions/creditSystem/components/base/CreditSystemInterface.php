@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+use argilla\order\domains\Order;
+
 interface CreditSystemInterface
 {
   /**
@@ -14,7 +16,7 @@ interface CreditSystemInterface
 
   public function setConfig(AbstractCreditSystemConfig $config);
 
-  public function setOrder(PayableOrder $order);
+  public function setOrder(Order $order);
 
   public function render();
 }

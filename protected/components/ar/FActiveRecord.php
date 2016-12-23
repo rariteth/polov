@@ -6,35 +6,12 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.ar
  */
-class FActiveRecord extends CActiveRecord
+Yii::import('frontend.share.components.SActiveRecord');
+/**
+ * Class FActiveRecord
+ */
+class FActiveRecord extends SActiveRecord
 {
-  /**
-   * @return string model table name
-   */
-  public static function table()
-  {
-    $model = parent::model(get_called_class());
-    return $model->tableName();
-  }
-
-  /**
-   * @param string $className
-   *
-   * @return FActiveRecord|CActiveRecord
-   */
-  public static function model($className = __CLASS__)
-  {
-    return parent::model(get_called_class());
-  }
-
-  /**
-   * @return string
-   */
-  public function tableName()
-  {
-    return '{{'.Utils::toSnakeCase(get_class($this)).'}}';
-  }
-
   public function attributeLabels()
   {
     return array(

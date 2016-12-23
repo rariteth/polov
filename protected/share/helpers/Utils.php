@@ -373,6 +373,15 @@ class Utils
     ignore_user_abort($ignoreUserAbort);
   }
 
+  /**
+   * Не накапливать данные в логере фреймфорка (экономит память)
+   */
+  public static function useDummyLogger()
+  {
+    Yii::import('frontend.share.DummyLogger');
+    Yii::setLogger(new DummyLogger());
+  }
+
   public static function ordUtf8($letter)
   {
     list(, $ord) = unpack('N', mb_convert_encoding($letter, 'UCS-4BE', 'UTF-8'));

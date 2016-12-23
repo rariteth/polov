@@ -79,7 +79,8 @@ class Meta extends CApplicationComponent
       $this->setController($controller);
     }
 
-    Yii::app()->attachEventHandler('onEndRequest', array($this, 'updateRenderedModels'));
+    if( YII_DEBUG )
+      Yii::app()->attachEventHandler('onEndRequest', array($this, 'updateRenderedModels'));
 
     if( isset(Yii::app()->request) )
       $this->setRequestUri(Yii::app()->request->requestUri);

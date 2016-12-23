@@ -6,21 +6,6 @@
 ?>
 <div class="s-buttons s-buttons-additional">
 
-  <?php if( $this->isUpdate() ) {?>
-    <?php $this->widget('BButton', array(
-      'label' => 'Печать',
-      'popupDepended' => false,
-      'disabled' => $model->isNewRecord,
-      'url' => Yii::app()->controller->createUrl("/order/bOrder/print", array(
-          "id" => $model->id
-        )),
-      'htmlOptions' => array(
-        'target' => '_blank',
-        'class' => 'btn-print'
-      ),
-    )); ?>
-  <?php }?>
-
   <?php $this->widget('BButton', array(
     'buttonType' => 'submit',
     'type' => 'primary',

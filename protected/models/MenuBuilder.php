@@ -120,7 +120,7 @@ class MenuBuilder
         'items' => $this->getMenu('top-'.$partitionId)
       ),
       998 => array(
-        'label' => 'Авторизация',
+        'label' => Yii::app()->user->isGuest ? 'Авторизация' : 'Личный кабинет',
         'itemOptions' => array('class' => 'only-mobile'),
         'url' => array('user/login'),
       ),

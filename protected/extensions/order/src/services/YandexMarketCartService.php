@@ -167,7 +167,7 @@ class YandexMarketCartService
     }, $product['remainders']);
     $delivery['pickup'] = (bool)$isPickup;
     unset($isPickup);
-    $delivery['price'] = SportivHelper::getDeliveryPrice($product['assignment'], $product['price']);
+    $delivery['price'] = SportivHelper::getDeliveryPrice($product['id'], $product['assignment']['partition_id'], $product['price']);
     $product['delivery'] = $delivery;
 
     return $product;

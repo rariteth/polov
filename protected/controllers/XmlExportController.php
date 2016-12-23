@@ -50,7 +50,6 @@ class XmlExportController extends FController
       ->queryColumn();
 
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
-    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
     $offerCriteria->addNotInCondition('t.id', $excluded);
 
     //Эти товары не лежат в уценке но имеют в названии "уценка"

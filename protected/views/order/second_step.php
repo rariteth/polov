@@ -120,7 +120,8 @@
     };
 
     var city = '<?php echo Yii::app()->location->getName()?>, ';
-    var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
+    var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
+    var form = $(formSelector);
     var currencySuffix = ' <span class="s16 grey">руб.</span>';
 
     var delivery = {
@@ -355,7 +356,8 @@
     });
 
     $(document).on('afterReplaceWith', function() {
-      form['relatedFields']('refresh');
+      if( $(formSelector).length > 0 )
+        $(formSelector)['relatedFields']('refresh');
     });
   });
 

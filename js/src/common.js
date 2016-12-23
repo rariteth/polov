@@ -204,6 +204,26 @@
     });
   });
 
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.css-tooltip.tooltip-inside').each(function() {
+      var $this = $(this),
+          $node = $this.find('.tooltip').addClass('popup');
+
+      $node.append( $('<div class="popup--close js-popup-close"></div>') );
+
+      $this.click(function() {
+        $.overlayLoader(true, {
+          node: $node,
+          onShow: disableScrolling(),
+          onHide: function() {
+            $this.append( $node.detach() );
+            enableScrolling();
+          }
+        });
+      });
+    })
+  }
+
   function _parseAjaxOverlayParams(str) {
     var obj = {};
     var array = str.split('&');

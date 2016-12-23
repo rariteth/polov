@@ -134,7 +134,7 @@ class ProcessDataStructure
 
   protected $totalItems;
 
-  protected $currentItem;
+  protected $currentItem = 0;
 
   protected $description;
 

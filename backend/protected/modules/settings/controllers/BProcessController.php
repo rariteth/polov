@@ -7,6 +7,8 @@
  */
 class BProcessController extends BController
 {
+  public $name = 'Процесс';
+
   public function actionIndex()
   {
     $data = $this->getProcessInfo();

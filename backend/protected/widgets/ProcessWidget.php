@@ -80,7 +80,7 @@ class ProcessWidget extends CJuiProgressBar
     $text[] = $this->dataStructure->getCurrentItem();
     $text[] = '/';
     $text[] = $this->dataStructure->getTotalItems();
-    $text[] = '(mem: '.$this->dataStructure->getMemoryUsage().' | '.$this->dataStructure->getPeakMemoryUsage().')';
+    $text[] = 'mem('.$this->dataStructure->getMemoryUsage().' | '.$this->dataStructure->getPeakMemoryUsage().')';
     //$text[] = 'updated: '.date('H:i:s', $this->dataStructure->getUpdateTime());
 
     return implode(' ', $text);

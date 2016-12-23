@@ -47,10 +47,17 @@
         <div class="not-mobile index-action-links double-m">
           <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
             <?php foreach($banners as $i => $banner) { ?>
-              <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+              <?php if( !empty($banner->image) ) {?>
+                <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+              <?php } ?>
             <?php } ?>
           </div>
         </div>
+        <?php foreach($banners as $i => $banner) { ?>
+          <?php if( empty($banner->image) || !empty($banner->code) ) {?>
+            <?php echo $banner->code?>
+          <?php } ?>
+        <?php } ?>
       <?php } ?>
 
       <?php $this->widget('FListView', [

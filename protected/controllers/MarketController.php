@@ -113,7 +113,9 @@ class MarketController extends FController
     if($delivery = $request->getOrder()->getDelivery())
       $order->setDelivery(\argilla\order\factory\YandexMarketFactory::createDelivery($delivery));
 
-    $order->getStatus()->setStatusExport(\argilla\order\domains\Status::EXPORT_STATUS_WAITING);
+    if($buyer && $delivery)
+      $order->getStatus()->setStatusExport(\argilla\order\domains\Status::EXPORT_STATUS_WAITING);
+
     $repository->updateOrder($order);
     return true;
   }

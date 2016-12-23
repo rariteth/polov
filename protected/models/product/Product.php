@@ -414,6 +414,9 @@ class Product extends FActiveRecord
       $parameters[] = $parameter;
     }
 
+    if( !empty($this->section) )
+      $parameters[] = new FCollectionHiddenParameter('sectionName', $this->section->name);
+
     return $parameters;
   }
 

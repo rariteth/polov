@@ -1313,4 +1313,13 @@
   $('body').on('click', '.js-order-submit-button', function(e) {
     window.CALLBACKS.eventOrderSubmit();
   });
+
+  //Попап купить дешевле
+  $('body').on('click', '#cheaper-popup .form-submit .btn', function(e){
+    window.CALLBACKS.eventCheaperSend();
+  });
+
+  $('body').on('click', '#cheaper-popup .cheaper-popup--close', function(e){
+    window.CALLBACKS.eventCheaperClose();
+  });
 })();

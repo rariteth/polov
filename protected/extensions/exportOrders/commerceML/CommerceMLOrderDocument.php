@@ -67,8 +67,6 @@ class CommerceMLOrderDocument implements IXmlDocument
     $data = [
       'Метод оплаты' => $this->order->paymentType,
       'Метод оплаты ИД' => $this->order->paymentTypeId,
-      'Способ доставки' => $this->order->deliveryType,
-
       'Заказ оплачен' => $this->order->idPayment,
       'Доставка разрешена' => $this->order->idDelivery,
       'Отменен' => $this->order->idCanceled,
@@ -83,6 +81,9 @@ class CommerceMLOrderDocument implements IXmlDocument
       //'Код службы доставки' => $this->order->deliveryCode,
       'Адрес доставки' => $this->order->deliveryAddress
     ];
+
+    if( !empty($this->order->deliveryType) )
+      $data['Способ доставки'] = $this->order->deliveryType;
 
     if( $this->order->isFastOrder() )
     {

@@ -70,10 +70,11 @@
                 var initFilter_<?php echo $element->key?> = function() {
                   var key = '<?php echo $element->key?>';
                   $('#filter-<?php echo $element->key?>-slider').filterSlider({
-                    'easing' : true,
-                    'ranges' : <?php echo json_encode($element)?>,
-                    'tooltipDelay' : 30000,
-                    'controls' : {
+                    easing: true,
+                    ranges: <?php echo json_encode($element)?>,
+                    tooltipDelay: 30000,
+                    applyImmediately: true,
+                    controls: {
                       hiddenInput    : '#filter-'+key+'-input',
                       minInput       : '#filter-'+key+'-min',
                       maxInput       : '#filter-'+key+'-max',
@@ -81,8 +82,7 @@
                       tooltipButton  : '#filter-'+key+'-tooltip-button',
                       tooltipCounter : '#filter-'+key+'-tooltip-counter',
                       filterButton   : '#filter-submit'
-                    },
-                    ajaxSubmit : false
+                    }
                   });
                 };
                 document.addEventListener('DOMContentLoaded', function() {

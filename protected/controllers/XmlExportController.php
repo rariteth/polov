@@ -55,6 +55,31 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'yandex_all',
+      'cacheDuration' => 60 * 60 * 3,
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгружаются товары без UTM меток
+  protected function yandexNoUtmXml()
+  {
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+
+    $categories = new ExportCategoryDataProvider();
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexOfferNoUtmCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_no_utm',
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -81,6 +106,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'wikimart_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),
@@ -105,6 +131,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'activizm_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -211,6 +238,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'admitad_bikex',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),

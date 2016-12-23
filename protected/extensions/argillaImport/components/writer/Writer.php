@@ -80,11 +80,11 @@ class Writer extends AbstractWriter
 
   protected function generateUrl(&$data)
   {
-    foreach($data as $item)
+    foreach($data as $index => $item)
     {
       if( !empty($item['product']['name']) )
       {
-        $item['product']['url'] = $this->urlMap->generateUrlByName($item['product']['name']);
+        $data[$index]['product']['url'] = $this->urlMap->generateUrlByName($item['product']['name']);
       }
     }
   }

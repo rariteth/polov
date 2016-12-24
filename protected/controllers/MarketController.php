@@ -11,6 +11,8 @@ class MarketController extends FController
   /** @var bool режим отладки */
   private $test = false;
 
+  private $token = '54000001F651202A';
+
   /**
    * Тестовые данные
    * @var array
@@ -28,13 +30,12 @@ class MarketController extends FController
 
   public function filterMarketAccessControl($filterChain)
   {
-    if( !Yii::app()->getRequest()->getIsPostRequest() )
-      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
-
     $token = Yii::app()->getRequest()->getParam('auth-token');
-    if( $token !== '54000001F651202A' )
-      throw new CHttpException(400, Yii::t('yii', 'Your request is invalid.'));
-
+    if($token !== $this->token)
+    {
+      header("HTTP/1.0 403 Forbidden");
+      Yii::app()->end();
+    }
     $filterChain->run();
   }
 
@@ -118,5 +119,15 @@ class MarketController extends FController
 
     $repository->updateOrder($order);
     return true;
+  }
+
+  public function actionWrongToken()
+  {
+    $token = Yii::app()->getRequest()->getParam('auth-token');
+    if($token !== $this->token)
+    {
+      header("HTTP/1.0 403 Forbidden");
+      Yii::app()->end();
+    }
   }
 }

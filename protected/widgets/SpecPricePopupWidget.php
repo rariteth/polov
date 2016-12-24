@@ -19,7 +19,7 @@ class SpecPricePopupWidget extends CWidget
   /**
    * @var int убираем попап в пятницу в 15:20
    */
-  public $closedAt = 61520;
+  public $closedAt = 51520;
 
   /**
    * @var int текущее время
@@ -34,7 +34,7 @@ class SpecPricePopupWidget extends CWidget
   public function run()
   {
     $enabled = $this->isEnableByTime() && $this->isPropertyActive() && $this->isEnableBySetting();
-    if($enabled)
+    if( $enabled )
       $this->render('specprice', ['model' => $this->model]);
   }
 

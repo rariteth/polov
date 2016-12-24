@@ -372,7 +372,18 @@ class XmlExportController extends FController
 
   protected function googleXml()
   {
+    //Исключаем услуги, аренду, уценку
+    $excluded = Yii::app()->db->createCommand()
+      ->select('t.id')
+      ->from('{{product}} as t')
+      ->leftJoin('{{product_assignment}} as a', 'a.product_id = t.id')
+      ->where('a.section_id IN(11, 23) OR a.type_id IN(18, 85, 167)')
+      ->queryColumn();
+
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $offerCriteria->addNotInCondition('t.id', $excluded);
+    //Эти товары не лежат в уценке но имеют в названии "уценка"
+    $offerCriteria->addNotInCondition('t.id', [237222, 237225, 237226, 237227, 243830, 244115, 244215, 244216, 249188, 254181]);
 
     $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([

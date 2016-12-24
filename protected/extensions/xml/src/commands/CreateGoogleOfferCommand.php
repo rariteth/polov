@@ -62,6 +62,7 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('g:brand', $command->getVendor());
     $element->setProperty('g:mpn', $command->getVendorCode());
     $element->setProperty('g:availability', $command->getAvailable());
+    $element->setProperty('g:condition', 'Новый');
 
     return $element;
   }

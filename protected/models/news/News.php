@@ -23,15 +23,14 @@
  * @property NewsSection $section
  * @property ProductPartition $partition
  *
- * @mixin ActiveImageBehavior
+ * @mixin SingleImageBehavior
  */
 class News extends FActiveRecord
 {
   public function behaviors()
   {
     return array(
-      //'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'NewsImage'),
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'news', 'defaultImage' => '/i/default.png'),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'news', 'defaultImage' => '/i/default.png', ),
     );
   }
 

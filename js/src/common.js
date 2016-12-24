@@ -1342,4 +1342,13 @@
   $('body').on('click', '#cheaper-popup .cheaper-popup--close', function(e){
     window.CALLBACKS.eventCheaperClose();
   });
+
+  //Попап купить дешевле на странице со спец ценой
+  $('body').on('click', '#cheaper-popup--spec .form-submit .btn', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecSend');
+  });
+
+  $('body').on('click', '#cheaper-popup--spec .cheaper-popup--close', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecClose');
+  });
 })();

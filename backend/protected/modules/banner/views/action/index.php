@@ -17,6 +17,7 @@
     array('name' => 'name'),
     array('name' => 'period', 'filter' => false),
     array('name' => 'partition_id', 'value' => 'isset($data->partition) ? $data->partition->name : $data->partition_id', 'filter' => BProductPartition::listData()),
+    array('header' => 'Периодов', 'value' => 'count($data->periods)'),
     array(
       'name' => 'BProduct',
       'header' => 'Товары',

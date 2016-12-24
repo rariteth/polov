@@ -54,7 +54,7 @@ class BAction extends BActiveRecord
   public function relations()
   {
     return array(
-      'periods' => array(self::HAS_MANY, 'BActionPeriod', 'action_id'),
+      'periods' => array(self::HAS_MANY, 'BActionPeriod', 'action_id', 'order' => 'position'),
       'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }

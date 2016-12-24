@@ -28,8 +28,8 @@
 
   <?php echo $form->relatedItemsRow($model, 'periods', array(
     'position' => array('class' => 'span1'),
-    'date_from' => array('class' => 'span2'),
-    'date_to' => array('class' => 'span2'),
+    'date_from' => array('tag' => 'date', 'format' => 'dd.mm.yy 00:00:00'),
+    'date_to' => array('tag' => 'date', 'format' => 'dd.mm.yy 23:59:59'),
     'name' => array('class' => 'span3', 'label' => 'Примечание'),
   ))?>
 

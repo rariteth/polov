@@ -46,7 +46,7 @@ class BPromoCode extends BActiveRecord
   public function relations()
   {
     return array(
-      'periods' => array(self::HAS_MANY, 'BPromoCodePeriod', 'promo_code_id'),
+      'periods' => array(self::HAS_MANY, 'BPromoCodePeriod', 'promo_code_id', 'order' => 'position'),
     );
   }
 

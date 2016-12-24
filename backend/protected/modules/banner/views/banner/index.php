@@ -21,6 +21,7 @@
     array('name' => 'pagelist', 'header' => 'Страницы'),
     array('name' => 'img', 'class' => 'BImageColumn', 'filter' => false),
     array('name' => 'img_mobile', 'class' => 'BImageColumn', 'filter' => false),
+    array('header' => 'Периодов', 'value' => 'count($data->periods)'),
 
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),

@@ -145,7 +145,7 @@
              data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj"
              data-title="<?php echo CHtml::encode($model->getHeader())?>"
              data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-             data-description="<?php echo CHtml::encode($model->content)?>"
+             data-description="<?php echo CHtml::encode(strip_tags($model->notice))?>"
              data-limit="0">
         </div>
 

@@ -106,7 +106,7 @@ class SportivHelper
     $inMain = array_filter($remainders, function($remainder) {
       return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && (int)$remainder['amount'] > 0;
     });
-    return empty($inMain);
+    return !empty($inMain);
   }
 
   /**

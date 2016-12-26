@@ -29,6 +29,7 @@ return array(
   'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
   'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
   'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
+  'marketWrongToken' => array('market/wrongToken', 'pattern' => 'market/api/cart/wrong-token'),
 
   //syncOrders
   'updateWikimart' => array('syncOrders/wikimart', 'pattern' => 'syncOrder/wikimart'),

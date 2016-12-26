@@ -30,7 +30,21 @@ $this->widget('BGridView', array(
   'template' => "{filters}\n{items}\n{pagesize}\n{pager}\n{scripts}",
   'rowCssClassExpression' => '$data instanceof BOrderProduct ? "group" : ($row % 2 ? "odd" : "even" )',
   'columns' => array(
-    array('name' => 'fullName', 'header' => 'Название', 'type' => 'html'),
+    array(
+      'name' => 'fullName',
+      'header' => 'Название',
+      'class' => 'BConditionDataColumn',
+      'columns' => array(
+        array('class' => 'BDataColumn', 'type' => 'html'),
+        array(
+          'class' => 'CLinkColumn',
+          'linkHtmlOptions' => ['target' => '_blank'],
+          'urlExpression' => '$data->history->url',
+          'labelExpression' => '$data->fullName'
+        ),
+      ),
+      'condition' => '($data instanceof BOrderProduct) ? 1 : 0;'
+    ),
     array(
       'name' => 'price',
       'header' => 'Цена',

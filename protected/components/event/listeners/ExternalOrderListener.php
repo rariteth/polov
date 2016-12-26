@@ -34,11 +34,10 @@ class ExternalOrderListener extends \League\Event\AbstractListener
 
   public function yandexOrder(Order $order)
   {
-    $config = GlobalConfig::instance()->getServiceConfig('yandex');
     $client = new MarketClient('943da5427f7a4077ac9eea8368d975a2');
     $client->setClientId('1ab1fff4bb3542cd9b78be420be0ed5b');
     $client->setLogin('magsportiv');
-    $client->setServiceScheme(\Yandex\Market\Partner\PartnerClient::HTTP_SCHEME);
+    $client->setCampaignId('21289784');
 
     if(!in_array($order->getStatus()->getId(), [Status::ORDER_STATUS_COMPLETE, Status::ORDER_STATUS_CANCEL, Status::ORDER_STATUS_DELIVERY]))
     {

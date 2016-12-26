@@ -114,7 +114,7 @@ class BOrder extends BActiveRecord
 
     foreach($this->products as $product)
     {
-      $products = array_merge($products, array($product), $product->getItems());
+      $products = array_merge($products, array($product), $product->getItems(null, [], ['sectionName']));
     }
 
     return $products;

@@ -70,7 +70,7 @@ class CanonicalUrlManager
     $actualIndex = 0;
     foreach($urlData as $index => $item)
     {
-      if( $pageIndex == $actualIndex )
+      if( $pageIndex == $actualIndex && !empty($item) )
         unset($urlData[$index]);
 
       if( !empty($item) )

@@ -1,6 +1,8 @@
 User-Agent: *
 Disallow: /user/login/
 Disallow: /compare/
+Disallow: /favorite/
+Disallow: /order_first_step/
 Disallow: /search/
 Host: https://sportiv.ru
 Sitemap: https://sportiv.ru/sitemap.xml

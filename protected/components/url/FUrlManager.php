@@ -119,6 +119,11 @@ class FUrlManager extends CUrlManager
     return $route;
   }
 
+  public function getCurrentRule()
+  {
+    return $this->rule;
+  }
+
   /**
    * @param mixed $route
    * @param string $pattern

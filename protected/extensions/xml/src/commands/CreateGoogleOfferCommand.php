@@ -37,7 +37,7 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
       'price' => $offer['price'],
       'price_old' => $offer['price_old'],
       'name' => !empty($offer['name']) ? $offer['name'] : empty($product['name_site']) ? $product['name'] : $product['name_site'],
-      'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
+      'content' => empty($offer['content']) ? $product['notice'] : $offer['content'],
       'articul' => empty($offer['articul']) ? $product['articul'] : $offer['articul'],
     ];
 

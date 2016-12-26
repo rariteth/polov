@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="<?php echo Yii::app()->homeUrl?>" />
 
-  <?php echo CHtml::linkTag("canonical", null, Yii::app()->controller->getCanonicalUrl());?>
+  <?php echo CHtml::linkTag("canonical", null, Yii::app()->controller->getCanonicalUrlManager()->getUrl());?>
 
   <!--[if lt IE 9]>
     <script src="js/html5msie/html5shiv-printshiv.js"></script>

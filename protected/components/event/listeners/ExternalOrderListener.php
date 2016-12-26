@@ -37,8 +37,11 @@ class ExternalOrderListener extends \League\Event\AbstractListener
     $config = GlobalConfig::instance()->getServiceConfig('yandex');
     $client = new MarketClient($config['token']);
 
-    if(!in_array($order->getStatus()->getId(), [Status::ORDER_STATUS_COMPLETE, Status::ORDER_STATUS_CANCEL]))
+    if(!in_array($order->getStatus()->getId(), [Status::ORDER_STATUS_COMPLETE, Status::ORDER_STATUS_CANCEL, Status::ORDER_STATUS_DELIVERY]))
       $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_PROCESSING);
+
+    if($order->isDelivery())
+      $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_DELIVERY);
 
     if($order->isCanceled())
       $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_CANCELLED, MarketClient::ORDER_SUBSTATUS_USER_CHANGED_MIND);

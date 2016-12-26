@@ -48,6 +48,8 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
     $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
     $command = new static($data, $assignments, $images, $remainders, $offerParameters, $parameters);
+    if(empty($command->getPrice()))
+      return false;
 
     $element = new BaseOfferXmlElement();
     $element->setName('entry');

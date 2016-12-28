@@ -43,7 +43,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $remainders = Arr::getValue($storage, ['remainders', $product['id']], []);
     $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
-    $command = new static($product, $assignments, $images, $offers, $remainders, $parameters);
+    $command = new static($data, $assignments, $images, $offers, $remainders, $parameters);
 
     $element = new BaseOfferXmlElement();
     $element->setAttribute('id', $command->getId());

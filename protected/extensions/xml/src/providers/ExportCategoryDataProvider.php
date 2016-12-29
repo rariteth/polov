@@ -29,6 +29,7 @@ class ExportCategoryDataProvider extends CComponent
         LEFT JOIN {{product_collection}} AS collection ON collection.id = a.collection_id
     ";
     $criteria->condition = 'partition.visible = 1 AND section.visible = 1 AND type.visible = 1 AND (collection.visible is null OR collection.visible = 1)';
+    $criteria->group = 'a.product_id';
     $criteria->order = "a.partition_id, a.section_id, a.type_id, a.collection_id, partition.position, section.position, type.position, collection.position";
 
     if($this->criteria instanceof CDbCriteria)

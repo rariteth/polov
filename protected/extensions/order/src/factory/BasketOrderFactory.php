@@ -34,10 +34,7 @@ class BasketOrderFactory
     $order->setType(Order::TYPE_FULL);
 
     if( isset($orderModel) )
-    {
       $this->setOrderData($order, $orderModel);
-      $this->setBayer($order->getBuyer(), $orderModel);
-    }
 
     if( isset($orderDelivery) )
       $this->setDelivery($order->getDelivery(), $orderDelivery);
@@ -66,10 +63,7 @@ class BasketOrderFactory
     $order->setType(Order::TYPE_FAST);
 
     if( isset($orderModel) )
-    {
       $this->setOrderData($order, $orderModel);
-      $this->setBayer($order->getBuyer(), $orderModel);
-    }
 
     $this->setProducts($order, $basket);
     // берем сумму со скидкой из корзины
@@ -80,8 +74,8 @@ class BasketOrderFactory
 
   public function setOrderData(IOrder $order, \Order $model)
   {
-    $order->setType($model->type);
     $order->setComment($model->comment);
+    $this->setBayer($order->getBuyer(), $model);
   }
 
   public function setBayer(IBuyer $buyer, \Order $model)

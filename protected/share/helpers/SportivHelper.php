@@ -106,42 +106,22 @@ class SportivHelper
     $inMain = array_filter($remainders, function($remainder) {
       return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && (int)$remainder['amount'] > 0;
     });
-    return empty($inMain);
+    return !empty($inMain);
   }
 
   /**
    * Расчет стоимости доставки
-   * @param $assignment
+   * @param $product
+   * @param $partition
    * @param $price
    *
-   * @return int
+   * @return string
    */
-  public static function getDeliveryPrice($assignment, $price)
+  public static function getDeliveryPrice($product, $partition, $price, $type = 2)
   {
-    //Стоимость доставки по умолчанию
-    $deliveryPrice = 400;
-
-    //если товар относится к зима, акт.отд или туризм
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_WINTER, static::PARTITION_ID_ACTIVE, static::PARTITION_ID_TOURISM]) )
-    {
-      return (int)$price >= 7500 ? 0 : $deliveryPrice;
-    }
-
-    //раздел фитнес
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_FITNESS]) )
-    {
-      return (int)$price >= 15000 ? 0 : $deliveryPrice;
-    }
-
-    //велосипеды доставляются бесплатно. Сопутка от 10 т.р.
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_BIKES]) )
-    {
-      if( $assignment['section_id'] == static::SECTION_ID_BIKE )
-        return 0;
-
-      return (int)$price >= 10000 ? 0 : $deliveryPrice;
-    }
-
-    return $deliveryPrice;
+    static $calculator;
+    if($calculator === null)
+      $calculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
+    return $calculator->getDeliverySum($product, $partition, $price, $type);
   }
 }

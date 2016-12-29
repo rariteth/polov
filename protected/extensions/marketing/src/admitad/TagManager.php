@@ -98,7 +98,7 @@ class TagManager extends \League\Event\AbstractListener
       head.appendChild(s);
     ";
 
-    $tag = "<script type='text/javascript'>" . PHP_EOL. "(function(d, w){".$javaScript."});" . PHP_EOL . "</script>" . PHP_EOL;
+    $tag = "<script type='text/javascript'>" . PHP_EOL. "(function(d, w){".$javaScript."})(document, window);" . PHP_EOL . "</script>" . PHP_EOL;
     $tag .= "<noscript>" . PHP_EOL . join(PHP_EOL, $noscript) . PHP_EOL . "</noscript>";
 
     Yii::app()->controller->marketingTags['admitad-pixel'] = $tag;

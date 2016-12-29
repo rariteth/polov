@@ -204,6 +204,26 @@
     });
   });
 
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.css-tooltip.tooltip-inside').each(function() {
+      var $this = $(this),
+          $node = $this.find('.tooltip').addClass('popup');
+
+      $node.append( $('<div class="popup--close js-popup-close"></div>') );
+
+      $this.click(function() {
+        $.overlayLoader(true, {
+          node: $node,
+          onShow: disableScrolling(),
+          onHide: function() {
+            $this.append( $node.detach() );
+            enableScrolling();
+          }
+        });
+      });
+    })
+  }
+
   function _parseAjaxOverlayParams(str) {
     var obj = {};
     var array = str.split('&');
@@ -1321,5 +1341,14 @@
 
   $('body').on('click', '#cheaper-popup .cheaper-popup--close', function(e){
     window.CALLBACKS.eventCheaperClose();
+  });
+
+  //Попап купить дешевле на странице со спец ценой
+  $('body').on('click', '#cheaper-popup--spec .form-submit .btn', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecSend');
+  });
+
+  $('body').on('click', '#cheaper-popup--spec .cheaper-popup--close', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecClose');
   });
 })();

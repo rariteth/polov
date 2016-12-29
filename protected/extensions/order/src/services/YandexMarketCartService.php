@@ -40,6 +40,8 @@ class YandexMarketCartService
   {
     $deliveryOptions = new DeliveryOptions();
     $product = reset($this->availableItems);
+    $availableOnMainStock = SportivHelper::isRemaindersOnMainStock($product['remainders']);
+    $deliveryToday = (int) date('H') < 16 ? true : false;
     if( $product['delivery']['pickup'] )
     {
       $deliveryOptions->add([
@@ -51,15 +53,19 @@ class YandexMarketCartService
           ['id' => 304278],
         ],
         'dates' => [
-          'fromDate' => date('d-m-Y', strtotime('+1 day')),
+          'fromDate' => $deliveryToday ? date('d-m-Y') : date('d-m-Y', strtotime('+1 day')),
         ],
       ]);
     }
 
-    $availableOnMainStock = SportivHelper::isRemaindersOnMainStock($product['remainders']);
     $dateRange = new DatesRange();
     if( $availableOnMainStock )
-      $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
+    {
+      if($deliveryToday)
+        $dateRange->setFromDate(date('d-m-Y'));
+      else
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
+    }
     else
       $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')))->setToDate(date('d-m-Y', strtotime('+4 day')));
 
@@ -167,7 +173,7 @@ class YandexMarketCartService
     }, $product['remainders']);
     $delivery['pickup'] = (bool)$isPickup;
     unset($isPickup);
-    $delivery['price'] = SportivHelper::getDeliveryPrice($product['assignment'], $product['price']);
+    $delivery['price'] = SportivHelper::getDeliveryPrice($product['id'], $product['assignment']['partition_id'], $product['price']);
     $product['delivery'] = $delivery;
 
     return $product;

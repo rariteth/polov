@@ -55,6 +55,11 @@ class Order extends \argilla\order\entity\Order
     return in_array($this->getType(), [static::TYPE_YANDEX, static::TYPE_WIKIMART, static::TYPE_ACTIVIZM]);
   }
 
+  public function isDelivery()
+  {
+    return (int)$this->getStatus()->getId() == Status::ORDER_STATUS_DELIVERY;
+  }
+
   public function isCanceled()
   {
     return (int)$this->getStatus()->getId() === Status::ORDER_STATUS_CANCEL;

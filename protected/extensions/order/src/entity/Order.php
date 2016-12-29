@@ -24,7 +24,7 @@ class Order implements IOrder
 
   const TYPE_FULL = 'basket';
 
-  const TYPE_YANDEX = 'yandex';
+  const TYPE_YANDEX = 'market';
 
   const TYPE_WIKIMART = 'wikimart';
 

@@ -22,6 +22,8 @@ class Order implements IOrder
 
   const TYPE_FAST = 'fast';
 
+  const TYPE_REQUEST = 'request';
+
   const TYPE_FULL = 'basket';
 
   const TYPE_YANDEX = 'market';

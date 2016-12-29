@@ -27,9 +27,8 @@ class OrdersDataProvider extends CComponent
    */
   public function orderData()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
-    $criteria->compare('deleted', 0);
 
     $orderIterator = new OrderIterator($criteria);
     return $orderIterator;
@@ -37,19 +36,29 @@ class OrdersDataProvider extends CComponent
 
   public function setStatusProcessing()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_WAITING);
-    $criteria->compare('deleted', 0);
 
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_PROCESSING], $criteria);
   }
 
   public function setStatusExported()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
-    $criteria->compare('deleted', 0);
 
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_EXPORTED, 'date_export' => date('Y-m-d H:i:s')], $criteria);
+  }
+
+  /**
+   * @return CDbCriteria
+   */
+  private function getMainCriteria()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('deleted', 0);
+    $criteria->addNotInCondition('type', [argilla\order\entity\Order::TYPE_REQUEST]);
+
+    return $criteria;
   }
 }

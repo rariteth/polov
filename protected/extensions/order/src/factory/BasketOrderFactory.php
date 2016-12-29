@@ -60,7 +60,10 @@ class BasketOrderFactory
   public function createFastOrder(\Order $orderModel = null, \FBasket $basket)
   {
     $order = new Order();
+
     $order->setType(Order::TYPE_FAST);
+
+    $this->fixTypeForNotAvailable($order, $basket);
 
     if( isset($orderModel) )
       $this->setOrderData($order, $orderModel);
@@ -225,5 +228,20 @@ class BasketOrderFactory
     }
 
     return $discountPrice;
+  }
+
+  protected function fixTypeForNotAvailable(Order $order, \FBasket $basket)
+  {
+    /**
+     * @var Product|\ProductOffer $basketElement
+     */
+    if( $basketElement = $basket->offsetGet(0) )
+    {
+      if( $basketElement instanceof \ProductOffer )
+        $basketElement = $basketElement->product;
+
+      if( !$basketElement->dump )
+        $order->setType(Order::TYPE_REQUEST);
+    }
   }
 }

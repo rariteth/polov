@@ -13,6 +13,9 @@ class ParametersWidget extends CWidget
    */
   public $model;
 
+  /**
+   * @var CActiveForm
+   */
   public $form;
 
   /**
@@ -27,6 +30,9 @@ class ParametersWidget extends CWidget
 
   public $productParameterClass = 'BProductParam';
 
+  /**
+   * @var ProductParameterName[] $parameters
+   */
   protected $parameters;
 
   public function init()
@@ -97,7 +103,7 @@ class ParametersWidget extends CWidget
   }
 
   /**
-   * @param BProductParam $param
+   * @param BProductParamName $param
    */
   private function renderParameter($param)
   {
@@ -121,9 +127,7 @@ class ParametersWidget extends CWidget
       break;
 
       case 'checkbox':
-        echo CHtml::tag('div', array('style' => 'float: left'), false, false);
-        echo $this->form->checkBoxList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
-        echo CHtml::closeTag('div');
+        $this->renderCheckboxList($param);
       break;
 
       case 'select':
@@ -139,7 +143,7 @@ class ParametersWidget extends CWidget
   }
 
   /**
-   * @param BProductParam $param
+   * @param BProductParamName $param
    * @param boolean $image
    */
   private function renderColorParameter($param, $image)
@@ -166,5 +170,38 @@ class ParametersWidget extends CWidget
   private function isAvailable()
   {
     return !$this->controller->popup && $this->controller->isUpdate();
+  }
+
+  private function renderCheckboxList(BProductParamName $parameter)
+  {
+    echo CHtml::tag('div', array('style' => 'float: left', 'class' => 'checkbox-list'), false, false);
+    echo $this->form->checkBoxList($parameter, "[$parameter->id]value", CHtml::listData($parameter->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
+    echo CHtml::closeTag('div');
+
+    $this->registerCheckboxGroupScript();
+  }
+
+  protected function registerCheckboxGroupScript()
+  {
+    Yii::app()->clientScript->registerScript('CheckboxGroupScript', "
+
+     $('.checkbox-list').on('click', '.show-checkbox-button', function(e) {
+       e.preventDefault();
+       $(this).closest('.checkbox-list').children('span.checkbox').show();
+       $(this).append('<a href=\"#\" class=\"hide-checkbox-button\">- Скрыть не выбранные</a>');
+     });
+
+      var maxOpened = 20;
+      
+      $('.checkbox-list').each(function() {
+        if( $(this).children('span.checkbox').length > 20 ) {
+          console.log($(this).children('span.checkbox').length);
+          $(this).children('span.checkbox').hide();
+          debugger;
+          $(this).children('span.checkbox input:checked').parent().show();
+          $(this).append('<a href=\"#\" class=\"show-checkbox-button\">+ Показать все</a>');
+        }        
+      });
+    ");
   }
 }

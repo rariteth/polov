@@ -25,6 +25,7 @@ $this->widget('BGridView', array(
     ),
 
     array('name' => 'operatorCode', 'filter' => false),
+    array('name' => 'operatorId', 'header' => 'Код оператора', 'filter' => BFrontendUser::listData('id', 'callcenter_operator_id', new CDbCriteria(['condition' => 'callcenter_operator_id != ""']))),
     array('name' => 'email', 'filter' => false),
     array('name' => 'phone', 'filter' => false),
 

@@ -139,7 +139,7 @@ class XmlExportController extends FController
 
     $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([
-      'class' => 'ExportProductDataProvider',
+      'class' => 'ActivizmProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
       'offerHandler' => 'CreateActivizmOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],

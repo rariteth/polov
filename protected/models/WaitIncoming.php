@@ -11,6 +11,7 @@
  * @property string $name
  * @property string $email
  * @property string $product_name
+ * @property string $product_url
  * @property integer $product_id
  * @property integer $offer_id
  * @property string $result
@@ -35,23 +36,22 @@ class WaitIncoming extends FActiveRecord
 
   public function beforeSave()
   {
-    $name = '';
     if( empty($this->offer_id) && empty($this->product_id) )
       throw new RuntimeException('Ошибка. Не удалось определить продукт или торговое предложение!');
 
-    if( !empty($this->offer_id) )
-    {
-      $offer = ProductOffer::model()->findByPk($this->offer_id);
-      $name = $offer->name;
-    }
-
-    if( !empty($this->product_id) )
+    if( !empty($this->product_id) && empty($this->offer_id) )
     {
       $product = Product::model()->findByPk($this->product_id);
-      $name = $product->name;
+      $this->product_name = $product->name;
+      $this->product_url = $product->getUrl();
     }
-
-    $this->product_name = $name;
+    else if( !empty($this->offer_id) )
+    {
+      $offer = ProductOffer::model()->findByPk($this->offer_id);
+      $this->product_name = $offer->name;
+      $this->product_url = $offer->product->getUrl();
+      $this->product_id = $offer->product->id;
+    }
 
     return parent::beforeSave();
   }

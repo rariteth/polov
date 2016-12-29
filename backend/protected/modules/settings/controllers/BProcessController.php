@@ -9,6 +9,10 @@ class BProcessController extends BController
 {
   public $name = 'Процесс';
 
+  public $position = 9999;
+
+  public $showInMenu = false;
+
   public function actionIndex()
   {
     $data = $this->getProcessInfo();

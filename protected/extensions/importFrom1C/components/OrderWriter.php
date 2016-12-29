@@ -66,12 +66,46 @@ class OrderWriter
       $product->setPrice($item['price']);
       $product->setCount($item['amount']);
       $product->setSum($item['sum']);
-      $product->setGuid( $item['id']);
+      $product->setGuid($item['id']);
 
-      $products[] = $product;
+      $products[$item['id']] = $product;
     }
 
-    $order->setProducts($products);
+    $this->updateProducts($order, $products);
+  }
+
+  /**
+   * @param Order $order
+   * @param Product[] $products
+   */
+  protected function updateProducts(Order $order, $products)
+  {
+    $newProduct = [];
+
+    foreach($order->getProducts() as $product)
+    {
+      if( isset($products[$product->getGuid()]) )
+      {
+        $product->setName($products[$product->getGuid()]->getName());
+        $product->setPrice($products[$product->getGuid()]->getPrice());
+        $product->setCount($products[$product->getGuid()]->getCount());
+        $product->setSum($products[$product->getGuid()]->getSum());
+
+        $newProduct[] = $product;
+
+        unset($products[$product->getGuid()]);
+      }
+    }
+
+    if( !empty($products) )
+    {
+      foreach($products as $product)
+      {
+        $newProduct[] = $product;
+      }
+    }
+
+    $order->setProducts($newProduct);
   }
 
   protected function refreshOrderStatus(Order $order, $data)

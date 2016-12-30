@@ -13,6 +13,14 @@ class BFilterController extends BController
 
   public $showInMenu = true;
 
+  public function beforeAction($action)
+  {
+    if( empty(Yii::app()->params['apiMode']) )
+      return parent::beforeAction($action);
+
+    return true;
+  }
+
   public function actionCreate()
   {
     $model = new $this->modelClass;

@@ -36,6 +36,7 @@ class BFilterController extends BController
       $filterManager->refreshFilterAssociation();
     });
 
-    Yii::app()->request->redirect('/backend/filter/filter');
+    if( empty(Yii::app()->params['apiMode']) )
+      Yii::app()->request->redirect('/backend/filter/filter');
   }
 }

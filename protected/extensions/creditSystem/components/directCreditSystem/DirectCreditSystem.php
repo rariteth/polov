@@ -80,6 +80,10 @@ class DirectCreditSystem implements CreditSystemInterface
     }
     
     DCLoans(dbPartnerId, 'delProduct', false, function(result) {
+    
+      if( $('#credit-redirect-popup').length > 0 )
+        $.overlayLoader(false, $('#credit-redirect-popup'));
+    
       if( result.status === false ) {
         checkDCError(result.error);
         return;

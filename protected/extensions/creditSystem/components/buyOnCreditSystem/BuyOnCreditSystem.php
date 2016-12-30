@@ -147,7 +147,10 @@ class BuyOnCreditSystem implements CreditSystemInterface
         });
 
         //открываем форму
-        formCredit.open();
+        formCredit.open().then(function() {      
+          if( $("#credit-redirect-popup").length > 0 )
+            $.overlayLoader(false, $("#credit-redirect-popup"));
+        });
 
         //получаем результат
         formCredit.on("decision", function(form, decision) {

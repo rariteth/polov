@@ -124,6 +124,13 @@ return array_merge_recursive(array(
       'class' => 'frontend.components.event.EventManager',
     ],
 
+    'session' => [
+      'timeout' => 60 * 60 * 24 * 30, // месяц
+      'cookieParams' => [
+        'lifetime' => 60 * 60 * 24 * 30
+      ]
+    ],
+
     'log' => array(
       'class' => 'CLogRouter',
       'enabled' => true,

@@ -34,9 +34,8 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
 
   public static function createProduct($product, $storage)
   {
-    $data = array_merge($product, [
-      'name' => empty($product['name_site']) ? $product['name'] : $product['name_site'],
-    ]);
+    $product['name'] = empty($product['name_site']) ? $product['name'] : $product['name_site'];
+
     $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
     $images = Arr::getValue($storage, ['images', $product['id']], []);
     $offers = Arr::getValue($storage, ['offers', $product['id']], []);
@@ -158,15 +157,23 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
 
   public function getRecommend()
   {
-    if(self::$recommend === null) {
-      $fp = fopen(Yii::getPathOfAlias('frontend') . '/../f/xml/yandex_recommends.csv', 'r');
-      while(($data = fgetcsv($fp)) !== false) {
-        if(count($data) < 2)
-          continue;
-        $id = array_shift($data);
-        self::$recommend[$id] = join(', ', array_map('trim', $data));
+    if(self::$recommend === null)
+    {
+      $file = realpath(Yii::getPathOfAlias('frontend') . '/../f/xml/yandex_recommends.csv');
+
+      if( file_exists($file) )
+      {
+        $fp = fopen($file, 'r');
+        while(($data = fgetcsv($fp)) !== false)
+        {
+          if( count($data) < 2 )
+            continue;
+          $id = array_shift($data);
+          self::$recommend[$id] = join(', ', array_map('trim', $data));
+        }
       }
     }
+
     return isset(self::$recommend[$this->getId()]) ? self::$recommend[$this->getId()] : false;
   }
 

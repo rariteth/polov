@@ -137,6 +137,7 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $model->id);
     $criteria->compare('t.main', 1);
+    $criteria->compare('p.dump', 1);
     $criteria->limit = 20;
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
 

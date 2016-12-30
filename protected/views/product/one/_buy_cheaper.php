@@ -29,7 +29,7 @@
 
         setTimeout(function() {
           $('.cheaper-popup').fadeIn();
-        }, 1);
+        }, 8000);
 
         $('.cheaper-popup--close').click(function() {
           $('.cheaper-popup').fadeOut();

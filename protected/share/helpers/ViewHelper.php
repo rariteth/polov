@@ -338,10 +338,10 @@ class ViewHelper
     $url = Yii::app()->controller->createUrl('product/icon', array('partition' => $data->partition->url, 'icon' => ''));
 
     if( $data->special_price )
-      $icons[] = '<span class="simple-icon specialnaya-tsena'.($withStatic ? ' static-icon' : '').'"><a href="{specialnaya-tsena}">Специальная цена</a></span>';
+      $icons[] = '<span class="simple-icon specialnaya-tsena'.($withStatic ? ' static-icon' : '').'"><a href="{specialnaya-tsena}"><span>Специальная<br>цена</span></a></span>';
 
     if( $data->sale )
-      $icons[] = '<span class="simple-icon rasprodazha"><a href="{rasprodazha}">Тотальная распродажа</a></span>';
+      $icons[] = '<span class="simple-icon rasprodazha"><a href="{rasprodazha}"><span>Тотальная<br>распродажа</span></a></span>';
 
     if( $data->hit )
       $icons[] = '<span class="simple-icon hit"><a href="{hit-prodazh}">Хит продаж</a></span>';

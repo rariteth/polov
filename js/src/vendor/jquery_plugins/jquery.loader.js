@@ -16,8 +16,11 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
 */
 
 /* globals $t */
-;(function($)
-{
+;(function($) {
+  var IS_MOBILE = navigator.userAgent.match(/(iPad)|(iPhone)|(iPod)|(android)|(webOS)/i) != null;
+
+  if (IS_MOBILE) $(document.body).append('<div class="mouse-loader--mobile-overlay" />')
+
   function screensizes()
   {
     return [$(window).width(), $(window).height(), $(document).width(), $(document).height()];
@@ -62,7 +65,9 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
       if( !$node.length )
       {
         $node = $('<img src="'+loaders[image]+'" class="mouse-loader" id="loader_'+image+'" style="display:none;left:'+x+'px;top:'+y+'px;position:absolute;z-index:9999" alt="" />');
+
         $(document.body).append($node);
+
         $node.data('move_handler', function(e) {
           $node.css({
             'left' : e.pageX,
@@ -71,6 +76,7 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
         });
         $node.data('depth', 0);
       }
+
       if( !$node.data('depth') )
       {
         $node.css({
@@ -90,6 +96,8 @@ $.overlayLoader(bool, options); // необязательный хэш пара�
         $node.hide();
         $(window).off('mousemove.loader', $node.data('move_handler'));
       }
+
+      $(document.body).toggleClass('mouse-louder--is-active');
     }
   };
 

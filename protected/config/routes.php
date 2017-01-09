@@ -88,8 +88,8 @@ return array(
   'favoriteMergeWithBasket' => array('favorite/mergeWithBasket', 'pattern' => 'basket/favorite_to_basket'),
   'favoriteMergeWithCompare' => array('favorite/mergeWithCompare', 'pattern' => 'favorite/favorite_to_compare'),
 
-  // visits
-  'visits' => array('visits/index', 'pattern' => 'visits'),
+  // visited
+  'visited' => array('visited/index', 'pattern' => 'visited'),
 
   // products
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),

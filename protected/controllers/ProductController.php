@@ -621,6 +621,8 @@ class ProductController extends FController
       array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
     );
 
+    $this->getVisited()->add($productModel);
+
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(5),

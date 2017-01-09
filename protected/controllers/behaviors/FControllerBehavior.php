@@ -36,9 +36,9 @@ class FControllerBehavior extends CBehavior
   private $favorite;
 
   /**
-   * @var FVisits
+   * @var FVisited
    */
-  private $visits;
+  private $visited;
 
   /**
    * @var FCompare
@@ -77,15 +77,15 @@ class FControllerBehavior extends CBehavior
     return $this->favorite;
   }
 
-  public function getVisits()
+  public function getVisited()
   {
-    if( !isset($this->visits) )
+    if( !isset($this->visited) )
     {
-      $this->visits = new FFavorite('visits');
-      $this->visits->ajaxUrl = Yii::app()->createUrl('visits/index');
+      $this->visited = new FVisited('visited');
+      $this->visited->ajaxUrl = Yii::app()->createUrl('visited/index');
     }
 
-    return $this->visits;
+    return $this->visited;
   }
 
   /**

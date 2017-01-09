@@ -2,11 +2,13 @@
 /**
  * @var Product $data
  * @var $this FController
+ * @var $collection FCollection
  */
 ?>
-
 <li class="product">
-  <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
+  <?php if( $collection = Arr::get($widget->skin, 'collection') ) {?>
+    <?php echo $collection->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
+  <?php }?>
 
   <?php /*
    <div class="product--icons">

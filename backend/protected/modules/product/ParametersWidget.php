@@ -176,6 +176,7 @@ class ParametersWidget extends CWidget
     echo $this->form->checkBoxList($parameter, "[$parameter->id]value", CHtml::listData($parameter->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
     echo CHtml::closeTag('div');
 
+    $this->registerHighlightScript();
     $this->registerGroupListScript();
   }
 
@@ -186,47 +187,101 @@ class ParametersWidget extends CWidget
     echo CHtml::closeTag('div');
 
     $this->registerGroupListScript();
+    $this->registerHighlightScript();
+    $this->disableRadioScript();
+  }
+
+  protected function disableRadioScript()
+  {
+    Yii::app()->clientScript->registerScript('disableRadioScript', "
+      $(function() {
+        var parentBlockSelector = '.radio-list';
+        var unitSelectedSelector = 'span.radio input:checked';
+      
+        $(parentBlockSelector).on('mousedown', unitSelectedSelector, function() {
+            if( this.checked ) {
+              $(this).mouseup(function() {  
+                var radio = this;
+                setTimeout(function() { 
+                    radio.checked = false; 
+                }, 5); 
+                $(this).unbind('mouseup');
+              });
+            }
+        });      
+      });
+    ");
+  }
+
+  protected function registerHighlightScript()
+  {
+    Yii::app()->clientScript->registerCss('highlightCss', '
+    .highlightedElement {
+      border-radius: 7px; 
+      background-color: #9eeeaf;
+    }');
+
+    Yii::app()->clientScript->registerScript('highlightListScript', "
+      $(function() {
+      
+        var parentBlockSelector = '.checkbox-list, .radio-list';
+        var unitSelector = 'span.checkbox, span.radio';
+        var unitSelectedSelector = 'span.checkbox input:checked, span.radio input:checked';
+      
+        var highlight = function(parent) {
+          parent.children(unitSelector).removeClass('highlightedElement');
+          parent.find(unitSelectedSelector).parent().addClass('highlightedElement');
+        };
+  
+        $(parentBlockSelector).on('click', unitSelector, function(e) {
+          highlight($(this).closest(parentBlockSelector));
+        });
+  
+        $(parentBlockSelector).each(function() {
+          highlight($(this));
+        });          
+      });
+    ");
   }
 
   protected function registerGroupListScript()
   {
-    Yii::app()->clientScript->registerScript('registerGroupListScript', "
-    $(function() {
-    
-      var maxOpened = 20;
-      var parentBlockSelector = '.checkbox-list, .radio-list';
-      var unitSelector = 'span.checkbox, span.radio';
-      var unitSelectedSelector = 'span.checkbox input:checked, span.radio input:checked';
-      
-      var hideElements = function(parent, maxOpened) {
-        if( parent.children(unitSelector).length > maxOpened ) {
-          parent.children(unitSelector).hide();
-          parent.find(unitSelectedSelector).parent().show();
-          parent.append('<a href=\"#\" class=\"show-list-button\" style=\"color: #0063ee\">[+] Показать все</a>');
-          parent.find('.hide-list-button').remove();
-        }
-      };    
+    Yii::app()->clientScript->registerScript('groupListScript', "
+      $(function() {    
+        var maxOpened = 20;
+        var parentBlockSelector = '.checkbox-list, .radio-list';
+        var unitSelector = 'span.checkbox, span.radio';
+        var unitSelectedSelector = 'span.checkbox input:checked, span.radio input:checked';
         
-      var showElements = function(parent) {
-        parent.children(unitSelector).show();
-        parent.append('<a href=\"#\" class=\"hide-list-button\" style=\"color: #0063ee\">[-] Скрыть не выбранные</a>');
-        parent.find('.show-list-button').remove();
-      };
-      
-      $(parentBlockSelector).on('click', '.show-list-button', function(e) {
-        e.preventDefault();
-        showElements($(this).closest(parentBlockSelector));
+        var hideElements = function(parent, maxOpened) {
+          if( parent.children(unitSelector).length > maxOpened ) {
+            parent.children(unitSelector).hide();
+            parent.find(unitSelectedSelector).parent().show();
+            parent.append('<a href=\"#\" class=\"show-list-button\" style=\"color: #0063ee\">[+] Показать все</a>');
+            parent.find('.hide-list-button').remove();
+          }
+        };    
+          
+        var showElements = function(parent) {
+          parent.children(unitSelector).show();
+          parent.append('<a href=\"#\" class=\"hide-list-button\" style=\"color: #0063ee\">[-] Скрыть не выбранные</a>');
+          parent.find('.show-list-button').remove();
+        };
+  
+        $(parentBlockSelector).on('click', '.show-list-button', function(e) {
+          e.preventDefault();
+          showElements($(this).closest(parentBlockSelector));
+        });
+        
+        $(parentBlockSelector).on('click', '.hide-list-button', function(e) {
+          e.preventDefault();
+          hideElements($(this).closest(parentBlockSelector), maxOpened);
+        });
+        
+        $(parentBlockSelector).each(function() {
+          hideElements($(this), maxOpened);
+        });          
       });
-      
-      $(parentBlockSelector).on('click', '.hide-list-button', function(e) {
-        e.preventDefault();
-        hideElements($(this).closest(parentBlockSelector), maxOpened);
-      });
-      
-      $(parentBlockSelector).each(function() {
-        hideElements($(this), maxOpened);
-      });          
-    });
     ");
   }
 }

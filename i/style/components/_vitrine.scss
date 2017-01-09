@@ -1006,6 +1006,12 @@
       white-space: nowrap;
       transition: all .05s ease;
       text-decoration: none;
+
+      span {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1.2;
+      }
     }
 
     html:not(.mobile) &:hover,

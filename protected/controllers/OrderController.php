@@ -113,6 +113,24 @@ class OrderController extends FController
 
       echo CJSON::encode(array(
         'status' => 'ok',
+        'callbacks' => [
+          'eventOrderSuccess' => [
+            'order' => [
+              'id' => $order->getId(),
+              'totalSum' => $order->getTotalSum(),
+              'items' => array_reduce($order->getProducts(), function($items, $item) {
+                /** @var \argilla\order\domains\Product $item */
+                $items[] = [
+                  'id' => $item->getId(),
+                  'name' => $item->getName(),
+                  'price' => $item->getPrice(),
+                  'quantity' => $item->getCount(),
+                ];
+                return $items;
+              }, []),
+            ]
+          ],
+        ],
         'redirect' => $this->getSuccessUrl($order),
       ));
 

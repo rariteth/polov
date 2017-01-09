@@ -185,3 +185,21 @@
     }
   }
 }
+
+.product-card--services {
+
+  .services-container {
+    display: flex;
+    text-align: left;
+    justify-content: space-between;    
+
+    &:after {
+      display: none;
+    }
+
+    .service {
+      min-width: 255px; min-height: 300px;
+    }
+  }
+}
+

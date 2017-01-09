@@ -13,6 +13,9 @@ class ParametersWidget extends CWidget
    */
   public $model;
 
+  /**
+   * @var CActiveForm
+   */
   public $form;
 
   /**
@@ -27,6 +30,9 @@ class ParametersWidget extends CWidget
 
   public $productParameterClass = 'BProductParam';
 
+  /**
+   * @var ProductParameterName[] $parameters
+   */
   protected $parameters;
 
   public function init()
@@ -97,7 +103,7 @@ class ParametersWidget extends CWidget
   }
 
   /**
-   * @param BProductParam $param
+   * @param BProductParamName $param
    */
   private function renderParameter($param)
   {
@@ -121,9 +127,7 @@ class ParametersWidget extends CWidget
       break;
 
       case 'checkbox':
-        echo CHtml::tag('div', array('style' => 'float: left'), false, false);
-        echo $this->form->checkBoxList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
-        echo CHtml::closeTag('div');
+        $this->renderCheckboxList($param);
       break;
 
       case 'select':
@@ -131,15 +135,13 @@ class ParametersWidget extends CWidget
       break;
 
       case 'radio':
-        echo CHtml::tag('div', array('style' => 'float: left'), false, false);
-        echo $this->form->radioButtonList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
-        echo CHtml::closeTag('div');
+        $this->renderRadioList($param);
       break;
     }
   }
 
   /**
-   * @param BProductParam $param
+   * @param BProductParamName $param
    * @param boolean $image
    */
   private function renderColorParameter($param, $image)
@@ -166,5 +168,65 @@ class ParametersWidget extends CWidget
   private function isAvailable()
   {
     return !$this->controller->popup && $this->controller->isUpdate();
+  }
+
+  private function renderCheckboxList(BProductParamName $parameter)
+  {
+    echo CHtml::tag('div', array('style' => 'float: left', 'class' => 'checkbox-list'), false, false);
+    echo $this->form->checkBoxList($parameter, "[$parameter->id]value", CHtml::listData($parameter->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
+    echo CHtml::closeTag('div');
+
+    $this->registerGroupListScript();
+  }
+
+  private function renderRadioList(BProductParamName $param)
+  {
+    echo CHtml::tag('div', array('style' => 'float: left', 'class' => 'radio-list'), false, false);
+    echo $this->form->radioButtonList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="{labelCssClass}">{input}{label}</span>'));
+    echo CHtml::closeTag('div');
+
+    $this->registerGroupListScript();
+  }
+
+  protected function registerGroupListScript()
+  {
+    Yii::app()->clientScript->registerScript('registerGroupListScript', "
+    $(function() {
+    
+      var maxOpened = 20;
+      var parentBlockSelector = '.checkbox-list, .radio-list';
+      var unitSelector = 'span.checkbox, span.radio';
+      var unitSelectedSelector = 'span.checkbox input:checked, span.radio input:checked';
+      
+      var hideElements = function(parent, maxOpened) {
+        if( parent.children(unitSelector).length > maxOpened ) {
+          parent.children(unitSelector).hide();
+          parent.find(unitSelectedSelector).parent().show();
+          parent.append('<a href=\"#\" class=\"show-list-button\" style=\"color: #0063ee\">[+] Показать все</a>');
+          parent.find('.hide-list-button').remove();
+        }
+      };    
+        
+      var showElements = function(parent) {
+        parent.children(unitSelector).show();
+        parent.append('<a href=\"#\" class=\"hide-list-button\" style=\"color: #0063ee\">[-] Скрыть не выбранные</a>');
+        parent.find('.show-list-button').remove();
+      };
+      
+      $(parentBlockSelector).on('click', '.show-list-button', function(e) {
+        e.preventDefault();
+        showElements($(this).closest(parentBlockSelector));
+      });
+      
+      $(parentBlockSelector).on('click', '.hide-list-button', function(e) {
+        e.preventDefault();
+        hideElements($(this).closest(parentBlockSelector), maxOpened);
+      });
+      
+      $(parentBlockSelector).each(function() {
+        hideElements($(this), maxOpened);
+      });          
+    });
+    ");
   }
 }

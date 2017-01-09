@@ -23,4 +23,16 @@ class FVisited extends FCollectionUI
       $this->update(false);
     }
   }
+
+  public function getReverseItems()
+  {
+    $items = [];
+
+    foreach($this->getIterator() as $key => $item)
+    {
+      $items[$key] = $item;
+    }
+
+    return array_reverse($items);
+  }
 } 

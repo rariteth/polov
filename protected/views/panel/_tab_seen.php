@@ -9,7 +9,7 @@
       $this->widget('FListView', array(
         'id' => 'list-view-favorite-panel',
         'htmlOptions' => array('class' => 'carousel-container js-carousel-container'),
-        'dataProvider' => new FArrayDataProvider($this->getVisited(), array('pagination' => false)),
+        'dataProvider' => new FArrayDataProvider($this->getVisited()->getReverseItems(), array('pagination' => false)),
         'itemsTagName' => 'ul',
         'itemsCssClass' => 'vitrine carousel js-products-carousel',
         'itemView' =>  '/panel/_item',

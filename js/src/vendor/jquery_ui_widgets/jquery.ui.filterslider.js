@@ -205,13 +205,20 @@
     },
 
     _lockSlider: function() {
+      var widget = this;
+
       $.mouseLoader(true);
-      this.element.slider( "option", "disabled", true);
+      widget.options.controls.minInput.prop('disabled', true);
+      widget.options.controls.maxInput.prop('disabled', true);
+      this.element.slider("option", "disabled", true);
     },
 
     _unlockSlider: function() {
+      var widget = this;
+      widget.options.controls.minInput.prop('disabled', false);
+      widget.options.controls.maxInput.prop('disabled', false);
+      this.element.slider("option", "disabled", false);
       $.mouseLoader(false);
-      this.element.slider( "option", "disabled", false);
     },
 
     _setSliderValue: function() {

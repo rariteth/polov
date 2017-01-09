@@ -12,7 +12,7 @@
       <div class="text-left half-m">
         <div class="discount">
           <div class="discount-percent"><?php echo $economy?>%</div>
-          <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
+          <div class="economy">скидка<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
         </div>
         <div class="old-price">
           <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>

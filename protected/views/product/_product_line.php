@@ -66,7 +66,7 @@
                 <div class="old-price">
                   <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
                 </div>
-                экономия <?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?>
+                скидка <?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?>
               </div>
             </div>
           </div>

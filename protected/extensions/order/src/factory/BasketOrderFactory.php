@@ -216,20 +216,6 @@ class BasketOrderFactory
     $product->items()->addItem($productItem);
   }
 
-  private function getDiscountPrice($element)
-  {
-    $discountPrice = 0;
-    try
-    {
-      $discountPrice = $element->getRealDiscountPrice();
-    }
-    catch(Exception $e)
-    {
-    }
-
-    return $discountPrice;
-  }
-
   protected function fixTypeForNotAvailable(Order $order, \FBasket $basket)
   {
     /**
@@ -243,5 +229,19 @@ class BasketOrderFactory
       if( !$basketElement->dump )
         $order->setType(Order::TYPE_REQUEST);
     }
+  }
+
+  private function getDiscountPrice($element)
+  {
+    $discountPrice = 0;
+    try
+    {
+      $discountPrice = $element->getRealDiscountPrice();
+    }
+    catch(Exception $e)
+    {
+    }
+
+    return $discountPrice;
   }
 }

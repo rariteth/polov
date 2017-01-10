@@ -94,3 +94,5 @@
 <?php //$this->renderPartial('/_shop_features')?>
 
 <?php //$this->renderPartial('/product/_seen')?>
+
+<?php $this->widget('SpecPricePopupWidget', ['params' => $this->actionParams]) ?>

@@ -10,7 +10,10 @@
       <div class="level-1-paddings nofloat m30">
         <legend class="h1 half-m">Промокод</legend>
 
-        <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget') ?>
+        <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget', [
+          'submitButtonCssClass' => 'center btn green-btn h33btn p12btn uppercase s19 medium promo-code-submit-btn',
+          'clearButtonCssClass' => 'center btn h33btn p12btn uppercase s19 medium promo-code-submit-btn',
+        ]) ?>
       </div>
 
       <?php echo $form->renderBegin() ?>

@@ -13,10 +13,6 @@
       <div class="header--work-hours">
         Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00
       </div>
-
-      <div class="header--work-hours">
-        <a class="user-city--current" href="<?php echo $this->createUrl('info/index', ['url' => 'contacts']) ?>">Праздничный график</a>
-      </div>
       
       <div class="menu horizontal-menu top-menu fr">
         <ul>

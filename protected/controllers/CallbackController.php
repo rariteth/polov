@@ -14,7 +14,8 @@ class CallbackController extends FController
 
     if( $this->callbackForm->save() )
     {
-      $this->callbackForm->sendNotificationBackend();
+      $lastProductsList = Yii::app()->controller->widget('FMenu', ['items' => $this->getLastProducts()], true);
+      $this->callbackForm->sendNotificationBackend(['fields' => ['Просмотренныйе товары' => $lastProductsList]]);
       Yii::app()->eventManager->trigger(EventManager::CALLBACK_SAVE, $this->callbackForm->model);
       $this->callbackForm->responseSuccess(
         $this->textBlockRegister('Обратный звонок', '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>', null)
@@ -25,5 +26,24 @@ class CallbackController extends FController
   public function filters()
   {
     return array('ajaxOnly + index');
+  }
+
+  private function getLastProducts()
+  {
+    $lastProducts = [];
+
+    if( $this->getVisited()->count() > 0 )
+    {
+      foreach($this->getVisited()->getReverseItems() as $item)
+      {
+        $product = $item instanceof ProductOffer ? $item->product : $item;
+        $lastProducts[] = [
+          'label' => $product->getName(),
+          'url' => $product->getUrl(true)
+        ];
+      }
+    }
+
+    return $lastProducts;
   }
 }

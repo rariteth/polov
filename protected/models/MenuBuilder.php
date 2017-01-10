@@ -281,6 +281,33 @@ class MenuBuilder
     return $menu;
   }
 
+  public function getTypeSubMenu($typeId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = array();
+
+    Yii::import('backend.modules.product.models.ProductTypeMenu');
+    $productTypeMenu = ProductTypeMenu::model()->findAllByAttributes(['type_id' => $typeId]);
+
+    foreach($productTypeMenu as $item)
+    {
+      $menu[] = [
+        'label' => $item['name'],
+        'url' => $item['url'],
+        'normalizedUrl' => $item['url'],
+        'position' => $item['position']
+      ];
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
   public function getCollectionMenu($typeId)
   {
     $key = $this->getKey(__METHOD__, func_get_args());

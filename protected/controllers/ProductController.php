@@ -691,7 +691,7 @@ class ProductController extends FController
     )));
   }
 
-  private function renderPage(array $models, CDbCriteria $criteria)
+  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
     Yii::app()->meta->addModels($models);
 
@@ -699,13 +699,13 @@ class ProductController extends FController
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 
-    $data = array(
+    $data = CMap::mergeArray($renderData, [
       'model' => Arr::reset($models),
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
       'left_banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left'),
-    );
+    ]);
 
     if( Yii::app()->request->isAjaxRequest )
     {

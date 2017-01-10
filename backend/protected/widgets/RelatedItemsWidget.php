@@ -35,7 +35,7 @@
 class RelatedItemsWidget extends CWidget
 {
   /**
-   * @var BActiveRecord
+   * @var SActiveRecord
    */
   public $model;
 
@@ -85,7 +85,7 @@ class RelatedItemsWidget extends CWidget
   }
 
   /**
-   * @param BActiveRecord $element
+   * @param SActiveRecord $element
    */
   protected function renderHeader($element)
   {
@@ -105,12 +105,12 @@ class RelatedItemsWidget extends CWidget
   }
 
   /**
-   * @param BActiveRecord $element
+   * @param SActiveRecord $element
    * @param array $htmlOptions
    *
    * @internal param null $id
    */
-  protected function renderElement(BActiveRecord $element, $htmlOptions = array())
+  protected function renderElement(SActiveRecord $element, $htmlOptions = array())
   {
     $id = Arr::get($htmlOptions, 'id', $element->getPrimaryKey());
     $htmlOptions['id'] = get_class($element).'-'.$id;

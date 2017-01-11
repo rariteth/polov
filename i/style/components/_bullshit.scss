@@ -186,20 +186,24 @@
   }
 }
 
-.product-card--services {
-
-  .services-container {
-    display: flex;
-    text-align: left;
-    justify-content: space-between;    
-
-    &:after {
-      display: none;
-    }
-
-    .service {
-      min-width: 255px; min-height: 300px;
-    }
-  }
+.services-carousel-wrapper {
+  @include borderbox;
+  max-width: $wrapper-width + 40px;
+  margin: auto;
+  padding: 0 40px;
 }
 
+.services-carousel {
+
+  .tos-prev, .tos-next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .tos-wrapper {
+    padding: 0 20px
+  }
+
+  .tos-prev { left: 0 }
+  .tos-next { right: 0 }
+}

@@ -38,6 +38,14 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'market_category'); ?>
 
+  <?php if( $this->isUpdate() ) { ?>
+    <?php echo $form->relatedItemsRow($model, 'typeMenu', [
+      'position' => ['class' => 'span1', 'label' => 'Позиция'],
+      'name' => ['class' => 'span2', 'label' => 'Название'],
+      'url' => ['label' => 'Url', 'class' => 'span2'],
+    ]) ?>
+  <?php } ?>
+
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
 </tbody>

@@ -47,6 +47,8 @@ class XmlExportController extends FController
       ->from('{{product}} as t')
       ->leftJoin('{{product_assignment}} as a', 'a.product_id = t.id')
       ->where('a.section_id IN(11, 23) OR a.type_id IN(18, 85, 167)')
+      ->orWhere('t.articul like \'%-DC%\'')
+      ->orWhere('t.name LIKE \'%уцен%\'')
       ->queryColumn();
 
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);

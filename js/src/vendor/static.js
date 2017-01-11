@@ -113,6 +113,53 @@ var CALLBACKS = {
     }
   },
 
+  /** Заказ оформлен. Страница "Ваш заказ оформлен. Спасибо за покупку" **/
+  eventOrderSuccess: function(data) {
+    try {
+      var order = data.order;
+
+      //Yandex ecommerce
+      dataLayer.push({
+        "ecommerce": {
+          "currencyCode": "RUB",
+          "purchase": {
+            "actionField": {
+              "id" : order.id,
+            },
+            "products": order.items.reduce(function(items, item, i, arr) {
+              items.push({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+              });
+              return items;
+            }, []),
+          }
+        }
+      });
+
+      //Google ecommerce
+      ga('require', 'ecommerce');
+      ga('ecommerce:addTransaction', {
+        'id': order.id,
+        'revenue': order.totalSum
+      });
+
+      for(var i = 0; i < order.items.length; i++) {
+        ga('ecommerce:addItem', {
+          'id': order.id,
+          'name': order.items[i].name,
+          'price': order.items[i].price,
+          'quantity': order.items[i].quantity
+        });
+      }
+      ga('ecommerce:send');
+    } catch (error) {
+      console.log(error);
+    }
+  },
+
   /** Купить дешевле закрыть **/
   eventCheaperClose: function(data) {
     try {

@@ -378,6 +378,11 @@ class ViewHelper
       return;
 
     Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id), 'typeId' => $typeModel->id));
+
+    if( $menu = Yii::app()->controller->getMenuBuilder()->getTypeSubMenu($typeModel->id) )
+    {
+      Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => $menu, 'typeId' => $typeModel->id));
+    }
   }
 
   /**

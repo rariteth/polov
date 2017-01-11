@@ -10,6 +10,7 @@ trait RelatedModelsTrait
   /**
    * @param bool $runValidation
    * @param null $attributes
+   *
    * @return bool
    */
   public function save($runValidation = true, $attributes = null)
@@ -19,8 +20,8 @@ trait RelatedModelsTrait
       if( $this->isNewRecord )
       {
         $modelName = get_class($this);
-        $parent    = $modelName::model()->findByPk($this->parent);
-        $result    = $this->appendTo($parent);
+        $parent = $modelName::model()->findByPk($this->parent);
+        $result = $this->appendTo($parent);
       }
       else
         $result = $this->saveNode($runValidation, $attributes);

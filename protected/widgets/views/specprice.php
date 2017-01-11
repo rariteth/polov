@@ -3,6 +3,7 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  * @var SpecPricePopupWidget $this
  * @var Product $model
+ * @var FForm $form
  */
 ?>
 <div class="cheaper-popup" id="cheaper-popup--spec">
@@ -12,7 +13,9 @@
   <div class="s16 m15">
     Оставьте свой номер телефона <br/> и мы запустим акцию персонально для Вас.
   </div>
-  <?php echo $this->owner->getBuyCheaperForm()->render();?>
+
+  <?php echo $form->render() ?>
+
 </div>
 <script>
   document.addEventListener('DOMContentLoaded', function() {

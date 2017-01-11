@@ -181,8 +181,6 @@
 
 <?php $this->renderPartial('one/_buy_cheaper', $_data_)?>
 
-<?php $this->widget('SpecPricePopupWidget', ['model' => $model]) ?>
-
 <div class="popup delivery-calc-popup" id="delivery-calc-popup">
   <span class="popup--close js-popup-close"></span>
 

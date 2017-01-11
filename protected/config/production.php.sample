@@ -16,7 +16,8 @@ return array_replace_recursive(
         'errorAction' => 'error/error',
       ),
       'cache' => array(
-        'class'=>'system.caching.CFileCache',
+        'class'=>'system.caching.CMemCache',
+        'useMemcached' => true,
         'keyPrefix' => crc32(__FILE__).filemtime(__FILE__),
       )
     )

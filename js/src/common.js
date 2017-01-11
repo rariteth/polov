@@ -1332,6 +1332,27 @@
   }
 
 
+  // Kladr
+  // -----
+  (function() {
+    var $address = $('#OrderDelivery_address')
+
+    function init() {
+      var isMoscow = $('#delivery input:radio:checked').attr('id') == 'OrderDelivery_delivery_type_id_0'
+
+      $address.kladr({
+        parentType: isMoscow ? $.kladr.type.region : null,
+        parentId: isMoscow ? '7700000000000' : null
+      })
+    } init()
+
+
+    $DOCUMENT.on('change.kladr', '#delivery input:radio', init)
+  }())
+
+  $('#OrderDelivery_address').kladr({ oneString: true })
+
+
   // Custom scrollbar
   // ----------------
 

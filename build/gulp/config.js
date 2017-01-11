@@ -12,6 +12,7 @@ module.exports = {
       rootPath + '/js/src/vendor/jquery.js',
       rootPath + '/js/src/vendor/jquery-ui.js',
       rootPath + '/js/src/vendor/jqury_plugins/*.js',
+      rootPath + '/js/src/vendor/jqury_plugins/*.js',
       rootPath + '/js/src/vendor/jquery_ui_widgets/*.js',
       rootPath + '/js/src/vendor/**/*.js',
       rootPath + '/js/src/lib/**/*.js',

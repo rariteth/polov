@@ -55,7 +55,6 @@
  *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
- * @mixin ProductPriceWithPromoCodeBehavior
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
@@ -63,8 +62,11 @@
  * @mixin ProductGiftBehavior
  * @mixin CommonAssociationBehavior
  */
-class Product extends FActiveRecord
+class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
+  use argilla\basket\traits\PriceTrait;
+  use argilla\basket\traits\DiscountPromoCode;
+
   protected $offers;
 
   /**
@@ -95,7 +97,6 @@ class Product extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'price' => array('class' => 'ProductPriceWithPromoCodeBehavior'),
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
       'productParametersBehavior' => array('class' => 'ProductParametersBehavior'),
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),

@@ -20,12 +20,12 @@ class OrderController extends FController
     {
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
-      $this->basket->refresh();
+      $this->basket->collection->refresh();
     }
     else
     {
-      $this->basket->ajaxUrl = Yii::app()->createUrl('order/firstStep');
-      $this->basket->ajaxUpdate(self::CLASS_WRAPPER);
+      $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
+      $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
     $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';

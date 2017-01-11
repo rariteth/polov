@@ -8,9 +8,9 @@
  */
 ?>
 
-<?php $this->compare->ajaxUpdate('js-compare-wrapper')?>
+<?php $this->compare->ui->ajaxUpdate('js-compare-wrapper')?>
 
-<?php $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
+<?php $this->compare->ui->addAfterAjaxScript(new CJavaScriptExpression("
     if( action == 'remove' && $('.remove-compare').length > 0 ) {
       initCompare();
     }
@@ -31,7 +31,7 @@
       <span class="compare-tabs-caption">Что сравниваем?</span>
       <ul>
         <?php foreach($this->compare->getGroups() as $group) {?>
-          <?php echo $this->compare->buttonChangeTab(
+          <?php echo $this->compare->ui->buttonChangeTab(
             $group->name.' <span class="counter">'.$this->compare->countAmountByGroup($group->id).'</span>',
             $group->id,
             array('class' => $selectedSection->id == $group->id ? 'active' : '')

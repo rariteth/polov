@@ -16,13 +16,15 @@
  * @mixin ProductOfferParametersBehavior
  * @mixin ProductPriceWithPromoCodeBehavior
  */
-class ProductOffer extends FActiveRecord
+class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
+  use argilla\basket\traits\PriceTrait;
+  use argilla\basket\traits\DiscountPromoCode;
+
   public function behaviors()
   {
     return array(
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
-      'price' => array('class' => 'ProductPriceWithPromoCodeBehavior'),
       'offerParameters' => array('class' => 'ProductOfferParametersBehavior'),
     );
   }

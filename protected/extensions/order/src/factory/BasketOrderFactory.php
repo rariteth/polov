@@ -17,6 +17,8 @@ use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
 use argilla\order\interfaces\IPayment;
 use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
+use argilla\collection\FBasket;
+use argilla\collection\base\FCollection;
 
 class BasketOrderFactory
 {
@@ -24,11 +26,11 @@ class BasketOrderFactory
    * @param \Order|null $orderModel
    * @param \OrderDelivery|null $orderDelivery
    * @param \OrderPayment|null $orderPayment
-   * @param \FBasket $basket
+   * @param  FBasket $basket
    *
    * @return Order
    */
-  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, \FBasket $basket)
+  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket)
   {
     $order = new Order();
     $order->setType(Order::TYPE_FULL);
@@ -53,16 +55,14 @@ class BasketOrderFactory
 
   /**
    * @param \Order|null $orderModel
-   * @param \FBasket $basket
+   * @param FBasket $basket
    *
    * @return Order
    */
-  public function createFastOrder(\Order $orderModel = null, \FBasket $basket)
+  public function createFastOrder(\Order $orderModel = null, FBasket $basket)
   {
     $order = new Order();
-
     $order->setType(Order::TYPE_FAST);
-
     $this->fixTypeForNotAvailable($order, $basket);
 
     if( isset($orderModel) )
@@ -111,12 +111,12 @@ class BasketOrderFactory
     }
   }
 
-  public function setProducts(IOrder $order, \FBasket $basket)
+  public function setProducts(IOrder $order, FBasket $basket)
   {
     /**
      * @var \Product $element
      */
-    foreach($basket as $element)
+    foreach($basket->collection->getIterator() as $element)
     {
       $product = new Product();
       $product->setName($element->getName());
@@ -165,7 +165,7 @@ class BasketOrderFactory
 
     foreach($items as $item)
     {
-      if( $item instanceof \FCollection )
+      if( $item instanceof FCollection )
       {
         foreach($item as $oneItem)
         {
@@ -216,12 +216,12 @@ class BasketOrderFactory
     $product->items()->addItem($productItem);
   }
 
-  protected function fixTypeForNotAvailable(Order $order, \FBasket $basket)
+  protected function fixTypeForNotAvailable(Order $order, FBasket $basket)
   {
     /**
      * @var Product|\ProductOffer $basketElement
      */
-    if( $basketElement = $basket->offsetGet(0) )
+    if( $basketElement = $basket->collection->offsetGet(0) )
     {
       if( $basketElement instanceof \ProductOffer )
         $basketElement = $basketElement->product;

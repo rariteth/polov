@@ -4,7 +4,7 @@
   <div class="add-through-popup-block product-card--sizes"></div>
 </div>
 
-<?php $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+<?php $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
   if( action == 'add') {
     $.overlayLoader(false);
   }

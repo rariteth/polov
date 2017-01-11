@@ -26,7 +26,7 @@
       </a>
     <?php }?>
 
-    <?php echo $this->basket->buttonRemove($data, null, array('class' => 'btn remove-btn only-mobile'))?>
+    <?php echo $this->basket->ui->buttonRemove($data, null, array('class' => 'btn remove-btn only-mobile'))?>
   </td>
   <td>
     <?php if( $data->articul ) {?>
@@ -52,7 +52,7 @@
     <div class="s12 bb m5 amount-label">Количество:</div>
     <div class="spinner">
       <div class="spinner-down"></div>
-      <?php echo $this->basket->inputAmountCollection($data, array('class' => 'inp')) ?>
+      <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <div class="spinner-up"></div>
     </div>
   </td>
@@ -62,7 +62,7 @@
     </td>
   */ ?>
   <td class="not-mobile">
-    <?php echo $this->basket->buttonRemove($data, null, array('class' => 'btn remove-btn'))?>
+    <?php echo $this->basket->ui->buttonRemove($data, null, array('class' => 'btn remove-btn'))?>
   </td>
 </tr>
 <tr class="spacer"><td colspan="6"></td></tr>

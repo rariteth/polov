@@ -9,6 +9,11 @@
  * @property string $type
  * @property string $primaryKey
  */
+namespace argilla\collection\base;
+
+use \CComponent, \JsonSerializable, \CHttpException, \CModel, \FActiveRecord;
+use \Utils;
+
 class FCollectionElement extends CComponent implements JsonSerializable
 {
   const CUSTOM = 'customElement';
@@ -22,7 +27,7 @@ class FCollectionElement extends CComponent implements JsonSerializable
   public $index;
 
   /**
-   * @var FCollection
+   * @var Collection
    */
   public $collectionParent;
 

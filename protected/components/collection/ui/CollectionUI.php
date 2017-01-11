@@ -6,7 +6,15 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FCollectionUI extends FCollection
+namespace argilla\collection\ui;
+
+use argilla\collection\base\FCollection;
+
+use \FCollectionElementBehavior, \Utils, \Arr;
+use \CJavaScriptExpression, \CMap, \CHtml, \CJavaScript, \CClientScript, \CJSON;
+use \Yii, \CModel, \CActiveRecord;
+
+class CollectionUI
 {
   /**
    * Добавить элемент в коллекцию только 1 раз
@@ -35,6 +43,8 @@ class FCollectionUI extends FCollection
 
   public $afterAjaxScript = array();
 
+  protected $keyCollection;
+
   protected $classAdd = 'to-{keyCollection}';
 
   protected $classAlreadyInCollection = 'active';
@@ -49,21 +59,15 @@ class FCollectionUI extends FCollection
 
   protected $popupAutofocusFieldId = 'autofocus-field';
 
-  public function getSum()
+  /**
+   * @var FCollection
+   */
+  protected $collection;
+
+  public function __construct($keyCollection, FCollection $collection)
   {
-    $sum = 0;
-
-    foreach($this as $element)
-    {
-      $sum += $element->getSum();
-    }
-
-    return $sum;
-  }
-
-  public function getSumTotal()
-  {
-    return $this->getSum();
+    $this->keyCollection = $keyCollection;
+    $this->collection = $collection;
   }
 
   /**
@@ -94,8 +98,8 @@ class FCollectionUI extends FCollection
    * Строит кнопку добавления в коллекцию.
    * Пример:
    * <pre>
-   *  echo $this->basket->buttonAdd($model, 'Добавить в корзину', array('class' => 'btn, 'data-amount' => 1))
-   *  echo $this->basket->buttonAdd(array('id' => 1, 'type' => 'product'), array('Добавить в корзину', 'В корзине'), array('class' => 'btn), FCollectionUI::BT_ADD_ONCE)
+   *  echo $this->basket->ui->buttonAdd($model, 'Добавить в корзину', array('class' => 'btn, 'data-amount' => 1))
+   *  echo $this->basket->ui->buttonAdd(array('id' => 1, 'type' => 'product'), array('Добавить в корзину', 'В корзине'), array('class' => 'btn), CollectionUI::BT_ADD_ONCE)
    * </pre>
    * @param array|FCollectionElementBehavior|CActiveRecord $data
    * @param array|string $text
@@ -142,9 +146,9 @@ class FCollectionUI extends FCollection
    * Строит input меняющий количество на кнопке добавления в коллекцию.
    * Пример:
    * <pre>
-   *   echo $this->basket->inputAmountButtonAdd('#button-id', array('class' => 'inp'))
+   *   echo $this->basket->ui->inputAmountButtonAdd('#button-id', array('class' => 'inp'))
    *   или
-   *   echo $this->basket->inputAmountButtonAdd('.calculator-popup')
+   *   echo $this->basket->ui->inputAmountButtonAdd('.calculator-popup')
    * </pre>
    *
    * @param string $targetSelector селектор кнопки добавления в коллекцию или селектор блока содержащего кнопку добавления в коллекцию
@@ -208,7 +212,7 @@ class FCollectionUI extends FCollection
     $isInCollection = 0;
 
     if( $preparedData = $this->prepareInputData($data) )
-      $isInCollection = $this->isInCollection($preparedData['data-type'], $preparedData['data-id']);
+      $isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
 
     switch ($buttonType)
     {
@@ -265,6 +269,15 @@ class FCollectionUI extends FCollection
     return $preparedData;
   }
 
+  public function init()
+  {
+    $this->replaceKeyCollection();
+
+    Yii::app()->getClientScript()->attachEventHandler('onBeforeRenderClientScript', function($event){
+      $this->registerScripts();
+    });
+  }
+
   /**
    * @param string|array $text
    * @param $inCollection
@@ -290,15 +303,6 @@ class FCollectionUI extends FCollection
     }
 
     return $linkText;
-  }
-
-  protected function init()
-  {
-    $this->replaceKeyCollection();
-
-    Yii::app()->getClientScript()->attachEventHandler('onBeforeRenderClientScript', function($event){
-      $this->registerScripts();
-    });
   }
 
   protected function registerScripts()

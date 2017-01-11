@@ -6,9 +6,24 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FCompare extends FCollectionUI
+namespace argilla\collection;
+
+use argilla\collection\base\CollectionManager;
+use argilla\collection\ui\CompareUI;
+use \CDbCriteria, \CHtml;
+use \ProductList, \Product;
+
+/**
+ * Class FCompare
+ * @package argilla\collection
+ * @property CompareUI $ui
+ */
+class FCompare extends CollectionManager
 {
-  public $classChangeTab = 'change-tab-{keyCollection}';
+  /**
+   * @var CompareUI
+   */
+  public $ui;
 
   /**
    * @var string $groupRelation - Релейшн по которому будут группироваться товары
@@ -25,7 +40,7 @@ class FCompare extends FCollectionUI
     {
       $this->groups = array();
 
-      foreach($this as $element)
+      foreach($this->collection->getIterator() as $element)
       {
         $group = $this->getElementGroup($element);
         $this->groups[$group->id] = $group;
@@ -41,7 +56,7 @@ class FCompare extends FCollectionUI
     {
       $this->elements[$id] = array();
 
-      foreach($this as $element)
+      foreach($this->collection->getIterator() as $element)
         if( $this->getElementGroup($element)->id == $id )
           $this->elements[$id][] = $element;
     }
@@ -62,9 +77,13 @@ class FCompare extends FCollectionUI
      * @var Product $product
      */
     foreach($productList->getDataProvider()->getData() as $product)
-      foreach($this as $collectionProduct)
-        if( $product->id == $collectionProduct->id)
+    {
+      foreach($this->collection->getIterator() as $collectionProduct)
+      {
+        if( $product->id == $collectionProduct->id )
           $product->setCollectionElement($collectionProduct->getCollectionElement());
+      }
+    }
 
     return $productList;
   }
@@ -77,26 +96,6 @@ class FCompare extends FCollectionUI
   public function countAmountByGroup($id, $refresh = false)
   {
     return count($this->getElementsByGroup($id, $refresh));
-  }
-
-  public function buttonChangeTab($text, $groupId, $htmlOptions = array())
-  {
-    $htmlOptions['class'] = empty($htmlOptions['class']) ? $this->classChangeTab : $htmlOptions['class'].' '.$this->classChangeTab;
-    $htmlOptions['data-id'] = $groupId;
-
-    return CHtml::tag('li', $htmlOptions, CHtml::tag('span', array(), $text));
-  }
-
-  public function buttonRemove($element, $text = '', $htmlOptions = array(), $confirm = true)
-  {
-    $htmlOptions['data-group-id'] = $this->getElementGroup($element)->id;
-
-    return parent::buttonRemove($element, $text, $htmlOptions, $confirm);
-  }
-
-  public function buttonAdd($data, $text = '', $htmlOptions = array(), $buttonType = self::BT_TOGGLE)
-  {
-    return parent::buttonAdd($data, $text, $htmlOptions, $buttonType);
   }
 
   protected function getElementGroup($element)
@@ -116,21 +115,11 @@ class FCompare extends FCollectionUI
     return $criteria;
   }
 
-  protected function registerScripts()
+  protected function createUI()
   {
-    parent::registerScripts();
-    $this->registerButtonChangeTabScript();
-  }
+    $compareUI = new CompareUI($this->keyCollection, $this->collection);
+    $compareUI->groupRelation = $this->groupRelation;
 
-  protected function registerButtonChangeTabScript()
-  {
-    $this->registerScript("$('body').on('click', '.{$this->classChangeTab}:not(.active)', function(e){
-      e.preventDefault();
-      $.fn.collection('{$this->keyCollection}').send({
-        'action' : 'changeTab',
-        'data' : $(this).data(),
-        'afterAjaxScript' : function(element, data, action, response) {initCompare()}
-      });
-    });");
+    return $compareUI;
   }
 }

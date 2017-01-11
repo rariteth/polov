@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
+ */
+use argilla\collection\base\FCollectionElement;
+use argilla\collection\base\FCollection;
+/**
+ * Class FCollectionElementBehavior
  *
  * @property FActiveRecord $owner
  * @property integer $sum

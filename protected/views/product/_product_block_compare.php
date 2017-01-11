@@ -7,7 +7,7 @@
 
 <div class="product">
   <div class="inner">
-    <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
+    <?php echo $widget->skin['collection']->ui->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
     <?php if( $image = $data->getImage() ) { ?>
     <a href="<?php echo $data->getUrl()?>" class="product--image">
       <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>">

@@ -4,7 +4,7 @@
  */
 ?>
 <?php
-$this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+$this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
      {
        image = element.closest('.product, .product-card, .full-view-container').find('.animate-image');
@@ -13,13 +13,13 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
      $('#js-argilla-panel')['argillaPanel']('update', response);
   "));
 
-$this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
+$this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
        $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'left');
      $('#js-argilla-panel')['argillaPanel']('update', response);
   "));
 
-$this->compare->addAfterAjaxScript(new CJavaScriptExpression("
+$this->compare->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
        $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'compare');
 

@@ -6,63 +6,25 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FFavorite extends FCollectionUI
+namespace argilla\collection;
+
+use argilla\collection\base\CollectionManager;
+use argilla\collection\ui\FavoriteUI;
+
+/**
+ * Class FFavorite
+ * @package argilla\collection
+ * @property FavoriteUI $ui
+ */
+class FFavorite extends CollectionManager
 {
-  protected $classMergeWithBasket = 'merge-{keyCollection}-with-basket';
+  /**
+   * @var FavoriteUI
+   */
+  public $ui;
 
-  protected $classMergeWithCompare = 'merge-{keyCollection}-with-compare';
-
-  public function buttonMergeWithBasket($text = '', $htmlOptions = array())
+  public function createUI()
   {
-    $this->appendHtmlOption($htmlOptions, $this->classMergeWithBasket);
-
-    return CHtml::link($text, '#', $htmlOptions);
-  }
-
-  public function buttonMergeWithCompare($text = '', $htmlOptions = array())
-  {
-    $this->appendHtmlOption($htmlOptions, $this->classMergeWithCompare);
-
-    return CHtml::link($text, '#', $htmlOptions);
-  }
-
-  protected function registerScriptButtonMergeWithBasket()
-  {
-    $url = Yii::app()->controller->createUrl('favorite/mergeWithBasket');
-
-    $this->registerScript("$('body, .{$this->classMergeWithBasket}').on('click', '.{$this->classMergeWithBasket}', function(e){
-      e.preventDefault();
-
-      var collection = $.fn.collection('{$this->keyCollection}');
-
-      collection.send({
-        'url' : '{$url}',
-        'action' : 'mergeWithBasket',
-      });
-    });");
-  }
-
-  protected function registerScriptButtonMergeWithCompare()
-  {
-    $url = Yii::app()->controller->createUrl('favorite/mergeWithCompare');
-
-    $this->registerScript("$('body, .{$this->classMergeWithCompare}').on('click', '.{$this->classMergeWithCompare}', function(e){
-      e.preventDefault();
-
-      var collection = $.fn.collection('{$this->keyCollection}');
-
-      collection.send({
-        'url' : '{$url}',
-        'action' : 'mergeWithCompare',
-      });
-    });");
-  }
-
-  protected function registerScripts()
-  {
-    parent::registerScripts();
-
-    $this->registerScriptButtonMergeWithBasket();
-    $this->registerScriptButtonMergeWithCompare();
+    return new FavoriteUI($this->keyCollection, $this->collection);
   }
 }

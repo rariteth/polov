@@ -22,7 +22,7 @@ class FCollectionTest extends CDbTestCase
   public function testCreate()
   {
     $collection = new FCollection('basket');
-    $this->assertInstanceOf('FCollection', $collection);
+    $this->assertInstanceOf('Collection', $collection);
   }
 
   public function testAdd()

@@ -6,7 +6,12 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FCollection extends FAbstractCollection
+namespace argilla\collection\base;
+
+use \Yii, \CActiveRecord, \CModel, \CDbCriteria, \CException, \ErrorSessionException;
+use \CHttpException, \FCollectionElementBehavior, \Utils, \ProductList;
+
+class FCollection extends AbstractCollection
 {
   const COLLECTION_ITEMS_ROOT = 'root';
 
@@ -14,6 +19,20 @@ class FCollection extends FAbstractCollection
    * @var string
    */
   public $keyCollection;
+
+  /**
+   * Пример:
+   * <pre>
+   *  $this->basket = new FBasket('basket');
+   *  $this->basket->collection->collectionItemsForSum = array('options', 'parameters');
+   *  или
+   *  $this->basket->collection->collectionItemsForSum = argilla\collection\base\FCollection::COLLECTION_ITEMS_ROOT;
+   * </pre>
+   *
+   * Ключи collectionItems стоимость которых нужно считать, если елементы не сгруппированы по индексу, то нужно указать ключ argilla\collection\base\FCollection::COLLECTION_ITEMS_ROOT
+   * @var mixed
+   */
+  public $collectionItemsForSum;
 
   /**
    * @var bool
@@ -31,7 +50,7 @@ class FCollection extends FAbstractCollection
    * @param bool $useSession использовать сессию для хранения данных
    * @param FCollection|null $rootCollection родительская коллукция
    * пример:
-   * $collection = new FCollection('basket', array('id', 'size'), true)
+   * $collection = new Collection('basket', array('id', 'size'), true)
    */
   public function __construct($keyCollection, $compareByItemKeys = array(), $useSession = true, $rootCollection = null)
   {
@@ -46,12 +65,28 @@ class FCollection extends FAbstractCollection
     $this->init();
   }
 
+  public function getSum()
+  {
+    $sum = 0;
+
+    foreach($this->getIterator() as $element)
+    {
+      $sum += $element->getSum();
+    }
+
+    return $sum;
+  }
+
+  public function getSumTotal()
+  {
+    return $this->getSum();
+  }
+
   /**
    * @param array|FCollectionElementBehavior $data
    * @param bool $restore
    *
    * @throws CHttpException
-   * @return bool
    */
   public function add($data, $restore = false)
   {

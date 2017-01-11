@@ -5,29 +5,29 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.components
- *
+
  * @mixin CommonBehavior
  * @mixin SeoBehavior
  * @mixin TextBlockBehavior
  * @mixin FControllerBehavior
- *
+
  * @property Counter[] $counters
  * @property array $copyrights
  * @property array $contacts
  * @property array|string $settings
- *
- * @property FBasket|FCollectionElement[] $basket
- * @property FFavorite|FCollectionElement[] $favorite
- * @property FCompare|FCollectionElement[] $compare
+
+ * @property argilla\collection\FBasket $basket
+ * @property argilla\collection\FFavorite $favorite
+ * @property argilla\collection\FCompare $compare
  * @property FForm $fastOrderForm
  * @property FForm $callbackForm
  * @property FForm $loginPopupForm
- *
+
  * @mixin SeoBehavior
  * @mixin FControllerBehavior
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
- *
+
  * @property PurchaseRentBehavior $purchaseRent
  */
 class FController extends CController

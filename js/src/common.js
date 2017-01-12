@@ -1334,6 +1334,7 @@
 
   // Kladr
   // -----
+  /* TODO: НЕ РАБОТАЕТ
   (function() {
     var $address = $('#OrderDelivery_address')
 
@@ -1351,6 +1352,7 @@
   }())
 
   $('#OrderDelivery_address').kladr({ oneString: true })
+  */
 
 
   // Custom scrollbar

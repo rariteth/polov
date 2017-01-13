@@ -14,17 +14,23 @@ class SumManager implements InterfaceSumManager
 {
   public function getSum(FCollection $collection)
   {
-    /**
-     * @var \argilla\basket\interfaces\InterfaceBasketElement|FCollectionElementBehavior $item
-     */
-
     $sum = 0;
 
     foreach($collection->getIterator() as $item)
     {
-      $sum += $item->collectionAmount * $item->getPriceWithDiscount();
+      $sum += $this->getItemSum($item);
     }
 
     return $sum;
+  }
+
+  /**
+   * @param \argilla\basket\interfaces\InterfaceBasketElement|FCollectionElementBehavior $item
+   *
+   * @return mixed
+   */
+  public function getItemSum($item)
+  {
+    return $item->collectionAmount * $item->getPriceWithDiscount();
   }
 }

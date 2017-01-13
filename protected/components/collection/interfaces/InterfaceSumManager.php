@@ -12,4 +12,6 @@ use argilla\collection\components\FCollection;
 interface InterfaceSumManager
 {
   public function getSum(FCollection $collection);
+
+  public function getItemSum($item);
 }

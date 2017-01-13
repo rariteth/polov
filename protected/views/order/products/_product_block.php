@@ -8,14 +8,14 @@
 ?>
 <tr class="order-table--product">
   <td>
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
+    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOldWithDiscount(), $data->getPriceWithDiscount()) ) { ?>
       <div class="text-left half-m">
         <div class="discount">
           <div class="discount-percent"><?php echo $economy?>%</div>
-          <div class="economy">скидка<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
+          <div class="economy">скидка<br /><?php echo PriceHelper::price($data->getPriceOldWithDiscount() - $data->getPriceWithDiscount(), ' руб.')?></div>
         </div>
         <div class="old-price">
-          <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
+          <?php echo PriceHelper::price($data->getPriceOldWithDiscount(), ' <span class="currency">руб.</span>')?>
         </div>
       </div>
     <?php } ?>
@@ -46,7 +46,7 @@
     <?php //this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
   <td class="price">
-    <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
+    <?php echo PriceHelper::price($data->getPriceWithDiscount(), ' <span class="currency">руб.</span>')?>
   </td>
   <td>
     <div class="s12 bb m5 amount-label">Количество:</div>

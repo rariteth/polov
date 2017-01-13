@@ -122,10 +122,12 @@ class BasketOrderFactory
     {
       $product = new Product();
       $product->setName($element->getName());
-      $product->setPrice($element->getPrice());
-      $product->setDiscount($this->getDiscountPrice($element));
+      $product->setPrice($element->getPriceWithDiscount());
+
+      // сумма скидки
+      $product->setDiscount($element->getRealDiscountPrice());
       $product->setCount($element->collectionAmount);
-      $product->setSum($element->collectionAmount * $element->getPrice());
+      $product->setSum($basket->sumManager->getItemSum($element));
 
       $product->setOwnerId($element->id);
       $product->setType(get_class($element));
@@ -231,19 +233,5 @@ class BasketOrderFactory
       if( !$basketElement->dump )
         $order->setType(Order::TYPE_REQUEST);
     }
-  }
-
-  private function getDiscountPrice($element)
-  {
-    $discountPrice = 0;
-    try
-    {
-      $discountPrice = $element->getRealDiscountPrice();
-    }
-    catch(Exception $e)
-    {
-    }
-
-    return $discountPrice;
   }
 }

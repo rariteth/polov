@@ -1,3 +1,6 @@
+var waitForAjax = false,
+    dfd;
+
 var CALLBACKS = {
   eventFastOrderSuccess: function(data) {
     /**
@@ -115,6 +118,9 @@ var CALLBACKS = {
 
   /** Заказ оформлен. Страница "Ваш заказ оформлен. Спасибо за покупку" **/
   eventOrderSuccess: function(data) {
+    waitForAjax = true;
+    dfd = $.Deferred();
+
     try {
       var order = data.order;
 
@@ -158,6 +164,8 @@ var CALLBACKS = {
     } catch (error) {
       console.log(error);
     }
+
+    dfd.resolve();
   },
 
   /** Купить дешевле закрыть **/
@@ -188,6 +196,8 @@ function checkResponse(response, form)
 
   if( response.status == 'ok' )
   {
+    waitForAjax = false;
+
     if( response.updateElements !== undefined )
       updateElements(response.updateElements);
 
@@ -206,15 +216,24 @@ function checkResponse(response, form)
     if( response.callbacks !== undefined )
       callCallbacks(response.callbacks)
 
+    var resolveAfterCallbacks = function() {
+      if( response.reload !== undefined )
+        location.reload();
 
-    if( response.reload !== undefined )
-      location.reload();
+      if( response.redirect !== undefined )
+        location.href = response.redirect;
 
-    if( response.redirect !== undefined )
-      location.href = response.redirect;
+      if( response.message !== undefined )
+        alert(response.message);
+    }
 
-    if( response.message !== undefined )
-      alert(response.message);
+    if ( waitForAjax ) {
+      dfd.done(function() {
+        resolveAfterCallbacks();
+      });
+    } else {
+      resolveAfterCallbacks();
+    }
   }
 
   if( response.status == 'ok' &&  form !== undefined )

@@ -24,7 +24,9 @@
       <?php foreach($data->products as $product) {?>
         <tr class="order--product">
           <td style="width: 20%">
-            <a href="<?php echo $product->history->url;?>"><img src="<?php echo $product->history->img;?>" alt="" /></a>
+            <?php if( isset($product->history) ) {?>
+              <a href="<?php echo $product->history->url;?>"><img src="<?php echo $product->history->img;?>" alt="" /></a>
+            <?php }?>
           </td>
           <td style="width: 25%">
             <?php if( isset($product->history) ) {?>

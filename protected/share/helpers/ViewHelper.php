@@ -381,7 +381,7 @@ class ViewHelper
 
     if( $menu = Yii::app()->controller->getMenuBuilder()->getTypeSubMenu($typeModel->id) )
     {
-      Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => $menu, 'typeId' => $typeModel->id));
+      Yii::app()->controller->renderPartial('_tag_nav', array('customTypeMenu' => $menu,));
     }
   }
 

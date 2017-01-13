@@ -13,7 +13,7 @@
       <div class="header--work-hours">
         Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00
       </div>
-      
+
       <div class="menu horizontal-menu top-menu fr">
         <ul>
           <?php if( Yii::app()->user->isGuest ) { ?>
@@ -88,6 +88,7 @@
           <input type="submit" class="search-submit" />
         </form>
 
+        <a href="<?php echo $this->createUrl('contact/index')?>" class="header--block header--mobile-contact-link"><span>Адреса магазинов</span></a>
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--block header--search-link"></a>
         <a href="#phones-popup" class="header--block header--mobile-phone-link js-overlay"></a>
         <?php /*

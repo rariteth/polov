@@ -388,7 +388,7 @@
 .header--search-link {
   display: inline-block;
   vertical-align: middle;
-  @include size(45px);
+  @include size(34px 45px);
   background: url(/i/search-icon.svg) no-repeat 50%;
 
   @media only screen and (min-width: $tablet-width + 1px) {
@@ -498,6 +498,34 @@
 
   @media only screen and (min-width: $mobile-width + 1px) {
     display: none;
+  }
+}
+
+.header--mobile-contact-link {
+  display: inline-block;
+  vertical-align: middle;
+  @include size(30px 45px);
+  background: url(/i/contact-icon.svg) no-repeat 50% / auto 36px;
+  position: relative;
+
+  @media only screen and (min-width: $mobile-width + 1px) {
+    display: none;
+  }
+
+  span {
+    position: absolute;
+    right: 100%; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    margin-right: 5px;
+  }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    span {
+      display: none;
+    }
   }
 }
 

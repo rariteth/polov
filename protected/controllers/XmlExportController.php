@@ -87,8 +87,16 @@ class XmlExportController extends FController
   protected function yandexNoUtmXml()
   {
     $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
+    //Исключаем хранение и обслуживание
+    $offerCriteria->addNotInCondition('a.section_id', [23]);
+
+    $categoryCriteria = new CDbCriteria();
+    $categoryCriteria->addNotInCondition('a.section_id', [23]);
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $categoryCriteria;
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),

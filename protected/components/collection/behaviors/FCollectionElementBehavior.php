@@ -44,21 +44,6 @@ class FCollectionElementBehavior extends CBehavior
   }
 
   /**
-   * @param $index
-   * @param $key
-   * @param $value
-   *
-   * @return array
-   */
-  public function collectionItemsListData($index, $key, $value)
-  {
-    if( $items = $this->getCollectionItems($index) )
-      return CHtml::listData($items, $key, $value);
-
-    return array();
-  }
-
-  /**
    * Метод вызывается после создания обекта колекции
    */
   public function afterCreateCollection()

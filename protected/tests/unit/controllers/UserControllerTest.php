@@ -22,6 +22,7 @@ class UserControllerTest extends CTestCase
   {
     $this->controller = Arr::get(Yii::app()->createController('user'), 0);
     Yii::app()->setController($this->controller);
+    $this->controller->init();
 
     $this->restoreUser = new User();
     $this->restoreUser->setAttributes(array(

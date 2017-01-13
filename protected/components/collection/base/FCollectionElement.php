@@ -11,6 +11,7 @@
  */
 namespace argilla\collection\base;
 
+use argilla\collection\components\FCollection;
 use \CComponent, \JsonSerializable, \CHttpException, \CModel, \FActiveRecord;
 use \Utils;
 

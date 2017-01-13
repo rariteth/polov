@@ -43,11 +43,11 @@ class CollectionUI
 
   public $afterAjaxScript = array();
 
+  public $classAlreadyInCollection = 'already-in-{keyCollection}';
+
   protected $keyCollection;
 
   protected $classAdd = 'to-{keyCollection}';
-
-  protected $classAlreadyInCollection = 'active';
 
   protected $classRemove = 'remove-{keyCollection}';
 

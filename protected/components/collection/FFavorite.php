@@ -8,7 +8,7 @@
  */
 namespace argilla\collection;
 
-use argilla\collection\base\CollectionManager;
+use argilla\collection\components\CollectionManager;
 use argilla\collection\ui\FavoriteUI;
 
 /**

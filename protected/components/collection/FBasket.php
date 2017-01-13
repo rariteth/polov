@@ -8,7 +8,7 @@
  */
 namespace argilla\collection;
 
-use argilla\collection\base\CollectionManager;
+use argilla\collection\components\CollectionManager;
 use argilla\collection\ui\BasketUI;
 use \ProductOffer;
 
@@ -23,41 +23,6 @@ class FBasket extends CollectionManager
    * @var BasketUI
    */
   public $ui;
-
-  public function collectionItemSum($index = null)
-  {
-    $sum = 0;
-
-    /**
-     * @var FCollectionElementBehavior $element
-     */
-    foreach($this->collection->getIterator() as $element)
-    {
-      $sum += $element->getCollectionItemSum($index);
-    }
-
-    return $sum;
-  }
-
-  public function getSum()
-  {
-    return $this->collection->getSum();
-  }
-
-  public function getSumTotal()
-  {
-    $sum = 0;
-
-    /**
-     * @var FCollectionElementBehavior $element
-     */
-    foreach($this->collection->getIterator() as $element)
-    {
-      $sum += $element->getSumTotal();
-    }
-
-    return $sum;
-  }
 
   public function hasSpecialProducts()
   {

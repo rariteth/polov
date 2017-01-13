@@ -8,7 +8,7 @@
  */
 namespace argilla\collection\ui;
 
-use argilla\collection\base\FCollection;
+use argilla\collection\components\FCollection;
 
 use \FCollectionElementBehavior, \Utils, \Arr;
 use \CJavaScriptExpression, \CMap, \CHtml, \CJavaScript, \CClientScript, \CJSON;

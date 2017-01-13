@@ -6,8 +6,10 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-namespace argilla\collection\base;
+namespace argilla\collection\components;
 
+use argilla\collection\base\AbstractCollection;
+use argilla\collection\base\FCollectionElement;
 use \Yii, \CActiveRecord, \CModel, \CDbCriteria, \CException, \ErrorSessionException;
 use \CHttpException, \FCollectionElementBehavior, \Utils, \ProductList;
 
@@ -63,23 +65,6 @@ class FCollection extends AbstractCollection
       $this->load();
 
     $this->init();
-  }
-
-  public function getSum()
-  {
-    $sum = 0;
-
-    foreach($this->getIterator() as $element)
-    {
-      $sum += $element->getSum();
-    }
-
-    return $sum;
-  }
-
-  public function getSumTotal()
-  {
-    return $this->getSum();
   }
 
   /**

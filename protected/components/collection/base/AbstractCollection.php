@@ -9,6 +9,8 @@
 namespace argilla\collection\base;
 
 use \CComponent, \IteratorAggregate, \ArrayAccess, \Countable, \JsonSerializable;
+use argilla\collection\components\FCollection;
+
 /**
  * Class AbstractCollection
  * @package argilla\collection\base

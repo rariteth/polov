@@ -63,7 +63,7 @@ class FControllerBehavior extends CBehavior
       $this->basket = new argilla\collection\FBasket('basket', array('offer'));
       $this->basket->ui->ajaxUrl = Yii::app()->createUrl('basket/ajax');
       $this->basket->ui->addButtonAjaxUrl = Yii::app()->createUrl('basket/ajax');
-      $this->basket->collection->collectionItemsForSum = argilla\collection\base\FCollection::COLLECTION_ITEMS_ROOT;
+      $this->basket->collection->collectionItemsForSum = argilla\collection\components\FCollection::COLLECTION_ITEMS_ROOT;
     }
 
     return $this->basket;
@@ -73,7 +73,7 @@ class FControllerBehavior extends CBehavior
   {
     if( !isset($this->favorite) )
     {
-      $this->favorite = new \argilla\collection\FFavorite('favorite');
+      $this->favorite = new argilla\collection\FFavorite('favorite');
       $this->favorite->ui->ajaxUrl = Yii::app()->controller->createUrl('favorite/index');
     }
 

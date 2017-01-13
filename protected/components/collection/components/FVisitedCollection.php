@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\collection;
-
-use argilla\collection\base\FCollection;
+namespace argilla\collection\components;
 
 class FVisitedCollection extends FCollection
 {

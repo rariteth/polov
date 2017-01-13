@@ -5,17 +5,31 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\collection\base;
+namespace argilla\collection\components;
 
 use argilla\collection\ui\CollectionUI;
 
 abstract class CollectionManager
 {
+  /**
+   * @var CollectionUI
+   */
   public $ui;
 
+  /**
+   * @var FCollection
+   */
   public $collection;
 
+  /**
+   * @var string
+   */
   public $keyCollection;
+
+  /**
+   * @var SumManager
+   */
+  public $sumManager;
 
   public function __construct($keyCollection, array $compareByItemKeys = [], $useSession = true, $rootCollection = null)
   {
@@ -23,6 +37,7 @@ abstract class CollectionManager
     $this->collection = $this->createCollection($keyCollection, $compareByItemKeys, $useSession, $rootCollection);
     $this->ui = $this->createUI();
     $this->ui->init();
+    $this->sumManager = $this->createSumManager();
   }
 
   public function getCollection()
@@ -52,28 +67,23 @@ abstract class CollectionManager
 
   public function getSum()
   {
-    return $this->getSum();
+    return $this->sumManager->getSum($this->collection);
   }
 
   public function getSumTotal()
   {
-    $sum = 0;
-
-    /**
-     * @var FCollectionElementBehavior $element
-     */
-    foreach($this->collection->getIterator() as $element)
-    {
-      $sum += $element->getSumTotal();
-    }
-
-    return $sum;
+    return $this->getSum();
   }
 
   /**
    * @return CollectionUI
    */
   abstract protected function createUI();
+
+  protected function createSumManager()
+  {
+    return new SumManager();
+  }
 
   protected function createCollection($keyCollection, array $compareByItemKeys = [], $useSession = true, $rootCollection = null)
   {

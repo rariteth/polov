@@ -18,7 +18,7 @@ use argilla\order\domains\ProductItem;
 use argilla\order\interfaces\IPayment;
 use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
 use argilla\collection\FBasket;
-use argilla\collection\base\FCollection;
+use argilla\collection\components\FCollection;
 
 class BasketOrderFactory
 {
@@ -45,7 +45,8 @@ class BasketOrderFactory
       $this->setPayment($order->getPayment(), $orderPayment);
 
     $this->setProducts($order, $basket);
-     // берем сумму со скидкой из корзины
+
+    // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
 
     $this->calcDelivery($order);
@@ -69,6 +70,7 @@ class BasketOrderFactory
       $this->setOrderData($order, $orderModel);
 
     $this->setProducts($order, $basket);
+
     // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
 
@@ -123,7 +125,7 @@ class BasketOrderFactory
       $product->setPrice($element->getPrice());
       $product->setDiscount($this->getDiscountPrice($element));
       $product->setCount($element->collectionAmount);
-      $product->setSum($element->getSumTotal());
+      $product->setSum($element->collectionAmount * $element->getPrice());
 
       $product->setOwnerId($element->id);
       $product->setType(get_class($element));

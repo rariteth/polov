@@ -16,6 +16,13 @@
  */
 class BTag extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return [
+      'tagFromFilter' => 'backend.modules.tag.behaviors.TagFromFilterBehavior'
+    ];
+  }
+
   public function rules()
   {
     return array(

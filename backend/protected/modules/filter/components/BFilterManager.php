@@ -93,6 +93,19 @@ class BFilterManager
     $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
   }
 
+  public function getProductIdListBySourceModel(CActiveRecord $sourceModel)
+  {
+    $sourceModelName = get_class($sourceModel);
+    $sourceId = $sourceModel->primaryKey;
+
+    if( $filterList = $this->getFilterList($sourceModelName, $sourceId, 'BProduct') )
+    {
+      return $this->getIdListByFilterList($filterList);
+    }
+
+    return [];
+  }
+
   protected function doAssociationBySource($sourceModelName, $sourceId, $destination)
   {
     try

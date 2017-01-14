@@ -69,6 +69,9 @@ class BFilterManager
     $criteria->select = 'id, source, source_id, destination';
     $criteria->distinct = true;
 
+    // Исключаем теги (другой принцип работы)
+    $criteria->addNotInCondition('source', ['BTag']);
+
     /**
      * @var FilterModel[] $filters
      */

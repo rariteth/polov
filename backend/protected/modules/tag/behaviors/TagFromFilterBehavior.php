@@ -43,7 +43,9 @@ class TagFromFilterBehavior extends SActiveRecordBehavior
   public function afterDelete($event)
   {
     $filterManager = new BFilterManager();
+    $filterManager->clearBySourceModel($event->sender);
 
-    //$filterManager->clearBySourceModel($event->sender);
+    //Удалить фильтры
+    //Удалить привязки
   }
 }

@@ -66,7 +66,7 @@ class ProductFilterBehavior extends SBehavior
       $type->label = 'Тип';
       $type->position = 30;
       $type->itemLabels = CHtml::listData(ProductType::model()->findAll(), 'id', 'name');
-      $type->notice = Arr::get($this->owner->currentType, 'filter_notice');
+      $type->notice = $this->owner->textBlock('filter_type_hint');
       $this->filter->addElement($type);
 
       $collection = new FilterElementCheckbox();

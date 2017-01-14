@@ -64,6 +64,7 @@ class DumpStatusManager
 
   protected function updateByCriteria(CDbCriteria $criteria)
   {
+    $this->clearGarbage();
     $this->setDisabledOffers();
     $this->setRemaindersData($criteria);
     $this->updateAvailable();
@@ -227,6 +228,29 @@ class DumpStatusManager
   {
     if( !isset($this->availableProduct[$productId]) )
       $this->notAvailableProduct[$productId] = $productId;
+  }
+
+  /**
+   * Удаляет остатки по не существующим торговым предложениям
+   */
+  protected function clearGarbage()
+  {
+    $findCriteria = new CDbCriteria();
+    $findCriteria->select = 't.offer_sync_id';
+    $findCriteria->join = 'LEFT OUTER JOIN '.DaoOffer::OFFER_TABLE.' AS o ON o.sync_id = t.offer_sync_id';
+    $findCriteria->condition = 'o.sync_id IS NULL';
+
+    $findCommand = Yii::app()->db->schema->commandBuilder->createFindCommand(DaoWarehouse::REMAINDER_TABLE, $findCriteria);
+    $garbageOffersSyncIdList = $findCommand->queryColumn();
+
+    if( !empty($garbageOffersSyncIdList) )
+    {
+      $deleteCriteria = new CDbCriteria();
+      SqlHelper::setFastInCondition($deleteCriteria, 'offer_sync_id', $garbageOffersSyncIdList, SqlHelper::STRING_TYPE);
+
+      $deleteCommand = Yii::app()->db->schema->commandBuilder->createDeleteCommand(DaoWarehouse::REMAINDER_TABLE, $deleteCriteria);
+      $deleteCommand->execute();
+    }
   }
 
   protected function init()

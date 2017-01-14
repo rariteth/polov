@@ -152,9 +152,22 @@ class BFilterManager
   {
     $idList = [];
 
+    //собираем все id
     foreach($filterList as $filter)
     {
-      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()), intval($filter->exclude));
+      if( !empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()));
+    }
+
+    // удаляем исключения
+    foreach($filterList as $filter)
+    {
+      if( empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()), true);
     }
 
     return $idList;

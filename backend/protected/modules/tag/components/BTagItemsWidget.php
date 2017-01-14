@@ -12,9 +12,9 @@
 class BTagItemsWidget extends AbstractGridWidget
 {
   /**
-   * @var array $data
+   * @var CDataProvider $data
    */
-  protected $data;
+  protected $dataProvider;
 
   protected $gridColumns;
 
@@ -32,14 +32,13 @@ class BTagItemsWidget extends AbstractGridWidget
     ];
 
     $tagItemDataManager = new BTagItemDataManager();
-    $this->data = $tagItemDataManager->getDataByTag($this->model);
+    $this->dataProvider = $tagItemDataManager->getDataProvider($this->model);
   }
 
   protected function renderGrid()
   {
-    $grid = $this->controller->widget('BGridView', array(
-      'dataProvider' => new CArrayDataProvider($this->data, array('pagination' => false)),
-      //'template' => "{buttons}\n{items}\n{buttons}\n{pager}\n{scripts}",
+    $this->controller->widget('BGridView', array(
+      'dataProvider' => $this->dataProvider,
       'buttonsTemplate' => 'tag.views._button_add',
       'columns' => $this->gridColumns
     ));

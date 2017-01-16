@@ -5,9 +5,18 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
+ */
+namespace argilla\collection\base;
+
+use \CComponent, \IteratorAggregate, \ArrayAccess, \Countable, \JsonSerializable;
+use argilla\collection\components\FCollection;
+
+/**
+ * Class AbstractCollection
+ * @package argilla\collection\base
  * @property FCollection $root
  */
-class FAbstractCollection extends CComponent implements IteratorAggregate, ArrayAccess, Countable, JsonSerializable
+class AbstractCollection extends CComponent implements IteratorAggregate, ArrayAccess, Countable, JsonSerializable
 {
   /**
    * @var FCollectionElement[]
@@ -22,13 +31,13 @@ class FAbstractCollection extends CComponent implements IteratorAggregate, Array
   protected $index = 0;
 
   /**
-   * @var FAbstractCollection
+   * @var AbstractCollection
    */
   protected $rootCollection;
 
   public function getIterator()
   {
-    return new FArrayCollectionIterator($this->collectionTree);
+    return new CollectionIterator($this->collectionTree);
   }
 
   public function removeAll()
@@ -104,7 +113,7 @@ class FAbstractCollection extends CComponent implements IteratorAggregate, Array
   }
 
   /**
-   * @return FAbstractCollection
+   * @return AbstractCollection
    */
   protected function getRoot()
   {

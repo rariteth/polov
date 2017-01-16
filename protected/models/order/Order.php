@@ -25,7 +25,7 @@
  * @property string $status_export
  * @property string $order_comment
  * @property bool $deleted
- * @property Product[]|FBasket $basket
+ * @property argilla\collection\FBasket $basket
  * @property string $totalSum
  * @property string $deliveryPrice
  * @property OrderPayment $payment

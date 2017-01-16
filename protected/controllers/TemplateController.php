@@ -33,10 +33,10 @@ class TemplateController extends FController
   public function actionBasket($step)
   {
     $this->basket->clear();
-    $this->basket->add(array('type' => 'product', 'id' => 6));
-    $this->basket->add(array('type' => 'product', 'id' => 7));
-    $this->basket->add(array('type' => 'product', 'id' => 8));
-    $this->basket->add(array('type' => 'product', 'id' => 9));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 6));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 7));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 8));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 9));
 
     switch( $step )
     {

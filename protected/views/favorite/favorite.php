@@ -6,7 +6,7 @@
  */
 ?>
 
-<?php $this->favorite->ajaxUpdate('js-favorite-wrapper')?>
+<?php $this->favorite->ui->ajaxUpdate('js-favorite-wrapper')?>
 
 <div id="js-favorite-wrapper">
   <div class="wrapper level-1-paddings">

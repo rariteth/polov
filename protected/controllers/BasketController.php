@@ -26,8 +26,8 @@ class BasketController extends FController
     $form = $this->fastOrderForm;
     $form->ajaxValidation();
 
-    $fastOrderBasket = new FBasket('fastOrderBasket', array(), false);
-    $fastOrderBasket->add(Yii::app()->request->getPost($this->basket->keyCollection));
+    $fastOrderBasket = new argilla\collection\FBasket('fastOrderBasket', array(), false);
+    $fastOrderBasket->collection->add(Yii::app()->request->getPost($this->basket->keyCollection));
 
     if( !$fastOrderBasket->isEmpty() && $form->process() )
     {
@@ -62,7 +62,7 @@ class BasketController extends FController
       echo CJSON::encode([
         'status' => 'ok',
         'hideElements' => [$form->id, 'rent-form'],
-        'showElements' => [$this->basket->fastOrderFormSuccessId, 'rent-form-success'],
+        'showElements' => [$this->basket->ui->fastOrderFormSuccessId, 'rent-form-success'],
         'callbacks' => [
           'eventFastOrderSuccess' => ['order' => $orderData],
         ],
@@ -111,7 +111,7 @@ class BasketController extends FController
               );
             }
           }
-          $this->basket->add($data);
+          $this->basket->collection->add($data);
         }
 
         $this->renderAjax();
@@ -126,8 +126,9 @@ class BasketController extends FController
 
   protected function processBasketAction()
   {
+    $collection = $this->basket->collection;
     $request = Yii::app()->request;
-    $data = $request->getPost($this->basket->keyCollection);
+    $data = $request->getPost($collection->keyCollection);
     $action = $request->getPost('action');
 
     if( $data && $action )
@@ -138,32 +139,32 @@ class BasketController extends FController
           $index = Arr::get($data, 'index');
 
           if( is_null($index) )
-            $index = $this->basket->getIndex($data);
+            $index = $collection->getIndex($data);
 
-          if( is_null($index) || !$this->basket->exists($index) )
+          if( is_null($index) || !$collection->exists($index) )
             throw new CHttpException(500, 'Данный продукт уже удален. Обновите страницу.');
 
-          $this->basket->remove($index);
+          $collection->remove($index);
         break;
 
         case 'changeAmount':
-          if( !$this->basket->exists($data['index']) )
+          if( !$collection->exists($data['index']) )
             throw new CHttpException(500, 'Продукт не найден. Обновите страницу.');
           $amount = intval($data['amount']);
-          $this->basket->changeAmount($data['index'], $amount > 0 ? $amount : 1);
+          $collection->changeAmount($data['index'], $amount > 0 ? $amount : 1);
         break;
 
         case 'changeItems':
-          if( !$this->basket->exists($data['index']) )
+          if( !$collection->exists($data['index']) )
             throw new CHttpException(500, 'Продукт не найден. Обновите страницу.');
 
-          $items = Arr::get($this->basket[$data['index']]->getCollectionElement()->toArray(), 'items', array());
+          $items = Arr::get($collection[$data['index']]->getCollectionElement()->toArray(), 'items', array());
           $items = $data;
-          $this->basket->changeItems($data['index'], $items);
+          $collection->changeItems($data['index'], $items);
         break;
 
         case 'add':
-          $this->basket->add($data);
+          $collection->add($data);
         break;
       }
     }

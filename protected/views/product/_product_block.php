@@ -77,8 +77,8 @@
     <?php } ?>
   </div>
 
-  <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
-  <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>
+  <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
+  <?php echo $this->favorite->ui->buttonAdd($data, null, array('class' => 'product--fav-link'), argilla\collection\ui\CollectionUI::BT_TOGGLE)?>
 
   <a href="<?php echo $data->getUrl();?>" class="product--details-link js-show-product-details"><span>Подробнее</span></a>
   <div class="product-details js-product-details">

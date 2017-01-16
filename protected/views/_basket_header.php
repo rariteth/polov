@@ -4,7 +4,7 @@
  * @var Product $data
  */
 ?>
-<?php $this->basket->ajaxUpdate('js-wrapper-basket-header')?>
+<?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
 
 <span id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>

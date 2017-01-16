@@ -207,7 +207,7 @@ class ViewHelper
 
   public static function getBasketButtonForOffer(ProductOffer $offer, array $options = array(), $buttonText = array('Купить', 'В корзине'))
   {
-    return Yii::app()->controller->basket->buttonAdd($offer, $buttonText, $options);
+    return Yii::app()->controller->basket->ui->buttonAdd($offer, $buttonText, $options);
   }
 
   public static function getCardBasketButton(Product $product, array $options = array(), $buttonText = array('Купить', 'В корзине'))
@@ -222,7 +222,7 @@ class ViewHelper
 
   protected static function getBasketButtonByType($type, Product $product, array $options, $buttonText)
   {
-    $basket = Yii::app()->controller->basket;
+    $basket = Yii::app()->controller->basket->ui;
 
     if( $product->isNotAvailable())
     {
@@ -276,13 +276,13 @@ class ViewHelper
       $element = Arr::reset($product->getOffers());
     }
 
-    return Yii::app()->controller->basket->buttonFastOrder($element, $buttonText, $options, $formData);
+    return Yii::app()->controller->basket->ui->buttonFastOrder($element, $buttonText, $options, $formData);
   }
 
   public static function getOfferElement(ProductOffer $offer, $options = array(), $content = '')
   {
     $options['data-name'] = CHtml::encode($offer->getShortName());
-    $options = CMap::mergeArray($options, Yii::app()->controller->basket->prepareInputData($offer));
+    $options = CMap::mergeArray($options, Yii::app()->controller->basket->ui->prepareInputData($offer));
 
     return CHtml::tag('span', $options, $content);
   }
@@ -293,7 +293,7 @@ class ViewHelper
     /**
      * @var Product|ProductOffer $basketElement
      */
-    foreach(Yii::app()->controller->basket as $basketElement)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $basketElement)
     {
       $price = PriceHelper::isNotEmpty($basketElement->getPriceOld()) ? $basketElement->getPriceOld() : $basketElement->getPrice();
       $sum += $basketElement->collectionAmount * $price;
@@ -308,7 +308,7 @@ class ViewHelper
     /**
      * @var Product|ProductOffer $basketElement
      */
-    foreach(Yii::app()->controller->basket as $basketElement)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $basketElement)
     {
       if( $basketElement instanceof Product && $basketElement->isService() )
         $sum += $basketElement->collectionAmount * $basketElement->getPrice();
@@ -395,7 +395,7 @@ class ViewHelper
      */
     $gifts = array();
 
-    foreach(Yii::app()->controller->basket as $element)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $element)
     {
       $product = $element instanceof ProductOffer ? $element->product : $element;
 
@@ -415,7 +415,7 @@ class ViewHelper
   {
     $sum = 0;
 
-    foreach(Yii::app()->controller->basket as $element)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $element)
     {
       $product = $element instanceof ProductOffer ? $element->product : $element;
 
@@ -429,7 +429,7 @@ class ViewHelper
   {
     $amount = 0;
 
-    foreach(Yii::app()->controller->basket as $element)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $element)
     {
       $product = $element instanceof ProductOffer ? $element->product : $element;
 
@@ -569,7 +569,7 @@ class ViewHelper
     /**
      * @var Product|ProductOffer $element
      */
-    foreach(Yii::app()->controller->basket as $element)
+    foreach(Yii::app()->controller->basket->collection->getIterator() as $element)
     {
       $products[] = $element instanceof ProductOffer ? $element->product : $element;
     }

@@ -6,6 +6,9 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.tests.unit.compontnts
  */
+use argilla\collection\components\FCollection;
+use argilla\collection\base\FCollectionElement;
+
 class FCollectionTest extends CDbTestCase
 {
   protected $fixtures = array(
@@ -22,7 +25,7 @@ class FCollectionTest extends CDbTestCase
   public function testCreate()
   {
     $collection = new FCollection('basket');
-    $this->assertInstanceOf('FCollection', $collection);
+    $this->assertInstanceOf('argilla\collection\components\FCollection', $collection);
   }
 
   public function testAdd()

@@ -6,7 +6,11 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
  */
-class FArrayCollectionIterator extends ArrayIterator
+namespace argilla\collection\base;
+
+use \ArrayIterator;
+
+class CollectionIterator extends ArrayIterator
 {
   public function key()
   {

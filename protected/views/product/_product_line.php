@@ -125,8 +125,8 @@
         */?>
 
       <div class="fav-compare-links">
-        <?php echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
-        <?php echo $this->favorite->buttonAdd($data, null, array('class' => 'product--fav-link'), FBasket::BT_TOGGLE)?>
+        <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
+        <?php echo $this->favorite->ui->buttonAdd($data, null, array('class' => 'product--fav-link'), argilla\collection\ui\CollectionUI::BT_TOGGLE)?>
       </div>
     </div>
   </div>

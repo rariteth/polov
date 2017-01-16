@@ -87,7 +87,7 @@ class TagManagerListener extends \League\Event\AbstractListener
   {
     Yii::app()->tagmanager->set('event', 'eventOrderPage');
     $products = [];
-    foreach(\Yii::app()->controller->basket as $product)
+    foreach(\Yii::app()->controller->basket->collection->getIterator() as $product)
       $products[] = ['id' => $product->id, 'count' => $product->collectionAmount];
     Yii::app()->tagmanager->set('basket.items', $products);
   }

@@ -97,18 +97,25 @@
       jqxhr.always(function() {
         $.mouseLoader(false);
       });
-
     };
 
-    this.getElementsByData = function(data, selector)
-    {
+    this.getElementsByData = function(data, selector) {
       if(data == undefined || data.id == undefined || data.type == undefined )
         return false;
 
       var elements = $((selector == undefined ? '' : selector) + '[data-id=' + data.id + '][data-type=' + data.type + ']');
 
       return elements.length > 0 ? elements : false;
-    }
+    };
+
+    this.getElementsWithButtonIndex = function(buttonIndex, selector) {
+      if(buttonIndex == undefined )
+        return false;
+
+      var elements = $((selector == undefined ? '' : selector) + '[data-btn-index=' + buttonIndex +']');
+
+      return elements.length > 0 ? elements : false;
+    };
 
     if( inputSettings !== undefined )
     {

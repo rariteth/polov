@@ -24,7 +24,7 @@
                       <?php echo $service->notice;?> <span><?php echo PriceHelper::price($service->getPrice());?> руб.</span>
                     </div>
                     <?php if( isset($buyButton) && $buyButton ) { ?>
-                      <?php echo $this->basket->buttonAdd($service, array('Купить', 'В корзине'), array('class' => 'btn'));?>
+                      <?php echo $this->basket->ui->buttonAdd($service, array('Купить', 'В корзине'), array('class' => 'btn'));?>
                     <?php } else { ?>
                       <div class="text-center">
                         <a class="btn h33btn w142btn s20" href="<?php echo $service->getUrl();?>">Подробнее</a>

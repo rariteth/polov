@@ -258,7 +258,7 @@
     $('.js-lazy-load-img').unveil(200);
   });
 
-  $DOCUMENT.on('iasRender', function() {
+  $DOCUMENT.on('iasRender tabsInit', function() {
     $('.js-lazy-load-img').unveil(200);
   });
 
@@ -357,7 +357,7 @@
   $('.js-tabs').each(function() {
     var $self = $(this);
 
-    $self.find('.tabs-panel:first').show();
+    $self.find('.tabs-panel:first').show().trigger('tabsInit');
     $self.find('.tabs-nav li:first').addClass('active');
   });
 
@@ -518,7 +518,7 @@
         slides: {
           visible: calcVisibleSize()
         }
-      })  
+      })
     })
 
     function calcVisibleSize() {

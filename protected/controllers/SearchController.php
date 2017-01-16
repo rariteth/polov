@@ -63,7 +63,9 @@ class SearchController extends FController
     $ids = $command->queryColumn();
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'dump DESC, FIELD(t.id,'.implode(',', $ids).')';
+    $criteria->order = 'dump DESC';
+    if( !empty($ids) )
+      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
 
     return Product::model()->visible()->findAllByPk($ids, $criteria);
   }

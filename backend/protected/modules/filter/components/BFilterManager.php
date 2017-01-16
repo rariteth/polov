@@ -69,6 +69,9 @@ class BFilterManager
     $criteria->select = 'id, source, source_id, destination';
     $criteria->distinct = true;
 
+    // Исключаем теги (другой принцип работы)
+    $criteria->addNotInCondition('source', ['BTag']);
+
     /**
      * @var FilterModel[] $filters
      */
@@ -91,6 +94,19 @@ class BFilterManager
   public function clearAssociationByFilterModel(FilterModel $filter)
   {
     $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);
+  }
+
+  public function getProductIdListBySourceModel(CActiveRecord $sourceModel)
+  {
+    $sourceModelName = get_class($sourceModel);
+    $sourceId = $sourceModel->primaryKey;
+
+    if( $filterList = $this->getFilterList($sourceModelName, $sourceId, 'BProduct') )
+    {
+      return $this->getIdListByFilterList($filterList);
+    }
+
+    return [];
   }
 
   protected function doAssociationBySource($sourceModelName, $sourceId, $destination)
@@ -139,9 +155,22 @@ class BFilterManager
   {
     $idList = [];
 
+    //собираем все id
     foreach($filterList as $filter)
     {
-      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()), intval($filter->exclude));
+      if( !empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()));
+    }
+
+    // удаляем исключения
+    foreach($filterList as $filter)
+    {
+      if( empty($filter->exclude) )
+        continue;
+
+      $this->mergeId($idList, $this->filterComponent->getPrimaryKeysList($filter->destination, $filter->getFilterAttributes()), true);
     }
 
     return $idList;

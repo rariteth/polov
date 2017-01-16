@@ -31,10 +31,12 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
+    <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
+
   </tbody>
 </table>
 
-<?php if( $this->isUpdate() ) $this->widget('tag.BTagItemsWidget', array('model' => $model));?>
+<?php if( $this->isUpdate() ) $this->widget('tag.components.BTagItemsWidget', array('model' => $model));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

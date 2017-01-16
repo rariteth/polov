@@ -177,7 +177,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php $this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>
+  <?php //$this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>
 
   </tbody>
 </table>

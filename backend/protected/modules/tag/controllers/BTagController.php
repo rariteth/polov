@@ -17,30 +17,21 @@ class BTagController extends BController
   {
     try
     {
-      if( $data = Yii::app()->request->getPost('appendTag') )
+      if( !($data = Yii::app()->request->getPost('appendTag')) )
+        throw new RuntimeException("Ошибка. Не коректные данные");
+
+      $tagManager = new TagManager();
+
+      $tagName = Yii::app()->format->trim($data['name']);
+
+      if( !$tag = BTag::model()->findByAttributes(array('name' => $tagName, 'group' => $data['group'])) )
       {
-        $tagName = Yii::app()->format->trim($data['name']);
+        $tag = $tagManager->createTag($tagName, $data['group']);
+      }
 
-        if( !$tag = BTag::model()->findByAttributes(array('name' => $tagName, 'group' => $data['group'])) )
-        {
-          $tag = new BTag();
-          $tag->setAttributes($data);
-          if( !$tag->save() )
-            throw new ModelValidateException($tag);
-        }
-
-        if( !TagItem::model()->findByAttributes(array('tag_id' => $tag->id, 'group' => $tag->group, 'item_id' => $data['itemId'])) )
-        {
-          $tagItem = new TagItem();
-          $tagItem->setAttributes(array(
-            'tag_id' => $tag->id,
-            'group' => $tag->group,
-            'item_id' => $data['itemId']
-          ));
-
-          if( !$tagItem->save() )
-            throw new ModelValidateException($tagItem);
-        }
+      if( !TagItem::model()->findByAttributes(array('tag_id' => $tag->id, 'group' => $tag->group, 'item_id' => $data['itemId'])) )
+      {
+        $tagManager->bind($tag, $data['itemId']);
       }
     }
     catch(ModelValidateException $e)
@@ -52,24 +43,16 @@ class BTagController extends BController
   public function actionAssignmentTag()
   {
     if( !$tag = BTag::model()->findByAttributes(array('id' => Yii::app()->request->getQuery('id'))) )
-      throw new Http404Exception(500, "Не найден tag c id = ".$this->id);
+      throw new RuntimeException("Не найден tag c id = ".$this->id);
 
     if( $selectedElements = Yii::app()->request->getPost('elements') )
     {
-      foreach($selectedElements as $itemId => $value)
-      {
-        if( $value == "true" )
-        {
-          $tagItem = new TagItem();
-          $tagItem->setAttributes(array(
-            'tag_id' => $tag->id,
-            'group' => $tag->group,
-            'item_id' => $itemId
-          ));
+      $list = array_filter($selectedElements, function ($element) {
+        return $element == "true";
+      });
 
-          $tagItem->save();
-        }
-      }
+      $tagManager = new TagManager();
+      $tagManager->bindByIdList($tag, array_keys($list));
     }
   }
 
@@ -83,5 +66,13 @@ class BTagController extends BController
           throw new WarningException('Не удалсь удалить tag');
       }
     }
+  }
+
+  public function actionClearTagItems($id)
+  {
+    $tagManager = new TagManager();
+    $tagManager->clearTagItems($id);
+
+    Yii::app()->request->redirect($this->createUrl('update', ['id' => $id]));
   }
 }

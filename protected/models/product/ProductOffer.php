@@ -161,6 +161,11 @@ class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\In
     return $this->sync_id;
   }
 
+  public function getBasketButtonIndex()
+  {
+    return $this->product->getBasketButtonIndex();
+  }
+
   /**
    * @param FCollectionCustomParameter[] $items
    */

@@ -212,7 +212,21 @@ class CollectionUI
     $isInCollection = 0;
 
     if( $preparedData = $this->prepareInputData($data) )
-      $isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
+    {
+      //$isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
+
+      if( !$isInCollection )
+      {
+        foreach($this->collection->getIterator() as $item)
+        {
+          if( Arr::get($preparedData, 'data-btn-index') == $item->getBasketButtonIndex() )
+          {
+            $isInCollection = 1;
+            break;
+          }
+        }
+      }
+    }
 
     switch ($buttonType)
     {
@@ -248,6 +262,7 @@ class CollectionUI
       $preparedData['data-id'] = $data->primaryKey;
       $preparedData['data-type'] = Utils::toSnakeCase(get_class($data));
       $preparedData['data-price'] = $data->getPrice();
+      $preparedData['data-btn-index'] = $data->getBasketButtonIndex();
 
       if( isset($data->collectionIndex) )
         $preparedData['data-index'] = $data->collectionIndex;
@@ -353,8 +368,8 @@ class CollectionUI
         'afterAjaxScript' : function(element, data, action, response) {
           var elements = $.extend(
             {},
-            collection.getElementsByData(data, '.{$this->classAdd}'),
-            collection.getElementsByData(data, '.{$this->classAddThroughPopupButton}')
+            collection.getElementsWithButtonIndex(element.data('btn-index'), '.{$this->classAdd}'),
+            collection.getElementsWithButtonIndex(element.data('btn-index'), '.{$this->classAddThroughPopupButton}')
           );
           if( elements.length > 0 )
           {
@@ -404,8 +419,8 @@ class CollectionUI
           'afterAjaxScript' : function(element, data, action, response) {
             var elements = $.extend(
               {},
-              collection.getElementsByData(data, '.{$this->classAdd}'),
-              collection.getElementsByData(data, '.{$this->classAddThroughPopupButton}')
+              collection.getElementsWithButtonIndex(element.data('btn-index'), '.{$this->classAdd}'),
+              collection.getElementsWithButtonIndex(element.data('btn-index'), '.{$this->classAddThroughPopupButton}')
             );
             if( elements.length > 0 )
             {

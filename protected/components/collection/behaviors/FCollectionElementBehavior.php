@@ -111,6 +111,15 @@ class FCollectionElementBehavior extends CBehavior
     return '';
   }
 
+  /**
+   * Аттибут кнопки добавить в колекцию data-btn-index
+   * @return string
+   */
+  public function getBasketButtonIndex()
+  {
+    return Utils::toSnakeCase(get_class($this->owner)).'-'.$this->owner->id;
+  }
+
   protected function getCollectionIndex()
   {
     return isset($this->collectionElement) ? $this->collectionElement->index : null;

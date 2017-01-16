@@ -16,7 +16,7 @@
 
 <?php if( !in_array($this->id, array('order', 'compare', 'favorite')) ) $this->renderPartial('/panel/panel', $_data_)?>
 
-<?php $this->renderPartial('/popups/_add_throw_popup', $_data_)?>
+<?php $this->renderPartial('/popups/_add_through_popup', $_data_)?>
 
 <?php $this->renderPartial('/popups/_regions', $_data_)?>
 

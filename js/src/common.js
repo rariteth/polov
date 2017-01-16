@@ -525,7 +525,7 @@
       if (IS_DESKTOP_WIDTH()) return 5
       if (IS_NOTEBOOK_WIDTH()) return 4
       if (IS_SMALL_NOTEBOOK_WIDTH()) return 3
-      if (IS_TABLET_WIDTH()) return 2
+      if (IS_TABLET_WIDTH()) return 3
       if (IS_MOBILE_WIDTH()) return 1
     }
   }())

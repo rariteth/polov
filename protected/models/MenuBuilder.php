@@ -122,7 +122,7 @@ class MenuBuilder
       998 => array(
         'label' => Yii::app()->user->isGuest ? 'Авторизация' : 'Личный кабинет',
         'itemOptions' => array('class' => 'only-mobile'),
-        'url' => array('user/login'),
+        'url' => Yii::app()->user->isGuest ? array('user/login') : array('user/orders/history'),
       ),
       999 => array(
         'label' => 'Сравнение',

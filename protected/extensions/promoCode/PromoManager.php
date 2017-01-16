@@ -79,7 +79,7 @@ class PromoManager extends CApplicationComponent
     $this->clearCode();
   }
 
-  protected function clearCode()
+  public function clearCode()
   {
     Yii::app()->session->remove($this->sessionKey);
   }

@@ -115,7 +115,7 @@
           <?php }?>
         </div>
 
-        <div class="text-right">
+        <div class="text-right h33btn">
           <?php $selection->render->renderSubmitButton('Подобрать', ['class' => 'btn black-btn h33btn p12btn s14', 'id' => 'filter-submit']);?>
         </div>
       </div>

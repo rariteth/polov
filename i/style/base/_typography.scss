@@ -363,6 +363,16 @@ a[href^="tel:"] {
     }
   }
 
+  &.infopage-text-container {
+    .h1, .h2, .h3,
+    .h4, p, ul, ol, hr {
+      + .h1, + .h2, + .h3,
+      + .h4, + p, + ul, + ol + hr {
+        margin-top: 1em;
+      }
+    }
+  }
+
   ol {
     margin-left: 1em;
     list-style-position: outside;

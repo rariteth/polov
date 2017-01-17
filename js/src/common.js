@@ -390,14 +390,82 @@
   // Galleries
   // ---------
 
-  // init tosrus static gallery
-  $('.js-gallery').each(function() {
-    $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
-  });
+  // // init tosrus static gallery
+  // $('.js-gallery').each(function() {
+  //   $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
+  // });
 
-  // init tosrus on single image
-  $('.js-zoom').each(function() {
-    $(this).tosrus(TOSRUS_DEFAULTS);
+  var pswpElement = document.querySelectorAll('.pswp')[0];
+  var pswpUI = PhotoSwipeUI_Default;
+
+  var pswpSettings = {};
+
+  $('.js-gallery').each(createGallery);
+
+  function createGallery() {
+    var elem = this;
+    var $items = $(elem).find('.js-gallery-item');
+    var sources = [];
+
+    $.each($items, function(k, v) {
+      var $this = $(this);
+      var img = new Image();
+      var name = $this.data('item-name');
+      var href = $this.data('item-href');
+
+      $.data(this, 'image-id', k);
+
+      img.src = $(this).attr('href');
+      img.addEventListener('load', function() {
+        sources[k] = {
+          src: img.src,
+          w: this.width,
+          h: this.height
+        };
+
+        if (name && href) sources[k].title = '<a href="' + href + '">' + name + '</a>';
+      });
+    });
+
+    $items.on('click', function(ev) {
+      ev.preventDefault();
+      pswpSettings.index = $.data(this, 'image-id');
+      var pswp = new PhotoSwipe(pswpElement, pswpUI, sources, pswpSettings);
+      pswp.init();
+    });
+  }
+
+
+  // // init tosrus on single image
+  // $('.js-zoom').each(function() {
+  //   $(this).tosrus(TOSRUS_DEFAULTS);
+  // });
+
+  $('.js-zoom').on('click', function(e) {
+    e.preventDefault();
+    var img = new Image();
+    var images = [];
+    var D = $.Deferred();
+    img.src = $(this).attr('href');
+
+    img.onload = function() {
+      images.push({
+        src: img.src,
+        w: this.width,
+        h: this.height
+      });
+
+      return D.resolve();
+    };
+
+    $.when(D).then(function() {
+      var pswp = new PhotoSwipe(pswpElement, pswpUI, images, {
+        shareEl: false,
+        arrowKeys: false
+      });
+
+      pswp.init();
+    });
   });
 
   var visible = 3;

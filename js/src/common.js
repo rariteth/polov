@@ -261,7 +261,7 @@
   $DOCUMENT.on('iasRender tabsInit', function() {
     setTimeout(function() {
       $('.js-lazy-load-img').unveil(200);
-    }, 0);
+    }, 100);
   });
 
 

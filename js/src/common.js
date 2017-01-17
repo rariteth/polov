@@ -259,7 +259,9 @@
   });
 
   $DOCUMENT.on('iasRender tabsInit', function() {
-    $('.js-lazy-load-img').unveil(600);
+    setTimeout(function() {
+      $('.js-lazy-load-img').unveil(200);
+    }, 0);
   });
 
 

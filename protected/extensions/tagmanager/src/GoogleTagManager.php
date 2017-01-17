@@ -8,8 +8,7 @@ class GoogleTagManager extends \CApplicationComponent
 {
   protected $dataLayer = [];
 
-  protected $uid = 'GTM-5V62CFZ';
-  //protected $uid = 'GTM-54WGKZ';
+  protected $uid = 'GTM-54WGKZ';
 
   /**
    *

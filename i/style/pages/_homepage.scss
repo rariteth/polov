@@ -3,6 +3,8 @@
 
 .main-rotator {
   line-height: 0;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .index-action-links {
@@ -22,17 +24,17 @@
   }
 
   .half-width {
-    @media only screen and (min-width: $tablet-width + 1px) {
+    @media only screen and (min-width: $mobile-width + 1px) {
       width: 49.5%;
     }
 
-    @media only screen and (max-width: $tablet-width) {
-      width: 100%;
+    // @media only screen and (max-width: $tablet-width) {
+    //   width: 100%;
 
-      + .half-width {
-        margin-top: 2%;
-      }
-    }
+    //   + .half-width {
+    //     margin-top: 2%;
+    //   }
+    // }
   }
 
   .two-thirds-width {

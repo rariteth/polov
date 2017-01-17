@@ -75,6 +75,10 @@
     <?php if($data->isAvailable() && $data->isCreditAvailable() ) { ?>
       <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
     <?php } ?>
+
+    <?php if ($data->isNotAvailable()) { ?>
+      Нет в наличии
+    <?php } ?>
   </div>
 
   <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>

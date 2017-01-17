@@ -1861,8 +1861,12 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     }
 
     @media only screen and (max-width: $tablet-width) {
-      width: 50%;
+      width: 25%;
       padding-right: 40px;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 50%;
 
       &:nth-child(even) {
         padding-right: 0;
@@ -1890,6 +1894,10 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     margin-bottom: 5px;
     margin-right: 1rem;
     flex-shrink: 0;
+
+    @media only screen and (max-width: $tablet-width) {
+      flex-basis: 70px;
+    }
   }
 
   .feature--caption {

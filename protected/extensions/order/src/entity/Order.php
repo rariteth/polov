@@ -36,6 +36,8 @@ class Order implements IOrder
 
   const TYPE_ACTIONPAY = 'actionpay';
 
+  const TYPE_ADVERTISE = 'advertise';
+
   /** @var integer */
   protected $id;
 

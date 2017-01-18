@@ -19,6 +19,7 @@ return [
   'order.afterUpdate' => [
     new ExternalOrderListener,
     new \argilla\marketing\actionpay\PostbackListener,
+    new \argilla\marketing\advertise\PostbackListener,
   ],
 
   EventManager::CALLBACK_SAVE => [

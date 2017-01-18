@@ -808,6 +808,8 @@
   (function() {
     var $nav = $('.js-tag-nav');
 
+    if ( !$nav.length ) return;
+
     $nav.on('click', '.js-toggle', function() {
       $nav.toggleClass('is-expanded is-collapsed');
     });

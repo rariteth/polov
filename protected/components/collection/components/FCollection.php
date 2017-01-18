@@ -25,7 +25,7 @@ class FCollection extends AbstractCollection
   /**
    * Пример:
    * <pre>
-   *  $this->basket = new FBasket('basket');
+   *  $this->basket = new argilla\collection\FBasket('basket');
    *  $this->basket->collection->collectionItemsForSum = array('options', 'parameters');
    *  или
    *  $this->basket->collection->collectionItemsForSum = argilla\collection\base\FCollection::COLLECTION_ITEMS_ROOT;

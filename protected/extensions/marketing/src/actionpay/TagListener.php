@@ -4,7 +4,7 @@ namespace argilla\marketing\actionpay;
 use \Yii;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
-
+use argilla\collection\FBasket;
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
@@ -67,7 +67,7 @@ class TagListener extends AbstractListener
     Yii::app()->controller->marketingTags['actionpay'] = $this->getCode($data);
   }
 
-  protected function eventOrderPage(\FBasket $basket)
+  protected function eventOrderPage(FBasket $basket)
   {
     $items = [];
     foreach($basket as $item) {

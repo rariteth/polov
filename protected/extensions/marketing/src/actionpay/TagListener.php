@@ -34,7 +34,7 @@ class TagListener extends AbstractListener
         $this->eventProductPage($param->params['data']['model']);
         break;
       case 'order/firstStep':
-        $this->eventOrderPage($controller->basket);
+        //$this->eventOrderPage($controller->basket);
         break;
       case 'order/thirdStep':
         $this->eventOrderSuccess($param->params['data']['order']);

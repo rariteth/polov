@@ -812,7 +812,7 @@
       $nav.toggleClass('is-expanded is-collapsed');
     });
 
-    if ( $nav.find('a:last').position().top == $nav.find('a:first') ) {
+    if ( $nav.find('a:last').position().top == $nav.find('a:first').position().top ) {
       $nav.find('.js-toggle').hide();
     }
   }());

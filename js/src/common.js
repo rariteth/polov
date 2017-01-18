@@ -811,6 +811,10 @@
     $nav.on('click', '.js-toggle', function() {
       $nav.toggleClass('is-expanded is-collapsed');
     });
+
+    if ( $nav.find('a:last').position().top == $nav.find('a:first') ) {
+      $nav.find('.js-toggle').hide();
+    }
   }());
 
 

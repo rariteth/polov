@@ -10,8 +10,8 @@ var CALLBACKS = {
      * @see https://developers.google.com/tag-manager/devguide#events
      */
     try {
+      dataLayer.push({'order': data.order});
       dataLayer.push({'event': 'eventFastOrderSuccess'});
-      dataLayer.push({'order': data});
     } catch (error) {
       console.log(error);
     }

@@ -94,6 +94,10 @@
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
 
                       <div class="mobile-toggler--body">
+
+                        <?php
+                        // Временно отключена информация о доставе в реигоны refs #38080
+                        if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) { ?>
                         <div class="item">
                           <div class="item--icon">
                             <span><img alt="" src="/i/card-icon-delivery.png"></span>
@@ -119,7 +123,9 @@
                             <?php } ?>
                           </div>
                         </div>
-
+                        <?php
+                          // Временно отключена информация о доставе в реигоны refs #38080
+                          } ?>
                         <?php if( ($model->isBike() && !$model->special_price) || !$model->isBike() ) echo $model->partition->text_delivery_card?>
                         <?php /*
                         <div class="item">

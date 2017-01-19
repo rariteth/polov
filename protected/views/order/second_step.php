@@ -38,6 +38,9 @@
 
         <div class="address-field">
           <?php echo $form->getDeliveryForm()->renderElement('address'); ?>
+          <?php
+          //Временно отключена информация о доставе в реигоны refs #38080
+          /*
           <a href="#delivery-calc-popup"<?php if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) echo ' style="display: none"' ?>
             data-ajax-type="GET"
             data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/basket') ?>"
@@ -45,6 +48,7 @@
             class="address-field--delivery-helper s12 green js-ajax-overlay js-delivery-calc-link">
             Узнать стоимость доставки
           </a>
+          */?>
         </div>
         <div class="address-field">
           <?php echo $form->getDeliveryForm()->renderElement('distance'); ?>

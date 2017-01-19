@@ -7,7 +7,7 @@
  * Пример использования:
  * $this->widget('frontend.extensions.promoCode.PromoCodeWidget', [])
  */
-Yii::import('frontend.extensions.promoCode.PromoErrors');
+Yii::import('frontend.extensions.promoCode.PromoMessages');
 /**
  * Class PromoCodeWidget
  */
@@ -101,7 +101,7 @@ class PromoCodeWidget extends CWidget
 
   private function registerScript()
   {
-    $errors = (new PromoErrors)->getErrorList();
+    $errors = (new PromoMessages)->getMessageList();
 
     Yii::app()->clientScript->registerScript(__CLASS__.'#Script', "
     $(function() {
@@ -119,9 +119,17 @@ class PromoCodeWidget extends CWidget
           $('.js-promo-code-message').hide();   
           showSubmit();
         }
-        else if( data.error != null )
+        else if( data.error === '".PromoMessages::SUCCESS."' )
+        {      
+          $('.promo-code-input').removeClass('error').addClass('success');
+          $('.js-promo-code-message').html(promoCodeErrors[data.error]);
+          $('.js-promo-code-message').show();
+          codeInput.val(codeInput.val().trim());
+          hideSubmit();
+        }
+        else
         {
-          if( data.error == '{".PromoErrors::ERROR_EMPTY_CODE."' )
+          if( data.error == '".PromoMessages::ERROR_EMPTY_CODE."' )
           {
             $('.promo-code-input').removeClass('success').removeClass('error');
           }
@@ -132,14 +140,7 @@ class PromoCodeWidget extends CWidget
 
           $('.js-promo-code-message').html(promoCodeErrors[data.error]);
           $('.js-promo-code-message').show();
-          showSubmit();
-        }
-        else
-        {
-          $('.promo-code-input').removeClass('error').addClass('success');
-          $('.js-promo-code-message').hide();
-          codeInput.val(codeInput.val().trim());
-          hideSubmit();
+          showSubmit();    
         }
       };      
       

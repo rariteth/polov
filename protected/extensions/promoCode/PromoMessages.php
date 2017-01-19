@@ -5,17 +5,19 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class PromoErrors
+class PromoMessages
 {
-  public $wrongCodeMessage = 'ПРОМОКОД НЕ ВЕРНЫЙ';
+  public $wrongCodeMessage = 'Промокод не найден';
 
-  public $emptyCodeMessage = 'ПРОМОКОД НЕ УКАЗАН';
+  public $emptyCodeMessage = 'Промокод не указан';
 
-  public $timeEndMessage = 'ПРОМОКОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
+  public $timeEndMessage = 'Истек срок действия промокода';
 
-  public $disabledCodeMessage = 'ПРОМОКОД БОЛЬШЕ НЕ ДЕЙСТВУЕТ';
+  public $disabledCodeMessage = 'Промокод устарел';
 
-  public $usedMessage = 'ПРОМОКОД УЖЕ БЫЛ ИСПОЛЬЗОВАН';
+  public $usedMessage = 'Промокод уже был использован';
+
+  public $success = 'Промокод успешно применен';
 
   const ERROR_WRONG_CODE = 'wrongCode';
 
@@ -27,7 +29,9 @@ class PromoErrors
 
   const ERROR_USED = 'used';
 
-  public function getErrorList()
+  const SUCCESS = 'success';
+
+  public function getMessageList()
   {
     return array(
       self::ERROR_WRONG_CODE => $this->wrongCodeMessage,
@@ -35,6 +39,7 @@ class PromoErrors
       self::ERROR_END_TIME => $this->timeEndMessage,
       self::ERROR_DISABLED_CODE => $this->disabledCodeMessage,
       self::ERROR_USED => $this->usedMessage,
+      self::SUCCESS => $this->success,
     );
   }
 }

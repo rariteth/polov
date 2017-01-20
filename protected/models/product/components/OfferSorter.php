@@ -13,23 +13,33 @@ class OfferSorter
    */
   public function sortBySize(array $offers)
   {
-    $sizes = [];
+    $sizesData = [];
     foreach($offers as $key => $offer)
     {
-      if( !($param = $offer->getParameter(ProductParameterName::OFFER_SIZE_ID)) )
-        $param = ['position' => null];
-
-      $sizes[$key] = $param;
+      $sizesData[$key] = $this->getSizeParamData($offer);
     }
 
-    uasort($sizes, SortingHelper::sortByPosition(SortingHelper::ASC));
+    uasort($sizesData, SortingHelper::sortByPosition(SortingHelper::ASC));
 
     $sorted = [];
-    foreach($sizes as $key => $size)
+    foreach($sizesData as $key => $size)
     {
       $sorted[] = $offers[$key];
     }
 
     return $sorted;
+  }
+
+  private function getSizeParamData(ProductOffer $offer)
+  {
+    $sizeParamIdList = [ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST, ProductOfferParam::SIZE_UNIVERSAL_CLOTHES_REST];
+
+    foreach($sizeParamIdList as $sizeParamId)
+    {
+      if( $paramData = $offer->getParameter($sizeParamId) )
+        return $paramData;
+    }
+
+    return ['position' => null];
   }
 }

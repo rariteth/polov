@@ -186,6 +186,11 @@ class BasketController extends FController
 
   private function changeExternalOrderType(\argilla\order\domains\Order $order)
   {
+    if($actionpayCookie = Yii::app()->request->cookies['actionpay'])
+    {
+      $order->setExternal('actionpay', $actionpayCookie->value);
+    }
+
     if($advertiseCookie = Yii::app()->request->cookies['advertiseUid'])
     {
       $order->setExternal('advertise', $advertiseCookie->value);

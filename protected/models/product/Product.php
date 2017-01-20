@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product
+ */
+Yii::import('frontend.models.product.components.OfferSorter');
+/**
+ * Class Product
  *
  * @method static Product model(string $class = __CLASS__)
  * @method Product visible() scope
@@ -184,7 +188,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     if( is_null($this->offers) )
     {
-      $this->offers = $this->offerRelations;
+      $sorter = new OfferSorter();
+      $this->offers = $sorter->sortBySize($this->offerRelations);
     }
 
     if( !$filterNotAvailable )

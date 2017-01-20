@@ -41,7 +41,7 @@ class ProductOfferParametersBehavior extends CModelBehavior
     );
 
     $criteria = new CDbCriteria();
-    $criteria->select = 't.*, name.name AS param_name, variant.name AS variant_name';
+    $criteria->select = 't.*, name.name AS param_name, variant.name AS variant_name, variant.position AS position';
     $criteria->addInCondition('offer_id', $offerIds);
     $criteria->join = implode(' ', $join);
 

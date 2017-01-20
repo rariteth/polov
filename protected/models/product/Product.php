@@ -188,8 +188,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     if( is_null($this->offers) )
     {
-      $sorter = new OfferSorter();
-      $this->offers = $sorter->sortBySize($this->offerRelations);
+      $this->offers = $this->setOffers($this->offerRelations);
     }
 
     if( !$filterNotAvailable )
@@ -202,7 +201,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function setOffers($offers)
   {
-    $this->offers = $offers;
+    $sorter = new OfferSorter();
+    $this->offers = $sorter->sortBySize($offers);
   }
 
   public function getSomeOffer()

@@ -188,7 +188,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     if( is_null($this->offers) )
     {
-      $this->offers = $this->setOffers($this->offerRelations);
+      $this->setOffers($this->offerRelations);
     }
 
     if( !$filterNotAvailable )

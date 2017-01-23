@@ -53,9 +53,11 @@
                   <?php } ?>
                 </div>
 
-                <div class="s12 m20">
-                  <span class="s19 bb">*</span> Ростовка указана ориентировочно,<br>уточняйте размер у менеджера по телефону.
-                </div>
+                <?php if( $model->isBike() ) {?>
+                  <div class="s12 m20">
+                    <span class="s19 bb">*</span> Ростовка указана ориентировочно,<br>уточняйте размер у менеджера по телефону.
+                  </div>
+                <?php }?>
               <?php }?>
 
               <?php // <div class="s14 mm product-card--active-size"></div> ?>

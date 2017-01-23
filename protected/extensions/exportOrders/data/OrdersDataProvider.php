@@ -57,6 +57,7 @@ class OrdersDataProvider extends CComponent
   {
     $criteria = new CDbCriteria();
     $criteria->compare('deleted', 0);
+    $criteria->addCondition('phone != ""');
     $criteria->addNotInCondition('type', [argilla\order\entity\Order::TYPE_REQUEST]);
 
     return $criteria;

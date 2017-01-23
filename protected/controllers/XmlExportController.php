@@ -10,6 +10,7 @@
 Yii::import('frontend.share.components.SqlIterator');
 Yii::import('ext.xml.src.XmlLoader');
 XmlLoader::load();
+Yii::import('frontend.controllers.components.XmlCriteriaManager');
 
 class XmlExportController extends FController
 {
@@ -41,27 +42,8 @@ class XmlExportController extends FController
   //Выгружаются товары
   protected function yandexXml()
   {
-    //Исключаем услуги, аренду, уценку
-    $excluded = Yii::app()->db->createCommand()
-      ->select('t.id')
-      ->from('{{product}} as t')
-      ->leftJoin('{{product_assignment}} as a', 'a.product_id = t.id')
-      ->where('a.section_id IN(11, 23) OR a.type_id IN(18, 85, 167)')
-      ->orWhere('t.articul like \'%-DC%\'')
-      ->orWhere('t.name LIKE \'%уцен%\'')
-      ->queryColumn();
-
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
-    $offerCriteria->addNotInCondition('t.id', $excluded);
-
-    //Эти товары не лежат в уценке но имеют в названии "уценка"
-    $offerCriteria->addNotInCondition('t.id', [237222, 237225, 237226, 237227, 243830, 244115, 244215, 244216, 249188, 254181]);
-
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addNotInCondition('a.product_id', $excluded);
-
-    $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
@@ -70,6 +52,9 @@ class XmlExportController extends FController
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
 
     ]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
 
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
@@ -86,16 +71,8 @@ class XmlExportController extends FController
   //Выгружаются товары без UTM меток
   protected function yandexNoUtmXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
-    $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
-    //Исключаем хранение и обслуживание
-    $offerCriteria->addNotInCondition('a.section_id', [23]);
-
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addNotInCondition('a.section_id', [23]);
-
-    $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
@@ -103,6 +80,9 @@ class XmlExportController extends FController
       'offerHandler' => 'CreateYandexOfferNoUtmCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
     ]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
 
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',

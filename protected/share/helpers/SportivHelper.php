@@ -124,4 +124,42 @@ class SportivHelper
       $calculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
     return $calculator->getDeliverySum($product, $partition, $price, $type);
   }
+
+  /**
+   * Можно ли показывать проимечание по ростру
+   * @param Product $model
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNotice(Product $model)
+  {
+    if( !$model->isBike() )
+      return false;
+
+    foreach($model->getOffers(false) as $offer)
+    {
+      if( !empty($offer->getShortNamePart(2)) )
+       return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Можно ли показывать проимечание по ростру для предложения
+   * @param Product $model
+   * @param ProductOffer $offer
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNoticeForOffer(Product $model, ProductOffer $offer)
+  {
+    if( !$model->isBike() )
+      return false;
+
+    if( !empty($offer->getShortNamePart(2)) )
+      return true;
+
+    return false;
+  }
 }

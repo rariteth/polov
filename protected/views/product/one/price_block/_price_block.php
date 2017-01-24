@@ -49,12 +49,12 @@
                   <?php foreach($model->getOffers(false) as $offer) { ?>
                     <?php if( empty($offer->getShortName()) ) continue;?>
                     <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size allowedBuy';?>
-                    <?php $buttonText = '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span>'.($model->isBike() ? '<span class="s19">*</span>' : '').'</span>'?>
+                    <?php $buttonText = '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span>'.(SportivHelper::allowedShowSizeNoticeForOffer($model, $offer) ? '<span class="s19">*</span>' : '').'</span>'?>
                     <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], $buttonText);?>
                   <?php } ?>
                 </div>
 
-                <?php if( $model->isBike() ) {?>
+                <?php if( SportivHelper::allowedShowSizeNotice($model) ) {?>
                   <div class="s12 m20">
                     <span class="s19 bb">*</span> Ростовка указана ориентировочно,<br>уточняйте размер у менеджера по телефону.
                   </div>

@@ -25,9 +25,9 @@ class ProductUpdater extends AbstractLogClass
   protected $productsIdList;
 
   /**
-   * @var OfferWriter
+   * @var OfferUpdater
    */
-  protected $offerWriter;
+  protected $offerUpdater;
 
   /**
    * @var AssignmentWriter
@@ -48,7 +48,7 @@ class ProductUpdater extends AbstractLogClass
     $this->config = $config;
 
     if( $config->getOfferWriterConfig() )
-      $this->offerWriter->setConfig($config->getOfferWriterConfig());
+      $this->offerUpdater->setConfig($config->getOfferWriterConfig());
     $this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
   }
 
@@ -60,7 +60,8 @@ class ProductUpdater extends AbstractLogClass
   public function loadLegacyData()
   {
     $this->parameterUpdater->loadLegacyParameters($this->productsIdList);
-  }
+    $this->offerUpdater->loadLegacyOffers($this->productsIdList);
+   }
 
   public function updateData($newData, $oldProductData)
   {
@@ -93,8 +94,9 @@ class ProductUpdater extends AbstractLogClass
 
   protected function updateOffers($productId, array $offersData, $assignmentsData)
   {
-    $this->offerWriter->getOfferParameterWriter()->setAssignments($assignmentsData);
-    $this->offerWriter->processOffers($productId, $offersData);
+    $this->offerUpdater->update();
+    //$this->offerUpdater->getOfferParameterWriter()->setAssignments($assignmentsData);
+    //$this->offerUpdater->processOffers($productId, $offersData);
   }
 
   protected function updateAssignments($productId, $assignmentsData)
@@ -106,7 +108,7 @@ class ProductUpdater extends AbstractLogClass
   {
     $this->dao = new DaoProduct();
     $this->parameterUpdater = new ParameterUpdater($this->logger);
-    $this->offerWriter = new OfferWriter($this->logger);
+    $this->offerUpdater = new OfferUpdater($this->logger);
 
     $this->assignmentWriter = new AssignmentWriter($this->logger);
     /*$this->parameterWriter = new ParameterWriter($this->logger);

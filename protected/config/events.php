@@ -5,9 +5,10 @@ Yii::import('frontend.extensions.promoCode.PromoCodeEventHandler');
 
 return [
   'controller.beforeAction' => [
-    new argilla\marketing\admitad\VisitorListener,
+    new \argilla\marketing\admitad\VisitorListener,
     new \argilla\marketing\actionpay\VisitorListener,
   ],
+
   'controller.beforeRender' => [
     new TagManagerListener,
     new CreditSystemEventHandler,

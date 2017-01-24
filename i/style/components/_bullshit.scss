@@ -191,6 +191,14 @@
   max-width: $wrapper-width + 40px;
   margin: auto;
   padding: 0 40px;
+
+  @media only screen and (max-width: $mobile-width) {
+    padding: 0;
+
+    .services-carousel {
+      padding: 0 40px;
+    }
+  }
 }
 
 .services-carousel {
@@ -203,6 +211,15 @@
   .tos-wrapper {
     padding: 0 20px;
     @include borderbox;
+
+    @media only screen and (max-width: $small-mobile-width) {
+      padding: 0;
+
+      .tos-prev,
+      .tos-next {
+        display: none;
+      }
+    }
   }
 
   .tos-prev { left: 0 }

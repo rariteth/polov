@@ -1777,23 +1777,23 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 }
 
-@media only screen and (max-width: $mobile-width)
-                   and (min-width: $small-mobile-width + 1px) {
-  .vitrine-swiper {
-    .tos-slider {
-      background: $white;
-      margin-top: .5rem;
-    }
+// @media only screen and (max-width: $mobile-width)
+//                    and (min-width: $small-mobile-width + 1px) {
+//   .vitrine-swiper {
+//     .tos-slider {
+//       background: $white;
+//       margin-top: .5rem;
+//     }
 
-    .tos-slide {
-      vertical-align: top;
+//     .tos-slide {
+//       vertical-align: top;
 
-      .product {
-        margin-top: 0;
-      }
-    }
-  }
-}
+//       .product {
+//         margin-top: 0;
+//       }
+//     }
+//   }
+// }
 
 .shop-mini-features {
   .feature {

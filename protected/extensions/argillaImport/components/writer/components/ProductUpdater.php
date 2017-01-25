@@ -49,6 +49,7 @@ class ProductUpdater extends AbstractLogClass
 
     if( $config->getOfferWriterConfig() )
       $this->offerUpdater->setConfig($config->getOfferWriterConfig());
+
     $this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
   }
 
@@ -94,7 +95,8 @@ class ProductUpdater extends AbstractLogClass
 
   protected function updateOffers($productId, array $offersData, $assignmentsData)
   {
-    $this->offerUpdater->update();
+    $this->offerUpdater->setAssignments($assignmentsData);
+    $this->offerUpdater->update($productId, $offersData);
     //$this->offerUpdater->getOfferParameterWriter()->setAssignments($assignmentsData);
     //$this->offerUpdater->processOffers($productId, $offersData);
   }

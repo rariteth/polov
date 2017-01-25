@@ -8,8 +8,8 @@
 Yii::import('frontend.share.helpers.ImportHelper');
 Yii::import('frontend.extensions.importFrom1C.components.fileProcessor.*');
 Yii::import('frontend.extensions.importFrom1C.components.DataManager');
-
 Yii::import('frontend.extensions.argillaImport.ImportManager');
+
 class OrderImport
 {
   /**

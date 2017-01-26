@@ -29,17 +29,11 @@ class OfferUpdater extends OfferWriter
 
   protected $legacyOffers;
 
-  public function __construct(FileLogManager $logger)
-  {
-    parent::__construct($logger);
-    $this->init();
-
-    $this->offerDeleter = new OfferDeleter($logger);
-  }
-
   public function loadLegacyOffers($productIdList)
   {
     $this->legacyOffers = [];
+
+    $offerIdList = [];
 
     $legacyOffers = Arr::indexBy($this->dao->getOffersByAttributes(['product_id' => $productIdList]), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
@@ -48,8 +42,11 @@ class OfferUpdater extends OfferWriter
       foreach($offerList as $offer)
       {
         $this->legacyOffers[$productId][$offer['sync_id']] = $offer;
+        $offerIdList[$offer['id']] = $offer['id'];
       }
     }
+
+    $this->getOfferParameterWriter()->loadLegacyParameters($offerIdList);
   }
 
   public function getLegacyOffers()
@@ -62,34 +59,61 @@ class OfferUpdater extends OfferWriter
     $this->offerParameterUpdater->setAssignments($assignments);
   }
 
-  public function ic
+  public function isLegacy($productId, $offerSync)
+  {
+    return isset($this->legacyOffers[$productId][$offerSync]);
+  }
 
   public function update($productId, array $offersData)
   {
-    $legacyOffers = $this->dao->getOffersByAttributes(array('product_id' => $productId), false, 'sync_id');
-
     foreach($offersData as $offer)
     {
       $offer['product_id'] = $productId;
       $offerParameters = Arr::extract($offer, 'parameters');
 
-      if( !isset($legacyOffers[$offer['sync_id']]) )
+      if( !isset($this->legacyOffers[$productId][$offer['sync_id']]) )
       {
         $this->insert($offer, $offerParameters);
       }
       else
       {
         if( Arr::cut($offer, 'delete') )
-          $this->deleteOffer($legacyOffers[$offer['sync_id']]['id']);
+          $this->deleteOffer($this->legacyOffers[$productId][$offer['sync_id']]['id']);
         else
-          $this->updateOffer($offer, $legacyOffers[$offer['sync_id']]['id']);
+          $this->updateOffer($offer, $this->legacyOffers[$productId][$offer['sync_id']]['id']);
       }
     }
+  }
+
+  public function getOfferParameterWriter()
+  {
+    return $this->offerParameterUpdater;
+  }
+
+  protected function updateOffer($offer, $offerId)
+  {
+    $offerParameters = Arr::extract($offer, 'parameters');
+
+    if( $attributes = $this->getAllowedUpdateAttributes($offer) )
+    {
+      $this->dao->updateOffer($attributes, $offerId);
+    }
+
+    if( !empty($offerParameters) )
+    {
+      $this->offerParameterUpdater->updateParameters($offerId, $offerParameters);
+    }
+  }
+
+  protected function deleteOffer($offerId)
+  {
+    $this->offerDeleter->deleteByOfferId($offerId);
   }
 
   protected function init()
   {
     $this->dao = new DaoOffer();
     $this->offerParameterUpdater = new OfferParameterUpdater($this->logger);
+    $this->offerDeleter = new OfferDeleter($this->logger);
   }
 }

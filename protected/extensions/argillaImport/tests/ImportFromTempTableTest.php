@@ -505,7 +505,7 @@ class ImportFromTempTableTest extends CDbTestCase
 
     // before import
     $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
-    $product = $products['sync-id-4'];
+    $product = $products['p-sync-id-4'];
     $this->assertEquals('Снегокат', $product['name']);
 
     $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');
@@ -515,7 +515,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->makeImport();
 
     $products = Arr::indexBy($this->daoProduct->getProductsWithoutModifications(new CDbCriteria()), 'sync_id');
-    $product = $products['sync-id-4'];
+    $product = $products['p-sync-id-4'];
     $this->assertEquals('Снегокат', $product['name']);
 
     $assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw(new CDbCriteria()), 'product_id');

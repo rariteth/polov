@@ -97,8 +97,6 @@ class ProductUpdater extends AbstractLogClass
   {
     $this->offerUpdater->setAssignments($assignmentsData);
     $this->offerUpdater->update($productId, $offersData);
-    //$this->offerUpdater->getOfferParameterWriter()->setAssignments($assignmentsData);
-    //$this->offerUpdater->processOffers($productId, $offersData);
   }
 
   protected function updateAssignments($productId, $assignmentsData)
@@ -111,10 +109,6 @@ class ProductUpdater extends AbstractLogClass
     $this->dao = new DaoProduct();
     $this->parameterUpdater = new ParameterUpdater($this->logger);
     $this->offerUpdater = new OfferUpdater($this->logger);
-
     $this->assignmentWriter = new AssignmentWriter($this->logger);
-    /*$this->parameterWriter = new ParameterWriter($this->logger);
-    $this->offerWriter = new OfferWriter($this->logger);
-    $this->offerParameterWriter = new OfferParameterWriter($this->logger);*/
   }
 }

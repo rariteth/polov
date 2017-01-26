@@ -22,17 +22,11 @@ class OfferWriter extends AbstractLogClass
    */
   protected $config;
 
-  /**
-   * @var OfferDeleter
-   */
-  protected $offerDeleter;
 
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
     $this->init();
-
-    $this->offerDeleter = new OfferDeleter($logger);
   }
 
   public function setConfig(AbstractWriterConfig $config)
@@ -40,40 +34,15 @@ class OfferWriter extends AbstractLogClass
     $this->config = $config;
   }
 
-  public function processOffers($productId, array $offersData)
+  public function insertOffers($productId, array $offersData)
   {
-    $legacyOffers = $this->dao->getOffersByAttributes(array('product_id' => $productId), false, 'sync_id');
-
     foreach($offersData as $offer)
     {
       $offer['product_id'] = $productId;
       $offerParameters = Arr::extract($offer, 'parameters');
 
-      if( !isset($legacyOffers[$offer['sync_id']]) )
-      {
-        $this->insert($offer, $offerParameters);
-      }
-      else
-      {
-        if( Arr::cut($offer, 'delete') )
-          $this->deleteOffer($legacyOffers[$offer['sync_id']]['id']);
-        else
-          $this->updateOffer($offer, $legacyOffers[$offer['sync_id']]['id']);
-      }
+      $this->insert($offer, $offerParameters);
     }
-  }
-
-  public function updateOffer($data, $offerId)
-  {
-    if( $attributes = $this->getAllowedUpdateAttributes($data) )
-    {
-      $this->dao->updateOffer($attributes, $offerId);
-    }
-  }
-
-  public function deleteOffer($offerId)
-  {
-    $this->offerDeleter->deleteByOfferId($offerId);
   }
 
   /**
@@ -90,7 +59,7 @@ class OfferWriter extends AbstractLogClass
 
     if( !empty($offerParameters) )
     {
-      $this->offerParameterWriter->addParameters($offerId, $offerParameters);
+      $this->getOfferParameterWriter()->addParameters($offerId, $offerParameters);
     }
   }
 

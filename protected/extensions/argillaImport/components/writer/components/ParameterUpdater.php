@@ -19,10 +19,10 @@ class ParameterUpdater extends ParameterWriter
     $this->update($parentId, $preparedParameters);
   }
 
-  public function loadLegacyParameters($productsIdList)
+  public function loadLegacyParameters($idList)
   {
     $criteria = new CDbCriteria();
-    $criteria->addInCondition($this->parentIdField, $productsIdList);
+    $criteria->addInCondition($this->parentIdField, $idList);
 
     $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria, true), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->legacyParameters = array();

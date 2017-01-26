@@ -79,7 +79,7 @@ class ProductWriter extends AbstractLogClass
   protected function addOffers($productId, array $offersData, $assignmentsData)
   {
     $this->offerWriter->getOfferParameterWriter()->setAssignments($assignmentsData);
-    $this->offerWriter->processOffers($productId, $offersData);
+    $this->offerWriter->insertOffers($productId, $offersData);
   }
 
   protected function init()

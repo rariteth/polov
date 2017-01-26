@@ -62,7 +62,7 @@ class ProductUpdater extends AbstractLogClass
   {
     $this->parameterUpdater->loadLegacyParameters($this->productsIdList);
     $this->offerUpdater->loadLegacyOffers($this->productsIdList);
-   }
+  }
 
   public function updateData($newData, $oldProductData)
   {

@@ -29,7 +29,7 @@ class ParameterUpdater extends ParameterWriter
 
     foreach($parametersGropedByParent as $parentId => $group)
     {
-      $this->legacyParameters[$parentId] = Arr::indexBy($group, 'param_id');
+      $this->legacyParameters[$parentId] = Arr::indexBy($group, 'param_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     }
   }
 
@@ -75,6 +75,10 @@ class ParameterUpdater extends ParameterWriter
     {
       if( isset($this->legacyParameters[$parentId][$paramNameId]) )
       {
+        // если прораетры не изменились, то пропускаем итерацию
+        if( $this->sameParamsData($this->legacyParameters[$parentId][$paramNameId], $params) )
+          continue;
+
         $this->deleteParameters($parentId, $paramNameId);
       }
 
@@ -88,5 +92,31 @@ class ParameterUpdater extends ParameterWriter
   protected function deleteParameters($parentId, $paramNameId)
   {
     $this->dao->deleteParameters([$this->parentIdField => $parentId, 'param_id' => $paramNameId]);
+  }
+
+  private function sameParamsData($legacy, $new)
+  {
+    $legacyIndex = $this->createCompareIndex($legacy);
+    $newIndex = $this->createCompareIndex(array_map(function(ParamContainer $element){
+      return [
+        'variant_id' => $element->getVariantId(),
+        'value' => empty($element->getVariantId()) ? $element->getValue() : null
+      ];
+    }, $new));
+
+    return $legacyIndex == $newIndex;
+  }
+
+  private function createCompareIndex($params)
+  {
+    $indexList = [];
+    foreach($params as $param)
+    {
+      $index = $param['variant_id'].'_'.$param['value'];
+      $indexList[$index] = $index;
+    }
+    asort($indexList);
+
+    return $indexList;
   }
 }

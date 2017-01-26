@@ -150,8 +150,13 @@ class ImportFromTempTableUpdateOfferParams extends CDbTestCase
     $this->assertEquals('1000', $params[$paramHeight['id']]['value']);
     $this->assertEquals(null, $params[$paramHeight['id']]['variant_id']);
 
-    $this->assertEquals(null, $params[$paramTypeHandlebar['id']]['value']);
-    $this->assertEquals(2, $params[$paramTypeHandlebar['id']]['variant_id']);
+    $var1 = $params[$paramTypeHandlebar['id']][0];
+    $this->assertEquals(null, $var1['value']);
+    $this->assertEquals(2, $var1['variant_id']);
+
+    $var2 = $params[$paramTypeHandlebar['id']][1];
+    $this->assertEquals(null, $var2['value']);
+    $this->assertEquals(3, $var2['variant_id']);
 
     $this->makeImport();
 
@@ -184,7 +189,7 @@ class ImportFromTempTableUpdateOfferParams extends CDbTestCase
     $this->assertEquals(null, $params[$paramHeight['id']]['variant_id']);
 
     $this->assertEquals(null, $params[$paramTypeHandlebar['id']]['value']);
-    $this->assertEquals(3, $params[$paramTypeHandlebar['id']]['variant_id']);
+    $this->assertEquals(5, $params[$paramTypeHandlebar['id']]['variant_id']);
   }
 
   public function tearDown()

@@ -75,6 +75,11 @@ class FForm extends CForm
    */
   protected $status = false;
 
+  /**
+   * @var FormSessionStore
+   */
+  protected $sessionStore;
+
   public function __construct($config, $model = null, $parent = null)
   {
     if( is_string($config) )
@@ -86,6 +91,8 @@ class FForm extends CForm
     {
       $this->formName = Arr::get($config, 'name');
     }
+
+    $this->sessionStore = new FormSessionStore($this->formName);
 
     parent::__construct($config, $model, $parent);
   }
@@ -420,44 +427,30 @@ class FForm extends CForm
 
   public function saveToSession()
   {
-    // todo: сделать проверку на password и не сохранять его
-    if( $this->getModel() !== null && Yii::app()->request->isPostRequest )
-    {
-      $sessionParams = Yii::app()->request->getPost(get_class($this->getModel()), array());
-      $sessionKey = $this->getSessionKey($this->getModel());
-
-      if( !isset(Yii::app()->session[$sessionKey]) )
-        Yii::app()->session[$sessionKey] = array();
-
-      $sessionParams = CMap::mergeArray(Yii::app()->session[$sessionKey], $sessionParams);
-      Yii::app()->session[$sessionKey] = $sessionParams;
-    }
+    if( $model = $this->getModel() )
+      $this->sessionStore->saveModelData($model);
 
     foreach($this->getElements() as $element)
       if( $element instanceof self )
         $element->saveToSession();
   }
 
-  public function clearSession()
-  {
-    foreach($this->getModels() as $model)
-      unset(Yii::app()->session[$this->getSessionKey($model)]);
-  }
-
   public function loadFromSession()
   {
-    if( $this->getModel() !== null )
+    if( $model = $this->getModel() )
     {
-      $sessionKey = $this->getSessionKey($this->getModel());
-      $sessionParams = Yii::app()->session[$sessionKey];
-
-      if( $sessionParams )
-        $this->getModel()->setAttributes($sessionParams);
+      $this->sessionStore->loadModelData($model);
     }
 
     foreach($this->getElements() as $element)
       if( $element instanceof self )
         $element->loadFromSession();
+  }
+
+  public function clearSession()
+  {
+    if( $models = $this->getModels() )
+      $this->sessionStore->clearSession($models);
   }
 
   public function ajaxValidation()
@@ -537,7 +530,7 @@ class FForm extends CForm
      */
     foreach($this->getModels() as $model)
     {
-      if( $this->loadFromSession && Yii::app()->session[$this->getSessionKey($model)] )
+      if( $this->loadFromSession && $this->sessionStore->getDataByModel($model) )
         continue;
 
       $attributes = array('email' => Yii::app()->user->getEmail());
@@ -672,13 +665,5 @@ class FForm extends CForm
     }
   }
 
-  /**
-   * @param FActiveRecord $model
-   *
-   * @return string
-   */
-  private function getSessionKey($model)
-  {
-    return 'form_'.$this->formName.get_class($model);
-  }
+
 }

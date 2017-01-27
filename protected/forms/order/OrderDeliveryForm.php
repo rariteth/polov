@@ -6,18 +6,6 @@ return array(
 
   'elements' => array(
 
-/*    'delivery_type_id' => array(
-      'type' => 'RadioListWithChildrenWidget',
-      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
-      'options' => [
-        'template' => '<div class="radio-field">{input}{label}{childForm}</div>',
-        'attributeValue' => 'id',
-        'attributeLabel' => 'label',
-        'separator' => '',
-      ],
-      'elementItems' => OrderDeliveryType::model()->regionScope()->findAll(),
-    ),*/
-
     'delivery_type_id' => array(
       'type' => 'radiolist',
       'separator' => '',

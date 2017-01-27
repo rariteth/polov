@@ -19,6 +19,11 @@ class RadioListWithChildrenWidget extends CWidget
 
   public $childContainerClass = 'child-form';
 
+  /**
+   * @var null|CForm|FForm
+   */
+  public $form = null;
+
   protected $template = '{input}{label}{childForm}';
 
   protected $name;
@@ -49,7 +54,7 @@ class RadioListWithChildrenWidget extends CWidget
     {
       if( method_exists($element, 'getChildForm') )
       {
-        if( $childFormData = $element->getChildForm() )
+        if( $childFormData = $element->getChildForm($this->form) )
         {
           $childForm .= CHtml::openTag($this->childContainer, [
             'class' => 'child-form',

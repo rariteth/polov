@@ -25,8 +25,6 @@ class OrderPayment extends FActiveRecord
 {
   const STATUS_SUCCESSFUL = 'successful';
 
-  public $childValue;
-
   public function behaviors()
   {
     return [
@@ -38,7 +36,6 @@ class OrderPayment extends FActiveRecord
   {
     return [
       //['payment_type_id', 'required'],
-      //['childValue', 'required'],
       ['payment_type_id, system_payment_type_id', 'safe'],
     ];
   }

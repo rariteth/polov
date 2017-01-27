@@ -1,4 +1,7 @@
 <?php
+/**
+ * @var FOrderForm $this
+ */
 return array(
   'type' => 'form',
   'layout' => "{elements}\n",
@@ -23,6 +26,7 @@ return array(
         'separator' => '',
       ],
       'elementItems' => OrderPaymentType::model()->regionScope()->getTypesByBasketContent(),
+      'form' => $this
     ),
 
     /*'system_payment_type_id' => array(

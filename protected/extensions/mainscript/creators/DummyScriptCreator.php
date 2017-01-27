@@ -7,8 +7,6 @@
  */
 class DummyScriptCreator extends ScriptAbstractCreator
 {
-  public $script = 'compiled.js';
-
   public function create()
   {
 

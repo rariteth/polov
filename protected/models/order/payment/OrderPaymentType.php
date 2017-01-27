@@ -11,13 +11,12 @@
  * Class OrderPaymentType
  * @method static OrderPaymentType model(string $className = __CLASS__)
  * @property int $id
+ * @property integer $parent_id
  * @property string $name
  * @property int $position
  * @property string $notice
  * @property string $hint
  * @property bool $visible
- *
- * @property OrderPaymentTypeItem[] $childrenItems
  */
 class OrderPaymentType extends FActiveRecord
 {
@@ -60,13 +59,6 @@ class OrderPaymentType extends FActiveRecord
     return $this;
   }
 
-  public function relations()
-  {
-    return [
-      'childrenItems' => [self::HAS_MANY, 'OrderPaymentTypeItem', 'order_payment_type_id']
-    ];
-  }
-
   public function getLabel()
   {
     $html = '';
@@ -95,15 +87,21 @@ class OrderPaymentType extends FActiveRecord
         $criteria->compare('id', '<>'.self::RUSSIAN_STANDARD);
     }
 
+    $criteria->compare('parent_id', 0);
+
     return $this->findAll($criteria);
   }
 
   public function getChildForm()
   {
-    if( empty($this->childrenItems) )
+    $criteria = new CDbCriteria();
+    $criteria->compare('parent_id', $this->id);
+
+    if( !($childrenItems = $this->findAll($criteria)) )
       return '';
 
-    $output = CHtml::radioButtonList('OrderPayment[childValue]', false, CHtml::listData($this->childrenItems, 'id', 'name'));
+    $name = 'OrderPayment[payment_type_id]'.'['.$this->id.']'; //'OrderPayment[childValue]['.$this->id.']'
+    $output = CHtml::radioButtonList($name, false, CHtml::listData($childrenItems, 'id', 'name'));
 
     return $output;
   }

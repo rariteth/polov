@@ -40,25 +40,19 @@ class OrderPayment extends FActiveRecord
       //['payment_type_id', 'required'],
       //['childValue', 'required'],
       ['payment_type_id, system_payment_type_id', 'safe'],
-      ['childValue', 'validateChildItem']
     ];
   }
 
-  public function validateChildItem($attribute)
+
+  public function beforeValidate()
   {
-    if( empty($this->paymentType) )
-      return;
-
-    if( empty($this->paymentType->childrenItems) )
-      return;
-
-    if( empty($this->{$attribute}) )
+    if( $childValue = Arr::get(Yii::app()->request->getParam(get_class($this), []), 'payment_type_id') )
     {
-      $this->addError('childValue', 'Выберите дочерний элемент');
-      return false;
+      if( is_array($childValue) )
+        $this->payment_type_id = reset($childValue);
     }
 
-    return true;
+    return parent::beforeValidate();
   }
 
   public function relations()

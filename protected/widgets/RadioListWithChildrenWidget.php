@@ -80,45 +80,9 @@ class RadioListWithChildrenWidget extends CWidget
 
   protected function registerScript()
   {
+    //Yii::app()->clientScript->registerScriptFile('js/argilla.radioListWithChildren.js');
     Yii::app()->clientScript->registerScript("#", "
-      var bindingFormElement = function(name) {
-      
-        var formatName = function(name) {
-          return name.replace('[', '\\\\[').replace(']', '\\\\]');
-        };
-      
-        var refresh = function(name) {
-          var selected = $('[name=' + formatName(name) + ']:checked');
-        
-          $('.{$this->childContainerClass}[data-parent-name=' + formatName(name) + ']').hide();
-          
-          if( selected.length > 0 )
-            $('.{$this->childContainerClass}[data-parent-id=' + selected.attr('id') + ']').show();
-        };
-      
-        var selector = '[name=' + formatName(name) + ']';
-        
-        $(selector).on('change', function() {
-          var id = $(this).attr('id');
-          var value = $(this).val();
-          var checked = $(this).prop('checked');
-          var name = $(this).attr('name');
-          
-          refresh(name);
-           
-          /* 
-          console.log('change');
-          console.log(id);
-          console.log(value);
-          console.log(checked);
-          console.log(name);
-          */
-        });
-        
-        refresh(name);
-      };
-      
-      bindingFormElement('{$this->name}');
+      $('body')['argillaRadioListWithChildren']({childContainerClass : '$this->childContainerClass', name : '$this->name'});
     ");
   }
 }

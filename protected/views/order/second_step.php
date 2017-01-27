@@ -128,7 +128,7 @@
       region: <?php echo OrderDeliveryType::DELIVERY_REGION?>,
       moscow: <?php echo OrderDeliveryType::DELIVERY_MOSCOW?>, // сейчас и Москва и Московский регион
       //moscowRegion: <?php echo OrderDeliveryType::DELIVERY_MOSCOW_REGION?>,
-      fast: <?php echo OrderDeliveryType::DELIVERY_FAST?>,
+      fast: <?php echo OrderDeliveryType::DELIVERY_FAST?>
     };
 
     // Список только доставок, без самовывоза
@@ -144,10 +144,11 @@
       bankCard: 3, //Банковской картой на сайте
       bankCardOnReceipt: 8, //Банковской картой при получении
       paymentForward: 9, //Наложенный платеж
-      creditBuyOnCredit: 4, //КупиВКредит
-      creditRussianStandard: 5, //Онлайн кредит "Русский Стандарт"
-      creditDirect: 7, //Онлайн кредит "Директ Кредит"
+      //creditBuyOnCredit: 4, //КупиВКредит
+      //creditRussianStandard: 5, //Онлайн кредит "Русский Стандарт"
+      //creditDirect: 7, //Онлайн кредит "Директ Кредит"
       eMany: 12 //Электронные деньги
+      credit: 18 //Купи
     };
 
     var radioBlockContainer = 'div';
@@ -197,7 +198,7 @@
         {
           // Доставка в регионы
           case delivery.region.toString():
-            showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.creditBuyOnCredit, pay.creditRussianStandard, pay.creditDirect, pay.eMany]);
+            showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
 
             $('#OrderDelivery_address').val(city).trigger('change');
 
@@ -205,7 +206,7 @@
           break;
 
           case delivery.moscow.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.creditBuyOnCredit, pay.creditRussianStandard, pay.creditDirect, pay.eMany]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
           break;
 
           case delivery.self.toString():
@@ -213,7 +214,7 @@
           break;
 
           case delivery.fast.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.creditBuyOnCredit, pay.creditRussianStandard, pay.creditDirect, pay.eMany]);
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
           break;
 
           default:

@@ -7,7 +7,7 @@
  *
  * @method static BOrderDeliveryType model(string $class = __CLASS__)
  *
- * @property string $id
+ * @property integer $id
  * @property string $name
  * @property integer $position
  * @property string $notice

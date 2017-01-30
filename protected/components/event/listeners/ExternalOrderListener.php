@@ -34,26 +34,41 @@ class ExternalOrderListener extends \League\Event\AbstractListener
 
   public function yandexOrder(Order $order)
   {
-    $config = GlobalConfig::instance()->getServiceConfig('yandex');
-    $client = new MarketClient($config['token']);
+    $client = new MarketClient('943da5427f7a4077ac9eea8368d975a2');
+    $client->setClientId('1ab1fff4bb3542cd9b78be420be0ed5b');
+    $client->setLogin('magsportiv');
+    $client->setCampaignId('21289784');
 
-    if(!in_array($order->getStatus()->getId(), [Status::ORDER_STATUS_COMPLETE, Status::ORDER_STATUS_CANCEL]))
+    if(!in_array($order->getStatus()->getId(), [Status::ORDER_STATUS_COMPLETE, Status::ORDER_STATUS_CANCEL, Status::ORDER_STATUS_DELIVERY]))
+    {
       $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_PROCESSING);
+    }
+
+    if($order->isDelivery())
+    {
+      $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_DELIVERY);
+    }
 
     if($order->isCanceled())
+    {
       $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_CANCELLED, MarketClient::ORDER_SUBSTATUS_USER_CHANGED_MIND);
+    }
 
     if($order->isCompleted())
+    {
       $client->setOrderStatus($order->getExternalId(), MarketClient::ORDER_STATUS_DELIVERED);
+    }
   }
 
   public function wikimartOrder(Order $order)
   {
-    $config = GlobalConfig::instance()->getServiceConfig('activizm');
+    $config = GlobalConfig::instance()->getServiceConfig('wikimart');
     $client = new WikimartClient($config['apiUrl'], $config['login'], $config['password'], WikimartClient::DATA_JSON );
 
     if($order->isCanceled())
-      $client->methodSetOrderStatus(intval($order->getExternalId()), WikimartClient::STATUS_REJECTED, null, '');
+    {
+      $response = $client->methodSetOrderStatus(intval($order->getExternalId()), WikimartClient::STATUS_REJECTED, null, 'Заказ отменен в 1C');
+    }
   }
 
   public function activizmOrder(Order $order)

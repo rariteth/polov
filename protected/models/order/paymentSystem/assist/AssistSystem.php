@@ -245,7 +245,7 @@ class AssistSystem extends AbstractPaymentSystem
     $request['TestMode'] = $this->getTestMode();
 
     // Данные заказа
-    $request['OrderNumber'] = $this->order->getId();
+    $request['OrderNumber'] = 'S'.$this->order->getId().'_'.date('y');
     $request['OrderAmount'] = $this->order->getAmount();
     $request['OrderCurrency'] = $this->order->getCurrency();
     $request['OrderComment'] = $this->getPaymentDescription();

@@ -58,9 +58,9 @@ return array_merge_recursive(array(
     'frontend.components.auth.*',
     'frontend.components.ar.*',
     'frontend.components.url.*',
-    'frontend.components.collection.base.*',
-    'frontend.components.collection.behaviors.*',
     'frontend.components.collection.*',
+    'frontend.components.collection.behaviors.*',
+    'frontend.components.collection.parameter.*',
     'frontend.components.sitemap.*',
     'frontend.components.exceptions.*',
     'frontend.components.remainders.*',
@@ -122,6 +122,13 @@ return array_merge_recursive(array(
 
     'eventManager' => [
       'class' => 'frontend.components.event.EventManager',
+    ],
+
+    'session' => [
+      'timeout' => 60 * 60 * 24 * 30, // месяц
+      'cookieParams' => [
+        'lifetime' => 60 * 60 * 24 * 30
+      ]
     ],
 
     'log' => array(

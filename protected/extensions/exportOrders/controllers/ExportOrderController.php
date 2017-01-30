@@ -219,6 +219,9 @@ class ExportOrderController extends FController
 
   protected function fix1CLoop()
   {
+    if( Yii::app()->request->getParam('debug') )
+      return;
+
     $step = 2;
     if( Yii::app()->session->get('attemptCounter', 0) >= $step )
     {

@@ -23,6 +23,13 @@ Yii::import('backend.modules.filter.components.BFilterManager');
  */
 class BPromoCode extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return [
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
+    ];
+  }
+
   public function rules()
   {
     return array(
@@ -39,7 +46,7 @@ class BPromoCode extends BActiveRecord
   public function relations()
   {
     return array(
-      'periods' => array(self::HAS_MANY, 'BPromoCodePeriod', 'promo_code_id'),
+      'periods' => array(self::HAS_MANY, 'BPromoCodePeriod', 'promo_code_id', 'order' => 'position'),
     );
   }
 
@@ -72,9 +79,6 @@ class BPromoCode extends BActiveRecord
       $period = new BPromoCodePeriod();
       $period->create($this->getPrimaryKey());
     }
-
-    $filterManager = new BFilterManager();
-    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   /**

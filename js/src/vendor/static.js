@@ -1,3 +1,6 @@
+var waitForAjax = false,
+    dfd;
+
 var CALLBACKS = {
   eventFastOrderSuccess: function(data) {
     /**
@@ -7,8 +10,8 @@ var CALLBACKS = {
      * @see https://developers.google.com/tag-manager/devguide#events
      */
     try {
+      dataLayer.push({'order': data.order});
       dataLayer.push({'event': 'eventFastOrderSuccess'});
-      dataLayer.push({'order': data});
     } catch (error) {
       console.log(error);
     }
@@ -111,8 +114,79 @@ var CALLBACKS = {
     } catch (error) {
       console.log(error);
     }
-  }
+  },
 
+  /** Заказ оформлен. Страница "Ваш заказ оформлен. Спасибо за покупку" **/
+  eventOrderSuccess: function(data) {
+    waitForAjax = true;
+    dfd = $.Deferred();
+
+    try {
+      var order = data.order;
+
+      //Yandex ecommerce
+      dataLayer.push({
+        "ecommerce": {
+          "currencyCode": "RUB",
+          "purchase": {
+            "actionField": {
+              "id" : order.id,
+            },
+            "products": order.items.reduce(function(items, item, i, arr) {
+              items.push({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+              });
+              return items;
+            }, []),
+          }
+        }
+      });
+
+      //Google ecommerce
+      ga('require', 'ecommerce');
+      ga('ecommerce:addTransaction', {
+        'id': order.id,
+        'revenue': order.totalSum
+      });
+
+      for(var i = 0; i < order.items.length; i++) {
+        ga('ecommerce:addItem', {
+          'id': order.id,
+          'name': order.items[i].name,
+          'price': order.items[i].price,
+          'quantity': order.items[i].quantity
+        });
+      }
+      ga('ecommerce:send');
+    } catch (error) {
+      console.log(error);
+    }
+
+    dfd.resolve();
+  },
+
+  /** Купить дешевле закрыть **/
+  eventCheaperClose: function(data) {
+    try {
+      dataLayer.push({event: 'eventCheaperClose'});
+      yaCounter27879012.reachGoal('PopUpClose');
+    } catch (error) {
+      console.log(error);
+    }
+  },
+
+  /** Купить дешевле отправить **/
+  eventCheaperSend: function(data) {
+    try {
+      dataLayer.push({event: 'eventCheaperSend'});
+      yaCounter27879012.reachGoal('PopUpSend');
+    } catch (error) {
+      console.log(error);
+    }
+  },
 };
 
 function checkResponse(response, form)
@@ -122,6 +196,8 @@ function checkResponse(response, form)
 
   if( response.status == 'ok' )
   {
+    waitForAjax = false;
+
     if( response.updateElements !== undefined )
       updateElements(response.updateElements);
 
@@ -140,15 +216,24 @@ function checkResponse(response, form)
     if( response.callbacks !== undefined )
       callCallbacks(response.callbacks)
 
+    var resolveAfterCallbacks = function() {
+      if( response.reload !== undefined )
+        location.reload();
 
-    if( response.reload !== undefined )
-      location.reload();
+      if( response.redirect !== undefined )
+        location.href = response.redirect;
 
-    if( response.redirect !== undefined )
-      location.href = response.redirect;
+      if( response.message !== undefined )
+        alert(response.message);
+    }
 
-    if( response.message !== undefined )
-      alert(response.message);
+    if ( waitForAjax ) {
+      dfd.done(function() {
+        resolveAfterCallbacks();
+      });
+    } else {
+      resolveAfterCallbacks();
+    }
   }
 
   if( response.status == 'ok' &&  form !== undefined )

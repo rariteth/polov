@@ -16,7 +16,6 @@
 
   <h1 class="h1 bb normal-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
   <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
-  <?php // $this->renderPartial('_tag_nav');?>
 </div>
 
 <div class="wrapper">
@@ -47,10 +46,17 @@
         <div class="not-mobile index-action-links double-m">
           <div class="wrapper group js-catalogue-actions-slider catalogue-actions-slider">
             <?php foreach($banners as $i => $banner) { ?>
-              <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+              <?php if( !empty($banner->image) ) {?>
+                <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt=""></a>
+              <?php } ?>
             <?php } ?>
           </div>
         </div>
+        <?php foreach($banners as $i => $banner) { ?>
+          <?php if( empty($banner->image) || !empty($banner->code) ) {?>
+            <?php echo $banner->code?>
+          <?php } ?>
+        <?php } ?>
       <?php } ?>
 
       <?php $this->widget('FListView', [
@@ -87,3 +93,5 @@
 <?php //$this->renderPartial('/_shop_features')?>
 
 <?php //$this->renderPartial('/product/_seen')?>
+
+<?php $this->widget('SpecPricePopupWidget', ['params' => $this->actionParams]) ?>

@@ -5,7 +5,7 @@
  * @var integer|null $typeId
  * @var array $typeMenu
  */?>
-<div class="wrapper categories-list double-m not-mobile">
+<div class="wrapper categories-list normal-m not-mobile">
   <?php foreach($typeMenu as $id => $item) {?>
     <a href="<?php echo $item['normalizedUrl']?>" <?php echo isset($typeId) && $typeId == $id ? 'class="active"' : '';?>><?php echo $item['label']?></a>
   <?php }?>

@@ -10,6 +10,7 @@
 Yii::import('frontend.share.components.SqlIterator');
 Yii::import('ext.xml.src.XmlLoader');
 XmlLoader::load();
+Yii::import('frontend.controllers.components.XmlCriteriaManager');
 
 class XmlExportController extends FController
 {
@@ -41,9 +42,9 @@ class XmlExportController extends FController
   //Выгружаются товары
   protected function yandexXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
-    $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -52,9 +53,40 @@ class XmlExportController extends FController
 
     ]);
 
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'yandex_all',
+      'cacheDuration' => 60 * 60 * 3,
+      'writer' => new YmlWriter(new XMLWriter()),
+      'shop' => $this->getShopInfo(),
+      'categories' => $categories->getData(),
+      'offers' => $offers->getData(),
+      'force' => Yii::app()->request->getParam('force') === 'force',
+    ));
+  }
+
+  //Выгружаются товары без UTM меток
+  protected function yandexNoUtmXml()
+  {
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
+
+    $offers = Yii::createComponent([
+      'class' => 'ExportProductDataProvider',
+      'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
+      'offerHandler' => 'CreateYandexOfferNoUtmCommand::createProduct',
+      'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
+    ]);
+
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
+    return Yii::createComponent(array(
+      'class' => 'YandexXmlBuilder',
+      'file' => 'yandex_no_utm',
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -66,9 +98,12 @@ class XmlExportController extends FController
   //Выгружаем торговые предложения
   protected function wikimartXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -81,6 +116,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'wikimart_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),
@@ -92,11 +128,14 @@ class XmlExportController extends FController
   //Выгружаем товары. Торговые предложения прикрепляются к товару, в <variantList>
   protected function activizmXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
-      'class' => 'ExportProductDataProvider',
+      'class' => 'ActivizmProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
       'offerHandler' => 'CreateActivizmOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'offerParameters', 'parameters', 'remainders'],
@@ -105,6 +144,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'activizm_all',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $this->getShopInfo(),
       'categories' => $categories->getData(),
@@ -116,15 +156,14 @@ class XmlExportController extends FController
   //Выгружаются товары. только велосипеды и беговелы
   protected function yandexDoubleXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
     $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
     $offerCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
 
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
-
     $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+    $categories->criteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BEGOVEL, SportivHelper::SECTION_ID_BIKE]);
 
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
@@ -147,7 +186,8 @@ class XmlExportController extends FController
   //Выгружаются только товары из фитнеса
   protected function yandexFitnessXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
     $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
     $offerCriteria->addInCondition('a.section_id', [
       SportivHelper::SECTION_ID_CARDIO,
@@ -157,17 +197,15 @@ class XmlExportController extends FController
       SportivHelper::SECTION_ID_FIGHTING,
     ]);
 
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addInCondition('a.section_id', [
+    $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+    $categories->criteria->addInCondition('a.section_id', [
       SportivHelper::SECTION_ID_CARDIO,
       SportivHelper::SECTION_ID_POWER_EQUIPMENT,
       SportivHelper::SECTION_ID_FITNESS,
       SportivHelper::SECTION_ID_IRON,
       SportivHelper::SECTION_ID_FIGHTING,
     ]);
-
-    $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
 
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
@@ -190,15 +228,15 @@ class XmlExportController extends FController
   //Выгрузка торговых предложений. Только велосипеды.
   protected function admitadBikesXml()
   {
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BIKE]);
-
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
     $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
     $offerCriteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BIKE]);
 
     $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+    $categories->criteria->addInCondition('a.section_id', [SportivHelper::SECTION_ID_BIKE]);
+
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -211,6 +249,7 @@ class XmlExportController extends FController
     return Yii::createComponent(array(
       'class' => 'YandexXmlBuilder',
       'file' => 'admitad_bikex',
+      'cacheDuration' => 60 * 60 * 3,
       'writer' => new YmlWriter(new XMLWriter()),
       'shop' => $shop,
       'categories' => $categories->getData(),
@@ -222,15 +261,15 @@ class XmlExportController extends FController
   //Выгрузка торговых предложений. Все кроме велосипедов.
   protected function admitadXml()
   {
-    $categoryCriteria = new CDbCriteria();
-    $categoryCriteria->addInCondition('a.section_id', [4, 5, 7, 8, 9, 10]);
-
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
     $offerCriteria->join = 'LEFT JOIN {{product_assignment}} AS a ON a.product_id = t.id';
     $offerCriteria->addInCondition('a.section_id', [4, 5, 7, 8, 9, 10]);
 
     $categories = new ExportCategoryDataProvider();
-    $categories->criteria = $categoryCriteria;
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+    $categories->criteria->addInCondition('a.section_id', [4, 5, 7, 8, 9, 10]);
+
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -254,9 +293,12 @@ class XmlExportController extends FController
   //Выгружаются торговые предложения
   protected function dochkiXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -279,9 +321,12 @@ class XmlExportController extends FController
 
   protected function nadaviXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -303,9 +348,12 @@ class XmlExportController extends FController
 
   protected function priceXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -327,9 +375,9 @@ class XmlExportController extends FController
 
   protected function googleXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
-    $categories = new ExportCategoryDataProvider();
     $offers = Yii::createComponent([
       'class' => 'ExportOfferDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -348,9 +396,12 @@ class XmlExportController extends FController
 
   protected function mailXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -372,9 +423,12 @@ class XmlExportController extends FController
 
   protected function recreativeXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -396,9 +450,12 @@ class XmlExportController extends FController
 
   protected function sravniXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -420,9 +477,12 @@ class XmlExportController extends FController
 
   protected function poiskXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -444,9 +504,12 @@ class XmlExportController extends FController
 
   protected function tuiXml()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $criteriaManager = new XmlCriteriaManager();
+    $offerCriteria = $criteriaManager->getProductCriteriaWithoutSale();
 
     $categories = new ExportCategoryDataProvider();
+    $categories->criteria = $criteriaManager->getCategoryCriteriaWithoutSale();
+
     $offers = Yii::createComponent([
       'class' => 'ExportProductDataProvider',
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
@@ -465,7 +528,6 @@ class XmlExportController extends FController
       'force' => Yii::app()->request->getParam('force') === 'force',
     ));
   }
-
 
   protected function admitadOrdersXml()
   {

@@ -13,10 +13,13 @@ class VisitorListener extends \League\Event\AbstractListener
 
   public function handle(\League\Event\EventInterface $event, $param = null)
   {
-    $key = 'admitad_uid';
-    if(Yii::app()->request->getParam($key) && !isset(Yii::app()->request->cookies[$key]))
-    {
-      Yii::app()->request->cookies[$key] = new CHttpCookie($key, Yii::app()->request->getParam($key));
-    }
+    if(Yii::app()->request->getParam('anid') !== 'admitad')
+      return false;
+
+    $cookie = 'admitad_uid';
+    $uid = Yii::app()->request->getParam('uid');
+
+    if(!Yii::app()->request->cookies[$cookie])
+      Yii::app()->request->cookies[$cookie] = new CHttpCookie($cookie, $uid);
   }
 }

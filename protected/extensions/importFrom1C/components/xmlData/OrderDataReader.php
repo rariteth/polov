@@ -66,7 +66,6 @@ class OrderDataReader extends AbstractDataReader
     catch(Exception $e)
     {
       $this->logger->error($e->getMessage());
-      throw  $e;
     }
   }
 

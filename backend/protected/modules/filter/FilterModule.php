@@ -5,10 +5,16 @@ class FilterModule extends BModule
 
   public $defaultController = 'BFilter';
 
-  public $name = 'Фильтр';
+  public $name = 'Фильтры';
 
   protected function getExtraDirectoriesToImport()
   {
-    return ['backend.modules.filter.components.*'];
+    return [
+      'backend.modules.filter.components.*',
+      'backend.modules.product.models.*',
+      'backend.modules.banner.models.BPromoCode',
+      'backend.modules.banner.models.BAction',
+      'backend.modules.order.models.delivery.BOrderDeliveryTypeItem',
+    ];
   }
 }

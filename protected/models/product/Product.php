@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product
+ */
+Yii::import('frontend.models.product.components.OfferSorter');
+/**
+ * Class Product
  *
  * @method static Product model(string $class = __CLASS__)
  * @method Product visible() scope
@@ -55,7 +59,6 @@
  *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
- * @mixin ProductPriceWithPromoCodeBehavior
  * @mixin ProductDumpBehavior
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
@@ -63,8 +66,11 @@
  * @mixin ProductGiftBehavior
  * @mixin CommonAssociationBehavior
  */
-class Product extends FActiveRecord
+class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
+  use argilla\basket\traits\PriceTrait;
+  use argilla\basket\traits\DiscountPromoCode;
+
   protected $offers;
 
   /**
@@ -95,7 +101,6 @@ class Product extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'price' => array('class' => 'ProductPriceWithPromoCodeBehavior'),
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
       'productParametersBehavior' => array('class' => 'ProductParametersBehavior'),
       'imagesBehavior' => array('class' => 'ActiveImageBehavior', 'imageClass' => 'ProductImage'),
@@ -183,7 +188,7 @@ class Product extends FActiveRecord
   {
     if( is_null($this->offers) )
     {
-      $this->offers = $this->offerRelations;
+      $this->setOffers($this->offerRelations);
     }
 
     if( !$filterNotAvailable )
@@ -196,7 +201,8 @@ class Product extends FActiveRecord
 
   public function setOffers($offers)
   {
-    $this->offers = $offers;
+    $sorter = new OfferSorter();
+    $this->offers = $sorter->sortBySize($offers);
   }
 
   public function getSomeOffer()
@@ -413,6 +419,9 @@ class Product extends FActiveRecord
 
       $parameters[] = $parameter;
     }
+
+    if( !empty($this->section) )
+      $parameters[] = new FCollectionHiddenParameter('sectionName', $this->section->name);
 
     return $parameters;
   }

@@ -4,7 +4,7 @@
  */
 ?>
 <?php
-$this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+$this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
      {
        image = element.closest('.product, .product-card, .full-view-container').find('.animate-image');
@@ -13,13 +13,13 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
      $('#js-argilla-panel')['argillaPanel']('update', response);
   "));
 
-$this->favorite->addAfterAjaxScript(new CJavaScriptExpression("
+$this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
        $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'left');
      $('#js-argilla-panel')['argillaPanel']('update', response);
   "));
 
-$this->compare->addAfterAjaxScript(new CJavaScriptExpression("
+$this->compare->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
        $('#js-argilla-panel')['argillaPanel']('animate', element.closest('.product, .product-card, .full-view-container').find('.animate-image'), 'compare');
 
@@ -69,6 +69,17 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
               items: rowSize
             })
           },
+          'seen': {
+            header: '#js-panel-header-seen',
+            body: '#js-panel-body-seen',
+            footer: null,
+            carousel: $('#js-panel-carousel-seen').panelCarousel({
+              controls : {
+                container : '.js-products-carousel'
+              },
+              items: rowSize
+            })
+          },
           'right': {
             header: '#js-panel-header-right',
             body: '#js-panel-body-right',
@@ -98,7 +109,7 @@ $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
   });
 </script>
 <?php //Дописываем стиль чтобы панель не моргала при перезагрузке страницы
-$isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this->compare->isEmpty();
+$isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this->compare->isEmpty() && $this->getVisited()->isEmpty();
 ?>
 <div class="products-panel collapsed" id="js-argilla-panel" <?php echo $isEmptyPanel ? ' style="opacity: 0; visibility: hidden;"' : ''?>>
   <div class="products-panel--header">
@@ -120,22 +131,20 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
         </span>
       </div>
 
-      <?php /*?>
       <div class="products-panel--trigger seen-trigger fl" id="js-panel-header-seen">
         <span class="icon seen"></span>
         <span class="uppercase">Просмотренные товары</span>
         <span class="white s16 light">
-          <span class="s18 medium counter-icon">10</span>
+          <span class="s18 medium counter-icon"><?php echo $this->getVisited()->count()?></span>
         </span>
       </div>
-      <?php */?>
 
       <div class="products-panel--trigger common-trigger fr js-panel-trigger"></div>
       <script>
         document.addEventListener('DOMContentLoaded', function() {
           $('.js-panel-trigger').click(function() {
             if ( $('.products-panel.collapsed').length ) {
-              $(this).siblings().filter(function() {
+              $(this).siblings('.products-panel--trigger:not(.js-panel-trigger)').filter(function() {
                 return $(this).css('visibility') == 'visible';
               }).last().click();
             } else {
@@ -159,6 +168,7 @@ $isEmptyPanel = $this->basket->isEmpty() && $this->favorite->isEmpty() && $this-
       <?php $this->renderPartial('/panel/_tab_compare')?>
       <?php $this->renderPartial('/panel/_tab_favorite')?>
       <?php $this->renderPartial('/panel/_tab_basket')?>
+      <?php $this->renderPartial('/panel/_tab_seen')?>
     </div>
   </div>
 </div>

@@ -10,7 +10,10 @@
       <div class="level-1-paddings nofloat m30">
         <legend class="h1 half-m">Промокод</legend>
 
-        <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget') ?>
+        <?php $this->widget('frontend.extensions.promoCode.PromoCodeWidget', [
+          'submitButtonCssClass' => 'center btn green-btn h33btn p12btn uppercase s19 medium promo-code-submit-btn',
+          'clearButtonCssClass' => 'center btn h33btn p12btn uppercase s19 medium promo-code-submit-btn',
+        ]) ?>
       </div>
 
       <?php echo $form->renderBegin() ?>
@@ -35,6 +38,9 @@
 
         <div class="address-field">
           <?php echo $form->getDeliveryForm()->renderElement('address'); ?>
+          <?php
+          //Временно отключена информация о доставе в реигоны refs #38080
+          /*
           <a href="#delivery-calc-popup"<?php if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) echo ' style="display: none"' ?>
             data-ajax-type="GET"
             data-ajax-url=" <?php echo Yii::app()->createUrl('delivery/basket') ?>"
@@ -42,6 +48,7 @@
             class="address-field--delivery-helper s12 green js-ajax-overlay js-delivery-calc-link">
             Узнать стоимость доставки
           </a>
+          */?>
         </div>
         <div class="address-field">
           <?php echo $form->getDeliveryForm()->renderElement('distance'); ?>
@@ -120,7 +127,8 @@
     };
 
     var city = '<?php echo Yii::app()->location->getName()?>, ';
-    var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
+    var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
+    var form = $(formSelector);
     var currencySuffix = ' <span class="s16 grey">руб.</span>';
 
     var delivery = {
@@ -272,7 +280,8 @@
       init();
     };
 
-    function getParentBlock(element) {
+    function getParentBlock(element)
+    {
       return element.parent(radioBlockContainer);
     }
 
@@ -356,7 +365,8 @@
     });
 
     $(document).on('afterReplaceWith', function() {
-      form['relatedFields']('refresh');
+      if( $(formSelector).length > 0 )
+        $(formSelector)['relatedFields']('refresh');
     });
   });
 

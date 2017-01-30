@@ -28,4 +28,20 @@ class ProductDeliveryCalculator extends AbstractDeliveryCalculator implements IP
 
     return $delivery;
   }
+
+  /**
+   * @param $product ID продукта
+   * @param $partition ID раздела
+   * @param $price Цена товара
+   * @param int $type Тип доставки
+   *
+   * @return string
+   */
+  public function getDeliverySum($product, $partition, $price, $type = 2)
+  {
+    $rule = $this->getPriorityRule($type, [$partition], [$product]);
+    $delivery = new Delivery();
+    $this->applyDeliveryRule($delivery, $rule, $price);
+    return $delivery->getSum();
+  }
 }

@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+use argilla\order\domains\Order;
+
 class BuyOnCreditSystem implements CreditSystemInterface
 {
   /**
@@ -13,9 +15,9 @@ class BuyOnCreditSystem implements CreditSystemInterface
   protected $config;
 
   /**
-   * @var PayableOrder
+   * @var Order
    */
-  protected $payableOrder;
+  protected $order;
 
   public function getName()
   {
@@ -27,9 +29,9 @@ class BuyOnCreditSystem implements CreditSystemInterface
     $this->config = $config;
   }
 
-  public function setOrder(PayableOrder $order)
+  public function setOrder(Order $order)
   {
-    $this->payableOrder = $order;
+    $this->order = $order;
   }
 
   public function render()
@@ -50,22 +52,26 @@ class BuyOnCreditSystem implements CreditSystemInterface
     $orderData['partnerId'] = $this->config->getShopId();
 
     $orderPrefix = $this->config->isDebug() ? 'test_order_' : 'order_';
-    $orderData['partnerOrderId'] = $orderPrefix.$this->payableOrder->getId();
+    $orderData['partnerOrderId'] = $orderPrefix.$this->order->getId();
 
-    if( $firstName = $this->payableOrder->getUserFirstName() )
+    if( $firstName = $this->order->getBuyer()->getName() )
       $orderData['details']['firstName'] = $firstName;
 
-    $orderData['details']['email'] = $this->payableOrder->getUserEmail();
-    $orderData['details']['cellphone'] = $this->payableOrder->getUserPhone();
+    $orderData['details']['email'] = $this->order->getBuyer()->getEmail();
+    $orderData['details']['cellphone'] = $this->order->getBuyer()->getPhone();
 
-    foreach($this->payableOrder->getProducts() as $product)
+    foreach($this->order->getProducts() as $product)
     {
-      $orderData['items'][] = [
+      $productData = [
         'title' => $product->getName(),
-        'category' => $product->getSection(),
-        'qty' => $product->getAmount(),
+        'qty' => $product->getCount(),
         'price' => round($product->getPrice())
       ];
+
+      if( $item = $product->items()->getItemByName('sectionName') )
+        $productData['category'] = $item->getValue();
+
+      $orderData['items'][] = $productData;
     }
 
     return $orderData;
@@ -141,7 +147,10 @@ class BuyOnCreditSystem implements CreditSystemInterface
         });
 
         //открываем форму
-        formCredit.open();
+        formCredit.open().then(function() {      
+          if( $("#credit-redirect-popup").length > 0 )
+            $.overlayLoader(false, $("#credit-redirect-popup"));
+        });
 
         //получаем результат
         formCredit.on("decision", function(form, decision) {

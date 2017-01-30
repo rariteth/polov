@@ -22,7 +22,7 @@
       </div>
     </div>
 
-    <?php if( $model->image ) { ?>
+    <?php if( $model->image && !$model->isDefault() ) { ?>
       <div class="news--image">
         <img src="<?php echo $model->image?>" alt="" />
       </div>

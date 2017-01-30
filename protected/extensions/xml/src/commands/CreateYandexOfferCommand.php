@@ -5,6 +5,8 @@
  */
 class CreateYandexOfferCommand extends BaseCreateOfferCommand
 {
+  public static $recommend;
+
   protected $data;
 
   protected $assignments;
@@ -32,9 +34,8 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
 
   public static function createProduct($product, $storage)
   {
-    $data = array_merge($product, [
-      'name' => empty($product['name_site']) ? $product['name'] : $product['name_site'],
-    ]);
+    $product['name'] = empty($product['name_site']) ? $product['name'] : $product['name_site'];
+
     $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
     $images = Arr::getValue($storage, ['images', $product['id']], []);
     $offers = Arr::getValue($storage, ['offers', $product['id']], []);
@@ -67,6 +68,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('sales_notes', $command->getSalesNotes());
     $element->setProperty('manufacturer_warranty', $command->getManufacturerWarranty());
     $element->setProperty('country_of_origin', $command->getCountryOfOrigin());
+    $element->setProperty('rec', $command->getRecommend());
 
     foreach($command->getParamColors() as $color)
       $element->setProperty('param', $color['value'], ['name' => 'Цвет']);
@@ -148,23 +150,31 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
       'days' => '2-4',
       'order-before' => 16,
     ];
-
-    $partition = $this->assignments['partition_id'];
-    $section = $this->assignments['section_id'];
-    $price = $this->getPrice();
-    $remainders = $this->remainders;
-
-    if($partition == SportivHelper::PARTITION_ID_BIKES) {
-      $delivery['cost'] = 0;
-      $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
-    } elseif ($partition == SportivHelper::PARTITION_ID_FITNESS) {
-      $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
-      $delivery['cost'] = ($section == SportivHelper::SECTION_ID_CARDIO && (int)$price > 15000) ? 0 : 400;
-    } else {
-      $delivery['cost'] = (int)$price > 7000 ? 0 : 300;
-      $delivery['days'] = $this->isStoredInMainStorage($remainders) ? '1' : '2-4';
-    }
+    $delivery['cost'] = SportivHelper::getDeliveryPrice($this->getId(), $this->assignments['partition_id'], $this->getPrice());
+    $delivery['days'] = $this->isStoredInMainStorage($this->remainders) ? '1' : '2-4';
     return [['name' => 'option', 'value' => null, 'attributes' => $delivery]];
+  }
+
+  public function getRecommend()
+  {
+    if(self::$recommend === null)
+    {
+      $file = realpath(Yii::getPathOfAlias('frontend') . '/../f/xml/yandex_recommends.csv');
+
+      if( file_exists($file) )
+      {
+        $fp = fopen($file, 'r');
+        while(($data = fgetcsv($fp)) !== false)
+        {
+          if( count($data) < 2 )
+            continue;
+          $id = array_shift($data);
+          self::$recommend[$id] = join(', ', array_map('trim', $data));
+        }
+      }
+    }
+
+    return isset(self::$recommend[$this->getId()]) ? self::$recommend[$this->getId()] : false;
   }
 
   /**

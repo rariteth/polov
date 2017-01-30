@@ -81,7 +81,7 @@
                   <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
                 </div>
               <?php } ?>
-              <div class="economy">экономия <?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), 'руб.')?></div>
+              <div class="economy">скидка <?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), 'руб.')?></div>
             </div>
           </div>
         <?php } ?>
@@ -116,7 +116,7 @@
 
         <?php if($data->isCreditAvailable()) { ?>
           <div class="btn credit-btn css-tooltip tooltip-bottom" data-tooltip="Указан ежемесячный платеж при покупке в кредит на 12 месяцев с нулевым первоначальным взносом. Указаны примерные условия. Оформление кредита происходит в корзине при выборе формы оплаты. Решение банка выдается в режиме онлайн. Точные условия определяет банк.">
-            <?php echo $this->basket->buttonOnCredit('Кредит', ['class' => 'inner'],  '.vertical-group .js-basket-button');?>
+            <?php echo $this->basket->ui->buttonOnCredit('Кредит', ['class' => 'inner'],  '.vertical-group .js-basket-button');?>
             <span class="min-price">от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.')?></span>
           </div>
         <?php } ?>

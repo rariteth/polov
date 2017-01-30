@@ -5,7 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers.behaviors
- *
+ */
+use argilla\collection;
+/**
+ * Class FControllerBehavior
  * @var Contact $headerContacts
  */
 class FControllerBehavior extends CBehavior
@@ -26,22 +29,22 @@ class FControllerBehavior extends CBehavior
   private $fastOrderForm;
 
   /**
-   * @var FBasket
+   * @var argilla\collection\FBasket
    */
   private $basket;
 
   /**
-   * @var FFavorite
+   * @var argilla\collection\FFavorite
    */
   private $favorite;
 
   /**
-   * @var FVisits
+   * @var argilla\collection\FVisited
    */
-  private $visits;
+  private $visited;
 
   /**
-   * @var FCompare
+   * @var argilla\collection\FCompare
    */
   private $compare;
 
@@ -51,16 +54,17 @@ class FControllerBehavior extends CBehavior
   private $menuBuilder;
 
   /**
-   * @return FBasket|null
+   * @return argilla\collection\FBasket|null
    */
   public function getBasket()
   {
     if( !isset($this->basket) )
     {
-      $this->basket = new FBasket('basket', array('offer'));
-      $this->basket->ajaxUrl = Yii::app()->createUrl('basket/ajax');
-      $this->basket->addButtonAjaxUrl = Yii::app()->createUrl('basket/ajax');
-      $this->basket->collectionItemsForSum = FBasket::COLLECTION_ITEMS_ROOT;
+      $this->basket = new argilla\collection\FBasket('basket', array('offer'));
+      $this->basket->ui->ajaxUrl = Yii::app()->createUrl('basket/ajax');
+      $this->basket->ui->addButtonAjaxUrl = Yii::app()->createUrl('basket/ajax');
+      $this->basket->ui->classAlreadyInCollection = 'active';
+      $this->basket->collection->collectionItemsForSum = argilla\collection\components\FCollection::COLLECTION_ITEMS_ROOT;
     }
 
     return $this->basket;
@@ -70,34 +74,36 @@ class FControllerBehavior extends CBehavior
   {
     if( !isset($this->favorite) )
     {
-      $this->favorite = new FFavorite('favorite');
-      $this->favorite->ajaxUrl = Yii::app()->controller->createUrl('favorite/index');
+      $this->favorite = new argilla\collection\FFavorite('favorite');
+      $this->favorite->ui->ajaxUrl = Yii::app()->controller->createUrl('favorite/index');
+      $this->favorite->ui->classAlreadyInCollection = 'active';
     }
 
     return $this->favorite;
   }
 
-  public function getVisits()
+  public function getVisited()
   {
-    if( !isset($this->visits) )
+    if( !isset($this->visited) )
     {
-      $this->visits = new FFavorite('visits');
-      $this->visits->ajaxUrl = Yii::app()->createUrl('visits/index');
+      $this->visited = new argilla\collection\FVisited('visited');
+      $this->visited->ui->ajaxUrl = Yii::app()->createUrl('visited/index');
     }
 
-    return $this->visits;
+    return $this->visited;
   }
 
   /**
-   * @return FCompare
+   * @return argilla\collection\FCompare
    */
   public function getCompare()
   {
     if( !isset($this->compare) )
     {
-      $this->compare = new FCompare('compare');
-      $this->compare->ajaxUrl = Yii::app()->createUrl('compare/index');
-      $this->compare->addButtonAjaxUrl = Yii::app()->createUrl('compare/add');
+      $this->compare = new argilla\collection\FCompare('compare');
+      $this->compare->ui->ajaxUrl = Yii::app()->createUrl('compare/index');
+      $this->compare->ui->addButtonAjaxUrl = Yii::app()->createUrl('compare/add');
+      $this->compare->ui->classAlreadyInCollection = 'active';
     }
 
     return $this->compare;

@@ -37,9 +37,10 @@ class WikimartFactory
     ];
 
     $data = [
-      'typeId' => Delivery::TYPE_MOSCOW,
+      'typeId' =>  $delivery->type == 'Самовывоз' ? Delivery::TYPE_SELF : Delivery::TYPE_MOSCOW,
       'address' => implode(' ', $address),
     ];
+
     return Delivery::createFromArray($data);
   }
 
@@ -68,12 +69,17 @@ class WikimartFactory
       'articul' => $offer['articul'],
       'price' => $item->price,
       'count' => $item->quantity,
-      'productGuid' => isset($product) ? $product['sync_id'] : null,
-      'offerGuid' => isset($offer) ? $offer['sync_id'] : null,
     ];
+
+    if( !empty($offer['sync_id']) )
+      $data['guid'] = $offer['sync_id'];
+
+    if( empty($data['guid']) && !empty($product['sync_id']) )
+      $data['guid'] = $product['sync_id'];
 
     $product = Product::createFromArray($data);
     $product->calcSum();
+
     return $product;
   }
 

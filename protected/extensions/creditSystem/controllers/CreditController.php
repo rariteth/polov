@@ -6,6 +6,9 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.creditSystem.components.base.CreditSystemFactory');
+
+use argilla\order\repository\OrderRepository;
+
 /**
  * Class CreditController
  */
@@ -18,9 +21,12 @@ class CreditController extends FController
       if( !($orderId = Utils::decrypt($encryptedOrderId)) )
         throw new RuntimeException('Не удалось найти id заказа');
 
+      $orderRepository = new OrderRepository();
+      $order = $orderRepository->getOrderById($orderId);
+
       $factory = new CreditSystemFactory();
       $creditSystem = $factory->create($creditSystemType);
-      $creditSystem->setOrder(new PayableOrder($orderId));
+      $creditSystem->setOrder($order);
       $content = $creditSystem->render();
       $name = $creditSystem->getName();
     }

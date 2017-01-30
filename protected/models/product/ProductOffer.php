@@ -14,15 +14,16 @@
  * @property Product|null $product
  * @mixin FCollectionElementBehavior
  * @mixin ProductOfferParametersBehavior
- * @mixin ProductPriceWithPromoCodeBehavior
  */
-class ProductOffer extends FActiveRecord
+class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
+  use argilla\basket\traits\PriceTrait;
+  use argilla\basket\traits\DiscountPromoCode;
+
   public function behaviors()
   {
     return array(
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
-      'price' => array('class' => 'ProductPriceWithPromoCodeBehavior'),
       'offerParameters' => array('class' => 'ProductOfferParametersBehavior'),
     );
   }
@@ -36,8 +37,9 @@ class ProductOffer extends FActiveRecord
 
   public function defaultScope()
   {
+    $alias = $this->getTableAlias(false, false);
     return [
-      'condition' => 'visible = 1'
+      'condition' => $alias.'.visible = 1'
     ];
   }
 
@@ -156,6 +158,11 @@ class ProductOffer extends FActiveRecord
   public function getGetExternalId()
   {
     return $this->sync_id;
+  }
+
+  public function getBasketButtonIndex()
+  {
+    return $this->product->getBasketButtonIndex();
   }
 
   /**

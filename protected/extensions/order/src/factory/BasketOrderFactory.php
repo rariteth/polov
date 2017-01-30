@@ -17,6 +17,8 @@ use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
 use argilla\order\interfaces\IPayment;
 use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
+use argilla\collection\FBasket;
+use argilla\collection\components\FCollection;
 
 class BasketOrderFactory
 {
@@ -24,20 +26,17 @@ class BasketOrderFactory
    * @param \Order|null $orderModel
    * @param \OrderDelivery|null $orderDelivery
    * @param \OrderPayment|null $orderPayment
-   * @param \FBasket $basket
+   * @param  FBasket $basket
    *
    * @return Order
    */
-  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, \FBasket $basket)
+  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket)
   {
     $order = new Order();
     $order->setType(Order::TYPE_FULL);
 
     if( isset($orderModel) )
-    {
       $this->setOrderData($order, $orderModel);
-      $this->setBayer($order->getBuyer(), $orderModel);
-    }
 
     if( isset($orderDelivery) )
       $this->setDelivery($order->getDelivery(), $orderDelivery);
@@ -46,7 +45,8 @@ class BasketOrderFactory
       $this->setPayment($order->getPayment(), $orderPayment);
 
     $this->setProducts($order, $basket);
-     // берем сумму со скидкой из корзины
+
+    // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
 
     $this->calcDelivery($order);
@@ -56,22 +56,21 @@ class BasketOrderFactory
 
   /**
    * @param \Order|null $orderModel
-   * @param \FBasket $basket
+   * @param FBasket $basket
    *
    * @return Order
    */
-  public function createFastOrder(\Order $orderModel = null, \FBasket $basket)
+  public function createFastOrder(\Order $orderModel = null, FBasket $basket)
   {
     $order = new Order();
     $order->setType(Order::TYPE_FAST);
+    $this->fixTypeForNotAvailable($order, $basket);
 
     if( isset($orderModel) )
-    {
       $this->setOrderData($order, $orderModel);
-      $this->setBayer($order->getBuyer(), $orderModel);
-    }
 
     $this->setProducts($order, $basket);
+
     // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
 
@@ -80,8 +79,8 @@ class BasketOrderFactory
 
   public function setOrderData(IOrder $order, \Order $model)
   {
-    $order->setType($model->type);
     $order->setComment($model->comment);
+    $this->setBayer($order->getBuyer(), $model);
   }
 
   public function setBayer(IBuyer $buyer, \Order $model)
@@ -114,19 +113,21 @@ class BasketOrderFactory
     }
   }
 
-  public function setProducts(IOrder $order, \FBasket $basket)
+  public function setProducts(IOrder $order, FBasket $basket)
   {
     /**
      * @var \Product $element
      */
-    foreach($basket as $element)
+    foreach($basket->collection->getIterator() as $element)
     {
       $product = new Product();
       $product->setName($element->getName());
-      $product->setPrice($element->getPrice());
-      $product->setDiscount($this->getDiscountPrice($element));
+      $product->setPrice($element->getPriceWithDiscount());
+
+      // сумма скидки
+      $product->setDiscount($element->getRealDiscountPrice());
       $product->setCount($element->collectionAmount);
-      $product->setSum($element->getSumTotal());
+      $product->setSum($basket->sumManager->getItemSum($element));
 
       $product->setOwnerId($element->id);
       $product->setType(get_class($element));
@@ -168,7 +169,7 @@ class BasketOrderFactory
 
     foreach($items as $item)
     {
-      if( $item instanceof \FCollection )
+      if( $item instanceof FCollection )
       {
         foreach($item as $oneItem)
         {
@@ -190,7 +191,10 @@ class BasketOrderFactory
    */
   protected function addItem(Product &$product, $item)
   {
-    if( empty($item) || !($item->asa('collectionElement') instanceof \FCollectionElementBehavior) )
+    if( empty($item) )
+      return;
+
+    if( !($item->asa('collectionElement') instanceof \FCollectionElementBehavior) )
       return;
 
     $productItem = new ProductItem();
@@ -213,20 +217,21 @@ class BasketOrderFactory
     if( $item->getOrderItemPrice() )
       $productItem->setPrice($item->getOrderItemPrice());
 
-    $product->addItem($productItem);
+    $product->items()->addItem($productItem);
   }
 
-  private function getDiscountPrice($element)
+  protected function fixTypeForNotAvailable(Order $order, FBasket $basket)
   {
-    $discountPrice = 0;
-    try
+    /**
+     * @var Product|\ProductOffer $basketElement
+     */
+    if( $basketElement = $basket->collection->offsetGet(0) )
     {
-      $discountPrice = $element->getRealDiscountPrice();
-    }
-    catch(Exception $e)
-    {
-    }
+      if( $basketElement instanceof \ProductOffer )
+        $basketElement = $basketElement->product;
 
-    return $discountPrice;
+      if( !$basketElement->dump )
+        $order->setType(Order::TYPE_REQUEST);
+    }
   }
 }

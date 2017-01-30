@@ -48,7 +48,6 @@ abstract class BaseExportDataProvider extends CComponent
 
     foreach($this->fetch as $fetch)
     {
-      if(property_exists($this, $fetch['handler']));
       $this->iterator->attachEventHandler('onFetchData', [$this, $fetch['handler']]);
     }
   }

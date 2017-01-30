@@ -612,7 +612,7 @@
 .product-card--sizes {
   font-size: .88rem;
   line-height: 1.5;
-  margin: .5rem 0;
+  margin: .5rem 0 0;
   text-align: left;
 
   &:not(.table-view) {
@@ -950,7 +950,7 @@
   }
 
   .item--text {
-    font-size: .6rem;
+    font-size: .77rem;
     line-height: 1.75;
 
     & {
@@ -1452,17 +1452,18 @@
       }
     }
 
-    @media only screen and (max-width: $notebook-width) {
-      width: 17%;
-      padding-bottom: 20%;
-      height: auto;
-    }
+    // потому что карусель
+    // @media only screen and (max-width: $notebook-width) {
+    //   width: 17%;
+    //   padding-bottom: 20%;
+    //   height: auto;
+    // }
 
-    @media only screen and (max-width: $mobile-width) {
-      width: 46%;
-      padding-bottom: 54%;
-      margin: 1rem 0;
-    }
+    // @media only screen and (max-width: $mobile-width) {
+    //   width: 46%;
+    //   padding-bottom: 54%;
+    //   margin: 1rem 0;
+    // }
 
     .inner {
       width: 100%;
@@ -1518,28 +1519,29 @@
     padding: 0 10px;
     margin-bottom: 20px;
 
-    @media only screen and (max-width: $notebook-width) {
-      font-size: 14px;
-      padding: 0 10px;
-      // height: 3.5rem;
-    }
+    // потому что карусель
+    // @media only screen and (max-width: $notebook-width) {
+    //   font-size: 14px;
+    //   padding: 0 10px;
+    //   // height: 3.5rem;
+    // }
 
-    @media only screen and (max-width: $notebook-width) {
-      font-size: 13px;
-      padding: 0 10px;
-      // height: 3rem;
-    }
+    // @media only screen and (max-width: $notebook-width) {
+    //   font-size: 13px;
+    //   padding: 0 10px;
+    //   // height: 3rem;
+    // }
 
-    @media only screen and (max-width: $tablet-width) {
-      font-size: 12px;
-      padding: 0 20px;
-      // height: 2.65rem;
-    }
+    // @media only screen and (max-width: $tablet-width) {
+    //   font-size: 12px;
+    //   padding: 0 20px;
+    //   // height: 2.65rem;
+    // }
 
-    @media only screen and (max-width: $mobile-width) {
-      font-size: 11px;
-      height: 1.75rem;
-    }
+    // @media only screen and (max-width: $mobile-width) {
+    //   font-size: 11px;
+    //   height: 1.75rem;
+    // }
 
     // @media only screen and (max-width: $small-mobile-width) {
     //   height: 3rem;
@@ -1914,7 +1916,7 @@
   padding: 20px;
   margin-bottom: 1rem;
   margin-top: 1rem;
-  font-size: .88rem;
+  font-size: .77rem;
 }
 
 .find-cheaper-block {

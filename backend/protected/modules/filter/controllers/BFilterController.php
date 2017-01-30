@@ -11,7 +11,15 @@ class BFilterController extends BController
 
   public $modelClass = 'BFilterModel';
 
-  public $showInMenu = false;
+  public $showInMenu = true;
+
+  public function beforeAction($action)
+  {
+    if( empty(Yii::app()->params['apiMode']) )
+      return parent::beforeAction($action);
+
+    return true;
+  }
 
   public function actionCreate()
   {
@@ -23,5 +31,20 @@ class BFilterController extends BController
   public function actionSave($model)
   {
     $this->saveModels(array($model));
+  }
+
+  public function actionRefreshAll()
+  {
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+      ViewHelper::showFlash('Обновление фильтров началось и может занять несколько минут');
+      Utils::finishRequest();
+      Utils::longLife(30);
+      Utils::useDummyLogger();
+      $filterManager = new BFilterManager();
+      $filterManager->refreshFilterAssociation();
+    });
+
+    if( empty(Yii::app()->params['apiMode']) )
+      Yii::app()->request->redirect('/backend/filter/filter');
   }
 }

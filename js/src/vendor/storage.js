@@ -1,6 +1,7 @@
 (function() {
 
   /**
+   * storage
    *
    * @param type {String}
    * @param key {String}

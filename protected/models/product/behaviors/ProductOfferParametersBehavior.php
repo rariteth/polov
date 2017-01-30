@@ -41,7 +41,7 @@ class ProductOfferParametersBehavior extends CModelBehavior
     );
 
     $criteria = new CDbCriteria();
-    $criteria->select = 't.*, name.name AS param_name, variant.name AS variant_name';
+    $criteria->select = 't.*, name.name AS param_name, variant.name AS variant_name, variant.position AS position';
     $criteria->addInCondition('offer_id', $offerIds);
     $criteria->join = implode(' ', $join);
 
@@ -75,13 +75,16 @@ class ProductOfferParametersBehavior extends CModelBehavior
       $name[0] = $sizeProducerBike;
     }
 
-    if( empty($name[0]) )
+    if( $producerName = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name') )
     {
-      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name');
-    }
-    else
-    {
-      $name[2] = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_BIKES_OFFER), 'variant_name');
+      if( empty($name[0]) )
+      {
+        $name[0] = $producerName;
+      }
+      else
+      {
+        $name[2] = $producerName;
+      }
     }
 
     if( !empty($name[0]) )
@@ -99,13 +102,16 @@ class ProductOfferParametersBehavior extends CModelBehavior
       $name[0] = $sizeProducerActiveRest;
     }
 
-    if( empty($name[0]) )
+    if( $producerName = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST), 'variant_name') )
     {
-      $name[0] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST), 'variant_name');
-    }
-    else
-    {
-      $name[2] = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST), 'variant_name');
+      if( empty($name[0]) )
+      {
+        $name[0] = $producerName;
+      }
+      else if( empty($name[2]) )
+      {
+        $name[2] = $producerName;
+      }
     }
 
     if( isset($name[2]) && $name[2] == $name[0] )

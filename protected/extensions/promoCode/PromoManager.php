@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.promoCode.models.*');
-Yii::import('frontend.extensions.promoCode.PromoErrors');
+Yii::import('frontend.extensions.promoCode.PromoMessages');
 /**
  * Class PromoManager
  */
@@ -31,24 +31,25 @@ class PromoManager extends CApplicationComponent
     $this->clearCode();
 
     if( !$promoCode )
-      return PromoErrors::ERROR_EMPTY_CODE;
+      return PromoMessages::ERROR_EMPTY_CODE;
 
     if( !($promo = PromoCode::model()->findByAttributes(array('code' => $promoCode))) )
     {
-      return PromoErrors::ERROR_WRONG_CODE;
+      return PromoMessages::ERROR_WRONG_CODE;
     }
 
     if( !$promo->activePeriod() )
-      return PromoErrors::ERROR_END_TIME;
+      return PromoMessages::ERROR_END_TIME;
 
     if( $promo->disposable && $promo->used > 0 )
-      return PromoErrors::ERROR_USED;
+      return PromoMessages::ERROR_USED;
 
     if( !$promo->active )
-      return PromoErrors::ERROR_DISABLED_CODE;
+      return PromoMessages::ERROR_DISABLED_CODE;
 
     $this->setPromoCode($promo);
-    $errorMessage = null;
+
+    return PromoMessages::SUCCESS;
   }
 
   public function getCode()
@@ -61,10 +62,6 @@ class PromoManager extends CApplicationComponent
   public function getDiscount(Product $product)
   {
     if( empty($this->promoCode) )
-      return 0;
-
-    // Для продуктов со спец ценой промопод не действует
-    if( !empty($product->special_price) )
       return 0;
 
     return $this->promoCode->getDiscount($product);
@@ -83,7 +80,7 @@ class PromoManager extends CApplicationComponent
     $this->clearCode();
   }
 
-  protected function clearCode()
+  public function clearCode()
   {
     Yii::app()->session->remove($this->sessionKey);
   }

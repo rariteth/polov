@@ -9,7 +9,6 @@
 error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
 
 Yii::import('frontend.share.helpers.Utils');
-Yii::import('frontend.share.DummyLogger');
 Yii::import('frontend.share.components.FileLogManager');
 
 class LoggingCommand extends AbstractConsoleCommand
@@ -38,7 +37,7 @@ class LoggingCommand extends AbstractConsoleCommand
       Yii::app()->params['mainConsoleLogger']->log("pid = ".getmypid());
 
       if( $this->useDummyLogSystemLog )
-        Yii::setLogger(new DummyLogger());
+        Utils::useDummyLogger();
     }
 
     $this->logger = Yii::app()->params['mainConsoleLogger'];

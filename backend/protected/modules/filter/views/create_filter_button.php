@@ -1,7 +1,7 @@
 <?php
 /**
  * @var BController $this
- * @var BFilterModel $model
+ * @var FilterModel $model
  * @var BGridView $grid
  */
 ?>

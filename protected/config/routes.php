@@ -29,6 +29,7 @@ return array(
   'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
   'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
   'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
+  'marketWrongToken' => array('market/wrongToken', 'pattern' => 'market/api/cart/wrong-token'),
 
   //syncOrders
   'updateWikimart' => array('syncOrders/wikimart', 'pattern' => 'syncOrder/wikimart'),
@@ -49,6 +50,7 @@ return array(
   'userRestoreConfirmed' => array('user/restoreConfirmed', 'pattern' => 'user/restore/<code:\w+>', 'shouldRemember' => false),
   'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
+  'userSubscribe' => array('user/subscribe', 'pattern' => 'user/subscribe'),
 
   // userProfile
   'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),
@@ -86,8 +88,8 @@ return array(
   'favoriteMergeWithBasket' => array('favorite/mergeWithBasket', 'pattern' => 'basket/favorite_to_basket'),
   'favoriteMergeWithCompare' => array('favorite/mergeWithCompare', 'pattern' => 'favorite/favorite_to_compare'),
 
-  // visits
-  'visits' => array('visits/index', 'pattern' => 'visits'),
+  // visited
+  'visited' => array('visited/index', 'pattern' => 'visited'),
 
   // products
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
@@ -112,6 +114,7 @@ return array(
   'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   'productTypePopup' => array('product/typePopup', 'pattern' => 'type/<typeId:\w+>'),
   'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
+  'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => '<partition:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'url' => 'Product'), 'class' => 'DBRule'),
 
   // news

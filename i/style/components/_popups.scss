@@ -15,6 +15,10 @@
 
   @media only screen and (max-width: $mobile-width) {
     max-width: 100%;
+
+    &.tooltip {
+      padding: 60px 25px 35px;
+    }
   }
 }
 
@@ -41,6 +45,10 @@
     bottom: 0;
     overflow-y: auto;
     margin: 0;
+  }
+
+  #loader_overlay {
+    z-index: 9999 !important;
   }
 }
 
@@ -406,7 +414,7 @@
 
 .cheaper-popup {
   display: none;
-  @include position(fixed, 20% null null 0);
+  @include position(fixed, 40% null null 0);
   z-index: 9998;
   @include borderbox;
   width: 265px;

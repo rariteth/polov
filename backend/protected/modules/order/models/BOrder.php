@@ -48,6 +48,8 @@ class BOrder extends BActiveRecord
 
   public $userProfile;
 
+  public $operatorId;
+
   public function relations()
   {
     return array(
@@ -114,7 +116,7 @@ class BOrder extends BActiveRecord
 
     foreach($this->products as $product)
     {
-      $products = array_merge($products, array($product), $product->getItems());
+      $products = array_merge($products, array($product), $product->getItems(null, [], ['sectionName']));
     }
 
     return $products;
@@ -244,6 +246,7 @@ class BOrder extends BActiveRecord
     $criteria->compare('status_id', $this->status_id);
     $criteria->compare('sum', $this->sum);
     $criteria->compare('user_id', $this->user_id);
+    $criteria->compare('user_id', $this->operatorId);
 
     $this->addUserCondition($criteria);
 

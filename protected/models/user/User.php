@@ -20,6 +20,7 @@
  * @property integer $visible
  * @property integer $minishop_operator
  * @property integer $callcenter_operator
+ * @property integer $subscribed
  *
  * @property UserProfile $profile
  * @property UserSocial[] $socials
@@ -93,6 +94,7 @@ class User extends FActiveRecord
       'password' => 'Пароль',
       'confirmPassword' => 'Подтверждение пароля',
       'oldPassword' => 'Старый пароль',
+      'subscribed' => 'Подписка'
     );
   }
 

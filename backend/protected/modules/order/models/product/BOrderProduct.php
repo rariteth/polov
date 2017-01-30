@@ -46,10 +46,11 @@ class BOrderProduct extends BActiveRecord
   /**
    * @param $type
    * @param array $typeExceptions
+   * @param array $nameExceptions
    *
    * @return OrderProductItem[]|array
    */
-  public function getItems($type = null, array $typeExceptions = array())
+  public function getItems($type = null, array $typeExceptions = [], array $nameExceptions = [])
   {
     $items = array();
 
@@ -59,6 +60,9 @@ class BOrderProduct extends BActiveRecord
         continue;
 
       if( in_array($item->type, $typeExceptions) )
+        continue;
+
+      if( in_array($item->name, $nameExceptions) )
         continue;
 
       $items[] = $item;

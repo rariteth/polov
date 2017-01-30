@@ -59,8 +59,8 @@ class CompareController extends FController
     if( !$product )
       throw new CHttpException(500, 'Ошибка продукт не найден.');
 
-    if( !$this->compare->isInCollection($product) )
-      $this->compare->add($data);
+    if( !$this->compare->collection->isInCollection($product) )
+      $this->compare->collection->add($data);
 
     $this->renderPartial('_compare_header');
 
@@ -84,12 +84,12 @@ class CompareController extends FController
       switch($action)
       {
         case 'remove':
-          $index = $this->compare->getIndex($data);
+          $index = $this->compare->collection->getIndex($data);
 
-          if( is_null($index) || !$this->compare->exists($index) )
+          if( is_null($index) || !$this->compare->collection->exists($index) )
             throw new CHttpException(500, 'Данный продукт уже удален. Обновите страницу.');
 
-          $this->compare->remove($index);
+          $this->compare->collection->remove($index);
         break;
       }
     }
@@ -109,7 +109,7 @@ class CompareController extends FController
     {
       foreach($product->getParameters() as $parameter)
       {
-        if( !empty($parameter->value) )
+        if( !empty($parameter->value) && $parameter->id != ProductParameterName::BEST_PRICE_MULTI_DESCRIPTION )
           $notEmptyParametersCompare[$parameter->id] = $parameter;
       }
     }

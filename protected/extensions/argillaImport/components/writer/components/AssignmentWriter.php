@@ -37,6 +37,12 @@ class AssignmentWriter extends AbstractLogClass
     }
   }
 
+  public function updateAssignments($productId, array $assignmentsData)
+  {
+    $this->dao->deleteAssignmentsByAttributes(['product_id' => $productId]);
+    $this->addAssignments($productId, $assignmentsData);
+  }
+
   /**
    * @param AssignmentContainer[] $assignmentsData
    */

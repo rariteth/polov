@@ -49,7 +49,7 @@ class CreditSystemEventHandler extends \League\Event\AbstractListener
 
     $factory = new CreditSystemFactory();
     $creditSystem = $factory->create($creditSystem);
-    $creditSystem->setOrder(new PayableOrder($orderId));
+    $creditSystem->setOrder($order);
     $creditSystem->render();
   }
 }

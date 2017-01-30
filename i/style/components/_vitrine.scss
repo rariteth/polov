@@ -1006,6 +1006,12 @@
       white-space: nowrap;
       transition: all .05s ease;
       text-decoration: none;
+
+      span {
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1.2;
+      }
     }
 
     html:not(.mobile) &:hover,
@@ -1771,23 +1777,23 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
   }
 }
 
-@media only screen and (max-width: $mobile-width)
-                   and (min-width: $small-mobile-width + 1px) {
-  .vitrine-swiper {
-    .tos-slider {
-      background: $white;
-      margin-top: .5rem;
-    }
+// @media only screen and (max-width: $mobile-width)
+//                    and (min-width: $small-mobile-width + 1px) {
+//   .vitrine-swiper {
+//     .tos-slider {
+//       background: $white;
+//       margin-top: .5rem;
+//     }
 
-    .tos-slide {
-      vertical-align: top;
+//     .tos-slide {
+//       vertical-align: top;
 
-      .product {
-        margin-top: 0;
-      }
-    }
-  }
-}
+//       .product {
+//         margin-top: 0;
+//       }
+//     }
+//   }
+// }
 
 .shop-mini-features {
   .feature {
@@ -1855,8 +1861,12 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     }
 
     @media only screen and (max-width: $tablet-width) {
-      width: 50%;
+      width: 25%;
       padding-right: 40px;
+    }
+
+    @media only screen and (max-width: $mobile-width) {
+      width: 50%;
 
       &:nth-child(even) {
         padding-right: 0;
@@ -1884,6 +1894,10 @@ $durations: 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 22, 31;
     margin-bottom: 5px;
     margin-right: 1rem;
     flex-shrink: 0;
+
+    @media only screen and (max-width: $tablet-width) {
+      flex-basis: 70px;
+    }
   }
 
   .feature--caption {

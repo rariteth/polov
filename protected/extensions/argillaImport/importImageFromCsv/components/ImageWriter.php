@@ -8,6 +8,7 @@
 
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.exception.*');
+Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
@@ -42,7 +43,7 @@ class ImageWriter extends AbstractLogClass
   protected $config;
 
   /**
-   * @var ProcessBehavior
+   * @var ProcessManager
    */
   protected $process;
 
@@ -88,8 +89,7 @@ class ImageWriter extends AbstractLogClass
 
     $this->phpThumb->init();
 
-    $this->process = new ProcessBehavior();
-    $this->process->init();
+    $this->process = new ProcessManager('writeImage');
     $this->process->onStart();
   }
 

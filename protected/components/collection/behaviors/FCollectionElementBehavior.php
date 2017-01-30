@@ -5,6 +5,12 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.components.collection
+ */
+use argilla\collection\base\FCollectionElement;
+use argilla\collection\components\FCollection;
+
+/**
+ * Class FCollectionElementBehavior
  *
  * @property FActiveRecord $owner
  * @property integer $sum
@@ -35,82 +41,6 @@ class FCollectionElementBehavior extends CBehavior
     {
       return !is_null($this->collectionElement->items) && isset($this->collectionElement->items[$index]) ? $this->collectionElement->items[$index] : null;
     }
-  }
-
-  public function getSum()
-  {
-    try
-    {
-      $price = $this->owner->getPrice();
-    }
-    catch(Exception $e)
-    {
-      $price = $this->owner->price;
-    }
-
-    return $price * $this->collectionAmount;
-  }
-
-  public function getSumTotal()
-  {
-    $price = 0;
-
-    $collectionItemsForSum = $this->collectionElement->collectionParent->root->collectionItemsForSum;
-
-    if( $collectionItemsForSum == FCollection::COLLECTION_ITEMS_ROOT )
-    {
-      $price += $this->getCollectionItemSum();
-    }
-    else if( is_array($collectionItemsForSum) )
-    {
-      foreach($collectionItemsForSum as $key)
-      {
-        $price += $this->getCollectionItemSum($key);
-      }
-    }
-
-    return $this->owner->getSum() + $price * $this->collectionAmount;
-  }
-
-  public function getCollectionItemSum($index = null)
-  {
-    $sum = 0;
-
-    if( $items = $this->getCollectionItems($index) )
-    {
-      if( !($items instanceof FCollection) )
-        $items = array($items);
-
-      foreach($items as $item)
-      {
-        if( $item instanceof FCollection )
-        {
-          foreach($item as $innerItem)
-            $sum += $innerItem->getSum();
-        }
-        else if( !empty($item) )
-        {
-          $sum += $item->getSum();
-        }
-      }
-    }
-
-    return $sum;
-  }
-
-  /**
-   * @param $index
-   * @param $key
-   * @param $value
-   *
-   * @return array
-   */
-  public function collectionItemsListData($index, $key, $value)
-  {
-    if( $items = $this->getCollectionItems($index) )
-      return CHtml::listData($items, $key, $value);
-
-    return array();
   }
 
   /**
@@ -179,6 +109,15 @@ class FCollectionElementBehavior extends CBehavior
   public function getGetExternalId()
   {
     return '';
+  }
+
+  /**
+   * Аттибут кнопки добавить в колекцию data-btn-index
+   * @return string
+   */
+  public function getBasketButtonIndex()
+  {
+    return Utils::toSnakeCase(get_class($this->owner)).'-'.$this->owner->id;
   }
 
   protected function getCollectionIndex()

@@ -136,8 +136,8 @@
         <?php if( ViewHelper::isBigImage($model->image) ) {?>
           <a class="btn zoom-btn js-card-zoom" href="#"></a>
         <?php }?>
-        <?php echo $this->compare->buttonAdd($model, null, array('class' => 'btn compare-btn'))?>
-        <?php echo $this->favorite->buttonAdd($model, null, array('class' => 'btn fav-btn'), FFavorite::BT_TOGGLE)?>
+        <?php echo $this->compare->ui->buttonAdd($model, null, array('class' => 'btn compare-btn'))?>
+        <?php echo $this->favorite->ui->buttonAdd($model, null, array('class' => 'btn fav-btn'), argilla\collection\ui\CollectionUI::BT_TOGGLE)?>
 
         <script type="text/javascript" src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js" charset="utf-8"></script>
         <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
@@ -145,7 +145,7 @@
              data-services="vkontakte,facebook,odnoklassniki,moimir,twitter,lj"
              data-title="<?php echo CHtml::encode($model->getHeader())?>"
              data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-             data-description="<?php echo CHtml::encode($model->content)?>"
+             data-description="<?php echo CHtml::encode(strip_tags($model->notice))?>"
              data-limit="0">
         </div>
 

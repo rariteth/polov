@@ -28,20 +28,22 @@
               <span class="brand-popup--close js-brand-popup-close"></span>
               <div class="brand-popup--inner">
                 <?php if( $model->isBikes() ) {?>
-                  <?php $menu = Arr::divide($menu['items'][ProductSection::BIKES_ID]['items'], 2)?>
-                  <div class="brand-popup--sections">
-                    <ul class="row">
-                      <?php foreach($menu as $part) {?>
-                        <li class="column">
-                          <ul>
-                            <?php foreach($part as $item) {?>
-                              <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><img src="<?php echo $item['icon'];?>" alt="<?php echo CHtml::encode($item['label']);?>" /><?php echo $item['label'];?></a></li>
-                            <?php }?>
-                          </ul>
-                        </li>
-                      <?php }?>
-                    </ul>
-                  </div>
+                  <?php if( $sectionMenu = Arr::get($menu['items'], ProductSection::BIKES_ID) ) {?>
+                    <?php $menu = Arr::divide($sectionMenu['items'], 2)?>
+                    <div class="brand-popup--sections">
+                      <ul class="row">
+                        <?php foreach($menu as $part) {?>
+                          <li class="column">
+                            <ul>
+                              <?php foreach($part as $item) {?>
+                                <li><a href="<?php echo CHtml::normalizeUrl($item['url']);?>"><img src="<?php echo $item['icon'];?>" alt="<?php echo CHtml::encode($item['label']);?>" /><?php echo $item['label'];?></a></li>
+                              <?php }?>
+                            </ul>
+                          </li>
+                        <?php }?>
+                      </ul>
+                    </div>
+                <?php }?>
                 <?php } else {?>
                   <div class="brand-popup--sections">
                     <?php foreach($menu['items'] as $sectionMenu) {?>

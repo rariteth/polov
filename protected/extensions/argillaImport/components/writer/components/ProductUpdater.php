@@ -29,6 +29,11 @@ class ProductUpdater extends AbstractLogClass
    */
   protected $offerWriter;
 
+  /**
+   * @var AssignmentWriter
+   */
+  protected $assignmentWriter;
+
   public function __construct(FileLogManager $logger)
   {
     parent::__construct($logger);
@@ -44,7 +49,7 @@ class ProductUpdater extends AbstractLogClass
 
     if( $config->getOfferWriterConfig() )
       $this->offerWriter->setConfig($config->getOfferWriterConfig());
-    //$this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
+    $this->assignmentWriter->setAssignmentStructure($this->config->getAssignmentStructure());
   }
 
   public function setProductsIdList($productsIdList)
@@ -69,8 +74,7 @@ class ProductUpdater extends AbstractLogClass
     }
 
     $assignmentsData = Arr::extract($newData, 'assignments');
-
-    //  $this->addAssignments($productId, $assignmentsData);
+    $this->updateAssignments($productId, $assignmentsData);
 
     if( $parametersData = Arr::extract($newData, 'parameters') )
     {
@@ -93,14 +97,19 @@ class ProductUpdater extends AbstractLogClass
     $this->offerWriter->processOffers($productId, $offersData);
   }
 
+  protected function updateAssignments($productId, $assignmentsData)
+  {
+    $this->assignmentWriter->updateAssignments($productId, $assignmentsData);
+  }
+
   protected function init()
   {
     $this->dao = new DaoProduct();
     $this->parameterUpdater = new ParameterUpdater($this->logger);
     $this->offerWriter = new OfferWriter($this->logger);
 
-    /*    $this->assignmentWriter = new AssignmentWriter($this->logger);
-    $this->parameterWriter = new ParameterWriter($this->logger);
+    $this->assignmentWriter = new AssignmentWriter($this->logger);
+    /*$this->parameterWriter = new ParameterWriter($this->logger);
     $this->offerWriter = new OfferWriter($this->logger);
     $this->offerParameterWriter = new OfferParameterWriter($this->logger);*/
   }

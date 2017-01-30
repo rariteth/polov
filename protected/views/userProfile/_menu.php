@@ -21,10 +21,29 @@
     <div class="normal-m">
       <label class="checkbox">
         Подписаться на новости, скидки, акции
-        <input type="checkbox" />
+        <?php echo CHtml::checkBox('subscribe', Yii::app()->user->getData()->subscribed, ['class' => 'js-subscribe-toggle']);?>
       </label>
     </div>
 
     Мы не передаем ваши данные третьим лицам
+    <script language="JavaScript">
+      document.addEventListener('DOMContentLoaded', function() {
+        $(function() {
+          var subscribeToggleUrl = '<?php echo $this->createUrl('user/subscribe')?>';
+          $('.js-subscribe-toggle').on('click', function() {
+            var data = {};
+            if( $(this).prop('checked') )
+              data['value'] = 1;
+            else
+              data['value'] = 0;
+
+             $.mouseLoader(true);
+             $.post(subscribeToggleUrl, data, function(response) {
+               $.mouseLoader(false);
+             });
+          });
+        });
+      });
+    </script>
   </div>
 </aside>

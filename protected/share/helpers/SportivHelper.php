@@ -106,42 +106,60 @@ class SportivHelper
     $inMain = array_filter($remainders, function($remainder) {
       return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && (int)$remainder['amount'] > 0;
     });
-    return empty($inMain);
+    return !empty($inMain);
   }
 
   /**
    * Расчет стоимости доставки
-   * @param $assignment
+   * @param $product
+   * @param $partition
    * @param $price
    *
-   * @return int
+   * @return string
    */
-  public static function getDeliveryPrice($assignment, $price)
+  public static function getDeliveryPrice($product, $partition, $price, $type = 2)
   {
-    //Стоимость доставки по умолчанию
-    $deliveryPrice = 400;
+    static $calculator;
+    if($calculator === null)
+      $calculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
+    return $calculator->getDeliverySum($product, $partition, $price, $type);
+  }
 
-    //если товар относится к зима, акт.отд или туризм
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_WINTER, static::PARTITION_ID_ACTIVE, static::PARTITION_ID_TOURISM]) )
+  /**
+   * Можно ли показывать проимечание по ростру
+   * @param Product $model
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNotice(Product $model)
+  {
+    if( !$model->isBike() )
+      return false;
+
+    foreach($model->getOffers(false) as $offer)
     {
-      return (int)$price >= 7500 ? 0 : $deliveryPrice;
+      if( !empty($offer->getShortNamePart(2)) )
+       return true;
     }
 
-    //раздел фитнес
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_FITNESS]) )
-    {
-      return (int)$price >= 15000 ? 0 : $deliveryPrice;
-    }
+    return false;
+  }
 
-    //велосипеды доставляются бесплатно. Сопутка от 10 т.р.
-    if( in_array($assignment['partition_id'], [static::PARTITION_ID_BIKES]) )
-    {
-      if( $assignment['section_id'] == static::SECTION_ID_BIKE )
-        return 0;
+  /**
+   * Можно ли показывать проимечание по ростру для предложения
+   * @param Product $model
+   * @param ProductOffer $offer
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNoticeForOffer(Product $model, ProductOffer $offer)
+  {
+    if( !$model->isBike() )
+      return false;
 
-      return (int)$price >= 10000 ? 0 : $deliveryPrice;
-    }
+    if( !empty($offer->getShortNamePart(2)) )
+      return true;
 
-    return $deliveryPrice;
+    return false;
   }
 }

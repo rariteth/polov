@@ -82,4 +82,9 @@ class SingleImageBehavior extends SActiveRecordBehavior
     $imageNameProperty = $this->owner->{$this->imageNameProperty};
     $this->{$this->imagePathProperty} = $this->useDefaultImage || !empty($imageNameProperty) ? new FSingleImage($imageNameProperty, $this->path, $this->types, $this->defaultImage) : null;
   }
+
+  public function isDefault()
+  {
+    return $this->defaultImage == $this->{$this->imagePathProperty}->__toString();
+  }
 }

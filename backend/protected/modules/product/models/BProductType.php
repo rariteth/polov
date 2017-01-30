@@ -18,6 +18,7 @@
  * @property string $market_category
  * @property integer $visible
  * @property integer $icon_frame
+ * @property ProductTypeMenu[] $typeMenu
  *
  * @mixin BTreeAssignmentBehavior
  */
@@ -42,6 +43,13 @@ class BProductType extends BProductStructure
     );
   }
 
+  public function relations()
+  {
+    return [
+      'typeMenu' => [self::HAS_MANY, 'ProductTypeMenu', 'type_id']
+    ];
+  }
+
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
@@ -52,6 +60,7 @@ class BProductType extends BProductStructure
       'bitrix_id' => 'id 1С-Битрикс',
       'sync_id' => 'id для синхр.',
       'market_category' => 'Категория в ЯМаркет',
+      'typeMenu' => 'Меню (на разводных тип)'
     ));
   }
 

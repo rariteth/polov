@@ -2,11 +2,13 @@
 /**
  * @var Product $data
  * @var $this FController
+ * @var $collection \argilla\collection\FBasket
  */
 ?>
-
 <li class="product">
-  <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
+  <?php if( $collection = Arr::get($widget->skin, 'collection') ) {?>
+    <?php echo $collection->ui->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
+  <?php }?>
 
   <?php /*
    <div class="product--icons">
@@ -67,6 +69,4 @@
     <a href="">Кредит от 100 000 руб.</a>
   </div>
  */?>
-
-  <?php // echo $this->compare->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
 </li>

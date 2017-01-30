@@ -204,6 +204,26 @@
     });
   });
 
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.css-tooltip.tooltip-inside').each(function() {
+      var $this = $(this),
+          $node = $this.find('.tooltip').addClass('popup');
+
+      $node.append( $('<div class="popup--close js-popup-close"></div>') );
+
+      $this.click(function() {
+        $.overlayLoader(true, {
+          node: $node,
+          onShow: disableScrolling(),
+          onHide: function() {
+            $this.append( $node.detach() );
+            enableScrolling();
+          }
+        });
+      });
+    })
+  }
+
   function _parseAjaxOverlayParams(str) {
     var obj = {};
     var array = str.split('&');
@@ -231,15 +251,17 @@
 
   $DOCUMENT.on('yiiListViewUpdated', function() {
     var $products = $('#product_list');
-    // if ( $products.length ) {
-    //   $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
-    // }
+    if ( $products.length ) {
+      $WINDOW.scrollTo( $products, { duration: 200, offset: -15 } );
+    }
 
     $('.js-lazy-load-img').unveil(200);
   });
 
-  $DOCUMENT.on('iasRender', function() {
-    $('.js-lazy-load-img').unveil(200);
+  $DOCUMENT.on('iasRender tabsInit', function() {
+    setTimeout(function() {
+      $('.js-lazy-load-img').unveil(200);
+    }, 100);
   });
 
 
@@ -337,7 +359,7 @@
   $('.js-tabs').each(function() {
     var $self = $(this);
 
-    $self.find('.tabs-panel:first').show();
+    $self.find('.tabs-panel:first').show().trigger('tabsInit');
     $self.find('.tabs-nav li:first').addClass('active');
   });
 
@@ -370,14 +392,82 @@
   // Galleries
   // ---------
 
-  // init tosrus static gallery
-  $('.js-gallery').each(function() {
-    $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
-  });
+  // // init tosrus static gallery
+  // $('.js-gallery').each(function() {
+  //   $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
+  // });
 
-  // init tosrus on single image
-  $('.js-zoom').each(function() {
-    $(this).tosrus(TOSRUS_DEFAULTS);
+  var pswpElement = document.querySelectorAll('.pswp')[0];
+  var pswpUI = PhotoSwipeUI_Default;
+
+  var pswpSettings = {};
+
+  $('.js-gallery').each(createGallery);
+
+  function createGallery() {
+    var elem = this;
+    var $items = $(elem).find('.js-gallery-item');
+    var sources = [];
+
+    $.each($items, function(k, v) {
+      var $this = $(this);
+      var img = new Image();
+      var name = $this.data('item-name');
+      var href = $this.data('item-href');
+
+      $.data(this, 'image-id', k);
+
+      img.src = $(this).attr('href');
+      img.addEventListener('load', function() {
+        sources[k] = {
+          src: img.src,
+          w: this.width,
+          h: this.height
+        };
+
+        if (name && href) sources[k].title = '<a href="' + href + '">' + name + '</a>';
+      });
+    });
+
+    $items.on('click', function(ev) {
+      ev.preventDefault();
+      pswpSettings.index = $.data(this, 'image-id');
+      var pswp = new PhotoSwipe(pswpElement, pswpUI, sources, pswpSettings);
+      pswp.init();
+    });
+  }
+
+
+  // // init tosrus on single image
+  // $('.js-zoom').each(function() {
+  //   $(this).tosrus(TOSRUS_DEFAULTS);
+  // });
+
+  $('.js-zoom').on('click', function(e) {
+    e.preventDefault();
+    var img = new Image();
+    var images = [];
+    var D = $.Deferred();
+    img.src = $(this).attr('href');
+
+    img.onload = function() {
+      images.push({
+        src: img.src,
+        w: this.width,
+        h: this.height
+      });
+
+      return D.resolve();
+    };
+
+    $.when(D).then(function() {
+      var pswp = new PhotoSwipe(pswpElement, pswpUI, images, {
+        shareEl: false,
+        arrowKeys: false
+      });
+
+      pswp.init();
+    });
   });
 
   var visible = 3;
@@ -463,6 +553,53 @@
 
     colorsCarouselInit( $self );
   });
+
+
+
+  // Services carousel
+  (function() { 'use strict'
+
+    var defaults = {
+      slides: {
+        visible: calcVisibleSize()
+      },
+
+      wrapper: {
+        classes: 'vitrine-swiper',
+        onClick: null
+      },
+
+      buttons: {
+        next: true,
+        prev: true
+      },
+
+      keys: {
+        prev: 37,
+        next: 39,
+        close: 27
+      }
+    }
+
+    var carousel = new MonkeyTosrus('.js-services-carousel', defaults)
+
+    $WINDOW.on('resize', function() {
+      carousel.refresh({
+        slides: {
+          visible: calcVisibleSize()
+        }
+      })
+    })
+
+    function calcVisibleSize() {
+      if (IS_DESKTOP_WIDTH()) return 5
+      if (IS_NOTEBOOK_WIDTH()) return 4
+      if (IS_SMALL_NOTEBOOK_WIDTH()) return 3
+      if (IS_TABLET_WIDTH()) return 3
+      if (IS_SMALL_MOBILE_WIDTH()) return 1
+      if (IS_MOBILE_WIDTH()) return 2
+    }
+  }())
 
 
   // Scrolling to top
@@ -672,9 +809,15 @@
   (function() {
     var $nav = $('.js-tag-nav');
 
+    if ( !$nav.length ) return;
+
     $nav.on('click', '.js-toggle', function() {
       $nav.toggleClass('is-expanded is-collapsed');
     });
+
+    if ( $nav.find('a:last').position().top == $nav.find('a:first').position().top ) {
+      $nav.find('.js-toggle').hide();
+    }
   }());
 
 
@@ -1266,6 +1409,29 @@
   }
 
 
+  // Kladr
+  // -----
+  /* TODO: НЕ РАБОТАЕТ
+  (function() {
+    var $address = $('#OrderDelivery_address')
+
+    function init() {
+      var isMoscow = $('#delivery input:radio:checked').attr('id') == 'OrderDelivery_delivery_type_id_0'
+
+      $address.kladr({
+        parentType: isMoscow ? $.kladr.type.region : null,
+        parentId: isMoscow ? '7700000000000' : null
+      })
+    } init()
+
+
+    $DOCUMENT.on('change.kladr', '#delivery input:radio', init)
+  }())
+
+  $('#OrderDelivery_address').kladr({ oneString: true })
+  */
+
+
   // Custom scrollbar
   // ----------------
 
@@ -1312,5 +1478,23 @@
 
   $('body').on('click', '.js-order-submit-button', function(e) {
     window.CALLBACKS.eventOrderSubmit();
+  });
+
+  //Попап купить дешевле
+  $('body').on('click', '#cheaper-popup .form-submit .btn', function(e){
+    window.CALLBACKS.eventCheaperSend();
+  });
+
+  $('body').on('click', '#cheaper-popup .cheaper-popup--close', function(e){
+    window.CALLBACKS.eventCheaperClose();
+  });
+
+  //Попап купить дешевле на странице со спец ценой
+  $('body').on('click', '#cheaper-popup--spec .form-submit .btn', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecSend');
+  });
+
+  $('body').on('click', '#cheaper-popup--spec .cheaper-popup--close', function(e){
+    yaCounter27879012.reachGoal('PopUpCpecClose');
   });
 })();

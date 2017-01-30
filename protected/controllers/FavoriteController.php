@@ -15,7 +15,7 @@ class FavoriteController extends FController
 
   public function actionIndex()
   {
-    $productList = $this->favorite->getList();
+    $productList = $this->favorite->collection->getList();
 
     if( Yii::app()->request->isAjaxRequest )
     {
@@ -30,10 +30,10 @@ class FavoriteController extends FController
 
   public function actionMergeWithBasket()
   {
-    foreach($this->favorite->toArray() as $item)
+    foreach($this->favorite->collection->toArray() as $item)
     {
-      if( !$this->basket->getIndex($item) )
-        $this->basket->add($item);
+      if( !$this->basket->collection->getIndex($item) )
+        $this->basket->collection->add($item);
     }
     $this->favorite->clear();
 
@@ -42,10 +42,10 @@ class FavoriteController extends FController
 
   public function actionMergeWithCompare()
   {
-    foreach($this->favorite->toArray() as $item)
+    foreach($this->favorite->collection->toArray() as $item)
     {
-      if( !$this->compare->getIndex($item) )
-        $this->compare->add($item);
+      if( !$this->compare->collection->getIndex($item) )
+        $this->compare->collection->add($item);
     }
 
     $this->renderPartial('/compare/_compare_header');
@@ -69,14 +69,14 @@ class FavoriteController extends FController
         case 'remove':
           $index = Arr::get($data, 'index');
           if( !$index )
-            $index = $this->favorite->getIndex($data);
-          $this->favorite->remove($index);
+            $index = $this->favorite->collection->getIndex($data);
+          $this->favorite->collection->remove($index);
         break;
 
         case 'add':
-          if( !$this->favorite->isInCollection($data) )
+          if( !$this->favorite->collection->isInCollection($data) )
           {
-            $this->favorite->add($data);
+            $this->favorite->collection->add($data);
           }
         break;
       }

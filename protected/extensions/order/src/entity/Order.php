@@ -22,9 +22,11 @@ class Order implements IOrder
 
   const TYPE_FAST = 'fast';
 
+  const TYPE_REQUEST = 'request';
+
   const TYPE_FULL = 'basket';
 
-  const TYPE_YANDEX = 'yandex';
+  const TYPE_YANDEX = 'market';
 
   const TYPE_WIKIMART = 'wikimart';
 
@@ -33,6 +35,8 @@ class Order implements IOrder
   const TYPE_ADMITAD = 'admitad';
 
   const TYPE_ACTIONPAY = 'actionpay';
+
+  const TYPE_ADVERTISE = 'advertise';
 
   /** @var integer */
   protected $id;

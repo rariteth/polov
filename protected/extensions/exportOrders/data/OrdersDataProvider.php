@@ -27,7 +27,7 @@ class OrdersDataProvider extends CComponent
    */
   public function orderData()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
 
     $orderIterator = new OrderIterator($criteria);
@@ -36,16 +36,30 @@ class OrdersDataProvider extends CComponent
 
   public function setStatusProcessing()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_WAITING);
+
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_PROCESSING], $criteria);
   }
 
   public function setStatusExported()
   {
-    $criteria = new CDbCriteria();
+    $criteria = $this->getMainCriteria();
     $criteria->compare('status_export', Status::EXPORT_STATUS_PROCESSING);
 
     $this->daoOrder->updateOrdersByCriteria(['status_export' => Status::EXPORT_STATUS_EXPORTED, 'date_export' => date('Y-m-d H:i:s')], $criteria);
+  }
+
+  /**
+   * @return CDbCriteria
+   */
+  private function getMainCriteria()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('deleted', 0);
+    $criteria->addCondition('phone != ""');
+    $criteria->addNotInCondition('type', [argilla\order\entity\Order::TYPE_REQUEST]);
+
+    return $criteria;
   }
 }

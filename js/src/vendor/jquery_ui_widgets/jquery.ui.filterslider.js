@@ -28,9 +28,10 @@
       },
       keyPressDelay: 600,
       tooltipDelay: 3000,
-      ajaxSubmit: true,
       timers: {},
-      notSubmitClass: 'js-not-submit-on-change'
+      notSubmitClass: 'js-not-submit-on-change',
+      applyImmediately: false,
+      submitImmediately: false
     },
 
     submit: function() {
@@ -63,10 +64,10 @@
         max: this.options.ranges[1],
         values: [this.options.ranges[2], this.options.ranges[3]],
         slide: function(event, ui) {
-          $.proxy(widget._slide(ui), widget)
+          $.proxy(widget._slide(ui), widget);
         },
         stop: function(event, ui) {
-          $.proxy(widget._stopSlide(ui), widget)
+          $.proxy(widget._stopSlide(), widget);
         }
       });
 
@@ -104,6 +105,7 @@
           'minInputKeyPress',
           function() {
             widget._setSliderValue();
+            $.proxy(widget._stopSlide(), widget);
           },
           widget.options.keyPressDelay
         );
@@ -125,6 +127,7 @@
           'maxInputKeyPress',
           function() {
             widget._setSliderValue();
+            $.proxy(widget._stopSlide(), widget)
           },
           widget.options.keyPressDelay
         );
@@ -153,8 +156,6 @@
 
       opt.controls.minInput.val(minValue);
       opt.controls.maxInput.val(maxValue);
-
-      console.log(opt.easing)
     },
 
     _stopSlide: function() {
@@ -182,25 +183,42 @@
       if (typeof widget.options.ajaxMethod === 'function') {
         widget.options.ajaxMethod(data);
       }
-
       else {
-        $.mouseLoader(true);
+        this._lockSlider();
+
         $.ajax({
           url: ajaxUrl,
           data: data,
           dataType: 'json',
 
           success: function(response) {
-            $.mouseLoader(false);
+            widget._unlockSlider();
             $.proxy(widget._slideCallback(response), widget);
           },
 
           error: function() {
             alert("В работе фильтра водникла ошибка, поробуйте снова.");
-            $.mouseLoader(false);
+            widget._unlockSlider();
           }
         });
       }
+    },
+
+    _lockSlider: function() {
+      var widget = this;
+
+      $.mouseLoader(true);
+      widget.options.controls.minInput.prop('disabled', true);
+      widget.options.controls.maxInput.prop('disabled', true);
+      this.element.slider("option", "disabled", true);
+    },
+
+    _unlockSlider: function() {
+      var widget = this;
+      widget.options.controls.minInput.prop('disabled', false);
+      widget.options.controls.maxInput.prop('disabled', false);
+      this.element.slider("option", "disabled", false);
+      $.mouseLoader(false);
     },
 
     _setSliderValue: function() {
@@ -221,7 +239,6 @@
       if (opt.easing) {
 
         while (_ease(uiMinVal, min, max) < inpMinVal) {
-          console.log(uiMinVal);
           uiMinVal += 500;
         }
 
@@ -247,18 +264,38 @@
       widget.element.slider('values', 1, uiMaxVal);
     },
 
-
     /**
      * @param response
      * @private
      */
     _slideCallback: function(response) {
-      var tooltip = this.options.controls.tooltip;
+      var widget = this;
       var toggle = response && response['amount'] > 0;
 
       this.options.controls.filterButton.toggle(toggle);
       this.options.controls.tooltipButton.toggle(toggle);
       this.options.controls.tooltipCounter.html(response['amount']);
+
+      if( widget.options.applyImmediately )
+      {
+        if( toggle ) {
+          widget._hideTooltip();
+
+          if( widget.options.submitImmediately )
+            widget.submit();
+
+        } else {
+          widget._showTooltip();
+        }
+      }
+      else
+      {
+        widget._showTooltip();
+      }
+    },
+
+    _showTooltip: function() {
+      var tooltip = this.options.controls.tooltip;
 
       if(tooltip.length) {
         var self = this;
@@ -273,6 +310,12 @@
           );
         });
       }
+    },
+
+    _hideTooltip: function() {
+      var tooltip = this.options.controls.tooltip;
+
+      tooltip.fadeOut();
     },
 
     _startTimer: function(timerIndex, callback, delay) {

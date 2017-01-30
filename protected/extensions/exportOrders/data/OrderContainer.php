@@ -55,7 +55,7 @@ class OrderContainer
 
   public $site = '[s1] Sportiv';
 
-  public $deliveryType = 'Самовывоз';
+  public $deliveryType = '';
 
   public $deliveryCode = '';
 
@@ -151,9 +151,16 @@ class OrderContainer
     if( !($type = Arr::get($deliveryTypeData, $deliveryData[$this->id]['delivery_type_id'])) )
       return;
 
-    $this->deliveryType = $type['name'];
+    $converter = new DeliveryDataProcessor($deliveryData[$this->id], $deliveryTypeData);
+
+    $this->deliveryType = $converter->getName();
     $this->deliveryCode = '';
     $this->deliveryAddress = $deliveryData[$this->id]['address'];
+
+    if( $deliveryProduct = $converter->getProduct() )
+    {
+      $this->setProducts(['delivery' => $deliveryProduct]);
+    }
   }
 
   public function setPaymentData(&$paymentData, &$paymentTypeData)

@@ -120,9 +120,9 @@ class MenuBuilder
         'items' => $this->getMenu('top-'.$partitionId)
       ),
       998 => array(
-        'label' => 'Авторизация',
+        'label' => Yii::app()->user->isGuest ? 'Авторизация' : 'Личный кабинет',
         'itemOptions' => array('class' => 'only-mobile'),
-        'url' => array('user/login'),
+        'url' => Yii::app()->user->isGuest ? array('user/login') : array('user/orders/history'),
       ),
       999 => array(
         'label' => 'Сравнение',
@@ -273,6 +273,33 @@ class MenuBuilder
       {
         $menu[$item['type_id']]['items'][$item['collection_id']] = $this->buildCollectionItem($item);
       }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  public function getTypeSubMenu($typeId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = array();
+
+    Yii::import('backend.modules.product.models.ProductTypeMenu');
+    $productTypeMenu = ProductTypeMenu::model()->findAllByAttributes(['type_id' => $typeId]);
+
+    foreach($productTypeMenu as $item)
+    {
+      $menu[] = [
+        'label' => $item['name'],
+        'url' => $item['url'],
+        'normalizedUrl' => $item['url'],
+        'position' => $item['position']
+      ];
     }
 
     $this->sortRecursive($menu);

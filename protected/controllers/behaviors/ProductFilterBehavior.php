@@ -66,7 +66,7 @@ class ProductFilterBehavior extends SBehavior
       $type->label = 'Тип';
       $type->position = 30;
       $type->itemLabels = CHtml::listData(ProductType::model()->findAll(), 'id', 'name');
-      $type->notice = Arr::get($this->owner->currentType, 'filter_notice');
+      $type->notice = $this->owner->textBlock('filter_type_hint');
       $this->filter->addElement($type);
 
       $collection = new FilterElementCheckbox();
@@ -153,7 +153,7 @@ class ProductFilterBehavior extends SBehavior
 
         $parameterFilter->id = $parameter->id;
         $parameterFilter->key = $parameter->key;
-        $parameterFilter->label = $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name;
+        $parameterFilter->label = $parameter->id == ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER ? 'Размер' : $parameter->name;
         $parameterFilter->position = $parameter->selection_position;
         $parameterFilter->notice = $parameter->notice;
         $parameterFilter->setShowPopular($parameter->show_popular);
@@ -232,7 +232,7 @@ class ProductFilterBehavior extends SBehavior
     $this->selection->addElement($dump);
 
     $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID, ProductParameterName::OFFER_SIZE_ID));
+    $criteria->addInCondition('t.id', array(ProductParameterName::SEX_ID, ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER));
 
     $parameters = ProductParameterName::model()->search($criteria);
 
@@ -241,7 +241,7 @@ class ProductFilterBehavior extends SBehavior
       $parameterFilter = new FilterElementParameter();
       $parameterFilter->id = $parameter->id;
       $parameterFilter->key = $parameter->key;
-      $parameterFilter->label = $parameter->id == ProductParameterName::OFFER_SIZE_ID ? 'Размер' : $parameter->name;
+      $parameterFilter->label = $parameter->id == ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER ? 'Размер' : $parameter->name;
       $parameterFilter->position = $parameter->selection_position;
       $parameterFilter->notice = $parameter->notice;
       $parameterFilter->setShowPopular($parameter->show_popular);

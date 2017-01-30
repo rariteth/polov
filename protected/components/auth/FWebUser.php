@@ -82,7 +82,7 @@ class FWebUser extends CWebUser
       }
     }
 
-    return $this->getData()->login;
+    return !empty($this->getData()->login) ? $this->getData()->login : '';
   }
 
   public function isCallcenterOperator()

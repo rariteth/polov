@@ -50,11 +50,11 @@ class TagManager extends \League\Event\AbstractListener
       if(!($product instanceof Product))
         return $positions;
 
-      $partition = isset($product->partition->id) ? $product->partition->id : null;
+      $isVeloBike = isset($product->section->id) ? SportivHelper::SECTION_ID_BIKE == $product->section->id : false;
 
       $positions[] = [
         'uid' => (string) Yii::app()->request->cookies['admitad_uid'],
-        'tariff_code' => $partition == SportivHelper::PARTITION_ID_BIKES ? 1 : 2,
+        'tariff_code' => $isVeloBike ? 1 : 2,
         'order_id' => $item->order_id,
         'position_id' => count($positions) + 1,
         'currency_code' => 'RUB',
@@ -98,7 +98,7 @@ class TagManager extends \League\Event\AbstractListener
       head.appendChild(s);
     ";
 
-    $tag = "<script type='text/javascript'>" . PHP_EOL. "(function(d, w){".$javaScript."});" . PHP_EOL . "</script>" . PHP_EOL;
+    $tag = "<script type='text/javascript'>" . PHP_EOL. "(function(d, w){".$javaScript."})(document, window);" . PHP_EOL . "</script>" . PHP_EOL;
     $tag .= "<noscript>" . PHP_EOL . join(PHP_EOL, $noscript) . PHP_EOL . "</noscript>";
 
     Yii::app()->controller->marketingTags['admitad-pixel'] = $tag;

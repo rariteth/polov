@@ -16,7 +16,6 @@
  * @mixin PaginationBehavior
  * @mixin WaitIncomingFormBehavior
  * @mixin BuyCheaperFormBehavior
- *
  * @property ProductAssignmentContentBehavior $assignmentContent
  */
 class ProductController extends FController
@@ -109,7 +108,6 @@ class ProductController extends FController
     $this->currentPartition = $modelPartition->id;
     $this->breadcrumbs = array(
       'Бренды' => $this->createUrl('product/categories', ['partition' => $partition]),
-      $modelCategory->name,
     );
 
     $criteria = new CDbCriteria();
@@ -139,6 +137,7 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $model->id);
     $criteria->compare('t.main', 1);
+    $criteria->compare('p.dump', 1);
     $criteria->limit = 20;
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
 
@@ -166,7 +165,6 @@ class ProductController extends FController
 
     $this->breadcrumbs = array(
       $sectionModel->partition->name => array('product/partition', 'partition' => $sectionModel->partition->url),
-      $sectionModel->name,
     );
 
     $this->activeUrl = array(
@@ -262,7 +260,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $typeModel->section->url),
-      $typeModel->name,
     );
 
     $this->activeUrl = array(
@@ -297,7 +294,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $sectionModel->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $sectionModel->url),
-      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -336,7 +332,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $sectionModel->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $sectionModel->url),
       $categoryModel->name => array('product/sectionCategory', 'partition' => $partitionModel->url, 'section' => $sectionModel->url, 'category' => $categoryModel->url),
-      $yearModel->name,
     );
 
     $this->activeUrl = array(
@@ -373,7 +368,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
-      $categoryModel->name,
     );
 
     $this->activeUrl = array(
@@ -388,6 +382,42 @@ class ProductController extends FController
     $criteria->compare('a.category_id', $categoryModel->id);
 
     $this->renderPage(array($categoryModel, $typeModel), $criteria);
+  }
+
+  public function actionCollectionCategory($partition, $category, $collection)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     * @var ProductCollection $collectionModel
+     * @var ProductCategory $categoryModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $categoryModel = ProductCategory::model()->findByUrl($category);
+    $collectionModel = ProductCollection::model()->findByUrl($collection);
+
+    if( $partitionModel->id != $collectionModel->type->section->partition->id )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->currentPartition = $partitionModel->id;
+    $this->currentSection = $collectionModel->type->section;
+
+    $this->breadcrumbs = array(
+      $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
+      $collectionModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
+      $collectionModel->name => array('product/collection', 'partition' => $partitionModel->url, 'collection' => $collectionModel->url),
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+      array('product/section', 'partition' => $partitionModel->url, 'section' => $collectionModel->type->section->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.collection_id', $collectionModel->id);
+    $criteria->compare('a.category_id', $categoryModel->id);
+
+    $this->renderPage(array($categoryModel, $collectionModel), $criteria);
   }
 
   public function actionTypeYear($partition, $type, $year)
@@ -410,7 +440,6 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $typeModel->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $typeModel->url),
-      $yearModel->name,
     );
 
     $this->activeUrl = array(
@@ -446,7 +475,6 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $collectionModel->type->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $collectionModel->type->section->url),
       $collectionModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $collectionModel->type->url),
-      $collectionModel->name,
     );
 
     $this->activeUrl = array(
@@ -586,13 +614,14 @@ class ProductController extends FController
       $partitionModel->name => array('product/partition', 'partition' => $partitionModel->url),
       $productModel->section->name => array('product/section', 'partition' => $partitionModel->url, 'section' => $productModel->section->url),
       $productModel->type->name => array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
-      $productModel->name,
     );
 
     $this->activeUrl = array(
       array('product/partition', 'partition' => $partitionModel->url),
       array('product/type', 'partition' => $partitionModel->url, 'type' => $productModel->type->url),
     );
+
+    $this->getVisited()->collection->add($productModel);
 
     $data = array(
       'model' => $productModel,
@@ -662,7 +691,7 @@ class ProductController extends FController
     )));
   }
 
-  private function renderPage(array $models, CDbCriteria $criteria)
+  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
     Yii::app()->meta->addModels($models);
 
@@ -670,13 +699,13 @@ class ProductController extends FController
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 
-    $data = array(
+    $data = CMap::mergeArray($renderData, [
       'model' => Arr::reset($models),
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
       'left_banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left'),
-    );
+    ]);
 
     if( Yii::app()->request->isAjaxRequest )
     {

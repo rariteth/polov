@@ -23,7 +23,7 @@
           <div class="discount half-m">
             <div class="discount-percent"><?php echo $economy?>%</div>
             <div class="old-price"><?php echo PriceHelper::price($model->getPriceOld(), ' руб.')?></div>
-            <div class="economy">экономия <?php echo PriceHelper::price($model->getPriceOld() - $model->getPrice(), 'руб.')?></div>
+            <div class="economy">скидка <?php echo PriceHelper::price($model->getPriceOld() - $model->getPrice(), 'руб.')?></div>
           </div>
         <?php } ?>
         <div class="group">
@@ -49,9 +49,16 @@
                   <?php foreach($model->getOffers(false) as $offer) { ?>
                     <?php if( empty($offer->getShortName()) ) continue;?>
                     <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size allowedBuy';?>
-                    <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span></span>');?>
+                    <?php $buttonText = '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span>'.(SportivHelper::allowedShowSizeNoticeForOffer($model, $offer) ? '<span class="s19">*</span>' : '').'</span>'?>
+                    <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], $buttonText);?>
                   <?php } ?>
                 </div>
+
+                <?php if( SportivHelper::allowedShowSizeNotice($model) ) {?>
+                  <div class="s12 m20">
+                    <span class="s19 bb">*</span> Ростовка указана ориентировочно,<br>уточняйте размер у менеджера по телефону.
+                  </div>
+                <?php }?>
               <?php }?>
 
               <?php // <div class="s14 mm product-card--active-size"></div> ?>
@@ -94,6 +101,10 @@
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
 
                       <div class="mobile-toggler--body">
+
+                        <?php
+                        // Временно отключена информация о доставе в реигоны refs #38080
+                        if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) { ?>
                         <div class="item">
                           <div class="item--icon">
                             <span><img alt="" src="/i/card-icon-delivery.png"></span>
@@ -119,7 +130,9 @@
                             <?php } ?>
                           </div>
                         </div>
-
+                        <?php
+                          // Временно отключена информация о доставе в реигоны refs #38080
+                          } ?>
                         <?php if( ($model->isBike() && !$model->special_price) || !$model->isBike() ) echo $model->partition->text_delivery_card?>
                         <?php /*
                         <div class="item">

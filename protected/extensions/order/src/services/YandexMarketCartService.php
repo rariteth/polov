@@ -36,10 +36,14 @@ class YandexMarketCartService
     ];
     return $paymentMethods;
   }
+
   public function getDeliveryOptions()
   {
     $deliveryOptions = new DeliveryOptions();
     $product = reset($this->availableItems);
+    $availableOnMainStock = SportivHelper::isRemaindersOnMainStock($product['remainders']);
+    $orderBefore4 = (int) date('H') < 16 ? true : false;
+
     if( $product['delivery']['pickup'] )
     {
       $deliveryOptions->add([
@@ -51,17 +55,26 @@ class YandexMarketCartService
           ['id' => 304278],
         ],
         'dates' => [
-          'fromDate' => date('d-m-Y', strtotime('+1 day')),
+          'fromDate' => $orderBefore4 ? date('d-m-Y') : date('d-m-Y', strtotime('+1 day')),
         ],
       ]);
     }
 
-    $availableOnMainStock = SportivHelper::isRemaindersOnMainStock($product['remainders']);
     $dateRange = new DatesRange();
     if( $availableOnMainStock )
-      $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
+    {
+      if( $orderBefore4 )
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+1 day')));
+      else
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')));
+    }
     else
-      $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')))->setToDate(date('d-m-Y', strtotime('+4 day')));
+    {
+      if( $orderBefore4 )
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+2 day')))->setToDate(date('d-m-Y', strtotime('+4 day')));
+      else
+        $dateRange->setFromDate(date('d-m-Y', strtotime('+3 day')))->setToDate(date('d-m-Y', strtotime('+5 day')));
+    }
 
     $deliveryOptions->add([
       'id' => (string)\OrderDeliveryType::DELIVERY_REGION,
@@ -167,7 +180,7 @@ class YandexMarketCartService
     }, $product['remainders']);
     $delivery['pickup'] = (bool)$isPickup;
     unset($isPickup);
-    $delivery['price'] = SportivHelper::getDeliveryPrice($product['assignment'], $product['price']);
+    $delivery['price'] = SportivHelper::getDeliveryPrice($product['id'], $product['assignment']['partition_id'], $product['price']);
     $product['delivery'] = $delivery;
 
     return $product;

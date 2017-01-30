@@ -34,7 +34,7 @@ abstract class BaseCreateOfferCommand
   {
     $price = (float) $this->get('price');
     $oldprice = (float) $this->get('price_old');
-    return $oldprice > $price ? $oldprice : false;
+    return ($oldprice > $price) && ($price / $oldprice < 0.955) ? $oldprice : false;
   }
 
   public function getCurrencyId()

@@ -49,7 +49,7 @@ class ProductParameterName extends FActiveRecord
 
   const SEX_ID = 79;
 
-  const OFFER_SIZE_ID = 304;
+  const BEST_PRICE_MULTI_DESCRIPTION = 86;
 
   /**
    * @var ProductParameterVariant[]

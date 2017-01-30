@@ -5,29 +5,29 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.components
- *
+
  * @mixin CommonBehavior
  * @mixin SeoBehavior
  * @mixin TextBlockBehavior
  * @mixin FControllerBehavior
- *
+
  * @property Counter[] $counters
  * @property array $copyrights
  * @property array $contacts
  * @property array|string $settings
- *
- * @property FBasket|FCollectionElement[] $basket
- * @property FFavorite|FCollectionElement[] $favorite
- * @property FCompare|FCollectionElement[] $compare
+
+ * @property argilla\collection\FBasket $basket
+ * @property argilla\collection\FFavorite $favorite
+ * @property argilla\collection\FCompare $compare
  * @property FForm $fastOrderForm
  * @property FForm $callbackForm
  * @property FForm $loginPopupForm
- *
+
  * @mixin SeoBehavior
  * @mixin FControllerBehavior
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
- *
+
  * @property PurchaseRentBehavior $purchaseRent
  */
 class FController extends CController
@@ -49,7 +49,10 @@ class FController extends CController
    */
   protected $rememberThisPage;
 
-  protected $canonicalUrl;
+  /**
+   * @var CanonicalUrlManager
+   */
+  protected $canonicalUrlManager;
 
   public function behaviors()
   {
@@ -76,6 +79,8 @@ class FController extends CController
   public function init()
   {
     Yii::app()->setHomeUrl($this->createAbsoluteUrl('index/index'));
+
+    $this->canonicalUrlManager = new CanonicalUrlManager(Yii::app()->urlManager);
   }
 
   public function renderOverride($view, $data = null, $return = false, $processOutput = false)
@@ -157,40 +162,11 @@ class FController extends CController
   }
 
   /**
-   * http://help.yandex.ru/webmaster/?id=1111858#canonical
-   *
-   * @return string
+   * @return CanonicalUrlManager
    */
-  public function getCanonicalUrl()
+  public function getCanonicalUrlManager()
   {
-    if( is_null($this->canonicalUrl) )
-    {
-      $request = Yii::app()->request;
-      $path = Utils::normalizeUrl('/'.CHtml::encode($request->getPathInfo()));
-
-       if( !Yii::app()->errorHandler->error && $path )
-         $path = Yii::app()->urlManager->createPath($path);
-
-      $url = array(
-        'host' => $request->getHostInfo(),
-        'path' => $path,
-        'query' => array(),
-      );
-
-      if( Yii::app()->urlManager->rule )
-        foreach(Yii::app()->urlManager->rule->canonicalParams as $param)
-          if( $value = $request->getParam($param) )
-            $url['query'][$param] = $value;
-
-      $this->canonicalUrl = Utils::buildUrl($url);
-    }
-
-    return $this->canonicalUrl;
-  }
-
-  public function setCanonicalUrl($canonicalUrl)
-  {
-    $this->canonicalUrl = $canonicalUrl;
+    return $this->canonicalUrlManager;
   }
 
   /**

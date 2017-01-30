@@ -107,7 +107,7 @@ class APRT
             var s = d.createElement('script');
             s.type = 'text/javascript';
             s.async = s.defer = true;
-            s.src = '//apypxl.com/ok/'+w.APTRC.aim+'.js?actionpay='+w.APTRC.track+'&apid='+w.APTRC.apid;
+            s.src = '//apypx.com/ok/'+w.APTRC.aim+'.js?actionpay='+w.APTRC.track+'&apid='+w.APTRC.apid;
             if (w.APTRC.price) { s.src += '&price='+w.APTRC.price }
             var p = d[el]('body')[0] || d[el]('head')[0];
             if (p) p.appendChild(s);

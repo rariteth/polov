@@ -46,14 +46,15 @@ class BAction extends BActiveRecord
       'DateFormatBehavior' => array(
         'class' => 'DateFormatBehavior',
         'attribute' => 'timer_until',
-      )
+      ),
+      'FilterListBehavior' => 'backend.modules.filter.components.FilterListBehavior'
     );
   }
 
   public function relations()
   {
     return array(
-      'periods' => array(self::HAS_MANY, 'BActionPeriod', 'action_id'),
+      'periods' => array(self::HAS_MANY, 'BActionPeriod', 'action_id', 'order' => 'position'),
       'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }
@@ -67,9 +68,6 @@ class BAction extends BActiveRecord
       $period = new BActionPeriod();
       $period->create($this->getPrimaryKey());
     }
-
-    $filterManager = new BFilterManager();
-    $filterManager->doAssociationBySourceModel($this, 'BProduct');
   }
 
   public function getPeriod()

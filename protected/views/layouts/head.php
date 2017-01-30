@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="<?php echo Yii::app()->homeUrl?>" />
 
-  <?php echo CHtml::linkTag("canonical", null, Yii::app()->controller->getCanonicalUrl());?>
+  <?php echo CHtml::linkTag("canonical", null, Yii::app()->controller->getCanonicalUrlManager()->getUrl());?>
 
   <!--[if lt IE 9]>
     <script src="js/html5msie/html5shiv-printshiv.js"></script>
@@ -14,16 +14,7 @@
 
   <?php echo CHtml::linkTag("stylesheet", null, Yii::app()->assetManager->publish(GlobalConfig::instance()->rootPath.'/i/style').'/css/st.css');?>
 
-  <!-- Google Tag Manager -->
-  <script type="text/javascript">
-    var dataLayer = [<?php echo Yii::app()->tagmanager->toJson() ?>];
-  </script>
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-54WGKZ');</script>
-  <!-- End Google Tag Manager -->
+  <?php echo Yii::app()->tagmanager->getHeadCode();?>
 
   <script>
     (function() { "use strict";

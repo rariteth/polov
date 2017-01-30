@@ -13,4 +13,9 @@ class BProductTypeController extends BController
   public $name = 'Типы';
 
   public $modelClass = 'BProductType';
+
+  protected function getModelsAllowedForSave()
+  {
+    return ['typeMenu' => 'ProductTypeMenu'];
+  }
 }

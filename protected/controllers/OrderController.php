@@ -20,12 +20,12 @@ class OrderController extends FController
     {
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
-      $this->basket->refresh();
+      $this->basket->collection->refresh();
     }
     else
     {
-      $this->basket->ajaxUrl = Yii::app()->createUrl('order/firstStep');
-      $this->basket->ajaxUpdate(self::CLASS_WRAPPER);
+      $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
+      $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
     $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';
@@ -113,6 +113,24 @@ class OrderController extends FController
 
       echo CJSON::encode(array(
         'status' => 'ok',
+        'callbacks' => [
+          'eventOrderSuccess' => [
+            'order' => [
+              'id' => $order->getId(),
+              'totalSum' => $order->getTotalSum(),
+              'items' => array_reduce($order->getProducts(), function($items, $item) {
+                /** @var \argilla\order\domains\Product $item */
+                $items[] = [
+                  'id' => $item->getId(),
+                  'name' => $item->getName(),
+                  'price' => $item->getPrice(),
+                  'quantity' => $item->getCount(),
+                ];
+                return $items;
+              }, []),
+            ]
+          ],
+        ],
         'redirect' => $this->getSuccessUrl($order),
       ));
 
@@ -157,17 +175,7 @@ class OrderController extends FController
     if(Yii::app()->user->isCallcenterOperator())
       $order->setOperatorId(Yii::app()->user->getId());
 
-    $admitadCookie = Yii::app()->request->cookies['admitad_uid'];
-    if($admitadCookie)
-    {
-      $order->setExternal('admitad', $admitadCookie->value);
-    }
-
-    $actionpayCookie = Yii::app()->request->cookies['actionpay'];
-    if($actionpayCookie)
-    {
-      $order->setExternal('actionpay', $actionpayCookie->value);
-    }
+    $this->changeExternalOrderType($order);
 
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
@@ -192,5 +200,23 @@ class OrderController extends FController
     }
 
     return $this->createAbsoluteUrl('order/thirdStep');
+  }
+
+  private function changeExternalOrderType(\argilla\order\domains\Order $order)
+  {
+    if($admitadCookie = Yii::app()->request->cookies['admitad_uid'])
+    {
+      $order->setExternal('admitad', $admitadCookie->value);
+    }
+
+    if($actionpayCookie = Yii::app()->request->cookies['actionpay'])
+    {
+      $order->setExternal('actionpay', $actionpayCookie->value);
+    }
+
+    if($advertiseCookie = Yii::app()->request->cookies['advertiseUid'])
+    {
+      $order->setExternal('advertise', $advertiseCookie->value);
+    }
   }
 }

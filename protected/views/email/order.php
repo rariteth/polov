@@ -52,6 +52,14 @@
     </div>
   <?php }?>
 
+  <div style="margin-bottom: 10px">
+    <img src="<?php echo $host?>/i/email/action.jpg" alt="" width="100%" />
+  </div>
+
+  <div style="font-size: 12px; margin-bottom: 20px">
+    Скидка действует от указанной цены на сайте. Не распространяется на товары с ярлыком "Специальная цена" и уцененные товары.
+  </div>
+
   <?php if( $creditUrlList = CreditSystem::getUrlList($order->getId()) ) {?>
     <div style="text-align: center; font-weight: bold; padding-bottom: 20px; font-size: 16px; line-height: 1.2; padding-top: 20px">
       Оформить кредит через систему:

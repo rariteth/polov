@@ -51,7 +51,7 @@ class DeliveryController extends FController
     $from = City::create(null, 'Москва');
     $to = City::create(null, Yii::app()->location->getName());
     $packageCollection = [];
-    foreach($this->basket as $item)
+    foreach($this->basket->collection->getIterator() as $item)
     {
       $packageCollection[] = $item instanceof ProductOffer ? $this->createPackageFromOffer($item) : $this->createPackageFromProduct($item);
     }

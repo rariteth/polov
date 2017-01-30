@@ -79,7 +79,11 @@ class SyncOrdersCommand extends CConsoleCommand
     $dateFrom->modify('-3 day');
     $response = $this->wikimartClient->methodGetOrderList(100, 1, WikimartClient::STATUS_OPENED, $dateFrom);
     if( $response->getHttpCode() !== 200 )
-      throw new CException('Не удалось получить данные от Wikimart - '.$response->getError());
+    {
+      $errorMessage = 'Не удалось получить данные от Wikimart - '.$response->getError();
+      $this->logger->error($errorMessage);
+      throw new CException($errorMessage);
+    }
     $data = $response->getData();
     $applyOrders = $data->orders;
 

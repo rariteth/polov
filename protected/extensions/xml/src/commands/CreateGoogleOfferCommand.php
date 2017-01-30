@@ -37,7 +37,7 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
       'price' => $offer['price'],
       'price_old' => $offer['price_old'],
       'name' => !empty($offer['name']) ? $offer['name'] : empty($product['name_site']) ? $product['name'] : $product['name_site'],
-      'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
+      'content' => empty($offer['content']) ? $product['notice'] : $offer['content'],
       'articul' => empty($offer['articul']) ? $product['articul'] : $offer['articul'],
     ];
 
@@ -48,6 +48,8 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
     $parameters = Arr::getValue($storage, ['parameters', $product['id']], []);
 
     $command = new static($data, $assignments, $images, $remainders, $offerParameters, $parameters);
+    if(empty($command->getPrice()))
+      return false;
 
     $element = new BaseOfferXmlElement();
     $element->setName('entry');
@@ -62,6 +64,7 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
     $element->setProperty('g:brand', $command->getVendor());
     $element->setProperty('g:mpn', $command->getVendorCode());
     $element->setProperty('g:availability', $command->getAvailable());
+    $element->setProperty('g:condition', 'Новый');
 
     return $element;
   }

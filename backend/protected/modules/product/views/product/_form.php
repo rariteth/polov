@@ -177,12 +177,12 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php $this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>
+  <?php //$this->renderPartial('_tags', array('model' => $model, 'form' => $form)); ?>
 
   </tbody>
 </table>
 
-<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form, 'hideParametersContent' => [86]));?>
+<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

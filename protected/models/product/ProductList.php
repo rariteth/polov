@@ -37,6 +37,7 @@ class ProductList extends BaseList
   {
     $this->criteria->compare('t.visible', 1);
     $this->criteria->addCondition('t.parent IS NULL');
+
     ProductAssignment::model()->addAssignmentCondition($this->criteria);
 
     $prefix = $this->getTablePrefix();
@@ -156,6 +157,8 @@ class ProductList extends BaseList
 
     $groupedOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
+    $this->setOfferParameters($offers);
+
     /**
      * @var Product $product
      */
@@ -163,10 +166,8 @@ class ProductList extends BaseList
     {
       $productOffers = Arr::get($groupedOffers, $product->id, array());
       $product->setOffers($productOffers);
-      $product->setRemainderList($remainderManager->createRemainderListByOffers($productOffers));
+      $product->setRemainderList($remainderManager->createRemainderListByOffers($product->getOffers(false)));
     }
-
-    $this->setOfferParameters($offers);
   }
 
   /**
@@ -180,7 +181,11 @@ class ProductList extends BaseList
      * @var ProductOffer $offer
      */
     foreach($parameters as $value)
+    {
       if( $offer = Arr::get($offers, $value['offer_id']) )
+      {
         $offer->addParameter($value);
+      }
+    }
   }
 }

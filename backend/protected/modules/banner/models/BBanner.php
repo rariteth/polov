@@ -57,7 +57,7 @@ class BBanner extends BActiveRecord
   public function relations()
   {
     return array(
-      'periods' => array(self::HAS_MANY, 'BBannerPeriod', 'banner_id'),
+      'periods' => array(self::HAS_MANY, 'BBannerPeriod', 'banner_id', 'order' => 'position'),
     );
   }
 

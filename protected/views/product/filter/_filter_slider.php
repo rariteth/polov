@@ -54,6 +54,8 @@
           easing: easing,
           ranges :  <?php echo json_encode($element)?>,
           tooltipDelay : 30000,
+          applyImmediately: true,
+          submitImmediately: true,
           controls : {
             hiddenInput    : '#filter-'+key+'-input',
             minInput       : '#filter-'+key+'-min',

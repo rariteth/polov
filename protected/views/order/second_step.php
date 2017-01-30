@@ -155,8 +155,8 @@
       //creditBuyOnCredit: 4, //КупиВКредит
       //creditRussianStandard: 5, //Онлайн кредит "Русский Стандарт"
       //creditDirect: 7, //Онлайн кредит "Директ Кредит"
-      eMany: 12 //Электронные деньги
-      credit: 18 //Купи
+      eMany: 12, //Электронные деньги
+      credit: 18 //Кредит
     };
 
     var radioBlockContainer = 'div';

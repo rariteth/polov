@@ -14,20 +14,6 @@ return array(
       'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),
     ),
 
-    'delivery_type_item_id' => array(
-      'type' => 'FormInputWidget',
-      'visible' => true,
-      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
-
-      'coreType' => 'radiolist',
-      'options' => [
-        'template' => '<div class="radio-field">{input}{label}{childrenForm}</div>',
-        'attributeValue' => 'id',
-        'attributeLabel' => 'label'
-      ],
-      'elementItems' => OrderDeliveryType::model()->regionScope()->findAll(),
-    ),
-
     'address' => array(
       'type' => 'text',
       'required' => true
@@ -39,7 +25,7 @@ return array(
       'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
     ),
 
-/*    'rememberAddress' => array(
+/*  'rememberAddress' => array(
       'label' => Yii::t('template', 'Адрес доставки'),
       'type' => 'dropdownlist',
     ),

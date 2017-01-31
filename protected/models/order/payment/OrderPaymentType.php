@@ -11,6 +11,7 @@
  * Class OrderPaymentType
  * @method static OrderPaymentType model(string $className = __CLASS__)
  * @property int $id
+ * @property integer $parent_id
  * @property string $name
  * @property int $position
  * @property string $notice
@@ -79,38 +80,44 @@ class OrderPaymentType extends FActiveRecord
   public function getTypesByBasketContent()
   {
     $criteria = new CDbCriteria();
+    $criteria->compare('parent_id', 0);
 
+    $this->checkRussianStandard($criteria);
+
+    return $this->findAll($criteria);
+  }
+
+  /**
+   * @param null|FOrderForm $sender
+   *
+   * @return string
+   */
+  public function getChildForm($sender = null)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('parent_id', $this->id);
+    $this->checkRussianStandard($criteria);
+
+    if( !($childrenItems = $this->findAll($criteria)) )
+      return '';
+
+    $paymentForm = $sender->getPaymentForm();
+    $formSessionStorage = new FormSessionStore($paymentForm->formName);
+    $data = $formSessionStorage->getDataByModel($paymentForm->getModel());
+    $selected = Arr::get(Arr::get($data, 'payment_type_id', []), $this->id);
+
+    $name = 'OrderPayment[payment_type_id]'.'['.$this->id.']';
+    $output = CHtml::radioButtonList($name, $selected, CHtml::listData($childrenItems, 'id', 'name'));
+
+    return $output;
+  }
+
+  protected function checkRussianStandard(CDbCriteria $criteria)
+  {
     if( $controller = Yii::app()->controller )
     {
       if( $controller->basket->hasSpecialProducts() )
         $criteria->compare('id', '<>'.self::RUSSIAN_STANDARD);
     }
-
-    return $this->findAll($criteria);
-  }
-
-  public function getChildrenForm()
-  {
-    $output = '';
-
-    if( empty($this->childrenItems) )
-      return $output;
-
-    $e = CHtml::activeName($this, 'id');
-    $output .= '<div class="children-form" data-parent="'.$this->id.'">';
-    $output .= Yii::app()->controller->widget('FormInputWidget', [
-      'attribute' => 'order_delivery_type_id',
-      'model' => $this,
-      'coreType' => 'radiolist',
-      'options' => [
-        'template' => '<div class="radio-field">{input}{label}</div>',
-        'attributeValue' => 'id',
-        'attributeLabel' => 'name'
-      ],
-      'elementItems' => $this->childrenItems,
-    ], true);
-    $output .= '</div>';
-
-    return $output;
   }
 }

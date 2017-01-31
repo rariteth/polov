@@ -9,6 +9,7 @@
  * @method static BOrderPaymentType model(string $className = __CLASS__)
  *
  * @property int $id
+ * @property integer $parent_id
  * @property string $name
  * @property int $position
  * @property string $notice
@@ -32,7 +33,7 @@ class BOrderPaymentType extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('notice, hint, position, visible', 'safe'),
+      array('notice, hint, position, visible, parent_id', 'safe'),
       array('1c_id, 1c_name', 'safe')
     );
   }
@@ -46,7 +47,10 @@ class BOrderPaymentType extends BActiveRecord
 
   public function attributeLabels()
   {
-    return CMap::mergeArray(parent::attributeLabels(), ['hint' => 'Подсказка']);
+    return CMap::mergeArray(parent::attributeLabels(), [
+      'hint' => 'Подсказка',
+      'payment_id' => 'Родитель'
+    ]);
   }
 
   /**

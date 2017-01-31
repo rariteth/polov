@@ -27,25 +27,37 @@ class OrderPayment extends FActiveRecord
 
   public function behaviors()
   {
-    return array(
+    return [
       'paymentBehavior' => 'frontend.models.order.behaviors.AssistPaymentBehavior',
-    );
+    ];
   }
 
   public function rules()
   {
-    return array(
-      //array('payment_type_id', 'required'),
-      array('payment_type_id, system_payment_type_id', 'safe'),
-    );
+    return [
+      //['payment_type_id', 'required'],
+      ['payment_type_id, system_payment_type_id', 'safe'],
+    ];
+  }
+
+
+  public function beforeValidate()
+  {
+    if( $childValue = Arr::get(Yii::app()->request->getParam(get_class($this), []), 'payment_type_id') )
+    {
+      if( is_array($childValue) )
+        $this->payment_type_id = reset($childValue);
+    }
+
+    return parent::beforeValidate();
   }
 
   public function relations()
   {
-    return array(
+    return [
       'paymentType' => array(self::BELONGS_TO, 'OrderPaymentType', 'payment_type_id'),
       'systemPaymentType' => array(self::BELONGS_TO, 'PlatronPaymentType', 'system_payment_type_id'),
-    );
+    ];
   }
 
   public function isCredit()
@@ -66,10 +78,10 @@ class OrderPayment extends FActiveRecord
 
   public function attributeLabels()
   {
-    return CMap::mergeArray(parent::attributeLabels(), array(
+    return CMap::mergeArray(parent::attributeLabels(), [
       'payment_type_id' => 'Метод оплаты',
       'system_payment_type_id' => ''
-    ));
+    ]);
   }
 
   public function isPayed()

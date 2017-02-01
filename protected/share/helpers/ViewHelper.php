@@ -379,14 +379,14 @@ class ViewHelper
 
     if( $typeModel->show_collection_menu )
     {
-      Yii::app()->controller->renderPartial('section/_type_menu', [
+      Yii::app()->controller->renderPartial('menu/_type_menu', [
         'typeMenu' => Yii::app()->controller->getMenuBuilder()->getCollectionMenu($typeModel->id),
         'typeId' => $model instanceof ProductCollection ? $model->id : null
       ]);
     }
     else
     {
-      Yii::app()->controller->renderPartial('section/_type_menu', [
+      Yii::app()->controller->renderPartial('menu/_type_menu', [
         'typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id),
         'typeId' => $typeModel->id
       ]);
@@ -394,8 +394,28 @@ class ViewHelper
 
     if( $menu = Yii::app()->controller->getMenuBuilder()->getTypeSubMenu($typeModel->id) )
     {
-      Yii::app()->controller->renderPartial('_tag_nav', ['customTypeMenu' => $menu]);
+      Yii::app()->controller->renderPartial('menu/_tag_nav', ['customTypeMenu' => $menu]);
     }
+  }
+
+  /**
+   * @param ProductCategory $model
+   */
+  public static function showCategoryNavigation($model = null)
+  {
+    if( empty($model) )
+      return;
+
+    if( !($model instanceof ProductCategory) )
+      return;
+
+    $menu = Yii::app()->controller->getMenuBuilder()->getCategoryTypeMenu(Yii::app()->controller->getCurrentPartition(), $model->id);
+
+    Yii::app()->controller->renderPartial('menu/_type_menu', [
+      'typeMenu' => $menu,
+      'typeId' => null
+    ]);
+    //Yii::app()->controller->renderPartial('menu/_category_menu', ['menu' => $menu]);
   }
 
   /**

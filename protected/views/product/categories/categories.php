@@ -16,7 +16,7 @@
 <div class="wrapper">
   <div class="group level-1-paddings">
 
-    <?php $this->renderPartial('categories/_categories_menu', $_data_);?>
+    <?php $this->renderPartial('menu/_categories_menu', $_data_);?>
 
     <div class="group">
       <div class="h2 bb normal-m">Все бренды</div>

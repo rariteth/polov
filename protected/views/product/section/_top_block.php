@@ -13,7 +13,7 @@
 ?>
 <?php if( $model->id == ProductSection::BIKES_ID ) {?>
 
-  <?php $this->renderPartial('section/_type_menu', array('typeMenu' => $typeMenu));?>
+  <?php $this->renderPartial('menu/_type_menu', array('typeMenu' => $typeMenu));?>
 
   <div class="wrapper half-m">
     <div class="selection-group">

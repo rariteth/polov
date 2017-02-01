@@ -379,6 +379,35 @@ class MenuBuilder
     return $menu;
   }
 
+  public function getCategoryTypeMenu($partitionId, $categoryId)
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = array();
+    $assignments = $this->getAssignments();
+
+    foreach($assignments as $item)
+    {
+      if( $item['partition_id'] != $partitionId )
+        continue;
+
+      if( $item['category_id'] != $categoryId )
+        continue;
+
+      if( !isset($menu[$item['type_id']]) )
+      {
+        $menu[$item['type_id']] = $this->buildCategoryTypeItem($item);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
   public function createTagMenu(&$productIcons, $partition, $selectionTags)
   {
     $menu = $this->createFirstPartMenu($productIcons, $partition);

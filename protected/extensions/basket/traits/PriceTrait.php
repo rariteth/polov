@@ -11,6 +11,13 @@ use \PriceHelper;
 
 trait PriceTrait
 {
+  public function hasDiscount()
+  {
+    $price = (int) $this->getPrice();
+    $priceOld = (int) $this->getPriceOld();
+    return $priceOld > $price ? true : false;
+  }
+
   public function getPrice()
   {
     return floatval($this->getAttribute('price'));

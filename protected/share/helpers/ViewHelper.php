@@ -377,11 +377,24 @@ class ViewHelper
     else
       return;
 
-    Yii::app()->controller->renderPartial('section/_type_menu', array('typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id), 'typeId' => $typeModel->id));
+    if( $typeModel->show_collection_menu )
+    {
+      Yii::app()->controller->renderPartial('section/_type_menu', [
+        'typeMenu' => Yii::app()->controller->getMenuBuilder()->getCollectionMenu($typeModel->id),
+        'typeId' => $model instanceof ProductCollection ? $model->id : null
+      ]);
+    }
+    else
+    {
+      Yii::app()->controller->renderPartial('section/_type_menu', [
+        'typeMenu' => Yii::app()->controller->getMenuBuilder()->getTypeMenu($typeModel->section->id),
+        'typeId' => $typeModel->id
+      ]);
+    }
 
     if( $menu = Yii::app()->controller->getMenuBuilder()->getTypeSubMenu($typeModel->id) )
     {
-      Yii::app()->controller->renderPartial('_tag_nav', array('customTypeMenu' => $menu,));
+      Yii::app()->controller->renderPartial('_tag_nav', ['customTypeMenu' => $menu]);
     }
   }
 

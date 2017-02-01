@@ -13,6 +13,7 @@
  * @property string  $notice
  * @property string  $filter_notice
  * @property integer $icon_frame
+ * @property integer $show_collection_menu
  *
  * @property ProductSection $section
  * @property FActiveImage $image

@@ -46,6 +46,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     ]) ?>
   <?php } ?>
 
+  <?php echo $form->checkBoxRow($model, 'show_collection_menu');?>
+
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
 </tbody>

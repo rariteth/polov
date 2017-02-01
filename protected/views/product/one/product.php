@@ -19,6 +19,7 @@
 
 <div class="wrapper level-1-paddings">
   <div class="product-card normal-m">
+    <?php $this->renderPartial('one/_schemaOrg', ['model' => $model]) ?>
     <div class="product-card--image-block js-gallery">
       <div class="group half-m">
         <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 uppercase medium half-m'))?>

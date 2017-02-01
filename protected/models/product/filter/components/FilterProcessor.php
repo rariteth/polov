@@ -55,73 +55,56 @@ class FilterProcessor extends CComponent
 
   public function init()
   {
-    foreach($this->getMergedSelectedData() as $values)
-    {
-      $selectedIds = !isset($selectedIds) ? $values : array_intersect($selectedIds, $values);
-    }
-
-    $this->selectedIds = !isset($selectedIds) ? array() : $selectedIds;
+    $this->selectedIds = $this->findSelectedIdList();
   }
 
   /**
    * @param string $elementId
    * @param string $itemId
-   * @param integer $productId
    *
    * @return mixed|string
    */
-  public function prepare($elementId, $itemId, $productId)
+  public function prepare($elementId, $itemId)
   {
     $itemId = $this->prepareValue($elementId, $itemId);
-    $this->collectSelectedData($elementId, $itemId, $productId);
-
     return $itemId;
   }
 
   /**
    * @param string $elementId
-   *
-   * @return array
    */
   public function setSelectedMask($elementId)
   {
     $selectedDataMask = $this->selectedData;
     unset($selectedDataMask[$elementId]);
-
     $this->mask = $selectedDataMask;
+  }
+
+  public function getSelectedData()
+  {
+    return $this->selectedData;
   }
 
   /**
    * @param $elementId
    * @param $itemId
-   * @param array $productIds
+   * @param array $currentItemIdList
    *
    * @return int
    */
-  public function getAmount($elementId, $itemId, $productIds)
+  public function calcAmount($elementId, $itemId, $currentItemIdList)
   {
-    $amount = 0;
-    $mergedMask = $this->getMergedMask($elementId, $itemId, $productIds);
-
-    if( $mergedMask !== null )
+    if( !$this->isSelected($elementId) || $this->isSelected($elementId, $itemId) )
     {
-      if( !$this->isSelected($elementId) || $this->isSelected($elementId, $itemId) )
-      {
-        $notCountedIds = $this->selectedIds;
-      }
-      else
-      {
-        $notCountedIds = $mergedMask;
-      }
-
-      if( !empty($notCountedIds) )
-      {
-        $amount = count(array_intersect($productIds, $notCountedIds));
-      }
-      else
-      {
-        $amount = count($productIds);
-      }
+      $amount = $this->calcSelectedItemAndUnselectedElement($elementId, $itemId, $currentItemIdList);
+    }
+    else if( $this->isSelected($elementId)  )
+    {
+      $amount = $this->calcSelectedElementAndUnselectedItem($elementId, $itemId, $currentItemIdList);
+    }
+    else
+    {
+      return null;
     }
 
     return $amount;
@@ -132,7 +115,7 @@ class FilterProcessor extends CComponent
    * @param $itemId
    * @param $productId
    */
-  private function collectSelectedData($elementId, $itemId, $productId)
+  public function collectSelectedData($elementId, $itemId, $productId)
   {
     if( !$this->isSelected($elementId) && $this->state->isSelected($elementId) )
     {
@@ -143,6 +126,49 @@ class FilterProcessor extends CComponent
     {
       $this->selectedData[$elementId][$itemId][] = $productId;
     }
+  }
+
+  protected function calcSelectedItemAndUnselectedElement($elementId, $itemId, $currentItemIdList)
+  {
+    if( !$this->isSelected($elementId) )
+    {
+      $notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
+      //$notCountedIds = $this->getMergedMaskUnselected($elementId, $itemId, $currentItemIdList);
+    }
+    else
+    {
+      $notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
+    }
+
+    if( $notCountedIds !== null )
+    {
+      return $this->getAmount($this->selectedIds, $currentItemIdList);
+    }
+
+    return 0;
+  }
+
+  protected function calcSelectedElementAndUnselectedItem($elementId, $itemId, $currentItemIdList)
+  {
+    $notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
+    //$notCountedIds = $this->getMergedMaskUnselected($elementId, $itemId, $currentItemIdList);
+
+    if( $notCountedIds !== null )
+    {
+      return $this->getAmount($notCountedIds, $currentItemIdList);
+    }
+
+    return 0;
+  }
+
+  protected function getAmount($notCountedIds, $currentItemIdList)
+  {
+    if( !empty($notCountedIds) )
+    {
+      return count(array_intersect($currentItemIdList, $notCountedIds));
+    }
+
+    return count($currentItemIdList);
   }
 
   /**
@@ -185,12 +211,54 @@ class FilterProcessor extends CComponent
         else
         {
           $this->correctSelectedIds($elementId, $itemId, $productIds);
+
           return null;
         }
       }
     }
 
     return isset($merged) ? $merged : array();
+  }
+
+  /**
+   * @param $elementId
+   * @param $itemId
+   * @param array $productIds
+   *
+   * @return array
+   */
+  private function getMergedMaskUnselected($elementId, $itemId, $productIds)
+  {
+    foreach($this->mask as $selectedItems)
+    {
+      foreach($selectedItems as $selectedProductIds)
+      {
+        if( !isset($selectedIntersection) )
+        {
+          $selectedIntersection = $selectedProductIds;
+        }
+        else
+        {
+          $selectedIntersection = array_intersect($selectedIntersection, $selectedProductIds);
+        }
+      }
+
+      if( !isset($intersection) )
+      {
+        $intersection = $selectedIntersection;
+      }
+      else
+      {
+        $intersection = array_intersect($intersection, $selectedIntersection);
+      }
+    }
+
+    if( isset($intersection) && empty(array_intersect($intersection, $productIds)) )
+    {
+      return null;
+    }
+
+    return isset($intersection) ? $intersection : array();
   }
 
   /**
@@ -245,5 +313,18 @@ class FilterProcessor extends CComponent
     }
 
     return $value;
+  }
+
+  /**
+   * @return array
+   */
+  private function findSelectedIdList()
+  {
+    foreach($this->getMergedSelectedData() as $values)
+    {
+      $selectedIds = !isset($selectedIds) ? $values : array_intersect($selectedIds, $values);
+    }
+
+    return !isset($selectedIds) ? array() : $selectedIds;
   }
 }

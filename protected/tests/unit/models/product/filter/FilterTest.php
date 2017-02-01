@@ -28,34 +28,32 @@ class FilterTest extends CDbTestCase
 
     $this->filter = new Filter('filter', false);
 
-    $this->filter->createElement(array(
-      'id' => 'category_id',
-      'itemLabels' => array(
-        8 => 'Yedoo',
-        9 => 'Puky'
-      )
-    ));
+    $category = new FilterElementCheckbox();
+    $category->id = 'category_id';
+    $category->label = 'Категория';
+    $category->itemLabels = [
+      8 => 'Yedoo',
+      9 => 'Puky'
+    ];
+    $this->filter->addElement($category);
 
-    $this->filter->createElement(array(
-      'id' => '1',
-      'itemLabels' => array(
-        1 => 'красный',
-      )
-    ));
+    $color = new FilterElementCheckbox();
+    $color->id = 1;
+    $color->itemLabels = [1 => 'красный'];
+    $this->filter->addElement($color);
 
-    $this->filter->createElement(array(
-      'id' => 'price',
-      'type' => 'range',
-      'ranges' => array(
-        array(0, 5000),
-        array(5001, 15000),
-      )
-    ));
+    $price = new FilterElementRange();
+    $price->id = 'price';
+    $price->setRanges([
+      [0, 5000],
+      [5001, 15000]
+    ]);
+    $this->filter->addElement($price);
 
-    $this->filter->createElement(array(
-      'id' => 'price_old',
-      'type' => 'slider',
-    ));
+    $priceOld = new FilterElementSlider();
+    $priceOld->id = 'price_old';
+
+    $this->filter->addElement($priceOld);
   }
 
   public function testApply()
@@ -100,6 +98,13 @@ class FilterTest extends CDbTestCase
 
     $this->assertRegExp($this->getPatternCheckInCondition(22), $criteria->condition);
     $this->assertRegExp($this->getPatternCheckInCondition(23), $criteria->condition);
+  }
+
+  public function testApplyWithSelectedDifferentElementValues()
+  {
+    $this->filter->getState()->setState(array('category_id' => array(8), 1 => 1));
+    $criteria = $this->filter->apply(new CDbCriteria());
+    //$this->assertRegExp($this->getPatternCheckInCondition(22), $criteria->condition);
   }
 
   public function testUnselectedItemsCount()

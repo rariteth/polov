@@ -1,4 +1,6 @@
 <?php
+Yii::import('frontend.models.product.filter.components.*');
+
 class FacetedDataProcessorTest extends CTestCase
 {
   /**
@@ -37,9 +39,9 @@ class FacetedDataProcessorTest extends CTestCase
     $selectedData = new FilterProcessor($this->state, array());
     $processor = new FacetedDataProcessor($selectedData);
 
-    $processor->prepare('category', 1, 1);
-    $processor->prepare('category', 1, 2);
-    $processor->prepare('category', 1, 3);
+    $processor->collect('category', 1, 1);
+    $processor->collect('category', 1, 2);
+    $processor->collect('category', 1, 3);
 
     $processor->getFilteredIds($selectedData);
     $amountItems = $processor->getAmounts();

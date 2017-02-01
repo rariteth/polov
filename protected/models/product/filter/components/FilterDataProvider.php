@@ -53,7 +53,7 @@ class FilterDataProvider
    */
   public function getFilteredCriteria()
   {
-    $this->fetchData();
+    $this->fill();
 
     $criteria = new CDbCriteria();
     SqlHelper::setFastInCondition($criteria, 't.id', $this->filteredIds, SqlHelper::INT_TYPE);
@@ -66,7 +66,7 @@ class FilterDataProvider
    */
   public function getAmounts()
   {
-    $this->fetchData();
+    $this->fill();
 
     return $this->amounts;
   }
@@ -76,13 +76,14 @@ class FilterDataProvider
     return count($this->filteredIds);
   }
 
-  private function fetchData()
+  private function fill()
   {
     if( $this->amounts === null )
     {
-      foreach($this->getFacetedData() as $data)
+      $facets = $this->getFacetedData();
+      foreach($facets as $facet)
       {
-        $this->amountCounter->prepare($data['param_id'], $data['value'], $data['product_id']);
+        $this->amountCounter->collect($facet['param_id'], $facet['value'], $facet['product_id']);
       }
 
       $this->filteredIds = $this->amountCounter->getFilteredIds();

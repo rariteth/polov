@@ -11,11 +11,6 @@ class FacetedDataProcessor
   /**
    * @var array
    */
-  private $amounts;
-
-  /**
-   * @var array
-   */
   private $facetedData = array();
 
   /**
@@ -28,22 +23,25 @@ class FacetedDataProcessor
    */
   private $processor;
 
+  private $filterAmount;
+
   public function __construct(FilterProcessor $processor)
   {
     $this->processor = $processor;
+    $this->filterAmount = new FilterAmount();
+    //$this->filterTools = new FilterTools($processor);
   }
 
   /**
    * @param integer $elementId
    * @param integer $itemId
    * @param $productId
-   *
-   * @return integer
    */
-  public function prepare($elementId, $itemId, $productId)
+  public function collect($elementId, $itemId, $productId)
   {
-    $itemId = $this->processor->prepare($elementId, $itemId, $productId);
-    $this->increaseAmount($elementId, $itemId);
+    $itemId = $this->processor->prepare($elementId, $itemId);
+    $this->processor->collectSelectedData($elementId, $itemId, $productId);
+    $this->filterAmount->increaseDefaultAmount($elementId, $itemId);
 
     $this->totalIds[$productId] = $productId;
     $this->facetedData[$elementId][$itemId][] = $productId;
@@ -67,7 +65,7 @@ class FacetedDataProcessor
    */
   public function getAmounts()
   {
-    return $this->amounts;
+    return $this->filterAmount->getAmounts();
   }
 
   private function process()
@@ -78,39 +76,11 @@ class FacetedDataProcessor
     {
       $this->processor->setSelectedMask($elementId);
 
-      foreach($items as $itemId => $productIds)
+      foreach($items as $itemId => $idList)
       {
-        $amount = $this->processor->getAmount($elementId, $itemId, $productIds);
-        $this->setAmount($elementId, $itemId, $amount);
+        $amount = $this->processor->calcAmount($elementId, $itemId, $idList);
+        $this->filterAmount->setReplaceAmount($elementId, $itemId, $amount);
       }
-    }
-  }
-
-  /**
-   * @param $elementId
-   * @param $itemId
-   */
-  private function increaseAmount($elementId, $itemId)
-  {
-    if( !isset($this->amounts[$elementId]) )
-      $this->amounts[$elementId] = array();
-
-    if( !isset($this->amounts[$elementId][$itemId]) )
-      $this->amounts[$elementId][$itemId] = 0;
-
-    $this->amounts[$elementId][$itemId]++;
-  }
-
-  /**
-   * @param string $elementId
-   * @param string $itemId
-   * @param integer $amount
-   */
-  private function setAmount($elementId, $itemId, $amount)
-  {
-    if( isset($this->amounts[$elementId][$itemId]) )
-    {
-      $this->amounts[$elementId][$itemId] = $amount;
     }
   }
 }

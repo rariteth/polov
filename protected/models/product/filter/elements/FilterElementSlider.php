@@ -114,7 +114,7 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
   /**
    * @return array
    */
-  protected function getRanges()
+  public function getRanges()
   {
     if( !isset($this->ranges) )
     {

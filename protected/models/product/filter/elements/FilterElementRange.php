@@ -74,7 +74,7 @@ class FilterElementRange extends FilterElement
   /**
    * @param $ranges
    */
-  protected function setRanges($ranges)
+  public function setRanges($ranges)
   {
     $this->ranges = $ranges;
   }
@@ -82,7 +82,7 @@ class FilterElementRange extends FilterElement
   /**
    * @return array
    */
-  protected function getRanges()
+  public function getRanges()
   {
     return $this->ranges;
   }
@@ -98,7 +98,7 @@ class FilterElementRange extends FilterElement
    *
    * @return mixed
    */
-  protected function getRange($value, $default)
+  public function getRange($value, $default)
   {
     foreach($this->getRanges() as $range)
     {

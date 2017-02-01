@@ -40,7 +40,7 @@
   </div>
 
   <div class="product--price-block half-m">
-    <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+    <?php if( $data->hasDiscount() ) { ?>
       <div class="old-price">
         <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
       </div>

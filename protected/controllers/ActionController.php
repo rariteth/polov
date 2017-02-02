@@ -26,8 +26,13 @@ class ActionController extends FController
       array('product/partition', 'partition' => $model->url),
     );
 
+    $actions = Action::model()->active()->partition($model->id)->findAll();
+
+    if( empty($actions) )
+      throw new Http404Exception();
+
     $this->render('index', array(
-      'actions' => Action::model()->active()->partition($model->id)->findAll(),
+      'actions' => $actions,
     ));
   }
 

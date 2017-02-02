@@ -415,7 +415,6 @@ class ViewHelper
       'typeMenu' => $menu,
       'typeId' => null
     ]);
-    //Yii::app()->controller->renderPartial('menu/_category_menu', ['menu' => $menu]);
   }
 
   /**

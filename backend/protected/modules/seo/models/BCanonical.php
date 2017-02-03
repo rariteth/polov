@@ -32,7 +32,7 @@ class BCanonical extends Canonical
 
   public function beforeValidate()
   {
-    if( !preg_match('/^#.*#$/', $this->url_mask) )
+    if( !$this->regular_expression )
       $this->url_mask = Utils::getRelativeUrl($this->url_mask);
 
     $this->canonical = Utils::getRelativeUrl('/'.ltrim($this->canonical, '/'));

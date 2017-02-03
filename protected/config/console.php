@@ -56,7 +56,7 @@ $config = array(
 
 $config['commandMap'] = array(
   'migrate' => array(
-    'class' => 'system.cli.commands.MigrateCommand',
+    'class' => 'frontend.commands.components.SMigrateCommand',
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
   ),
   'cackle' => array(

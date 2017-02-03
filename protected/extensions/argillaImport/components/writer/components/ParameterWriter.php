@@ -174,7 +174,7 @@ class ParameterWriter extends AbstractLogClass
         'sync_id' => $paramContainer->getVariantSyncId()
       ];
 
-      if( $data =$this->dao->getVariantByAttributes($attributes, true))
+      if( $data = $this->dao->getVariantByAttributes($attributes, true))
         return $data;
     }
 
@@ -230,7 +230,6 @@ class ParameterWriter extends AbstractLogClass
     }
     else
     {
-      $e = 4 ;
       $data['variant_id'] = $paramContainer->getVariantId();
       $data['value'] = null;
     }

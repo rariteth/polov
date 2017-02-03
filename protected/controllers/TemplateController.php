@@ -97,7 +97,9 @@ class TemplateController extends FController
       $data['phones'] = $contact->getFields('phones');
       $data['phone'] = Arr::get($data['phones'], 0, '');
     }
-    $data['model'] = Order::model()->findByPk(2);
+    $repository = new \argilla\order\repository\OrderRepository();
+    $data['model'] = $repository->getOrderById(2);
+    $data['order'] = $data['model'];
 
     $content = $this->renderPartial('frontend.views.email.order', $data, true);
     $this->renderPartial('frontend.views.email.layouts.main', CMap::mergeArray($data, array('content' => $content)), false, true);

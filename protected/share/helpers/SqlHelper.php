@@ -30,4 +30,22 @@ class SqlHelper
     $condition = !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
     $criteria->addCondition($condition);
   }
+
+  public static function getCacheKeyByCriteria(CDbCriteria $criteria)
+  {
+    $data = $criteria->toArray();
+
+    $counter = 0;
+    $newKeys = [];
+    $replaceArray = [];
+    foreach($data['params'] as $key => $value)
+    {
+      $newKeys[$counter] = $value;
+      $replaceArray[$key] = $counter;
+    }
+    $data['condition'] = strtr($data['condition'], $replaceArray);
+    $data['params'] = $newKeys;
+
+    return serialize($data);
+  }
 }

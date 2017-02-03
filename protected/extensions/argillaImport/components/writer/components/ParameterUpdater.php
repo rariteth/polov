@@ -24,7 +24,7 @@ class ParameterUpdater extends ParameterWriter
     $criteria = new CDbCriteria();
     $criteria->addInCondition($this->parentIdField, $idList);
 
-    $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria, true), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
+    $parametersGropedByParent = Arr::indexBy($this->dao->getParametersByCriteria($criteria), $this->parentIdField, Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $this->legacyParameters = array();
 
     foreach($parametersGropedByParent as $parentId => $group)

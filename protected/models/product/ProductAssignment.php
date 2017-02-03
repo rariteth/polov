@@ -39,7 +39,7 @@ class ProductAssignment extends FActiveRecord
   public function getAssignments(CDbCriteria $defaultCriteria = null)
   {
     $criteria = $this->buildCriteria($defaultCriteria);
-    $key = md5(serialize($criteria->toArray()));
+    $key = SqlHelper::getCacheKeyByCriteria($criteria);
 
     if( !isset($this->assignments[$key]) )
     {

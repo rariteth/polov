@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
+Yii::import('frontend.share.helpers.SqlHelper');
 
 class DaoAssignment extends AbstractDao
 {
@@ -95,7 +96,7 @@ class DaoAssignment extends AbstractDao
   {
     $criteria = $this->buildCriteria($defaultCriteria);
 
-    $key = md5(serialize($criteria->toArray()));
+    $key = SqlHelper::getCacheKeyByCriteria($criteria);
 
     if( !isset($this->assignments[$key]) )
     {

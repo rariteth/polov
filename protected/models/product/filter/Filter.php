@@ -8,7 +8,7 @@
  */
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
-
+Yii::import('frontend.share.helpers.SqlHelper');
 
 /**
  * Class Filter
@@ -130,7 +130,7 @@ class Filter extends CComponent
    */
   public function apply(CDbCriteria $actionCriteria)
   {
-    $cacheId = sha1(serialize(array($this->state->toArray(), $actionCriteria->toArray(), $this->elements)));
+    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria), $this->elements)));
 
     if( Yii::app()->cache->offsetExists($cacheId) )
     {

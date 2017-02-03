@@ -84,6 +84,7 @@ class TempTableImportConfig extends AbstractImportConfig
   public function createAggregatorConfig()
   {
     $aggregatorConfig = new TempTableAggregatorConfig();
+    $aggregatorConfig->setBufferSize(1000);
 
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name', 'name'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('name_full', 'fullName'));

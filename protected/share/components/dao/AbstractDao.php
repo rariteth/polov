@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.helpers.Arr');
+Yii::import('frontend.share.helpers.SqlHelper');
 
 class AbstractDao
 {
@@ -152,7 +153,7 @@ class AbstractDao
 
     if( $cache )
     {
-      $key = serialize($criteria);
+      $key = SqlHelper::getCacheKeyByCriteria($criteria);
 
       if( !isset($this->cache[$table]) )
         $this->cache[$table] = array();

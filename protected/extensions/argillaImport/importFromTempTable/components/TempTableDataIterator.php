@@ -99,7 +99,7 @@ class TempTableDataIterator extends AbstractSqlIterator
       catch(Exception $e)
       {
         if( $e instanceof WarningException )
-          $this->logger->warning($e->getMessage());
+          $this->logger->warning($e->getMessage(), false, true);
         else if( $e instanceof SilentException );
         else
           $this->logger->error($e->getMessage());

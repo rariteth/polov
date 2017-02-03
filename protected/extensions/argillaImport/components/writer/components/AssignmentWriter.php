@@ -46,9 +46,9 @@ class AssignmentWriter extends AbstractLogClass
   /**
    * @param AssignmentContainer[] $assignmentsData
    */
-  protected function createAssignmentData(&$assignmentsData)
+  protected function createAssignmentData($assignmentsData)
   {
-    foreach($assignmentsData as &$element)
+    foreach($assignmentsData as $element)
     {
       $parentElement = $this->getParent($element, $assignmentsData);
 

@@ -32,7 +32,7 @@ class Canonical extends SActiveRecord
         'condition' => 'visible = 1'
       ],
       'sort' => [
-        'order' => 'url_mask = 1'
+        'order' => 'regular_expression ASC, url_mask DESC'
       ],
     ];
   }

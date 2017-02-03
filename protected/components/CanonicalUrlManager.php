@@ -50,11 +50,17 @@ class CanonicalUrlManager
    */
   protected function findException($url)
   {
-    $canonicalExceptions = Canonical::model()->visible()->findAll();
+    $canonicalExceptions = Canonical::model()->visible()->sort()->findAll();
 
-    foreach($canonicalExceptions as $mask)
-      if( $mask['url_mask'] == $url || @preg_match($mask['url_mask'], $url) )
-        return $mask;
+    foreach($canonicalExceptions as $canonical)
+    {
+      if( !$canonical->regular_expression && $canonical->url_mask == $url )
+        return $canonical;
+      else if( @preg_match($canonical->url_mask, $url)  )
+        return $canonical;
+    }
+
+    return null;
   }
 
 

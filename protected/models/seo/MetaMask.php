@@ -29,7 +29,7 @@ class MetaMask extends FActiveRecord
 
     return array(
       'condition' => $alias.'.visible=1',
-      'order' => $alias.'.url_mask'
+      'order' => $alias.'.url_mask DESC'
     );
   }
 

@@ -26,7 +26,7 @@ class BCanonical extends Canonical
       ['url_mask, canonical', 'required'],
       ['url_mask', 'unique'],
       ['canonical', 'length', 'max' => 255],
-      ['regular_expression', 'numerical', 'integerOnly' => true]
+      ['regular_expression, visible', 'numerical', 'integerOnly' => true]
     ];
   }
 

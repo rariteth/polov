@@ -45,7 +45,7 @@ trait BackendActiveRecordTrait
 
   public function attributeLabels()
   {
-    return array(
+    return CMap::mergeArray(parent::attributeLabels(), [
       'id' => '#',
       'section_id' => 'Раздел',
       'category_id' => 'Категория',
@@ -96,7 +96,7 @@ trait BackendActiveRecordTrait
       'sysname' => 'Системное имя',
       'model' => 'Модель',
       'attribute' => 'Атрибут'
-    );
+    ]);
   }
 
   /**

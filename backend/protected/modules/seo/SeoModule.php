@@ -22,6 +22,11 @@ class SeoModule extends BModule
         'menu' => array('BMetaRoute', 'BMetaMask'),
         'itemOptions' => array('class' => 'seopanel')
       ),
+      'BCanonical' => array(
+        'label' => 'Канонические ссылки',
+        'menu' => array('BCanonical'),
+        'itemOptions' => array('class' => 'seopanel')
+      ),
       'BCounters' => array(
         'label' => 'Счетчики',
         'menu' => array('BCounters'),

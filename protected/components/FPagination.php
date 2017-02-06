@@ -81,6 +81,6 @@ class FPagination extends CPagination
 
   protected function throwException($message = null)
   {
-     throw new Http404Exception(404, $message, 500);
+     throw new ErrorFilterException(404, $message, 500);
   }
 }

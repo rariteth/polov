@@ -109,6 +109,24 @@ class BFilterManager
     return [];
   }
 
+
+  /**
+   * @param $sourceModelName
+   * @param $sourceId
+   * @param $destination
+   *
+   * @return FilterModel[]
+   */
+  public function getFilterList($sourceModelName, $sourceId, $destination)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('source', $sourceModelName);
+    $criteria->compare('source_id', $sourceId);
+    $criteria->compare('destination', $destination);
+
+    return FilterModel::model()->findAll($criteria);
+  }
+
   protected function doAssociationBySource($sourceModelName, $sourceId, $destination)
   {
     try
@@ -127,23 +145,6 @@ class BFilterManager
       $this->transaction->rollbackTransaction();
       throw $e;
     }
-  }
-
-  /**
-   * @param $sourceModelName
-   * @param $sourceId
-   * @param $destination
-   *
-   * @return FilterModel[]
-   */
-  protected function getFilterList($sourceModelName, $sourceId, $destination)
-  {
-    $criteria = new CDbCriteria();
-    $criteria->compare('source', $sourceModelName);
-    $criteria->compare('source_id', $sourceId);
-    $criteria->compare('destination', $destination);
-
-    return FilterModel::model()->findAll($criteria);
   }
 
   /**

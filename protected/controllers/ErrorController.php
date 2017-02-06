@@ -33,13 +33,7 @@ class ErrorController extends FController
     $this->initError();
     Yii::app()->meta->setController($this);
 
-    if( $this->error['type'] == 'ErrorSessionException' && !YII_DEBUG )
-    {
-      $returnUrl = Yii::app()->user->returnUrl;
-      Yii::app()->session->clear();
-      Yii::app()->session->closeSession();
-      Yii::app()->request->redirect($returnUrl);
-    }
+    $this->checkError();
 
     if( Yii::app()->request->isAjaxRequest )
     {
@@ -89,6 +83,27 @@ class ErrorController extends FController
       $this->error        = Yii::app()->errorHandler->error;
       $this->errorCode    = Yii::app()->errorHandler->error['code'];
       $this->errorMessage = Yii::app()->errorHandler->error['message'];
+    }
+  }
+
+  protected function checkError()
+  {
+    if( YII_DEBUG )
+      return;
+
+    if( $this->error['type'] == 'ErrorSessionException' )
+    {
+      $returnUrl = Yii::app()->user->returnUrl;
+      Yii::app()->session->clear();
+      Yii::app()->session->closeSession();
+      Yii::app()->request->redirect($returnUrl);
+    }
+
+    if( $this->error['type'] == 'ErrorFilterException' )
+    {
+      $returnUrl = Yii::app()->user->returnUrl;
+      Yii::app()->session[FilterState::COMMON_SESSION_KEY] = null;
+      Yii::app()->request->redirect($returnUrl);
     }
   }
 }

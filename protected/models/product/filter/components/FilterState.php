@@ -12,6 +12,8 @@
  */
 class FilterState extends CComponent
 {
+  const COMMON_SESSION_KEY = '__filter';
+
   /**
    * @var array
    */
@@ -99,13 +101,19 @@ class FilterState extends CComponent
    */
   public function load()
   {
-    $this->setState(Arr::get(Yii::app()->session, $this->filterKey, array()));
+    $session = Yii::app()->session[self::COMMON_SESSION_KEY];
+    $data = Arr::get($session, $this->filterKey, []);
+
+    $this->setState($data);
+
     return $this->state;
   }
 
   public function save()
   {
-    Yii::app()->session[$this->filterKey] = $this->state;
+    $session = Yii::app()->session[self::COMMON_SESSION_KEY];
+    $session[$this->filterKey] = $this->state;
+    Yii::app()->session[self::COMMON_SESSION_KEY] = $session;
   }
 
   /**

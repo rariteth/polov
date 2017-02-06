@@ -965,6 +965,24 @@
       color: $green;
     }
   }
+
+  .question-tooltip {
+    display: inline-block;
+    vertical-align: middle;
+    @include size(30px);
+    position: relative;
+    margin-top: -5px;
+
+    &:before {
+      content: '';
+      display: block;
+      @include position(absolute, 50% null null 50%);
+      @include size(20px);
+      margin-top: -10px;
+      margin-left: -10px;
+      background: #dadada url(/i/icon-question.png) no-repeat 50% / auto 10px;
+    }
+  }
 }
 
 .product-card--credit-block {

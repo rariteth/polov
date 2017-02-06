@@ -151,8 +151,9 @@ class FilterElementItem extends CComponent
     $htmlOptions['id'] = 'remove_'.$this->cssId;
     $htmlOptions['class'] = isset($htmlOptions['class']) ? $htmlOptions['class'].' remove-btn' : 'remove-btn';
     $htmlOptions['data-remove'] = $this->cssId;
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
 
-    echo CHtml::link($content, '#', $htmlOptions);
+    echo CHtml::link($content, null, $htmlOptions);
   }
 
   /**

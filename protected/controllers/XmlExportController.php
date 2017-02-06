@@ -96,6 +96,7 @@ class XmlExportController extends FController
   }
 
   //Выгружаем торговые предложения
+  //TODO: выпилить. С партнеркой не работаем.
   protected function wikimartXml()
   {
     $criteriaManager = new XmlCriteriaManager();
@@ -291,6 +292,7 @@ class XmlExportController extends FController
   }
 
   //Выгружаются торговые предложения
+  //TODO: не работаем.
   protected function dochkiXml()
   {
     $criteriaManager = new XmlCriteriaManager();

@@ -25,7 +25,7 @@ class OrderDelivery extends FActiveRecord
     return array(
       //array('delivery_type_id', 'required'),
       array('delivery_type_id', 'default', 'value' => null),
-      array('delivery_type_id', 'filter', 'filter' => function($val){ if(empty($val)) return null; return $val;}),
+      array('delivery_type_id', 'filter', 'filter' => function($val){if(empty($val)) return null; return $val;}),
 
       array('address', 'ExRequiredValidator', 'dependedAttribute' => 'delivery_type_id', 'dependedValue' => array(OrderDeliveryType::DELIVERY_MOSCOW, OrderDeliveryType::DELIVERY_MOSCOW_REGION, OrderDeliveryType::DELIVERY_REGION)),
       array('delivery_type_id, address, delivery_price, distance', 'safe')

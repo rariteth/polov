@@ -14,6 +14,7 @@
  *
  * @var argilla\order\domains\Order $order
  * @var OrderGift $orderGift
+ * @var array|TextBlock[] $contentList
  */
 ?>
 <div class="caption" style="background: url(<?php echo $host?>/i/emal/caption-bg.png); color: white; font-size: 40px; font-weight: bold; height: 100px; line-height: 100px; max-height: 100px; text-align: center; text-transform: uppercase;">
@@ -52,13 +53,18 @@
     </div>
   <?php }?>
 
-  <div style="margin-bottom: 10px">
-    <img src="<?php echo $host?>/i/email/action.jpg" alt="" width="100%" />
-  </div>
-
-  <div style="font-size: 12px; margin-bottom: 20px">
-    Скидка действует от указанной цены на сайте. Не распространяется на товары с ярлыком "Специальная цена" и уцененные товары.
-  </div>
+  <?php if( $contentList = TextBlock::model()->getByLocation('basket_email') ) {?>
+    <?php foreach($contentList as $contentItem) {?>
+      <?php if( $contentItem->image->isNotEmpty() ) {?>
+        <div style="margin-bottom: 10px">
+          <img src="<?php echo $host.$contentItem->image?>" alt="" width="100%" />
+        </div>
+      <?php }?>
+      <?php if( !empty(trim($contentItem->content)) ) {?>
+        <?php echo $contentItem->content?>
+      <?php }?>
+    <?php }?>
+  <?php }?>
 
   <?php if( $creditUrlList = CreditSystem::getUrlList($order->getId()) ) {?>
     <div style="text-align: center; font-weight: bold; padding-bottom: 20px; font-size: 16px; line-height: 1.2; padding-top: 20px">

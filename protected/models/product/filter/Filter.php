@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+Yii::import('frontend.models.product.filter.components.*');
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
@@ -215,11 +216,11 @@ class Filter extends CComponent
         $element->disabled[$item->id] = $item->id;
       }
 
-      $result[] = Yii::createComponent(array(
-        'class' => 'FilterElementItemSelected',
-        'parent' => $element ? $element : null,
-        'label' => $item->name,
-      ));
+      $selectedElement = new FilterElementItemSelected();
+      $selectedElement->setParent($element ? $element : null);
+      $selectedElement->setLabel($item->name);
+
+      $result[] = $selectedElement;
 
       return $result;
     }, array());

@@ -19,6 +19,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <table class="detail-view table table-striped table-bordered">
   <tbody>
 
+    <?php echo $form->dropDownListDefaultRow($model, 'parent_id', BOrderPaymentType::model()->listData('id', 'name', new CDbCriteria(['condition' => 'parent_id = 0']))); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>

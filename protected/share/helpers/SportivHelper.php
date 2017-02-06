@@ -88,7 +88,9 @@ class SportivHelper
 
   /**
    * Является ли склад главным
+   *
    * @param $syncid
+   *
    * @return bool
    */
   public static function isMainWarehouse($syncid)
@@ -98,19 +100,24 @@ class SportivHelper
 
   /**
    * Проверяет переданный список остатков на наличие, на главных складах
+   *
    * @param array $remainders
+   *
    * @return bool
    */
   public static function isRemaindersOnMainStock(array $remainders)
   {
-    $inMain = array_filter($remainders, function($remainder) {
+    $inMain = array_filter($remainders, function ($remainder)
+    {
       return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && (int)$remainder['amount'] > 0;
     });
+
     return !empty($inMain);
   }
 
   /**
    * Расчет стоимости доставки
+   *
    * @param $product
    * @param $partition
    * @param $price
@@ -120,8 +127,136 @@ class SportivHelper
   public static function getDeliveryPrice($product, $partition, $price, $type = 2)
   {
     static $calculator;
-    if($calculator === null)
+    if( $calculator === null )
       $calculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
+
     return $calculator->getDeliverySum($product, $partition, $price, $type);
+  }
+
+  /**
+   * Можно ли показывать проимечание по ростру
+   *
+   * @param Product $model
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNotice(Product $model)
+  {
+    if( !$model->isBike() )
+      return false;
+
+    foreach($model->getOffers(false) as $offer)
+    {
+      if( !empty($offer->getShortNamePart(2)) )
+        return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Можно ли показывать проимечание по ростру для предложения
+   *
+   * @param Product $model
+   * @param ProductOffer $offer
+   *
+   * @return bool
+   */
+  public static function allowedShowSizeNoticeForOffer(Product $model, ProductOffer $offer)
+  {
+    if( !$model->isBike() )
+      return false;
+
+    if( !empty($offer->getShortNamePart(2)) )
+      return true;
+
+    return false;
+  }
+
+  public static function getDeliveryInfo(Product $product)
+  {
+    $grid = self::getDeliveryInfoTable($product);
+
+    foreach($grid as $item)
+    {
+      if( $item['main'] )
+        return $item;
+    }
+
+    return Arr::reset($grid);
+  }
+
+  public static function renderDeliveryInfo(Product $product)
+  {
+    $grid = self::getDeliveryInfoTable($product);
+
+    $same = null;
+    foreach($grid as $name => $item)
+    {
+      if( is_null($same) )
+        $same = $item['time'];
+
+      if( $same != $item['time'] )
+      {
+        $same = null;
+        break;
+      }
+    }
+
+    if( count($grid) == 1 || !is_null($same) )
+    {
+      echo Arr::reset($grid)['details'];
+      return;
+    }
+
+    $html = '<table class="size-table m25"><tbody>';
+    foreach($grid as $name => $item)
+    {
+      $html .= '<tr>';
+      $html .= '<td>'.$name.'</td>';
+      $html .= '<td>'.$item['details'].'</td>';
+      $html .= '</tr>';
+    }
+    $html .= '</tbody></table>';
+
+    echo $html;
+  }
+
+  private static function getDeliveryInfoTable(Product $product)
+  {
+    $dataGrid = self::deliveryGrid();
+
+    $grid = [];
+    foreach($product->getRemainderList()->getWarehouses() as $warehouse)
+    {
+      foreach($product->getRemainderList()->getOffers() as $offer)
+      {
+        if( !$product->getRemainderList()->getAmount($warehouse, $offer) )
+          continue;
+
+        if( self::isMainWarehouse($warehouse->getId()) )
+          $grid[$offer->getShortName()] = $dataGrid['main'];
+        else
+          $grid[$offer->getShortName()] = $dataGrid['other'];
+      }
+    }
+
+    return $grid;
+  }
+
+  private static function deliveryGrid()
+  {
+    return [
+      'main' => [
+        'time' => '1 день',
+        'details' => 'Если заказ сделан до 16:00 - 1 день. Если заказ сделан после 16:00 - 2 дня.',
+        'main' => true
+      ],
+      'other' => [
+        'time' => 'от 2 по 4-х дней',
+        'details' => 'Если заказ сделан до 16:00 - от 2 до 4-х дней. Если заказ сделан после 16:00 - от 3 до 5-ти дней.',
+        'main' => false
+      ]
+    ];
   }
 }

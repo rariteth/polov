@@ -57,10 +57,15 @@ class ActivizmFactory
       'articul' => $item['articul'],
       'price' => $requestItem['price'],
       'count' => $requestItem['count'],
-      'sum' => $requestItem['sum'],
-      'productGuid' => isset($product) ? $product['sync_id'] : null,
-      'offerGuid' => isset($offer) ? $offer['sync_id'] : null,
+      'sum' => $requestItem['sum']
     ];
+
+    if( !empty($offer['sync_id']) )
+      $data['guid'] = $offer['sync_id'];
+
+    if( empty($data['guid']) && !empty($product['sync_id']) )
+      $data['guid'] = $product['sync_id'];
+
     return Product::createFromArray($data);
   }
 

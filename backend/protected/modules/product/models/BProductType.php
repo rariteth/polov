@@ -31,7 +31,7 @@ class BProductType extends BProductStructure
       array('url, name', 'required'),
       array('position, visible, icon_frame, bitrix_id', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
-      array('notice, filter_notice, sync_id, market_category', 'safe'),
+      array('notice, filter_notice, sync_id, market_category, show_collection_menu', 'safe'),
     );
   }
 
@@ -60,7 +60,8 @@ class BProductType extends BProductStructure
       'bitrix_id' => 'id 1С-Битрикс',
       'sync_id' => 'id для синхр.',
       'market_category' => 'Категория в ЯМаркет',
-      'typeMenu' => 'Меню (на разводных тип)'
+      'typeMenu' => 'Меню (на разводных тип)',
+      'show_collection_menu' => 'Меню коллекций'
     ));
   }
 

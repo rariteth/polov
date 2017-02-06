@@ -24,6 +24,10 @@ class TagFromFilterBehavior extends SActiveRecordBehavior
   public function afterSave($event)
   {
     $filterManager = new BFilterManager();
+
+    if( !$filterManager->getFilterList(get_class($event->sender), $event->sender->id, 'BProduct') )
+      return;
+
     $productIdList = $filterManager->getProductIdListBySourceModel($event->sender);
     $tagManager = new TagManager();
 

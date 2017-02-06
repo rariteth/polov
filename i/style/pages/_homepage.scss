@@ -732,6 +732,15 @@
     text-transform: uppercase;
     font-weight: normal;
 
+    #services & {
+      color: $black;
+      padding-left: .5rem;
+
+      &:after {
+        margin-right: -10px;
+      }
+    }
+
     .level-1-paddings & {
       margin-left: -10px;
       margin-right: -10px;

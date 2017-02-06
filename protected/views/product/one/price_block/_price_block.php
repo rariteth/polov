@@ -49,12 +49,12 @@
                   <?php foreach($model->getOffers(false) as $offer) { ?>
                     <?php if( empty($offer->getShortName()) ) continue;?>
                     <?php $cssClass = $offer->isNotAvailable() ? 'size gray disabled' : 'size allowedBuy';?>
-                    <?php $buttonText = '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span>'.($model->isBike() ? '<span class="s19">*</span>' : '').'</span>'?>
+                    <?php $buttonText = '<span class="bb">'.$offer->getShortNamePart(1).' <span class="nn s12">'.$offer->getShortNamePart(2, 'рост ').'</span>'.(SportivHelper::allowedShowSizeNoticeForOffer($model, $offer) ? '<span class="s19">*</span>' : '').'</span>'?>
                     <?php echo ViewHelper::getOfferElement($offer, ['class' => $cssClass], $buttonText);?>
                   <?php } ?>
                 </div>
 
-                <?php if( $model->isBike() ) {?>
+                <?php if( SportivHelper::allowedShowSizeNotice($model) ) {?>
                   <div class="s12 m20">
                     <span class="s19 bb">*</span> Ростовка указана ориентировочно,<br>уточняйте размер у менеджера по телефону.
                   </div>
@@ -112,13 +112,18 @@
                           <div class="item--text">
                             <?php if( Yii::app()->location->isMoscow() || Yii::app()->location->isMoscowRegion() ) { ?>
                               Доставка по Москве
-                              <span class="green">от 1 до 3-х дней
+                              <?php $commonInfo = SportivHelper::getDeliveryInfo($model)?>
+                              <span class="green"><?php echo $commonInfo['time']?>
                                 <span class="bb"><?php echo $model->getDelivery()->isFree() ? 'Бесплатно' : PriceHelper::price($model->getDelivery()->getSum(), ' руб.');?></span>
                               </span>
+                              <a href="#deiveri-time" class="js-overlay question-tooltip"></a>
+                              <div id="deiveri-time" class="popup">
+                                <span class="popup--close js-popup-close"></span><br/>
+                                <?php SportivHelper::renderDeliveryInfo($model)?>
+                              </div>
                               <?php if( Yii::app()->location->isMoscowRegion() ) {?>
                                 <br/><span class="green"> за МКАД + 20 руб за км</span>
                               <?php }?>
-                              <?php /*<span class="green">Срок доставки — завтра</span> */?>
                             <?php } else { ?>
                               <a href="#delivery-calc-popup"
                                  data-ajax-type="GET"

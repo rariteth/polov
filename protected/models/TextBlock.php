@@ -16,6 +16,8 @@
  * @property integer $visible
  * @property string $content
  * @property string $img
+ *
+ * @property FSingleImage $image
  */
 class TextBlock extends FActiveRecord
 {

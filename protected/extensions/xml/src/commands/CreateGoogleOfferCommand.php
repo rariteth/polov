@@ -73,4 +73,18 @@ class CreateGoogleOfferCommand extends BaseCreateOfferCommand
   {
     return (int)$this->get('dump') ? 'in stock' : 'out of stock';
   }
+
+  public function getUrl($params = [])
+  {
+    $params = array_merge(['partition' => $this->assignments['partition_url'], 'url' => $this->get('url')], $params);
+    $url = Yii::app()->createAbsoluteUrl('product/one', $params);
+    $query = http_build_query([
+      'utm_source' => 'google_merchant',
+      'utm_medium' => 'cpc',
+      'utm_campaign' => $this->get('url'),
+      'utm_term' =>$this->get('id')
+    ]);
+
+    return XmlHelper::htmlentities($url.'?'.$query);
+  }
 }

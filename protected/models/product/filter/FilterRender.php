@@ -89,7 +89,7 @@ class FilterRender extends CComponent
       return;
 
     $htmlOptions['id'] = $this->clearFilterButtonId;
-    Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer;']);
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
     echo CHtml::link($text, null, $htmlOptions);
   }
 

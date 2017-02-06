@@ -116,7 +116,7 @@
                               <span class="green"><?php echo $commonInfo['time']?>
                                 <span class="bb"><?php echo $model->getDelivery()->isFree() ? 'Бесплатно' : PriceHelper::price($model->getDelivery()->getSum(), ' руб.');?></span>
                               </span>
-                              <a href="#deiveri-time" class="js-overlay ">[?]</a>
+                              <a href="#deiveri-time" class="js-overlay question-tooltip"></a>
                               <div id="deiveri-time" class="popup">
                                 <span class="popup--close js-popup-close"></span><br/>
                                 <?php SportivHelper::renderDeliveryInfo($model)?>

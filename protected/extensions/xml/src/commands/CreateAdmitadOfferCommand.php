@@ -36,7 +36,7 @@ class CreateAdmitadOfferCommand extends BaseCreateOfferCommand
       'url' => $product['url'],
       'price' => $offer['price'],
       'price_old' => $offer['price_old'],
-      'name' => !empty($offer['name']) ? $offer['name'] : empty($product['name_site']) ? $product['name'] : $product['name_site'],
+      'name' => !empty($product['name_site']) ? $product['name_site'] : $offer['name'] ,
       'notice' => empty($offer['content']) ? $product['notice'] : $offer['content'],
       'articul' => empty($offer['articul']) ? $product['articul'] : $offer['articul'],
       'hit' => $product['hit'],

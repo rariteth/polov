@@ -33,6 +33,8 @@ class CreateActivizmOfferCommand extends BaseCreateOfferCommand
 
   public static function createProduct($product, $storage)
   {
+    $product['name'] = empty($product['name_site']) ? $product['name'] : $product['name_site'];
+
     $assignments = Arr::getValue($storage, ['assignments', $product['id']], []);
     $images = Arr::getValue($storage, ['images', $product['id']], []);
     $offers = Arr::getValue($storage, ['offers', $product['id']], []);

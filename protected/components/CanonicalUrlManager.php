@@ -55,9 +55,13 @@ class CanonicalUrlManager
     foreach($canonicalExceptions as $canonical)
     {
       if( !$canonical->regular_expression && $canonical->url_mask == $url )
+      {
         return $canonical;
-      else if( @preg_match($canonical->url_mask, $url)  )
+      }
+      else if( @preg_match('/'.str_replace('/', '\/', $canonical->url_mask).'/', $url)  )
+      {
         return $canonical;
+      }
     }
 
     return null;

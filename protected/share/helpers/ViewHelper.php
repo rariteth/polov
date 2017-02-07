@@ -400,8 +400,9 @@ class ViewHelper
 
   /**
    * @param ProductCategory $model
+   * @param array $models
    */
-  public static function showCategoryNavigation($model = null)
+  public static function showCategoryNavigation($model = null, $models = [])
   {
     if( empty($model) )
       return;
@@ -411,9 +412,19 @@ class ViewHelper
 
     $menu = Yii::app()->controller->getMenuBuilder()->getCategoryTypeMenu(Yii::app()->controller->getCurrentPartition(), $model->id);
 
+    $selectedCategory = null;
+    foreach($models as $item)
+    {
+      if( $item instanceof ProductType )
+      {
+        $selectedCategory = $item;
+        break;
+      }
+    }
+
     Yii::app()->controller->renderPartial('menu/_type_menu', [
       'typeMenu' => $menu,
-      'typeId' => null
+      'typeId' => isset($selectedCategory) ? $selectedCategory->id : null
     ]);
   }
 

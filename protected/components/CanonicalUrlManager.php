@@ -7,6 +7,8 @@
  *
  * @link http://help.yandex.ru/webmaster/?id=1111858#canonical
  */
+Yii::import('backend.modules.seo.models.Canonical');
+
 class CanonicalUrlManager
 {
   protected $canonicalUrl;
@@ -25,7 +27,12 @@ class CanonicalUrlManager
   {
     if( is_null($this->canonicalUrl) )
     {
-      $this->canonicalUrl = $this->createUrl();
+      if( $exception = $this->findException(Yii::app()->controller->getCurrentUrl()) )
+        $url = trim($exception->canonical, '/');
+      else
+        $url = Yii::app()->request->getPathInfo();
+
+      $this->canonicalUrl = $this->createUrl($url);
     }
 
     return $this->canonicalUrl;
@@ -36,10 +43,35 @@ class CanonicalUrlManager
     $this->canonicalUrl = $canonicalUrl;
   }
 
-  protected function createUrl()
+  /**
+   * @param $url
+   *
+   * @return Canonical|null
+   */
+  protected function findException($url)
+  {
+    $canonicalExceptions = Canonical::model()->visible()->sort()->findAll();
+
+    foreach($canonicalExceptions as $canonical)
+    {
+      if( !$canonical->regular_expression && $canonical->url_mask == $url )
+      {
+        return $canonical;
+      }
+      else if( @preg_match('/'.str_replace('/', '\/', $canonical->url_mask).'/', $url)  )
+      {
+        return $canonical;
+      }
+    }
+
+    return null;
+  }
+
+
+  protected function createUrl($uri)
   {
     $request = Yii::app()->request;
-    $path = Utils::normalizeUrl('/'.CHtml::encode($request->getPathInfo()));
+    $path = Utils::normalizeUrl('/'.CHtml::encode($uri));
 
     if( !Yii::app()->errorHandler->error && $path )
       $path = Yii::app()->urlManager->createPath($path);

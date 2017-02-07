@@ -701,6 +701,7 @@ class ProductController extends FController
 
     $data = CMap::mergeArray($renderData, [
       'model' => Arr::reset($models),
+      'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),

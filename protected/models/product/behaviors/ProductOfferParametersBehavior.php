@@ -114,6 +114,23 @@ class ProductOfferParametersBehavior extends CModelBehavior
       }
     }
 
+    if( $sizeProducerClothesAndRest = Arr::get($this->getParameter(ProductOfferParam::SIZE_PRODUCER_CLOTHES_AND_REST), 'variant_name') )
+    {
+      $name[0] = $sizeProducerClothesAndRest;
+    }
+
+    if( $producerName = Arr::get($this->getParameter(ProductOfferParam::SIZE_UNIVERSAL_CLOTHES_AND_REST), 'variant_name') )
+    {
+      if( empty($name[0]) )
+      {
+        $name[0] = $producerName;
+      }
+      else if( empty($name[2]) )
+      {
+        $name[2] = $producerName;
+      }
+    }
+
     if( isset($name[2]) && $name[2] == $name[0] )
       unset($name[2]);
 

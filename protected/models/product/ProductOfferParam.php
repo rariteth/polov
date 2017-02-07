@@ -29,5 +29,7 @@ class ProductOfferParam extends FActiveRecord
 
   const SIZE_UNIVERSAL_ACTIVE_REST = 322; // Размер_универсал активный отдых
 
-  const SIZE_UNIVERSAL_CLOTHES_REST = 334; // Размер_универсал одежда и обувь
+  const SIZE_PRODUCER_CLOTHES_AND_REST = 333; // Размер_производителя активный отдых
+
+  const SIZE_UNIVERSAL_CLOTHES_AND_REST = 334; // Размер_универсал одежда и обувь
 }

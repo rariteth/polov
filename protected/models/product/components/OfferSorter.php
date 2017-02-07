@@ -32,7 +32,7 @@ class OfferSorter
 
   private function getSizeParamData(ProductOffer $offer)
   {
-    $sizeParamIdList = [ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST, ProductOfferParam::SIZE_UNIVERSAL_CLOTHES_REST];
+    $sizeParamIdList = [ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST, ProductOfferParam::SIZE_UNIVERSAL_CLOTHES_AND_REST];
 
     foreach($sizeParamIdList as $sizeParamId)
     {

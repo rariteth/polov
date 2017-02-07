@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('backend.components.db.traits.HintsTrait');
+Yii::import('backend.components.db.traits.SearchTrait');
+Yii::import('backend.components.db.traits.RelatedModelsTrait');
+
 trait BackendActiveRecordTrait
 {
   use HintsTrait, SearchTrait, RelatedModelsTrait;

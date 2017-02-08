@@ -13,10 +13,8 @@
     </span>
     <span>
       <?php if( !empty($element->notice) ) { ?>
-        <span class="question-tooltip css-tooltip tooltip-inside">
-          <span class="tooltip">
-            <?php echo $element->notice?>
-          </span>
+        <span class="question-tooltip css-tooltip tooltip-inside data-tooltip">
+          <span class="tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
         </span>
       <?php } ?>
       <span class="toggler js-toggle-filter"></span>

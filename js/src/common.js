@@ -205,6 +205,13 @@
     });
   });
 
+  $(function() {
+    $('.data-tooltip').each(function() {
+      var $tooltip = $(this).find('.tooltip');
+      $tooltip.html( $tooltip.data('tooltip') );
+    });
+  });
+
   if ( IS_MOBILE_WIDTH() ) {
     $('.css-tooltip.tooltip-inside').each(function() {
       var $this = $(this),

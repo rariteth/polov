@@ -1402,7 +1402,7 @@
   // ----------------
   var $goTopBtn = $('<div class="go-top-btn"></div>');
 
-  if ( !IS_MOBILE_WIDTH() ) {
+  // if ( !IS_MOBILE_WIDTH() ) {
     $goTopBtn.click(function() {
       $(window).scrollTo(0, 200);
     });
@@ -1417,7 +1417,7 @@
     });
 
     $BODY.append( $goTopBtn );
-  }
+  // }
 
 
   // Kladr

@@ -67,6 +67,7 @@
   window.IS_SMALL_MOBILE_WIDTH = function() {
     return WINDOW_WIDTH <= SMALL_MOBILE_WIDTH;
   };
+  window.IS_TOUCH_DEVICE = 'ontouchstart' in document;
 
 
   // Masked input
@@ -654,6 +655,16 @@
   // }
 
   // $WINDOW.resize(calcDetailsWidth);
+
+  if ( IS_TOUCH_DEVICE ) {
+    $('.simple-icon a').click(function(e) {
+      e.preventDefault();
+    });
+
+    $('.simple-icon').click(function() {
+      $(this).toggleClass('is-hovered');
+    });
+  }
 
   $BODY.on('click', '.js-show-product-details', function(e) {
     // Показ деталей товара на разводных

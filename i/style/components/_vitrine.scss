@@ -1014,8 +1014,9 @@
       }
     }
 
-    html:not(.mobile) &:hover,
-    &.static-icon {
+    html:not(.is-mobile) &:hover,
+    &.static-icon,
+    &.is-hovered {
       z-index: 10;
       background-color: $green;
 
@@ -1029,7 +1030,8 @@
     &.novinka {
       background-image: url(/i/icon-new.png);
 
-      &:hover {
+      html:not(.is-mobile) &:hover,
+      &.is-hovered {
         background-image: url(/i/icon-new-white.png);
       }
     }
@@ -1037,7 +1039,8 @@
     &.hit {
       background-image: url(/i/icon-best.png);
 
-      &:hover {
+      html:not(.is-mobile) &:hover,
+      &.is-hovered {
         background-image: url(/i/icon-best-white.png);
       }
     }
@@ -1045,7 +1048,8 @@
     &.rasprodazha {
       background-image: url(/i/icon-discount.png);
 
-      &:hover {
+      html:not(.is-mobile) &:hover,
+      &.is-hovered {
         background-image: url(/i/icon-discount-white.png);
       }
     }
@@ -1053,7 +1057,8 @@
     &.akciya {
       background-image: url(/i/icon-action.png);
 
-      &:hover {
+      html:not(.is-mobile) &:hover,
+      &.is-hovered {
         background-image: url(/i/icon-action-white.png);
       }
     }
@@ -1061,7 +1066,9 @@
     &.specialnaya-tsena {
       background-image: url(/i/icon-specialprice.png);
 
-      &:hover, &.static-icon {
+      html:not(.is-mobile) &:hover,
+      &.static-icon,
+      &.is-hovered {
         background-image: url(/i/icon-specialprice-white.png);
       }
 
@@ -1073,7 +1080,8 @@
     &.podarok {
       background-image: url(/i/icon-gift.png);
 
-      &:hover {
+      html:not(.is-mobile) &:hover,
+      &.is-hovered {
         background-image: url(/i/icon-gift-white.png);
       }
     }

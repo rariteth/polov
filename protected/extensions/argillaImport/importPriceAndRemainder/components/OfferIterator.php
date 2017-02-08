@@ -48,7 +48,7 @@ class OfferIterator extends AbstractSqlIterator
     //$dataContainer->setWarehouses($this->warehouses);
 
     $out = array();
-    Arr::insertIfExistsList($offer, $out, array('id', 'sync_id', 'price', 'price_old'));
+    Arr::insertIfExistsList($offer, $out, array('id', 'sync_id', 'price', 'price_old', 'product_id'));
     $dataContainer->setRawData($out);
 
     return $dataContainer;

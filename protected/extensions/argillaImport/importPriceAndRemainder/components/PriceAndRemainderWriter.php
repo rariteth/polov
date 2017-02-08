@@ -13,19 +13,28 @@ class PriceAndRemainderWriter extends AbstractWriter
   protected $remainderWriter;
 
   /**
-   * @var OfferWriter
+   * @var OfferUpdater
    */
-  protected $offerWriter;
+  protected $offerUpdater;
 
   public function init()
   {
     $this->remainderWriter = new RemainderWriter($this->logger);
-    $this->offerWriter = new OfferWriter($this->logger);
-    $this->offerWriter->setConfig($this->config);
+    $this->offerUpdater = new OfferUpdater($this->logger);
+    $this->offerUpdater->setConfig($this->config);
   }
 
   public function prepareData(array $data)
   {
+    $productIdList = [];
+    foreach($data as $item)
+    {
+      $productId = Arr::get(Arr::get($item, 'offer', []), 'product_id');
+      $productIdList[$productId] = $productId;
+    }
+
+    $this->offerUpdater->loadLegacyOffers($productIdList);
+
     return $data;
   }
 
@@ -33,7 +42,8 @@ class PriceAndRemainderWriter extends AbstractWriter
   {
     if( $offerData = Arr::get($itemData, 'offer') )
     {
-      $this->offerWriter->updateOffer($offerData, Arr::get($offerData, 'id'));
+      $productId = Arr::cut($offerData, 'product_id');
+      $this->offerUpdater->update($productId, [$offerData]);
     }
 
     $this->refreshRemainders($itemData);

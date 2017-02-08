@@ -41,4 +41,9 @@ class ContactField extends FActiveRecord
   {
     return $this->value;
   }
+
+  public function getExtendedDescription()
+  {
+    return preg_match('/^8\s\(800\)/', $this->value) ? $this->description.' <span class="s14">(звонок беспл.)</span>' : $this->description;
+  }
 }

@@ -27,9 +27,7 @@
       <?php if( !empty($reviews) ) { ?>
         <li><a href="#reviews" class="js-scroll-to">Обзоры</a></li>
       <?php } ?>
-      <?php /* ?>
         <li><a href="#responses" class="js-scroll-to">Отзывы</a></li>
-      <?php */ ?>
       <?php if( $similarDataProvider->totalItemCount ) { ?>
         <li><a href="#similar" class="js-scroll-to">Похожие <?php echo $model->isBike() ? 'велосипеды' : 'модели'?></a></li>
       <?php } ?>

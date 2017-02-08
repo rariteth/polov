@@ -81,14 +81,16 @@ class ExportCategoryDataProvider extends CComponent
    */
   protected function getElement($arr, $element)
   {
-    $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], $arr['collection_id'], $arr[$element . '_bitrix_id']);
     $name = $arr[$element . '_name'];
 
     if($element == 'collection') {
+      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], $arr['collection_id'], $arr[$element . '_bitrix_id']);
       $parent = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0, $arr['type_bitrix_id']);
     } elseif ($element == 'type') {
+      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0, $arr[$element . '_bitrix_id']);
       $parent = XmlHelper::getCategoryId($arr['section_id'], 0, 0, $arr['section_bitrix_id']);
     } else {
+      $id = XmlHelper::getCategoryId($arr['section_id'], 0, 0, $arr[$element . '_bitrix_id']);
       $parent = null;
     }
 

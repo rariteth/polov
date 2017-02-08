@@ -7,7 +7,7 @@
 ?>
 <?php $phonesText = array();?>
 <?php foreach(ViewHelper::phones() as $phone) {?>
-  <?php $phonesText[] = '<a href="tel:'.$phone->value.$phone->description.'" class="phone-number">'.$phone->value.$phone->description.'</a>';?>
+  <?php $phonesText[] = '<a href="tel:'.$phone->value.$phone->description.'" class="phone-number">'.$phone->value.$phone->getExtendedDescription().'</a>';?>
 <?php }?>
 
 <?php $defaultText = '<div class="text-container">

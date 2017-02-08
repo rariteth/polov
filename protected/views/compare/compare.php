@@ -92,7 +92,14 @@
                 <img src="<?php echo $file?>" alt="" />
                 <?php } ?>
               </td>
-              <td class="compare-table-caption"><?php echo $parameterCompare->name?>:</td>
+              <td class="compare-table-caption">
+                <?php echo $parameterCompare->name?>
+                <?php if( !empty($parameterCompare->notice) ) { ?>
+                  <span class="question-tooltip css-tooltip tooltip-inside data-tooltip">
+                    <span class="tooltip" data-tooltip="<?php echo CHtml::encode($parameterCompare->notice)?>"></span>
+                  </span>
+                <?php } ?>
+              </td>
 
               <?php foreach($productsDataProvider->getData() as $product) {?>
                 <?php foreach($product->parameters as $productParameter) {?>

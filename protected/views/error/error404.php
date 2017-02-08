@@ -31,7 +31,7 @@
         '{indexUrl}' => $this->createUrl('index/index')
       ])?>
       <div class="text-center no-print">
-        <a class="btn green-btn h33btn p40btn s19" href="<?php echo $this->createUrl('index/index')?>">Начать покупки</a>
+        <a class="btn green-btn h33btn p40btn s19" href="<?php echo $this->createUrl('index/index')?>">Перейти на главную</a>
       </div>
     </div>
   </div>

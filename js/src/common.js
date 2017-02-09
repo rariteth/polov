@@ -205,11 +205,19 @@
     });
   });
 
-  $(function() {
+  var updateTooltipsData = function() {
     $('.data-tooltip').each(function() {
       var $tooltip = $(this).find('.tooltip');
       $tooltip.html( $tooltip.data('tooltip') );
     });
+  }
+
+  $(function() {
+    updateTooltipsData();
+  });
+
+  $DOCUMENT.on('yiiListViewUpdated argillaFilterUpdated', function() {
+    updateTooltipsData();
   });
 
   if ( IS_MOBILE_WIDTH() ) {

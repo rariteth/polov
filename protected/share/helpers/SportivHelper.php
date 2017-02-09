@@ -227,6 +227,10 @@ class SportivHelper
     $dataGrid = self::deliveryGrid();
 
     $grid = [];
+    $remainderList = $product->getRemainderList();
+    if($remainderList === null)
+      return $grid;
+
     foreach($product->getRemainderList()->getWarehouses() as $warehouse)
     {
       foreach($product->getRemainderList()->getOffers() as $offer)

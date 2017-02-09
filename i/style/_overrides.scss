@@ -107,6 +107,7 @@
     opacity: 1 !important;
     top: 218px;
     margin-top: 0;
+    z-index: 100;
 
     &.tos-disabled {
       opacity: .2 !important;

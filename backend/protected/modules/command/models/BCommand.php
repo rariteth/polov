@@ -25,6 +25,8 @@ class BCommand extends BActiveRecord
 
   const HANDLER_EXPORT_GIFT = 'BCommandHandlerExportGift';
 
+  const HANDLER_EXPORT_BIKE_PARAMETERS = 'BCommandHandlerExportBikeParameters';
+
   const STATUS_READY = 1;
 
   const STATUS_PROCESS = 2;
@@ -53,6 +55,7 @@ class BCommand extends BActiveRecord
       static::HANDLER_EXPORT_GIFT => 'Экспорт подарков',
       static::HANDLER_IMPORT_PRODUCT => 'Импорт продуктов',
       static::HANDLER_IMPORT_GIFT => 'Импорт подарков',
+      static::HANDLER_EXPORT_BIKE_PARAMETERS => 'Экспорт велосипедов с параметрами',
     ];
   }
 
@@ -149,7 +152,7 @@ class BCommand extends BActiveRecord
 
     $this->updated = date('Y-m-d H:i:s');
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_EXPORT_PRODUCT, static::HANDLER_EXPORT_GIFT])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_EXPORT_PRODUCT, static::HANDLER_EXPORT_GIFT, static::HANDLER_EXPORT_BIKE_PARAMETERS])) {
       $this->file->setFilename(date('YmdHis') . '_export.csv');
       $this->parameters['filename'] = $this->file->getFilename();
       $this->parameters['filepath'] = $this->file->getFilePath();

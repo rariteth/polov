@@ -28,7 +28,7 @@
 
         if ( IS_MOBILE_WIDTH() ) return;
 
-        var STORAGE_KEY = 'cheaper_' + <?php echo $model->id ?> + '_hide_date',
+        var STORAGE_KEY = 'cheaper_popup_hide_date',
             popupHideDate,
             popupShowDate,
             isPopupVisible = false,

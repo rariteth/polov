@@ -25,14 +25,31 @@
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       $(function() {
+
         if ( IS_MOBILE_WIDTH() ) return;
 
-        setTimeout(function() {
-          $('.cheaper-popup').fadeIn();
-        }, 8000);
+        var STORAGE_KEY = 'cheaper_' + <?php echo $model->id ?> + '_hide_date',
+            popupHideDate,
+            popupShowDate,
+            isPopupVisible = false,
+            date = new Date().getTime();
+
+        popupHideDate = localStorage.getItem(STORAGE_KEY);
+        popupShowDate = popupHideDate * 1 + 100 * 60 * 60 * 24; // 1 дно
+
+        if ( !popupHideDate || date > popupShowDate ) {
+          isPopupVisible = true;
+        }
+
+        if ( isPopupVisible ) {
+          setTimeout(function() {
+            $('.cheaper-popup').fadeIn();
+          }, 8000);
+        }
 
         $('.cheaper-popup--close').click(function() {
           $('.cheaper-popup').fadeOut();
+          localStorage.setItem(STORAGE_KEY, date);
         });
       });
     });

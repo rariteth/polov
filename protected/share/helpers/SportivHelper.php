@@ -240,7 +240,7 @@ class SportivHelper
 
         if( self::isMainWarehouse($warehouse->getId()) )
           $grid[$offer->getShortName()] = $dataGrid['main'];
-        else
+        elseif(empty($grid[$offer->getShortName()]))
           $grid[$offer->getShortName()] = $dataGrid['other'];
       }
     }

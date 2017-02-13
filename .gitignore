@@ -21,6 +21,9 @@
 /protected/config/services.php
 /protected/config/db_geo_ip.php
 
+/sitemap*.xml
+
+
 /vendor
 ngrok
 /.well-known

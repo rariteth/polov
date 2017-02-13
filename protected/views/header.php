@@ -50,10 +50,7 @@
       </div>
 
       <div class="header--block header--tagline">
-        <div class="m3">Детство по-взрослому</div>
-        <a href="https://clck.yandex.ru/redir/dtype=stred/pid=47/cid=2508/*https://market.yandex.ru/shop/98015/reviews" target="_blank">
-          <img src="/i/ya-rating.png" alt="Яндекс.Маркет" />
-        </a>
+        <span>Детство по-взрослому</span>
       </div>
 
       <div class="header--block text-center nowrap">

@@ -20,6 +20,13 @@
       padding: 60px 25px 35px;
     }
   }
+
+  @media only screen and (max-width: $small-mobile-width) {
+    &.tooltip {
+      height: 100%;
+      overflow-y: auto;
+    }
+  }
 }
 
 .popup--close {

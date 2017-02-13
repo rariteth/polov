@@ -221,7 +221,8 @@
   });
 
   if ( IS_MOBILE_WIDTH() ) {
-    $('.css-tooltip.tooltip-inside').each(function() {
+    // $('.css-tooltip.tooltip-inside').each(function() {
+      $('.css-tooltip').each(function() {
       var $this = $(this),
           $node = $this.find('.tooltip').addClass('popup');
 

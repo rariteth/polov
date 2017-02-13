@@ -490,7 +490,6 @@ class XmlExportController extends FController
       'iterator' => new SqlIterator($offerCriteria, '{{product}}', 't'),
       'offerHandler' => 'CreatePoiskOfferCommand::createProduct',
       'fetch' => ['assignments', 'images', 'offers', 'parameters', 'remainders'],
-
     ]);
 
     return Yii::createComponent(array(
@@ -569,14 +568,11 @@ class XmlExportController extends FController
 
   protected function sitemapXml()
   {
-    $path = Yii::getPathOfAlias('frontend.models.sitemap.generators');
-    $generatorFactory = new GeneratorFactory($path, Yii::app()->controller);
-
-    return Yii::createComponent(array(
-      'class' => 'SitemapXml',
-      'filePath' => 'f/xml/sitemap.xml',
-      'routes' => SitemapRoute::model()->findAll(),
-      'generators' => $generatorFactory->getGenerators(),
-    ));
+    return Yii::createComponent([
+      'class' => 'argilla\sitemap\YiiSitemapBuilder',
+      'force' => Yii::app()->request->getParam('force') === 'force',
+      'homeUrl' => Yii::app()->homeUrl,
+      'directory' => dirname(Yii::getPathOfAlias('frontend')),
+    ]);
   }
 }

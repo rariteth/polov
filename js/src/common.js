@@ -209,6 +209,10 @@
     $('.data-tooltip').each(function() {
       var $tooltip = $(this).find('.tooltip');
       $tooltip.html( $tooltip.data('tooltip') );
+
+      if ( IS_MOBILE_WIDTH() ) {
+        $tooltip.append( $('<div class="popup--close js-popup-close"></div>') );
+      }
     });
   }
 
@@ -238,7 +242,7 @@
           }
         });
       });
-    })
+    });
   }
 
   function _parseAjaxOverlayParams(str) {

@@ -344,6 +344,10 @@
     .tooltip {
       margin-left: 5px;
       margin-bottom: -2px;
+
+      &.wide {
+        min-width: 800px;
+      }
     }
   }
 

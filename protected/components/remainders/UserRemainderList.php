@@ -7,7 +7,7 @@
  */
 class UserRemainderList extends RemainderList
 {
-  const INTERNET_SHOP = 0;
+  const INTERNET_SHOP = 'internetShop';
 
   public $defaultEmptyAmount = 0;
 
@@ -38,8 +38,10 @@ class UserRemainderList extends RemainderList
   {
     $amount = parent::getAmount($warehouse, $offer);
 
-    if( $warehouse->getId() != self::INTERNET_SHOP )
+    if( $warehouse->getId() !== self::INTERNET_SHOP )
+    {
       return $amount;
+    }
 
     foreach(parent::getWarehouses() as $realWarehouse)
     {

@@ -19,12 +19,7 @@
         <tr class="product-card--sizes">
           <th></th>
           <?php foreach($model->getUserRemainderList()->getOffers() as $offer) {?>
-            <th>
-              <?php echo $offer->getShortName();?>
-              <?php /*
-                      <span class="size" data-name="18.5 (173 - 181)" data-id="169504" data-type="product_offer"><span class="bb">18.5 <span class="nn s12">(рост 173 - 181)</span></span></span>
-                    */?>
-            </th>
+            <th><?php echo $offer->getShortName();?></th>
           <?php }?>
         </tr>
         <?php foreach($model->getUserRemainderList()->getWarehouses() as $warehouse) {?>

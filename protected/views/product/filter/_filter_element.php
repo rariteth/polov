@@ -6,7 +6,7 @@
     <span>
               <?php if( !empty($element->notice) ) { ?>
                 <span class="question-tooltip css-tooltip tooltip-inside data-tooltip">
-                <span class="tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"></span>
+                <span class="tooltip" data-tooltip="<?php echo CHtml::encode($element->notice)?>"<?php if (strlen($element->notice) > 4000) echo "style='min-width: 800px'"; ?>></span>
               </span>
               <?php } ?>
       <span class="toggler js-toggle-filter"></span>

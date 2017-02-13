@@ -15,7 +15,7 @@ class FacetModificationPropertyIterator extends FacetPropertyIterator
     $criteria->join = 'JOIN '.Yii::app()->db->schema->quoteTableName($this->assignmentTable).' AS a ON a.product_id = t.parent';
     $criteria->addCondition('NOT t.parent IS NULL');
 
-    if( !is_null($productIdList) )
+    if( !empty($productIdList) )
       $criteria->addInCondition('t.id', $productIdList);
 
     return $criteria;

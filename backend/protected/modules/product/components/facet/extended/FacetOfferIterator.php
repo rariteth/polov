@@ -20,7 +20,7 @@ class FacetOfferIterator extends FacetParameterIterator
     $criteria->addInCondition('t.param_id', $parameterList);
     $criteria->compare('dump', 1);
 
-    if( !is_null($productIdList) )
+    if( !empty($productIdList) )
       $criteria->addInCondition('o.product_id', $productIdList);
 
     return $criteria;

@@ -50,7 +50,7 @@ class FacetParameterIterator extends SqlIterator
     $criteria->join = 'LEFT OUTER JOIN '.Yii::app()->db->schema->quoteTableName($this->parameterVariantTable).' AS v ON v.id = t.variant_id';
     $criteria->addInCondition('t.param_id', $parameterList);
 
-    if( !is_null($productIdList) )
+    if( !empty($productIdList) )
       $criteria->addInCondition('t.product_id', $productIdList);
 
     return $criteria;

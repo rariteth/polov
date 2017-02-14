@@ -180,6 +180,7 @@
   line-height: 0;
   @include flexbox;
   @include flexwrap(wrap);
+  align-content: flex-start;
   margin-left: -2px;
 
   .gallery-item {
@@ -207,7 +208,7 @@
       }
 
       &.half-height {
-        height: calc(50% - 1px);
+        height: calc(33.33% - 1px);
       }
 
       &:after {

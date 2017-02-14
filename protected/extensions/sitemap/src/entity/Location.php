@@ -92,7 +92,7 @@ class Location implements LocationInterface
    */
   public function getLastModification()
   {
-    return $this->lastModification;
+    return $this->lastModification->getTimestamp();
   }
 
   /**

@@ -8,6 +8,10 @@ abstract class AbstractCollection implements CollectionInterface
   /** @var  string */
   protected $route;
 
+  protected $changeFrequency = null;
+
+  protected $priority = null;
+
   /** @var  \Closure */
   protected $urlBuilder;
 
@@ -26,7 +30,7 @@ abstract class AbstractCollection implements CollectionInterface
 
   protected function getItem($params, $route = null)
   {
-    return new Location($this->getUrl($params, $route));
+    return new Location($this->getUrl($params, $route), new \DateTime(), $this->changeFrequency, $this->priority);
   }
   /**
    * @param array $params

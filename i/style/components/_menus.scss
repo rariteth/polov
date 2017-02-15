@@ -847,6 +847,11 @@ body.menu-is-visible {
       background-image: url(/i/menu-icon-3.svg);
     }
 
+    &.icon-7 a {
+      background-image: url(/i/menu-icon-6.svg);
+      background-size: auto 45%;
+    }
+
     &.with-dropdown {
       display: none;
     }

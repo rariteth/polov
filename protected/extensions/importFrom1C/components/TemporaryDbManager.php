@@ -376,7 +376,9 @@ class TemporaryDbManager
   {
     $criteria = new CDbCriteria();
     $criteria->addInCondition('id', $idList);
-    $variants = $this->find(self::VARIANT_TABLE, $criteria, 'partition_id');
+
+    $variants = $this->find(self::VARIANT_TABLE, $criteria);
+    $variants = Arr::indexBy($variants, 'partition_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
     $groupedVariants = array();
     foreach($variants as $partitionId => $list)

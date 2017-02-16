@@ -17,7 +17,8 @@
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\basket\\": "protected/extensions/basket/",
             "argilla\\collection\\": "protected/components/collection/",
-            "argilla\\sitemap\\": "protected/extensions/sitemap/src/"
+            "argilla\\sitemap\\": "protected/extensions/sitemap/src/",
+            "argilla\\command\\import\\images\\": "backend/protected/modules/command/handlers/images/"
         }
     }
 }

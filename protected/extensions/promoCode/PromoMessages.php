@@ -17,6 +17,8 @@ class PromoMessages
 
   public $usedMessage = 'Промокод уже был использован';
 
+  public $notHasPromoProducts = 'В корзине нет товаров к которым может быть применен промо код.';
+
   public $success = 'Промокод успешно применен';
 
   const ERROR_WRONG_CODE = 'wrongCode';
@@ -29,6 +31,8 @@ class PromoMessages
 
   const ERROR_USED = 'used';
 
+  const ERROR_BASKET_NOT_HAS_PROMO_PRODUCTS = 'notHasPromoProducts';
+
   const SUCCESS = 'success';
 
   public function getMessageList()
@@ -40,6 +44,7 @@ class PromoMessages
       self::ERROR_DISABLED_CODE => $this->disabledCodeMessage,
       self::ERROR_USED => $this->usedMessage,
       self::SUCCESS => $this->success,
+      self::ERROR_BASKET_NOT_HAS_PROMO_PRODUCTS => $this->notHasPromoProducts,
     );
   }
 }

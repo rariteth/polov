@@ -37,9 +37,11 @@
         <?php } ?>
       <?php } ?>
 
+      <!--noindex-->
       <div class="not-mobile">
         <?php ViewHelper::showLeftCatalogTextBlock($this);?>
       </div>
+      <!--/noindex-->
     </aside>
 
     <section class="main-section catalogue-main-section">

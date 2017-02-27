@@ -84,7 +84,7 @@
 
 <?php if( !empty($model->partition->features) ) {?>
 
-
+<!--noindex-->
 <div class="product-card--section product-card--shop-features-section mobile-toggler js-mobile-toggler collapsed">
   <div class="light-gray-body">
     <div class="wrapper">
@@ -97,6 +97,7 @@
     </div>
   </div>
 </div>
+<!--/noindex-->
 
 <?php }?>
 

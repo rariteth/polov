@@ -101,6 +101,9 @@
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
 
                       <div class="mobile-toggler--body">
+                        <?php if(!Yii::app()->location->isMoscow() && !Yii::app()->location->isMoscowRegion() && $model->isBike()) { ?>
+                          <?php echo $this->textBlockRegister('Текст в карточке как упакован и как собрать велосипед', '');?>
+                        <?php } ?>
 
                         <?php
                         // Временно отключена информация о доставе в реигоны refs #38080

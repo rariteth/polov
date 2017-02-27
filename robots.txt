@@ -20,11 +20,11 @@ Disallow: /*?quick-view
 Disallow: /*?set_filter=
 Disallow: /*?SHOWALL_1=1
 Disallow: /*?sort=hit
-Disallow: /*?utm_source=
 Disallow: /compare/
 Disallow: /favorite/
 Disallow: /order_first_step/
 Disallow: /search/
 Disallow: /user/login/
+Clean-param: utm_source=google_merchant /bikes/
 Host: https://sportiv.ru
 Sitemap: https://sportiv.ru/sitemap.xml

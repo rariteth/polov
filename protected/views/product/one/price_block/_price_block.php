@@ -101,9 +101,7 @@
                       <div class="mobile-toggler--caption only-mobile delivery-toggler">Информация о доставке</div>
 
                       <div class="mobile-toggler--body">
-                        <?php if(!Yii::app()->location->isMoscow() && !Yii::app()->location->isMoscowRegion() && $model->isBike()) { ?>
-                          <?php echo $this->textBlockRegister('Текст в карточке как упакован и как собрать велосипед', '');?>
-                        <?php } ?>
+
 
                         <?php
                         // Временно отключена информация о доставе в реигоны refs #38080
@@ -151,8 +149,11 @@
                           <a href="/actions/skidka-do-3000-rubley-na-dostavku-po-rossii/" target="blank">бесплатно или со скидкой до 1 сентября!</a></div>
                         </div>
                         */ ?>
-                      </div>
 
+                        <?php if(!Yii::app()->location->isMoscow() && !Yii::app()->location->isMoscowRegion() && $model->isBike()) { ?>
+                          <?php echo $this->textBlockRegister('Текст в карточке как упакован и как собрать велосипед', '');?>
+                        <?php } ?>
+                      </div>
                     </div>
                   </div>
                 </div>

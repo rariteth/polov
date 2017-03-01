@@ -21,6 +21,8 @@ class BCommand extends BActiveRecord
 
   const HANDLER_IMPORT_GIFT = 'BCommandHandlerImportGift';
 
+  const HANDLER_IMPORT_PRODUCT_IMAGES = 'BCommandHandlerImportProductImages';
+
   const HANDLER_EXPORT_PRODUCT = 'BCommandHandlerExportProduct';
 
   const HANDLER_EXPORT_GIFT = 'BCommandHandlerExportGift';
@@ -54,6 +56,7 @@ class BCommand extends BActiveRecord
       static::HANDLER_EXPORT_PRODUCT => 'Экспорт продуктов',
       static::HANDLER_EXPORT_GIFT => 'Экспорт подарков',
       static::HANDLER_IMPORT_PRODUCT => 'Импорт продуктов',
+      static::HANDLER_IMPORT_PRODUCT_IMAGES => 'Импорт изображений продуктов',
       static::HANDLER_IMPORT_GIFT => 'Импорт подарков',
       static::HANDLER_EXPORT_BIKE_PARAMETERS => 'Экспорт велосипедов с параметрами',
     ];
@@ -135,7 +138,7 @@ class BCommand extends BActiveRecord
     if(!parent::beforeValidate())
       return false;
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
       $source = $_FILES['BCommand']['tmp_name']['file'];
       if(!file_exists($source)) {
         $this->addError('handler', 'Не выбран загружаемый файл');
@@ -158,7 +161,7 @@ class BCommand extends BActiveRecord
       $this->parameters['filepath'] = $this->file->getFilePath();
     }
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
       $source = $_FILES['BCommand']['tmp_name']['file'];
       $this->file->setFilename(date('YmdHis') . '_' . $_FILES['BCommand']['name']['file']);
       move_uploaded_file($source, $this->file->getFilePath());
@@ -179,5 +182,16 @@ class BCommand extends BActiveRecord
       $this->file->setFilename($this->parameters['filename']);
       $this->parameters['filepath'] = $this->file->getFilePath();
     }
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   *
+   * @return CDbCriteria
+   */
+  protected function getSearchCriteria(CDbCriteria $criteria)
+  {
+    $criteria->order = 'created DESC';
+    return $criteria;
   }
 }

@@ -63,11 +63,11 @@ class CsvImageRepository
         $collection->addImage($this->directory, $row[2], 'main');
       }
 
-      foreach( [3, 4, 5, 6, 7] as $col )
+      for($i = 3; $i < 16; $i++)
       {
-        if( empty($row[$col]) )
+        if(empty($row[$i]))
           continue;
-        $collection->addImage($this->directory, $row[$col]);
+        $collection->addImage($this->directory, $row[$i]);
       }
       $images[$collection->getSyncId()] = $collection;
     }

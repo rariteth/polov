@@ -10,6 +10,7 @@ class FavoriteController extends FController
 {
   public function init()
   {
+    parent::init();
     $this->processFavoriteAction();
   }
 

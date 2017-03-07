@@ -11,7 +11,7 @@
       <?php $this->renderOverride('_top_menu')?>
 
       <div class="header--work-hours">
-        Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00
+        <?php echo $this->textBlockRegister('Время работы в шапке', 'Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00') ?>
       </div>
 
       <div class="menu horizontal-menu top-menu fr">

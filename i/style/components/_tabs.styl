@@ -1,0 +1,45 @@
+
+/*   -=========== Tabs ===========-   */
+
+.tabs-panel {
+  display: none;
+}
+
+.tabs-nav {
+  @extend .menu, .inline-menu;
+}
+
+.vitrine-tabs {
+  margin-bottom: 25px;
+
+  .tabs-nav {
+    text-align: center;
+    font-size: 0;
+    margin-bottom: 20px;
+
+    li + li {
+      margin-left: 30px;
+    }
+
+    a {
+      display: block;
+      line-height: 38px;
+      padding: 0 20px;
+      box-shadow: inset 0 0 0 3px #ddd;
+      color: $dark-gray;
+      font-size: 1.3rem;
+      transition: all .25s ease;
+    }
+
+    .is-active a {
+      background: $dark-gray;
+      color: $beige;
+      box-shadow: inset 0 0 0 3px transparent;
+    }
+  }
+
+  .tabs-content {
+    background: $almost-white;
+    padding: 50px 0 15px;
+  }
+}

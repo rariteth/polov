@@ -26,7 +26,8 @@ class ProductController extends FController
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
         'pageSizeRange' => array(20, 40, 60)
-      )
+      ),
+      'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
     ));
   }
 

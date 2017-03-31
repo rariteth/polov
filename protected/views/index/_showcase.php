@@ -6,29 +6,30 @@
 ?>
 
 <?php if( $showcase->count() ) { ?>
-<div id="vitrine-tabs" class="main-tabs wrapper nofloat">
-  <div class="main-tabs-menu menu m25">
-    <ul>
-      <?php foreach($showcase as $tab) { ?>
-        <li>
-          <a href="<?php echo $this->renderDynamic(array($tab, 'getUrl'));?>">
-            <i class="icon card-icon card-icon-<?php echo $tab->index?>"></i> <span><?php echo $tab->name?></span>
-          </a>
-        </li>
-      <?php } ?>
-    </ul>
+<div class="vitrine-tabs js-tabs">
+  <ul class="tabs-nav">
+    <?php foreach($showcase as $tab) { ?>
+      <li>
+        <a href="#<?php echo $tab->prefix?>">
+          <?php echo $tab->name?>
+        </a>
+      </li>
+    <?php } ?>
+  </ul>
+
+  <div class="tabs-content">
+    <?php foreach($showcase as $tab) { ?>
+      <div class="tabs-panel" id="<?php echo $tab->prefix?>">
+        <div class="wrapper wide">
+          <?php $this->widget('FListView', array(
+            'id' => 'showcase-list-'.$tab->index,
+            'itemsCssClass' => 'vitrine',
+            'dataProvider' => $tab->getRandomDataProvider(),
+            'itemView' => '/product/_product_block',
+          ));?>
+        </div>
+      </div>
+    <?php } ?>
   </div>
-
-  <?php foreach($showcase as $tab) { ?>
-    <div id="<?php echo $tab->prefix?>">
-      <?php $this->widget('FListView', array(
-        'id' => 'showcase-list-'.$tab->index,
-        'dataProvider' => $tab->getRandomDataProvider(),
-        'itemView' => '/product/_product_block',
-        'itemsCssClass' => 'omega-four nofloat',
-      ));?>
-    </div>
-  <?php } ?>
-
 </div>
 <?php } ?>

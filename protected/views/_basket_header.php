@@ -19,22 +19,14 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
 
 <?php $this->basket->ajaxUpdate('js-wrapper-basket-header')?>
 
-<div class="header--basket" id="js-wrapper-basket-header">
+<div id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>
-    <div class="js-animate">
-      <a href="<?php echo $this->createUrl('order/firstStep')?>">
-        Корзина <br>
-        <?php echo $this->basket->countAmount()?> <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров');?>
-        <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
-      </a>
-      <a href="<?php echo $this->createUrl('order/firstStep')?>">
-        Оформить заказ
-      </a>
-    </div>
+    <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket-link js-animate">
+      Корзина (<?php echo $this->basket->countAmount()?>)
+    </a>
   <?php } else {?>
-    <div class="js-animate">
-      Корзина <br>
-      Ваша корзина пуста
+    <div class="header--basket-link js-animate">
+      Корзина (0)
     </div>
   <?php }?>
 </div>

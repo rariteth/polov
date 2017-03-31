@@ -32,6 +32,38 @@ bordered-btn($border, $color) {
   }
 }
 
+.dark-gray-btn {
+  background: $dark-gray;
+  color: $white;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+.beige-bordered-btn {
+  color: $dark-gray;
+  bordered-btn(3px, $beige);
+  transition: background-color .25s ease;
+
+  &:hover {
+    color: $dark-gray;
+    background: $beige;
+  }
+}
+
+.more-btn {
+  &:after {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+    width: 24px; height: 19px;
+    background: url(/i/more-icon.svg) no-repeat 50%;
+    margin-left: 6px;
+  }
+}
+
 
 // Sizes
 
@@ -39,7 +71,17 @@ bordered-btn($border, $color) {
   width: 100%;
 }
 
+.h38btn {
+  line-height: 38px;
+}
 
-.ias-trigger-prev {
+.h41btn {
+  line-height: 41px;
+}
 
+.h50btn {
+  line-height: 50px;
+}
+.p15btn {
+  padding: 0 15px;
 }

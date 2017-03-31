@@ -14,7 +14,7 @@ class FListViewPageSize extends CWidget
 
   public $labelClass = 'sort-label';
 
-  public $label = 'Отображать по:';
+  public $label = 'Показывать по';
 
   public $dropDownContainerClass = 'product-list-pager';
 

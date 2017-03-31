@@ -65,7 +65,7 @@ class FListViewSkin extends CWidget
     Yii::app()->clientScript->registerScript('skinHandlerScript', "
     $('body #content').on('click', '.{$this->itemClass}' ,function(e) {
       e.preventDefault();
-      if( $(this).hasClass('active') )
+      if( $(this).hasClass('is-active') )
         return;
 
       $.cookie('lineView', $(this).attr('id') === 'tablet' ? 0 : 1, {path: '/'});
@@ -86,13 +86,13 @@ class FListViewSkin extends CWidget
     {
       $classes[] = $this->tableClass;
       if( $this->owner->isTable() )
-        $classes[] = 'active';
+        $classes[] = 'is-active';
     }
     else
     {
       $classes[] = $this->listClass;
       if( !$this->owner->isTable() )
-        $classes[] = 'active';
+        $classes[] = 'is-active';
     }
 
     return implode(' ', $classes);

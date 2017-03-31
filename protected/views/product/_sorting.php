@@ -5,15 +5,30 @@
  */
 ?>
 
+<div class="catalogue-sorting--item">
+  <?php $this->widget('FListViewSorting', array(
+    'containerClass' => null,
+    'dropDownContainerClass' => 'select-container sorting-select',
+    'labelClass' => 'sort-label',
+  )); ?>
+</div>
 
-<?php $this->widget('FListViewSorting', array(
-  'containerClass' => null,
-  'dropDownContainerClass' => 'select-container sorting-select',
-  'labelClass' => 'filter-label',
-)); ?>
+<div class="catalogue-sorting--item">
+  <?php $this->widget('FListViewPageSize', array(
+    'containerClass' => null,
+    'labelClass' => 'sort-label',
+    'dropDownContainerClass' => 'select-container amount-select',
+  )); ?>
+</div>
 
-<?php $this->widget('FListViewPageSize', array(
-  'containerClass' => null,
-  'labelClass' => 'filter-label',
-  'dropDownContainerClass' => 'select-container amount-select',
-)); ?>
+<div class="catalogue-sorting--item">
+  <div class="sort-label">
+    Оторбажение
+  </div>
+  <?php $this->widget('FListViewSkin', array(
+    'itemClass' => 'catalogue-view-icon',
+    'tableClass' => 'tile-view',
+    'listClass' => 'line-view',
+    'reverse' => true
+  ))?>
+</div>

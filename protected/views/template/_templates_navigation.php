@@ -134,9 +134,9 @@
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
             <li>
-              <a href="<?php echo $this->createUrl('product/section', array('section' => 'yablonya'));?>" data-description="">Каталог</a>
+              <a href="<?php echo $this->createUrl('product/section', array('section' => 'vino'));?>" data-description="">Каталог</a>
               <ul>
-                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'bogatyr'));?>" data-description="">Карточка</a></li>
+                <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>

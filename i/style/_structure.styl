@@ -19,8 +19,19 @@ body {
   position: relative;
 }
 
+.left-aside {
+  float: left;
+  width: $aside-width;
+
+  + .main-section {
+    float: right;
+    width: 'calc(100% - %s)' % ($aside-width + 15px);
+  }
+}
+
 .footer {
   position: relative;
+  background: #2a2a29;
 }
 
 
@@ -28,24 +39,305 @@ body {
 
 .header {
   position: relative;
+  border-bottom: 1px solid $border-gray;
+  font-size: 1.2rem;
+  z-index: 100;
+
+  &, a {
+    color: $dark-gray;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.header--inner {
   height: $header-height;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 3%;
+  padding-right: 3%;
+  white-space: nowrap;
+  margin-bottom: 15px;
+}
+
+.header--row {
+  line-height: 36px;
+}
+
+.header--col {
+  &.search-col {
+    width: 20%;
+  }
 }
 
 .header--logo {
-
+  display: block;
+  width: 255px; height: 107px;
+  background: url(/i/kupim-logo.png) no-repeat 50% / contain;
+  font-size: 0;
 }
 
 .header--phones {
+  font-size: 1.7rem;
+  font-weight: bold;
+  padding-left: 32px;
+  background: url(/i/phone-icon.svg) no-repeat 0 50% / 24px auto;
+}
 
+.header--worktime {
+  padding-left: 32px;
+  background: url(/i/time-icon.svg) no-repeat 0 50% / 17px auto;
+}
+
+.header--callback-link {
+  display: inline-block;
+  padding-left: 28px;
+  background: url(/i/callback-icon.svg) no-repeat 0 50% / 19px auto;
+}
+
+.header--contact-link {
+  display: inline-block;
+  padding-left: 21px;
+  background: url(/i/address-icon.svg) no-repeat 0 50% / 15px auto;
+}
+
+.header--blog-link {
+  display: inline-block;
+  padding-left: 24px;
+  background: url(/i/blog-icon.svg) no-repeat 0 50% / 15px auto;
+}
+
+.header--howto-link {
+  display: inline-block;
+  padding-left: 28px;
+  background: url(/i/info-icon.svg) no-repeat 0 50% / 20px auto;
+}
+
+.header--clients-link {
+  display: inline-block;
+  padding-left: 31px;
+  background: url(/i/clients-icon.svg) no-repeat 0 50% / 22px auto;
+}
+
+.header--profile-link {
+  display: inline-block;
+  padding-left: 31px;
+  background: url(/i/profile-icon.svg) no-repeat 3px 50% / 19px auto;
+  font-weight: bold;
+}
+
+.header--fav-link {
+  display: inline-block;
+  padding-left: 28px;
+  background: url(/i/fav-icon.svg) no-repeat 0 50% / 21px auto;
+}
+
+.header--basket-link {
+  display: inline-block;
+  padding-left: 28px;
+  background: url(/i/cart-icon.svg) no-repeat 0 50% / 21px auto;
+  font-weight: bold;
 }
 
 .header--search {
+  position: relative;
 
+  .inp {
+    border: none;
+    border-bottom: 1px solid #bababa;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 36px 0 2px;
+    width: 100%;
+  }
+
+  input[type="submit"] {
+    display: block;
+    width: 36px; height: 30px;
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    background: url(/i/search-icon.svg) no-repeat 50% / 23px auto;
+    font-size: 0;
+  }
 }
 
 
 // Footer
 
-.footer--phones {
+.footer--inner {
+  background: #30302f;
+  padding: 10px 0 20px;
+  font-size: 1.3rem;
+  font-weight: $light;
+  line-height: 1.2;
 
+  &, a {
+    color: #898989;
+  }
+
+  .wrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.footer--logo {
+  display: block;
+  width: 193px; height: 81px;
+  background: url(/i/kupim-logo-white.png) no-repeat 50% / contain;
+  font-size: 0;
+}
+
+.footer--phones {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 2;
+  padding-left: 38px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 24px; height: 25px;
+    background: url(/i/phone-icon.svg) no-repeat 50% / contain;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.footer--worktime {
+  font-size: 1.4rem;
+  font-weight: $light;
+  line-height: 2;
+  padding-left: 38px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 17px; height: 17px;
+    background: url(/i/time-icon.svg) no-repeat 50% / contain;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-60%);
+  }
+}
+
+.footer--address {
+  line-height: 33px;
+  padding-left: 36px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 21px; height: 24px;
+    background: url(/i/address-icon.svg) no-repeat 50% / contain;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.footer--mail {
+  line-height: 33px;
+  padding-left: 36px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 20px; height: 14px;
+    background: url(/i/mail-icon.svg) no-repeat 50% / contain;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.footer--socials {
+  text-align: center;
+  width: 23%;
+}
+
+.footer-socials--caption {
+  font-size: 1.1rem;
+  line-height: 2;
+  margin-bottom: 5px;
+}
+
+.footer-socials--list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  a {
+    display: block;
+    width: 36px; height: 36px;
+  }
+
+  for $social in $socials-list {
+    .sm-{$social} {
+      background: url('/i/sm-' + $social + '.png') no-repeat 50%;
+    }
+  }
+}
+
+.footer--copyright-line {
+  line-height: 68px;
+  font-size: 1.2rem;
+
+  &, a {
+    color: #898989;
+  }
+
+  .wrapper {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.footer--shogo-copyright {
+  a {
+    text-decoration: none;
+  }
+
+  .shogo-logo {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+    margin-top: 3px;
+
+    &:before {
+      display: inline;
+      content: url(/i/shogo-logo.png);
+    }
+  }
+}
+
+.footer--link {
+  font-size: 1.2rem;
+}
+
+.footer--pay {
+  a + a {
+    margin-left: 10px;
+  }
+
+  img {
+    vertical-align: middle;
+  }
+}
+
+.footer--counters {
+  display: none;
 }

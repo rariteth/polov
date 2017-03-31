@@ -120,6 +120,34 @@
     $node.find('.js-autofocus-inp').focus();
   });
 
+  // popups with ajax content
+  $DOCUMENT.on('click.ajax-overlay-open', '.js-ajax-overlay', function(e) {
+    e.preventDefault();
+
+    var $this = $(this);
+    var $node = $($this.attr('href'));
+
+    $.overlayLoader(true, {
+      node: $node
+    });
+
+    $.ajax({
+      type: $this.data('type'),
+      url: $this.data('ajax-url'),
+      data: _parseAjaxOverlayParams($this.data('ajax-params')),
+      timeout: 10000,
+
+      success: function(data) {
+        $node.find('.js-ajax-data').html(data);
+      },
+
+      error: function(data) {
+        var $errorText = $('Ошибка. Попробуйте открыть окно снова.');
+        $node.find('.js-ajax-data').html( $errorText );
+      }
+    });
+  });
+
 
   // Selectric
   // ---------
@@ -136,29 +164,38 @@
   // Checkboxes
   // ----------
 
-  $('.checkbox input').on('change initCheckboxes', function() {
+  $('.js-checkbox input').on('change initCheckboxes', function() {
     var $inp = $(this),
-        $label = $inp.closest('.checkbox');
+        $label = $inp.closest('.js-checkbox');
 
     if ( $inp.prop('checked') ) {
-      $label.addClass('checked');
+      $label.addClass('is-checked');
     } else {
-      $label.removeClass('checked');
+      $label.removeClass('is-checked');
     }
   }).trigger('initCheckboxes');
+
+  $('.js-wine-checkbox').on('mouseenter', function() {
+    var $this = $(this);
+    $this.closest('.js-colors-group').find('.js-color-text').text( $this.data('color') );
+  });
+  $('.js-wine-checkbox').on('mouseleave', function() {
+    var $this = $(this);
+    $this.closest('.js-colors-group').find('.js-color-text').empty();
+  });
 
 
   // Radio buttons
   // ----------
 
-  $('.radio input').on('change initRadio', function() {
+  $('.js-radio input').on('change initRadio', function() {
     var $inp = $(this),
         $group = $('[name="' + $inp.attr('name') + '"]'),
-        $labels = $group.closest('.radio'),
-        $selectedItem = $labels.find('input').filter(':checked').closest('.radio');
+        $labels = $group.closest('.js-radio'),
+        $selectedItem = $labels.find('input').filter(':checked').closest('.js-radio');
 
-    $labels.removeClass('checked');
-    $selectedItem.addClass('checked');
+    $labels.removeClass('is-checked');
+    $selectedItem.addClass('is-checked');
   }).trigger('initRadio');
 
 
@@ -233,9 +270,13 @@
     var $this = $(this);
     var $panel = $( $this.attr('href') );
 
-    $this.closest('li').addClass('active').siblings().removeClass('active');
-    $panel.closest('.tabs').find('.tabs-panel').hide();
+    $this.closest('li').addClass('is-active').siblings().removeClass('is-active');
+    $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
+  });
+
+  $(function() {
+    $('.js-tabs .tabs-nav li:first a').click();
   });
 
 
@@ -270,6 +311,22 @@
     });
   });
 
+  $('.js-menu-slider').each(function() {
+    var $this = $(this);
+
+    var tos = $this.tosrus({
+      effect: 'slide',
+      slides: {
+        visible: 1
+      },
+      infinite: true,
+      buttons: {
+        next: true,
+        prev: true
+      }
+    });
+  });
+
 
   // Scrolling to top
   // ----------------
@@ -289,5 +346,13 @@
     });
     $BODY.append( goTopBtn );
   }
+
+
+  // Filters toggle
+  // --------------
+
+  $('.js-toggle-filters-group').click(function() {
+    $(this).closest('.filters--group').toggleClass('is-collapsed');
+  });
 
 })();

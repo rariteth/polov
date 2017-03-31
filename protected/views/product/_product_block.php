@@ -5,53 +5,64 @@
  */
 ?>
 <div class="product">
-  <a href="<?php echo $data->getUrl()?>" class="product-image">
+  <div class="product--rating">9.6</div>
+
+  <div class="product--article"><?php echo $data->articul?></div>
+
+  <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
       <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
     <?php } ?>
   </a>
 
-  <div class="product-icons">
-    <?php if( $data->spec ) { ?>
+  <div class="product--name">
+    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
+  </div>
+
+  <div class="product--icons">
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+
+    <?php /* if( $data->spec ) { ?>
       <span class="leader">ХИТ</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
       <span class="new">NEW</span>
-    <?php } ?>
+    <?php } */ ?>
   </div>
 
-  <div class="product-name-section">
-    <?php if( $type = $data->type ) { ?>
-      <div class="product-type"><?php echo $type->name?></div>
-    <?php } ?>
-    <div class="product-name">
-      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
-    </div>
-  </div>
-
-  <?php if( $data->dump ) {?>
+  <?php /* if( $data->dump ) {?>
     <?php echo $data->getDumpName();?>
   <?php } else {?>
     <?php echo $data->getDumpName();?>
-  <?php }?>
+  <?php } */ ?>
 
-  <div class="product-price-block">
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <div class="economy">- <?php echo $economy?>%</div>
-    <?php } ?>
-    <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-      <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?></div>
-    <?php } ?>
-    <div class="price">
-      <span class="price-label">Цена:</span> <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
+  <div class="product--price">
+    <div class="product-price--label">
+      Цена
+    </div>
+    <div class="group">
+      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+        <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
+      <?php } ?>
+      <div class="price"><?php echo PriceHelper::price($data->getPrice(), null)?></div>
+    </div>
+    <div cpass="product-price--currency">
+      руб.
     </div>
   </div>
 
-   <?php echo $this->basket->buttonAdd($data, array('Купить', 'В корзине'), array('class' => 'btn blue-btn cornered-btn h32btn s19 uppercase buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+  <div class="product--buttons">
+    <?php echo $this->basket->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php echo $this->favorite->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), FFavorite::BT_TOGGLE)?>
+  </div>
 
-  <span class="details-btn js-show-product-details" data-url="<?php echo $data->getUrl();?>">Детали</span>
-  <div class="product-details">
-    <span class="js-hide-product-details close">[X]</span>
-    <div class="js-product-details-data"></div>
+  <div class="product--tags">
+    <a href="" class="tag js-ajax-overlay">BA-100 87</a>
+    <a href="" class="tag js-ajax-overlay">ST 92</a>
+    <a href="" class="tag js-ajax-overlay">RP 90</a>
+    <a href="" class="tag js-ajax-overlay">Ещё</a>
   </div>
 </div>

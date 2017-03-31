@@ -35,6 +35,33 @@ textarea {
   }
 }
 
+.checkbox {
+  padding-left: 38px;
+  position: relative;
+
+  input {
+    display: none;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    width: 17px; height: 17px;
+    border: 1px solid $dark-gray;
+    border-radius: 50%;
+    background: $white;
+    position: absolute;
+    left: 0; top: -.2em;
+    transition: background-color .25s ease;
+  }
+
+  &.is-checked {
+    &:before {
+      background: $dark-gray;
+    }
+  }
+}
+
 .form-row {
   clearfix();
 

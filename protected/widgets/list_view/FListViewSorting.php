@@ -24,7 +24,7 @@ class FListViewSorting extends CWidget
   {
     $this->dropDowns = array(
       array(
-        'label' => Yii::t('app', 'Сортировать по:'),
+        'label' => Yii::t('app', 'Сортировка'),
         'items' => array(
           'Не важно',
           'popular_up' => Yii::t('app', 'Сначала популярные'),

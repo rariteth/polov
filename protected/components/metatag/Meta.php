@@ -4,8 +4,11 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- * @package frontend.components
- *
+ * @package frontend.coomponents
+ */
+Yii::import('frontend.components.metatag.MetaTagCommand');
+/**
+ * Class Meta
  * @property string $header
  * @property string $title
  * @property string $description
@@ -14,9 +17,7 @@
  */
 class Meta extends CApplicationComponent
 {
-  const VARIABLE_PATTERN = "/{([\w:]+)}/";
-
-  const COMMAND_PATTERN = "/([a-z]+)\((.+)\)/";
+  const VARIABLE_PATTERN = "/\{([^}]+)\}/";
 
   /**
    * @var array
@@ -70,6 +71,11 @@ class Meta extends CApplicationComponent
 
   private $noindex;
 
+  /**
+   * @var MetaTagCommand
+   */
+  private $metaTagCommand;
+
   public function init()
   {
     parent::init();
@@ -88,6 +94,8 @@ class Meta extends CApplicationComponent
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
+
+    $this->metaTagCommand = new MetaTagCommand();
   }
 
   /**
@@ -129,12 +137,15 @@ class Meta extends CApplicationComponent
    */
   public function setHeader($header)
   {
-    if( !empty($this->header) )
+    if( $this->isSkip($this->header) )
     {
-      $header = $this->clear($this->header);
+      $this->header = $header;
     }
 
+    $this->clear($this->header);
+
     $this->registerClip('h1', $header);
+
     return $header;
   }
 
@@ -258,8 +269,8 @@ class Meta extends CApplicationComponent
   private function clear($string)
   {
     $string = $this->replaceVariables($string);
-    $string = $this->replaceCommands($string);
     $string = preg_replace(self::VARIABLE_PATTERN, '', $string);
+    $string = $this->metaTagCommand->exec($string);
     $string = preg_replace('/\s+/', ' ', $string);
 
     return trim($string);
@@ -341,23 +352,6 @@ class Meta extends CApplicationComponent
     return $string;
   }
 
-  private function replaceCommands($string)
-  {
-    if( preg_match(self::COMMAND_PATTERN, $string, $matches) )
-    {
-      if( !empty($matches[0]) )
-      {
-        $command = $matches[1];
-        $args = $matches[2];
-        $value = $this->processCommand($command, $args);
-
-        $string = strtr($string, array($matches[0] => $value));
-        $string = $this->replaceCommands($string);
-      }
-    }
-
-    return $string;
-  }
 
   /**
    * @param $value
@@ -378,45 +372,6 @@ class Meta extends CApplicationComponent
   }
 
   /**
-   * @param string $command
-   * @param string $args
-   *
-   * @return string
-   */
-  private function processCommand($command, $args)
-  {
-    $args = Arr::trim(explode(',', $args));
-
-    switch($command)
-    {
-      case 'ucfirst':
-        return Utils::ucfirst($args[0]);
-        break;
-
-      case 'upper':
-        return mb_strtoupper($args[0]);
-        break;
-
-      case 'lower':
-        return mb_strtolower($args[0]);
-        break;
-
-      case 'wrap':
-        $left = Arr::get($args, 1, '(');
-        $right = Arr::get($args, 2, ')');
-        return $left.$args[0].$right;
-        break;
-
-      case 'implode':
-        return implode(trim(Arr::cut($args, 0), '\'"'), $args);
-        break;
-
-      default:
-        return $args[0];
-    }
-  }
-
-  /**
    * @param FActiveRecord $model
    * @param string $property
    *
@@ -425,5 +380,10 @@ class Meta extends CApplicationComponent
   private function getPropertyValue($model, $property)
   {
     return isset($model->$property) && !is_object($model->$property) && !is_array($model->$property) ? $model->$property : null;
+  }
+
+  private function isSkip($string)
+  {
+    return $string === '-' || $string === '';
   }
 }

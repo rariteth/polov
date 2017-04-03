@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
- *
  * @property string $name
  * @property array $htmlOptions
  * @property Filter $parent
@@ -30,19 +29,14 @@ abstract class FilterElement extends CComponent
 
   public $selected;
 
-  public $disabled = array();
+  public $disabled = [];
 
   public $itemClass = 'FilterElementItem';
 
   /**
    * @var FilterElementItem[] $items
    */
-  public $items = array();
-
-  /**
-   * @var array
-   */
-  public $itemLabels = array();
+  public $items = [];
 
   /**
    * Показывтьа если всего одно значение
@@ -50,7 +44,7 @@ abstract class FilterElement extends CComponent
    */
   public $showOne = false;
 
-  protected $htmlOptions = array();
+  protected $htmlOptions = [];
 
   /**
    * @var Filter
@@ -63,6 +57,11 @@ abstract class FilterElement extends CComponent
   protected $showPopular = false;
 
   protected $default;
+
+  /**
+   * @var array
+   */
+  protected $itemLabels = [];
 
   public function init(Filter $parent)
   {
@@ -100,10 +99,10 @@ abstract class FilterElement extends CComponent
   }
 
   /**
-  * @param $itemId
-  *
-  * @return bool
-  */
+   * @param $itemId
+   *
+   * @return bool
+   */
   public function isItemSelected($itemId)
   {
     return $this->parent->state->isSelected($this->id, $itemId);
@@ -120,7 +119,8 @@ abstract class FilterElement extends CComponent
   public function getItems()
   {
 
-    return array_filter($this->items, function(FilterElementItem $item) {
+    return array_filter($this->items, function (FilterElementItem $item)
+    {
       if( $item->getLabel() == 'Не определено' )
         return 0;
 
@@ -133,7 +133,8 @@ abstract class FilterElement extends CComponent
    */
   public function getSelectedItems()
   {
-    return array_filter($this->items, function(FilterElementItem $item){
+    return array_filter($this->items, function (FilterElementItem $item)
+    {
       return $item->isSelected();
     });
   }
@@ -212,7 +213,6 @@ abstract class FilterElement extends CComponent
    * Показываем кнопку еще и сортируем элементы по позиции только если у какого-то елемента
    * эта позиция проставлена. Если ни у одного элемента нет популярной позиции - то отобажаем
    * их по алфивиту без конпки "Еще"
-   *
    * @return bool
    */
   public function getShowPopular()
@@ -241,6 +241,16 @@ abstract class FilterElement extends CComponent
     $this->items[$item->id] = $item;
   }
 
+  public function setItemLabels($itemLabels = [])
+  {
+    $this->itemLabels = $itemLabels;
+  }
+
+  public function getItemLabels()
+  {
+    return $this->itemLabels;
+  }
+
   protected function sortItems($items)
   {
     if( empty($items) )
@@ -257,7 +267,8 @@ abstract class FilterElement extends CComponent
     }
     else
     {
-      uasort($items, function($a, $b){
+      uasort($items, function ($a, $b)
+      {
         return strnatcmp($a->label, $b->label);
       });
     }
@@ -270,7 +281,7 @@ abstract class FilterElement extends CComponent
     $options = $this->htmlOptions;
     if( !empty($this->itemUrls) )
     {
-      $options['class']    = trim(Arr::get($options, 'class', '').' url-dependence');
+      $options['class'] = trim(Arr::get($options, 'class', '').' url-dependence');
       $options['data-key'] = $this->id;
     }
 

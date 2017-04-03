@@ -12,7 +12,7 @@
  *
  * @var string $uploadPath - путь для загрузки файлов, по умолчанию /f/названте_модели
  * @var string $fileModel - модель хранения файлов, по умолчанию унаследованая от FActiveFileRecord
- * @var string $formAttribute - поле модели храняшие имя файла
+ * @var string $formAttribute - поле модели храняшие имя файла может быть массивом ['file', 'foto']
  */
 class FActiveFileRecord extends FActiveRecord
 {

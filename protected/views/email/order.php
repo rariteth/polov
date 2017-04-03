@@ -13,7 +13,6 @@
  * @var ContactField $phone
  *
  * @var argilla\order\domains\Order $order
- * @var OrderGift $orderGift
  * @var array|TextBlock[] $contentList
  */
 ?>
@@ -37,21 +36,6 @@
   </div>
 
   <?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
-
-  <?php if( isset($orderGift) && $orderGift->hasGifts() ) {?>
-    <div class="gifts-block" style="background: white; border: 6px solid #89b900; padding: 15px 10px 15px 5px;">
-      <table class="gifts-header" style="color: #89b900; text-transform: uppercase; white-space: nowrap; width: 100%;">
-        <tr>
-          <td class="s30 bb" style="font-size: 30px; font-weight: bold; line-height: 1.5; vertical-align: bottom;">
-            + Подарки
-          </td>
-          <td class="s18" style="font-size: 18px; line-height: 1.5; padding-bottom: 5px; text-align: right; vertical-align: bottom;">
-            на общую сумму <?php echo PriceHelper::price($orderGift->getGiftPrice(), ' руб.');?>
-          </td>
-        </tr>
-      </table>
-    </div>
-  <?php }?>
 
   <?php if( $contentList = TextBlock::model()->getByLocation('basket_email') ) {?>
     <?php foreach($contentList as $contentItem) {?>

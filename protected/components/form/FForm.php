@@ -80,6 +80,11 @@ class FForm extends CForm
    */
   protected $sessionStore;
 
+  /**
+   * @var FormFilesSaver
+   */
+  protected $fileSaver;
+
   public function __construct($config, $model = null, $parent = null)
   {
     if( is_string($config) )
@@ -93,6 +98,7 @@ class FForm extends CForm
     }
 
     $this->sessionStore = new FormSessionStore($this->formName);
+    $this->fileSaver = new FormFilesSaver();
 
     parent::__construct($config, $model, $parent);
   }
@@ -409,7 +415,7 @@ class FForm extends CForm
           throw new CHttpException(500, 'Can`t save '.get_class($this->model).' model');
         }
 
-        $this->saveFiles($model);
+        $this->fileSaver->saveFilesByModel($model);
       }
 
       Yii::app()->db->currentTransaction->commit();
@@ -540,48 +546,6 @@ class FForm extends CForm
       {
         if( empty($value) && !empty($attributes[$attribute]) )
           $model->setAttribute($attribute, $attributes[$attribute]);
-      }
-    }
-  }
-
-  /**
-   * @param $model
-   *
-   * @throws CHttpException
-   */
-  protected function saveFiles($model)
-  {
-    if( Yii::app()->request->isPostRequest && $model instanceof FActiveFileRecord )
-    {
-      $files = CUploadedFile::getInstances($model, $model->formAttribute);
-
-      foreach($files as $file)
-      {
-        $name = UploadHelper::prepareFileName($model->uploadPath, $file->name);
-        $path = $model->uploadPath.$name;
-
-        if( $file->saveAs($path) )
-        {
-          chmod($path, 0664);
-
-          if( $model->fileModel === get_class($model) )
-          {
-            $fileModel = $model;
-            $fileModel->{$model->formAttribute} = $name;
-          }
-          else
-          {
-            $fileModel = new $model->fileModel;
-            $fileModel->name = $name;
-            $fileModel->parent = $model->id;
-            $fileModel->size = Yii::app()->format->formatSize($file->size);
-          }
-
-          if( !$fileModel->save() )
-            throw new CHttpException(500, 'Can`t save uploaded file');
-        }
-        else
-          throw new CHttpException(500, 'Can`t upload file');
       }
     }
   }

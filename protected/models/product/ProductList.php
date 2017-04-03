@@ -55,8 +55,8 @@ class ProductList extends BaseList
     if( $this->autoloadModifications )
       $this->setModifications();
 
-    if( $this->autoloadOffers )
-      $this->setOffers();
+    /*    if( $this->autoloadOffers )
+      $this->setOffers();*/
   }
 
   protected function setParameters()
@@ -157,8 +157,6 @@ class ProductList extends BaseList
 
     $groupedOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 
-    $this->setOfferParameters($offers);
-
     /**
      * @var Product $product
      */
@@ -167,25 +165,6 @@ class ProductList extends BaseList
       $productOffers = Arr::get($groupedOffers, $product->id, array());
       $product->setOffers($productOffers);
       $product->setRemainderList($remainderManager->createRemainderListByOffers($product->getOffers(false)));
-    }
-  }
-
-  /**
-   * @param ProductOffer[] $offers
-   */
-  protected function setOfferParameters(array $offers)
-  {
-    $parameters = ProductOffer::model()->buildParameters(array_keys($offers));
-
-    /**
-     * @var ProductOffer $offer
-     */
-    foreach($parameters as $value)
-    {
-      if( $offer = Arr::get($offers, $value['offer_id']) )
-      {
-        $offer->addParameter($value);
-      }
     }
   }
 }

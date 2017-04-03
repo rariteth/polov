@@ -8,13 +8,6 @@
  */
 class NewsController extends FController
 {
-  private $currentPartition;
-
-  public function getCurrentPartition()
-  {
-    return $this->currentPartition;
-  }
-
   public function actionOne($url)
   {
     $model = News::model()->findByAttributes(array('url' => $url));
@@ -22,7 +15,6 @@ class NewsController extends FController
     if( !$model || !$model->partition || !$model->section )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->currentPartition = $model->partition->id;
     $this->activeUrl = array(
       array('product/partition', 'partition' => $model->partition->url),
     );
@@ -51,7 +43,6 @@ class NewsController extends FController
       $sectionModel->name,
     );
 
-    $this->currentPartition = $partitionModel->id;
     $this->activeUrl = array(
       array('product/partition', 'partition' => $partitionModel->url),
     );
@@ -81,7 +72,6 @@ class NewsController extends FController
 
     $this->breadcrumbs = array($model->name);
 
-    $this->currentPartition = $model->id;
     $this->activeUrl = array(
       array('product/partition', 'partition' => $model->url),
     );

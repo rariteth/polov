@@ -40,6 +40,3 @@
     </div>
   </div>
 </div>
-
-<?php $this->renderPartial('/_shop_features')?>
-<?php //$this->renderPartial('_responses')?>

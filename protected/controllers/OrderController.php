@@ -184,8 +184,7 @@ class OrderController extends FController
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
 
     Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
-    $orderGift = new OrderGift($order);
-    Yii::app()->notification->send('Order', ['order' => $order, 'orderGift' => $orderGift], $order->getBuyer()->getEmail());
+    Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());
 
     $this->basket->clear();
 

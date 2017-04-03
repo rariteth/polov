@@ -13,7 +13,6 @@
  * @property integer $dump
  * @property Product|null $product
  * @mixin FCollectionElementBehavior
- * @mixin ProductOfferParametersBehavior
  */
 class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
@@ -24,7 +23,6 @@ class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\In
   {
     return array(
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
-      'offerParameters' => array('class' => 'ProductOfferParametersBehavior'),
     );
   }
 
@@ -141,20 +139,6 @@ class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\In
     return $this->dump == 0;
   }
 
-  public function innerCollectionItems()
-  {
-    $items = $this->product->innerCollectionItems();
-
-    $this->fixGiftAmountForOffers($items);
-
-    if( $shortName = $this->getShortName() )
-    {
-      $items[] = new FCollectionCustomParameter('Размер', $shortName, 'size');
-    }
-
-    return $items;
-  }
-
   public function getGetExternalId()
   {
     return $this->sync_id;
@@ -163,17 +147,5 @@ class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\In
   public function getBasketButtonIndex()
   {
     return $this->product->getBasketButtonIndex();
-  }
-
-  /**
-   * @param FCollectionCustomParameter[] $items
-   */
-  private function fixGiftAmountForOffers(array $items)
-  {
-    foreach($items as $item)
-    {
-      if( $item->getOrderItemType() == SportivHelper::GIFT_OFFER_TYPE )
-        $item->setOrderItemAmount($this->collectionAmount);
-    }
   }
 }

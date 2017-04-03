@@ -34,19 +34,6 @@
           <?php if( !empty($model->articul) ) { ?>
           арт. <?php echo $model->articul?>
           <?php } ?>
-
-          <div class="product--icons inline">
-            <?php ViewHelper::showProductIcons($model, true)?>
-
-            <?php if( $yearList = $model->getAssociationYearList() ) {?>
-              <div class="model-years">
-                Модельные года:
-                <?php foreach($yearList as $year => $url) {?>
-                  <a href="<?php echo $url;?>"><?php echo $year;?></a>
-                <?php }?>
-              </div>
-            <?php }?>
-          </div>
         </div>
       </div>
 
@@ -55,25 +42,7 @@
           <div class="product-card--main-image-wrapper">
             <a href="<?php echo $image?>" class="product-card--main-image js-gallery-item">
               <img src="<?php echo $image->big?>" <?php ViewHelper::echoIfNotEmpty(ViewHelper::isBigImage($image), " data-large='{$image}'")?>  alt="<?php echo $model->getHeader()?>" class="animate-image" />
-              <?php ViewHelper::showFakeIcon($model);?>
             </a>
-            <?php /* ?>
-            <div class="js-card-features" style="display: none">
-              <span class="feature-point js-feature-point" style="top: 38%; left: 81%">
-                <span>
-                  <span class="close js-feature-point-close"></span>
-                  Алюминиевые колеса 26 дюймов и жесткая стальная вилка, которые идеально подходят для городских и пригородных условий.
-                </span>
-              </span>
-
-              <span class="feature-point js-feature-point" style="top: 8%; left: 43%">
-                <span>
-                  <span class="close js-feature-point-close"></span>
-                  Велосипед имеет широкое и мягкое подпружиненное седло и изогнутый руль с регулируемым подъемом, благодаря чему велосипед имеет повышенную комфортабельность.
-                </span>
-              </span>
-            </div>
-            <?php */ ?>
           </div>
         <?php } ?>
 
@@ -196,5 +165,3 @@
   </div>
 </div>
 
-<?php /** МАРКЕТИНГ */ ?>
-<img style="display:none;" src="//a.marketgid.com/auto.gif?sid=95077&eid=<?php echo $model->id ?>&type=c&partner=134789">

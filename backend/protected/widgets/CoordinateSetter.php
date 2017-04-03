@@ -29,7 +29,7 @@ class CoordinateSetter extends CWidget
      * @var BActiveForm|TbActiveForm $form
      */
     $form = $this->owner->form;
-    $url  = Yii::app()->controller->createUrl('setCoordinates', array('popup' => true, 'id' => $this->model->id, 'attribute' => $this->attribute));
+    $url = Yii::app()->controller->createUrl('coordinates', array('popup' => true, 'id' => $this->model->id, 'attribute' => $this->attribute));
 
     echo CHtml::tag('div', array(
       'class' => 'coordinateSetter',

@@ -59,9 +59,9 @@ class Filter extends CComponent
 
   /**
    * @param string $filterKey - уникальный ключ фильтра
-   * @param bool $useSession - сохраняет состояние в сессию, также считывает оттуда
+   * @param InterfaceStateStorage $stateStorage
    */
-  public function __construct($filterKey = null, $useSession = true)
+  public function __construct($filterKey = null, $stateStorage)
   {
     if( !isset($filterKey) )
     {
@@ -70,9 +70,10 @@ class Filter extends CComponent
 
     $this->filterKey = $filterKey;
     $this->render = new FilterRender($this);
+    $stateStorage->setFilterKey($this->filterKey);
 
-    $this->state = new FilterState($this->filterKey, $useSession);
-    $this->state->processState(Yii::app()->request->getParam($this->filterKey, array()));
+    $this->state = new FilterState($stateStorage);
+    $this->state->processState(Yii::app()->request->getParam($this->filterKey, []));
   }
 
   public function addElement(FilterElement $filterElement)
@@ -206,24 +207,23 @@ class Filter extends CComponent
    */
   public function setSelectedModels(array $models)
   {
-    $items = array_reduce($models, function ($result, $item)
-    {
-      if( !($item instanceof FActiveRecord) )
+    $items = array_reduce($models, function ($result, $model) {
+      if( !($model instanceof FActiveRecord) )
         return null;
 
-      if( $element = $this->getElementByKey(strtolower(str_replace($this->modelClass, '', get_class($item)).'_id'), false) )
+      if( $element = $this->getElementByKey(AssignmentHelper::modelToField(get_class($model)), false) )
       {
-        $element->disabled[$item->id] = $item->id;
+        $this->hideElements[] = $element->id;
       }
 
       $selectedElement = new FilterElementItemSelected();
       $selectedElement->setParent($element ? $element : null);
-      $selectedElement->setLabel($item->name);
+      $selectedElement->setLabel($model->name);
 
       $result[] = $selectedElement;
 
       return $result;
-    }, array());
+    }, []);
 
     $this->setDefaultSelectedItems($items);
   }

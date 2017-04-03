@@ -8,8 +8,6 @@
   <div class="header--top-stripe">
     <div class="wrapper level-1-paddings group">
 
-      <?php $this->renderOverride('_top_menu')?>
-
       <div class="header--work-hours">
         <?php echo $this->textBlockRegister('Время работы в шапке', 'Время работы: кол-центр 9:00-21:00, магазин 10:00-21:00') ?>
       </div>
@@ -122,5 +120,3 @@
     </div>
   </div>
 </header>
-
-<?php $this->renderOverride('_partition_menu')?>

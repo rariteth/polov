@@ -12,22 +12,15 @@
  */
 class FilterState extends CComponent
 {
-  const COMMON_SESSION_KEY = '__filter';
-
   /**
    * @var array
    */
   private $state = array();
 
   /**
-   * @var string
-   */
-  private $filterKey;
-
-  /**
    * @var bool
    */
-  private $useSession;
+  private $useSession = false;
 
   /**
    * @var bool
@@ -35,18 +28,21 @@ class FilterState extends CComponent
   private $amountOnly = false;
 
   /**
-   * @param string $filterKey
-   * @param bool $useSession
+   * @var InterfaceStateStorage
    */
-  public function __construct($filterKey, $useSession = true)
-  {
-    $this->filterKey = $filterKey;
-    $this->useSession = $useSession;
+  private $stateStorage;
 
-    if( $this->useSession )
-    {
-      $this->load();
-    }
+  /**
+   * @param InterfaceStateStorage $stateStorage
+   */
+  public function __construct($stateStorage)
+  {
+    if( $stateStorage instanceof SessionStateStorage)
+      $this->useSession = true;
+
+    $this->stateStorage = $stateStorage;
+
+    $this->load();
   }
 
   /**
@@ -82,6 +78,7 @@ class FilterState extends CComponent
       $this->save();
     }
   }
+
   public function addElementState($element, $value)
   {
     $this->state[$element] = $value;
@@ -101,19 +98,14 @@ class FilterState extends CComponent
    */
   public function load()
   {
-    $session = Yii::app()->session[self::COMMON_SESSION_KEY];
-    $data = Arr::get($session, $this->filterKey, []);
-
-    $this->setState($data);
+    $this->setState($this->stateStorage->getState());
 
     return $this->state;
   }
 
   public function save()
   {
-    $session = Yii::app()->session[self::COMMON_SESSION_KEY];
-    $session[$this->filterKey] = $this->state;
-    Yii::app()->session[self::COMMON_SESSION_KEY] = $session;
+    $this->stateStorage->setState($this->state);
   }
 
   /**

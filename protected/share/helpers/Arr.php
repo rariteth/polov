@@ -1184,4 +1184,23 @@ class Arr
 
     return $result;
   }
+
+  /**
+   * Ищет в массиве $array экземпляр класса $class
+   *
+   * @param array $array
+   * @param string $class
+   *
+   * @return mixed
+   */
+  public static function findClass($array, $class)
+  {
+    foreach($array as $element)
+    {
+      if( $element instanceof $class )
+        return $element;
+    }
+
+    return null;
+  }
 }

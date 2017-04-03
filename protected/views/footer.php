@@ -128,12 +128,3 @@
 </footer>
 
 <?php $this->renderPartial('/popups/popups'); ?>
-
-<?php $this->renderPartial('/_pswp'); ?>
-
-<!--noindex-->
-
-    <!-- mouse loader overlay -->
-  </div>
-<!--/noindex-->
-

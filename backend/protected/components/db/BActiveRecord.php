@@ -8,6 +8,7 @@
  */
 Yii::import('frontend.share.components.SActiveRecord');
 Yii::import('backend.components.db.traits.*');
+Yii::import('backend.components.interfaces.IHasFrontendModel');
 /**
  * Class BActiveRecord
  */

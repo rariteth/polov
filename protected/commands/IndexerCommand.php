@@ -31,11 +31,6 @@ class IndexerCommand extends LoggingCommand
   const MAX_CHUNK_SIZE = 10000;
 
   /**
-   * @var CDbCommandBuilder
-   */
-  private $builder;
-
-  /**
    * @var int
    */
   private $insertedRecords = 0;
@@ -49,7 +44,6 @@ class IndexerCommand extends LoggingCommand
   {
     parent::init();
 
-    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $this->facetIndexer = new FacetIndexer(self::MAX_CHUNK_SIZE);
     $this->facetIndexer->attachEventHandler('onSaveRecords', array($this, 'onSaveRecords'));
 

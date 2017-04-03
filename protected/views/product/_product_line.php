@@ -7,16 +7,12 @@
 <div class="product line-view">
   <div class="product--inner">
     <div class="product--first-col">
-      <div class="product--icons">
-        <?php ViewHelper::showProductIcons($data)?>
-      </div>
 
       <a href="<?php echo $data->getUrl()?>" class="product--image">
         <?php if( $image = $data->getImage() ) { ?>
           <img class="animate-image js-lazy-load-img" src="/i/default.gif" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
           <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
         <?php } ?>
-        <?php ViewHelper::showFakeIcon($data);?>
       </a>
     </div>
 
@@ -75,19 +71,6 @@
           <div class="price">
             <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
           </div>
-
-          <?php if( $data->hasGifts() ) {?>
-            <div class="product--gift-link">
-              <?php $this->widget('AjaxPopupWidget', [
-                'id' => 'giftPopup',
-                'ajaxData' => ['action' => 'giftPopup'],
-                'selectorClass' => 'js-popup-gift-link',
-                'text' => '+ подарок',
-                'ajaxUrl' => $data->getUrl(),
-                'ajaxBlockOptions' => ['class' => 'gift-popup popup'],
-              ]);?>
-            </div>
-          <?php }?>
         </div>
       </div>
 
@@ -103,26 +86,6 @@
         <?php } ?>
       </div>
 
-      <div class="text-center">
-        <?php if( $data->isAvailable() && $data->isCreditAvailable() ) { ?>
-          <div class="product--credit-link">
-            <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
-          </div>
-        <?php } ?>
-
-        <?php if($data->isRentAvailable()) { ?>
-          <div class="product--rent-link">
-            <a href="<?php echo $data->getUrl()?>">Аренда от <?php echo PriceHelper::price($data->getRentPrice(), ' руб.', '')?></a>
-          </div>
-        <?php } ?>
-      </div>
-
-      <?php /*
-      <div class="product-details--buttons">
-        <a href="" class="btn credit-btn"><span class="inner">Кредит</span><span class="min-price">от 10 000 руб.</span></a>
-        <a href="" class="btn instalments-btn"><span class="inner">Рассрочка</span><span class="min-price">от 10 000 руб.</span></a>
-      </div>
-        */?>
 
       <div class="fav-compare-links">
         <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>

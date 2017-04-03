@@ -14,9 +14,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="h1 bb normal-m section-caption"><?php ViewHelper::showHeaderIcon(Arr::get($_data_, 'model'))?><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
-  <?php ViewHelper::showTypeNavigation(Arr::get($_data_, 'model'))?>
-  <?php ViewHelper::showCategoryNavigation(Arr::get($_data_, 'model'), Arr::get($_data_, 'models'))?>
+  <h1 class="h1 bb normal-m section-caption"><?php echo Yii::app()->meta->setHeader($model->name)?> <span id="header-amount" style="font-size: 24px">(<?php echo $dataProvider->totalItemCount?>)</span></h1>
 </div>
 
 <div class="wrapper">
@@ -37,11 +35,6 @@
         <?php } ?>
       <?php } ?>
 
-      <!--noindex-->
-      <div class="not-mobile">
-        <?php ViewHelper::showLeftCatalogTextBlock($this);?>
-      </div>
-      <!--/noindex-->
     </aside>
 
     <section class="main-section catalogue-main-section">
@@ -86,15 +79,3 @@
   </div>
 </div>
 
-<?php //$this->renderPartial('/product/_reviews')?>
-
-
-<div class="extended-m">
-  <?php //$this->renderPartial('/product/_services')?>
-</div>
-
-<?php //$this->renderPartial('/_shop_features')?>
-
-<?php //$this->renderPartial('/product/_seen')?>
-
-<?php $this->widget('SpecPricePopupWidget', ['params' => $this->actionParams]) ?>

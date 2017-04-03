@@ -8,7 +8,8 @@
   <import file="build/db.xml"/>
   <frameworkConfig file="protected/config/framework.php"/>
 
-  <target name="bootstrap" depends="symlinkYii, createDBConfig" >
+  <target name="bootstrap" depends="symlinkYii, composer, createDBConfig" >
+
     <phing phingfile="build/db.xml" target="applySchema" haltonfailure="true"/>
     <exec command="protected/yiic migrate --interactive=0" logoutput="true" passthru="true" checkreturn="true"/>
     <exec command="protected/yiic rbac build" logoutput="true" passthru="true" checkreturn="true"/>
@@ -18,6 +19,7 @@
         <exec command="protected/yiic migrate --migrationPath=frontend.migrations.demo --interactive=0" logoutput="true" passthru="true" checkreturn="true"/>
       </then>
     </if>
+
   </target>
 
   <target name="packJS" description="Pack JS">
@@ -73,7 +75,6 @@
       </then>
     </if>
   </target>
-
 
   <target name="getYiiVersion">
     <php expression="require('${framework.path}/yii.php');"/>
@@ -170,6 +171,10 @@
 
     <copy file="build/tmp/compiled.js" tofile="js/compiled.js" overwrite="true"/>
     <delete file="build/tmp/compiled.js" quiet="yes" failonerror="false"/>
+  </target>
+
+  <target name="composer">
+    <exec command="composer install"/>
   </target>
 
 </project>

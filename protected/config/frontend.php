@@ -117,7 +117,7 @@ return array_merge_recursive(array(
     ),
 
     'meta' => array(
-      'class' => 'frontend.components.Meta',
+      'class' => 'frontend.components.metatag.Meta',
     ),
 
     'eventManager' => [

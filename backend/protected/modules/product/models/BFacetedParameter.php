@@ -5,26 +5,21 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product
- *
+ */
+Yii::import('frontend.share.components.SActiveRecord');
+Yii::import('frontend.share.components.dao.DaoProduct');
+Yii::import('frontend.share.components.dao.DaoAssignment');
+/**
+ * Class BFacetedParameter
  * @property integer $id
  * @property string $parameter
+ * @method static BFacetedParameter model($class = __CLASS__)
  */
-class BFacetedParameter extends CActiveRecord
+class BFacetedParameter extends SActiveRecord
 {
   public function tableName()
   {
     return '{{faceted_parameter}}';
-  }
-
-
-  /**
-   * @param string $className
-   *
-   * @return static BFacetedParameter
-   */
-  public static function model($className = __CLASS__)
-  {
-    return parent::model(get_called_class());
   }
 
   /**
@@ -59,8 +54,8 @@ class BFacetedParameter extends CActiveRecord
   protected function isPropertyValid($property)
   {
     return in_array($property, CMap::mergeArray(
-      array_keys(BProduct::model()->tableSchema->columns),
-      array_keys(BProductAssignment::model()->tableSchema->columns)
+      array_keys(Yii::app()->db->schema->getTable(DaoProduct::PRODUCT_TABLE)->columns),
+      array_keys(Yii::app()->db->schema->getTable(DaoAssignment::PRODUCT_ASSIGNMENT_TABLE)->columns)
     ));
   }
 }

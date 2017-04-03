@@ -10,6 +10,7 @@ Yii::import('backend.modules.product.components.facet.*');
 Yii::import('backend.modules.product.components.facet.extended.*');
 Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.CurrentTransaction');
+Yii::import('backend.modules.product.models.BFacetedParameter');
 
 /**
  * Class FacetIndexer
@@ -68,6 +69,34 @@ class FacetIndexer extends CComponent
     $this->reindexProducts();
   }
 
+  public function reindexByAttributes(array $productIdList = null, array $attributes)
+  {
+    try
+    {
+      $this->transaction->beginTransaction();
+
+      $criteria = new CDbCriteria();
+
+      if( !empty($propertyList) )
+        $criteria->addInCondition('param_id', $attributes);
+
+      if( !empty($productIdList) )
+        $criteria->addInCondition('product_id', $productIdList);
+
+      $this->clearIndex($criteria);
+
+      $this->index($productIdList, $attributes);
+      $this->manyRecordInserter->save(true);
+      $this->transaction->commitTransaction();
+    }
+    catch(Exception $e)
+    {
+      $this->transaction->rollbackTransaction();
+
+      throw $e;
+    }
+  }
+
   public function clearIndexByParameterNameIdList(array $parameterNameIdList)
   {
     $criteria = new CDbCriteria();
@@ -98,10 +127,32 @@ class FacetIndexer extends CComponent
     $this->raiseEvent('onSaveRecords', $event);
   }
 
-  protected function index(array $productIdList = null)
+  protected function index(array $productIdList = null, array $attributes = [])
   {
     $propertyList = BFacetedParameter::model()->getProperties();
+    $parameterList = BFacetedParameter::model()->getParameters();
 
+    if( !empty($attributes) )
+    {
+      $attributes = Arr::createWithSameKeys($attributes);
+      foreach($propertyList as $key => $item)
+      {
+        if( !isset($attributes[$item]) )
+          unset($propertyList[$key]);
+      }
+
+      foreach($parameterList as $key => $item)
+      {
+        if( !isset($attributes[$item]) )
+          unset($parameterList[$key]);
+      }
+    }
+
+    $this->indexByAttributes($productIdList, $propertyList, $parameterList);
+  }
+
+  protected function indexByAttributes(array $productIdList = null, $propertyList, $parameterList)
+  {
     /**
      * @var FacetPropertyIterator $facetPropertyIterator
      */
@@ -109,7 +160,6 @@ class FacetIndexer extends CComponent
     $this->indexIterator($facetPropertyIterator);
     $this->indexIterator(new FacetModificationPropertyIterator($propertyList, $this->chunkSize, $productIdList));
 
-    $parameterList = BFacetedParameter::model()->getParameters();
     $this->indexIterator(new FacetParameterIterator($parameterList, $this->chunkSize, $productIdList));
     $this->indexIterator(new FacetOfferIterator($parameterList, $this->chunkSize, $productIdList));
   }

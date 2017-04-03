@@ -13,7 +13,6 @@
       </div>
     <?php } ?>
 
-    <?php ViewHelper::showProductIcons($data)?>
   </div>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
@@ -25,8 +24,6 @@
       <?php }?>
       <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
     <?php } ?>
-
-    <?php ViewHelper::showFakeIcon($data);?>
   </a>
 
   <div class="product--name">
@@ -50,31 +47,8 @@
     </div>
   </div>
 
-   <?php if( $data->hasGifts() ) {?>
-    <div class="product--gift-link">
-      <?php $this->widget('AjaxPopupWidget', [
-        'id' => 'giftPopup',
-        'ajaxData' => ['action' => 'giftPopup'],
-        'selectorClass' => 'js-popup-gift-link',
-        'text' => '+ подарок',
-        'ajaxUrl' => $data->getUrl(),
-        'ajaxBlockOptions' => ['class' => 'gift-popup popup'],
-      ]);?>
-      <?php /*
-      <a href="<?php echo $data->getUrl();?>" class="js-gift-ajax-link">+ подарок<?php // на 2 000 руб.?></a>
-      <div class="gift-popup popup" id="gift-product-list-popup"></div>
-      */?>
-    </div>
-   <?php }?>
-
-  <div class="text-center">
-      <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-  </div>
 
   <div class="product--credit-link">
-    <?php if($data->isAvailable() && $data->isCreditAvailable() ) { ?>
-      <a href="<?php echo $data->getUrl()?>">Кредит от <?php echo PriceHelper::price($data->getCreditPrice(), ' руб.', '')?></a>
-    <?php } ?>
 
     <?php if ($data->isNotAvailable()) { ?>
       Нет в наличии

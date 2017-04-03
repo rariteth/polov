@@ -18,6 +18,6 @@
 
 <?php $this->renderPartial('/popups/_add_through_popup', $_data_)?>
 
-<?php $this->renderPartial('/popups/_regions', $_data_)?>
+<?php //$this->renderPartial('/popups/_regions', $_data_)?>
 
 <?php $this->renderPartial('/popups/_delivery_calc', $_data_)?>

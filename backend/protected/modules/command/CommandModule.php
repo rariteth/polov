@@ -8,6 +8,8 @@ class CommandModule extends BModule
 
   public $name = 'Отложенные операции';
 
+  public $enabled = false;
+
   public function init()
   {
     parent::init();

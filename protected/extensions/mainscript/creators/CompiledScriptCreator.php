@@ -21,7 +21,7 @@ class CompiledScriptCreator extends ScriptAbstractCreator
     return null;
   }
 
-  protected function delete()
+  public function delete()
   {
     return null;
   }

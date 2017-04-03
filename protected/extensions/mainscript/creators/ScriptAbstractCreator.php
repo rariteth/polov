@@ -121,5 +121,5 @@ abstract class ScriptAbstractCreator
 
   abstract public function create();
 
-  abstract protected function delete();
+  abstract public function delete();
 }

@@ -212,7 +212,7 @@
 
                 <li class="menu--column menu-slider-column">
                   <div class="menu-slider-column--caption">Вина<br> со срочной доставкой</div>
-                  <div class="vitrine menu-slider js-menu-slider">
+                  <div class="vitrine tile-view menu-slider js-menu-slider">
                     <a href="#" class="product">
                       <div class="product--image">
                         <img src="/f/images/product.jpg" alt="" />

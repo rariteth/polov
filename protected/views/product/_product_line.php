@@ -42,7 +42,7 @@
       <dl class="param">
         <dt class="product--param-name">Объем</dt>
         <dd class="product--param-value">
-          <div class="product--volume">
+          <div class="product--choice-param">
             <label class="item js-radio">
               375 мл
               <input type="radio" name="product-<?php echo $data->id?>-volume" />

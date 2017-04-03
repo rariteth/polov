@@ -10,10 +10,10 @@ product-price-prototype() {
   align-items: flex-end;
   justify-content: center;
   color: $gray;
-  font-size: 1.4rem;
   line-height: 1.2;
   height: 35px;
   font-weight: $medium;
+  text-align: center;
 
   .old-price {
     font-size: 1.3rem;
@@ -27,6 +27,78 @@ product-price-prototype() {
     line-height: 1.1;
     color: $black;
     padding: 0 10px;
+  }
+}
+
+product-params-prototype() {
+  font-size: 1.4rem;
+  line-height: 1.2;
+
+  .param + .param {
+    margin-top: 15px;
+  }
+
+  .product--param-name {
+    display: inline;
+  }
+
+  .product--param-value {
+    display: inline;
+    font-weight: $medium;
+  }
+
+  .product--tags {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 0;
+
+    .tag {
+      display: inline-block;
+      vertical-align: middle;
+      padding: 0 7px;
+      margin-right: 5px;
+      font-size: 1rem;
+      font-weight: $medium;
+      line-height: 1.2;
+      background: $beige;
+      color: $brown;
+      text-decoration: none;
+      line-height: 20px;
+      transition: background-color .25s ease;
+
+      &:hover {
+        background: lighten($beige, 10);
+      }
+    }
+  }
+}
+
+product-choice-block-prototype() {
+  .product--choice-param {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 0;
+
+    .item {
+      display: inline-block;
+      vertical-align: middle;
+      box-sizing: border-box;
+      border: 3px solid $beige;
+      padding: 0 15px;
+      min-width: 112px;
+      line-height: 32px;
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: bold;
+
+      &:not(:last-child) {
+        margin-right: -3px;
+      }
+
+      &.is-checked {
+        background: $beige;
+      }
+    }
   }
 }
 
@@ -140,6 +212,10 @@ product-fav-btn-prototype() {
 
   &.catalogue .product {
     width: calc(20% - 15px);
+  }
+
+  &.short-vitrine .product {
+    width: calc(50% - 15px);
   }
 
   .product--image {
@@ -299,46 +375,11 @@ product-fav-btn-prototype() {
   }
 
   .product--params {
+    product-params-prototype();
     font-size: 1.4rem;
-    line-height: 1.2;
 
-    .param + .param {
-      margin-top: 15px;
-    }
-  }
-
-  .product--param-name {
-    display: inline;
-  }
-
-  .product--param-value {
-    display: inline;
-    font-weight: $medium;
-  }
-
-  .product--tags {
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 0;
-    margin-left: 25px;
-
-    .tag {
-      display: inline-block;
-      vertical-align: middle;
-      padding: 0 7px;
-      margin-right: 5px;
-      font-size: 1rem;
-      font-weight: $medium;
-      line-height: 1.2;
-      background: $beige;
-      color: $brown;
-      text-decoration: none;
-      line-height: 20px;
-      transition: background-color .25s ease;
-
-      &:hover {
-        background: lighten($beige, 10);
-      }
+    .product--tags {
+      margin-left: 25px;
     }
   }
 
@@ -362,32 +403,9 @@ product-fav-btn-prototype() {
     }
   }
 
-  .product--volume {
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 0;
+  product-choice-block-prototype();
+  .product--choice-param {
     margin-left: 20px;
-
-    .item {
-      display: inline-block;
-      vertical-align: middle;
-      box-sizing: border-box;
-      border: 3px solid $beige;
-      padding: 0 15px;
-      min-width: 112px;
-      line-height: 32px;
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: bold;
-
-      &:not(:last-child) {
-        margin-right: -3px;
-      }
-
-      &.is-checked {
-        background: $beige;
-      }
-    }
   }
 
   .product--availability {
@@ -530,7 +548,7 @@ product-fav-btn-prototype() {
 
 // Menu slider
 
-.menu-slider {
+.vitrine.menu-slider:not(.catalogue) {
   text-align: center;
 
   .product {
@@ -564,7 +582,7 @@ product-fav-btn-prototype() {
 
 // Wine of the day
 
-.wine-of-the-day .vitrine {
+.wine-of-the-day .vitrine:not(.catalogue) {
   .product {
     width: 100%;
     margin: 0;

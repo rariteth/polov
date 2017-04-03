@@ -59,3 +59,33 @@
 .autocomplete-price {
   padding-top: 10px;
 }
+
+
+// Selectric
+
+.select-container {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.selectric {
+  &, .selectric-hover & {
+    border: 3px solid $beige;
+  }
+
+  .label {
+    height: 32px;
+    line-height: 32px;
+    font-size: 1.4rem;
+    margin: 0 58px 0 15px;
+  }
+
+  .button {
+    width: 38px; height: 32px;
+    background: url(/i/arrow-down.svg) no-repeat 50% / 19px auto;
+
+    &:after {
+      display: none;
+    }
+  }
+}

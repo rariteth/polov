@@ -23,7 +23,7 @@
         <div class="wrapper wide">
           <?php $this->widget('FListView', array(
             'id' => 'showcase-list-'.$tab->index,
-            'itemsCssClass' => 'vitrine',
+            'itemsCssClass' => 'vitrine tile-view',
             'dataProvider' => $tab->getRandomDataProvider(),
             'itemView' => '/product/_product_block',
           ));?>

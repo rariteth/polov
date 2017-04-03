@@ -10,4 +10,6 @@ class XmlExportModule extends BModule
   public $defaultController = 'BXmlExport';
 
   public $name = 'Выгрузки в xml';
+
+  public $enabled = false;
 }

@@ -75,6 +75,9 @@ class BAvailableRegion extends BActiveRecord
     if( $this->isNewRecord )
       return $this->cityName;
 
+    if( !isset($this->city) )
+      return null;
+
     return $this->city->name;
   }
 
@@ -87,6 +90,9 @@ class BAvailableRegion extends BActiveRecord
   {
     if( $this->isNewRecord )
       return $this->regionName;
+
+    if( !isset($this->region) )
+      return null;
 
     return $this->region->name;
   }
@@ -101,6 +107,9 @@ class BAvailableRegion extends BActiveRecord
     if( $this->isNewRecord )
       return $this->federalDistrictName;
 
+    if( !isset($this->federalDistrict) )
+      return null;
+
     return $this->federalDistrict->name;
   }
 
@@ -113,6 +122,9 @@ class BAvailableRegion extends BActiveRecord
   {
     if( $this->isNewRecord )
       return $this->countryName;
+
+    if( !isset($this->country) )
+      return null;
 
     return $this->country->name;
   }

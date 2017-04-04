@@ -5,28 +5,40 @@
  * @var integer $index
  */
 ?>
-<tr>
-  <td>
+<tr class="basket--product">
+  <td class="basket-product--image">
     <?php if( $data->image ) {?>
       <a href="<?php echo $data->getUrl()?>">
         <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->name ?>">
       </a>
     <?php }?>
-    <a href="<?php echo $data->getUrl()?>">
+  </td>
+  <td class="basket-product--description">
+    <a href="<?php echo $data->getUrl()?>" class="basket-product--name">
       <?php echo $data->name?>
     </a>
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
-  <td>
+  <td class="basket-product--price">
     <?php echo PriceHelper::price($data->getPrice())?>
   </td>
-  <td>
-    <?php echo $this->basket->inputAmountCollection($data, array('class' => '')) ?>
+  <td class="basket-product--amount">
+    <div class="spinner js-spinner">
+      <span class="spinner--down js-spinner-down"></span>
+      <?php echo $this->basket->inputAmountCollection($data, array('class' => 'inp')) ?>
+      <span class="spinner--up js-spinner-up"></span>
+      <span class="spinner--units">шт.</span>
+    </div>
   </td>
-  <td>
-    <?php echo PriceHelper::price($data->getSum())?>
+  <td class="basket-product--sum">
+    <div class="relative">
+      <?php echo PriceHelper::price($data->getSum())?>
+      <div class="basket-product--bonuses">
+        +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
+      </div>
+    </div>
   </td>
-  <td>
-    <?php echo $this->basket->buttonRemove($data, 'Удалить', array('class' => ''))?>
+  <td class="basket-product--remove">
+    <?php echo $this->basket->buttonRemove($data, 'Удалить', array('class' => 'btn'))?>
   </td>
 </tr>

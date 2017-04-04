@@ -45,10 +45,33 @@ bordered-btn($border, $color) {
   color: $dark-gray;
   bordered-btn(3px, $beige);
   transition: background-color .25s ease;
+  background: transparent;
 
   &:hover {
     color: $dark-gray;
     background: $beige;
+  }
+}
+
+.dark-bordered-btn {
+  color: $dark-gray;
+  bordered-btn(3px, $dark-gray);
+  transition: all .25s ease;
+
+  &:hover {
+    color: $white;
+    background: $dark-gray;
+  }
+}
+
+.gray-bordered-btn {
+  color: $black;
+  bordered-btn(3px, $border-gray);
+  transition: all .25s ease;
+
+  &:hover {
+    color: $black;
+    background: $border-gray;
   }
 }
 
@@ -61,6 +84,20 @@ bordered-btn($border, $color) {
     width: 24px; height: 19px;
     background: url(/i/more-icon.svg) no-repeat 50%;
     margin-left: 6px;
+  }
+}
+
+.back-btn {
+  &:before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+    width: 24px; height: 19px;
+    background: url(/i/more-icon.svg) no-repeat 50%;
+    margin-right: 6px;
+    transform: rotate(180deg);
+    margin-bottom: 2px;
   }
 }
 
@@ -82,6 +119,18 @@ bordered-btn($border, $color) {
 .h50btn {
   line-height: 50px;
 }
+
 .p15btn {
   padding: 0 15px;
+}
+
+.p20btn {
+  padding: 0 20px;
+}
+
+
+// Spicific buttons
+
+.submit-button {
+  @extend .btn, .h50btn, .p20btn, .beige-bordered-btn, .s18, .light;
 }

@@ -4,19 +4,21 @@
  * @var array $_data_
  */
 ?>
-<table>
+<table class="basket--table">
   <tr>
-    <th>Наименование</th>
+    <th></th>
+    <th class="basket-table--name-label">Наименование товара</th>
     <th>Цена, руб.</th>
     <th>Количество</th>
     <th>Стоимость, руб.</th>
-    <th>Удалить</th>
+    <th></th>
   </tr>
 
   {items}
 
 </table>
 
+<?php /*
 <table>
   <tr>
     <td>
@@ -27,3 +29,4 @@
     </td>
   </tr>
 </table>
+*/ ?>

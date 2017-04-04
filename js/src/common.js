@@ -456,4 +456,23 @@
     $(this).closest('.js-choice-block').toggleClass('is-expanded');
   });
 
+
+  // Fixed basket aside
+  // ------------------
+
+  $('.js-basket-aside').each(function() {
+    var $aside = $(this),
+        asideOffset = $aside.offset().top;
+
+    $WINDOW.scroll(function() {
+      var scrollTop = $WINDOW.scrollTop();
+
+      if ( scrollTop + 20 >= asideOffset ) {
+        $aside.addClass('is-fixed');
+      } else {
+        $aside.removeClass('is-fixed');
+      }
+    });
+  });
+
 })();

@@ -5,37 +5,99 @@
  */
 ?>
 
-<?php $this->renderOverride('_breadcrumbs');?>
+<div class="wrapper wide">
+  <?php $this->renderOverride('_breadcrumbs');?>
 
-<h1>
-  <?php echo Yii::app()->meta->setHeader('Корзина')?>
-</h1>
+  <div class="basket--group">
+    <section class="basket--content">
+      <div class="basket--header">
+        <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
 
-<ul>
-  <li>
-    <span>Шаг 1: Выбор товаров</span>
-  </li>
-  <li>
-    <a href="<?php echo $this->createUrl('order/secondStep')?>">
-      Шаг 2: Выбор метода доставки и оплаты
-    </a>
-  </li>
-</ul>
+        <ul class="basket--steps">
+          <li class="active">
+            <span>Шаг 1: Выбор товара</span>
+          </li>
+          <li>
+            <a href="<?php echo $this->createUrl('order/secondStep')?>">
+              Шаг 2: Выбор способа оплаты и доставки
+            </a>
+          </li>
+          <li>
+            <span>Заказ оформлен</span>
+          </li>
+        </ul>
+      </div>
 
-<?php
-  $this->widget('FListView', array(
-    'tagName' => null,
-    'itemView' => 'products/_product_block',
-    'template' => $this->renderPartial('products/_products', $_data_, true),
-    'dataProvider'=> new FArrayDataProvider($this->basket, array('pagination' => false)),
-  ));
-?>
+      <?php
+        $this->widget('FListView', array(
+          'tagName' => null,
+          'itemView' => 'products/_product_block',
+          'template' => $this->renderPartial('products/_products', $_data_, true),
+          'dataProvider'=> new FArrayDataProvider($this->basket, array('pagination' => false)),
+        ));
+      ?>
 
-<a href="<?php echo $this->createUrl('order/secondStep')?>">
-  Оформить заказ
-</a>
+      <div class="basket--footer">
+        <div class="basket--discount-card">
+          <form class="discount-form" action="/" method="post">
+            <label for="basket-discount-card" class="basket-discount-card--label">
+              Номер дисконтной карты
+            </label>
+            <div class="form-field">
+              <input type="text" class="inp" id="basket-discount-card" />
+              <div class="form-success-message">
+                Карта успешно активирована
+              </div>
+            </div>
+            <div class="form-submit">
+              <button class="basket-discount-card--submit">Применить</button>
+            </div>
+          </form>
+        </div>
 
-<?php $this->widget('ReturnButtonWidget', array(
-  'text' => 'Продолжить покупки',
-  'htmlOptions' => array('class' => '')
-))?>
+        <div class="basket--bonuses">
+          <form class="discount-form" action="/" method="post">
+            <label for="basket-discount-bonuses" class="basket-discount-bonuses--label">
+              Использовать бонусные баллы
+            </label>
+            <div class="form-field">
+              <input type="text" class="inp bonuses-inp" id="basket-discount-bonuses" />
+            </div>
+            <a href="#" class="form-reset"></a>
+            <div class="form-hint">
+              У вас есть 6 000 баллов. <a href="#">Можно использовать</a> 800 баллов
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="basket-aside-wrapper js-basket-aside">
+      <aside class="basket--aside">
+        <div class="basket-aside--caption">Ваш заказ</div>
+        <table class="basket-aside--table">
+          <tr>
+            <th>Заказ без скидки</th>
+            <td>265 855 руб.</td>
+          </tr>
+          <tr>
+            <th>Скидка по дисконтной карте</th>
+            <td>12 855 руб.</td>
+          </tr>
+          <tr>
+            <th>Использование баллов</th>
+            <td>980 руб.</td>
+          </tr>
+          <tr>
+            <th>Будет использовано баллов</th>
+            <td>+800 баллов</td>
+          </tr>
+        </table>
+        <div class="basket-aside--sum">Итого: 93 980 руб.</div>
+        <div class="basket-aside--btn">
+          <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

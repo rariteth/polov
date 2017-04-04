@@ -7,8 +7,10 @@ return array(
   'elements' => array(
 
     'delivery_type_id' => array(
-      'type' => 'dropdownlist',
+      'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
+      'type' => 'radiolist',
       'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
+      'template' => '<div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
     'address' => array(

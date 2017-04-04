@@ -7,11 +7,11 @@ return array(
   'elements' => array(
 
     'payment_type_id' => array(
-      'template' => '<div class="payment-input text-label">{input}{label}</div>',
+      'layout' => '<div class="form-row">{input}{error}</div>',
       'separator' => '',
       'type' => 'radiolist',
       'items' => CHtml::listData(OrderPaymentType::model()->findAll(), 'id', 'name'),
-      'class' => 'hidden'
+      'template' => '<div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
 

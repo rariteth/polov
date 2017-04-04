@@ -9,14 +9,11 @@
  * @method static BProductSection model(string $class = __CLASS__)
  *
  * @property integer $id
- * @property string $sync_id
- * @property integer $bitrix_id
  * @property integer $position
  * @property string $url
  * @property string $name
  * @property string $img
  * @property string $notice
- * @property string $market_category
  * @property integer $visible
  *
  * @property BProductAssignment[] $productAssignments
@@ -39,16 +36,8 @@ class BProductSection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, sync_id, market_category', 'safe'),
+      array('name, notice', 'safe'),
     );
-  }
-
-  public function attributeLabels()
-  {
-    return CMap::mergeArray(parent::attributeLabels(), array(
-      'sync_id' => 'id для синхр.',
-      'market_category' => 'Категория в ЯМаркет',
-    ));
   }
 
   protected function getSearchCriteria(CDbCriteria $criteria)

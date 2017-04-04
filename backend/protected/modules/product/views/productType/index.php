@@ -8,28 +8,28 @@
 
 <?php Yii::app()->breadcrumbs->show();
 
-$this->widget('BGridView', array(
+$this->widget('BGridView', [
   'filter' => $model,
   'dataProvider' => $dataProvider,
-  'columns' => array(
-    array('name' => 'id', 'class' => 'BPkColumn'),
-    array('name' => 'sync_id', 'class' => 'OnFlyEditField', 'filter' => false, 'htmlOptions' => ['class' => 'span4']),
-    array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
-    array('name' => 'name'),
-    array('name' => 'parentId', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => $model->getParentListData()),
-    array(
+  'columns' => [
+    ['name' => 'id', 'class' => 'BPkColumn'],
+    ['name' => 'sync_id', 'class' => 'OnFlyEditField', 'filter' => false, 'htmlOptions' => ['class' => 'span4']],
+    ['name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false],
+    ['name' => 'name'],
+    ['class' => 'BParentSelector'],
+    [
       'name' => 'BProductGroup',
       'header' => 'Группы',
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/group/productGroup/index',
-    ),
-    array(
+    ],
+    [
       'name' => 'BProduct',
       'header' => 'Услуги',
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/product',
-    ),
-    array('class' => 'JToggleColumn', 'name' => 'visible'),
-    array('class' => 'BButtonColumn'),
-  ),
-));
+    ],
+    ['class' => 'JToggleColumn', 'name' => 'visible'],
+    ['class' => 'BButtonColumn'],
+  ],
+]);

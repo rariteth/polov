@@ -9,14 +9,12 @@
  * @method static BProductCollection model(string $class = __CLASS__)
  *
  * @property integer $id
- * @property string $sync_id
  * @property integer $position
  * @property string $name
  * @property string $price
  * @property string $url
  * @property string $img
  * @property string $notice
- * @property string $market_category
  * @property integer $visible
  *
  * @mixin BTreeAssignmentBehavior
@@ -33,14 +31,6 @@ class BProductCollection extends BProductStructure
     ];
   }
 
-  public function getImageTypes()
-  {
-    return [
-      'main' => 'Основное',
-      'gallery' => 'Галерея',
-    ];
-  }
-
   public function rules()
   {
     return array(
@@ -48,7 +38,7 @@ class BProductCollection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, sync_id, market_category', 'safe'),
+      array('name, notice', 'safe'),
     );
   }
 
@@ -56,8 +46,6 @@ class BProductCollection extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parentId' => 'Тип',
-      'sync_id' => 'id для синхр.',
-      'market_category' => 'Категория в ЯМаркет',
     ));
   }
 

@@ -171,6 +171,18 @@ class BActiveForm extends TbActiveForm
     return $this->inputRow(BInput::TYPE_DROPDOWN, $model, $attribute, array('' => 'Не задано') + $data, $htmlOptions);
   }
 
+  /**
+   * Выводит селектор с выбором родительского элемента для наследников BProductStructure
+   * @param BProductStructure|BTreeAssignmentBehavior $model
+   * @param array $htmlOptions
+   *
+   * @return string
+   */
+  public function structureListRow(BProductStructure $model, $htmlOptions = array())
+  {
+    return $this->dropDownListDefaultRow($model, 'parentId', $model->getParentListData(), $htmlOptions);
+  }
+
   public function autocompleteRow($model, $attribute, $htmlOptions = array())
   {
     return $this->inputRow('autocomplete', $model, $attribute, null, $htmlOptions);

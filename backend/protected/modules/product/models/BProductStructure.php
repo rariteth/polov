@@ -36,7 +36,7 @@ class BProductStructure extends BActiveRecord
     $this->assignmentModel = new $this->assignmentClass;
     $this->assignmentTable = $this->assignmentModel->tableName();
 
-    parent::init();
+    $this->attachStructureBehavior();
   }
 
   /**
@@ -102,6 +102,35 @@ class BProductStructure extends BActiveRecord
     $command->execute();
 
     parent::afterDelete();
+  }
+
+  protected function attachStructureBehavior()
+  {
+    /**
+     * @var $module ProductModule
+     */
+    $module = Yii::app()->getModule('product');
+    $structureDeclaration = $module->getStructureDeclaration();
+
+    $child = AssignmentHelper::modelToType(BApplication::cutClassPrefix(get_class($this)));
+
+    if( isset($structureDeclaration[$child]) )
+    {
+      $parent = $structureDeclaration[$child];
+
+      $this->attachBehavior('tree', ['class' => 'BTreeAssignmentBehavior', 'parentModel' => BApplication::CLASS_PREFIX.AssignmentHelper::typeToModel($parent)]);
+    }
+  }
+
+  protected function getParentId()
+  {
+    /**
+     * @var BTreeAssignmentBehavior $behavior
+     */
+    if( $behavior = $this->asa('tree') )
+      return $behavior->getParentId();
+
+    return null;
   }
 
   /**

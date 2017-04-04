@@ -46,12 +46,12 @@ class ProductIcon extends AbstractCollection
       ->select('
         assignment.partition_id, partition.url as partition_url, partition.visible as partition_visible,
         product.id as product_id, product.dump as product_dump, product.visible as product_visible,
-        product.novelty, product.action, product.hit, product.sale, product.special_price, product.gift
+        product.novelty, product.action, product.hit, product.sale, product.special_price
       ')
       ->from('{{product_assignment}} as assignment')
       ->leftJoin('{{product}} as product', 'product.id = assignment.product_id')
       ->leftJoin('{{product_partition}} as partition', 'partition.id = assignment.partition_id')
       ->where("assignment.visible = 1 AND product.visible = 1 AND product.dump = 1")
-      ->andWhere("product.novelty = 1 OR product.action = 1 OR product.hit = 1 OR product.sale = 1 OR product.special_price = 1 OR product.gift = 1");
+      ->andWhere("product.novelty = 1 OR product.action = 1 OR product.hit = 1 OR product.sale = 1 OR product.special_price = 1");
   }
 }

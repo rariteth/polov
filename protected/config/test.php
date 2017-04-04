@@ -14,6 +14,7 @@ $config = array_replace_recursive(
     'import' => array(
       'testComponents' => 'frontend.tests.components.*',
       'testForms' => 'frontend.tests.components.form.*',
+      'meta' => 'frontend.components.metatag.Meta'
     ),
     'components' => array(
       'fixture' => array(

@@ -21,8 +21,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
-
     <?php echo $form->dropDownListDefaultRow($model, 'section_id', BProductSection::listData()); ?>
 
     <?php echo $form->textFieldRow($model, 'name'); ?>

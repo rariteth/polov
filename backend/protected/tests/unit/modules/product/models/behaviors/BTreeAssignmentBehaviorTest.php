@@ -43,7 +43,7 @@ class BTreeAssignmentBehaviorTest extends CDbTestCase
 
     $model->name = 'test BTreeAssignmentBehavior';
     $model->url = 'test_b_tree_assignment_behavior';
-    $model->parent_id = 1;
+    $model->parentId = 1;
 
     $this->assertTrue($model->save());
     $this->assertInstanceOf('BProductSection', $model->parent);

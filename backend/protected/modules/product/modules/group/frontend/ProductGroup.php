@@ -51,10 +51,9 @@ class ProductGroup extends FActiveRecord
     return $this->findByPk($this->id)->getAssociationForMe('Product');
   }
 
-  public function getGroupsByPartitionSection($partitionId, $sectionId)
+  public function getGroupsBySection($sectionId)
   {
     $criteria = new CDbCriteria();
-    $criteria->compare('partition_id', $partitionId);
     $criteria->compare('section_id', $sectionId);
 
     return self::model()->findAll($criteria);

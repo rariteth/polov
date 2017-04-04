@@ -24,7 +24,7 @@
             <?php }?>
           </div>
 
-          <?php foreach($selection->getElements(false, ['price', 'price_old', 'gift', 'dump']) as $element) { ?>
+          <?php foreach($selection->getElements(false, ['price', 'price_old', 'dump']) as $element) { ?>
             <div class="selection--filter">
               <div class="selection--label"><?php echo $element->label?></div>
               <div class="selection--input">
@@ -105,14 +105,6 @@
             </div>
           <?php }?>
 
-          <?php if( $gift = $selection->getElementByKey('gift') ) {?>
-            <?php $item = Arr::reset($gift->getItems());?>
-            <div class="checkbox-item">
-              <label class="checkbox<?php echo $item->isSelected() ? ' checked' : '';?>">
-                <?php $item->render('{input} С подарком');?>
-              </label>
-            </div>
-          <?php }?>
         </div>
 
         <div class="text-right h33btn">

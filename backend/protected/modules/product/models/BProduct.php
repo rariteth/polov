@@ -52,13 +52,15 @@ class BProduct extends BActiveRecord
     if( isset($fields[$name]) )
     {
       $relation = str_replace('_id', '', $name);
+      $value = null;
 
-      if( is_array($this->$relation) )
-        $value = CHtml::listData($this->$relation, 'id', 'id');
-      else if( isset($this->$relation->id) )
-        $value = $this->$relation->id;
-      else
-        $value = null;
+      if( isset($this->getMetaData()->relations[$relation]) )
+      {
+        if( is_array($this->$relation) )
+          $value = CHtml::listData($this->$relation, 'id', 'id');
+        else if( isset($this->$relation->id) )
+          $value = $this->$relation->id;
+      }
     }
     else
     {
@@ -134,9 +136,6 @@ class BProduct extends BActiveRecord
       ),
       'updateProductPrice' => array(
         'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-      ),
-      'giftsStatusBehavior' => array(
-        'class' => 'BGiftsStatusBehavior'
       ),
       'commonAssociationBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',

@@ -25,8 +25,6 @@ class BCommand extends BActiveRecord
 
   const HANDLER_EXPORT_PRODUCT = 'BCommandHandlerExportProduct';
 
-  const HANDLER_EXPORT_GIFT = 'BCommandHandlerExportGift';
-
   const HANDLER_EXPORT_BIKE_PARAMETERS = 'BCommandHandlerExportBikeParameters';
 
   const STATUS_READY = 1;
@@ -138,7 +136,7 @@ class BCommand extends BActiveRecord
     if(!parent::beforeValidate())
       return false;
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
       $source = $_FILES['BCommand']['tmp_name']['file'];
       if(!file_exists($source)) {
         $this->addError('handler', 'Не выбран загружаемый файл');
@@ -155,13 +153,13 @@ class BCommand extends BActiveRecord
 
     $this->updated = date('Y-m-d H:i:s');
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_EXPORT_PRODUCT, static::HANDLER_EXPORT_GIFT, static::HANDLER_EXPORT_BIKE_PARAMETERS])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_EXPORT_PRODUCT, static::HANDLER_EXPORT_BIKE_PARAMETERS])) {
       $this->file->setFilename(date('YmdHis') . '_export.csv');
       $this->parameters['filename'] = $this->file->getFilename();
       $this->parameters['filepath'] = $this->file->getFilePath();
     }
 
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_GIFT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
+    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
       $source = $_FILES['BCommand']['tmp_name']['file'];
       $this->file->setFilename(date('YmdHis') . '_' . $_FILES['BCommand']['name']['file']);
       move_uploaded_file($source, $this->file->getFilePath());

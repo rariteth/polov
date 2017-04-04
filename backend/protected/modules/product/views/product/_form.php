@@ -97,8 +97,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
 
-  <?php if( $this->isUpdate() ) echo $form->contentRow($model, 'gift', $model->gift ? 'Есть' : 'Нет');?>
-
   <?php //*************************************************** ?>
 
   <?php echo $form->checkBoxRow($model, 'sale');?>

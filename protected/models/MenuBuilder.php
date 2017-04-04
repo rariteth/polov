@@ -289,19 +289,6 @@ class MenuBuilder
 
     $menu = array();
 
-    Yii::import('backend.modules.product.models.ProductTypeMenu');
-    $productTypeMenu = ProductTypeMenu::model()->findAllByAttributes(['type_id' => $typeId]);
-
-    foreach($productTypeMenu as $item)
-    {
-      $menu[] = [
-        'label' => $item['name'],
-        'url' => $item['url'],
-        'normalizedUrl' => $item['url'],
-        'position' => $item['position']
-      ];
-    }
-
     $this->sortRecursive($menu);
     $this->setCache($key, $menu);
 

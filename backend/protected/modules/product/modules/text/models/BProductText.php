@@ -30,12 +30,6 @@ class BProductText extends BActiveRecord
     );
   }
 
-  protected function beforeSave()
-  {
-    $this->url = '/'.trim($this->url, " /").'/';
-    return parent::beforeSave();
-  }
-
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(

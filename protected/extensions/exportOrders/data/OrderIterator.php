@@ -111,8 +111,6 @@ class OrderIterator extends AbstractSqlIterator
     $this->orderProductHistories = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
     $this->orderProductsItems = $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
 
-    $this->setGifts($orderProductData);
-
     $this->orderDeliveries = $this->daoOrder->getOrderDeliveriesByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
     $this->orderPayments = $this->daoOrder->getOrderPaymentsByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
     $this->promoCodesData = $this->daoOrderPromoCode->getOrderPromoCodes(['order_id' => $this->getKeys()], false, 'order_id');
@@ -124,48 +122,6 @@ class OrderIterator extends AbstractSqlIterator
     {
       $orderContainer->setProducts($this->orderProducts[$orderContainer->id]);
       $orderContainer->setProductHistories($this->orderProductHistories);
-      $orderContainer->setGifts($this->orderProducts[$orderContainer->id], $this->giftOffers);
-    }
-  }
-
-  protected function extractGifts(array $orderProducts, $giftType)
-  {
-    $gifts = [];
-
-    foreach($orderProducts as $product)
-    {
-      if( !($items = Arr::get($this->orderProductsItems, $product['id'])) )
-        continue;
-
-      foreach($items as $item)
-      {
-        if( Arr::get($item, 'type') !== $giftType )
-          continue;
-
-        $gifts[$product['id']][$item['pk']] = $item['pk'];
-      }
-    }
-
-    return $gifts;
-  }
-
-  protected function setGifts(array $orderProductData)
-  {
-    $gifts = $this->extractGifts($orderProductData, SportivHelper::GIFT_OFFER_TYPE);
-    $giftIdList = [];
-    foreach($gifts as $giftList)
-    {
-      $giftIdList = Arr::mergeAssoc($giftIdList, $giftList);
-    }
-
-    $giftsData = $this->daoOffers->getOffersByAttributes(['id' => $giftIdList], false, 'id');
-
-    foreach($gifts as $orderProductId => $giftList)
-    {
-      foreach($giftList as $giftId)
-      {
-        $this->giftOffers[$orderProductId][$giftId] = $giftsData[$giftId];
-      }
     }
   }
 }

@@ -10,15 +10,11 @@
  *
  * @property integer $id
  * @property string $sync_id
- * @property integer $bitrix_id
  * @property integer $position
  * @property string  $url
  * @property string  $name
  * @property string  $notice
- * @property string $market_category
  * @property integer $visible
- * @property integer $icon_frame
- * @property ProductTypeMenu[] $typeMenu
  *
  * @mixin BTreeAssignmentBehavior
  */
@@ -29,37 +25,24 @@ class BProductType extends BProductStructure
     return array(
       array('url', 'unique'),
       array('url, name', 'required'),
-      array('position, visible, icon_frame, bitrix_id', 'numerical', 'integerOnly' => true),
+      array('position, visible', 'numerical', 'integerOnly' => true),
       array('url, name', 'length', 'max' => 255),
-      array('notice, filter_notice, sync_id, market_category, show_collection_menu', 'safe'),
+      array('notice, sync_id', 'safe'),
     );
   }
 
   public function behaviors()
   {
     return array(
-      'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductSection'),
-      'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img,icon'),
+      'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
     );
-  }
-
-  public function relations()
-  {
-    return [
-      'typeMenu' => [self::HAS_MANY, 'ProductTypeMenu', 'type_id']
-    ];
   }
 
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'parent_id' => 'Раздел',
-      'icon' => 'Иконка',
-      'icon_frame' => 'Число кадров анимации иконки',
-      'filter_notice' => 'Подсказка для фильтра',
-      'bitrix_id' => 'id 1С-Битрикс',
+      'parentId' => 'Раздел',
       'sync_id' => 'id для синхр.',
-      'market_category' => 'Категория в ЯМаркет',
       'typeMenu' => 'Меню (на разводных тип)',
       'show_collection_menu' => 'Меню коллекций'
     ));

@@ -20,27 +20,21 @@
  *
  * models/BProductType.php
  *
- * public function behaviors()
- * {
- *   return array(
- *     'tree' => array('class' => 'BTreeAssignmentBehavior', 'parentModel' => 'BProductSection'),
- *   );
- * }
  *
  * public function attributeLabels()
  * {
  *   return CMap::mergeArray(parent::attributeLabels(), array(
- *     'parent_id' => 'Раздел',
+ *     'parentId' => 'Раздел',
  *   ));
  * }
  *
  * views/productType/_form.php:
  *
- * echo $form->dropDownListDefaultRow($model, 'parent_id', CHtml::listData($model->getParents(), 'id', 'name'));
+ * echo $form->structureListRow($model));
  *
  * views/productType/index.php
  *
- * array('name' => 'parent_id', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => CHtml::listData($model->getParents(), 'id', 'name')),
+ * array('name' => 'parentId', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => CHtml::listData($model->getParents(), 'id', 'name')),
  *
  * </pre>
  *
@@ -50,14 +44,15 @@
 class BTreeAssignmentBehavior extends SActiveRecordBehavior
 {
   /**
-   * @var integer
-   */
-  public $parent_id;
-
-  /**
    * @var string
    */
   public $parentModel;
+
+  /**
+   * @var integer
+   */
+  protected $parentId;
+
 
   /**
    * @var BProductTreeAssignment
@@ -103,7 +98,8 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
     $criteria = $event->params['criteria'];
     $criteria->together = true;
     $criteria->with = array('parent');
-    $criteria->compare('parent.id', $this->parent_id);
+
+    $criteria->compare('parent.id', $this->getParentId());
 
     return $criteria;
   }
@@ -111,7 +107,7 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
   public function afterSave($event)
   {
     $model = $this->getModel();
-    $model->dst_id = $event->sender->parent_id;
+    $model->dst_id = $event->sender->getParentId();
     $model->src_id = $event->sender->getPrimaryKey();
 
     return $model->save();
@@ -159,14 +155,21 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
     return $model::listData($key, $value, $criteria);
   }
 
+  public function getParentId()
+  {
+    if( is_null($this->parentId) )
+    {
+      $this->parentId = $this->getModel()->dst_id;
+    }
+
+    return $this->parentId;
+  }
+
   private function initAttributes()
   {
-    $parent = new $this->parentModel;
-
     $this->ownerName = BProductStructure::getRelationName(get_class($this->owner));
-    $this->relationName = BProductStructure::getRelationName(get_class($parent));
-    $this->rowName = BProductStructure::getRowName(get_class($parent));
-    $this->parent_id = $this->getModel()->dst_id;
+    $this->relationName = BProductStructure::getRelationName($this->parentModel);
+    $this->rowName = BProductStructure::getRowName($this->parentModel);
   }
 
   private function attachRelations()
@@ -188,7 +191,7 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
   private function attachValidators()
   {
     $this->owner->getValidatorList()->add(
-      CValidator::createValidator('CRequiredValidator', $this->owner, 'parent_id')
+      CValidator::createValidator('CRequiredValidator', $this->owner, 'parentId')
     );
   }
 

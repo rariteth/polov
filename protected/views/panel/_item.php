@@ -58,15 +58,4 @@
     </div>
   </div>
 
-  <?php /* ?>
-  <div class="product--gift-link">
-    <a href="">+ подарок на 2 000 руб.</a>
-  </div>
-  <?php */ ?>
-
-<?php /*
-  <div class="product--credit-link">
-    <a href="">Кредит от 100 000 руб.</a>
-  </div>
- */?>
 </li>

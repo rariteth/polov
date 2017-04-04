@@ -14,6 +14,17 @@ class ProductModule extends BModule
 
   public $name = 'Каталог продукции';
 
+  /**
+   * @return array
+   */
+  public function getStructureDeclaration()
+  {
+    return [
+      'type' => 'section',
+      'collection' => 'category'
+    ];
+  }
+
   public function getThumbsSettings()
   {
     return array(

@@ -19,17 +19,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
-    <?php echo $form->textFieldRow($model, 'position_bikes', array('class' => 'span1')); ?>
-
-    <?php echo $form->textFieldRow($model, 'position_equipment', array('class' => 'span1')); ?>
-
-    <?php echo $form->textFieldRow($model, 'position_repair_parts', array('class' => 'span1')); ?>
-
-    <?php echo $form->textFieldRow($model, 'position_accessories', array('class' => 'span1')); ?>
-
-    <?php echo $form->textFieldRow($model, 'position_cardio', array('class' => 'span1')); ?>
-
     <?php echo $form->textFieldRow($model, 'name'); ?>
+
+    <?php echo $form->dropDownListRow($model, 'country_id', [0 => 'Не задано'] + BProductCategoryCountry::listData()); ?>
 
     <?php echo $form->urlRow($model, 'url'); ?>
 
@@ -42,10 +34,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $form->ckeditorRow($model, 'content');?>
 
     <?php echo $form->checkBoxRow($model, 'main');?>
-
-    <?php echo $form->checkBoxRow($model, 'popular');?>
-
-    <?php echo $form->checkBoxRow($model, 'warranty');?>
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 

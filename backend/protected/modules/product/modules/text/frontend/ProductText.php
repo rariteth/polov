@@ -25,7 +25,8 @@ class ProductText extends FActiveRecord
     $alias = $this->getTableAlias(true, false);
 
     return array(
-      'condition' => "{$alias}.visible = '1'"
+      'condition' => "{$alias}.visible = '1'",
+      'order' => $alias.'.url DESC'
     );
   }
 

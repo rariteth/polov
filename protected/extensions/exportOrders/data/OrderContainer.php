@@ -70,10 +70,6 @@ class OrderContainer
    */
   public $products = [];
 
-  /**
-   * @var OrderProductContainer[]
-   */
-  public $gifts = [];
 
   protected $fastOrder;
 
@@ -99,40 +95,6 @@ class OrderContainer
       $productContainer = new OrderProductContainer($product);
       $this->products[$product['id']] = $productContainer;
     }
-  }
-
-  public function setGifts($productsData, $allGifts)
-  {
-    foreach($productsData as $product)
-    {
-      if( !isset($allGifts[$product['id']]) )
-        continue;
-
-      foreach($allGifts[$product['id']] as $gift)
-      {
-        $gift['price'] = 1;
-        $gift['sum'] = 1;
-        $gift['count'] = 1;
-        if( !isset($this->gifts[$gift['id']]) )
-        {
-          $productContainer = new OrderProductContainer($gift);
-          $productContainer->setExtendedData(['external_id' => $gift['sync_id']]);
-          $this->gifts[$gift['id']] = $productContainer;
-        }
-        else
-        {
-          $this->gifts[$gift['id']]->count += 1;
-        }
-
-        $this->products[$product['id']]->price -= 1;
-        $this->products[$product['id']]->sum -= 1;
-      }
-    }
-  }
-
-  public function addGift($gift, $productId)
-  {
-
   }
 
   public function setProductHistories($productsData)

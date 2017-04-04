@@ -31,8 +31,6 @@
             <div class="price">
               <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>')?>
             </div>
-
-            <?php $this->renderPartial('one/price_block/_gifts', $_data_);?>
           </div>
         </div>
       </div>

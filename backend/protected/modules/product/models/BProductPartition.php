@@ -23,8 +23,6 @@
  */
 class BProductPartition extends BProductStructure
 {
-  const SERVICE_ID = 6;
-
   public function rules()
   {
     return array(
@@ -39,7 +37,7 @@ class BProductPartition extends BProductStructure
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'parent_id' => 'Основной раздел',
+      'parentId' => 'Основной раздел',
       'text_delivery_card' => 'Текст доставки в карточке',
       'text_delivery_list' => 'Текст доставки на разводных',
       'features' => 'Преимущества в карточке',

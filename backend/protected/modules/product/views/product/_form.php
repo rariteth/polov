@@ -27,25 +27,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->textFieldRow($model, 'position_novelty', array('class' => 'span1')); ?>
+  <?php //echo $form->textFieldRow($model, 'rating', array('class' => 'span1')); ?>
 
-  <?php echo $form->textFieldRow($model, 'position_sale', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'position_hit', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'position_brand', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'available_amount', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'rating', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'mark_sum', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'voter_amount', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'comment_amount', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'blog_post_id', array('class' => 'span1')); ?>
+  <?php //echo $form->textFieldRow($model, 'model'); ?>
 
   <?php //*************************************************** ?>
 
@@ -59,19 +43,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'sync_id'); ?>
 
-  <?php echo $form->textFieldRow($model, 'name_site'); ?>
-
-  <?php echo $form->textFieldRow($model, 'name_full'); ?>
-
-  <?php echo $form->textFieldRow($model, 'model'); ?>
-
-  <?php echo $form->textFieldRow($model, 'name_market'); ?>
-
-  <?php echo $form->textFieldRow($model, 'name_1c'); ?>
-
   <?php echo $form->textFieldRow($model, 'video'); ?>
-
-  <?php echo $form->textFieldRow($model, 'barcode'); ?>
 
   <?php echo $form->textFieldRow($model, 'unit'); ?>
 
@@ -88,14 +60,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
-
-  <?php //*************************************************** ?>
-
-  <?php echo $form->textFieldRow($model, 'price_min', array('class' => 'span4')); ?>
-
-  <?php echo $form->textFieldRow($model, 'price_max', array('class' => 'span4')); ?>
-
-  <?php echo $form->textFieldRow($model, 'price_by_card', array('class' => 'span4')); ?>
 
   <?php //*************************************************** ?>
 
@@ -121,12 +85,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->ckeditorRow($model, 'geometry', array('class' => 'span1')); ?>
-
-  <?php echo $form->ckeditorRow($model, 'text_fast_view'); ?>
-
-  <?php //*************************************************** ?>
-
   <?php if( $model->asa('modificationBehavior') ) $this->renderPartial('product.views.product.modification._modification_grid', $_data_)?>
 
   <?php if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
@@ -143,8 +101,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->checkBoxRow($model, 'special_price');?>
-
   <?php echo $form->checkBoxRow($model, 'sale');?>
 
   <?php echo $form->checkBoxRow($model, 'hit');?>
@@ -152,16 +108,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->checkBoxRow($model, 'action');?>
 
   <?php echo $form->checkBoxRow($model, 'novelty');?>
-
-  <?php //*************************************************** ?>
-
-  <?php echo $form->checkBoxRow($model, 'status_call');?>
-
-  <?php echo $form->checkBoxRow($model, 'better_price');?>
-
-  <?php echo $form->checkBoxRow($model, 'rent');?>
-
-  <?php echo $form->checkBoxRow($model, 'found_cheaper');?>
 
   <?php //*************************************************** ?>
 

@@ -93,9 +93,9 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, popular, dump, discount, archive, xml, status_call, sale, special_price, found_cheaper', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
-      array('notice, content, video, rating', 'safe'),
+      array('notice, content, video', 'safe'),
       array('price, price_old', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
@@ -114,9 +114,8 @@ class BProduct extends BActiveRecord
       array('partition_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
-      array('hit, action, gift, better_price, rent, position_novelty, position_sale, position_hit', 'safe'),
-      array('position_brand, available_amount, rating, mark_sum, voter_amount, comment_amount, blog_post_id, price_min', 'safe'),
-      array('price_max, price_by_card, video, name_site, barcode, unit, name_full, name_1c, model', 'safe')
+      array('hit, action', 'safe'),
+      array('video, model', 'safe')
     );
   }
 
@@ -206,44 +205,13 @@ class BProduct extends BActiveRecord
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',
-      'price_raw' => 'Цена',
       'sync_id' => '1с id',
-      'popular' => 'Популярный',
-      'found_cheaper' => 'Найти дешевле',
-
-      'status_call' => 'Статус звоните',
-
       'sale' => 'Тотальная распродажа',
       'hit' => 'Хит_продаж',
       'action' => 'Акция',
-      'gift' => 'Подарок',
-      'better_price' => 'Лучшая цена',
-      'rent' => 'Аренда',
-      'special_price' => 'Специальная цена',
-
-      'position_novelty' => 'Сортировка Новинка',
-      'position_sale' => 'Сортировка Распродажа',
-      'position_hit' => 'Сортировка Хит продаж',
-      'position_brand' => 'Сортировка в брендах',
-      'available_amount' => 'В наличии',
       'rating' => 'Рейтинг',
-      'mark_sum' => 'Сумма оценок',
-      'voter_amount' => 'Количество проголосовавших',
-      'comment_amount' => 'Количество комментариев',
-      'blog_post_id' => 'ID поста блога для комментариев',
-      'price_min' => 'Минимальная цена',
-      'price_max' => 'Максимальная цена',
-
-      'price_by_card' => 'Цена по карте',
       'video' => 'Видео',
-      'name_site' => 'Наименование_сайт',
-      'barcode' => 'ШтрихКод',
-      'unit' => 'Базовая единица',
-
-      'name_full' => 'Полное название(из 1C)',
-      'name_1c' => 'Номенклатура_сайта',
       'model' => 'Модель',
-      'name_market' => 'Модель_Маркет(из 1C)',
       'videos' => 'Видео'
     ));
   }

@@ -23,15 +23,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
-  <?php echo $form->structureListRow($model)?>
-
-  <?php echo $form->uploadRow($model, 'product_collection_img', true, [], ['class' => 'ProductImageGrid'])?>
-
-  <?php echo $form->textFieldRow($model, 'price', ['class' => 'span2 auto-change']); ?>
-
   <?php echo $form->ckeditorRow($model, 'notice');?>
-
-  <?php //echo $form->textFieldRow($model, 'market_category'); ?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
 

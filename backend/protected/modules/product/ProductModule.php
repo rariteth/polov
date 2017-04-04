@@ -25,7 +25,6 @@ class ProductModule extends BModule
     ];
   }
 
-
   public function getThumbsSettings()
   {
     return array(

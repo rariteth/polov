@@ -8,9 +8,12 @@
  */
 class BProductPartitionController extends BController
 {
+  public $enabled = false;
+
   public $position = 15;
 
   public $name = 'Основные разделы';
 
   public $modelClass = 'BProductPartition';
+
 }

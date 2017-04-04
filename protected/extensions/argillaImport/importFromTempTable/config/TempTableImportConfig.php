@@ -102,7 +102,6 @@ class TempTableImportConfig extends AbstractImportConfig
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('hit', 'hit'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('sale', 'sale'));
     $aggregatorConfig->addProductAttribute(new ConfigAttribute('action', 'action'));
-    $aggregatorConfig->addProductAttribute(new ConfigAttribute('gift', 'gift'));
     //weight //unit //code
 
     $aggregatorConfig->addAssignmentAttribute(new ConfigAttribute('partition_id', 'level_0'));

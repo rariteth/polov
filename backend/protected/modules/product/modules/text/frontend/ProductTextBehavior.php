@@ -29,7 +29,7 @@ class ProductTextBehavior extends SBehavior
 
   const MAIN = 'content';
 
-  private $text;
+  private $listTexts;
 
   /**
    * @param string $location
@@ -38,14 +38,15 @@ class ProductTextBehavior extends SBehavior
    */
   public function getText($location = self::UPPER)
   {
-    if( !isset($this->text[$location]) )
-    {
-      $productText = ProductText::model()->whereUrl($this->owner->getCurrentUrl())->find();
+    if( Yii::app()->request instanceof FilterHttpRequest )
+      $url = Yii::app()->request->getCurrentFilterUrl();
+    else
+      $url = $this->owner->getCurrentUrl();
 
-      $this->text = $productText ? $productText->{$location} : '';
-    }
+    if( !($textModel = $this->findTextModel($url)) )
+      return '';
 
-    return $this->text;
+    return $textModel->{$location};
   }
 
   /**
@@ -75,6 +76,20 @@ class ProductTextBehavior extends SBehavior
     }
 
     return '';
+  }
+
+  private function findTextModel($url)
+  {
+    if( is_null($this->listTexts) )
+    {
+      $this->listTexts = ProductText::model()->findAll();
+    }
+
+    foreach($this->listTexts as $text)
+      if( @preg_match('/'.str_replace('/', '\/', $text->url).'/', $url) )
+        return $text;
+
+    return null;
   }
 }
 

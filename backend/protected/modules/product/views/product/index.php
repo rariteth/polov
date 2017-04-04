@@ -20,28 +20,10 @@ $this->widget('BCustomColumnsGridView', array(
       'iframeAction' => 'index',
     ],
     [
-      'name' => 'BGift',
-      'header' => 'Подарки',
-      'class' => 'BPopupColumn',
-      'iframeAction' => 'index',
-    ],
-    [
-      'name' => 'BNews',
-      'header' => 'Обзоры',
-      'class' => 'BPopupColumn',
-      'iframeAction' => '/news/news/review',
-    ],
-    [
       'name' => 'BFeature',
       'header' => 'Особенности',
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/feature/feature',
-    ],
-    [
-      'name' => 'color',
-      'widget' => 'commonAssociation.components.BCommonAssociationButton',
-      'header' => 'Цвета',
-      'class' => 'BPopupColumn',
     ],
     [
       'name' => 'year_association',

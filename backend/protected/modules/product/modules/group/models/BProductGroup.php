@@ -30,7 +30,7 @@ class BProductGroup extends BActiveRecord implements IHasFrontendModel
   {
     return array(
       array('name', 'required'),
-      array('position, partition_id, section_id', 'numerical', 'integerOnly' => true),
+      array('position, section_id', 'numerical', 'integerOnly' => true),
       array('alt_name', 'length', 'max' => 255),
     );
   }
@@ -38,7 +38,6 @@ class BProductGroup extends BActiveRecord implements IHasFrontendModel
   public function relations()
   {
     return array(
-      'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
       'section' => array(self::BELONGS_TO, 'BProductSection', 'section_id'),
     );
   }
@@ -51,7 +50,6 @@ class BProductGroup extends BActiveRecord implements IHasFrontendModel
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'partition_id' => 'Основной раздел',
       'alt_name' => 'Альтернативное название',
     ));
   }

@@ -11,6 +11,7 @@
  * @property integer $id
  * @property string $url
  * @property string $name
+ * @property string $country_id
  * @property string $img
  * @property string $img_popular
  * @property string $notice
@@ -20,11 +21,6 @@
  * @property integer $visible
  *
  * @property integer $position
- * @property integer $position_bikes
- * @property integer $position_equipment
- * @property integer $position_repair_parts
- * @property integer $position_accessories
- * @property integer $position_cardio
  */
 class BProductCategory extends BProductStructure
 {
@@ -38,8 +34,8 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
-      array('position, position_bikes, position_equipment, position_repair_parts, position_accessories, position_cardio', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, warranty, country_id', 'numerical', 'integerOnly' => true),
+      array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
     );
@@ -58,15 +54,9 @@ class BProductCategory extends BProductStructure
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'position_bikes' => 'Сортировка в велосипедах',
-      'position_equipment' => 'Сортировка в экипировке',
-      'position_repair_parts' => 'Сортировка в запчастях',
-      'position_accessories' => 'Сортировка в аксессуарах',
-      'position_cardio' => 'Сортировка в кардио',
-      'main' => 'Популярный',
-      'popular' => 'Популярный на развозной брендов',
       'img_popular' => 'Изображение на разводной брендов',
       'warranty' => 'Гарантия производителя',
+      'country' => 'Страна',
     ));
   }
 }

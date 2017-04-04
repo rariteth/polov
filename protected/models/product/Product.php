@@ -63,7 +63,6 @@ Yii::import('frontend.models.product.components.OfferSorter');
  * @mixin RelatedProductsBehavior
  * @mixin TagBehavior
  * @mixin FeatureBehavior
- * @mixin ProductGiftBehavior
  * @mixin CommonAssociationBehavior
  */
 class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement

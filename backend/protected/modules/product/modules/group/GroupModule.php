@@ -17,5 +17,5 @@ class GroupModule extends ProductModule
 {
   public $defaultController = 'BProductGroup';
 
-  public $enabled = true;
+  public $enabled = false;
 }

@@ -42,7 +42,6 @@ class TempTableAggregatorConfig extends AbstractAggregatorConfig
       'fd07f0de-5502-11e4-80f8-448a5b5dd583' => 'hit', //Хит_продаж
       '18d6fadc-5503-11e4-80f8-448a5b5dd583' => 'sale', //Распродажа
       '218d9e8f-5503-11e4-80f8-448a5b5dd583' =>'action',  //Акция
-      '341bd238-5503-11e4-80f8-448a5b5dd583' => 'gift'  //Подарок
     ];
   }
 

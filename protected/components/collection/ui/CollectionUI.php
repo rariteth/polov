@@ -213,7 +213,7 @@ class CollectionUI
 
     if( $preparedData = $this->prepareInputData($data) )
     {
-      //$isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
+      $isInCollection = $this->collection->isInCollection($preparedData['data-type'], $preparedData['data-id']);
 
       if( !$isInCollection )
       {

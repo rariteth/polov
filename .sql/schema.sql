@@ -730,7 +730,6 @@ DROP TABLE IF EXISTS `argilla_news`;
 CREATE TABLE `argilla_news` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `section_id` int(10) unsigned NOT NULL DEFAULT '1',
-  `partition_id` int(11) NOT NULL,
   `position` int(11) DEFAULT '0',
   `url` varchar(255) NOT NULL,
   `visible` tinyint(1) NOT NULL,

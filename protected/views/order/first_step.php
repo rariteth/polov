@@ -1,173 +1,103 @@
 <?php
 /**
- * @var OrderController $this
+ * @var BasketController $this
  * @var array $_data_
- * @var string $deliveryJsonData
  */
 ?>
-<div class="wrapper">
-  <div class="normal-m">
-    <?php $this->renderOverride('_breadcrumbs');?>
-  </div>
 
-  <h1 class="h1 bb"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
-</div>
+<div class="wrapper wide">
+  <?php $this->renderOverride('_breadcrumbs');?>
 
-<div class="relative">
-  <div class="light-gray-body basket-first-step relative">
-    <div class="wrapper">
-      <div class="basket-left-col">
-        <div class="normal-m">
-          <?php
-            $this->widget('FListView', array(
-              'tagName' => null,
-              'itemView' => 'products/_product_block',
-              'template' => $this->renderPartial('products/_products', $_data_, true),
-              'dataProvider'=> new FArrayDataProvider($this->basket->collection->getIterator(), array('pagination' => false)),
-            ));
-          ?>
+  <div class="basket--group">
+    <section class="basket--content">
+      <div class="basket--header">
+        <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
+
+        <ul class="basket--steps">
+          <li class="active">
+            <span>Шаг 1: Выбор товара</span>
+          </li>
+          <li>
+            <a href="<?php echo $this->createUrl('order/secondStep')?>">
+              Шаг 2: Выбор способа оплаты и доставки
+            </a>
+          </li>
+          <li>
+            <span>Заказ оформлен</span>
+          </li>
+        </ul>
+      </div>
+
+      <?php
+        $this->widget('FListView', array(
+          'tagName' => null,
+          'itemView' => 'products/_product_block',
+          'template' => $this->renderPartial('products/_products', $_data_, true),
+          'dataProvider'=> new FArrayDataProvider($this->basket, array('pagination' => false)),
+        ));
+      ?>
+
+      <div class="basket--footer">
+        <div class="basket--discount-card">
+          <form class="discount-form" action="/" method="post">
+            <label for="basket-discount-card" class="basket-discount-card--label">
+              Номер дисконтной карты
+            </label>
+            <div class="form-field">
+              <input type="text" class="inp" id="basket-discount-card" />
+              <div class="form-success-message">
+                Карта успешно активирована
+              </div>
+            </div>
+            <div class="form-submit">
+              <button class="basket-discount-card--submit">Применить</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="basket--bonuses">
+          <form class="discount-form" action="/" method="post">
+            <label for="basket-discount-bonuses" class="basket-discount-bonuses--label">
+              Использовать бонусные баллы
+            </label>
+            <div class="form-field">
+              <input type="text" class="inp bonuses-inp" id="basket-discount-bonuses" />
+            </div>
+            <a href="#" class="form-reset"></a>
+            <div class="form-hint">
+              У вас есть 6 000 баллов. <a href="#">Можно использовать</a> 800 баллов
+            </div>
+          </form>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="basket-right-panel-wrapper js-basket-right">
-    <div class="wrapper relative">
-      <div class="basket-right-panel">
-        <div class="h1 s28 bb half-m">Ваш заказ:</div>
-
-        <table class="half-m mobile-m0">
-          <?php if( ViewHelper::getBasketSumWithoutDiscount() > $this->basket->getSumTotal() ) {?>
-            <tr>
-              <td>Заказ без скидки:</td>
-              <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketSumWithoutDiscount(), ' руб.');?></td>
-            </tr>
-            <tr>
-              <td>Вы сэкономили</td>
-              <td class="green bb"><?php echo PriceHelper::price(ViewHelper::getBasketSumWithoutDiscount() - $this->basket->getSumTotal(), ' руб.')?></td>
-            </tr>
-          <?php }?>
-          <?php if( $servicesSum = ViewHelper::getBasketServicesSum() ) {?>
-            <tr>
-              <td>Услуги:</td>
-              <td class="bb"><?php echo PriceHelper::price($servicesSum, ' руб.');?></td>
-            </tr>
-          <?php }?>
-          <?php if( ViewHelper::getBasketGiftList() ) {?>
-            <tr>
-              <td class="gifts-label"><div><span>Подарки!</span><span>на сумму</span></div></td>
-              <td class="bb"><?php echo PriceHelper::price(ViewHelper::getBasketGiftSum(), ' руб.');?></td>
-            </tr>
-          <?php }?>
-          <tr class="js-delivery-block">
-            <td>Доставка:</td>
-            <td class="bb"><span class="js-delivery-price"></span></td>
+    <div class="basket-aside-wrapper js-basket-aside">
+      <aside class="basket--aside">
+        <div class="basket-aside--caption">Ваш заказ</div>
+        <table class="basket-aside--table">
+          <tr>
+            <th>Заказ без скидки</th>
+            <td>265 855 руб.</td>
           </tr>
-          <tr class="total-row">
-            <td class="s28 medium">Итого</td>
-            <td class="s28 medium"><span class="js-total-price" data-price="<?php echo $this->basket->getSum()?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span></td>
+          <tr>
+            <th>Скидка по дисконтной карте</th>
+            <td>12 855 руб.</td>
+          </tr>
+          <tr>
+            <th>Использование баллов</th>
+            <td>980 руб.</td>
+          </tr>
+          <tr>
+            <th>Будет использовано баллов</th>
+            <td>+800 баллов</td>
           </tr>
         </table>
-
-        <div class="not-mobile">
-          <div class="normal-m">
-            <div class="s16 medium">
-              Для оформления заказа заполните:
-            </div>
-            <div class="basket-checked-steps">
-              <div class="step js-status-tick phone" data-target-id="Order_phone"><a class="js-scroll-to" href="#phone-number">Номер телефона</a></div>
-              <div class="step js-status-tick address" data-target-id="OrderDelivery_address"><a class="js-scroll-to" href="#delivery">Адрес</a></div>
-            </div>
-          </div>
-
-          <div class="submit-block">
-            <a href="#" class="btn dark-gray-btn h33btn p30btn s19 medium js-fake-order-submit">Оформить заказ</a>
-          </div>
+        <div class="basket-aside--sum">Итого: 93 980 руб.</div>
+        <div class="basket-aside--btn">
+          <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
         </div>
-
-        <script language="JavaScript">
-
-          var deliveryData = <?php echo $deliveryJsonData;?>;
-
-          var deliverListPriceUpdate = function() {
-
-            for(var i in deliveryData)
-            {
-              if( !deliveryData.hasOwnProperty(i) )
-                continue;
-
-              var deliveryListElement = $('.js-delivery-price-' + i);
-              if( deliveryListElement.length == 0 )
-                continue;
-
-              if( deliveryData[i].freeDelivery )
-                deliveryListElement.text('Бесплатно');
-              else if( deliveryData[i].freeDeliveryPrice > 0 )
-                deliveryListElement.text(deliveryData[i].freeDeliveryPrice + ' руб.');
-              else
-                deliveryListElement.text('');
-            }
-          };
-
-          window.validatePopup = function() {
-            selfDeliveryConst = '<?php echo OrderDeliveryType::SELF_DELIVERY?>';
-
-            if( $('.basket-second-step').length == 0 )
-              return;
-
-            if( $('#Order_phone').val().length > 0 )
-              $('.js-status-tick.phone').addClass('active');
-            else
-              $('.js-status-tick.phone').removeClass('active');
-
-            if( $('#OrderDelivery_address').val().length > 0 )
-              $('.js-status-tick.address').addClass('active');
-            else
-              $('.js-status-tick.address').removeClass('active');
-
-            var delivery = $('[name=OrderDelivery\\[delivery_type_id\\]]:checked');
-
-            if( delivery.length == 0 || delivery.val() == selfDeliveryConst )
-              $('.js-status-tick.address').hide();
-            else
-              $('.js-status-tick.address').show();
-
-            if( $('.js-status-tick:visible').length == $('.js-status-tick.active').length )
-              $('.js-fake-order-submit').removeClass('dark-gray-btn').addClass('green-btn');
-            else
-              $('.js-fake-order-submit').removeClass('green-btn').addClass('dark-gray-btn');
-          };
-
-          window.initBasketScript = function() {
-            window.initBasketRight();
-
-            $(function() {
-              $('.js-fake-order-submit').on('click', function(e) {
-                e.preventDefault();
-                $('.js-order-submit-button').trigger('click');
-              });
-
-              $('#Order_phone, #OrderDelivery_address').on('change', function(){
-                validatePopup();
-              });
-
-              validatePopup();
-            });
-
-            window.deliverListPriceUpdate();
-          };
-
-          document.addEventListener('DOMContentLoaded', function() {
-
-            $(document).on('afterReplaceWith', function() {
-              window.initBasketScript();
-              $(window).trigger('scroll.basket-float');
-            });
-
-            $(document).trigger('afterReplaceWith');
-          });
-        </script>
-      </div>
+      </aside>
     </div>
   </div>
 </div>

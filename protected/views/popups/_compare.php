@@ -4,7 +4,7 @@
  */
 ?>
 <div class="popup confirm-popup auto-width-popup" id="added-to-compare-popup">
-  <?php $this->compare->ui->addAfterAjaxScript(new CJavaScriptExpression("
+  <?php $this->compare->addAfterAjaxScript(new CJavaScriptExpression("
       if( action == 'add' ) {
         var target = $('#added-to-compare-popup');
         $.overlayLoader(true, target);

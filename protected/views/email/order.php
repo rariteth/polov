@@ -12,52 +12,27 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var argilla\order\domains\Order $order
- * @var array|TextBlock[] $contentList
+ * @var Order $model
  */
 ?>
-<div class="caption" style="background: url(<?php echo $host?>/i/emal/caption-bg.png); color: white; font-size: 40px; font-weight: bold; height: 100px; line-height: 100px; max-height: 100px; text-align: center; text-transform: uppercase;">
-  <span style="background: #129dde; padding: 8px 18px;">Ваш заказ принят.</span>
+<div style="font-size:36px;text-align:center;margin-bottom: 40px;">
+  Ваш заказ принят.
 </div>
-<div class="container content" style="padding: 0 20px; padding-bottom: 20px; padding-top: 7px;">
-  <div class="s21 m10" style="font-size: 21px; line-height: 1.5; margin-bottom: 1em;">Здравствуйте<?php echo !empty($order->getBuyer()->getName()) ? ', '.$order->getBuyer()->getName() : ''; ?>!</div>
-  <div class="s14 m10" style="font-size: 14px; line-height: 1.5; margin-bottom: 1em;">
-    <p style="margin: 0; padding: 0;">
-      Благодарим Вас за совершение покупок на <a href="<?php echo $host?>" target="_blank" style="color: black; text-decoration: none;"><?php echo $project?></a>.<br>
-      Ваш заказ был успешно принят и находится в обработке.
-    </p>
-    <p style="font-size: 28px; line-height: 1.5; margin: 0; margin-top: 5px; padding: 0; padding-left: 128px;" class="s28">
-      Номер заказа: <?php echo $order->getId()?><br>
-      Дата: <?php echo $order->getCreatedAt()->format('d.m.Y H:i')?>
-    </p>
-    <p style="margin: 0; margin-top: 10px; padding: 0;">
-      В ближайшее время наш менеджер свяжется с Вами для уточнения необходимых нюансов, после чего Вы сможете оплатить заказ.
-    </p>
-  </div>
+<p style="font-size:24px;margin-bottom:7px;">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</p>
+<p style="margin-bottom:15px;">Благодарим Вас за совершение покупок на <a target="_blank" style="color:#c92128;" href="<?php echo $host?>"><?php echo $project?></a>! Ваш заказ был успешно принят и находится в обработке.</p>
+<div style="text-align:center;font-size:30px;margin:40px 0 40px;line-height:40px;">
+  Номер:  <?php echo $model->id?><br>
+  Дата:   <?php echo $model->getDate()?>
+</div>
+<p style="margin-bottom: 25px;">В ближайшее время наш менеджер свяжется с Вами для уточнения необходимых нюансов, после чего Вы сможете оплатить заказ. Мы отправим Ваш заказ в течение суток с момента поступления денег.</p>
 
-  <?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
+<?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
 
-  <?php if( $contentList = TextBlock::model()->getByLocation('basket_email') ) {?>
-    <?php foreach($contentList as $contentItem) {?>
-      <?php if( $contentItem->image->isNotEmpty() ) {?>
-        <div style="margin-bottom: 10px">
-          <img src="<?php echo $host.$contentItem->image?>" alt="" width="100%" />
-        </div>
-      <?php }?>
-      <?php if( !empty(trim($contentItem->content)) ) {?>
-        <?php echo $contentItem->content?>
-      <?php }?>
-    <?php }?>
+<div style="font-size:14px;">
+  Если Вам необходима помощь или у Вас возникли вопросы по Вашему заказу, напишите нам на <?php if($email) echo '<a href="mailto:'.$email.'" style="color: #949494">'.$email.'</a>'?> <br>
+  или позвоните по телефону
+  <?php foreach($phones as $phone) {?>
+    <span style="font-weight: bold"><span style="color: #c92128"><?php echo $phone->value?></span> <?php echo $phone->description?></span><br />
   <?php }?>
-
-  <?php if( $creditUrlList = CreditSystem::getUrlList($order->getId()) ) {?>
-    <div style="text-align: center; font-weight: bold; padding-bottom: 20px; font-size: 16px; line-height: 1.2; padding-top: 20px">
-      Оформить кредит через систему:
-    </div>
-    <div style="text-align: center">
-      <?php foreach($creditUrlList as $name => $url) {?>
-        <?php echo CHtml::link($name, $url, ['target' => '_blank', 'style' => 'background: #89b900; color: #fff; padding: 10px 20px; font-dize: 18px; text-decoration: none; margin: 0 20px']);?>
-      <?php }?>
-    </div>
-  <?php }?>
+  Пожалуйста, не забудьте указать в письме номер Вашего заказа.
 </div>

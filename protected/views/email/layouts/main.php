@@ -18,18 +18,22 @@
 <head>
   <meta charset="UTF-8">
   <title><?php echo $subject?></title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
 </head>
-<body style="background: #d9d9d9; color: black; font-family: Tahoma, Verdana, Segoe, sans-serif; font-size: 14px; line-height: 1.5; margin: 0; padding: 0;">
-  <div class="outer" style="background: #d9d9d9; color: black; font-family: Tahoma, Verdana, Segoe, sans-serif; font-size: 14px; line-height: 1.5; margin: 0; padding: 0;">
-    <div class="wrapper" style="background-color: #f3f3f3; margin: auto; max-width: 600px;">
+<body>
 
-      <?php $this->renderPartial('frontend.views.email.layouts._header', $_data_)?>
-
-      <?php echo $content; ?>
-
-      <?php $this->renderPartial('frontend.views.email.layouts._footer', $_data_)?>
-
-    </div>
+  <div style="background:#fffff;color:#373731;font-family:sans-serif;font-size:16px;line-height:120%;">
+    <?php $this->renderPartial('frontend.views.email.layouts._header', $_data_)?>
+      <div style="width:1000px;margin:auto;padding:40px 0 30px;">
+        <?php echo $content; ?>
+      </div>
+    <?php $this->renderPartial('frontend.views.email.layouts._footer', $_data_)?>
   </div>
+
 </body>
 </html>

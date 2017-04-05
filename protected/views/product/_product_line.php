@@ -4,95 +4,115 @@
  * @var Product $data
  */
 ?>
-<div class="product line-view">
-  <div class="product--inner">
-    <div class="product--first-col">
-
-      <a href="<?php echo $data->getUrl()?>" class="product--image">
-        <?php if( $image = $data->getImage() ) { ?>
-          <img class="animate-image js-lazy-load-img" src="/i/default.gif" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
-          <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
-        <?php } ?>
-      </a>
-    </div>
-
-    <div class="product--second-col">
-      <div class="product--name">
-        <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
-      </div>
-
-      <div class="product--article">
-        <?php if( $article = $data->articul ) { ?>
-          <?php echo "арт. ".$article; ?>
-        <?php } ?>
-      </div>
-
-      <?php // $this->renderPartial('_offers_table', array('offers' => $data->getOffers(), 'data' => $data))?>
-
-      <?php if( ($parameter = $data->getParameterByKey('product_features')) && ($values = $parameter->getValues()) ) { ?>
-      <div class="vertical-group product-details--description">
-        <?php foreach(array_slice($values, 0, 5) as $variant) { ?>
-          <p><?php echo $variant->name?></p>
-        <?php } ?>
-      </div>
-      <?php } else { ?>
-        <div class="vertical-group product-details--description">
-          <?php echo $data->notice?>
-        </div>
-      <?php }?>
-
-      <?php if( $features = $data->getFeatures() ) { ?>
-      <div class="product-details--features">
-        <?php foreach($features as $feature) { ?>
-        <span class="feature">
-          <img src="<?php echo $feature->image?>" alt="<?php echo $feature->name?>" title="<?php echo $feature->name?>" />
-        </span>
-        <?php } ?>
-      </div>
+<div class="product">
+  <div class="product--first-column">
+    <a href="<?php echo $data->getUrl()?>" class="product--image">
+      <?php if( $image = $data->getImage() ) { ?>
+        <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
       <?php } ?>
+    </a>
+  </div>
+
+  <div class="product--second-column">
+    <div class="product--name">
+      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
+
+      <div class="product--sort">
+        "Эль Кастро де Вальтуилле" Ховен, 2015
+      </div>
     </div>
-
-    <div class="product--third-col">
-      <div class="product--price-block extended-m">
-        <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-          <div class="product--icons">
-            <div class="discount">
-              <div class="discount-percent"><?php echo $economy?>%</div>
-              <div class="economy">
-                <div class="old-price">
-                  <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
-                </div>
-                скидка <?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?>
-              </div>
-            </div>
+    <div class="product--params">
+      <dl class="param">
+        <dt class="product--param-name">Рейтинги критиков</dt>
+        <dd class="product--param-value">
+          <div class="product--tags">
+            <a href="" class="tag js-ajax-overlay">BA-100 87</a>
+            <a href="" class="tag js-ajax-overlay">ST 92</a>
+            <a href="" class="tag js-ajax-overlay">RP 90</a>
+            <a href="" class="tag js-ajax-overlay">Ещё</a>
           </div>
-        <?php } ?>
-        <div class="group">
-          <div class="price">
-            <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Рейтинги критиков</dt>
+        <dd class="product--param-value">
+          <div class="product--rating">9.6</div>
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Объем</dt>
+        <dd class="product--param-value">
+          <div class="product--choice-param">
+            <label class="item js-radio">
+              375 мл
+              <input type="radio" name="product-<?php echo $data->id?>-volume" />
+            </label>
+            <label class="item js-radio">
+              500 мл
+              <input type="radio" name="product-<?php echo $data->id?>-volume" />
+            </label>
+            <label class="item js-radio">
+              750 мл
+              <input type="radio" checked name="product-<?php echo $data->id?>-volume" />
+            </label>
+            <label class="item js-radio">
+              15 000 мл
+              <input type="radio" name="product-<?php echo $data->id?>-volume" />
+            </label>
           </div>
-        </div>
-      </div>
-
-      <div class="product-details--buttons">
-        <?php if( $data->isAvailable() ) {?>
-          <?php echo ViewHelper::getFastOrderButton($data, array('class' => 'btn green-contour-btn h33btn wide-btn s14 one-click-btn fast-order-show-basket'), 'Купить в 1 клик');?>
-        <?php }?>
-
-        <?php echo ViewHelper::getBasketButton($data, array('class' => 'btn green-btn h33btn w142btn s20 buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-
-        <?php if( $data->isNotAvailable()) {?>
-          <div class="btn gray-btn h33btn static-btn s14">Нет в наличии</div>
-        <?php } ?>
-      </div>
-
-
-      <div class="fav-compare-links">
-        <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
-        <?php echo $this->favorite->ui->buttonAdd($data, null, array('class' => 'product--fav-link'), argilla\collection\ui\CollectionUI::BT_TOGGLE)?>
-      </div>
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Регион:</dt>
+        <dd class="product--param-value">
+          Франция. Бургундия, Шабли
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Производитель:</dt>
+        <dd class="product--param-value">
+          Domaine du Chardannay
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Сорт винограда:</dt>
+        <dd class="product--param-value">
+          Шардоне
+        </dd>
+      </dl>
+      <dl class="param">
+        <dt class="product--param-name">Вино:</dt>
+        <dd class="product--param-value">
+          Белое, Сухое
+        </dd>
+      </dl>
     </div>
   </div>
 
-  <?php $this->renderPartial('_remainders', array('data' => $data));?>
+  <div class="product--third-column">
+    <div class="product--article"><?php echo $data->articul?></div>
+    <div class="product--availability is-avail">В наличии</div>
+    <div class="product--price">
+      <div class="product-price--label">
+        Цена
+      </div>
+      <div class="group">
+        <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+          <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
+        <?php } ?>
+        <div class="price"><?php echo PriceHelper::price($data->getPrice(), null)?></div>
+      </div>
+      <div cpass="product-price--currency">
+        руб.
+      </div>
+    </div>
+    <div class="product--bonuses">
+      +660 бонусов <a href="#" class="product--hint js-ajax-overlay"></a>
+    </div>
+    <div class="product--buttons">
+      <?php echo $this->basket->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+      <a href="#callback-popup" class="product--fast-order-link js-overlay">Купить в 1 клик</a>
+      <?php echo $this->favorite->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), FFavorite::BT_TOGGLE)?>
+    </div>
+  </div>
 </div>

@@ -4,28 +4,29 @@
  * @var array $_data_
  */
 ?>
-<table class="order-table">
+<table class="basket--table">
+  <tr>
+    <th></th>
+    <th class="basket-table--name-label">Наименование товара</th>
+    <th>Цена, руб.</th>
+    <th>Количество</th>
+    <th>Стоимость, руб.</th>
+    <th></th>
+  </tr>
+
   {items}
 
-  <?php /*
-  <tr class="order-table--product">
+</table>
+
+<?php /*
+<table>
+  <tr>
     <td>
-      <img src="/i/service-1.png" alt="" />
-      <a href="#" class="btn remove-btn only-mobile"></a>
+      Стоимость выбранных товаров:
     </td>
     <td>
-      <span class="product--name">
-        Хранение велосипеда<br />5 месяцев
-      </span>
-    </td>
-    <td></td>
-    <td class="price">
-      900 руб.
-    </td>
-    <td></td>
-    <td class="not-mobile">
-      <a href="#" class="btn remove-btn"></a>
+      <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
     </td>
   </tr>
- */?>
 </table>
+*/ ?>

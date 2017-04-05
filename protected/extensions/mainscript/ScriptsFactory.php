@@ -33,7 +33,8 @@ class ScriptsFactory
         if( $this->useGulp )
         {
           $this->model = new DummyScriptCreator();
-          $this->model->addScript('compiled.js');
+          $this->model->addScript('vendor.js');
+          $this->model->addScript('common.js');
         }
         else if( $this->debug )
         {

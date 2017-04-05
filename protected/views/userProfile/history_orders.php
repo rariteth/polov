@@ -6,30 +6,31 @@
  * @var FActiveDataProvider $orderDataProvider
  */
 ?>
-<div class="wrapper level-1-paddings">
-  <div class="normal-m">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
-  <h1 class="h1 bb half-m"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
+<div class="wrapper">
+  <?php $this->renderPartial('/_breadcrumbs');?>
 </div>
-<div class="light-gray-body profile-section">
-  <div class="wrapper level-1-paddings group">
-    <?php $this->renderPartial('_menu', $_data_) ?>
+<div class="white-body pre-footer">
+  <div class="wrapper">
+    <h1 class="uppercase s33 m20"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
 
-    <section class="main-section profile-page double-m">
-      <div class="orders-history">
+    <div class="nofloat">
+      <?php $this->renderPartial('_menu', $_data_) ?>
+
+      <section id="main" class="personal-page">
+
         <?php $this->widget('FListView', array(
-          'template' => '{items}{pager}',
+          'template' => '{items}<div class="nofloat"><div class="pager fr">{pager}</div></div>',
           'dataProvider' => $orderDataProvider,
           'itemView' => '_orders_block',
           'emptyText' => 'Нет заказов.',
-          'pagerCssClass' => 'pager text-center',
+          'pagerCssClass' => 'pager fr',
           'pager' => array(
             'class' => 'FLinkPager',
             'maxButtonCount' => 6,
           )
         ));?>
-      </div>
-    </section>
+
+      </section>
+    </div>
   </div>
 </div>

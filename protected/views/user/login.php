@@ -2,19 +2,27 @@
 /**
  * @var UserController $this
  * @var FForm $loginForm
- * @var array $_data_
  */
 ?>
+<div class="wrapper">
+    <div class="breadcrumbs-offset m15">
+      <?php $this->renderOverride('_breadcrumbs');?>
+    </div>
 
-<div class="inner">
-  <div class="text-center normal-m">
-    <a href="<?php echo $this->createUrl('index/index')?>" rel="home"><img src="/i/sportiv-alternative-logo.png" alt="Sportiv" /></a>
+  <div class="auth-popup inline">
+    <div class="auth-tabs" id="auth-tabs">
+      <ul class="ui-tabs-nav">
+        <li class="ui-tabs-active"><a>Вход</a></li>
+        <li><a href="<?php echo $this->createUrl('user/registration')?>">Регистрация</a></li>
+      </ul>
+
+      <div id="login" class="tabs-inner">
+        <div class="center s20 light m20">Войти через соц. сети</div>
+        <?php $this->renderPartial('/user/_login_social', $_data_);?>
+        <div class="center s25 light m20">или</div>
+        <?php echo $loginForm->render();?>
+      </div>
+
+    </div>
   </div>
-
-  <div class="normal-m">
-    <?php echo $loginForm->render();?>
-    <a href="<?php echo $this->createUrl('user/registration')?>" class="btn wide-btn blue-btn h41btn">Регистрация</a>
-  </div>
-
-  <?php $this->renderPartial('/user/_login_social', $_data_);?>
 </div>

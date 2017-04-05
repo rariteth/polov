@@ -20,7 +20,7 @@ abstract class ScriptAbstractCreator
    *
    * @var array of strings
    */
-  public static $scripts = array('packed.js', 'compiled.js');
+  public static $scripts = array('packed.js', 'compiled.js', 'vendor.js', 'common.js');
 
   /**
    * Список имя скриптов

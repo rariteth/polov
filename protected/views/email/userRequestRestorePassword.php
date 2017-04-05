@@ -19,9 +19,7 @@
   ВОССТАНОВЛЕНИЕ ПАРОЛЯ НА САЙТЕ <?php echo strtoupper($project)?>
 </div>
 
-<div style="padding: 0 20px">
-  <div style="margin-bottom: 20px">
-    <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div><br />
-    Для продолжения процедуры восстановления вам необходимо перейди по ссылке <a href="<?php echo $model->getRestoreUrl()?>"><?php echo $model->getRestoreUrl()?></a>
-  </div>
+<div style="margin-bottom: 20px">
+  <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div><br />
+  Для продолжения процедуры восстановления вам необходимо перейди по ссылке <a href="<?php echo $model->getRestoreUrl()?>"><?php echo $model->getRestoreUrl()?></a>
 </div>

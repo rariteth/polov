@@ -4,10 +4,7 @@
  */
 ?>
 <div class="popup" id="callback-popup">
-  <span class="popup--close js-popup-close"></span>
-  <div class="uppercase bb normal-m">Заявка на звонок</div>
-  <div class="s12 normal-m">
-    <?php echo $this->textBlockRegister('Текст в попате обратного звонка', 'Пожалуйста, введите данные о себе.<br>Наш менеджер свяжется с Вами в течение часа.');?>
-  </div>
+  <a href="" class="close"></a>
+  <div class="jurabold s24 uppercase m20">Заказать звонок</div>
   <?php echo $this->callbackForm?>
 </div>

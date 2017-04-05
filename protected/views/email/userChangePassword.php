@@ -19,11 +19,9 @@
   ВАШ ПАРОЛЬ ИЗМЕНЕН!
 </div>
 
-<div style="padding: 0 20px">
-  <div style="margin-bottom: 20px">
-    <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div>
-    Вы изменили пароль входа на сайт <a href="<?php echo $host?>" target="_blank" style="color: #f88101"><?php echo $project?></a>!<br/>
-    Ваш логин: <?php echo $model->login?><br/>
-    Ваш новый пароль: <?php echo $model->password?><br/>
-  </div>
+<div style="margin-bottom: 20px">
+  <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div>
+  Вы изменили пароль входа на сайт <a href="<?php echo $host?>" target="_blank" style="color: #f88101"><?php echo $project?></a>!<br/>
+  Ваш логин: <?php echo $model->login?><br/>
+  Ваш новый пароль: <?php echo $model->password?><br/>
 </div>

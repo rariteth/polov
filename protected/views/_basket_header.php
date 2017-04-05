@@ -4,25 +4,29 @@
  * @var Product $data
  */
 ?>
-<?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
+<?php
+$this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+  if (action == 'add') {
+    var parent = element.closest('#add-through-popup').data('parent');
+    if (parent instanceof Object) {
+      image = parent.find('.js-animate-image');
+    } else {
+      image = element.closest('.product, .js-card-animate-parent').find('.js-animate-image');
+    }
+    $('.js-animate').addInCollection(image);
+  }
+"));?>
 
-<span id="js-wrapper-basket-header">
+<?php $this->basket->ajaxUpdate('js-wrapper-basket-header')?>
+
+<div id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>
-    <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket" >
-      <div class="js-animate">
-
-        <div class="basket-text">
-          <div class="basket-counter"><?php echo $this->basket->countAmount()?></div>
-           <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров');?>
-          на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
-        </div>
-      </div>
+    <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket-link js-animate">
+      Корзина <span class="counter">(<?php echo $this->basket->countAmount()?>)</span>
     </a>
   <?php } else {?>
-    <div class="header--basket empty text-center">
-      <div class="js-animate">
-        Ваша корзина пуста
-      </div>
+    <div class="header--basket-link js-animate">
+      Корзина <span class="counter">(0)</span>
     </div>
   <?php }?>
-</span>
+</div>

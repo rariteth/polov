@@ -14,21 +14,23 @@
  */
 ?>
 <!-- header -->
-<div class="header" style="background: white; height: 87px; max-height: 87px;">
-  <div class="container" style="padding: 0 20px;">
-    <table style="height: 87px; max-height: 87px; width: 100%;">
-      <tr>
-        <td>
-          <a href="<?php echo $host ?>" target="_blank" style="color: black; text-decoration: none;"><img src="<?php echo $host?>/i/email/sportiv-logo.png" alt="<?php echo Utils::ucfirst($project);?>"></a>
-        </td>
-        <td style="text-align: right;">
-          <?php foreach($phones as $phone) {?>
-            <div class="s15 bb m3" style="font-size: 15px; font-weight: bold; line-height: 1.5; margin-bottom: 0.3em;"><?php echo $phone->value.$phone->description?></div>
-          <?php } ?>
-        </td>
-      </tr>
-    </table>
-  </div>
+<div style="width:100%;background:#031d38;padding:30px 0 28px;">
+
+  <table style="margin:auto;" cellpadding="0" cellspacing="0" width="1000" align="center">
+    <tr>
+      <td style="vertical-align:middle;text-align:left;">
+        <a style="color:#fff;text-decoration:none;" href="">
+          <img src="<?php echo $host?>/i/email/logo.png" alt="<?php echo Utils::ucfirst($project);?>" />
+        </a>
+      </td>
+      <td style="vertical-align:middle;text-align:right;">
+        <img src="/i/email/icon-phone.png" alt="" style="margin-right: 10px" />
+        <?php foreach($phones as $phone) {?>
+          <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#fff;font-size: 36px;"><span style="color:#c92128; line-height: 120%"><?php echo $phone->value?></span> <?php echo $phone->description?></a><br />
+        <?php }?>
+      </td>
+    </tr>
+  </table>
+
 </div>
-<div class="header-line" style="background: url(<?php echo $host?>/i/email/header-line.png); height: 4px; max-height: 4px;"></div>
 <!-- /header -->

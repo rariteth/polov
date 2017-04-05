@@ -13,11 +13,7 @@
 
 <?php $this->renderPartial('/layouts/head');?>
 
-<body<?php $this->renderOverride('_body_attributes');?>>
-
-<?php echo Yii::app()->tagmanager->getBodyCode()?>
-
-<?php $this->widget('FlashMessageWidget')?>
+<body>
 
 <div id="structure">
 
@@ -29,10 +25,9 @@
 
 </div>
 
-<!-- теги ремаркетинга !-->
-<?php echo join(PHP_EOL, $this->marketingTags) ?>
-<!--/теги ремаркетига !-->
-
 <?php $this->renderOverride('footer');?>
+
+<?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
+
 </body>
 </html>

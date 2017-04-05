@@ -11,7 +11,7 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
-  <h1 class="bb s33 m20"><?php echo Yii::app()->meta->setHeader('Мои социальные сети')?></h1>
+  <h1 class="uppercase s33 m20"><?php echo Yii::app()->meta->setHeader('Мои социальные сети')?></h1>
 
   <div class="nofloat m50">
     <?php $this->renderPartial('_menu', $_data_)?>

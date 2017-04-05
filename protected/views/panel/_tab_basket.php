@@ -4,38 +4,44 @@
  */
 ?>
 <div class="products-panel-content" id="js-panel-body-right">
-  <div class="goods-carousel basket-carousel" id="js-panel-carousel-right">
+  <div class="goods-carousel vitrine m15 basket-carousel menu" id="js-panel-carousel-right">
     <?php
       $this->widget('FListView', array(
         'id' => 'list-view-basket-panel',
         'htmlOptions' => array('class' => 'carousel-container js-carousel-container'),
-        'dataProvider' => new FArrayDataProvider($this->basket->collection->getIterator(), array('pagination' => false)),
+        'dataProvider' => new FArrayDataProvider($this->basket, array('pagination' => false)),
         'itemsTagName' => 'ul',
-        'itemsCssClass' => 'vitrine carousel js-products-carousel',
+        'itemsCssClass' => 'carousel',
         'itemView' =>  '/panel/_item',
         'skin' => array('collection' => $this->basket),
         'emptyText' => 'Корзина пуста',
       ));
     ?>
+    <a href="#" class="carousel-prev js-carousel-prev carousel-controls">
+      <i class="icon left-darkgrey-icon"></i>
+    </a>
+    <a href="#" class="carousel-next js-carousel-next carousel-controls">
+      <i class="icon right-darkgrey-icon"></i>
+    </a>
   </div>
 
-  <div class="products-panel--footer" id="js-panel-footer-right">
+  <div class="products-panel-bottom nofloat" id="js-panel-footer-right">
     <div class="fl">
-      <a href="<?php echo $this->createUrl('order/firstStep')?>" class="btn green-btn h33btn p15btn s15 uppercase">Оформить заказ</a>
+      <span class="s18">В вашем заказе <?php echo $this->basket->countAmount()?> <?php echo Utils::plural($this->basket->countAmount(), 'товар,товара,товаров')?> на сумму <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span>
     </div>
-
-    <?php /*
-    <form class="fr form one-line-form" action="/" method="post">
+    <div class="fr">
+      <a href="<?php echo $this->createUrl('order/firstStep')?>" class="btn to-order-btn golden-btn h32-btn s15 bb">Оформить заказ</a>
+    </div>
+    <div class="fr products-panel-one-click">
       <div class="form-row">
-        <label class="form-label" for="phone100">Телефон</label>
+        <div class="form-label uppercase">
+          <label for="phone100">Телефон</label>
+        </div>
         <div class="form-field">
-          <input type="text" name="" id="phone100" class="inp tel-inp panel-fast-order-phone" value="<?php echo Yii::app()->user->profile->phone?>" />
+          <input type="text" name="" id="phone100" class="inp tel-inp panel-fast-order-phone" value="<?php echo Yii::app()->user->profile->phone?>">
         </div>
-        <div class="form-submit">
-          <input type="submit" class="btn black-btn h31btn p15btn s15 uppercase form-submit" value="купить в 1 клик" />
-        </div>
+        <a href="" class="btn black-btn h24-btn transform-none fr white panel-fast-order">купить в 1 клик</a>
       </div>
-    </form>
- */?>
+    </div>
   </div>
 </div>

@@ -5,27 +5,44 @@
  */
 ?>
 
-<div class="sort-item not-mobile">
+<div class="catalogue-sorting--item">
   <?php $this->widget('FListViewSorting', array(
     'containerClass' => null,
-    'dropDownContainerClass' => 'select-container gray-select sorting-select',
+    'dropDownContainerClass' => 'select-container sorting-select',
+    'labelClass' => 'sort-label',
   )); ?>
 </div>
 
-<div class="sort-item not-mobile">
+<div class="catalogue-sorting--item">
   <?php $this->widget('FListViewPageSize', array(
-    'template' => '<div class="select-container gray-select amount-select">{input}</div>',
-    'defaultItem' => 'Показывать по'
+    'containerClass' => null,
+    'labelClass' => 'sort-label',
+    'dropDownContainerClass' => 'select-container amount-select',
   )); ?>
 </div>
 
-<div class="sort-item view-togglers">
+<div class="catalogue-sorting--item">
+  <label class="checkbox js-checkbox">
+    <input type="checkbox" />
+    Распродажа
+  </label>
+</div>
+
+<div class="catalogue-sorting--item">
+  <label class="checkbox js-checkbox">
+    <input type="checkbox" />
+    Срочная доставка
+  </label>
+</div>
+
+<div class="catalogue-sorting--item">
+  <div class="sort-label">
+    Оторбажение
+  </div>
   <?php $this->widget('FListViewSkin', array(
-    'itemClass' => 'list-view-toggler',
-    'tableClass' => 'tablet-view',
+    'itemClass' => 'catalogue-view-icon',
+    'tableClass' => 'tile-view',
     'listClass' => 'line-view',
     'reverse' => true
   ))?>
 </div>
-
-<a href="#left-filter" class="sort-item mobile-filters-link btn black-btn wide-btn s18 light js-mobile-filters-link">Фильтры</a>

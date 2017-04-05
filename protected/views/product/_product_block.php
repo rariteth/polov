@@ -5,24 +5,13 @@
  */
 ?>
 <div class="product">
-  <div class="product--icons">
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <div class="discount">
-        <div class="discount-percent"><?php echo $economy?>%</div>
-        <div class="economy">скидка<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
-      </div>
-    <?php } ?>
+  <div class="product--rating">9.6</div>
 
-  </div>
+  <div class="product--article"><?php echo $data->articul?></div>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
-      <?php if( empty($widget->skin['lazyLoaderDisabled']) ) {?>
-        <img class="animate-image js-lazy-load-img" src="/i/default.gif" data-src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
-      <?php } else {?>
-        <img class="animate-image" src="<?php echo $image->pre?>" data-src-retina="<?php echo $image->big?>" alt="<?php echo $data->getHeader()?>" />
-      <?php }?>
-      <noscript><img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" /></noscript>
+      <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
     <?php } ?>
   </a>
 
@@ -30,37 +19,50 @@
     <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
   </div>
 
-  <div class="product--article">
-    <?php if( $article = $data->articul ) { ?>
-      <?php echo "арт. ".$article; ?>
+  <div class="product--icons">
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+    <img src="/i/icon.png" alt="" class="icon" />
+
+    <?php /* if( $data->spec ) { ?>
+      <span class="leader">ХИТ</span>
     <?php } ?>
+    <?php if( $data->novelty ) { ?>
+      <span class="new">NEW</span>
+    <?php } */ ?>
   </div>
 
-  <div class="product--price-block half-m">
-    <?php if( $data->hasDiscount() ) { ?>
-      <div class="old-price">
-        <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
-      </div>
-    <?php } ?>
-    <div class="price">
-      <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
+  <?php /* if( $data->dump ) {?>
+    <?php echo $data->getDumpName();?>
+  <?php } else {?>
+    <?php echo $data->getDumpName();?>
+  <?php } */ ?>
+
+  <div class="product--price">
+    <div class="product-price--label">
+      Цена
+    </div>
+    <div class="group">
+      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+        <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
+      <?php } ?>
+      <div class="price"><?php echo PriceHelper::price($data->getPrice(), null)?></div>
+    </div>
+    <div cpass="product-price--currency">
+      руб.
     </div>
   </div>
 
-
-  <div class="product--credit-link">
-
-    <?php if ($data->isNotAvailable()) { ?>
-      Нет в наличии
-    <?php } ?>
+  <div class="product--buttons">
+    <?php echo $this->basket->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php echo $this->favorite->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), FFavorite::BT_TOGGLE)?>
   </div>
 
-  <?php echo $this->compare->ui->buttonAdd($data, null, array('class' => 'product--compare-link'))?>
-  <?php echo $this->favorite->ui->buttonAdd($data, null, array('class' => 'product--fav-link'), argilla\collection\ui\CollectionUI::BT_TOGGLE)?>
-
-  <a href="<?php echo $data->getUrl();?>" class="product--details-link js-show-product-details"><span>Быстрый просмотр</span></a>
-  <div class="product-details js-product-details">
-    <span class="product-details--close js-hide-product-details"></span>
-    <div class="product-details--inner js-product-details-data"></div>
+  <div class="product--tags">
+    <a href="" class="tag js-ajax-overlay">BA-100 87</a>
+    <a href="" class="tag js-ajax-overlay">ST 92</a>
+    <a href="" class="tag js-ajax-overlay">RP 90</a>
+    <a href="" class="tag js-ajax-overlay">Ещё</a>
   </div>
 </div>

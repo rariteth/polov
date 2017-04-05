@@ -2,60 +2,25 @@
 /**
  * @var Product $data
  * @var $this FController
- * @var $collection \argilla\collection\FBasket
  */
 ?>
 <li class="product">
-  <?php if( $collection = Arr::get($widget->skin, 'collection') ) {?>
-    <?php echo $collection->ui->buttonRemove($data, '', array('class' => 'products-panel--remove'))?>
-  <?php }?>
-
-  <?php /*
-   <div class="product--icons">
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <div class="discount">
-        <div class="discount-percent"><?php echo $economy?>%</div>
-        <div class="economy">экономия<br /><?php echo PriceHelper::price($data->getPriceOld() - $data->getPrice(), ' руб.')?></div>
-      </div>
-    <?php } ?>
-
-    <?php if( $data->novelty ) { ?>
-      <span class="simple-icon new">new</span>
-    <?php } ?>
-    <?php if( $data->spec ) { ?>
-      <span class="simple-icon leader">хит</span>
-    <?php } ?>
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <span class="simple-icon sale">sale</span>
-    <?php } ?>
+  <div class="product-name center nova m3">
+    <a href="<?php echo $this->createUrl('product/section', array('section' => $data->section->url))?>" class="dark-grey s13"><?php echo $data->section->name;?></a>
+    <a class="dark-grey uppercase bb s12" href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
   </div>
- */?>
-
-  <a href="<?php echo $data->getUrl()?>" class="product--image">
-    <?php if( $image = $data->getImage() ) { ?>
-      <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
-    <?php } ?>
-  </a>
-
-  <div class="product--name">
-    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
+  <div class="product-image">
+    <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'remove'))?>
+    <?php if( $image = $data->getImage() ) {?>
+      <a href="<?php echo $data->getUrl()?>"><img src="<?php echo $image->pre;?>" alt=""></a>
+    <?php }?>
   </div>
-
-  <div class="product--article">
-    <?php if( $article = $data->articul ) { ?>
-      <?php echo "арт. ".$article; ?>
-    <?php } ?>
-  </div>
-
-  <div class="product--price-block half-m">
-    <?php if( $data->hasDiscount() ) { ?>
-      <div class="old-price">
-        <?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб.</span>')?>
-      </div>
-    <?php } ?>
-    <div class="price">
-      <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб.</span>')?>
+  <div class="product-content center">
+    <div class="m5">
+      355 м²
+    </div>
+    <div class="m10">
+      <span class="s30 bb"><?php echo PriceHelper::price($data->getSum())?></span> руб.
     </div>
   </div>
-
 </li>

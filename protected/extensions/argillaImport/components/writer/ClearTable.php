@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.components.base.logClass.AbstractLogClass');
+Yii::import('frontend.share.helpers.SqlHelper');
 
 class ClearTable extends AbstractLogClass
 {
@@ -27,6 +28,13 @@ class ClearTable extends AbstractLogClass
   {
     foreach($this->clearTables as $table)
     {
+      $table = SqlHelper::insertTablePrefix($table);
+       if( !isset(Yii::app()->db->schema->tables[$table]) )
+       {
+         $this->logger->log('Таблица '.$table.' не найдена');
+         continue;
+       }
+
       if( strpos($table, 'product_param_name') !== false )
       {
         $this->clearParameterNames();

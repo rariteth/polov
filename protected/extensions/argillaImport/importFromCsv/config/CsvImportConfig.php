@@ -31,7 +31,7 @@ class CsvImportConfig extends AbstractImportConfig
       'type_id' => 'section_id',
     ));
 
-    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUniqueAttribute('id');
 
     $writerConfig->addAllowedUpdateAttribute('name');
     $writerConfig->addAllowedUpdateAttribute('visible');

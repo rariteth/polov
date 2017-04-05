@@ -48,4 +48,9 @@ class SqlHelper
 
     return serialize($data);
   }
+
+  public static function insertTablePrefix($table)
+  {
+    return Yii::app()->db->tablePrefix.trim($table, '{}');
+  }
 }

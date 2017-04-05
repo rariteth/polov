@@ -46,14 +46,14 @@ class ImportCommand extends AbstractImportCommand
         $this->importImages();
         break;
 
-      case 'news':
-        $this->importNews();
-        break;
+      /*      case 'news':
+              $this->importNews();
+              break;*/
 
-      case 'catalog':
-        $this->importFrom1C();
-        //$this->importFromTempTables();
-        break;
+      /*      case 'catalog':
+              $this->importFrom1C();
+              //$this->importFromTempTables();
+              break;*/
 
       case 'simple':
         $this->simpleImport();
@@ -69,7 +69,7 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, catalog, productscsv, offerscsv, images, news, orders'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders'.PHP_EOL;
     }
   }
 
@@ -108,15 +108,15 @@ class ImportCommand extends AbstractImportCommand
         '{{product}}',
         '{{product_assignment}}',
         '{{product_param}}',
-        //'{{product_param_variant}}',
-        //'{{product_tree_assignment}}',
-        //'{{product_year}}',
-        //'{{product_type}}',
-        //'{{product_category}}',
-        //'{{product_section}}',
+        '{{product_param_variant}}',
+        '{{product_tree_assignment}}',
+        '{{product_year}}',
+        '{{product_type}}',
+        '{{product_category}}',
+        '{{product_section}}',
         //'{{product_collection}}',
-        //'{{product_param_name}}',
-        '{{product_offer_param}}',
+        '{{product_param_name}}',
+        //'{{product_offer_param}}',
         '{{product_offer}}',
         '{{association}}',
         '{{product_common_association}}',

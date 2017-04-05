@@ -32,8 +32,12 @@ class ProductImageTest extends CDbTestCase
      * @var ProductImage $image
      */
     $image = ProductImage::model()->findByPk(1);
-    $this->assertEquals('/i/sp.gif', $image->__toString());
-    $this->assertEquals('/i/sp.gif', $image->__get('pre'));
+
+    $reflectionClass = new ReflectionClass('ProductImage');
+    $defaultImage = $reflectionClass->getDefaultProperties()['defaultImage'];
+
+    $this->assertEquals($defaultImage, $image->__toString());
+    $this->assertEquals($defaultImage, $image->__get('pre'));
   }
 
   /**

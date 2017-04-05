@@ -10,7 +10,7 @@ class FacetedDataProcessorTest extends CTestCase
 
   protected function setUp()
   {
-    $this->state = new FilterState('filter', false);
+    $this->state = new FilterState(new SessionStateStorage());
 
     parent::setUp();
   }

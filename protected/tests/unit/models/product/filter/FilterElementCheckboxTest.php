@@ -8,7 +8,7 @@ class FilterElementCheckboxTest extends CTestCase
 
   protected function setUp()
   {
-    $this->filter = new Filter('filter', false);
+    $this->filter = new Filter('filter', new SessionStateStorage());
     parent::setUp();
   }
 

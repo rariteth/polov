@@ -26,7 +26,7 @@ class FilterTest extends CDbTestCase
   {
     parent::setUp();
 
-    $this->filter = new Filter('filter', false);
+    $this->filter = new Filter('filter', new SessionStateStorage());
 
     $category = new FilterElementCheckbox();
     $category->id = 'category_id';

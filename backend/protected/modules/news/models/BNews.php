@@ -5,20 +5,22 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.news.models
+ */
+/**
+ * Class BNews
  *
  * @method static BNews model(string $class = __CLASS__)
- *
- * @property string  $id
+ * @property string $id
  * @property integer $section_id
  * @property integer $position
- * @property string  $url
+ * @property string $url
  * @property integer $visible
  * @property integer $main
- * @property string  $date
- * @property string  $notice
- * @property string  $name
- * @property string  $content
- * @property string  $img
+ * @property string $date
+ * @property string $notice
+ * @property string $name
+ * @property string $content
+ * @property string $img
  */
 class BNews extends BActiveRecord
 {
@@ -40,7 +42,7 @@ class BNews extends BActiveRecord
   public function rules()
   {
     return array(
-      array('url, section_id, partition_id', 'required'),
+      array('url, section_id', 'required'),
       array('url', 'unique'),
 
       array('section_id, position, visible', 'numerical', 'integerOnly' => true),
@@ -65,7 +67,6 @@ class BNews extends BActiveRecord
   {
     return array(
       'section' => array(self::BELONGS_TO, 'BNewsSection', 'section_id'),
-      'partition' => array(self::BELONGS_TO, 'BProductPartition', 'partition_id'),
     );
   }
 
@@ -76,7 +77,6 @@ class BNews extends BActiveRecord
    */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
-    $criteria->compare('partition_id', $this->partition_id);
     $criteria->compare('section_id', $this->section_id);
     $criteria->compare('visible', $this->visible);
     $criteria->compare('main', $this->main);
@@ -91,13 +91,4 @@ class BNews extends BActiveRecord
       'main' => 'Основное',
     ];
   }
-
-  public function attributeLabels()
-  {
-    return CMap::mergeArray(parent::attributeLabels(), array(
-      'partition_id' => 'Каталог',
-    ));
-  }
-
-
 }

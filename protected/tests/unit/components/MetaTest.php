@@ -36,6 +36,7 @@ class MetaTest extends CDbTestCase
 
     $meta = new Meta();
     $meta->setController(Yii::app()->controller);
+
     $meta->setMeta();
 
     $this->assertEquals('defaultTitle', $meta->getTitle());

@@ -53,7 +53,6 @@ class BTreeAssignmentBehavior extends SActiveRecordBehavior
    */
   protected $parentId;
 
-
   /**
    * @var BProductTreeAssignment
    */

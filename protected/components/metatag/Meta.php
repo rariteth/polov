@@ -7,6 +7,7 @@
  * @package frontend.coomponents
  */
 Yii::import('frontend.components.metatag.MetaTagCommand');
+Yii::import('frontend.components.metatag.MetaTagCommand');
 /**
  * Class Meta
  * @property string $header
@@ -76,6 +77,11 @@ class Meta extends CApplicationComponent
    */
   private $metaTagCommand;
 
+  public function __construct()
+  {
+    $this->metaTagCommand = new MetaTagCommand();
+  }
+
   public function init()
   {
     parent::init();
@@ -94,8 +100,6 @@ class Meta extends CApplicationComponent
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
-
-    $this->metaTagCommand = new MetaTagCommand();
   }
 
   /**

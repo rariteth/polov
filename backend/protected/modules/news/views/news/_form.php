@@ -21,8 +21,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'section_id', CHtml::listData(BNewsSection::model()->findAll(), 'id', 'name')); ?>
 
-  <?php echo $form->dropDownListRow($model, 'partition_id', BProductPartition::listData()); ?>
-
   <?php echo $form->datePickerRow($model, 'date'); ?>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>

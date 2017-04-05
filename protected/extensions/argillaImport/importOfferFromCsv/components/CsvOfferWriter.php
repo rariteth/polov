@@ -68,7 +68,7 @@ class CsvOfferWriter extends Writer
 
   protected function updateProduct($newData, $oldProductData)
   {
-    $this->offerWriter->processOffers($oldProductData['id'], $newData['offers']);
+    $this->offerWriter->insertOffers($oldProductData['id'], $newData['offers']);
   }
 
   public function report()

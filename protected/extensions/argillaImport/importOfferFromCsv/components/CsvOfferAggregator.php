@@ -69,7 +69,7 @@ class CsvOfferAggregator extends AbstractAggregator
     }
 
     $processedData = array(
-      'product' => array('sync_id' => reset($data)['productSyncId']),
+      'product' => array('id' => reset($data)['productSyncId']),
       'offers' => $offers
     );
 

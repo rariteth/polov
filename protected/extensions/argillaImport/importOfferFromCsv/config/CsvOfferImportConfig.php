@@ -31,7 +31,8 @@ class CsvOfferImportConfig extends AbstractImportConfig
   public function createWriterConfig()
   {
     $writerConfig = new ProductWriterConfig();
-    $writerConfig->setUniqueAttribute('sync_id');
+    $writerConfig->setUniqueAttribute('id');
+
     $writerConfig->addAllowedUpdateAttribute('name');
     $writerConfig->addAllowedUpdateAttribute('articul');
     $writerConfig->addAllowedUpdateAttribute('visible');

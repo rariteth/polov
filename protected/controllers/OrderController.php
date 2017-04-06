@@ -28,13 +28,11 @@ class OrderController extends FController
       $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
-    $secondStepContent = !$this->basket->isEmpty() ? $this->getSecondStepContent() : '';
-
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
     ];
 
-    $this->renderBasketFirstStep($data, $secondStepContent);
+    $this->renderBasketFirstStep($data);
   }
 
   public function actionSecondStep()
@@ -46,7 +44,7 @@ class OrderController extends FController
 
     $orderForm = $this->processSubmitForm();
 
-    $this->renderPartial('second_step', array(
+    $this->render('second_step', array(
       'form' => $orderForm,
       'model' => $orderForm->model,
     ));
@@ -69,7 +67,8 @@ class OrderController extends FController
 
     $this->render('third_step', array(
       'orderId' => $orderId,
-      'order' => $order
+      'order' => $order,
+      'username' => $order->name,
     ));
   }
 
@@ -139,20 +138,7 @@ class OrderController extends FController
       Yii::app()->end();
     }
 
-    if( !isset($orderForm->model->agreementConfirmed) )
-      $orderForm->model->agreementConfirmed = 1;
-
     return $orderForm;
-  }
-
-  private function getSecondStepContent()
-  {
-    ob_start();
-    $this->forward('secondStep', false);
-    $content = ob_get_contents();
-    ob_end_clean();
-
-    return $content;
   }
 
   private function getDeliveryJsonData()
@@ -175,8 +161,6 @@ class OrderController extends FController
     if(Yii::app()->user->isCallcenterOperator())
       $order->setOperatorId(Yii::app()->user->getId());
 
-    $this->changeExternalOrderType($order);
-
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
 
@@ -195,27 +179,9 @@ class OrderController extends FController
   {
     if(!empty($order->getPayment()) && $order->getPayment()->isEPay())
     {
-      return (new AssistSystem($order->getId()))->renderWidget(true);
+      //return (new AssistSystem($order->getId()))->renderWidget(true);
     }
 
     return $this->createAbsoluteUrl('order/thirdStep');
-  }
-
-  private function changeExternalOrderType(\argilla\order\domains\Order $order)
-  {
-    if($admitadCookie = Yii::app()->request->cookies['admitad_uid'])
-    {
-      $order->setExternal('admitad', $admitadCookie->value);
-    }
-
-    if($actionpayCookie = Yii::app()->request->cookies['actionpay'])
-    {
-      $order->setExternal('actionpay', $actionpayCookie->value);
-    }
-
-    if($advertiseCookie = Yii::app()->request->cookies['advertiseUid'])
-    {
-      $order->setExternal('advertise', $advertiseCookie->value);
-    }
   }
 }

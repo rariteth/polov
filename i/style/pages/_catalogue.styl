@@ -90,7 +90,6 @@
   background: #e3d9c8;
   padding: 15px 35px;
   display: flex;
-  justify-content: space-between;
   margin-bottom: 15px;
 
   .tag {
@@ -99,6 +98,19 @@
 
     &:hover {
       text-decoration: none;
+    }
+  }
+
+  @media $desktop {
+    justify-content: space-between;
+  }
+
+  @media $tablet {
+    padding: 10px 10px 10px 15px;
+    flex-wrap: wrap;
+
+    .tag {
+      margin: 5px 20px 5px 0;
     }
   }
 }
@@ -164,8 +176,36 @@
   display: flex;
   align-items: center;
 
+  @media $notebook {
+    display: block;
+  }
+
+  @media $tablet {
+    display: block;
+  }
+
   .sort-label {
     margin-right: 20px;
+
+    @media $notebook {
+      margin-right: 0;
+    }
+
+    @media $tablet {
+      margin-right: 0;
+    }
+  }
+
+  .checkbox {
+    padding-left: 28px;
+
+    @media $notebook {
+      margin-top: 15px;
+    }
+
+    @media $tablet {
+      margin-top: 15px;
+    }
   }
 }
 
@@ -175,6 +215,14 @@
   width: 40px; height: 40px;
   background-repeat: no-repeat;
   background-position: 50%;
+
+  @media $notebook {
+    margin-bottom: -4px;
+  }
+
+  @media $tablet {
+    margin-bottom: -4px;
+  }
 
   &:not(.is-active) {
     cursor: pointer;
@@ -221,4 +269,8 @@
 .style-bg {
   background: #e3d9c8 url(/i/style-bg.png) no-repeat 50% 100% / contain;
   padding: 30px 0 25px;
+
+  @media $tablet {
+    background-position: 50%;
+  }
 }

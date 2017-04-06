@@ -7,16 +7,32 @@
   line-height: 1.2;
   color: $gray;
   margin-bottom: 25px;
+
+  @media $handheld {
+    font-size: 1.8rem;
+  }
 }
 
 .product-card--main {
   display: flex;
   justify-content: space-between;
   margin-bottom: 25px;
+
+  @media $tablet {
+    flex-wrap: wrap;
+  }
 }
 
 .product-card--first-column {
-  flex: .85;
+  @media $desktop {
+    flex: .85;
+  }
+
+  @media $tablet {
+    order: 3;
+    margin-top: 45px;
+    padding-left: 30px;
+  }
 }
 
 .product-card--second-column {
@@ -25,10 +41,23 @@
   text-align: center;
   position: relative;
   padding-top: 20px;
+
+  @media $tablet {
+    order: 1;
+    margin-top: 10px;
+  }
 }
 
 .product-card--third-column {
-  flex: 1.15;
+  @media $desktop {
+    flex: 1.15;
+  }
+
+  @media $tablet {
+    order: 2;
+    width: calc(100% - 340px);
+    margin-top: 10px;
+  }
 }
 
 .product-card--params {
@@ -86,6 +115,12 @@
   line-height: 1.2;
   position: absolute;
   right: -30px; top: 0;
+
+  @media $tablet {
+    right: auto;
+    left: -14px;
+    font-weight: bold;
+  }
 }
 
 .product-card--buy-block {
@@ -96,6 +131,10 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
+
+  @media $notebook {
+    padding: 30px 30px 25px 20px;
+  }
 }
 
 .product-card--price-block {
@@ -395,6 +434,7 @@
 
   .somelier--content {
     padding: 20px 15%;
+    flex: 1;
   }
 
   .somelier--text {
@@ -420,10 +460,16 @@
 
   .advices-section {
     width: calc(40% - 5px);
+
+    @media $handheld {
+      display: none;
+    }
   }
 
   .responses-section {
-    width: calc(60% - 10px);
+    @media $desktop {
+      width: calc(60% - 10px);
+    }
   }
 
   .advices-slider {
@@ -555,6 +601,10 @@
         margin-bottom: 10px;
       }
     }
+
+    @media $handheld {
+      display: none;
+    }
   }
 
   .vitrine-wrapper {
@@ -565,11 +615,14 @@
 
   .producer-section {
     box-sizing: border-box;
-    width: calc(60% - 10px);
     padding: 25px 35px 20px;
     background: $beige;
     font-size: 1.4rem;
     line-height: 1.5;
+
+    @media $desktop {
+      width: calc(60% - 10px);
+    }
   }
 }
 

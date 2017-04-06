@@ -516,7 +516,7 @@
   </div>
 
   <div class="wrapper text-center">
-    <div class="h1 thin m15 bb">Аналоги</div>
+    <div class="h1 m15 bb">Аналоги</div>
   </div>
 
   <div class="vitrine-tabs js-tabs">
@@ -526,7 +526,7 @@
       <li><a href="#tab-3">Производитель Ciarli</a></li>
     </ul>
 
-    <div class="tabs-content">
+    <div class="tabs-content no-overflow">
       <div class="tabs-panel" id="tab-1">
         <div class="wrapper wide">
           <div class="vitrine tile-view">

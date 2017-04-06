@@ -8,6 +8,8 @@
   <div class="wrapper wide">
     <div class="header--inner">
 
+      <a href="#mobile-menu" class="header--menu-link not-desktop js-menu-link"><span class="bars"></span></a>
+
       <a class="header--logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
         KupimVamVino
       </a>
@@ -25,7 +27,7 @@
             </div>
           </div>
 
-          <div class="header--row">
+          <div class="header--row only-desktop">
             <div class="header--worktime">
               <?php if( $workTime = ViewHelper::contact()->notice ) {?>
                 <?php echo $workTime;?>
@@ -38,7 +40,7 @@
 
       <div class="header--col search-col">
 
-        <div class="header--row flex-group justify">
+        <div class="header--row flex-group justify header--address-row">
           <a href="#callback-popup" class="header--callback-link js-overlay">Обратный звонок</a>
           <a href="" class="header--contact-link">Адреса магазинов</a>
         </div>
@@ -57,22 +59,22 @@
 
       </div>
 
-      <div class="header--col">
+      <div class="header--col only-desktop">
         <div class="header--row">
           <a href="" class="header--blog-link">Блог</a>
         </div>
         <div class="header--row">&nbsp;</div>
       </div>
 
-      <div class="header--col">
+      <div class="header--col only-desktop">
         <div class="header--row">
           <a href="" class="header--howto-link">Как купить?</a>
         </div>
         <div class="header--row">&nbsp;</div>
       </div>
 
-      <div class="header--col">
-        <div class="header--row">
+      <div class="header--col not-small-mobile">
+        <div class="header--row only-desktop">
           <a href="" class="header--clients-link">Покупателям</a>
         </div>
 
@@ -90,7 +92,7 @@
       </div>
 
       <div class="header--col">
-        <div class="header--row">
+        <div class="header--row not-small-mobile">
           <div class="header--fav-link">
             Избранное <span class="counter">(0)</span>
           </div>
@@ -104,7 +106,7 @@
     </div>
   </div>
 
-  <nav class="header--menu">
+  <nav class="header--menu only-desktop">
     <ul class="wrapper">
       <li class="has-dropdown">
         <a href="#">Вино</a>

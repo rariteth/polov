@@ -316,6 +316,10 @@
 
   li + li {
     margin-left: 20px;
+
+    @media $notebook {
+      margin-left: 15px;
+    }
   }
 
   li a {
@@ -327,6 +331,33 @@
 
     &:hover {
       color: $white;
+    }
+  }
+
+  @media $handheld {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    li {
+      width: 25%;
+
+      + li {
+        margin-left: 0;
+      }
+    }
+
+    li a {
+      line-height: 29px;
+    }
+  }
+
+  @media $small-mobile {
+    li {
+      width: 50%;
     }
   }
 }

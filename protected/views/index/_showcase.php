@@ -17,7 +17,7 @@
     <?php } ?>
   </ul>
 
-  <div class="tabs-content">
+  <div class="tabs-content no-overflow">
     <?php foreach($showcase as $tab) { ?>
       <div class="tabs-panel" id="<?php echo $tab->prefix?>">
         <div class="wrapper wide">

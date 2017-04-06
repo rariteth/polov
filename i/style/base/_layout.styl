@@ -143,6 +143,12 @@ for $i in (0..20) {
   }
 }
 
+@media $not-small-mobile {
+  .only-small-mobile {
+    display: none !important;
+  }
+}
+
 @media $desktop {
   .not-desktop { // mobile + tablet
     display: none !important;
@@ -151,6 +157,12 @@ for $i in (0..20) {
 
 @media $mobile {
   .not-mobile { // desktop + tablet
+    display: none !important;
+  }
+}
+
+@media $small-mobile {
+  .not-small-mobile {
     display: none !important;
   }
 }

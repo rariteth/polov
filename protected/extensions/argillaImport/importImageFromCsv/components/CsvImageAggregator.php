@@ -108,22 +108,27 @@ class CsvImageAggregator extends AbstractAggregator
 
     foreach(Arr::extract($data, array('image', 'gallery')) as $imageType => $file)
     {
+      if( empty($file) )
+        continue;
+
       if( strpos($file, $delimiter) !== false )
       {
         foreach(explode($delimiter, $file) as $newFile)
         {
-          $newData = $data;
-          $newData[$imageType] = $newFile;
-          $preparedImageData[] = $newData;
+          $preparedImageData[] = [
+            $this->config->getUniqueAttribute() => Arr::get($data, $this->config->getUniqueAttribute()),
+            $imageType => $newFile
+          ];
         }
       }
-      else if( !is_null($file) )
+      else
       {
-        $preparedImageData[] = $data;
+        $preparedImageData[] = [
+          $this->config->getUniqueAttribute() => Arr::get($data, $this->config->getUniqueAttribute()),
+          $imageType => $file
+        ];
       }
     }
-
-    $preparedImageData[] = $data;
   }
 
   public function finish()

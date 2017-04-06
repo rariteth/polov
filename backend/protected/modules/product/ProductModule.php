@@ -30,9 +30,8 @@ class ProductModule extends BModule
     return array(
       'product' => array(
         'origin' => array(4500, 4500),
-        'big' => array(1000, 500),
-        'pre' => array(300, 150),
-        'small' => array(85, 45),
+        'big' => array(400, 600),
+        'pre' => array(250, 250),
       )
     );
   }

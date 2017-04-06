@@ -18,7 +18,7 @@ class CsvImageImportConfig extends AbstractImportConfig
     $aggregatorConfig->setBufferSize(100);
     $aggregatorConfig->setGroutIndex(0);
     $aggregatorConfig->setUniqueAttribute('id');
-
+    $aggregatorConfig->setFileListDelimiter(',');
 
     return $aggregatorConfig;
   }
@@ -28,11 +28,11 @@ class CsvImageImportConfig extends AbstractImportConfig
     $writerConfig = new CsvImageWriterConfig();
     $writerConfig->setUniqueAttribute('id');
     $writerConfig->setUploadPath('f/product');
+    $writerConfig->setSourcePath('f/product/src');
 
     $writerConfig->addPreview('origin', 4500, 4500);
-    $writerConfig->addPreview('big', 1000, 500);
-    $writerConfig->addPreview('pre', 300, 150);
-    $writerConfig->addPreview('small', 85, 45);
+    $writerConfig->addPreview('big', 700, 700);
+    $writerConfig->addPreview('pre', 300, 300);
 
     $writerConfig->setActionWithSameFiles(CsvImageWriterConfig::FILE_ACTION_RENAME_NEW_FILE);
     $writerConfig->setActionWithExistingRecord(CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING);
@@ -44,9 +44,9 @@ class CsvImageImportConfig extends AbstractImportConfig
   {
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(100);
-    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setCsvDelimiter(',');
     $readerConfig->setImportDirectory('f/import_image_csv');
-    $readerConfig->setHeaderRowIndex(1);
+    $readerConfig->setHeaderRowIndex(2);
     $readerConfig->setSkipTopRowAmount(1);
 
     return $readerConfig;

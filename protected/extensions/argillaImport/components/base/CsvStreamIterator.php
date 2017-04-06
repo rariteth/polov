@@ -43,7 +43,6 @@ class CsvStreamIterator implements Iterator, Countable
     $this->closeFile();
   }
 
-
   public function current()
   {
     return $this->row;

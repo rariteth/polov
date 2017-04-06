@@ -42,10 +42,10 @@ class CsvImageAggregator extends AbstractAggregator
 
   public function process($data)
   {
-    $preparedImageData = array();
+    $preparedImageData = [];
     foreach($data as $item)
     {
-      $preparedImageData[] = $this->imageAggregate->prepareData($item);
+      $this->splitByFileDelimiter($this->imageAggregate->prepareData($item), $preparedImageData);
     }
 
     $images = array();
@@ -96,6 +96,34 @@ class CsvImageAggregator extends AbstractAggregator
     }
 
     return $imageContainer;
+  }
+
+  protected function splitByFileDelimiter($data, &$preparedImageData)
+  {
+    if( !($delimiter = $this->config->getFileListDelimiter()) )
+    {
+      $preparedImageData[] = $data;
+      return;
+    }
+
+    foreach(Arr::extract($data, array('image', 'gallery')) as $imageType => $file)
+    {
+      if( strpos($file, $delimiter) !== false )
+      {
+        foreach(explode($delimiter, $file) as $newFile)
+        {
+          $newData = $data;
+          $newData[$imageType] = $newFile;
+          $preparedImageData[] = $newData;
+        }
+      }
+      else if( !is_null($file) )
+      {
+        $preparedImageData[] = $data;
+      }
+    }
+
+    $preparedImageData[] = $data;
   }
 
   public function finish()

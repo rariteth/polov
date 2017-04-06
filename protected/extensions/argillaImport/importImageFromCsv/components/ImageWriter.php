@@ -95,30 +95,9 @@ class ImageWriter extends AbstractLogClass
 
   protected function writeItem(ImageContainer $imageContainer)
   {
-    /*  foreach($imageData as $itemData)
-      {*/
-        $image = $this->config->getSourcePath().ImportHelper::wrapInSlashBegin($imageContainer->getImage());
-        //$file = $this->config->getUploadPath().ImportHelper::wrapInSlashBegin($image);
-
-        //if( !file_exists($file) )
-//          throw new WarningException('Файл '.$file.' не найден (строка '.$itemData['rowIndex'].')');
-
-/*        try
-        {*/
-          //$this->beginTransaction();
-
-          $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
-          $this->process->onUpdate($imageContainer->getParentId());
-          //$this->commitTransaction();
-/*        }
-        catch(Exception $e)
-        {*/
-          //$this->rollbackTransaction();
-
-/*          if( !($e instanceof SilentException) )
-            throw $e;
-        }
-      }*/
+    $image = $this->config->getSourcePath().ImportHelper::wrapInSlashBegin($imageContainer->getImage());
+    $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
+    $this->process->onUpdate($imageContainer->getParentId());
   }
 
   protected function write($file, $fileName, $productId, $type)
@@ -128,7 +107,7 @@ class ImageWriter extends AbstractLogClass
 
     if( $fileExists )
     {
-      switch( $this->config->getActionWithSameFiles() )
+      switch($this->config->getActionWithSameFiles())
       {
         case CsvImageWriterConfig::FILE_ACTION_SKIP_WITH_WARNING:
           throw new WarningException('Файл '.$fileName.' существует (старое имя '.$file.')');
@@ -149,7 +128,7 @@ class ImageWriter extends AbstractLogClass
 
     if( $record )
     {
-      switch( $this->config->getActionWithExistingRecord() )
+      switch($this->config->getActionWithExistingRecord())
       {
         case CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING:
           throw new WarningException('Запись c name = '.$fileName.' и parent = '.$record['parent'].' существует (id = '.$record['id'].')');
@@ -158,7 +137,6 @@ class ImageWriter extends AbstractLogClass
         case CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_SILENT:
           throw new SilentException('Запись c name = '.$fileName.' и parent = '.$record['parent'].' существует (id = '.$record['id'].')');
           break;
-
         /*        case self::DB_ACTION_EXISTING_RECORD_REPLACE:
           //to-do: Стерать все записи продукта и файлы, и записать новые
           if( $fileExists )
@@ -219,7 +197,7 @@ class ImageWriter extends AbstractLogClass
 
   protected function createImages($file, $newFileName)
   {
-    foreach($this->config->getPreviews()as $preview => $sizes)
+    foreach($this->config->getPreviews() as $preview => $sizes)
     {
       $newPath = $this->createFilePath($preview, $newFileName);
       /**

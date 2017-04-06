@@ -123,7 +123,8 @@ class ImportDataProcessor
       'replace:from->to,from2->to2',
       'template:begin{value}end',
       'isset',
-      'formatDate:inputFormat'
+      'formatDate:inputFormat',
+      'prefix:value'
     );
 
     return implode('|', $help);

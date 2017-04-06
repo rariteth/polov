@@ -14,6 +14,8 @@ class CsvImageAggregatorConfig extends AbstractCsvAggregatorConfig
 
   protected $uniqueAttribute;
 
+  protected $fileListDelimiter = null;
+
   public function __construct()
   {
     $this->init();
@@ -34,11 +36,24 @@ class CsvImageAggregatorConfig extends AbstractCsvAggregatorConfig
     return $this->uniqueAttribute;
   }
 
+  public function setFileListDelimiter($delimiter)
+  {
+    $this->fileListDelimiter = $delimiter;
+  }
+
+  public function getFileListDelimiter()
+  {
+    return $this->fileListDelimiter;
+  }
+
   protected function init()
   {
+    $import = new ImportDataProcessor();
+    $help = $import->getHelpString();
+
     $configProduct = new CsvConfigSection($this);
     $configProduct->setName(self::IMAGE_CONF_SECTION);
-    $configProduct->setFormatDescription('поле = [колонка][@(url|defaultValue:value|value:value|price|int|replace:from->to|isset)[@...]');
+    $configProduct->setFormatDescription('поле = [колонка][@('.$help.')[@...]');
     $configProduct->addExample('id = ИД');
     $configProduct->addExample('image = Изображение');
     $this->addConfigSection($configProduct);

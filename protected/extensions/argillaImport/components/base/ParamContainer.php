@@ -36,6 +36,11 @@ class ParamContainer
    */
   protected $paramGroup;
 
+  /**
+   * @var $valueDelimiter null - разделитель значений параметров задается в ini
+   */
+  protected $valueDelimiter = null;
+
   public function __construct($name, $type = self::CHECKBOX, $section = 0)
   {
     $this->name = $name;
@@ -126,6 +131,16 @@ class ParamContainer
     return $this->paramGroup;
   }
 
+  public function setValueDelimiter($valueDelimiter)
+  {
+    $this->valueDelimiter = $valueDelimiter;
+  }
+
+  public function getValueDelimiter()
+  {
+    return $this->valueDelimiter;
+  }
+
   /**
    * @param $string
    * @param null $defaultName
@@ -163,6 +178,7 @@ class ParamContainer
 
         case 'paramNameId':
         case 'paramNameSyncId':
+        case 'valueDelimiter':
           $otherProperties[$optionName] = $optionValue;
           break;
 

@@ -27,7 +27,8 @@ class CsvParameterAggregate extends ParameterAggregate
       if( empty($mergedData[$columnIndex]) )
         continue;
 
-      $values = !is_array($mergedData[$columnIndex]) ? array($mergedData[$columnIndex]) : $mergedData[$columnIndex];
+      $values= $this->sliceValues($mergedData[$columnIndex], $paramContainer);
+
       foreach($values as $value)
       {
         $newParamContainer = clone $paramContainer;
@@ -37,5 +38,25 @@ class CsvParameterAggregate extends ParameterAggregate
     }
 
     return $parametersData;
+  }
+
+  protected function sliceValues($value, ParamContainer $paramContainer)
+  {
+    /**
+     * Для параметров собранных из нескольких строк, например в выгрузках csv из bitrix
+     */
+    if( is_array($value) )
+      return $value;
+
+    if( $valueDelimiter = $paramContainer->getValueDelimiter() )
+    {
+      $values = explode($valueDelimiter, $value);
+      foreach($values as $key => $valueItem)
+        $values[$key] = trim($valueItem);
+
+      return $values;
+    }
+
+    return [$value];
   }
 }

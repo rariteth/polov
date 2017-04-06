@@ -26,21 +26,17 @@ return array(
   'sitemap' => array('sitemap/index'),
 
   //market
-  'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
-  'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
-  'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
-  'marketWrongToken' => array('market/wrongToken', 'pattern' => 'market/api/cart/wrong-token'),
-
-  //syncOrders
-  'updateWikimart' => array('syncOrders/wikimart', 'pattern' => 'syncOrder/wikimart'),
-  'updateActivizm' => array('syncOrders/activizm', 'pattern' => 'syncOrder/activizm'),
+  /*  'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
+    'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
+    'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
+    'marketWrongToken' => array('market/wrongToken', 'pattern' => 'market/api/cart/wrong-token'),*/
 
   // compare
-  'compare'           => array('compare/index',      'pattern' => 'compare'),
-  'compareAdd'        => array('compare/add',        'pattern' => 'compare/add'),
+  'compare' => array('compare/index', 'pattern' => 'compare'),
+  'compareAdd' => array('compare/add', 'pattern' => 'compare/add'),
 
-  'compareRemove'     => array('compare/remove',     'pattern' => '<url:compare\/remove>/<id:\d+>'),
-  'compareClear'      => array('compare/clear',      'pattern' => 'compare/clear'),
+  'compareRemove' => array('compare/remove', 'pattern' => '<url:compare\/remove>/<id:\d+>'),
+  'compareClear' => array('compare/clear', 'pattern' => 'compare/clear'),
   'compareClearGroup' => array('compare/clearGroup', 'pattern' => '<url:compare\/clear_group>/<id:\d+>'),
 
   // user
@@ -72,13 +68,13 @@ return array(
   'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
 
   // basket
-  'basket'  => array('basket/ajax', 'pattern' => 'basket/ajax'),
+  'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
   'basketFastOrder' => array('basket/fastOrder', 'pattern' => 'basket/fastorder'),
   'basketRepeatOrder' => array('basket/repeatOrder', 'pattern' => 'basket/repeat'),
 
   // payment system
-  'paymentCheck'   => array('payment/check',   'pattern' => 'payment/check'),
-  'paymentResult'  => array('payment/result',  'pattern' => 'payment/result'),
+  'paymentCheck' => array('payment/check', 'pattern' => 'payment/check'),
+  'paymentResult' => array('payment/result', 'pattern' => 'payment/result'),
   'paymentSuccess' => array('payment/success', 'pattern' => 'payment/success'),
   'paymentFailure' => array('payment/failure', 'pattern' => 'payment/failure'),
   'paymentCapture' => array('payment/capture', 'pattern' => 'payment/capture'),
@@ -96,15 +92,11 @@ return array(
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
   'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productVip' => array('product/vip', 'pattern' => 'bikes/catalog/vip_velosipedy/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productVitrine' => array('product/vitrine', 'pattern' => 'vitrine/<vitrine:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productIcon' => array('product/icon', 'pattern' => '<partition:\w+>/catalog/icon/<icon:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  //'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
-  'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection')),
   'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'category' => 'ProductCategory')),
   'productSectionCategoryYear' => array('product/sectionCategoryYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
@@ -136,14 +128,9 @@ return array(
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
 
   //region
-  'region' => array('region/index', 'pattern' => 'region'),
-  'regionSearch' => array('region/search', 'pattern' => 'region/search'),
-  'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),
+  /*  'region' => array('region/index', 'pattern' => 'region'),
+    'regionSearch' => array('region/search', 'pattern' => 'region/search'),
+    'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),*/
 
-  'exportOrders' => array('exportOrder/index', 'pattern' => 'orders_export'),
-  'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
-
-  //delivery calc
-  'deliveryCalc' => array('delivery/calc', 'pattern' => 'delivery/calc'),
-  'deliveryBasket' => array('delivery/basket', 'pattern' => 'delivery/basket'),
+  //'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
 );

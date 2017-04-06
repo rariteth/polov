@@ -92,55 +92,6 @@ class MenuBuilder
     return $menu;
   }
 
-  /**
-   * @param $partitionId
-   *
-   * @return array
-   */
-  public function getPartitionMenu($partitionId)
-  {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
-
-    // $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span class="menu-icon frames-{typeFrame}"><img src="{icon}"></span><span>{label}</span>');
-    $menu = $this->getSectionTypeByPartitionMenu($partitionId, array(ProductSection::BIKES_ID), '<span>{label}</span>');
-    $menu = CMap::mergeArray($menu, $this->getMenu('partition-'.$partitionId.'-menu'));
-
-    foreach($menu as $i => $item)
-    {
-      if( !empty($item['items']) )
-        $menu[$i]['itemOptions']['class'] = 'with-dropdown';
-    }
-
-    $menu = CMap::mergeArray($menu, array(
-      997 => array(
-        'label' => 'Покупателям',
-        'itemOptions' => array('class' => 'only-mobile with-dropdown'),
-        'items' => $this->getMenu('top-'.$partitionId)
-      ),
-      998 => array(
-        'label' => Yii::app()->user->isGuest ? 'Авторизация' : 'Личный кабинет',
-        'itemOptions' => array('class' => 'only-mobile'),
-        'url' => Yii::app()->user->isGuest ? array('user/login') : array('user/orders/history'),
-      ),
-      999 => array(
-        'label' => 'Сравнение',
-        'itemOptions' => array('class' => 'only-small-mobile compare-link'),
-        'url' => array('compare/index'),
-      ),
-      1000 => array(
-        'label' => 'Избранное',
-        'itemOptions' => array('class' => 'only-small-mobile fav-link'),
-        'url' => array('favorite/index'),
-      )
-    ));
-
-    $this->setCache($key, $menu);
-
-    return $menu;
-  }
-
   protected function getSectionTypeByPartitionMenu($partitionId, array $filterTypesBySections = null, $labelTemplate = '{label}')
   {
     $key = $this->getKey(__METHOD__, func_get_args());

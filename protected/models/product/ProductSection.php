@@ -25,12 +25,6 @@
  */
 class ProductSection extends FActiveRecord
 {
-  const BIKES_ID = 3;
-
-  const BIKES_SERVICE_ID = 23;
-
-  const SERVICES_ID_LIST = array(self::BIKES_SERVICE_ID);
-
   public function behaviors()
   {
     return array(

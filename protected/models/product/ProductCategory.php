@@ -34,17 +34,6 @@
  */
 class ProductCategory extends FActiveRecord
 {
-  /**
-   * Поля из таблицы брендов, по которым происходит сортировка на страницах разных разделов
-   */
-  const FILTER_SORTED_KEYS = array(
-    3 => 'position_bikes',
-    5 => 'position_equipment',
-    4 => 'position_accessories',
-    6 => 'position_repair_parts',
-    7 => 'position_cardio',
-  );
-
   public function behaviors()
   {
     return array(
@@ -82,24 +71,6 @@ class ProductCategory extends FActiveRecord
         'order' => $alias.'.name',
       ]
     );
-  }
-
-  public function sorted($sectionId = 1)
-  {
-    $alias = $this->getTableAlias();
-
-    if( $fieldName = Arr::get(self::FILTER_SORTED_KEYS, $sectionId) )
-    {
-      $this->getDbCriteria()->mergeWith(array(
-        'order' => "IF($alias.{$fieldName}=0, 99999, $alias.{$fieldName}), $alias.name",
-      ));
-    }
-    else
-    {
-      $this->getDbCriteria()->order = "$alias.name";
-    }
-
-    return $this;
   }
 
   public function relations()

@@ -1,0 +1,84 @@
+
+/*   -=========== Const ===========-   */
+
+// Colors
+
+$white = #fff;
+$black = #202020;
+$dark-gray = #3f3f3f;
+$medium-gray = #525252;
+$gray = #757575;
+$border-gray = #c6c6c6;
+$almost-white = #f7f5f5;
+$beige = #d5ccb8;
+$red = #cc1e1e;
+
+$body-bg = $white;
+$text-color = $dark-gray;
+$warning-color = $red;
+$link-color = $dark-gray;
+$hovered-link-color = $dark-gray;
+
+
+// Collections
+
+$socials-list = fb, vk, inst, ok, gplus, twit;
+$countries-list = au, de, ge, es, it, fr, cl, za;
+
+
+// Fonts
+
+$font-family = 'Roboto', sans-serif;
+$root-font-size = 10px;
+$root-mobile-font-size = $root-font-size;
+$font-size = 1.3rem;
+$line-height = 1.2;
+
+$thin = 100;
+$light = 300;
+$medium = 500;
+
+
+// Structure
+
+$wide-wrapper-width = 1650px;
+$wrapper-width = 1356px;
+$text-wrapper-width = 808px;
+$header-height = 132px;
+$mobile-header-height = 47px;
+$footer-height = 110px;
+$aside-width = 262px;
+
+
+// Media queries
+$media-vars = json("../../js/src/media-queries-config.json", { hash: true });
+
+$small-mobile-breakpoint = unit($media-vars.mobile.small, 'px');
+$mobile-breakpoint = unit($media-vars.mobile.portrait, 'px');
+$landscape-mobile-breakpoint = unit($media-vars.mobile.landscape, 'px');
+$landscape-tablet-breakpoint = unit($media-vars.tablet.landscape, 'px');
+$portrait-tablet-breakpoint = unit($media-vars.tablet.portrait, 'px');
+$small-notebook-breakpoint = unit($media-vars.notebook.small, 'px');
+$notebook-breakpoint = unit($media-vars.notebook.normal, 'px');
+
+$small-mobile = "only screen and (max-width: $small-mobile-breakpoint)";
+$not-small-mobile = "only screen and (min-width: $small-mobile-breakpoint + 1px)";
+$mobile = "only screen and (max-width: $mobile-breakpoint)";
+$not-mobile = "only screen and (min-width: $mobile-breakpoint + 1px)";
+$landscape-mobile = "only screen and (max-width: $landscape-mobile-breakpoint)";
+$not-landscape-mobile = "only screen and (min-width: $landscape-mobile-breakpoint + 1px)";
+$tablet = "only screen and (max-width: $landscape-tablet-breakpoint) and (min-width: $portrait-tablet-breakpoint)";
+$landscape-tablet = "only screen and (max-device-width: $landscape-tablet-breakpoint) and (min-device-width: $portrait-tablet-breakpoint) and (orientation: landscape)";
+$portrait-tablet = "only screen and (max-device-width: $landscape-tablet-breakpoint) and (min-device-width: $portrait-tablet-breakpoint) and (orientation: portrait)";
+$small-notebook = "only screen and (max-width: $small-notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
+$notebook = "only screen and (max-width: $notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
+$desktop = "only screen and (min-width: $landscape-tablet-breakpoint + 1px)";
+$handheld = "only screen and (max-width: $landscape-tablet-breakpoint)";
+
+// *
+// mobiles and portrait tablets counts as $mobile
+// desktops and landscape tablets counts as $not-mobile
+// *
+// landscape-mobile includes both portrait and landscape
+// *
+// to separate mobile and tablet viewports from desktops use $handheld and $desktop

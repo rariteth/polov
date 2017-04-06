@@ -1,0 +1,156 @@
+
+/*   -=========== Layout ===========-   */
+
+// Floats
+
+.fl {
+  float: left;
+}
+
+.fr {
+  float: right;
+}
+
+.no-fl {
+  float: none;
+}
+
+.l-main {
+  float: left;
+  width: 49%;
+}
+
+.r-main {
+  float: right;
+  width: 49%;
+}
+
+
+// Containers
+
+.group, .nofloat {
+  clearfix();
+}
+
+.no-overflow {
+  overflow: hidden;
+}
+
+.flex-group {
+  display: flex;
+
+  &.justify {
+    justify-content: space-between;
+  }
+}
+
+.wrapper {
+  box-sizing: border-box;
+
+  @media only screen and (min-width: $wrapper-width + 20px) {
+    margin-left: auto;
+    margin-right: auto;
+
+    &:not(.wide) {
+      max-width: $wrapper-width;
+    }
+
+    &.wide {
+      max-width: $wide-wrapper-width;
+    }
+  }
+
+  &:not(.wide) {
+    @media only screen and (max-width: $wrapper-width + 19px) {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  }
+
+  &.wide {
+    @media only screen and (max-width: $wide-wrapper-width + 19px) {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+  }
+}
+
+.text-wrapper {
+  max-width: $text-wrapper-width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+// Margins
+
+.m3 {
+  margin-bottom: 3px;
+}
+
+.m7 {
+  margin-bottom: 7px;
+}
+
+for $i in (0..20) {
+  .m{$i * 5} {
+    margin-bottom: 5px * $i;
+  }
+}
+
+
+// Position
+
+.relative {
+  position: relative;
+}
+
+.static {
+  position: static !important;
+}
+
+
+// Display
+
+.inline {
+  display: inline;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.block {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+// Devices display
+
+@media $handheld {
+  .only-desktop {
+    display: none !important;
+  }
+}
+
+@media $not-mobile {
+  .only-mobile {
+    display: none !important;
+  }
+}
+
+@media $desktop {
+  .not-desktop { // mobile + tablet
+    display: none !important;
+  }
+}
+
+@media $mobile {
+  .not-mobile { // desktop + tablet
+    display: none !important;
+  }
+}

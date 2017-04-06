@@ -42,7 +42,7 @@ class BasketUI extends CollectionUI
    * Строит кнопку для быстрого заказа
    * Пример:
    * <pre>
-   *  $this->basket->buttonFastOrder(
+   *  $this->basket->ui->buttonFastOrder(
    *    $model,
    *   'Купить в один клик',
    *   array('class' => 'red'),

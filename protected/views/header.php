@@ -48,7 +48,7 @@
         <form action="/search/" method="get" class="header--row header--search">
           <?php
             $this->widget('SearchWidget', array(
-              'htmlOptions' => array(
+              'inputOptions' => array(
                 'class' => 'inp',
                 'placeholder' => 'Я ищу...'
               )

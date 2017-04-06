@@ -5,7 +5,7 @@
  * @license http://argilla.ru/LICENSE
  *
  * Пример использования:
- * $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+ * $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
  *   if( action == 'add' )
  *   {
  *     image = element.closest('.product, .product-main-block, .product-details-data').find('.animate-image');

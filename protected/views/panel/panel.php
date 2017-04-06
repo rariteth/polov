@@ -4,7 +4,7 @@
  */
 ?>
 <?php
-$this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+$this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
      {
        image = element.closest('.product, .product-card, .full-view-container').find('.animate-image');

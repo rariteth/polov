@@ -25,7 +25,7 @@
   <td class="basket-product--amount">
     <div class="spinner js-spinner">
       <span class="spinner--down js-spinner-down"></span>
-      <?php echo $this->basket->inputAmountCollection($data, array('class' => 'inp')) ?>
+      <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <span class="spinner--up js-spinner-up"></span>
       <span class="spinner--units">шт.</span>
     </div>
@@ -39,6 +39,6 @@
     </div>
   </td>
   <td class="basket-product--remove">
-    <?php echo $this->basket->buttonRemove($data, 'Удалить', array('class' => 'btn'))?>
+    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'btn'))?>
   </td>
 </tr>

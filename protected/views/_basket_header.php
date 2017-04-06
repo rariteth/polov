@@ -5,7 +5,7 @@
  */
 ?>
 <?php
-$this->basket->addAfterAjaxScript(new CJavaScriptExpression("
+$this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
   if (action == 'add') {
     var parent = element.closest('#add-through-popup').data('parent');
     if (parent instanceof Object) {
@@ -17,7 +17,7 @@ $this->basket->addAfterAjaxScript(new CJavaScriptExpression("
   }
 "));?>
 
-<?php $this->basket->ajaxUpdate('js-wrapper-basket-header')?>
+<?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
 
 <div id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>

@@ -7,14 +7,12 @@
  * @package frontend.models.product
  *
  * @property integer $id
- * @property integer $bitrix_id
  * @property integer $position
  * @property string $name
  * @property string $url
  * @property string $img
  * @property string $notice
  * @property integer $visible
- *
  *
  * @property ProductPartition $partition
  *

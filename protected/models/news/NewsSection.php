@@ -47,20 +47,4 @@ class NewsSection extends FActiveRecord
       ),
     );
   }
-
-  /**
-   * @param $partitionId
-   *
-   * @return NewsSection[]
-   */
-  public function findByPartition($partitionId)
-  {
-    $criteria = new CDbCriteria();
-    $criteria->select = 'section_id';
-    $criteria->compare('partition_id', $partitionId);
-    $criteria->compare('visible', 1);
-
-    $command = Yii::app()->db->commandBuilder->createFindCommand(News::model()->tableName(), $criteria);
-    return self::model()->findAllByPk($command->queryColumn());
-  }
 }

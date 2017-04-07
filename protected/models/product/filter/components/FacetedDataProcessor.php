@@ -29,7 +29,6 @@ class FacetedDataProcessor
   {
     $this->processor = $processor;
     $this->filterAmount = new FilterAmount();
-    //$this->filterTools = new FilterTools($processor);
   }
 
   /**

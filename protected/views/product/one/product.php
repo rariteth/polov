@@ -179,7 +179,7 @@
             </div>
           </div>
           <div class="product-card--buttons">
-            <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), FFavorite::BT_TOGGLE)?>
+            <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
             <?php if( $model->dump ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               <?php echo $this->basket->ui->buttonFastOrder($model, 'Купить в 1 клик', array('class' => 'product-card--dast-order-link'), array(

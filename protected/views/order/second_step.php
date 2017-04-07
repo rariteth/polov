@@ -114,103 +114,278 @@
 </div>
 
 <script>
+
   document.addEventListener('DOMContentLoaded', function() {
-    var form = $('#<?php echo $form->getActiveFormWidget()->id?>');
-    var deliverySelf = <?php echo OrderDeliveryType::SELF_DELIVERY?>;
-    var deliveryRegion = <?php echo OrderDeliveryType::DELIVERY_REGION?>;
-    var delivery = <?php echo CJavaScript::encode(array(
-        OrderDeliveryType::DELIVERY_MOSCOW,
-        OrderDeliveryType::DELIVERY_MOSCOW_REGION,
-        OrderDeliveryType::DELIVERY_REGION
-      ))?>;
 
-    var deliveryData = <?php echo OrderDeliveryType::getJsonDeliveryData();?>;
-    var currencySuffix = ' руб.';
+    function inArray(value, array) {
+      for(var i=0; i<array.length; i++) {
+        if(value == array[i]) return true;
+      }
 
-    var paymentEPay = <?php echo OrderPaymentType::E_PAY?>;
-    var paymentCash = <?php echo OrderPaymentType::CASH?>;
-    var platronElements = $('#js-platron-block input:radio');
-    var paymentMethodBlock = $('#OrderPayment_payment_type_id').closest('.form-row');
+      return false;
+    }
+
+    jQuery.fn.forceNumericOnly = function() {
+      return this.each(function()
+      {
+        $(this).keydown(function(e)
+        {
+          var key = e.charCode || e.keyCode || 0;
+          // Разрешаем backspace, tab, delete, стрелки, обычные цифры и цифры на дополнительной клавиатуре
+          return (
+          key == 8 ||
+          key == 9 ||
+          key == 46 ||
+          (key >= 37 && key <= 40) ||
+          (key >= 48 && key <= 57) ||
+          (key >= 96 && key <= 105));
+        });
+      });
+    };
+
+    var city = '<?php echo Yii::app()->location->getName()?>, ';
+    var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
+    var form = $(formSelector);
+    var currencySuffix = ' <span class="s16 grey">руб.</span>';
+
+    var delivery = {
+      self: <?php echo OrderDeliveryType::SELF_DELIVERY?>,
+      region: <?php echo OrderDeliveryType::DELIVERY_REGION?>,
+      moscow: <?php echo OrderDeliveryType::DELIVERY_MOSCOW?>, // сейчас и Москва и Московский регион
+      //moscowRegion: <?php echo OrderDeliveryType::DELIVERY_MOSCOW_REGION?>,
+      fast: <?php echo OrderDeliveryType::DELIVERY_FAST?>
+    };
+
+    // Список только доставок, без самовывоза
+    var deliveryList = [
+      delivery.moscow,
+      delivery.region,
+      delivery.fast
+    ];
+
+    var pay = {
+      cash: 1, //Наличные
+      bankTransfer: 2, //Банковский перевод
+      bankCard: 3, //Банковской картой на сайте
+      bankCardOnReceipt: 8, //Банковской картой при получении
+      paymentForward: 9, //Наложенный платеж
+      //creditBuyOnCredit: 4, //КупиВКредит
+      //creditRussianStandard: 5, //Онлайн кредит "Русский Стандарт"
+      //creditDirect: 7, //Онлайн кредит "Директ Кредит"
+      eMany: 12, //Электронные деньги
+      credit: 18, //Кредит
+      tinkoff: 15 // Тинькофф Эквайринг
+    };
+
     var radioBlockContainer = 'div';
+    var distanceMkad = $('#OrderDelivery_distance');
 
-    paymentMethodBlock.find('input:radio[value=' + paymentEPay + ']').closest(radioBlockContainer).hide();
+    distanceMkad.forceNumericOnly();
+    distanceMkad.on('keyup', function() {
+      $(this).change();
+    });
 
-    form.relatedFields({rules : [
-      {'action' : 'show', 'dest' : 'OrderDelivery[address]', 'src': 'OrderDelivery[delivery_type_id]', 'srcValues' : delivery},
-      {'action' : 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback' : function(element, value) {
-        // if( value == deliverySelf )
-        // {
-        //   $('.selfdelivery-block').stop(true, true).fadeIn();
-        //   element.closest('fieldset').addClass('with-map');
-        // }
-        // else
-        // {
-        //   $('.selfdelivery-block').stop(true, true).fadeOut();
-        //   element.closest('fieldset').removeClass('with-map');
-        // }
+    var checkDelivery = function(deliveryTypeId, element) {
 
-        if( value == deliveryRegion )
-        {
-          var paymentCashElement = paymentMethodBlock.find('input:radio[value=' + paymentCash + ']');
-          paymentCashElement.prop('checked', false).change();
-          paymentCashElement.closest(radioBlockContainer).hide();
-        }
+      function init() {
+        window.validatePopup();
+        _checkFormField();
+        _calcDelivery();
+        _checkMinimalPrice();
+      };
+
+      function _setTotalPrice(price)  {
+        price = Number(price);
+        if( price > 0 )
+
+          $('.js-total-price').html(number_format(price) + currencySuffix);
         else
-        {
-          paymentMethodBlock.find('input:radio[value=' + paymentCash + ']').closest(radioBlockContainer).show();
-        }
+          $('.js-total-price').html('Звоните');
+      };
 
-        var setTotalPrice = function(price) {
-          price = Number(price);
-          if( price > 0 )
-            $('#js-total-price').html(number_format(price) + currencySuffix);
-          else
-            $('#js-total-price').html('Звоните');
-        };
+      function _checkMinimalPrice() {
+        if( !deliveryData[deliveryTypeId] )
+          return;
 
-        if( deliveryData[value] && ( deliveryData[value].price > 0 || deliveryData[value].freeDeliveryPrice == 'free' ) )
-        {
-          if( deliveryData[value].freeDeliveryPrice == 'free' )
-          {
-            $('#js-delivery-price').html('Бесплатно');
-            setTotalPrice($('#js-total-price').data('price'));
-          }
-          else
-          {
-            $('#js-delivery-price').html(number_format(deliveryData[value].price) + currencySuffix);
-            setTotalPrice(deliveryData[value].price + $('#js-total-price').data('price'));
-          }
-
-          $('#js-delivery-block').show();
+        if($('.js-total-price').data('price') < Number(deliveryData[deliveryTypeId].minimalPrice)) {
+          $('.js-minimal-price').html(number_format(deliveryData[deliveryTypeId].minimalPrice) + currencySuffix);
+          $('.js-minimal-price-block').show();
+          $('.js-order-submit-button').prop('disabled', true);
         }
         else {
-          setTotalPrice($('#js-total-price').data('price'));
-          $('#js-delivery-block').hide();
+          $('.js-minimal-price-block').hide();
+          $('.js-order-submit-button').prop('disabled', false);
+        }
+      };
+
+      function _checkFormField() {
+
+        switch(deliveryTypeId)
+        {
+          // Доставка в регионы
+          case delivery.region.toString():
+            showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
+
+            $('#OrderDelivery_address').val(city).trigger('change');
+
+            $('.js-delivery-calc-link').show();
+            break;
+
+          case delivery.moscow.toString():
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
+            break;
+
+          case delivery.self.toString():
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            break;
+
+          case delivery.fast.toString():
+            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
+            break;
+
+          default:
+            if($('#OrderDelivery_address').val() == city)
+              $('#OrderDelivery_address').val('').trigger('change');
+
+            $('.js-delivery-calc-link').hide();
+            break;
+        }
+      };
+
+      function _calcDelivery() {
+        if( !deliveryTypeId ) {
+          $('.js-delivery-block').hide();
+          return;
         }
 
-        if( deliveryData[value] ) {
-          if( $('#js-total-price').data('price') < Number(deliveryData[value].minimalPrice) )
-          {
-            $('#js-minimal-price').html(number_format(deliveryData[value].minimalPrice) + currencySuffix)
-            $('#js-minimal-price-block').show();
-            $('.js-order-submit-button').prop('disabled', true);
+        var totalPrice = $('.js-total-price').data('price');
+        var deliveryPrice = 0;
+        var deliveryType = deliveryData[deliveryTypeId];
+
+        if(deliveryType.price > 0 || deliveryType.freeDelivery) {
+          if(deliveryType.freeDelivery) {
+            deliveryPrice = 0;
           }
-          else
-          {
-            $('#js-minimal-price-block').hide();
-            $('.js-order-submit-button').prop('disabled', false);
+          else {
+            deliveryPrice = deliveryType.price;
+            totalPrice += deliveryType.price;
+          }
+
+          $('.js-delivery-block').show();
+        }
+        else {
+          $('.js-delivery-block').hide();
+        }
+
+        if(deliveryType.distancePrice > 0) {
+          if(distanceMkad.length > 0 && distanceMkad.val()) {
+            var distanceSum = Number(distanceMkad.val()) * deliveryType.distancePrice;
+
+            totalPrice += distanceSum;
+            deliveryPrice += distanceSum;
           }
         }
-      }},
-      {'action' : 'call', 'src' : 'OrderPayment[payment_type_id]', 'callback' : function(element, value) {
-        if( value != paymentEPay )
-          platronElements.prop('checked', false).change();
-      }},
-      {'action' : 'call', 'src' : 'OrderPayment[system_payment_type_id]', 'callback' : function(element, value) {
-        if( value !== undefined ) {
-          paymentMethodBlock.find('input:radio[value=' + paymentEPay + ']').click();
+
+        if( deliveryPrice == 0 )
+          $('.js-delivery-price').html('Бесплатно');
+        else
+          $('.js-delivery-price').html(number_format(deliveryPrice) + currencySuffix);
+
+        _setTotalPrice(totalPrice);
+
+      };
+
+      init();
+    };
+
+    function getParentBlock(element)
+    {
+      return element.parent(radioBlockContainer);
+    }
+
+    function showElements(elementList)
+    {
+      for(var i in elementList) {
+        getParentBlock(elementList[i]).show();
+      }
+    }
+
+    function hideElements(elementList)
+    {
+      for(var i in elementList) {
+        var parent = getParentBlock(elementList[i].prop('checked', false).change());
+        parent.hide();
+      }
+    }
+
+    function getElementByNameAndValue(name, value) {
+
+      if( value === undefined )
+        return $('[name=' + name + '][type!=hidden]');
+
+      return $('[name=' + name + '][type!=hidden][value=' + value + ']');
+    }
+
+    function showPaymentElements(idList)
+    {
+      var allElements = getElementByNameAndValue('OrderPayment\\[payment_type_id\\]');
+      var showElementsList = [];
+      var hideElementsList = [];
+      allElements.each(function() {
+        if( inArray($(this).val(), idList) )
+          showElementsList.push($(this));
+        else
+          hideElementsList.push($(this))
+      });
+
+      hideElements(hideElementsList);
+      showElements(showElementsList);
+    }
+
+    function showSelfDeliveryMap(deliveryTypeId, element, selfDeliverySelector) {
+      if(deliveryTypeId == delivery.self) {
+        $(selfDeliverySelector).stop(true, true).fadeIn();
+        element.closest('fieldset').addClass('with-map');
+      } else {
+        $(selfDeliverySelector).stop(true, true).fadeOut();
+        element.closest('fieldset').removeClass('with-map');
+      }
+    };
+
+    form.relatedFields({
+      rules: [
+        {
+          'action': 'show',
+          'dest': 'OrderDelivery[address]',
+          'src': 'OrderDelivery[delivery_type_id]',
+          'srcValues': deliveryList
+        },
+        {
+          'action': 'show',
+          'dest': 'OrderDelivery[distance]',
+          'src': 'OrderDelivery[delivery_type_id]',
+          'srcValues': delivery.moscow
+        },
+        {
+          'action': 'call', 'src': 'OrderDelivery[delivery_type_id]', 'callback': function(element, value) {
+          showSelfDeliveryMap(value, element, '.selfdelivery-block');
+          checkDelivery(value, element);
         }
-      }}
-    ]});
+        },
+        {
+          'action': 'call',
+          'src': 'OrderDelivery[distance]',
+          'callback': function(element, value) {
+            checkDelivery($('[name=OrderDelivery\\[delivery_type_id\\]]:checked').val(), element);
+          }
+        }
+      ]
+    });
+
+    $(document).on('afterReplaceWith', function() {
+      if( $(formSelector).length > 0 )
+        $(formSelector)['relatedFields']('refresh');
+    });
   });
+
 </script>

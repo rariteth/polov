@@ -1,7 +1,7 @@
 <?php
 /**
  * @var $this NewsController
- * @var $model NewsSection
+ * @var $section NewsSection
  * @var $dataProvider FActiveDataProvider
  */
 ?>
@@ -9,7 +9,7 @@
   <?php $this->renderPartial('/_breadcrumbs');?>
 
   <div class="caption m20">
-    <h1><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+    <h1><?php echo Yii::app()->meta->setHeader($section->name)?></h1>
   </div>
 
   <?php

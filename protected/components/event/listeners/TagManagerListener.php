@@ -58,7 +58,7 @@ class TagManagerListener extends \League\Event\AbstractListener
 
     /** @var \ProductSection $model*/
     $model = $event->params['data']['model'];
-    Yii::app()->tagmanager->set('section.id', $model->bitrix_id);
+    Yii::app()->tagmanager->set('section.id', $model->id);
   }
 
   /**

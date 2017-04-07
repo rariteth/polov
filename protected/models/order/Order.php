@@ -54,8 +54,8 @@ class Order extends FActiveRecord
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),
       array('sum, external_id', 'safe'),
 
-      array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
-      array('agreementConfirmed', 'numerical', 'integerOnly' => true),
+      //array('agreementConfirmed', 'required', 'requiredValue' => 1, 'except' => 'fastOrder, market', 'message' => 'Необходимо принять пользовательское соглашение'),
+      //array('agreementConfirmed', 'numerical', 'integerOnly' => true),
 
       array('status_export', 'safe', 'on' => 'market'),
     );

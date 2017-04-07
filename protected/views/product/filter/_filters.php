@@ -10,8 +10,8 @@
   <div class="filters--caption">Отобрать <span>вино</span></div>
 
   <?php echo $filter->render->begin() ?>
-  <?php $filter->render->registerOnChangeScript(true, 'product_list')?>
-  <?php $filter->render->registerRemoveElementsScript()?>
+  <?php //$filter->render->registerOnChangeScript(true, 'product_list')?>
+  <?php //$filter->render->registerRemoveElementsScript()?>
 
   <?php /* if( $items = $filter->getSelectedItems() ) { ?>
     <div class="filter-caption bb m10">Вы выбрали</div>

@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+Yii::import('frontend.models.product.filter.components.FilterProcessor');
+
 class FilterDataProvider
 {
   /**
@@ -41,7 +43,8 @@ class FilterDataProvider
   public function __construct(FilterState $state, CDbCriteria $actionCriteria, array $elements)
   {
     $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
-    $this->amountCounter = new FacetedDataProcessor(new FilterProcessor($state, $elements));
+    $filterProcessor = new FilterProcessor($state, $elements);
+    $this->amountCounter = new FacetedDataProcessor($filterProcessor);
 
     $necessaryFields = array_keys($elements);
 

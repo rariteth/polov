@@ -26,7 +26,7 @@ class Status extends \argilla\order\entity\Status
   public function __construct()
   {
     $this->setDeleted(false);
-    $this->setId(7);
+    $this->setId(1);
     $this->setStatusExport(self::EXPORT_STATUS_WAITING);
     $this->setStatusForUser('');
   }

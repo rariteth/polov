@@ -90,32 +90,30 @@ return array(
   // products
   'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
-  'productCategories' => array('product/categories', 'pattern' => '<partition:\w+>/brands'),
-  'productCategory' => array('product/category', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productCategories' => array('product/categories', 'pattern' => 'brands'),
+  'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  //'productAction' => array('product/action', 'pattern' => '<partition:\w+>/catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  //'productAction' => array('product/action', 'pattern' => 'catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
-  'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection')),
-  'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'category' => 'ProductCategory')),
-  'productSectionCategoryYear' => array('product/sectionCategoryYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<section:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'section' => 'ProductSection', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
-  'productTypeCategoryYear' => array('product/typeCategoryYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
-  'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'category' => 'ProductCategory', 'type' => 'ProductType')),
-  'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType', 'year' => 'ProductYear')),
-  'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<type:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
+  'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
+  'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory')),
+  'productSectionCategoryYear' => array('product/sectionCategoryYear', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
+  'productTypeCategoryYear' => array('product/typeCategoryYear', 'class' => 'DBRule', 'pattern' => 'catalog/<type:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('type' => 'ProductType', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
+  'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
+  'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => 'catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('type' => 'ProductType', 'year' => 'ProductYear')),
+  'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => 'catalog/<type:\w+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   'productTypePopup' => array('product/typePopup', 'pattern' => 'type/<typeId:\w+>'),
-  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/catalog/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
-  'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => '<partition:\w+>/brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('partition' => 'ProductPartition', 'collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
-  'productOne' => array('product/one', 'pattern' => '<partition:\w+>/<url:[\w\-]+>', 'models' => array('partition' => 'ProductPartition', 'url' => 'Product'), 'class' => 'DBRule'),
+  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
+  'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
+  'productOne' => array('product/one', 'pattern' => '<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
 
   // news
-  'newsPartition' => array('news/partition', 'pattern' => '<partition:\w+>/blog/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'newsSection' => array('news/section', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'newsOne' => array('news/one', 'pattern' => '<partition:\w+>/blog/<section:\w+>/<url:[\w\-]+>'),
+  'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),
 
   // actions
-  'actionPartition' => array('action/partition', 'pattern' => '<partition:\w+>/actions'),
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),
 
   // link

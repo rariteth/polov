@@ -41,17 +41,6 @@ class ProductFilterBehavior extends SBehavior
     return $this->filter;
   }
 
-  /**
-   * @return Filter
-   */
-  public function getSelection()
-  {
-    if( is_null($this->selection) )
-      $this->setSelection();
-
-    return $this->selection;
-  }
-
   public function setFilter($filerKey = null)
   {
     if( !isset($this->filter) )
@@ -63,17 +52,16 @@ class ProductFilterBehavior extends SBehavior
     $type->id = 'type_id';
     $type->label = 'Тип';
     $type->position = 30;
-    $type->itemLabels = CHtml::listData(ProductType::model()->findAll(), 'id', 'name');
-    $type->notice = $this->owner->textBlock('filter_type_hint');
+    $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($type);
-
-    $discount = new FilterElementCheckbox();
-    $discount->id = 'price_old';
-    $discount->label = 'Скидка';
-    $discount->position = 80000;
-    $discount->showOne = true;
-    $discount->itemLabels = ['1' => 'Да'];
-    $this->filter->addElement($discount);
+    /*
+        $discount = new FilterElementCheckbox();
+        $discount->id = 'price_old';
+        $discount->label = 'Скидка';
+        $discount->position = 80000;
+        $discount->showOne = true;
+        $discount->itemLabels = ['1' => 'Да'];
+        $this->filter->addElement($discount);*/
 
     $categoryElement = new FilterElementCheckbox();
     $categoryElement->id = 'category_id';
@@ -82,60 +70,60 @@ class ProductFilterBehavior extends SBehavior
     $categoryElement->setShowPopular(true);
     $categoryElement->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($categoryElement);
+    /*
+        $price = new FilterElementSlider();
+        $price->id = self::FILTER_PRICE;
+        $price->label = 'Цена руб.';
+        $price->position = 10;
+        $price->borderRange = 100;
+        $this->filter->addElement($price);*/
 
-    $price = new FilterElementSlider();
-    $price->id = self::FILTER_PRICE;
-    $price->label = 'Цена руб.';
-    $price->position = 10;
-    $price->borderRange = 100;
-    $this->filter->addElement($price);
+    /*    $criteria = new CDbCriteria();
+        $criteria->compare('t.selection', 1);
+        $parameters = ProductParameterName::model()->search($criteria);
 
-    $criteria = new CDbCriteria();
-    $criteria->compare('t.selection', 1);
-    $parameters = ProductParameterName::model()->search($criteria);
+        foreach($parameters as $parameter)
+        {
+          if( $parameter->type == 'slider' )
+          {
+            $slider = new FilterElementSlider();
+            $slider->id = $parameter->id;
+            $slider->label = $parameter->name;
+            $slider->position = $parameter->selection_position;
+            $slider->notice = $parameter->notice;
+            $slider->borderRange = 1;
+            $slider->step = 1;
+            $slider->roundEndLabel = false;
 
-    foreach($parameters as $parameter)
-    {
-      if( $parameter->type == 'slider' )
-      {
-        $slider = new FilterElementSlider();
-        $slider->id = $parameter->id;
-        $slider->label = $parameter->name;
-        $slider->position = $parameter->selection_position;
-        $slider->notice = $parameter->notice;
-        $slider->borderRange = 1;
-        $slider->step = 1;
-        $slider->roundEndLabel = false;
+            $this->filter->addElement($slider);
+          }
+          else
+          {
+            if( $parameter->key == 'color' )
+              $parameterFilter = new FilterElementParameterColor();
+            else
+              $parameterFilter = new FilterElementParameter();
 
-        $this->filter->addElement($slider);
-      }
-      else
-      {
-        if( $parameter->key == 'color' )
-          $parameterFilter = new FilterElementParameterColor();
-        else
-          $parameterFilter = new FilterElementParameter();
+            $parameterFilter->id = $parameter->id;
+            $parameterFilter->key = $parameter->key;
+            $parameterFilter->label = $parameter->id == ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER ? 'Размер' : $parameter->name;
+            $parameterFilter->position = $parameter->selection_position;
+            $parameterFilter->notice = $parameter->notice;
+            $parameterFilter->setShowPopular($parameter->show_popular);
+            $parameterFilter->variants = $parameter->variants;
 
-        $parameterFilter->id = $parameter->id;
-        $parameterFilter->key = $parameter->key;
-        $parameterFilter->label = $parameter->id == ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER ? 'Размер' : $parameter->name;
-        $parameterFilter->position = $parameter->selection_position;
-        $parameterFilter->notice = $parameter->notice;
-        $parameterFilter->setShowPopular($parameter->show_popular);
-        $parameterFilter->variants = $parameter->variants;
+            $this->filter->addElement($parameterFilter);
+          }
+        }*/
 
-        $this->filter->addElement($parameterFilter);
-      }
-    }
-
-    $dump = new FilterElementRadio();
-    $dump->id = 'dump';
-    $dump->label = 'Наличие товаров';
-    $dump->position = 99999;
-    $dump->showOne = true;
-    $dump->itemLabels = ['1' => 'Товары в наличии', 'all' => 'Все товары'];
-    $dump->setDefault('1');
-    $this->filter->addElement($dump);
+    /*    $dump = new FilterElementRadio();
+        $dump->id = 'dump';
+        $dump->label = 'Наличие товаров';
+        $dump->position = 99999;
+        $dump->showOne = true;
+        $dump->itemLabels = ['1' => 'Товары в наличии', 'all' => 'Все товары'];
+        $dump->setDefault('1');
+        $this->filter->addElement($dump);*/
 
     $this->filter->sortElements();
   }

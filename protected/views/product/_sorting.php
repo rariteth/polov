@@ -7,7 +7,6 @@
 
 <div class="catalogue-sorting--item">
   <?php $this->widget('FListViewSorting', array(
-    'containerClass' => null,
     'dropDownContainerClass' => 'select-container sorting-select',
     'labelClass' => 'sort-label',
   )); ?>
@@ -15,9 +14,8 @@
 
 <div class="catalogue-sorting--item">
   <?php $this->widget('FListViewPageSize', array(
-    'containerClass' => null,
     'labelClass' => 'sort-label',
-    'dropDownContainerClass' => 'select-container amount-select',
+    'inputCssClass' => 'select-container amount-select',
   )); ?>
 </div>
 

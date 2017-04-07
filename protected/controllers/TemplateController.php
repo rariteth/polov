@@ -33,10 +33,10 @@ class TemplateController extends FController
   public function actionBasket($step)
   {
     $this->basket->clear();
-    $this->basket->collection->add(array('type' => 'product', 'id' => 6));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 7));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 8));
-    $this->basket->collection->add(array('type' => 'product', 'id' => 9));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 10000));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 10001));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 10002));
+    $this->basket->collection->add(array('type' => 'product', 'id' => 10003));
 
     switch( $step )
     {
@@ -50,7 +50,7 @@ class TemplateController extends FController
 
       case 3:
         Yii::app()->session['orderSuccess'] = true;
-        Yii::app()->session['orderId'] = 1234;
+        Yii::app()->session['orderId'] = 1;
         $this->forward('order/thirdStep', false);
       break;
     }

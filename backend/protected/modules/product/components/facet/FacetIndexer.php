@@ -21,7 +21,7 @@ class FacetIndexer extends CComponent
 
   public $modificationList = array();
 
-  public $classFacetPropertyIterator = 'ExtFacetPropertyIterator';
+  public $classFacetPropertyIterator = 'FacetPropertyIterator';
 
   /**
    * @var CDbCommandBuilder

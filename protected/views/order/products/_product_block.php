@@ -7,9 +7,9 @@
 ?>
 <tr class="basket--product">
   <td class="basket-product--image">
-    <?php if( $data->image ) {?>
+    <?php if( $data->getImage() ) {?>
       <a href="<?php echo $data->getUrl()?>">
-        <img src="<?php echo $data->image->pre;?>" alt="<?php echo $data->name ?>">
+        <img src="<?php echo $data->getImage()->pre;?>" alt="<?php echo $data->name ?>">
       </a>
     <?php }?>
   </td>
@@ -32,7 +32,7 @@
   </td>
   <td class="basket-product--sum">
     <div class="relative">
-      <?php echo PriceHelper::price($data->getSum())?>
+      <?php echo PriceHelper::price($data->getPrice())?>
       <div class="basket-product--bonuses">
         +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
       </div>

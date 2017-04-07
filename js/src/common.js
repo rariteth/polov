@@ -335,7 +335,25 @@
           }
         }
       });
+
+      $menus.on('click.menu-toggle', '.toggler', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        $(this).closest('.has-dropdown').toggleClass('is-hovered');
+      });
+
+      $menus.on('click.menu-section-toggle', '.js-section-toggler > span', function() {
+        $(this).closest('.js-section-toggler').toggleClass('is-collapsed');
+      });
     }
+
+    // Mobile menu
+    $('.js-toggle-menu').click(function(e) {
+      e.preventDefault();
+
+      $BODY.toggleClass('menu-is-active');
+    });
   }());
 
 

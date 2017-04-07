@@ -363,6 +363,288 @@
 }
 
 
+// Mobile menu
+
+.mobile-menu {
+  width: 100%; height: 100%;
+  max-width: 420px;
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  background: $white;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: all .5s ease;
+
+  .menu-is-active & {
+    transform: translateX(0);
+  }
+
+  .catalogue-menu {
+    @extend .menu;
+    padding: 10px 0;
+
+    a {
+      color: $black;
+    }
+
+    > ul {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    > ul > li {
+      width: 50%;
+
+      > a {
+        display: block;
+        line-height: 40px;
+        text-align: center;
+      }
+    }
+
+    .has-dropdown > a {
+      position: relative;
+
+      .toggler {
+        display: block;
+        width: 30px; height: 30px;
+        position: absolute;
+        left: calc(50% + 25px); top: 50%;
+        transform: translateY(-50%);
+        background: url(/i/arrow-right.svg) no-repeat 50% / 11px auto;
+      }
+    }
+
+    .has-dropdown.is-hovered > a .toggler {
+      transform: rotate(-90deg) translateX(50%);
+    }
+
+    .dropdown {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: all .25s ease;
+
+      a, span {
+        display: block;
+        padding: 7px;
+      }
+
+      span {
+        font-weight: $medium;
+        color: $gray;
+        position: relative;
+
+        .section-toggler {
+          display: block;
+          width: 30px; height: 100%;
+          position: absolute;
+          top: 50%; right: 15px;
+          transform: translateY(-50%);
+
+          &:before, &:after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+          }
+
+          &:before {
+            width: 16px; height: 1px;
+            background: #545353;
+          }
+
+          &:after {
+            width: 2px; height: 17px;
+            background: #b1b0b0;
+            opacity: 0;
+            transition: opacity .25s ease;
+          }
+        }
+
+        a {
+          display: inline-block;
+          font-size: 1.1rem;
+        }
+      }
+
+      > li {
+        padding-top: 7px;
+        padding-bottom: 7px;
+
+        + li {
+          border-top: 1px solid #c2c2c2;
+        }
+      }
+
+      li ul {
+        overflow: hidden;
+        max-height: 2000px;
+        transition: all .25s ease;
+      }
+
+      li.is-collapsed {
+        ul {
+          opacity: 0;
+          max-height: 0;
+        }
+
+        .section-toggler:after {
+          opacity: 1;
+        }
+      }
+    }
+
+    .has-dropdown.is-hovered {
+      width: 100%;
+
+      .dropdown {
+        max-height: 3000px;
+        opacity: 1;
+        border-top: 1px solid #c2c2c2;
+        background: $almost-white;
+        text-align: center;
+      }
+    }
+  }
+
+  .service-menu {
+    @extend .menu;
+    background: $almost-white;
+    padding: 20px 25px;
+
+    a {
+      display: block;
+      line-height: 35px;
+      padding-left: 52px;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 25px; height: 100%;
+        position: absolute;
+        left: 0; top: 0;
+        background-repeat: no-repeat;
+        background-position: 50%;
+      }
+    }
+
+    $menu-items = {
+      blog: 15px,
+      info: 20px,
+      clients: 21px,
+      fav: 21px,
+      profile: 19px
+    }
+
+    for $key, $value in $menu-items {
+      .{$key}-item a:before {
+        background-image: url('/i/' + $key + '-icon.svg');
+        background-size: $value auto;
+      }
+    }
+  }
+}
+
+.mobile-menu--footer {
+  padding: 20px 25px 15px;
+  background: #e3d9c8;
+}
+
+.mobile-menu--phone {
+  padding-left: 52px;
+  position: relative;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 15px;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 25px; height: 30px;
+    background: url(/i/phone-icon.svg) no-repeat 50% / 24px auto;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.mobile-menu--worktime {
+  padding-left: 52px;
+  position: relative;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin-bottom: 25px;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 20px; height: 20px;
+    background: url(/i/time-icon.svg) no-repeat 50% / 17px auto;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.mobile-menu--socials-caption {
+  padding-left: 52px;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.mobile-menu--socials {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  a {
+    display: block;
+    width: 36px; height: 36px;
+  }
+
+  for $social in $socials-list {
+    .sm-{$social} {
+      background: url('/i/sm-' + $social + '-dark.png') no-repeat 50%;
+    }
+  }
+}
+
+@media $mobile {
+  body.menu-is-active {
+    overflow: hidden;
+  }
+}
+
+.mobile-menu--close {
+  width: 45px; height: 45px;
+  position: absolute;
+  top: 0; right: 0;
+  z-index: 10;
+
+  &:before, &:after {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    position: absolute;
+    left: 50%; top: 50%;
+    background: #b4b3b3;
+  }
+
+  &:before {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  &:after {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+
 // Breadcrumbs
 
 .breadcrumbs {
@@ -402,6 +684,12 @@
     &:hover {
       color: $black;
     }
+  }
+
+  @media $mobile {
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 15px;
   }
 }
 

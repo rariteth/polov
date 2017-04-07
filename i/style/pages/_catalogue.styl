@@ -3,6 +3,11 @@
 
 .catalogue--caption {
   margin-top: -.25em;
+
+  @media $mobile {
+    text-align: center;
+    margin-bottom: 20px;
+  }
 }
 
 .somelier {
@@ -113,6 +118,10 @@
       margin: 5px 20px 5px 0;
     }
   }
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .catalogue-sorting {
@@ -121,6 +130,14 @@
   align-items: center;
   margin-bottom: 15px;
   padding: 0 15px;
+
+  @media $portrait-tablet {
+    flex-wrap: wrap;
+  }
+
+  @media $mobile {
+    display: none;
+  }
 
   .catalogue + & {
     justify-content: center;
@@ -184,6 +201,11 @@
     display: block;
   }
 
+  @media $small-handheld {
+    width: 50%;
+    margin: 10px 0;
+  }
+
   .sort-label {
     margin-right: 20px;
 
@@ -203,7 +225,7 @@
       margin-top: 15px;
     }
 
-    @media $tablet {
+    @media $landscape-tablet {
       margin-top: 15px;
     }
   }
@@ -270,7 +292,35 @@
   background: #e3d9c8 url(/i/style-bg.png) no-repeat 50% 100% / contain;
   padding: 30px 0 25px;
 
-  @media $tablet {
+  @media $portrait-tablet {
     background-position: 50%;
+  }
+
+  @media $small-handheld {
+    background-image: none;
+  }
+}
+
+.mobile-filters-link {
+  padding-top: 15px;
+  text-align: center;
+  background: $almost-white;
+  margin-left: -10px;
+  margin-right: -10px;
+
+  a {
+    @extend .btn, .dark-gray-btn, .h41btn, .s12;
+    padding: 0 54px 0 24px;
+    position: relative;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 30px; height: 30px;
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      background: url(/i/filters-icon.svg) no-repeat 50% / 20px auto;
+    }
   }
 }

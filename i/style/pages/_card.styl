@@ -1,6 +1,14 @@
 
 /*   -=========== Card ===========-   */
 
+.product-card {
+  @media $mobile {
+    h1 {
+      text-align: center;
+    }
+  }
+}
+
 .product-card--sort {
   font-size: 2.1rem;
   font-weight: $light;
@@ -21,6 +29,10 @@
   @media $tablet {
     flex-wrap: wrap;
   }
+
+  @media $mobile {
+    flex-direction: column;
+  }
 }
 
 .product-card--first-column {
@@ -28,7 +40,7 @@
     flex: .85;
   }
 
-  @media $tablet {
+  @media $handheld {
     order: 3;
     margin-top: 45px;
     padding-left: 30px;
@@ -42,9 +54,24 @@
   position: relative;
   padding-top: 20px;
 
-  @media $tablet {
+  @media $handheld {
     order: 1;
     margin-top: 10px;
+  }
+
+  @media $portrait-tablet {
+    width: 150px;
+    margin: 20px;
+  }
+
+  @media $mobile {
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 30px;
+
+    img {
+      max-height: 270px;
+    }
   }
 }
 
@@ -53,10 +80,18 @@
     flex: 1.15;
   }
 
-  @media $tablet {
+  @media $handheld {
     order: 2;
     width: calc(100% - 340px);
     margin-top: 10px;
+  }
+
+  @media $portrait-tablet {
+    width: calc(100% - 190px);
+  }
+
+  @media $mobile {
+    width: 100%;
   }
 }
 
@@ -66,7 +101,9 @@
   line-height: 2.75;
 
   .param {
-    display: flex;
+    @media $not-mobile {
+      display: flex;
+    }
 
     + .param:not(.socials-row) {
       margin-top: 0;
@@ -77,15 +114,26 @@
     }
   }
 
-  .product--param-name {
-    width: 160px;
-    padding-right: 15px;
-    flex-shrink: 0;
+  @media $not-mobile {
+    .product--param-name {
+      width: 160px;
+      padding-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .product--param-value {
+      a {
+        margin-right: 10px;
+      }
+    }
   }
 
-  .product--param-value {
-    a {
-      margin-right: 10px;
+  @media $mobile {
+    text-align: center;
+
+    .product--param-name,
+    .product--param-value {
+      display: block;
     }
   }
 
@@ -121,10 +169,16 @@
     left: -14px;
     font-weight: bold;
   }
+
+  @media $mobile {
+    font-size: 1.1rem;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .product-card--buy-block {
-  background: $almost-white;
   padding: 30px 55px 25px 30px;
   position: relative;
   display: flex;
@@ -135,12 +189,25 @@
   @media $notebook {
     padding: 30px 30px 25px 20px;
   }
+
+  @media $not-mobile {
+    background: $almost-white;
+  }
+
+  @media $mobile {
+    flex-direction: column;
+    padding: 10px;
+    margin-bottom: 5px;
+  }
 }
 
 .product-card--price-block {
   position: relative;
   text-align: center;
-  align-self: flex-start;
+
+  @media $not-mobile {
+    align-self: flex-start;
+  }
 }
 
 .product-card--economy {
@@ -153,11 +220,14 @@
   color: $white;
   font-size: 1.6rem;
   font-weight: bold;
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .product-card--price {
   product-price-prototype();
-  padding-top: 35px;
   font-size: 1.4rem;
   line-height: 1.7;
   margin-bottom: 20px;
@@ -169,12 +239,30 @@
   .price {
     font-size: 3.1rem;
   }
+
+  @media $not-mobile {
+    padding-top: 35px;
+  }
+
+  @media $mobile {
+    .old-price {
+      font-size: 1.3rem;
+    }
+
+    .price {
+      font-size: 1.8rem;
+    }
+  }
 }
 
 .product-card--bonuses {
   font-size: 1.8rem;
   font-weight: $medium;
   line-height: 1.2;
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .product-card--hint {
@@ -190,15 +278,22 @@
   .spinner {
     margin-bottom: -20px
   }
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .product-card--buttons {
   display: flex;
-  flex-direction: column;
   align-items: center;
 
   > * + * {
     margin-top: 15px;
+  }
+
+  @media $not-mobile {
+    flex-direction: column;
   }
 }
 
@@ -207,6 +302,11 @@
   @extend .h50btn;
   width: 157px;
   font-size: 1.8rem;
+
+  @media $mobile {
+    order: 1;
+    margin-top: 0;
+  }
 }
 
 .product-card--fast-order-link {
@@ -221,10 +321,19 @@
     color: $beige;
     border-bottom-color: rgba($beige, .5);
   }
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .product-card--fav-btn {
   product-fav-btn-prototype();
+
+  @media $mobile {
+    order: 2;
+    margin-left: 15px;
+  }
 }
 
 .product-card--features {
@@ -265,15 +374,28 @@
       background-image: url('/i/feature-' + $feature + '.png');
     }
   }
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .product-card--availability {
   display: flex;
   align-items: center;
   margin-bottom: 30px;
+
+  @media $mobile {
+    flex-direction: column;
+    background: $almost-white;
+    padding: 15px 30px;
+    margin-left: -10px;
+    margin-right: -10px;
+  }
 }
 
 .product-card--shop {
+  box-sizing: border-box;
   border: 1px solid $beige;
   line-height: 32px;
   padding: 0 40px 0 35px;
@@ -281,9 +403,20 @@
   font-weight: $light;
   text-decoration: none;
   position: relative;
+  background: $white;
+
+  @media $mobile {
+    width: 100%;
+  }
 
   & + & {
-    margin-left: 30px;
+    @media $not-mobile {
+      margin-left: 30px;
+    }
+
+    @media $mobile {
+      margin-top: 15px;
+    }
   }
 
   &:after {
@@ -361,6 +494,22 @@
         color: $gray;
       }
     }
+
+    @media $mobile {
+      background: $almost-white;
+
+      &, .item {
+        display: block;
+      }
+
+      .item {
+        border: none;
+
+        &.is-checked {
+          background: none;
+        }
+      }
+    }
   }
 
   &:not(.is-expanded) .product--choice-param .item:nth-child(3) ~ .item {
@@ -377,6 +526,10 @@
   cursor: pointer;
 
   .product-card--choice-block.is-expanded & {
+    display: none;
+  }
+
+  @media $mobile {
     display: none;
   }
 }
@@ -404,8 +557,10 @@
     margin-left: auto;
     margin-right: auto;
     background: $white;
-    display: flex;
-    align-items: center;
+    @media $not-mobile {
+      display: flex;
+      align-items: center;
+    }
   }
 
   .somelier--image {
@@ -429,6 +584,10 @@
       font-size: 1.4rem;
       font-weight: normal;
       font-style: italic;
+    }
+
+    @media $mobile {
+      right: 20px;
     }
   }
 
@@ -539,9 +698,11 @@
 }
 
 .responses-section--list {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  @media $not-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
 
   .response {
     font-size: 1.3rem;
@@ -550,7 +711,9 @@
     flex: 1;
 
     + .response {
-      margin-left: 30px;
+      @media $not-mobile {
+        margin-left: 30px;
+      }
     }
   }
 

@@ -31,7 +31,7 @@ class ProductList extends BaseList
 
   public $autoloadModifications = false;
 
-  public $autoloadOffers = true;
+  public $autoloadOffers = false;
 
   public function init()
   {
@@ -55,8 +55,8 @@ class ProductList extends BaseList
     if( $this->autoloadModifications )
       $this->setModifications();
 
-    /*    if( $this->autoloadOffers )
-      $this->setOffers();*/
+    if( $this->autoloadOffers )
+      $this->setOffers();
   }
 
   protected function setParameters()

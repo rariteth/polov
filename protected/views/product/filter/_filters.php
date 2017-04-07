@@ -6,41 +6,53 @@
 ?>
 
 <?php if( isset($filter) ) { ?>
-  <?php echo $filter->render->begin() ?>
+  <div class="filters" id="left-filter">
+    <div class="filters--caption">Отобрать <span>вино</span></div>
 
-  <?php if( $items = $filter->getSelectedItems() ) { ?>
-    <div class="box">
-      <h4>Ваш выбор:</h4>
-      <div class="product-chosen">
-        <?php foreach($items as $item) { ?>
-          <div class="input-group input-group-small m5">
-            <input type="text" class="form-control form-control-small" value="<?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?>" disabled>
-            <?php if( !($item instanceof FilterElementItemSelected) ) { ?>
-              <div class="input-group-addon input-group-addon-small">
-                <?php $item->renderRemoveButton('', ['class' => 'icon icon-close'])?>
-              </div>
-            <?php } ?>
+    <?php echo $filter->render->begin() ?>
+
+    <div class="filters--group">
+      <div class="filters--clear-btn js-reset-filters">
+        <a href="#">Сбросить все фильтры</a>
+      </div>
+    </div>
+
+
+    <?php if( $items = $filter->getSelectedItems() ) { ?>
+      <div class="box">
+        <h4>Ваш выбор:</h4>
+        <div class="product-chosen">
+          <?php foreach($items as $item) { ?>
+            <div class="input-group input-group-small m5">
+              <input type="text" class="form-control form-control-small" value="<?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?>" disabled>
+              <?php if( !($item instanceof FilterElementItemSelected) ) { ?>
+                <div class="input-group-addon input-group-addon-small">
+                  <?php $item->renderRemoveButton('', ['class' => 'icon icon-close'])?>
+                </div>
+              <?php } ?>
+            </div>
+          <?php } ?>
+        </div>
+
+        <?php if( $filter->showClearButton() ) { ?>
+          <div class="text-center half-m">
+            <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 js-clear-filters'))?>
           </div>
         <?php } ?>
       </div>
-
-      <?php if( $filter->showClearButton() ) { ?>
-        <div class="text-center half-m">
-          <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 js-clear-filters'))?>
-        </div>
-      <?php } ?>
-    </div>
-  <?php } ?>
-
-  <?php foreach($filter->getElements() as $element) { ?>
-    <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
-      <?php $this->renderPartial('filter/_filter_color', array('element' => $element) )?>
-    <?php } else {?>
-      <?php $this->renderPartial('filter/_filter_element', array('element' => $element))?>
     <?php } ?>
-  <?php } ?>
 
-  <?php echo $filter->render->end()?>
+    <?php foreach($filter->getElements() as $element) { ?>
+      <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+        <?php $this->renderPartial('filter/_filter_color', array('element' => $element) )?>
+      <?php } else {?>
+        <?php $this->renderPartial('filter/_filter_element', array('element' => $element))?>
+      <?php } ?>
+    <?php } ?>
+
+    <?php echo $filter->render->end()?>
+
+  </div>
 <?php }?>
 
 <?php /* if( isset($filter) ) { ?>

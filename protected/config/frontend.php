@@ -178,6 +178,10 @@ return array_merge_recursive(array(
     'tagmanager' => array(
       'class' => '\\argilla\\ext\\tagmanager\\GoogleTagManager',
     ),
+
+    'request' => [
+      'class' => 'frontend.models.product.filter.components.FilterHttpRequest'
+    ]
   ),
 
   'controllerMap' => array(

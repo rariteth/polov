@@ -45,13 +45,13 @@ class ProductFilterBehavior extends SBehavior
   {
     if( !isset($this->filter) )
     {
-      $this->filter = new Filter($filerKey, new SessionStateStorage());
+      $this->filter = new Filter($filerKey, new UrlStateStorage());
     }
 
-    $type = new FilterElementCheckbox();
+    $type = new FilterElementUrl();
     $type->id = 'type_id';
     $type->label = 'Тип';
-    $type->position = 30;
+    $type->position = 10;
     $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($type);
     /*
@@ -63,58 +63,59 @@ class ProductFilterBehavior extends SBehavior
         $discount->itemLabels = ['1' => 'Да'];
         $this->filter->addElement($discount);*/
 
-    $categoryElement = new FilterElementCheckbox();
+    $categoryElement = new FilterElementUrl();
     $categoryElement->id = 'category_id';
-    $categoryElement->label = 'Бренд';
-    $categoryElement->position = 40;
+    $categoryElement->label = 'Производитель';
+    $categoryElement->position = 20;
     $categoryElement->setShowPopular(true);
-    $categoryElement->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
+    $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($categoryElement);
-    /*
-        $price = new FilterElementSlider();
-        $price->id = self::FILTER_PRICE;
-        $price->label = 'Цена руб.';
-        $price->position = 10;
-        $price->borderRange = 100;
-        $this->filter->addElement($price);*/
 
-    /*    $criteria = new CDbCriteria();
-        $criteria->compare('t.selection', 1);
-        $parameters = ProductParameterName::model()->search($criteria);
+    $price = new FilterElementUrlRange();
+    $price->id = self::FILTER_PRICE;
+    $price->label = 'Цена руб.';
+    $price->position = 10;
+    $price->setRanges(array(
+      array(0, 999),
+      array(1000, 2999),
+      array(3000, 4999),
+      array(5000, FilterElementUrlRange::MAX_RANGE),
+    ));
 
-        foreach($parameters as $parameter)
-        {
-          if( $parameter->type == 'slider' )
-          {
-            $slider = new FilterElementSlider();
-            $slider->id = $parameter->id;
-            $slider->label = $parameter->name;
-            $slider->position = $parameter->selection_position;
-            $slider->notice = $parameter->notice;
-            $slider->borderRange = 1;
-            $slider->step = 1;
-            $slider->roundEndLabel = false;
+    $criteria = new CDbCriteria();
+    $criteria->compare('t.selection', 1);
+    $parameters = ProductParameterName::model()->search($criteria);
 
-            $this->filter->addElement($slider);
-          }
-          else
-          {
-            if( $parameter->key == 'color' )
-              $parameterFilter = new FilterElementParameterColor();
-            else
-              $parameterFilter = new FilterElementParameter();
+    foreach($parameters as $parameter)
+    {
+      if( $parameter->type == 'slider' )
+      {
+        $slider = new FilterElementSlider();
+        $slider->id = $parameter->id;
+        $slider->label = $parameter->name;
+        $slider->position = $parameter->selection_position;
+        $slider->borderRange = 1;
+        $slider->step = 1;
+        $slider->roundEndLabel = false;
 
-            $parameterFilter->id = $parameter->id;
-            $parameterFilter->key = $parameter->key;
-            $parameterFilter->label = $parameter->id == ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER ? 'Размер' : $parameter->name;
-            $parameterFilter->position = $parameter->selection_position;
-            $parameterFilter->notice = $parameter->notice;
-            $parameterFilter->setShowPopular($parameter->show_popular);
-            $parameterFilter->variants = $parameter->variants;
+        $this->filter->addElement($slider);
+      }
+      else
+      {
+        if( $parameter->key == 'color' )
+          $parameterFilter = new FilterElementUrlColor();
+        else
+          $parameterFilter = new FilterElementUrlParameter();
 
-            $this->filter->addElement($parameterFilter);
-          }
-        }*/
+        $parameterFilter->id = $parameter->id;
+        $parameterFilter->key = $parameter->key;
+        $parameterFilter->label = $parameter->name;
+        $parameterFilter->position = $parameter->selection_position;
+        $parameterFilter->setItemLabels($parameter->variants);
+
+        $this->filter->addElement($parameterFilter);
+      }
+    }
 
     /*    $dump = new FilterElementRadio();
         $dump->id = 'dump';

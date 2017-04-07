@@ -16,6 +16,8 @@ class FLinkPager extends CLinkPager
 
   public $nextPageCssClass = 'next';
 
+  public $selectedPageCssClass = 'active';
+
   public $renderFirstAndLast = false;
 
   public $renderNextAndPrevious = true;
@@ -40,7 +42,8 @@ class FLinkPager extends CLinkPager
     if( !$this->renderNextAndPrevious )
       $buttons = array_slice($buttons, 1, count($buttons) - 2);
 
-    echo $this->header;
+    if( !empty($buttons) )
+      echo $this->header;
 
     if( !empty($buttons) )
       echo CHtml::tag('ul', $this->htmlOptions, implode("\n", $buttons));

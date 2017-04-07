@@ -15,6 +15,7 @@
   <div class="wrapper wide">
     <div class="group">
       <aside id="left" class="left-aside">
+        <div class="mobile-filters-close js-popup-close only-mobile"></div>
 
         <div class="filters-border">
 
@@ -23,7 +24,7 @@
 
         </div>
 
-        <div class="somelier">
+        <div class="somelier not-mobile">
           <div class="somelier--image">
             <img src="/f/images/somelier.jpg" alt="" />
 
@@ -41,7 +42,7 @@
           <div class="somelier--phone">8 (800) 684-80-80</div>
         </div>
 
-        <div class="wine-of-the-day">
+        <div class="wine-of-the-day not-mobile">
           <div class="h2 bb text-center m35">Вино дня</div>
           <div class="vitrine tile-view">
             <div class="product">
@@ -83,21 +84,27 @@
           </div>
         </div>
 
-        <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) {?>
-          <?php if( !empty($banner->code) ) {?>
-            <?php echo $banner->code;?>
-          <?php } else {?>
-            <div class="m20">
-              <?php echo $banner->render();?>
-            </div>
+        <div class="not-mobile">
+          <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) {?>
+            <?php if( !empty($banner->code) ) {?>
+              <?php echo $banner->code;?>
+            <?php } else {?>
+              <div class="m20">
+                <?php echo $banner->render();?>
+              </div>
+            <?php }?>
           <?php }?>
-        <?php }?>
+        </div>
 
       </aside>
 
       <section id="main" class="main-section">
 
         <h1 class="h1 light m10 catalogue--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+
+        <div class="mobile-filters-link only-mobile">
+          <a href="#left" class="js-overlay">Фильтры</a>
+        </div>
 
         <?php $this->widget('FListView', array(
           'id' => 'product_list',
@@ -123,7 +130,7 @@
 
 <div class="style-bg">
   <div class="wrapper">
-    <div class="h1 thin uppercase text-center m30">Розовые сухие вина <span class="bb">в магазине KupimVamVino</span></div>
+    <div class="h1 thin uppercase text-center m30">Розовые сухие вина <span class="bb">в&nbsp;магазине KupimVamVino</span></div>
 
     <div class="text-wrapper">
       <div class="homepage--about">

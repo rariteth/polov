@@ -20,12 +20,19 @@ body {
 }
 
 .left-aside {
-  float: left;
-  width: $aside-width;
+  @media $not-mobile {
+    float: left;
+    width: $aside-width;
 
-  + .main-section {
-    float: right;
-    width: 'calc(100% - %s)' % ($aside-width + 15px);
+    + .main-section {
+      float: right;
+      width: 'calc(100% - %s)' % ($aside-width + 15px);
+    }
+  }
+
+  @media $mobile {
+    display: none;
+    background: $white;
   }
 }
 
@@ -103,6 +110,12 @@ body {
   @media $handheld {
     display: flex;
   }
+
+  @media $mobile {
+    @media $not-small-mobile {
+      margin-left: 10px;
+    }
+  }
 }
 
 .header--menu-link {
@@ -150,9 +163,13 @@ body {
     width: 110px; height: 100%;
   }
 
-  @media $small-mobile {
+  @media $mobile {
     width: 99px;
     background-image: url(/i/kupim-small-logo.png);
+  }
+
+  @media $small-mobile {
+    margin-right: 10px;
   }
 }
 
@@ -274,6 +291,10 @@ body {
       font-weight: bold;
     }
   }
+
+  @media $mobile {
+    margin: 0;
+  }
 }
 
 .header--search {
@@ -391,15 +412,22 @@ body {
   }
 }
 
-.footer--address-group {
-  @media $small-handheld {
-    @media $not-small-mobile {
-      margin: auto;
-      display: flex;
+@media $landscape-mobile {
+  @media $not-small-mobile {
+    .footer--address-group,
+    .footer--phones-group {
+      width: 50%;
+    }
+  }
+}
 
-      * + * {
-        margin-left: 30px;
-      }
+.footer--address-group {
+  @media $portrait-tablet {
+    margin: auto;
+    display: flex;
+
+    * + * {
+      margin-left: 30px;
     }
   }
 }
@@ -417,6 +445,10 @@ body {
     position: absolute;
     left: 0; top: 50%;
     transform: translateY(-50%);
+  }
+
+  @media $landscape-mobile {
+    line-height: 1.5;
   }
 }
 
@@ -445,6 +477,10 @@ body {
 
   @media $not-small-mobile {
     width: 23%;
+  }
+
+  @media $mobile {
+    width: 35%;
   }
 
   @media $small-mobile {

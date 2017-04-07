@@ -34,7 +34,7 @@
         KupimVamVino
       </a>
 
-      <div class="group">
+      <div class="group footer--phones-group">
         <?php if( ViewHelper::contact() ) {?>
           <div class="footer--phones">
             <?php foreach(ViewHelper::phones() as $phone) {?>

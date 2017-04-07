@@ -15,14 +15,22 @@
   float: none;
 }
 
-.l-main {
-  float: left;
-  width: 49%;
+@media $not-small-mobile {
+  .l-main {
+    float: left;
+    width: 49%;
+  }
+
+  .r-main {
+    float: right;
+    width: 49%;
+  }
 }
 
-.r-main {
-  float: right;
-  width: 49%;
+@media $small-mobile {
+  .l-main + .r-main {
+    margin-top: 10px;
+  }
 }
 
 

@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <div class="group">
+      <div class="group footer--address-group">
         <div class="footer--address">
           <?php if( ViewHelper::contact() ) {?>
             <?php echo ViewHelper::contact()->address;?>

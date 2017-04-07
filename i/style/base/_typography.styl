@@ -35,10 +35,28 @@ body {
 
 .h1 {
   font-size: 3.7rem;
+
+  @media $handheld {
+    font-size: 2.5rem;
+
+    &.bb {
+      font-weight: $light;
+    }
+  }
 }
 
 .h2 {
   font-size: 2.2rem;
+
+  @media $handheld {
+    &.bb {
+      font-weight: $light;
+    }
+
+    &.uppercase {
+      text-transform: none;
+    }
+  }
 }
 
 .h3 {

@@ -108,23 +108,46 @@
         <div class="selection-form--row">
           <div class="selection-form--label">Содержание сахара</div>
           <div class="selection-form--field">
-            <label class="selection-check-item js-checkbox">Сухое <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">Полусухое <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">Полусладкое <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">Сладкое <input type="checkbox" /></label>
+            <div class="not-small-mobile">
+              <label class="selection-check-item js-checkbox">Сухое <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">Полусухое <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">Полусладкое <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">Сладкое <input type="checkbox" /></label>
+            </div>
+            <div class="select-container only-small-mobile">
+              <select>
+                <option>Сухое</option>
+                <option>Полусухое</option>
+                <option>Полусладкое</option>
+                <option>Сладкое</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <div class="selection-form--row">
           <div class="selection-form--label">Цена</div>
           <div class="selection-form--field">
-            <label class="selection-check-item js-checkbox">500 - 1 000 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">1 000 - 1 500 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">1 500 - 3 000 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">3 000 - 5 000 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">5 000 - 15 000 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">15 000 - 30 000 руб. <input type="checkbox" /></label>
-            <label class="selection-check-item js-checkbox">30 000 - 50 000 руб. <input type="checkbox" /></label>
+            <div class="not-small-mobile">
+              <label class="selection-check-item js-checkbox">500 - 1 000 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">1 000 - 1 500 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">1 500 - 3 000 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">3 000 - 5 000 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">5 000 - 15 000 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">15 000 - 30 000 руб. <input type="checkbox" /></label>
+              <label class="selection-check-item js-checkbox">30 000 - 50 000 руб. <input type="checkbox" /></label>
+            </div>
+            <div class="select-container only-small-mobile">
+              <select>
+                <option>500 - 1 000 руб.</option>
+                <option>1 000 - 1 500 руб.</option>
+                <option>1 500 - 3 000 руб.</option>
+                <option>3 000 - 5 000 руб.</option>
+                <option>5 000 - 15 000 руб.</option>
+                <option>15 000 - 30 000 руб.</option>
+                <option>30 000 - 50 000 руб.</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -182,7 +205,7 @@
         <div class="product--rating">9.6</div>
         <div class="product--article">PUG78900</div>
         <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa">
+          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
         </a>
         <div class="product--name">
           <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
@@ -366,7 +389,7 @@
   </div>
 </section>
 
-<div class="wrapper m40">
+<div class="wrapper m40 not-small-mobile">
   <div class="text-wrapper">
     <h1 class="h1 thin text-center m35">Kupimvamvino &mdash; <span class="bb">сеть винных магазинов</span></h1>
 
@@ -395,7 +418,7 @@
   </div>
 </div>
 
-<section class="shop-features m35">
+<section class="shop-features not-small-mobile m35">
   <div class="wrapper wide">
     <div class="shop-features-list">
       <div class="feature">

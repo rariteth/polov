@@ -126,7 +126,7 @@ class CsvImageAggregator extends AbstractAggregator
         $preparedImageData[] = [
           $this->config->getUniqueAttribute() => Arr::get($data, $this->config->getUniqueAttribute()),
           $imageType => $file
-        ];
+        ];x
       }
     }
   }

@@ -516,7 +516,7 @@
   </div>
 
   <div class="wrapper text-center">
-    <div class="h1 thin m15 bb">Аналоги</div>
+    <div class="h1 m15 bb">Аналоги</div>
   </div>
 
   <div class="vitrine-tabs js-tabs">

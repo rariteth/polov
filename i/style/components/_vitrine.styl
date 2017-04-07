@@ -206,6 +206,10 @@ product-fav-btn-prototype() {
   font-size: 0;
   margin-right: -15px;
 
+  @media $small-mobile {
+    margin-right: -5px;
+  }
+
   .product {
     box-sizing: border-box;
     display: inline-block;
@@ -258,6 +262,28 @@ product-fav-btn-prototype() {
         width: calc(33.33% - 15px);
       }
     }
+
+    @media $small-handheld {
+      &:not(.catalogue) .product {
+        width: calc(33.33% - 15px);
+      }
+
+      &.catalogue .product {
+        width: calc(33.33% - 15px);
+      }
+    }
+
+    @media $small-mobile {
+      &:not(.catalogue) .product {
+        width: calc(50% - 5px);
+        margin-right: 5px;
+      }
+
+      &.catalogue .product {
+        width: calc(50% - 5px);
+        margin-right: 5px;
+      }
+    }
   }
 
   &.short-vitrine .product {
@@ -273,6 +299,10 @@ product-fav-btn-prototype() {
       max-height: 100%;
       vertical-align: middle;
     }
+
+    @media $small-mobile {
+      line-height: 130px;
+    }
   }
 
   .product--name {
@@ -284,6 +314,11 @@ product-fav-btn-prototype() {
 
     a {
       text-decoration: none;
+    }
+
+    @media $small-mobile {
+      height: 60px;
+      overflow: hidden;
     }
   }
 
@@ -366,6 +401,12 @@ product-fav-btn-prototype() {
 
       &:hover {
         background: $beige;
+      }
+
+      @media $small-mobile {
+        &:not(:first-child):not(:last-child) {
+          display: none;
+        }
       }
     }
   }
@@ -550,6 +591,22 @@ product-fav-btn-prototype() {
   font-size: 0;
   margin-right: -45px;
 
+  @media $notebook {
+    margin-right: 35px;
+  }
+
+  @media $tablet {
+    margin-right: 35px;
+  }
+
+  @media $small-handheld {
+    margin-right: 25px;
+  }
+
+  @media $small-mobile {
+    margin-right: 15px;
+  }
+
   .category {
     display: inline-block;
     vertical-align: top;
@@ -568,6 +625,16 @@ product-fav-btn-prototype() {
     @media $tablet {
       width: calc(25% - 35px);
       margin-right: 35px;
+    }
+
+    @media $small-handheld {
+      width: calc(33.33% - 25px);
+      margin-right: 25px;
+    }
+
+    @media $small-mobile {
+      width: calc(50% - 15px);
+      margin-right: 15px;
     }
   }
 

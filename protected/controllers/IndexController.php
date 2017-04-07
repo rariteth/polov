@@ -27,14 +27,14 @@ class IndexController extends FController
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 10));
+    $criteria = new CDbCriteria(array('limit' => 12));
     $criteria->compare('t.main', 1);
 
     $showcase = new Showcase($criteria);
 
-    $showcase->createTabByCondition('Распродажа', 't.discount', 1);
-    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
-    $showcase->createTabByCondition('Хиты продаж<span class="not-mobile">. Самое популярное</span>', 't.spec', 1);
+    $showcase->createTabByCondition('Лидеры продаж января', 't.spec', 1);
+    $showcase->createTabByCondition('Популярные новинки', 't.novelty', 1);
+    $showcase->createTabByCondition('Сухие красные вина до 5 000 руб.', 't.discount', 1);
 
     return $showcase;
   }

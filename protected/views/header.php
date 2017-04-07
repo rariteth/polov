@@ -40,7 +40,7 @@
 
       <div class="header--col search-col">
 
-        <div class="header--row flex-group justify only-desktop">
+        <div class="header--row flex-group justify header--address-row">
           <a href="#callback-popup" class="header--callback-link js-overlay">Обратный звонок</a>
           <a href="" class="header--contact-link">Адреса магазинов</a>
         </div>
@@ -73,7 +73,7 @@
         <div class="header--row">&nbsp;</div>
       </div>
 
-      <div class="header--col">
+      <div class="header--col not-small-mobile">
         <div class="header--row only-desktop">
           <a href="" class="header--clients-link">Покупателям</a>
         </div>
@@ -92,7 +92,7 @@
       </div>
 
       <div class="header--col">
-        <div class="header--row">
+        <div class="header--row not-small-mobile">
           <div class="header--fav-link">
             Избранное <span class="counter">(0)</span>
           </div>

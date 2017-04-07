@@ -7,6 +7,10 @@
   line-height: 1.2;
   color: $gray;
   margin-bottom: 25px;
+
+  @media $handheld {
+    font-size: 1.8rem;
+  }
 }
 
 .product-card--main {
@@ -40,6 +44,7 @@
 
   @media $tablet {
     order: 1;
+    margin-top: 10px;
   }
 }
 
@@ -51,6 +56,7 @@
   @media $tablet {
     order: 2;
     width: calc(100% - 340px);
+    margin-top: 10px;
   }
 }
 
@@ -595,6 +601,10 @@
         margin-bottom: 10px;
       }
     }
+
+    @media $handheld {
+      display: none;
+    }
   }
 
   .vitrine-wrapper {
@@ -605,11 +615,14 @@
 
   .producer-section {
     box-sizing: border-box;
-    width: calc(60% - 10px);
     padding: 25px 35px 20px;
     background: $beige;
     font-size: 1.4rem;
     line-height: 1.5;
+
+    @media $desktop {
+      width: calc(60% - 10px);
+    }
   }
 }
 

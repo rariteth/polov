@@ -94,6 +94,10 @@ body {
     @media $handheld {
       width: 33%;
     }
+
+    @media $mobile {
+      width: auto;
+    }
   }
 
   @media $handheld {
@@ -145,6 +149,11 @@ body {
   @media $handheld {
     width: 110px; height: 100%;
   }
+
+  @media $small-mobile {
+    width: 99px;
+    background-image: url(/i/kupim-small-logo.png);
+  }
 }
 
 .header--phones {
@@ -152,6 +161,18 @@ body {
   font-weight: bold;
   padding-left: 32px;
   background: url(/i/phone-icon.svg) no-repeat 0 50% / 24px auto;
+
+  @media $small-mobile {
+    font-size: 0;
+    padding-left: 0;
+    width: 38px;
+    background-position: 50%;
+
+    a {
+      display: block;
+      height: 100%;
+    }
+  }
 }
 
 .header--worktime {
@@ -159,16 +180,34 @@ body {
   background: url(/i/time-icon.svg) no-repeat 0 50% / 17px auto;
 }
 
+.header--address-row {
+  @media $handheld {
+    @media $not-mobile {
+      display: none;
+    }
+  }
+}
+
 .header--callback-link {
   display: inline-block;
   padding-left: 28px;
   background: url(/i/callback-icon.svg) no-repeat 0 50% / 19px auto;
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 .header--contact-link {
   display: inline-block;
   padding-left: 21px;
   background: url(/i/address-icon.svg) no-repeat 0 50% / 15px auto;
+
+  @media $small-mobile {
+    font-size: 0;
+    padding-left: 38px;
+    background-position: 50%;
+  }
 }
 
 .header--blog-link {
@@ -263,6 +302,10 @@ body {
   @media $handheld {
     width: 100%;
   }
+
+  @media $mobile {
+    display: none;
+  }
 }
 
 
@@ -282,6 +325,20 @@ body {
   .wrapper {
     display: flex;
     justify-content: space-between;
+
+    @media $small-handheld {
+      @media $not-small-mobile {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media $small-mobile {
+      flex-direction: column;
+      padding-left: 30px;
+      padding-right: 30px;
+      padding-bottom: 100px;
+      position: relative;
+    }
   }
 }
 
@@ -290,6 +347,12 @@ body {
   width: 193px; height: 81px;
   background: url(/i/kupim-logo-white.png) no-repeat 50% / contain;
   font-size: 0;
+
+  @media $small-mobile {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+  }
 }
 
 .footer--phones {
@@ -325,6 +388,19 @@ body {
     position: absolute;
     left: 0; top: 50%;
     transform: translateY(-60%);
+  }
+}
+
+.footer--address-group {
+  @media $small-handheld {
+    @media $not-small-mobile {
+      margin: auto;
+      display: flex;
+
+      * + * {
+        margin-left: 30px;
+      }
+    }
   }
 }
 
@@ -366,7 +442,16 @@ body {
 
 .footer--socials {
   text-align: center;
-  width: 23%;
+
+  @media $not-small-mobile {
+    width: 23%;
+  }
+
+  @media $small-mobile {
+    width: 100%;
+    position: absolute;
+    left: 0; bottom: 10px;
+  }
 }
 
 .footer-socials--caption {
@@ -393,8 +478,15 @@ body {
 }
 
 .footer--copyright-line {
-  line-height: 68px;
   font-size: 1.2rem;
+
+  @media $not-small-handheld {
+    line-height: 68px;
+  }
+
+  @media $small-handheld {
+    line-height: 1.5;
+  }
 
   &, a {
     color: #898989;
@@ -403,6 +495,16 @@ body {
   .wrapper {
     display: flex;
     justify-content: space-between;
+
+    @media $small-handheld {
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+
+      * + * {
+        margin-top: 15px;
+      }
+    }
   }
 }
 

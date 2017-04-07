@@ -1,5 +1,5 @@
 /*
- *	jQuery Touch Optimized Sliders "R"Us 2.4.1
+ *	jQuery Touch Optimized Sliders "R"Us 2.5.0
  *
  *	Copyright (c) Fred Heusschen
  *	www.frebsite.nl
@@ -17,7 +17,7 @@
 
 	var _PLUGIN_	= 'tosrus',
 		_ABBR_		= 'tos',
-		_VERSION_	= '2.4.1';
+		_VERSION_	= '2.5.0';
 
 
 	//	Plugin already excists
@@ -75,15 +75,15 @@
 				.on( _e.open + ' ' + _e.close + ' ' + _e.prev + ' ' + _e.next + ' ' + _e.slideTo,
 					function( e )
 					{
-						arguments = Array.prototype.slice.call( arguments );
-						var e = arguments.shift(),
+						var args = Array.prototype.slice.call( arguments );
+						var e = args.shift(),
 							t = e.type;
 
 						e.stopPropagation();
 
 						if ( typeof that[ t ] == 'function' )
 						{
-							that[ t ].apply( that, arguments );
+							that[ t ].apply( that, args );
 						}
 					}
 				)
@@ -100,8 +100,7 @@
 				.on( _e.click,
 					function( e )
 					{
-						if( that.opts.wrapper.onClick != null )
-							e.stopPropagation();
+						e.stopPropagation();
 
 						switch ( that.opts.wrapper.onClick )
 						{
@@ -817,14 +816,11 @@
 			},
 			isPercentage: function( value )
 			{
-				if ( typeof value === 'string' && value.slice( -1 ) === '%' )
+				return ( typeof value == 'string' && value.slice( -1 ) == '%' );
 				{
-					return !isNaN( parseInt( value.slice( 0, -1 ) ) );
+					value = parseInt( value.slice( 0, -1 ) );
 				}
-				else
-				{
-					return false;
-				}
+				return !isNaN( value );
 			},
 			getPercentage: function( value )
 			{
@@ -832,27 +828,30 @@
 			},
 			resizeRatio: function( $i, $o, maxWidth, maxHeight, ratio )
 			{
-				var _w = $o.width(),
-					_h = $o.height();
+				if ( $o.is( ':visible' ) )
+				{
+					var _w = $o.width(),
+						_h = $o.height();
 
-				if ( maxWidth && _w > maxWidth )
-				{
-					_w = maxWidth;
-				}
-				if ( maxHeight && _h > maxHeight )
-				{
-					_h = maxHeight;
-				}
+					if ( maxWidth && _w > maxWidth )
+					{
+						_w = maxWidth;
+					}
+					if ( maxHeight && _h > maxHeight )
+					{
+						_h = maxHeight;
+					}
 
-				if ( _w / _h < ratio )
-				{
-					_h = _w / ratio;
+					if ( _w / _h < ratio )
+					{
+						_h = _w / ratio;
+					}
+					else
+					{
+						_w = _h * ratio;
+					}
+					$i.width( _w ).height( _h );
 				}
-				else
-				{
-					_w = _h * ratio;
-				}
-				$i.width( _w ).height( _h );
 			},
 			transitionend: function( $e, fn, duration )
 	        {

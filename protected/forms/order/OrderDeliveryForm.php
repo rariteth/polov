@@ -7,11 +7,10 @@ return array(
   'elements' => array(
 
     'delivery_type_id' => array(
+      'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
       'type' => 'radiolist',
-      'separator' => '',
-      'layout' => '<div class="form-row"><div class="form-field">{input} {hint}{error}</div></div>',
-      'template' => '<div class="radio-field">{input}{label}</div>',
-      'items' => CHtml::listData(OrderDeliveryType::model()->regionScope()->findAll(), 'id', 'label'),
+      'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
+      'template' => '<div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
     'address' => array(
@@ -19,63 +18,63 @@ return array(
       'required' => true
     ),
 
-    'distance' => array(
-      'type' => 'text',
-      'class' => 'inp delivery-distance-inp',
-      'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
-    ),
+    /*    'distance' => array(
+          'type' => 'text',
+          'class' => 'inp delivery-distance-inp',
+          'layout' => '<div class="form-label">{label}</div><div class="form-field">{input} + 20 руб за км: введите расстояние (км){error}</div>',
+        ),*/
 
-/*  'rememberAddress' => array(
-      'label' => Yii::t('template', 'Адрес доставки'),
-      'type' => 'dropdownlist',
-    ),
+    /*  'rememberAddress' => array(
+          'label' => Yii::t('template', 'Адрес доставки'),
+          'type' => 'dropdownlist',
+        ),
 
-    'metro_id' => array(
-      'type' => 'dropdownlist',
-      'required' => true,
-    ),
+        'metro_id' => array(
+          'type' => 'dropdownlist',
+          'required' => true,
+        ),
 
-    'street' => array(
-      'label' => Yii::t('template', 'Улица'),
-      'type' => 'text',
-      'required' => true,
-    ),
+        'street' => array(
+          'label' => Yii::t('template', 'Улица'),
+          'type' => 'text',
+          'required' => true,
+        ),
 
-    'house' => array(
-      'label' => Yii::t('template', 'Дом'),
-      'type' => 'text',
-      'required' => true,
-      'layout' => FormLayouts::ELEMENT_LEFT
-    ),
+        'house' => array(
+          'label' => Yii::t('template', 'Дом'),
+          'type' => 'text',
+          'required' => true,
+          'layout' => FormLayouts::ELEMENT_LEFT
+        ),
 
-    'case' => array(
-      'label' => Yii::t('template', 'Корпус'),
-      'type' => 'text',
-      'layout' => FormLayouts::ELEMENT_RIGHT
-    ),
+        'case' => array(
+          'label' => Yii::t('template', 'Корпус'),
+          'type' => 'text',
+          'layout' => FormLayouts::ELEMENT_RIGHT
+        ),
 
-    'building' => array(
-      'label' => Yii::t('template', 'Строение'),
-      'type' => 'text',
-      'layout' => FormLayouts::ELEMENT_LEFT
-    ),
+        'building' => array(
+          'label' => Yii::t('template', 'Строение'),
+          'type' => 'text',
+          'layout' => FormLayouts::ELEMENT_LEFT
+        ),
 
-    'porch' => array(
-      'label' => Yii::t('template', 'Подъезд'),
-      'type' => 'text',
-      'layout' => FormLayouts::ELEMENT_RIGHT
-    ),
+        'porch' => array(
+          'label' => Yii::t('template', 'Подъезд'),
+          'type' => 'text',
+          'layout' => FormLayouts::ELEMENT_RIGHT
+        ),
 
-    'room' => array(
-      'label' => Yii::t('template', 'Квартира/офис'),
-      'type' => 'text',
-      'layout' => FormLayouts::ELEMENT_LEFT
-    ),
+        'room' => array(
+          'label' => Yii::t('template', 'Квартира/офис'),
+          'type' => 'text',
+          'layout' => FormLayouts::ELEMENT_LEFT
+        ),
 
-    'doorphone' => array(
-      'label' => Yii::t('template', 'Домофон'),
-      'type' => 'text',
-      'layout' => FormLayouts::ELEMENT_RIGHT
-    ),*/
+        'doorphone' => array(
+          'label' => Yii::t('template', 'Домофон'),
+          'type' => 'text',
+          'layout' => FormLayouts::ELEMENT_RIGHT
+        ),*/
   ),
 );

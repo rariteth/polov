@@ -4,11 +4,19 @@
  * @var FActiveRecord $model
  */
 ?>
-
 <div class="catalogue-sorting--item">
+  <div class="sort-label">Сортировка</div>
   <?php $this->widget('FListViewSorting', array(
     'dropDownContainerClass' => 'select-container sorting-select',
-    'labelClass' => 'sort-label',
+    'listOfDropDowns' => [[
+      'template' => '{input}',
+      'items' => [
+        'Не важно',
+        'popular_up' => Yii::t('app', 'Сначала популярные'),
+        'price_up' => Yii::t('app', 'Сначала дешевые'),
+        'price_down' => Yii::t('app', 'Сначала дорогие'),
+      ],
+    ]]
   )); ?>
 </div>
 

@@ -107,7 +107,7 @@ class FilterRender extends CComponent
 
     Yii::app()->clientScript->registerScript(
       'filterScripts'.$this->parent->filterKey,
-      "$({$this->formId})['argillaFilter'](".CJSON::encode($formOptions).");",
+      "$('#{$this->formId}')['argillaFilter'](".CJSON::encode($formOptions).");",
       CClientScript::POS_LOAD
     );
   }

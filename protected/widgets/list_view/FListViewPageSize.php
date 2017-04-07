@@ -70,7 +70,7 @@ class FListViewPageSize extends CWidget
     );
 
     Yii::app()->clientScript->registerScript(__CLASS__."#".$this->getId(), "
-      $('body').on('change', '.{$this->inputCssClass}', function(e){
+      $('body').on('change', '.".implode('.', explode(' ', $this->inputCssClass))."', function(e){
         $.fn.yiiListView.pageSizeHandler(this);
       });
     ", SClientScript::POS_LOAD);

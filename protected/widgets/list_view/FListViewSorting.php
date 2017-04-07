@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.widgets
- *
  * @property ProductController $owner
  */
 class FListViewSorting extends CWidget
@@ -14,50 +13,71 @@ class FListViewSorting extends CWidget
 
   public $dropDownContainerClass = 'sort-item';
 
-  public $labelClass = 's12';
-
   public $listId = 'product_list';
 
-  private $dropDowns;
+  public $listOfDropDowns;
 
   public function init()
   {
-    $this->dropDowns = array(
-      array(
-        'label' => Yii::t('app', 'Сортировка'),
-        'items' => array(
+    if( is_null($this->listOfDropDowns) )
+    {
+      $this->listOfDropDowns = [[
+        'template' => '{input}',
+        'items' => [
           'Сортировка',
           'Не важно',
           'popular_up' => Yii::t('app', 'Сначала популярные'),
           'price_up' => Yii::t('app', 'Сначала дешевые'),
           'price_down' => Yii::t('app', 'Сначала дорогие'),
-        )
-      )
-    );
+        ],
+        'options' => [0 => ['disabled' => true, 'selected' => true]]
+      ]
+      ];
+    }
 
     parent::init();
   }
 
   public function run()
   {
-    foreach($this->dropDowns as $dropDown)
+    foreach($this->listOfDropDowns as $dropDownData)
     {
-      echo isset($this->containerClass) ? CHtml::tag('div', array('class' => $this->containerClass), false, false) : '';
-      echo CHtml::tag('div', array('class' => $this->dropDownContainerClass), $this->renderDropDown($dropDown));
-      echo isset($this->containerClass) ? CHtml::closeTag('div') : '';
+      echo ViewHelper::replace($dropDownData['template'], [
+        'input' => $this->renderInput($dropDownData)
+      ], true);
     }
+  }
+
+  private function renderInput($dropDownData)
+  {
+    $html = '';
+
+    if( isset($this->containerClass) )
+      $html .= CHtml::openTag('div', ['class' => $this->containerClass]);
+
+    $html .= CHtml::tag('div', ['class' => $this->dropDownContainerClass], $this->renderDropDown($dropDownData));
+
+    if( isset($this->containerClass) )
+      $html .= CHtml::closeTag('div');
+
+    return $html;
   }
 
   private function renderDropDown(array $dropDown)
   {
-    return CHtml::dropDownList(false, $this->owner->sorting, $dropDown['items'], array(
-      'onChange' => '$.fn.yiiListView.sortingHandler(this)',
-      'data-list-id' => $this->listId,
+    $htmlOptions = [
       'autocomplete' => 'off',
+      'data-list-id' => $this->listId,
       'data-expandToItemText' => true,
-      'options' => array(
-        0 => array('disabled' => true, 'selected' => true)
-      )
-    ));
+      'onChange' => '$.fn.yiiListView.sortingHandler(this)',
+    ];
+
+    if( isset($dropDown['options']) )
+      $htmlOptions['options'] = $dropDown['options'];
+
+    if( isset($dropDown['htmlOptions']) )
+      $htmlOptions = array_merge($htmlOptions, $dropDown['htmlOptions']);
+
+    return CHtml::dropDownList(false, $this->owner->sorting, $dropDown['items'], $htmlOptions);
   }
 }

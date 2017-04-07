@@ -36,10 +36,7 @@ Yii::import('frontend.models.product.components.OfferSorter');
  * @property integer $hit
  * @property integer $action
  * @property integer $sale
- * @property integer $special_price
- * @property integer $found_cheaper
- * @property integer $better_price
- * @property integer $rent
+ * @property integer $rating
  *
  * @property ProductPartition $partition
  * @property ProductSection $section

@@ -5,9 +5,13 @@
  */
 ?>
 <div class="product">
-  <div class="product--rating">9.6</div>
+  <?php if( !empty($data->rating) ) {?>
+    <div class="product--rating"><?php echo $data->rating;?></div>
+  <?php }?>
 
-  <div class="product--article"><?php echo $data->articul?></div>
+  <?php if( !empty($data->articul) ) {?>
+    <div class="product--article"><?php echo $data->articul?></div>
+  <?php }?>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
@@ -25,12 +29,12 @@
     <img src="/i/icon.png" alt="" class="icon" />
     <img src="/i/icon.png" alt="" class="icon" />
 
-    <?php /* if( $data->spec ) { ?>
+    <?php  if( $data->spec ) { ?>
       <span class="leader">ХИТ</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
       <span class="new">NEW</span>
-    <?php } */ ?>
+    <?php } ?>
   </div>
 
   <?php /* if( $data->dump ) {?>

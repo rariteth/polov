@@ -4,28 +4,51 @@
  * @var Filter $filter
  */
 ?>
+
 <?php if( isset($filter) ) { ?>
+  <?php echo $filter->render->begin() ?>
+
+  <?php if( $items = $filter->getSelectedItems() ) { ?>
+    <div class="box">
+      <h4>Ваш выбор:</h4>
+      <div class="product-chosen">
+        <?php foreach($items as $item) { ?>
+          <div class="input-group input-group-small m5">
+            <input type="text" class="form-control form-control-small" value="<?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?>" disabled>
+            <?php if( !($item instanceof FilterElementItemSelected) ) { ?>
+              <div class="input-group-addon input-group-addon-small">
+                <?php $item->renderRemoveButton('', ['class' => 'icon icon-close'])?>
+              </div>
+            <?php } ?>
+          </div>
+        <?php } ?>
+      </div>
+
+      <?php if( $filter->showClearButton() ) { ?>
+        <div class="text-center half-m">
+          <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 js-clear-filters'))?>
+        </div>
+      <?php } ?>
+    </div>
+  <?php } ?>
+
+  <?php foreach($filter->getElements() as $element) { ?>
+    <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+      <?php $this->renderPartial('filter/_filter_color', array('element' => $element) )?>
+    <?php } else {?>
+      <?php $this->renderPartial('filter/_filter_element', array('element' => $element))?>
+    <?php } ?>
+  <?php } ?>
+
+  <?php echo $filter->render->end()?>
+<?php }?>
+
+<?php /* if( isset($filter) ) { ?>
 
 <div class="filters" id="left-filter">
   <div class="filters--caption">Отобрать <span>вино</span></div>
 
   <?php echo $filter->render->begin() ?>
-  <?php //$filter->render->registerOnChangeScript(true, 'product_list')?>
-  <?php //$filter->render->registerRemoveElementsScript()?>
-
-  <?php /* if( $items = $filter->getSelectedItems() ) { ?>
-    <div class="filter-caption bb m10">Вы выбрали</div>
-    <div class="m20 filter-block-body selected-filters-block">
-      <?php foreach($items as $item) { ?>
-        <div class="m15 nofloat selected-filter">
-          <?php if( !$item->isDisabled() ) { ?>
-            <?php $item->renderRemoveButton('')?>
-          <?php } ?>
-          <span><?php echo $item->label?></span>
-        </div>
-      <?php } ?>
-    </div>
-  <?php } */ ?>
 
   <div class="filters--group">
     <div class="filters--clear-btn js-reset-filters">
@@ -254,34 +277,8 @@
     </div>
   </div>
 
-  <?php /* if( isset($filter->elements[ProductFilterBehavior::FILTER_PRICE]) ) { ?>
-    <div class="filters--group">
-      <?php $this->renderPartial('filter/_filter_price', array('element' => $filter->elements[ProductFilterBehavior::FILTER_PRICE]))?>
-    </div>
-  <?php } */ ?>
-
-  <?php /* if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) ) { ?>
-    <div class="filters--group">
-      <?php $this->renderPartial('filter/_filter_color', array('element' => $color) )?>
-    </div>
-  <?php } */ ?>
-
-  <?php /* foreach($filter->getElements(true, array(ProductFilterBehavior::FILTER_COLOR, ProductFilterBehavior::FILTER_PRICE)) as $element) { ?>
-    <?php echo CHtml::openTag('div', $element->htmlOptions)?>
-    <div class="s19 uppercase m10"><?php echo $element->label?></div>
-    <fieldset>
-    <?php foreach($element->getItems() as $item) { ?>
-      <div class="checkbox-field">
-        <?php $item->render()?>
-        <span class="amount">(<?php echo $item->amount?>)</span>
-      </div>
-    <?php } ?>
-    </fieldset>
-    <?php echo CHtml::closeTag('div')?>
-  <?php } */ ?>
-
   <?php echo $filter->render->end()?>
 
 </div>
 
-<?php } ?>
+<?php } */?>

@@ -2,14 +2,18 @@
 /*   -=========== Basket ===========-   */
 
 .basket--group {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 70px;
+  @media $not-small-handheld {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 70px;
+  }
 }
 
-.basket--content {
-  width: calc(100% - 415px);
+@media $not-small-handheld {
+  .basket--content {
+    width: calc(100% - 415px);
+  }
 }
 
 .basket--header {
@@ -26,14 +30,42 @@
   background: $almost-white;
   font-size: 1.5rem;
   font-weight: $medium;
-  line-height: 1.2
+  line-height: 1.2;
   text-transform: uppercase;
+
+  @media $medium-res {
+    font-size: 1.3rem;
+  }
+
+  @media $notebook {
+    font-size: 1rem;
+  }
+
+  @media $small-notebook {
+    font-size: 1rem;
+  }
+
+  @media $handheld {
+    font-size: 1rem;
+  }
 
   a, span {
     display: block;
     color: $black;
     padding: 0 40px 0 30px;
     line-height: 51px;
+
+    @media $notebook {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    @media $handheld {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      line-height: 1.5;
+    }
   }
 
   a {
@@ -177,6 +209,10 @@
   background: $beige;
   padding: 15px 35px 25px;
 
+  @media $small-handheld {
+    width: calc(50% - 15px);
+    margin-bottom: 30px;
+  }
 }
 
 .basket-aside-wrapper {
@@ -195,6 +231,11 @@
       position: absolute;
       right: 0;
     }
+  }
+
+  @media $small-handheld {
+    display: flex;
+    justify-content: flex-end;
   }
 }
 
@@ -246,6 +287,19 @@
   display: flex;
   justify-content: space-around;
   align-items: center;
+
+  @media $small-handheld {
+    width: 50%;
+    flex-wrap: wrap;
+  }
+}
+
+.basket--bonuses {
+  margin-left: 20px;
+
+  @media $small-handheld {
+    margin-top: 50px;
+  }
 }
 
 .discount-form {

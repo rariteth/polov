@@ -479,6 +479,8 @@
   // ------------------
 
   $('.js-basket-aside').each(function() {
+    if ( !IS_DESKTOP_WIDTH() ) return;
+
     var $aside = $(this),
         asideOffset = $aside.offset().top;
 

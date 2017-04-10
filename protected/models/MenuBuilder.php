@@ -244,7 +244,7 @@ class MenuBuilder extends BaseMenuBuilder
     return array(
       'label' => $item['section_name'],
       'position' => $item['section_position'],
-      'url' => array('product/section', 'partition' => $item['partition_url'], 'section' => $item['section_url']),
+      'url' => array('product/section', 'section' => $item['section_url']),
       'items' => array(),
     );
   }
@@ -253,7 +253,7 @@ class MenuBuilder extends BaseMenuBuilder
   {
     return array(
       'label' => $item['category_name'],
-      'url' => array('product/category', 'partition' => $item['partition_url'], 'category' => $item['category_url']),
+      'url' => array('product/category', 'category' => $item['category_url']),
       'items' => array(),
     );
   }
@@ -263,7 +263,7 @@ class MenuBuilder extends BaseMenuBuilder
     return array(
       'label' => $item['section_name'],
       'position' => $item['section_position'],
-      'url' => array('product/sectionCategory', 'partition' => $item['partition_url'], 'category' => $item['category_url'], 'section' => $item['section_url']),
+      'url' => array('product/sectionCategory', 'category' => $item['category_url'], 'section' => $item['section_url']),
       'items' => array(),
     );
   }
@@ -273,7 +273,7 @@ class MenuBuilder extends BaseMenuBuilder
     return array(
       'label' => $item['type_name'],
       'position' => $item['type_position'],
-      'url' => array('product/typeCategory', 'partition' => $item['partition_url'], 'category' => $item['category_url'], 'type' => $item['type_url']),
+      'url' => array('product/typeCategory', 'category' => $item['category_url'], 'type' => $item['type_url']),
       'icon' => $this->buildImage($item['type_icon']),
       'items' => array(),
     );
@@ -284,19 +284,11 @@ class MenuBuilder extends BaseMenuBuilder
     return array(
       'label' => $item['type_name'],
       'position' => $item['type_position'],
-      'url' => array('product/type', 'partition' => $item['partition_url'], 'type' => $item['type_url']),
+      'url' => array('product/type', 'type' => $item['type_url']),
       'img' => $this->buildImage($item['type_img']),
       'icon' => $this->buildImage($item['type_icon']),
       'type_frame' => $item['type_frame']
     );
   }
 
-  private function buildCollectionItem($item)
-  {
-    return array(
-      'label' => $item['collection_name'],
-      'position' => $item['collection_position'],
-      'url' => array('product/collection', 'partition' => $item['partition_url'], 'collection' => $item['collection_url']),
-    );
-  }
 }

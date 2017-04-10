@@ -19,6 +19,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $articul
  * @property string $price
  * @property string $price_old
+ * @property string $volume_id
  * @property string $notice
  * @property string $content
  * @property integer $gift
@@ -40,7 +41,6 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $found_cheaper
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
- * @mixin BGiftsStatusBehavior
  * @mixin BFacetedSearchBehavior
  */
 class BProduct extends BActiveRecord
@@ -154,13 +154,16 @@ class BProduct extends BActiveRecord
       'assignment' => array(self::HAS_MANY, 'BProductAssignment', 'product_id'),
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="bproduct"'),
       'products' => array(self::HAS_MANY, 'BProduct', 'dst_id', 'on' => 'dst="product"', 'through' => 'associations'),
-      'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
+      //'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
-      'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
+      //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
       'year' => array(self::HAS_ONE, 'BProductYear', 'year_id', 'through' => 'assignment'),
-      'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
+      'country' => array(self::HAS_ONE, 'BProductYear', 'country_id', 'through' => 'assignment'),
+      'region' => array(self::HAS_ONE, 'BProductYear', 'region_id', 'through' => 'assignment'),
+      'district' => array(self::HAS_ONE, 'BProductYear', 'district_id', 'through' => 'assignment'),
+      //'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }
 
@@ -201,6 +204,8 @@ class BProduct extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'partition_id' => 'Основной раздел',
+      'region_id' => 'Регион',
+      'district_id' => 'Район',
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',
@@ -211,7 +216,8 @@ class BProduct extends BActiveRecord
       'rating' => 'Рейтинг',
       'video' => 'Видео',
       'model' => 'Модель',
-      'videos' => 'Видео'
+      'videos' => 'Видео',
+      'volume_id' => 'Объем'
     ));
   }
 

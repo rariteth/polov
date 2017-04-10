@@ -29,6 +29,8 @@ class CsvImportConfig extends AbstractImportConfig
     $writerConfig = new ProductWriterConfig();
     $writerConfig->setAssignmentStructure(array(
       'type_id' => 'section_id',
+      'region_id' => 'country_id',
+      'district_id' => 'region_id',
     ));
 
     $writerConfig->setUniqueAttribute('id');

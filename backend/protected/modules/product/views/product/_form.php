@@ -27,7 +27,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php //echo $form->textFieldRow($model, 'rating', array('class' => 'span1')); ?>
+  <?php echo $form->textFieldRow($model, 'rating', array('class' => 'span1')); ?>
+
+  <?php echo $form->textFieldRow($model, 'amount_marks', array('class' => 'span1')); ?>
 
   <?php //echo $form->textFieldRow($model, 'model'); ?>
 
@@ -43,19 +45,19 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'sync_id'); ?>
 
-  <?php echo $form->textFieldRow($model, 'video'); ?>
-
-  <?php echo $form->textFieldRow($model, 'unit'); ?>
+  <?php //echo $form->textFieldRow($model, 'unit'); ?>
 
   <?php //*************************************************** ?>
-
-  <?php //echo $form->dependedInputsChainRow($model, array('partition_id', 'section_id', 'type_id', 'collection_id')); ?>
 
   <?php echo $form->dependedInputsChainRow($model, ['section_id', 'type_id']); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 
+  <?php echo $form->dependedInputsChainRow($model, ['country_id', 'region_id', 'district_id']); ?>
+
   <?php echo $form->dropDownListDefaultRow($model, 'year_id', BProductYear::listData()); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'volume_id', BProductVolume::listData()); ?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
@@ -65,7 +67,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>
 
-  <?php echo $form->relatedItemsRow($model, 'videos',  [
+  <?php /*echo $form->relatedItemsRow($model, 'videos',  [
     'position' => ['class' => 'span1'],
     'type' => [
       'tag' => 'dropdownlist',
@@ -77,7 +79,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
       'class' => 'span2'
     ],
     'video',
-  ]) ?>
+  ])*/ ?>
+
+  <?php echo $form->textFieldRow($model, 'video'); ?>
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
@@ -89,7 +93,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php if( $model->asa('parameterGridBehavior') ) $form->widget('parameterGrid.ParameterGridWidget', array('model' => $model));?>
 
-  <?php $this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Предложения'))?>
+  <?php //$this->widget('offer.OfferWidget', array('model' => $model, 'header' => 'Предложения'))?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
 

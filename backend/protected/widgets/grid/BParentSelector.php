@@ -27,7 +27,6 @@ class BParentSelector extends BDataColumn
   {
     parent::init();
 
-    if( $model = Arr::reset( $this->grid->dataProvider->getData()) )
-      $this->filter = $model->getParentListData();
+    $this->filter = $this->grid->dataProvider->model->getParentListData();
   }
 }

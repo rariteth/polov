@@ -98,6 +98,14 @@
           <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
         </div>
       </aside>
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+          $(function() {
+            if ( WINDOW_WIDTH > PORTRAIT_TABLET_WIDTH || WINDOW_WIDTH <= SMALL_MOBILE_WIDTH ) return;
+            $('.basket--aside').css('margin-top', -$('.basket--footer').height());
+          });
+        });
+      </script>
     </div>
   </div>
 </div>

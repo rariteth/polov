@@ -17,7 +17,7 @@ class FListViewPageSize extends CWidget
 
   public $inputCssClass = 'js-page-size-widget';
 
-  public $template = '{label}&nbsp;{input}';
+  public $template = '{label}{input}';
 
   /**
    * @var string $defaultItem Первый элемент списка вместо label

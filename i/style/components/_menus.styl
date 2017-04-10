@@ -699,6 +699,7 @@
 .pager {
   @extend .menu, .inline-menu;
   font-size: 0;
+  white-space: nowrap;
 
   li {
     vertical-align: middle;
@@ -711,6 +712,10 @@
     font-size: 1.7rem;
     text-align: center;
     border-bottom: 4px solid #999;
+
+    @media $tablet {
+      width: 32px;
+    }
   }
 
   .page.selected a, .page a:hover {

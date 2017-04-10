@@ -479,6 +479,8 @@
   // ------------------
 
   $('.js-basket-aside').each(function() {
+    if ( !IS_DESKTOP_WIDTH() ) return;
+
     var $aside = $(this),
         asideOffset = $aside.offset().top;
 
@@ -491,6 +493,16 @@
         $aside.removeClass('is-fixed');
       }
     });
+  });
+
+
+  // Mobile spoilers
+  // ---------------
+
+  $('.js-mobile-spoiler-anchor').click(function() {
+    if ( !IS_MOBILE_WIDTH() ) return;
+
+    $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed');
   });
 
 })();

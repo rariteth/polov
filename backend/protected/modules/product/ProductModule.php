@@ -21,7 +21,21 @@ class ProductModule extends BModule
   {
     return [
       'type' => 'section',
-      'collection' => 'category'
+      'region' => 'country',
+      'district' => 'region'
+    ];
+  }
+
+  /**
+   * 'структурный тип' => 'Название родительского раздела'
+   * @return array
+   */
+  public function getStructureLabels()
+  {
+    return [
+      'type' => 'Тип',
+      'region' => 'Страна',
+      'district' => 'Регион'
     ];
   }
 

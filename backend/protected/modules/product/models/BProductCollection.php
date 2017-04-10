@@ -42,13 +42,6 @@ class BProductCollection extends BProductStructure
     );
   }
 
-  public function attributeLabels()
-  {
-    return CMap::mergeArray(parent::attributeLabels(), array(
-      'parentId' => 'Тип',
-    ));
-  }
-
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('t.visible', $this->visible);

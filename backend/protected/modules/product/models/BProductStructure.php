@@ -11,7 +11,7 @@
  * @property integer $id
  * @property integer $visible
  */
-class BProductStructure extends BActiveRecord
+abstract class BProductStructure extends BActiveRecord
 {
   protected $assignmentClass = 'BProductAssignment';
 
@@ -75,6 +75,16 @@ class BProductStructure extends BActiveRecord
     !empty($this->visible) ? $this->setVisible($pk) : $this->unsetVisible($pk);
   }
 
+  public function attributeLabels()
+  {
+    $labels = parent::attributeLabels();
+
+    $structureLabels = $this->getProductModule()->getStructureLabels();
+    $labels['parentId'] = Arr::get($structureLabels, self::getRelationName(get_class($this)), '[Не определено]');
+
+    return $labels;
+  }
+
   protected function beforeSave()
   {
     $model = $this->findByPk($this->getPrimaryKey());
@@ -106,11 +116,7 @@ class BProductStructure extends BActiveRecord
 
   protected function attachStructureBehavior()
   {
-    /**
-     * @var $module ProductModule
-     */
-    $module = Yii::app()->getModule('product');
-    $structureDeclaration = $module->getStructureDeclaration();
+    $structureDeclaration = $this->getProductModule()->getStructureDeclaration();
 
     $child = AssignmentHelper::modelToType(BApplication::cutClassPrefix(get_class($this)));
 
@@ -131,6 +137,17 @@ class BProductStructure extends BActiveRecord
       return $behavior->getParentId();
 
     return null;
+  }
+
+  /**
+   * @return ProductModule
+   */
+  protected function getProductModule()
+  {
+    /**
+     * @var $module ProductModule
+     */
+    return Yii::app()->getModule('product');
   }
 
   /**

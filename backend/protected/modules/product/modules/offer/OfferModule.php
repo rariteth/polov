@@ -9,7 +9,7 @@ Yii::import('backend.modules.product.ProductModule');
 
 class OfferModule extends ProductModule
 {
-  public $enabled = true;
+  public $enabled = false;
 
   public $defaultController = 'BOffer';
 }

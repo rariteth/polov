@@ -13,7 +13,6 @@ $this->widget('BGridView', array(
     array('name' => 'sync_id', 'class' => 'OnFlyEditField', 'filter' => false, 'htmlOptions' => ['class' => 'span4']),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
-    array('name' => 'parentId', 'value' => '$data->parent ? $data->parent->name : null', 'filter' => $model->getParentListData()),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

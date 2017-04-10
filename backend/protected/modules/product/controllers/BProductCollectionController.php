@@ -8,6 +8,8 @@
  */
 class BProductCollectionController extends BController
 {
+  public $enabled = false;
+
   public $position = 35;
 
   public $name = 'Коллекции';

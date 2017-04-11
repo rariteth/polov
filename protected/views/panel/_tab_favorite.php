@@ -9,7 +9,7 @@
       $this->widget('FListView', array(
         'id' => 'list-view-favorite-panel',
         'htmlOptions' => array('class' => 'carousel-container js-carousel-container'),
-        'dataProvider' => new FArrayDataProvider($this->favorite, array('pagination' => false)),
+        'dataProvider' => new FArrayDataProvider($this->favorite->collection, array('pagination' => false)),
         'itemsTagName' => 'ul',
         'itemsCssClass' => 'carousel',
         'itemView' =>  '/panel/_item',
@@ -30,7 +30,7 @@
       <span class="s18">В избранном <?php echo $this->favorite->countAmount()?> <?php echo Utils::plural($this->favorite->countAmount(), 'товар,товара,товаров')?> на сумму <?php echo PriceHelper::price($this->favorite->getSumTotal(), ' руб.')?></span>
     </div>
     <div class="fr">
-      <?php echo $this->favorite->ajaxUpdate('header-basket-block')->buttonMergeWithBasket('Добавить все в заказ', array('class' => 'btn to-order-btn golden-btn h32-btn s15 bb'))?>
+      <?php echo $this->favorite->ui->ajaxUpdate('header-basket-block')->buttonMergeWithBasket('Добавить все в заказ', array('class' => 'btn to-order-btn golden-btn h32-btn s15 bb'))?>
     </div>
   </div>
 </div>

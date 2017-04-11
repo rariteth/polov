@@ -23,6 +23,8 @@
  */
 class ProductSection extends FActiveRecord
 {
+  const VINE_ID = 1;
+
   public function behaviors()
   {
     return array(

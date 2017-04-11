@@ -7,6 +7,51 @@
  */
 class MenuBuilder extends BaseMenuBuilder
 {
+  public function getTopMenu()
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = $this->getSectionMenu();
+
+    $menu[ProductSection::VINE_ID] = array_merge($menu[ProductSection::VINE_ID], ['itemOptions' => ['class' => 'has-dropdown'], 'template' => '{menu} '.VineHelper::getVineSubmenu()]);
+
+    $menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары'];
+    $menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой'];
+
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  /**
+   * @return array
+   */
+  public function getSectionMenu()
+  {
+    $key = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = array();
+    $assignments = $this->getAssignments();
+
+    foreach($assignments as $item)
+    {
+      if( !empty($item['section_id']) && !isset($menu[$item['section_id']]) )
+      {
+        $menu[$item['section_id']] = $this->buildSectionItem($item);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+
   /**
    * @return array
    */

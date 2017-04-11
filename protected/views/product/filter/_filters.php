@@ -21,16 +21,18 @@
     <?php if( $items = $filter->getSelectedItems() ) { ?>
       <div class="box">
         <h4>Ваш выбор:</h4>
-        <div class="product-chosen">
+
+        <div class="filters--group">
           <?php foreach($items as $item) { ?>
-            <div class="input-group input-group-small m5">
-              <input type="text" class="form-control form-control-small" value="<?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?>" disabled>
+            <div class="filters--clear-btn js-reset-filters">
+              <a href="#"><?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?></a>
+            </div>
+
               <?php if( !($item instanceof FilterElementItemSelected) ) { ?>
                 <div class="input-group-addon input-group-addon-small">
                   <?php $item->renderRemoveButton('', ['class' => 'icon icon-close'])?>
                 </div>
               <?php } ?>
-            </div>
           <?php } ?>
         </div>
 

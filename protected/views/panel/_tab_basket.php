@@ -9,7 +9,7 @@
       $this->widget('FListView', array(
         'id' => 'list-view-basket-panel',
         'htmlOptions' => array('class' => 'carousel-container js-carousel-container'),
-        'dataProvider' => new FArrayDataProvider($this->basket, array('pagination' => false)),
+        'dataProvider' => new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
         'itemsTagName' => 'ul',
         'itemsCssClass' => 'carousel',
         'itemView' =>  '/panel/_item',

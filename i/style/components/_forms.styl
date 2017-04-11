@@ -67,13 +67,23 @@ textarea {
 
 .form .radio-item {
   margin-top: 20px;
-  white-space: nowrap;
+
+  @media $not-small-mobile {
+    white-space: nowrap;
+  }
 
   img {
-    margin-top: -30px;
-    margin-bottom: -30px;
     margin-left: 25px;
     vertical-align: middle;
+
+    @media $not-small-mobile {
+      margin-top: -30px;
+      margin-bottom: -30px;
+    }
+
+    @media $small-mobile {
+      margin-bottom: 10px;
+    }
   }
 }
 
@@ -159,11 +169,18 @@ $label-width = 160px;
   }
 
   .two-columns-form & {
-    float: left;
-    width: $label-width;
     font-size: 1.4rem;
     line-height: 1.2;
-    margin-top: 1.25em;
+
+    @media $not-small-mobile {
+      float: left;
+      width: $label-width;
+      margin-top: 1.25em;
+    }
+
+    @media $small-mobile {
+      text-align: center;
+    }
   }
 }
 
@@ -171,8 +188,10 @@ $label-width = 160px;
   position: relative;
 
   .two-columns-form & {
-    float: right;
-    width: 'calc(100% - %s)' % ($label-width + 15px);
+    @media $not-small-mobile {
+      float: right;
+      width: 'calc(100% - %s)' % ($label-width + 15px);
+    }
   }
 
   .errorMessage {
@@ -204,7 +223,9 @@ $label-width = 160px;
 .form-submit {
   text-align: center;
 
-  .two-columns-form & {
-    float: right;
+  @media $not-small-mobile {
+    .two-columns-form & {
+      float: right;
+    }
   }
 }

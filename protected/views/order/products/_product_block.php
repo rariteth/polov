@@ -21,6 +21,7 @@
   </td>
   <td class="basket-product--price">
     <?php echo PriceHelper::price($data->getPrice())?>
+    <span class="s10 only-mobile">руб.</span>
   </td>
   <td class="basket-product--amount">
     <div class="spinner js-spinner">
@@ -33,6 +34,7 @@
   <td class="basket-product--sum">
     <div class="relative">
       <?php echo PriceHelper::price($data->getPrice())?>
+      <span class="s10 only-mobile">руб.</span>
       <div class="basket-product--bonuses">
         +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
       </div>

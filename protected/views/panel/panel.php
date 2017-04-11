@@ -7,7 +7,6 @@
 $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
      if( action == 'add' )
      {
-       debugger;
        image = element.closest('.product, .product-card, .full-view-container').find('.animate-image');
        $('#js-argilla-panel')['argillaPanel']('animate', image, 'right');
      }

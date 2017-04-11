@@ -26,6 +26,8 @@
             <span>Заказ оформлен</span>
           </li>
         </ul>
+
+        <a href="<?php echo $this->createUrl('order/secondStep')?>" class="only-mobile">Перейти на следующий шаг</a>
       </div>
 
       <?php

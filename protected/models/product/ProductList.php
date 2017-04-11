@@ -42,7 +42,7 @@ class ProductList extends BaseList
 
     $prefix = $this->getTablePrefix();
     $this->parametersCriteria = new CDbCriteria();
-    $this->parametersCriteria->addColumnCondition(array($prefix.'.section' => 1, $prefix.'.section_list' => 1, $prefix.'.key' => ProductParameter::BASKET_KEY), 'OR');
+    $this->parametersCriteria->addColumnCondition([$prefix.'.system' => 1]);
 
     $this->setOrder();
   }

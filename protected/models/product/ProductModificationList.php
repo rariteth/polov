@@ -25,7 +25,7 @@ class ProductModificationList extends ProductList
 
     $prefix = $this->getTablePrefix();
     $this->parametersCriteria = new CDbCriteria();
-    $this->parametersCriteria->addColumnCondition(array($prefix.'.section' => 1, $prefix.'.section_list' => 1, $prefix.'.key' => ProductParameter::BASKET_KEY), 'OR');
+    $this->parametersCriteria->addColumnCondition(array($prefix.'.section' => 1, $prefix.'.section_list' => 1, $prefix.'.system' => 1), 'OR');
   }
 
   protected function afterFetchData($event)

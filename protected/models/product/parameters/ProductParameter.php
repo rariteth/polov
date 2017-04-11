@@ -5,21 +5,16 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product
- *
  * @property int $param_id
  * @property int $product_id
  * @property int $variant_id
  * @property string $value
- *
  * @method static ProductParameter model(string $class = __CLASS__)
- *
  * @property ProductParameterName $parameterName
  * @property ProductParameterVariant $variant
  */
 class ProductParameter extends FActiveRecord
 {
-  const BASKET_KEY = 'basket';
-
   public function tableName()
   {
     return '{{product_param}}';
@@ -79,7 +74,7 @@ class ProductParameter extends FActiveRecord
     foreach($parameterNames as $name)
     {
       $productIds[] = $name->productId;
-      $paramIds[]   = $name->id;
+      $paramIds[] = $name->id;
     }
 
     return array(array_unique($productIds), array_unique($paramIds));

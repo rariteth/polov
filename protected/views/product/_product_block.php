@@ -5,7 +5,7 @@
  */
 ?>
 <div class="product">
-  <?php if( !empty($data->rating) ) {?>
+  <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
     <div class="product--rating"><?php echo $data->rating;?></div>
   <?php }?>
 
@@ -61,12 +61,5 @@
   <div class="product--buttons">
     <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
     <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-  </div>
-
-  <div class="product--tags">
-    <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-    <a href="" class="tag js-ajax-overlay">ST 92</a>
-    <a href="" class="tag js-ajax-overlay">RP 90</a>
-    <a href="" class="tag js-ajax-overlay">Ещё</a>
   </div>
 </div>

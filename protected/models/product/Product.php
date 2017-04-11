@@ -18,6 +18,7 @@ Yii::import('frontend.models.product.components.OfferSorter');
  * @property integer $position
  * @property string $url
  * @property string $name
+ * @property string $alt_name
  * @property string $articul
  * @property string $currency_id
  * @property string $notice
@@ -41,9 +42,12 @@ Yii::import('frontend.models.product.components.OfferSorter');
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
- * @property ProductCollection $collection
  * @property ProductCategory $category
  * @property ProductYear $year
+ * @property ProductCountry $country
+ * @property ProductRegion $region
+ * @property ProductDistrict $district
+ *
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
  * @property News[] $reviews
@@ -93,13 +97,17 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     return array(
       'assignment' => array(self::HAS_ONE, 'ProductAssignment', 'product_id', 'alias' => 'a'),
-      'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
+      //'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
-      'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
+      'country' => array(self::HAS_ONE, 'ProductCountry', array('country_id' => 'id'), 'through' => 'assignment'),
+      'region' => array(self::HAS_ONE, 'ProductRegion', array('region_id' => 'id'), 'through' => 'assignment'),
+      'district' => array(self::HAS_ONE, 'ProductDistrict', array('district_id' => 'id'), 'through' => 'assignment'),
+      'year' => array(self::HAS_ONE, 'ProductYear', array('year_id' => 'id'), 'through' => 'assignment'),
+      //'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
-      'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
+      //'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
     );
   }
 

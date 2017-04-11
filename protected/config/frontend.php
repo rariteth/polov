@@ -30,7 +30,9 @@ return array_merge_recursive(array(
     'frontend.models.contact.*',
     'frontend.models.menu.*',
     'frontend.models.product.*',
+    'frontend.models.product.*',
     'frontend.models.product.behaviors.*',
+    'frontend.models.product.parameters.*',
     'frontend.models.product.filter.*',
     'frontend.models.product.filter.elements.*',
     'frontend.models.product.filter.items.*',
@@ -184,11 +186,11 @@ return array_merge_recursive(array(
     ]
   ),
 
-  'controllerMap' => array(
+/*  'controllerMap' => array(
     'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
     'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
-  ),
+  ),*/
 
   'params' => array(
     'mode' => 'frontend',

@@ -11,36 +11,26 @@
 
     <?php echo $filter->render->begin() ?>
 
-    <div class="filters--group">
-      <div class="filters--clear-btn js-reset-filters">
-        <a href="#">Сбросить все фильтры</a>
+    <?php if( $filter->showClearButton() ) { ?>
+      <div class="filters--group">
+        <div class="filters--clear-btn">
+          <?php echo $filter->render->renderClearFilterButton('Сбросить все фильтры');?>
+        </div>
       </div>
-    </div>
-
+    <?php } ?>
 
     <?php if( $items = $filter->getSelectedItems() ) { ?>
       <div class="box">
         <h4>Ваш выбор:</h4>
-
         <div class="filters--group">
           <?php foreach($items as $item) { ?>
-            <div class="filters--clear-btn js-reset-filters">
-              <a href="#"><?php echo CHtml::encode((isset($item->parent) ? $item->parent->label.': ' : '').'  '.($item->label))?></a>
-            </div>
-
-              <?php if( !($item instanceof FilterElementItemSelected) ) { ?>
-                <div class="input-group-addon input-group-addon-small">
-                  <?php $item->renderRemoveButton('', ['class' => 'icon icon-close'])?>
-                </div>
-              <?php } ?>
+            <?php if( $item instanceof FilterElementItemSelected ) { ?>
+              <div><?php echo $item->label?></div>
+            <?php } else {?>
+              <div class="filters--clear-btn"><?php $item->renderRemoveButton($item->label, ['class' => 'icon icon-close'])?></div>
+            <?php }?>
           <?php } ?>
         </div>
-
-        <?php if( $filter->showClearButton() ) { ?>
-          <div class="text-center half-m">
-            <?php $filter->render->renderClearFilterButton('Очистить выбор', array('class' => 'btn gray-contour-btn h33btn p30btn s14 js-clear-filters'))?>
-          </div>
-        <?php } ?>
       </div>
     <?php } ?>
 

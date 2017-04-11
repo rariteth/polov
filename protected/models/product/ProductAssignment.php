@@ -26,8 +26,10 @@ class ProductAssignment extends FActiveRecord
       'section' => array(self::BELONGS_TO, 'ProductSection', 'section_id'),
       'type' => array(self::BELONGS_TO, 'ProductType', 'type_id'),
       'category' => array(self::BELONGS_TO, 'ProductCategory', 'category_id'),
-      'collection' => array(self::BELONGS_TO, 'ProductCollection', 'collection_id'),
+      //'collection' => array(self::BELONGS_TO, 'ProductCollection', 'collection_id'),
       'year' => array(self::BELONGS_TO, 'ProductYear', 'year_id'),
+      'country' => array(self::BELONGS_TO, 'ProductCountry', 'country_id'),
+      //'country' => array(self::BELONGS_TO, 'ProductCountry', 'country_id'),
     );
   }
 
@@ -104,8 +106,8 @@ class ProductAssignment extends FActiveRecord
       'section.name AS section_name, section.url AS section_url, section.position AS section_position',
       'type.name AS type_name, type.url AS type_url, type.position AS type_position, type.icon AS type_icon, type.icon_frame AS type_frame, type.img AS type_img',
       'category.name AS category_name, category.url AS category_url',
-      'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
-      'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
+      //'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
+      //'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
       'year.name AS year_name'
     );
 
@@ -118,8 +120,8 @@ class ProductAssignment extends FActiveRecord
       'section' => ProductSection::table(),
       'type' => ProductType::table(),
       'category' => ProductCategory::table(),
-      'collection' => ProductCollection::table(),
-      'partition' => ProductPartition::table(),
+      //'collection' => ProductCollection::table(),
+      //'partition' => ProductPartition::table(),
       'product' => Product::table(),
       'year' => ProductYear::table()
     );

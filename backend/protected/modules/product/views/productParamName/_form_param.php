@@ -35,3 +35,5 @@
 <?php echo $form->checkBoxRow($model, 'section_list');?>
 
 <?php echo $form->checkBoxRow($model, 'selection');?>
+
+<?php echo $form->checkBoxRow($model, 'system');?>

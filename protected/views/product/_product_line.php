@@ -17,28 +17,22 @@
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
 
-      <div class="product--sort">
-        "Эль Кастро де Вальтуилле" Ховен, 2015
-      </div>
+      <?php if( $data->alt_name ) {?>
+        <div class="product--sort">
+          <?php echo $data->alt_name;?>
+        </div>
+      <?php }?>
     </div>
     <div class="product--params">
-      <dl class="param">
-        <dt class="product--param-name">Рейтинги критиков</dt>
-        <dd class="product--param-value">
-          <div class="product--tags">
-            <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-            <a href="" class="tag js-ajax-overlay">ST 92</a>
-            <a href="" class="tag js-ajax-overlay">RP 90</a>
-            <a href="" class="tag js-ajax-overlay">Ещё</a>
-          </div>
-        </dd>
-      </dl>
-      <dl class="param">
-        <dt class="product--param-name">Рейтинги критиков</dt>
-        <dd class="product--param-value">
-          <div class="product--rating">9.6</div>
-        </dd>
-      </dl>
+      <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Рейтинги критиков</dt>
+          <dd class="product--param-value">
+            <div class="product--rating"><?php echo $data->rating;?></div>
+          </dd>
+        </dl>
+      <?php }?>
+
       <dl class="param">
         <dt class="product--param-name">Объем</dt>
         <dd class="product--param-value">
@@ -91,7 +85,9 @@
 
   <div class="product--third-column">
     <div class="product--article"><?php echo $data->articul?></div>
-    <div class="product--availability is-avail">В наличии</div>
+    <?php if( $data->dump ) {?>
+      <div class="product--availability is-avail">В наличии</div>
+    <?php }?>
     <div class="product--price">
       <div class="product-price--label">
         Цена
@@ -106,9 +102,11 @@
         руб.
       </div>
     </div>
+    <?php /*
     <div class="product--bonuses">
       +660 бонусов <a href="#" class="product--hint js-ajax-overlay"></a>
     </div>
+    */?>
     <div class="product--buttons">
       <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
       <a href="#callback-popup" class="product--fast-order-link js-overlay">Купить в 1 клик</a>

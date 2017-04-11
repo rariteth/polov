@@ -98,7 +98,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old', 'numerical'),
+      array('price, price_old, rating', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {

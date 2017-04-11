@@ -170,6 +170,11 @@ class BaseList extends CComponent
     return $this->filteredCriteria;
   }
 
+  public function getTablePrefix()
+  {
+    return 't';
+  }
+
   /**
    * Возвращает раздельный массив join'ов
    * @param $sql
@@ -361,11 +366,6 @@ class BaseList extends CComponent
   protected function getModelName()
   {
     return str_replace('List', '', get_class($this));
-  }
-
-  protected function getTablePrefix()
-  {
-    return 't';
   }
 
   /**

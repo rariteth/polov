@@ -46,8 +46,8 @@ class ProductParametersBehavior extends CModelBehavior
       if( $criteria === null )
       {
         $criteria = new CDbCriteria();
-        $criteria->compare('t.product', '1');
-        $criteria->compare('t.key', ProductParameter::BASKET_KEY, false, 'OR');
+        $criteria->compare('t.product', 1);
+        $criteria->compare('t.system', 1, false, 'OR');
       }
       $criteria->addInCondition('t.id', $this->getCurrentProductParameterNameIds());
 
@@ -130,7 +130,7 @@ class ProductParametersBehavior extends CModelBehavior
    */
   public function getParametersCard()
   {
-    return $this->getParametersByAttributes(array('product' => 1), false, true, array('product_features'));
+    return $this->getParametersByAttributes(array('product' => 1), false, true, array('rating'));
   }
 
   /**
@@ -147,14 +147,6 @@ class ProductParametersBehavior extends CModelBehavior
   public function getParametersTablet()
   {
     return $this->getParametersByAttributes(array('section' => 1));
-  }
-
-  /**
-   * @return ProductParameterName|null
-   */
-  public function getParametersBasket()
-  {
-    return $this->getParametersByKeys(array(ProductParameter::BASKET_KEY));
   }
 
   /**
@@ -182,8 +174,6 @@ class ProductParametersBehavior extends CModelBehavior
 
     return $subgroup;
   }
-
-
 
   private function getCurrentProductParameterNameIds()
   {

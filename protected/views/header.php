@@ -94,9 +94,7 @@
 
       <div class="header--col">
         <div class="header--row not-mobile">
-          <div class="header--fav-link">
-            Избранное <span class="counter">(0)</span>
-          </div>
+          <?php $this->renderPartial('/_favorite_header');?>
         </div>
 
         <div class="header--row">

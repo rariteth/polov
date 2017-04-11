@@ -7,6 +7,35 @@
  */
 class VineHelper
 {
+  public static function getParameterRegion(Product $product)
+  {
+    $region = [];
+
+    if( !empty($product->country) )
+      $region[] = $product->country->name;
+
+    if( !empty($product->region) )
+      $region[] = $product->region->name;
+
+    if( !empty($product->district) )
+      $region[] = $product->district->name;
+
+    return implode(', ', $region);
+  }
+
+  public static function getRatingCritics(Product $product)
+  {
+    $rating = [];
+
+    if( $ratingParameter = $product->getParameterByKey('rating') )
+    {
+      foreach($ratingParameter->values as $value)
+        $rating[] = strtr($value, ['_' => ' ']);
+    }
+
+    return $rating;
+  }
+
   public static function getVineSubmenu()
   {
     return '      <div class="dropdown-wrapper">

@@ -7,7 +7,6 @@
  * @package frontend.coomponents
  */
 Yii::import('frontend.components.metatag.MetaTagCommand');
-Yii::import('frontend.components.metatag.MetaTagCommand');
 /**
  * Class Meta
  * @property string $header

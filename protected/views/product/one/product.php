@@ -6,7 +6,7 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var FActiveDataProvider $colorsDataProvider
  * @var array $_data_
- * @var Product $product
+ * @var Product $model
  */
 ?>
 
@@ -27,118 +27,9 @@
 
         <div class="js-mobile-spoiler-body">
           <div class="product-card--sort">
-            "Эль Кастро де Вальтуилле" Ховен, 2015
+            <?php echo $model->alt_name;?>
           </div>
-
-          <div class="product-card--params">
-            <dl class="param">
-              <dt class="product--param-name">Рейтинги критиков</dt>
-              <dd class="product--param-value">
-                <div class="product--tags">
-                  <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-                  <a href="" class="tag js-ajax-overlay">ST 92</a>
-                  <a href="" class="tag js-ajax-overlay">RP 90</a>
-                  <a href="" class="tag js-ajax-overlay">Ещё</a>
-                </div>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Рейтинги критиков</dt>
-              <dd class="product--param-value">
-                <div class="product--rating">9.6</div>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Вино:</dt>
-              <dd class="product--param-value">
-                <a href="#">Красное, Сухое</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Регион:</dt>
-              <dd class="product--param-value">
-                <a href="#">Франция. Бургундия, Шабли</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Производитель:</dt>
-              <dd class="product--param-value">
-                <a href="#">Domaine du Chardannay</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Бренд:</dt>
-              <dd class="product--param-value">
-                <a href="#">Aine</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Крепость:</dt>
-              <dd class="product--param-value">
-                <a href="#">14%</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Сорт винограда:</dt>
-              <dd class="product--param-value">
-                <a href="#">Гренаш/Гарнача: 60%, Сира: 40%</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Глубина цвета:</dt>
-              <dd class="product--param-value">
-                <a href="#">темное</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Температура сервировки:</dt>
-              <dd class="product--param-value">
-                <a href="#">17-19 &deg;C</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Тело/насыщенность:</dt>
-              <dd class="product--param-value">
-                <a href="#">полнотелое</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Вкус:</dt>
-              <dd class="product--param-value">
-                <a href="#">фруктовый</a>
-                <a href="#">сочный</a>
-                <a href="#">специи\пряности</a>
-                <a href="#">округлый</a>
-                <a href="#">богатый</a>
-                <a href="#">долгий\продолжительный</a>
-                <a href="#">изысканный\элегантный</a>
-                <a href="#">стойкий</a>
-              </dd>
-            </dl>
-            <dl class="param">
-              <dt class="product--param-name">Подходит к:</dt>
-              <dd class="product--param-value">
-                <a href="#">дичь</a>
-                <a href="#">утка</a>
-                <a href="#">грибы</a>
-                <a href="#">крольчатина</a>
-              </dd>
-            </dl>
-            <dl class="param socials-row not-mobile">
-              <dt class="product--param-name">Поделиться:</dt>
-              <dd class="product--param-value">
-                <div class="share-block">
-                  <div class="ya-share2"
-                       data-bare="true"
-                       data-services="vkontakte,facebook,odnoklassniki,twitter,gplus"
-                       data-title="<?php echo CHtml::encode($model->getHeader())?>"
-                       data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-                       data-description="<?php echo CHtml::encode(strip_tags($model->notice))?>">
-                  </div>
-                </div>
-              </dd>
-            </dl>
-          </div>
+          <?php $this->renderPartial('one/_parameters', $_data_);?>
         </div>
       </div>
 
@@ -171,9 +62,11 @@
                 руб.
               </div>
             </div>
+            <?php /*
             <div class="product-card--bonuses">
               +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
             </div>
+            */?>
           </div>
           <div class="product-card--amount-block">
             <div class="spinner js-spinner">
@@ -359,89 +252,7 @@
       </div>
     </div>
 
-    <div class="responses-section js-mobile-spoiler is-collapsed">
-      <div class="js-mobile-spoiler-anchor only-mobile">Отзывы</div>
-
-      <div class="responses-section--body js-mobile-spoiler-body">
-        <div class="responses-section--caption h2 bb uppercase m10">Отзывы о покупке Paul Jaboulet Aine, "Parallele 45" Rouge, Cotes du Rhone, 2013</div>
-
-        <div class="responses-section--rating">9.6</div>
-        <div class="responses-section--intro">
-          <p>Оставляй отзывы и копи бонусные баллы, которыми можно расплачиваться за покупку. Каждый отзыв равен 50 баллам, то есть 50 рублям!</p>
-          <p>Каждый отзыв проходит модерацию. Нам нужны качественные отзывы. Дополнительные 50 бонусов начисляем за качество отзывов.</p>
-        </div>
-        <div class="responses-section--list">
-          <div class="response">
-            <div class="response--name">
-              Елена
-            </div>
-            <div class="response--rating">
-              <span class="response-rating--value">10</span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-            </div>
-            <div class="response--text">
-              Очень приятное, мягкое вино
-            </div>
-            <time dateime="2017-02-15" class="response--date">15.02.2017</time>
-          </div>
-
-          <div class="response">
-            <div class="response--name">
-              Антон
-            </div>
-            <div class="response--rating">
-              <span class="response-rating--value">10</span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-            </div>
-            <div class="response--text">
-              Просто потрясающее вино. Одно из лучших в своем ценовом сегменте.
-            </div>
-            <time dateime="2017-02-15" class="response--date">15.02.2017</time>
-          </div>
-
-          <div class="response">
-            <div class="response--name">
-              Елена
-            </div>
-            <div class="response--rating">
-              <span class="response-rating--value">10</span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-              <span class="response-rating--star"></span>
-            </div>
-            <div class="response--text">
-              Очень приятное, мягкое вино
-            </div>
-            <time dateime="2017-02-15" class="response--date">15.02.2017</time>
-          </div>
-        </div>
-      </div>
-    </div>
+    <?php $this->renderPartial('one/_reviews', $_data_);?>
   </div>
 
   <div class="wrapper wide producer-double-section">
@@ -525,19 +336,14 @@
       </div>
     </div>
 
-    <div class="producer-section js-mobile-spoiler is-collapsed">
-      <div class="h1 thin uppercase m25 text-center js-mobile-spoiler-anchor">О производителе</div>
-      <div class="text-container js-mobile-spoiler-body">
-        <p>
-          Элегантное красное вино "Parallele 45" Rouge получило свое название благодаря 45-й параллели, которая проходит менее чем в двух километрах на север от погребов винного дома Поль Жабуле Эне. В деревне Пон-де-Изер установлен памятник, символизирующий 45 параллель, с надписью "Юг начинается здесь". Вино "Параллель 45" Руж представляет собой бленд сортов Гренаш и Сира с виноградных лоз возрастом около 25 лет. Виноград получен с виноградников Кот дю Рон, поэтому вино является чистым выражением этого терруара. Почвы этого региона состоят из гальки, известняка и глины. После сбора отсортированный виноград винифицируют в стальных чанах в течение 3-4 недель с целью извлечения из ягод элегантного аромата. Вино выдерживают от 3 месяцев до полугода, а затем разливают в бутылки.<br>
-          Известный винный эксперт — издание "Wine Spectator" — назвал вино "Параллель 45" Руж одним из лучших в Кот дю Рон, вкусным, настоящей находкой! Винтаж 2013 года можно пить уже сейчас или хранить до 2017 года.
-        </p>
-        <p>
-          В 1834 году Антуан Жабуле начал работать на землях в Долине Роны, тем самым связав судьбу своей семьи с судьбой этого плодородного терруара. Результатом упорного труда и страсти к виноделию стали вина исключительного качества, которые приобрели большую популярность при его сыновьях — Поле и Анри. Именем первого была названа семейная компания, которая с тех пор передавалась из поколения в поколение. В 2006 году компания Жабуле была приобретена семьей Фрей, которые являются давними виноделами Шампани и владельцами Chateau La Lagune в Бордо. Тем не менее, в компании продолжает работать представитель семейного клана Жабуле — Фредерик.<br>
-          Сегодня компания Поль Жабуле Эне владеет сотней гектаров виноградников, засаженных в основном сорокалетними лозами.
-        </p>
+    <?php if( $model->content ) {?>
+      <div class="producer-section js-mobile-spoiler is-collapsed">
+        <div class="h1 thin uppercase m25 text-center js-mobile-spoiler-anchor">О производителе</div>
+        <div class="text-container js-mobile-spoiler-body">
+          <?php echo $model->content;?>
+        </div>
       </div>
-    </div>
+    <?php }?>
   </div>
 
   <div class="js-mobile-spoiler is-collapsed">

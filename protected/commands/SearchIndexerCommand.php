@@ -73,7 +73,7 @@ class SearchIndexerCommand extends LoggingCommand
      */
 
     $command = $this->builder->createSqlCommand(
-      "INSERT INTO {{fulltext_search}} SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', p.name_site, p.articul, t.name, c.name)) AS CHAR) AS name  FROM {{product}} AS p
+      "INSERT INTO {{fulltext_search}} SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', p.name, p.alt_name, p.articul, t.name, c.name)) AS CHAR) AS name  FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
         LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
         LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id

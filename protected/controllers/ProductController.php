@@ -138,16 +138,12 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    $this->breadcrumbs = array(
-      $productModel->section->name => array('product/section', 'section' => $productModel->section->url),
-      $productModel->type->name => array('product/type', 'type' => $productModel->type->url),
-    );
+    $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
+    if( $productModel->type )
+      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+    $this->breadcrumbs[] = $productModel->name;
 
-    $this->activeUrl = array(
-       array('product/type', 'type' => $productModel->type->url),
-    );
-
-    $this->getVisited()->collection->add($productModel);
+    //$this->getVisited()->collection->add($productModel);
 
     $data = array(
       'model' => $productModel,
@@ -200,7 +196,7 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+    $productList = $this->createProductList($criteria);
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 
@@ -221,5 +217,23 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @return ProductList
+   */
+  private function createProductList(CDbCriteria $criteria)
+  {
+    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
+
+    if( $this->isTable() )
+      $condition = [$productList->getTablePrefix().'.section' => 1];
+    else
+      $condition = [$productList->getTablePrefix().'.section_list' => 1];
+
+    $productList->parametersCriteria->addColumnCondition($condition, 'OR');
+
+    return $productList;
   }
 }

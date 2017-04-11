@@ -19,6 +19,7 @@
  * @property integer $product
  * @property integer $section
  * @property integer $selection
+ * @property integer $system
  * @property string $subgroup
  * @property BProductParamVariant[] $variants
  * @property BProductParamAssignment $assignment
@@ -50,7 +51,7 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       array('name, type', 'required'),
-      array('parent, position, selection_position, visible, product, section, section_list, selection, show_popular', 'numerical', 'integerOnly' => true),
+      array('parent, position, selection_position, visible, product, section, section_list, selection, system, show_popular', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
       array('type, key, subgroup, sync_id', 'length', 'max' => 50),
       array('notice', 'safe'),
@@ -98,6 +99,7 @@ class BProductParamName extends BActiveRecord
       'product' => 'Выводить в карточке товара',
       'section' => 'На разводной в режиме "плитка"',
       'section_list' => 'На разводной в режиме "список"',
+      'system' => 'Системный параметр(не выводится)',
       'variants' => 'Варианты',
       'parent' => 'Группа',
       'selection' => 'Участвует в подборе',

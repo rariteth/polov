@@ -10,7 +10,7 @@
     <a class="dark-grey uppercase bb s12" href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
   </div>
   <div class="product-image">
-    <?php echo $widget->skin['collection']->buttonRemove($data, '', array('class' => 'remove'))?>
+    <?php echo $widget->skin['collection']->ui->buttonRemove($data, '', array('class' => 'remove'))?>
     <?php if( $image = $data->getImage() ) {?>
       <a href="<?php echo $data->getUrl()?>"><img src="<?php echo $image->pre;?>" alt=""></a>
     <?php }?>
@@ -20,7 +20,7 @@
       355 м²
     </div>
     <div class="m10">
-      <span class="s30 bb"><?php echo PriceHelper::price($data->getSum())?></span> руб.
+      <span class="s30 bb"><?php echo PriceHelper::price($data->getPrice())?></span> руб.
     </div>
   </div>
 </li>

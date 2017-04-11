@@ -63,7 +63,7 @@
           options.afterAjaxScript(options.element, options.data, options.action, response);
       });
 
-      jqxhr.error(function(XHR, textStatus, errorThrown) {
+      jqxhr.fail(function(XHR, textStatus, errorThrown) {
         var err;
         if (XHR.readyState === 0 || XHR.status === 0) {
           return;

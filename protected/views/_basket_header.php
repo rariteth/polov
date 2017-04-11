@@ -11,9 +11,9 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
     if (parent instanceof Object) {
       image = parent.find('.js-animate-image');
     } else {
-      image = element.closest('.product, .js-card-animate-parent').find('.js-animate-image');
+      image = element.closest('.product, .js-card-animate-parent').find('.animate-image');
     }
-    $('.js-animate').addInCollection(image);
+    $('#js-wrapper-basket-header').addInCollection(image);
   }
 "));?>
 

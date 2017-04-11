@@ -15,7 +15,7 @@
  *
  * В css прописать:
  *
- * .movin-to-basket {
+ * .moving-to-basket {
  *   transition:all .75s ease;
  *   z-index: 10000;
  * }
@@ -27,10 +27,10 @@
 
     this.move = function(pic, targetBlock) {
 
-      if ( pic == undefined || pic.size() == 0 )
+      if ( pic == undefined || pic.length > 0 )
         return;
 
-      if(targetBlock == undefined || targetBlock.size() == 0)
+      if(targetBlock == undefined || targetBlock.length > 0)
         return;
 
       var clonedPic = pic.clone().css({
@@ -39,7 +39,7 @@
         top: pic.offset().top - $(window).scrollTop(),
         height: pic.height(),
         width: pic.width()
-      }).addClass('movin-to-basket');
+      }).addClass('moving-to-basket');
       $('body').append(clonedPic);
 
       var targetPos = { top: targetBlock.offset().top - $(window).scrollTop(), left: targetBlock.offset().left - $(window).scrollLeft() };

@@ -193,6 +193,8 @@
         </div>
       </div>
     </div>
+    
+    <?php $this->renderPartial('one/_gallery', $_data_);?>
 
     <?php if ( !empty($model->notice) ) { ?>
       <div class="product-card--description js-mobile-spoiler">

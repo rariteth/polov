@@ -232,7 +232,7 @@ class ProductController extends FController
     else
       $condition = [$productList->getTablePrefix().'.section_list' => 1];
 
-    $productList->parametersCriteria->addColumnCondition($condition, 'OR');
+    $productList->parametersCriteria->addColumnCondition($condition, 'OR', 'OR');
 
     return $productList;
   }

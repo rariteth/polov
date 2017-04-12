@@ -19,11 +19,11 @@
           </li>
           <li>
             <a href="<?php echo $this->createUrl('order/secondStep')?>">
-              Шаг 2: Выбор способа оплаты и доставки
+              Шаг 2: Оформление заявки
             </a>
           </li>
           <li>
-            <span>Заказ оформлен</span>
+            <span>Заявка оформлена</span>
           </li>
         </ul>
 
@@ -39,6 +39,7 @@
         ));
       ?>
 
+      <?php /*
       <div class="basket--footer">
         <div class="basket--discount-card">
           <form class="discount-form" action="/" method="post">
@@ -72,30 +73,37 @@
           </form>
         </div>
       </div>
+      */?>
     </section>
 
     <div class="basket-aside-wrapper js-basket-aside">
       <aside class="basket--aside">
-        <div class="basket-aside--caption">Ваш заказ</div>
-        <table class="basket-aside--table">
-          <tr>
-            <th>Заказ без скидки</th>
-            <td>265 855 руб.</td>
-          </tr>
-          <tr>
-            <th>Скидка по дисконтной карте</th>
-            <td>12 855 руб.</td>
-          </tr>
-          <tr>
-            <th>Использование баллов</th>
-            <td>980 руб.</td>
-          </tr>
-          <tr>
-            <th>Будет использовано баллов</th>
-            <td>+800 баллов</td>
-          </tr>
-        </table>
-        <div class="basket-aside--sum">Итого: 93 980 руб.</div>
+        <div class="basket-aside--caption">Ваша заявки</div>
+
+        <?php if( $sumWithoutDiscount = VineHelper::getBasketSumWithoutDiscount() ) {?>
+          <table class="basket-aside--table">
+              <tr>
+                <th>Стоимость без скидки</th>
+                <td><?php echo PriceHelper::price($sumWithoutDiscount, ' руб.');?></td>
+              </tr>
+              <?php /*
+              <tr>
+                <th>Скидка по дисконтной карте</th>
+                <td>12 855 руб.</td>
+              </tr>
+              <tr>
+                <th>Использование баллов</th>
+                <td>980 руб.</td>
+              </tr>
+              <tr>
+                <th>Будет использовано баллов</th>
+                <td>+800 баллов</td>
+              </tr>
+              */?>
+          </table>
+        <?php }?>
+
+        <div class="basket-aside--sum">Итого: <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></div>
         <div class="basket-aside--btn">
           <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
         </div>

@@ -19,9 +19,11 @@
   РЕГИСТРАЦИЯ НА САЙТЕ <?php echo strtoupper($project)?>
 </div>
 
-<div style="margin-bottom: 20px">
-  <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div><br />
-  Вы зарегистрировались на сайте <?php echo $project?><br />
-  Ваш логин: <?php echo $model->login?><br/>
-  Ваш пароль: <?php echo $model->password?><br/>
+<div style="padding: 0 20px">
+  <div style="margin-bottom: 20px">
+    <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div><br />
+    Вы зарегистрировались на сайте <?php echo $project?><br />
+    Ваш логин: <?php echo $model->login?><br/>
+    Ваш пароль: <?php echo $model->password?><br/>
+  </div>
 </div>

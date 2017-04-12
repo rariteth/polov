@@ -21,10 +21,10 @@
               </a>
             </li>
             <li class="active">
-              <span>Шаг 2: Выбор способа оплаты и доставки</span>
+              <span>Шаг 2: Оформление заявки</span>
             </li>
             <li>
-              <span>Заказ оформлен</span>
+              <span>Заявка оформлена</span>
             </li>
           </ul>
         </div>
@@ -38,6 +38,7 @@
             <?php }?>
           </fieldset>
 
+        <?php /*
           <fieldset>
             <div class="h3">Способы доставки</div>
             <?php foreach(array('delivery_type_id', 'address') as $element) {?>
@@ -47,12 +48,12 @@
 
           <fieldset>
             <div class="h3">Способы оплаты</div>
-            <?php /*
+
             <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
             <div id="js-platron-block">
               <?php echo $form->getPaymentForm()->renderElement('system_payment_type_id');?>
             </div>
-            */ ?>
+
             <div class="form-row radio-form-row">
               <div class="radio-item">
                 <label class="radio js-radio">
@@ -86,7 +87,7 @@
               </div>
             </div>
           </fieldset>
-
+        */?>
           <div class="order-form--sum">
             <?php /*
             <div class="s13 grey" id="js-minimal-price-block" style="display: none" >
@@ -98,8 +99,7 @@
               <span class="s30 bb black" id="js-delivery-price"></span>
             </div>
             */ ?>
-
-            Стоимость вашей покупки: <span id="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span>
+            Стоимость вашей заявки: <span id="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></span>
           </div>
 
           <div class="form-submit">

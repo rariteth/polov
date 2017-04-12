@@ -50,11 +50,9 @@ class TagManager extends \League\Event\AbstractListener
       if(!($product instanceof Product))
         return $positions;
 
-      $isVeloBike = isset($product->section->id) ? SportivHelper::SECTION_ID_BIKE == $product->section->id : false;
-
       $positions[] = [
         'uid' => (string) Yii::app()->request->cookies['admitad_uid'],
-        'tariff_code' => $isVeloBike ? 1 : 2,
+        'tariff_code' => 1,
         'order_id' => $item->order_id,
         'position_id' => count($positions) + 1,
         'currency_code' => 'RUB',

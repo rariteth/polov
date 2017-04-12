@@ -57,6 +57,7 @@ Yii::import('frontend.models.product.components.OfferSorter');
  * @property integer $collectionIndex
  * @property integer $collectionAmount
  * @property integer $collectionItems
+ * @property ProductVolume $volume
  *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
@@ -108,6 +109,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       //'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
       //'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
+      'volume' => array(self::BELONGS_TO, 'ProductVolume', 'volume_id'),
     );
   }
 
@@ -175,5 +177,22 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   public function getGetExternalId()
   {
     return $this->sync_id;
+  }
+
+  public function innerCollectionItems()
+  {
+    $items = [];
+
+    if( !empty($this->volume) )
+    {
+      $items[] = new FCollectionCustomParameter('Объем', $this->volume->name, 'volume');
+    }
+
+    if( !empty($this->year) )
+    {
+      $items[] = new FCollectionCustomParameter('Винтаж', $this->year->name, 'year');
+    }
+
+    return $items;
   }
 }

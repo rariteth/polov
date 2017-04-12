@@ -7,6 +7,22 @@
  */
 class VineHelper
 {
+  public static function getBasketSumWithoutDiscount()
+  {
+    /**
+     * @var \argilla\basket\traits\PriceTrait $item
+     */
+
+    $sum = 0;
+    foreach(Yii::app()->controller->basket->collection as $item)
+    {
+      $price = $item->hasDiscount() ? $item->getPriceOld() : $item->getPrice();
+      $sum += $price * $item->collectionAmount;
+    }
+
+    return $sum;
+  }
+
   public static function getParameterRegion(Product $product)
   {
     $region = [];

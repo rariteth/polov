@@ -118,7 +118,7 @@ class ImportCommand extends AbstractImportCommand
         '{{product_category}}',
         '{{product_section}}',
         //'{{product_collection}}',
-        '{{product_param_name}}',
+        //'{{product_param_name}}',
         //'{{product_offer_param}}',
         //'{{product_offer}}',
         '{{association}}',

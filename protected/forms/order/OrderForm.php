@@ -28,7 +28,7 @@ return array(
 
   'buttons' => array('submit' => array(
     'type' => 'htmlButton',
-    'label' => 'Оформить заказ',
+    'label' => 'Оформить заявку',
     'class' => 'js-order-submit-button submit-button',
   ))
 );

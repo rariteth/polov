@@ -12,18 +12,28 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var Order $model
+ * @var argilla\order\domains\Order $order
  */
 ?>
 <?php
-$fields = array('Номер заказа' => $model->id);
-if( isset($model->paymentType) )
-  $fields['Методы оплаты'] = $model->paymentType->name;
-if( isset($model->deliveryType) )
-  $fields['Способ доставки'] = $model->deliveryType->name;
+$fields = [
+  'Номер заказа' => $order->getId(),
+  'ФИО' => $order->getBuyer()->getName(),
+  'E-mail' => $order->getBuyer()->getEmail(),
+  'Телефон' => $order->getBuyer()->getPhone(),
+];
 ?>
 
-<?php $this->renderPartial('frontend.views.email.defaultBackend', CMap::mergeArray($_data_, array('fields' => $fields))); ?>
+<?php  if( !empty($fields) ) {?>
+  <table width="98%">
+    <?php foreach($fields as $label => $value) {?>
+      <tr>
+        <td nowrap="nowrap" valign="top" style="width: 150px"><?php echo $label; ?>:</td>
+        <td><?php echo $value; ?></td>
+      </tr>
+    <?php }?>
+  </table>
+<?php }?>
 
 <div style="margin-bottom: 20px">
   <?php $this->renderPartial('frontend.views.email._order_products', $_data_)?>

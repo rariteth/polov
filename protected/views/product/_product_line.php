@@ -56,30 +56,33 @@
           </div>
         </dd>
       </dl>
-      <dl class="param">
-        <dt class="product--param-name">Регион:</dt>
-        <dd class="product--param-value">
-          Франция. Бургундия, Шабли
-        </dd>
-      </dl>
-      <dl class="param">
-        <dt class="product--param-name">Производитель:</dt>
-        <dd class="product--param-value">
-          Domaine du Chardannay
-        </dd>
-      </dl>
-      <dl class="param">
-        <dt class="product--param-name">Сорт винограда:</dt>
-        <dd class="product--param-value">
-          Шардоне
-        </dd>
-      </dl>
-      <dl class="param">
-        <dt class="product--param-name">Вино:</dt>
-        <dd class="product--param-value">
-          Белое, Сухое
-        </dd>
-      </dl>
+
+      <?php if( $region = VineHelper::getParameterRegion($data) ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Регион:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $region;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
+      <?php if( $data->category ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Бренд:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $data->category->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
+      <?php foreach($data->getParametersLine() as $parameter) {?>
+        <dl class="param">
+          <dt class="product--param-name"><?php echo $parameter->name;?>:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $parameter->value;?></a>
+          </dd>
+        </dl>
+      <?php }?>
     </div>
   </div>
 

@@ -3,6 +3,7 @@
  * @var BasketController $this
  * @var Product $data
  * @var integer $index
+ * @var array $_data_
  */
 ?>
 <tr class="basket--product">
@@ -33,11 +34,13 @@
   </td>
   <td class="basket-product--sum">
     <div class="relative">
-      <?php echo PriceHelper::price($data->getPrice())?>
+      <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
       <span class="s10 only-mobile">руб.</span>
+      <?php /*
       <div class="basket-product--bonuses">
         +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
       </div>
+      */?>
     </div>
   </td>
   <td class="basket-product--remove">

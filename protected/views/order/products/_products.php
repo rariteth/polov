@@ -17,16 +17,3 @@
   {items}
 
 </table>
-
-<?php /*
-<table>
-  <tr>
-    <td>
-      Стоимость выбранных товаров:
-    </td>
-    <td>
-      <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?>
-    </td>
-  </tr>
-</table>
-*/ ?>

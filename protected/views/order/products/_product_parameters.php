@@ -12,14 +12,18 @@
       <td colspan="2" class="basket-product--article"><?php echo $data->articul;?></td>
     </tr>
   <?php }?>
-  <tr>
-    <td class="basket-product-param--label">Объем</td>
-    <td class="basket-product-param--value">375 мл</td>
-  </tr>
-  <tr>
-    <td class="basket-product-param--label">Винтаж</td>
-    <td class="basket-product-param--value">2001</td>
-  </tr>
+  <?php if( !empty($data->volume) ) {?>
+    <tr>
+      <td class="basket-product-param--label">Объем</td>
+      <td class="basket-product-param--value"><?php echo $data->volume->name;?></td>
+    </tr>
+  <?php }?>
+  <?php if( !empty($data->year) ) {?>
+    <tr>
+      <td class="basket-product-param--label">Винтаж</td>
+      <td class="basket-product-param--value"><?php echo $data->year->name;?></td>
+    </tr>
+  <?php }?>
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>
       <tr>

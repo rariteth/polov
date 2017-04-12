@@ -15,7 +15,7 @@ class ProductItemCollection implements IProductItemCollection
   /**
    * @var IProductItem[] $items
    */
-  protected $items;
+  protected $items = [];
 
   public function addItem(IProductItem $item)
   {

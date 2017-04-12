@@ -119,6 +119,7 @@ class ImageWriter extends AbstractLogClass
 
         case CsvImageWriterConfig::FILE_ACTION_RENAME_NEW_FILE:
           $fileName = $this->createUniqueFileName($fileName);
+          $record = $this->daoImage->getImageByAttributes(array('name' => $fileName, 'parent' => $productId));
           break;
 
         case CsvImageWriterConfig::FILE_ACTION_REPLACE_OLD:

@@ -53,7 +53,7 @@ class CsvImageAggregator extends AbstractAggregator
     {
       foreach(Arr::extract($item, array('image', 'gallery')) as $imageType => $file)
       {
-        if( $imageContainer = $this->createImageContainer($imageType, $file, $key) )
+        if( $imageContainer = $this->createImageContainer($imageType, $file, $key, Arr::get($item, 'newName')) )
         {
           $images[] = $imageContainer;
         }
@@ -70,13 +70,14 @@ class CsvImageAggregator extends AbstractAggregator
     $this->buffer->add($processedData);
   }
 
-  protected function createImageContainer($imageType, $file, $key)
+  protected function createImageContainer($imageType, $file, $key, $newName = null)
   {
     if( empty($file) )
       return null;
 
     $imageContainer = new ImageContainer();
     $imageContainer->setImage($file);
+    $imageContainer->setNewName($newName);
 
     switch($imageType)
     {
@@ -117,7 +118,8 @@ class CsvImageAggregator extends AbstractAggregator
         {
           $preparedImageData[] = [
             $this->config->getUniqueAttribute() => Arr::get($data, $this->config->getUniqueAttribute()),
-            $imageType => $newFile
+            $imageType => $newFile,
+            'newName' => Arr::get($data, 'newName')
           ];
         }
       }
@@ -125,8 +127,9 @@ class CsvImageAggregator extends AbstractAggregator
       {
         $preparedImageData[] = [
           $this->config->getUniqueAttribute() => Arr::get($data, $this->config->getUniqueAttribute()),
-          $imageType => $file
-        ];x
+          $imageType => $file,
+          'newName' => Arr::get($data, 'newName')
+        ];
       }
     }
   }

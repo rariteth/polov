@@ -112,11 +112,18 @@ class ImportImageFromCsvTest extends CDbTestCase
     $this->assertTrue(file_exists($this->testOutDir.'/pre_test_file02.jpg'));
     $this->assertTrue(file_exists($this->testOutDir.'/big_test_file02.jpg'));
 
-    $this->assertEquals($images[4]['name'], 'big_size.png');
+/*    $this->assertEquals($images[4]['name'], 'big_size.jpg');
     $this->assertEquals($images[4]['type'], 'main');
-    $this->assertTrue(file_exists($this->testOutDir.'/big_size.png'));
-    $this->assertTrue(file_exists($this->testOutDir.'/pre_big_size.png'));
-    $this->assertTrue(file_exists($this->testOutDir.'/big_big_size.png'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_size.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/pre_big_size.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_big_size.jpg'));*/
+
+    $this->assertEquals($images[5]['name'], 'generiruemoe_imya.jpg');
+    $this->assertEquals($images[5]['type'], 'main');
+    $this->assertTrue(file_exists($this->testOutDir.'/generiruemoe_imya.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/pre_generiruemoe_imya.jpg'));
+    $this->assertTrue(file_exists($this->testOutDir.'/big_generiruemoe_imya.jpg'));
+
   }
 
   /*  public function testRenameFile()

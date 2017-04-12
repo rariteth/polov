@@ -17,6 +17,8 @@ class ImageContainer
 
   protected $parentId;
 
+  protected $newName;
+
   public function setImage($image)
   {
     $this->image = $image;
@@ -53,9 +55,14 @@ class ImageContainer
     return $this->parentId;
   }
 
+  public function setNewName($newName)
+  {
+    $this->newName = $newName;
+  }
+
   protected function normalizeFileName($file)
   {
-    $name = pathinfo($file, PATHINFO_FILENAME);
+    $name = !empty($this->newName) ? $this->newName : pathinfo($file, PATHINFO_FILENAME);
     $ext = pathinfo($file, PATHINFO_EXTENSION);
 
     return strtolower(Utils::translite($name)).'.'.$ext;

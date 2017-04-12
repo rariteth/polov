@@ -25,13 +25,13 @@ return array(
     ),
   ),
 
-  'description' => '<div class="form-hint"><span class="required">*</span> - поля обязательны для заполнения</div>',
+  // 'description' => '<div class="form-hint"><span class="required">*</span> - поля обязательны для заполнения</div>',
 
   'buttons' => array(
     'submit' => array(
       'type' => 'htmlButton',
       'label' => 'Сохранить',
-      'class' => 'btn green-btn h33btn save-btn s18 light'
+      'class' => 'submit-button small'
     ),
   ),
 );

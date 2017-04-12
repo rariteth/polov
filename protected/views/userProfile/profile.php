@@ -5,12 +5,10 @@
  * @var array $_data_
  */
 ?>
-<div class="wrapper">
-  <div class="breadcrumbs-offset m25">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
+<div class="wrapper wide">
+  <?php $this->renderPartial('/_breadcrumbs');?>
 
-  <h1 class="uppercase s33 m20"><?php echo Yii::app()->meta->setHeader('Профиль')?></h1>
+  <h1 class="h1 light m20"><?php echo Yii::app()->meta->setHeader('Профиль')?></h1>
 
   <div class="nofloat m50">
     <?php $this->renderPartial('_menu', $_data_) ?>

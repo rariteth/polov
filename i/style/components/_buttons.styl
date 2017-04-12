@@ -132,5 +132,13 @@ bordered-btn($border, $color) {
 // Spicific buttons
 
 .submit-button {
-  @extend .btn, .h50btn, .p20btn, .beige-bordered-btn, .s18, .light;
+  @extend .btn, .p20btn, .beige-bordered-btn;
+
+  &:not(.small) {
+    @extend .h50btn, .s18, .light;
+  }
+
+  &.small {
+    @extend .s13, .h38btn;
+  }
 }

@@ -505,4 +505,12 @@
     $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed');
   });
 
+
+  // History table collapse
+  // ----------------------
+
+  $('.js-toggle-history').click(function() {
+    $(this).closest('.js-order-header').toggleClass('is-collapsed');
+  });
+
 })();

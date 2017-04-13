@@ -15,6 +15,8 @@ class SearchController extends FController
     $this->query = Yii::app()->request->getParam('text', null);
     $dataSearch = array();
 
+    $this->breadcrumbs = array('Результаты поиска по запросу: '.Yii::app()->request->getParam('text', null));
+
     if($this->query)
     {
       $dataSearch = $this->getData($this->query);

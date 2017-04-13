@@ -209,8 +209,12 @@
   }
 
   @media $small-handheld {
-    width: 50%;
+    width: calc(50% - 5px);
     margin: 10px 0;
+
+    &:nth-child(odd) {
+      margin-left: 0;
+    }
   }
 
   .sort-label {

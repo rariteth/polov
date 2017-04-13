@@ -335,3 +335,148 @@
     }
   }
 }
+
+
+.caption-group {
+  @media $not-small-mobile {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  * + * {
+    @media $not-small-mobile {
+      margin-left: 10px;
+      margin-bottom: 6px;
+    }
+
+    @media $handheld {
+      margin-bottom: 2px;
+    }
+  }
+
+  @media $small-mobile {
+    .caption-amount {
+      display: block;
+    }
+  }
+
+  .caption-link {
+    @extend .btn, .gray-bordered-btn, .h38btn, .p20btn, .s13;
+    margin-bottom: -5px;
+
+    @media $small-mobile {
+      margin-top: 10px;
+      margin-left: 0;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+
+.detail-selection {
+  padding-bottom: 30px;
+
+  @media $not-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    @media $portrait-tablet {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+.detail-selection--group {
+  @media $not-small-handheld {
+    & + & {
+      margin-left: 10px;
+    }
+  }
+
+  @media $portrait-tablet {
+    width: 33.33%;
+    margin-bottom: 40px;
+  }
+
+  @media $mobile {
+    & + & {
+      margin-top: 30px;
+    }
+  }
+
+  .group--caption {
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .counter {
+    color: $gray;
+  }
+
+  ul {
+    @extend .menu;
+  }
+
+  li + li {
+    margin-top: 15px;
+  }
+
+  ul + ul {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #989898;
+  }
+
+  &.wine-color-group {
+    .group--caption {
+      margin-bottom: 5px;
+    }
+
+    li a {
+      display: inline-block;
+      line-height: 45px;
+      padding-left: 45px;
+    }
+
+    .wine-color-red a {
+      background: url(/i/wine-red.svg) no-repeat 0 50% / auto 39px;
+    }
+
+    .wine-color-pink a {
+      background: url(/i/wine-pink.svg) no-repeat 0 50% / auto 39px;
+    }
+
+    .wine-color-white a {
+      background: url(/i/wine-white.svg) no-repeat 0 50% / auto 39px;
+    }
+  }
+
+  &.countries-group {
+    li a {
+      padding-left: 38px;
+      position: relative;
+
+      &:before {
+        content: '';
+        display: block;
+        width: 20px; height: 20px;
+        position: absolute;
+        left: 0; top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+
+    .all a {
+      padding-left: 0;
+    }
+
+    for $country in $countries-list {
+      .flag-{$country} a:before {
+        background-image: url('/i/flags/' + $country + '.svg');
+      }
+    }
+  }
+}

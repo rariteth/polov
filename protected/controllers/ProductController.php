@@ -95,6 +95,15 @@ class ProductController extends FController
     $this->renderPage([$sectionModel], $criteria);
   }
 
+  public function actionWine()
+  {
+    $this->breadcrumbs = array('Вино');
+
+    $data = array();
+
+    $this->render('wine', $data);
+  }
+
   public function actionType($type)
   {
     /**

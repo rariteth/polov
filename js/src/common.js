@@ -189,7 +189,7 @@
 
     $.overlayLoader(true, {
       node: $popup,
-      hideSelector: '.js-popup-close'
+      hideSelector: '.js-close-popup'
     });
   });
 

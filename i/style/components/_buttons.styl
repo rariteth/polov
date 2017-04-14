@@ -75,6 +75,18 @@ bordered-btn($border, $color) {
   }
 }
 
+.white-bordered-btn {
+  color: $dark-gray;
+  bordered-btn(3px, $white);
+  transition: background-color .25s ease;
+  background: transparent;
+
+  &:hover {
+    color: $dark-gray;
+    background: $white;
+  }
+}
+
 .more-btn {
   &:after {
     content: '';

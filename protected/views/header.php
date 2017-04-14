@@ -81,7 +81,7 @@
 
         <div class="header--row">
           <?php if( Yii::app()->user->isGuest ) { ?>
-            <a href="<?php echo $this->createUrl('user/login'); ?>" class="header--profile-link">
+            <a href="#login-popup" class="header--profile-link js-overlay">
               Личный кабинет
             </a>
           <?php } else { ?>

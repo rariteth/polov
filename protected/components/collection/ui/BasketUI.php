@@ -212,17 +212,17 @@ class BasketUI extends CollectionUI
          });
        }
 
-      var parentPopup = $(this).closest('.popup');
-      if( parentPopup.size() ) {
-        debugger;
-        $.overlayLoader(false, {node : parentPopup});
-        setTimeout(function(){
-          showFastOrderPopup();
-        }, 300);
-      }
-      else {
+      // var parentPopup = $(this).closest('.popup');
+      // if( parentPopup.size() ) {
+      //   debugger;
+      //   $.overlayLoader(false, {node : parentPopup});
+      //   setTimeout(function(){
+      //     showFastOrderPopup();
+      //   }, 300);
+      // }
+      // else {
         showFastOrderPopup();
-      }
+      // }
 
       $('#{$this->fastOrderFormId}').show();
       $('#{$this->fastOrderFormSuccessId}').hide();

@@ -27,10 +27,10 @@
 
     this.move = function(pic, targetBlock) {
 
-      if ( pic == undefined || pic.length > 0 )
+      if ( pic == undefined || pic.length == 0 )
         return;
 
-      if(targetBlock == undefined || targetBlock.length > 0)
+      if(targetBlock == undefined || targetBlock.length == 0)
         return;
 
       var clonedPic = pic.clone().css({

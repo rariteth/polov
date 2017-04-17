@@ -89,3 +89,37 @@
     }
   }
 }
+
+
+// Alertify
+
+.alertify {
+  width: 250px;
+  margin-left: -125px;
+  background: $white;
+  border: 2px solid $beige;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.alertify-buttons {
+  margin-top: 10px;
+}
+
+.alertify-button-ok,
+.alertify-button-cancel {
+  @extend .btn, .p15btn;
+  vertical-align: middle;
+  margin: 0 5px;
+  box-sizing: border-box;
+  border: none !important;
+  line-height: 38px !important;
+}
+
+.alertify-button-ok {
+  @extend .beige-btn;
+}
+
+.alertify-button-cancel {
+  @extend .beige-bordered-btn;
+}

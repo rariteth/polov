@@ -236,6 +236,8 @@
       disableOnMobile: false,
       nativeOnMobile: true
     });
+
+    $('.js-lazy-pic').unveil(200);
   }).trigger('initSelectric');
 
 
@@ -372,7 +374,7 @@
   });
 
   $(function() {
-    $('.js-tabs .tabs-nav li:first a').click();
+    $('.js-tabs .tabs-nav li:first a').click().trigger('tabsInit');
   });
 
 
@@ -494,6 +496,22 @@
       }
     });
   });
+
+
+  // Pictures lazy load
+  // ------------------
+
+  $DOCUMENT.on('iasRender tabsInit', function() {
+    setTimeout(function() {
+      $('.js-lazy-pic').unveil(200);
+    }, 100);
+  });
+
+  $('.js-lazy-pic').unveil(200);
+
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.js-lazy-pic').trigger('unveil');
+  }
 
 
   // History table collapse

@@ -496,6 +496,14 @@
   });
 
 
+  // History table collapse
+  // ----------------------
+
+  $('.js-toggle-history').click(function() {
+    $(this).closest('.js-order-header').toggleClass('is-collapsed');
+  });
+
+
   // Mobile spoilers
   // ---------------
 
@@ -506,11 +514,20 @@
   });
 
 
-  // History table collapse
-  // ----------------------
+  // Mobile phone popup
+  // ------------------
 
-  $('.js-toggle-history').click(function() {
-    $(this).closest('.js-order-header').toggleClass('is-collapsed');
+  $('.js-mobile-phone').click(function(e) {
+    if ( IS_DESKTOP_WIDTH() ) return;
+
+    e.preventDefault();
+
+    $(this).closest('.header--phones').toggleClass('is-active');
+    $('#mobile-phones').stop(true, true).fadeToggle();
+  });
+
+  $('.js-mobile-callback-link').click(function() {
+    $('#mobile-phones').stop(true, true).fadeOut().closest('.header--phones').removeClass('is-active');
   });
 
 })();

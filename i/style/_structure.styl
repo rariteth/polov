@@ -182,13 +182,40 @@ body {
   @media $small-mobile {
     font-size: 0;
     padding-left: 0;
-    width: 38px;
-    background-position: 50%;
+    width: 42px;
+    background-position: 60% 50%;
 
     a {
       display: block;
       height: 100%;
     }
+
+    &.is-active {
+      background-color: $beige;
+    }
+  }
+}
+
+.mobile-phones-popup {
+  position: absolute;
+  top: $mobile-header-height; left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+
+  .phone-item {
+    font-size: 2.8rem;
+    line-height: 1.2;
+    text-decoration: underline;
+  }
+
+  &--button {
+    margin-top: 15px;
+  }
+
+  .callback-link {
+    @extend .btn, .white-bordered-btn, .h50btn, .p20btn, .s18, .light;
   }
 }
 

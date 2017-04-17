@@ -259,8 +259,10 @@ $small-label-width = 74px;
   }
 }
 
-.small-form {
-  width: 250px;
+@media $not-small-mobile {
+  .small-form {
+    width: 250px;
+  }
 }
 
 .login-form .form-submit {

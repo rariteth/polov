@@ -344,11 +344,54 @@ product-fav-btn-prototype() {
     margin-bottom: 10px;
 
     .icon {
+      display: inline-block;
       vertical-align: middle;
     }
 
     .icon + .icon {
       margin-left: 8px;
+    }
+
+    .flag {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background-position: 50%;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    for $country in $countries-list {
+      .flag-{$country} {
+        background-image: url('/i/flags/' + $country + '.svg');
+      }
+    }
+
+    .sugar {
+      width: 20px; height: 25px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: 50%;
+    }
+
+    $sugar = suhoe, polusuhoe, sladkoe, polusladkoe;
+    for $item in $sugar {
+      .{$item} {
+        background-image: url('/i/icon-' + $item + '.svg');
+      }
+    }
+
+    .wine-color {
+      width: 20px; height: 25px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: 50%;
+    }
+
+    $wine-colors = 'red', 'pink', 'white';
+    for $item in $wine-colors {
+      .{$item}-color {
+        background-image: url('/i/wine-' + $item + '.svg');
+      }
     }
   }
 

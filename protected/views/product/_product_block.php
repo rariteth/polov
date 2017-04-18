@@ -24,17 +24,18 @@
   </div>
 
   <div class="product--icons">
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
+    <span class="icon flag flag-za" data-tooltip="ЮАР"></span>
+    <span class="icon sugar polusladkoe" data-tooltip="Полусладкое"></span>
+    <?php // polusladkoe, sladkoe, suhoe, polusuhoe ?>
+    <span class="icon wine-color red-color" data-tooltip="Красное"></span>
+    <?php // red-color, pink-color, white-color ?>
 
-    <?php  if( $data->spec ) { ?>
+    <?php /* if( $data->spec ) { ?>
       <span class="leader">ХИТ</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
       <span class="new">NEW</span>
-    <?php } ?>
+    <?php } */ ?>
   </div>
 
   <?php /* if( $data->dump ) {?>

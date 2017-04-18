@@ -11,16 +11,14 @@
 
     <?php echo $filter->render->begin() ?>
 
-    <?php if( $filter->showClearButton() ) { ?>
-      <div class="filters--group">
+    <div class="filters--group">
+      <?php if( $filter->showClearButton() ) { ?>
         <div class="filters--clear-btn">
           <?php echo $filter->render->renderClearFilterButton('Сбросить все фильтры');?>
         </div>
-      </div>
-    <?php } ?>
+      <?php } ?>
 
-    <?php if( $items = $filter->getSelectedItems() ) { ?>
-      <div class="box">
+      <?php if( $items = $filter->getSelectedItems() ) { ?>
         <h4>Ваш выбор:</h4>
         <div class="filters--group">
           <?php foreach($items as $item) { ?>
@@ -31,8 +29,8 @@
             <?php }?>
           <?php } ?>
         </div>
-      </div>
-    <?php } ?>
+      <?php } ?>
+    </div>
 
     <?php foreach($filter->getElements() as $element) { ?>
       <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>

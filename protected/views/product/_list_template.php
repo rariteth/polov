@@ -33,7 +33,7 @@
 
 {items}
 
-<div class="catalogue-sorting">
+<div class="catalogue-sorting bottom-sorting">
   {pager}
 </div>
 

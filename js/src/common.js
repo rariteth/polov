@@ -236,9 +236,22 @@
       disableOnMobile: false,
       nativeOnMobile: true
     });
-
-    $('.js-lazy-pic').unveil(200);
   }).trigger('initSelectric');
+
+
+  // Listview
+  // --------
+
+  $DOCUMENT.on('yiiListViewUpdated', function() {
+    $('.js-lazy-pic').unveil(200);
+  });
+
+  $BODY.on('click', '.bottom-sorting .page a', function() {
+    // var $listView = $('.list-view');
+
+    // $listView.addClass('bottom');
+    $WINDOW.scrollTo(0, 200);
+  });
 
 
   // Checkboxes

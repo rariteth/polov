@@ -64,6 +64,93 @@
   .radio {
     text-decoration: none;
   }
+
+  .checkbox-item .checkbox-item {
+    margin-left: 38px;
+  }
+
+  .filters-group--body:not(.is-expanded) .checkbox-item:nth-child(8) ~ .checkbox-item:not(.long-list-toggler) {
+    display: none;
+  }
+
+  .long-list-toggler {
+    display: inline-block;
+    padding-right: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    margin-top: 0;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 13px; height: 21px;
+      background: url(/i/arrow-right.svg) no-repeat 50% / contain;
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .filters-group--body.is-expanded .long-list-toggler {
+    padding-right: 25px;
+
+    &:after {
+      transform: translateY(-50%) rotate(-90deg);
+    }
+
+    .collapsed-text {
+      display: none;
+    }
+  }
+
+  .filters-group--body:not(.is-expanded) .long-list-toggler {
+    .expanded-text {
+      display: none;
+    }
+  }
+
+  .has-items {
+    padding-left: 35px;
+    position: relative;
+
+    .subitems-toggler {
+      display: block;
+      width: 21px; height: 21px;
+      position: absolute;
+      left: 0; top: -3px;
+      cursor: pointer;
+
+      &:before, &:after {
+        content: '';
+        display: block;
+        background: #555;
+        position: absolute;
+        left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      &:before {
+        width: 17px; height: 1px;
+      }
+
+      &:after {
+        width: 1px; height: 17px;
+      }
+    }
+
+    &:not(.is-expanded) {
+      .checkbox-item {
+        display: none;
+      }
+    }
+
+    &.is-expanded {
+      .subitems-toggler:after {
+        display: none;
+      }
+    }
+  }
 }
 
 .filters--clear-btn {
@@ -223,7 +310,10 @@
 .filters .countries-group {
   .item {
     position: relative;
-    padding-left: 38px;
+
+    &:not(.noflag) {
+      padding-left: 38px;
+    }
 
     &:after {
       content: '';

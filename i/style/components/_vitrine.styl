@@ -484,6 +484,10 @@ product-fav-btn-prototype() {
     border-top: 1px solid #eee;
     padding: 25px 0;
     position: relative;
+
+    @media only screen and (min-width: $wide-wrapper-width + 1px) {
+      min-height: 470px;
+    }
   }
 
   .product--first-column {
@@ -499,6 +503,159 @@ product-fav-btn-prototype() {
     width: 262px;
     text-align: center;
     padding: 20px 0;
+  }
+
+  .product--extra-column {
+    box-sizing: border-box;
+    width: 280px; height: calc(100% - 10px);
+    position: absolute;
+    left: 100%; top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid $beige;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+
+    .group {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 15px 12px;
+
+      .item {
+        font-size: 1.3rem;
+        line-height: 1.2;
+        color: $gray;
+
+        + .item {
+          margin-top: 1em;
+        }
+      }
+
+      .toggler {
+        display: none;
+        text-align: center;
+        color: $gray;
+        font-size: 1.3rem;
+        line-height: 2;
+        margin-top: 10px;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      .item:nth-child(6) ~ .toggler {
+        display: block;
+      }
+    }
+
+    .group + .group:not(.is-expanded) {
+      border-top: 2px solid #eee;
+    }
+
+    .group:not(.is-expanded) {
+      .item:nth-child(5) ~ .item {
+        display: none;
+      }
+
+      .toggler .expanded-text {
+        display: none;
+      }
+    }
+
+    .group.is-expanded {
+      .toggler .collapsed-text {
+        display: none;
+      }
+    }
+
+    .fit-to-group {
+      .group--caption {
+        position: relative;
+        margin-left: -30px;
+
+        &:before {
+          content: url(/i/icon-food.png);
+          display: inline-block;
+          vertical-align: middle;
+          margin-right: 10px;
+        }
+      }
+
+      .item {
+        padding-left: 28px;
+        position: relative;
+
+        &:before {
+          content: '';
+          display: block;
+          width: 17px; height: 17px;
+          box-sizing: border-box;
+          border-radius: 50%;
+          position: absolute;
+          left: 0; top: 0;
+        }
+      }
+
+      .category-1:before {
+        background: #ce9d94;
+      }
+
+      .category-2:before {
+        background: #e7e7e7;
+      }
+
+      .category-3:before {
+        background: #ecc65e;
+      }
+
+      .category-4:before {
+        background: #afbacf;
+      }
+
+      .category-5:before {
+        border: 2px solid #e7e7e7;
+      }
+
+      .category-6:before {
+        background: #c5b08b;
+      }
+
+      .category-7:before {
+        background: #b2d585;
+      }
+
+      .category-8:before {
+        background: #f09558;
+      }
+    }
+
+    .group--caption {
+      text-align: center;
+      font-size: 1.6rem;
+      line-height: 2;
+      margin-bottom: 10px;
+    }
+
+    .taste-group {
+      text-align: center;
+
+      .group--caption {
+        position: relative;
+        margin-left: -30px;
+
+        &:before {
+          content: url(/i/icon-taste.png);
+          display: inline-block;
+          vertical-align: middle;
+          margin-right: 10px;
+        }
+      }
+    }
+
+    @media only screen and (max-width: $wide-wrapper-width) {
+      display: none;
+    }
   }
 
   .product--image {

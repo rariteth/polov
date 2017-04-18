@@ -491,6 +491,14 @@
   });
 
 
+  // Toggle extra params
+  // -------------------
+
+  $BODY.on('click', '.js-toggle-extra-group', function() {
+    $(this).closest('.group').toggleClass('is-expanded').siblings().toggle();
+  })
+
+
   // Toggle params list in card
   // --------------------------
   $('.js-toggle-choice-block').click(function() {

@@ -8,7 +8,7 @@
  */
 class UserController extends FController
 {
-  public $layout = 'auth';
+  // public $layout = 'auth';
 
   public function actionSocialLogin($service)
   {

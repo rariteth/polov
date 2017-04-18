@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form two-columns-form callback-form centered-form registration-form m30',
+  'class' => 'form two-columns-form registration-form centered-form',
 
   'elements' => array(
     'login' => array('type' => 'text', 'placeholder' => 'Логин'),
@@ -22,9 +22,9 @@ return array(
 
   'buttons' => array(
     'submit' => array(
-      'type' => 'button',
+      'type' => 'htmlSubmit',
       'label' => 'Зарегистрироваться',
-      'class' => 'btn green-btn h41btn wide-btn s18'
+      'class' => 'submit-button'
     ),
   ),
 );

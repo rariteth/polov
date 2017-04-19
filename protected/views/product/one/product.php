@@ -33,12 +33,13 @@
         </div>
       </div>
 
-      <div class="product-card--second-column">
+      <div class="product-card--second-column js-gallery">
         <?php if( $image = $model->getImage() ) { ?>
-          <a href="<?php echo $image?>" class="js-zoom">
+          <a href="<?php echo $image?>" class="js-gallery-item">
             <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="js-animate-image" />
           </a>
         <?php } ?>
+        <?php $this->renderPartial('one/_gallery', $_data_);?>
         <div class="product-card--article">Арт: <?php echo $model->articul?></div>
       </div>
 
@@ -128,8 +129,6 @@
 
       </div>
     </div>
-    
-    <?php $this->renderPartial('one/_gallery', $_data_);?>
 
     <?php if ( !empty($model->notice) ) { ?>
       <div class="product-card--description js-mobile-spoiler">

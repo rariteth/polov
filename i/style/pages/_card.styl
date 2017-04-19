@@ -989,3 +989,39 @@
 .product-card .vitrine-tabs {
   margin-bottom: 0;
 }
+
+.product-gallery {
+  margin-top: 15px;
+  padding: 0 35px;
+  position: relative;
+
+  .item {
+    img {
+      max-height: 70px;
+    }
+  }
+
+  .gallery-prev,
+  .gallery-next {
+    width: 30px; height: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &.tos-disabled {
+      display: none;
+    }
+  }
+
+  .gallery-prev {
+    left: 0;
+    background: url(/i/arrow-right.svg) no-repeat 50% / 50% auto;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .gallery-next {
+    right: 0;
+    background: url(/i/arrow-right.svg) no-repeat 50% / 50% auto;
+  }
+}

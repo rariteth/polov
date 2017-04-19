@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form two-columns-form registration-form centered-form',
+  'class' => 'form two-columns-form registration-form',
 
   'elements' => array(
     'login' => array('type' => 'text', 'placeholder' => 'Логин'),

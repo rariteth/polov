@@ -23,6 +23,55 @@
       text-align: center;
     }
   }
+
+  .product--actions {
+    margin-bottom: 10px;
+
+    .icon {
+      border: 2px solid $beige;
+      font-size: 1.1rem;
+      line-height: 21px;
+      padding: 0 10px;
+      font-weight: $medium;
+      text-align: center;
+      min-width: 30px;
+      text-decoration: none;
+
+      + .tag {
+        margin-left: 5px;
+      }
+
+      @media $mobile {
+        &:not(:first-child):not(:last-child) {
+          display: none;
+        }
+      }
+    }
+
+    .leader:before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 13px;
+      background: url(/i/icon-leader.svg) no-repeat 50% / contain;
+      margin: 0 5px -2px 0;
+    }
+
+    .new:before {
+      content: '';
+      display: inline-block;
+      width: 21px; height: 12px;
+      background: url(/i/icon-new.svg) no-repeat 50% / contain;
+      margin: 0 5px -1px 0;
+    }
+
+    .sale:before {
+      content: '';
+      display: inline-block;
+      width: 19px; height: 10px;
+      background: url(/i/icon-sale.svg) no-repeat 50% / contain;
+      margin: 0 5px 0 0;
+    }
+  }
 }
 
 .product-card--sort {
@@ -339,8 +388,16 @@
 .product-card--buy-btn {
   product-buy-btn-prototype();
   @extend .h50btn;
-  width: 157px;
   font-size: 1.8rem;
+
+  &:not(.avail-not) {
+    width: 157px;
+  }
+
+  &.avail-not {
+    padding: 0 20px;
+    font-weight: $light;
+  }
 
   @media $mobile {
     order: 1;
@@ -988,4 +1045,40 @@
 
 .product-card .vitrine-tabs {
   margin-bottom: 0;
+}
+
+.product-gallery {
+  margin-top: 15px;
+  padding: 0 35px;
+  position: relative;
+
+  .item {
+    img {
+      max-height: 70px;
+    }
+  }
+
+  .gallery-prev,
+  .gallery-next {
+    width: 30px; height: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+    &.tos-disabled {
+      display: none;
+    }
+  }
+
+  .gallery-prev {
+    left: 0;
+    background: url(/i/arrow-right.svg) no-repeat 50% / 50% auto;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .gallery-next {
+    right: 0;
+    background: url(/i/arrow-right.svg) no-repeat 50% / 50% auto;
+  }
 }

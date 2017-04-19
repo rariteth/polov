@@ -399,6 +399,17 @@
     $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
   });
 
+  $('.js-product-carousel').tosrus({
+    effect: 'slide',
+    slides: {
+      visible: 3
+    },
+    buttons: {
+      prev: $('.js-gallery-prev'),
+      next: $('.js-gallery-next')
+    }
+  });
+
 
   // Rotators
   // --------

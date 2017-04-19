@@ -19,6 +19,18 @@
 <div class="product-card">
   <div class="wrapper wide">
 
+    <div class="product--actions">
+      <?php if( $model->spec ) { ?>
+        <span class="icon leader">Рекомендуем</span>
+      <?php } ?>
+      <?php if( $model->novelty ) { ?>
+        <span class="icon new">Новинка</span>
+      <?php } ?>
+      <?php if ( $model->discount ) { ?>
+        <span class="icon sale">Акция</span>
+      <?php } ?>
+    </div>
+
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 light m10'))?>
 
     <div class="product-card--main">
@@ -33,12 +45,13 @@
         </div>
       </div>
 
-      <div class="product-card--second-column">
+      <div class="product-card--second-column js-gallery">
         <?php if( $image = $model->getImage() ) { ?>
-          <a href="<?php echo $image?>" class="js-zoom">
+          <a href="<?php echo $image?>" class="js-gallery-item">
             <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="js-animate-image" />
           </a>
         <?php } ?>
+        <?php $this->renderPartial('one/_gallery', $_data_);?>
         <div class="product-card--article">Арт: <?php echo $model->articul?></div>
       </div>
 
@@ -78,7 +91,7 @@
           </div>
           <div class="product-card--buttons">
             <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-            <?php if( $model->dump ) {?>
+            <?php if( !$model->dump ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               <?php echo $this->basket->ui->buttonFastOrder($model, 'Купить в 1 клик', array('class' => 'product-card--fast-order-link'), array(
                 'url' => $model->getUrl(),
@@ -87,7 +100,7 @@
                 'name' => $model->name
               ))?>
             <?php } else {?>
-              <a class="product-card--buy-btn">Нет в наличии</a>
+              <a class="product-card--buy-btn avail-not">Оставить заявку</a>
             <?php }?>
           </div>
         </div>
@@ -128,8 +141,6 @@
 
       </div>
     </div>
-    
-    <?php $this->renderPartial('one/_gallery', $_data_);?>
 
     <?php if ( !empty($model->notice) ) { ?>
       <div class="product-card--description js-mobile-spoiler">

@@ -27,7 +27,7 @@
               <?php }?>
               <div class="popup mobile-phones-popup" id="mobile-phones">
                 <?php foreach(ViewHelper::phones() as $phone) {?>
-                  <a href="tel:<?php echo $phone->getClearPhone();?>" class="phone-item js-mobile-phone">
+                  <a href="tel:<?php echo $phone->getClearPhone();?>" class="phone-item">
                     <?php echo $phone->value.' '.$phone->description;?>
                   </a>
                 <?php }?>

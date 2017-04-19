@@ -124,12 +124,20 @@ product-choice-block-prototype() {
 }
 
 product-buy-btn-prototype() {
-  @extend .btn, .beige-bordered-btn;
+  @extend .btn;
   vertical-align: middle;
+
+  &:not(.avail-not) {
+    @extend .beige-bordered-btn;
+  }
 
   &.already-in-basket,
   &.active {
     @extend .beige-bordered-btn:hover;
+  }
+
+  &.avail-not {
+    bordered-btn(3px, $black);
   }
 }
 
@@ -306,6 +314,21 @@ product-fav-btn-prototype() {
     width: calc(50% - 15px) !important;
   }
 
+  .product--availability {
+    position: absolute;
+    top: 10px; left: 7px;
+
+    &.avail-not {
+      padding-left: 20px;
+      background: url(/i/cross-icon.png) no-repeat 0 50%;
+    }
+
+    &.avail-order {
+      padding-left: 23px;
+      background: url(/i/order-icon.png) no-repeat 0 50%;
+    }
+  }
+
   .product--image {
     display: block;
     line-height: 270px;
@@ -403,8 +426,15 @@ product-fav-btn-prototype() {
   .product--buy-btn {
     product-buy-btn-prototype();
     @extend .h38btn;
-    width: 120px;
     font-size: 1.3rem;
+
+    &:not(.avail-not) {
+      width: 120px;
+    }
+
+    &.avail-not {
+      padding: 0 20px;
+    }
   }
 
   .product--fav-btn {
@@ -825,6 +855,30 @@ product-fav-btn-prototype() {
         margin-top: -8px;
       }
     }
+
+    &.avail-not {
+      &:before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 17px; height: 16px;
+        background: url(/i/cross-icon.png) no-repeat 50% / contain;
+        margin-right: 5px;
+        margin-top: -6px;
+      }
+    }
+
+    &.avail-order {
+      &:before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 20px; height: 16px;
+        background: url(/i/order-icon.png) no-repeat 50% / contain;
+        margin-right: 5px;
+        margin-top: -8px;
+      }
+    }
   }
 
   .product--price {
@@ -861,8 +915,16 @@ product-fav-btn-prototype() {
   .product--buy-btn {
     product-buy-btn-prototype();
     @extend .h50btn;
-    width: 157px;
     font-size: 1.8rem;
+
+    &:not(.avail-not) {
+      width: 157px;
+    }
+
+    &.avail-not {
+      padding: 0 20px;
+      font-weight: $light;
+    }
   }
 
   .product--fast-order-link {
@@ -890,6 +952,13 @@ product-fav-btn-prototype() {
     font-weight: $medium;
     line-height: 1.2;
   }
+}
+
+.product--availability {
+  font-size: 1rem;
+  font-weight: $medium;
+  line-height: 16px;
+  padding-top: 2px;
 }
 
 

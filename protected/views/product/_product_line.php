@@ -79,9 +79,13 @@
 
   <div class="product--third-column">
     <div class="product--article"><?php echo $data->articul?></div>
-    <?php if( $data->dump ) {?>
+    <?php if( $data->dump ) { ?>
       <div class="product--availability is-avail">В наличии</div>
-    <?php }?>
+    <?php } else if (true) { ?>
+      <div class="product--availability avail-not">Нет в наличии</div>
+    <?php } else { ?>
+      <div class="product--availability avail-order">Под заказ</div>
+    <?php } ?>
     <div class="product--price">
       <div class="product-price--label">
         Цена

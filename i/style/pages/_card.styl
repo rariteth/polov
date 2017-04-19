@@ -388,8 +388,16 @@
 .product-card--buy-btn {
   product-buy-btn-prototype();
   @extend .h50btn;
-  width: 157px;
   font-size: 1.8rem;
+
+  &:not(.avail-not) {
+    width: 157px;
+  }
+
+  &.avail-not {
+    padding: 0 20px;
+    font-weight: $light;
+  }
 
   @media $mobile {
     order: 1;

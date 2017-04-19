@@ -5,9 +5,15 @@
  */
 ?>
 <div class="product">
-  <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
-    <div class="product--rating"><?php echo $data->rating;?></div>
-  <?php }?>
+  <?php if ( true ) { ?>
+    <div class="product--availability avail-not">Нет в наличии</div>
+  <?php } else if ( true ) { ?>
+    <div class="product--availability avail-order">Под заказ</div>
+  <?php } else { ?>
+    <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
+      <div class="product--rating"><?php echo $data->rating;?></div>
+    <?php } ?>
+  <?php } ?>
 
   <?php if( !empty($data->articul) ) {?>
     <div class="product--article"><?php echo $data->articul?></div>
@@ -66,6 +72,7 @@
 
   <div class="product--buttons">
     <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php // echo $this->basket->ui->buttonAdd($data, array('Оставить заявку', ''), array('class' => 'product--buy-btn avail-not', 'href' => $this->createUrl('order/firstStep')))?>
     <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>
 </div>

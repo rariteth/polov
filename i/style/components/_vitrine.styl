@@ -965,13 +965,17 @@ product-fav-btn-prototype() {
     content: '';
     display: block;
     width: 140px; height: 140px;
-    position: absolute;
-    left: 50%; top: 150px;
+    position: fixed;
+    left: 50%; top: 50%;
     z-index: 10;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     background-repeat: no-repeat;
     background-position: 50%;
     animation: loader infinite 2s steps(11);
+
+    @media $not-mobile {
+      margin-left: ($aside-width / 2);
+    }
   }
 
   &.bottom:after {

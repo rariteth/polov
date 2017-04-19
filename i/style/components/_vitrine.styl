@@ -439,11 +439,13 @@ product-fav-btn-prototype() {
     line-height: 1.2;
   }
 
-  .product--tags {
+  .product--tags,
+  .product--actions {
     position: absolute;
     bottom: 100%; left: 19px;
 
-    .tag {
+    .tag,
+    .icon {
       border: 2px solid $beige;
       border-bottom: none;
       float: left;
@@ -468,6 +470,45 @@ product-fav-btn-prototype() {
           display: none;
         }
       }
+    }
+  }
+
+  .product--actions {
+    left: 50%;
+    transform: translateX(-50%);
+
+    .icon {
+      font-size: 1.1rem;
+      line-height: 21px;
+      padding: 0 10px;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    .leader:before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 13px;
+      background: url(/i/icon-leader.svg) no-repeat 50% / contain;
+      margin: 0 5px -2px 0;
+    }
+
+    .new:before {
+      content: '';
+      display: inline-block;
+      width: 21px; height: 12px;
+      background: url(/i/icon-new.svg) no-repeat 50% / contain;
+      margin: 0 5px -1px 0;
+    }
+
+    .sale:before {
+      content: '';
+      display: inline-block;
+      width: 19px; height: 10px;
+      background: url(/i/icon-sale.svg) no-repeat 50% / contain;
+      margin: 0 5px 0 0;
     }
   }
 }
@@ -503,6 +544,56 @@ product-fav-btn-prototype() {
     width: 262px;
     text-align: center;
     padding: 20px 0;
+  }
+
+  .product--actions {
+    text-align: center;
+    margin-bottom: 15px;
+
+    .icon {
+      border: 2px solid $beige;
+      font-size: 1.1rem;
+      line-height: 21px;
+      padding: 0 10px;
+      font-weight: $medium;
+      text-align: center;
+      min-width: 30px;
+      text-decoration: none;
+
+      + .tag {
+        margin-left: 5px;
+      }
+
+      @media $mobile {
+        &:not(:first-child):not(:last-child) {
+          display: none;
+        }
+      }
+    }
+
+    .leader:before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 13px;
+      background: url(/i/icon-leader.svg) no-repeat 50% / contain;
+      margin: 0 5px -2px 0;
+    }
+
+    .new:before {
+      content: '';
+      display: inline-block;
+      width: 21px; height: 12px;
+      background: url(/i/icon-new.svg) no-repeat 50% / contain;
+      margin: 0 5px -1px 0;
+    }
+
+    .sale:before {
+      content: '';
+      display: inline-block;
+      width: 19px; height: 10px;
+      background: url(/i/icon-sale.svg) no-repeat 50% / contain;
+      margin: 0 5px 0 0;
+    }
   }
 
   .product--extra-column {

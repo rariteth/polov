@@ -7,6 +7,18 @@
 ?>
 <div class="product">
   <div class="product--first-column">
+    <div class="product--actions">
+      <?php if( $data->spec ) { ?>
+        <span class="icon leader">Рекомендуем</span>
+      <?php } ?>
+      <?php if( $data->novelty ) { ?>
+        <span class="icon new">Новинка</span>
+      <?php } ?>
+      <?php if ( $data->discount ) { ?>
+        <span class="icon sale">Акция</span>
+      <?php } ?>
+    </div>
+
     <a href="<?php echo $data->getUrl()?>" class="product--image">
       <?php if( $image = $data->getImage() ) { ?>
         <img src="/i/sp.gif" alt="<?php echo $data->getHeader()?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />

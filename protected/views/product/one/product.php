@@ -19,6 +19,18 @@
 <div class="product-card">
   <div class="wrapper wide">
 
+    <div class="product--actions">
+      <?php if( $model->spec ) { ?>
+        <span class="icon leader">Рекомендуем</span>
+      <?php } ?>
+      <?php if( $model->novelty ) { ?>
+        <span class="icon new">Новинка</span>
+      <?php } ?>
+      <?php if ( $model->discount ) { ?>
+        <span class="icon sale">Акция</span>
+      <?php } ?>
+    </div>
+
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 light m10'))?>
 
     <div class="product-card--main">

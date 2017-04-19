@@ -29,13 +29,18 @@
     <?php // polusladkoe, sladkoe, suhoe, polusuhoe ?>
     <span class="icon wine-color red-color" data-tooltip="Красное"></span>
     <?php // red-color, pink-color, white-color ?>
+  </div>
 
-    <?php /* if( $data->spec ) { ?>
-      <span class="leader">ХИТ</span>
+  <div class="product--actions">
+    <?php if( $data->spec ) { ?>
+      <span class="icon leader">Рекомендуем</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
-      <span class="new">NEW</span>
-    <?php } */ ?>
+      <span class="icon new">Новинка</span>
+    <?php } ?>
+    <?php if ( $data->discount ) { ?>
+      <span class="icon sale">Акция</span>
+    <?php } ?>
   </div>
 
   <?php /* if( $data->dump ) {?>

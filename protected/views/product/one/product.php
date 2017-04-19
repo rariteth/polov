@@ -122,75 +122,10 @@
           </div>
         </div>
 
-        <div class="product-card--choice-block js-choice-block js-mobile-spoiler">
-          <div class="product-choice-block--label js-mobile-spoiler-anchor">Объем</div>
-          <div class="product--choice-param js-mobile-spoiler-body">
-            <label class="item js-radio">
-              <div class="inner">
-                375 мл
-                <span>5 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-volume" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                500 мл
-                <span>15 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-volume" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                750 мл
-                <span>1 530 000 руб.</span>
-                <input type="radio" checked name="product-<?php echo $model->id?>-volume" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                15 000 мл
-                <span>5 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-volume" />
-              </div>
-            </label>
-            <span class="product-choice-block--toggle js-toggle-choice-block">Все объемы</span>
-          </div>
-        </div>
+        <?php $this->renderPartial('one/_volume_list', $_data_);?>
 
-        <div class="product-card--choice-block js-choice-block js-mobile-spoiler">
-          <div class="product-choice-block--label js-mobile-spoiler-anchor">Винтаж</div>
-          <div class="product--choice-param js-mobile-spoiler-body">
-            <label class="item js-radio">
-              <div class="inner">
-                1986
-                <span>5 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-vintage" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                2006
-                <span>15 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-vintage" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                2010
-                <span>25 000 руб.</span>
-                <input type="radio" checked name="product-<?php echo $model->id?>-vintage" />
-              </div>
-            </label>
-            <label class="item js-radio">
-              <div class="inner">
-                2011
-                <span>35 000 руб.</span>
-                <input type="radio" name="product-<?php echo $model->id?>-vintage" />
-              </div>
-            </label>
-            <span class="product-choice-block--toggle js-toggle-choice-block">Все винтажи</span>
-          </div>
-        </div>
+        <?php $this->renderPartial('one/_years_list', $_data_);?>
+
       </div>
     </div>
     

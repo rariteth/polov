@@ -63,13 +63,13 @@ class ProductFilterBehavior extends SBehavior
         $discount->itemLabels = ['1' => 'Да'];
         $this->filter->addElement($discount);*/
 
-    $categoryElement = new FilterElementUrl();
-    $categoryElement->id = 'category_id';
-    $categoryElement->label = 'Производитель';
-    $categoryElement->position = 20;
-    $categoryElement->setShowPopular(true);
-    $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
-    $this->filter->addElement($categoryElement);
+    /*    $categoryElement = new FilterElementUrl();
+        $categoryElement->id = 'category_id';
+        $categoryElement->label = 'Производитель';
+        $categoryElement->position = 20;
+        $categoryElement->setShowPopular(true);
+        $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
+        $this->filter->addElement($categoryElement);*/
 
     $price = new FilterElementUrlRange();
     $price->id = self::FILTER_PRICE;

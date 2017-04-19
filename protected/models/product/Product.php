@@ -7,6 +7,7 @@
  * @package frontend.models.product
  */
 Yii::import('frontend.models.product.components.OfferSorter');
+Yii::import('frontend.models.product.components.RelatedProductManager');
 /**
  * Class Product
  *
@@ -69,6 +70,11 @@ Yii::import('frontend.models.product.components.OfferSorter');
  */
 class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
+  /**
+   * @var RelatedProductManager
+   */
+  protected $relatedProductManager;
+
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
 
@@ -194,5 +200,18 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $items;
+  }
+
+  /**
+   * @return RelatedProductManager
+   */
+  public function getRelatedProductManager()
+  {
+    if( is_null($this->relatedProductManager) )
+    {
+      $this->relatedProductManager = new RelatedProductManager($this);
+    }
+
+    return $this->relatedProductManager;
   }
 }

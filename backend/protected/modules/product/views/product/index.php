@@ -26,6 +26,12 @@ $this->widget('BCustomColumnsGridView', array(
       'iframeAction' => '/product/feature/feature',
     ],
     [
+      'name' => 'volume_association',
+      'widget' => 'commonAssociation.components.BCommonAssociationButton',
+      'header' => 'Объем',
+      'class' => 'BPopupColumn',
+    ],
+    [
       'name' => 'year_association',
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
       'header' => 'Года',

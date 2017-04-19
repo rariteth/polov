@@ -11,7 +11,7 @@
  * @property integer $position
  * @property string $name
  */
-class ProductVolume extends FActiveRecord
+class ProductVolume extends SActiveRecord
 {
   public function rules()
   {

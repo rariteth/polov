@@ -2,6 +2,7 @@
 /**
  * @var FController $this
  * @var Product $data
+ * @var array $_data_
  */
 ?>
 <div class="product">
@@ -33,29 +34,7 @@
         </dl>
       <?php }?>
 
-      <dl class="param">
-        <dt class="product--param-name">Объем</dt>
-        <dd class="product--param-value">
-          <div class="product--choice-param">
-            <label class="item js-radio">
-              375 мл
-              <input type="radio" name="product-<?php echo $data->id?>-volume" />
-            </label>
-            <label class="item js-radio">
-              500 мл
-              <input type="radio" name="product-<?php echo $data->id?>-volume" />
-            </label>
-            <label class="item js-radio">
-              750 мл
-              <input type="radio" checked name="product-<?php echo $data->id?>-volume" />
-            </label>
-            <label class="item js-radio">
-              15 000 мл
-              <input type="radio" name="product-<?php echo $data->id?>-volume" />
-            </label>
-          </div>
-        </dd>
-      </dl>
+      <?php $this->renderPartial('_choose_volume', $_data_);?>
 
       <?php if( $region = VineHelper::getParameterRegion($data) ) {?>
         <dl class="param">

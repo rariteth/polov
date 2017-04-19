@@ -36,7 +36,7 @@
       <div class="product-card--second-column">
         <?php if( $image = $model->getImage() ) { ?>
           <a href="<?php echo $image?>" class="js-zoom">
-            <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="animate-image" />
+            <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="js-animate-image" />
           </a>
         <?php } ?>
         <div class="product-card--article">Арт: <?php echo $model->articul?></div>

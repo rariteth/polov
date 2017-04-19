@@ -15,7 +15,7 @@
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
-      <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" class="animate-image"/>
+      <img src="/i/sp.gif" alt="<?php echo $data->getHeader()?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
     <?php } ?>
   </a>
 
@@ -24,17 +24,18 @@
   </div>
 
   <div class="product--icons">
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
-    <img src="/i/icon.png" alt="" class="icon" />
+    <span class="icon flag flag-za" data-tooltip="ЮАР"></span>
+    <span class="icon sugar polusladkoe" data-tooltip="Полусладкое"></span>
+    <?php // polusladkoe, sladkoe, suhoe, polusuhoe ?>
+    <span class="icon wine-color red-color" data-tooltip="Красное"></span>
+    <?php // red-color, pink-color, white-color ?>
 
-    <?php  if( $data->spec ) { ?>
+    <?php /* if( $data->spec ) { ?>
       <span class="leader">ХИТ</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
       <span class="new">NEW</span>
-    <?php } ?>
+    <?php } */ ?>
   </div>
 
   <?php /* if( $data->dump ) {?>

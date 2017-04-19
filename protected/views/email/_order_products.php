@@ -16,37 +16,46 @@
 Yii::import('frontend.share.helpers.VinoHelper');
 ?>
 <?php if( $order->getProducts() ) { ?>
-    <table class="products-table m10" style="border-spacing: 0; margin-bottom: 1em; table-layout: fixed;">
+  <div style="padding: 0 27px">
+    <table class="products-table" style="border-spacing: 0; table-layout: fixed;">
+      <tr>
+        <th style="padding: 7px 10px; font-size: 13px;"></th>
+        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; text-align: left">Название товара</th>
+        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; white-space: nowrap;">Цена, руб.</th>
+        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal;">Количество</th>
+        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; white-space: nowrap;">Стоимость, руб.</th>
+      </tr>
     <?php foreach($order->getProducts() as $key => $product) { ?>
-      <tr class="product" style="background: white;">
-        <td style="padding: 15px 5px;">
+      <tr class="product">
+        <td style="padding: 10px 20px 15px 5px; border-top: 2px solid #eee; text-align: center;">
           <?php if( $product->getImage() ) {?>
             <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: black; text-decoration: none;">
-              <img src="<?php echo $host.$product->getImage()?>" alt="" style="max-height: 100px; max-width: 130px;">
+              <img src="<?php echo $host.$product->getImage()?>" alt="" style="max-height: 100px; max-width: 72px;">
             </a>
           <?php } ?>
         </td>
-        <td class="text-center" style="padding: 15px 5px; text-align: center;">
+        <td style="padding: 10px 5px 15px 10px; border-top: 2px solid #eee;">
+          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: #4f4f4f; font-size: 16px; font-weight: bold; line-height: 1.5; text-decoration: none;"><?php echo $product->getName()?></a>
           <?php if ( $product->getArticul() ) { ?>
-            <div class="s14 m3" style="font-size: 14px; line-height: 1.5; margin-bottom: 0.3em;">арт. <?php echo $product->getArticul()?></div>
+            <div class="s14 m3" style="font-size: 14px; line-height: 1.5; margin-bottom: 0.3em;"><?php echo $product->getArticul()?></div>
           <?php } ?>
-          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" class="s15 uppercase bb" style="color: black; font-size: 15px; font-weight: bold; line-height: 1.5; text-decoration: none; text-transform: uppercase;"><?php echo $product->getName()?></a>
-        </td>
-        <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-            <?php foreach($product->items()->getFilteredItems(['hiddenParameter'])as $item) {?>
-              <div class="s14" style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <?php echo $item->getValue()?></div>
+          <?php foreach($product->items()->getFilteredItems(['hiddenParameter'])as $item) {?>
+            <div style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <span style="font-weight: bold"><?php echo $item->getValue()?></span></div>
           <?php }?>
+        </td>
+        <td class="nowrap" style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center;">
+          <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getPrice())?> руб.</div>
+        </td>
+        <td style="border-top: 2px solid #eee; font-size: 18px; text-align: center;">
           <?php if ( isset($product->count) ) {?>
-            <div class="s14" style="font-size: 14px; line-height: 1.5;">
-              кол-во: <?php echo $product->count?>
-            </div>
+            <?php echo $product->count?>
           <?php }?>
         </td>
-        <td class="nowrap" style="padding: 15px 5px; white-space: nowrap;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
+        <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
+          <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
+          +660 бонусов
         </td>
       </tr>
-      <tr class="spacer"><td colspan="4" style="padding: 4px;"></td></tr>
     <?php }?>
 
     <?php if( $order->getDelivery()->isShow() ) {?>
@@ -68,19 +77,10 @@ Yii::import('frontend.share.helpers.VinoHelper');
         </td>
       </tr>
     <?php }?>
+    </table>
+  </div>
 
-    <tr class="product total" style="background: white;">
-      <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
-      <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
-        <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-          Итоговая стоимость:
-        </div>
-      </td>
-      <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
-        <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-          <?php echo PriceHelper::price($order->getTotalSum(), ' руб.')?>
-        </div>
-      </td>
-    </tr>
-  </table>
+  <div style="text-align: center; background: #e3d9c8; padding: 10px 0; font-size: 18px; line-height: 1.2">
+    Итого: <span style="font-size: 32px; font-weight: bold; line-height: 1.2"><?php echo PriceHelper::price($order->getTotalSum(), ' руб.')?></span>
+  </div>
 <?php }?>

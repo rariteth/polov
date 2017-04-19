@@ -21,10 +21,20 @@
           <div class="header--row">
             <div class="header--phones">
               <?php foreach(ViewHelper::phones() as $phone) {?>
-                <a href="tel:<?php echo $phone->getClearPhone();?>">
+                <a href="tel:<?php echo $phone->getClearPhone();?>" class="js-mobile-phone">
                   <?php echo $phone->value.' '.$phone->description;?>
                 </a>
               <?php }?>
+              <div class="popup mobile-phones-popup" id="mobile-phones">
+                <?php foreach(ViewHelper::phones() as $phone) {?>
+                  <a href="tel:<?php echo $phone->getClearPhone();?>" class="phone-item">
+                    <?php echo $phone->value.' '.$phone->description;?>
+                  </a>
+                <?php }?>
+                <div class="mobile-phones-popup--button">
+                  <a href="#callback-popup" class="js-overlay js-mobile-callback-link callback-link">Перезвонить мне</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -81,7 +91,7 @@
 
         <div class="header--row">
           <?php if( Yii::app()->user->isGuest ) { ?>
-            <a href="<?php echo $this->createUrl('user/login'); ?>" class="header--profile-link">
+            <a href="#login-popup" class="header--profile-link js-overlay">
               Личный кабинет
             </a>
           <?php } else { ?>

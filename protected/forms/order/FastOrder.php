@@ -10,12 +10,17 @@ return array(
    'phone' => array('type' => 'tel', 'class' => 'inp js-autofocus-inp'),
 
    'email' => array('type' => 'text'),
+
+    '<div class="form-hint">',
+      'Чтобы оформить заказ, укажите Ваше имя и номер телефона. Наши менеджеры свяжутся с Вами в ближайшее время',
+    '</div>'
   ),
+
 
   'buttons' => array(
     Yii::app()->controller->basket->ui->buttonSubmitFastOrder(
-      'Отправить заявку',
-      array('class' => 'btn green-btn h33btn p12btn s18 medium uppercase')
+      'Оформить заказ',
+      array('class' => 'submit-btn')
     ),
   )
 );

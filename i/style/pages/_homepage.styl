@@ -112,10 +112,18 @@
 
 .selection {
   padding-bottom: 50px;
-  padding-top: calc(8% + 50px);
-  margin-top: -8%;
-  margin-bottom: 35px;
-  background: #e3d9c8 url(/i/selection-bg.jpg) no-repeat 50% / contain;
+  background: #e3d9c8 url(/i/selection-bg.jpg) no-repeat 50% / 100% auto;
+
+  &.homepage-selection {
+    padding-top: calc(8% + 50px);
+    margin-top: -8%;
+    margin-bottom: 35px;
+  }
+
+  &:not(.homepage-selection) {
+    padding-top: 50px;
+    margin-bottom: 25px;
+  }
 
   @media $mobile {
     background-image: none;
@@ -373,6 +381,30 @@ $selection-form-grid = 135px;
 
   @media $small-mobile {
     margin-left: 20px;
+  }
+}
+
+.selection-results-wrapper {
+  background: $almost-white;
+  padding-bottom: 35px;
+  margin-bottom: 35px;
+
+  .catalogue-tags {
+    position: relative;
+    top: -5px;
+  }
+
+  .catalogue-sorting {
+    justify-content: center;
+    margin-bottom: 50px;
+
+    > * + * {
+      margin-left: 50px;
+    }
+  }
+
+  .selection-results {
+    margin-bottom: 0;
   }
 }
 

@@ -139,6 +139,7 @@
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'vino_paul_sapin_petit_theatre_mise_en_scene_red_semi_sweet_187_ml_1'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
+            <li><a href="<?php echo $this->createUrl('product/wine');?>" data-description="">Вино</a></li>
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
             <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>

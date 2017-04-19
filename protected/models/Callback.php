@@ -25,8 +25,8 @@ class Callback extends FActiveRecord
   public function attributeLabels()
   {
     return array(
-      'name'    => 'Ваше имя',
-      'phone'   => 'Номер телефона',
+      'name'    => 'Имя',
+      'phone'   => 'Телефон',
       'time'    => 'Время звонка',
       'content' => 'Комментарий'
     );

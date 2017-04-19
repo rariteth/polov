@@ -6,14 +6,106 @@
 .popup {
   display: none;
   position: absolute;
-  background: $body-bg;
+  background: $beige;
   z-index: 333;
+  padding: 15px 70px 25px 20px;
 }
 
 .popup--close {
-  width: 40px;
-  height: 40px;
+  width: 55px;
+  height: 55px;
   position: absolute;
   top: 0; right: 0;
   cursor: pointer;
+  background: url(/i/cross-icon-big.png) no-repeat 50%;
+}
+
+.popup .form {
+  .inp {
+    border: none;
+    font-size: 1.4rem;
+  }
+
+  .submit-btn {
+    @extend .btn, .white-bordered-btn, .h50btn, .p20btn, .s18;
+  }
+}
+
+.fast-order-group {
+  display: flex;
+  align-items: flex-start;
+
+  .vitrine.tile-view {
+    margin: 0;
+  }
+}
+
+.fast-order--product {
+  box-sizing: border-box;
+  width: 262px;
+  padding: 10px;
+  background: $white;
+  position: relative;
+  text-align: center;
+}
+
+.fast-order--form {
+  width: 306px;
+  margin-left: 15px;
+
+  .form-label {
+    width: 130px;
+    font-size: 1.3rem;
+  }
+
+  .form-field {
+    width: calc(100% - 140px);
+  }
+
+  .form-submit {
+    float: none;
+  }
+}
+
+
+// Tooltips
+
+[data-tooltip] {
+  position: relative;
+
+  &:after {
+    content: attr(data-tooltip);
+    padding: 5px;
+    background: $beige;
+    color: $black;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    position: absolute;
+    left: 0; bottom: 100%;
+    margin-bottom: 9px;
+    display: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    border: 4px solid transparent;
+    border-top-color: $beige;
+    position: absolute;
+    left: 5px; bottom: 100%;
+    margin-bottom: 2px;
+    display: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+
+  &:hover{
+    &:before, &:after {
+      display: block;
+      opacity: 1;
+    }
+  }
 }

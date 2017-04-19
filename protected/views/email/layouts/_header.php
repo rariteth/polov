@@ -14,20 +14,24 @@
  */
 ?>
 <!-- header -->
-<div style="width:100%;background:#031d38;padding:30px 0 28px;">
+<div style="width:100%;background:#fff;padding:8px 0 5px;border-bottom: 1px solid #c5c5c5">
 
-  <table style="margin:auto;" cellpadding="0" cellspacing="0" width="1000" align="center">
+  <table style="margin:auto;" cellpadding="0" cellspacing="0" width="800" align="center">
     <tr>
-      <td style="vertical-align:middle;text-align:left;">
-        <a style="color:#fff;text-decoration:none;" href="">
-          <img src="<?php echo $host?>/i/email/logo.png" alt="<?php echo Utils::ucfirst($project);?>" />
+      <td style="padding-left: 27px; vertical-align:middle;text-align:left; width: 40%">
+        <a style="color:#fff;text-decoration:none;" href="<?php echo $host?>" target="_blank">
+          <img src="<?php echo $host?>/i/email/logo.png" alt="<?php echo Utils::ucfirst($project);?>" style="vertical-align: middle;" />
         </a>
       </td>
       <td style="vertical-align:middle;text-align:right;">
-        <img src="/i/email/icon-phone.png" alt="" style="margin-right: 10px" />
+        <img src="/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
         <?php foreach($phones as $phone) {?>
-          <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#fff;font-size: 36px;"><span style="color:#c92128; line-height: 120%"><?php echo $phone->value?></span> <?php echo $phone->description?></a><br />
+          <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;"><?php echo $phone->value?> <?php echo $phone->description?></a><br />
         <?php }?>
+      </td>
+      <td style="padding-right: 27px; text-align: right">
+        <img src="/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
+        Ежедневно с 9:00 до 21:00
       </td>
     </tr>
   </table>

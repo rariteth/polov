@@ -34,7 +34,7 @@
   </section>
 </div>
 
-<section class="selection">
+<section class="selection homepage-selection">
   <div class="wrapper">
     <div class="selection--popular popular-vitrine">
       <a href="#" class="product">

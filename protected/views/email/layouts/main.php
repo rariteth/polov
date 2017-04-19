@@ -27,12 +27,14 @@
 </head>
 <body>
 
-  <div style="background:#fffff;color:#373731;font-family:sans-serif;font-size:16px;line-height:120%;">
-    <?php $this->renderPartial('frontend.views.email.layouts._header', $_data_)?>
-      <div style="width:1000px;margin:auto;padding:40px 0 30px;">
-        <?php echo $content; ?>
-      </div>
-    <?php $this->renderPartial('frontend.views.email.layouts._footer', $_data_)?>
+  <div style="background:#efefef;">
+    <div style="width: 800px; max-width: 800px; min-width: 800px; margin: auto; color:#4f4f4f;font-family:sans-serif;font-size:14px;line-height:1.2;">
+      <?php $this->renderPartial('frontend.views.email.layouts._header', $_data_)?>
+        <div style="background:#fff">
+          <?php echo $content; ?>
+        </div>
+      <?php $this->renderPartial('frontend.views.email.layouts._footer', $_data_)?>
+    </div>
   </div>
 
 </body>

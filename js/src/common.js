@@ -189,7 +189,7 @@
 
     $.overlayLoader(true, {
       node: $popup,
-      hideSelector: '.js-popup-close'
+      hideSelector: '.js-close-popup'
     });
   });
 
@@ -237,6 +237,21 @@
       nativeOnMobile: true
     });
   }).trigger('initSelectric');
+
+
+  // Listview
+  // --------
+
+  $DOCUMENT.on('yiiListViewUpdated', function() {
+    $('.js-lazy-pic').unveil(200);
+  });
+
+  $BODY.on('click', '.bottom-sorting .page a', function() {
+    // var $listView = $('.list-view');
+
+    // $listView.addClass('bottom');
+    $WINDOW.scrollTo(0, 200);
+  });
 
 
   // Checkboxes
@@ -372,7 +387,7 @@
   });
 
   $(function() {
-    $('.js-tabs .tabs-nav li:first a').click();
+    $('.js-tabs .tabs-nav li:first a').click().trigger('tabsInit');
   });
 
 
@@ -463,9 +478,25 @@
   // Filters toggle
   // --------------
 
-  $('.js-toggle-filters-group').click(function() {
+  $BODY.on('click', '.js-toggle-filters-group', function() {
     $(this).closest('.filters--group').toggleClass('is-collapsed');
   });
+
+  $BODY.on('click', '.js-toggle-filter-subitems', function() {
+    $(this).closest('.has-items').toggleClass('is-expanded');
+  });
+
+  $BODY.on('click', '.js-toggle-long-list', function() {
+    $(this).closest('.filters-group--body').toggleClass('is-expanded');
+  });
+
+
+  // Toggle extra params
+  // -------------------
+
+  $BODY.on('click', '.js-toggle-extra-group', function() {
+    $(this).closest('.group').toggleClass('is-expanded').siblings().toggle();
+  })
 
 
   // Toggle params list in card
@@ -496,6 +527,30 @@
   });
 
 
+  // Pictures lazy load
+  // ------------------
+
+  $DOCUMENT.on('iasRender tabsInit', function() {
+    setTimeout(function() {
+      $('.js-lazy-pic').unveil(200);
+    }, 100);
+  });
+
+  $('.js-lazy-pic').unveil(200);
+
+  if ( IS_MOBILE_WIDTH() ) {
+    $('.js-lazy-pic').trigger('unveil');
+  }
+
+
+  // History table collapse
+  // ----------------------
+
+  $('.js-toggle-history').click(function() {
+    $(this).closest('.js-order-header').toggleClass('is-collapsed');
+  });
+
+
   // Mobile spoilers
   // ---------------
 
@@ -503,6 +558,23 @@
     if ( !IS_MOBILE_WIDTH() ) return;
 
     $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed');
+  });
+
+
+  // Mobile phone popup
+  // ------------------
+
+  $('.js-mobile-phone').click(function(e) {
+    if ( IS_DESKTOP_WIDTH() ) return;
+
+    e.preventDefault();
+
+    $(this).closest('.header--phones').toggleClass('is-active');
+    $('#mobile-phones').stop(true, true).fadeToggle();
+  });
+
+  $('.js-mobile-callback-link').click(function() {
+    $('#mobile-phones').stop(true, true).fadeOut().closest('.header--phones').removeClass('is-active');
   });
 
 })();

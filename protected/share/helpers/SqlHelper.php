@@ -42,6 +42,7 @@ class SqlHelper
     {
       $newKeys[$counter] = $value;
       $replaceArray[$key] = $counter;
+      $counter++;
     }
     $data['condition'] = strtr($data['condition'], $replaceArray);
     $data['params'] = $newKeys;

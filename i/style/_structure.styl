@@ -36,6 +36,12 @@ body {
   }
 }
 
+#content {
+  @media $handheld {
+    padding-top: $mobile-header-height;
+  }
+}
+
 .footer {
   position: relative;
   background: #2a2a29;
@@ -48,6 +54,7 @@ body {
   position: relative;
   border-bottom: 1px solid $border-gray;
   font-size: 1.2rem;
+  background: $white;
   z-index: 100;
 
   &, a {
@@ -56,6 +63,12 @@ body {
 
   a {
     text-decoration: none;
+  }
+
+  @media $handheld {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%;
   }
 }
 
@@ -322,6 +335,10 @@ body {
   @media $mobile {
     margin: 0;
   }
+}
+
+a.header--basket-link {
+  background: url(/i/cart-icon-filled.svg) no-repeat 0 50% / 21px auto;
 }
 
 .header--search {

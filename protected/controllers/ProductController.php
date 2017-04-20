@@ -205,7 +205,7 @@ class ProductController extends FController
   {
     Yii::app()->meta->addModels($models);
 
-    $productList = $this->createProductList($criteria);
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());
     $dataProvider = $productList->getDataProvider();
     $this->getFilter()->setSelectedModels($models);
 
@@ -226,23 +226,5 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
-  }
-
-  /**
-   * @param CDbCriteria $criteria
-   * @return ProductList
-   */
-  private function createProductList(CDbCriteria $criteria)
-  {
-    $productList = new ProductList($criteria, $this->getSorting(), true, $this->getFilter());
-
-    if( $this->isTable() )
-      $condition = [$productList->getTablePrefix().'.section' => 1];
-    else
-      $condition = [$productList->getTablePrefix().'.section_list' => 1];
-
-    $productList->parametersCriteria->addColumnCondition($condition, 'OR', 'OR');
-
-    return $productList;
   }
 }

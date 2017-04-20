@@ -9,7 +9,7 @@
  * @var Product $model
  */
 ?>
-<?php if( $volumeList = $model->getRelatedProductManager()->getVolumes() ) { ?>
+<?php if( $volumeList = $model->getRelatedData()->getVolumes() ) { ?>
   <div class="product-card--choice-block js-choice-block js-mobile-spoiler">
     <div class="product-choice-block--label js-mobile-spoiler-anchor">Объем</div>
     <div class="product--choice-param js-mobile-spoiler-body">

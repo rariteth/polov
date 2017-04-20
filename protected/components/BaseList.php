@@ -31,7 +31,7 @@ class BaseList extends CComponent
    */
   public $fetchContent = true;
 
-  public static $sortingRange = array();
+  public $sortingRange = array();
 
   /**
    * @var $products FActiveDataProvider
@@ -238,7 +238,7 @@ class BaseList extends CComponent
   protected function setOrder()
   {
     if( empty($this->criteria->order) )
-      $this->criteria->order = Arr::get(static::$sortingRange, $this->sorting, Arr::reset(static::$sortingRange));
+      $this->criteria->order = Arr::get($this->sortingRange, $this->sorting, Arr::reset($this->sortingRange));
   }
 
   protected function buildDataProvider(CDbCriteria $criteria)
@@ -250,7 +250,13 @@ class BaseList extends CComponent
     $this->dataProvider = new FActiveDataProvider($this->getModelName(), $config);
 
     if( $this->fetchContent )
+    {
       $this->dataProvider->attachEventHandler('onAfterFetchData', array($this, 'afterFetchData'));
+      $this->dataProvider->attachEventHandler('onAfterFetchData', function($event) {
+        $event->params['list'] = $this;
+        $this->raiseEvent('onAfterFetchData', $event);
+      });
+    }
 
     return $this->dataProvider;
   }
@@ -258,6 +264,11 @@ class BaseList extends CComponent
   protected function afterFetchData($event)
   {
     $this->setImages();
+  }
+
+  protected function onAfterFetchData($event)
+  {
+
   }
 
   protected function setImages()

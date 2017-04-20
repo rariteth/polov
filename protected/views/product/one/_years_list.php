@@ -10,7 +10,7 @@
  */
 ?>
 
-<?php if( $yearList = $model->getRelatedProductManager()->getYears() ) {?>
+<?php if( $yearList = $model->getRelatedData()->getYears() ) {?>
   <div class="product-card--choice-block js-choice-block js-mobile-spoiler">
     <div class="product-choice-block--label js-mobile-spoiler-anchor">Винтаж</div>
     <div class="product--choice-param js-mobile-spoiler-body">

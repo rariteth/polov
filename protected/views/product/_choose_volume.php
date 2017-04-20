@@ -5,15 +5,14 @@
  * @var array $_data_
  */
 ?>
-<?php if( $volumes = $data->getRelatedProductManager()->getVolumes() ) {?>
+<?php if( $volumes = $data->getRelatedData()->getVolumes() ) {?>
   <dl class="param">
     <dt class="product--param-name">Объем</dt>
     <dd class="product--param-value">
       <div class="product--choice-param">
         <?php foreach($volumes as $volume) {?>
-          <label class="item js-radio">
+          <label class="item js-radio<?php echo ($volume['id'] == $data->id ? ' is-checked' : '')?>">
             <?php echo $volume['label'];?>
-            <input type="radio" name="product-<?php echo $data->id?>-volume" />
           </label>
         <?php }?>
 <!--        <label class="item js-radio">

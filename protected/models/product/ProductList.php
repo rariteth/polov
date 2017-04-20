@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product
- *
  * @property CDbCriteria $criteria
  */
 class ProductList extends BaseList
@@ -14,14 +13,9 @@ class ProductList extends BaseList
 
   public $parameterModel = 'ProductParameter';
 
-  public static $sortingRange = array(
-    'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
-    'price_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
-    'price_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
-    'name_up' => 'name ASC',
-    'name_down' => 'name DESC',
-    'available_up' => 'dump DESC',
-    'available_down' => 'dump ASC',
+  public $sortingRange = array(
+    'default_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
+    'default_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
   );
 
   /**
@@ -32,6 +26,10 @@ class ProductList extends BaseList
   public $autoloadModifications = false;
 
   public $autoloadOffers = false;
+
+  public $assignmentFields = ['section', 'type', 'category'];
+
+  public $relations = [];
 
   public function init()
   {
@@ -51,7 +49,16 @@ class ProductList extends BaseList
   {
     $this->setImages();
     $this->setParameters();
-    $this->setAssignments();
+
+    if( !empty($this->assignmentFields) )
+      $this->setAssignments();
+
+    /*    if( !empty($this->relations) )
+        {
+          foreach($this->relations as $relation)
+            $this->setRelations($relation);
+        }*/
+
     if( $this->autoloadModifications )
       $this->setModifications();
 
@@ -97,12 +104,11 @@ class ProductList extends BaseList
 
   protected function setAssignments()
   {
-    $assignments = array('partition', 'section', 'type', 'category', 'collection', 'year');
     $criteria = new CDbCriteria(array('select' => 'a.product_id'));
     $criteria->addInCondition('product_id', $this->dataProvider->getKeys(true));
     $productAssignments = ProductAssignment::model()->getAssignments($criteria);
 
-    foreach($assignments as $assignment)
+    foreach($this->assignmentFields as $assignment)
     {
       $this->setAssignment($productAssignments, $assignment);
     }

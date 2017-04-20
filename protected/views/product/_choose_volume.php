@@ -11,7 +11,7 @@
     <dd class="product--param-value">
       <div class="product--choice-param">
         <?php foreach($volumes as $volume) {?>
-          <label class="item js-radio<?php echo ($volume['id'] == $data->id ? ' is-checked' : '')?>">
+          <label class="js-choose-volume item js-radio<?php echo ($volume['id'] == $data->id ? ' is-checked' : '')?>" data-url="<?php echo $volume['url'];?>">
             <?php echo $volume['label'];?>
           </label>
         <?php }?>
@@ -31,3 +31,16 @@
     </dd>
   </dl>
 <?php }?>
+
+<?php Yii::app()->clientScript->registerScript('chooseVolume#Script', "
+    $('body').on('click', '.js-choose-volume', function(e) {
+      e.preventDefault();
+      var url = $(this).data('url');
+      var self = $(this);
+      $.mouseLoader(true);
+      $.post(url, {}, function(response) {
+        self.closest('.product').replaceWith(response);
+        $.mouseLoader(false);
+      });      
+    });
+", SClientScript::POS_READY);?>

@@ -38,7 +38,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $category_id
  * @property integer $collection_id
  * @property string $sync_id
- * @property string $found_cheaper
+ * @property integer $recommendable
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -95,7 +95,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable', 'numerical', 'integerOnly' => true),
       array('url, name, articul', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, rating', 'numerical'),
@@ -217,7 +217,8 @@ class BProduct extends BActiveRecord
       'video' => 'Видео',
       'model' => 'Модель',
       'videos' => 'Видео',
-      'volume_id' => 'Объем'
+      'volume_id' => 'Объем',
+      'recommendable' => 'Рекомендуем'
     ));
   }
 

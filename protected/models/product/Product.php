@@ -39,6 +39,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $action
  * @property integer $sale
  * @property integer $rating
+ * @property integer $recommendable
  *
  * @property ProductPartition $partition
  * @property ProductSection $section

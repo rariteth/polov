@@ -256,7 +256,6 @@ class FController extends CController
     return true;
   }
 
-
   /**
    * @param CAction $action
    *

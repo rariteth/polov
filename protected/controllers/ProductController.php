@@ -20,6 +20,11 @@
  */
 class ProductController extends FController
 {
+  /**
+   * @var ProductSection|null
+   */
+  private $currentSection;
+
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), array(
@@ -201,12 +206,35 @@ class ProductController extends FController
     return $showcase;
   }
 
+
+  /**
+   * @return null|ProductSection
+   */
+  public function getCurrentSection()
+  {
+    return $this->currentSection;
+  }
+
+  private function setCurrentSection($models)
+  {
+    if( $productSection = Arr::findClass($models, 'ProductSection') )
+    {
+      $this->currentSection = $productSection;
+    }
+    else if( $productType = Arr::findClass($models, 'ProductType') )
+    {
+      $this->currentSection = $productType->section;
+    }
+  }
+
   private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
+    $this->setCurrentSection($models);
     Yii::app()->meta->addModels($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());
     $dataProvider = $productList->getDataProvider();
+
     $this->getFilter()->setSelectedModels($models);
 
     $data = CMap::mergeArray($renderData, [

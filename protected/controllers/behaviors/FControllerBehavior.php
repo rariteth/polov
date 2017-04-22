@@ -173,9 +173,4 @@ class FControllerBehavior extends CBehavior
 
     return $this->fastOrderForm;
   }
-
-  public function getCurrentPartition()
-  {
-    return ProductPartition::BIKE_ID;
-  }
 }

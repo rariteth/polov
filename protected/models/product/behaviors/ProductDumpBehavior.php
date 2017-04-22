@@ -41,7 +41,7 @@ class ProductDumpBehavior extends SActiveRecordBehavior
     switch($this->owner->dump)
     {
       case ProductDump::NOT_AVAILABLE:
-        return 'product-avail not-avail';
+        return 'product--availability avail-not';
       break;
 
       case ProductDump::AVAILABLE:

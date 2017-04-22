@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var FController $this
+ */
+?>
+<?php $dataProvider = ProductListFactory::getInstance()->createWineOfDataDataProvider(2)->getRandomDataProvider() ?>
+<?php if( $dataProvider->totalItemCount > 0 ) { ?>
+  <div class="wine-of-the-day not-mobile">
+    <div class="h2 bb text-center m35"><?php echo Utils::ucfirst(Arr::reset($dataProvider->getData())->section->name)?> дня</div>
+    <?php $this->widget('FListView', array(
+      'id' => 'product_list',
+      'itemsCssClass' => 'vitrine tile-view menu-slider js-menu-slider',
+      'dataProvider' => $dataProvider,
+      'itemView' => '/product/_product_block'
+    ));
+    ?>
+  </div>
+<?php } ?>

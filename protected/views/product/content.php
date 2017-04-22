@@ -42,7 +42,7 @@
           <div class="somelier--phone">8 (800) 684-80-80</div>
         </div>
 
-        <?php $this->renderPartial('_vine_day', $_data_);?>
+        <?php $this->renderPartial('_wine_day', $_data_);?>
 
         <div class="not-mobile">
           <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) {?>

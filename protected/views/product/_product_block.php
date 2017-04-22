@@ -5,9 +5,9 @@
  */
 ?>
 <div class="product">
-  <?php if ( true ) { ?>
+  <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
     <div class="product--availability avail-not">Нет в наличии</div>
-  <?php } else if ( true ) { ?>
+  <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
     <div class="product--availability avail-order">Под заказ</div>
   <?php } else { ?>
     <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>

@@ -216,53 +216,11 @@ class VineHelper
                     </ul>
                   </li>
                 </ul>
-              </li>
+              </li>';
 
-              <li class="menu--column menu-slider-column">
-                <div class="menu-slider-column--caption">Вина<br> со срочной доставкой</div>
-                <div class="vitrine tile-view menu-slider js-menu-slider">
-                  <a href="#" class="product">
-                    <div class="product--image">
-                      <img src="/f/images/product.jpg" alt="" />
-                    </div>
-                    <div class="product--name">
-                      Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015
-                    </div>
-                    <div class="product--price">
-                      <div class="product-price--label">
-                        Цена
-                      </div>
-                      <div class="group">
-                        <div class="old-price">500 000</div>
-                        <div class="price">265 855</div>
-                      </div>
-                      <div cpass="product-price--currency">
-                        руб.
-                      </div>
-                    </div>
-                  </a>
-                  <a href="#" class="product">
-                    <div class="product--image">
-                      <img src="/f/images/product.jpg" alt="" />
-                    </div>
-                    <div class="product--name">
-                      Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015
-                    </div>
-                    <div class="product--price">
-                      <div class="product-price--label">
-                        Цена
-                      </div>
-                      <div class="group">
-                        <div class="old-price">500 000</div>
-                        <div class="price">265 855</div>
-                      </div>
-                      <div cpass="product-price--currency">
-                        руб.
-                      </div>
-                    </div>
-                  </a>
-                </div>
-              </li>
+    $menu .= Yii::app()->controller->renderPartial('/_wine_day_menu', null, true);
+
+    $menu .= '
             </ul>
           </li>
         </ul>

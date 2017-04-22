@@ -49,6 +49,28 @@ class ProductListFactory
     return $productList;
   }
 
+  public function createWineOfDataDataProvider($limit)
+  {
+    /**
+     * @var ProductSection $section
+     */
+
+    $sectionId = ProductSection::VINE_ID;
+    if( Yii::app()->controller instanceof ProductController)
+    {
+      if( $section = Yii::app()->controller->getCurrentSection() )
+        $sectionId = $section->id;
+    }
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', $sectionId);
+    $criteria->compare('t.dump', ProductDump::AVAILABLE);
+    $criteria->limit = $limit;
+    $criteria->compare('t.recommendable', 1);
+
+    return $this->createProductListForProductController($criteria, false, false, true);
+  }
+
+
   /**
    * @param CEvent $event
    */
@@ -63,7 +85,6 @@ class ProductListFactory
 
     $this->initRelatedProductData($dataProvider);
   }
-
 
   protected function initRelatedProductData(CActiveDataProvider $dataProvider)
   {

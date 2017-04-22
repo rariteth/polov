@@ -89,6 +89,7 @@ class VineHelper
   /**
    * <span class="icon wine-color red-color" data-tooltip="Красное"></span>
    * css class: red-color, pink-color, white-color
+   *
    * @param Product $product
    *
    * @return string
@@ -107,24 +108,18 @@ class VineHelper
     return CHtml::tag('span', $htmlOptions, '');
   }
 
-  public static function getVineSubmenu()
+  public static function getVineSubmenu($typeMenu = [])
   {
-    return '      <div class="dropdown-wrapper">
+    $menu = '<div class="dropdown-wrapper">
         <ul class="dropdown double-dropdown">
           <li class="menu--filters column-group-menu">
             <ul>
               <li class="menu--column">
-                <ul>
-                  <li class="menu--group colors-group">
-                    <span class="menu-group--caption">Цвет</span>
-                    <ul>
-                      <li class="menu--red-wine"><a href="#">Красное</a></li>
-                      <li class="menu--pink-wine"><a href="#">Розовое</a></li>
-                      <li class="menu--white-wine"><a href="#">Белое</a></li>
-                    </ul>
-                  </li>
+                <ul>';
 
-                  <li class="menu--group">
+    $menu .= self::createSubmenu('Цвет', $typeMenu);
+
+    $menu .= '<li class="menu--group">
                     <span class="menu-group--caption">Содержание сахара</span>
                     <ul>
                       <li><a href="#">Сухое</a></li>
@@ -260,5 +255,29 @@ class VineHelper
           </li>
         </ul>
       </div>';
+
+    return $menu;
+  }
+
+  private static function createSubmenu($label, $items)
+  {
+    if( empty($items) )
+      return '';
+
+    $iconClasses = [
+      1 => 'menu--white-wine',
+      2 => 'menu--red-wine',
+      3 => 'menu--pink-wine',
+    ];
+
+    $menu = '<li class="menu--group colors-group"><span class="menu-group--caption">'.$label.'</span><ul>';
+    foreach($items as $key => $item)
+    {
+      $menu .= '<li class="'.Arr::get($iconClasses, $key, '').'"><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
+    }
+
+    $menu .= '</ul></li>';
+
+    return $menu;
   }
 }

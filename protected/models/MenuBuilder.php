@@ -13,9 +13,15 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($key) )
       return $this->getCache($key);
 
-    $menu = $this->getSectionMenu();
+    $menu = $this->getSectionTypeMenu();
 
-    $menu[ProductSection::VINE_ID] = array_merge($menu[ProductSection::VINE_ID], ['itemOptions' => ['class' => 'has-dropdown'], 'template' => '{menu} '.VineHelper::getVineSubmenu()]);
+    $menu[ProductSection::VINE_ID] = array_merge($menu[ProductSection::VINE_ID], ['itemOptions' => ['class' => 'has-dropdown'], 'template' => '{menu} '.VineHelper::getVineSubmenu($menu[ProductSection::VINE_ID]['items'])]);
+
+    // Пока скрывае типы
+    foreach($menu as $key => $item)
+    {
+        $menu[$key]['items'] = [];
+    }
 
     $menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары'];
     $menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой'];

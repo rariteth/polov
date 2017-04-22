@@ -107,7 +107,7 @@
     */?>
     <div class="product--buttons">
       <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-      <a href="#callback-popup" class="product--fast-order-link js-overlay">Купить в 1 клик</a>
+      <?php VineHelper::fastOrderButton($data)?>
       <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     </div>
   </div>

@@ -93,12 +93,7 @@
             <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
             <?php if( $model->dump ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-              <?php echo $this->basket->ui->buttonFastOrder($model, 'Купить в 1 клик', array('class' => 'product-card--fast-order-link'), array(
-                'url' => $model->getUrl(),
-                'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
-                'img' => $model->getImage()->pre,
-                'name' => $model->name
-              ))?>
+              <?php VineHelper::fastOrderButton($model)?>
             <?php } else {?>
               <a class="product-card--buy-btn avail-not">Оставить заявку</a>
             <?php }?>

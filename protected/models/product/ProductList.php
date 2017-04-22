@@ -18,11 +18,6 @@ class ProductList extends BaseList
     'default_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
   );
 
-  /**
-   * @var CDbCriteria
-   */
-  protected $parametersCriteria;
-
   public $autoloadModifications = false;
 
   public $autoloadOffers = false;
@@ -30,6 +25,11 @@ class ProductList extends BaseList
   public $assignmentFields = ['section', 'type', 'category'];
 
   public $relations = [];
+
+  /**
+   * @var CDbCriteria
+   */
+  protected $parametersCriteria;
 
   public function init()
   {
@@ -70,10 +70,10 @@ class ProductList extends BaseList
 
     $command = Yii::app()->db->commandBuilder->createFindCommand(ProductParameter::model()->tableName(), $criteria);
     $usedProductParameterIds = $command->queryColumn();
-    $this->parametersCriteria->addInCondition('t.id', $usedProductParameterIds);
+    $this->getParametersCriteria()->addInCondition('t.id', $usedProductParameterIds);
 
     $modelName = $this->parameterNameModel;
-    $names = $modelName::model()->search($this->parametersCriteria);
+    $names = $modelName::model()->search($this->getParametersCriteria());
     $parameters = array();
 
     /**

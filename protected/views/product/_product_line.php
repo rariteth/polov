@@ -39,7 +39,7 @@
     <div class="product--params">
       <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
         <dl class="param">
-          <dt class="product--param-name">Рейтинги критиков</dt>
+          <dt class="product--param-name">Рейтинги пользователей</dt>
           <dd class="product--param-value">
             <div class="product--rating"><?php echo $data->rating;?></div>
           </dd>

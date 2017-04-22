@@ -15,7 +15,7 @@
   <div class="wrapper wide">
     <div class="group">
       <aside id="left" class="left-aside">
-        <div class="mobile-filters-close js-popup-close only-mobile"></div>
+        <div class="mobile-filters-close js-close-popup only-mobile"></div>
 
         <div class="filters-border">
 

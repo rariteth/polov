@@ -52,6 +52,61 @@ class VineHelper
     return $rating;
   }
 
+  /**
+   * css: polusladkoe, sladkoe, suhoe, polusuhoe
+   *
+   * @param Product $product
+   *
+   * @return string
+   */
+  public static function getSugarIcon(Product $product)
+  {
+    if( !$sugarParameter = $product->getParameterByKey('sugar') )
+      return '';
+
+    $htmlOptions = [
+      'class' => 'icon sugar '.$sugarParameter->variant->notice,
+      'data-tooltip' => $sugarParameter->value
+    ];
+
+    return CHtml::tag('span', $htmlOptions, '');
+  }
+
+  public static function getCountryIcon(Product $product)
+  {
+    if( empty($product->country) || empty($product->country->img) )
+      return '';
+
+    $htmlOptions = [
+      'class' => 'icon flag',
+      'style' => 'background-image: url('.$product->country->image.')',
+      'data-tooltip' => $product->country->name
+    ];
+
+    return CHtml::tag('span', $htmlOptions, '');
+  }
+
+  /**
+   * <span class="icon wine-color red-color" data-tooltip="Красное"></span>
+   * css class: red-color, pink-color, white-color
+   * @param Product $product
+   *
+   * @return string
+   */
+  public static function getColorIcon(Product $product)
+  {
+    if( empty($product->type) || empty($product->type->img) )
+      return '';
+
+    $htmlOptions = [
+      'class' => 'icon wine-color',
+      'style' => 'background-image: url('.$product->type->image.')',
+      'data-tooltip' => $product->type->name
+    ];
+
+    return CHtml::tag('span', $htmlOptions, '');
+  }
+
   public static function getVineSubmenu()
   {
     return '      <div class="dropdown-wrapper">

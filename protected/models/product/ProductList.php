@@ -21,7 +21,7 @@ class ProductList extends BaseList
   /**
    * @var CDbCriteria
    */
-  public $parametersCriteria;
+  protected $parametersCriteria;
 
   public $autoloadModifications = false;
 
@@ -35,12 +35,7 @@ class ProductList extends BaseList
   {
     $this->criteria->compare('t.visible', 1);
     $this->criteria->addCondition('t.parent IS NULL');
-
     ProductAssignment::model()->addAssignmentCondition($this->criteria);
-
-    $prefix = $this->getTablePrefix();
-    $this->parametersCriteria = new CDbCriteria();
-    $this->parametersCriteria->addColumnCondition([$prefix.'.system' => 1]);
 
     $this->setOrder();
   }
@@ -104,7 +99,7 @@ class ProductList extends BaseList
 
   protected function setAssignments()
   {
-    $criteria = new CDbCriteria(array('select' => 'a.product_id'));
+     $criteria = new CDbCriteria(array('select' => 'a.product_id'));
     $criteria->addInCondition('product_id', $this->dataProvider->getKeys(true));
     $productAssignments = ProductAssignment::model()->getAssignments($criteria);
 
@@ -172,5 +167,24 @@ class ProductList extends BaseList
       $product->setOffers($productOffers);
       $product->setRemainderList($remainderManager->createRemainderListByOffers($product->getOffers(false)));
     }
+  }
+
+  protected function getParametersCriteria()
+  {
+    if( is_null($this->parametersCriteria) )
+    {
+      $prefix = $this->getTablePrefix();
+      $parametersCriteria = new CDbCriteria();
+      $parametersCriteria->addColumnCondition([$prefix.'.system' => 1]);
+
+      $this->setParametersCriteria($parametersCriteria);
+    }
+
+    return $this->parametersCriteria;
+  }
+
+  protected function setParametersCriteria($parametersCriteria)
+  {
+    $this->parametersCriteria = $parametersCriteria;
   }
 }

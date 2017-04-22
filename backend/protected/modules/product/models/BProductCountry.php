@@ -21,6 +21,13 @@
  */
 class BProductCountry extends BProductStructure
 {
+  public function behaviors()
+  {
+    return array(
+      'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
+    );
+  }
+
   public function rules()
   {
     return array(

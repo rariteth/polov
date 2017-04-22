@@ -29,7 +29,8 @@ class ProductAssignment extends FActiveRecord
       //'collection' => array(self::BELONGS_TO, 'ProductCollection', 'collection_id'),
       'year' => array(self::BELONGS_TO, 'ProductYear', 'year_id'),
       'country' => array(self::BELONGS_TO, 'ProductCountry', 'country_id'),
-      //'country' => array(self::BELONGS_TO, 'ProductCountry', 'country_id'),
+      'region' => array(self::BELONGS_TO, 'ProductRegion', 'region_id'),
+      'district' => array(self::BELONGS_TO, 'ProductDistrict', 'district_id'),
     );
   }
 
@@ -108,7 +109,10 @@ class ProductAssignment extends FActiveRecord
       'category.name AS category_name, category.url AS category_url',
       //'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
       //'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
-      'year.name AS year_name'
+      'year.name AS year_name',
+      'a.country_id, country.name AS country_name',
+      'a.region_id, region.name AS region_name',
+      'a.district_id, district.name AS district_name',
     );
 
     $condition = implode(" AND ", array(
@@ -123,7 +127,10 @@ class ProductAssignment extends FActiveRecord
       //'collection' => ProductCollection::table(),
       //'partition' => ProductPartition::table(),
       'product' => Product::table(),
-      'year' => ProductYear::table()
+      'year' => ProductYear::table(),
+      'country' => ProductCountry::table(),
+      'region' => ProductRegion::table(),
+      'district' => ProductDistrict::table()
     );
 
     array_walk($join, function(&$value, $key){

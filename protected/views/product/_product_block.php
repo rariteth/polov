@@ -30,11 +30,13 @@
   </div>
 
   <div class="product--icons">
-    <span class="icon flag flag-za" data-tooltip="ЮАР"></span>
-    <span class="icon sugar polusladkoe" data-tooltip="Полусладкое"></span>
-    <?php // polusladkoe, sladkoe, suhoe, polusuhoe ?>
-    <span class="icon wine-color red-color" data-tooltip="Красное"></span>
-    <?php // red-color, pink-color, white-color ?>
+
+    <?php echo VineHelper::getCountryIcon($data)?>
+
+    <?php echo VineHelper::getSugarIcon($data)?>
+
+    <?php echo VineHelper::getColorIcon($data)?>
+
   </div>
 
   <div class="product--actions">

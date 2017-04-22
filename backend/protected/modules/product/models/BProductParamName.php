@@ -178,6 +178,15 @@ class BProductParamName extends BActiveRecord
         ];
         break;
 
+      case 'sugar':
+        $config = [
+          'position' => ['class' => 'span1'],
+          'name' => ['class' => 'span2'],
+          'notice' => ['label' => 'Css class'],
+          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
+        ];
+        break;
+
       default:
         $config = [
           'position' => ['class' => 'span1'],

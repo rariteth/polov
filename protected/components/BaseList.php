@@ -62,8 +62,6 @@ class BaseList extends CComponent
 
     if( !empty($filters) )
       $this->filters = is_array($filters) ? $filters : array($filters);
-
-    $this->init();
   }
 
   public function init()
@@ -147,6 +145,8 @@ class BaseList extends CComponent
   {
     if( $this->filteredCriteria == null )
     {
+      $this->init();
+
       $filteredCriteria = clone $this->criteria;
 
       if( $this->filters )

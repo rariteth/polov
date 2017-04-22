@@ -15,9 +15,17 @@
  * @property string  $img
  * @property string  $notice
  * @property integer $visible
+ *
+ * @property FActiveImage $image
  */
 class ProductCountry extends FActiveRecord
 {
+  public function behaviors()
+  {
+    return array(
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+    );
+  }
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);

@@ -15,7 +15,7 @@ class MenuBuilder extends BaseMenuBuilder
 
     $menu = $this->getSectionTypeMenu();
 
-    $menu[ProductSection::VINE_ID] = array_merge($menu[ProductSection::VINE_ID], ['itemOptions' => ['class' => 'has-dropdown'], 'template' => '{menu} '.VineHelper::getVineSubmenu($menu[ProductSection::VINE_ID]['items'])]);
+    $menu[ProductSection::VINE_ID] = array_merge($menu[ProductSection::VINE_ID], ['itemOptions' => ['class' => 'has-dropdown'], 'template' => '{menu} '.WineHelper::getVineSubmenu($menu[ProductSection::VINE_ID]['items'])]);
 
     // Пока скрывае типы
     foreach($menu as $key => $item)

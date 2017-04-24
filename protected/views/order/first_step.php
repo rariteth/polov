@@ -80,7 +80,7 @@
       <aside class="basket--aside">
         <div class="basket-aside--caption">Ваша заявки</div>
 
-        <?php if( $sumWithoutDiscount = VineHelper::getBasketSumWithoutDiscount() ) {?>
+        <?php if( $sumWithoutDiscount = WineHelper::getBasketSumWithoutDiscount() ) {?>
           <table class="basket-aside--table">
               <tr>
                 <th>Стоимость без скидки</th>

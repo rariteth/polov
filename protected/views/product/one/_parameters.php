@@ -4,7 +4,7 @@
  */
  ?>
     <div class="product-card--params">
-    <?php if( $ratingCritics = VineHelper::getRatingCritics($model) ) {?>
+    <?php if( $ratingCritics = WineHelper::getRatingCritics($model) ) {?>
       <dl class="param">
         <dt class="product--param-name">Рейтинги критиков</dt>
         <dd class="product--param-value">
@@ -27,7 +27,7 @@
       </dl>
     <?php }?>
 
-    <?php if( $region = VineHelper::getParameterRegion($model) ) {?>
+    <?php if( $region = WineHelper::getParameterRegion($model) ) {?>
       <dl class="param">
         <dt class="product--param-name">Регион:</dt>
         <dd class="product--param-value">

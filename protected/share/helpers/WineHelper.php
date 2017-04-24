@@ -5,8 +5,10 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class VineHelper
+class WineHelper
 {
+  const SUGAR_PARAMETER_KEY = 'sugar';
+
   public static function getBasketSumWithoutDiscount()
   {
     /**
@@ -61,7 +63,7 @@ class VineHelper
    */
   public static function getSugarIcon(Product $product)
   {
-    if( !$sugarParameter = $product->getParameterByKey('sugar') )
+    if( !$sugarParameter = $product->getParameterByKey(self::SUGAR_PARAMETER_KEY) )
       return '';
 
     $htmlOptions = [

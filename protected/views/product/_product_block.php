@@ -31,11 +31,11 @@
 
   <div class="product--icons">
 
-    <?php echo VineHelper::getCountryIcon($data)?>
+    <?php echo WineHelper::getCountryIcon($data)?>
 
-    <?php echo VineHelper::getSugarIcon($data)?>
+    <?php echo WineHelper::getSugarIcon($data)?>
 
-    <?php echo VineHelper::getColorIcon($data)?>
+    <?php echo WineHelper::getColorIcon($data)?>
 
   </div>
 

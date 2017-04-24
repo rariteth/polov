@@ -48,7 +48,7 @@
 
       <?php $this->renderPartial('_choose_volume', $_data_);?>
 
-      <?php if( $region = VineHelper::getParameterRegion($data) ) {?>
+      <?php if( $region = WineHelper::getParameterRegion($data) ) {?>
         <dl class="param">
           <dt class="product--param-name">Регион:</dt>
           <dd class="product--param-value">
@@ -107,7 +107,7 @@
     */?>
     <div class="product--buttons">
       <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-      <?php VineHelper::fastOrderButton($data)?>
+      <?php WineHelper::fastOrderButton($data)?>
       <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     </div>
   </div>

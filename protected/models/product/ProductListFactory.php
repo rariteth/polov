@@ -26,6 +26,7 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, true, $filter);
     $productList->sortingRange = [
+      'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
       'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
       'price_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
       'price_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',

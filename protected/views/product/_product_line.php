@@ -8,7 +8,7 @@
 <div class="product">
   <div class="product--first-column">
     <div class="product--actions">
-      <?php if( $data->spec ) { ?>
+      <?php if( $data->recommendable ) { ?>
         <span class="icon leader">Рекомендуем</span>
       <?php } ?>
       <?php if( $data->novelty ) { ?>

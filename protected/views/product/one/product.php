@@ -20,7 +20,7 @@
   <div class="wrapper wide">
 
     <div class="product--actions">
-      <?php if( $model->spec ) { ?>
+      <?php if( $model->recommendable ) { ?>
         <span class="icon leader">Рекомендуем</span>
       <?php } ?>
       <?php if( $model->novelty ) { ?>

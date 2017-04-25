@@ -27,19 +27,23 @@
   )); ?>
 </div>
 
-<div class="catalogue-sorting--item">
-  <label class="checkbox js-checkbox">
-    <input type="checkbox" />
-    Распродажа
-  </label>
-</div>
+<?php /*
 
-<div class="catalogue-sorting--item">
-  <label class="checkbox js-checkbox">
-    <input type="checkbox" />
-    Срочная доставка
-  </label>
-</div>
+  <div class="catalogue-sorting--item">
+    <label class="checkbox js-checkbox">
+      <input type="checkbox" />
+      Распродажа
+    </label>
+  </div>
+
+  <div class="catalogue-sorting--item">
+    <label class="checkbox js-checkbox">
+      <input type="checkbox" />
+      Срочная доставка
+    </label>
+  </div>
+
+*/?>
 
 <div class="catalogue-sorting--item">
   <div class="sort-label">

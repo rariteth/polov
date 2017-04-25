@@ -17,7 +17,7 @@ class SearchController extends FController
 
     $this->breadcrumbs = array('Результаты поиска по запросу: '.Yii::app()->request->getParam('text', null));
 
-    if($this->query)
+    if( $this->query )
     {
       $dataSearch = $this->getData($this->query);
     }
@@ -34,7 +34,7 @@ class SearchController extends FController
       $dataSearch = $this->getData($this->query, 10);
       $data = array();
 
-      foreach( $dataSearch as $product )
+      foreach($dataSearch as $product)
       {
         $data[] = array(
           'label' => $this->createTemplate($product, $this->query),

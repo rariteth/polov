@@ -7,7 +7,7 @@
 
 <?php if( isset($filter) ) { ?>
   <div class="filters" id="left-filter">
-    <div class="filters--caption">Отобрать <span>вино</span></div>
+    <div class="filters--caption"><span>Фильтры</span></div>
 
     <?php echo $filter->render->begin() ?>
 
@@ -18,7 +18,7 @@
         </div>
       <?php } ?>
 
-      <?php if( $items = $filter->getSelectedItems() ) { ?>
+      <?php /*if( $items = $filter->getSelectedItems() ) { ?>
         <h4>Ваш выбор:</h4>
         <div class="filters--group">
           <?php foreach($items as $item) { ?>
@@ -29,7 +29,7 @@
             <?php }?>
           <?php } ?>
         </div>
-      <?php } ?>
+      <?php }*/?>
     </div>
 
     <?php foreach($filter->getElements() as $element) { ?>

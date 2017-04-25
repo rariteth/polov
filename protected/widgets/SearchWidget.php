@@ -38,55 +38,52 @@ class SearchWidget extends CWidget
   public function run()
   {
     $this->registerPredictiveSearchScript();
-
-    //echo CHtml::hiddenField('searchid', Yii::app()->params['yandexSearchId']);
     echo CHtml::searchField($this->name, $this->value, $this->inputOptions);
   }
 
   private function registerPredictiveSearchScript()
   {
-    Yii::app()->clientScript->registerScript('PredictiveSearchScript#'.$this->id, "
-      document.addEventListener('DOMContentLoaded', function() {
-        $(function() {
-          if ( IS_MOBILE_WIDTH() ) return;
-
-          autocompletePatch();
-
-          $('#".$this->id."').autocomplete({
-            minLength: 2,
-            delay: 300,
-            search: '',
-            position: { my : 'left top-1px', collision: 'flip flip' },
-            source: function(query, setData) {
-              var array = [];
-              $.post('".$this->url."', {'query' : query.term}, function(resp) {
-                for(i in resp)
-                {
-                  array.push({
-                    label : resp[i].label,
-                    value : resp[i].value,
-                    url : resp[i].url
-                  });
-                }
-                setData(array);
-              }, 'json');
-            },
-            select: function( event, ui ) {
-              if( ui.item.url !== undefined )
-                location.href = ui.item.url;
-              else
-              $('#".$this->id."').val(ui.item.value).closest('form').submit();
-            },
-            open: function(event, ui) {
-              // $(this).autocomplete('widget').css({
-              //   width: $( event.target ).outerWidth()
-              // }).addClass('flipped');
-            }
-          });
-        });
-      });");
-
     $this->registerScriptAutocompletePath();
+
+    Yii::app()->clientScript->registerScript('PredictiveSearchScript#'.$this->id, "
+      $(function() {
+        if ( IS_MOBILE_WIDTH() ) return;
+
+        autocompletePatch();
+
+        $('#".$this->id."').autocomplete({
+          minLength: 2,
+          delay: 300,
+          search: '',
+          position: { my : 'left top-1px', collision: 'flip flip' },
+          source: function(query, setData) {
+            var array = [];
+            $.post('".$this->url."', {'query' : query.term}, function(resp) {
+              for(i in resp)
+              {
+                array.push({
+                  label : resp[i].label,
+                  value : resp[i].value,
+                  url : resp[i].url
+                });
+              }
+              setData(array);
+            }, 'json');
+          },
+          select: function( event, ui ) {
+            if( ui.item.url !== undefined )
+              location.href = ui.item.url;
+            else
+            $('#".$this->id."').val(ui.item.value).closest('form').submit();
+          },
+          open: function(event, ui) {
+            // $(this).autocomplete('widget').css({
+            //   width: $( event.target ).outerWidth()
+            // }).addClass('flipped');
+          }
+        });
+      });
+      ", SClientScript::POS_LOAD);
   }
 
   private function registerScriptAutocompletePath()
@@ -97,6 +94,6 @@ class SearchWidget extends CWidget
           return $('<li>').append($('<a>').html(item.label)).appendTo(ul);
         };
       }
-    ");
+    ", SClientScript::POS_HEAD);
   }
 }

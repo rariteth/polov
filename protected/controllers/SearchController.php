@@ -92,7 +92,7 @@ class SearchController extends FController
     return $this->renderPartial('_popup_item', array(
       'name' => $this->markKeyword($product->getHeader(), $query),
       'price' => $product->getPrice(),
-      'image' => $product->getImage() ? $product->getImage()->small : null,
+      'image' => $product->getImage() ? $product->getImage()->pre : null,
       'articul' => $this->markKeyword($product->articul, $query)
     ), true);
   }

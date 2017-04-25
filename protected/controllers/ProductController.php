@@ -9,14 +9,12 @@
 
 /**
  * Class ProductController
+ * @property ProductAssignmentContentBehavior $assignmentContent
  * @mixin ProductTextBehavior
  * @mixin ProductFilterBehavior
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
  * @mixin PaginationBehavior
- * @mixin WaitIncomingFormBehavior
- * @mixin BuyCheaperFormBehavior
- * @property ProductAssignmentContentBehavior $assignmentContent
  */
 class ProductController extends FController
 {

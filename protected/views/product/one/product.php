@@ -91,11 +91,11 @@
           </div>
           <div class="product-card--buttons">
             <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-            <?php if( $model->dump ) {?>
+            <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               <?php WineHelper::fastOrderButton($model)?>
             <?php } else {?>
-              <a class="product-card--buy-btn avail-not">Оставить заявку</a>
+              <a  href="#wait-incoming-popup" class="product-card--buy-btn avail-not js-overlay">Оставить заявку</a>
             <?php }?>
           </div>
         </div>

@@ -83,9 +83,8 @@ class SearchIndexerCommand extends LoggingCommand
      */
 
     $selectAttributeString = 'p.name, p.alt_name, p.articul, t.name, c.name, country.name, volume.name';
-
-    if( !empty($sugarParams) )
-      $selectAttributeString .= ', variant.name';
+    /*    if( !empty($sugarParams) )
+          $selectAttributeString .= ', variant.name';*/
 
     $sql = "INSERT INTO {{fulltext_search}} SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', ".$selectAttributeString.")) AS CHAR) AS name  FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
@@ -97,11 +96,11 @@ class SearchIndexerCommand extends LoggingCommand
         LEFT OUTER JOIN {{product_volume}} AS volume ON p.volume_id = volume.id        
         ";
 
-    if( !empty($sugarParams) )
-    {
-      $sql .= ' LEFT OUTER JOIN {{product_param}} AS param ON param.product_id = p.id AND param.param_id IN ('.implode(', ', array_keys($sugarParams)).')';
-      $sql .= ' LEFT OUTER JOIN {{product_param_variant}} AS variant ON variant.id = param.variant_id';
-    }
+    /*    if( !empty($sugarParams) )
+        {
+          $sql .= ' LEFT OUTER JOIN {{product_param}} AS param ON param.product_id = p.id AND param.param_id IN ('.implode(', ', array_keys($sugarParams)).')';
+          $sql .= ' LEFT OUTER JOIN {{product_param_variant}} AS variant ON variant.id = param.variant_id';
+        }*/
 
     $command = $this->builder->createSqlCommand($sql);
     $command->execute();

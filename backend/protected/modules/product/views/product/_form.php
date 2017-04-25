@@ -99,7 +99,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
+  <?php //echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
+
+  <?php echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
 
   <?php //*************************************************** ?>
 

@@ -6,10 +6,12 @@
  */
 ?>
 <div class="wrapper wide">
-  <?php $this->renderPartial('/_breadcrumbs');?>
+  <?php $this->renderPartial('/_breadcrumbs'); ?>
 
-  <h1 class="h1 light m20">Результаты поиска по запросу: водка <span class="caption-amount">Найдено 11</span></h1>
+  <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo(CHtml::encode($query)) ?> <span
+        class="caption-amount">Найдено <?php echo count($data); ?></span></h1>
 
+  <?php /*
   <div class="catalogue-sorting">
     <div class="catalogue-sorting--item">
       <div class="sort-label">Сортировка</div>
@@ -45,6 +47,7 @@
       <a data-list-id="product_list" id="line" class="catalogue-view-icon line-view" href="#"></a>
     </div>
   </div>
+ */ ?>
 
   <?php /*
   <form action="<?php echo ($this->createUrl('search/index'))?>" method="get" class="form search-results-form normal-m">
@@ -69,26 +72,28 @@
       <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Результаты поиска')?></h1>
     <?php } */ ?>
 
-    <?php if( !empty($data) ) {?>
-        <?php $this->widget('FListView', array(
-          'itemsCssClass' => 'vitrine tile-view',
-          // 'columnsCount' => 5,
-          //'productDummy' => '<div class="product product-dummy"></div>',
-          'dataProvider' => new FArrayDataProvider($data, array(
-            'pagination' => array(
-              'pageSize' => 12,
-            ))),
-          'template' => '{items}<div class="catalogue-sorting">{pager}</div>',
-          'itemView' => '/product/_product_block',
-          'pager' => array(
-            'class' => 'FLinkPager',
-            'maxButtonCount' => 5,
-          )));
-        ?>
+    <?php if( !empty($data) )
+    { ?>
+      <?php $this->widget('FListView', array(
+      'itemsCssClass' => 'vitrine tile-view',
+      // 'columnsCount' => 5,
+      //'productDummy' => '<div class="product product-dummy"></div>',
+      'dataProvider' => new FArrayDataProvider($data, array(
+        'pagination' => array(
+          'pageSize' => 12,
+        ))),
+      'template' => '{items}<div class="catalogue-sorting">{pager}</div>',
+      'itemView' => '/product/_product_block',
+      'pager' => array(
+        'class' => 'FLinkPager',
+        'maxButtonCount' => 5,
+      )));
+      ?>
     <?php } ?>
 
-    <?php if( empty($data) && !empty($_GET['text'] ) ) { ?>
-      <p class="m50">По запросу <span class="bb"><?php echo(CHtml::encode($query))?></span> ничего не найдено.</p>
+    <?php if( empty($data) && !empty($_GET['text']) )
+    { ?>
+      <p class="m50">По запросу <span class="bb"><?php echo(CHtml::encode($query)) ?></span> ничего не найдено.</p>
     <?php } ?>
   </div>
 </div>

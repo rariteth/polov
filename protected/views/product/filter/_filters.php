@@ -43,6 +43,18 @@
     <?php echo $filter->render->end()?>
 
   </div>
+
+  <div class="popup more-filters-popup" id="more-filters-popup">
+    <div class="popup--close js-close-popup"></div>
+
+    <div class="h3 medium text-center m30 filter--caption"></div>
+
+    <div class="filter--alphabet js-alphabet-filter"></div>
+
+    <div class="filter--values">
+
+    </div>
+  </div>
 <?php }?>
 
 <?php /* if( isset($filter) ) { ?>

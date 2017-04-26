@@ -160,9 +160,9 @@ class BProduct extends BActiveRecord
       //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
       'year' => array(self::HAS_ONE, 'BProductYear', 'year_id', 'through' => 'assignment'),
-      'country' => array(self::HAS_ONE, 'BProductYear', 'country_id', 'through' => 'assignment'),
-      'region' => array(self::HAS_ONE, 'BProductYear', 'region_id', 'through' => 'assignment'),
-      'district' => array(self::HAS_ONE, 'BProductYear', 'district_id', 'through' => 'assignment'),
+      'country' => array(self::HAS_ONE, 'BProductCountry', 'country_id', 'through' => 'assignment'),
+      'region' => array(self::HAS_ONE, 'BProductRegion', 'region_id', 'through' => 'assignment'),
+      'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
       //'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }

@@ -67,7 +67,6 @@ class MenuBuilder extends BaseMenuBuilder
     return $menu;
   }
 
-
   /**
    * @return array
    */

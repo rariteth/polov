@@ -54,6 +54,14 @@
     &:last-child {
       margin-bottom: 5px;
     }
+
+    .checkbox.is-checked {
+      font-weight: bold;
+
+      span {
+        font-weight: normal;
+      }
+    }
   }
 
   @media $mobile {
@@ -62,6 +70,7 @@
 
   .checkbox,
   .radio {
+    display: inline-block;
     text-decoration: none;
   }
 
@@ -69,8 +78,14 @@
     margin-left: 38px;
   }
 
-  .filters-group--body:not(.is-expanded) .checkbox-item:nth-child(8) ~ .checkbox-item:not(.long-list-toggler) {
+  /* .filters-group--body:not(.is-expanded) .checkbox-item:nth-child(8) ~ .checkbox-item:not(.long-list-toggler) {
     display: none;
+  } */
+
+  .filters-group--body.has-popular-items:not(.is-expanded) {
+    .checkbox-item:not(.popular):not(.long-list-toggler):not(.is-checked) {
+      display: none;
+    }
   }
 
   .long-list-toggler {
@@ -355,4 +370,46 @@
   position: absolute;
   right: 0; top: 0;
   z-index: 10;
+}
+
+.more-filters-popup {
+  width: 1000px;
+
+  .long-list-toggler {
+    display: none;
+  }
+
+  .filters-group--body {
+    display: flex;
+    flex-wrap: wrap;
+
+    .checkbox-item {
+      width: calc(25% - 15px);
+      margin: 7px 15px 7px 0;
+
+      .checkbox {
+        display: block;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .filter--alphabet {
+    margin-bottom: 15px;
+
+    a {
+      text-transform: uppercase;
+      display: inline-block;
+      padding: 5px;
+
+      &.is-active {
+        background: $black;
+        color: $beige;
+      }
+
+      + a {
+        margin-left: 5px;
+      }
+    }
+  }
 }

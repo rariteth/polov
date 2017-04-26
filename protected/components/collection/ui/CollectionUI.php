@@ -552,7 +552,7 @@ class CollectionUI
    * @param $value
    * @param string $key - по умолчанию 'class'
    */
-  protected function appendHtmlOption(&$htmlOptions, $value, $key = 'class')
+  public function appendHtmlOption(&$htmlOptions, $value, $key = 'class')
   {
     $htmlOptions[$key] = !isset($htmlOptions[$key]) ? $value : $htmlOptions[$key].' '.$value;
   }

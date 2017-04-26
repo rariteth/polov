@@ -60,7 +60,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -188,7 +188,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -224,7 +224,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -260,7 +260,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -296,7 +296,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -332,7 +332,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>
@@ -368,7 +368,7 @@
             <div class="old-price">500 000</div>
             <div class="price">265 855</div>
           </div>
-          <div cpass="product-price--currency">
+          <div class="product-price--currency">
             руб.
           </div>
         </div>

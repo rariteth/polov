@@ -1,6 +1,7 @@
 <?php
+$fastOrder = Yii::app()->controller->basket->ui->getFastOrderUI();
 return array(
-  'id' => Yii::app()->controller->basket->ui->fastOrderFormId,
+  'id' => $fastOrder->formId,
 
   'class' => 'form two-columns-form one-click-form',
 
@@ -16,9 +17,8 @@ return array(
     '</div>'
   ),
 
-
   'buttons' => array(
-    Yii::app()->controller->basket->ui->buttonSubmitFastOrder(
+    $fastOrder->buttonSubmit(
       'Оформить заявку',
       array('class' => 'submit-btn')
     ),

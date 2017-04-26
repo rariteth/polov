@@ -64,10 +64,39 @@ class BasketController extends FController
       echo CJSON::encode([
         'status' => 'ok',
         'hideElements' => [$form->id, 'rent-form'],
-        'showElements' => [$this->basket->ui->fastOrderFormSuccessId, 'rent-form-success'],
+        'showElements' => [$this->basket->ui->getFastOrderUI()->successMessageId, 'rent-form-success'],
         'callbacks' => [
           'eventFastOrderSuccess' => ['order' => $orderData],
         ],
+      ]);
+      Yii::app()->end();
+    }
+  }
+
+  public function actionRequest()
+  {
+    $form = $this->getRequestForm();
+    $form->ajaxValidation();
+
+    $basket = new argilla\collection\FBasket('request', [], false);
+    $basket->collection->add(Yii::app()->request->getPost($this->basket->keyCollection));
+
+    if( !$basket->isEmpty() && $form->process() )
+    {
+      $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+      $order = $orderFactory->createRequestProduct($form->model, $basket);
+
+      $repository = new \argilla\order\repository\OrderRepository();
+      $repository->createOrder($order);
+      $order = $repository->getOrderById($order->getId());
+
+      Yii::app()->notification->send('RequestProductBackend', ['order' => $order], null, 'backend');
+      Yii::app()->notification->send('RequestProductOrder', ['model' => $order], $order->getBuyer()->getEmail());
+
+      echo CJSON::encode([
+        'status' => 'ok',
+        'hideElements' => [$form->id, 'rent-form'],
+        'showElements' => [$this->basket->ui->getRequestUI()->successMessageId, 'rent-form-success'],
       ]);
       Yii::app()->end();
     }

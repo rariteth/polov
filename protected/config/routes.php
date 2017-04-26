@@ -70,6 +70,7 @@ return array(
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
   'basketFastOrder' => array('basket/fastOrder', 'pattern' => 'basket/fastorder'),
+  'basketRequest' => array('basket/request', 'pattern' => 'basket/request'),
   'basketRepeatOrder' => array('basket/repeatOrder', 'pattern' => 'basket/repeat'),
 
   // payment system

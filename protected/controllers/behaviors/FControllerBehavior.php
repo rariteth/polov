@@ -29,6 +29,11 @@ class FControllerBehavior extends CBehavior
   private $fastOrderForm;
 
   /**
+   * @var FForm
+   */
+  private $requestForm;
+
+  /**
    * @var argilla\collection\FBasket
    */
   private $basket;
@@ -163,14 +168,22 @@ class FControllerBehavior extends CBehavior
     {
       $this->fastOrderForm = new FForm('frontend.forms.order.FastOrder', new Order('fastOrder'));
       $this->fastOrderForm->action = Yii::app()->createUrl('basket/fastOrder');
-
-      if( Yii::app()->user->isCallcenterOperator() )
-      {
-        $this->fastOrderForm->loadFromSession = false;
-        $this->fastOrderForm->autocomplete = false;
-      }
     }
 
     return $this->fastOrderForm;
+  }
+
+  /**
+   * @return FForm
+   */
+  public function getRequestForm()
+  {
+    if( !isset($this->requestForm) )
+    {
+      $this->requestForm = new FForm('frontend.forms.order.RequestProductForm', new RequestProduct);
+      $this->requestForm->action = Yii::app()->createUrl('basket/request');
+    }
+
+    return $this->requestForm;
   }
 }

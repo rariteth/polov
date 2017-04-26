@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.order.models
- *
  * @method static BOrder model(string $class = __CLASS__)
- *
  * @property integer $id
  * @property integer $external_id
  * @property integer $user_id
@@ -34,12 +32,14 @@
  */
 class BOrder extends BActiveRecord
 {
-  const TYPE_FAST   = 'fast';
+  const TYPE_FAST = 'fast';
   const TYPE_BASKET = 'basket';
+  const TYPE_REQUEST = 'request';
 
   public $typeLabel = array(
-    self::TYPE_FAST   => 'Быстрый',
+    self::TYPE_FAST => 'Быстрый',
     self::TYPE_BASKET => 'Корзина',
+    self::TYPE_REQUEST => 'Заявка'
   );
 
   public $date_create_from;
@@ -130,6 +130,7 @@ class BOrder extends BActiveRecord
   public function setUser(BFrontendUser $user)
   {
     $this->user_id = $user->id;
+
     return $this->save();
   }
 

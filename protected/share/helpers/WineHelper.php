@@ -112,7 +112,19 @@ class WineHelper
 
   public static function fastOrderButton(Product $model)
   {
-    echo Yii::app()->controller->basket->ui->buttonFastOrder($model, 'Заявка в 1 клик', array('class' => 'product-card--fast-order-link'), array(
+    echo Yii::app()->controller->basket->ui->getFastOrderUI()->button($model, 'Заявка в 1 клик', array('class' => 'product-card--fast-order-link'), array(
+      'url' => $model->getUrl(),
+      'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
+      'img' => $model->getImage()->pre,
+      'name' => $model->name,
+      'rating' => PriceHelper::isNotEmpty($model->rating) ? '<div class="product--rating">'.$model->rating.'</div>' : '',
+      'articul' => !empty($model->articul) ? '<div class="product--article">'.$model->articul.'</div>' : '',
+    ));
+  }
+
+  public static function requestOrderButton(Product $model)
+  {
+    echo Yii::app()->controller->basket->ui->getRequestUI()->button($model, 'Оставить заявку', array('class' => 'product-card--buy-btn avail-not'), array(
       'url' => $model->getUrl(),
       'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $model->getImage()->pre,

@@ -3,14 +3,15 @@
  * @var FController $this
  */
 ?>
-<?php $this->basket->ui->beginFastOrderPopup(array('class' => 'popup fast-order-popup'))?>
+<?php $fastOrder = $this->basket->ui->getFastOrderUI();?>
+<?php $fastOrder->beginPopup(['class' => 'popup fast-order-popup'])?>
   <!--noindex-->
-<?php echo $this->basket->ui->buttonFastOrderClose(['class' => 'popup--close']);?>
+<?php echo $fastOrder->buttonClose(['class' => 'popup--close']);?>
 
     <div class="fast-order-group">
       <div class="vitrine tile-view">
         <div class="fast-order--product">
-          <?php $this->basket->ui->beginTemplate()?>
+          <?php $fastOrder->beginTemplate()?>
           {rating}
           {articul}
             <a href="{url}" class="product--image">
@@ -27,21 +28,21 @@
                 <?php /* <div class="old-price">500 000</div> */?>
                 <div class="price">{price}</div>
               </div>
-              <div cpass="product-price--currency">
+              <div class="product-price--currency">
                 руб.
               </div>
             </div>
-          <?php $this->basket->ui->endTemplate()?>
+          <?php $fastOrder->endTemplate()?>
         </div>
       </div>
 
       <div class="fast-order--form">
         <div class="h3 medium text-center m30">Форма быстрой заявки</div>
-        <div id="<?php echo $this->basket->ui->fastOrderFormSuccessId?>" style="display: none">
+        <div id="<?php echo $fastOrder->successMessageId?>" style="display: none">
           <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Заказ успешно отправлен')?>
         </div>
         <?php echo $this->fastOrderForm?>
       </div>
     </div>
   <!--/noindex-->
-<?php $this->basket->ui->endFastOrderPopup()?>
+<?php $fastOrder->endPopup()?>

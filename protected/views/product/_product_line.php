@@ -105,9 +105,14 @@
       +660 бонусов <a href="#" class="product--hint js-ajax-overlay"></a>
     </div>
     */?>
+
     <div class="product--buttons">
-      <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-      <?php WineHelper::fastOrderButton($data)?>
+      <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
+        <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php WineHelper::fastOrderButton($data)?>
+      <?php } else {?>
+        <?php WineHelper::requestOrderButton($data)?>
+      <?php }?>
       <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     </div>
   </div>

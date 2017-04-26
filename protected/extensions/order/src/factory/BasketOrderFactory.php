@@ -77,6 +77,23 @@ class BasketOrderFactory
     return $order;
   }
 
+  public function createRequestProduct(\Order $orderModel = null, FBasket $basket)
+  {
+    $order = new Order();
+    $order->setType(Order::TYPE_REQUEST);
+    $this->fixTypeForNotAvailable($order, $basket);
+
+    if( isset($orderModel) )
+      $this->setOrderData($order, $orderModel);
+
+    $this->setProducts($order, $basket);
+
+    // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
+
+    return $order;
+  }
+
   public function setOrderData(IOrder $order, \Order $model)
   {
     $order->setComment($model->comment);

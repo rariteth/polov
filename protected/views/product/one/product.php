@@ -71,7 +71,7 @@
                 <?php } ?>
                 <div class="price"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
               </div>
-              <div cpass="product-price--currency">
+              <div class="product-price--currency">
                 руб.
               </div>
             </div>
@@ -95,7 +95,7 @@
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               <?php WineHelper::fastOrderButton($model)?>
             <?php } else {?>
-              <a  href="#wait-incoming-popup" class="product-card--buy-btn avail-not js-overlay">Оставить заявку</a>
+              <?php WineHelper::requestOrderButton($model)?>
             <?php }?>
           </div>
         </div>
@@ -236,7 +236,7 @@
                 <div class="old-price">500 000</div>
                 <div class="price">265 855</div>
               </div>
-              <div cpass="product-price--currency">
+              <div class="product-price--currency">
                 руб.
               </div>
             </div>
@@ -267,7 +267,7 @@
                 <div class="old-price">500 000</div>
                 <div class="price">265 855</div>
               </div>
-              <div cpass="product-price--currency">
+              <div class="product-price--currency">
                 руб.
               </div>
             </div>
@@ -334,7 +334,7 @@
                   <div class="group">
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -377,7 +377,7 @@
                   <div class="group">
                           <div class="price">265 855</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -420,7 +420,7 @@
                   <div class="group">
                           <div class="price">20 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -463,7 +463,7 @@
                   <div class="group">
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -507,7 +507,7 @@
                             <div class="old-price">2 000</div>
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -550,7 +550,7 @@
                   <div class="group">
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -593,7 +593,7 @@
                   <div class="group">
                           <div class="price">20 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -637,7 +637,7 @@
                             <div class="old-price">500 000</div>
                           <div class="price">265 855</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -681,7 +681,7 @@
                             <div class="old-price">500 000</div>
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -724,7 +724,7 @@
                   <div class="group">
                           <div class="price">3 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -767,7 +767,7 @@
                   <div class="group">
                           <div class="price">1 000</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>
@@ -811,7 +811,7 @@
                             <div class="old-price">500 000</div>
                           <div class="price">265 855</div>
                   </div>
-                  <div cpass="product-price--currency">
+                  <div class="product-price--currency">
                     руб.
                   </div>
                 </div>

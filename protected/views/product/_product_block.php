@@ -67,7 +67,7 @@
       <?php } ?>
       <div class="price"><?php echo PriceHelper::price($data->getPrice(), null)?></div>
     </div>
-    <div cpass="product-price--currency">
+    <div class="product-price--currency">
       руб.
     </div>
   </div>

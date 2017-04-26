@@ -187,6 +187,15 @@ class BProductParamName extends BActiveRecord
         ];
         break;
 
+      case 'became':
+        $config = [
+          'position' => ['class' => 'span1'],
+          'name' => ['class' => 'span2'],
+          'notice' => ['label' => 'Цвет', 'tag' => 'color'],
+          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
+        ];
+        break;
+
       default:
         $config = [
           'position' => ['class' => 'span1'],

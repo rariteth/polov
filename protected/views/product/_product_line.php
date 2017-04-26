@@ -117,32 +117,6 @@
     </div>
   </div>
 
-  <div class="product--extra-column">
-    <div class="group fit-to-group">
-      <div class="group--caption">Подходит к:</div>
-      <div class="group--body">
-        <div class="item category-1">жареное красное мясо</div>
-        <div class="item category-2">зрелые/выдержанные сыры</div>
-        <div class="item category-3">клубника/земляника</div>
-        <div class="item category-4">морепродукты/дары моря</div>
-        <div class="item category-5">фруктовый сок</div>
-        <div class="item category-6">хлеб</div>
-        <div class="item category-7">овощи</div>
-        <div class="item category-8">кондитерские изделия</div>
-        <div class="toggler js-toggle-extra-group"><span class="collapsed-text">Еще</span><span class="expanded-text">Свернуть</span></div>
-      </div>
-    </div>
-
-    <div class="group taste-group">
-      <div class="group--caption">Вкус:</div>
-      <div class="group--body"">
-        <div class="item">Насыщенный/интенсивный</div>
-        <div class="item">Восточные сладости</div>
-        <div class="item">Заспиртованная вишня</div>
-        <div class="item">Изысканный/элегантный</div>
-        <div class="item">Мед</div>
-        <div class="toggler js-toggle-extra-group"><span class="collapsed-text">Еще</span><span class="expanded-text">Свернуть</span></div>
-      </div>
-    </div>
-  </div>
+  <?php echo $this->renderPartial('_product_line_right_params', $_data_);?>
+</div>
 </div>

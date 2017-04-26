@@ -51,12 +51,6 @@
     <?php } ?>
   </div>
 
-  <?php /* if( $data->dump ) {?>
-    <?php echo $data->getDumpName();?>
-  <?php } else {?>
-    <?php echo $data->getDumpName();?>
-  <?php } */ ?>
-
   <div class="product--price">
     <div class="product-price--label">
       Цена
@@ -73,8 +67,11 @@
   </div>
 
   <div class="product--buttons">
-    <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
-    <?php // echo $this->basket->ui->buttonAdd($data, array('Оставить заявку', ''), array('class' => 'product--buy-btn avail-not', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
+      <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+    <?php } else {?>
+      <?php WineHelper::requestOrderButton($data)?>
+    <?php }?>
     <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>
 </div>

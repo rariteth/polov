@@ -204,7 +204,6 @@ class ProductController extends FController
     return $showcase;
   }
 
-
   /**
    * @return null|ProductSection
    */
@@ -231,6 +230,7 @@ class ProductController extends FController
     Yii::app()->meta->addModels($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());
+    $productList->pagination = new FilterPagination();
     $dataProvider = $productList->getDataProvider();
 
     $this->getFilter()->setSelectedModels($models);

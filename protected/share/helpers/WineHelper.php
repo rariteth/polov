@@ -134,53 +134,21 @@ class WineHelper
     ));
   }
 
-  public static function getVineSubmenu($typeMenu = [])
+  public static function getVineSubmenu($typeMenu = [], $priceMenu = [], $sugarMenu = [], $eventsMenu = [])
   {
     $menu = '<div class="dropdown-wrapper">
-        <ul class="dropdown double-dropdown">
-          <li class="menu--filters column-group-menu">
-            <ul>
-              <li class="menu--column">
-                <ul>';
+        <ul class="dropdown double-dropdown">';
 
-    $menu .= self::createSubmenu('Цвет', $typeMenu);
+    $menu .= '<li class="menu--filters column-group-menu"><ul>
+              <li class="menu--column"><ul>';
+    $menu .= self::createSubmenuColor('Цвет', $typeMenu);
+    $menu .= self::createSubmenu('Содержание сахара', $sugarMenu);
+    $menu .= '</ul></li>';
 
-    $menu .= '<li class="menu--group">
-                    <span class="menu-group--caption">Содержание сахара</span>
-                    <ul>
-                      <li><a href="#">Сухое</a></li>
-                      <li><a href="#">Полусухое</a></li>
-                      <li><a href="#">Полусладкое</a></li>
-                      <li><a href="#">Сладкое</a></li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="menu--column">
-                <ul>
-                  <li class="menu--group">
-                    <span class="menu-group--caption">Цена</span>
-                    <ul>
-                      <li><a href="#">500 - 1 000 руб.</a></li>
-                      <li><a href="#">1 000 - 1 500 руб.</a></li>
-                      <li><a href="#">1 500 - 3 000 руб.</a></li>
-                      <li><a href="#">3 000 - 5 000 руб.</a></li>
-                      <li><a href="#">5 000 - 15 000 руб.</a></li>
-                      <li><a href="#">15 000 - 30 000 руб.</a></li>
-                      <li><a href="#">30 000 руб. и выше</a></li>
-                    </ul>
-                  </li>
-
-                  <li class="menu--group">
-                    <span class="menu-group--caption">По событиям</span>
-                    <ul>
-                      <li><a href="#">Вино в подарок</a></li>
-                      <li><a href="#">Для шумных вечеринок</a></li>
-                      <li><a href="#">На природе</a></li>
-                      <li><a href="#">Для двоих</a></li>
-                    </ul>
-                  </li>
+    $menu .= '<li class="menu--column"><ul>';
+    $menu .= self::createSubmenu('Цена', $priceMenu);
+    $menu .= self::createSubmenu('По событиям', $eventsMenu);
+    $menu .= '
                 </ul>
               </li>
             </ul>
@@ -243,7 +211,7 @@ class WineHelper
     return $menu;
   }
 
-  private static function createSubmenu($label, $items)
+  private static function createSubmenuColor($label, $items)
   {
     if( empty($items) )
       return '';
@@ -258,6 +226,22 @@ class WineHelper
     foreach($items as $key => $item)
     {
       $menu .= '<li class="'.Arr::get($iconClasses, $key, '').'"><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
+    }
+
+    $menu .= '</ul></li>';
+
+    return $menu;
+  }
+
+  private static function createSubmenu($label, $items)
+  {
+    if( empty($items) )
+      return '';
+
+    $menu = '<li class="menu--group"><span class="menu-group--caption">'.$label.'</span><ul>';
+    foreach($items as $key => $item)
+    {
+      $menu .= '<li><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
     }
 
     $menu .= '</ul></li>';

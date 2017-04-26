@@ -75,12 +75,16 @@ class ProductFilterBehavior extends SBehavior
     $price->id = self::FILTER_PRICE;
     $price->label = 'Цена руб.';
     $price->position = 10;
-    $price->setRanges(array(
-      array(0, 999),
-      array(1000, 2999),
-      array(3000, 4999),
-      array(5000, FilterElementUrlRange::MAX_RANGE),
-    ));
+    $price->setRanges([
+      [0, 499],
+      [500, 999],
+      [1000, 1499],
+      [1500, 2999],
+      [3000, 4999],
+      [5000, 14999],
+      [15000, FilterElementUrlRange::MAX_RANGE],
+    ]);
+    $this->filter->addElement($price);
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.selection', 1);

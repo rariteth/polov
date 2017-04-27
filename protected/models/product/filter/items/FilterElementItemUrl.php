@@ -9,16 +9,10 @@ class FilterElementItemUrl extends FilterElementItem
 {
   public function render($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $text = ViewHelper::replace($template, [
-      'labelTitle' => $this->getLabel(),
-      'hint' => $this->renderHint($hintTemplate),
-      'amount' => $this->amount
-    ], true);
-
-    echo CHtml::link($text, $this->getUrlByParams($this->getParamList()), $labelOptions);
+    $this->renderUrl($template, $this->getUrlByParams($this->getParamList()), $hintTemplate, $labelOptions);
   }
 
-  public function renderRemoveButton($content, $htmlOptions = array())
+  public function renderRemoveButton($template = '{labelTitle}', $labelOptions = array())
   {
     if( $this instanceof FilterElementItemSelected )
       return;
@@ -28,7 +22,19 @@ class FilterElementItemUrl extends FilterElementItem
 
     $paramList = $this->getParamList();
     unset($paramList[$this->parent->id]);
-    echo CHtml::link($content, $this->getUrlByParams($paramList), $htmlOptions);
+
+    $this->renderUrl($template, $this->getUrlByParams($paramList), [], $labelOptions);
+  }
+
+  protected function renderUrl($template, $url,$hintTemplate, $labelOptions)
+  {
+    $text = ViewHelper::replace($template, [
+      'labelTitle' => $this->getLabel(),
+      'hint' => $this->renderHint($hintTemplate),
+      'amount' => $this->amount
+    ], true);
+
+    echo CHtml::link($text, $url, $labelOptions);
   }
 
   protected function getUrlByParams($params)

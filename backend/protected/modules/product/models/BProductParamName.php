@@ -103,7 +103,7 @@ class BProductParamName extends BActiveRecord
       'variants' => 'Варианты',
       'parent' => 'Группа',
       'selection' => 'Участвует в подборе',
-      'show_popular' => 'Показывать только популярные значения',
+      'show_popular' => 'Показывать только популярные значения<br>(Позиция <= 100)',
       'subgroup' => 'Подгруппа',
       'selection_position' => 'Позиция фильтра'
     ));

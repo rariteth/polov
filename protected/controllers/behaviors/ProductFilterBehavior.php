@@ -51,30 +51,14 @@ class ProductFilterBehavior extends SBehavior
     $type = new FilterElementUrl();
     $type->id = 'type_id';
     $type->label = 'Тип';
-    $type->position = 10;
+    $type->position = 100;
     $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($type);
-    /*
-        $discount = new FilterElementCheckbox();
-        $discount->id = 'price_old';
-        $discount->label = 'Скидка';
-        $discount->position = 80000;
-        $discount->showOne = true;
-        $discount->itemLabels = ['1' => 'Да'];
-        $this->filter->addElement($discount);*/
-
-    /*    $categoryElement = new FilterElementUrl();
-        $categoryElement->id = 'category_id';
-        $categoryElement->label = 'Производитель';
-        $categoryElement->position = 20;
-        $categoryElement->setShowPopular(true);
-        $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
-        $this->filter->addElement($categoryElement);*/
 
     $price = new FilterElementUrlRange();
     $price->id = self::FILTER_PRICE;
     $price->label = 'Цена руб.';
-    $price->position = 10;
+    $price->position = 200;
     $price->setRanges([
       [0, 499],
       [500, 999],
@@ -85,6 +69,63 @@ class ProductFilterBehavior extends SBehavior
       [15000, FilterElementUrlRange::MAX_RANGE],
     ]);
     $this->filter->addElement($price);
+
+    $countryElement = new FilterElementUrl();
+    $countryElement->id = 'country_id';
+    $countryElement->label = 'Страна';
+    $countryElement->position = 300;
+    $countryElement->setShowPopular(true);
+    $countryElement->setItemLabels(ProductCountry::listData());
+    $this->filter->addElement($countryElement);
+
+    $regionElement = new FilterElementUrl();
+    $regionElement->id = 'region_id';
+    $regionElement->label = 'Регион';
+    $regionElement->position = 301;
+    $regionElement->setShowPopular(true);
+    $regionElement->setItemLabels(ProductRegion::listData());
+    $this->filter->addElementDependent($regionElement, 'country_id');
+
+    $districtElement = new FilterElementUrl();
+    $districtElement->id = 'district_id';
+    $districtElement->label = 'Район';
+    $districtElement->position = 302;
+    $districtElement->setShowPopular(true);
+    $districtElement->setItemLabels(ProductDistrict::listData());
+    $this->filter->addElementDependent($districtElement, 'region_id');
+
+    $volume = new FilterElementUrl();
+    $volume->id = 'volume_id';
+    $volume->label = 'Страна';
+    $volume->position = 400;
+    $volume->setShowPopular(true);
+    $volume->setItemLabels(ProductVolume::listData());
+    $this->filter->addElement($volume);
+
+    $year = new FilterElementUrl();
+    $year->id = 'year_id';
+    $year->label = 'Год';
+    $year->position = 600;
+    $year->setShowPopular(true);
+    $year->setItemLabels(ProductYear::listData());
+    $this->filter->addElement($year);
+
+    /*    $categoryElement = new FilterElementUrl();
+        $categoryElement->id = 'category_id';
+        $categoryElement->label = 'Производитель';
+        $categoryElement->position = 20;
+        $categoryElement->setShowPopular(true);
+        $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
+        $this->filter->addElement($categoryElement);*/
+
+    /*
+        $discount = new FilterElementCheckbox();
+        $discount->id = 'price_old';
+        $discount->label = 'Скидка';
+        $discount->position = 80000;
+        $discount->showOne = true;
+        $discount->itemLabels = ['1' => 'Да'];
+        $this->filter->addElement($discount);*/
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.selection', 1);

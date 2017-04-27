@@ -215,7 +215,7 @@ abstract class FilterElement extends CComponent
    * их по алфивиту без конпки "Еще"
    * @return bool
    */
-  public function getShowPopular()
+  public function isShowPopular()
   {
     $maxPosition = 0;
 

@@ -92,9 +92,9 @@ class FListView extends CListView
     $data = $this->dataProvider->getData();
     if( ($n = count($data)) > 0 )
     {
-      $owner    = $this->getOwner();
+      $owner = $this->getOwner();
       $viewFile = $owner->getViewFile($this->itemView);
-      $j        = 0;
+      $j = 0;
       foreach($data as $i => $item)
       {
         $this->viewData['index'] = $i;
@@ -107,7 +107,7 @@ class FListView extends CListView
       }
 
       if( isset($this->productDummy) )
-        for( $i = 0; $i < $this->columnsCount - 1; $i++ )
+        for($i = 0; $i < $this->columnsCount - 1; $i++)
           echo ' '.$this->productDummy.' ';
     }
     else
@@ -122,8 +122,20 @@ class FListView extends CListView
     //не выводим клюячи если не нужен ajax
     if( !$this->ajaxUpdate && !$this->enableHistory )
       return;
+
+    /**
+     * @var FilterHttpRequest $request
+     */
+    $request = Yii::app()->getRequest();
     echo '<!--noindex-->';
-    parent::renderKeys();
+    echo CHtml::openTag('div', array(
+      'class' => 'keys',
+      'style' => 'display:none',
+      'title' => $request instanceof FilterHttpRequest ? $request->getFilterUrl($request->getFilterParams()) : $request->getUrl(),
+    ));
+    foreach($this->dataProvider->getKeys() as $key)
+      echo "<span>".CHtml::encode($key)."</span>";
+    echo "</div>\n";
     echo '<!--/noindex-->';
   }
 

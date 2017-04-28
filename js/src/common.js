@@ -553,6 +553,41 @@
   });
 
 
+  // Fixed filters
+  // -------------
+
+  var asideScrollbar;
+  (function() {
+    var $aside = $('.js-scrollable-aside'),
+        $productList = $('#main #product_list');
+
+    if ( !$aside.length || !$productList.length ) return;
+
+    var offset = $aside.offset().top - 20,
+        endOffset = $productList.offset().top + $productList.height() - WINDOW_HEIGHT;
+
+    $WINDOW.scroll(function() {
+      var scrollTop = $WINDOW.scrollTop();
+
+      if ( scrollTop >= offset ) {
+        if ( !$aside.hasClass('is-fixed') ) {
+          asideScrollbar = $aside.addClass('is-fixed').perfectScrollbar();
+        } else {
+          if ( scrollTop >= endOffset ) {
+            $aside.addClass('bottom').css('marginTop', endOffset - scrollTop);
+          } else {
+            $aside.css('martinTop', 'auto');
+          }
+        }
+      } else {
+        $aside.removeClass('is-fixed bottom').css('martinTop', 'auto');
+        if ( asideScrollbar && asideScrollbar.pr ) {
+          asideScrollbar.perfectScrollbar('destroy');
+        }
+      }
+    });
+  })();
+
   // Toggle extra params
   // -------------------
 

@@ -96,16 +96,24 @@ class ProductFilterBehavior extends SBehavior
 
     $volume = new FilterElementUrl();
     $volume->id = 'volume_id';
-    $volume->label = 'Страна';
+    $volume->label = 'Объем';
     $volume->position = 400;
     $volume->setShowPopular(true);
     $volume->setItemLabels(ProductVolume::listData());
     $this->filter->addElement($volume);
 
+    $dump = new FilterElementRadio();
+    $dump->id = 'dump';
+    $dump->label = 'Наличие товаров';
+    $dump->position = 500;
+    $dump->showOne = true;
+    $dump->setItemLabels(ProductDump::listData());
+    $this->filter->addElement($dump);
+
     $year = new FilterElementUrl();
     $year->id = 'year_id';
     $year->label = 'Год';
-    $year->position = 600;
+    $year->position = 700;
     $year->setShowPopular(true);
     $year->setItemLabels(ProductYear::listData());
     $this->filter->addElement($year);
@@ -162,15 +170,6 @@ class ProductFilterBehavior extends SBehavior
         $this->filter->addElement($parameterFilter);
       }
     }
-
-    /*    $dump = new FilterElementRadio();
-        $dump->id = 'dump';
-        $dump->label = 'Наличие товаров';
-        $dump->position = 99999;
-        $dump->showOne = true;
-        $dump->itemLabels = ['1' => 'Товары в наличии', 'all' => 'Все товары'];
-        $dump->setDefault('1');
-        $this->filter->addElement($dump);*/
 
     $this->filter->sortElements();
   }

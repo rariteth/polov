@@ -73,6 +73,12 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( isset($this->owner->collection) )
       $criteria->compare('a.collection_id', $this->owner->collection->id);
 
+    if( $sugarParameter = $this->owner->getParameterByKey(WineHelper::SUGAR_PARAMETER_KEY) )
+    {
+      $criteria->join = 'LEFT OUTER JOIN '.ProductParameter::table().' AS param ON param.product_id = t.id AND param.param_id = '.$sugarParameter->id;
+      $criteria->compare('param.variant_id', $sugarParameter->variant->id);
+    }
+
     return $this->getProductList($criteria)->getDataProvider();
   }
 

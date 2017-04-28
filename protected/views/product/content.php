@@ -14,7 +14,7 @@
 <div class="no-overflow">
   <div class="wrapper wide">
     <div class="group">
-      <aside id="left" class="left-aside">
+      <aside id="left" class="left-aside js-scrollable-aside">
         <div class="mobile-filters-close js-close-popup only-mobile"></div>
 
         <div class="filters-border">

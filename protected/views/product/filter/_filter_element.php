@@ -2,9 +2,10 @@
 /**
  * @var ProductController $this
  * @var FilterElementUrl $element
+ * @var integer $counter
  */
 ?>
-<div class="filters--group">
+<div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
   <div class="filters-group--caption">
     <?php echo $element->label?>
     <a href="#" class="filters-group--hint js-ajax-overlay"></a>

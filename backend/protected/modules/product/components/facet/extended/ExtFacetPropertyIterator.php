@@ -17,15 +17,15 @@ class ExtFacetPropertyIterator extends FacetPropertyIterator
 
   protected function prepareValue($value, $property)
   {
-    if( $property == 'price_old'  )
+    if( $property == 'price_old' )
     {
       $value = $value == '0.00' ? null : 1;
     }
 
-    if( $property == 'dump'  )
-    {
-      $value = $value == 1 ? [1, 'all'] : [0, 'all'];
-    }
+    /*    if( $property == 'dump'  )
+        {
+          $value = $value == 1 ? [1, 'all'] : [0, 'all'];
+        }*/
 
     return $value;
   }

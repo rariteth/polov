@@ -119,4 +119,3 @@
 
   <?php echo $this->renderPartial('_product_line_right_params', $_data_);?>
 </div>
-</div>

@@ -489,10 +489,6 @@
   // Filters toggle
   // --------------
 
-  $BODY.on('click', '.js-toggle-filters-group', function() {
-    $(this).closest('.filters--group').toggleClass('is-collapsed');
-  });
-
   $BODY.on('click', '.js-toggle-filter-subitems', function() {
     $(this).closest('.has-items').toggleClass('is-expanded');
   });

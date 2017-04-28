@@ -27,13 +27,14 @@
   <?php if( $tasteParam ) {?>
     <div class="group taste-group">
       <div class="group--caption">Вкус:</div>
-      <div class="group--$tasteParam"">
+      <div class="group--body">
       <?php foreach($tasteParam->values as $variant) {?>
         <div class="item"><?php echo $variant->name;?></div>
       <?php }?>
       <?php if( count($tasteParam->values) > 6 ) {?>
         <div class="toggler js-toggle-extra-group"><span class="collapsed-text">Еще</span><span class="expanded-text">Свернуть</span></div>
       <?php }?>
+      </div>
     </div>
   <?php }?>
 </div>

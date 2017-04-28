@@ -4,7 +4,7 @@
  * @var FilterElementCheckbox $element
  */
 ?>
-  <div class="filters--group">
+  <div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
     <div class="filters-group--caption">
       Цвет
       <span class="filters-group--toggler js-toggle-filters-group"></span>

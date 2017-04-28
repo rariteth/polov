@@ -1,13 +1,14 @@
 <?php
 /**
  * @var Filter $filter
+ * @var integer $counter
  */
 ?>
 <?php if( $country = $filter->getElementByKey('country_id', false) ) {?>
 
   <?php $region = $filter->getElementByKey('region_id', false)?>
   <?php $district = $filter->getElementByKey('district_id', false)?>
-  <div class="filters--group">
+  <div class="filters--group is-collapsed" data-index="<?php echo $country->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
     <div class="filters-group--caption">
 Регион
       <a href="#" class="filters-group--hint js-ajax-overlay"></a>
@@ -16,10 +17,14 @@
     <div class="filters-group--body">
       <div class="countries-group">
         <?php foreach($country->getItems() as $item) {?>
-          <?php if( $item->isSelected() && $region ) {?>
-            <div class="checkbox-item has-items">
-                <div class="subitems-toggler js-toggle-filter-subitems"></div>
-                 <?php $item->renderRemoveButton('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', ['class' => 'checkbox js-checkbox is-checked']);?>
+            <div class="checkbox-item">
+              <?php
+              if( $item->isSelected() )
+                $item->renderRemoveButton('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', ['class' => 'checkbox js-checkbox is-checked']);
+              else
+                $item->render('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', [], ['class' => 'checkbox js-checkbox'], '');
+              ?>
+              <?php if( $item->isSelected() ) {?>
                 <?php foreach($region->getItems() as $regionItem) {?>
                   <div class="checkbox-item">
                     <?php if( $regionItem->isSelected() ) {?>
@@ -37,12 +42,8 @@
                     <?php } else $regionItem->render('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', [], ['class' => 'checkbox js-checkbox'], '');?>
                   </div>
                 <?php }?>
+              <?php }?>
             </div>
-          <?php } else {?>
-            <div class="checkbox-item">
-              <?php $item->render('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', [], ['class' => 'checkbox js-checkbox'], '');?>
-            </div>
-          <?php }?>
         <?php }?>
         <div class="checkbox-item long-list-toggler js-toggle-long-list"><span class="collapsed-text">Все</span><span class="expanded-text">Свернуть</span></div>
       </div>

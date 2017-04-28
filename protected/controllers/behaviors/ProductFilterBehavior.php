@@ -102,7 +102,7 @@ class ProductFilterBehavior extends SBehavior
     $volume->setItemLabels(ProductVolume::listData());
     $this->filter->addElement($volume);
 
-    $dump = new FilterElementRadio();
+    $dump = new FilterElementUrl();
     $dump->id = 'dump';
     $dump->label = 'Наличие товаров';
     $dump->position = 500;

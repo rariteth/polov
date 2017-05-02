@@ -90,6 +90,13 @@
           </div>
           <div class="product-card--buttons">
             <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+            <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
+              <div class="product--availability is-avail">В наличии</div>
+            <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
+              <div class="product--availability avail-not">Нет в наличии</div>
+            <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+              <div class="product--availability avail-order">Под заказ</div>
+            <?php } ?>
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               <?php WineHelper::fastOrderButton($model)?>
@@ -106,6 +113,7 @@
           <a href="#" class="feature feature-discount">Программа лояльности</a>
         </div>
 
+        <?php /*
         <div class="product-card--availability">
           <a href="#" class="product-card--shop is-avail">
             м. Ленинский пр-т &mdash; в наличии
@@ -115,6 +123,7 @@
             м. Савеловская &mdash; под заказ
           </a>
         </div>
+        */ ?>
 
         <div class="share-block only-mobile">
           <div class="share-block--caption">

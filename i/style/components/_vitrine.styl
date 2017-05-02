@@ -157,6 +157,18 @@ product-fav-btn-prototype() {
   }
 }
 
+.product--availability {
+  &.avail-not {
+    padding-left: 20px;
+    background: url(/i/cross-icon.png) no-repeat 0 50%;
+  }
+
+  &.avail-order {
+    padding-left: 23px;
+    background: url(/i/order-icon.png) no-repeat 0 50%;
+  }
+}
+
 
 // Popular
 
@@ -322,16 +334,6 @@ product-fav-btn-prototype() {
   .product--availability {
     position: absolute;
     top: 10px; left: 7px;
-
-    &.avail-not {
-      padding-left: 20px;
-      background: url(/i/cross-icon.png) no-repeat 0 50%;
-    }
-
-    &.avail-order {
-      padding-left: 23px;
-      background: url(/i/order-icon.png) no-repeat 0 50%;
-    }
   }
 
   .product--image {

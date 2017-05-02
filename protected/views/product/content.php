@@ -15,7 +15,7 @@
   <div class="wrapper wide">
     <div class="group">
       <aside id="left" class="left-aside js-scrollable-aside">
-        <div class="mobile-filters-close js-close-popup only-mobile"></div>
+        <div class="mobile-filters-close js-close-popup only-small-handheld"></div>
 
         <div class="filters-border">
 
@@ -24,7 +24,7 @@
 
         </div>
 
-        <div class="somelier not-mobile">
+        <div class="somelier not-small-handheld">
           <div class="somelier--image">
             <img src="/f/images/somelier.jpg" alt="" />
 
@@ -44,7 +44,7 @@
 
         <?php $this->renderPartial('_wine_day', $_data_);?>
 
-        <div class="not-mobile">
+        <div class="not-small-handheld">
           <?php foreach(Banner::model()->getByCurrentUrlAll('catalog_left') as $banner) {?>
             <?php if( !empty($banner->code) ) {?>
               <?php echo $banner->code;?>
@@ -62,7 +62,7 @@
 
         <h1 class="h1 light m10 catalogue--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
-        <div class="mobile-filters-link only-mobile">
+        <div class="mobile-filters-link only-small-handheld">
           <a href="#left" class="js-overlay">Фильтры</a>
         </div>
 

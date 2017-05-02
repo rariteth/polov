@@ -81,13 +81,15 @@
   padding: 15px 15px 15px 0;
   position: relative;
 
-  &:before {
-    content: '';
-    display: block;
-    width: 50vw; height: 100%;
-    background: $almost-white;
-    position: absolute;
-    right: 100%; top: 0;
+  @media $not-small-handheld {
+    &:before {
+      content: '';
+      display: block;
+      width: 50vw; height: 100%;
+      background: $almost-white;
+      position: absolute;
+      right: 100%; top: 0;
+    }
   }
 }
 
@@ -134,9 +136,9 @@
     padding: 0 15px;
   }
 
-  @media $portrait-tablet {
+  /* @media $portrait-tablet {
     flex-wrap: wrap;
-  }
+  } */
 
   @media $mobile {
     display: none;
@@ -208,7 +210,7 @@
     }
   }
 
-  @media $small-handheld {
+  @media $mobile {
     width: calc(50% - 5px);
     margin: 10px 0;
 
@@ -236,7 +238,7 @@
       margin-top: 15px;
     }
 
-    @media $landscape-tablet {
+    @media $mobile {
       margin-top: 15px;
     }
   }
@@ -318,6 +320,10 @@
   background: $almost-white;
   margin-left: -10px;
   margin-right: -10px;
+
+  @media $portrait-tablet {
+    padding-bottom: 15px;
+  }
 
   a {
     @extend .btn, .dark-gray-btn, .h41btn, .s12;

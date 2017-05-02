@@ -20,7 +20,7 @@ body {
 }
 
 .left-aside {
-  @media $not-mobile {
+  @media $not-small-handheld {
     float: left;
     width: $aside-width;
 
@@ -30,9 +30,14 @@ body {
     }
   }
 
-  @media $mobile {
+  @media $small-handheld {
     display: none;
     background: $white;
+  }
+
+  @media $portrait-tablet {
+    width: 500px;
+    position: absolute;
   }
 }
 

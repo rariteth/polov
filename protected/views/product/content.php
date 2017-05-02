@@ -78,7 +78,7 @@
           'enableHistory' => true,
           'ajaxType' => 'post',
           'pager' => array(
-            'class' => 'FLinkPager',
+            'class' => 'IASPager',
             'maxButtonCount' => 5,
           )));
         ?>

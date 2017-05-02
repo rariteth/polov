@@ -37,6 +37,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php echo $form->textFieldRow($model, 'alt_name'); ?>
+
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->textFieldRow($model, 'articul'); ?>

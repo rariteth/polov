@@ -16,6 +16,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $position
  * @property string $url
  * @property string $name
+ * @property string $alt_name
  * @property string $articul
  * @property string $price
  * @property string $price_old
@@ -96,7 +97,7 @@ class BProduct extends BActiveRecord
       array('url, name', 'required'),
       array('url', 'unique'),
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable', 'numerical', 'integerOnly' => true),
-      array('url, name, articul', 'length', 'max' => 255),
+      array('url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, rating', 'numerical'),
 
@@ -219,7 +220,8 @@ class BProduct extends BActiveRecord
       'model' => 'Модель',
       'videos' => 'Видео',
       'volume_id' => 'Объем',
-      'recommendable' => 'Рекомендуем'
+      'recommendable' => 'Рекомендуем',
+      'alt_name' => 'Алт. заголовок'
     ));
   }
 

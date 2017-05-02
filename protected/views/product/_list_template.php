@@ -7,6 +7,7 @@
  */
 ?>
 
+<?php /*
 <div class="catalogue-tags">
   <a href="#" class="tag">Популярные</a>
   <a href="#" class="tag">Бордо</a>
@@ -17,6 +18,7 @@
   <a href="#" class="tag">Лучший подарок</a>
   <a href="#" class="tag">С высоким рейтингом 90+</a>
 </div>
+ */?>
 
 <div class="catalogue-sorting catalogue-sorting-top">
   {sorter}

@@ -61,7 +61,10 @@ product-params-prototype() {
 
     a {
       text-decoration: none;
-      border-bottom: 1px solid rgba($black, .5);
+
+      &:not(.ya-share2__link) {
+        border-bottom: 1px solid rgba($black, .5);
+      }
     }
   }
 

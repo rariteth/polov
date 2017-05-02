@@ -28,7 +28,7 @@ $this->widget('BCustomColumnsGridView', array(
     [
       'name' => 'volume_association',
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
-      'header' => 'Объем',
+      'header' => 'Объемы(привязка)',
       'class' => 'BPopupColumn',
     ],
     [
@@ -36,6 +36,12 @@ $this->widget('BCustomColumnsGridView', array(
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
       'header' => 'Года',
       'class' => 'BPopupColumn',
-    ]
+    ],
+    [
+      'name' => 'volume_id',
+      'header' => 'Объем',
+      'value' => 'isset($data->volume) ? $data->volume->name : ""',
+      'filter' => BProductVolume::listData()
+    ],
   ],
 ));

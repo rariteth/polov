@@ -163,6 +163,7 @@ class BProduct extends BActiveRecord
       'country' => array(self::HAS_ONE, 'BProductCountry', 'country_id', 'through' => 'assignment'),
       'region' => array(self::HAS_ONE, 'BProductRegion', 'region_id', 'through' => 'assignment'),
       'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
+      'volume' => array(self::BELONGS_TO, 'BProductVolume', 'volume_id'),
       //'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }

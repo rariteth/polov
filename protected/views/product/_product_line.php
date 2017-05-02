@@ -48,6 +48,15 @@
 
       <?php $this->renderPartial('_choose_volume', $_data_);?>
 
+      <?php if( $data->volume ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Объем:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $data->volume->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
       <?php if( $region = WineHelper::getParameterRegion($data) ) {?>
         <dl class="param">
           <dt class="product--param-name">Регион:</dt>
@@ -59,9 +68,18 @@
 
       <?php if( $data->category ) {?>
         <dl class="param">
-          <dt class="product--param-name">Бренд:</dt>
+          <dt class="product--param-name">Производитель:</dt>
           <dd class="product--param-value">
             <a href="#"><?php echo $data->category->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
+      <?php if( $data->type ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Тип:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $data->type->name;?></a>
           </dd>
         </dl>
       <?php }?>

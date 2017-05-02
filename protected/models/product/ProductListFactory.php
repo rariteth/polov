@@ -56,7 +56,7 @@ class ProductListFactory
      * @var ProductSection $section
      */
 
-    $sectionId = ProductSection::VINE_ID;
+    $sectionId = ProductSection::WINE_ID;
     if( Yii::app()->controller instanceof ProductController)
     {
       if( $section = Yii::app()->controller->getCurrentSection() )

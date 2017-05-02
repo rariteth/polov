@@ -15,11 +15,11 @@ class MenuBuilder extends BaseMenuBuilder
 
     $menu = $this->getSectionTypeMenu();
 
-    $menu[ProductSection::VINE_ID] = array_merge(
-      $menu[ProductSection::VINE_ID], [
+    $menu[ProductSection::WINE_ID] = array_merge(
+      $menu[ProductSection::WINE_ID], [
         'itemOptions' => ['class' => 'has-dropdown'],
         'template' => '{menu} '.WineHelper::getVineSubmenu(
-          $menu[ProductSection::VINE_ID]['items'],
+          $menu[ProductSection::WINE_ID]['items'],
           $this->getMenu('wine_price'),
           $this->getMenu('wine_sugar'),
           $this->getMenu('wine_events')

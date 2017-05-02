@@ -43,7 +43,34 @@
           <a href="#"><?php echo $model->category->name;?></a>
         </dd>
       </dl>
-  <?php }?>
+    <?php }?>
+
+      <?php if( $model->type && in_array($model->section->id, [ProductSection::WINE_ID, ProductSection::CHAMPAGNE_ID]) ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Цвет:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $model->type->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
+      <?php if( $model->volume ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Объем:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $model->volume->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
+
+      <?php if( $model->type ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Цвет:</dt>
+          <dd class="product--param-value">
+            <a href="#"><?php echo $model->type->name;?></a>
+          </dd>
+        </dl>
+      <?php }?>
 
     <?php foreach($model->getParametersCard() as $parameter) {?>
       <dl class="param">

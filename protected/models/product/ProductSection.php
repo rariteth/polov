@@ -23,7 +23,9 @@
  */
 class ProductSection extends FActiveRecord
 {
-  const VINE_ID = 1;
+  const WINE_ID = 1;
+
+  const CHAMPAGNE_ID = 3;
 
   public function behaviors()
   {

@@ -106,12 +106,7 @@
           </div>
         </div>
 
-        <div class="product-card--features">
-          <a href="#" class="feature feature-delivery">Срочная доставка</a>
-          <a href="#" class="feature feature-card">Оплата банковской картой</a>
-          <a href="#" class="feature feature-rst">Сертифицированная продукция</a>
-          <a href="#" class="feature feature-discount">Программа лояльности</a>
-        </div>
+        <?php echo $this->textBlock('features_card');?>
 
         <?php /*
         <div class="product-card--availability">

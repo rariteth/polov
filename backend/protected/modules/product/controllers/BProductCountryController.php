@@ -10,7 +10,7 @@ class BProductCountryController extends BController
 {
   public $position = 40;
 
-  public $name = 'Стараны';
+  public $name = 'Страны';
 
   public $modelClass = 'BProductCountry';
 }

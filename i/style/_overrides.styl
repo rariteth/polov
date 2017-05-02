@@ -2,11 +2,11 @@
 /*   -=========== Override vendor styles ===========-   */
 
 .ui-autocomplete {
+  position: absolute;
   z-index: 1010;
-  width: 240px !important;
   max-height: 431px;
   overflow: auto;
-  background: $white;
+  background: $beige;
   list-style: none;
   word-wrap: break-word;
 }
@@ -26,38 +26,64 @@
   }
 }
 .autocomplete-item {
+  display: flex;
+  align-items: cener;
+  justify-content: space-between;
+  align-items: center;
   padding: 5px;
-  background: white;
-  border: 1px solid $black;
+  cursor: pointer;
+  transition: background-color .25s ease;
   &:hover {
-    border-color: $black;
-    z-index: 10;
+    background: darken($beige, 5);
   }
   span {
     display: inline-block;
     max-width: 100%;
   }
 }
-.autocomplete-pic {
-  float: left;
-  width: 75px;
-  height: 75px;
+.autocomplete-item--pic {
+  width: 50px;
+  height: 50px;
   text-align: center;
   > img {
     max-width: 100%;
     max-height: 100%;
   }
 }
-.autocomplete-content {
+.autocomplete-item--name {
   display: block;
   font-size: 12px;
   line-height: 120%;
-  .autocomplete-pic + & {
-    margin-left: 85px;
-  }
+  flex: 1;
 }
-.autocomplete-price {
-  padding-top: 10px;
+.autocomplete-item--article {
+  font-size: 11px;
+  color: $gray;
+}
+.autocomplete-item--price {
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  padding-left: 10px;
+}
+.ui-autocomplete.ps-active-y {
+  padding-right: 12px;
+
+  .ps-scrollbar-y-rail {
+    right: 0 !important;
+    width: 10px;
+    opacity: .7;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .ps-scrollbar-y {
+    background: $gray;
+    border-radius: 0;
+    width: 100%;
+  }
 }
 
 

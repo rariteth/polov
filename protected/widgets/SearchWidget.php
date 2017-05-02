@@ -77,9 +77,9 @@ class SearchWidget extends CWidget
             $('#".$this->id."').val(ui.item.value).closest('form').submit();
           },
           open: function(event, ui) {
-            // $(this).autocomplete('widget').css({
-            //   width: $( event.target ).outerWidth()
-            // }).addClass('flipped');
+            $(this).autocomplete('widget').css({
+              width: $( event.target ).outerWidth()
+            }).perfectScrollbar();
           }
         });
       });

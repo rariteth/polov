@@ -111,7 +111,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'discount');?>
 
-  <?php //echo $form->checkBoxRow($model, 'spec');?>
+  <?php echo $form->checkBoxRow($model, 'spec');?>
 
   <?php echo $form->checkBoxRow($model, 'recommendable');?>
 

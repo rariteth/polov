@@ -570,13 +570,13 @@
           asideScrollbar = $aside.addClass('is-fixed').perfectScrollbar();
         } else {
           if ( scrollTop >= endOffset ) {
-            $aside.addClass('bottom').css('marginTop', endOffset - scrollTop);
+            $aside.css('height', 'calc(100vh - ' + -(endOffset - scrollTop - 20) + 'px)');
           } else {
-            $aside.css('martinTop', 'auto');
+            $aside.css('height', 'auto');
           }
         }
       } else {
-        $aside.removeClass('is-fixed bottom').css('martinTop', 'auto');
+        $aside.removeClass('is-fixed').css('height', 'auto');
         if ( asideScrollbar && asideScrollbar.pr ) {
           asideScrollbar.perfectScrollbar('destroy');
         }

@@ -554,6 +554,8 @@
 
   var asideScrollbar;
   (function() {
+    if ( $WINDOW.width() <= PORTRAIT_TABLET_WIDTH ) return;
+
     var $aside = $('.js-scrollable-aside'),
         $productList = $('#main #product_list');
 

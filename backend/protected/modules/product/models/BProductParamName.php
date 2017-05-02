@@ -164,6 +164,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
+          'alias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -182,6 +183,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
+          'alias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Css class'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -191,6 +193,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
+          'alias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'tag' => 'color'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -200,11 +203,12 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
+          'alias' => ['class' => 'span2', 'label' => 'Alias'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
     }
 
-    $config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
+    //$config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
 
     return $config;
   }

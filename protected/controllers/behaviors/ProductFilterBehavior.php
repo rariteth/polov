@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
+Yii::import('frontend.models.product.filter.components.EncodeUrlStateStorage');
 /**
  * Class ProductFilterBehavior
  * @property Filter $filter
@@ -45,7 +45,11 @@ class ProductFilterBehavior extends SBehavior
   {
     if( !isset($this->filter) )
     {
-      $this->filter = new Filter($filerKey, new UrlStateStorage());
+      $stateStorage = new EncodeUrlStateStorage(); //new UrlStateStorage()
+      if( $currentSection = $this->owner->getCurrentSection() )
+        $stateStorage->setStructureDependents(['section_id' => $currentSection->id]);
+
+      $this->filter = new Filter($filerKey, $stateStorage);
     }
 
     $type = new FilterElementUrl();

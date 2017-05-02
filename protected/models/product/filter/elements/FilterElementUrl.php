@@ -11,7 +11,19 @@
  */
 class FilterElementUrl extends FilterElement
 {
+  protected $alias;
+
   public $itemClass = 'FilterElementItemUrl';
+
+  public function getAlias()
+  {
+    return $this->alias;
+  }
+
+  public function setAlias($alias)
+  {
+    $this->alias = $alias;
+  }
 
   /**
    * @return string

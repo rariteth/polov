@@ -14,6 +14,7 @@
  * @property string $hint
  * @property string $notice
  * @property string $position
+ * @property string $alias
  *
  * @property BProductParamName $param
  */
@@ -34,7 +35,7 @@ class BProductParamVariant extends BActiveRecord
       array('param_id, name', 'required'),
       //array('url', 'SUriValidator'),
       array('param_id, position', 'length', 'max' => 10),
-      array('notice, hint, sync_id', 'length', 'max' => 255),
+      array('notice, hint, sync_id, alias', 'length', 'max' => 255),
     );
   }
 

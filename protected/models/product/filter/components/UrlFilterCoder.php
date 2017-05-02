@@ -7,6 +7,10 @@
  */
 class UrlFilterCoder
 {
+  protected $filerSuffix = '/';
+
+  protected $paramDelimiter = '-';
+
   public function encode($uri, $filterKey, $params)
   {
     if( empty($params) )
@@ -14,7 +18,7 @@ class UrlFilterCoder
 
     list($uri, $get) = $this->cutGetParams($uri);
 
-    $url = $uri.$filterKey.'_';
+    $url = $uri.$filterKey.$this->filerSuffix;
     $page = Arr::cut($params, 'page');
 
     ksort($params);
@@ -28,7 +32,7 @@ class UrlFilterCoder
       if( $counter > 0 )
         $url .= '/';
 
-      $url .= $key.'_'.$value;
+      $url .= $this->createUrlElement($key, $value);
       $counter++;
     }
 
@@ -45,25 +49,14 @@ class UrlFilterCoder
     $filterParams = [];
     list($uri, $get) = $this->cutGetParams($uri);
 
-    if( preg_match('/\/'.$filterKey.'_(.*)/', $uri, $matches) )
+    if( preg_match('/\/'.$filterKey.'\\'.$this->filerSuffix.'(.*)/', $uri, $matches) )
     {
       $uri = str_replace($matches[0], '/', $uri);
       $params = explode('/', trim($matches[1], '/'));
 
       foreach($params as $param)
       {
-        $delimiterPosition = strrpos($param, '_');
-
-        if( end($params) == $param && $delimiterPosition === false )
-        {
-          $uri .= $param;
-        }
-        else
-        {
-          $key = substr($param, 0, $delimiterPosition);
-          $value = substr($param, $delimiterPosition + 1);
-          $filterParams[$key] = $value;
-        }
+        $this->parseUrlElement($param, $params, $filterParams, $uri);
       }
     }
 
@@ -82,5 +75,32 @@ class UrlFilterCoder
   protected function concatGetParams($uri, $get)
   {
     return Utils::buildUrl(['path' => $uri, 'query' => $get]);
+  }
+
+  protected function createUrlElement($key, $value)
+  {
+    return $key.$this->paramDelimiter.$value;
+  }
+
+  protected function parseUrlElement($param, $params, &$filterParams, &$uri)
+  {
+    if( end($params) == $param && preg_match('/^\d+$/', $param, $matches) )
+    {
+      $uri .= $param;
+    }
+    else
+    {
+      list($key, $value) = $this->splitParam($param);
+      $filterParams[$key] = $value;
+    }
+  }
+
+  protected function splitParam($param)
+  {
+    $delimiterPosition = strrpos($param, $this->paramDelimiter);
+    $key = substr($param, 0, $delimiterPosition);
+    $value = substr($param, $delimiterPosition + 1);
+
+    return [$key, $value];
   }
 }

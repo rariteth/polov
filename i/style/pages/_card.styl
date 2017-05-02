@@ -72,6 +72,48 @@
       margin: 0 5px 0 0;
     }
   }
+
+  .product--availability {
+    font-size: 1.4rem;
+    font-weight: $light;
+    line-height: 1.2;
+
+    &.is-avail {
+      &:before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px; height: 23px;
+        background: url(/i/avail-icon.svg) no-repeat 50% / contain;
+        margin-right: 5px;
+        margin-top: -8px;
+      }
+    }
+
+    &.avail-not {
+      &:before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 17px; height: 16px;
+        background: url(/i/cross-icon.png) no-repeat 50% / contain;
+        margin-right: 5px;
+        margin-top: -6px;
+      }
+    }
+
+    &.avail-order {
+      &:before {
+        content: '';
+        display: inline-block;
+        vertical-align: middle;
+        width: 20px; height: 16px;
+        background: url(/i/order-icon.png) no-repeat 50% / contain;
+        margin-right: 5px;
+        margin-top: -8px;
+      }
+    }
+  }
 }
 
 .product-card--sort {

@@ -38,7 +38,7 @@
 
     <?php if( $model->category ) {?>
       <dl class="param">
-        <dt class="product--param-name">Бренд:</dt>
+        <dt class="product--param-name">Производитель:</dt>
         <dd class="product--param-value">
           <a href="#"><?php echo $model->category->name;?></a>
         </dd>

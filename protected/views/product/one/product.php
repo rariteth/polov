@@ -90,11 +90,11 @@
           </div>
           <div class="product-card--buttons">
             <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-            <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
+            <?php if( $model->dump == ProductDump::AVAILABLE ) { ?>
               <div class="product--availability is-avail">В наличии</div>
-            <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
+            <?php } else if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
               <div class="product--availability avail-not">Нет в наличии</div>
-            <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+            <?php } else if( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
               <div class="product--availability avail-order">Под заказ</div>
             <?php } ?>
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>

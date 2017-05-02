@@ -52,6 +52,7 @@
         </div>
       </div>
 
+      <?php /*
       <div class="footer--socials">
         <div class="footer-socials--caption">Присоединяйтесь</div>
 
@@ -64,6 +65,7 @@
           <a href="" target="_blank" class="sm-twit"></a>
         </div>
       </div>
+      */ ?>
 
       <div class="group footer--address-group">
         <div class="footer--address">

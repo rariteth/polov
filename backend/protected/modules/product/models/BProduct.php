@@ -40,6 +40,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $collection_id
  * @property string $sync_id
  * @property integer $recommendable
+ * @property integer $quick_delivery
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -96,7 +97,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery', 'numerical', 'integerOnly' => true),
       array('url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, rating', 'numerical'),
@@ -221,7 +222,8 @@ class BProduct extends BActiveRecord
       'videos' => 'Видео',
       'volume_id' => 'Объем',
       'recommendable' => 'Рекомендуем',
-      'alt_name' => 'Алт. заголовок'
+      'alt_name' => 'Алт. заголовок',
+      'quick_delivery' => 'Срочная доставка'
     ));
   }
 

@@ -30,8 +30,18 @@
         <?php }?>
       </td>
       <td style="padding-right: 27px; text-align: right">
-        <img src="/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
-        Ежедневно с 9:00 до 21:00
+        <table>
+          <tr>
+            <td style="width: 100%">
+              <img src="/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
+            </td>
+            <td style="white-space: nowrap;">
+              <?php if( $workTime = ViewHelper::contact()->notice ) {?>
+                <?php echo $workTime;?>
+              <?php }?>
+            </td>
+          </tr>
+        </table>
       </td>
     </tr>
   </table>

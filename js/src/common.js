@@ -586,6 +586,10 @@
     });
   })();
 
+  $('body').bind('focusin focus', function(e){
+    e.preventDefault();
+  })
+
   // Toggle extra params
   // -------------------
 

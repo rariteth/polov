@@ -422,7 +422,10 @@
   <div class="wrapper wide">
     <div class="shop-features-list">
       <div class="feature">
-        <a href="#" class="feature--caption"><span>Официальные поставки</span></a>
+        <a href="#" class="feature--caption">
+          <img src="/i/feature-1.svg" alt="" width="55" />
+          <span>Официальные поставки</span>
+        </a>
         <div class="feature--text">
           Мы работаем напрямую<br>
           с производителями<br>
@@ -434,7 +437,10 @@
       </div>
 
       <div class="feature">
-        <a href="#" class="feature--caption"><span>Гарантия качества</span></a>
+        <a href="#" class="feature--caption">
+          <img src="/i/feature-2.svg" alt="" width="57" />
+          <span>Гарантия качества</span>
+        </a>
         <div class="feature--text">
           Ведем постоянную опись<br>
           и оценку нашего ассоритимента,<br>
@@ -446,7 +452,10 @@
       </div>
 
       <div class="feature">
-        <a href="#" class="feature--caption"><span>Скидочная система</span></a>
+        <a href="#" class="feature--caption">
+          <img src="/i/feature-3.svg" alt="" width="43" />
+          <span>Скидочная система</span>
+        </a>
         <div class="feature--text">
           Ценим наших постоянных клиентов<br>
           и предлагаем им специальные<br>
@@ -458,7 +467,10 @@
       </div>
 
       <div class="feature">
-        <a href="#" class="feature--caption"><span>Консультация сомелье</span></a>
+        <a href="#" class="feature--caption">
+          <img src="/i/feature-4.svg" alt="" width="44" />
+          <span>Консультация сомелье</span>
+        </a>
         <div class="feature--text">
           Наши специалисты открыты для<br>
           общения. Закажите обратный<br>

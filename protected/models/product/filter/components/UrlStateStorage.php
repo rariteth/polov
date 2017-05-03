@@ -23,7 +23,7 @@ class UrlStateStorage implements InterfaceStateStorage
 
     if( $request instanceof FilterHttpRequest )
     {
-      $state = $request->getFilterParams();
+      $state = $request->getUrlParams();
     }
     else
     {

@@ -131,7 +131,7 @@ class FListView extends CListView
     echo CHtml::openTag('div', array(
       'class' => 'keys',
       'style' => 'display:none',
-      'title' => $request instanceof FilterHttpRequest ? $request->getFilterUrl($request->getFilterParams()) : $request->getUrl(),
+      'title' => $request instanceof FilterHttpRequest ? $request->getCurrentFilterUrl() : $request->getUrl(),
     ));
     foreach($this->dataProvider->getKeys() as $key)
       echo "<span>".CHtml::encode($key)."</span>";

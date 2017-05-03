@@ -13,9 +13,9 @@ class FilterPagination extends FPagination
      * @var FilterHttpRequest $request
      */
     $request = Yii::app()->request;
-    if( Yii::app()->request instanceof FilterHttpRequest && !empty($request->getFilterParams()) )
+    if( Yii::app()->request instanceof FilterHttpRequest && !empty($request->getUrlParams()) )
     {
-      $params = $request->getFilterParams();
+      $params = $request->getUrlParams();
       if( $page > 0 ) // page 0 is the default
         $params[$this->pageVar] = $page + 1;
       else

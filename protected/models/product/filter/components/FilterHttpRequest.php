@@ -21,7 +21,7 @@ class FilterHttpRequest extends CHttpRequest
    */
   protected $urlCoder;
 
-  protected $filterParams = [];
+  protected $urlParams = [];
 
   public function init()
   {
@@ -40,12 +40,11 @@ class FilterHttpRequest extends CHttpRequest
 
   public function getCurrentFilterUrl($absolutely = false)
   {
-    $url = $this->getFilterUrl($this->getFilterParams());
+    $url = $this->getFilterUrl($this->getUrlParams());
     if( !$absolutely )
       return $url;
 
     return $this->getHostInfo().$url;
-    //return parent::getRequestUri();
   }
 
   public function getFilterUrl($params)
@@ -53,9 +52,9 @@ class FilterHttpRequest extends CHttpRequest
     return $this->urlCoder->encode(Yii::app()->controller->getCurrentUrl(), $this->filterKey, $params);
   }
 
-  public function getFilterParams()
+  public function getUrlParams()
   {
-    return $this->filterParams;
+    return $this->urlParams;
   }
 
   private function replaceFilterData()
@@ -63,6 +62,6 @@ class FilterHttpRequest extends CHttpRequest
     list($uri, $filterParams) = $this->urlCoder->decode($this->getRequestUri(), $this->filterKey);
 
     $this->_requestUri = $uri;
-    $this->filterParams = $filterParams;
+    $this->urlParams = $filterParams;
   }
 }

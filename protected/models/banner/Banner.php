@@ -145,6 +145,9 @@ class Banner extends FActiveRecord
   {
     $image = CHtml::image($this->image, '', $imageOptions);
 
+    if( !empty($this->code) )
+      $image .= $this->code;
+
     if( $this->new_window )
       $linkOptions['target'] = '_blank';
 

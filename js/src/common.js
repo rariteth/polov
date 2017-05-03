@@ -226,6 +226,18 @@
     });
   });
 
+  function _parseAjaxOverlayParams(str) {
+    var obj = {};
+    var array = str.split('&');
+
+    array.forEach(function(value) {
+      var _a = value.split('=');
+      obj[_a[0]] = _a[1];
+    });
+
+    return obj;
+  }
+
 
   // Selectric
   // ---------

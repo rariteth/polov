@@ -10,7 +10,7 @@
         <dd class="product--param-value">
           <div class="product--tags">
             <?php foreach($ratingCritics as $ratingCritic) {?>
-              <a href="" class="tag js-ajax-overlay"><?php echo $ratingCritic?></a>
+              <a href="#tags-popup" class="tag js-ajax-overlay"><?php echo $ratingCritic?></a>
             <?php }?>
             <?php /*<a href="" class="tag js-ajax-overlay">Ещё</a> */?>
           </div>
@@ -128,3 +128,14 @@
   </div>
 <?php } ?>
 */?>
+
+<div class="popup tags-popup" id="tags-popup">
+  <div class="popup--close js-popup-close"></div>
+  <div class="js-ajax-data">
+    <div class="tags-popup--caption">BA-100 87</div>
+    <div class="tags-popup--text">
+      <p>Рейтинг BH</p>
+      <p>Burghound — первый специализированный рейтинг по бургундским винам, его ведет эксперт Аллен Мидоус, автор книги о винах Бургундии и сайта Burghound.com</p>
+    </div>
+  </div>
+</div>

@@ -9,7 +9,7 @@
 <?php if( !empty($banners) ) {?>
   <div class="wrapper">
     <section class="homepage-actions">
-        <div class="group">
+        <div class="group not-mobile">
           <?php if( $topLeft = Arr::get($banners, 0) ) {?>
             <?php $topLeft->render([], ['class' => 'action top-left']);?>
           <?php }?>
@@ -20,7 +20,7 @@
 
       <?php if( $right = Arr::get($banners, 2) ) {?>
         <?php $right->render([], ['class' => 'action right']);?>
-        <?php /* <a href="<?php echo $right->url;?>"><img src="<?php echo $right->mobileImage?>"/></a> */?>
+        <a href="<?php echo $right->url;?>" class="only-mobile"><img src="<?php echo $right->mobileImage?>"/></a>
       <?php }?>
     </section>
   </div>

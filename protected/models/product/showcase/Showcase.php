@@ -14,7 +14,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   private $criteria;
 
   /**
-   * @var array
+   * @var ShowcaseTab[]
    */
   private $tabs = array();
 
@@ -120,5 +120,16 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   public function offsetUnset($offset)
   {
     unset($this->tabs[$offset]);
+  }
+
+  public function isNotEmpty()
+  {
+    foreach($this->tabs as $tab)
+    {
+      if( $tab->getDataProvider()->totalItemCount > 0)
+        return true;
+    }
+
+    return false;
   }
 }

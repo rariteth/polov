@@ -36,6 +36,11 @@ class BannerManager
     return $this->bannerGroups;
   }
 
+  public function getBannerGroupsByIndex($index)
+  {
+    return $this->bannerGroups[$index];
+  }
+
   public function isNotEmpty()
   {
     $result = false;

@@ -166,6 +166,7 @@ class ProductFilterBehavior extends SBehavior
         $parameterFilter->position = $parameter->selection_position;
         $parameterFilter->setItemLabels($parameter->variants);
         $parameterFilter->setShowPopular($parameter->show_popular);
+        $parameterFilter->notice = $parameter->notice;
 
         $this->filter->addElement($parameterFilter);
       }

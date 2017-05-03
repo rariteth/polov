@@ -13,13 +13,10 @@ class IndexController extends FController
     $news = News::model()->main()->findAll();
 
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
-    $bannerManager = new BannerManager();
-    $bannerManager->fill($banners);
-
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
 
     $this->render('index', array(
-      'bannerManager' => $bannerManager,
+      'banners' => $banners,
       'rotator' => $rotator,
       'news' => $news,
     ));

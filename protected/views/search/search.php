@@ -49,21 +49,19 @@
   </div>
  */ ?>
 
-  <?php /*
-  <form action="<?php echo ($this->createUrl('search/index'))?>" method="get" class="form search-results-form normal-m">
+  <form action="<?php echo ($this->createUrl('search/index'))?>" method="get" class="form search-results-form only-mobile m10">
     <?php $this->widget('SearchWidget', array(
       'name' => 'text',
       'url' => $this->createUrl('search/predictive'),
       'value' => $query,
       'inputOptions' => array(
         'class' => 'inp search-inp',
-        'title' => 'Поиск товара...',
-        'placeholder' => 'Поиск товара...',
+        'title' => 'Я ищу...',
+        'placeholder' => 'Я ищу...',
       )));
     ?>
-    <input type="submit" value="Найти" class="btn blue-btn search-btn h35btn s17 light">
+    <input type="submit" value="Найти" class="submit-btn" />
   </form>
-  */ ?>
 </div>
 
 <div class="search-results-wrapper no-overflow">

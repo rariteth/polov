@@ -24,3 +24,21 @@
     font-size: 1.2rem;
   }
 }
+
+.search-results-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .inp {
+    font-size: 1.6rem;
+  }
+
+  .submit-btn {
+    @extend .btn;
+    width: 40px; height: 40px;
+    background: url(/i/search-icon.svg) no-repeat 50% / contain;
+    font-size: 0;
+    margin-left: 10px;
+  }
+}

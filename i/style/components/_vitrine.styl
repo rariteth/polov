@@ -62,7 +62,7 @@ product-params-prototype() {
     a {
       text-decoration: none;
 
-      &:not(.ya-share2__link) {
+      &:not(.ya-share2__link):not(.tag) {
         border-bottom: 1px solid rgba($black, .5);
       }
     }
@@ -87,7 +87,7 @@ product-params-prototype() {
       line-height: 20px;
       transition: background-color .25s ease;
 
-      &:hover {
+      &[href]:hover {
         background: lighten($beige, 10);
       }
     }

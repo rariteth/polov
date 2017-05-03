@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
+Yii::import('frontend.models.product.filter.components.UrlStateStorage');
 /**
  * Class ProductFilterBehavior
  * @property Filter $filter

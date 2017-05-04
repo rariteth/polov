@@ -24,7 +24,6 @@
   {sorter}
 
   <div class="catalogue-sorting--item">
-    <div class="sort-label">Страницы</div>
     {pager}
   </div>
 </div>

@@ -128,6 +128,7 @@ abstract class BProductStructure extends BActiveRecord
     }
 
     $this->attachBehavior('facetAliasBehavior', ['class' => 'FacetAliasBehavior']);
+    $this->attachBehavior('headerBehavior', ['class' => 'HeaderBehavior']);
   }
 
   protected function getParentId()

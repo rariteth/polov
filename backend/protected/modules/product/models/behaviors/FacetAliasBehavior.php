@@ -12,6 +12,8 @@
  *  'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'type_id', 'variantAttribute' => 'id'], для других классов
  *
  * Подключение в шаблоне form
+ * <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?> с транслитом на javaScript
+ * или
  * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
  *
  * Подключение в grid

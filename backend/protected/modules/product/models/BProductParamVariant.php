@@ -26,6 +26,7 @@ class BProductParamVariant extends BActiveRecord
     return array(
       'facetedProductParamVariant' => array('class' => 'backend.modules.product.models.behaviors.BFacetedProductParamVariant'),
       'facetAliasBehavior' => ['class' => 'FacetAliasBehavior'],
+      'headerBehavior' => ['class' => 'HeaderBehavior'],
     );
   }
 

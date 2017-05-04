@@ -12,7 +12,7 @@
 
 <?php echo $form->textFieldRow($model, 'name'); ?>
 
-<?php if( !$model->isNewRecord && $model->selection ) echo $form->textFieldRow($model, 'paramAlias', ['label' => 'Алис филтра']); ?>
+<?php if( !$model->isNewRecord && $model->selection ) echo $form->urlRow($model, 'paramAlias', ['label' => 'Алис филтра']); ?>
 
 <?php echo $form->dropDownListRow($model, 'type', $model->types); ?>
 

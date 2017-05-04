@@ -21,11 +21,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
+
   <?php echo $form->structureListRow($model); ?>
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
-  <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
 
   <?php //echo $form->uploadRow($model, 'img', false)?>
 

@@ -112,7 +112,7 @@ class ViewHelper
    */
   public static function replace($template, $data, $clearNotReplaced = false)
   {
-    if( preg_match_all('/{([^{}\s]*)}/', $template, $matches) )
+    if( preg_match_all('/{([^{}]*)}/', $template, $matches) )
     {
       $replaceArray = array();
       foreach(Arr::reset($matches) as $matchIndex => $expression)
@@ -133,7 +133,7 @@ class ViewHelper
     }
 
     if( $clearNotReplaced )
-      $template = preg_replace('/({[^{}\s]*})/', '', $template);
+      $template = preg_replace('/({[^{}]*})/', '', $template);
 
     return $template;
   }

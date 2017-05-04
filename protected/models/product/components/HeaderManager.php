@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.dao.DaoSeo');
+Yii::import('frontend.share.components.dao.DaoParameter');
+
 class HeaderManager
 {
   /**
@@ -13,6 +16,32 @@ class HeaderManager
   protected $filter;
 
   protected $header = [];
+
+  protected $mainModel;
+
+  protected $models;
+
+  protected $template;
+
+  /**
+   * @var DaoSeo
+   */
+  private $daoSeo;
+
+  /**
+   * @var DaoParameter
+   */
+  private $daoParameter;
+
+  private $conformityTable;
+
+  public function __construct()
+  {
+    $this->daoSeo = new DaoSeo();
+    $this->daoParameter = new DaoParameter();
+
+    $e = $this->getConformityTable();
+  }
 
   public function setModels($models)
   {
@@ -24,6 +53,9 @@ class HeaderManager
     }
 
     Yii::app()->meta->addModels($models);
+
+    $this->mainModel = Arr::get($models, 0);
+    $this->models = $models;
   }
 
   public function setFilter($filter)
@@ -32,6 +64,65 @@ class HeaderManager
   }
 
   public function createHeader()
+  {
+    if( $template = $this->getTemplate() )
+    {
+      return $this->createHeaderByTemplate($template);
+    }
+
+    return $this->createSimpleHeader();
+  }
+
+  private function createHeaderByTemplate($template)
+  {
+    $replaceData = $this->getReplaceDataByKeyList($this->createKeyList());
+
+    return ViewHelper::replace($template, $replaceData, true);
+  }
+
+  private function createKeyList()
+  {
+    $keys = [];
+    foreach($this->models as $model)
+    {
+      $keys[] = [
+        'parameter' => AssignmentHelper::modelToType(get_class($model)),
+        'value' => $model->id
+      ];
+    }
+
+    foreach($this->filter->getSelectedItems() as $item)
+    {
+      if( $item instanceof FilterElementItemSelected )
+        continue;
+
+      $keys[] = [
+        'parameter' => $item->getParent()->id,
+        'value' => $item->id
+      ];
+    }
+
+    return $keys;
+  }
+
+  public function getReplaceDataByKeyList($keyList)
+  {
+    $criteria = new CDbCriteria();
+
+    foreach($keyList as $key)
+      $criteria->addColumnCondition($key, 'AND', 'OR');
+
+    $replaceData = [];
+    foreach($this->daoSeo->getHeadersByCriteria($criteria) as $item)
+    {
+      $index = Arr::get($this->getConformityTable(), $item['parameter'], $item['parameter']);
+      $replaceData[$index] = $item['header'];
+    }
+
+    return $replaceData;
+  }
+
+  private function createSimpleHeader()
   {
     $header = $this->header;
 
@@ -45,5 +136,54 @@ class HeaderManager
     }
 
     return implode(' ', $header);
+  }
+
+  private function getTemplate()
+  {
+    $template = null;
+
+    if( $model = Arr::findClass($this->models, 'ProductType') )
+    {
+      $template = $this->getTemplateByModel($model);
+    }
+
+    if( empty($template) )
+    {
+      if( $model = Arr::findClass($this->models, 'ProductSection') )
+      {
+        $template = $this->getTemplateByModel($model);
+      }
+    }
+
+    return empty($template) ? $this->template : $template;
+  }
+
+  private function getTemplateByModel($model)
+  {
+    $data = $this->daoSeo->getHeaderByAttributes([
+      'parameter' => AssignmentHelper::modelToType(get_class($model)),
+      'value' => $model->id
+    ]);
+
+    return Arr::get($data, 'template');
+  }
+
+  private function getConformityTable()
+  {
+    if( is_null($this->conformityTable) )
+    {
+      $this->conformityTable = [];
+
+      $parameterList = $this->daoParameter->getParametersNameByAttributes(['selection' => 1]);
+      $groupIdList = array_keys(Arr::indexBy($parameterList, 'parent'));
+      $groupList = $this->daoParameter->getParameterGroupsByAttributes(['id' => $groupIdList], false, 'id');
+
+      foreach($parameterList as $parameter)
+      {
+        $this->conformityTable[$parameter['id']] = Arr::get($groupList[$parameter['parent']], 'name').':'.$parameter['name'];
+      }
+    }
+
+    return $this->conformityTable;
   }
 }

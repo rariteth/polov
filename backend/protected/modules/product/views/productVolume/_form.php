@@ -23,7 +23,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
-    <?php echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+    <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
+
+    <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
 
   </tbody>
 </table>

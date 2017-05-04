@@ -165,9 +165,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
-          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
         break;
 
@@ -176,7 +174,6 @@ class BProductParamName extends BActiveRecord
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
           'notice' => ['label' => 'Url'],
-          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
         break;
 
@@ -184,9 +181,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Css class'],
-          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
         break;
 
@@ -194,9 +189,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'tag' => 'color'],
-          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
         break;
 
@@ -204,9 +197,14 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
-          'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
+    }
+
+    if( $this->selection )
+    {
+      $config['facetAlias'] = ['class' => 'span2', 'label' => 'Alias'];
+      $config['seoHeader'] = ['class' => 'span2', 'label' => 'H1'];
+      $config['hint'] = ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'];
     }
 
     //$config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];

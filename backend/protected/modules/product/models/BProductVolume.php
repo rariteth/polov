@@ -4,6 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
+ */
+
+/**
+ * Class BProductVolume
  * @method static BProductVolume model(string $class = __CLASS__)
  * @property string $id
  * @property integer $position
@@ -15,6 +19,7 @@ class BProductVolume extends BActiveRecord
   {
     return [
       'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'volume_id'],
+      'headerBehavior' => ['class' => 'HeaderBehavior']
     ];
   }
 

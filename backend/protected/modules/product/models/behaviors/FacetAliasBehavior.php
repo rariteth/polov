@@ -11,8 +11,8 @@
  *  'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'volume_id'], для других классов
  *  'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'type_id', 'variantAttribute' => 'id'], для других классов
  *
- * Подключение в шаблоне
- * <?php echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+ * Подключение в шаблоне form
+ * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
  *
  * Подключение в grid
  * ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис филтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],

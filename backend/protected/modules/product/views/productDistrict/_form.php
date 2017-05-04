@@ -25,7 +25,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
-  <?php echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+  <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
 
   <?php //echo $form->uploadRow($model, 'img', false)?>
 

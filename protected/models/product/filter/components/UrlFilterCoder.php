@@ -11,6 +11,8 @@ class UrlFilterCoder
 
   protected $paramDelimiter = '-';
 
+  public $findDelimiterOnRight = false;
+
   public function encode($uri, $filterKey, $params)
   {
     if( empty($params) )
@@ -97,7 +99,7 @@ class UrlFilterCoder
 
   protected function splitParam($param)
   {
-    $delimiterPosition = strrpos($param, $this->paramDelimiter);
+    $delimiterPosition = $this->findDelimiterOnRight ? strrpos($param, $this->paramDelimiter) : strpos($param, $this->paramDelimiter);
     $key = substr($param, 0, $delimiterPosition);
     $value = substr($param, $delimiterPosition + 1);
 

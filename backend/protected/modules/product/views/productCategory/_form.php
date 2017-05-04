@@ -21,7 +21,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
-    <?php echo $form->dropDownListRow($model, 'country_id', [0 => 'Не задано'] + BProductCategoryCountry::listData()); ?>
+    <?php echo $form->dropDownListRow($model, 'country_id', [0 => 'Не задано'] + BProductCountry::listData()); ?>
 
     <?php echo $form->urlRow($model, 'url'); ?>
 

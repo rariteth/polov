@@ -63,7 +63,8 @@ class BProductParamName extends BActiveRecord
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
       'facetedParameterBehavior' => array('class' => 'backend.modules.product.models.behaviors.BFacetedParameterBehavior'),
-      'structureFilterBehavior' => array('class' => 'BStructureFilterBehavior', 'filterByAttribute' => 'section_id', 'label' => 'Раздел')
+      'structureFilterBehavior' => array('class' => 'BStructureFilterBehavior', 'filterByAttribute' => 'section_id', 'label' => 'Раздел'),
+      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior']
     );
   }
 
@@ -164,7 +165,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'alias' => ['class' => 'span2', 'label' => 'Alias'],
+          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -183,7 +184,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'alias' => ['class' => 'span2', 'label' => 'Alias'],
+          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Css class'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -193,7 +194,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'alias' => ['class' => 'span2', 'label' => 'Alias'],
+          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'notice' => ['label' => 'Цвет', 'tag' => 'color'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
@@ -203,7 +204,7 @@ class BProductParamName extends BActiveRecord
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
-          'alias' => ['class' => 'span2', 'label' => 'Alias'],
+          'facetAlias' => ['class' => 'span2', 'label' => 'Alias'],
           'hint' => ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'],
         ];
     }

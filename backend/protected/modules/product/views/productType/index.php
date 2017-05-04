@@ -16,6 +16,7 @@ $this->widget('BGridView', [
     ['name' => 'sync_id', 'class' => 'OnFlyEditField', 'filter' => false, 'htmlOptions' => ['class' => 'span4']],
     ['name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false],
     ['name' => 'name'],
+    ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис филтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     ['class' => 'BParentSelector'],
     [
       'name' => 'BProductGroup',

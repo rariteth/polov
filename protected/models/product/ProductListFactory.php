@@ -19,12 +19,13 @@ class ProductListFactory
    * @param $sorting
    * @param $filter
    * @param $isTable
+   * @param bool $pagination
    *
    * @return ProductList
    */
-  public function createProductListForProductController(CDbCriteria $criteria, $sorting, $filter, $isTable)
+  public function createProductListForProductController(CDbCriteria $criteria, $sorting, $filter, $isTable, $pagination = true)
   {
-    $productList = new ProductList($criteria, $sorting, true, $filter);
+    $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
       'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
       'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
@@ -68,7 +69,7 @@ class ProductListFactory
     $criteria->limit = $limit;
     $criteria->compare('t.recommendable', 1);
 
-    return $this->createProductListForProductController($criteria, false, false, true);
+    return $this->createProductListForProductController($criteria, false, false, true, false);
   }
 
 

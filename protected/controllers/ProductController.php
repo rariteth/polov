@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
-
+Yii::import('frontend.models.product.components.HeaderManager');
 /**
  * Class ProductController
  * @property ProductAssignmentContentBehavior $assignmentContent
@@ -35,7 +35,7 @@ class ProductController extends FController
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
         'pageSizeRange' => [30, 45, 60, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]],
-        'defaultIndex' => 3
+        'defaultIndex' => 1
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
@@ -227,7 +227,6 @@ class ProductController extends FController
   private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
     $this->setCurrentSection($models);
-    Yii::app()->meta->addModels($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());
     $productList->pagination = new FilterPagination();
@@ -235,7 +234,12 @@ class ProductController extends FController
 
     $this->getFilter()->setSelectedModels($models);
 
+    $headerManager = new HeaderManager();
+    $headerManager->setModels($models);
+    $headerManager->setFilter($this->getFilter());
+
     $data = CMap::mergeArray($renderData, [
+      'headerManager' => $headerManager,
       'model' => Arr::reset($models),
       'models' => $models,
       'dataProvider' => $dataProvider,

@@ -4,6 +4,7 @@
  * @var FActiveRecord $model
  * @var array $_data_
  * @var FArrayDataProvider $dataProvider
+ * @var HeaderManager $headerManager
  */
 ?>
 
@@ -60,7 +61,7 @@
 
       <section id="main" class="main-section">
 
-        <h1 class="h1 light m10 catalogue--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+        <h1 class="h1 light m10 catalogue--caption"><?php echo $headerManager->createHeader()?></h1>
 
         <div class="mobile-filters-link only-small-handheld">
           <a href="#left" class="js-overlay">Фильтры</a>

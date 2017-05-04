@@ -39,7 +39,6 @@ class BFacetedProductParamVariant extends SActiveRecordBehavior
       $this->reindex();
   }
 
-
   /**
    * @return string
    */

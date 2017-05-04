@@ -4,15 +4,20 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
- *
  * @method static BProductVolume model(string $class = __CLASS__)
- *
  * @property string $id
  * @property integer $position
  * @property string $name
  */
 class BProductVolume extends BActiveRecord
 {
+  public function behaviors()
+  {
+    return [
+      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'volume_id'],
+    ];
+  }
+
   public function rules()
   {
     return array(
@@ -32,10 +37,10 @@ class BProductVolume extends BActiveRecord
   }
 
   /**
-  * @param CDbCriteria $criteria
-  *
-  * @return CDbCriteria
-  */
+   * @param CDbCriteria $criteria
+   *
+   * @return CDbCriteria
+   */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('id', $this->id, true);

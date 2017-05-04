@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.models.product.filter.components.UrlFilterCoder');
+Yii::import('frontend.models.product.filter.components.UrlFilterCoderWithAlias');
 /**
  * Class FilterHttpRequest
  */
@@ -20,11 +21,11 @@ class FilterHttpRequest extends CHttpRequest
    */
   protected $urlCoder;
 
-  protected $filterParams = [];
+  protected $urlParams = [];
 
   public function init()
   {
-    $this->urlCoder = new UrlFilterCoder();
+    $this->urlCoder = new UrlFilterCoderWithAlias();
     $this->replaceFilterData();
     parent::init();
   }
@@ -39,28 +40,21 @@ class FilterHttpRequest extends CHttpRequest
 
   public function getCurrentFilterUrl($absolutely = false)
   {
-    $url = $this->getFilterUrl($this->getFilterParams());
+    $url = $this->getFilterUrl($this->getUrlParams());
     if( !$absolutely )
       return $url;
 
     return $this->getHostInfo().$url;
-    //return parent::getRequestUri();
   }
 
   public function getFilterUrl($params)
   {
     return $this->urlCoder->encode(Yii::app()->controller->getCurrentUrl(), $this->filterKey, $params);
-
-    $url = Yii::app()->controller->getCurrentUrl();
-    $parts = Arr::extract(parse_url($url), array('path', 'query', 'fragment'));
-    $parts['path'] = $this->urlCoder->encode($parts['path'], $this->filterKey, $params);
-
-    return Utils::buildUrl($parts);
   }
 
-  public function getFilterParams()
+  public function getUrlParams()
   {
-    return $this->filterParams;
+    return $this->urlParams;
   }
 
   private function replaceFilterData()
@@ -68,6 +62,6 @@ class FilterHttpRequest extends CHttpRequest
     list($uri, $filterParams) = $this->urlCoder->decode($this->getRequestUri(), $this->filterKey);
 
     $this->_requestUri = $uri;
-    $this->filterParams = $filterParams;
+    $this->urlParams = $filterParams;
   }
 }

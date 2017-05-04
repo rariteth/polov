@@ -126,6 +126,8 @@ abstract class BProductStructure extends BActiveRecord
 
       $this->attachBehavior('tree', ['class' => 'BTreeAssignmentBehavior', 'parentModel' => BApplication::CLASS_PREFIX.AssignmentHelper::typeToModel($parent)]);
     }
+
+    $this->attachBehavior('facetAliasBehavior', ['class' => 'FacetAliasBehavior']);
   }
 
   protected function getParentId()

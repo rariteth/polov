@@ -19,7 +19,16 @@ $this->widget('BGridView', array(
     array('name' => 'selection_position', 'htmlOptions' => array('class' => 'span1'), 'class' => 'OnFlyEditField', 'header' => 'Поз. фильтра', 'filter' => false),
     array('name' => 'name', 'header' => 'Название', 'filter' => false),
     BProductParamName::model()->createGridColumn(),
-    array('name' => 'sync_id','class' => 'OnFlyEditField', 'htmlOptions' => array('class' => 'span5'), 'header' => 'Guid', 'filter' => false),
+    [
+      'name' => 'paramAlias',
+      'header' => 'Алис филтра',
+      'htmlOptions' => ['class' => 'span2'],
+      'class' => 'BConditionDataColumn',
+      'filter' => false,
+      'columns' => [['class' => 'BDataColumn'], ['class' => 'OnFlyEditField']],
+      'condition' => '$data["selection"]'
+    ],
+    array('name' => 'sync_id', 'class' => 'OnFlyEditField', 'htmlOptions' => array('class' => 'span5'), 'header' => 'Guid', 'filter' => false),
     array('name' => 'type', 'header' => 'Тип', 'filter' => false, 'value' => '$data->isGroup() ? "" : $data->types[$data->type]'),
     array('name' => 'key', 'htmlOptions' => array('class' => 'span3'), 'class' => 'OnFlyEditField', 'header' => 'Ключ', 'filter' => false),
     array('class' => 'ParamToggleColumn', 'name' => 'visible', 'header' => 'Вид', 'filter' => false),
@@ -36,7 +45,9 @@ $this->widget('BGridView', array(
 <script>
   //<![CDATA[
   document.addEventListener('DOMContentLoaded', function() {
-    var headerTooltips = function(){jQuery('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');};
+    var headerTooltips = function() {
+      jQuery('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');
+    };
     jQuery.fn.yiiGridView.addObserver('yw0', headerTooltips);
     headerTooltips();
   });

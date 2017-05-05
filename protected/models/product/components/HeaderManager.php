@@ -39,8 +39,6 @@ class HeaderManager
   {
     $this->daoSeo = new DaoSeo();
     $this->daoParameter = new DaoParameter();
-
-    $e = $this->getConformityTable();
   }
 
   public function setModels($models)
@@ -67,10 +65,10 @@ class HeaderManager
   {
     if( $template = $this->getTemplate() )
     {
-      return $this->createHeaderByTemplate($template);
+      return $this->formatHeader($this->createHeaderByTemplate($template));
     }
 
-    return $this->createSimpleHeader();
+    return $this->formatHeader($this->createSimpleHeader());
   }
 
   private function createHeaderByTemplate($template)
@@ -78,6 +76,22 @@ class HeaderManager
     $replaceData = $this->getReplaceDataByKeyList($this->createKeyList());
 
     return ViewHelper::replace($template, $replaceData, true);
+  }
+
+  private function formatHeader($header)
+  {
+    $header = preg_replace('/\s\s+/', ' ', $header);
+    $header = trim($header);
+
+    $splitHeader = explode(' ', $header);
+    foreach($splitHeader as $key => $value)
+    {
+      $splitHeader[$key] = mb_strtolower($value);
+      if( $key === 0 )
+        $splitHeader[$key] = Utils::ucfirst($splitHeader[$key]);
+    }
+
+    return implode(' ', $splitHeader);
   }
 
   private function createKeyList()
@@ -97,7 +111,7 @@ class HeaderManager
         continue;
 
       $keys[] = [
-        'parameter' => $item->getParent()->id,
+        'parameter' => AssignmentHelper::fieldToType($item->getParent()->id),
         'value' => $item->id
       ];
     }
@@ -105,7 +119,7 @@ class HeaderManager
     return $keys;
   }
 
-  public function getReplaceDataByKeyList($keyList)
+  private function getReplaceDataByKeyList($keyList)
   {
     $criteria = new CDbCriteria();
 

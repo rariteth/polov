@@ -6,11 +6,17 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.xml
  */
+namespace argilla\ext\retailCrm\components;
+use \Yii;
+Yii::import('frontend.share.components.xml.AbstractXmlBuilder');
+Yii::import('frontend.share.helpers.*');
+use \AbstractXmlBuilder, \XmlHelper, \Arr;
+
 /**
- * Class RetailCrmXml
+ * Class RetailCrmXmlBuilder
  * @property RetailCrmDataProvider $dataProvider
  */
-class RetailCrmXml extends BaseXml
+class RetailCrmXmlBuilder extends AbstractXmlBuilder
 {
   public $dataProvider;
 
@@ -27,14 +33,32 @@ class RetailCrmXml extends BaseXml
     $this->xmlWriter->writeAttribute('date', date("Y-m-d H:i"));
     $this->xmlWriter->startElement('shop');
 
-    $this->setShop();
-    $this->setCategories();
-    $this->setOffers();
+    $this->writeShopData();
+    $this->writeCategories();
+    $this->writeOffers();
 
     $this->xmlWriter->endElement();
     $this->xmlWriter->endElement();
+  }
 
-    $this->saveXml();
+  protected function writeShopData()
+  {
+    foreach($this->dataProvider->getShopData() as $key => $value)
+    {
+      $this->xmlWriter->writeElement($key, XmlHelper::escape($value));
+    }
+  }
+
+  protected function writeCategories()
+  {
+    $this->xmlWriter->startElement('categories');
+
+    foreach($this->dataProvider->getCategories() as $attributes)
+    {
+      $this->setCategory($attributes);
+    }
+
+    $this->xmlWriter->endElement();
   }
 
   public function setCategory($attributes = array())
@@ -52,27 +76,7 @@ class RetailCrmXml extends BaseXml
     $this->xmlWriter->endElement();
   }
 
-  protected function setShop()
-  {
-    foreach($this->dataProvider->getShop() as $key => $value)
-    {
-      $this->xmlWriter->writeElement($key, XmlHelper::escape($value));
-    }
-  }
-
-  protected function setCategories()
-  {
-    $this->xmlWriter->startElement('categories');
-
-    foreach($this->dataProvider->getCategories() as $attributes)
-    {
-      $this->setCategory($attributes);
-    }
-
-    $this->xmlWriter->endElement();
-  }
-
-  protected function setOffers()
+  protected function writeOffers()
   {
     $st = 0;
 
@@ -81,8 +85,8 @@ class RetailCrmXml extends BaseXml
     {
       foreach($offersList as $attributes)
       {
-        $this->setOffer($attributes);
-        $this->followBuffer();
+        $this->writeOffer($attributes);
+        $this->watchBuffer();
 
         Yii::app()->retailCrm->createDebugReport($attributes, $this->offerCounter++);
         Yii::app()->retailCrm->increaseExportProductCounter();
@@ -97,7 +101,7 @@ class RetailCrmXml extends BaseXml
     $this->xmlWriter->endElement();
   }
 
-  protected function setOffer(array $offer)
+  protected function writeOffer(array $offer)
   {
     $this->xmlWriter->startElement('offer');
     $this->xmlWriter->writeAttribute('id', $offer['id']);

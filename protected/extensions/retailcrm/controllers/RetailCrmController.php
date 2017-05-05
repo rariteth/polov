@@ -5,9 +5,14 @@
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('ext.retailcrm.components.*');
-Yii::import('ext.retailcrm.components.xml.*');
-Yii::import('ext.retailcrm.components.product.*');
+//Yii::import('ext.retailcrm.components.*');
+//Yii::import('ext.retailcrm.components.xml.*');
+//Yii::import('ext.retailcrm.components.product.*');
+use argilla\ext\retailCrm\components\RetailCrmXmlBuilder;
+use argilla\ext\retailCrm\components\RetailCrmDataProvider;
+
+Yii::import('frontend.share.components.xml.ShopXmlElement');
+
 /**
  * Class RetailCrmController
  */
@@ -15,7 +20,7 @@ class RetailCrmController extends FController
 {
   protected function beforeAction($action)
   {
-    if( !empty( Yii::app()->log) )
+    if( !empty(Yii::app()->log) )
       Yii::app()->log->getRoutes()[1]->enabled = false;
 
     return parent::beforeAction($action);
@@ -28,30 +33,19 @@ class RetailCrmController extends FController
     try
     {
       $criteria = new CDbCriteria();
+      $dataProvider = new RetailCrmDataProvider($criteria);
+      $dataProvider->catalogStructure = [
+        'section',
+        'type'
+      ];
+      $dataProvider->setShop(new ShopXmlElement('kupimvamvino.ru', 'kupimvamvino', 'http://kupimvamvino.ru'));
 
-      /**
-       * @var RetailCrmXml $xml
-       */
-      $xml = Yii::createComponent(array(
-        'class' => 'RetailCrmXml',
-        'criteria' => $criteria,
-        'dataProviderClass' => 'RetailCrmDataProvider',
-        'filePath' => 'f/xml/retail_crm.icml',
-        'template' => 'yandexMarket',
-      ));
-
-      $xml->init();
-
-      if( isset($xml->dataProvider) )
-      {
-        $xml->dataProvider->catalogStructure = array(
-          'section',
-          'type'
-        );
-        $xml->buildXml();
-      }
-
-      $xml->render();
+      $xmlBuilder = new RetailCrmXmlBuilder();
+      $xmlBuilder->alwaysForce = true;
+      $xmlBuilder->dataProvider = $dataProvider;
+      $xmlBuilder->filePath = 'f/xml/retail_crm.icml';
+      $xmlBuilder->build();
+      $xmlBuilder->render();
     }
     catch(CException $e)
     {

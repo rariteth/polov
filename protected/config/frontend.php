@@ -194,14 +194,19 @@ return array_merge_recursive(array(
 
     'request' => [
       'class' => 'frontend.models.product.filter.components.FilterHttpRequest'
-    ]
+    ],
+
+    'retailCrm' => array(
+      'class' => 'ext.retailcrm.RetailCrm',
+    ),
   ),
 
-/*  'controllerMap' => array(
-    'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
-    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
-    'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
-  ),*/
+  'controllerMap' => array(
+    'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController'
+    //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
+    //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
+    //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
+  ),
 
   'params' => array(
     'mode' => 'frontend',

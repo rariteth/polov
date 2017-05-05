@@ -4,12 +4,14 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
- *
+ */
+Yii::import('frontend.share.components.SActiveRecord');
+/**
  * @property integer $id
  * @property string $name
  * @property string $description
  */
-class ProductDump extends FActiveRecord
+class ProductDump extends SActiveRecord
 {
   const NOT_AVAILABLE = 0;
 

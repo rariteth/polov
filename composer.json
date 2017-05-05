@@ -1,5 +1,5 @@
 {
-    "name": "sportiv/sportiv",
+    "name": "shogo/kupimvamvino",
     "require": {
         "league/event": "^2.1"
     },
@@ -9,7 +9,8 @@
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
             "argilla\\basket\\": "protected/extensions/basket/",
             "argilla\\collection\\": "protected/components/collection/",
-            "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/"
+            "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
+            "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/"
         }
     }
 }

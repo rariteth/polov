@@ -4,6 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
+ */
+Yii::import('frontend.share.components.SActiveRecord');
+/**
+ * Class ProductVolume
  *
  * @method static ProductVolume model(string $class = __CLASS__)
  *

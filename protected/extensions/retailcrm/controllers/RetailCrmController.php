@@ -41,7 +41,7 @@ class RetailCrmController extends FController
       $dataProvider->setShop(new ShopXmlElement('kupimvamvino.ru', 'kupimvamvino', 'http://kupimvamvino.ru'));
 
       $xmlBuilder = new RetailCrmXmlBuilder();
-      $xmlBuilder->alwaysForce = true;
+      $xmlBuilder->cacheDurationInSeconds = 3600 * 24;
       $xmlBuilder->dataProvider = $dataProvider;
       $xmlBuilder->filePath = 'f/xml/retail_crm.icml';
       $xmlBuilder->build();

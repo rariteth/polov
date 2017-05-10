@@ -185,7 +185,7 @@ class BProductParamName extends BActiveRecord
         ];
         break;
 
-      case 'became':
+      case 'became': // подходит к
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],

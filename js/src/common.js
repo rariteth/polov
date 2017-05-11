@@ -586,7 +586,7 @@
           if ( scrollTop >= endOffset ) {
             $aside.css('height', 'calc(100vh - ' + -(endOffset - scrollTop - 20) + 'px)');
           } else {
-            $aside.css('height', 'auto');
+            $aside.attr('style', '');
           }
         }
       } else {

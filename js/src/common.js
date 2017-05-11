@@ -206,7 +206,8 @@
     var $node = $($this.attr('href'));
 
     $.overlayLoader(true, {
-      node: $node
+      node: $node,
+      hideSelector: '.js-close-popup'
     });
 
     $.ajax({

@@ -725,23 +725,67 @@
   }
 
   .next,
-  .previous {
+  .previous,
+  .first,
+  .last {
     a {
       display: block;
-      width: 32px; height: 32px;
-      background: url(/i/arrow-right.svg) no-repeat 50% / 11px auto;
+      width: 25px; height: 32px;
+      line-height: 26px;
+      font-size: 2rem;
+      text-align: center;
+      /* background: url(/i/arrow-right.svg) no-repeat 50% / 11px auto; */
+
+      &:hover {
+        color: $beige;
+      }
     }
   }
 
   .previous {
-    margin-right: 15px;
+    /* margin-right: 15px; */
+    margin-right: 5px;
 
     a {
-      transform: rotate(180deg);
+      font-size: 2.5rem;
+    }
+
+    a:before {
+      content: '‹';
     }
   }
 
   .next {
-    margin-left: 15px;
+    /* margin-left: 15px; */
+    margin-left: 5px;
+
+    a {
+      font-size: 2.5rem;
+    }
+
+    a:before {
+      content: '›';
+    }
   }
+
+  .first {
+    /* margin-right: 5px; */
+
+    a:before {
+      content: '«';
+    }
+  }
+
+  .last {
+    /* margin-left: 5px; */
+
+    a:before {
+      content: '»';
+    }
+  }
+}
+
+div.pager {
+  display: flex;
+  align-items: center;
 }

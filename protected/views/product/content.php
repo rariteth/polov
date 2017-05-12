@@ -28,11 +28,12 @@
         <div class="somelier not-small-handheld">
           <div class="somelier--image">
             <img src="/f/images/somelier.jpg" alt="" />
-
+            <?php /*
             <div class="somelier--name">
               Татьяна Гуназова
               <div>сомелье</div>
             </div>
+            */ ?>
           </div>
           <div class="somelier--text">
             Знакомьтесь, это наш специалист по<br>

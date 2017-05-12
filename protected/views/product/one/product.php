@@ -157,10 +157,12 @@
     <div class="inner js-mobile-spoiler-body">
       <div class="somelier--image">
         <img src="/f/images/somelier-card.jpg" alt="" />
+        <?php /*
         <div class="somelier--name">
           Татьяна Гуназова
           <div>сомелье</div>
         </div>
+        */ ?>
       </div>
       <div class="somelier--content">
         <div class="somelier--text">

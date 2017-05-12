@@ -14,10 +14,10 @@
       <a href="#" class="filters-group--hint js-ajax-overlay"></a>
       <span class="filters-group--toggler js-toggle-filters-group"></span>
     </div>
-    <div class="filters-group--body">
+    <div class="filters-group--body<?php if ($country->isShowPopular() ) echo ' has-popular-items'?>">
       <div class="countries-group">
         <?php foreach($country->getItems() as $item) {?>
-            <div class="checkbox-item">
+            <div class="checkbox-item<?php if ($item->isSelected()) echo ' is-checked' ?><?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
               <?php
               if( $item->isSelected() )
                 $item->renderRemoveButton('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', ['class' => 'checkbox js-checkbox is-checked']);
@@ -45,7 +45,9 @@
               <?php }?>
             </div>
         <?php }?>
-        <div class="checkbox-item long-list-toggler js-toggle-long-list"><span class="collapsed-text">Все</span><span class="expanded-text">Свернуть</span></div>
+        <?php if ( $country->isShowPopular() ) {?>
+          <div class="checkbox-item long-list-toggler js-toggle-long-list"><span class="collapsed-text">Все</span><span class="expanded-text">Свернуть</span></div>
+        <?php }?>
       </div>
     </div>
   </div>

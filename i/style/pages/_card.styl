@@ -78,6 +78,12 @@
     font-weight: $light;
     line-height: 1.2;
 
+    @media $small-mobile {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
     &.is-avail {
       &:before {
         content: '';
@@ -424,6 +430,11 @@
 
   @media $not-mobile {
     flex-direction: column;
+  }
+
+  @media $small-mobile {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 

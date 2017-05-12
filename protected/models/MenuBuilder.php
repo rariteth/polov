@@ -9,9 +9,9 @@ class MenuBuilder extends BaseMenuBuilder
 {
   public function getTopMenu()
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = $this->getSectionTypeMenu();
 
@@ -33,10 +33,10 @@ class MenuBuilder extends BaseMenuBuilder
         $menu[$key]['items'] = [];
     }
 
-    $menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары'];
-    $menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой'];
+    $menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары', 'mobileClass' => 'bb'];
+    $menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой', 'mobileClass' => 'bb'];
 
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
@@ -46,9 +46,9 @@ class MenuBuilder extends BaseMenuBuilder
    */
   public function getSectionMenu()
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
     $assignments = $this->getAssignments();
@@ -62,7 +62,7 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
@@ -72,9 +72,9 @@ class MenuBuilder extends BaseMenuBuilder
    */
   public function getSectionTypeMenu()
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
     $assignments = $this->getAssignments();
@@ -93,16 +93,16 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
 
   public function getTypeMenu($sectionId)
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
     $assignments = $this->getAssignments();
@@ -136,30 +136,30 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
 
   public function getTypeSubMenu($typeId)
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
 
   public function getCollectionMenu($typeId)
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
     $assignments = $this->getAssignments();
@@ -176,16 +176,16 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
 
   public function getCategorySectionTypeByPartitionMenu($partitionId, $allowedCategoryList = [])
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionId);
@@ -221,16 +221,16 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
 
   public function getCategoryTypeMenu($partitionId, $categoryId)
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $menu = array();
     $assignments = $this->getAssignments();
@@ -250,7 +250,7 @@ class MenuBuilder extends BaseMenuBuilder
     }
 
     $this->sortRecursive($menu);
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }
@@ -269,9 +269,9 @@ class MenuBuilder extends BaseMenuBuilder
 
   private function createFirstPartMenu(&$productIcons, ProductPartition $partition)
   {
-    $key = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
 
     $iconsIdList = [
       'hit-prodazh',
@@ -294,7 +294,7 @@ class MenuBuilder extends BaseMenuBuilder
         $menu[$productIcons[$iconId]['label']] = Yii::app()->controller->createUrl('product/icon', ['partition' => $partition->url, 'icon' => $iconId]);
     }
 
-    $this->setCache($key, $menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }

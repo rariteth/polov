@@ -60,7 +60,7 @@ class FacetAliasBehavior extends SBehavior
 
   private $facetAlias;
 
-  private $facetPosition = 0;
+  private $facetPosition;
 
   private $paramAlias;
 
@@ -76,15 +76,30 @@ class FacetAliasBehavior extends SBehavior
       $this->owner->attachEventHandler('onAfterValidate', function(CEvent $event) {
         if( $event->sender instanceof BProductParamName )
         {
-          if( empty($this->paramAlias) )
-            $this->paramAlias = null;
-          $this->getDaoFacet()->updateParameter(['alias' => $this->paramAlias], ['parameter' => $this->owner->id]);
+          if( !is_null($this->paramAlias) )
+          {
+            if( empty($this->paramAlias) )
+              $this->paramAlias = null;
+
+            $this->getDaoFacet()->updateParameter(['alias' => $this->paramAlias], ['parameter' => $this->owner->id]);
+          }
         }
         else
         {
-          $parameter = $this->getParameter();
-          $variant = $this->owner->{$this->variantAttribute};
-          $this->getDaoFacet()->insertUpdateVariant($parameter, $variant, ['alias' => $this->facetAlias, 'position' => $this->facetPosition]);
+          $data = [];
+          if( !is_null($this->facetAlias) )
+          {
+            $data['alias'] = empty($this->facetAlias) ? null : $this->facetAlias;
+          }
+          if( !is_null($this->facetPosition) )
+            $data['position'] = $this->facetPosition;
+
+          if( !empty($data) )
+          {
+            $parameter = $this->getParameter();
+            $variant = $this->owner->{$this->variantAttribute};
+            $this->getDaoFacet()->insertUpdateVariant($parameter, $variant, $data);
+          }
         }
       });
     }

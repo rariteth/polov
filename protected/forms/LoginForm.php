@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form two-columns-form callback-form centered-form normal-m',
+  'class' => 'form two-columns-form registration-form',
 
   'layout' => "{title}\n{errors}\n{elements}{description}\n<div class=\"form-submit\">{buttons}</div>\n",
 
@@ -22,15 +22,15 @@ return array(
       'id' => 'popup-remember',
       'label' => 'Запомнить меня',
       'type' => 'checkbox',
-      'layout' => '<div class="form-row"><div class="form-label"></div><div class="form-field s12"><div class="fl">{input}{label}</div><div class="fr"><a href="'.Yii::app()->createUrl('user/restore').'">Забыли пароль?</a></div></div></div>'
+      'layout' => '<div class="form-row"><div class="form-label"></div><div class="form-field s12"><div class="fl"><label class="checkbox js-checkbox" style="padding-left: 28px">{input} Запомнить меня</label></div><div class="fr"><a href="'.Yii::app()->createUrl('user/restore').'">Забыли пароль?</a></div></div></div>'
     ),
   ),
 
   'buttons' => array(
     'submit' => array(
-      'type'  => 'submit',
-      'class' => 'btn green-btn h41btn wide-btn s18',
-      'value' => 'Войти'
+      'type' => 'htmlSubmit',
+      'class' => 'submit-button',
+      'label' => 'Войти'
     ),
   ),
 );

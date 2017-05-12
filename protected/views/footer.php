@@ -87,7 +87,9 @@
         <?php echo $this->getCopyright('shogo');?>
       </div>
 
+      <?php /*
       <a href="<?php echo $this->createUrl('link/index')?>" class="footer--link">Ресурсы по теме</a>
+      */ ?>
 
       <div class="footer--copyright">
         <?php echo $this->getCopyright('copyright');?>

@@ -125,7 +125,7 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.type_id', $typeModel->id);
 
-    $this->renderPage(array($typeModel), $criteria);
+    $this->renderPage(array($typeModel, $typeModel->section), $criteria);
   }
 
   public function actionTag($url)

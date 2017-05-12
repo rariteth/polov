@@ -124,7 +124,7 @@ class WineHelper
 
   public static function requestOrderButton(Product $model)
   {
-    echo Yii::app()->controller->basket->ui->getRequestUI()->button($model, 'Оставить заявку', array('class' => 'product-card--buy-btn avail-not'), array(
+    echo Yii::app()->controller->basket->ui->getRequestUI()->button($model, 'Оставить заявку', array('class' => 'product--buy-btn avail-not'), array(
       'url' => $model->getUrl(),
       'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $model->getImage()->pre,

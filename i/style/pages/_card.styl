@@ -78,6 +78,12 @@
     font-weight: $light;
     line-height: 1.2;
 
+    @media $small-mobile {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
     &.is-avail {
       &:before {
         content: '';
@@ -425,20 +431,27 @@
   @media $not-mobile {
     flex-direction: column;
   }
+
+  @media $small-mobile {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
-.product-card--buy-btn {
+.product-card--buy-btn,
+.product-card--buy-block .product--buy-btn {
   product-buy-btn-prototype();
   @extend .h50btn;
   font-size: 1.8rem;
 
-  &:not(.avail-not) {
+  /* &:not(.avail-not) { */
     width: 157px;
-  }
+  /* } */
 
   &.avail-not {
-    padding: 0 20px;
+    /* padding: 0 20px; */
     font-weight: $light;
+    font-size: 1.5rem;
   }
 
   @media $mobile {

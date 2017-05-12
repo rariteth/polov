@@ -43,10 +43,12 @@
       <div class="contact--somelier">
         <div class="somelier--image">
           <img src="/f/images/somelier-card.jpg" alt="" />
+          <?php /*
           <div class="somelier--name">
             Татьяна Гуназова
             <div>сомелье</div>
           </div>
+          */ ?>
         </div>
         <div class="somelier--text">
           Татьяна поможет сделать правильный выбор, исходя из своего опыта, знаний и ваших пожеланий. Свяжитесь с сомелье по телефону, <a href="mailto:">напишите на личную почту</a> или приезжайте лично.

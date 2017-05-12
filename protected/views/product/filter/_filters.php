@@ -63,8 +63,6 @@
   <script language="JavaScript">
     document.addEventListener('DOMContentLoaded', function() {
 
-      console.log('test');
-
       var toggleBlockClass = 'filters--group';
       var collapseButtonClass = 'js-toggle-filters-group';
       var collapsedClass = 'is-collapsed';

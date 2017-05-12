@@ -77,13 +77,14 @@
           'ajaxUpdate' => 'left-filter',
           'ajaxVar' => null,
           'enableHistory' => true,
-          'ajaxType' => 'post',
+          'ajaxType' => 'POST',
           'pager' => array(
             'class' => 'IASPager',
             'maxButtonCount' => 5,
             'header' => '<div class="sort-label">Страницы</div>',
             'renderFirstAndLast' => true,
-          )));
+          )
+        ));
         ?>
 
       </section>

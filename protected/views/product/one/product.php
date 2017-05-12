@@ -47,7 +47,7 @@
       <div class="product-card--second-column js-gallery">
         <?php if( $image = $model->getImage() ) { ?>
           <a href="<?php echo $image?>" class="js-gallery-item">
-            <img src="<?php echo $image->big?>" alt="<?php echo $model->getHeader()?>" class="js-animate-image" />
+            <img src="<?php echo $image->big?>" alt="<?php echo CHtml::encode($model->getHeader())?>" class="js-animate-image" />
           </a>
         <?php } ?>
         <?php $this->renderPartial('one/_gallery', $_data_);?>

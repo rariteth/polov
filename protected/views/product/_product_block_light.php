@@ -7,7 +7,7 @@
 <a href="<?php echo $data->getUrl()?>" class="product">
   <div class="product--image">
     <?php if( $image = $data->getImage() ) { ?>
-      <img src="<?php echo $image->pre?>" alt="<?php echo $data->getHeader()?>" />
+      <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader())?>" />
     <?php }?>
 
   </div>

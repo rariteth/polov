@@ -21,7 +21,7 @@
 
     <a href="<?php echo $data->getUrl()?>" class="product--image">
       <?php if( $image = $data->getImage() ) { ?>
-        <img src="/i/sp.gif" alt="<?php echo $data->getHeader()?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
+        <img src="/i/sp.gif" alt="<?php echo CHtml::encode($data->getHeader())?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
       <?php } ?>
     </a>
   </div>

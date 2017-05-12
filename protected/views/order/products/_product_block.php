@@ -10,7 +10,7 @@
   <td class="basket-product--image">
     <?php if( $data->getImage() ) {?>
       <a href="<?php echo $data->getUrl()?>">
-        <img src="<?php echo $data->getImage()->pre;?>" alt="<?php echo $data->name ?>">
+        <img src="<?php echo $data->getImage()->pre;?>" alt="<?php echo CHtml::encode($data->name)?>">
       </a>
     <?php }?>
   </td>

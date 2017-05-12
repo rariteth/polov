@@ -63,6 +63,8 @@ abstract class FilterElement extends CComponent
    */
   protected $itemLabels = [];
 
+  protected $itemPositionList = [];
+
   public function init(Filter $parent)
   {
     $state = $parent->getState();
@@ -151,6 +153,7 @@ abstract class FilterElement extends CComponent
           'class' => $this->itemClass,
           'parent' => $this,
           'amount' => $amount,
+          'popularPosition' => Arr::get($this->itemPositionList, $itemId)
         )
       );
     }
@@ -249,6 +252,11 @@ abstract class FilterElement extends CComponent
   public function getItemLabels()
   {
     return $this->itemLabels;
+  }
+
+  public function setItemPositionList($itemPositionList)
+  {
+    $this->itemPositionList = $itemPositionList;
   }
 
   protected function sortItems($items)

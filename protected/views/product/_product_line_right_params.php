@@ -7,7 +7,7 @@
 ?>
 <?php $becameParam = $data->getParameterByKey('became') ?>
 <?php $tasteParam = $data->getParameterByKey('taste') ?>
-<?php if( $becameParam && $tasteParam ) {?>
+<?php if( $becameParam || $tasteParam ) {?>
 <div class="product--extra-column">
   <?php if( $becameParam ) {?>
     <div class="group fit-to-group">

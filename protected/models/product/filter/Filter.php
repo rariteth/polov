@@ -10,6 +10,7 @@ Yii::import('frontend.models.product.filter.components.*');
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
+Yii::import('frontend.share.components.dao.DaoFacet');
 
 /**
  * Class Filter
@@ -58,6 +59,13 @@ class Filter extends CComponent
   private $hideElements = array();
 
   /**
+   * @var DaoFacet
+   */
+  private $daoFacet;
+
+  private $facetVariantPosition = [];
+
+  /**
    * @param string $filterKey - уникальный ключ фильтра
    * @param InterfaceStateStorage $stateStorage
    */
@@ -74,6 +82,9 @@ class Filter extends CComponent
 
     $this->state = new FilterState($stateStorage);
     $this->state->processState(Yii::app()->request->getParam($this->filterKey, []));
+
+    $this->daoFacet = new DaoFacet();
+    $this->facetVariantPosition = CHtml::listData($this->daoFacet->getVariantsByAttributes([]), 'variant', 'position', 'parameter');
   }
 
   public function addElement(FilterElement $filterElement)
@@ -82,6 +93,7 @@ class Filter extends CComponent
       $filterElement->key = $filterElement->id;
     $filterElement->setParent($this);
     $filterElement->init($this);
+    $filterElement->setItemPositionList(Arr::get($this->facetVariantPosition, $filterElement->id, []));
     $this->elements[$filterElement->id] = $filterElement;
   }
 

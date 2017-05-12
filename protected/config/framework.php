@@ -1,5 +1,5 @@
 <?php
 return array(
   'frameworkPath' => '/../yii/framework',
-  'version' => '1.1.17'
+  'version' => '1.1.18'
 );

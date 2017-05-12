@@ -10,21 +10,10 @@
     <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
 
     <ul class="wrapper wide">
-      <li><a href="#">Вино</a></li>
-      <li><a href="#">Шампанское</a></li>
-      <li><a href="#">Виски</a></li>
-      <li><a href="#">Коньяк</a></li>
-      <li><a href="#">Водка</a></li>
-      <li><a href="#">Ром</a></li>
-      <li><a href="#">Джин</a></li>
-      <li><a href="#">Граппа</a></li>
-      <li><a href="#">Ликер</a></li>
-      <li><a href="#">Пиво</a></li>
-      <li><a href="#">Текила</a></li>
-      <li><a href="#">Арманьяк</a></li>
-      <li><a href="#">Бокалы</a></li>
-      <li><a href="#">Все товары</a></li>
-      <li><a href="#">Со скидкой</a></li>
+
+      <?php foreach($this->getMenuBuilder()->getTopMenu() as $item) {?>
+        <li><a href="<?php echo !empty($item['url']) ? CHtml::normalizeUrl($item['url']) : ''?>"><?php echo $item['label']?></a></li>
+      <?php }?>
     </ul>
   </nav>
 

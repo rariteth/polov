@@ -33,8 +33,8 @@ class MenuBuilder extends BaseMenuBuilder
         $menu[$key]['items'] = [];
     }
 
-    $menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары', 'mobileClass' => 'bb'];
-    $menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой', 'mobileClass' => 'bb'];
+    //$menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары', 'mobileClass' => 'bb'];
+    //$menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой', 'mobileClass' => 'bb'];
 
     $this->setCache($cacheKey, $menu);
 

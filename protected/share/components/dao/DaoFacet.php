@@ -43,12 +43,9 @@ class DaoFacet extends AbstractDao
     return $this->getOneRecord(self::FACETED_VARIANT_TABLE, $criteria, $useCache);
   }
 
-  public function insertUpdateVariant($data)
+  public function insertUpdateVariant($paramter, $variant, $data)
   {
-    $command = $this->builder->createSqlCommand("INSERT INTO ".self::FACETED_VARIANT_TABLE." (parameter, variant, alias) VALUES ('{$data['parameter']}', '{$data['variant']}', '{$data['alias']}') ON DUPLICATE KEY UPDATE alias = '{$data['alias']}'");
-    $command->execute();
-
-    $this->clearCache(self::FACETED_VARIANT_TABLE);
+    return $this->insertUpdate(self::FACETED_VARIANT_TABLE, ['parameter' => $paramter, 'variant' => $variant], $data);
   }
 
   public function updateParameter($data, $attributes)

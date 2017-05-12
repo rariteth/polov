@@ -139,6 +139,51 @@ class AbstractDao
   }
 
   /**
+   * @param $table
+   * @param $keys
+   * @param $data
+   *
+   * @return integer
+   * @throws CDbException
+   */
+  protected final function insertUpdate($table, $keys, $data)
+  {
+    $all = array_merge($keys, $data);
+    $sql = "INSERT INTO ".$table."(".implode(', ', array_keys($all)).")";
+
+    $paramKeys = [];
+    $counter = 0;
+    foreach($keys as $item)
+    {
+      $paramKeys[':param'.$counter++] = $item;
+    }
+
+    $paramData = [];
+    $updateParams = [];
+    foreach($data as $key => $item)
+    {
+      $index = ':param'.$counter++;
+      $paramData[$index] = $item;
+      $updateParams[] = $key.' = '.$index;
+    }
+
+    $allParams = array_merge($paramKeys, $paramData);
+    $sql .= " VALUES (".implode(', ', array_keys($allParams)).")";
+
+    if( !empty($updateParams) )
+    {
+      $sql .= " ON DUPLICATE KEY UPDATE ".implode(', ', $updateParams);
+    }
+
+    $command = $this->builder->createSqlCommand($sql, $allParams);
+    $command->execute();
+
+    $this->clearCache($table);
+
+    return $this->builder->getLastInsertID($table);
+  }
+
+  /**
    * @param string $table
    * @param CDbCriteria $criteria
    * @param bool $cache

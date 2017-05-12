@@ -28,7 +28,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
-  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?>
 
   <?php echo $form->structureListRow($model)?>
 

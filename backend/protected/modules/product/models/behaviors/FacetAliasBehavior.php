@@ -12,21 +12,21 @@
  *  'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'type_id', 'variantAttribute' => 'id'], для других классов
  *
  * Подключение в шаблоне form
- * <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?> с транслитом на javaScript
+ * <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?> с транслитом на javaScript
  * или
- * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис филтра']); ?>
+ * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?>
  *
  * Подключение в grid
- * ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис филтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
+ * ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
  *
  * для relatedItems в BProductParamName или для $form->relatedItemsRow
- * 'facetAlias' => ['class' => 'span2', 'label' => 'Алис филтра'],
+ * 'facetAlias' => ['class' => 'span2', 'label' => 'Алис фильтра'],
  *
  *
  * view index для paramName
  *  [
  *   'name' => 'paramAlias',
- *   'header' => 'Алис филтра',
+ *   'header' => 'Алис фильтра',
  *   'htmlOptions' => ['class' => 'span2'],
  *   'class' => 'BConditionDataColumn',
  *   'filter' => false,
@@ -35,7 +35,7 @@
  *  ],
  *
  * view form для paramName
- * <?php if( !$model->isNewRecord && $model->selection ) echo $form->textFieldRow($model, 'paramAlias', ['label' => 'Алис филтра']); ?>
+ * <?php if( !$model->isNewRecord && $model->selection ) echo $form->textFieldRow($model, 'paramAlias', ['label' => 'Алис фильтра']); ?>
  */
 Yii::import('frontend.share.components.dao.DaoFacet');
 /**
@@ -58,13 +58,36 @@ class FacetAliasBehavior extends SBehavior
 
   private $daoFacet;
 
+  private $facetAlias;
+
+  private $facetPosition = 0;
+
+  private $paramAlias;
+
   public function init()
   {
     parent::init();
 
     $validator = new CSafeValidator();
-    $validator->attributes = ['facetAlias', 'paramAlias'];
+    $validator->attributes = ['facetAlias', 'paramAlias', 'facetPosition'];
     $this->owner->validatorList->add($validator);
+    if( $this->owner->hasEvent('onAfterValidate') )
+    {
+      $this->owner->attachEventHandler('onAfterValidate', function(CEvent $event) {
+        if( $event->sender instanceof BProductParamName )
+        {
+          if( empty($this->paramAlias) )
+            $this->paramAlias = null;
+          $this->getDaoFacet()->updateParameter(['alias' => $this->paramAlias], ['parameter' => $this->owner->id]);
+        }
+        else
+        {
+          $parameter = $this->getParameter();
+          $variant = $this->owner->{$this->variantAttribute};
+          $this->getDaoFacet()->insertUpdateVariant($parameter, $variant, ['alias' => $this->facetAlias, 'position' => $this->facetPosition]);
+        }
+      });
+    }
   }
 
   protected function getFacetAlias()
@@ -76,30 +99,7 @@ class FacetAliasBehavior extends SBehavior
 
   protected function setFacetAlias($facetAlias)
   {
-    $parameter = $this->getParameter();
-    $variant = $this->owner->{$this->variantAttribute};
-
-    if( empty($facetAlias) )
-    {
-      $this->getDaoFacet()->deleteVariant([
-        'parameter' => $parameter,
-        'variant' => $variant
-        ]);
-    }
-
-    $this->getDaoFacet()->insertUpdateVariant([
-      'parameter' => $parameter,
-      'variant' => $variant,
-      'alias' => $facetAlias
-    ]);
-  }
-
-  protected function setParamAlias($paramAlias)
-  {
-    if( empty($paramAlias) )
-      $paramAlias = null;
-
-    $this->getDaoFacet()->updateParameter(['alias' => $paramAlias], ['parameter' => $this->owner->id]);
+    $this->facetAlias = $facetAlias;
   }
 
   protected function getParamAlias()
@@ -107,6 +107,23 @@ class FacetAliasBehavior extends SBehavior
     $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
 
     return Arr::get($parameterData, 'alias');
+  }
+
+  protected function setParamAlias($paramAlias)
+  {
+    $this->paramAlias = $paramAlias;
+  }
+
+  protected function getFacetPosition()
+  {
+    $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
+
+    return Arr::get($variantData, 'position');
+  }
+
+  protected function setFacetPosition($facetPosition)
+  {
+    $this->facetPosition = $facetPosition;
   }
 
   private function getParameter()

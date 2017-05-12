@@ -21,7 +21,7 @@ $this->widget('BGridView', array(
     BProductParamName::model()->createGridColumn(),
     [
       'name' => 'paramAlias',
-      'header' => 'Алис филтра',
+      'header' => 'Алис фильтра',
       'htmlOptions' => ['class' => 'span2'],
       'class' => 'BConditionDataColumn',
       'filter' => false,

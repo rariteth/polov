@@ -23,11 +23,8 @@ class DaoSeo extends AbstractDao
     return $this->getOneRecord(self::SEO_HEADER_TABLE, $criteria, $cache);
   }
 
-  public function insertUpdateHeader($data)
+  public function insertUpdateHeader($paramter, $value, $data)
   {
-    $command = $this->builder->createSqlCommand("INSERT INTO ".self::SEO_HEADER_TABLE." (parameter, `value`, header, template) VALUES ('{$data['parameter']}', '{$data['value']}', '{$data['header']}', '{$data['template']}') ON DUPLICATE KEY UPDATE header = '{$data['header']}', template = '{$data['template']}'");
-    $command->execute();
-
-    $this->clearCache(self::SEO_HEADER_TABLE);
+    return $this->insertUpdate(self::SEO_HEADER_TABLE, ['parameter' => $paramter, 'value' => $value], $data);
   }
 }

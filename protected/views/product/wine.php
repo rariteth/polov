@@ -185,7 +185,7 @@
         </div>
 
         <div class="catalogue-sorting--item">
-          <div class="sort-label">Оторбажение</div>
+          <div class="sort-label">Отображение</div>
           <a data-list-id="product_list" id="tablet" class="catalogue-view-icon tile-view is-active" href="#"></a>
           <a data-list-id="product_list" id="line" class="catalogue-view-icon line-view" href="#"></a>
         </div>

@@ -11,7 +11,7 @@
   <div class="filters--group is-collapsed" data-index="<?php echo $country->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
     <div class="filters-group--caption">
 Регион
-      <a href="#" class="filters-group--hint js-ajax-overlay"></a>
+      <?php // <a href="#param-description-popup" class="filters-group--hint js-ajax-overlay"></a> ?>
       <span class="filters-group--toggler js-toggle-filters-group"></span>
     </div>
     <div class="filters-group--body<?php if ($country->isShowPopular() ) echo ' has-popular-items'?>">

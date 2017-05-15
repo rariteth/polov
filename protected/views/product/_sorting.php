@@ -47,7 +47,7 @@
 
 <div class="catalogue-sorting--item">
   <div class="sort-label">
-    Оторбажение
+    Отображение
   </div>
   <?php $this->widget('FListViewSkin', array(
     'itemClass' => 'catalogue-view-icon',

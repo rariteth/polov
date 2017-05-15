@@ -93,29 +93,4 @@
   </div>
 </div>
 
-<div class="style-bg">
-  <div class="wrapper">
-    <div class="h1 thin uppercase text-center m30">Розовые сухие вина <span class="bb">в&nbsp;магазине KupimVamVino</span></div>
-
-    <div class="text-wrapper">
-      <div class="homepage--about">
-        <img src="/i/illustration-3.jpg" alt="" class="homepage-about--pic" />
-        <div class="homepage-about--text">
-          Тщательно отобранные розовые вина Вы можете посмотреть на нашем сайте и в магазине по адресу:<br>
-          г. Москва, 2й Котляровский пер., д.1, стр. 37.<br>
-          Мы работаем с 10 утра до 22 часов. Ждем Вас в гости :-)
-        </div>
-      </div>
-
-      <div class="homepage--about">
-        <img src="/i/illustration-4.jpg" alt="" class="homepage-about--pic" />
-        <div class="homepage-about--text">
-          <div class="m20">
-            Более всего ценят ярко-розовые с малиновым тоном, ароматные и свежие молодые розовые вина. Их получают кратко­временным (8—16 ч) настаиванием красных сортов винограда с неокрашенным соком (Каберне-Совиньон, Мерло, Матраса и др.) или прессованием целых гроздей.
-          </div>
-          <a href="#" class="homepage-about--more-btn">Подробнее о нас</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<?php echo $this->textBlock('catalog_footer_text')?>

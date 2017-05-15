@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.xml.base.*');
+Yii::import('frontend.share.helpers.ImportHelper');
 
 class XMLWriterComponent extends ExtendedXmlWriter
 {
@@ -15,7 +16,7 @@ class XMLWriterComponent extends ExtendedXmlWriter
 
   public function __construct($filePath)
   {
-    $this->filePath = $filePath;
+    $this->filePath = ImportHelper::createAbsolutePath($filePath);
     $this->safeFilePath = $this->filePath.'.new';
 
     $this->prepareDir();

@@ -47,7 +47,8 @@ class HeaderManager
 
     foreach(array_reverse($models) as $key => $model)
     {
-      $this->header[] = $key == 0 ? $model->name : mb_strtolower($model->name);
+      //$this->header[] = $key == 0 ? $model->name : mb_strtolower($model->name);
+      $this->header[] = $model->name;
     }
 
     Yii::app()->meta->addModels($models);
@@ -86,7 +87,7 @@ class HeaderManager
     $splitHeader = explode(' ', $header);
     foreach($splitHeader as $key => $value)
     {
-      $splitHeader[$key] = mb_strtolower($value);
+      //$splitHeader[$key] = mb_strtolower($value);
       if( $key === 0 )
         $splitHeader[$key] = Utils::ucfirst($splitHeader[$key]);
     }

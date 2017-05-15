@@ -31,7 +31,7 @@
       <dl class="param">
         <dt class="product--param-name">Регион:</dt>
         <dd class="product--param-value">
-          <a href="#"><?php echo $region;?></a>
+          <?php echo $region;?>
         </dd>
       </dl>
     <?php }?>
@@ -40,7 +40,7 @@
       <dl class="param">
         <dt class="product--param-name">Производитель:</dt>
         <dd class="product--param-value">
-          <a href="#"><?php echo $model->category->name;?></a>
+          <?php echo $model->category->name;?>
         </dd>
       </dl>
     <?php }?>
@@ -49,7 +49,7 @@
         <dl class="param">
           <dt class="product--param-name">Цвет:</dt>
           <dd class="product--param-value">
-            <a href="#"><?php echo $model->type->name;?></a>
+            <?php echo $model->type->name;?>
           </dd>
         </dl>
       <?php }?>
@@ -58,7 +58,7 @@
         <dl class="param">
           <dt class="product--param-name">Объем:</dt>
           <dd class="product--param-value">
-            <a href="#"><?php echo $model->volume->name;?></a>
+            <?php echo $model->volume->name;?>
           </dd>
         </dl>
       <?php }?>
@@ -67,7 +67,7 @@
         <dl class="param">
           <dt class="product--param-name">Цвет:</dt>
           <dd class="product--param-value">
-            <a href="#"><?php echo $model->type->name;?></a>
+            <?php echo $model->type->name;?>
           </dd>
         </dl>
       <?php }?>
@@ -76,7 +76,7 @@
       <dl class="param">
         <dt class="product--param-name"><?php echo $parameter->name;?>:</dt>
         <dd class="product--param-value">
-          <a href="#"><?php echo $parameter->value;?></a>
+          <?php echo $parameter->value;?>
         </dd>
       </dl>
     <?php }?>

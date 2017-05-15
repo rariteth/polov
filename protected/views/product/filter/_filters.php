@@ -33,7 +33,7 @@
     </div>
 
     <?php $counter = 1;?>
-    <?php foreach($filter->getElements(false, ['region_id', 'district_id']) as $element) { ?>
+    <?php foreach($filter->getElements(true, ['region_id', 'district_id']) as $element) { ?>
       <?php if( $element->key == 'country_id' ) { ?>
         <?php $this->renderPartial('filter/_filter_tree', array('filter' => $filter, 'counter' => $counter) )?>
       <?php } else if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>

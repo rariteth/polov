@@ -107,7 +107,6 @@ class ProductFilterBehavior extends SBehavior
     $dump->id = 'dump';
     $dump->label = 'Наличие товаров';
     $dump->position = 500;
-    $dump->showOne = true;
     $dump->setItemLabels(ProductDump::listData());
     $this->filter->addElement($dump);
 

@@ -24,7 +24,7 @@ class ExportOrderManager
   {
     $this->order = new CommerceMLOrder();
     $this->order->watchProcess = false;
-    $this->order->filePath = 'f/export_to_1c/order/orders_'.date("Y_m_d_H_i_s").'.xml';
+    $this->order->shortFilePath = 'f/export_to_1c/order/orders_'.date("Y_m_d_H_i_s").'.xml';
     $this->order->charset = CommerceMLOrder::CP1251;
 
     $this->order->dataProvider = new OrdersDataProvider();
@@ -52,6 +52,6 @@ class ExportOrderManager
 
   public function getFileName()
   {
-    return $this->order->filePath;
+    return $this->order->shortFilePath;
   }
 }

@@ -20,7 +20,6 @@ class XMLWriterComponent extends ExtendedXmlWriter
     $this->safeFilePath = $this->filePath.'.new';
 
     $this->prepareDir();
-    $this->createFile();
   }
 
   public function renameSafeFile()
@@ -42,6 +41,18 @@ class XMLWriterComponent extends ExtendedXmlWriter
     return $this->safeFilePath;
   }
 
+  public function getFilePath()
+  {
+    return $this->filePath;
+  }
+
+  public function createFile()
+  {
+    $this->openURI($this->safeFilePath);
+    $this->flush();
+    @chmod($this->safeFilePath, 0777);
+  }
+
   protected function prepareDir()
   {
     $dir = pathinfo($this->safeFilePath, PATHINFO_DIRNAME);
@@ -50,12 +61,5 @@ class XMLWriterComponent extends ExtendedXmlWriter
       mkdir($dir);
       @chmod($dir, 0777);
     }
-  }
-
-  protected function createFile()
-  {
-    $this->openURI($this->safeFilePath);
-    $this->flush();
-    @chmod($this->safeFilePath, 0777);
   }
 }

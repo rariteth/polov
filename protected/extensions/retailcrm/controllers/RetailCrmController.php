@@ -43,7 +43,7 @@ class RetailCrmController extends FController
       $xmlBuilder = new RetailCrmXmlBuilder();
       $xmlBuilder->cacheDurationInSeconds = 3600 * 24;
       $xmlBuilder->dataProvider = $dataProvider;
-      $xmlBuilder->filePath = 'f/xml/retail_crm.icml';
+      $xmlBuilder->setFilePath('f/xml/retail_crm.icml');
       $xmlBuilder->build();
       $xmlBuilder->render();
     }

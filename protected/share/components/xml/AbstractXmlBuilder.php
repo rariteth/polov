@@ -20,8 +20,6 @@ abstract class AbstractXmlBuilder extends CComponent
 
   public $charset = self::CP1251;
 
-  public $filePath;
-
   public $itemsBufferSize = 1000;
 
   public $offerAttributes;
@@ -54,6 +52,8 @@ abstract class AbstractXmlBuilder extends CComponent
    */
   protected $processManager;
 
+  protected $shortFilePath;
+
   private $itemsBufferCounter = 0;
 
   abstract public function buildXml();
@@ -63,17 +63,24 @@ abstract class AbstractXmlBuilder extends CComponent
     $this->processManager = new ProcessManager(get_called_class());
   }
 
+  public function setFilePath($shortFilePath)
+  {
+    $this->shortFilePath = $shortFilePath;
+  }
+
   public function build()
   {
     $this->checkConfiguration();
 
-    $this->xmlWriter = new XMLWriterComponent($this->filePath);
+    $this->xmlWriter = new XMLWriterComponent($this->shortFilePath);
 
     if( $this->isCacheValid() )
     {
       $this->outCashedXml = true;
       return;
     }
+
+    $this->xmlWriter->createFile();
 
     Utils::longLife(120);
     $this->xmlWriter->setIndent(true);
@@ -84,9 +91,12 @@ abstract class AbstractXmlBuilder extends CComponent
 
   public function render()
   {
-    header('Content-Type: application/xml; charset='.$this->charset);
-    header('Content-Length: ' . filesize($this->filePath));
-    readfile($this->filePath);
+    if( file_exists($this->xmlWriter->getFilePath()) )
+    {
+      header('Content-Type: application/xml; charset='.$this->charset);
+      header('Content-Length: '.filesize($this->xmlWriter->getFilePath()));
+      readfile($this->xmlWriter->getFilePath());
+    }
   }
 
   protected function checkConfiguration()
@@ -96,7 +106,7 @@ abstract class AbstractXmlBuilder extends CComponent
     if( is_null($this->dataProvider) )
       throw new RequiredPropertiesException(__CLASS__, 'dataProvider');
 
-    if( is_null($this->filePath) )
+    if( is_null($this->shortFilePath) )
       throw new RequiredPropertiesException(__CLASS__, 'filePath');
 
     if( $this->dataProvider->hasEvent('onInitIterator') )
@@ -142,17 +152,15 @@ abstract class AbstractXmlBuilder extends CComponent
     if( $this->alwaysForce )
       return false;
 
-    if( file_exists($this->xmlWriter->getSafeFilePath())  )
-      return true;
-
-    if( Yii::app()->request->getQuery('force') === 'force'  )
+    if( Yii::app()->request->getQuery('force') === 'force' )
       return false;
 
-    $fileName = $this->filePath;
+    if( file_exists($this->xmlWriter->getSafeFilePath()) )
+      return true;
 
-    if( file_exists($fileName) )
+    if( file_exists($this->xmlWriter->getFilePath()) )
     {
-      if( !empty($this->cacheDurationInSeconds) && (time() - filemtime($fileName) > $this->cacheDurationInSeconds) )
+      if( !empty($this->cacheDurationInSeconds) && (time() - filemtime($this->xmlWriter->getFilePath()) > $this->cacheDurationInSeconds) )
         return false;
 
       return true;

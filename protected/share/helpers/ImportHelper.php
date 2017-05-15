@@ -262,6 +262,13 @@ class ImportHelper
     return implode($path, DIRECTORY_SEPARATOR);
   }
 
+  public static function createAbsolutePath($arg1, $arg2= null, $arg3 = null)
+  {
+    $args = array_merge([GlobalConfig::instance()->rootPath], func_get_args());
+
+    return call_user_func_array('ImportHelper::createPath', $args);
+  }
+
   public static function clearSlash($path)
   {
     $path = static::clearSlashBegin($path);

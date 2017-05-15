@@ -51,7 +51,7 @@ class ProductFilterBehavior extends SBehavior
 
     $type = new FilterElementUrl();
     $type->id = 'type_id';
-    $type->label = 'Тип';
+    $type->label = 'Цвет';
     $type->position = 100;
     $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->filter->addElement($type);

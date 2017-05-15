@@ -577,7 +577,7 @@
     var offset = $aside.offset().top - 20,
         endOffset = $productList.offset().top + $productList.height() - WINDOW_HEIGHT;
 
-    $WINDOW.scroll(function() {
+    var checkAsidePos = function() {
       var scrollTop = $WINDOW.scrollTop();
 
       if ( scrollTop >= offset ) {
@@ -596,7 +596,21 @@
           asideScrollbar.perfectScrollbar('destroy');
         }
       }
+    }
+
+    $WINDOW.on('asideInit', function() {
+      offset = $aside.offset().top - 20;
+      endOffset = $productList.offset().top + $productList.height() - WINDOW_HEIGHT;
     });
+    $DOCUMENT.on('yiiListViewUpdated', function() {
+      offset = $aside.offset().top - 20;
+      $productList = $('#main #product_list');
+      endOffset = $productList.offset().top + $productList.height() - WINDOW_HEIGHT;
+      checkAsidePos();
+    });
+    $WINDOW.on('scroll asideInit', function() {
+      checkAsidePos();
+    }).trigger('asideInit');
   })();
 
   $('body').bind('focusin focus', function(e){

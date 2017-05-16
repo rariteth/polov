@@ -51,10 +51,12 @@ class HeaderBehavior extends SBehavior
     $value = $this->getValue();
     $template = $this->getSeoTemplate();
 
-    $this->getDaoSeo()->insertUpdateHeader($parameter, $value, [
-      'header' => $seoHeader,
-      'template' => $template
-    ]);
+    $data = ['header' => $seoHeader];
+
+    if( !is_null($template) )
+      $data['template'] = $template;
+
+    $this->getDaoSeo()->insertUpdateHeader($parameter, $value, $data);
   }
 
   protected function getSeoTemplate()
@@ -70,9 +72,7 @@ class HeaderBehavior extends SBehavior
     $value = $this->getValue();
     $seoHeader = $this->getSeoHeader();
 
-    $this->getDaoSeo()->insertUpdateHeader([
-      'parameter' => $parameter,
-      'value' => $value,
+    $this->getDaoSeo()->insertUpdateHeader($parameter, $value, [
       'header' => $seoHeader,
       'template' => $seoTemplate
     ]);

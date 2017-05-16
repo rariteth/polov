@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+Yii::import('frontend.extensions.eurowine.EurowineDbConntctionInterface');
+
 class EurowineDbConnection implements EurowineDbConntctionInterface
 {
   protected static $tableWarehouse = 'dbo.s_storages';
@@ -31,35 +34,28 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getWarehouses()
   {
-    $command = $this->builder->createFindCommand(self::$tableWarehouse, new CDbCriteria());
+    $command = $this->builder->createSqlCommand("SELECT * FROM ".self::$tableWarehouse);
+
     return $command->queryAll();
   }
 
   public function getPrices($uidList = null)
   {
-    $criteria = new CDbCriteria();
-    $criteria->select = ['a.code AS code', 'p.price AS price', 'p.price_old AS price_old'];
-    $criteria->join = ' JOIN '.self::$tableAssortment.' AS a ON p.assortment_id = a.id';
-    $criteria->addInCondition('a.code', $uidList);
+    $sql = 'SELECT a.code AS code, p.price AS price, p.price_old AS price_old FROM '.self::$tablePrice.' AS p';
+    $sql .= ' JOIN '.self::$tableAssortment.' AS a ON p.id_assortment = a.id';
+    $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.code', $uidList, SqlHelper::STRING_TYPE);
 
-    $command = $this->builder->createFindCommand(self::$tablePrice, $criteria);
-
+    $command = $this->builder->createSqlCommand($sql);
     return $command->queryAll();
   }
 
   public function getRemainders($uidList = null)
   {
-    $criteria = new CDbCriteria();
-    $criteria->select = ['a.code AS code', 'w.s_storage AS s_storage', 'w.res_count AS res_count'];
-    $criteria->join = ' JOIN '.self::$tableAssortment.' AS a ON p.assortment_id = a.id';
-    $criteria->addInCondition('a.code', $uidList);
-
     $sql = 'SELECT a.code AS code, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
-    $sql .= ' JOIN '.self::$tableAssortment.'  AS a ON w.assortment_id = a.id';
+    $sql .= ' JOIN '.self::$tableAssortment.'  AS a ON w.id_assortment = a.id';
     $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.code', $uidList, SqlHelper::STRING_TYPE);
 
-    $params = [];
-    $command = $this->builder->createSqlCommand($sql, $params);
+    $command = $this->builder->createSqlCommand($sql);
 
     return $command->queryAll();
   }

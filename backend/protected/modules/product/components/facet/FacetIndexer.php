@@ -77,7 +77,7 @@ class FacetIndexer extends CComponent
 
       $criteria = new CDbCriteria();
 
-      if( !empty($propertyList) )
+      if( !empty($attributes) )
         $criteria->addInCondition('param_id', $attributes);
 
       if( !empty($productIdList) )

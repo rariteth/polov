@@ -87,17 +87,6 @@ return array_merge_recursive(array(
       )
     ),
 
-    'dbMssql' => array(
-      'class' => 'system.db.CDbConnection',
-      'connectionString' => 'odbc:MSSQLServer',
-      'driverMap' => array(
-        'odbc' => 'CMssqlSchema'
-      ),
-      'username' => 'imagazin',
-      'password' => 'cEgthrjyytrnjH',
-      'charset' => 'utf8',
-    ),
-
     'clientScript' => array(
       'class' => 'ext.mainscript.components.SClientScript',
     ),

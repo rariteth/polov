@@ -20,23 +20,13 @@ Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.ImportPri
  */
 class PriceAndRemainderImportCommand extends AbstractImportCommand
 {
-  const MODE_CLEAR = 'clear';
-
-  const MODE_REFRESH = 'refresh';
-
   public $logFileName = 'price_and_remainder_import.log';
 
   public $loggingEnvironmentsByError = true;
 
-  public $allowingFile = 'f/1c_exchange/1c_prices/completed.txt';
 
-  public function actionIndex($mode = self::MODE_REFRESH, $force = false)
+  public function actionIndex()
   {
-    //$this->checkMode($mode);
-
-    //if( !$this->allowedStart() && !$force )
-    //      return;
-
     $this->transaction->beginTransaction();
     try
     {
@@ -45,11 +35,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
       $importManager->run();
 
-      /*    $clear = $mode == self::MODE_CLEAR;
-      $this->updatePriceAndRemainder($clear);
-      $this->updateDumpStatus();
-      $this->updateProducts();
-      $this->reindex();*/
+      $this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
     }
@@ -61,86 +47,16 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $this->transaction->commitTransaction();
   }
 
-  protected function checkMode($mode)
-  {
-    $allowedModes = [self::MODE_REFRESH, self::MODE_CLEAR];
-    if( !in_array($mode, $allowedModes) )
-    {
-      echo 'Ошибка. Доступные параметры mode: '.implode(', ', $allowedModes).PHP_EOL;
-      Yii::app()->end(1);
-    }
-  }
-
-  protected function updatePriceAndRemainder($clear)
-  {
-    $import = new PriceAndRemainderImport();
-    $import->logger = $this->logger;
-    $import->attachEventHandler('onFilesRemoved', [$this, 'removeAllowingFile']);
-
-    if( $clear )
-      $import->clear();
-
-    $import->run();
-  }
-
-  protected function updateDumpStatus()
-  {
-    $this->logger->log('Обновление статуса остатков');
-
-    $dumpStatusManager = new DumpStatusManager();
-    $dumpStatusManager->update();
-  }
-
-  protected function updateProducts()
-  {
-    $this->logger->log('Обновление цен продуктов');
-
-    $productUpdateManager = new ProductUpdateManager();
-    $productSqlIterator = new ProductSqlIterator(new CDbCriteria());
-    $productSqlIterator->attachEventHandler('onFetchData', function (CEvent $e) use ($productUpdateManager)
-    {
-      $productUpdateManager->updateByProductIsList($e->params['keys']);
-    });
-
-    $productSqlIterator->run();
-  }
-
-  protected function allowedStart()
-  {
-    $file = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->allowingFile);
-
-    if( file_exists($file) )
-    {
-      return true;
-    }
-
-    return false;
-  }
-
-  protected function removeAllowingFile(CEvent $event)
-  {
-    $file = ImportHelper::createPath(GlobalConfig::instance()->rootPath, $this->allowingFile);
-
-    if( file_exists($file) )
-    {
-      ImportHelper::delete($file);
-    }
-  }
-
   private function reindex()
   {
     $this->logger->log('Индексация фильтров', true);
 
-    $runner = new CConsoleCommandRunner();
-    $runner->commands = array(
-      'indexer' => array(
-        'class' => 'frontend.commands.IndexerCommand',
-      ),
-    );
+    Yii::import('backend.modules.product.components.facet.FacetIndexer');
+    $facetIndexer = new FacetIndexer(10000);
+    $facetIndexer->reindexByAttributes(null, ['price', 'dump']);
 
-    ob_start();
-    $runner->run(array('yiic', 'indexer', 'refresh'));
-
-    return ob_get_clean();
+    $path = Yii::getPathOfAlias('frontend.config.production').'.php';
+    if( file_exists($path) )
+      touch($path);
   }
 }

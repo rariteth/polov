@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.AbstractSqlIterator');
+
 class ProductSqlIterator extends AbstractSqlIterator
 {
   public function __construct(CDbCriteria $criteria, $table = DaoProduct::PRODUCT_TABLE, $chunkSize = 1000)

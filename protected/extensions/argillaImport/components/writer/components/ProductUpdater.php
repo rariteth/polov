@@ -75,8 +75,10 @@ class ProductUpdater extends AbstractLogClass
       $this->dao->updateProduct($updateProductData, $productId);
     }
 
-    $assignmentsData = Arr::extract($newData, 'assignments');
-    $this->updateAssignments($productId, $assignmentsData);
+    if( $assignmentsData = Arr::extract($newData, 'assignments') )
+    {
+      $this->updateAssignments($productId, $assignmentsData);
+    }
 
     if( $parametersData = Arr::extract($newData, 'parameters') )
     {
@@ -84,7 +86,9 @@ class ProductUpdater extends AbstractLogClass
     }
 
     if( $offersData = Arr::extract($newData, 'offers') )
+    {
       $this->updateOffers($productId, $offersData, $assignmentsData);
+    }
   }
 
   protected function updateParameters($productId, array $parametersData, $assignmentsData)

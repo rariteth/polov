@@ -23,13 +23,12 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
   public function init()
   {
     parent::init();
-
-/*    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{remainder}}',
-    );
-    $clearTable->clear();*/
+    /*    $clearTable = new ClearTable($this->logger);
+        $clearTable->clear = true;
+        $clearTable->clearTables = array(
+          '{{remainder}}',
+        );
+        $clearTable->clear();*/
   }
 
   public function createWriterConfig()
@@ -39,6 +38,7 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
 
     $writerConfig->addAllowedUpdateAttribute('price');
     $writerConfig->addAllowedUpdateAttribute('price_old');
+    $writerConfig->addAllowedUpdateAttribute('dump');
 
     return $writerConfig;
   }

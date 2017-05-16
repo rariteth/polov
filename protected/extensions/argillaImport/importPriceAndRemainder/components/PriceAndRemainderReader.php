@@ -11,22 +11,34 @@ Yii::import('frontend.share.components.SqlIterator');
 class PriceAndRemainderReader extends AbstractReader
 {
   /**
-   * @var OfferIterator
+   * @var ProductSqlIterator
    */
-  protected $offerIterator;
+  protected $productIterator;
 
   /**
    * @var InterfaceAggregator
    */
   protected $aggregator;
 
+
+  protected function createIterator()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addCondition('sync_id != ""');
+
+    $productSqlIterator = new ProductIterator($criteria, DaoProduct::PRODUCT_TABLE, $this->config->getPartSize());
+
+    return $productSqlIterator;
+  }
+
+
   protected function start()
   {
     $this->logger->startTimer(get_class($this));
     $this->logger->log('Начало импорта из временных таблиц', true);
 
-    $this->offerIterator = new OfferIterator(new CDbCriteria(), DaoOffer::OFFER_TABLE, $this->config->getPartSize());
-    //$this->productSqlIterator->setLogger($this->logger);
+    $this->productIterator = $this->createIterator();
+    //$this->productIterator->setLogger($this->logger);
 
     $this->aggregator->start();
   }
@@ -35,7 +47,7 @@ class PriceAndRemainderReader extends AbstractReader
   {
     $this->aggregator->init();
 
-    foreach($this->offerIterator as $container)
+    foreach($this->productIterator as $container)
     {
       $this->aggregator->collectData($container);
     }

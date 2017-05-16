@@ -5,13 +5,14 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.models.product.ProductDump');
+
 class PriceAndRemainderAggregator extends AbstractAggregator
 {
   /**
    * @var TempTableAggregatorConfig
    */
   protected $config;
-
 
   /**
    * @var RemaindersAggregate
@@ -32,12 +33,52 @@ class PriceAndRemainderAggregator extends AbstractAggregator
    */
   protected function processData(AggregatorContainer $container)
   {
+    $container->setProductAttribute('dump', $this->getDump($container));
+
     $data = array(
-      'offer' => $container->getRawData(),
-      'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
+      'product' => $container->getProduct(),
+      'productOld' => $container->getRawData(),
+      'changed' => $this->isChanged($container)
+      //'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
+
       //'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
 
     return $data;
+  }
+
+  protected function isChanged(AggregatorContainer $container)
+  {
+    if( $price = Arr::get($container->getProduct(), 'price') )
+    {
+      if( floatval($price) !== floatval($container->getRawData()['price']) )
+        return true;
+    }
+
+    if( $priceOld = Arr::get($container->getProduct(), 'price_old') )
+    {
+      if( floatval($priceOld) !== floatval($container->getRawData()['price_old']) )
+        return true;
+    }
+
+    if( $dump = Arr::get($container->getProduct(), 'dump') )
+    {
+      if( intval($dump) !== intval($container->getRawData()['dump']) )
+        return true;
+    }
+
+    return false;
+  }
+
+  protected function getDump(AggregatorContainer $container)
+  {
+    $totalAmount = 0;
+
+    foreach($container->getRemainders() as $warehouseId => $amount)
+    {
+      $totalAmount += $amount;
+    }
+
+    return $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE;
   }
 }

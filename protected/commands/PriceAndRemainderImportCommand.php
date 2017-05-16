@@ -5,11 +5,16 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.behaviors.*');
+/*Yii::import('frontend.share.behaviors.*');
 Yii::import('backend.components.dumpStatus.*');
 Yii::import('frontend.extensions.importFrom1C.*');
 Yii::import('frontend.share.helpers.ImportHelper');
-Yii::import('frontend.share.components.product.*');
+Yii::import('frontend.share.components.product.*');*/
+
+
+Yii::import('frontend.extensions.argillaImport.ImportManager');
+Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.ImportPriceAndRemainder');
+
 /**
  * Class PriceAndRemainderImportCommand
  */
@@ -27,21 +32,24 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public function actionIndex($mode = self::MODE_REFRESH, $force = false)
   {
-    $this->checkMode($mode);
+    //$this->checkMode($mode);
 
-    if( !$this->allowedStart() && !$force )
-      return;
+    //if( !$this->allowedStart() && !$force )
+    //      return;
 
     $this->transaction->beginTransaction();
     try
     {
       $this->logger->startTimer(__CLASS__);
 
-      $clear = $mode == self::MODE_CLEAR;
+      $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
+      $importManager->run();
+
+      /*    $clear = $mode == self::MODE_CLEAR;
       $this->updatePriceAndRemainder($clear);
       $this->updateDumpStatus();
       $this->updateProducts();
-      $this->reindex();
+      $this->reindex();*/
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
     }
@@ -89,7 +97,8 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
     $productUpdateManager = new ProductUpdateManager();
     $productSqlIterator = new ProductSqlIterator(new CDbCriteria());
-    $productSqlIterator->attachEventHandler('onFetchData', function (CEvent $e) use ($productUpdateManager) {
+    $productSqlIterator->attachEventHandler('onFetchData', function (CEvent $e) use ($productUpdateManager)
+    {
       $productUpdateManager->updateByProductIsList($e->params['keys']);
     });
 
@@ -131,6 +140,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
     ob_start();
     $runner->run(array('yiic', 'indexer', 'refresh'));
+
     return ob_get_clean();
   }
 }

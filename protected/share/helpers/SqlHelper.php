@@ -13,22 +13,26 @@ class SqlHelper
 
   public static function setFastInCondition(CDbCriteria $criteria, $field, array $idList, $fieldType)
   {
+    $criteria->addCondition(self::createFastInCondition($field, $idList, $fieldType));
+  }
+
+  public static function createFastInCondition($field, array $idList, $fieldType)
+  {
     array_walk($idList, function(&$element) use($fieldType)
     {
       switch($fieldType)
       {
         case self::INT_TYPE:
           $element = intval($element);
-        break;
+          break;
 
         case self::STRING_TYPE:
           $element = '\''.$element.'\'';
-        break;
+          break;
       }
     });
 
-    $condition = !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
-    $criteria->addCondition($condition);
+    return !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
   }
 
   public static function getCacheKeyByCriteria(CDbCriteria $criteria)

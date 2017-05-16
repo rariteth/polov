@@ -28,7 +28,7 @@ Yii::import('frontend.commands.components.*');
  */
 class IndexerCommand extends LoggingCommand
 {
-  const MAX_CHUNK_SIZE = 50000;
+  const MAX_CHUNK_SIZE = 20000;
 
   /**
    * @var int

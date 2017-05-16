@@ -11,7 +11,6 @@
  * @property integer $id
  * @property string $url
  * @property string $name
- * @property string $country_id
  * @property string $img
  * @property string $img_popular
  * @property string $notice
@@ -34,7 +33,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, warranty, country_id', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),

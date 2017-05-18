@@ -225,7 +225,7 @@ abstract class FilterElement extends CComponent
     foreach($this->getItems() as $item)
       $maxPosition = $item->getPopularPosition() > 0 ? $item->getPopularPosition() : $maxPosition;
 
-    return $this->showPopular && $maxPosition > 0;
+    return $this->showPopular && $maxPosition > 0 && count($this->getItems()) > 2;
   }
 
   public function setDefault($default)

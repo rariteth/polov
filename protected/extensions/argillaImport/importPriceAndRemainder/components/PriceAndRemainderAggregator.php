@@ -33,14 +33,15 @@ class PriceAndRemainderAggregator extends AbstractAggregator
    */
   protected function processData(AggregatorContainer $container)
   {
-    $container->setProductAttribute('dump', $this->getDump($container));
+    $totalAmount = $this->getTotalAmount($container);
+    $container->setProductAttribute('warehouse_amount', $totalAmount);
+    $container->setProductAttribute('dump', $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE);
 
     $data = array(
       'product' => $container->getProduct(),
       'productOld' => $container->getRawData(),
       'changed' => $this->isChanged($container)
       //'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
-
       //'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
 
@@ -67,10 +68,16 @@ class PriceAndRemainderAggregator extends AbstractAggregator
         return true;
     }
 
+    if( $warehouseAmount = Arr::get($container->getProduct(), 'warehouse_amount') )
+    {
+      if( intval($warehouseAmount) !== intval($container->getRawData()['warehouse_amount']) )
+        return true;
+    }
+
     return false;
   }
 
-  protected function getDump(AggregatorContainer $container)
+  protected function getTotalAmount(AggregatorContainer $container)
   {
     $totalAmount = 0;
 
@@ -79,6 +86,6 @@ class PriceAndRemainderAggregator extends AbstractAggregator
       $totalAmount += $amount;
     }
 
-    return $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE;
+    return $totalAmount;
   }
 }

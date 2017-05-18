@@ -37,9 +37,14 @@ class ProductIterator extends ProductSqlIterator
       $dataContainer->setProductAttribute('price_old', $priceData['price_old']);
     }
 
-    $out = [];
-    Arr::insertIfExistsList($product, $out, ['id', 'sync_id', 'price', 'price_old', 'dump']);
-    $dataContainer->setRawData($out);
+    $dataContainer->setRawData([
+      'id' => $product['id'],
+      'sync_id' => $product['sync_id'],
+      'price' => $product['price'],
+      'price_old' => $product['price_old'],
+      'dump' => $product['dump'],
+      'warehouse_amount' => $product['warehouse_amount']
+    ]);
 
     if( $remainder = Arr::get($this->remainders, $product['sync_id']) )
       $dataContainer->setRemainders($remainder);

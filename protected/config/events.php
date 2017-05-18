@@ -21,7 +21,6 @@ return [
     new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
   ],
 
-
   /*  EventManager::CALLBACK_SAVE => [
       new CallbackListener,
     ],*/

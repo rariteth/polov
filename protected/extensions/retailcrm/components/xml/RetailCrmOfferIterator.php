@@ -103,12 +103,20 @@ class RetailCrmOfferIterator extends SqlIterator
       'productName' =>XmlHelper::escape($product['name']),
       'picture' => isset($product['image']) ? $product['image'] : '',
       'vendor' => $this->getStructureAttributeByProductId($product['id'], 'category_name'),
-      'quantity' => $product['dump'] == ProductDump::AVAILABLE ? 1000 : 0,
+      'quantity' => $this->getQuantity($product)
     ];
 
     $this->fillParameters($product, $offer);
 
     return $offer;
+  }
+
+  protected function getQuantity($product)
+  {
+    if( ($quantity = Arr::get($product, 'warehouse_amount')) !== null )
+      return $quantity;
+
+    return $product['dump'] == ProductDump::AVAILABLE ? 1000 : 0;
   }
 
   protected function getUrl($product)

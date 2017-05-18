@@ -51,6 +51,7 @@ class FacetIndexer extends CComponent
     try
     {
       $this->transaction->beginTransaction();
+
       $this->clearIndexByProductIdList($productIdList);
       $this->index($productIdList);
       $this->manyRecordInserter->save(true);
@@ -109,8 +110,11 @@ class FacetIndexer extends CComponent
   {
     $criteria = new CDbCriteria();
 
-    if( !empty($productIdList) )
-    $criteria->addInCondition('product_id', $productIdList);
+    // Сбрасываем autoincrement для полной переиндексации
+    if( empty($productIdList) )
+      $this->resetAutoincrement();
+    else
+      $criteria->addInCondition('product_id', $productIdList);
 
     $this->clearIndex($criteria);
   }
@@ -125,6 +129,12 @@ class FacetIndexer extends CComponent
   public function onSaveRecords(CEvent $event)
   {
     $this->raiseEvent('onSaveRecords', $event);
+  }
+
+  protected function resetAutoincrement()
+  {
+    $command = $this->builder->createSqlCommand("ALTER TABLE {$this->indexTable} AUTO_INCREMENT = 1");
+    $command->execute();
   }
 
   protected function index(array $productIdList = null, array $attributes = [])

@@ -22,10 +22,7 @@
         <?php $right->render([], ['class' => 'action right']);?>
         <a href="<?php echo $right->url;?>" class="only-mobile">
           <img src="<?php echo $right->mobileImage?>"/>
-          <div class="action--inner">
-            Изысканные
-            <div class="bb">французские вина</div>
-          </div>
+          <?php echo $right->code?>
         </a>
       <?php }?>
     </section>

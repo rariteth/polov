@@ -62,7 +62,7 @@
 
       <section id="main" class="main-section">
 
-        <h1 class="h1 light m10 catalogue--caption"><?php echo $headerManager->createHeader()?></h1>
+        <?php ViewHelper::header($headerManager->createHeader(), 'h1', ['class' => 'h1 light m10 catalogue--caption'])?>
 
         <div class="mobile-filters-link only-small-handheld">
           <a href="#left" class="js-overlay">Фильтры</a>

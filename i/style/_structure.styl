@@ -177,13 +177,18 @@ body {
   background: url(/i/kupim-logo.png) no-repeat 50% / contain;
   font-size: 0;
 
+  @media (-webkit-min-device-pixel-ratio: 1.25),
+         (min-resolution: 120dpi) {
+    background-image: url(/i/kupim-logo@2x.png);
+  }
+
   @media $handheld {
     width: 110px; height: 100%;
   }
 
   @media $mobile {
     width: 99px;
-    background-image: url(/i/kupim-small-logo.png);
+    background-image: url(/i/kupim-small-logo.svg);
   }
 
   @media $small-mobile {
@@ -437,6 +442,11 @@ a.header--basket-link {
   background: url(/i/kupim-logo-white.png) no-repeat 50% / contain;
   font-size: 0;
 
+  @media (-webkit-min-device-pixel-ratio: 1.25),
+         (min-resolution: 120dpi) {
+    background-image: url(/i/kupim-logo-white@2x.png);
+  }
+
   @media $small-mobile {
     margin-left: auto;
     margin-right: auto;
@@ -624,8 +634,9 @@ a.header--basket-link {
     margin-top: 3px;
 
     &:before {
-      display: inline;
-      content: url(/i/shogo-logo.png);
+      display: inline-block;
+      width: 73px; height: 17px;
+      content: url(/i/shogo-logo.svg);
     }
   }
 }

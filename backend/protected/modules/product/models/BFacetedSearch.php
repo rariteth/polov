@@ -5,9 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product
- *
- *
- * @property integer $id
+ */
+
+/**
+ * Class BFacetedSearch
  * @property integer $product_id
  * @property string $param_id
  * @property string $value

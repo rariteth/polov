@@ -67,7 +67,6 @@ class FacetIndexer extends CComponent
 
   public function reindexAll()
   {
-    $this->resetAutoincrement();
     $this->reindexProducts();
   }
 
@@ -127,12 +126,6 @@ class FacetIndexer extends CComponent
   public function onSaveRecords(CEvent $event)
   {
     $this->raiseEvent('onSaveRecords', $event);
-  }
-
-  protected function resetAutoincrement()
-  {
-    $command = $this->builder->createSqlCommand("ALTER TABLE {$this->indexTable} AUTO_INCREMENT = 1");
-    $command->execute();
   }
 
   protected function index(array $productIdList = null, array $attributes = [])

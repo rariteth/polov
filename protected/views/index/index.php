@@ -20,7 +20,13 @@
 
       <?php if( $right = Arr::get($banners, 2) ) {?>
         <?php $right->render([], ['class' => 'action right']);?>
-        <a href="<?php echo $right->url;?>" class="only-mobile"><img src="<?php echo $right->mobileImage?>"/></a>
+        <a href="<?php echo $right->url;?>" class="only-mobile">
+          <img src="<?php echo $right->mobileImage?>"/>
+          <div class="action--inner">
+            Изысканные
+            <div class="bb">французские вина</div>
+          </div>
+        </a>
       <?php }?>
     </section>
   </div>

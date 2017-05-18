@@ -159,6 +159,7 @@ class FController extends CController
   public function onBeforeRenderLayout(CEvent $event)
   {
     $this->raiseEvent('onBeforeRenderLayout', $event);
+
   }
 
   /**

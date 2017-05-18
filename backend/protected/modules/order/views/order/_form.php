@@ -70,6 +70,8 @@
     \argilla\order\domains\Status::EXPORT_STATUS_EXPORTED => 'Экспортирован'
   ]); ?>
 
+  <?php if( !empty($model->retail_crm_url) ) echo $form->contentRow($model, 'retail_crm_url', CHtml::link($model->retail_crm_url, $model->retail_crm_url, array('target' => '_blank'))); ?>
+
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 
   <tr><td colspan="2" style="text-align: center">

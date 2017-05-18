@@ -1,0 +1,185 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2015 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\retailCrm\components\api;
+
+use argilla\order\domains\Order;
+use argilla\order\domains\Delivery;
+use argilla\order\domains\Product;
+use argilla\order\domains\Payment;
+
+use ViewHelper, Callback;
+
+class RetailCrmDataManager
+{
+  public $orderPrefix = 'order-';
+
+  public $callbackPrefix = 'call-';
+
+  /**
+   * @var string $idPrefix
+   */
+  public $idPrefix;
+
+  public function getCallbackData(Callback $callback)
+  {
+    $data = [];
+    $data['call'] = true;
+    $data['contragentType'] = 'individual';
+    $data['orderMethod'] = 'callback';
+    $data['status'] = 'new';
+    $data['number'] = $this->idPrefix.$this->callbackPrefix.$callback->id;
+    $data['firstName'] = (!empty($callback->name) ? $callback->name : 'Имя не указанно');
+    $data['phone'] = (!empty($callback->phone)) ? ViewHelper::getClearPhone($callback->phone) : '';
+    $data['email'] = (!empty($callback->email) ? $callback->email : '');
+    $data['customerComment'] = (!empty($callback->time) ? 'Просьба перезвонить в '.$callback->time.'.' : '').' '.$callback->content;
+    $data['items'] = [];
+
+    return $data;
+  }
+
+  /**
+   * @link http://www.retailcrm.ru/docs/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B8/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2APIV3
+   *
+   * @param Order $order
+   *
+   * @return array
+   */
+  public function getOrderData(Order $order)
+  {
+    $data = [];
+    $data['call'] = false;
+    $data['contragentType'] = 'individual';
+    $data['orderMethod'] = $this->getOrderMethod($order);
+    $data['createdAt'] = $order->getCreatedAt()->format('Y-m-d H:i:s');
+    $data['status'] = 'new';
+    $data['number'] = $this->idPrefix.$this->orderPrefix.$order->getId();
+
+    $data['firstName'] = !empty($order->getBuyer()->getName()) ? $order->getBuyer()->getName() : 'Имя не указанно';
+    $data['phone'] = ViewHelper::getClearPhone($order->getBuyer()->getPhone());
+    $data['email'] = $order->getBuyer()->getEmail();
+    $data['customerComment'] = $order->getComment();
+
+    if( !$order->getDelivery()->isEmpty() )
+    {
+      $data['delivery']['code'] = $this->getDeliveryCode($order);
+      $data['delivery']['address']['text'] = $order->getDelivery()->getAddress();
+      $data['paymentType'] = $this->getPaymentCode($order);
+    }
+
+    $data['items'] = $this->getProductsData($order->getProducts());
+
+    return $data;
+  }
+
+  /**
+   * @param argilla\order\domains\Product [] $products
+   *
+   * @return array
+   */
+  private function getProductsData(array $products)
+  {
+    $productData = [];
+
+    $index = 0;
+    foreach($products as $product)
+    {
+      $productData[$index]['productId'] = $product->getOwnerId();
+      $productData[$index]['initialPrice'] = round($product->getPrice());
+      $productData[$index]['quantity'] = $product->getCount();
+      $productData[$index]['productName'] = $product->getName();
+      $productData[$index]['properties'] = [];
+      $this->setParameters($productData[$index]['properties'], $product);
+      $this->setOptions($productData, $index, $product);
+
+      $index++;
+    }
+
+    return $productData;
+  }
+
+  /**
+   * @param array $parameters
+   * @param Product $product
+   */
+  private function setParameters(&$parameters, Product $product)
+  {
+    if( $articul = $product->getArticul() )
+    {
+      $parameters[] = [
+        'code' => 'article',
+        'name' => 'Артикул',
+        'value' => $articul
+      ];
+    }
+
+    foreach($product->items()->getItemsByType('ProductParameter') as $item)
+    {
+      $parameter['name'] = $item->getName();
+      $parameter['value'] = $item->getValue();
+      $parameter['code'] = $item->getPk();
+
+      $parameters[] = $parameter;
+    }
+  }
+
+  /**
+   * @param $productData
+   * @param $index
+   * @param Product $product
+   */
+  private function setOptions(&$productData, &$index, $product)
+  {
+    foreach($product->items()->getItemsByType('ProductOption') as $item)
+    {
+      $index++;
+
+      $productData[$index]['initialPrice'] = round($item->getPrice());
+      $productData[$index]['quantity'] = $item->getAmount();
+      $productData[$index]['productName'] = $item->getValue().' (Опция)';
+    }
+  }
+
+  /**
+   * @param Order $order
+   *
+   * @return string
+   */
+  private function getDeliveryCode(Order $order)
+  {
+    if( $order->getDelivery()->isEmpty() )
+      return '';
+
+    $deliverCodeList = [
+      Delivery::TYPE_SELF => 'self-delivery',
+      Delivery::TYPE_MOSCOW => 'courier',
+      //OrderDeliveryType::DELIVERY_MOSCOW_REGION => 'courier',
+      //OrderDeliveryType::DELIVERY_REGION => 'russian-post'
+    ];
+
+    return Arr::get($deliverCodeList, $order->getDelivery()->getTypeId(), '');
+  }
+
+  private function getPaymentCode(Order $order)
+  {
+    if( $order->getPayment()->isEmpty() )
+      return '';
+
+    $paymentCodeList = array(
+      Payment::TYPE_CASH => 'cash',
+      Payment::TYPE_CARD => 'bank-card',
+      Payment::TYPE_ECASH => 'e-money',
+    );
+
+    return Arr::get($paymentCodeList, $order->getPayment()->getId(), '');
+  }
+
+  private function getOrderMethod(Order $order)
+  {
+    return $order->getType() == Order::TYPE_FAST ? 'one-click' : 'shopping-cart';
+  }
+}

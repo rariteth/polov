@@ -1,7 +1,8 @@
 {
     "name": "shogo/kupimvamvino",
     "require": {
-        "league/event": "^2.1"
+        "league/event": "^2.1",
+        "retailcrm/api-client-php": "4.*"
     },
     "autoload": {
         "psr-4": {

@@ -17,10 +17,12 @@ class Utils
     }
 
     foreach(func_get_args() as $data)
+    {
       if( is_array($data) || is_object($data) )
         print_r($data);
       else
         var_dump($data);
+    }
 
     if( PHP_SAPI !== 'cli' )
     {
@@ -420,9 +422,19 @@ class Utils
     return openssl_decrypt(base64_decode($text), $method, $key, false, self::getInitializationVector());
   }
 
+  /**
+   * Отключет Yii log
+   */
+  public static function yiiLogDisabled()
+  {
+    if( !empty(Yii::app()->log) )
+      Yii::app()->log->getRoutes()[1]->enabled = false;
+  }
+
   private static function getInitializationVector()
   {
     $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';
+
     return substr(md5($config['params']['salt']), 0, 16);
   }
 }

@@ -16,7 +16,7 @@
  *  если в srcValues написать undefined, при отсутствии поля будет воспринято как true
  *
  *  Пирмер обновления:
- *  form.['relatedFields']('refresh');
+ *  form['relatedFields']('refresh');
  */
 ;$.widget('argilla.relatedFields', {
 

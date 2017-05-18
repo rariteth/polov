@@ -1,27 +1,37 @@
 <?php
 Yii::import('frontend.components.event.listeners.*');
-Yii::import('frontend.extensions.creditSystem.CreditSystemEventHandler');
-Yii::import('frontend.extensions.promoCode.PromoCodeEventHandler');
+//Yii::import('frontend.extensions.creditSystem.CreditSystemEventHandler');
+//Yii::import('frontend.extensions.promoCode.PromoCodeEventHandler');
 
 return [
-  'controller.beforeAction' => [
-  ],
-
   'controller.beforeRender' => [
     new TagManagerListener,
-    new CreditSystemEventHandler,
+    //new CreditSystemEventHandler,
   ],
 
-  'order.afterUpdate' => [
-    new ExternalOrderListener,
+  EventManager::ORDER_AFTER_RENDER => [
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
   ],
 
-  EventManager::CALLBACK_SAVE => [
-    new CallbackListener,
+  EventManager::CALLBACK_AFTER_RENDER => [
+    new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler
   ],
 
-  EventManager::ORDER_AFTER_CREATE => [
-    new PromoCodeEventHandler,
-    new OperatorOrderListener,
-  ]
+  EventManager::FAST_ORDER_AFTER_RENDER => [
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+  ],
+
+
+  /*  EventManager::CALLBACK_SAVE => [
+      new CallbackListener,
+    ],*/
+
+  /*  'order.afterUpdate' => [
+      new ExternalOrderListener,
+    ],*/
+
+  /*  EventManager::ORDER_AFTER_CREATE => [
+     new PromoCodeEventHandler,
+     new OperatorOrderListener,
+    ]*/
 ];

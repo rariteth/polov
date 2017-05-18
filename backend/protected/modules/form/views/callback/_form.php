@@ -23,6 +23,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId())); ?
   <?php echo $form->textFieldRow($model, 'name'); ?>
   <?php echo $form->textFieldRow($model, 'phone');?>
   <?php echo $form->textFieldRow($model, 'time');?>
+  <?php if( !empty($model->retail_crm_url) ) echo $form->contentRow($model, 'retail_crm_url', CHtml::link($model->retail_crm_url, $model->retail_crm_url, array('target' => '_blank'))); ?>
   <?php echo $form->textAreaRow($model, 'content');?>
   <?php echo $form->textAreaRow($model, 'result');?>
 

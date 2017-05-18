@@ -184,10 +184,6 @@ return array_merge_recursive(array(
     'request' => [
       'class' => 'frontend.models.product.filter.components.FilterHttpRequest'
     ],
-
-    'retailCrm' => array(
-      'class' => 'ext.retailcrm.RetailCrm',
-    ),
   ),
 
   'controllerMap' => array(

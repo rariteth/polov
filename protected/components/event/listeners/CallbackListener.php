@@ -1,6 +1,4 @@
 <?php
-
-
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */

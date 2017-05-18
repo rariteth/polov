@@ -16,7 +16,8 @@ class XmlExportController extends FController
 {
   protected function beforeAction($action)
   {
-    Yii::app()->log->getRoutes()[1]->enabled = false;
+    Utils::yiiLogDisabled();
+
     return parent::beforeAction($action);
   }
 

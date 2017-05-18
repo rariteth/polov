@@ -13,7 +13,16 @@ class EventManager extends CApplicationComponent
   /** Событие возникает при успешном сохранении Заказа звонка */
   const ORDER_AFTER_CREATE = 'order.afterCreate';
 
+  /** Событие возникает при успешном сохранении заказа и после рендеринга*/
+  const ORDER_AFTER_RENDER = 'order.afterRender';
+
+  const FAST_ORDER_AFTER_CREATE = 'fastOrder.afterCreate';
+
+  const FAST_ORDER_AFTER_RENDER = 'fastOrder.afterRender';
+
   const CALLBACK_SAVE = 'callback.save';
+
+  const CALLBACK_AFTER_RENDER = 'callback.afterRender';
 
   /** @var  \League\Event\Emitter */
   private $emitter;

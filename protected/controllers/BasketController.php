@@ -39,6 +39,10 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
+      Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($order)  {
+        Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_RENDER, $order);
+      });
+
       Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
 
@@ -69,6 +73,7 @@ class BasketController extends FController
           'eventFastOrderSuccess' => ['order' => $orderData],
         ],
       ]);
+
       Yii::app()->end();
     }
   }

@@ -110,6 +110,9 @@ class OrderController extends FController
     {
       $order = $this->createOrder($orderForm);
 
+      Yii::app()->session['orderSuccess'] = true;
+      Yii::app()->session['orderId'] = $order->getId();
+
       echo CJSON::encode(array(
         'status' => 'ok',
         'callbacks' => [
@@ -133,8 +136,6 @@ class OrderController extends FController
         'redirect' => $this->getSuccessUrl($order),
       ));
 
-      Yii::app()->session['orderSuccess'] = true;
-      Yii::app()->session['orderId'] = $order->getId();
       Yii::app()->end();
     }
 
@@ -165,7 +166,11 @@ class OrderController extends FController
     $repository->createOrder($order);
 
     $order = $repository->getOrderById($order->getId());
+
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
+    Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($order)  {
+      Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_RENDER, $order);
+    });
 
     Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
     Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());

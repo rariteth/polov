@@ -4,7 +4,6 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- * @package 
  */
 class BFileUploaderController extends BController
 {
@@ -16,7 +15,7 @@ class BFileUploaderController extends BController
 
   public function beforeAction($action)
   {
-    Yii::app()->log->getRoutes()[1]->enabled = false;
+    Utils::yiiLogDisabled();
 
     return parent::beforeAction($action);
   }
@@ -84,4 +83,4 @@ class BFileUploaderController extends BController
 
     echo "<script type=\"text/javascript\">window.parent.CKEDITOR.tools.callFunction(".$uploadNum.", '".$uploadFile."', '".$error."');</script>";
   }
-} 
+}

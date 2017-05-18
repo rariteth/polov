@@ -67,7 +67,6 @@ class CanonicalUrlManager
     return null;
   }
 
-
   protected function createUrl($uri)
   {
     $request = Yii::app()->request;

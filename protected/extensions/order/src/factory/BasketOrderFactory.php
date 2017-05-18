@@ -149,7 +149,7 @@ class BasketOrderFactory
       $product->setOwnerId($element->id);
       $product->setType(get_class($element));
       $product->setUrl($element->getUrl());
-      $product->setArticul($element->articul);
+      $product->setArticul($element->getArticul());
       $product->setGuid($element->getGetExternalId());
 
       $productModel = $element instanceof \ProductOffer ? $element->product : $element;

@@ -118,7 +118,7 @@ class WineHelper
       'img' => $model->getImage()->pre,
       'name' => $model->name,
       'rating' => PriceHelper::isNotEmpty($model->rating) ? '<div class="product--rating">'.$model->rating.'</div>' : '',
-      'articul' => !empty($model->articul) ? '<div class="product--article">'.$model->articul.'</div>' : '',
+      'articul' => !empty($model->getArticul()) ? '<div class="product--article">'.$model->getArticul().'</div>' : '',
     ));
   }
 
@@ -130,7 +130,7 @@ class WineHelper
       'img' => $model->getImage()->pre,
       'name' => $model->name,
       'rating' => PriceHelper::isNotEmpty($model->rating) ? '<div class="product--rating">'.$model->rating.'</div>' : '',
-      'articul' => !empty($model->articul) ? '<div class="product--article">'.$model->articul.'</div>' : '',
+      'articul' => !empty($model->getArticul()) ? '<div class="product--article">'.$model->getArticul().'</div>' : '',
     ));
   }
 

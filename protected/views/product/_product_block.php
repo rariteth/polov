@@ -15,8 +15,8 @@
     <?php } ?>
   <?php } ?>
 
-  <?php if( !empty($data->articul) ) {?>
-    <div class="product--article"><?php echo $data->articul?></div>
+  <?php if( $data->getArticul() ) {?>
+    <div class="product--article"><?php echo $data->getArticul()?></div>
   <?php }?>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">

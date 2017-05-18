@@ -81,7 +81,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function __get($name)
   {
-    if( in_array($name, array('price', 'price_old')) )
+    if( in_array($name, array('price', 'price_old', 'articul')) )
       throw new CHttpException(500, 'Ошибка! Прямой вызов свойства '.$name.' запрещен, используйте метод get'.Utils::toCamelCase($name));
 
     return parent::__get($name);
@@ -201,6 +201,11 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $items;
+  }
+
+  public function getArticul()
+  {
+    return $this->id;
   }
 
   /**

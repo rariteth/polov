@@ -7,9 +7,9 @@
  */
 ?>
 <table class="basket-product--params">
-  <?php if( $data->articul ) {?>
+  <?php if( $data->getArticul() ) {?>
     <tr>
-      <td colspan="2" class="basket-product--article"><?php echo $data->articul;?></td>
+      <td colspan="2" class="basket-product--article"><?php echo $data->getArticul();?></td>
     </tr>
   <?php }?>
   <?php if( !empty($data->volume) ) {?>

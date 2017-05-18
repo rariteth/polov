@@ -56,9 +56,11 @@
           <td class="basket-product--sum">
             <div class="relative">
               <?php echo PriceHelper::price($product->sum, '')?>
+              <?php /*
               <div class="basket-product--bonuses">
                 +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
               </div>
+              */?>
             </div>
           </td>
         </tr>

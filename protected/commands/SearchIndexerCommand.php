@@ -82,7 +82,7 @@ class SearchIndexerCommand extends LoggingCommand
      * REPAIR TABLE <TableName> QUICK;
      */
 
-    $selectAttributeString = 'p.name, p.alt_name, p.articul, t.name, c.name, country.name, volume.name';
+    $selectAttributeString = 'p.name, p.alt_name, p.articul, p.sync_id, p.id, t.name, c.name, country.name, volume.name';
     /*    if( !empty($sugarParams) )
           $selectAttributeString .= ', variant.name';*/
 

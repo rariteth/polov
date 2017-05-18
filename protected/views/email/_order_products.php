@@ -53,7 +53,7 @@ Yii::import('frontend.share.helpers.VinoHelper');
         </td>
         <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
           <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
-          +660 бонусов
+          <?php //+660 бонусов?>
         </td>
       </tr>
     <?php }?>

@@ -51,7 +51,7 @@ class YandexMarketOrderService
       $product->setType($offer instanceof \Product ? 'Product' : 'ProductOffer');
       $product->setOwnerId($offer->id);
       $product->setGuid($offer->getGetExternalId());
-      $product->setArticul($offer->articul);
+      $product->setArticul($offer->getArticul());
       $product->setUrl($offer->getUrl(true));
       $product->calcSum();
       $products[] = $product;

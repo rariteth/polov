@@ -93,7 +93,7 @@ class SearchController extends FController
       'name' => $this->markKeyword($product->getHeader(), $query),
       'price' => $product->getPrice(),
       'image' => $product->getImage() ? $product->getImage()->pre : null,
-      'articul' => $this->markKeyword($product->articul, $query)
+      'articul' => $this->markKeyword($product->getArticul(), $query)
     ), true);
   }
 

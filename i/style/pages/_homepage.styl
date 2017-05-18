@@ -9,12 +9,17 @@
   position: relative;
   z-index: 10;
 
+  @media $desktop {
+    margin-bottom: 40px;
+  }
+
   @media $handheld {
     margin-top: 10px;
+    margin-bottom: 20px;
   }
 
   @media $mobile {
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     justify-content: center;
   }
 

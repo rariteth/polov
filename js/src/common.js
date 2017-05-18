@@ -664,6 +664,8 @@
 
   $('.js-lazy-pic').unveil(200);
 
+  $('.wine-of-the-day .js-lazy-pic').trigger('unveil');
+
   if ( IS_MOBILE_WIDTH() ) {
     $('.js-lazy-pic').trigger('unveil');
   }

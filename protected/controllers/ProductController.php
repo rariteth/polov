@@ -226,6 +226,9 @@ class ProductController extends FController
 
   private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
+    if( Yii::app()->request instanceof FilterHttpRequest )
+      $this->getCanonicalUrlManager()->setUrl(Yii::app()->request->getCurrentFilterUrl(true));
+
     $this->setCurrentSection($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());

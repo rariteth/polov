@@ -62,36 +62,37 @@
   </div>
 
   <script language="JavaScript">
+
     document.addEventListener('DOMContentLoaded', function() {
+      var setCollapsedFilters = function() {
+        var toggleBlockClass = 'filters--group';
+        var collapseButtonClass = 'js-toggle-filters-group';
+        var collapsedClass = 'is-collapsed';
 
-      var toggleBlockClass = 'filters--group';
-      var collapseButtonClass = 'js-toggle-filters-group';
-      var collapsedClass = 'is-collapsed';
+        var dataStorageKey = 'storage-key';
+        var dataToggleBlockIndex = 'index';
+        var dataDefaultShow = 'default-show';
 
-      var dataStorageKey = 'storage-key';
-      var dataToggleBlockIndex = 'index';
-      var dataDefaultShow = 'default-show';
-
-      if (typeof(localStorage) == 'undefined') {
-        console.log('This browser does not support HTML5 localStorage. Try upgrading.');
-      }
-      else {
-        $('.' + toggleBlockClass).each(function() {
-          var index = $(this).data(dataStorageKey) + $(this).data(dataToggleBlockIndex);
-          if (localStorage[index] == 'collapsed')
-          {
-            $(this).addClass(collapsedClass);
-          }
-          else if(localStorage[index] == 'opened')
-          {
-            $(this).removeClass(collapsedClass);
-          }
-          else if($(this).data(dataDefaultShow) === 1)
-          {
-            $(this).removeClass(collapsedClass);
-          }
-        });
-      }
+        if (typeof(localStorage) == 'undefined') {
+          console.log('This browser does not support HTML5 localStorage. Try upgrading.');
+        }
+        else {
+          $('.' + toggleBlockClass).each(function() {
+            var index = $(this).data(dataStorageKey) + $(this).data(dataToggleBlockIndex);
+            if (localStorage[index] == 'collapsed')
+            {
+              $(this).addClass(collapsedClass);
+            }
+            else if(localStorage[index] == 'opened')
+            {
+              $(this).removeClass(collapsedClass);
+            }
+            else if($(this).data(dataDefaultShow) === 1)
+            {
+              $(this).removeClass(collapsedClass);
+            }
+          });
+        }
 
         $('body').on('click', '.' + collapseButtonClass, function() {
           var $item = $(this).closest('.' + toggleBlockClass);
@@ -103,8 +104,15 @@
             localStorage.setItem(index, 'opened');
           }
         });
+      }
 
+      setCollapsedFilters();
+
+      $(document).on('yiiListViewUpdated', function() {
+        setCollapsedFilters();
+      });
     });
+
   </script>
 
   <div class="popup param-description-popup" id="param-description-popup">

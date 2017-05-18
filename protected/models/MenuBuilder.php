@@ -125,7 +125,6 @@ class MenuBuilder extends BaseMenuBuilder
         $criteria->compare('a.type_id', $item['type_id']);
         $criteria->compare('a.visible', 1);
         $criteria->compare('t.visible', 1);
-        $criteria->compare('t.dump', 1);
         $menu[$item['type_id']]['productsAmount'] = $daoProduct->countProducts($criteria);
       }
 

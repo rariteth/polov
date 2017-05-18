@@ -117,7 +117,6 @@ class BaseMenuBuilder
   protected function getAssignments(CDbCriteria $criteria = null)
   {
     $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
-    $criteria->compare('product.dump', 1);
 
     return $this->assignment->getAssignments($criteria);
   }

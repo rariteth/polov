@@ -1,0 +1,46 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\retailCrm\components\xml;
+
+class RetailCrmParameters
+{
+  public function setArticul(array &$parameters, $value)
+  {
+    $this->setParameter($parameters, $value, 'Ариткул', 'article');
+  }
+
+  public function setSize(array &$parameters, $value)
+  {
+    $this->setParameter($parameters, $value, 'Размер', 'size');
+  }
+
+  public function setColor(array &$parameters, $value)
+  {
+    $this->setParameter($parameters, $value, 'Цвет', 'color');
+  }
+
+  public function setParameter(array &$parameters, $value, $name, $code = null)
+  {
+    if( empty($value) )
+      return;
+
+    $data = [
+      'name' => $name,
+      'value' => $value
+    ];
+
+    if( !empty($code) )
+    {
+      $parameters[$code] = array_merge(['code' => $code], $data);
+    }
+    else
+    {
+      $parameters[$code] = $data;
+    }
+  }
+}

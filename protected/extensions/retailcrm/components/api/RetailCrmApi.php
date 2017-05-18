@@ -1,0 +1,258 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\retailCrm\components\api;
+
+use argilla\ext\retailCrm\components\RetailCrmLogger;
+use argilla\order\domains\Order;
+use argilla\order\domains\Status;
+use argilla\order\repository\OrderRepository;
+
+use Utils, CException, Yii, Arr, RuntimeException, Callback, Exception;
+
+class RetailCrmApi
+{
+  /**
+   * @var RetailCrmLogger
+   */
+  protected $logger;
+
+  /**
+   * @var RetailCrmApiConfig
+   */
+  protected $apiConfig;
+
+  /**
+   * @var RetailCrmDataManager
+   */
+  protected $dataManager;
+
+  /**
+   * @var \RetailCrm\ApiClient $client
+   */
+  private $client;
+
+  public function __construct()
+  {
+    $this->logger = new RetailCrmLogger('retail_crm.log', true, false);
+    $this->config = new RetailCrmApiConfig();
+    $this->dataManager = new RetailCrmDataManager();
+
+    $this->client = new \RetailCrm\ApiClient(
+      $this->config->getUrl(),
+      $this->config->getApiKey()
+    );
+  }
+
+  public function createOrder(Order $order)
+  {
+    if( $this->config->idDisabled() )
+      return;
+
+    Utils::finishRequest();
+
+    try
+    {
+      $data = $this->dataManager->getOrderData($order);
+    }
+    catch(CException $e)
+    {
+      $this->logger->error('Ошибка в формировании данных для RetailCrm. '.$e->getMessage());
+      return;
+    }
+
+    $this->setCustomerData($data);
+    if( $retailCrmOrderId = $this->sendOrder($data, $order) )
+    {
+      //$this->updateOrderStatus($order, Status::ORDER_STATUS_COMPLETE);
+      $this->setRetailCrmUrl('{{order}}', $order->getId(), $retailCrmOrderId);
+    }
+  }
+
+  public function createCallback(Callback $model)
+  {
+    if( $this->config->idDisabled() )
+      return;
+
+    Utils::finishRequest();
+
+    try
+    {
+      $callbackData = $this->dataManager->getCallbackData($model);
+    }
+    catch(CException $e)
+    {
+      $this->logger->error('Ошибка в формировании данных для RetailCrm. '.$e->getMessage());
+      return;
+    }
+    $this->setCustomerData($callbackData);
+
+    if( $retailCrmOrderId = $this->sendOrder($callbackData, $model) )
+    {
+      $this->setRetailCrmUrl('{{order}}', $model->id, $callbackData['number']);
+    }
+  }
+
+  /**
+   * @param array $data
+   *
+   * @return null
+   */
+  private function setCustomerData(&$data = array())
+  {
+    $filter = array();
+
+    if( !empty($data['phone']) )
+      $filter['name'] = $data['phone'];
+    else if( !empty($data['email']) )
+      $filter['email'] = $data['email'];
+    else
+    {
+      $nameArray = array();
+      if( !empty($data['lastName']) )
+        $nameArray[] = $data['lastName'];
+      if( !empty($data['firstName']) )
+        $nameArray[] = $data['firstName'];
+      if( !empty($data['patronymic']) )
+        $nameArray[] = $data['patronymic'];
+
+      if( !empty($nameArray) )
+        $filter['name'] = implode(' ', $nameArray);
+    }
+
+    if( empty($filter) )
+      return;
+
+    try
+    {
+      /**
+       * @var \RetailCrm\Response\ApiResponse
+       */
+      $response = $this->client->customersList($filter);
+    }
+    catch(\RetailCrm\Exception\CurlException $e)
+    {
+      if( $this->config->isLog() )
+        $this->logger->error("Сетевые проблемы. Ошибка подключения к retailCRM: ".$e->getMessage());
+
+      return;
+    }
+
+    if( $response->isSuccessful() )
+    {
+      if( !($user = Arr::reset($response->customers)) )
+        return;
+
+      if( isset($user['id']) )
+      {
+        $data['customer']['id'] = $user['id'];
+      }
+    }
+    else
+    {
+      if( $this->config->isLog() )
+      {
+        $errorMessage = "Ошибка при запросе пользователей: [Статус HTTP-ответа ".$response->getStatusCode()."] ".$response->getErrorMsg().'.';
+        if( $response->offsetExists('errors') )
+          $errorMessage .= ' '.$response->offsetGet('errors');
+
+        $this->logger->error($errorMessage);
+      }
+    }
+  }
+
+  /**
+   * @param array $data
+   * @param Order|Callback $model
+   *
+   *@return null|string $retailCrmId
+   */
+  private function sendOrder(array $data, $model)
+  {
+    if( $model instanceof Callback )
+    {
+      $id = $model->id;
+    }
+    else if( $model instanceof Order )
+    {
+      $id = $model->getId();
+    }
+
+    $className = get_class($model);
+
+    try
+    {
+      $response = $this->client->ordersCreate($data);
+    }
+    catch(\RetailCrm\Exception\CurlException $e)
+    {
+      if( $this->config->isLog() )
+        $this->logger->error("Сетевые проблемы. Ошибка подключения к retailCRM: ".$e->getMessage());
+
+      return null;
+    }
+
+    if( $response->isSuccessful() && 201 === $response->getStatusCode() )
+    {
+      if( $this->config->isLog() )
+        $this->logger->log("Заказ успешно создан model = {$className} id = {$id} retail_crm_id = {$response->id}");
+
+      return $response->id;
+    }
+    else
+    {
+      if( $this->config->isLog() )
+      {
+        $errorMessage = "Ошибка создания заказа model = {$className} id = {$id}: [Статус HTTP-ответа ".$response->getStatusCode()."] ".$response->getErrorMsg().'.';
+        if( $response->offsetExists('errors') )
+          $errorMessage .= ' '.print_r($response->offsetGet('errors'), true);
+
+        $this->logger->error($errorMessage);
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * @param Order $order
+   * @param integer $statusId
+   *
+   * @throws RuntimeException
+   */
+  private function updateOrderStatus($order, $statusId)
+  {
+    try
+    {
+      $order->getStatus()->setId($statusId);
+      $repository = new OrderRepository();
+      $repository->updateOrder($order);
+    }
+    catch(Exception $e)
+    {
+      throw new RuntimeException('Ошибка изменения статуса заказа '.$order->getId());
+    }
+  }
+
+  /**
+   * @param string $table
+   * @param $primaryKey
+   * @param $orderId
+   */
+  public function setRetailCrmUrl($table, $primaryKey, $orderId)
+  {
+    $retailCrmUrl = $this->config->getUrl().'/orders/'.mb_strtolower($orderId).'/edit';
+
+    if( $column = Yii::app()->db->schema->getTable($table)->getColumn('retail_crm_url') )
+    {
+      $criteria = new \CDbCriteria();
+      $criteria->compare('id', $primaryKey);
+      $command = Yii::app()->db->commandBuilder->createUpdateCommand($table, ['retail_crm_url' => $retailCrmUrl], $criteria);
+      $command->execute();
+    }
+  }
+}

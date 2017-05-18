@@ -566,7 +566,7 @@ product-fav-btn-prototype() {
     position: relative;
 
     @media only screen and (min-width: $wide-wrapper-width + 1px) {
-      min-height: 470px;
+      min-height: 400px;
     }
   }
 
@@ -712,8 +712,15 @@ product-fav-btn-prototype() {
         }
       }
 
+      .group--body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
       .item {
         padding-left: 28px;
+        margin-left: -@padding-left;
         position: relative;
 
         span {

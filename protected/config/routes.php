@@ -22,6 +22,7 @@ return array(
 
   // contacts
   'contact' => array('contact/index', 'pattern' => 'contacts'),
+  'shop' => array('contact/shop', 'pattern' => 'shop'),
 
   // sitemap
   'sitemap' => array('sitemap/index'),

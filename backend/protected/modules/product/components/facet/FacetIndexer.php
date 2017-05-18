@@ -67,6 +67,7 @@ class FacetIndexer extends CComponent
 
   public function reindexAll()
   {
+    $this->resetAutoincrement();
     $this->reindexProducts();
   }
 
@@ -110,10 +111,7 @@ class FacetIndexer extends CComponent
   {
     $criteria = new CDbCriteria();
 
-    // Сбрасываем autoincrement для полной переиндексации
-    if( empty($productIdList) )
-      $this->resetAutoincrement();
-    else
+    if( !empty($productIdList) )
       $criteria->addInCondition('product_id', $productIdList);
 
     $this->clearIndex($criteria);

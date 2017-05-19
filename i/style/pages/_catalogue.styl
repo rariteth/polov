@@ -147,7 +147,9 @@
   } */
 
   @media $mobile {
-    display: none;
+    &:not(.bottom-sorting) {
+      display: none;
+    }
   }
 
   .catalogue + & {

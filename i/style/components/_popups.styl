@@ -31,12 +31,35 @@
   }
 }
 
-.fast-order-group {
-  display: flex;
-  align-items: flex-start;
+@media $mobile {
+  .fast-order-popup {
+    padding-right: 20px;
+    padding-top: 50px;
 
-  .vitrine.tile-view {
-    margin: 0;
+    .vitrine.tile-view {
+      margin: 0;
+    }
+  }
+
+  .fast-order--product {
+    margin: auto;
+  }
+}
+
+.fast-order-group {
+  @media $not-mobile {
+    display: flex;
+    align-items: flex-start;
+
+    .vitrine.tile-view {
+      margin: 0;
+    }
+  }
+
+  @media $mobile {
+    > * + * {
+      margin-top: 20px;
+    }
   }
 }
 
@@ -50,16 +73,27 @@
 }
 
 .fast-order--form {
-  width: 306px;
-  margin-left: 15px;
-
-  .form-label {
-    width: 130px;
-    font-size: 1.3rem;
+  @media $not-mobile {
+    width: 306px;
+    margin-left: 15px;
   }
 
-  .form-field {
-    width: calc(100% - 140px);
+  .form-label {
+    font-size: 1.3rem;
+
+    @media $not-small-mobile {
+      width: 130px;
+    }
+
+    @media $small-mobile {
+      margin-bottom: 5px;
+    }
+  }
+
+  @media $not-small-mobile {
+    .form-field {
+      width: calc(100% - 140px);
+    }
   }
 
   .form-submit {

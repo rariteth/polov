@@ -12,6 +12,9 @@
   <div class="responses-section--body js-mobile-spoiler-body">
     <div class="responses-section--caption h2 bb uppercase m10">Отзывы о покупке <?php echo $model->getHeader();?></div>
 
+    <?php echo Yii::app()->cackle->reviews($model);?>
+
+    <?php /*
     <div class="responses-section--rating">9.6</div>
     <div class="responses-section--intro">
       <p>Оставляй отзывы и копи бонусные баллы, которыми можно расплачиваться за покупку. Каждый отзыв равен 50 баллам, то есть 50 рублям!</p>
@@ -87,5 +90,6 @@
         <time dateime="2017-02-15" class="response--date">15.02.2017</time>
       </div>
     </div>
+ */?>
   </div>
 </div>

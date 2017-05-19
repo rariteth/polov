@@ -7,10 +7,14 @@
  * @package frontend.models.contact
  *
  * @property integer $id
+ * @property integer $parent
+ * @property integer $position
  * @property string $name
  * @property string $sysname
  * @property string $url
  * @property string $address
+ * @property string $work_time
+ * @property string $coordinates
  * @property string $notice
  * @property string $img
  * @property string $img_big
@@ -28,7 +32,9 @@ class Contact extends FActiveRecord
 
   public $imageBig;
 
-  protected $groups;
+  private $groups;
+
+  private $children;
 
   public function behaviors()
   {
@@ -69,6 +75,75 @@ class Contact extends FActiveRecord
         return $group->fields;
 
     return array();
+  }
+
+  /**
+   * @param $sysname
+   *
+   * @return ContactTextBlock[]
+   */
+  public function getBlocksBySysname($sysname)
+  {
+    $blocks = array_filter($this->blocks, function(ContactTextBlock $block) use ($sysname) {
+      return $block->sysname === $sysname;
+    });
+
+    uasort($blocks, SortingHelper::sortByPosition());
+
+    return $blocks;
+  }
+
+  /**
+   * @param $sysname
+   *
+   * @return ContactTextBlock|null
+   */
+  public function getBlockBySysname($sysname)
+  {
+    return Arr::reset($this->getBlocksBySysname($sysname));
+  }
+
+  /**
+   * @return Contact[]
+   */
+  public function getChildren()
+  {
+    if( is_null($this->children) )
+    {
+      $model = new Contact();
+      $this->children = $model->findAllByAttributes(['parent' => $this->id]);
+    }
+
+    return $this->children;
+  }
+
+  public function getJsonMarkers()
+  {
+    $dataShops = [];
+
+    foreach($this->getChildren() as $shop)
+    {
+      $dataShops[] = [
+        'id' => $shop->id,
+        'dealer_id' => $shop->id,
+        'city_id' => 'city-'.$this->id,
+        'href' => Yii::app()->createUrl('contact/shop', ['url' => $shop->url]),
+        'url' => $shop->name,
+        'email' => Arr::reset($shop->getFields('emails')),
+        'city' => $this->name,
+        'address' => CHtml::tag('p', ['class' => 'address-icon'], $shop->address),
+        'coordinates' => explode(',', $shop->coordinates),
+        'phone' => implode('', array_map(function(ContactField $field) {return CHtml::tag('p', ['class' => 'phone-icon'], $field->value);}, $shop->getFields('phones'))),
+        'dealer' => [
+          'name' => $shop->name,
+          'img' => ''
+        ],
+        'position' => '',
+        'city_position' => ''
+      ];
+    }
+
+    return json_encode($dataShops);
   }
 
   protected function afterFind()

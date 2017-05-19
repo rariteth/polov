@@ -8,74 +8,40 @@
 <div class="wrapper wide m40">
   <?php $this->renderPartial('/_breadcrumbs');?>
 
-  <h1 class="h1 light m20 contact--caption"><?php echo Yii::app()->meta->setHeader('Контакты')?></h1>
+  <h1 class="h1 light m20 contact--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
   <div class="contact long">
     <div class="contact--info">
       <div class="m20">
-        <div class="m10">
-          <p class="bb m3">Телефон:</p>
-          <p>+7 (495) 123-123-32</p>
-        </div>
-        <div class="m10">
-          <p class="bb m3">Адрес:</p>
-          <p>г. Москва, ул. Уличная 65, 30</p>
-        </div>
-        <div class="m10">
-          <p class="bb m3">Режим работы:</p>
-          <p>Ежедневно с 10:00 до 20:00</p>
-        </div>
+
+        <?php if( $phones = $model->getFields('phones') ) { ?>
+          <div class="m10">
+            <p class="bb m3">Телефон:</p>
+            <?php foreach($phones as $phone) { ?>
+              <p><?php echo $phone->value?> <?php echo $phone->description?></p>
+            <?php } ?>
+          </div>
+        <?php } ?>
+
+        <?php if( $address = $model->address ) { ?>
+          <div class="m10">
+            <p class="bb m3">Адрес:</p>
+              <p><?php echo $address?></p>
+          </div>
+        <?php } ?>
+
+        <?php if( $workTime = $model->work_time ) { ?>
+          <div class="m10">
+            <p class="bb m3">Режим работы:</p>
+              <p><?php echo $workTime?></p>
+          </div>
+        <?php } ?>
       </div>
       <div class="text-container">
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-          quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-          cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-          proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </p>
+        <?php echo $model->notice;?>
       </div>
+
+      <?php echo Yii::app()->cackle->reviews($model);?>
     </div>
 
     <div class="contact--map">
@@ -121,6 +87,7 @@
         }
       </script>
     </div>
+
   </div>
 </div>
 

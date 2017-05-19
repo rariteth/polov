@@ -6,6 +6,17 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.contact
  */
+
+/**
+ * Class ContactTextBlock
+ * @property integer $id
+ * @property integer $contact_id
+ * @property string $name
+ * @property string $sysname
+ * @property string $content
+ * @property integer $position
+ * @property integer $visible
+ */
 class ContactTextBlock extends FActiveRecord
 {
   protected static $textblocks = array();
@@ -13,6 +24,11 @@ class ContactTextBlock extends FActiveRecord
   public function tableName()
   {
     return '{{contact_textblock}}';
+  }
+
+  public function __toString()
+  {
+    return $this->content;
   }
 
   public static function getByKey($key)

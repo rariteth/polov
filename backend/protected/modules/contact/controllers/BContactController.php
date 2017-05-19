@@ -14,12 +14,23 @@ class BContactController extends BController
 
   public $position = 1;
 
+  public function actions()
+  {
+    return CMap::mergeArray(parent::actions(), array(
+      'coordinates' => array(
+        'class' => 'CoordinateAction',
+        'modelName' => $this->modelClass,
+        'addressAttribute' => 'address'
+      )
+    ));
+  }
+
   /**
    * Сохранение сортировки
    */
   public function actionSort()
   {
-    switch( Yii::app()->request->getPost('type') )
+    switch(Yii::app()->request->getPost('type'))
     {
       case 'field':
         $this->sortFields();
@@ -45,7 +56,7 @@ class BContactController extends BController
        * group - группа полей
        * textbloc - текстовой блок
        */
-      switch( $data['type'] )
+      switch($data['type'])
       {
         case 'field':
           $field = BContactField::model()->findByPk($data['id']);
@@ -59,7 +70,7 @@ class BContactController extends BController
           break;
 
         case 'textblock':
-          $textblock = BContactTextBlock::model()->findByPk($data['id'])->delete();
+          BContactTextBlock::model()->findByPk($data['id'])->delete();
           break;
       }
     }
@@ -70,9 +81,9 @@ class BContactController extends BController
    */
   protected function sortFields()
   {
-    foreach( Yii::app()->request->getPost('sort') as $sortItem )
+    foreach(Yii::app()->request->getPost('sort') as $sortItem)
     {
-      $field           = BContactField::model()->findByPk($sortItem['id']);
+      $field = BContactField::model()->findByPk($sortItem['id']);
       $field->position = $sortItem['position'];
       $field->save();
     }
@@ -83,7 +94,7 @@ class BContactController extends BController
    */
   protected function sortTextBlocks()
   {
-    foreach( Yii::app()->request->getPost('sort') as $sortItem )
+    foreach(Yii::app()->request->getPost('sort') as $sortItem)
     {
       $textblock = BContactTextBlock::model()->findByPk($sortItem['id']);
       $textblock->position = $sortItem['position'];
@@ -98,7 +109,7 @@ class BContactController extends BController
   {
     $model = Arr::reset($models);
 
-    Yii::app()->getClientScript()->registerCoreScript( 'jquery.ui' );
+    Yii::app()->getClientScript()->registerCoreScript('jquery.ui');
 
     $this->performAjaxValidation($model);
     $attributes = Yii::app()->request->getPost(get_class($model));
@@ -144,7 +155,7 @@ class BContactController extends BController
 
     if( !empty($textblocks) )
     {
-      foreach( $textblocks as $id => $values )
+      foreach($textblocks as $id => $values)
       {
         $textblock = BContactTextBlock::model()->findByPk($id);
 
@@ -153,7 +164,7 @@ class BContactController extends BController
         else
         {
           if( empty($values['visible']) )
-          $values['visible'] = 0;
+            $values['visible'] = 0;
 
           $textblock->setAttributes($values);
           $textblock->save();
@@ -170,7 +181,7 @@ class BContactController extends BController
    */
   public function createTextBlock(BContact $model, array $data)
   {
-    foreach( $data as $item )
+    foreach($data as $item)
     {
       $textblock = new BContactTextBlock();
       $textblock->setAttributes($item);
@@ -188,13 +199,14 @@ class BContactController extends BController
   {
     $groups = Yii::app()->request->getPost('BContactGroup');
 
-    if( empty($groups) ) return;
+    if( empty($groups) )
+      return;
 
-    foreach( $groups as $group )
+    foreach($groups as $group)
     {
-      $contactGroup             = new BContactGroup();
-      $contactGroup->name       = $group['name'];
-      $contactGroup->sysname    = $group['sysname'];
+      $contactGroup = new BContactGroup();
+      $contactGroup->name = $group['name'];
+      $contactGroup->sysname = $group['sysname'];
       $contactGroup->contact_id = $model->id;
 
       $contactGroup->save();
@@ -209,29 +221,30 @@ class BContactController extends BController
   {
     $fields = Yii::app()->request->getPost('BContactField');
 
-    if( empty($fields) ) return;
+    if( empty($fields) )
+      return;
 
-    foreach( $fields as $id => $field )
+    foreach($fields as $id => $field)
     {
       // Если в качестве ключа используется PK, то обновляем запись
       if( is_numeric($id) )
       {
-        $contactField              = BContactField::model()->findByPk($id);
-        $contactField->value       = $field['value'];
+        $contactField = BContactField::model()->findByPk($id);
+        $contactField->value = $field['value'];
         $contactField->description = $field['description'];
         $contactField->save();
       }
       // Если используется ключ new, создаем навые записи
       elseif( $id == 'new' )
       {
-        foreach( $field as $newFields )
+        foreach($field as $newFields)
         {
-          foreach( $newFields as $groupId => $params )
+          foreach($newFields as $groupId => $params)
           {
-            $contactField              = new BContactField();
-            $contactField->value       = $params['value'];
+            $contactField = new BContactField();
+            $contactField->value = $params['value'];
             $contactField->description = $params['description'];
-            $contactField->group_id    = $groupId;
+            $contactField->group_id = $groupId;
             $contactField->save();
           }
         }

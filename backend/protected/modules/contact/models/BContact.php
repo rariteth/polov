@@ -5,21 +5,21 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.contact.models
- *
  * @method static BContact model(string $class = __CLASS__)
- *
  * @property integer $id
+ * @property integer $parent
  * @property integer $position
  * @property string $name
  * @property string $sysname
  * @property string $url
  * @property string $address
+ * @property string $work_time
+ * @property integer $coordinates
  * @property string $notice
  * @property string $img
  * @property string $img_big
  * @property string $map
  * @property integer $visible
- *
  * @property BContactGroup[] $contactGroups
  */
 class BContact extends BActiveRecord
@@ -29,7 +29,10 @@ class BContact extends BActiveRecord
    */
   public function behaviors()
   {
-    return array('uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img, img_big, contact_image'));
+    return [
+      'uploadBehavior' => ['class' => 'UploadBehavior', 'validAttributes' => 'img, img_big, contact_image'],
+      'childrenBehavior' => ['class' => 'backend.modules.contact.models.behaviors.BContactChildrenBehavior']
+    ];
   }
 
   /**
@@ -39,8 +42,8 @@ class BContact extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
-      array('url, name', 'length', 'max' => 255),
+      array('position, visible, parent', 'numerical', 'integerOnly' => true),
+      array('url, name, work_time, coordinates', 'length', 'max' => 255),
       array('notice, map, address', 'length', 'max' => 65535),
       array('name, sysname, url, address, notice, map', 'safe'),
 
@@ -65,12 +68,15 @@ class BContact extends BActiveRecord
   public function attributeLabels()
   {
     $labels = array(
+      'parent' => 'Родительский раздел',
       'address' => 'Адрес',
-      'notice'  => 'Примечание',
-      'img'     => 'Карта проезда (уменьшенная)',
-      'img_big' => 'Карта проезда (увеличенная)',
-      'map'     => 'Карта проезда (код)',
-      'contact_image' => 'Фото салона',
+      'notice' => 'Примечание',
+      'img' => 'Карта (уменьшенная)',
+      'img_big' => 'Карта (увеличенная)',
+      'map' => 'Карта (код)',
+      'contact_image' => 'Фото',
+      'coordinates' => 'Координаты',
+      'work_time' => 'Время работы',
     );
 
     return CMap::mergeArray(parent::attributeLabels(), $labels);

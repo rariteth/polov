@@ -10,19 +10,26 @@ class ContactController extends FController
 {
   public function actionIndex()
   {
-    $models = Contact::model()->findAllByAttributes(array('sysname' => 'contacts'));
+    $contact = Contact::model()->findByAttributes(['sysname' => 'main']);
+    $this->breadcrumbs = ['Контакты'];
 
-    $this->breadcrumbs = array('Контакты');
-
-    $this->render('index', array('models' => $models));
+    $this->render('index', [
+      'contact' => $contact,
+    ]);
   }
 
-  public function actionShop()
+  public function actionShop($url)
   {
-    $models = Contact::model()->findAllByAttributes(array('sysname' => 'contacts'));
+    /**
+     * @var Contact $model
+     */
+    $model = Contact::model()->findByUrl($url);
 
-    $this->breadcrumbs = array('Контакты');
+    $this->breadcrumbs = [
+      'Контакты' => $this->createUrl('contact/index'),
+      $model->name
+    ];
 
-    $this->render('shop', array('models' => $models));
+    $this->render('shop', array('model' => $model));
   }
 }

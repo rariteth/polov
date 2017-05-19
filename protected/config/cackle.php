@@ -1,7 +1,7 @@
 <?php
 return array(
-  'siteId' => '47194',
-  'accountApiKey' => 'YTqpwcMF5rXf8bWlr9NJ2RAlPQeEpLD6l2zL5flPQsj2rqAcK83FSdqbf0OL9zgE',
-  'siteApiKey' => 'g8l6FrShyRlUIrPnmPHSL3GTeOp4VQ9xZ6RgYgiue42YgTHS1oLuy3wUODZT5ksJ',
+  'siteId' => '52986',
+  'accountApiKey' => 'FaF6MHbjA3nqduekxz0OSdJ2meveNMmF0LiosItWKfotzOhsE7VW9FBs5sPB7ZTR',
+  'siteApiKey' => 'K771PUmlUNml0DGILEWJodwnQzingLJezagN8YPD4jDohXtpG2FFE1W8xF1s8Xu6',
   'singleSignOn' => false
 );

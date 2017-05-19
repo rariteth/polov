@@ -9,5 +9,6 @@
 class ContactModule extends BModule
 {
   public $defaultController = 'BContact';
+
   public $name = 'Контакты';
 }

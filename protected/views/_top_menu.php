@@ -43,6 +43,7 @@
         </div>
       <?php }?>
 
+      <?php /*
       <div class="mobile-menu--socials-caption">Присоединяйтесь:</div>
       <div class="mobile-menu--socials">
         <a href="" target="_blank" class="sm-fb"></a>
@@ -52,6 +53,7 @@
         <a href="" target="_blank" class="sm-gplus"></a>
         <a href="" target="_blank" class="sm-twit"></a>
       </div>
+      */ ?>
     </div>
   </div>
 

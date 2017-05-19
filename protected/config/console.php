@@ -73,6 +73,7 @@ $config['commandMap'] = array(
   'cackle' => array(
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
+  'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
 );
 
 return $config;

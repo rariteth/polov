@@ -35,3 +35,18 @@
 
   и т. д.
   .....
+
+8) Регистрируем консольную команду в protected/config/console.php
+
+    Добавляем путь к коммаде в $config['commandMap']
+
+    $config['commandMap'] = array(
+      ....
+
+      'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
+
+      ....
+    );
+
+    команда обновления icml файла:
+    protected/yiic reatalcrm refreshIcml

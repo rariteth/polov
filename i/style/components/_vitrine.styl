@@ -145,7 +145,8 @@ product-buy-btn-prototype() {
   }
 
   &.avail-not {
-    bordered-btn(3px, $black);
+    /* bordered-btn(3px, $black); */
+    border-bottom: 1px dashed rgba(63,63,63,0.5)
   }
 }
 
@@ -436,13 +437,14 @@ product-fav-btn-prototype() {
     @extend .h38btn;
     font-size: 1.3rem;
 
-    /* &:not(.avail-not) { */
+    &:not(.avail-not) {
       width: 120px;
-    /* } */
+    }
 
     &.avail-not {
       /* padding: 0 20px; */
       font-size: 1.2rem;
+      line-height: 1.2;
     }
   }
 
@@ -900,14 +902,15 @@ product-fav-btn-prototype() {
     @extend .h50btn;
     font-size: 1.8rem;
 
-    /* &:not(.avail-not) { */
+    &:not(.avail-not) {
       width: 157px;
-    /* } */
+    }
 
     &.avail-not {
       /* padding: 0 20px; */
       font-weight: $light;
       font-size: 1.6rem;
+      line-height: 1.2;
     }
   }
 

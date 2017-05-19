@@ -18,14 +18,14 @@
       </dl>
     <?php }?>
 
-    <?php if( PriceHelper::isNotEmpty($model->rating) ) {?>
+    <?php /*if( PriceHelper::isNotEmpty($model->rating) ) {?>
       <dl class="param">
         <dt class="product--param-name">Рейтинги пользователей</dt>
         <dd class="product--param-value">
           <div class="product--rating"><?php echo $model->rating;?></div>
         </dd>
       </dl>
-    <?php }?>
+    <?php }*/?>
 
     <?php if( $region = WineHelper::getParameterRegion($model) ) {?>
       <dl class="param">

@@ -37,14 +37,14 @@
       <?php }?>
     </div>
     <div class="product--params">
-      <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
+      <?php /*if( PriceHelper::isNotEmpty($data->rating) ) {?>
         <dl class="param">
           <dt class="product--param-name">Рейтинги пользователей</dt>
           <dd class="product--param-value">
             <div class="product--rating"><?php echo $data->rating;?></div>
           </dd>
         </dl>
-      <?php }?>
+      <?php }*/?>
 
       <?php $this->renderPartial('_choose_volume', $_data_);?>
 

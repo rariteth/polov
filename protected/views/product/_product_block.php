@@ -10,9 +10,9 @@
   <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
     <div class="product--availability avail-order">Под заказ</div>
   <?php } else { ?>
-    <?php if( PriceHelper::isNotEmpty($data->rating) ) {?>
+    <?php /*if( PriceHelper::isNotEmpty($data->rating) ) {?>
       <div class="product--rating"><?php echo $data->rating;?></div>
-    <?php } ?>
+    <?php }*/ ?>
   <?php } ?>
 
   <?php if( $data->getArticul() ) {?>

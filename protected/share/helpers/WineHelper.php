@@ -9,6 +9,8 @@ class WineHelper
 {
   const SUGAR_PARAMETER_KEY = 'sugar';
 
+  const GRAPES_PARAMETER_KEY = 'grapes';
+
   private static $ratingList;
 
   public static function getBasketSumWithoutDiscount()

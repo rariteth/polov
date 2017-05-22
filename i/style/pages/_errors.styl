@@ -1,21 +1,157 @@
 
 /*   -=========== Errors ===========-   */
-
+.error-img {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  max-width: 100%;
+}
 .error-page {
-
-  &.error-404 {
-
+  #structure {
+    height: 100%;
+    display: block;
+    padding: 1px 0;
+    box-sizing: border-box;
+    padding-bottom: 130px;
   }
-
   .error-text {
-
+    width: 100%;
+    max-width: 1177px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    margin: auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    &-smm {
+      height: 110px;
+      width: 100%;
+      bottom: 0;
+      padding: 43px 0 0 0;
+      text-align: center;
+      position: absolute;
+      background-color: #30302f;
+      box-sizing: border-box;
+      a {
+        height: 23px;
+        margin: 0 22px;
+        display: inline-block;
+        text-decoration: none;
+        background-repeat: no-repeat;
+        background-image: url('../i/error-note-smm.png');
+      }
+      .smm-icon {
+        &-1 {
+          width: 12px;
+          background-position: 0 0;
+        }
+        &-2 {
+          width: 16px;
+          background-position: -63px 0;
+        }
+        &-3 {
+          width: 19px;
+          background-position: -121px 0;
+        }
+        &-4 {
+          width: 13px;
+          background-position: -187px 0;
+        }
+        &-5 {
+          width: 23px;
+          background-position: -249px 0;
+        }
+        &-6 {
+          width: 25px;
+          background-position: -317px 0;
+        }
+      }
+    }
   }
 
   .error-code {
-
+    font-size: 11rem;
+    line-height: 120%;
+    text-transform: uppercase;
+    &-shadow {
+      float: right;
+      padding-left: 35px;
+      background: url('/i/shadow-404.png') no-repeat 0 50%;
+    }
   }
 
   .error-note {
-
+    font-size: 1.4rem;
+    line-height: 1.8;
+    max-width: 270px;
+    padding: 0 0 0 11px;
+    &-but {
+      width: 148px;
+      display: block;
+      text-decoration: none;
+      font-size: 1.4rem;
+      line-height: 33px;
+      border: 3px solid #e3d9c8;
+      box-sizing: border-box;
+      margin: 19px 0 0 0;
+      padding: 0 0 0 33px;
+      background: url('/i/erroe-note-arrow.png') no-repeat 12px 50%;
+    }
+  }
+  @media all and (max-height: 764px) {
+    &.error-404 {
+      background-position: 61% 0;
+    }
+  }
+  @media all and (max-width: 1148px) {
+    .error-code {
+      font-size: 7rem;
+    }
+    .error-text {
+      height: 208px;
+    }
+    .error-code-shadow {
+      background-size: 100% auto;
+    }
+  }
+  @media all and (max-width: 1000px) {
+    .error-img,
+    .error-text {
+      position: static;
+    }
+    .error-text {
+      height: auto;
+    }
+    .error-code {
+      font-size: 5rem;
+    }
+    .error-img {
+      margin: 0;
+      width: 50%;
+      display: block;
+      margin: 0 auto;
+    }
+    .error-code-shadow {
+      font-size: 1.3em;
+      line-height: 120%;
+    }
+  }
+  @media all and (max-width: 690px) {
+    .error-note {
+      padding-left: 0;
+    }
+  }
+  @media all and (max-width: 488px) {
+    .error-code {
+      font-size: 3rem;
+    }
+  }
+  @media all and (max-width: 454px) {
+    .error-text-smm {
+      a {
+        margin: 0 11px;
+      }
+    }
   }
 }

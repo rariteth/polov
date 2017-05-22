@@ -61,11 +61,13 @@ class SearchController extends FController
     $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
       "SELECT product_id, MATCH (name) AGAINST (:query IN BOOLEAN MODE) AS score FROM {{fulltext_search}}
       WHERE MATCH (name) AGAINST (:query IN BOOLEAN MODE) > 0
-      ORDER BY score DESC LIMIT ".$limit, array(':query' => $query));
+      ORDER BY score DESC", array(':query' => $query));
     $ids = $command->queryColumn();
 
     $criteria = new CDbCriteria();
     $criteria->order = 'dump DESC';
+    $criteria->limit = $limit;
+
     if( !empty($ids) )
       $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
 

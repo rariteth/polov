@@ -55,7 +55,7 @@ class SearchIndexIterator extends AbstractSqlIterator
   protected function getParameterIdList()
   {
     $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.key', [WineHelper::SUGAR_PARAMETER_KEY]);
+    $criteria->addInCondition('t.key', [WineHelper::SUGAR_PARAMETER_KEY, WineHelper::GRAPES_PARAMETER_KEY]);
 
     return array_keys($this->daoParameter->getParametersNameByCriteria($criteria, false, 'id'));
   }

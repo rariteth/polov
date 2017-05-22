@@ -19,6 +19,7 @@
 
     <div class="service-menu">
       <ul>
+        <li class="search-item"><a href="<?php echo $this->createUrl('search/index')?>">Поиск по сайту</a></li>
         <li class="blog-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'blog'])?>">Блог</a></li>
         <li class="info-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy'])?>">Как купить?</a></li>
         <li class="clients-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'clients'])?>">Покупателям</a></li>
@@ -42,6 +43,7 @@
         </div>
       <?php }?>
 
+      <?php /*
       <div class="mobile-menu--socials-caption">Присоединяйтесь:</div>
       <div class="mobile-menu--socials">
         <a href="" target="_blank" class="sm-fb"></a>
@@ -51,6 +53,7 @@
         <a href="" target="_blank" class="sm-gplus"></a>
         <a href="" target="_blank" class="sm-twit"></a>
       </div>
+      */ ?>
     </div>
   </div>
 

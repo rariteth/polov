@@ -80,7 +80,7 @@
         'pagination' => array(
           'pageSize' => 12,
         ))),
-      'template' => '{items}<div class="catalogue-sorting">{pager}</div>',
+      'template' => '{items}<div class="catalogue-sorting bottom-sorting">{pager}</div>',
       'itemView' => '/product/_product_block',
       'pager' => array(
         'class' => 'FLinkPager',

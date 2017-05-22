@@ -2,7 +2,9 @@
 /*   -=========== Catalogue ===========-   */
 
 .catalogue--caption {
-  margin-top: -.2em;
+  @media $not-mobile {
+    margin-top: -.2em;
+  }
 
   @media $mobile {
     text-align: center;
@@ -147,7 +149,9 @@
   } */
 
   @media $mobile {
-    display: none;
+    &:not(.bottom-sorting) {
+      display: none;
+    }
   }
 
   .catalogue + & {

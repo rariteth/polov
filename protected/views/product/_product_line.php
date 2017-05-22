@@ -48,6 +48,19 @@
 
       <?php $this->renderPartial('_choose_volume', $_data_);?>
 
+      <?php if( $ratingCritics = WineHelper::getRatingCritics($data) ) {?>
+        <dl class="param">
+          <dt class="product--param-name">Рейтинги критиков</dt>
+          <dd class="product--param-value">
+            <div class="product--tags">
+              <?php foreach($ratingCritics as $ratingCritic) {?>
+                <?php WineHelper::renderRatingCritics($ratingCritic)?>
+              <?php }?>
+            </div>
+          </dd>
+        </dl>
+      <?php }?>
+
       <?php if( $data->volume ) {?>
         <dl class="param">
           <dt class="product--param-name">Объем:</dt>

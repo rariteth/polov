@@ -9,6 +9,8 @@ class WineHelper
 {
   const SUGAR_PARAMETER_KEY = 'sugar';
 
+  private static $ratingList;
+
   public static function getBasketSumWithoutDiscount()
   {
     /**
@@ -48,10 +50,37 @@ class WineHelper
     if( $ratingParameter = $product->getParameterByKey('rating') )
     {
       foreach($ratingParameter->values as $value)
-        $rating[] = strtr($value, ['_' => ' ']);
+      {
+        if( !preg_match('/([\w\-]+)_(.+)/', $value, $matches) )
+          continue;
+
+        $ratingId = Arr::get(self::getRatingList(), $matches[1], '');
+        $rating[] = [
+          'name' => $matches[1],
+          'value' => $matches[2],
+          'url' => !empty($ratingId) ? Yii::app()->createUrl('product/ratingHint', ['id' => $ratingId]) : ''
+        ];
+      }
     }
 
     return $rating;
+  }
+
+  public static function renderRatingCritics(array $data)
+  {
+    $url = '';
+    $text = $data['name'].' '.$data['value'];
+    $htmlOptions = ['class' => 'tag'];
+
+    if( !empty($data['url']) )
+    {
+      $url = '#tags-popup';
+      $htmlOptions['data-ajax-url'] = $data['url'];
+      $htmlOptions['data-ajax-params'] = '';
+      $htmlOptions['class'] = 'tag js-ajax-overlay';
+    }
+
+    echo CHtml::link($text, $url, $htmlOptions);
   }
 
   /**
@@ -247,5 +276,15 @@ class WineHelper
     $menu .= '</ul></li>';
 
     return $menu;
+  }
+
+  private static function getRatingList()
+  {
+    if( is_null(self::$ratingList) )
+    {
+      self::$ratingList = Rating::listData('sysname', 'id');
+    }
+
+    return self::$ratingList;
   }
 }

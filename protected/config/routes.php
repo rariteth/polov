@@ -112,6 +112,8 @@ return array(
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => '<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
 
+  'productRatingHint' => array('product/ratingHint', 'pattern' => 'rating_hint/<id:[\w\-]+>'),
+
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),

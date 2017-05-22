@@ -186,6 +186,14 @@ class ProductController extends FController
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
   }
 
+  public function actionRatingHint($id)
+  {
+    if( !($rating = Rating::model()->findByPk($id)) || !Yii::app()->request->isAjaxRequest )
+      throw new Http404Exception();
+
+    $this->renderPartial('/product/_rating_hint', ['rating' => $rating]);
+  }
+
   public function getShowCase($sectionId)
   {
     /**

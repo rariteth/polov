@@ -27,14 +27,14 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
-      'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
-      'popular_up' => 'dump DESC, hit DESC, IF(price=0, 1, 0), price ASC',
-      'price_up' => 'dump DESC, IF(price=0, 1, 0), price ASC',
-      'price_down' => 'dump DESC, IF(price=0, 1, 0), price DESC',
+      'default' => 'warehouse_amount, IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
+      'popular_up' => 'warehouse_amount DESC, hit DESC, IF(price=0, 1, 0), price ASC',
+      'price_up' => 'warehouse_amount DESC, IF(price=0, 1, 0), price ASC',
+      'price_down' => 'warehouse_amount DESC, IF(price=0, 1, 0), price DESC',
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
-      'available_up' => 'dump DESC',
-      'available_down' => 'dump ASC',
+      'available_up' => 'warehouse_amount DESC',
+      'available_down' => 'warehouse_amount ASC',
     ];
     $productList->assignmentFields = ['section', 'type', 'category', 'year', 'country', 'region', 'district'];
     $productList->relations = ['volume'];

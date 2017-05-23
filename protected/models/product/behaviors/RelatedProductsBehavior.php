@@ -52,16 +52,20 @@ class RelatedProductsBehavior extends AssociationBehavior
    * Возвращает продукты, ближайшие по цене к данному
    *
    * @param int $limit
+   * @param string $order
    *
    * @return FActiveDataProvider
    */
-  public function getSimilarProducts($limit = 5)
+  public function getSimilarProducts($limit = 5, $order = 't.dump DESC')
   {
     if( $this->owner->isNewRecord )
       return false;
 
+    $orderList = ['ABS(price - '.$this->owner->getPrice().')'];
+    $orderList[] = $order;
+
     $criteria = new CDbCriteria();
-    $criteria->order = 'ABS(price - '.$this->owner->getPrice().'), t.dump DESC';
+    $criteria->order = implode(', ', $orderList);
     $criteria->limit = $limit;
 
     if( isset($this->owner->section) )

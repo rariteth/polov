@@ -64,10 +64,11 @@ class ProductFilterBehavior extends SBehavior
       [0, 499],
       [500, 999],
       [1000, 1499],
-      [1500, 2999],
+      [1500, 1999],
+      [2000, 2999],
       [3000, 4999],
-      [5000, 14999],
-      [15000, FilterElementUrlRange::MAX_RANGE],
+      [5000, 9999],
+      [10000, FilterElementUrlRange::MAX_RANGE],
     ]);
     $this->filter->addElement($price);
 

@@ -72,7 +72,6 @@ class ProductListFactory
     return $this->createProductListForProductController($criteria, false, false, true, false);
   }
 
-
   /**
    * @param CEvent $event
    */

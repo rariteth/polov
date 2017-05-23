@@ -65,7 +65,7 @@ class SearchController extends FController
     $ids = $command->queryColumn();
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'dump DESC';
+    $criteria->order = 'warehouse_amount DESC';
     $criteria->limit = $limit;
 
     if( !empty($ids) )

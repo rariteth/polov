@@ -222,11 +222,11 @@ class WineHelper
 
   public static function getVineSubmenu($typeMenu = [], $priceMenu = [], $sugarMenu = [], $eventsMenu = [])
   {
-    $menu = '<div class="dropdown-wrapper">
-        <ul class="dropdown double-dropdown">';
+    $menu = '<div class="dropdown-wrapper"><ul class="dropdown double-dropdown">';
 
-    $menu .= '<li class="menu--filters column-group-menu"><ul>
-              <li class="menu--column"><ul>';
+    $menu .= '<li class="menu--filters column-group-menu"><ul>';
+
+    $menu .= '<li class="menu--column"><ul>';
     $menu .= self::createSubmenuColor('Цвет', $typeMenu);
     $menu .= self::createSubmenu('Содержание сахара', $sugarMenu);
     $menu .= '</ul></li>';
@@ -234,15 +234,13 @@ class WineHelper
     $menu .= '<li class="menu--column"><ul>';
     $menu .= self::createSubmenu('Цена', $priceMenu);
     $menu .= self::createSubmenu('По событиям', $eventsMenu);
-    $menu .= '
-                </ul>
-              </li>
-            </ul>
-          </li>
+    $menu .= '</ul></li>';
 
-          <li class="menu--body column-group-menu">
-            <ul>
-              <li class="menu--column">
+    $menu .= '</ul></li>';
+
+    $menu .= '<li class="menu--body column-group-menu"><ul>';
+
+    /*    $menu .= '<li class="menu--column">
                 <ul>
                   <li class="menu--group countries-group">
                     <a href="#" class="menu-group--caption">Страны</a>
@@ -259,9 +257,9 @@ class WineHelper
                     </ul>
                   </li>
                 </ul>
-              </li>
+              </li>';
 
-              <li class="menu--column">
+    $menu .= '<li class="menu--column">
                 <ul>
                   <li class="menu--group">
                     <a href="#" class="menu-group--caption">Популярное вино</a>
@@ -284,15 +282,12 @@ class WineHelper
                     </ul>
                   </li>
                 </ul>
-              </li>';
+              </li>';*/
 
     $menu .= Yii::app()->controller->renderPartial('/_wine_day_menu', null, true);
 
-    $menu .= '
-            </ul>
-          </li>
-        </ul>
-      </div>';
+    $menu .= '</ul></li>';
+    $menu .= '</ul></div>';
 
     return $menu;
   }

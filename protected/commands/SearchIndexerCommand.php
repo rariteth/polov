@@ -106,7 +106,7 @@ class SearchIndexerCommand extends LoggingCommand
 
       $criteria = new CDbCriteria();
       $criteria->compare('id', $data['id']);
-      $name = $data['name'].implode(' ', $data['parameters']);
+      $name = $data['name'].' '.implode(' ', $data['parameters']);
       $command = $this->builder->createUpdateCommand(self::FULLTEXT_SEARCH_TABLE, ['name' => $name], $criteria);
       $command->execute();
     }

@@ -63,9 +63,11 @@
           <?php } ?>
         </div>
 
-        <div class="footer--mail">
-          <a href="mailto:kupim@vamvino.com">kupim@vamvino.com</a>
-        </div>
+        <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
+          <div class="footer--mail">
+            <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
+          </div>
+        <?php } ?>
       </div>
     </div>
   </div>
@@ -84,11 +86,14 @@
         <?php echo $this->getCopyright('copyright');?>
       </div>
 
+
       <div class="footer--pay">
+        <?php /*
         <a href="#"><img src="/i/pay-visa.png" alt="" /></a>
         <a href="#"><img src="/i/pay-mastercard.png" alt="" /></a>
         <a href="#"><img src="/i/pay-maestro.png" alt="" /></a>
         <a href="#"><img src="/i/pay-paypal.png" alt="" /></a>
+        */?>
       </div>
     </div>
   </div>

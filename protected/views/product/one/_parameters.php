@@ -27,11 +27,11 @@
       </dl>
     <?php }*/?>
 
-    <?php if( $region = WineHelper::getParameterRegion($model) ) {?>
+    <?php if( $regionUrl = WineHelper::getRegionUrl($model) ) {?>
       <dl class="param">
         <dt class="product--param-name">Регион:</dt>
         <dd class="product--param-value">
-          <?php echo $region;?>
+          <?php echo $regionUrl;?>
         </dd>
       </dl>
     <?php }?>
@@ -49,7 +49,7 @@
         <dl class="param">
           <dt class="product--param-name">Цвет:</dt>
           <dd class="product--param-value">
-            <?php echo $model->type->name;?>
+            <a href="<?php echo $this->createUrl('product/type', ['type' => $model->type->url]);?>"><?php echo $model->type->name;?></a>
           </dd>
         </dl>
       <?php }?>
@@ -58,16 +58,7 @@
         <dl class="param">
           <dt class="product--param-name">Объем:</dt>
           <dd class="product--param-value">
-            <?php echo $model->volume->name;?>
-          </dd>
-        </dl>
-      <?php }?>
-
-      <?php if( $model->type ) {?>
-        <dl class="param">
-          <dt class="product--param-name">Цвет:</dt>
-          <dd class="product--param-value">
-            <?php echo $model->type->name;?>
+            <a href="<?php echo WineHelper::createFilterUrl($model, $model->volume);?>"><?php echo $model->volume->name;?></a>
           </dd>
         </dl>
       <?php }?>
@@ -76,7 +67,7 @@
       <dl class="param">
         <dt class="product--param-name"><?php echo $parameter->name;?>:</dt>
         <dd class="product--param-value">
-          <?php echo $parameter->value;?>
+          <?php echo WineHelper::createFilterParamUrl($model, $parameter);?>
         </dd>
       </dl>
     <?php }?>

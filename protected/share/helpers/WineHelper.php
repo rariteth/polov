@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+Yii::import('frontend.share.components.dao.DaoParameter');
+
 class WineHelper
 {
   const SUGAR_PARAMETER_KEY = 'sugar';
@@ -12,6 +14,40 @@ class WineHelper
   const GRAPES_PARAMETER_KEY = 'grapes';
 
   private static $ratingList;
+
+  public static function createFilterParamUrl(Product $product, ProductParameterName $param)
+  {
+    if( !($param instanceof ProductParameterName) )
+      throw new RuntimeException('WineHelper::createFilterParamUrl используется только для ProductParameterName');
+
+    if( !$param->selection )
+      return $param->value;
+
+    $request = Yii::app()->request;
+    $route = Yii::app()->createUrl('product/section', ['section' => $product->section->url]);
+
+    $urls = [];
+    foreach($param->getValues() as $value)
+    {
+      $urls[] = CHtml::link($value->name, $request->getFilterUrl([$param->id => $value->id], $route));
+    }
+
+    return implode(', ', $urls);
+  }
+
+  public static function createFilterUrl(Product $product, $param)
+  {
+    if( $param instanceof ProductParameterName )
+      throw new RuntimeException('Для ProductParameterName нужно использовать WineHelper::createFilterParamUrl');
+
+    /**
+     * @var FilterHttpRequest $request
+     */
+    $request = Yii::app()->request;
+    $route = Yii::app()->createUrl('product/section', ['section' => $product->section->url]);
+
+    return $request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $route);
+  }
 
   public static function getBasketSumWithoutDiscount()
   {
@@ -29,20 +65,29 @@ class WineHelper
     return $sum;
   }
 
-  public static function getParameterRegion(Product $product)
+  public static function getRegionUrl(Product $product)
+  {
+    $region = array_map(function($element) use ($product) {
+      return CHtml::link($element->name, WineHelper::createFilterUrl($product, $element));
+    }, self::getRegionList($product));
+
+    return implode(', ', $region);
+  }
+
+  public static function getRegionList(Product $product)
   {
     $region = [];
 
     if( !empty($product->country) )
-      $region[] = $product->country->name;
+      $region[] = $product->country;
 
     if( !empty($product->region) )
-      $region[] = $product->region->name;
+      $region[] = $product->region;
 
     if( !empty($product->district) )
-      $region[] = $product->district->name;
+      $region[] = $product->district;
 
-    return implode(', ', $region);
+    return $region;
   }
 
   public static function getRatingCritics(Product $product)

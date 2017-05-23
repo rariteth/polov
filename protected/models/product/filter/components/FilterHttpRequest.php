@@ -47,9 +47,11 @@ class FilterHttpRequest extends CHttpRequest
     return $this->getHostInfo().$url;
   }
 
-  public function getFilterUrl($params)
+  public function getFilterUrl($params, $alternativeRoute = null)
   {
-    return $this->urlCoder->encode(Yii::app()->controller->getCurrentUrl(), $this->filterKey, $params);
+    $route = empty($alternativeRoute) ? Yii::app()->controller->getCurrentUrl() : $alternativeRoute;
+
+    return $this->urlCoder->encode($route, $this->filterKey, $params);
   }
 
   public function getUrlParams()

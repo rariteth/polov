@@ -49,29 +49,23 @@ class WineHelper
     return $request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $route);
   }
 
-  public static function getBasketSumWithoutDiscount()
-  {
-    /**
-     * @var \argilla\basket\traits\PriceTrait $item
-     */
-
-    $sum = 0;
-    foreach(Yii::app()->controller->basket->collection as $item)
-    {
-      $price = $item->hasDiscount() ? $item->getPriceOld() : $item->getPrice();
-      $sum += $price * $item->collectionAmount;
-    }
-
-    return $sum;
-  }
-
   public static function getRegionUrl(Product $product)
   {
-    $region = array_map(function($element) use ($product) {
-      return CHtml::link($element->name, WineHelper::createFilterUrl($product, $element));
-    }, self::getRegionList($product));
+    /**
+     * @var FilterHttpRequest $request
+     */
+    $request = Yii::app()->request;
+    $route = Yii::app()->createUrl('product/section', ['section' => $product->section->url]);
 
-    return implode(', ', $region);
+    $urls = [];
+    $urlParamsList = [];
+    foreach(self::getRegionList($product) as $element)
+    {
+      $urlParamsList[AssignmentHelper::modelToField(get_class($element))] = $element->id;
+      $urls[] = CHtml::link($element->name, $request->getFilterUrl($urlParamsList, $route));
+    }
+
+    return implode(', ', $urls);
   }
 
   public static function getRegionList(Product $product)
@@ -88,6 +82,22 @@ class WineHelper
       $region[] = $product->district;
 
     return $region;
+  }
+
+  public static function getBasketSumWithoutDiscount()
+  {
+    /**
+     * @var \argilla\basket\traits\PriceTrait $item
+     */
+
+    $sum = 0;
+    foreach(Yii::app()->controller->basket->collection as $item)
+    {
+      $price = $item->hasDiscount() ? $item->getPriceOld() : $item->getPrice();
+      $sum += $price * $item->collectionAmount;
+    }
+
+    return $sum;
   }
 
   public static function getRatingCritics(Product $product)

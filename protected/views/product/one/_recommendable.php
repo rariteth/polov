@@ -10,7 +10,7 @@
  */
 ?>
 <div class="recommend-section">
-  <div class="h2 bb uppercase m10 text-center">Так же рекомендуем</div>
+  <div class="h2 bb uppercase m10 text-center">Лидер продаж</div>
 
   <div class="text-center m20">
     <div class="select-container">

@@ -41,7 +41,7 @@
 
   <div class="product--actions">
     <?php if( $data->recommendable ) { ?>
-      <span class="icon leader">Рекомендуем</span>
+      <span class="icon leader">Лидер продаж</span>
     <?php } ?>
     <?php if( $data->novelty ) { ?>
       <span class="icon new">Новинка</span>

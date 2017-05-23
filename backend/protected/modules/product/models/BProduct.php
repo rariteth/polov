@@ -221,7 +221,7 @@ class BProduct extends BActiveRecord
       'model' => 'Модель',
       'videos' => 'Видео',
       'volume_id' => 'Объем',
-      'recommendable' => 'Рекомендуем',
+      'recommendable' => 'Лидер продаж',
       'alt_name' => 'Алт. заголовок',
       'quick_delivery' => 'Срочная доставка'
     ));

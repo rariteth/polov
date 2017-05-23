@@ -20,7 +20,7 @@
 
     <div class="product--actions">
       <?php if( $model->recommendable ) { ?>
-        <span class="icon leader">Рекомендуем</span>
+        <span class="icon leader">Лидер продаж</span>
       <?php } ?>
       <?php if( $model->novelty ) { ?>
         <span class="icon new">Новинка</span>

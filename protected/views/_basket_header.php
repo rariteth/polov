@@ -16,9 +16,7 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
     $('#js-wrapper-basket-header').addInCollection(image);
   }
 "));?>
-
 <?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
-
 <div id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>
     <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket-link js-animate">

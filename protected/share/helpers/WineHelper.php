@@ -65,7 +65,7 @@ class WineHelper
       $urls[] = CHtml::link($element->name, $request->getFilterUrl($urlParamsList, $route));
     }
 
-    return implode(', ', $urls);
+    return implode('<span class="product--param-separator">,</span> ', $urls);
   }
 
   public static function getRegionList(Product $product)

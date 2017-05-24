@@ -198,19 +198,39 @@ body {
 
 .header--phones {
   font-size: 1.7rem;
+  line-height: 1;
   font-weight: bold;
   padding-left: 32px;
   background: url(/i/phone-icon.svg) no-repeat 0 50% / 24px auto;
+
+  a {
+    display: inline-block;
+    line-height: 1.1;
+  }
+
+  @media $desktop {
+    margin-bottom: 5px;
+  }
 
   @media $small-mobile {
     font-size: 0;
     padding-left: 0;
     width: 42px;
     background-position: 60% 50%;
+    height: $mobile-header-height;
+    line-height: $mobile-header-height;
 
-    a {
+    > a {
       display: block;
       height: 100%;
+
+      &:not(:first-child) {
+        display: none;
+      }
+    }
+
+    > br {
+      display: none;
     }
 
     &.is-active {
@@ -457,9 +477,10 @@ a.header--basket-link {
 .footer--phones {
   font-size: 2rem;
   font-weight: bold;
-  line-height: 2;
+  line-height: 1.2;
   padding-left: 38px;
   position: relative;
+  margin-bottom: 5px;
 
   &:before {
     content: '';

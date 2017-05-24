@@ -29,7 +29,7 @@
             <?php foreach(ViewHelper::phones() as $phone) {?>
               <a href="tel:<?php echo $phone->getClearPhone();?>">
                 <?php echo $phone->value.$phone->description;?>
-              </a>
+              </a><br>
             <?php } ?>
           </div>
         <?php } ?>
@@ -86,14 +86,11 @@
         <?php echo $this->getCopyright('copyright');?>
       </div>
 
-
       <div class="footer--pay">
-        <?php /*
-        <a href="#"><img src="/i/pay-visa.png" alt="" /></a>
-        <a href="#"><img src="/i/pay-mastercard.png" alt="" /></a>
-        <a href="#"><img src="/i/pay-maestro.png" alt="" /></a>
-        <a href="#"><img src="/i/pay-paypal.png" alt="" /></a>
-        */?>
+        <img src="/i/pay-visa.png" alt="" />
+        <img src="/i/pay-mastercard.png" alt="" />
+        <img src="/i/pay-maestro.png" alt="" />
+        <img src="/i/pay-paypal.png" alt="" />
       </div>
     </div>
   </div>

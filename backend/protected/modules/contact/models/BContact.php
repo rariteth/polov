@@ -19,6 +19,7 @@
  * @property string $img
  * @property string $img_big
  * @property string $map
+ * @property string $mobile_map
  * @property integer $visible
  * @property BContactGroup[] $contactGroups
  */
@@ -44,7 +45,7 @@ class BContact extends BActiveRecord
       array('name', 'required'),
       array('position, visible, parent', 'numerical', 'integerOnly' => true),
       array('url, name, work_time, coordinates', 'length', 'max' => 255),
-      array('notice, map, address', 'length', 'max' => 65535),
+      array('notice, map, mobile_map, address', 'length', 'max' => 65535),
       array('name, sysname, url, address, notice, map', 'safe'),
 
       array('name, sysname, url, visible', 'safe', 'on' => 'search'),
@@ -74,6 +75,7 @@ class BContact extends BActiveRecord
       'img' => 'Карта (уменьшенная)',
       'img_big' => 'Карта (увеличенная)',
       'map' => 'Карта (код)',
+      'mobile_map' => 'Карта для мобильного (код)',
       'contact_image' => 'Фото',
       'coordinates' => 'Координаты',
       'work_time' => 'Время работы',

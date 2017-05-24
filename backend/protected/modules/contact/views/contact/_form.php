@@ -42,6 +42,8 @@ echo $form->renderRequire();
 
   <?php echo $form->textareaRow($model, 'map'); ?>
 
+  <?php echo $form->textareaRow($model, 'mobile_map'); ?>
+
   <?php echo $form->uploadRow($model, 'contact_image'); ?>
 
   <?php $this->renderPartial('_content_groups', $_data_)?>

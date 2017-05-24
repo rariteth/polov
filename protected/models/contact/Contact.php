@@ -19,6 +19,7 @@
  * @property string $img
  * @property string $img_big
  * @property string $map
+ * @property string $mobile_map
  * @property integer $visible
  *
  * @property ContactGroup[] $groups
@@ -117,30 +118,18 @@ class Contact extends FActiveRecord
     return $this->children;
   }
 
+  public function getJsonMarker()
+  {
+    return json_encode([$this->markersData($this)]);
+  }
+
   public function getJsonMarkers()
   {
     $dataShops = [];
 
     foreach($this->getChildren() as $shop)
     {
-      $dataShops[] = [
-        'id' => $shop->id,
-        'dealer_id' => $shop->id,
-        'city_id' => 'city-'.$this->id,
-        'href' => Yii::app()->createUrl('contact/shop', ['url' => $shop->url]),
-        'url' => $shop->name,
-        'email' => Arr::reset($shop->getFields('emails')),
-        'city' => $this->name,
-        'address' => CHtml::tag('p', ['class' => 'address-icon'], $shop->address),
-        'coordinates' => explode(',', $shop->coordinates),
-        'phone' => implode('', array_map(function(ContactField $field) {return CHtml::tag('p', ['class' => 'phone-icon'], $field->value);}, $shop->getFields('phones'))),
-        'dealer' => [
-          'name' => $shop->name,
-          'img' => ''
-        ],
-        'position' => '',
-        'city_position' => ''
-      ];
+      $dataShops[] = $this->markersData($shop);
     }
 
     return json_encode($dataShops);
@@ -155,5 +144,27 @@ class Contact extends FActiveRecord
       $this->imageBig = new FSingleImage($this->img_big, 'contact');
 
     parent::afterFind();
+  }
+
+  protected function markersData(Contact $shop)
+  {
+    return [
+      'id' => $shop->id,
+      'dealer_id' => $shop->id,
+      'city_id' => 'city-'.$this->id,
+      'href' => Yii::app()->createUrl('contact/shop', ['url' => $shop->url]),
+      'url' => $shop->name,
+      'email' => Arr::reset($shop->getFields('emails')),
+      'city' => $this->name,
+      'address' => CHtml::tag('p', ['class' => 'address-icon'], $shop->address),
+      'coordinates' => explode(',', $shop->coordinates),
+      'phone' => implode('', array_map(function(ContactField $field) {return CHtml::tag('p', ['class' => 'phone-icon'], $field->value);}, $shop->getFields('phones'))),
+      'dealer' => [
+        'name' => $shop->name,
+        'img' => ''
+      ],
+      'position' => '',
+      'city_position' => ''
+    ];
   }
 }

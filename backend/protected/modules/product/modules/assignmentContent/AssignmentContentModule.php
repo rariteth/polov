@@ -14,6 +14,7 @@ class AssignmentContentModule extends ProductModule
   public $defaultController = 'BAssignmentContent';
 
   public static $locations = array(
-    'sizes' => 'Таблица размеров',
+    'catalogLeft' => 'Развонные (слева)',
+    'card' => 'Катроска товара',
   );
 }

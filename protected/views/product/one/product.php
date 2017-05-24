@@ -152,29 +152,10 @@
 
   </div>
 
-  <div class="somelier-section js-mobile-spoiler is-collapsed">
-    <div class="js-mobile-spoiler-anchor only-mobile">Сомелье</div>
-    <div class="inner js-mobile-spoiler-body">
-      <div class="somelier--image">
-        <img src="/f/images/somelier-card.jpg" alt="" />
-        <?php /*
-        <div class="somelier--name">
-          Татьяна Гуназова
-          <div>сомелье</div>
-        </div>
-        */ ?>
-      </div>
-      <div class="somelier--content">
-        <div class="somelier--text">
-          Знакомьтесь, это наш специалист по<br>
-          винам. Отлично разбирается в винах<br>
-          и поможет Вам сделать покупку.
-          <span class="bb">Звоните!</span>
-        </div>
-        <div class="somelier--phone">8 (800) 684-80-80</div>
-      </div>
-    </div>
-  </div>
+  <?php if( $content = $this->assignmentContent->getAssignmentText('catalogLeft', $this->getCurrentSection()) ) {?>
+    <?php echo $content;?>
+  <?php }?>
+
 
   <div class="wrapper wide responses-double-section">
     <?php /*

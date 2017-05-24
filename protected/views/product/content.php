@@ -19,30 +19,13 @@
         <div class="mobile-filters-close js-close-popup only-small-handheld"></div>
 
         <div class="filters-border">
-
           <?php // $this->renderPartial('_menu', $_data_)?>
           <?php $this->renderPartial('filter/_filters', $_data_);?>
-
         </div>
 
-        <div class="somelier not-small-handheld">
-          <div class="somelier--image">
-            <img src="/f/images/somelier.jpg" alt="" />
-            <?php /*
-            <div class="somelier--name">
-              Татьяна Гуназова
-              <div>сомелье</div>
-            </div>
-            */ ?>
-          </div>
-          <div class="somelier--text">
-            Знакомьтесь, это наш специалист по<br>
-            винам. Отлично разбирается в винах<br>
-            и поможет Вам сделать покупку.
-          </div>
-          <div class="somelier--link"><a href="#" class="js-overlay">Звоните!</a></div>
-          <div class="somelier--phone">8 (800) 684-80-80</div>
-        </div>
+        <?php if( $content = $this->assignmentContent->getAssignmentText('card', $this->getCurrentSection()) ) {?>
+          <?php echo $content;?>
+        <?php }?>
 
         <?php $this->renderPartial('_wine_day', $_data_);?>
 

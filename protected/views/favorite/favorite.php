@@ -69,7 +69,9 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
         ]]);
       ?>
     <?php } else {?>
-      В избранном нет товаров
+      <div class="m35">
+        В избранном нет товаров
+      </div>
     <?php }?>
   </div>
 </div>

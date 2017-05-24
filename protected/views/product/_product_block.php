@@ -8,7 +8,7 @@
 
 <div class="product">
   <?php if( isset($widget->skin['showRemoveFavorite']) ) {?>
-    <div class="product--availability"><?php echo $this->favorite->ui->buttonRemove($data, '[x]');?></div>
+    <?php echo $this->favorite->ui->buttonRemove($data, null, ['class' => 'favorite--remove']);?>
   <?php }?>
   <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
     <div class="product--availability avail-not">Нет в наличии</div>

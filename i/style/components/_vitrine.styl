@@ -1050,6 +1050,25 @@ product-fav-btn-prototype() {
 }
 
 
+// Favorite
+
+.favorite--remove {
+  display: block;
+  width: 30px; height: 23px;
+  border: 2px solid $beige;
+  border-bottom: none;
+  position: absolute;
+  right: 0; bottom: 100%;
+  box-sizing: border-box;
+  background: url(/i/cross-icon.png) no-repeat 50% / auto 14px;
+  transition: background-color .25s ease;
+
+  &:hover {
+    background-color: $beige;
+  }
+}
+
+
 // Menu slider
 
 .vitrine.menu-slider:not(.catalogue) {

@@ -20,13 +20,13 @@
               <?php foreach(ViewHelper::phones() as $phone) {?>
                 <a href="tel:<?php echo $phone->getClearPhone();?>" class="js-mobile-phone">
                   <?php echo $phone->value.' '.$phone->description;?>
-                </a>
+                </a><br>
               <?php }?>
               <div class="popup mobile-phones-popup" id="mobile-phones">
                 <?php foreach(ViewHelper::phones() as $phone) {?>
                   <a href="tel:<?php echo $phone->getClearPhone();?>" class="phone-item">
                     <?php echo $phone->value.' '.$phone->description;?>
-                  </a>
+                  </a><br>
                 <?php }?>
                 <div class="mobile-phones-popup--button">
                   <a href="#callback-popup" class="js-overlay js-mobile-callback-link callback-link">Перезвонить мне</a>

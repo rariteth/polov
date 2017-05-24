@@ -23,7 +23,7 @@
           <?php $this->renderPartial('filter/_filters', $_data_);?>
         </div>
 
-        <?php if( $content = $this->assignmentContent->getAssignmentText('card', $this->getCurrentSection()) ) {?>
+        <?php if( $content = $this->assignmentContent->getAssignmentText('catalogLeft', $this->getCurrentSection()) ) {?>
           <?php echo $content;?>
         <?php }?>
 

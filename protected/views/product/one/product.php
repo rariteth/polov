@@ -152,7 +152,7 @@
 
   </div>
 
-  <?php if( $content = $this->assignmentContent->getAssignmentText('catalogLeft', $this->getCurrentSection()) ) {?>
+  <?php if( $content = $this->assignmentContent->getAssignmentText('card', $model->section) ) {?>
     <?php echo $content;?>
   <?php }?>
 

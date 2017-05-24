@@ -2,11 +2,14 @@
 /**
  * @var FController $this
  * @var Product $data
+ * @var W
  */
 ?>
 
 <div class="product">
-  <div class="product--availability"><?php echo $this->favorite->ui->buttonRemove($data, '[x]');?></div>
+  <?php if( isset($widget->skin['showRemoveFavorite']) ) {?>
+    <div class="product--availability"><?php echo $this->favorite->ui->buttonRemove($data, '[x]');?></div>
+  <?php }?>
   <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
     <div class="product--availability avail-not">Нет в наличии</div>
   <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>

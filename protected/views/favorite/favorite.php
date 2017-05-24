@@ -54,17 +54,22 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
 "));?>
 <div class="search-results-wrapper no-overflow">
   <div class="wrapper wide" id="list-block">
+    <?php if( $dataProvider->totalItemCount > 0 ) {?>
       <?php $this->widget('FListView', [
         'id' => 'favorite-list',
         'itemsCssClass' => 'vitrine tile-view',
         'dataProvider' => $dataProvider,
         'template' => '{items}<div class="catalogue-sorting bottom-sorting">{pager}</div>',
         'itemView' => '/product/_product_block',
+        'skin' => ['showRemoveFavorite' => 1],
         'pager' => [
           'class' => 'FLinkPager',
           'maxButtonCount' => 5,
         ]]);
       ?>
+    <?php } else {?>
+      В избранном нет товаров
+    <?php }?>
   </div>
 </div>
 

@@ -23,8 +23,6 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span>
     </a>
   <?php } else {?>
-    <div class="header--basket-link js-animate">
       Избранное <span class="counter">(0)</span>
-    </div>
   <?php }?>
 </div>

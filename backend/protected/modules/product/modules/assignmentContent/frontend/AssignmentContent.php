@@ -18,6 +18,8 @@
  */
 class AssignmentContent extends FActiveRecord
 {
+  const ALL = 99999999;
+
   private static $locations;
 
   public function tableName()
@@ -72,8 +74,14 @@ class AssignmentContent extends FActiveRecord
     {
       if( empty($model) )
         continue;
+
       $field = $this->getFieldForClass($model);
-      $criteria->compare($field, $model->primaryKey);
+
+      if( self::ALL !== $model->primaryKey )
+      {
+        $criteria->addInCondition($field, [$model->primaryKey, self::ALL]);
+      }
+
       unset($defaultValues[$field]);
     }
 

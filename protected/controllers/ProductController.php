@@ -9,12 +9,13 @@
 Yii::import('frontend.models.product.components.HeaderManager');
 /**
  * Class ProductController
- * @property ProductAssignmentContentBehavior $assignmentContent
+ *
  * @mixin ProductTextBehavior
  * @mixin ProductFilterBehavior
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
  * @mixin PaginationBehavior
+ * @mixin AssignmentContentBehavior
  */
 class ProductController extends FController
 {
@@ -39,7 +40,8 @@ class ProductController extends FController
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
-      'assignmentContent' => 'ProductAssignmentContentBehavior',
+      'assignmentContentBehavior' => array('class' => 'backend.modules.product.modules.assignmentContent.frontend.AssignmentContentBehavior'),
+      //'assignmentContent' => 'ProductAssignmentContentBehavior',
     ));
   }
 

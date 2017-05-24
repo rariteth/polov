@@ -20,9 +20,9 @@ echo $form->renderRequire();
 
   <table class="detail-view table table-striped table-bordered">
     <tbody>
-    <?php echo $form->dropDownListDefaultRow($model, 'section_id', BProductSection::model()->listData())?>
+    <?php echo $form->dropDownListDefaultRow($model, 'section_id', Arr::mergeAssoc([BAssignmentContent::ALL => 'Все'], BProductSection::model()->listData()))?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'type_id', BProductType::model()->listData())?>
+    <?php echo $form->dropDownListDefaultRow($model, 'type_id', Arr::mergeAssoc([BAssignmentContent::ALL => 'Все'], BProductType::model()->listData()))?>
 
     <?php //echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::model()->listData())?>
 

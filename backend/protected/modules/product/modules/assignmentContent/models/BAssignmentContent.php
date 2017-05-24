@@ -22,6 +22,8 @@
  */
 class BAssignmentContent extends BActiveRecord
 {
+  const ALL = 99999999;
+
   public function tableName()
   {
     return '{{product_assignment_content}}';

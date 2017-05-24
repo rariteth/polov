@@ -21,7 +21,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'sysname'); ?>
 
-    <?php echo $form->textFieldRow($model, 'notice'); ?>
+    <?php echo $form->textAreaRow($model, 'notice'); ?>
 
   </tbody>
 </table>

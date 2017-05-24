@@ -52,6 +52,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     $('body').trigger('yiiListViewUpdated');
   }
 "));?>
+
 <div class="search-results-wrapper no-overflow">
   <div class="wrapper wide" id="list-block">
     <?php if( $dataProvider->totalItemCount > 0 ) {?>

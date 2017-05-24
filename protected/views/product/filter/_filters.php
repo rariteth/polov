@@ -14,7 +14,8 @@
     <div class="filters--group">
       <?php if( $filter->showClearButton() ) { ?>
         <div class="filters--clear-btn">
-          <?php echo $filter->render->renderClearFilterButton('Сбросить все фильтры');?>
+          <?php //echo $filter->render->renderClearFilterButton('Сбросить все фильтры');?>
+          <a href="<?php echo Yii::app()->request->getFilterUrl([])?>">Сбросить все фильтры</a>
         </div>
       <?php } ?>
 

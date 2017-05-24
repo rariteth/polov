@@ -75,12 +75,12 @@
     <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>
 
-  <?php if( $ratingCritics = WineHelper::getRatingCritics($data) ) {?>
+  <?php /*if( $ratingCritics = WineHelper::getRatingCritics($data) ) {?>
     <div class="product--tags">
       <?php foreach($ratingCritics as $ratingCritic) {?>
         <?php WineHelper::renderRatingCritics($ratingCritic)?>
       <?php }?>
     </div>
-  <?php }?>
+  <?php }*/?>
 
 </div>

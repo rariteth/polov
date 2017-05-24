@@ -4,7 +4,9 @@
  * @var Product $data
  */
 ?>
+
 <div class="product">
+  <div class="product--availability"><?php echo $this->favorite->ui->buttonRemove($data, '[x]');?></div>
   <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
     <div class="product--availability avail-not">Нет в наличии</div>
   <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
@@ -82,5 +84,4 @@
       <?php }?>
     </div>
   <?php }*/?>
-
 </div>

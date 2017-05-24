@@ -20,7 +20,8 @@ class FavoriteController extends FController
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      //$this->renderPartial('favorite', ['dataProvider' => $productList->getDataProvider()]);
+      $this->renderPartial('/_favorite_header');
+      $this->renderPartial('favorite', ['dataProvider' => $productList->getDataProvider()]);
       $this->forward('basket/ajax');
     }
     else

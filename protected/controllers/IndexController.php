@@ -6,19 +6,36 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+/**
+ * Class IndexController
+ * @mixin ProductSelectionBehavior
+ */
 class IndexController extends FController
 {
+  public function behaviors()
+  {
+    return array_merge(
+      parent::behaviors(), [
+        'productSelectionBehavior' => ['class' => 'ProductSelectionBehavior']
+      ]
+    );
+  }
+
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();
-
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
+
+    $dataProvider = $this->createDataProvider();
 
     $this->render('index', array(
       'banners' => $banners,
       'rotator' => $rotator,
       'news' => $news,
+      'selection' => $this->getSelection(),
+      'dataProvider' => $dataProvider,
+      'resultSelectedUrl' => $this->createResultSelectedUrl($dataProvider, $this->getSelection())
     ));
   }
 
@@ -34,5 +51,31 @@ class IndexController extends FController
     $showcase->createTabByCondition('Сухие красные вина до 5 000 руб.', 't.discount', 1);
 
     return $showcase;
+  }
+
+  protected function createDataProvider()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.section_id', ProductSection::CHAMPAGNE_ID);
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $this->getSelection(), true);
+    $productList->pagination = new FPagination();
+    $productList->pagination->setPageSize(6);
+
+    return $productList->getDataProvider();
+  }
+
+  protected function createResultSelectedUrl(FActiveDataProvider $dataProvider, Filter $selection)
+  {
+    $dataProvider->fetchData();
+    $parameters = [];
+
+    foreach($selection->getSelectedItems() as $item)
+    {
+      $parameters[$item->getParent()->id] = $item->id;
+    }
+
+    $route = $this->createUrl('product/section', ['section' => ProductSection::model()->findByPk(ProductSection::CHAMPAGNE_ID)->url]);
+
+    return Yii::app()->request->getFilterUrl($parameters, $route);
   }
 }

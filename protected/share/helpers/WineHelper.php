@@ -292,6 +292,20 @@ class WineHelper
     return $menu;
   }
 
+  public static function getColorClass($id)
+  {
+    $iconClasses = [
+      1 => 'color-3',
+      2 => 'color-1',
+      3 => 'color-2',
+      20 => 'color-3',
+      21 => 'color-2',
+      22 => 'color-1',
+    ];
+
+    return Arr::get($iconClasses, $id, '');
+  }
+
   private static function createSubmenuColor($label, $items)
   {
     if( empty($items) )

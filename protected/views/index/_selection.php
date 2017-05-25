@@ -1,45 +1,42 @@
+<?php
+/**
+ * @var IndexController $this
+ * @var Filter $selection
+ * @var FActiveDataProvider $dataProvider
+ * @var string $resultSelectedUrl
+ */
+?>
+<?php if( isset($selection) ) { ?>
 <section class="selection homepage-selection">
+
   <div class="wrapper">
     <div class="selection--popular popular-vitrine">
-      <a href="#" class="product">
-        <div class="product--rating">
-          <div class="star"></div>
-          <div class="star"></div>
-          <div class="star"></div>
-          <div class="star"></div>
-          <div class="star"></div>
-        </div>
-        <div class="product--heading">Популярное</div>
-        <div class="product--image">
-          <img src="/f/images/product.jpg" alt="" />
-        </div>
-        <div class="product--name">
-          Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-      </a>
+      <div class="product--heading">Популярное</div>
+      <?php $wineDataProvider = ProductListFactory::getInstance()->createWineOfDataDataProvider(2)->getRandomDataProvider() ?>
+      <?php if( $wineDataProvider->totalItemCount > 0 ) { ?>
+        <?php $this->widget('FListView', array(
+          'id' => 'selection--popular popular-vitrine',
+          'itemsCssClass' => 'vitrine tile-view menu-slider js-menu-slider',
+          'dataProvider' => $wineDataProvider,
+          'itemView' => '/product/_product_block_light'
+        ));
+        ?>
+      <?php } ?>
     </div>
 
-    <div class="selection--inner">
+    <div class="selection--inner" id="js-selection-block">
       <div class="selection--caption h1 thin">
         Быстрый <span class="bb">подбор</span>
       </div>
       <div class="selection--text">
-        В нашем ассортименте более 60 000 наименований. Все товары разделены по различным характеристикам для того, чтобы&nbsp;Вы быстро могли найти то, что Вас интересует.
+        <?php echo $this->textBlockRegister('Текст в блоке подбора', 'В нашем ассортименте более 60 000 наименований. Все товары разделены по различным характеристикам для того, чтобы&nbsp;Вы быстро могли найти то, что Вас интересует.');?>
       </div>
-      <form class="selection--form" action="/" method="post">
+      <?php echo $selection->render->begin(null, null, null, 'selection_product_list') ?>
+
+      <?php $selection->render->setSubmitType(FilterRender::LIST_VIEW_SUBMIT_TYPE)?>
+
         <div class="selection-form--row double-row">
+          <?php /*
           <div class="selection-form--group">
             <div class="selection-form--label">Вид напитка</div>
             <div class="selection-form--field">
@@ -51,44 +48,52 @@
               </div>
             </div>
           </div>
+          */?>
 
-          <div class="selection-form--group color-group">
-            <div class="selection-form--label">Цвет</div>
-            <div class="selection-form--field js-colors-group">
-              <label class="wine-color color-1 js-checkbox js-wine-checkbox" data-color="Красный">
-                <input type="checkbox" />
-              </label>
-              <label class="wine-color color-2 js-checkbox js-wine-checkbox" data-color="Розовый">
-                <input type="checkbox" />
-              </label>
-              <label class="wine-color color-3 js-checkbox js-wine-checkbox" data-color="Белый">
-                <input type="checkbox" />
-              </label>
-              <div class="wine-color-text js-color-text"></div>
+          <?php if( $element = $selection->getElementByKey('type_id') ) {?>
+            <div class="selection-form--group color-group">
+              <div class="selection-form--label">Цвет</div>
+              <div class="selection-form--field js-colors-group">
+
+                <?php foreach($element->getItems() as $item) {?>
+                  <?php $colorClass = WineHelper::getColorClass($item->id)?>
+                  <?php $labelClass = $item->isSelected() ? 'wine-color js-checkbox js-wine-checkbox is-checked' : 'wine-color js-checkbox js-wine-checkbox'?>
+                  <?php $labelClass .= ' '.$colorClass?>
+                  <?php echo $item->render('{beginLabel}{input}{endLabel}', [], ['class' => $labelClass, 'data-color' => CHtml::encode($item->label)]);?>
+                <?php }?>
+                <div class="wine-color-text js-color-text"></div>
+              </div>
             </div>
-          </div>
+          <?php }?>
         </div>
 
-        <div class="selection-form--row">
-          <div class="selection-form--label">Содержание сахара</div>
-          <div class="selection-form--field">
-            <div class="not-small-mobile">
-              <label class="selection-check-item js-checkbox">Сухое <input type="checkbox" /></label>
-              <label class="selection-check-item js-checkbox">Полусухое <input type="checkbox" /></label>
-              <label class="selection-check-item js-checkbox">Полусладкое <input type="checkbox" /></label>
-              <label class="selection-check-item js-checkbox">Сладкое <input type="checkbox" /></label>
-            </div>
-            <div class="select-container only-small-mobile">
-              <select>
-                <option>Сухое</option>
-                <option>Полусухое</option>
-                <option>Полусладкое</option>
-                <option>Сладкое</option>
-              </select>
+
+        <?php foreach($selection->getElements(false, ['type_id']) as $element) {?>
+          <div class="selection-form--row">
+            <div class="selection-form--label"><?php echo $element->label;?></div>
+            <div class="selection-form--field">
+              <div class="not-small-mobile">
+                <?php foreach($element->getItems() as $item) { ?>
+                  <?php $labelClass = $item->isSelected() ? 'selection-check-item js-checkbox is-checked' : 'selection-check-item js-checkbox'?>
+                  <?php echo $item->render('{beginLabel}{labelTitle}{input}{endLabel}', [], ['class' => $labelClass]);?>
+                <?php }?>
+              </div>
+
+              <?php /*
+              <div class="select-container only-small-mobile">
+                <select>
+                  <option>Сухое</option>
+                  <option>Полусухое</option>
+                  <option>Полусладкое</option>
+                  <option>Сладкое</option>
+                </select>
+              </div>
+              */?>
             </div>
           </div>
-        </div>
+        <?php }?>
 
+      <?php /*
         <div class="selection-form--row">
           <div class="selection-form--label">Цена</div>
           <div class="selection-form--field">
@@ -114,241 +119,45 @@
             </div>
           </div>
         </div>
+      */?>
 
         <div class="selection-form--submit">
-          <button type="submit" class="select-btn">Подобрать</button>
-          <a href="#" class="selection-form--more">Больше фильтров</a>
+          <button type="button" class="select-btn" id="js-show-result">Подобрать</button>
+          <a href="<?php echo $resultSelectedUrl;?>" class="selection-form--more">Больше фильтров</a>
         </div>
-      </form>
+      <?php echo $selection->render->end()?>
     </div>
   </div>
 </section>
 
-<section class="selection-results">
+<section class="selection-results" id="js-result-block" style="display: none">
   <div class="wrapper wide no-overflow">
     <div class="h1 bb text-center m60">Результаты подбора</div>
+    <?php $this->widget('FListView', [
+      'id' => 'selection_product_list',
+      'itemsCssClass' => 'vitrine tile-view',
+      'dataProvider' => $dataProvider,
+      'itemView' => '/product/_product_block',
+      'template' => '{items}',
+      'ajaxUpdate' => 'js-selection-block,url-block',
+      'ajaxVar' => null,
+      'enableHistory' => true,
+      'ajaxType' => 'POST',
+    ]);
+    ?>
 
-    <div class="vitrine tile-view">
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-      <div class="product">
-        <div class="product--rating">9.6</div>
-        <div class="product--article">PUG78900</div>
-        <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/" class="product--image">
-          <img src="/f/product/pre_product_8.jpg" alt="Вино Castro Ventosa, " el="" castro="" de="" valtuille"="" joven,="" bierzo="" do,="" 2015"="">
-        </a>
-        <div class="product--name">
-          <a href="/vino_castro_ventosa_el_castro_de_valtuille_joven_bierzo_do_2015/">Вино Castro Ventosa, "El Castro de Valtuille" Joven, Bierzo DO, 2015</a>
-        </div>
-        <div class="product--icons">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-          <img src="/i/icon.png" alt="" class="icon">
-        </div>
-        <div class="product--price">
-          <div class="product-price--label">
-            Цена
-          </div>
-          <div class="group">
-            <div class="old-price">500 000</div>
-            <div class="price">265 855</div>
-          </div>
-          <div class="product-price--currency">
-            руб.
-          </div>
-        </div>
-        <div class="product--buttons">
-          <a data-id="1" data-type="product" class="product--buy-btn to-basket" href="#" data-not-added-text="В корзину" data-added-text="В корзине">В корзину</a>    <a data-id="1" data-type="product" class="product--fav-btn to-favorite" data-do-not-add="0" data-remove-toggle="0" data-not-added-text="" data-added-text="" href="#"></a>  </div>
-        <div class="product--tags">
-          <a href="" class="tag js-ajax-overlay">BA-100 87</a>
-          <a href="" class="tag js-ajax-overlay">ST 92</a>
-          <a href="" class="tag js-ajax-overlay">RP 90</a>
-          <a href="" class="tag js-ajax-overlay">Ещё</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center">
-      <a href="#" class="btn h50btn p15btn beige-bordered-btn s18 light">Посмотреть все</a>
+    <div class="text-center" id="url-block">
+      <a href="<?php echo $resultSelectedUrl;?>" class="btn h50btn p15btn beige-bordered-btn s18 light">Посмотреть все</a>
     </div>
   </div>
 </section>
+
+  <script language="JavaScript">
+    document.addEventListener('DOMContentLoaded', function() {
+      $('body').on('click', '#js-show-result', function(e){
+        e.preventDefault();
+        $('#js-result-block').show();
+      })
+    });
+  </script>
+<?php }?>

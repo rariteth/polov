@@ -29,7 +29,7 @@
   </div>
 <?php }?>
 
-<?php //$this->renderPartial('_selection', $_data_);?>
+<?php $this->renderPartial('_selection', $_data_);?>
 
 <?php echo $this->textBlockRegister('Текст на главной после ротатора', '') ?>
 

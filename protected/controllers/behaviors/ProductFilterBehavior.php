@@ -17,16 +17,10 @@ class ProductFilterBehavior extends SBehavior
 
   const FILTER_COLOR = 'color';
 
-  const DETAILED_ELEMENTS = 0;
-
-  const SELECTION_FILTER_KEY = 'selection';
-
   /**
    * @var Filter
    */
   private $filter;
-
-  protected $selection;
 
   /**
    * @param bool $autoSetFilter

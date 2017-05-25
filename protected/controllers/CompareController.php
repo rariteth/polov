@@ -109,7 +109,7 @@ class CompareController extends FController
     {
       foreach($product->getParameters() as $parameter)
       {
-        if( !empty($parameter->value) && $parameter->id != ProductParameterName::BEST_PRICE_MULTI_DESCRIPTION )
+        if( !empty($parameter->value) )
           $notEmptyParametersCompare[$parameter->id] = $parameter;
       }
     }

@@ -17,7 +17,7 @@ class BRating extends BActiveRecord
   {
     return array(
       array('sysname, notice', 'required'),
-      array('sysname, notice', 'length', 'max' => 255),
+      array('sysname', 'length', 'max' => 255),
       array('id, sysname, notice', 'safe', 'on' => 'search'),
     );
   }

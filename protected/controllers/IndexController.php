@@ -56,8 +56,8 @@ class IndexController extends FController
   protected function createDataProvider()
   {
     $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', ProductSection::CHAMPAGNE_ID);
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $this->getSelection(), true);
+    $criteria->compare('a.section_id', ProductSection::WINE_ID);
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, 'default', $this->getSelection(), true);
     $productList->pagination = new FPagination();
     $productList->pagination->setPageSize(6);
 
@@ -74,7 +74,7 @@ class IndexController extends FController
       $parameters[$item->getParent()->id] = $item->id;
     }
 
-    $route = $this->createUrl('product/section', ['section' => ProductSection::model()->findByPk(ProductSection::CHAMPAGNE_ID)->url]);
+    $route = $this->createUrl('product/section', ['section' => ProductSection::model()->findByPk(ProductSection::WINE_ID)->url]);
 
     return Yii::app()->request->getFilterUrl($parameters, $route);
   }

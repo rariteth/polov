@@ -68,7 +68,7 @@
         </div>
 
 
-        <?php foreach($selection->getElements(false, ['type_id']) as $element) {?>
+        <?php foreach($selection->getElements(true, ['type_id']) as $element) {?>
           <div class="selection-form--row">
             <div class="selection-form--label"><?php echo $element->label;?></div>
             <div class="selection-form--field">

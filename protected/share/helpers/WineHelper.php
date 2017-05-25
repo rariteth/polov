@@ -108,7 +108,7 @@ class WineHelper
     {
       foreach($ratingParameter->values as $value)
       {
-        if( !preg_match('/([\w\-]+)_(.+)/', $value, $matches) )
+        if( !preg_match('/([\w\-\&]+)_(.+)/', $value, $matches) )
           continue;
 
         $ratingId = Arr::get(self::getRatingList(), $matches[1], '');

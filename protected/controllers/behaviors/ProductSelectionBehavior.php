@@ -68,7 +68,7 @@ class ProductSelectionBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
-      $parameterFilter = new FilterElementParameter();
+      $parameterFilter = new FilterElementParameterRadio();
       $parameterFilter->id = $parameter->id;
       $parameterFilter->key = $parameter->key;
       $parameterFilter->label = $parameter->name;

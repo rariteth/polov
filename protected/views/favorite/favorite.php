@@ -6,7 +6,7 @@
 ?>
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs'); ?>
-  <?php ViewHelper::header('Избранное', 'h1', ['class' => 'h1 light m20'])?>
+  <?php ViewHelper::header('Избранное', 'h1', ['class' => 'favorite--caption h1 light m20'])?>
   <?php /*
   <div class="catalogue-sorting">
     <div class="catalogue-sorting--item">

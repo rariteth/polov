@@ -23,7 +23,7 @@
         <li class="blog-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'blog'])?>">Блог</a></li>
         <li class="info-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy'])?>">Как купить?</a></li>
         <li class="clients-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'clients'])?>">Покупателям</a></li>
-        <li class="fav-item"><a href="<?php echo $this->createUrl('favorite/index')?>">Избранное</a></li>
+        <li class="fav-item"><a href="<?php echo $this->createUrl('favorite/index')?>">Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span></a></li>
         <li class="profile-item"><a href="<?php echo $this->createUrl('user/login')?>">Личный кабинет</a></li>
       </ul>
     </div>

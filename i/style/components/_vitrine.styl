@@ -1071,6 +1071,17 @@ product-fav-btn-prototype() {
   &:hover {
     background-color: $beige;
   }
+
+  ~ .product--actions {
+    display: none;
+  }
+}
+
+@media $mobile {
+  .favorite--caption {
+    padding-top: 10px;
+    text-align: center;
+  }
 }
 
 

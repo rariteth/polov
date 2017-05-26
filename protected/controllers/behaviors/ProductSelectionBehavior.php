@@ -47,7 +47,7 @@ class ProductSelectionBehavior extends SBehavior
 
     $price = new FilterElementRangeSingle();
     $price->id = ProductFilterBehavior::FILTER_PRICE;
-    $price->label = 'Цена руб.';
+    $price->label = 'Цена';
     $price->position = 200;
     $price->setRanges([
       [0, 499],

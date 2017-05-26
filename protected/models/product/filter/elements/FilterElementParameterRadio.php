@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class FilterElementParameterRadio extends FilterElementUrlParameter
+class FilterElementParameterRadio extends FilterElementParameter
 {
   protected function getMergeType()
   {

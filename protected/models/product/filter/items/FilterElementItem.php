@@ -181,6 +181,12 @@ class FilterElementItem extends CComponent
 
   protected function renderInput($htmlOptions = array())
   {
+    if( !$this->parent->isMultiple() )
+    {
+      $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => 'js-filter-radio-element']);
+      $this->radioScript();
+    }
+
     $htmlOptions = CMap::mergeArray($htmlOptions, array(
       'id' => $this->cssId,
       'value' => $this->id
@@ -197,5 +203,22 @@ class FilterElementItem extends CComponent
     return ViewHelper::replace($hitTemplate, [
       'hint' => $hint
     ]);
+  }
+
+  protected function radioScript()
+  {
+    Yii::app()->clientScript->registerScript(__CLASS__.'#dropdownScript', "
+    document.addEventListener('DOMContentLoaded', function() {
+      $('body').on('click', '.js-filter-radio-element', function(e) {
+      var element = $.fn.argilla.getElementByNameAndValue($(this).attr('name'), $(this).val()).prop('checked');
+      if( !element )
+        return true;
+
+        var elements = $.fn.argilla.getElementByName($(this).attr('name'));
+        elements.prop('checked', false);
+        $(this).prop('checked', true);
+      });
+    });
+    ", CClientScript::POS_END);
   }
 }

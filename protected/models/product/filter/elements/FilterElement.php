@@ -9,6 +9,8 @@
  * @property array $htmlOptions
  * @property Filter $parent
  */
+Yii::import('frontend.models.product.filter.render.RenderElement');
+
 abstract class FilterElement extends CComponent
 {
   const MERGE_TYPE_SINGLE = 'NULL';
@@ -65,6 +67,11 @@ abstract class FilterElement extends CComponent
 
   protected $itemPositionList = [];
 
+  /**
+   * @var InterfaceFilterRender
+   */
+  protected $render;
+
   public function init(Filter $parent)
   {
     $state = $parent->getState();
@@ -120,7 +127,6 @@ abstract class FilterElement extends CComponent
    */
   public function getItems()
   {
-
     return array_filter($this->items, function (FilterElementItem $item)
     {
       if( $item->getLabel() == 'Не определено' )
@@ -257,6 +263,21 @@ abstract class FilterElement extends CComponent
   public function setItemPositionList($itemPositionList)
   {
     $this->itemPositionList = $itemPositionList;
+  }
+
+  public function getRender()
+  {
+    if( is_null($this->render) )
+    {
+      $this->render = new RenderElement($this);
+    }
+
+    return $this->render;
+  }
+
+  public function setRender(InterfaceFilterRender $render)
+  {
+    $this->render = $render;
   }
 
   protected function sortItems($items)

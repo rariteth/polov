@@ -22,7 +22,7 @@
       <div class="selection--text">
         <?php echo $this->textBlockRegister('Текст в блоке подбора', 'В нашем ассортименте более 60 000 наименований. Все товары разделены по различным характеристикам для того, чтобы&nbsp;Вы быстро могли найти то, что Вас интересует.');?>
       </div>
-      <?php echo $selection->render->begin(null, null, null, 'selection_product_list') ?>
+      <?php echo $selection->render->begin(null, null, null, 'selection_product_list', ['class' => 'selection--form']) ?>
 
       <?php $selection->render->setSubmitType(FilterRender::LIST_VIEW_SUBMIT_TYPE)?>
 

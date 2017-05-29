@@ -33,7 +33,7 @@ class FilterRender extends CComponent
     $this->clearFilterButtonId = 'js-clear-'.$this->parent->filterKey;
   }
 
-  public function begin($ajaxSubmitUrl = null, $postSubmitUrl = null, $formId = null, $listViewId = 'product_list')
+  public function begin($ajaxSubmitUrl = null, $postSubmitUrl = null, $formId = null, $listViewId = 'product_list', $htmlOptions = [])
   {
     $this->listViewId = $listViewId;
 
@@ -42,11 +42,11 @@ class FilterRender extends CComponent
     if( empty($ajaxSubmitUrl) )
       $ajaxSubmitUrl = Yii::app()->controller->getCurrentUrl();
 
-    $htmlOption = array(
+    $htmlOption = array_merge($htmlOptions, [
       'id' => $this->formId,
       'name' => $this->parent->filterKey,
       'autocomplete' => 'off',
-    );
+    ]);
 
     if( !empty($postSubmitUrl) )
       $htmlOption['data-post-submit-url'] = $postSubmitUrl;

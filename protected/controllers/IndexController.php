@@ -57,7 +57,6 @@ class IndexController extends FController
   {
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', ProductSection::WINE_ID);
-    $criteria->limit = 1000;
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, 'default', $this->getSelection(), true);
     $productList->pagination = new FPagination();
     $productList->pagination->setPageSize(6);

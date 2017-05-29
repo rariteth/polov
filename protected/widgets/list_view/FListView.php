@@ -141,8 +141,11 @@ class FListView extends CListView
 
   public function registerClientScript()
   {
-    parent::registerClientScript();
     $cs = Yii::app()->clientScript;
+    // Отключаем кжширование фалов чтобы jquery.yiilistview.js не подключился 2 раза
+    $cs->cachingScriptFile = false;
+    parent::registerClientScript();
+    $cs->cachingScriptFile = true;
     $cs->unregisterScriptFile($this->baseScriptUrl.'/jquery.yiilistview.js', CClientScript::POS_END);
   }
 

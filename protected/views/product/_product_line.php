@@ -109,7 +109,7 @@
   </div>
 
   <div class="product--third-column">
-    <div class="product--article"><?php echo $data->getArticul()?></div>
+    <div class="product--article"><?php echo $data->getCode()?></div>
     <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
       <div class="product--availability is-avail">В наличии</div>
     <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>

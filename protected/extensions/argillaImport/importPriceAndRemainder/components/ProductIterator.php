@@ -56,8 +56,8 @@ class ProductIterator extends ProductSqlIterator
 
   public function afterFetchData()
   {
-    $this->prices = Arr::indexBy($this->source->getPrices($this->getUidList()), 'code');
-    $this->remainders = CHtml::listData($this->source->getRemainders($this->getUidList()), 's_storage', 'res_count', 'code');
+    $this->prices = Arr::indexBy($this->source->getPrices($this->getUidList()), 'id_assortment');
+    $this->remainders = CHtml::listData($this->source->getRemainders($this->getUidList()), 's_storage', 'res_count', 'id_assortment');
   }
 
   public function clearCache()

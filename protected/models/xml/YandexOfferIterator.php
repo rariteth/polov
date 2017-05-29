@@ -111,12 +111,12 @@ class YandexOfferIterator extends SqlIterator
   {
     $parameters = array();
 
-    if( !empty($product->getArticul()) )
+    if( !empty($product->getCode()) )
     {
       $parameters['article'] = array(
         'code' => 'article',
         'name' => 'Ариткул',
-        'value' => $product->getArticul()
+        'value' => $product->getCode()
       );
     }
 

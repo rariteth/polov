@@ -212,7 +212,7 @@ class BProduct extends BActiveRecord
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
       'spec' => 'Лидер продаж',
-      'sync_id' => '1с id',
+      'sync_id' => 'Код',
       'sale' => 'Тотальная распродажа',
       'hit' => 'Хит_продаж',
       'action' => 'Акция',

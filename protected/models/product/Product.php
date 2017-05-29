@@ -40,6 +40,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $sale
  * @property integer $rating
  * @property integer $recommendable
+ * @property string $sync_id
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -190,6 +191,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $items = [];
 
+    $items[] = new FCollectionCustomParameter('Код на сайте', $this->getCode(), 'code');
+
     if( !empty($this->volume) )
     {
       $items[] = new FCollectionCustomParameter('Объем', $this->volume->name, 'volume');
@@ -203,9 +206,14 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     return $items;
   }
 
-  public function getArticul()
+  public function getCode()
   {
     return $this->id;
+  }
+
+  public function getArticul()
+  {
+    return $this->sync_id;
   }
 
   /**

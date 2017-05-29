@@ -20,8 +20,8 @@
     <?php }*/ ?>
   <?php } ?>
 
-  <?php if( $data->getArticul() ) {?>
-    <div class="product--article"><?php echo $data->getArticul()?></div>
+  <?php if( $data->getCode() ) {?>
+    <div class="product--article"><?php echo $data->getCode()?></div>
   <?php }?>
 
   <a href="<?php echo $data->getUrl()?>" class="product--image">

@@ -51,7 +51,7 @@
           </a>
         <?php } ?>
         <?php $this->renderPartial('one/_gallery', $_data_);?>
-        <div class="product-card--article">Арт: <?php echo $model->getArticul()?></div>
+        <div class="product-card--article">Код: <?php echo $model->getCode()?></div>
       </div>
 
       <div class="product-card--third-column">

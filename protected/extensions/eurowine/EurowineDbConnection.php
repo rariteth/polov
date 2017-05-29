@@ -41,9 +41,8 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getPrices($uidList = null)
   {
-    $sql = 'SELECT a.code AS code, p.price AS price, p.price_old AS price_old FROM '.self::$tablePrice.' AS p';
-    $sql .= ' JOIN '.self::$tableAssortment.' AS a ON p.id_assortment = a.id';
-    $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.code', $uidList, SqlHelper::STRING_TYPE);
+    $sql = 'SELECT p.id_assortment, p.price AS price, p.price_old AS price_old FROM '.self::$tablePrice.' AS p';
+    $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
     return $command->queryAll();
@@ -51,9 +50,8 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getRemainders($uidList = null)
   {
-    $sql = 'SELECT a.code AS code, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
-    $sql .= ' JOIN '.self::$tableAssortment.'  AS a ON w.id_assortment = a.id';
-    $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.code', $uidList, SqlHelper::STRING_TYPE);
+    $sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
+    $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
 

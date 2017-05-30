@@ -26,7 +26,10 @@
 
       <?php $selection->render->setSubmitType(FilterRender::LIST_VIEW_SUBMIT_TYPE)?>
 
+        <?php /*
         <div class="selection-form--row double-row">
+        */ ?>
+        <div class="selection-form--row">
           <?php /*
           <div class="selection-form--group">
             <div class="selection-form--label">Вид напитка</div>

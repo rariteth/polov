@@ -281,11 +281,11 @@
     }
   }).trigger('initCheckboxes');
 
-  $('.js-wine-checkbox').on('mouseenter', function() {
+  $BODY.on('mouseenter', '.js-wine-checkbox', function() {
     var $this = $(this);
     $this.closest('.js-colors-group').find('.js-color-text').text( $this.data('color') );
   });
-  $('.js-wine-checkbox').on('mouseleave', function() {
+  $BODY.on('mouseleave', '.js-wine-checkbox', function() {
     var $this = $(this);
     $this.closest('.js-colors-group').find('.js-color-text').empty();
   });

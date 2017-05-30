@@ -113,22 +113,23 @@ class ProductFilterBehavior extends SBehavior
     $year->setItemLabels(ProductYear::listData());
     $this->filter->addElement($year);
 
-    /*    $categoryElement = new FilterElementUrl();
-        $categoryElement->id = 'category_id';
-        $categoryElement->label = 'Производитель';
-        $categoryElement->position = 20;
-        $categoryElement->setShowPopular(true);
-        $categoryElement->setItemLabels(CHtml::listData(ProductCategory::model()->findAll(), 'id', 'name'));
-        $this->filter->addElement($categoryElement);*/
+    $categoryElement = new FilterElementUrl();
+    $categoryElement->id = 'category_id';
+    $categoryElement->label = 'Производитель';
+    $categoryElement->position = 999;
+    $categoryElement->setShowPopular(true);
+    $categoryElement->setItemLabels(ProductCategory::listData());
+    $categoryElement->setHidden(true);
+    $this->filter->addElement($categoryElement);
 
     /*
-        $discount = new FilterElementCheckbox();
-        $discount->id = 'price_old';
-        $discount->label = 'Скидка';
-        $discount->position = 80000;
-        $discount->showOne = true;
-        $discount->itemLabels = ['1' => 'Да'];
-        $this->filter->addElement($discount);*/
+      $discount = new FilterElementCheckbox();
+      $discount->id = 'price_old';
+      $discount->label = 'Скидка';
+      $discount->position = 80000;
+      $discount->showOne = true;
+      $discount->itemLabels = ['1' => 'Да'];
+      $this->filter->addElement($discount);*/
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.selection', 1);

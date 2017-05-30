@@ -40,7 +40,7 @@
       <dl class="param">
         <dt class="product--param-name">Производитель:</dt>
         <dd class="product--param-value">
-          <?php echo $model->category->name;?>
+          <a href="<?php echo WineHelper::createFilterUrl($model, $model->category);?>"><?php echo $model->category->name;?></a>
         </dd>
       </dl>
     <?php }?>

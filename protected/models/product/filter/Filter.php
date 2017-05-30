@@ -269,7 +269,7 @@ class Filter extends CComponent
       $minimalAmount = $onlyMultiItems && !$element->showOne ? 1 : 0;
       $allowedByAmount = count($element->getItems()) > $minimalAmount;
 
-      return $isNotExclude && ($allowedByAmount || $element->isSelected());
+      return $isNotExclude && ($allowedByAmount || $element->isSelected()) && !$element->isHidden();
     });
   }
 

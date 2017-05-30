@@ -72,6 +72,11 @@ abstract class FilterElement extends CComponent
    */
   protected $render;
 
+  /**
+   * @var boolean
+   */
+  protected $hidden;
+
   public function init(Filter $parent)
   {
     $state = $parent->getState();
@@ -278,6 +283,16 @@ abstract class FilterElement extends CComponent
   public function setRender(InterfaceFilterRender $render)
   {
     $this->render = $render;
+  }
+
+  public function setHidden($hidden)
+  {
+    $this->hidden = $hidden;
+  }
+
+  public function isHidden()
+  {
+    return $this->hidden;
   }
 
   protected function sortItems($items)

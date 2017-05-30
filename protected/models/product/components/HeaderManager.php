@@ -75,6 +75,7 @@ class HeaderManager
   private function createHeaderByTemplate($template)
   {
     $replaceData = $this->getReplaceDataByKeyList($this->createKeyList());
+    $this->excludeTwines($template, $replaceData);
 
     return ViewHelper::replace($template, $replaceData, true);
   }
@@ -200,5 +201,28 @@ class HeaderManager
     }
 
     return $this->conformityTable;
+  }
+
+  private function excludeTwines($template, &$replaceData)
+  {
+    if( !preg_match_all('/{([^{}]*)}/', $template, $matches) )
+      return;
+
+    $indexList = $matches[1];
+
+    uksort($replaceData, function ($a, $b) use ($indexList) {
+      $indexA = array_search($a, $indexList);
+      $indexB = array_search($b, $indexList);
+
+      if( $indexA > $indexB )
+        return 1;
+      else if( $indexA < $indexB )
+        return -1;
+
+      // $indexA == $indexB
+      return 0;
+    });
+
+    $replaceData = array_unique($replaceData);
   }
 }

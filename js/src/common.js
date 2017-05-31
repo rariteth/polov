@@ -412,6 +412,15 @@
     $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
   });
 
+  // init tosrus static gallery for single image on phones
+  if ( IS_SMALL_MOBILE_WIDTH() ) {
+    $('.js-mobile-zoom').tosrus(TOSRUS_DEFAULTS);
+  } else {
+    $('.js-mobile-zoom').click(function(e) {
+      e.preventDefault();
+    });
+  }
+
   $('.js-product-carousel').tosrus({
     effect: 'slide',
     slides: {

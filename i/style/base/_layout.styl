@@ -86,9 +86,16 @@
 .text-wrapper {
   max-width: $text-wrapper-width;
 
-  &:not(.left-aligned) {
-    margin-left: auto;
-    margin-right: auto;
+  @media only screen and (min-width: $text-wrapper-width + 20px) {
+    &:not(.left-aligned) {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media only screen and (max-width: $text-wrapper-width + 19px) {
+    margin-left: 10px;
+    margin-right: 10px;
   }
 }
 

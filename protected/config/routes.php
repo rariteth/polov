@@ -18,9 +18,9 @@ return array(
   'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
 
   // blog
-  'blog' => array('blog/index', 'pattern' => 'blog'),
-  'blogPost_1' => array('blog/post_1', 'pattern' => 'blog_post_1'),
-  'blogPost_2' => array('blog/post_2', 'pattern' => 'blog_post_2'),
+  //'blog' => array('blog/index', 'pattern' => 'blog'),
+  //'blogPost_1' => array('blog/post_1', 'pattern' => 'blog_post_1'),
+  //'blogPost_2' => array('blog/post_2', 'pattern' => 'blog_post_2'),
 
   // info
   'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),

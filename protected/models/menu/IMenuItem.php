@@ -27,4 +27,11 @@ interface IMenuItem
    * @param integer $depth
    */
   public function setDepth($depth = null);
+
+  /**
+   * @return string
+   */
+  public function getSysname();
+
+  //public function getPosition();
 }

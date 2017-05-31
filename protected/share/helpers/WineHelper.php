@@ -220,78 +220,6 @@ class WineHelper
     ));
   }
 
-  public static function getVineSubmenu($typeMenu = [], $priceMenu = [], $sugarMenu = [], $eventsMenu = [])
-  {
-    $menu = '<div class="dropdown-wrapper"><ul class="dropdown double-dropdown">';
-
-    $menu .= '<li class="menu--filters column-group-menu"><ul>';
-
-    $menu .= '<li class="menu--column"><ul>';
-    $menu .= self::createSubmenuColor('Цвет', $typeMenu);
-    $menu .= self::createSubmenu('Содержание сахара', $sugarMenu);
-    $menu .= '</ul></li>';
-
-    $menu .= '<li class="menu--column"><ul>';
-    $menu .= self::createSubmenu('Цена', $priceMenu);
-    $menu .= self::createSubmenu('По событиям', $eventsMenu);
-    $menu .= '</ul></li>';
-
-    $menu .= '</ul></li>';
-
-    $menu .= '<li class="menu--body column-group-menu"><ul>';
-
-    /*    $menu .= '<li class="menu--column">
-                <ul>
-                  <li class="menu--group countries-group">
-                    <a href="#" class="menu-group--caption">Страны</a>
-                    <ul>
-                      <li class="flag-au"><a href="#">Австралия <span class="counter">1441</span></a></li>
-                      <li class="flag-de"><a href="#">Германия <span class="counter">655</span></a></li>
-                      <li class="flag-ge"><a href="#">Грузия <span class="counter">420</span></a></li>
-                      <li class="flag-es"><a href="#">Испания <span class="counter">4080</span></a></li>
-                      <li class="flag-it"><a href="#">Италия <span class="counter">16848</span></a></li>
-                      <li class="flag-fr"><a href="#">Франция <span class="counter">18025</span></a></li>
-                      <li class="flag-cl"><a href="#">Чили <span class="counter">2683</span></a></li>
-                      <li class="flag-za"><a href="#">ЮАР <span class="counter">1012</span></a></li>
-                      <li class="all"><a href="#">ВСЕ</a></li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>';
-
-    $menu .= '<li class="menu--column">
-                <ul>
-                  <li class="menu--group">
-                    <a href="#" class="menu-group--caption">Популярное вино</a>
-                    <ul>
-                      <li><a href="#">Кьянти</a></li>
-                      <li><a href="#">Бордо</a></li>
-                      <li><a href="#">Просекко</a></li>
-                      <li><a href="#">Риоха</a></li>
-                      <li><a href="#">Шабли</a></li>
-                      <li><a href="#">Бургундия</a></li>
-                      <li><a href="#">Тоскана</a></li>
-                      <li><a href="#">ВСЕ</a></li>
-                    </ul>
-                  </li>
-
-                  <li class="menu--group extra-menu-group">
-                    <ul>
-                      <li><a href="#">Вино в подарочной коробке</a></li>
-                      <li><a href="#">Винные наборы</a></li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>';*/
-
-    $menu .= Yii::app()->controller->renderPartial('/_wine_day_menu', null, true);
-
-    $menu .= '</ul></li>';
-    $menu .= '</ul></div>';
-
-    return $menu;
-  }
-
   public static function getColorClass($id)
   {
     $iconClasses = [
@@ -306,7 +234,8 @@ class WineHelper
     return Arr::get($iconClasses, $id, '');
   }
 
-  private static function createSubmenuColor($label, $items)
+  /*
+  public static function createSubmenuColor($label, $items)
   {
     if( empty($items) )
       return '';
@@ -327,13 +256,18 @@ class WineHelper
 
     return $menu;
   }
+  */
 
-  private static function createSubmenu($label, $items)
+  public static function createSubmenu($label, $items, $class = '')
   {
     if( empty($items) )
       return '';
 
-    $menu = '<li class="menu--group"><span class="menu-group--caption">'.$label.'</span><ul>';
+    $blockClass = 'menu--group';
+    if( !empty($class) )
+      $blockClass .= ' '.$class;
+
+    $menu = '<li class="'.$blockClass.'"><span class="menu-group--caption">'.$label.'</span><ul>';
     foreach($items as $key => $item)
     {
       $menu .= '<li><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';

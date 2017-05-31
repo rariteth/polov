@@ -32,7 +32,7 @@ class BaseMenuBuilder
   /**
    * @param $sysname
    *
-   * @return array
+   * @return MenuElement[]
    */
   public function getMenu($sysname)
   {

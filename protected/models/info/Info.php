@@ -5,24 +5,21 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.info
- *
  * @method static Info model(string $class = __CLASS__)
- *
  * @property integer $id
- * @property string  $date
+ * @property string $date
  * @property integer $position
- * @property string  $template
- * @property string  $name
- * @property string  $url
- * @property string  $notice
- * @property string  $content
- * @property string  $reference
+ * @property string $template
+ * @property string $name
+ * @property string $url
+ * @property string $notice
+ * @property string $content
+ * @property string $reference
  * @property integer $visible
  * @property integer $siblings
  * @property integer $children
  * @property integer $menu
  * @property integer $sitemap
- *
  * @property integer leftAttribute
  * @mixin NestedSetBehavior
  * @mixin ActiveImageBehavior
@@ -69,6 +66,7 @@ class Info extends FActiveRecord implements IMenuItem
   public function getRoot()
   {
     $parents = $this->getParents();
+
     return $parents ? reset($parents) : $this;
   }
 
@@ -105,7 +103,7 @@ class Info extends FActiveRecord implements IMenuItem
   public function getTemplate()
   {
     $template = 'index';
-    $parents  = $this->getParents();
+    $parents = $this->getParents();
 
     foreach($parents as $parent)
       $template = !empty($parent->template) ? $parent->template : $template;
@@ -116,12 +114,12 @@ class Info extends FActiveRecord implements IMenuItem
   public function buildMenuItem($node)
   {
     return array(
-      'id'          => 'node_'.$node->id,
-      'label'       => $node->name,
-      'url'         => array('info/index', 'url' => $node->url),
-      'level'       => $node->level,
-      'node'        => $node,
-      'items'       => array(),
+      'id' => 'node_'.$node->id,
+      'label' => $node->name,
+      'url' => array('info/index', 'url' => $node->url),
+      'level' => $node->level,
+      'node' => $node,
+      'items' => array(),
       'htmlOptions' => array('class' => ''),
     );
   }
@@ -176,11 +174,15 @@ class Info extends FActiveRecord implements IMenuItem
 
   public function setDepth($depth = null)
   {
-
   }
 
   public function getUrl()
   {
     return CHtml::normalizeUrl($this->getMenuUrl());
+  }
+
+  public function getSysname()
+  {
+    return get_class($this);
   }
 }

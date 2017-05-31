@@ -113,7 +113,7 @@
     <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
       <div class="product--availability is-avail">В наличии</div>
     <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
-      <div class="product--availability avail-not">Нет в наличии</div>
+      <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
     <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
       <div class="product--availability avail-order">Под заказ</div>
     <?php } ?>

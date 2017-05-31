@@ -12,6 +12,18 @@ class BMenuController extends BController
 
   public $modelClass = 'BFrontendMenu';
 
+  public function actionIndex()
+  {
+    $model = $this->createFilterModel();
+    //$model->search();
+
+    $menuTree = new MenuTree();
+    $this->render('tree', array(
+      'model' => $model,
+      'dataProvider' => $menuTree->getDataProvider()
+    ));
+  }
+
   public function actionSetPosition()
   {
     BFrontendMenu::loadExtraModels();

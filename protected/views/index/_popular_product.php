@@ -13,7 +13,6 @@
   <?php if( $product = Arr::get($wineDataProvider->getDataRandom(), 0) ) {?>
     <div class="selection--popular popular-vitrine">
       <a href="<?php echo $product->getUrl();?>" class="product">
-        <div class="product--heading">Популярное</div>
         <div class="product--image">
           <img src="<?php echo $product->getImage()->pre;?>" alt="" />
         </div>

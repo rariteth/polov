@@ -16,7 +16,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     $('#js-favorite-header').addInCollection(image);
   }
 "));?>
-<?php $this->favorite->ui->ajaxUpdate('js-favorite-header')?>
+<?php $this->favorite->ui->ajaxUpdate(['js-favorite-header', 'js-favorite-mobile-counter'])?>
 <div class="header--fav-link" id="js-favorite-header">
   <?php if( !$this->favorite->isEmpty() ) {?>
     <a href="<?php echo $this->createUrl('favorite/index')?>" class="js-animate">
@@ -26,3 +26,9 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       Избранное <span class="counter">(0)</span>
   <?php }?>
 </div>
+
+<?php if( Yii::app()->request->isAjaxRequest ) {?>
+<div style="display: none">
+  <li class="fav-item" id="js-favorite-mobile-counter"><a href="<?php echo $this->createUrl('favorite/index')?>">Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span></a></li>
+</div>
+<?php }?>

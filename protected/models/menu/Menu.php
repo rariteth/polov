@@ -5,16 +5,17 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.menu
- *
  * @method static Menu model(string $class = __CLASS__)
- *
  * @property int $id
  * @property string $name
  * @property string $sysname
  * @property string $url
  * @property int $visible
- *
  * @property MenuItem[] $items
+ */
+Yii::import('frontend.models.menu.facade.MenuElement');
+/**
+ * Class Menu
  */
 class Menu extends FActiveRecord implements IMenuItem
 {
@@ -54,7 +55,6 @@ class Menu extends FActiveRecord implements IMenuItem
     /**
      * @var Menu $menu
      */
-
     $menu = self::model()->findByAttributes(array('sysname' => $sysname, 'visible' => 1));
 
     if( $menu )
@@ -127,18 +127,14 @@ class Menu extends FActiveRecord implements IMenuItem
     return $this->name;
   }
 
+  public function getSysname()
+  {
+    return $this->sysname;
+  }
+
   protected function buildItem(MenuItem $item)
   {
-    $model = preg_replace("/([A-Z][a-z]+)\w*/", "$1", $item->frontend_model);
-
-    return array(
-      'label' => $item->getName(),
-      'url'   => $item->getMenuUrl(),
-      'items' => $item->getChildren(),
-      'itemOptions' => array(
-        'class' => 'icn-menu-'.strtolower($model).$item->item_id
-      ),
-    );
+    return new MenuElement($item);
   }
 
   protected function loadModels()

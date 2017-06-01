@@ -75,4 +75,9 @@ class CustomMenuItem extends FActiveRecord implements IMenuItem
   {
 
   }
+
+  public function getSysname()
+  {
+    return null;
+  }
 }

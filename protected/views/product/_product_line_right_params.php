@@ -25,13 +25,13 @@
   <?php }?>
 
   <?php if( $tasteParam ) {?>
-    <div class="group taste-group<?php if( count($becameParam->values) < 1 ) echo " is-expanded";?>">
+    <div class="group taste-group<?php if( $becameParam && count($becameParam->values) < 1 ) echo " is-expanded";?>">
       <div class="group--caption">Вкус:</div>
       <div class="group--body">
       <?php foreach($tasteParam->values as $variant) {?>
         <div class="item"><?php echo $variant->name;?></div>
       <?php }?>
-      <?php if( count($tasteParam->values) > 6 && count($becameParam->values) > 0 ) {?>
+      <?php if( count($tasteParam->values) > 6 && ($becameParam && count($becameParam->values) > 0) ) {?>
         <div class="toggler js-toggle-extra-group"><span class="collapsed-text">Еще</span><span class="expanded-text">Свернуть</span></div>
       <?php }?>
       </div>

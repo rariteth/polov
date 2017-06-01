@@ -51,18 +51,22 @@ class ProductListFactory
     return $productList;
   }
 
-  public function createWineOfDataDataProvider($limit)
+  public function createWineOfDataDataProvider($limit, $sectionId = null)
   {
     /**
      * @var ProductSection $section
      */
 
-    $sectionId = ProductSection::WINE_ID;
-    if( Yii::app()->controller instanceof ProductController)
+    if( is_null($sectionId) )
     {
-      if( $section = Yii::app()->controller->getCurrentSection() )
-        $sectionId = $section->id;
+      $sectionId = ProductSection::WINE_ID;
+      if( Yii::app()->controller instanceof ProductController )
+      {
+        if( $section = Yii::app()->controller->getCurrentSection() )
+          $sectionId = $section->id;
+      }
     }
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionId);
     $criteria->compare('t.dump', ProductDump::AVAILABLE);

@@ -66,7 +66,7 @@ class MenuItem extends FActiveRecord implements IMenuItem
   }
 
   /**
-   * @return array
+   * @return MenuElement[]
    */
   public function getChildren()
   {
@@ -92,5 +92,10 @@ class MenuItem extends FActiveRecord implements IMenuItem
     {
       $this->depth = $depth;
     }
+  }
+
+  public function getSysname()
+  {
+    return $this->getModel()->getSysname();
   }
 }

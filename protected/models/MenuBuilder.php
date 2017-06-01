@@ -15,26 +15,11 @@ class MenuBuilder extends BaseMenuBuilder
 
     $menu = $this->getSectionTypeMenu();
 
-    $menu[ProductSection::WINE_ID] = array_merge(
-      $menu[ProductSection::WINE_ID], [
-        'itemOptions' => ['class' => 'has-dropdown'],
-        'template' => '{menu} '.WineHelper::getVineSubmenu(
-          $menu[ProductSection::WINE_ID]['items'],
-          $this->getMenu('wine_price'),
-          $this->getMenu('wine_sugar'),
-          $this->getMenu('wine_events')
-        )
-      ]
-    );
-
     // Пока скрывае типы
     foreach($menu as $key => $item)
     {
         $menu[$key]['items'] = [];
     }
-
-    //$menu[] = ['itemOptions' => ['class' => 'menu-all'], 'label' => 'Все товары', 'mobileClass' => 'bb'];
-    //$menu[] = ['itemOptions' => ['class' => 'menu-discount'], 'label' => 'Со скидкой', 'mobileClass' => 'bb'];
 
     $this->setCache($cacheKey, $menu);
 
@@ -346,7 +331,6 @@ class MenuBuilder extends BaseMenuBuilder
       'url' => array('product/type', 'type' => $item['type_url']),
       'img' => $this->buildImage($item['type_img']),
       'icon' => $this->buildImage($item['type_icon']),
-      'type_frame' => $item['type_frame']
     );
   }
 

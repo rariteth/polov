@@ -19,6 +19,7 @@
  * @property string $date
  * @property string $notice
  * @property string $name
+ * @property string $subcaption
  * @property string $content
  * @property string $img
  */
@@ -48,6 +49,7 @@ class BNews extends BActiveRecord
       array('section_id, position, visible', 'numerical', 'integerOnly' => true),
 
       array('url', 'length', 'max' => 255),
+      array('subcaption', 'length', 'max' => 1024),
       array('visible, main', 'length', 'max' => 1),
 
       array('position, section_id, date, name, url, notice, content, visible', 'safe'),
@@ -90,5 +92,13 @@ class BNews extends BActiveRecord
     return [
       'main' => 'Основное',
     ];
+  }
+
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'subcaption' => 'Подзаголовок',
+      'news_img' => 'Изображения',
+    ));
   }
 }

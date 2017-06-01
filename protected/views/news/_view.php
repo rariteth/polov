@@ -4,21 +4,27 @@
  * @var News $data
  */
 ?>
-<article class="news-announce m50">
-  <?php if( $data->image ) { ?>
-    <a href="<?php echo $data->getUrl()?>" class="news-pic">
-      <img src="<?php echo $data->image->pre?>" alt="" />
-    </a>
-  <?php } ?>
-  <div class="no-overflow">
-    <div class="nofloat m20">
-      <a href="<?php echo $data->getUrl()?>" class="h2 fl"><?php echo $data->name?></a>
-      <?php if( $data->section_id == NewsSection::ID_NEWS ) {?>
-        <time datetime="<?php echo $data->getFormatDate('Y-m-d')?>" class="fr"><?php echo $data->getFormatDate()?></time>
-      <?php }?>
+
+<article class="item">
+  <a href="<?php echo $data->getUrl()?>" class="item--image" style="background-image: url('<?php echo $data->image?>')"></a>
+  <div class="item--body">
+    <div class="group">
+      <div class="item--top">
+        <div class="item--section"></div>
+        <time datetime="<?php echo $data->getFormatDate('Y-m-d')?>" class="item--date"><?php echo $data->getFormatDate()?></time>
+      </div>
+      <div class="item--caption">
+        <a href="<?php echo $data->getUrl()?>"><?php echo $data->name?></a>
+      </div>
+      <div class="item--subcaption">
+        <?php echo $data->subcaption?>
+      </div>
+      <div class="item--text">
+        <?php echo $data->notice?>
+      </div>
     </div>
-    <div class="text-container">
-      <?php echo $data->notice?>
+    <div class="item--bottom">
+      <a href="<?php echo $data->getUrl()?>" class="item--link">Читать статью</a>
     </div>
   </div>
 </article>

@@ -616,6 +616,22 @@ a.header--basket-link {
   align-self: center;
   padding-left: 30px;
   position: relative;
+  box-sizing: border-box;
+
+  @media $portrait-tablet {
+    margin: 15px auto;
+    width: 50%;
+    padding-right: 10px;
+
+    br {
+      display: none;
+    }
+  }
+
+  @media $mobile {
+    padding-left: 36px;
+    margin: 10px 0;
+  }
 
   &:before {
     content: '18+';

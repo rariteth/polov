@@ -68,17 +68,18 @@
 
       <div class="group footer--address-group">
         <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
-        <div>
-          <?php if( ViewHelper::contact() ) {?>
-            <?php echo ViewHelper::contact()->address;?>
-          <?php } ?>
-        </div>
 
         <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
           <div class="footer--mail">
             <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
           </div>
         <?php } ?>
+
+        <div>
+          <?php if( ViewHelper::contact() ) {?>
+            <?php echo ViewHelper::contact()->address;?>
+          <?php } ?>
+        </div>
       </div>
     </div>
   </div>

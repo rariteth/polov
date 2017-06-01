@@ -77,10 +77,12 @@
           <?php } ?>
         </div>
 
+        <?php /* if( ViewHelper::contact() ) {?>
+          <?php echo ViewHelper::contact()->address;?>
+        <?php } */ ?>
+
         <div>
-          <?php if( ViewHelper::contact() ) {?>
-            <?php echo ViewHelper::contact()->address;?>
-          <?php } ?>
+          <a href="/polzovatelskoe_soglashenie/">Пользовательское соглашение</a>
         </div>
       </div>
     </div>

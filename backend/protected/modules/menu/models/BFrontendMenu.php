@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.menu.models
+ */
+
+/**
+ * Class BFrontendMenu
  *
  * @property integer $id
  * @property BFrontendMenuItem[] $entries
@@ -13,7 +17,6 @@
  * @property string $sysname
  * @property string $url
  * @property integer $visible
- *
  * @method static BFrontendMenu model(string $class = __CLASS__)
  */
 class BFrontendMenu extends BAbstractMenuEntry
@@ -22,11 +25,10 @@ class BFrontendMenu extends BAbstractMenuEntry
    * Массив с доступными для меню классами
    * 'class' - название модели
    * 'key'   - ключ, определяющий участие записи в меню
-   *
    * @var array
    */
   protected $availableClasses = array(
-    array('class' => 'BFrontendMenu', 'key'   => 'visible'),
+    array('class' => 'BFrontendMenu', 'key' => 'visible'),
     array('class' => 'BInfo', 'key' => 'menu'),
     array('class' => 'BFrontendCustomMenuItem', 'key' => 'visible'),
   );
@@ -51,6 +53,7 @@ class BFrontendMenu extends BAbstractMenuEntry
   public function __construct($scenario = 'insert')
   {
     self::loadExtraModels();
+
     return parent::__construct($scenario);
   }
 
@@ -128,10 +131,10 @@ class BFrontendMenu extends BAbstractMenuEntry
   {
     if( !empty($this->id) && $e->getId() !== null )
     {
-      $entry                 = new BFrontendMenuItem();
-      $entry->item_id        = $e->getId();
-      $entry->menu_id        = $this->id;
-      $entry->type           = get_class($e);
+      $entry = new BFrontendMenuItem();
+      $entry->item_id = $e->getId();
+      $entry->menu_id = $this->id;
+      $entry->type = get_class($e);
       $entry->frontend_model = $e->getFrontendModelName();
 
       return $entry->save();
@@ -201,7 +204,7 @@ class BFrontendMenu extends BAbstractMenuEntry
     $criteria->compare('item_id', $e->getId());
     $criteria->compare('menu_id', $this->id);
 
-    return (boolean) BFrontendMenuItem::model()->find($criteria);
+    return (boolean)BFrontendMenuItem::model()->find($criteria);
   }
 
   /**
@@ -211,19 +214,20 @@ class BFrontendMenu extends BAbstractMenuEntry
   {
     $data = array();
 
-    foreach( $this->entries as $entry )
+    foreach($this->entries as $entry)
     {
       $item = BFrontendMenuGridAdapter::convertFromMenuEntry($entry);
       $data[] = new BFrontendMenuGridAdapter($item, true, $entry->position);
     }
 
-    foreach( $this->getAvailableEntries() as $entry )
+    foreach($this->getAvailableEntries() as $entry)
     {
       $data[] = new BFrontendMenuGridAdapter($entry, false);
     }
 
     $dataProvider = new CArrayDataProvider($data);
     $dataProvider->getPagination()->pageSize = 30;
+
     return $dataProvider;
   }
 
@@ -235,15 +239,15 @@ class BFrontendMenu extends BAbstractMenuEntry
   {
     if( empty($this->availableEntries) )
     {
-      foreach( $this->availableClasses as $class )
+      foreach($this->availableClasses as $class)
       {
         $className = $class['class'];
 
         if( new $className() instanceof IBFrontendMenuEntry )
         {
           $this->availableEntries = CMap::mergeArray(
-              $className::model()->findAll($class['key'] . ' = 1'),
-              $this->availableEntries
+            $className::model()->findAll($class['key'].' = 1'),
+            $this->availableEntries
           );
         }
         else
@@ -275,9 +279,9 @@ class BFrontendMenu extends BAbstractMenuEntry
    */
   protected function clearEntries()
   {
-    foreach( $this->availableEntries as $key => $item )
+    foreach($this->availableEntries as $key => $item)
     {
-      foreach( $this->entries as $entry )
+      foreach($this->entries as $entry)
       {
         if( $entry->getModel()->getId() === $item->getId() && $entry->getModelClass() === get_class($item) )
           unset($this->availableEntries[$key]);

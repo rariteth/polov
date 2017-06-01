@@ -8,6 +8,9 @@
  */
 Yii::import('bootstrap.widgets.TbButtonColumn');
 
+/**
+ * Class BButtonColumn
+ */
 class BButtonColumn extends TbButtonColumn
 {
   public $template = '{update} {delete}';

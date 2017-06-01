@@ -41,6 +41,16 @@
         </div>
       </div>
 
+      <div class="footer--disclaimer">
+        <p>
+          Контент сайта предназначен для лиц старше 18-ти лет
+        </p>
+        <p>
+          Предоставляя kupimvamvino.ru свои контактные данные,<br>
+          Вы подтверждаете свое совершеннолетие.
+        </p>
+      </div>
+
       <?php /*
       <div class="footer--socials">
         <div class="footer-socials--caption">Присоединяйтесь</div>

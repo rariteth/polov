@@ -535,6 +535,7 @@ a.header--basket-link {
   line-height: 33px;
   padding-left: 36px;
   position: relative;
+  text-decoration: none;
 
   &:before {
     content: '';
@@ -609,6 +610,41 @@ a.header--basket-link {
     .sm-{$social} {
       background: url('/i/sm-' + $social + '.png') no-repeat 50%;
     }
+  }
+}
+
+.footer--disclaimer {
+  align-self: center;
+  padding-left: 30px;
+  position: relative;
+  box-sizing: border-box;
+
+  @media $portrait-tablet {
+    margin: 15px auto;
+    width: 50%;
+    padding-right: 10px;
+
+    br {
+      display: none;
+    }
+  }
+
+  @media $mobile {
+    padding-left: 36px;
+    margin: 10px 0;
+  }
+
+  &:before {
+    content: '18+';
+    display: block;
+    width: 20px; height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border: 1px solid #898989;
+    border-radius: 50%;
+    font-size: 1rem;
+    position: absolute;
+    left: 0; top: 0;
   }
 }
 

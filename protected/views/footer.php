@@ -41,6 +41,16 @@
         </div>
       </div>
 
+      <div class="footer--disclaimer">
+        <p>
+          Контент сайта предназначен для лиц старше 18-ти лет
+        </p>
+        <p>
+          Предоставляя kupimvamvino.ru свои контактные данные,<br>
+          Вы подтверждаете свое совершеннолетие.
+        </p>
+      </div>
+
       <?php /*
       <div class="footer--socials">
         <div class="footer-socials--caption">Присоединяйтесь</div>
@@ -57,17 +67,23 @@
       */ ?>
 
       <div class="group footer--address-group">
-        <div class="footer--address">
-          <?php if( ViewHelper::contact() ) {?>
-            <?php echo ViewHelper::contact()->address;?>
+        <div class="m5">
+          <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
+
+          <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
+            <div class="footer--mail">
+              <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
+            </div>
           <?php } ?>
         </div>
 
-        <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
-          <div class="footer--mail">
-            <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
-          </div>
-        <?php } ?>
+        <?php /* if( ViewHelper::contact() ) {?>
+          <?php echo ViewHelper::contact()->address;?>
+        <?php } */ ?>
+
+        <div>
+          <a href="/polzovatelskoe_soglashenie/">Пользовательское соглашение</a>
+        </div>
       </div>
     </div>
   </div>

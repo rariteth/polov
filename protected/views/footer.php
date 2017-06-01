@@ -67,13 +67,15 @@
       */ ?>
 
       <div class="group footer--address-group">
-        <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
+        <div class="m5">
+          <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
 
-        <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
-          <div class="footer--mail">
-            <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
-          </div>
-        <?php } ?>
+          <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
+            <div class="footer--mail">
+              <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
+            </div>
+          <?php } ?>
+        </div>
 
         <div>
           <?php if( ViewHelper::contact() ) {?>

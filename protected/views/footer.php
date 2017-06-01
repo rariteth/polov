@@ -67,7 +67,8 @@
       */ ?>
 
       <div class="group footer--address-group">
-        <div class="footer--address">
+        <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
+        <div>
           <?php if( ViewHelper::contact() ) {?>
             <?php echo ViewHelper::contact()->address;?>
           <?php } ?>

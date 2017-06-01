@@ -7,29 +7,34 @@
  */
 class MenuTree
 {
-  private $builder;
+  /**
+   * @var MenuRepository
+   */
+  private $repository;
+
+  static $menuType = 'BFrontendMenu';
+
+  static $customMenuItemType = 'BFrontendCustomMenuItem';
+
+  static $typeNameList = [
+    'BFrontendMenu' => 'Меню',
+    'BFrontendCustomMenuItem' => 'Элемент',
+  ];
 
   public function __construct()
   {
-    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+    $this->repository = new MenuRepository();
   }
 
   public function getDataProvider()
   {
-    $menu = $this->getMenuData();
-    $menuItems = $this->getMenuItemData();
-    $list = Arr::getChain($menuItems, 'BFrontendMenu4');
+    $menu = [];
+    $counter = 0;
+    $tree = $this->createTree();
+    $this->sortTree($tree);
+    $this->fillListByTree($menu, $tree, $counter);
 
-    foreach($menu as $item)
-    {
-      $id = 'BFrontendMenu'.$item['id'];
-      $menuItems[$id] = [
-        'id' => $id,
-        'parent' => 0
-      ];
-    }
-
-    return new CArrayDataProvider([], [
+    return new CArrayDataProvider($menu, [
       'keyField' => 'id',
       'pagination' => [
         'pageSize' => 1000,
@@ -37,28 +42,151 @@ class MenuTree
     ]);
   }
 
-  protected function getMenuItemData()
+  protected function createTree()
   {
-    $command = $this->builder->createFindCommand('{{menu_item}}', new CDbCriteria());
+    $menu = $this->getPreparedMenu($this->repository->getMenuData());
+    $menuItems = $this->getPreparedMenuItemData($this->repository->getMenuItemData());
 
-    $data = [];
-    foreach($command->queryAll() as $item)
+    foreach($menu as $key => $item)
     {
-      $index = $item['type'].$item['item_id'];
-      $data[$index] = [
-        'id' => $index,
-        'parent' => 'BFrontendMenu'.$item['menu_id'],
-        'position' => $item['position']
-      ];
+      $menu[$key]['branches'] = $this->createBranch($item['indexTree'], $menuItems);
     }
 
-    return $data;
+    $this->setHasParent($menu, $menuItems);
+
+    return $menu;
   }
 
-  protected function getMenuData()
+  protected function sortTree(&$tree)
   {
-    $command = $this->builder->createFindCommand('{{menu}}', new CDbCriteria());
+    uasort($tree, SortingHelper::sortBy(['position', 'id']));
 
-    return Arr::indexBy($command->queryAll(), 'id');
+    foreach($tree as $key => $branch)
+    {
+      if( !empty($tree[$key]['branches']) )
+      {
+        $this->sortTree($tree[$key]['branches']);
+      }
+    }
+  }
+
+  protected function fillListByTree(&$list, $items, &$counter, $parentCssClass = null)
+  {
+    foreach($items as $item)
+    {
+      // Пропускаем уже привязанные пункты
+      if( isset($item['hasParent']) && $item['hasParent'] )
+        continue;
+
+      if( $item['type'] == self::$menuType )
+        $item['name'] = CHtml::tag('strong', [], $item['name']);
+
+      $counter++;
+      $item['cssClass'] = 'treegrid-'.$counter;
+      if( !empty($parentCssClass) )
+        $item = Arr::mergeElement($item, ['cssClass' => $parentCssClass]);
+
+      $list[] = $item;
+      if( $item['branches'] )
+        $this->fillListByTree($list, $item['branches'], $counter, 'treegrid-parent-'.$counter);
+    }
+  }
+
+  protected function createBranch($indexTree, $menuItems)
+  {
+    $branch = [];
+    foreach($menuItems as $item)
+    {
+      if( $item['parentTree'] == $indexTree )
+      {
+        $item['branches'] = $this->createBranch($item['indexTree'], $menuItems);
+        $branch[$item['indexTree']] = $item;
+      }
+    }
+
+    return $branch;
+  }
+
+  protected function setHasParent(&$menu, $menuItems)
+  {
+    foreach($menuItems as $item)
+    {
+      if( $item['type'] == self::$menuType )
+        $menu[$item['item_id']]['hasParent'] = true;
+    }
+  }
+
+  protected function getPreparedMenuItemData($menuItems)
+  {
+    $extendedData = $this->getExtendedData($menuItems);
+
+    foreach($menuItems as $key => $item)
+    {
+      $menuItems[$key]['indexTree'] = $this->createIndex($item['type'], $item['item_id']);
+      $menuItems[$key]['parentTree'] = $this->createIndex(self::$menuType, $item['menu_id']);
+
+      $data = Arr::get(Arr::get($extendedData, $item['type'], []), $item['item_id']);
+
+      if( $name = Arr::get($data, 'name'))
+        $menuItems[$key]['name'] = $name;
+
+      if( $sysname = Arr::get($data, 'sysname'))
+        $menuItems[$key]['sysname'] = $sysname;
+
+      if( $url = Arr::get($data, 'url'))
+        $menuItems[$key]['url'] = $url;
+
+      $menuItems[$key]['typeName'] = Arr::get(self::$typeNameList, $item['type'], $item['type']);
+
+      $menuItems[$key]['name'] = $data['name'];
+      $menuItems[$key]['extendedData'] = $data;
+    }
+
+    return $menuItems;
+  }
+
+  protected function getExtendedData($menuItems)
+  {
+    $groupedData = [];
+
+    foreach($menuItems as $key => $item)
+    {
+      $groupedData[$item['type']][$item['item_id']] = $item['item_id'];
+    }
+
+    $extendedData = [];
+    $customMenuItemsIdList = Arr::cut($groupedData, 'BFrontendCustomMenuItem');
+    $extendedData['BFrontendCustomMenuItem'] = $this->repository->getMenuCustomItem($customMenuItemsIdList);
+
+    $menuIdList = Arr::cut($groupedData, 'BFrontendMenu');
+    $extendedData['BFrontendMenu'] = $this->repository->getMenuData($menuIdList);
+
+    foreach($groupedData as $modelName => $idList)
+    {
+      $extendedData[$modelName] = $this->repository->getMenuByModel($modelName, $idList);
+    }
+
+    return $extendedData;
+  }
+
+  protected function getPreparedMenu($menu)
+  {
+    foreach($menu as $key => $item)
+    {
+      $menu[$key]['indexTree'] = $this->createIndex(self::$menuType, $item['id']);
+      $menu[$key]['parentTree'] = 0;
+      $menu[$key]['hasParent'] = false;
+      $menu[$key]['type'] = self::$menuType;
+      $menu[$key]['typeName'] = Arr::get(self::$typeNameList, self::$menuType);
+      $menu[$key]['item_id'] = $item['id'];
+      $menu[$key]['position'] = 0;
+    }
+
+    return $menu;
+  }
+
+  protected function createIndex($type, $id)
+  {
+    return $type.$id;
   }
 }

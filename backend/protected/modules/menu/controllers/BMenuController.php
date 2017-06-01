@@ -14,10 +14,36 @@ class BMenuController extends BController
 
   public function actionIndex()
   {
-    $model = $this->createFilterModel();
-    //$model->search();
+    $this->actionTree();
+  }
 
+  public function actionCreate()
+  {
+    $model = new BFrontendMenu;
+    $model->attributes = Yii::app()->request->getQuery(get_class($model));
+
+    if( $parent = Yii::app()->request->getQuery('parent') )
+    {
+      $model->attachEventHandler('onAfterSave', function (CEvent $event) use ($parent)
+      {
+        /**
+         * @var BFrontendMenu $menu
+         */
+        $menu = $event->sender;
+
+        $parentModel = BFrontendMenu::model()->findByPk($parent);
+        $parentModel->addEntry($menu);
+      });
+    }
+
+    $this->actionSave($model);
+  }
+
+  public function actionTree()
+  {
+    $model = $this->createFilterModel();
     $menuTree = new MenuTree();
+
     $this->render('tree', array(
       'model' => $model,
       'dataProvider' => $menuTree->getDataProvider()
@@ -38,9 +64,10 @@ class BMenuController extends BController
      * @var BFrontendMenuItem $item
      */
     $item = BFrontendMenuItem::model()->findByAttributes([
-        'menu_id' => $menuId,
-        'item_id' => $itemId,
-        'type' => $type]
+      'menu_id' => $menuId,
+      'item_id' => $itemId,
+      'type' => $type
+      ]
     );
 
     if( $item !== null )

@@ -20,6 +20,28 @@ class BMenuCustomItemController extends BController
    */
   public $modelClass = 'BFrontendCustomMenuItem';
 
+  public function actionCreate()
+  {
+    $model = new BFrontendCustomMenuItem;
+    $model->attributes = Yii::app()->request->getQuery(get_class($model));
+
+    if( $parent = Yii::app()->request->getQuery('parent') )
+    {
+      $model->attachEventHandler('onAfterSave', function (CEvent $event) use ($parent)
+      {
+        /**
+         * @var BFrontendCustomMenuItem $customMenuItem
+         */
+        $customMenuItem = $event->sender;
+
+        $parentModel = BFrontendMenu::model()->findByPk($parent);
+        $parentModel->addEntry($customMenuItem);
+      });
+    }
+
+    $this->actionSave($model);
+  }
+
   protected function getModelsAllowedForSave()
   {
     return array('data' => 'BFrontendCustomMenuItemData');

@@ -686,3 +686,56 @@ $blog-aside-width = 236px;
     font-size: 2.5rem;
   }
 }
+
+.blog-btn {
+  @extend .btn, .beige-bordered-btn, .h38btn, .p15btn;
+  font-size: 1.3rem;
+}
+
+.blog-table-section {
+  background: #dfd8c7;
+  padding: 15px;
+
+  table {
+    width: 100%;
+
+    th, td {
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 1.5rem;
+      font-weight: $light;
+      text-align: left;
+
+      &:not(.spacer) {
+        border-bottom: 4px solid #f8f1d9;
+      }
+    }
+
+    td:not(.spacer) {
+      border-top: 2px solid #f8f1d9;
+    }
+
+    td {
+      font-size: 1.8rem;
+      font-weight: $light;
+      line-height: 1.2;
+    }
+
+    tr td:first-child {
+      font-weight: bold;
+
+      @media $not-small-mobile {
+        white-space: nowrap;
+      }
+    }
+
+    .spacer {
+      width: 0;
+      padding: 0 6px;
+      font-size: 0;
+    }
+  }
+}

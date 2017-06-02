@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.controllers
- *
  * @property BModule $module
  * @mixin TextBlockBehavior
  * @mixin CommonBehavior
@@ -78,7 +77,7 @@ abstract class BController extends CController
           throw new CHttpException(401, 'Требуется авторизация');
 
         Yii::app()->user->setReturnUrl(Yii::app()->request->requestUri);
-        $this->redirect(Yii::app()->baseUrl . '/base');
+        $this->redirect(Yii::app()->baseUrl.'/base');
       }
     }
 
@@ -90,7 +89,7 @@ abstract class BController extends CController
 
     if( Yii::app()->request->getQuery('popup', false) )
     {
-      $this->popup  = true;
+      $this->popup = true;
       $this->layout = '//layouts/popup';
     }
 
@@ -146,8 +145,8 @@ abstract class BController extends CController
 
   /**
    * @param string $view
-   * @param null   $data
-   * @param bool   $return
+   * @param null $data
+   * @param bool $return
    *
    * @return string|void
    */
@@ -213,11 +212,9 @@ abstract class BController extends CController
 
   /**
    * Стандартный автокомплит для моделей
-   *
    * $_GET['model'] - название модели для поиска
    * $_GET['field'] - поле для поиска
    * $_GET['q']     - значение
-   *
    * @return void
    */
   public function actionAutocomplete()
@@ -226,8 +223,8 @@ abstract class BController extends CController
       return;
 
     $modelClass = Yii::app()->request->getParam('model');
-    $field      = Yii::app()->request->getParam('field');
-    $value      = Yii::app()->request->getParam('q');
+    $field = Yii::app()->request->getParam('field');
+    $value = Yii::app()->request->getParam('q');
 
     if( $modelClass && $field && $value )
     {
@@ -235,10 +232,10 @@ abstract class BController extends CController
       $criteria->addSearchCondition($field, $value);
       $criteria->limit = 10;
 
-      $data   = $modelClass::model()->findAll($criteria);
+      $data = $modelClass::model()->findAll($criteria);
       $answer = array();
 
-      foreach( $data as $item )
+      foreach($data as $item)
         if( !in_array($item->$field, $answer) )
           $answer[] = $item->$field;
 
@@ -294,8 +291,11 @@ abstract class BController extends CController
     {
       Yii::app()->db->beginTransaction();
 
-      $modelNames   = array_map(function($data){return get_class($data);}, $models);
-      $unsavedKeys  = array_diff(array_keys($_POST), $modelNames);
+      $modelNames = array_map(function ($data)
+      {
+        return get_class($data);
+      }, $models);
+      $unsavedKeys = array_diff(array_keys($_POST), $modelNames);
       $primaryModel = $models[0];
 
       foreach($models as $key => $model)
@@ -317,6 +317,7 @@ abstract class BController extends CController
         if( !$resultSaveMaximumPostData )
         {
           Yii::app()->db->currentTransaction->rollback();
+
           return;
         }
       }
@@ -383,7 +384,7 @@ abstract class BController extends CController
     else
     {
       $redirectData = CMap::mergeArray(array('id' => $model->getPrimaryKey()), $_GET);
-      $redirectUrl  = $this->createUrl($this->id.'/update', $redirectData);
+      $redirectUrl = $this->createUrl($this->id.'/update', $redirectData);
 
       $this->redirect($redirectUrl);
     }
@@ -467,7 +468,6 @@ abstract class BController extends CController
    * пример: array('variants' => 'BProductParamVariant').
    * Если в котроллере есть метод с именем save{postPrefix}($data, BActiveRecord $parentModel),
    * то для сохнания данных $_POST[{postPrefix}} будет вызван он.
-   *
    * @return array
    */
   protected function getModelsAllowedForSave()

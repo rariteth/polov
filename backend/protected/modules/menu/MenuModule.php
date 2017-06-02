@@ -9,6 +9,7 @@
 class MenuModule extends BModule
 {
   public $defaultController = 'BMenu';
+
   public $name = 'Меню';
 
   /**

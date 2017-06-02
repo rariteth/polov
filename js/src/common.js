@@ -720,7 +720,7 @@
     $('#mobile-phones').stop(true, true).fadeToggle();
   });
 
-  $('.js-mobile-callback-link').click(function() {
+  $('.js-close-phones-popup, .js-mobile-callback-link').click(function() {
     $('#mobile-phones').stop(true, true).fadeOut().closest('.header--phones').removeClass('is-active');
   });
 

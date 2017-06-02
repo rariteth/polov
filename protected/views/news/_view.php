@@ -10,7 +10,11 @@
   <div class="item--body">
     <div class="group">
       <div class="item--top">
-        <div class="item--section"></div>
+        <div class="item--section">
+          <?php /*
+          Рубрика <img src="/i/blog/section-icon-1.png" class="item--section-icon" alt="" /> Винные советы
+          */ ?>
+        </div>
         <time datetime="<?php echo $data->getFormatDate('Y-m-d')?>" class="item--date"><?php echo $data->getFormatDate()?></time>
       </div>
       <div class="item--caption">
@@ -25,6 +29,13 @@
     </div>
     <div class="item--bottom">
       <a href="<?php echo $data->getUrl()?>" class="item--link">Читать статью</a>
+      <?php /*
+      <div class="item--stats">
+        <div class="stat-item views">256</div>
+        <div class="stat-item comments">1 комментарий</div>
+        <div class="stat-item time">15 мин.</div>
+      </div>
+      */ ?>
     </div>
   </div>
 </article>

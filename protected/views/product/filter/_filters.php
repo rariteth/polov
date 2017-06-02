@@ -112,6 +112,13 @@
       $(document).on('yiiListViewUpdated', function() {
         setCollapsedFilters();
       });
+
+      // На мобильных сразу открываем фильтры, если зашли на страницу по кнопке из подбора на главной
+      if ( WINDOW_WIDTH < 800 ) {
+        if ( document.location.hash == '#filters' )  {
+          $('.mobile-filters-link a').trigger('click');
+        }
+      }
     });
 
   </script>

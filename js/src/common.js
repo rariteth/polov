@@ -528,6 +528,16 @@
       $popupCaption.text( $this.closest('.filters--group').find('.filters-group--caption').text() );
       $popupBody.empty().append( $this.closest('.filters-group--body').clone() );
 
+      var setPopupBodyHeight = function(popupIsHidden) {
+        var $lastItem = $popupBody.find('.checkbox-item:not(.long-list-toggler):last');
+        if ( popupIsHidden ) $popup.show();
+        $popupBody.css('height', 'auto').css('height', $popupBody.height() / 4);
+        while ( $lastItem.position().left > $popupBody.width() ) {
+          $popupBody.height( $popupBody.height() + $lastItem.height() );
+        }
+        if ( popupIsHidden ) $popup.hide();
+      }
+
       if ( $popupBody.find('.checkbox-item').length <= 30 ) {
         $filter.hide();
       } else {
@@ -565,6 +575,8 @@
           } else {
             $popupBody.find('.checkbox-item:not(.long-list-toggler)').stop(true, true).fadeIn();
           }
+
+          setPopupBodyHeight(false);
         });
       }
 
@@ -572,9 +584,7 @@
         node: $popup,
         hideSelector: '.js-close-popup',
         onStart: function() {
-          $popup.show();
-          $popupBody.css('height', 'auto').css('height', $popupBody.height() / 4);
-          $popup.hide();
+          setPopupBodyHeight(true);
         }
       });
     }

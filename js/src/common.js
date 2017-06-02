@@ -590,6 +590,12 @@
     }
   });
 
+  $BODY.on('click', '.js-chose-price', function(e) {
+    e.preventDefault();
+
+    $('#price-slider-block').stop(true, true).slideToggle();
+  });
+
 
   // Fixed filters
   // -------------

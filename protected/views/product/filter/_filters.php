@@ -34,14 +34,11 @@
     </div>
 
     <?php $counter = 1;?>
-    <?php foreach($filter->getElements(true/*, ['region_id', 'district_id']*/) as $element) { ?>
-      <?php /*if( $element->key == 'country_id' ) { ?>
-        <?php $this->renderPartial('filter/_filter_tree', array('filter' => $filter, 'counter' => $counter) )?>
-      <?php } else */
-        if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+    <?php foreach($filter->getElements(true, ['price_slider']) as $element) { ?>
+      <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
         <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
       <?php } else {?>
-        <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter))?>
+        <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
       <?php } ?>
       <?php $counter++;?>
     <?php } ?>

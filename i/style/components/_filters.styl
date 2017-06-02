@@ -422,3 +422,48 @@
   top: 20px;
   height: calc(100vh - 20px);
 }
+
+.filters--slider {
+  .slider--inputs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .inp {
+      line-height: 24px;
+      font-size: 1.6rem;
+      margin: 10px;
+    }
+  }
+
+  .slider--body {
+    margin: 0 2px;
+  }
+
+  .slider--tooltip {
+    display: none;
+    padding: 10px 0;
+  }
+
+  .ui-slider {
+    position: relative;
+    height: 12px;
+    border: 2px solid $beige;
+    box-sizing: border-box;
+  }
+
+  .ui-slider-range {
+    position: absolute;
+    height: 100%;
+    background: $beige;
+  }
+
+  .ui-slider-handle {
+    display: block;
+    width: 4px; height: 14px;
+    background: $dark-gray;
+    position: absolute;
+    top: -3px;
+    margin-left: -2px;
+  }
+}

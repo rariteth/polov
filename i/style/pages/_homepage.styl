@@ -9,6 +9,81 @@
   position: relative;
   z-index: 10;
 
+  &.extra-actions {
+    margin-top: 25px;
+
+    @media $small-handheld {
+      overflow: hidden;
+
+      img {
+        margin-left: -30%;
+        max-width: none;
+        width: 140%;
+      }
+    }
+
+    @media $mobile {
+      img {
+        margin-left: -116%;
+        width: 340%;
+      }
+    }
+
+    &:after {
+      display: none;
+    }
+
+    .action--inner {
+      left: 10%; top: 50%;
+      max-width: 450px;
+      font-size: 2.4rem;
+
+      @media $not-mobile {
+        transform: translateY(-50%);
+      }
+
+      @media $small-handheld {
+        left: 5%;
+        max-width: 300px;
+        font-size: 2rem;
+      }
+
+      @media $mobile {
+        font-size: 1.8rem;
+        width: 80%;
+      }
+
+      &:after {
+        display: none;
+      }
+    }
+
+    .action--text {
+      font-size: 1.3rem;
+      line-height: 1.5;
+      text-transform: none;
+
+      @media $not-small-handheld {
+        position: relative;
+        padding-top: 25px;
+
+        &:before {
+          content: '';
+          display: block;
+          width: 28px; height: 3px;
+          background: $white;
+          position: absolute;
+          left: 0; top: 11px;
+        }
+      }
+
+      @media $mobile {
+        font-size: 1.2rem;
+        line-height: 1.2;
+      }
+    }
+  }
+
   @media $desktop {
     margin-bottom: 40px;
   }

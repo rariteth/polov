@@ -115,7 +115,10 @@
     document.addEventListener('DOMContentLoaded', function() {
       $('body').on('click', '#js-show-result', function(e){
         e.preventDefault();
-        $('#js-result-block').show();
+        var $results = $('#js-result-block'),
+            offset = IS_DESKTOP_WIDTH() ? -30 : -(HEADER_HEIGHT + 30);
+        $results.show();
+        $WINDOW.scrollTo( $results, {duration:200, offset: offset} );
       });
     });
   </script>

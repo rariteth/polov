@@ -188,10 +188,10 @@
     var checkDelivery = function(deliveryTypeId, element) {
 
       function init() {
-        window.validatePopup();
+/*        window.validatePopup();
         _checkFormField();
         _calcDelivery();
-        _checkMinimalPrice();
+        _checkMinimalPrice();*/
       };
 
       function _setTotalPrice(price)  {

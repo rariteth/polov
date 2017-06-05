@@ -189,7 +189,9 @@
 
     $.overlayLoader(true, {
       node: $popup,
-      hideSelector: '.js-close-popup'
+      hideSelector: '.js-close-popup',
+      onShow : function() { argilla.event.raise('show.popup', $popup);},
+      onHide : function() { argilla.event.raise('hide.popup', $popup);}
     });
   });
 
@@ -207,7 +209,9 @@
 
     $.overlayLoader(true, {
       node: $node,
-      hideSelector: '.js-close-popup'
+      hideSelector: '.js-close-popup',
+      onShow : function() { argilla.event.raise('show.popup', $node);},
+      onHide : function() { argilla.event.raise('hide.popup', $node);}
     });
 
     $.ajax({

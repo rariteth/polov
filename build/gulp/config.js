@@ -15,6 +15,7 @@ module.exports = {
     src: argv['vendor'] ? [
       rootPath + 'js/src/vendor/jquery.js',
       rootPath + 'js/src/vendor/jquery-ui.js',
+      rootPath + 'js/src/vendor/argilla.js',
       rootPath + 'js/src/vendor/hammer.js',
       rootPath + 'js/src/vendor/jquery_plugins/*.js',
       rootPath + 'js/src/vendor/jquery_ui_widgets/*.js',

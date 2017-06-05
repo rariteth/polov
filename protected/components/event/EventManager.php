@@ -3,6 +3,7 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
 use League\Event\Emitter;
+Yii::import('frontend.components.event.FrontendEvent');
 
 class EventManager extends CApplicationComponent
 {
@@ -27,9 +28,15 @@ class EventManager extends CApplicationComponent
   /** @var  \League\Event\Emitter */
   private $emitter;
 
+  /**
+   * @var FrontendEvent
+   */
+  private $frontendEvent;
+
   public function init()
   {
     $this->emitter = new Emitter();
+    $this->frontendEvent = new FrontendEvent();
     $this->loadEvents();
   }
 
@@ -53,6 +60,14 @@ class EventManager extends CApplicationComponent
   public function trigger($event)
   {
     return call_user_func_array([$this->emitter, 'emit'], func_get_args());
+  }
+
+  /**
+   * @return FrontendEvent
+   */
+  public function getFrontend()
+  {
+    return $this->frontendEvent;
   }
 
   /**

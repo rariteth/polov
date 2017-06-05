@@ -100,7 +100,7 @@ class BasketUI extends CollectionUI
 
   protected function registerScriptButtonOnCredit()
   {
-    $this->registerScript("$('body').on('click', '.{$this->classOnCreditButton}', function(e){
+    $this->registerScript("$('body').on('click', '.{$this->classOnCreditButton}', function(e) {
       e.preventDefault();
       var selector = $(this).data('dependence-selector');
       $(selector).data('onCredit', 1);

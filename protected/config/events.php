@@ -5,7 +5,8 @@ Yii::import('frontend.components.event.listeners.*');
 
 return [
   'controller.beforeRender' => [
-    new TagManagerListener,
+    new LoadPageEventListener,
+    //new TagManagerListener,
     //new CreditSystemEventHandler,
   ],
 

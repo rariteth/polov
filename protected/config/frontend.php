@@ -51,6 +51,7 @@ return array_merge_recursive(array(
     'frontend.models.sitemap.generators.*',
 
     'frontend.components.*',
+    'frontend.components.response.*',
     'frontend.components.common.*',
     'frontend.components.event.listeners.*',
     'frontend.components.validators.*',
@@ -179,10 +180,15 @@ return array_merge_recursive(array(
 
     'tagmanager' => array(
       'class' => '\\argilla\\ext\\tagmanager\\GoogleTagManager',
+      'uid' => 'GTM-538NQ39'
     ),
 
     'request' => [
       'class' => 'frontend.models.product.filter.components.FilterHttpRequest'
+    ],
+
+    'response' => [
+      'class' => 'Response'
     ],
   ),
 

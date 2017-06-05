@@ -166,27 +166,7 @@ var CALLBACKS = {
     }
 
     dfd.resolve();
-  },
-
-  /** Купить дешевле закрыть **/
-  eventCheaperClose: function(data) {
-    try {
-      dataLayer.push({event: 'eventCheaperClose'});
-      yaCounter27879012.reachGoal('PopUpClose');
-    } catch (error) {
-      console.log(error);
-    }
-  },
-
-  /** Купить дешевле отправить **/
-  eventCheaperSend: function(data) {
-    try {
-      dataLayer.push({event: 'eventCheaperSend'});
-      yaCounter27879012.reachGoal('PopUpSend');
-    } catch (error) {
-      console.log(error);
-    }
-  },
+  }
 };
 
 function checkResponse(response, form)
@@ -258,7 +238,6 @@ function checkResponse(response, form)
   $.mouseLoader(false);
 }
 
-
 function updateElements(data)
 {
   for(var i in data)
@@ -323,26 +302,3 @@ function callCallbacks(data)
   }
 }
 
-function show_yii_errors_messages(form, messages)
-{
-  var data = form.data();
-
-  form.yiiactiveform.updateSummary(form, messages);
-
-  $.each(data.settings.attributes, function ()
-  {
-    if( $('#' + this.errorID).length )
-    {
-      form.yiiactiveform.updateInput(this, messages, form)
-      delete messages[this.id];
-    }
-  });
-
-  var error = [];
-  for(var i in messages)
-    if(messages.hasOwnProperty(i))
-      error.push(messages[i].join("\n"));
-
-  if(error.length)
-    alert(error.join("\n"));
-}

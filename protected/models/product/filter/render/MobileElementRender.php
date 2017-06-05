@@ -44,14 +44,14 @@ class MobileElementRender
     document.addEventListener('DOMContentLoaded', function() {
       $('body').on('change', '.js-mobile-filter-dropdown', function(e) {
         if( $(this).val() == '' ) {
-          var elements = $.fn.argilla.getElementByName($(this).data('parent'));
+          var elements = argilla.dom.getElementByName($(this).data('parent'));
           elements.prop('checked', false);
           $(elements.get(0)).change();
         }
         else {
-          var elements = $.fn.argilla.getElementByName($(this).data('parent'));
+          var elements = argilla.dom.getElementByName($(this).data('parent'));
           elements.prop('checked', false);
-          var element = $.fn.argilla.getElementByNameAndValue($(this).data('parent'), $(this).val());
+          var element = argilla.dom.getElementByNameAndValue($(this).data('parent'), $(this).val());
           element.prop('checked', true).change();
         }
       });

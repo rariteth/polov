@@ -333,22 +333,15 @@ class FForm extends CForm
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $response = [
-        'status' => 'ok',
-        'validateErrors' => json_encode($errors)
-      ];
+      $responseData = new ResponseData();
+      $responseData->setValidationErrors(json_encode($errors));
 
       if( $this->scrollToInvalidField )
       {
-        $response['scrollTo'] = [
-          'to' => '#'.key($errors),
-          'time' => $this->scrollTime,
-          'topMargin' => $this->scrollTopMargin
-        ];
+        $responseData->scrollTo('#'.key($errors), $this->scrollTime, $this->scrollTopMargin);
       }
 
-      echo json_encode($response);
-      Yii::app()->end();
+      Yii::app()->response->json($responseData);
     }
     else
       $this->setErrorMessage($errors);
@@ -592,7 +585,7 @@ class FForm extends CForm
         $.mouseLoader(true);
       }',
       'url' => $this->action,
-      'success' => 'function(resp){checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',
+      'success' => 'function(resp){argilla.checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',
       'error' => 'function(resp){alert(resp.responseText)}',
     ), $button->attributes['ajax']);
 

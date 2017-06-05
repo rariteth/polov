@@ -6,9 +6,9 @@ namespace argilla\ext\tagmanager;
 
 class GoogleTagManager extends \CApplicationComponent
 {
-  protected $dataLayer = [];
+  public $uid = 'GTM-538NQ39';
 
-  protected $uid = 'GTM-54WGKZ';
+  protected $dataLayer = [];
 
   /**
    *

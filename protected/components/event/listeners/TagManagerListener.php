@@ -35,7 +35,7 @@ class TagManagerListener extends \League\Event\AbstractListener
         break;
       case 'order/thirdStep':
         $this->eventOrderSuccess($param);
-        break;
+       break;
     }
   }
 

@@ -30,5 +30,7 @@ return array(
     'type' => 'htmlButton',
     'label' => 'Оформить заявку',
     'class' => 'js-order-submit-button submit-button',
+    'data-event' => 'click',
+    'data-event-name' => 'order.submit'
   ))
 );

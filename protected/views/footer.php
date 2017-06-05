@@ -3,6 +3,10 @@
  * @var FController $this
  */
 ?>
+<?php Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.js')?>
+<?php Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.dom.js')?>
+<?php Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.event.js')?>
+<?php Yii::app()->clientScript->registerScriptFile('js/src/event-listeners.js')?>
 
 <footer class="footer">
 

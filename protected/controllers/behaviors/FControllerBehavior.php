@@ -168,6 +168,7 @@ class FControllerBehavior extends CBehavior
     {
       $this->fastOrderForm = new FForm('frontend.forms.order.FastOrder', new Order('fastOrder'));
       $this->fastOrderForm->action = Yii::app()->createUrl('basket/fastOrder');
+      $this->fastOrderForm->formName = 'FastOrder';
     }
 
     return $this->fastOrderForm;

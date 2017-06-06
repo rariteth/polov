@@ -352,15 +352,22 @@ class FForm extends CForm
   /**
    * Посылает сообщение о успешной обработке данных
    *
-   * @param string $message - сообщение
+   * @param string|ResponseData $data - сообщение или объект ResponseData
    * @param bool $scrollToMessage - скролить страницу на сообщение
    * @param bool $end - завершить работу скрипта
    */
-  public function responseSuccess($message = '', $scrollToMessage = false, $end = true)
+  public function responseSuccess($data, $scrollToMessage = false, $end = true)
   {
-    $responseData = new ResponseData();
+    if( !($data instanceof ResponseData) )
+    {
+      $responseData = new ResponseData();
+      $responseData->setFormMessage($data);
+    }
+    else
+    {
+      $responseData = $data;
+    }
     $responseData->setEvent('response.success', ['form' => $this->formName]);
-    $responseData->setFormMessage($message);
 
     if( $scrollToMessage )
       $responseData->scrollToMessage();

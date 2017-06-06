@@ -62,7 +62,7 @@ if( argilla.event ) {
   });
 
   argilla.event.attachEventHandler('response.success', function(data) {
-    if( data.form === 'form-fastOrderbasket' ) {
+    if( data.form === 'FastOrder' ) {
       tagManager.submitOneClick();
     }
   });
@@ -80,7 +80,7 @@ if( argilla.event ) {
   });
 
   argilla.event.attachEventHandler('response.success', function(data) {
-    if( data.form.toLowerCase() === 'callback' ) {
+    if( data.form === 'Callback' ) {
       tagManager.submitCallback();
     }
   });

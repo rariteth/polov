@@ -22,6 +22,10 @@ return [
     new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
   ],
 
+  EventManager::REQUEST_ORDER_AFTER_RENDER => [
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+  ],
+
   /*  EventManager::CALLBACK_SAVE => [
       new CallbackListener,
     ],*/

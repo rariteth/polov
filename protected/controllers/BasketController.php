@@ -39,10 +39,7 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->attachEventHandler('onEndRequest', function (CEvent $event) use ($order)
-      {
-        Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_RENDER, $order);
-      });
+      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
 
       Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
@@ -50,21 +47,9 @@ class BasketController extends FController
       $responseData = new ResponseData();
       $responseData->hideElement($form->id);
       $responseData->showElement($this->basket->ui->getFastOrderUI()->successMessageId);
-      $responseData->setEvent('response.success', ['form' => $form->id]);
 
       //$responseData->call('eventFastOrderSuccess', ['order' => $this->getOrderDataForEvent($order)]);
-
-      Yii::app()->response->json($responseData);
-      /*      echo CJSON::encode([
-          'status' => 'ok',
-          'hideElements' => [$form->id, 'rent-form'],
-          'showElements' => [$this->basket->ui->getFastOrderUI()->successMessageId, 'rent-form-success'],
-          'callbacks' => [
-            'eventFastOrderSuccess' => ['order' => $orderData],
-          ],
-        ]);
-
-        Yii::app()->end();*/
+      $form->responseSuccess($responseData);
     }
   }
 
@@ -85,15 +70,15 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->notification->send('RequestProductBackend', ['order' => $order], null, 'backend');
+      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
+
+      Yii::app()->notification->send('RequestProductBackend', ['model' => $order], null, 'backend');
       Yii::app()->notification->send('RequestProductOrder', ['model' => $order], $order->getBuyer()->getEmail());
 
-      echo CJSON::encode([
-        'status' => 'ok',
-        'hideElements' => [$form->id, 'rent-form'],
-        'showElements' => [$this->basket->ui->getRequestUI()->successMessageId, 'rent-form-success'],
-      ]);
-      Yii::app()->end();
+      $responseData = new ResponseData();
+      $responseData->hideElement($form->id);
+      $responseData->showElement($this->basket->ui->getRequestUI()->successMessageId);
+      $form->responseSuccess($responseData);
     }
   }
 

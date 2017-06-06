@@ -170,9 +170,7 @@ class OrderController extends FController
     $order = $repository->getOrderById($order->getId());
 
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
-    Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($order)  {
-      Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_RENDER, $order);
-    });
+    Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_AFTER_RENDER, $order);
 
     Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
     Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());

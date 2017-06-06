@@ -34,7 +34,6 @@
           </div>
         <?php }?>
 
-
       <?php if( $emails = $contact->getFields('emails') ) {?>
         e-mail:
         <?php foreach($contact->getFields('emails') as $email) {?>

@@ -90,7 +90,7 @@
 
       <?php if( $data->type ) {?>
         <dl class="param">
-          <dt class="product--param-name">Тип:</dt>
+          <dt class="product--param-name">Цвет:</dt>
           <dd class="product--param-value">
             <a href="<?php echo $this->createUrl('product/type', ['type' => $data->type->url]);?>"><?php echo $data->type->name;?></a>
           </dd>

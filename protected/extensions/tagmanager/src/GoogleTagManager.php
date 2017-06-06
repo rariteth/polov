@@ -8,6 +8,8 @@ class GoogleTagManager extends \CApplicationComponent
 {
   public $uid = 'GTM-538NQ39';
 
+  public $disabled;
+
   protected $dataLayer = [];
 
   /**
@@ -86,6 +88,9 @@ class GoogleTagManager extends \CApplicationComponent
 
   public function getHeadCode()
   {
+    if( $this->disabled )
+      return '';
+
     $html = '<!-- Google Tag Manager -->';
     $html .= '<script type="text/javascript">';
     $html .= 'var dataLayer = ['.$this->toJson().'];';
@@ -102,6 +107,9 @@ class GoogleTagManager extends \CApplicationComponent
 
   public function getBodyCode()
   {
+    if( $this->disabled )
+      return '';
+
     $html = '<!-- Google Tag Manager (noscript) -->';
     $html .= '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id='.$this->uid.'" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>';
     $html .= '<!-- End Google Tag Manager (noscript) -->';

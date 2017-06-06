@@ -3,8 +3,6 @@
  */
 if (argilla) {
 
-  argilla.debugMode(true);
-
   argilla.event = function() {
     return this;
   };
@@ -17,7 +15,8 @@ if (argilla) {
     'collection.add',
     'collection.remove',
     'submit',
-    'response'
+    'response',
+    'response.success'
   ];
 
   argilla.event.raise = function(eventName, data) {
@@ -30,7 +29,9 @@ if (argilla) {
   };
 
   argilla.event.attachEventHandler = function(eventName, callback) {
-    document.addEventListener(eventName, callback);
+    document.addEventListener(eventName, function(event) {
+      callback(event.detail);
+    });
   };
 
   argilla.event.init = function() {
@@ -43,7 +44,6 @@ if (argilla) {
   argilla.event._raiseAfterLoadDOM = function(eventName, data) {
 
     var eventFunction = function() {
-
       var event = new CustomEvent(eventName, {detail : data});
       document.dispatchEvent(event);
 

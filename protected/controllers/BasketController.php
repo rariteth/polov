@@ -39,42 +39,32 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($order)  {
+      Yii::app()->attachEventHandler('onEndRequest', function (CEvent $event) use ($order)
+      {
         Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_RENDER, $order);
       });
 
       Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('FastOrder', ['model' => $order], $order->getBuyer()->getEmail());
 
-      $items = array_reduce($order->getProducts(), function ($items, $product) {
-        /**
-         * @var \argilla\order\interfaces\IProduct $product
-         */
-        $items[] = [
-          'id' => $product->getId(),
-          'price' => $product->getPrice(),
-          'name' => $product->getName()
-        ];
+      $responseData = new ResponseData();
+      $responseData->hideElement($form->id);
+      $responseData->showElement($this->basket->ui->getFastOrderUI()->successMessageId);
+      $responseData->setEvent('response.success', ['form' => $form->id]);
 
-        return $items;
-      }, []);
+      //$responseData->call('eventFastOrderSuccess', ['order' => $this->getOrderDataForEvent($order)]);
 
-      $orderData = [
-        'id' => $order->getId(),
-        'totalSum' => $order->getTotalSum(),
-        'items' => $items
-      ];
+      Yii::app()->response->json($responseData);
+      /*      echo CJSON::encode([
+          'status' => 'ok',
+          'hideElements' => [$form->id, 'rent-form'],
+          'showElements' => [$this->basket->ui->getFastOrderUI()->successMessageId, 'rent-form-success'],
+          'callbacks' => [
+            'eventFastOrderSuccess' => ['order' => $orderData],
+          ],
+        ]);
 
-      echo CJSON::encode([
-        'status' => 'ok',
-        'hideElements' => [$form->id, 'rent-form'],
-        'showElements' => [$this->basket->ui->getFastOrderUI()->successMessageId, 'rent-form-success'],
-        'callbacks' => [
-          'eventFastOrderSuccess' => ['order' => $orderData],
-        ],
-      ]);
-
-      Yii::app()->end();
+        Yii::app()->end();*/
     }
   }
 
@@ -181,14 +171,14 @@ class BasketController extends FController
             throw new CHttpException(500, 'Данный продукт уже удален. Обновите страницу.');
 
           $collection->remove($index);
-        break;
+          break;
 
         case 'changeAmount':
           if( !$collection->exists($data['index']) )
             throw new CHttpException(500, 'Продукт не найден. Обновите страницу.');
           $amount = intval($data['amount']);
           $collection->changeAmount($data['index'], $amount > 0 ? $amount : 1);
-        break;
+          break;
 
         case 'changeItems':
           if( !$collection->exists($data['index']) )
@@ -197,11 +187,11 @@ class BasketController extends FController
           $items = Arr::get($collection[$data['index']]->getCollectionElement()->toArray(), 'items', array());
           $items = $data;
           $collection->changeItems($data['index'], $items);
-        break;
+          break;
 
         case 'add':
           $collection->add($data);
-        break;
+          break;
       }
     }
   }
@@ -220,14 +210,37 @@ class BasketController extends FController
 
   private function changeExternalOrderType(\argilla\order\domains\Order $order)
   {
-    if($actionpayCookie = Yii::app()->request->cookies['actionpay'])
+    if( $actionpayCookie = Yii::app()->request->cookies['actionpay'] )
     {
       $order->setExternal('actionpay', $actionpayCookie->value);
     }
 
-    if($advertiseCookie = Yii::app()->request->cookies['advertiseUid'])
+    if( $advertiseCookie = Yii::app()->request->cookies['advertiseUid'] )
     {
       $order->setExternal('advertise', $advertiseCookie->value);
     }
   }
+
+  /*  private function getOrderDataForEvent(\argilla\order\domains\Order $order)
+  {
+    $items = array_reduce($order->getProducts(), function ($items, $product) {
+
+      $items[] = [
+        'id' => $product->getId(),
+        'price' => $product->getPrice(),
+        'name' => $product->getName()
+      ];
+
+      return $items;
+    }, []);
+
+
+    $orderData = [
+      'id' => $order->getId(),
+      'totalSum' => $order->getTotalSum(),
+      'items' => $items
+    ];
+
+    return $orderData;
+  }*/
 }

@@ -22,6 +22,7 @@ gulp.task('js', function() {
     .pipe(gulpif(!argv['vendor'], babel(config.babel)))
     .pipe(gulpif(!argv.debug, uglify()))
     .pipe(gulpif(argv['vendor'], concat('vendor.js')))
+    .pipe(gulpif(!argv['vendor'], concat('common.js')))
     .pipe(maps.write('.'))
     .pipe(gulp.dest(config.js.dest));
 });

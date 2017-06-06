@@ -43,7 +43,6 @@ argilla.error = function(errorMessage) {
   alert(errorMessage);
 };
 
-
 /**
  * Создает объект Deferred для callback
  * @returns {null|*}
@@ -72,7 +71,7 @@ argilla.checkResponse = function(response, form) {
   if( response.status == 'ok' )
   {
     if( response.event !== undefined ) {
-      argilla.event.raise(response.event.eventName, response.data);
+      argilla.event.raise(response.event.eventName, response.event.data);
     }
 
     if( response.updateElements !== undefined )

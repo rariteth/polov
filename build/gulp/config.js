@@ -21,7 +21,7 @@ module.exports = {
       rootPath + 'js/src/vendor/jquery_ui_widgets/*.js',
       rootPath + 'js/src/vendor/**/*.js'
     ] : [
-      rootPath + 'js/src/common.js'
+      rootPath + 'js/src/*.js'
     ],
   },
 

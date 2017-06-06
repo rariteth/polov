@@ -13,7 +13,17 @@ class ResponseData
 
   protected $scrollTo;
 
+  protected $scrollToMessage;
+
   protected $event;
+
+  protected $formMessage;
+
+  protected $hideElements;
+
+  protected $showElements;
+
+  protected $callbacks;
 
   public function setEvent($eventName, $data)
   {
@@ -34,7 +44,19 @@ class ResponseData
 
   public function call($callback, $data)
   {
+    $this->callbacks[$callback] = $data;
+
     return $this;
+  }
+
+  public function hideElement($elementId)
+  {
+    $this->hideElements[] = $elementId;
+  }
+
+  public function showElement($elementId)
+  {
+    $this->showElements[] = $elementId;
   }
 
   public function scrollTo($selectorTo, $time = null, $topMargin = null)
@@ -50,12 +72,24 @@ class ResponseData
     return $this;
   }
 
+  public function scrollToMessage()
+  {
+    $this->scrollToMessage = true;
+
+    return $this;
+  }
+
   public function setValidationErrors($errors)
   {
     $this->validationErrors = $errors;
     $this->setEvent('error.validation', '');
 
     return $this;
+  }
+
+  public function setFormMessage($formMessage)
+  {
+    $this->formMessage = $formMessage;
   }
 
   public function getJson()
@@ -70,6 +104,18 @@ class ResponseData
 
     if( $this->validationErrors )
       $data['validateErrors'] = $this->validationErrors;
+
+    if( $this->formMessage )
+      $data['messageForm'] = $this->formMessage;
+
+    if( $this->callbacks )
+      $data['callbacks'] = $this->callbacks;
+
+    if( $this->hideElements )
+      $data['hideElements'] = $this->hideElements;
+
+    if( $this->showElements )
+      $data['showElements'] = $this->showElements;
 
     if( $this->event )
       $data['event'] = $this->event;

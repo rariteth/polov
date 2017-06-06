@@ -353,20 +353,19 @@ class FForm extends CForm
    * Посылает сообщение о успешной обработке данных
    *
    * @param string $message - сообщение
-   * @param bool $scrollOnMessage - скролить страницу на сообщение
-   * @param array $responseData
+   * @param bool $scrollToMessage - скролить страницу на сообщение
    * @param bool $end - завершить работу скрипта
    */
-  public function responseSuccess($message = '', $scrollOnMessage = false, $responseData = array(), $end = true)
+  public function responseSuccess($message = '', $scrollToMessage = false, $end = true)
   {
-    echo json_encode(CMap::mergeArray($responseData, array(
-      'status' => 'ok',
-      'messageForm' => $message,
-      'scrollOnMessage' => $scrollOnMessage
-    )));
+    $responseData = new ResponseData();
+    $responseData->setEvent('response.success', ['form' => $this->formName]);
+    $responseData->setFormMessage($message);
 
-    if( $end )
-      Yii::app()->end();
+    if( $scrollToMessage )
+      $responseData->scrollToMessage();
+
+    Yii::app()->response->json($responseData, $end);
   }
 
   /**
@@ -582,6 +581,7 @@ class FForm extends CForm
       'dataType' => 'json',
       'beforeSend' => 'function(){
         //$("#'.$this->getActiveFormWidget()->id.'").data("settings").submitting = true;
+        argilla.event()
         $.mouseLoader(true);
       }',
       'url' => $this->action,

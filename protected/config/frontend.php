@@ -179,8 +179,9 @@ return array_merge_recursive(array(
     ),
 
     'tagmanager' => array(
-      'class' => '\\argilla\\ext\\tagmanager\\GoogleTagManager',
-      'uid' => 'GTM-538NQ39'
+      'class' => 'argilla\\ext\\tagmanager\\GoogleTagManager',
+      'uid' => 'GTM-538NQ39',
+      'disabled' => true,
     ),
 
     'request' => [

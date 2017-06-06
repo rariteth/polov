@@ -3,8 +3,87 @@
  */
 if( argilla.event ) {
 
-  argilla.event.attachEventHandler('load.page', function() {
-    argilla.message('test !!!');
+  // search
+  argilla.event.attachEventHandler('load.page', function(data) {
+    if( data.route === 'search/index' ) {
+      var text = location.search.split('text=')[1];
+      tagManager.search(text);
+    }
   });
 
+  //order
+  argilla.event.attachEventHandler('collection.add', function(data) {
+    if( data.collection == 'basket' ) {
+      switch(argilla.getParam('route')) {
+        case "product/one":
+          tagManager.addToBasketFromCard();
+          break;
+
+        case "product/section":
+        case "product/type":
+          tagManager.addToBasketFromCatalog();
+        break;
+
+        case "favorite/index":
+          tagManager.addToBasketFromFavorite();
+        break
+      }
+    }
+  });
+
+  argilla.event.attachEventHandler('click', function(button) {
+    if( button === 'product.share' ) {
+      tagManager.shareFromCard();
+    }
+  });
+
+  argilla.event.attachEventHandler('click', function(button) {
+    if( button === 'order.submit' ) {
+      tagManager.submitOrder();
+    }
+  });
+
+  //popups
+  argilla.event.attachEventHandler('show.popup', function(data) {
+    if( data.selector === 'popup-fastOrderbasket' ) {
+      tagManager.showOneClick();
+    }
+  });
+
+  argilla.event.attachEventHandler('hide.popup', function(data) {
+    if( data.selector === 'popup-fastOrderbasket' ) {
+      tagManager.closeOneClick();
+    }
+  });
+
+  argilla.event.attachEventHandler('response.success', function(data) {
+    if( data.form === 'form-fastOrderbasket' ) {
+      tagManager.submitOneClick();
+    }
+  });
+
+  argilla.event.attachEventHandler('show.popup', function(data) {
+    if( data.selector === '#callback-popup' ) {
+      tagManager.showCallback();
+    }
+  });
+
+  argilla.event.attachEventHandler('hide.popup', function(data) {
+    if( data.selector === '#callback-popup' ) {
+      tagManager.closeCallback();
+    }
+  });
+
+  argilla.event.attachEventHandler('response.success', function(data) {
+    if( data.form.toLowerCase() === 'callback' ) {
+      tagManager.submitCallback();
+    }
+  });
+
+  //favorite
+  argilla.event.attachEventHandler('collection.add', function(data) {
+    if( data.collection == 'favorite' ) {
+      argilla.message('Добавил товар в избранное');
+    }
+  });
 }

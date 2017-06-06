@@ -129,7 +129,9 @@
                data-services="vkontakte,facebook,odnoklassniki,twitter,gplus"
                data-title="<?php echo CHtml::encode($model->getHeader())?>"
                data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-               data-description="<?php echo CHtml::encode(strip_tags($model->notice))?>">
+               data-description="<?php echo CHtml::encode(strip_tags($model->notice))?>"
+               data-event="click"
+               data-event-name="product.share">
           </div>
         </div>
 

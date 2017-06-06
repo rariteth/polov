@@ -14,6 +14,8 @@ if( argilla.event ) {
   //order
   argilla.event.attachEventHandler('collection.add', function(data) {
     if( data.collection == 'basket' ) {
+      tagManager.addToBasketFromAllPage();
+
       switch(argilla.getParam('route')) {
         case "product/one":
           tagManager.addToBasketFromCard();
@@ -26,7 +28,10 @@ if( argilla.event ) {
 
         case "favorite/index":
           tagManager.addToBasketFromFavorite();
-        break
+        break;
+
+        default:
+          tagManager.addToBasketFromOtherPage();
       }
     }
   });

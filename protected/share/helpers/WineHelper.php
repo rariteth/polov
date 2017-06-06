@@ -13,7 +13,23 @@ class WineHelper
 
   const GRAPES_PARAMETER_KEY = 'grapes';
 
+  const BRAND_PARAMETER_KEY = 'brand';
+
   private static $ratingList;
+
+  public static function hideCategory(Product $product)
+  {
+    if( empty($product->category)  )
+      return true;
+
+    if( $brand = $product->getParameterByKey(self::BRAND_PARAMETER_KEY) )
+    {
+      if( preg_replace("/\s\s+/", ' ', $product->category->name) == preg_replace("/\s\s+/", ' ', $brand->value) )
+        return true;
+    }
+
+    return false;
+  }
 
   public static function createFilterParamUrl(Product $product, ProductParameterName $param)
   {

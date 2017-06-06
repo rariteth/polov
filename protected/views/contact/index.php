@@ -82,31 +82,33 @@
   <?php if( $shopsBlock = $contact->getBlockBySysname('info') ) echo $shopsBlock;?>
 </div>
 
-  <?php if( $shops = $contact->getChildren() ) {?>
+<?php if( $shops = $contact->getChildren() ) {?>
 
+  <div class="wrapper wide">
+    <div class="h1 light m20 contact--caption">Наши магазины</div>
+  </div>
+
+  <div class="contact--shops-section">
     <div class="wrapper wide">
-      <div class="h1 light m20 contact--caption">Наши магазины</div>
-    </div>
-
-    <div class="contact--shops-section">
-      <div class="wrapper wide">
-        <div class="contact--shops-list">
-          <?php foreach($shops as $shop) { ?>
-            <?php $this->renderPartial('_shop', ['data' => $shop]);?>
-          <?php } ?>
-        </div>
-
-        <?php if( $propertiesBlock = $contact->getBlockBySysname('properties') ) {?>
-          <div class="h1 light m20"><?php echo $propertiesBlock->name;?></div>
-          <div class="text-container s13 m50">
-            <?php echo $propertiesBlock->content;?>
-          </div>
-        <?php }?>
-
-        <?php echo Yii::app()->cackle->reviews($contact);?>
+      <div class="contact--shops-list">
+        <?php foreach($shops as $shop) { ?>
+          <?php $this->renderPartial('_shop', ['data' => $shop]);?>
+        <?php } ?>
       </div>
-    </div>
 
-  <?php }?>
+      <?php if( $propertiesBlock = $contact->getBlockBySysname('properties') ) {?>
+        <div class="h1 light m20"><?php echo $propertiesBlock->name;?></div>
+        <div class="text-container s13 m50">
+          <?php echo $propertiesBlock->content;?>
+        </div>
+      <?php }?>
+    </div>
+  </div>
+
+<?php }?>
+
+<div class="wrapper wide">
+  <?php echo Yii::app()->cackle->reviews($contact);?>
+</div>
 
 <?php Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish("js/src/YaMaps2.js"), CClientScript::POS_END); ?>

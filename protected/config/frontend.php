@@ -26,6 +26,7 @@ return array_merge_recursive(array(
     'frontend.models.seo.*',
     'frontend.models.banner.*',
     'frontend.models.action.*',
+    'frontend.models.blog.*',
     'frontend.models.news.*',
     'frontend.models.contact.*',
     'frontend.models.menu.*',

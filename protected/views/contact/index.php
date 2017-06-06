@@ -34,6 +34,15 @@
           </div>
         <?php }?>
 
+
+      <?php if( $emails = $contact->getFields('emails') ) {?>
+        e-mail:
+        <?php foreach($contact->getFields('emails') as $email) {?>
+          <a href="mailto:<?php echo $email->value;?>">
+            <?php echo $email->value.' '.$email->description;?>
+          </a>
+        <?php }?>
+      <?php }?>
       <?php echo $contact->notice;?>
     </div>
 

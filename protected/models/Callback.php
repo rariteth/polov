@@ -6,10 +6,11 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models
  *
- * @property $name
- * @property $phone
- * @property $time
- * @property $content
+ * @property integer $id
+ * @property string $name
+ * @property string $phone
+ * @property string $time
+ * @property string $content
  */
 class Callback extends FActiveRecord
 {

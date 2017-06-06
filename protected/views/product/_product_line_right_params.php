@@ -14,7 +14,10 @@
       <div class="group--caption">Подходит к:</div>
       <div class="group--body">
         <?php foreach($becameParam->values as $variant) {?>
-          <div class="item"><span style="background: <?php echo $variant->notice?>;"></span><?php echo $variant->name;?></div>
+          <div class="item">
+            <?php /* <span style="background: <?php echo $variant->notice?>;"></span> */ ?>
+            <?php echo $variant->name;?>
+          </div>
         <?php }?>
 
         <?php if( count($becameParam->values) > 8 && count($tasteParam->values) > 0 ) {?>

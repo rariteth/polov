@@ -8,6 +8,16 @@
 ?>
 <?php if( !empty($banners) ) {?>
   <div class="wrapper">
+    <section class="homepage-actions extra-actions">
+      <a href="/rezhim_raboty_magazina_do_9_ijunya/" class="action">
+        <img src="/i/attention-pic.jpg" alt="" />
+        <div class="action--inner">
+          <div class="bb">Уважаемые клиенты!</div>
+          <div class="action--text">До 9 июня из-за технических накладок возможны небольшие задержки в обработке Ваших заявок. Если это произойдет именно с Вашей заявкой, мы извинимся и компенсируем неудобства приятным бонусом!</div>
+        </div>
+      </a>
+    </section>
+
     <section class="homepage-actions">
         <div class="group not-mobile">
           <?php if( $topLeft = Arr::get($banners, 0) ) {?>

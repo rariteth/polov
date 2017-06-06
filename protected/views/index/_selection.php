@@ -82,7 +82,7 @@
 
         <div class="selection-form--submit">
           <button type="button" class="select-btn" id="js-show-result">Подобрать</button>
-          <a href="<?php echo $resultSelectedUrl;?>" class="selection-form--more">Больше фильтров</a>
+          <a href="<?php echo $resultSelectedUrl;?>#filters" class="selection-form--more">Больше фильтров</a>
         </div>
       <?php echo $selection->render->end()?>
     </div>
@@ -115,7 +115,10 @@
     document.addEventListener('DOMContentLoaded', function() {
       $('body').on('click', '#js-show-result', function(e){
         e.preventDefault();
-        $('#js-result-block').show();
+        var $results = $('#js-result-block'),
+            offset = IS_DESKTOP_WIDTH() ? -30 : -(HEADER_HEIGHT + 30);
+        $results.show();
+        $WINDOW.scrollTo( $results, {duration:200, offset: offset} );
       });
     });
   </script>

@@ -66,6 +66,12 @@ class ProductFilterBehavior extends SBehavior
     ]);
     $this->filter->addElement($price);
 
+    $price = new FilterElementSlider();
+    $price->id = 'price_slider';
+    $price->label = 'Цена руб.';
+    $price->position = 200;
+    $this->filter->addElement($price);
+
     $countryElement = new FilterElementUrl();
     $countryElement->id = 'country_id';
     $countryElement->label = 'Страна';

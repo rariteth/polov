@@ -8,10 +8,16 @@
 <div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
   <div class="filters-group--caption">
     <?php echo $element->label?>
+    <?php /* if ( $element->key == 'price' ) { ?>
+      <a href="#" class="filters-group-caption--control js-chose-price">Указать точно</a>
+    <?php } */ ?>
     <?php // <a href="#param-description-popup" class="filters-group--hint js-ajax-overlay"></a> ?>
     <span class="filters-group--toggler js-toggle-filters-group"></span>
   </div>
   <div class="filters-group--body<?php if ($element->isShowPopular() ) echo ' has-popular-items'?>">
+    <?php if ( $element->key == 'price' ) {
+      $this->renderPartial('filter/_filter_price', array('element' => $filter->getElementByKey('price_slider', false), 'counter' => $counter) );
+    } ?>
     <?php foreach($element->getItems() as $item) { ?>
       <div class="checkbox-item<?php if ($item->isSelected()) echo ' is-checked' ?><?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
         <?php

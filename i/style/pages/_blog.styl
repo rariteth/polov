@@ -96,6 +96,8 @@ $blog-aside-width = 236px;
 }
 
 .blog-wrapper {
+  position: relative;
+
   @media only screen and (min-width: $blog-width + 20px) {
     max-width: $blog-width;
     margin-left: auto;
@@ -108,18 +110,101 @@ $blog-aside-width = 236px;
   }
 }
 
-/* .text-wrapper {
-  @media only screen and (min-width: $text-wrapper-width + 20px) {
-    max-width: $text-wrapper-width;
-    margin-left: auto;
-    margin-right: auto;
+.blog--sections {
+  background: $beige;
+  padding: 20px 25px 25px;
+  box-sizing: border-box;
+
+  @media only screen and (min-width: 1651px) {
+    position: absolute;
+    left: 100%; top: 0;
+    margin-left: 15px;
+    width: $blog-aside-width;
   }
 
-  @media only screen and (max-width: $text-wrapper-width + 19px) {
-    margin-left: 10px;
-    margin-right: 10px;
+  @media only screen and (max-width: 1650px) {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+
+    @media $not-mobile {
+      display: flex;
+    }
   }
-} */
+}
+
+.blog-sections--caption {
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.2;
+
+  @media only screen and (min-width: 1651px) {
+    margin-bottom: 20px;
+  }
+
+  @media only screen and (max-width: 1650px) {
+    @media $not-mobile {
+      margin-right: 20px;
+    }
+
+    @media $mobile {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+.blog-sections--list {
+  @media only screen and (max-width: 1650px) {
+    display: flex;
+    align-items: center;
+
+    @media $mobile {
+      flex-wrap: wrap;
+
+      .item {
+        width: 50%;
+        box-sizing: border-box;
+        padding-right: 5px;
+        margin: 5px 0;
+      }
+    }
+  }
+
+  .item {
+    position: relative;
+    padding-left: 45px;
+    font-size: 1.3rem;
+    line-height: 1.2;
+
+    + .item {
+     @media only screen and (min-width: 1651px) {
+        margin-top: 20px;
+      }
+
+      @media only screen and (max-width: 1650px) {
+        @media $not-mobile {
+          margin-left: 10px;
+        }
+      }
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    &--pic {
+      position: absolute;
+      width: 32px; height: 100%;
+      left: 0; top: 0;
+      text-align: center;
+
+      img {
+        position: absolute;
+        left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
 
 .blog--list {
   .item {
@@ -189,6 +274,14 @@ $blog-aside-width = 236px;
     }
   }
 
+  .item--section {
+    img {
+      vertical-align: middle;
+      margin-left: 10px;
+      margin-right: 5px;
+    }
+  }
+
   .item--date {
     font-size: 1.3rem;
     line-height: 1.2;
@@ -238,14 +331,49 @@ $blog-aside-width = 236px;
   }
 
   .item--bottom {
+    display: flex;
+    justify-content: space-between;
+
     @media $handheld {
       margin-top: 15px;
     }
 
     @media $small-mobile {
-      display: flex;
       flex-direction: column;
       align-items: center;
+    }
+  }
+
+  .item--stats {
+    display: flex;
+    align-items: center;
+
+    @media $mobile {
+      display: none;
+    }
+
+    .stat-item + .stat-item {
+      margin-left: 20px;
+    }
+
+    .stat-item {
+      font-size: 1.3rem;
+      line-height: 20px;
+
+      &.views {
+        padding-left: 33px;
+        background: url(/i/blog/views-icon.png) no-repeat 0 50%;
+      }
+
+      &.comments {
+        padding-left: 25px;
+        background: url(/i/blog/comments-icon.png) no-repeat 0 50%;
+      }
+
+      &.time {
+        padding-left: 27px;
+        background: url(/i/blog/time-icon.png) no-repeat 0 50%;
+      }
     }
   }
 
@@ -274,6 +402,45 @@ $blog-aside-width = 236px;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
+  }
+}
+
+.blog-header--section {
+  .section--icon {
+    margin-bottom: 10px;
+  }
+}
+
+.blog-header--stats {
+  display: flex;
+  align-items: center;
+
+  @media $mobile {
+    display: none;
+  }
+
+  .stat-item + .stat-item {
+    margin-left: 20px;
+  }
+
+  .stat-item {
+    font-size: 1.3rem;
+    line-height: 20px;
+
+    &.views {
+      padding-left: 33px;
+      background: url(/i/blog/views-icon.png) no-repeat 0 50%;
+    }
+
+    &.comments {
+      padding-left: 25px;
+      background: url(/i/blog/comments-icon.png) no-repeat 0 50%;
+    }
+
+    &.time {
+      padding-left: 27px;
+      background: url(/i/blog/time-icon.png) no-repeat 0 50%;
+    }
   }
 }
 
@@ -368,7 +535,7 @@ $blog-aside-width = 236px;
 
 .blog--content {
   padding: 30px 0 50px;
-  font-size: 2.4rem;
+  font-size: 1.8rem;
   line-height: 1.35;
 
   @media $small-mobile {
@@ -470,15 +637,15 @@ $blog-aside-width = 236px;
   }
 
   .big-text {
-    font-size: 4rem;
+    font-size: 3rem;
     line-height: 1.2;
 
     @media $mobile {
-      font-size: 3rem;
+      font-size: 2.4rem;
     }
 
     @media $small-mobile {
-      font-size: 2.3rem;
+      font-size: 2.1rem;
     }
 
     li:before {
@@ -696,6 +863,11 @@ $blog-aside-width = 236px;
   background: #dfd8c7;
   padding: 15px;
 
+  @media $small-mobile {
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+
   table {
     width: 100%;
 
@@ -722,6 +894,10 @@ $blog-aside-width = 236px;
       font-size: 1.8rem;
       font-weight: $light;
       line-height: 1.2;
+
+      @media $small-mobile {
+        font-size: 1.5rem;
+      }
     }
 
     tr td:first-child {
@@ -736,6 +912,49 @@ $blog-aside-width = 236px;
       width: 0;
       padding: 0 6px;
       font-size: 0;
+    }
+  }
+}
+
+.blog-bottom--subscription {
+  background: #8b8b8b;
+  padding: 22px 0;
+
+  .subscription-form {
+    margin-left: auto;
+    margin-right: auto;
+
+    @media $not-small-mobile {
+      display: flex;
+      width: 492px;
+    }
+
+    @media $small-mobile {
+      width: 200px;
+    }
+
+    .inp {
+      background-color: #bababa;
+      border-color: @background-color;
+      font-size: 1.4rem;
+      line-height: 38px;
+    }
+
+    .submit-btn {
+      @extend .btn, .beige-bordered-btn;
+      padding: 0 18px;
+      color: $beige;
+      font-size: 1.4rem;
+      white-space: nowrap;
+
+      @media $not-small-mobile {
+        margin-left: 16px;
+      }
+
+      @media $small-mobile {
+        width: 100%;
+        line-height: 44px;
+      }
     }
   }
 }

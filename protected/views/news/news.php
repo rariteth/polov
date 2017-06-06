@@ -19,17 +19,30 @@
 
   <div class="blog--header" style="background-image: url('/i/blog/post-1/main.jpg')">
     <div class="wrapper">
-      <div class="blog-header--category"></div>
+      <div class="blog-header--section">
+        <?php /*
+        <div class="section--icon">
+          <img src="/i/blog/section-icon-1.png" alt="" />
+        </div>
+        Винные советы
+        */ ?>
+      </div>
       <div class="blog-header--caption">
         <?php echo Yii::app()->meta->setHeader($model->name)?>
       </div>
       <div class="blog-header--subcaption">
         <?php echo $model->subcaption?>
       </div>
+      <div class="blog-header--stats">
+        <?php /*
+        <div class="stat-item views">256</div>
+        <div class="stat-item comments">1 комментарий</div>
+        <div class="stat-item time">15 мин.</div>
+        */ ?>
+      </div>
       <div class="blog-header--date">
         Опубликовано <time datetime="<?php echo $model->getFormatDate('Y-m-d')?>"><?php echo $model->getFormatDate()?></time>
       </div>
-      <div class="blog-header--stats"></div>
       <div class="blog-header--share">
         <script src="//yastatic.net/es5-shims/0.0.2/es5-shims.min.js"></script>
         <script src="//yastatic.net/share2/share.js"></script>
@@ -40,6 +53,38 @@
 
   <div class="blog--content">
     <div class="text-wrapper">
+      <?php /*
+      <div class="blog--sections">
+        <div class="blog-sections--caption">Рубрики</div>
+        <div class="blog-sections--list">
+          <div class="item">
+            <a href="">
+              <span class="item--pic"><img src="/i/blog/section-icon-1.png" alt="" /></span>
+              Выбор вина (4)
+            </a>
+          </div>
+          <div class="item">
+            <a href="">
+              <span class="item--pic"><img src="/i/blog/section-icon-1.png" alt="" /></span>
+              Употребление вина (4)
+            </a>
+          </div>
+          <div class="item">
+            <a href="">
+              <span class="item--pic"><img src="/i/blog/section-icon-1.png" alt="" /></span>
+              Истрии (3)
+            </a>
+          </div>
+          <div class="item">
+            <a href="">
+              <span class="item--pic"><img src="/i/blog/section-icon-1.png" alt="" /></span>
+              Винные советы (5)
+            </a>
+          </div>
+        </div>
+      </div>
+      */ ?>
+
       <div class="blog--author">
         <div class="blog-author--pic"><img src="/i/blog/post-1/author.jpg" alt="" /></div>
         <div class="blog-author--name">Алексей Шабельский</div>
@@ -106,4 +151,14 @@
   </div>
   <?php */?>
 
+  <?php /*
+  <div class="blog-bottom--subscription">
+    <div class="wrapper">
+      <form class="form subscription-form">
+        <input type="text" class="inp" placeholder="Ваш e-mail" />
+        <button class="submit-btn">Подписаться на рассылку</button>
+      </form>
+    </div>
+  </div>
+  */ ?>
 </section>

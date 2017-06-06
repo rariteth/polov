@@ -88,7 +88,7 @@ if( argilla.event ) {
   //favorite
   argilla.event.attachEventHandler('collection.add', function(data) {
     if( data.collection == 'favorite' ) {
-      argilla.message('Добавил товар в избранное');
+      tagManager.addToFavorite();
     }
   });
 }

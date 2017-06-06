@@ -104,12 +104,12 @@ class ProductFilterBehavior extends SBehavior
     $volume->setItemLabels(ProductVolume::listData());
     $this->filter->addElement($volume);
 
-    $dump = new FilterElementUrl();
+    /*    $dump = new FilterElementUrl();
     $dump->id = 'dump';
     $dump->label = 'Наличие товаров';
     $dump->position = 500;
     $dump->setItemLabels(ProductDump::listData());
-    $this->filter->addElement($dump);
+    $this->filter->addElement($dump);*/
 
     $year = new FilterElementUrl();
     $year->id = 'year_id';

@@ -10,10 +10,12 @@
  * @var string $content
  */
 ?>
-
-<?php $this->renderPartial('/layouts/head');?>
-
+<head>
+  <?php $this->renderPartial('/layouts/head');?>
+  <?php echo Yii::app()->tagmanager->getHeadCode();?>
+</head>
 <body>
+<?php echo Yii::app()->tagmanager->getBodyCode();?>
 
 <div id="structure">
 

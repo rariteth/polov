@@ -19,9 +19,7 @@
     <?php if( !empty($model->retail_crm_url) ) echo $form->contentRow($model, 'retail_crm_url', CHtml::link($model->retail_crm_url, $model->retail_crm_url, array('target' => '_blank'))); ?>
 
 6) Пример создания события после рендеринга на которое необходимо наведщиватся
-     Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($callbackModel)  {
-       Yii::app()->eventManager->trigger(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
-     });
+    Yii::app()->eventManager->triggerEndRequest(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
 
 7) Навешиваем оброботчик в events.php
 

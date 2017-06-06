@@ -3,6 +3,7 @@
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
 use League\Event\Emitter;
+Yii::import('frontend.components.event.FrontendEvent');
 
 class EventManager extends CApplicationComponent
 {
@@ -20,6 +21,8 @@ class EventManager extends CApplicationComponent
 
   const FAST_ORDER_AFTER_RENDER = 'fastOrder.afterRender';
 
+  const REQUEST_ORDER_AFTER_RENDER = 'requestOrder.afterRender';
+
   const CALLBACK_SAVE = 'callback.save';
 
   const CALLBACK_AFTER_RENDER = 'callback.afterRender';
@@ -27,9 +30,15 @@ class EventManager extends CApplicationComponent
   /** @var  \League\Event\Emitter */
   private $emitter;
 
+  /**
+   * @var FrontendEvent
+   */
+  private $frontendEvent;
+
   public function init()
   {
     $this->emitter = new Emitter();
+    $this->frontendEvent = new FrontendEvent();
     $this->loadEvents();
   }
 
@@ -45,7 +54,7 @@ class EventManager extends CApplicationComponent
   }
 
   /**
-   * Вызов события.
+   * Вызов события $event
    * @param $event
    *
    * @return mixed
@@ -53,6 +62,26 @@ class EventManager extends CApplicationComponent
   public function trigger($event)
   {
     return call_user_func_array([$this->emitter, 'emit'], func_get_args());
+  }
+
+  /**
+   * Вызов события $event по событию onEndRequest.
+   * @param $event
+   * @param $data
+   */
+  public function triggerEndRequest($event, $data)
+  {
+    Yii::app()->attachEventHandler('onEndRequest', function (CEvent $e) use ($event, $data) {
+      Yii::app()->eventManager->trigger($event, $data);
+    });
+  }
+
+  /**
+   * @return FrontendEvent
+   */
+  public function getFrontend()
+  {
+    return $this->frontendEvent;
   }
 
   /**

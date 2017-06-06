@@ -31,6 +31,9 @@
      *  - url - альтернативный url сабмита
      */
     this.send = function(options) {
+
+      argilla.event.raise('collection.' + options.action, $.extend({collection : keyCollection}, options.data));
+
       var settings = this.settings;
       var url = (options.url !== undefined && options.url != '') ? options.url : settings.ajaxUrl;
       var data = {};

@@ -5,7 +5,8 @@ Yii::import('frontend.components.event.listeners.*');
 
 return [
   'controller.beforeRender' => [
-    new TagManagerListener,
+    new LoadPageEventListener,
+    //new TagManagerListener,
     //new CreditSystemEventHandler,
   ],
 
@@ -18,6 +19,10 @@ return [
   ],
 
   EventManager::FAST_ORDER_AFTER_RENDER => [
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+  ],
+
+  EventManager::REQUEST_ORDER_AFTER_RENDER => [
     new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
   ],
 

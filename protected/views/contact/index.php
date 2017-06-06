@@ -34,6 +34,14 @@
           </div>
         <?php }?>
 
+      <?php if( $emails = $contact->getFields('emails') ) {?>
+        e-mail:
+        <?php foreach($contact->getFields('emails') as $email) {?>
+          <a href="mailto:<?php echo $email->value;?>">
+            <?php echo $email->value.' '.$email->description;?>
+          </a>
+        <?php }?>
+      <?php }?>
       <?php echo $contact->notice;?>
     </div>
 
@@ -111,4 +119,4 @@
   <?php echo Yii::app()->cackle->reviews($contact);?>
 </div>
 
-<?php Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish("js/src/YaMaps2.js"), CClientScript::POS_END); ?>
+<?php //Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish("js/src/YaMaps2.js"), CClientScript::POS_END); ?>

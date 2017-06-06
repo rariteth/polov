@@ -113,7 +113,10 @@ class OrderController extends FController
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();
 
-      echo CJSON::encode(array(
+      $responseData = new ResponseData();
+      $responseData->setRedirect($this->getSuccessUrl($order));
+      Yii::app()->response->json($responseData);
+      /*      echo CJSON::encode(array(
         'status' => 'ok',
         'callbacks' => [
           'eventOrderSuccess' => [
@@ -121,7 +124,6 @@ class OrderController extends FController
               'id' => $order->getId(),
               'totalSum' => $order->getTotalSum(),
               'items' => array_reduce($order->getProducts(), function($items, $item) {
-                /** @var \argilla\order\domains\Product $item */
                 $items[] = [
                   'id' => $item->getId(),
                   'name' => $item->getName(),
@@ -136,7 +138,7 @@ class OrderController extends FController
         'redirect' => $this->getSuccessUrl($order),
       ));
 
-      Yii::app()->end();
+      Yii::app()->end();*/
     }
 
     return $orderForm;
@@ -168,9 +170,7 @@ class OrderController extends FController
     $order = $repository->getOrderById($order->getId());
 
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
-    Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($order)  {
-      Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_RENDER, $order);
-    });
+    Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_AFTER_RENDER, $order);
 
     Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
     Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());

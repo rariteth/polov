@@ -192,10 +192,12 @@ class PopupUI
           node: target,
           onShow: function()
           {
+            argilla.event.raise('show.popup', {'selector' : '{$this->popupId}'});
             setTimeout(function() {
               target.find('.autofocus-inp').focus();
             }, 300);
-          }
+          },
+          onHide: function() {argilla.event.raise('hide.popup', {'selector' : '{$this->popupId}'});}
          });
        }
 
@@ -216,7 +218,6 @@ class PopupUI
 
       var classSubmitButton = '{$this->classSubmitButton}';
       $('.' + classSubmitButton).data(data);
-      //window.CALLBACKS.eventBuyOneClickShow();
     });");
   }
 
@@ -226,7 +227,6 @@ class PopupUI
       e.preventDefault();
       var target = $('#{$this->popupId}');
       $.overlayLoader(false, target);
-      //window.CALLBACKS.eventBuyOneClickClose();
     });");
   }
 
@@ -239,8 +239,11 @@ class PopupUI
       var url = form.attr('action');
       var data = {'{$this->keyCollection}' : $(this).data(), 'action' : '$this->id'};
 
+      argilla.event.raise('submit', $.extend({form: '{$this->id}'}, $(this).data()));
+
       $.post(url, $.param(data) + '&' + form.serialize(), function(resp) {
-        checkResponse(resp, form);
+        argilla.event.raise('response', $.extend({form: '{$this->id}'}, resp));
+        argilla.checkResponse(resp, form);
       }, 'json');
     });");
   }

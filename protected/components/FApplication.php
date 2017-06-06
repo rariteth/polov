@@ -25,6 +25,7 @@
  * @property Cackle $cackle
  * @property \argilla\ext\tagmanager\GoogleTagManager $tagmanager
  * @property EventManager $eventManager
+ * @property Response $response
  */
 class FApplication extends CWebApplication
 {

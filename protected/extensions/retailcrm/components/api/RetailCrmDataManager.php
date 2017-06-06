@@ -12,7 +12,7 @@ use argilla\order\domains\Delivery;
 use argilla\order\domains\Product;
 use argilla\order\domains\Payment;
 
-use ViewHelper, Callback;
+use ViewHelper, Callback, Arr;
 
 class RetailCrmDataManager
 {
@@ -169,17 +169,22 @@ class RetailCrmDataManager
     if( $order->getPayment()->isEmpty() )
       return '';
 
-    $paymentCodeList = array(
+    $paymentCodeList = [
       Payment::TYPE_CASH => 'cash',
       Payment::TYPE_CARD => 'bank-card',
       Payment::TYPE_ECASH => 'e-money',
-    );
+    ];
 
     return Arr::get($paymentCodeList, $order->getPayment()->getId(), '');
   }
 
   private function getOrderMethod(Order $order)
   {
-    return $order->getType() == Order::TYPE_FAST ? 'one-click' : 'shopping-cart';
+    $orderMethods = [
+      Order::TYPE_FULL => 'shopping-cart',
+      Order::TYPE_FAST => 'one-click',
+    ];
+    
+    return Arr::get($orderMethods, $order->getType(), $order->getType());
   }
 }

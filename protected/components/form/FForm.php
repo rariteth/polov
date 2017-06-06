@@ -333,22 +333,15 @@ class FForm extends CForm
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $response = [
-        'status' => 'ok',
-        'validateErrors' => json_encode($errors)
-      ];
+      $responseData = new ResponseData();
+      $responseData->setValidationErrors(json_encode($errors));
 
       if( $this->scrollToInvalidField )
       {
-        $response['scrollTo'] = [
-          'to' => '#'.key($errors),
-          'time' => $this->scrollTime,
-          'topMargin' => $this->scrollTopMargin
-        ];
+        $responseData->scrollTo('#'.key($errors), $this->scrollTime, $this->scrollTopMargin);
       }
 
-      echo json_encode($response);
-      Yii::app()->end();
+      Yii::app()->response->json($responseData);
     }
     else
       $this->setErrorMessage($errors);
@@ -359,21 +352,27 @@ class FForm extends CForm
   /**
    * Посылает сообщение о успешной обработке данных
    *
-   * @param string $message - сообщение
-   * @param bool $scrollOnMessage - скролить страницу на сообщение
-   * @param array $responseData
+   * @param string|ResponseData $data - сообщение или объект ResponseData
+   * @param bool $scrollToMessage - скролить страницу на сообщение
    * @param bool $end - завершить работу скрипта
    */
-  public function responseSuccess($message = '', $scrollOnMessage = false, $responseData = array(), $end = true)
+  public function responseSuccess($data, $scrollToMessage = false, $end = true)
   {
-    echo json_encode(CMap::mergeArray($responseData, array(
-      'status' => 'ok',
-      'messageForm' => $message,
-      'scrollOnMessage' => $scrollOnMessage
-    )));
+    if( !($data instanceof ResponseData) )
+    {
+      $responseData = new ResponseData();
+      $responseData->setFormMessage($data);
+    }
+    else
+    {
+      $responseData = $data;
+    }
+    $responseData->setEvent('response.success', ['form' => $this->formName]);
 
-    if( $end )
-      Yii::app()->end();
+    if( $scrollToMessage )
+      $responseData->scrollToMessage();
+
+    Yii::app()->response->json($responseData, $end);
   }
 
   /**
@@ -589,10 +588,11 @@ class FForm extends CForm
       'dataType' => 'json',
       'beforeSend' => 'function(){
         //$("#'.$this->getActiveFormWidget()->id.'").data("settings").submitting = true;
+        argilla.event()
         $.mouseLoader(true);
       }',
       'url' => $this->action,
-      'success' => 'function(resp){checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',
+      'success' => 'function(resp){argilla.checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',
       'error' => 'function(resp){alert(resp.responseText)}',
     ), $button->attributes['ajax']);
 

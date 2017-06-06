@@ -19,17 +19,14 @@ class CallbackController extends FController
       $callbackModel = $this->callbackForm->model;
 
       Yii::app()->eventManager->trigger(EventManager::CALLBACK_SAVE, $callbackModel);
-      Yii::app()->attachEventHandler('onEndRequest', function(CEvent $event) use($callbackModel)  {
-        Yii::app()->eventManager->trigger(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
-      });
+      Yii::app()->eventManager->triggerEndRequest(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
 
-      $this->callbackForm->responseSuccess(
-        $this->textBlockRegister(
-          'Обратный звонок',
-          '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
-          null
-        )
+      $formMessage = $this->textBlockRegister(
+        'Обратный звонок',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
       );
+      $this->callbackForm->responseSuccess($formMessage);
     }
   }
 

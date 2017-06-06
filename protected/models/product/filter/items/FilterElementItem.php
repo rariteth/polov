@@ -210,11 +210,11 @@ class FilterElementItem extends CComponent
     Yii::app()->clientScript->registerScript(__CLASS__.'#dropdownScript', "
     document.addEventListener('DOMContentLoaded', function() {
       $('body').on('click', '.js-filter-radio-element', function(e) {
-      var element = $.fn.argilla.getElementByNameAndValue($(this).attr('name'), $(this).val()).prop('checked');
+      var element = argilla.dom.getElementByNameAndValue($(this).attr('name'), $(this).val()).prop('checked');
       if( !element )
         return true;
 
-        var elements = $.fn.argilla.getElementByName($(this).attr('name'));
+        var elements = argilla.dom.getElementByName($(this).attr('name'));
         elements.prop('checked', false);
         $(this).prop('checked', true);
       });

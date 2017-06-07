@@ -76,8 +76,23 @@ class HeaderManager
   {
     $replaceData = $this->getReplaceDataByKeyList($this->createKeyList());
     $this->excludeTwines($template, $replaceData);
+    $this->fillLocation($replaceData);
 
     return ViewHelper::replace($template, $replaceData, true);
+  }
+
+  /**
+   * Особое правило для района
+   * @param $replaceData
+   */
+  private function fillLocation(&$replaceData)
+  {
+    $location = Arr::get($replaceData, 'country');
+    $location = Arr::get($replaceData, 'region', $location);
+    $location = Arr::get($replaceData, 'district', $location);
+
+    if( !empty($location) )
+      $replaceData['location'] = $location;
   }
 
   private function formatHeader($header)

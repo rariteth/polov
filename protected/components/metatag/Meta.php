@@ -76,11 +76,6 @@ class Meta extends CApplicationComponent
    */
   private $metaTagCommand;
 
-  public function __construct()
-  {
-    $this->metaTagCommand = new MetaTagCommand();
-  }
-
   public function init()
   {
     parent::init();
@@ -93,12 +88,11 @@ class Meta extends CApplicationComponent
     if( YII_DEBUG )
       Yii::app()->attachEventHandler('onEndRequest', array($this, 'updateRenderedModels'));
 
-    if( isset(Yii::app()->request) )
-      $this->setRequestUri(Yii::app()->request->requestUri);
-
     $this->replaces = array(
       '{project}' => Arr::get(Yii::app()->params, 'project'),
     );
+
+    $this->metaTagCommand = new MetaTagCommand();
   }
 
   /**
@@ -145,7 +139,7 @@ class Meta extends CApplicationComponent
       $this->header = $header;
     }
 
-    $this->clear($this->header);
+    $header = $this->clear($this->header);
 
     $this->registerClip('h1', $header);
 
@@ -178,7 +172,7 @@ class Meta extends CApplicationComponent
      * @var MetaMask $metaMask
      * @var MetaRoute $metaRoute
      */
-    $metaMask = MetaMask::model()->findByUri($this->requestUri);
+    $metaMask = MetaMask::model()->findByUri($this->getRequestUri());
     $metaRoute = MetaRoute::model()->findByRoute($this->route);
 
     foreach(array('header', 'title', 'keywords', 'description', 'noindex', 'custom') as $property)
@@ -387,6 +381,22 @@ class Meta extends CApplicationComponent
 
   private function isSkip($string)
   {
-    return $string === '-' || $string === '';
+    return $string === '-' || $string === '' || $string === null;
+  }
+
+  private function getRequestUri()
+  {
+    if( is_null($this->requestUri) )
+    {
+      if( isset(Yii::app()->request) )
+      {
+        if( Yii::app()->request instanceof FilterHttpRequest )
+          $this->setRequestUri(Yii::app()->request->getCurrentFilterUrl());
+        else
+          $this->setRequestUri(Yii::app()->request->requestUri);
+      }
+    }
+
+    return $this->requestUri;
   }
 }

@@ -36,7 +36,7 @@
       </dl>
     <?php }?>
 
-    <?php if( $model->category ) {?>
+    <?php if( !WineHelper::hideCategory($model) ) {?>
       <dl class="param">
         <dt class="product--param-name">Производитель:</dt>
         <dd class="product--param-value">

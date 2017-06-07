@@ -10,7 +10,7 @@
 <?php if( $becameParam || $tasteParam ) {?>
 <div class="product--extra-column">
   <?php if( $becameParam ) {?>
-    <div class="group fit-to-group<?php if( count($tasteParam->values) < 1 ) echo " is-expanded";?>">
+    <div class="group fit-to-group<?php if( $tasteParam && count($tasteParam->values) < 1 ) echo " is-expanded";?>">
       <div class="group--caption">Подходит к:</div>
       <div class="group--body">
         <?php foreach($becameParam->values as $variant) {?>

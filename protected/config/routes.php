@@ -17,11 +17,6 @@ return array(
   'xmlExport' => array('xmlExport/index', 'pattern' => '<id:\w+>_xml', 'shouldRemember' => false),
   'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
 
-  // blog
-  //'blog' => array('blog/index', 'pattern' => 'blog'),
-  //'blogPost_1' => array('blog/post_1', 'pattern' => 'blog_post_1'),
-  //'blogPost_2' => array('blog/post_2', 'pattern' => 'blog_post_2'),
-
   // info
   'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),
 
@@ -119,6 +114,11 @@ return array(
 
   'productRatingHint' => array('product/ratingHint', 'pattern' => 'rating_hint/<id:[\w\-]+>'),
 
+  // blog
+  'blog' => ['blog/index', 'pattern' => 'blog'],
+  'blogSection' => ['blog/section', 'pattern' => 'blog/<url:\w+>'],
+  'blogPost' => ['blog/post', 'pattern' => 'blog/post-<url:\w+>'],
+  
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),

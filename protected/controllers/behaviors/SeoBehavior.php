@@ -8,6 +8,8 @@
  */
 class SeoBehavior extends CBehavior
 {
+  public $ogTags = [];
+
   /**
    * @return Counter[]
    */
@@ -47,7 +49,7 @@ class SeoBehavior extends CBehavior
    */
   public function registerSocialMeta($url, $title, $image, $description)
   {
-    $tags = array(
+    $this->ogTags = array(
       'og:url' => $url,
       'og:title' => $title,
       'og:site_name' => Yii::app()->name,
@@ -56,7 +58,7 @@ class SeoBehavior extends CBehavior
     );
 
     if( $clientScript = Yii::app()->clientScript )
-      foreach($tags as $tag => $content)
+      foreach($this->ogTags as $tag => $content)
         $clientScript->registerMetaTag($content, null, null, array('property' => $tag));
   }
 }

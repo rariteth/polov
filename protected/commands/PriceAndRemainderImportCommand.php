@@ -31,18 +31,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     {
       $this->logger->startTimer(__CLASS__);
 
-      /*$offer = new \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer();
-      $offer->setXmlId("470");
-
-      $store = new \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder();
-      $store->setAvailable(1);
-      $store->setCode(1);
-      $store->setPurchasePrice(700);
-      $offer->addStore($store);
-
-      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
-      $retailCrmApi->updateRemainders([$offer]);*/
-
       $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
       $importManager->run();
 

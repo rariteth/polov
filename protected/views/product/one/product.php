@@ -83,7 +83,7 @@
           <div class="product-card--amount-block">
             <div class="spinner js-spinner">
               <span class="spinner--down js-spinner-down"></span>
-              <input type="text" class="inp" value="1" />
+              <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp']);?>
               <span class="spinner--up js-spinner-up"></span>
               <span class="spinner--units">шт.</span>
             </div>

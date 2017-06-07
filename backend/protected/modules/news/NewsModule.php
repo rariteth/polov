@@ -12,6 +12,8 @@ class NewsModule extends BModule
 
   public $name = 'Новости';
 
+  public $enabled = false;
+
   public function getThumbsSettings()
   {
     return [

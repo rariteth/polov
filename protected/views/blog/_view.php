@@ -6,14 +6,12 @@
 ?>
 
 <article class="item">
-  <a href="<?php echo $data->getUrl()?>" class="item--image" style="background-image: url('<?php echo $data->image?>')"></a>
+  <a href="<?php echo $data->getUrl()?>" class="item--image" style="background-image: url('<?php echo $data->getImage('preview') ?>')"></a>
   <div class="item--body">
     <div class="group">
       <div class="item--top">
         <div class="item--section">
-          <?php /*
-          Рубрика <img src="/i/blog/section-icon-1.png" class="item--section-icon" alt="" /> Винные советы
-          */ ?>
+          Рубрика <img src="<?php echo $data->section->getImage('icon') ?>" class="item--section-icon" alt="<?php echo $data->section->name ?>" /> <?php echo $data->section->name ?>
         </div>
         <time datetime="<?php echo $data->getFormatDate('Y-m-d')?>" class="item--date"><?php echo $data->getFormatDate()?></time>
       </div>
@@ -29,13 +27,11 @@
     </div>
     <div class="item--bottom">
       <a href="<?php echo $data->getUrl()?>" class="item--link">Читать статью</a>
-      <?php /*
       <div class="item--stats">
-        <div class="stat-item views">256</div>
-        <div class="stat-item comments">1 комментарий</div>
-        <div class="stat-item time">15 мин.</div>
+        <div class="stat-item views"><?php echo $data->views ?></div>
+        <div class="stat-item comments cackle-comment-count" data-cackle-channel="<?php echo BlogHelper::commentChannel($data->id)?>"></div>
+        <div class="stat-item time"><?php echo $data->time_read ?></div>
       </div>
-      */ ?>
     </div>
   </div>
 </article>

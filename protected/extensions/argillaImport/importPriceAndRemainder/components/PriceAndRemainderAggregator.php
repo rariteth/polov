@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
+
 Yii::import('frontend.models.product.ProductDump');
 
 class PriceAndRemainderAggregator extends AbstractAggregator
@@ -33,14 +36,13 @@ class PriceAndRemainderAggregator extends AbstractAggregator
    */
   protected function processData(AggregatorContainer $container)
   {
-    $totalAmount = $this->getTotalAmount($container);
-    $container->setProductAttribute('warehouse_amount', $totalAmount);
-    $container->setProductAttribute('dump', $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE);
+    $this->setTotalAmount($container);
 
     $data = array(
       'product' => $container->getProduct(),
       'productOld' => $container->getRawData(),
-      'changed' => $this->isChanged($container)
+      'changed' => $this->isChanged($container),
+      'retailCrmOffer' => $this->createRetailCrmOffer($container)
       //'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
       //'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
@@ -68,24 +70,57 @@ class PriceAndRemainderAggregator extends AbstractAggregator
         return true;
     }
 
-    if( $warehouseAmount = Arr::get($container->getProduct(), 'warehouse_amount') )
+    if( $amountMain = Arr::get($container->getProduct(), 'amount_main') )
     {
-      if( intval($warehouseAmount) !== intval($container->getRawData()['warehouse_amount']) )
+      if( intval($amountMain) !== intval($container->getRawData()['amount_main']) )
+        return true;
+    }
+
+    if( $amountOther = Arr::get($container->getProduct(), 'amount_other') )
+    {
+      if( intval($amountOther) !== intval($container->getRawData()['amount_other']) )
         return true;
     }
 
     return false;
   }
 
-  protected function getTotalAmount(AggregatorContainer $container)
+  protected function setTotalAmount(AggregatorContainer $container)
   {
-    $totalAmount = 0;
+    $amountMain = 0;
+    $amountOther = 0;
 
     foreach($container->getRemainders() as $warehouseId => $amount)
     {
-      $totalAmount += $amount;
+      if( $warehouseId == WineHelper::MAIN_WAREHOUSE_ID )
+        $amountMain += $amount;
+      else
+        $amountOther += $amount;
     }
 
-    return $totalAmount;
+    $container->setProductAttribute('amount_main', $amountMain);
+    $container->setProductAttribute('amount_other', $amountOther);
+    $totalAmount = $amountMain + $amountOther;
+
+    $container->setProductAttribute('dump', $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE);
+  }
+
+  protected function createRetailCrmOffer(AggregatorContainer $container)
+  {
+    if( !($remainders = $container->getRemainders()) )
+      return null;
+
+    $offer = new RertailCrmStoreOffer();
+    $offer->setXmlId($container->getProductAttribute('sync_id'));
+
+    foreach($remainders as $warehouseId => $amount)
+    {
+      $store = new RertailCrmStoreRemainder();
+      $store->setAvailable($amount);
+      $store->setCode($warehouseId);
+      $offer->addStore($store);
+    }
+
+    return $offer;
   }
 }

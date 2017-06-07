@@ -17,11 +17,24 @@ class PriceAndRemainderWriter extends AbstractWriter
    */
   protected $productUpdater;
 
+  /**
+   * @var Buffer
+   */
+  protected $retailCrmBuffer;
+
   public function init()
   {
     $this->remainderWriter = new RemainderWriter($this->logger);
     $this->productUpdater = new ProductUpdater($this->logger);
     $this->productUpdater->setConfig($this->config);
+
+    $this->retailCrmBuffer = new Buffer(240);
+    $this->retailCrmBuffer->setOnFullEventHandler(function($data) {
+      if( empty($data) )
+        return;
+      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
+      $retailCrmApi->updateRemainders($data);
+    });
   }
 
   public function prepareData(array $data)
@@ -34,12 +47,16 @@ class PriceAndRemainderWriter extends AbstractWriter
     if( !$itemData['changed'] )
       return;
 
+    if( !empty($itemData['retailCrmOffer']) )
+      $this->retailCrmBuffer->add($itemData['retailCrmOffer']);
+
     $this->productUpdater->updateData($itemData, Arr::get($itemData, 'productOld'));
     //$this->refreshRemainders($itemData);
   }
 
   public function report()
   {
+    $this->retailCrmBuffer->raiseEventOnFull();
   }
 
   protected function refreshRemainders(array $itemData)

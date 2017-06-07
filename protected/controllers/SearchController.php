@@ -15,14 +15,17 @@ class SearchController extends FController
     $this->query = Yii::app()->request->getParam('text', null);
     $dataSearch = array();
 
-    $this->breadcrumbs = array('Результаты поиска по запросу: '.Yii::app()->request->getParam('text', null));
+    $this->breadcrumbs = array('Результаты поиска по запросу: '.$this->query);
 
     if( $this->query )
     {
       $dataSearch = $this->getData($this->query);
     }
 
-    $this->render('search', array('data' => $dataSearch, 'query' => htmlspecialchars($this->query)));
+    $this->render('search', array(
+      'data' => $dataSearch,
+      'query' => CHtml::encode($this->query),
+    ));
   }
 
   public function actionPredictive()

@@ -100,7 +100,7 @@ return array(
   'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
   'productCategories' => array('product/categories', 'pattern' => 'brands'),
   'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productAction' => array('product/action', 'pattern' => 'catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productWine' => array('product/wine', 'pattern' => 'wine'),

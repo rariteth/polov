@@ -10,22 +10,69 @@ class BlogController extends FController
 {
   public function actionIndex()
   {
-    $this->breadcrumbs = array('Блог');
+    $this->breadcrumbs = ['Блог'];
 
-    $this->render('index');
+    $dataProvider = new FActiveDataProvider('BlogPost', [
+      'criteria' => [
+        'condition' => 'visible = 1',
+        'order' => 'date DESC',
+      ],
+    ]);
+    $this->render('index', ['dataProvider' => $dataProvider]);
   }
 
-  public function actionPost_1()
+  public function actionSection($url)
   {
-    $this->breadcrumbs = array('Блог', 'Название поста');
+    $model = BlogSection::model()->findByAttributes(['url' => $url]);
+    if(!$model)
+      throw new CHttpException(404, 'Страница не найдена');
 
-    $this->render('post_1');
+    $this->breadcrumbs = [
+      'Блог' => ['blog/index'],
+      $model->name
+    ];
+
+    $dataProvider = new FActiveDataProvider('BlogPost', [
+      'criteria' => [
+        'condition' => 'section_id = :section AND visible = 1',
+        'order' => 'date DESC',
+        'params' => [':section' => $model->id],
+      ],
+    ]);
+
+    $this->render('section', ['model' => $model, 'dataProvider' => $dataProvider]);
   }
 
-  public function actionPost_2()
+  public function actionPost($url)
   {
-    $this->breadcrumbs = array('Блог', 'Название поста');
+    /** @var BlogPost $model */
+    $model = BlogPost::model()->with(['section', /* 'author' */])->findByAttributes(['url' => $url]);
+    if(!$model)
+      throw new CHttpException(404, 'Страница не найдена');
 
-    $this->render('post_2');
+    $this->breadcrumbs = [
+      'Блог' => ['blog/index'],
+      $model->section->name => ['blog/section', 'url' => $model->section->url],
+      $model->name
+    ];
+
+    $model->viewed();
+
+    $recentPosts = new FActiveDataProvider('BlogPost', [
+      'criteria' => [
+        'condition' => 'section_id = :section AND visible = 1 AND id != :id',
+        'limit' => 2,
+        'order' => 'date DESC',
+        'params' => [':section' => $model->section->id, ':id' => $model->id],
+      ],
+      'pagination' => false,
+    ]);
+
+    $this->registerSocialMeta($model->getUrl(true), $model->getMetaTitle(), $model->getMetaImg(), $model->getMetaDescription());
+
+    $this->render('post', [
+      'model' => $model,
+      'recentPosts' => $recentPosts
+    ]);
   }
 }

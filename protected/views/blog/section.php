@@ -55,15 +55,9 @@
     </div>
   </div>
 
-
-  <?php /*/ ?>
   <div class="blog-bottom--subscription">
     <div class="wrapper">
-      <form class="form subscription-form">
-        <input type="text" class="inp" placeholder="Ваш e-mail" />
-        <button class="submit-btn">Подписаться на рассылку</button>
-      </form>
+      <?php echo $this->getSubscribeForm()->render() ?>
     </div>
   </div>
-  <?php //*/ ?>
 </section>

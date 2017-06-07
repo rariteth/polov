@@ -75,4 +75,48 @@ class BlogController extends FController
       'recentPosts' => $recentPosts
     ]);
   }
+
+  public function actionSubscribe()
+  {
+    $form = $this->getSubscribeForm();
+    $form->ajaxValidation();
+
+    if( $form->process())
+    {
+      $form->model->subscribe();
+
+      $data = [
+        'confirmUrl' => Yii::app()->createAbsoluteUrl('blog/confirm', ['key' => $form->model->confimation_key]),
+        'blogBaseUrl' => Yii::app()->createAbsoluteUrl('blog/index'),
+      ];
+      Yii::app()->notification->send($form->model, $data, $form->model->email);
+
+      $msg = '<div class="m7">Чтобы завершить оформление подписки, следуйте инструкциям отправленным на указанный e-mail</div>';
+      $form->responseSuccess($this->textBlockRegister('Подписка на блог', $msg));
+    }
+  }
+
+  public function actionConfirm()
+  {
+    $key = Yii::app()->request->getParam('key');
+    $model = BlogSubscriber::model()->findByAttributes(['confimation_key' => $key]);
+    if($key === null || !$model)
+      throw new CHttpException(404);
+    $model->activate();
+
+    $this->breadcrumbs = [
+      'Блог' => ['blog/index'],
+      'Подписка оформлена',
+    ];
+
+    $this->render('subscribed');
+  }
+
+  protected function getSubscribeForm()
+  {
+    static $form;
+    if($form === null)
+      $form = new FForm('BlogSubscribeForm', new BlogSubscriber());
+    return $form;
+  }
 }

@@ -115,6 +115,8 @@ return array(
   'productRatingHint' => array('product/ratingHint', 'pattern' => 'rating_hint/<id:[\w\-]+>'),
 
   // blog
+  'blogSubscribe' => ['blog/subscribe', 'pattern' => 'blog/subscribe'],
+  'blogConfirm' => ['blog/confirm', 'pattern' => 'blog/confirm'],
   'blog' => ['blog/index', 'pattern' => 'blog'],
   'blogSection' => ['blog/section', 'pattern' => 'blog/<url:\w+>'],
   'blogPost' => ['blog/post', 'pattern' => 'blog/post-<url:\w+>'],

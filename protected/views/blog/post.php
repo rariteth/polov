@@ -58,7 +58,6 @@
     </div>
   </div>
 
-  <?php //* ?>
   <div class="blog--sharing">
     <div class="text-wrapper">
       <div class="blog-sharing--caption">Поделиться статьей</div>
@@ -71,9 +70,7 @@
       </div>
     </div>
   </div>
- <?php //*/ ?>
 
-  <?php //* ?>
   <div class="blog--comments">
     <div class="text-wrapper">
       <div class="blog-comments--caption">Комментировать статью</div>
@@ -84,9 +81,7 @@
       </script>
     </div>
   </div>
-  <?php //*/ ?>
 
-  <?php //* ?>
   <div class="blog blog--other">
     <div class="blog-wrapper">
       <div class="blog-other--caption">Другие статьи</div>
@@ -103,16 +98,10 @@
       </div>
     </div>
   </div>
-  <?php //*/?>
 
-  <?php /*
   <div class="blog-bottom--subscription">
     <div class="wrapper">
-      <form class="form subscription-form">
-        <input type="text" class="inp" placeholder="Ваш e-mail" />
-        <button class="submit-btn">Подписаться на рассылку</button>
-      </form>
+      <?php echo $this->getSubscribeForm()->render() ?>
     </div>
   </div>
-  */ ?>
 </section>

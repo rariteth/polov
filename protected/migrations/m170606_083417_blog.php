@@ -81,10 +81,6 @@ class m170606_083417_blog extends CDbMigration
 		$this->createIndex('idx_blog_subscribers_email', '{{blog_subscriber}}', ['email'], true);
 		$this->createIndex('idx_blog_subscribers_active', '{{blog_subscriber}}', ['active']);
 
-		$dir = rtrim(realpath(Yii::getPathOfAlias('frontend') . '/../'), '/');
-		CFileHelper::createDirectory($dir.'/f/blog/blogauthor/', null, true);
-		CFileHelper::createDirectory($dir.'/f/blog/blogsection/', null, true);
-
 		//Заполняем разделы
 		$this->insert('{{blog_section}}', [
 			'url' => 'kak_vibrat',
@@ -96,7 +92,6 @@ class m170606_083417_blog extends CDbMigration
 			'type' => 'icon',
 			'parent' => 1,
 		]);
-		copy($dir . '/i/blog/section-icon-1.png', $dir . '/f/blog/blogsection/section_icon_1.png');
 
 		//Заполняем авторов
 		$this->insert('{{blog_author}}', [
@@ -105,8 +100,6 @@ class m170606_083417_blog extends CDbMigration
 			'visible' => 1,
 			'img' => 'author.jpg',
 		]);
-		copy($dir . '/i/blog/post-1/author.jpg', $dir . '/f/blog/blogauthor/author.jpg');
-
 
 		$news = $this->getDbConnection()->createCommand()->from('{{news}}')->queryAll();
 		$this->insertMultiple('{{blog_post}}', array_reduce($news, function($items, $item) {
@@ -128,8 +121,6 @@ class m170606_083417_blog extends CDbMigration
 			return $items;
 		}, []));
 
-
-		CFileHelper::copyDirectory($dir . '/f/news', $dir . '/f/blog/blogpost');
 		$this->insertMultiple('{{blog_post_img}}', array_reduce($news, function($items, $item) {
 			$items[] = [
 				'parent' => $item['id'],
@@ -139,6 +130,12 @@ class m170606_083417_blog extends CDbMigration
 			return $items;
 		}, []));
 
+		$dir = rtrim(realpath(Yii::getPathOfAlias('frontend') . '/../'), '/');
+		CFileHelper::createDirectory($dir.'/f/blog/blogauthor/', null, true);
+		CFileHelper::createDirectory($dir.'/f/blog/blogsection/', null, true);
+		copy($dir . '/i/blog/section-icon-1.png', $dir . '/f/blog/blogsection/section_icon_1.png');
+		copy($dir . '/i/blog/post-1/author.jpg', $dir . '/f/blog/blogauthor/author.jpg');
+		CFileHelper::copyDirectory($dir . '/f/news', $dir . '/f/blog/blogpost');
 	}
 
 	public function safeDown()

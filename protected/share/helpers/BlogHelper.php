@@ -4,7 +4,7 @@
  */
 class BlogHelper
 {
-  const CACKLE_WIDGET_ID = '47162';
+  const CACKLE_WIDGET_ID = '52986';
 
   public static function commentChannel($id, $channel = 'blog-post')
   {

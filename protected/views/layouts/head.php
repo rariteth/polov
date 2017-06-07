@@ -30,5 +30,8 @@
       if (IS_IE) HTML.classList.add("is-ie");
       if (IS_TOUCH_DEVICE) HTML.classList.add("is-touch-device");
     })();
+    
+    //Инициализация cackle
+    cackle_widget = window.cackle_widget || [];
   </script>
 </head>

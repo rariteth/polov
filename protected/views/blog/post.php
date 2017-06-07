@@ -63,7 +63,11 @@
     <div class="text-wrapper">
       <div class="blog-sharing--caption">Поделиться статьей</div>
       <div class="blog-sharing--body">
-        <div class="ya-share2" data-services="facebook,vkontakte,odnoklassniki,twitter,gplus" data-counter data-bare></div>
+        <div class="ya-share2" data-services="facebook,vkontakte,odnoklassniki,twitter,gplus" data-counter data-bare
+          data-image="<?php echo $this->ogTags['og:image']?>"
+          data-title="<?php echo $this->ogTags['og:title'] ?>"
+          data-description="<?php echo $this->ogTags['og:description']?>"
+          ></div>
       </div>
     </div>
   </div>

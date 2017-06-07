@@ -68,22 +68,7 @@ class BlogController extends FController
       'pagination' => false,
     ]);
 
-    /*
-    $share = [
-      'title' => $post->getMetaTitle(),
-      'description' => $post->getMetaDescription(),
-      'image' => $post->getMetaImg(),
-      'url' => $post->getUrl(true),
-    ];
-
-    Yii::app()->clientScript->registerMetaTag($share['title'], null, null, ['property' => 'og:title']);
-    Yii::app()->clientScript->registerMetaTag($share['url'], null, null, ['property' => 'og:url']);
-
-    if(!empty($share['description']))
-      Yii::app()->clientScript->registerMetaTag($share['description'], null, null, ['property' => 'og:description']);
-    if(!empty($share['image']))
-      Yii::app()->clientScript->registerMetaTag($share['image'], null, null, ['property' => 'og:image']);
-    */
+    $this->registerSocialMeta($model->getUrl(true), $model->getMetaTitle(), $model->getMetaImg(), $model->getMetaDescription());
 
     $this->render('post', [
       'model' => $model,

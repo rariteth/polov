@@ -94,4 +94,24 @@ class BlogPost extends FActiveRecord
   {
     return $absulute ? Yii::app()->createAbsoluteUrl('blog/post', ['url' => $this->url]) : Yii::app()->createUrl('blog/post', ['url' => $this->url]);
   }
+
+  public function getMetaTitle()
+  {
+    return empty($this->meta_title) ? trim(strip_tags($this->name)) : $this->meta_title;
+  }
+
+  public function getMetaDescription()
+  {
+    return empty($this->meta_description) ? trim(strip_tags($this->notice)) : $this->meta_description;
+  }
+
+  public function getMetaImg()
+  {
+    $images = $this->getImages('meta');
+    $images = empty($images) ? $this->getImages('main') : $images;
+
+    /** @var FActiveImage $image */
+    $image = Arr::reset($images);
+    return $image instanceof FActiveImage ? $image->getAbsolutePath() : null;
+  }
 }

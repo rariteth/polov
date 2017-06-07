@@ -18,12 +18,14 @@
 
       <div class="blog-top--text"><?php echo $model->notice ?></div>
 
+      <?php /* / ?>
       <div class="blog-top--subscription">
         <form class="form subscription-form">
           <input type="text" class="inp" placeholder="Ваш e-mail" />
           <button class="submit-btn">Подписаться</button>
         </form>
       </div>
+      <?php // */ ?>
     </div>
   </div>
 
@@ -54,6 +56,7 @@
   </div>
 
 
+  <?php /*/ ?>
   <div class="blog-bottom--subscription">
     <div class="wrapper">
       <form class="form subscription-form">
@@ -62,5 +65,5 @@
       </form>
     </div>
   </div>
-
+  <?php //*/ ?>
 </section>

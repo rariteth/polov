@@ -138,6 +138,8 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
+    $this->breadcrumbs = [$model->name];
+
     $productIds = Product::model()->getTagProductIds($model->id);
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);

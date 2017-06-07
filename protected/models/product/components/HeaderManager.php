@@ -122,15 +122,18 @@ class HeaderManager
       ];
     }
 
-    foreach($this->filter->getSelectedItems() as $item)
+    if( $this->filter instanceof Filter )
     {
-      if( $item instanceof FilterElementItemSelected )
-        continue;
+      foreach($this->filter->getSelectedItems() as $item)
+      {
+        if( $item instanceof FilterElementItemSelected )
+          continue;
 
-      $keys[] = [
-        'parameter' => AssignmentHelper::fieldToType($item->getParent()->id),
-        'value' => $item->id
-      ];
+        $keys[] = [
+          'parameter' => AssignmentHelper::fieldToType($item->getParent()->id),
+          'value' => $item->id
+        ];
+      }
     }
 
     return $keys;
@@ -157,13 +160,16 @@ class HeaderManager
   {
     $header = $this->header;
 
-    foreach($this->filter->getSelectedItems() as $item)
+    if( $this->filter instanceof Filter )
     {
-      if( $item instanceof FilterElementItemSelected )
-        continue;
+      foreach($this->filter->getSelectedItems() as $item)
+      {
+        if( $item instanceof FilterElementItemSelected )
+          continue;
 
-      $header[$item->getParent()->label] = mb_strtolower($item->getLabel());
-      Yii::app()->meta->registerClip($item->getParent()->label, mb_strtolower($item->getLabel()));
+        $header[$item->getParent()->label] = mb_strtolower($item->getLabel());
+        Yii::app()->meta->registerClip($item->getParent()->label, mb_strtolower($item->getLabel()));
+      }
     }
 
     return implode(' ', $header);

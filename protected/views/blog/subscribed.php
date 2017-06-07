@@ -19,9 +19,11 @@
   </div>
 
   <div class="blog">
-    <div class="blog-wrapper">
-      <h1><?php echo Yii::app()->meta->setHeader('Подписка оформлена') ?></h1>
-      <?php echo $this->textBlockRegister('Подписка оформлена', 'Подписка оформлена') ?>
+    <div class="wrapper wide">
+      <h1 class="h2 m10"><?php echo Yii::app()->meta->setHeader('Подписка оформлена') ?></h1>
+      <div class="text-container m10">
+        <?php echo $this->textBlockRegister('Подписка оформлена', 'Подписка оформлена') ?>
+      </div>
     </div>
   </div>
 </section>

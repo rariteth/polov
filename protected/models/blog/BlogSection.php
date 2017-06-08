@@ -36,7 +36,7 @@ class BlogSection extends FActiveRecord
   {
     return [
       'posts' => [self::HAS_MANY, 'BlogPost', 'section_id'],
-      'postsCount' => [self::STAT, 'BlogPost', 'section_id', 'condition' => 't.visible = 1'],
+      'postsCount' => [self::STAT, 'BlogPost', 'section_id', 'condition' => 't.visible = :published', 'params' => [':published' => BlogPost::STATUS_PUBLISHED]],
     ];
   }
 

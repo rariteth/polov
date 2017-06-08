@@ -47,7 +47,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textAreaRow($model, 'meta_description', ['rows' => 4]);?>
 
-  <?php echo $form->checkBoxRow($model, 'visible');?>
+  <?php echo $form->dropDownListRow($model, 'visible', BBlogPost::listStatus());?>
 
 </tbody>
 </table>

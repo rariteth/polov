@@ -26,21 +26,21 @@
  */
 class BBlogPost extends BActiveRecord
 {
-  /*
-  const SIZE_SM = 'xs';
+  const STATUS_UNPUBLISHED = 0;
 
-  const SIZE_MD = 'md';
+  const STATUS_DRAFT = 5;
 
-  const SIZE_LG = 'lg';
+  const STATUS_PUBLISHED = 10;
 
-  public static function previewSizes()
+  public static function listStatus()
   {
     return [
-      static::SIZE_MD => 'Среднее',
-      static::SIZE_LG => 'Большое',
+      static::STATUS_UNPUBLISHED => 'Не опубликовано',
+      static::STATUS_DRAFT => 'Черновик',
+      static::STATUS_PUBLISHED => 'Опубликовано',
     ];
   }
-  */
+
   public function tableName()
   {
     return '{{blog_post}}';
@@ -70,7 +70,7 @@ class BBlogPost extends BActiveRecord
       ['section_id, position, visible, author_id', 'numerical', 'integerOnly' => true],
 
       ['url, subcaption, name', 'length', 'max' => 255],
-      ['visible, main', 'length', 'max' => 1],
+      ['main', 'length', 'max' => 1],
 
       ['position, section_id, date, name, url, notice, content, visible, template, time_read, size, meta_title, meta_description', 'safe'],
     ];

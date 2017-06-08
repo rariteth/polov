@@ -25,7 +25,7 @@
     $sourceUrl = Yii::app()->request->hostInfo.Yii::app()->request->url;
   }
 
-  $modelFields['Форма отправлена со страници'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blanck']);
+  $modelFields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blanck']);
 ?>
 
 <?php  if( !empty($modelFields) ) {?>

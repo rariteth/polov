@@ -61,10 +61,10 @@ class BlogController extends FController
 
     $recentPosts = new FActiveDataProvider('BlogPost', [
       'criteria' => [
-        'condition' => 'section_id = :section AND visible = 1 AND id != :id',
+        'condition' => 'section_id = :section AND visible = :published AND id != :id',
         'limit' => 2,
         'order' => 'date DESC',
-        'params' => [':section' => $model->section->id, ':id' => $model->id],
+        'params' => [':section' => $model->section->id, ':id' => $model->id, ':published' => BlogPost::STATUS_PUBLISHED],
       ],
       'pagination' => false,
     ]);

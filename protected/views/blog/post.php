@@ -58,6 +58,10 @@
     </div>
   </div>
 
+  <div class="blog--scroll-top">
+    <a href="#main" class="js-scroll-to"></a>
+  </div>
+
   <?php //* ?>
   <div class="blog--sharing">
     <div class="text-wrapper">

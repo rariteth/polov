@@ -43,11 +43,14 @@ class ProductIterator extends ProductSqlIterator
       'price' => $product['price'],
       'price_old' => $product['price_old'],
       'dump' => $product['dump'],
-      'warehouse_amount' => $product['warehouse_amount']
+      'amount_main' => $product['amount_main'],
+      'amount_other' => $product['amount_other']
     ]);
 
     if( $remainder = Arr::get($this->remainders, $product['sync_id']) )
+    {
       $dataContainer->setRemainders($remainder);
+    }
 
     //$dataContainer->setWarehouses($this->warehouses);
 

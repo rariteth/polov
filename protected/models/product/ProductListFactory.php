@@ -27,14 +27,14 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
-      'default' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(position=0, 1, 0), position ASC, warehouse_amount DESC',
-      'popular_up' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(position=0, 1, 0), position ASC, warehouse_amount DESC',
-      'price_up' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC, warehouse_amount DESC',
-      'price_down' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price DESC, warehouse_amount DESC',
+      'default' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(position=0, 1, 0), position ASC, amount_main DESC, amount_other DESC',
+      'popular_up' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(position=0, 1, 0), position ASC, amount_main DESC, amount_other DESC',
+      'price_up' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC, amount_main DESC, amount_other DESC',
+      'price_down' => 'IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price DESC, amount_main DESC, amount_other DESC',
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
-      'available_up' => 'warehouse_amount DESC',
-      'available_down' => 'warehouse_amount ASC',
+      'available_up' => 'amount_main DESC, amount_other DESC',
+      'available_down' => 'amount_main ASC, amount_other ASC',
     ];
     $productList->assignmentFields = ['section', 'type', 'category', 'year', 'country', 'region', 'district'];
     $productList->relations = ['volume'];

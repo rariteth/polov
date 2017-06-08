@@ -15,6 +15,8 @@ class WineHelper
 
   const BRAND_PARAMETER_KEY = 'brand';
 
+  const MAIN_WAREHOUSE_ID = 1;
+
   private static $ratingList;
 
   public static function hideCategory(Product $product)

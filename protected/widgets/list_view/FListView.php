@@ -34,6 +34,8 @@ class FListView extends CListView
 
   public $containerTag = 'div';
 
+  public $ajaxVar = null;
+
   public function renderPager()
   {
     if( !$this->enablePagination )

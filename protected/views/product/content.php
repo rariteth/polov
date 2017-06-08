@@ -51,7 +51,7 @@
           <a href="#left" class="js-overlay">Фильтры</a>
         </div>
 
-        <?php $this->widget('FListView', array(
+        <?php $this->widget('FListView', [
           'id' => 'product_list',
           'itemsCssClass' => 'vitrine catalogue'.($this->isTable() ? ' tile-view' : ' line-view'),
           'dataProvider' => $dataProvider,
@@ -59,16 +59,16 @@
           'sorterTemplate' => '_sorting',
           'itemView' => $this->getViewTemplate(),
           'ajaxUpdate' => 'left-filter',
-          'ajaxVar' => null,
+          'ajaxUrl' => Yii::app()->request->getCurrentFilterUrl(),
           'enableHistory' => true,
           'ajaxType' => 'POST',
-          'pager' => array(
+          'pager' => [
             'class' => 'IASPager',
             'maxButtonCount' => 5,
             'header' => '<div class="sort-label">Страницы</div>',
             'renderFirstAndLast' => true,
-          )
-        ));
+          ]
+        ]);
         ?>
 
       </section>

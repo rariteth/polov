@@ -15,11 +15,16 @@
      */
     $.fn.yiiListView.pageSizeHandler = function (dropDown) {
       var url = $(dropDown).data('url');
-      var params = {'actionPagination': 1, 'pageSize': $(dropDown).val()};
+      var params = {
+        data: {
+          'actionPagination': 1,
+          'pageSize': $(dropDown).val()
+        }
+      };
 
       $('body').trigger('beforeChangePageSize', [dropDown, $(dropDown).val()]);
 
-      if (window.History.enabled) {
+      if(window.History.enabled) {
         window.History.pushState(params, document.title, url);
       }
       else {

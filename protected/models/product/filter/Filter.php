@@ -184,7 +184,7 @@ class Filter extends CComponent
         $selected = CMap::mergeArray($selected, $element->getSelectedItems());
     }
 
-    if( $withDefault )
+    if( $withDefault && $this->defaultSelectedItems )
       $selected = CMap::mergeArray($this->defaultSelectedItems, $selected);
 
     return $selected;

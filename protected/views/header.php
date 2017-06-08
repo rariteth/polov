@@ -51,7 +51,7 @@
 
         <div class="header--row flex-group justify header--address-row">
           <a href="#callback-popup" class="header--callback-link js-overlay">Обратный звонок</a>
-          <a href="<?php echo $this->createUrl('contact/index');?>" class="header--contact-link">Адреса магазинов</a>
+          <?php /* <a href="<?php echo $this->createUrl('contact/index');?>" class="header--contact-link">Адреса магазинов</a> */ ?>
         </div>
 
         <form action="/search/" method="get" class="header--row header--search">

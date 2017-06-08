@@ -1,0 +1,108 @@
+
+/*   -=========== Info pages ===========-   */
+
+// How to buy
+
+.howtoby--header {
+  height: 444px;
+  background: url(/i/howtoby-bg.jpg) no-repeat 50%;
+  margin-bottom: 80px;
+
+  .blog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: $white;
+  }
+
+  .h1 {
+    font-size: 6rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    padding-bottom: 65px;
+    position: relative;
+
+    @media $landscape-mobile {
+      font-size: 4rem;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 30px; height: 4px;
+      background: $white;
+      position: absolute;
+      left: 0; bottom: 35px;
+    }
+  }
+}
+
+.howtoby-header--text {
+  font-size: 2.4rem;
+  font-weight: $light;
+  line-height: 1.2;
+
+  p + p {
+    margin-top: .75em;
+  }
+}
+
+.info-text-container {
+  line-height: 1.5;
+
+  * + *:not(.no-margin) {
+    margin-top: 2em;
+  }
+
+  .h2 + *:not(.no-margin) {
+    margin-top: .5em;
+  }
+
+  li + li:not(.no-margin) {
+    margin-top: 0;
+  }
+
+  @media $not-small-mobile {
+    .l-main, .r-main {
+      max-width: 540px;
+      margin-top: 0;
+    }
+  }
+
+  .info--caption {
+    font-size: 6rem;
+    font-weight: bold;
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding-bottom: 60px;
+    position: relative;
+
+    @media $landscape-mobile {
+      font-size: 4rem;
+    }
+
+    + * {
+      margin-top: 0;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 30px; height: 4px;
+      background: $black;
+      position: absolute;
+      left: 0; bottom: 25px;
+    }
+  }
+
+  .info-subcaption {
+    font-size: 3rem;
+
+    @media $landscape-mobile {
+      font-size: 2.2rem;
+    }
+  }
+}

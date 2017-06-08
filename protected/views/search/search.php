@@ -8,7 +8,7 @@
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs'); ?>
 
-  <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo(CHtml::encode($query)) ?> <span
+  <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span
         class="caption-amount">Найдено <?php echo count($data); ?></span></h1>
 
   <?php /*
@@ -91,7 +91,7 @@
 
     <?php if( empty($data) && !empty($_GET['text']) )
     { ?>
-      <p class="m50">По запросу <span class="bb"><?php echo(CHtml::encode($query)) ?></span> ничего не найдено.</p>
+      <p class="m50">По запросу <span class="bb"><?php echo $query?></span> ничего не найдено.</p>
     <?php } ?>
   </div>
 </div>

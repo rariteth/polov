@@ -36,7 +36,12 @@ class FListViewPageSize extends CWidget
   public function init()
   {
     if( !isset($this->postUrl) )
-      $this->postUrl = $this->owner->getActionUrl(true);
+    {
+      if( Yii::app()->request instanceof FilterHttpRequest )
+        $this->postUrl = Yii::app()->request->getCurrentFilterUrl();
+      else
+        $this->postUrl = $this->owner->getActionUrl(true);
+    }
 
     parent::init();
   }

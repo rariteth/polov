@@ -59,7 +59,7 @@
       }
       switch (this.config.submitType) {
         case 'history':
-          window.History.pushState(submitData, document.title, submitUrl);
+          window.History.pushState({data : submitData}, document.title, submitUrl);
           break;
 
         case 'listViewUpdate':

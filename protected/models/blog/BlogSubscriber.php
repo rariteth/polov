@@ -11,7 +11,7 @@ class BlogSubscriber extends FActiveRecord
 {
   public function tableName()
   {
-    return '{{blog_subscribers}}';
+    return '{{blog_subscriber}}';
   }
 
   public function attributeLabels()

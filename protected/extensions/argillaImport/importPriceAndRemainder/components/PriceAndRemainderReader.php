@@ -20,7 +20,6 @@ class PriceAndRemainderReader extends AbstractReader
    */
   protected $aggregator;
 
-
   protected function createIterator()
   {
     $criteria = new CDbCriteria();
@@ -30,7 +29,6 @@ class PriceAndRemainderReader extends AbstractReader
 
     return $productSqlIterator;
   }
-
 
   protected function start()
   {

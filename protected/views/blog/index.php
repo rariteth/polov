@@ -21,7 +21,7 @@
           о вине, виноделии, истории, кулинарии и путешествиях.
         </p>
         <p>
-          Подпишитесь на рассылку, чтобы не пропустить<br>
+          <a href=".blog-bottom--subscription" class="js-scroll-to">Подпишитесь на рассылку</a>, чтобы не пропустить<br>
           новые статьи про вино и специальные акции<br>
           только для подписчиков блога.<br>
           Не спамим, присылаем одно письмо в неделю.
@@ -66,15 +66,11 @@
   </div>
 
 
-  <?php /*/ ?>
+  <?php //*/ ?>
   <div class="blog-bottom--subscription">
     <div class="wrapper">
-      <form class="form subscription-form">
-        <input type="text" class="inp" placeholder="Ваш e-mail" />
-        <button class="submit-btn">Подписаться на рассылку</button>
-      </form>
+      <?php echo $this->getSubscribeForm()->render() ?>
     </div>
   </div>
  <?php //*/ ?>
-
 </section>

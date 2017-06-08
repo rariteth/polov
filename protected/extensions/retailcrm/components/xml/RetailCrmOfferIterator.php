@@ -113,8 +113,12 @@ class RetailCrmOfferIterator extends SqlIterator
 
   protected function getQuantity($product)
   {
-    if( ($quantity = Arr::get($product, 'warehouse_amount')) !== null )
+    if( ($quantity = Arr::get($product, 'amount_main')) !== null )
+    {
+      $quantity += Arr::get($product, 'amount_other');
+
       return $quantity;
+    }
 
     return $product['dump'] == ProductDump::AVAILABLE ? 1000 : 0;
   }

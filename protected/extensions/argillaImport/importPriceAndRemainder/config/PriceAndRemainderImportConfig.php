@@ -39,7 +39,8 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
     $writerConfig->addAllowedUpdateAttribute('price');
     $writerConfig->addAllowedUpdateAttribute('price_old');
     $writerConfig->addAllowedUpdateAttribute('dump');
-    $writerConfig->addAllowedUpdateAttribute('warehouse_amount');
+    $writerConfig->addAllowedUpdateAttribute('amount_main');
+    $writerConfig->addAllowedUpdateAttribute('amount_other');
 
     return $writerConfig;
   }

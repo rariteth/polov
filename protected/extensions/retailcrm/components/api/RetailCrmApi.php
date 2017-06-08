@@ -97,6 +97,18 @@ class RetailCrmApi
     }
   }
 
+  public function updateRemainders(array $offers)
+  {
+    try
+    {
+      $result = $this->client->storeInventoriesUpload($offers);
+    }
+    catch(CException $e)
+    {
+      $this->logger->error('Ошибка данныя остатков в RetailCrm. '.$e->getMessage());
+    }
+  }
+
   /**
    * @param array $data
    *

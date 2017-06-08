@@ -586,9 +586,13 @@ class FForm extends CForm
     $button->attributes['ajax'] = CMap::mergeArray(array(
       'type' => 'POST',
       'dataType' => 'json',
-      'beforeSend' => 'function(){
+      'beforeSend' => 'function() {
+        // отправляем Url источника формы
+        var params = typeof(this.data) === "string" ? $.deparam.querystring(this.data) : this.data;
+        params["sourceUrl"] = window.location.href;
+        this.data = $.param(params);
         //$("#'.$this->getActiveFormWidget()->id.'").data("settings").submitting = true;
-        argilla.event()
+        argilla.event();
         $.mouseLoader(true);
       }',
       'url' => $this->action,

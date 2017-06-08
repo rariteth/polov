@@ -9,6 +9,9 @@ return array(
   // index
   'index' => array('index/index', 'pattern' => '/'),
 
+  // landing
+  //'landing' => array('landing/index', 'pattern' => 'welcome'),
+
   // search
   'search' => array('search/index', 'pattern' => 'search/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'searchPredictive' => array('search/predictive', 'pattern' => 'fast_search'),
@@ -118,7 +121,7 @@ return array(
   'blog' => ['blog/index', 'pattern' => 'blog'],
   'blogSection' => ['blog/section', 'pattern' => 'blog/<url:\w+>'],
   'blogPost' => ['blog/post', 'pattern' => 'blog/post-<url:\w+>'],
-  
+
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),

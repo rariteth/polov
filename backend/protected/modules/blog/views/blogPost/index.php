@@ -26,8 +26,13 @@ $this->widget('BGridView', array(
     array('name' => 'notice', 'type' => 'html', 'htmlOptions' => array('class' => 'span4'), 'filter' => false),
 
     array('class' => 'JToggleColumn', 'name' => 'main'),
-    array('class' => 'JToggleColumn', 'name' => 'visible'),
-
+    array(
+      'name' => 'visible',
+      'class' => 'OnFlyEditField',
+      'dropDown' => BBlogPost::listStatus(),
+      'value' => 'BBlogPost::listStatus()[$data->visible]',
+      'filter' => BBlogPost::listStatus(),
+    ),
     array('class' => 'BButtonColumn'),
   ),
 ));

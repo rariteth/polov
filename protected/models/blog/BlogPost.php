@@ -32,6 +32,12 @@
 
 class BlogPost extends FActiveRecord
 {
+  const STATUS_UNPUBLISHED = 0;
+
+  const STATUS_DRAFT = 5;
+
+  const STATUS_PUBLISHED = 10;
+
   public function tableName()
   {
     return '{{blog_post}}';
@@ -58,8 +64,9 @@ class BlogPost extends FActiveRecord
     $alias = $this->getTableAlias(false, false);
     return [
       'default' => [
-        'condition' => "$alias.visible = 1",
+        'condition' => "$alias.visible != :unpublished",
         'order' => "$alias.date DESC",
+        'params' => [':unpublished' => static::STATUS_UNPUBLISHED],
       ]
     ];
   }

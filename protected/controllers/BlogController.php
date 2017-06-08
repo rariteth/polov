@@ -14,8 +14,9 @@ class BlogController extends FController
 
     $dataProvider = new FActiveDataProvider('BlogPost', [
       'criteria' => [
-        'condition' => 'visible = 1',
+        'condition' => 'visible = :published',
         'order' => 'date DESC',
+        'params' => [':published' => BlogPost::STATUS_PUBLISHED],
       ],
     ]);
     $this->render('index', ['dataProvider' => $dataProvider]);
@@ -34,9 +35,9 @@ class BlogController extends FController
 
     $dataProvider = new FActiveDataProvider('BlogPost', [
       'criteria' => [
-        'condition' => 'section_id = :section AND visible = 1',
+        'condition' => 'section_id = :section AND visible = :published',
         'order' => 'date DESC',
-        'params' => [':section' => $model->id],
+        'params' => [':section' => $model->id, ':published' => BlogPost::STATUS_PUBLISHED],
       ],
     ]);
 
@@ -47,7 +48,7 @@ class BlogController extends FController
   {
     /** @var BlogPost $model */
     $model = BlogPost::model()->with(['section', /* 'author' */])->findByAttributes(['url' => $url]);
-    if(!$model)
+    if(!$model || $model->visible == 0)
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = [

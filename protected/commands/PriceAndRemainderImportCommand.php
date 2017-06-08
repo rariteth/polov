@@ -24,7 +24,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
-
   public function actionIndex()
   {
     $this->transaction->beginTransaction();

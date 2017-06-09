@@ -52,31 +52,36 @@ class PriceAndRemainderAggregator extends AbstractAggregator
 
   protected function isChanged(AggregatorContainer $container)
   {
-    if( $price = Arr::get($container->getProduct(), 'price') )
+    $price = Arr::get($container->getProduct(), 'price');
+    if( !is_null($price) )
     {
       if( floatval($price) !== floatval($container->getRawData()['price']) )
         return true;
     }
 
-    if( $priceOld = Arr::get($container->getProduct(), 'price_old') )
+    $priceOld = Arr::get($container->getProduct(), 'price_old');
+    if( !is_null($priceOld) )
     {
       if( floatval($priceOld) !== floatval($container->getRawData()['price_old']) )
         return true;
     }
 
-    if( $dump = Arr::get($container->getProduct(), 'dump') )
+    $dump = Arr::get($container->getProduct(), 'dump');
+    if( !is_null($dump)  )
     {
       if( intval($dump) !== intval($container->getRawData()['dump']) )
         return true;
     }
 
-    if( $amountMain = Arr::get($container->getProduct(), 'amount_main') )
+    $amountMain = Arr::get($container->getProduct(), 'amount_main');
+    if( !is_null($amountMain)  )
     {
       if( intval($amountMain) !== intval($container->getRawData()['amount_main']) )
         return true;
     }
 
-    if( $amountOther = Arr::get($container->getProduct(), 'amount_other') )
+    $amountOther = Arr::get($container->getProduct(), 'amount_other');
+    if( !is_null($amountOther)  )
     {
       if( intval($amountOther) !== intval($container->getRawData()['amount_other']) )
         return true;

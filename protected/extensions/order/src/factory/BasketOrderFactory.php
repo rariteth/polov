@@ -157,8 +157,6 @@ class BasketOrderFactory
       if( isset($productModel->partition) )
         $product->setPartitionId($productModel->partition->id);
 
-      $product->setProductId($productModel->id);
-
       $image = $element->getImage();
       $product->setImage($image ? $image->pre : '');
 

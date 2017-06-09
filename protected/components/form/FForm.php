@@ -367,7 +367,7 @@ class FForm extends CForm
     {
       $responseData = $data;
     }
-    $responseData->setEvent('response.success', ['form' => $this->formName]);
+    $responseData->addEvent('response.success', ['form' => $this->formName]);
 
     if( $scrollToMessage )
       $responseData->scrollToMessage();

@@ -11,7 +11,7 @@ use argilla\order\factory\ConfigurationTrait;
 use argilla\order\interfaces\IProduct;
 use argilla\order\interfaces\IProductItemCollection;
 
-class Product implements IProduct
+class Product implements IProduct, \JsonSerializable
 {
   use ConfigurationTrait;
 
@@ -63,11 +63,6 @@ class Product implements IProduct
   protected $partitionId;
 
   /**
-   * @var integer
-   */
-  protected $productId;
-
-  /**
    * @return mixed
    */
   public function getId()
@@ -115,13 +110,6 @@ class Product implements IProduct
     return $this->sum;
   }
 
-  /**
-   * @return mixed
-   */
-  public function getProductId()
-  {
-    return $this->productId;
-  }
 
   /**
    * @return mixed
@@ -167,17 +155,6 @@ class Product implements IProduct
     return $this;
   }
 
-  /**
-   * @param mixed $productId
-   *
-   * @return Product
-   */
-  public function setProductId($productId)
-  {
-    $this->productId = $productId;
-
-    return $this;
-  }
 
   /**
    * @param mixed $name
@@ -358,5 +335,15 @@ class Product implements IProduct
   public function getPartitionId()
   {
     return $this->partitionId;
+  }
+
+  function jsonSerialize()
+  {
+    return [
+      'id' => $this->getOwnerId(),
+      'name' => $this->getName(),
+      'price' => $this->getPrice(),
+      'quantity' => $this->getCount()
+    ];
   }
 }

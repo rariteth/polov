@@ -16,7 +16,8 @@ if (argilla) {
     'collection.remove',
     'submit',
     'response',
-    'response.success'
+    'response.success',
+    'purchase'
   ];
 
   argilla.event.raise = function(eventName, data) {

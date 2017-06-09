@@ -115,30 +115,8 @@ class OrderController extends FController
 
       $responseData = new ResponseData();
       $responseData->setRedirect($this->getSuccessUrl($order));
+      $responseData->addEvent('purchase', $order);
       Yii::app()->response->json($responseData);
-      /*      echo CJSON::encode(array(
-        'status' => 'ok',
-        'callbacks' => [
-          'eventOrderSuccess' => [
-            'order' => [
-              'id' => $order->getId(),
-              'totalSum' => $order->getTotalSum(),
-              'items' => array_reduce($order->getProducts(), function($items, $item) {
-                $items[] = [
-                  'id' => $item->getId(),
-                  'name' => $item->getName(),
-                  'price' => $item->getPrice(),
-                  'quantity' => $item->getCount(),
-                ];
-                return $items;
-              }, []),
-            ]
-          ],
-        ],
-        'redirect' => $this->getSuccessUrl($order),
-      ));
-
-      Yii::app()->end();*/
     }
 
     return $orderForm;

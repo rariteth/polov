@@ -12,7 +12,7 @@ namespace argilla\order\domains;
  * @package argilla\order\domains
  * @method Delivery getDelivery()
 */
-class Order extends \argilla\order\entity\Order
+class Order extends \argilla\order\entity\Order implements \JsonSerializable
 {
   public function __construct()
   {
@@ -92,5 +92,15 @@ class Order extends \argilla\order\entity\Order
     }
 
     return $discount;
+  }
+
+  function jsonSerialize()
+  {
+    return [
+      'id' => $this->getId(),
+      'type' => $this->getType(),
+      'sum' => $this->getTotalSum(),
+      'products' => $this->getProducts()
+    ];
   }
 }

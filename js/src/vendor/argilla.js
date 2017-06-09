@@ -22,7 +22,7 @@ argilla.calbackList = {};
  */
 argilla._callbackDeferred = null;
 
-argilla.debugMode= function(mode) {
+argilla.setDebugMode= function(mode) {
   argilla.debug = mode;
 };
 
@@ -45,7 +45,7 @@ argilla.error = function(errorMessage) {
 
 /**
  * Создает объект Deferred для callback
- * @returns {null|*}
+ * @returns {null|Deferred}
  */
 argilla.createCallbackDeferred = function() {
   if( argilla._callbackDeferred === null )
@@ -70,8 +70,18 @@ argilla.checkResponse = function(response, form) {
 
   if( response.status == 'ok' )
   {
-    if( response.event !== undefined ) {
+/*    if( response.event !== undefined ) {
       argilla.event.raise(response.event.eventName, response.event.data);
+    }*/
+
+    if( response.events !== undefined ) {
+      for(var i in response.events)
+      {
+        if( !response.events.hasOwnProperty(i) )
+          continue;
+
+        argilla.event.raise(response.events[i].eventName, response.events[i].data);
+      }
     }
 
     if( response.updateElements !== undefined )

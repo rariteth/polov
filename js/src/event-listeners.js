@@ -48,6 +48,12 @@ if( argilla.event ) {
     }
   });
 
+  argilla.event.attachEventHandler('purchase', function($order) {
+    var deferred = argilla.createCallbackDeferred();
+    tagManager.ecommerce.purchase($order);
+    deferred.resolve();
+  });
+
   //popups
   argilla.event.attachEventHandler('show.popup', function(data) {
     if( data.selector === 'popup-fastOrderbasket' ) {

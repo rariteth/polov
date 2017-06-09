@@ -47,8 +47,7 @@ class BasketController extends FController
       $responseData = new ResponseData();
       $responseData->hideElement($form->id);
       $responseData->showElement($this->basket->ui->getFastOrderUI()->successMessageId);
-
-      //$responseData->call('eventFastOrderSuccess', ['order' => $this->getOrderDataForEvent($order)]);
+      $responseData->addEvent('purchase', $order);
       $form->responseSuccess($responseData);
     }
   }
@@ -78,6 +77,7 @@ class BasketController extends FController
       $responseData = new ResponseData();
       $responseData->hideElement($form->id);
       $responseData->showElement($this->basket->ui->getRequestUI()->successMessageId);
+      $responseData->addEvent('purchase', $order);
       $form->responseSuccess($responseData);
     }
   }
@@ -205,27 +205,4 @@ class BasketController extends FController
       $order->setExternal('advertise', $advertiseCookie->value);
     }
   }
-
-  /*  private function getOrderDataForEvent(\argilla\order\domains\Order $order)
-  {
-    $items = array_reduce($order->getProducts(), function ($items, $product) {
-
-      $items[] = [
-        'id' => $product->getId(),
-        'price' => $product->getPrice(),
-        'name' => $product->getName()
-      ];
-
-      return $items;
-    }, []);
-
-
-    $orderData = [
-      'id' => $order->getId(),
-      'totalSum' => $order->getTotalSum(),
-      'items' => $items
-    ];
-
-    return $orderData;
-  }*/
 }

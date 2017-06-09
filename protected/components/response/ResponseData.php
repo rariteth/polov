@@ -15,7 +15,7 @@ class ResponseData
 
   protected $scrollToMessage;
 
-  protected $event;
+  protected $events;
 
   protected $formMessage;
 
@@ -25,9 +25,9 @@ class ResponseData
 
   protected $callbacks;
 
-  public function setEvent($eventName, $data)
+  public function addEvent($eventName, $data)
   {
-    $this->event = [
+    $this->events[] = [
       'eventName' => $eventName,
       'data' => $data
     ];
@@ -82,7 +82,7 @@ class ResponseData
   public function setValidationErrors($errors)
   {
     $this->validationErrors = $errors;
-    $this->setEvent('error.validation', '');
+    $this->addEvent('error.validation', '');
 
     return $this;
   }
@@ -117,8 +117,8 @@ class ResponseData
     if( $this->showElements )
       $data['showElements'] = $this->showElements;
 
-    if( $this->event )
-      $data['event'] = $this->event;
+    if( $this->events )
+      $data['events'] = $this->events;
 
     return json_encode($data);
   }

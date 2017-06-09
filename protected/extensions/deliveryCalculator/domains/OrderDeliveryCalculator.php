@@ -65,7 +65,7 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
     $productIdList = [];
     foreach($order->getProducts() as $product)
     {
-      $productIdList[$product->getProductId()] = $product->getProductId();
+      $productIdList[$product->getOwnerId()] = $product->getOwnerId();
     }
 
     return $productIdList;

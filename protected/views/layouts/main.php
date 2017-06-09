@@ -15,6 +15,9 @@
   <?php echo Yii::app()->tagmanager->getHeadCode();?>
 </head>
 <body>
+<script language="JavaScript">
+  window.dataLayer = window.dataLayer || [];
+</script>
 <?php echo Yii::app()->tagmanager->getBodyCode();?>
 
 <div id="structure">

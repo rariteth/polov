@@ -5,7 +5,6 @@
  * @var CModel|null $model
  */
 ?>
-
 <?php
   $modelFields = isset($fields) ? $fields : array();
   if( $model instanceof CModel )

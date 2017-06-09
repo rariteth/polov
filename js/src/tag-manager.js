@@ -1,7 +1,8 @@
 /**
  * Created by dev on 06.06.17.
  */
-argilla.setDebugMode(true);
+
+//argilla.setDebugMode(true);
 var yaCounterId = '44670661';
 
 tagManager = function() {

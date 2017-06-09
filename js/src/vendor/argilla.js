@@ -39,8 +39,12 @@ argilla.getParam = function(name) {
   return argilla.parameters[name];
 };
 
-argilla.error = function(errorMessage) {
+argilla.errorMessage = function(errorMessage) {
   alert(errorMessage);
+};
+
+argilla.error = function(error) {
+  console.log(error);
 };
 
 /**

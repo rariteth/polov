@@ -102,10 +102,11 @@ class RetailCrmApi
     try
     {
       $result = $this->client->storeInventoriesUpload($offers);
+      $this->logger->log(print_r($result, true));
     }
     catch(CException $e)
     {
-      $this->logger->error('Ошибка данныя остатков в RetailCrm. '.$e->getMessage());
+      $this->logger->error('Ошибка данных ослтатков в RetailCrm. '.$e->getMessage());
     }
   }
 

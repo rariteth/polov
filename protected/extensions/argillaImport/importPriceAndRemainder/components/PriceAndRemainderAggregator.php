@@ -116,7 +116,7 @@ class PriceAndRemainderAggregator extends AbstractAggregator
       return null;
 
     $offer = new RertailCrmStoreOffer();
-    $offer->setXmlId($container->getProductAttribute('sync_id'));
+    $offer->setXmlId($container->getRawData()['sync_id']);
 
     foreach($remainders as $warehouseId => $amount)
     {

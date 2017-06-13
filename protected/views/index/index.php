@@ -8,6 +8,7 @@
 ?>
 <?php if( !empty($banners) ) {?>
   <div class="wrapper">
+    <?php /*
     <section class="homepage-actions extra-actions">
       <a href="/rezhim_raboty_magazina_do_9_ijunya/" class="action">
         <img src="/i/attention-pic.jpg" alt="" />
@@ -17,6 +18,7 @@
         </div>
       </a>
     </section>
+    */ ?>
 
     <section class="homepage-actions">
         <div class="group not-mobile">

@@ -24,6 +24,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->datePickerRow($model, 'date'); ?>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
+  
+  <?php echo $form->textFieldRow($model, 'subcaption'); ?>
 
   <?php echo $form->dropDownListRow($model, 'author_id', [0 => 'Не установлено'] + BBlogAuthor::listData()) ?>
 

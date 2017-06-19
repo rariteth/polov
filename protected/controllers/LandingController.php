@@ -15,4 +15,25 @@ class LandingController extends FController
   {
     $this->render('index');
   }
+
+  public function getMainUrl()
+  {
+    switch(Yii::app()->request->getQuery('utm_source'))
+    {
+      case 'direct_vine':
+        $urmSource = 'landinglogodirect';
+      break;
+
+      case 'adwords_vine':
+        $urmSource = 'landinglogogoogle';
+      break;
+
+      default:
+        $urmSource = 'landinglogo';
+    }
+
+    return $this->createUrl('index/index', [
+      'utm_source' => $urmSource
+    ]);
+  }
 }

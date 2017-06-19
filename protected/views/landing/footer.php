@@ -1,13 +1,13 @@
 <?php
 /**
- * @var FController $this
+ * @var LandingController $this
  */
 ?>
 
 <footer class="footer">
   <div class="footer--inner">
     <div class="wrapper wide">
-      <a class="footer--logo" href="<?php echo $this->createUrl('index/index')?>?utm_source=landinglogo" rel="home">
+      <a class="footer--logo" href="<?php echo $this->getMainUrl()?>" rel="home">
         KupimVamVino
       </a>
 

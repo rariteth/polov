@@ -1,6 +1,6 @@
 <?php
 /**
- * @var FController $this
+ * @var LandingController $this
  * @var $_data_
  */
 ?>
@@ -10,7 +10,7 @@
     <div class="header--inner">
 
       <a href="#mobile-menu" class="header--menu-link not-desktop js-toggle-menu"><span class="bars"></span></a>
-      <a class="header--logo" href="<?php echo $this->createUrl('index/index')?>?utm_source=landinglogo" rel="home">KupimVamVino</a>
+      <a class="header--logo" href="<?php echo $this->getMainUrl()?>" rel="home">KupimVamVino</a>
 
       <div class="header--col">
         <?php if( ViewHelper::contact() ) {?>

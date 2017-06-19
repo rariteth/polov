@@ -81,11 +81,7 @@
   <div class="blog--comments">
     <div class="text-wrapper">
       <div class="blog-comments--caption">Комментировать статью</div>
-
-      <div id="mc-container"></div>
-      <script type="text/javascript">
-        cackle_widget.push({widget: 'Comment', id: <?php echo BlogHelper::CACKLE_WIDGET_ID ?>, channel: '<?php echo BlogHelper::commentChannel($model->id); ?>'});
-      </script>
+      <?php echo Yii::app()->cackle->comments('blog-post-'.$model->id);?>
     </div>
   </div>
   <?php //*/ ?>

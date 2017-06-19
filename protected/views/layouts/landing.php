@@ -31,15 +31,5 @@
 
 <?php //if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
 
-<script type="text/javascript">
-  cackle_widget.push({widget: 'CommentCount', id: <?php echo BlogHelper::CACKLE_WIDGET_ID ?>});
-  (function() {
-    var mc = document.createElement('script');
-    mc.type = 'text/javascript';
-    mc.async = true;
-    mc.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://cackle.me/widget.js';
-    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(mc, s.nextSibling);
-  })();
-</script>
 </body>
 </html>

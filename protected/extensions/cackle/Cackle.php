@@ -8,6 +8,7 @@
  */
 Yii::import('frontend.extensions.cackle.models.*');
 Yii::import('frontend.extensions.cackle.components.*');
+Yii::import('frontend.extensions.cackle.components.widgets.*');
 Yii::import('frontend.extensions.cackle.components.data.*');
 
 class Cackle extends CApplicationComponent
@@ -44,13 +45,12 @@ class Cackle extends CApplicationComponent
    */
   public function comments($channel, $containerId = null)
   {
-    Yii::app()->controller->widget('CackleWidget', array(
-      'widget' => CackleWidget::COMMENT,
+    Yii::app()->controller->widget('CackleCommentWidget', [
       'siteId' => $this->siteId,
       'channel' => $channel,
       'container' => $containerId,
       'ssoAuth' => $this->singleSignOn ? $this->getSingleSignOnString() : '',
-    ));
+    ]);
   }
 
   /**
@@ -59,13 +59,33 @@ class Cackle extends CApplicationComponent
    */
   public function reviews($channel, $containerId = null)
   {
-    Yii::app()->controller->widget('CackleWidget', array(
-      'widget' => CackleWidget::REVIEW,
+    Yii::app()->controller->widget('CackleReviewWidget', [
       'siteId' => $this->siteId,
       'channel' => $channel,
       'container' => $containerId,
-      'ssoAuth' => $this->singleSignOn ? $this->getSingleSignOnString() : array()
-    ));
+      'ssoAuth' => $this->singleSignOn ? $this->getSingleSignOnString() : []
+    ]);
+  }
+
+  /**
+   * @param CActiveRecord|string $channel
+   * @param array $htmlOptions
+   * @param string $tag
+   */
+  public function commentsCount($channel, $htmlOptions = [], $tag = 'div')
+  {
+    /**
+     * @var CackleCommentCountWidget $widget
+     */
+    $widget = Yii::app()->controller->widget('CackleCommentCountWidget', [
+      'siteId' => $this->siteId,
+      'channel' => $channel,
+    ]);
+
+    $htmlOptions['data-cackle-channel'] = $widget->getChannel();
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => 'cackle-comment-count']);
+
+    echo CHtml::tag($tag, $htmlOptions, '');
   }
 
   protected function getSingleSignOnString()

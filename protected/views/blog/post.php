@@ -29,7 +29,7 @@
       <div class="blog-header--stats">
 
         <div class="stat-item views"><?php echo $model->views ?></div>
-        <div class="stat-item comments cackle-comment-count" data-cackle-channel="<?php echo BlogHelper::commentChannel($model->id)?>"></div>
+        <?php Yii::app()->cackle->commentsCount($model, ['class' => 'stat-item comments']);?>
         <div class="stat-item time"><?php echo $model->time_read ?></div>
 
       </div>
@@ -47,11 +47,13 @@
   <div class="blog--content">
     <div class="text-wrapper">
       <?php $this->renderPartial('_nav') ?>
-      <div class="blog--author">
-        <div class="blog-author--pic"><img src="<?php echo $model->author->image ?>" alt="" /></div>
-        <div class="blog-author--name"><?php echo $model->author->name ?></div>
-        <div class="blog-author--description"><?php echo $model->author->department ?></div>
-      </div>
+      <?php if( !empty($model->author) ) {?>
+        <div class="blog--author">
+          <div class="blog-author--pic"><img src="<?php echo $model->author->image ?>" alt="" /></div>
+          <div class="blog-author--name"><?php echo $model->author->name ?></div>
+          <div class="blog-author--description"><?php echo $model->author->department ?></div>
+        </div>
+      <?php }?>
       <div class="text-container">
         <?php echo $model->content?>
       </div>
@@ -81,7 +83,7 @@
   <div class="blog--comments">
     <div class="text-wrapper">
       <div class="blog-comments--caption">Комментировать статью</div>
-      <?php echo Yii::app()->cackle->comments('blog-post-'.$model->id);?>
+      <?php Yii::app()->cackle->comments($model->id);?>
     </div>
   </div>
   <?php //*/ ?>

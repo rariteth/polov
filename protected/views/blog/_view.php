@@ -29,7 +29,7 @@
       <a href="<?php echo $data->getUrl()?>" class="item--link">Читать статью</a>
       <div class="item--stats">
         <div class="stat-item views"><?php echo $data->views ?></div>
-        <div class="stat-item comments cackle-comment-count" data-cackle-channel="<?php echo BlogHelper::commentChannel($data->id)?>"></div>
+        <?php Yii::app()->cackle->commentsCount($data, ['class' => 'stat-item comments']);?>
         <div class="stat-item time"><?php echo $data->time_read ?></div>
       </div>
     </div>

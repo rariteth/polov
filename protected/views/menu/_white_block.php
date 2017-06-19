@@ -67,8 +67,6 @@
         </ul>
       </li>
 
-
-
       <li class="menu--column menu-slider-column">
         <div class="menu-slider-column--caption">Вина<br> со срочной доставкой</div>
         <div class="vitrine tile-view menu-slider js-menu-slider">

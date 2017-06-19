@@ -22,9 +22,10 @@
       <div class="checkbox-item<?php if ($item->isSelected()) echo ' is-checked' ?><?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
         <?php
           if( $item->isSelected() )
-            $item->renderRemoveButton('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', ['class' => 'checkbox js-checkbox is-checked']);
+            $item->renderRemoveButton('{labelTitle}', ['class' => 'checkbox js-checkbox is-checked']);
           else
-           $item->render('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', [], ['class' => 'checkbox js-checkbox'], '');
+            $item->render('{labelTitle}', [], ['class' => 'checkbox js-checkbox'], '');
+          echo '&nbsp;<span class="text-right">('.$item->getAmount().')</span>'
         ?>
       </div>
     <?php } ?>

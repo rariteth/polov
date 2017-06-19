@@ -13,7 +13,7 @@
         <li class="menu--column">
           <ul>
             <?php foreach($column->items()->getList() as $columnMenu) {?>
-              <?php echo WineHelper::createSubmenu($columnMenu->getLabel(), $columnMenu->items()->getList(),  $columnMenu->getSysname() === 'color' ? 'colors-group' : '');?>
+              <?php echo WineHelper::createSubmenu($columnMenu->getLabel(), $columnMenu->items()->getList(), $columnMenu->getCssClass());?>
             <?php }?>
           </ul>
         </li>

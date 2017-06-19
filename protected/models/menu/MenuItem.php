@@ -14,6 +14,8 @@
  * @property string $type
  * @property string $frontend_model
  * @property int $position
+ * @property int $img
+ * @property int $css_class
  */
 class MenuItem extends FActiveRecord implements IMenuItem
 {
@@ -97,5 +99,10 @@ class MenuItem extends FActiveRecord implements IMenuItem
   public function getSysname()
   {
     return $this->getModel()->getSysname();
+  }
+
+  public function getCssClass()
+  {
+    return $this->css_class;
   }
 }

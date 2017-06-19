@@ -50,6 +50,27 @@ class BMenuController extends BController
     ));
   }
 
+  public function actionOnflyedit()
+  {
+    $field = Yii::app()->request->getPost('field');
+    $value = Yii::app()->request->getPost('value');
+
+    /**
+     * @var BFrontendMenuItem $item
+     */
+    $item = BFrontendMenuItem::model()->findByPk(Yii::app()->request->getPost('id'));
+
+    if( $item !== null )
+    {
+      $item->{$field} = $value;
+      $item->save();
+      echo $item->{$field};
+
+      Yii::app()->end();
+    }
+  }
+
+
   public function actionSetPosition()
   {
     BFrontendMenu::loadExtraModels();

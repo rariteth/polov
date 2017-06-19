@@ -5,14 +5,12 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.menu.models
- *
  * @property integer $id
  * @property integer $menu_id
  * @property integer $item_id
  * @property string $type
  * @property string $frontend_model
  * @property integer $position
- *
  * @method static BFrontendMenuItem model(string $class = __CLASS__)
  */
 class BFrontendMenuItem extends BActiveRecord
@@ -33,7 +31,6 @@ class BFrontendMenuItem extends BActiveRecord
 
   /**
    * Является ли модель записи CustomMenuItem
-   *
    * @return boolean
    */
   public function getIsCustom()
@@ -58,7 +55,6 @@ class BFrontendMenuItem extends BActiveRecord
 
   /**
    * Получение имени текущей модели
-   *
    * @return string
    */
   public function getModelClass()
@@ -68,7 +64,6 @@ class BFrontendMenuItem extends BActiveRecord
 
   /**
    * Загружает модель для текущей записи
-   *
    * @return BFrontendMenuItem
    */
   public function loadModel()
@@ -97,7 +92,7 @@ class BFrontendMenuItem extends BActiveRecord
   {
     return array(
       array('position', 'numerical', 'integerOnly' => true),
-      array('menu_id, item_id, type, position', 'safe')
+      array('menu_id, item_id, type, css_class', 'safe')
     );
   }
 
@@ -123,7 +118,7 @@ class BFrontendMenuItem extends BActiveRecord
     {
       if( !empty($this->model) )
       {
-        $this->type    = $this->getModelClass();
+        $this->type = $this->getModelClass();
         $this->item_id = $this->getModel()->getId();
       }
       else

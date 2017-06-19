@@ -180,6 +180,8 @@ class MenuTree
       $menu[$key]['typeName'] = Arr::get(self::$typeNameList, self::$menuType);
       $menu[$key]['item_id'] = $item['id'];
       $menu[$key]['position'] = 0;
+      $menu[$key]['img'] = '';
+      $menu[$key]['css_class'] = '';
     }
 
     return $menu;

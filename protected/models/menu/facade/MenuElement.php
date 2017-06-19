@@ -75,6 +75,14 @@ class MenuElement implements ArrayAccess
     return $normalize ? CHtml::normalizeUrl($url) : $url;
   }
 
+  public function getCssClass()
+  {
+    if( $this->item instanceof MenuItem)
+      return $this->item->getCssClass();
+
+    return '';
+  }
+
   public function getSysname()
   {
     return $this->item->getSysname();

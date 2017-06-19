@@ -276,6 +276,13 @@ class WineHelper
   }
   */
 
+  /**
+   * @param $label
+   * @param $items
+   * @param string $class
+   *
+   * @return string
+   */
   public static function createSubmenu($label, $items, $class = '')
   {
     if( empty($items) )
@@ -288,7 +295,7 @@ class WineHelper
     $menu = '<li class="'.$blockClass.'"><span class="menu-group--caption">'.$label.'</span><ul>';
     foreach($items as $key => $item)
     {
-      $menu .= '<li><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
+      $menu .= CHtml::tag('li', ['class' => $item->getCssClass()], '<a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a>');
     }
 
     $menu .= '</ul></li>';

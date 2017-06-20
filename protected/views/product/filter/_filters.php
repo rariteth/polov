@@ -62,7 +62,7 @@
   <script language="JavaScript">
 
     document.addEventListener('DOMContentLoaded', function() {
-      var setCollapsedFilters = function() {
+      var setCollapsedFilters = function(attachHeaderListener) {
         var toggleBlockClass = 'filters--group';
         var collapseButtonClass = 'js-toggle-filters-group';
         var collapsedClass = 'is-collapsed';
@@ -92,22 +92,24 @@
           });
         }
 
-        $('body').on('click', '.' + collapseButtonClass, function() {
-          var $item = $(this).closest('.' + toggleBlockClass);
-          var index = $item.data(dataStorageKey) + $item.data(dataToggleBlockIndex);
-          $item.toggleClass(collapsedClass);
-          if ($(this).closest('.' + toggleBlockClass).hasClass(collapsedClass)) {
-            localStorage.setItem(index, 'collapsed');
-          } else {
-            localStorage.setItem(index, 'opened');
-          }
-        });
-      }
+        if( attachHeaderListener ) {
+          $('body').on('click', '.' + collapseButtonClass, function() {
+            var $item = $(this).closest('.' + toggleBlockClass);
+            var index = $item.data(dataStorageKey) + $item.data(dataToggleBlockIndex);
+            $item.toggleClass(collapsedClass);
+            if($(this).closest('.' + toggleBlockClass).hasClass(collapsedClass)) {
+              localStorage.setItem(index, 'collapsed');
+            } else {
+              localStorage.setItem(index, 'opened');
+            }
+          });
+        }
+      };
 
-      setCollapsedFilters();
+      setCollapsedFilters(true);
 
       $(document).on('yiiListViewUpdated', function() {
-        setCollapsedFilters();
+        setCollapsedFilters(false);
       });
 
       // На мобильных сразу открываем фильтры, если зашли на страницу по кнопке из подбора на главной

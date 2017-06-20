@@ -8,6 +8,13 @@ defined('YII_DEBUG') or define('YII_DEBUG', true);
 defined('YII_TRACE_LEVEL') or define('YII_TRACE_LEVEL', 3);
 defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', true);
 
+if( YII_DEBUG )
+{
+  // Уселичиваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
+  if( intval(ini_get('max_execution_time')) < 60 )
+    ini_set('max_execution_time', 60);
+}
+
 return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
   'name' => 'kupimvamvino.ru',

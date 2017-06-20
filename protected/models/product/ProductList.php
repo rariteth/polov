@@ -48,11 +48,11 @@ class ProductList extends BaseList
     if( !empty($this->assignmentFields) )
       $this->setAssignments();
 
-    /*    if( !empty($this->relations) )
-        {
-          foreach($this->relations as $relation)
-            $this->setRelations($relation);
-        }*/
+    if( !empty($this->relations) )
+    {
+      foreach($this->relations as $relation)
+        $this->setRelations($relation);
+    }
 
     if( $this->autoloadModifications )
       $this->setModifications();

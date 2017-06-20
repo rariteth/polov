@@ -37,6 +37,7 @@
       </table>
     </section>
 
+    <?php /*
     <aside class="profile-aside">
       <div class="profile-bonuses">
         <div class="s13 m15">Бонусные баллы</div>
@@ -53,5 +54,6 @@
         <li>Воспользуйтесь срочной поставкой и получите <span class="medium">300 бонусов на следующую покупку</span></li>
       </ul>
     </aside>
+ */?>
   </div>
 </div>

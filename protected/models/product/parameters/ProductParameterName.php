@@ -132,7 +132,7 @@ class ProductParameterName extends FActiveRecord
     $assignmentTable = ProductParameterAssignment::model()->tableName();
     $groupCriteria->join = 'LEFT OUTER JOIN '.$this->dbConnection->schema->quoteTableName($assignmentTable).' AS assignment ON assignment.param_id = t.id';
 
-    $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+    $builder = Yii::app()->db->cache(900, Utils::getDependency())->commandBuilder;
     $command = $builder->createFindCommand($this->tableName(), $groupCriteria);
 
     $parameterNames = array();
@@ -142,7 +142,7 @@ class ProductParameterName extends FActiveRecord
       $criteria->with = CMap::mergeArray($criteria->with, array('group', 'variants'));
       $criteria->addInCondition('t.parent', $groupProductParameterNameIds);
 
-      $parameterNames = $this->findAll($criteria);
+      $parameterNames = $this->cache(900, Utils::getDependency())->findAll($criteria);
     }
 
     return $parameterNames;

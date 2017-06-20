@@ -46,7 +46,7 @@ class ProductAssignment extends FActiveRecord
 
     if( !isset($this->assignments[$key]) )
     {
-      $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+      $builder = Yii::app()->db->cache(900, Utils::getDependency())->getCommandBuilder();
       $command = $builder->createFindCommand(self::table(), $criteria, 'a');
       $this->assignments[$key] = $command->queryAll();
     }

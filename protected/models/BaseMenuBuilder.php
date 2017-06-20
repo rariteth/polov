@@ -20,7 +20,7 @@ class BaseMenuBuilder
   /**
    * @var integer
    */
-  private $cacheExpire = 300;
+  private $cacheExpire = 900;
 
   private $imagePath = '/f/product/';
 
@@ -111,7 +111,7 @@ class BaseMenuBuilder
    */
   protected function setCache($key, $data)
   {
-    Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire);
+    Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
   }
 
   protected function getAssignments(CDbCriteria $criteria = null)

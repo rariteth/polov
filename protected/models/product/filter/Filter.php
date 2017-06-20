@@ -157,7 +157,17 @@ class Filter extends CComponent
       $itemAmounts = $dataProvider->getAmounts();
       $amountTotal = $dataProvider->getAmountsTotal();
 
-      Yii::app()->cache->set($cacheId, array($criteria, $itemAmounts, $this->elements, $amountTotal), 300);
+      Yii::app()->cache->set(
+        $cacheId,
+        [
+          $criteria,
+          $itemAmounts,
+          $this->elements,
+          $amountTotal
+        ],
+        900,
+        Utils::getDependency()
+      );
     }
 
     $this->sendAmountResponse($amountTotal);

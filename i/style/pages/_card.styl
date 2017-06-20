@@ -743,9 +743,30 @@
 }
 
 
+.product-card--description-reviews-section {
+  @media $desktop {
+    display: flex;
+    justify-content: space-between;
+
+    .responses-section {
+      margin-left: auto;
+      margin-right: auto;
+      flex: 1;
+    }
+
+    .responses-section + .product-card--description {
+      flex: 1;
+      max-width: 754px;
+      margin-left: 80px;
+    }
+  }
+}
+
+
 .product-card--description {
   box-sizing: border-box;
   display: block;
+  line-height: 1.7;
 
   @media $not-mobile {
     max-width: $text-wrapper-width;

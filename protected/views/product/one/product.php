@@ -143,11 +143,15 @@
     </div>
 
     <?php if ( !empty($model->notice) ) { ?>
-      <div class="product-card--description js-mobile-spoiler">
-        <div class="h1 thin text-center m15 js-mobile-spoiler-anchor">Описание</div>
+      <div class="product-card--description-reviews-section">
+        <?php $this->renderPartial('one/_reviews', $_data_);?>
 
-        <div class="text-container js-mobile-spoiler-body">
-          <?php echo $model->notice?>
+        <div class="product-card--description js-mobile-spoiler">
+          <div class="h1 thin text-center m15 js-mobile-spoiler-anchor">Описание</div>
+
+          <div class="text-container js-mobile-spoiler-body">
+            <?php echo $model->notice?>
+          </div>
         </div>
       </div>
     <?php } ?>
@@ -159,8 +163,8 @@
   <?php }?>
 
 
+  <?php /*
   <div class="wrapper wide responses-double-section">
-    <?php /*
     <div class="advices-section">
       <div class="h2 bb uppercase m10 text-center">Винные советы</div>
 
@@ -183,10 +187,10 @@
         <div class="text-slider-next js-text-slider-next"></div>
       </div>
     </div>
-    */ ?>
 
     <?php $this->renderPartial('one/_reviews', $_data_);?>
   </div>
+  */ ?>
 
   <div class="wrapper wide producer-double-section">
 

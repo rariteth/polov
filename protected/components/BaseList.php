@@ -306,19 +306,36 @@ class BaseList extends CComponent
 
   protected function setRelations($relationName)
   {
-    $models = array();
+    /**
+     * @var CActiveRelation $relation
+     */
     $relation = Product::model()->getMetaData()->relations[$relationName];
-    $records = $this->findRecords($relation->foreignKey, $relation->className);
+    $foreignKey = is_array($relation->foreignKey) ? key($relation->foreignKey) : $relation->foreignKey;
+    $foreignKeyList = [];
+    foreach($this->getDataProvider()->getData() as $data)
+    {
+      $foreignKeyList[$data->id] = $data->{$foreignKey};
+    }
 
+    /**
+     * @var CActiveRecord $model
+     */
+    $model = new $relation->className;
+    $relationPk = $model->getTableSchema()->primaryKey;
+    $records = $this->findRecords($relationPk, $relation->className, $foreignKeyList);
+
+    $models = [];
     foreach($records as $record)
     {
-      if( get_class($relation) === 'CHasOneRelation' )
+      $index = array_search($record[$relationPk], $foreignKeyList);
+
+      if( $relation instanceof CHasManyRelation )
       {
-        $models[$record['product_id']] = $record;
+        $models[$index][] = $record;
       }
       else
       {
-        $models[$record['product_id']][] = $record;
+        $models[$index] = $record;
       }
     }
 

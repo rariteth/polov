@@ -145,7 +145,7 @@
     <?php if ( !empty($model->notice) ) { ?>
       <div class="product-card--description-reviews-section">
         <?php $this->renderPartial('one/_reviews', $_data_);?>
-
+        <!--noindex-->
         <div class="product-card--description js-mobile-spoiler">
           <div class="h1 thin text-center m15 js-mobile-spoiler-anchor">Описание</div>
 
@@ -153,6 +153,7 @@
             <?php echo $model->notice?>
           </div>
         </div>
+        <!--/noindex-->
       </div>
     <?php } ?>
 

@@ -79,6 +79,7 @@ class ProductFilterBehavior extends SBehavior
     $countryElement->position = 300;
     $countryElement->setShowPopular(true);
     $countryElement->setItemLabels(ProductCountry::listData());
+    $countryElement->setSortingType(FilterElement::SORT_BY_POSITION);
     $this->filter->addElement($countryElement);
 
     $regionElement = new FilterElementUrl();
@@ -102,6 +103,7 @@ class ProductFilterBehavior extends SBehavior
     $volume->label = 'Объем';
     $volume->position = 400;
     $volume->setShowPopular(true);
+    $countryElement->setSortingType(FilterElement::SORT_BY_POSITION);
     $volume->setItemLabels(ProductVolume::listData());
     $this->filter->addElement($volume);
 

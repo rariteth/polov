@@ -19,6 +19,10 @@ abstract class FilterElement extends CComponent
 
   const MERGE_TYPE_MULTIPLY_AND = 'AND';
 
+  const SORT_BY_ALPHABET = 0;
+
+  const SORT_BY_POSITION = 1;
+
   public $id;
 
   public $key;
@@ -76,6 +80,8 @@ abstract class FilterElement extends CComponent
    * @var boolean
    */
   protected $hidden;
+
+  protected $sortingType = self::SORT_BY_ALPHABET;
 
   public function init(Filter $parent)
   {
@@ -295,36 +301,53 @@ abstract class FilterElement extends CComponent
     return $this->hidden;
   }
 
+  /**
+   * @param $sortingType - способ сортировки FilterElement::SORT_BY_ALPHABET или FilterElement::SORT_BY_POSITION
+   */
+  public function setSortingType($sortingType)
+  {
+    if( !in_array($sortingType, [self::SORT_BY_ALPHABET, self::SORT_BY_POSITION]) )
+      throw new RuntimeException('Ошибка. Не известый тип сортировки');
+
+    $this->sortingType = $sortingType;
+  }
+
   protected function sortItems($items)
   {
     if( empty($items) )
       return $items;
 
-    if( !empty($this->itemLabels) )
+    if( $this->sortingType === self::SORT_BY_ALPHABET )
     {
-      $sortedItems = array();
-      foreach($this->itemLabels as $key => $label)
-        if( isset($items[$key]) )
-          $sortedItems[$key] = $items[$key];
-
-      $items = $sortedItems;
-    }
-    else
-    {
-      uasort($items, function ($a, $b)
+      if( !empty($this->itemLabels) )
       {
-        return strnatcmp($a->label, $b->label);
-      });
+        $sortedItems = array();
+        foreach($this->itemLabels as $key => $label)
+          if( isset($items[$key]) )
+            $sortedItems[$key] = $items[$key];
+
+        $items = $sortedItems;
+      }
+      else
+      {
+        uasort($items, function ($a, $b)
+        {
+          return strnatcmp($a->label, $b->label);
+        });
+      }
     }
-
-    if( !empty($this->itemPositionList) )
+    else if( $this->sortingType === self::SORT_BY_POSITION )
     {
-      uasort($items, function ($a, $b) {
-        $aPos = Arr::get($this->itemPositionList, $a->id, 0);
-        $bPos = Arr::get($this->itemPositionList, $b->id, 0);
+      if( !empty($this->itemPositionList) )
+      {
+        uasort($items, function ($a, $b)
+        {
+          $aPos = Arr::get($this->itemPositionList, $a->id, 0);
+          $bPos = Arr::get($this->itemPositionList, $b->id, 0);
 
-        return SortingHelper::cmp($aPos, $bPos);
-      });
+          return SortingHelper::cmp($aPos, $bPos);
+        });
+      }
     }
 
     return $items;

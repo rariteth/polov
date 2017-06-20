@@ -24,6 +24,7 @@ class ProductFilterBehavior extends SBehavior
 
   /**
    * @param bool $autoSetFilter
+   * @param null $filerKey
    *
    * @return Filter
    */

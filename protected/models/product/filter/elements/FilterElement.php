@@ -317,6 +317,16 @@ abstract class FilterElement extends CComponent
       });
     }
 
+    if( !empty($this->itemPositionList) )
+    {
+      uasort($items, function ($a, $b) {
+        $aPos = Arr::get($this->itemPositionList, $a->id, 0);
+        $bPos = Arr::get($this->itemPositionList, $b->id, 0);
+
+        return SortingHelper::cmp($aPos, $bPos);
+      });
+    }
+
     return $items;
   }
 

@@ -101,7 +101,6 @@ class SortingHelper
    * @param string $zeroPositionType - позиция нулевых и пустых элементов отоносительно направления сортировки (ASC/DESC - верх/низ) по умолчаню DESC
    *
    * @return int
-   * @internal param int $zeroPosition
    */
   public static function cmp($a, $b, $sortingType = self::ASC, $zeroPositionType = self::DESC)
   {

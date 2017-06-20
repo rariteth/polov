@@ -171,7 +171,7 @@ class WineHelper
       return '';
 
     $htmlOptions = [
-      'class' => 'icon sugar '.$sugarParameter->variant->notice,
+      'class' => 'icon sugar '.$sugarParameter->getVariant()->notice,
       'data-tooltip' => $sugarParameter->value
     ];
 
@@ -251,6 +251,30 @@ class WineHelper
 
     return Arr::get($iconClasses, $id, '');
   }
+
+  /*
+  public static function createSubmenuColor($label, $items)
+  {
+    if( empty($items) )
+      return '';
+
+    $iconClasses = [
+      1 => 'menu--white-wine',
+      2 => 'menu--red-wine',
+      3 => 'menu--pink-wine',
+    ];
+
+    $menu = '<li class="menu--group colors-group"><span class="menu-group--caption">'.$label.'</span><ul>';
+    foreach($items as $key => $item)
+    {
+      $menu .= '<li class="'.Arr::get($iconClasses, $key, '').'"><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
+    }
+
+    $menu .= '</ul></li>';
+
+    return $menu;
+  }
+  */
 
   /**
    * @param $label

@@ -315,7 +315,7 @@ class ProductParameterName extends FActiveRecord
    */
   public function getVariant()
   {
-    return !empty($this->parameters) ? Arr::reset($this->parameters)->variant : new ProductParameterVariant();
+    return !empty($this->values) ? Arr::reset($this->values) : new ProductParameterVariant();
   }
 
   public function getImage()

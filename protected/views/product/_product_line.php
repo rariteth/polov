@@ -139,12 +139,12 @@
 
     <div class="product--buttons">
       <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
-        <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+        <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
         <?php WineHelper::fastOrderButton($data)?>
       <?php } else {?>
         <?php WineHelper::requestOrderButton($data)?>
       <?php }?>
-      <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+      <?php echo $this->favorite->ui->buttonAdd($data, '', ['class' => 'product--fav-btn'], \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
     </div>
   </div>
 

@@ -69,6 +69,7 @@ class FControllerBehavior extends CBehavior
       $this->basket->ui->ajaxUrl = Yii::app()->createUrl('basket/ajax');
       $this->basket->ui->addButtonAjaxUrl = Yii::app()->createUrl('basket/ajax');
       $this->basket->ui->classAlreadyInCollection = 'active';
+      $this->basket->ui->collectionUrl = Yii::app()->createUrl('order/firstStep');
       $this->basket->collection->collectionItemsForSum = argilla\collection\components\FCollection::COLLECTION_ITEMS_ROOT;
     }
 

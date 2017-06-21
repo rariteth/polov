@@ -31,6 +31,11 @@ class CollectionUI
    */
   const BT_TOGGLE = 3;
 
+  /**
+   * Если в коллекции, то переходим в коллекцию по $collectionUrl
+   */
+  const BT_GO_TO_COLLECTION = 4;
+
   public $ajaxUrl;
 
   public $addButtonAjaxUrl;
@@ -44,6 +49,11 @@ class CollectionUI
   public $afterAjaxScript = array();
 
   public $classAlreadyInCollection = 'already-in-{keyCollection}';
+
+  /**
+   * @var $collectionUrl - ссылка  по поторой будет осуществлен переход при повторном нажатии на кнопку BT_GO_TO_COLLECTION
+   */
+  public $collectionUrl;
 
   protected $keyCollection;
 
@@ -104,7 +114,7 @@ class CollectionUI
    * @param array|FCollectionElementBehavior|CActiveRecord $data
    * @param array|string $text
    * @param array $htmlOptions
-   * @param int $buttonType тип кнопки (может быть: self::BT_ADD_ONCE | self::BT_ADD_ALWAYS | self::BT_TOGGLE). По умодчанию BT_ADD_ALWAYS
+   * @param int $buttonType тип кнопки (может быть: self::BT_ADD_ONCE | self::BT_ADD_ALWAYS | self::BT_TOGGLE | self::BT_GO_TO_COLLECTION). По умодчанию BT_ADD_ALWAYS
    *
    * @return string
    */
@@ -238,6 +248,12 @@ class CollectionUI
         $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-do-not-add');
         $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-remove-toggle');
        break;
+
+      case self::BT_GO_TO_COLLECTION:
+        $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-do-not-add');
+        $this->appendHtmlOption($htmlOptions, 1, 'data-go-collection');
+      break;
+
     }
 
     if( $isInCollection )
@@ -353,6 +369,9 @@ class CollectionUI
           return;
         }
       }
+
+      if( $(this).data('go-collection') && $(this).data('do-not-add') == 1 )
+        window.location.href = '".$this->collectionUrl."';
 
       if( $(this).data('do-not-add') == 1 || $(this).data('remove-toggle') == 1 )
         return;

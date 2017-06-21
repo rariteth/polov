@@ -142,7 +142,7 @@
       </div>
     </div>
 
-    <div class="product-card--description-reviews-section">
+    <div class="product-card--description-reviews-section<?php if ( empty($model->notice) ) echo " no-description" ?>">
       <?php $this->renderPartial('one/_reviews', $_data_);?>
       <!--noindex-->
       <?php if ( !empty($model->notice) ) { ?>

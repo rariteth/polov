@@ -55,7 +55,7 @@
   </section>
 <?php }?>
 
-<?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>
+<?php if($this->beginCache('index/showcase', array('duration' => 300, 'dependency' => Utils::getDependency()))) { ?>
   <?php if( $this->getShowCase()->isNotEmpty() ) {?>
     <div class="wrapper text-center">
       <div class="h1 thin m15">Хиты <span class="bb">продаж</span></div>

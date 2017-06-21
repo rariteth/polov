@@ -73,7 +73,7 @@
 
   <div class="product--buttons">
     <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
-      <?php echo $this->basket->ui->buttonAdd($data, array('В корзину', 'В корзине'), array('class' => 'product--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+      <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
     <?php } else {?>
       <?php WineHelper::requestOrderButton($data)?>
     <?php }?>

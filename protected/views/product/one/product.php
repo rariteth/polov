@@ -89,7 +89,7 @@
             </div>
           </div>
           <div class="product-card--buttons">
-            <?php echo $this->favorite->ui->buttonAdd($model, array('', ''), array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+            <?php echo $this->favorite->ui->buttonAdd($model, '', array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
             <?php if( $model->dump == ProductDump::AVAILABLE ) { ?>
               <div class="product--availability is-avail">В наличии</div>
             <?php } else if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
@@ -98,7 +98,7 @@
               <div class="product--availability avail-order">Под заказ</div>
             <?php } ?>
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+              <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], ['class' => 'product-card--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
               <?php WineHelper::fastOrderButton($model)?>
             <?php } else {?>
               <?php WineHelper::requestOrderButton($model)?>

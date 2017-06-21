@@ -431,6 +431,14 @@ class Utils
       Yii::app()->log->getRoutes()[1]->enabled = false;
   }
 
+  /**
+   * @return CExpressionDependency
+   */
+  public static function getDependency()
+  {
+    return new CExpressionDependency("Yii::app()->request->getQuery('force', false) === false");
+  }
+
   private static function getInitializationVector()
   {
     $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';

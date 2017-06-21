@@ -58,7 +58,7 @@ class SActiveRecord extends CActiveRecord
       $criteria->order = $model->getTableAlias(false, false).'.name';
 
     $data = array();
-    foreach($model->findAll($criteria) as $entry)
+    foreach($model->cache(900, Utils::getDependency())->findAll($criteria) as $entry)
     {
       $data[$entry->{$key}] = is_callable($value) ? $value($entry) : $entry->{$value};
     }

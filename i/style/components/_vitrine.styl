@@ -344,6 +344,10 @@ product-fav-btn-prototype() {
     line-height: 270px;
     margin-bottom: 5px;
 
+    @media $mobile {
+      margin-top: 20px;
+    }
+
     img {
       max-height: 100%;
       vertical-align: middle;
@@ -375,6 +379,10 @@ product-fav-btn-prototype() {
   .product--icons {
     line-height: 33px;
     margin-bottom: 10px;
+
+    @media $mobile {
+      display: none;
+    }
 
     .icon {
       display: inline-block;

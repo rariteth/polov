@@ -40,6 +40,7 @@ argilla.backend.wysiwyg.removeCKEditor = function(id) {
   var ck = CKEDITOR.instances[id];
   if(ck)
     ck.destroy();
+    ck = null;
 };
 
 argilla.backend.wysiwyg.createMarkitup = function(id) {

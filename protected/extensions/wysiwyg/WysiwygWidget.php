@@ -16,6 +16,8 @@ class WysiwygWidget extends CInputWidget
 
   public $skin = 'kama';
 
+  public $defaultWysiwygType = 'ckEditor';
+
   private $basePath;
 
   private $assetsPath;
@@ -95,6 +97,6 @@ class WysiwygWidget extends CInputWidget
   {
     $url = preg_replace('/\?.*/', '', Yii::app()->request->requestUri);
 
-    return Arr::get(Arr::get($this->getTypes(), $url, []), $this->id, 'ckEditor');
+    return Arr::get(Arr::get($this->getTypes(), $url, []), $this->id, $this->defaultWysiwygType);
   }
 }

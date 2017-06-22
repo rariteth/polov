@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.DaoFacet');
+Yii::import('frontend.models.product.filter.components.FilterFacet');
 
 class UrlFilterCoderWithAlias extends UrlFilterCoder
 {
@@ -18,11 +19,6 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
    * @var array
    */
   private $aliasesParameters;
-
-  /**
-   * @var array
-   */
-  private $aliasesVariants;
 
   public function __construct()
   {
@@ -47,7 +43,6 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
   {
     $this->daoFacet = new DaoFacet();
     $this->aliasesParameters = CHtml::listData($this->daoFacet->getParametersByAttributes([]), 'parameter', 'alias');
-    $this->aliasesVariants = CHtml::listData($this->daoFacet->getVariantsByAttributes([]), 'variant', 'alias', 'parameter');
   }
 
   private function getAliasByParameter($parameter)
@@ -67,19 +62,11 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
 
   private function getAliasByVariant($parameter, $variant)
   {
-    return !empty($this->aliasesVariants[$parameter][$variant]) ? $this->aliasesVariants[$parameter][$variant] : $variant;
+    return FilterFacet::getInstance()->getAliasByVariant($parameter, $variant);
   }
 
   private function getVariantByAlias($parameter, $alias)
   {
-    if( !$parameterData = Arr::get($this->aliasesVariants, $parameter) )
-      return $alias;
-
-    $variant = array_search($alias, $parameterData);
-
-    if( $variant === false )
-      return $alias;
-
-    return $variant;
+    return FilterFacet::getInstance()->getVariantByAlias($parameter, $alias);
   }
 }

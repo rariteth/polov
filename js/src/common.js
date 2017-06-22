@@ -532,6 +532,21 @@
       $popupCaption.text( $this.closest('.filters--group').find('.filters-group--caption').text() );
       $popupBody.empty().append( $this.closest('.filters-group--body').clone() );
 
+      $popupBody.find('.checkbox-item').sort(function(a, b) {
+        var a = $(a).text(),
+            b = $(b).text();
+
+        if ( a > b ) {
+          return 1;
+        }
+
+        if ( a < b ) {
+          return -1;
+        }
+
+        return 0;
+      }).detach().appendTo($popupBody.find('.filters-group--body'));
+
       var setPopupBodyHeight = function(popupIsHidden) {
         var $lastItem = $popupBody.find('.checkbox-item:not(.long-list-toggler):last');
         if ( popupIsHidden ) $popup.show();

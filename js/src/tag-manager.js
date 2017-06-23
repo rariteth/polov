@@ -1,8 +1,6 @@
 /**
  * Created by dev on 06.06.17.
  */
-
-//argilla.setDebugMode(true);
 var yaCounterId = '44670661';
 
 tagManager = function() {
@@ -17,7 +15,7 @@ tagManager._yaDummy = function() {
 };
 
 tagManager._yaDummy.reachGoal = function(target) {
-  argilla.message(target);
+  argilla.message('yandex цель '+ target);
 };
 
 tagManager._gaDummy = function() {

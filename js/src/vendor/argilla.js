@@ -24,6 +24,11 @@ argilla._callbackDeferred = null;
 
 argilla.setDebugMode= function(mode) {
   argilla.debug = mode;
+
+  if( argilla.debug )
+    console.log('Режим отладки включен');
+  else
+    console.log('Режим отладки выключен');
 };
 
 argilla.message = function(message) {

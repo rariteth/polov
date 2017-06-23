@@ -139,24 +139,26 @@
 
         <?php $this->renderPartial('one/_years_list', $_data_);?>
 
+        <!--noindex-->
+        <?php if ( !empty($model->notice) ) { ?>
+          <div class="product-card--description js-mobile-spoiler">
+            <div class="inner">
+              <div class="h1 thin m10 js-mobile-spoiler-anchor">Описание</div>
+
+              <div class="text-container js-mobile-spoiler-body">
+                <?php echo $model->notice?>
+              </div>
+            </div>
+            <span class="description--toggler js-toggle-description"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></span>
+          </div>
+        <?php } ?>
+        <!--/noindex-->
       </div>
     </div>
 
-    <div class="product-card--description-reviews-section<?php if ( empty($model->notice) ) echo " no-description" ?>">
+    <div class="responses-double-section">
       <?php $this->renderPartial('one/_reviews', $_data_);?>
-      <!--noindex-->
-      <?php if ( !empty($model->notice) ) { ?>
-        <div class="product-card--description js-mobile-spoiler">
-          <div class="h1 thin text-center m15 js-mobile-spoiler-anchor">Описание</div>
-
-          <div class="text-container js-mobile-spoiler-body">
-            <?php echo $model->notice?>
-          </div>
-        </div>
-      <?php } ?>
-      <!--/noindex-->
     </div>
-
   </div>
 
   <?php if( $content = $this->getAssignmentContent('card', [$model->section]) ) {?>

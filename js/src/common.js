@@ -743,6 +743,26 @@
   });
 
 
+  // Description toggle
+  // ------------------
+
+  var $description = $('.product-card--description');
+  if ( !IS_MOBILE_WIDTH() && $description.length ) {
+    var $column = $('.product-card--third-column'),
+        initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
+
+    $description.css('maxHeight', initialHeight);
+
+    if ( $description.find('.inner').height() > $description.innerHeight() ) {
+      $description.addClass('is-cropped');
+    }
+
+    $description.find('.js-toggle-description').click(function() {
+      $description.toggleClass('is-expanded')
+    });
+  }
+
+
   // Mobile phone popup
   // ------------------
 

@@ -144,7 +144,7 @@
   justify-content: space-between;
 
   @media $not-mobile {
-    margin-bottom: 25px;
+    margin-bottom: 50px;
   }
 
   @media $tablet {
@@ -775,14 +775,70 @@
   box-sizing: border-box;
   display: block;
   line-height: 1.7;
+  position: relative;
+  transition: max-height .25s ease;
+
+  &.is-expanded {
+    max-height: 3000px !important;
+
+    &:after {
+      opacity: 0;
+    }
+
+    .description--toggler {
+      .collapsed-text {
+        display: none;
+      }
+    }
+  }
+
+  &:not(.is-expanded) {
+    .description--toggler {
+      .expanded-text {
+        display: none;
+      }
+    }
+  }
+
+  .description--toggler {
+    display: inline-block;
+    position: absolute;
+    left: 25px; bottom: 20px;
+    z-index: 10;
+    color: $beige;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  &:not(.is-cropped) {
+    .description--toggler {
+      display: none;
+    }
+  }
+
+  &.is-cropped {
+    padding-bottom: 50px;
+
+    &:after {
+      content: '';
+      display: block;
+      width: 100%; height: 120px;
+      position: absolute;
+      left: 0; bottom: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%,rgba(255,255,255,1) 65%);
+      transition: opacity .25s ease;
+    }
+  }
 
   @media $not-mobile {
     max-width: $text-wrapper-width;
     margin-left: auto;
     margin-right: auto;
-    padding: 25px 60px 25px;
-    background: $beige;
-    margin-bottom: 40px;
+    padding: 25px;
+    border: 3px solid $beige;
+    max-height: 0;
+    overflow: hidden;
   }
 
   @media $mobile {
@@ -792,6 +848,7 @@
     .text-container {
       padding-left: 10px;
       padding-right: 10px;
+      padding-bottom: 10px;
     }
   }
 }

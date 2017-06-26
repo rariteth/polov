@@ -532,6 +532,21 @@
       $popupCaption.text( $this.closest('.filters--group').find('.filters-group--caption').text() );
       $popupBody.empty().append( $this.closest('.filters-group--body').clone() );
 
+      $popupBody.find('.checkbox-item').sort(function(a, b) {
+        var a = $(a).text(),
+            b = $(b).text();
+
+        if ( a > b ) {
+          return 1;
+        }
+
+        if ( a < b ) {
+          return -1;
+        }
+
+        return 0;
+      }).detach().appendTo($popupBody.find('.filters-group--body'));
+
       var setPopupBodyHeight = function(popupIsHidden) {
         var $lastItem = $popupBody.find('.checkbox-item:not(.long-list-toggler):last');
         if ( popupIsHidden ) $popup.show();
@@ -726,6 +741,26 @@
 
     $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed');
   });
+
+
+  // Description toggle
+  // ------------------
+
+  var $description = $('.product-card--description');
+  if ( !IS_MOBILE_WIDTH() && $description.length ) {
+    var $column = $('.product-card--third-column'),
+        initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
+
+    $description.css('maxHeight', initialHeight);
+
+    if ( $description.find('.inner').height() > $description.innerHeight() ) {
+      $description.addClass('is-cropped');
+    }
+
+    $description.find('.js-toggle-description').click(function() {
+      $description.toggleClass('is-expanded')
+    });
+  }
 
 
   // Mobile phone popup

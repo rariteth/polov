@@ -344,6 +344,10 @@ product-fav-btn-prototype() {
     line-height: 270px;
     margin-bottom: 5px;
 
+    @media $mobile {
+      margin-top: 20px;
+    }
+
     img {
       max-height: 100%;
       vertical-align: middle;
@@ -376,6 +380,10 @@ product-fav-btn-prototype() {
     line-height: 33px;
     margin-bottom: 10px;
 
+    @media $mobile {
+      display: none;
+    }
+
     .icon {
       display: inline-block;
       vertical-align: middle;
@@ -400,7 +408,7 @@ product-fav-btn-prototype() {
     }
 
     .sugar {
-      width: 20px; height: 25px;
+      width: 25px; height: 25px;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: 50%;

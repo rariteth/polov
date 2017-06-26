@@ -10,7 +10,7 @@
   <div class="js-mobile-spoiler-anchor only-mobile">Отзывы</div>
 
   <div class="responses-section--body js-mobile-spoiler-body">
-    <div class="responses-section--caption h2 bb uppercase m10">Отзывы о покупке <?php echo $model->getHeader();?></div>
+    <div class="responses-section--caption h2 uppercase m10">Отзывы о покупке <?php echo $model->getHeader();?></div>
 
     <?php echo Yii::app()->cackle->reviews($model);?>
 

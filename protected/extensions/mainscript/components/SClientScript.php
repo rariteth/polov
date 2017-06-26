@@ -40,19 +40,6 @@ class SClientScript extends CClientScript
     if( $position === null )
       $position = $this->defaultScriptFilePosition;
 
-    /**
-     * @var FOutputCache $cache
-     */
-    if( !Yii::app()->controller->isCachingStackEmpty() )
-    {
-      $cache = Yii::app()->controller->getCachingStack()->pop();
-
-      //$actions = $cache->getActions();
-      //$cachingStack = Yii::app()->controller->getCachingStack();
-
-      Yii::app()->controller->getCachingStack()->push($cache);
-    }
-
     unset($this->scriptFiles[$position][$url]);
 
     return $this;
@@ -61,7 +48,6 @@ class SClientScript extends CClientScript
   public function onBeforeRenderClientScript(CEvent $event)
   {
   }
-
 
   public function registerScriptFile($url, $position = null, array $htmlOptions = array())
   {

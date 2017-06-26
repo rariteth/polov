@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.components.dao.CommonDao');
+Yii::import('frontend.share.components.dao.DaoCommon');
 
 class BWysiwygTypeController extends BController
 {
@@ -22,7 +22,7 @@ class BWysiwygTypeController extends BController
     $url = Yii::app()->request->getParam('url');
     $type = Yii::app()->request->getParam('type');
 
-    $dao = new CommonDao('{{wysiwyg_type}}');
+    $dao = new DaoCommon('{{wysiwyg_type}}');
     $dao->insertOrUpdate(['id' => $id, 'url' => $url], ['type' => $type]);
   }
 }

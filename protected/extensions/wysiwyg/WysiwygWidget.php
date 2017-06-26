@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package extensions.wysiwyg
  */
-Yii::import('frontend.share.components.dao.CommonDao');
+Yii::import('frontend.share.components.dao.DaoCommon');
 
 class WysiwygWidget extends CInputWidget
 {
@@ -85,7 +85,7 @@ class WysiwygWidget extends CInputWidget
   {
     if( is_null(self::$types) )
     {
-      $dao = new CommonDao('{{wysiwyg_type}}');
+      $dao = new DaoCommon('{{wysiwyg_type}}');
 
       self::$types = CHtml::listData($dao->getAll(), 'id', 'type', 'url');
     }

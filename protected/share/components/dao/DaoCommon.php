@@ -6,8 +6,10 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
+Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('frontend.share.components.SqlIterator');
 
-class CommonDao extends AbstractDao
+class DaoCommon extends AbstractDao
 {
   protected $table;
 
@@ -33,5 +35,29 @@ class CommonDao extends AbstractDao
   {
     $criteria = parent::createCriteriaByAttributes($attributes);
     return parent::getOneRecord($this->table, $criteria);
+  }
+
+  /**
+   * @param int $chunk
+   * @param string $mode
+   *
+   * @return ManyRecordInserter
+   */
+  public function createInsertor($chunk = 1000, $mode =  ManyRecordInserter::INSET_INTO_MODE)
+  {
+    return new ManyRecordInserter($this->table, $chunk, $mode);
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @param int $chunkSize
+   *
+   * @return SqlIterator
+   */
+  public function createIterator($criteria = null, $chunkSize = 1000)
+  {
+    $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
+
+    return new SqlIterator($criteria, $this->table, $chunkSize);
   }
 }

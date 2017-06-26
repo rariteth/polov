@@ -7,11 +7,12 @@
  * @package frontend.controllers.behaviors
  */
 use argilla\collection;
+Yii::import('frontend.share.behaviors.SBehavior');
 /**
  * Class FControllerBehavior
  * @var Contact $headerContacts
  */
-class FControllerBehavior extends CBehavior
+class FControllerBehavior extends SBehavior
 {
   /**
    * @var FForm
@@ -57,6 +58,12 @@ class FControllerBehavior extends CBehavior
    * @var MenuBuilder
    */
   private $menuBuilder;
+
+  public function init()
+  {
+    if( Yii::app()->request->getQuery('debug') )
+      Yii::app()->clientScript->registerScript('debugScript', "argilla.setDebugMode(true);", CClientScript::POS_END);
+  }
 
   /**
    * @return argilla\collection\FBasket|null

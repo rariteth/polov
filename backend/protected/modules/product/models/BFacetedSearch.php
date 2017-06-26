@@ -29,5 +29,4 @@ class BFacetedSearch extends CActiveRecord
   {
     return parent::model(get_called_class());
   }
-
 }

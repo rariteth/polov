@@ -69,7 +69,7 @@ class FilterFacet
     return $positionList;
   }
 
-  protected function getAliasesVariants()
+  public function getAliasesVariants()
   {
     if( is_null($this->aliasesVariants) )
     {
@@ -84,5 +84,78 @@ class FilterFacet
     }
 
     return $this->aliasesVariants;
+  }
+
+  public function getFacets($actionCriteria, $necessaryFields)
+  {
+    $criteria = $this->createFacetCriteria($actionCriteria, $necessaryFields);
+    $cacheKey = SqlHelper::getCacheKeyByCriteria($criteria, true);
+    if( $facetList = Yii::app()->cache->get($cacheKey) )
+    {
+      return $facetList;
+    }
+
+    $command = Yii::app()->db->commandBuilder->createFindCommand(DaoFacet::FACETED_SEARCH_TABLE, $criteria);
+    $facetList = $command->queryAll();
+
+    Yii::app()->cache->set($cacheKey, $facetList, 0, CacheDependency::getInstance()->getFilterDependency());
+
+    return $facetList;
+  }
+
+  /**
+   * @param CDbCriteria $actionCriteria
+   * @param array $necessaryFields
+   *
+   * @return CDbCriteria
+   */
+  private function createFacetCriteria(CDbCriteria $actionCriteria, array $necessaryFields = null)
+  {
+    $cacheKey = SqlHelper::getCacheKeyByCriteria($actionCriteria, true).serialize($necessaryFields);
+    if( $facetCriteria = Yii::app()->cache->get($cacheKey) )
+    {
+      return $facetCriteria;
+    }
+
+    $productIds = $this->getProductsIdListByActionCriteria($actionCriteria);
+    $facetCriteria = new CDbCriteria();
+    $facetCriteria->distinct = true;
+    $facetCriteria->select = 'product_id, param_id, value';
+
+    if( !empty($necessaryFields) )
+    {
+      $facetCriteria->addInCondition('param_id', $necessaryFields);
+    }
+
+    SqlHelper::setFastInCondition($facetCriteria, 'product_id', $productIds, SqlHelper::INT_TYPE);
+
+    Yii::app()->cache->set($cacheKey, $facetCriteria, 0, CacheDependency::getInstance()->getFilterDependency());
+
+    return $facetCriteria;
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   *
+   * @return array
+   */
+  private function getProductsIdListByActionCriteria(CDbCriteria $criteria)
+  {
+    $cacheKey = SqlHelper::getCacheKeyByCriteria($criteria, true);
+    if( $idList = Yii::app()->cache->get($cacheKey) )
+    {
+      return $idList;
+    }
+
+    $criteria->select = 't.id';
+    $criteria->compare('t.visible', 1);
+    ProductAssignment::model()->addAssignmentCondition($criteria);
+    $command = Yii::app()->db->commandBuilder->createFindCommand(Product::model()->tableName(), $criteria);
+
+    $idList = $command->queryColumn();
+
+    Yii::app()->cache->set($cacheKey, $idList, 0, CacheDependency::getInstance()->getFilterDependency());
+
+    return $idList;
   }
 }

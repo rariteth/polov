@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.share.helpers
  */
+Yii::import('frontend.components.CacheDependency');
+
 class Utils
 {
   public static function pre()
@@ -436,7 +438,7 @@ class Utils
    */
   public static function getDependency()
   {
-    return new CExpressionDependency("Yii::app()->request->getQuery('force', false) === false");
+    return CacheDependency::getInstance()->getDependency();
   }
 
   private static function getInitializationVector()

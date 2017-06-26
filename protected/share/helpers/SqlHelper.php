@@ -35,7 +35,7 @@ class SqlHelper
     return !empty($idList) ? $field.' IN ('.implode(', ', $idList).')' : 'false';
   }
 
-  public static function getCacheKeyByCriteria(CDbCriteria $criteria)
+  public static function getCacheKeyByCriteria(CDbCriteria $criteria, $withoutSorting = false)
   {
     $data = $criteria->toArray();
 
@@ -50,6 +50,9 @@ class SqlHelper
     }
     $data['condition'] = strtr($data['condition'], $replaceArray);
     $data['params'] = $newKeys;
+
+    if( $withoutSorting )
+      unset($data['order']);
 
     return serialize($data);
   }

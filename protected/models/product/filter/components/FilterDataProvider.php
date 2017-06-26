@@ -7,19 +7,10 @@
  * @package frontend.models.product.filter
  */
 Yii::import('frontend.models.product.filter.components.FilterProcessor');
+Yii::import('frontend.components.CacheDependency');
 
 class FilterDataProvider
 {
-  /**
-   * @var CDbCommandBuilder
-   */
-  private $builder;
-
-  /**
-   * @var CDbCriteria
-   */
-  private $facetedCriteria;
-
   /**
    * @var FacetedDataProcessor
    */
@@ -35,6 +26,10 @@ class FilterDataProvider
    */
   private $amounts;
 
+  private $necessaryFields;
+
+  private $actionCriteria;
+
   /**
    * @param FilterState $state
    * @param CDbCriteria $actionCriteria
@@ -42,13 +37,10 @@ class FilterDataProvider
    */
   public function __construct(FilterState $state, CDbCriteria $actionCriteria, array $elements)
   {
-    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $filterProcessor = new FilterProcessor($state, $elements);
     $this->amountCounter = new FacetedDataProcessor($filterProcessor);
-
-    $necessaryFields = array_keys($elements);
-
-    $this->setFacetedCriteria($actionCriteria, $necessaryFields);
+    $this->actionCriteria = $actionCriteria;
+    $this->necessaryFields = array_keys($elements);
   }
 
   /**
@@ -83,7 +75,7 @@ class FilterDataProvider
   {
     if( $this->amounts === null )
     {
-      $facets = $this->getFacetedData();
+      $facets = FilterFacet::getInstance()->getFacets($this->actionCriteria, $this->necessaryFields);
       foreach($facets as $facet)
       {
         $this->amountCounter->collect($facet['param_id'], $facet['value'], $facet['product_id']);
@@ -92,51 +84,5 @@ class FilterDataProvider
       $this->filteredIds = $this->amountCounter->getFilteredIds();
       $this->amounts = $this->amountCounter->getAmounts();
     }
-  }
-
-  /**
-   * @param CDbCriteria $actionCriteria
-   * @param array $necessaryFields
-   */
-  private function setFacetedCriteria(CDbCriteria $actionCriteria, array $necessaryFields = null)
-  {
-    $productIds = $this->getProductsByActionCriteria($actionCriteria);
-
-    $this->facetedCriteria = new CDbCriteria();
-    $this->facetedCriteria->distinct = true;
-    $this->facetedCriteria->select = 'product_id, param_id, value';
-
-    if( !empty($necessaryFields) )
-    {
-      $this->facetedCriteria->addInCondition('param_id', $necessaryFields);
-    }
-
-    SqlHelper::setFastInCondition($this->facetedCriteria, 'product_id', $productIds, SqlHelper::INT_TYPE);
-  }
-
-  /**
-   * @return array
-   */
-  private function getFacetedData()
-  {
-    $command = $this->builder->createFindCommand(BFacetedSearch::model()->tableName(), $this->facetedCriteria);
-
-    return $command->queryAll();
-  }
-
-  /**
-   * @param CDbCriteria $criteria
-   *
-   * @return array
-   */
-  private function getProductsByActionCriteria(CDbCriteria $criteria)
-  {
-    $criteria->select = 't.id';
-    $criteria->compare('t.visible', 1);
-
-    ProductAssignment::model()->addAssignmentCondition($criteria);
-    $command = $this->builder->createFindCommand(Product::model()->tableName(), $criteria);
-
-    return $command->queryColumn();
   }
 }

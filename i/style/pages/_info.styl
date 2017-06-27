@@ -106,3 +106,460 @@
     }
   }
 }
+
+
+// About
+
+.about {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  margin-bottom: 100px;
+
+  @media $notebook {
+    font-size: 2.2rem;
+  }
+
+  @media $handheld {
+    font-size: 2rem;
+  }
+
+  @media $small-handheld {
+    font-size: 1.6rem;
+  }
+
+  @media $small-mobile {
+    margin-bottom: 50px;
+  }
+
+  .info--caption {
+    letter-spacing: 3px;
+
+    @media $small-mobile {
+      font-size: 3rem;
+    }
+  }
+
+  br, br + * {
+    margin-top: 0 !important; // freakin firefox
+  }
+}
+
+.about--header {
+  height: 444px;
+  background: url(/i/about-bg.jpg) no-repeat 50%;
+
+  .blog-wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: $white;
+  }
+
+  .h1 {
+    font-size: 6rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-transform: uppercase;
+    padding-bottom: 65px;
+    position: relative;
+    letter-spacing: 4px;
+
+    @media $landscape-mobile {
+      @media $not-small-mobile {
+        font-size: 4rem;
+      }
+    }
+
+    @media $small-mobile {
+      font-size: 3rem;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 30px; height: 4px;
+      background: $white;
+      position: absolute;
+      left: 0; bottom: 35px;
+    }
+  }
+
+  .responses-link {
+    @extend .btn, .white-bordered-btn;
+    bordered-btn(6px, $white);
+    line-height: 96px;
+    padding: 0 98px 0 45px;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    @media $notebook {
+      font-size: 1.7rem;
+      padding: 0 70px 0 30px;
+      line-height: 80px;
+    }
+
+    @media $desktop {
+      position: absolute;
+      left: 100%; bottom: -30px;
+      margin-left: 70px;
+    }
+
+    @media $handheld {
+      position: relative;
+      margin-top: 2em;
+      line-height: 80px;
+      padding: 0 70px 0 30px;
+      font-size: 1.7rem;
+    }
+
+    @media $small-mobile {
+      padding: 0 60px 0 20px;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      line-height: 60px;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 14px; height: 14px;
+      border-top: 3px solid $dark-gray;
+      border-right: 3px solid $dark-gray;
+      transform: rotate(45deg);
+      transform-origin: right top;
+      position: absolute;
+      top: 50%; right: 40px;
+    }
+  }
+}
+
+.about-header--text {
+  font-size: 2.4rem;
+  font-weight: $light;
+  line-height: 1.2;
+  position: relative;
+
+  @media $small-mobile {
+    font-size: 2rem;
+  }
+}
+
+.about--section-1 {
+  padding: 130px 0 360px;
+  margin-bottom: -240px;
+  background: url(/i/about-bg-1.jpg) no-repeat 50%;
+
+  @media $handheld {
+    background-position: 70% 50%;
+  }
+
+  @media $small-handheld {
+    background: none;
+  }
+
+  @media $mobile {
+    padding: 50px 0;
+    margin-bottom: 0;
+  }
+}
+
+.about--section-2 {
+  overflow: hidden;
+  height: 652px;
+  position: relative;
+
+  @media $small-mobile {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    height: auto;
+  }
+
+  .inner {
+    width: 100%;
+
+    @media $not-small-mobile {
+      padding-left: 50%;
+    }
+  }
+
+  .blog-wrapper {
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 10%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+
+    @media $small-mobile {
+      padding-top: 0;
+    }
+
+    &:before, &:after {
+      display: none;
+    }
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    margin-left: -14%;
+    width: 100%; height: 100%;
+    background: url(/i/about-bg-2.jpg) no-repeat 100% 50%;
+    position: absolute;
+    left: 0; top: 0;
+
+    @media $handheld {
+      margin-left: 0;
+    }
+  }
+}
+
+.about--section-3 {
+  position: relative;
+  padding: 140px 0 130px;
+
+  @media $small-mobile {
+    padding: 50px 0;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    width: 40%; height: 100%;
+    position: absolute;
+    left: 0; top: 0;
+    background: url(/i/about-kupim.png) no-repeat 0 50% / contain;
+
+    @media $small-mobile {
+      display: none;
+    }
+  }
+
+  @media $not-small-mobile {
+    .inner {
+      padding-left: 50%;
+    }
+  }
+
+  .btn {
+    @extend .beige-bordered-btn;
+    bordered-btn(6px, $beige);
+    line-height: 96px;
+    padding: 0 98px 0 45px;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+
+    @media $mobile {
+      line-height: 80px;
+      padding: 0 70px 0 30px;
+      font-size: 1.7rem;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 14px; height: 14px;
+      border-top: 3px solid $dark-gray;
+      border-right: 3px solid $dark-gray;
+      transform: rotate(45deg);
+      transform-origin: right top;
+      position: absolute;
+      top: 50%; right: 40px;
+    }
+  }
+}
+
+.about--section-4 {
+  position: relative;
+  z-index: 5;
+
+  .inner {
+    padding-bottom: 100px;
+
+    @media $not-small-mobile {
+      padding-right: 50%;
+    }
+  }
+
+  &:after {
+    content: '';
+    display: block;
+    width: 50%; height: calc(100% + 100px);
+    background: url(/i/about-bg-3.jpg) no-repeat 50% / auto 100%;
+    position: absolute;
+    left: 50%; top: 0;
+
+    @media $small-mobile {
+      display: none;
+    }
+  }
+}
+
+.about--section-5 {
+  background: url(/i/about-bg-4.jpg) no-repeat 50% / cover;
+  padding: 95px 0;
+  color: $white;
+  margin-bottom: 100px;
+
+  @media $small-mobile {
+    margin-bottom: 50px;
+  }
+
+  .info--caption:after {
+    background: $white;
+  }
+
+  .infographic {
+    margin-top: 3em;
+
+    @media $not-mobile {
+      display: flex;
+    }
+
+    &--left {
+      font-size: 5.5rem;
+      line-height: 1.5;
+
+      @media $portrait-tablet {
+        font-size: 4rem;
+      }
+
+      @media $mobile {
+        font-size: 3rem;
+
+        br {
+          display: none;
+        }
+      }
+
+      @media $small-mobile {
+        font-size: 2.5rem;
+      }
+    }
+
+    &--right {
+      flex: 1;
+      color: #3e617a;
+      font-size: 1.8rem;
+      line-height: 1.5;
+
+      @media $small-mobile {
+        font-size: 1.6rem;
+      }
+    }
+
+    .item {
+      padding-left: 20%;
+
+      @media $portrait-tablet {
+        padding-left: 30%;
+
+        br {
+          display: none;
+        }
+      }
+
+      @media $small-mobile {
+        padding-left: 100px;
+      }
+
+      + .item {
+        margin-top: 90px;
+
+        @media $small-mobile {
+          margin-top: 30px;
+        }
+      }
+
+      &--caption {
+        font-size: 5.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        line-height: 1.2;
+
+        @media $portrait-tablet {
+          font-size: 4.5rem;
+        }
+
+        @media $mobile {
+          font-size: 3.5rem;
+        }
+
+        @media $small-mobile {
+          font-size: 2.6rem;
+        }
+
+        span {
+          opacity: .15;
+        }
+      }
+
+      &--number {
+        display: inline-block;
+        border-bottom: 5px solid #385971;
+        margin-right: 50px;
+        position: relative;
+
+        @media $small-mobile {
+          margin-right: 20px;
+        }
+
+        span {
+          opacity: .6;
+        }
+
+        &:before {
+          content: '';
+          display: block;
+          height: 2px;
+          background: #385971;
+          opacity: .4;
+          position: absolute;
+          right: 100%; bottom: -5px;
+
+          @media $mobile {
+            display: none;
+          }
+        }
+      }
+
+      &--content {
+        position: relative;
+      }
+
+      &--icon {
+        position: absolute;
+        right: 100%; top: 0;
+        width: 125px;
+        text-align: center;
+      }
+
+      &.item-1 {
+        .item--number:before {
+          width: 155px;
+        }
+      }
+
+      &.item-2 {
+        .item--number:before {
+          width: 195px;
+        }
+      }
+
+      &.item-3 {
+        .item--number:before {
+          width: 250px;
+        }
+      }
+    }
+  }
+}

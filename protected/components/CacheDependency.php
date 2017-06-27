@@ -15,8 +15,6 @@ class CacheDependency
 
   private static $instance;
 
-  private static $dbDepanden;
-
   /**
    * @return CacheDependency
    */

@@ -20,7 +20,7 @@ class BaseMenuBuilder
   /**
    * @var integer
    */
-  private $cacheExpire = 900;
+  private $cacheExpire = 950;
 
   private $imagePath = '/f/product/';
 

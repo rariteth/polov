@@ -10,7 +10,7 @@ Yii::import('frontend.models.product.filter.components.*');
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
-
+Yii::import('frontend.components.CacheDependency');
 /**
  * Class Filter
  * @property string $filterKey
@@ -136,9 +136,9 @@ class Filter extends CComponent
   {
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
-    if( Yii::app()->cache->offsetExists($cacheId) )
+    if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
-      list($criteria, $itemAmounts, $this->elements, $amountTotal) = Yii::app()->cache->get($cacheId);
+      list($criteria, $itemAmounts, $this->elements, $amountTotal) = $cachedData;
     }
     else
     {
@@ -155,8 +155,8 @@ class Filter extends CComponent
           $this->elements,
           $amountTotal
         ],
-        900,
-        Utils::getDependency()
+        0,
+        CacheDependency::getInstance()->getFilterDependency()
       );
     }
 

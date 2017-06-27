@@ -134,7 +134,7 @@ class Filter extends CComponent
    */
   public function apply(CDbCriteria $actionCriteria)
   {
-    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria), $this->elements)));
+    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
     if( Yii::app()->cache->offsetExists($cacheId) )
     {

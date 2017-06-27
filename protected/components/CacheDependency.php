@@ -54,7 +54,7 @@ class CacheDependency
   {
     $criteria = new CDbCriteria();
     $criteria->compare('id', self::KEY_FILTER);
-    $command = Yii::app()->db->commandBuilder->createUpdateCommand(self::TABLE, ['last_modify' => time()], $criteria);
+    $command = Yii::app()->db->commandBuilder->createSqlCommand("UPDATE `".self::TABLE."` SET `last_modify` = '".date('Y-m-d H:i:s')."' WHERE `id` = ".Yii::app()->db->quoteValueWithType(self::KEY_FILTER, PDO::PARAM_STR));
     $command->execute();
   }
 }

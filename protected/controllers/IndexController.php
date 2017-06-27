@@ -27,15 +27,16 @@ class IndexController extends FController
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
 
-    $dataProvider = $this->createDataProvider();
+    $selection = $this->getSelection(true, 'selection');
+    $dataProvider = $this->createDataProvider($selection);
 
     $this->render('index', array(
       'banners' => $banners,
       'rotator' => $rotator,
       'news' => $news,
-      'selection' => $this->getSelection(),
+      'selection' => $selection,
       'dataProvider' => $dataProvider,
-      'resultSelectedUrl' => $this->createResultSelectedUrl($dataProvider, $this->getSelection())
+      'resultSelectedUrl' => $this->createResultSelectedUrl($dataProvider, $selection)
     ));
   }
 
@@ -53,11 +54,11 @@ class IndexController extends FController
     return $showcase;
   }
 
-  protected function createDataProvider()
+  protected function createDataProvider($selection)
   {
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', ProductSection::WINE_ID);
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, 'default', $this->getSelection(), true);
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, 'default', $selection, true);
     $productList->pagination = new FPagination();
     $productList->pagination->setPageSize(6);
 

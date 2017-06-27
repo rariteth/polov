@@ -9,9 +9,13 @@ class CacheDependency
 {
   const TABLE = '{{cache_dependency}}';
 
+  const KEY_FILTER = 'filter';
+
   protected $dependencyChain;
 
   private static $instance;
+
+  private static $dbDepanden;
 
   /**
    * @return CacheDependency
@@ -28,18 +32,15 @@ class CacheDependency
 
   public function __construct()
   {
-    $force = new CExpressionDependency("Yii::app()->request->getQuery('force', false) === false");
+    $this->dependencyChain = new CChainedCacheDependency();
 
-    $this->dependencyChain = new CChainedCacheDependency([$force]);
+    if( $force = Yii::app()->request->getQuery('force', false) )
+      $this->dependencyChain->getDependencies()->add(new CExpressionDependency('time()'));
   }
 
   public function getFilterDependency()
   {
-    $id = 'filter';
-
-    $dbDependency = new CDbCacheDependency('SELECT last_modify from '.self::TABLE.' WHERE id = '.Yii::app()->db->quoteValueWithType($id, PDO::PARAM_STR));
-
-    $this->dependencyChain->setDependencies([$dbDependency]);
+    $this->dependencyChain->getDependencies()->add(new CDbCacheDependency('SELECT last_modify from '.self::TABLE.' WHERE id = '.Yii::app()->db->quoteValueWithType(self::KEY_FILTER, PDO::PARAM_STR)));
 
     return $this->dependencyChain;
   }
@@ -47,5 +48,13 @@ class CacheDependency
   public function getDependency()
   {
     return $this->dependencyChain;
+  }
+
+  public function refreshFilterDependency()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('id', self::KEY_FILTER);
+    $command = Yii::app()->db->commandBuilder->createSqlCommand("UPDATE `".self::TABLE."` SET `last_modify` = '".date('Y-m-d H:i:s')."' WHERE `id` = ".Yii::app()->db->quoteValueWithType(self::KEY_FILTER, PDO::PARAM_STR));
+    $command->execute();
   }
 }

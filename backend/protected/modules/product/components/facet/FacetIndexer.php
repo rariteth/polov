@@ -10,6 +10,7 @@ Yii::import('backend.modules.product.components.facet.*');
 Yii::import('backend.modules.product.components.facet.extended.*');
 Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.CurrentTransaction');
+Yii::import('frontend.components.CacheDependency');
 Yii::import('backend.modules.product.models.BFacetedParameter');
 
 /**
@@ -56,6 +57,7 @@ class FacetIndexer extends CComponent
       $this->index($productIdList);
       $this->manyRecordInserter->save(true);
       $this->transaction->commitTransaction();
+      $this->refreshCacheDependency();
     }
     catch(Exception $e)
     {
@@ -89,6 +91,7 @@ class FacetIndexer extends CComponent
       $this->index($productIdList, $attributes);
       $this->manyRecordInserter->save(true);
       $this->transaction->commitTransaction();
+      $this->refreshCacheDependency();
     }
     catch(Exception $e)
     {
@@ -179,5 +182,10 @@ class FacetIndexer extends CComponent
 
       $this->manyRecordInserter->save();
     }
+  }
+
+  protected function refreshCacheDependency()
+  {
+    CacheDependency::getInstance()->refreshFilterDependency();
   }
 }

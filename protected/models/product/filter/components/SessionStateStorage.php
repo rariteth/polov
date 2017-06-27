@@ -15,7 +15,7 @@ class SessionStateStorage implements InterfaceStateStorage
 
   public function setFilterKey($filterKey)
   {
-    $this->filterKey;
+    $this->filterKey = $filterKey;
   }
 
   public function getState()

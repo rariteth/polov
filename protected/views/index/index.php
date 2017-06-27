@@ -4,6 +4,7 @@
  * @var array $_data_
  * @var Banner[] $banners
  * @var Banner $right
+ * @var Filter $selection
  */
 ?>
 <?php if( !empty($banners) ) {?>
@@ -41,7 +42,15 @@
   </div>
 <?php }?>
 
-<?php $this->renderPartial('_selection', $_data_);?>
+
+<?php if( !$selection->getState()->isEmpty() || !empty(Yii::app()->request->getPost('selection')) ) {?>
+  <?php $this->renderPartial('_selection', $_data_);?>
+<?php } else {?>
+  <?php if( $this->beginCache('index/selection', ['dependency' => CacheDependency::getInstance()->getFilterDependency()]) ) { ?>
+    <?php $this->renderPartial('_selection', $_data_);?>
+    <?php $this->endCache() ?>
+  <?php }?>
+<?php }?>
 
 <?php echo $this->textBlockRegister('Текст на главной после ротатора', '') ?>
 
@@ -55,7 +64,7 @@
   </section>
 <?php }?>
 
-<?php if($this->beginCache('index/showcase', array('duration' => 300, 'dependency' => Utils::getDependency()))) { ?>
+<?php if( $this->beginCache('index/showcase', array('duration' => 300, 'dependency' => Utils::getDependency()))) { ?>
   <?php if( $this->getShowCase()->isNotEmpty() ) {?>
     <div class="wrapper text-center">
       <div class="h1 thin m15">Хиты <span class="bb">продаж</span></div>

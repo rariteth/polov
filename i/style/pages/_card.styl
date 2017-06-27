@@ -78,6 +78,12 @@
     font-weight: $light;
     line-height: 1.2;
 
+    @media $landscape-mobile {
+      @media $not-small-mobile {
+        margin: 20px;
+      }
+    }
+
     @media $small-mobile {
       width: 100%;
       text-align: center;

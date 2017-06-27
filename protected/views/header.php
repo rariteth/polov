@@ -51,6 +51,7 @@
 
         <div class="header--row flex-group justify header--address-row">
           <a href="#callback-popup" class="header--callback-link js-overlay">Обратный звонок</a>
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'blog'])?>" class="header--blog-link not-mobile">Блог</a>
           <?php /* <a href="<?php echo $this->createUrl('contact/index');?>" class="header--contact-link">Адреса магазинов</a> */ ?>
         </div>
 
@@ -68,24 +69,18 @@
 
       </div>
 
-        <div class="header--col only-desktop">
-          <div class="header--row">
-            <a href="<?php echo $this->createUrl('info/index', ['url' => 'blog'])?>" class="header--blog-link">Блог</a>
-          </div>
-          <div class="header--row">&nbsp;</div>
-        </div>
-
-      <div class="header--col only-desktop">
-        <div class="header--row">
-          <a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy'])?>" class="header--howto-link">Как купить?</a>
-        </div>
-        <div class="header--row">&nbsp;</div>
-      </div>
-
       <div class="header--col not-mobile">
-        <div class="header--row only-desktop">
-          <a href="<?php echo $this->createUrl('info/index', ['url' => 'clients'])?>" class="header--clients-link">Покупателям</a>
-      </div>
+        <div class="header--row only-desktop has-dropdown">
+          <a class="header--howto-link">Покупателям</a>
+          <ul class="dropdown">
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'about'])?>" class="header--about-link">О компании</a>
+            </li>
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy'])?>" class="header--clients-link">Как купить?</a>
+            </li>
+          </ul>
+        </div>
 
         <div class="header--row">
           <?php if( Yii::app()->user->isGuest ) { ?>

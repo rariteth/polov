@@ -5,8 +5,7 @@
  */
 ?>
 <nav class="header--menu only-desktop">
-  <?php if( isset($_GET['newmenu']) ) $this->renderPartial('/menu/_structure_menu', $_data_);?>
-  <?php if( !isset($_GET['newmenu']) ) $this->renderPartial('/menu/_temporary_menu', $_data_);?>
+  <?php $this->renderPartial('/menu/_structure_menu', $_data_);?>
 </nav>
 
   <div class="mobile-menu not-desktop" id="mobile-menu">

@@ -22,7 +22,7 @@ class HeatUpCacheCommand extends LoggingCommand
 
   private function getPage($host, $url)
   {
-    $fullUrl = $host.$url;
+    $fullUrl = $host.$url.'?heatUp=true';
     $begin = microtime(true);
     $code = $this->getResponseCode($fullUrl);
     $time = microtime(true) - $begin;

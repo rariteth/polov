@@ -14,6 +14,7 @@
  * @property MenuItem[] $items
  */
 Yii::import('frontend.models.menu.facade.MenuElement');
+
 /**
  * Class Menu
  */

@@ -42,7 +42,6 @@
   </div>
 <?php }?>
 
-
 <?php if( !$selection->getState()->isEmpty() || !empty(Yii::app()->request->getPost('selection')) ) {?>
   <?php $this->renderPartial('_selection', $_data_);?>
 <?php } else {?>

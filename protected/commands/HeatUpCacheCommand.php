@@ -8,7 +8,7 @@
 Yii::import('frontend.share.helpers.Utils');
 Yii::import('frontend.share.components.dao.DaoCommon');
 
-class CacheHeaterCommand extends LoggingCommand
+class HeatUpCacheCommand extends LoggingCommand
 {
   public function actionIndex($host = '')
   {

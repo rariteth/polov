@@ -12,6 +12,8 @@
  */
 class IndexController extends FController
 {
+  private $resultSearchUrl;
+
   public function behaviors()
   {
     return array_merge(
@@ -36,7 +38,6 @@ class IndexController extends FController
       'news' => $news,
       'selection' => $selection,
       'dataProvider' => $dataProvider,
-      'resultSelectedUrl' => $this->createResultSelectedUrl($dataProvider, $selection)
     ));
   }
 
@@ -52,6 +53,16 @@ class IndexController extends FController
     $showcase->createTabByCondition('Сухие красные вина до 5 000 руб.', 't.discount', 1);
 
     return $showcase;
+  }
+
+  public function getResultSearchUrl(FActiveDataProvider $dataProvider, Filter $selection)
+  {
+    if( is_null($this->resultSearchUrl) )
+    {
+      $this->resultSearchUrl = $this->createResultSelectedUrl($dataProvider, $selection);
+    }
+
+    return $this->resultSearchUrl;
   }
 
   protected function createDataProvider($selection)

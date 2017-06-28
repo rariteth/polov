@@ -3,7 +3,6 @@
  * @var IndexController $this
  * @var Filter $selection
  * @var FActiveDataProvider $dataProvider
- * @var string $resultSelectedUrl
  * @var Product $product
  */
 ?>

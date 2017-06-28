@@ -3,7 +3,6 @@
  * @var IndexController $this
  * @var Filter $selection
  * @var FActiveDataProvider $dataProvider
- * @var string $resultSelectedUrl
  * @var Product $product
  * @var array $_data_
  */
@@ -82,7 +81,7 @@
 
         <div class="selection-form--submit">
           <button type="button" class="select-btn" id="js-show-result">Подобрать</button>
-          <a href="<?php echo $resultSelectedUrl;?>#filters" class="selection-form--more">Больше фильтров</a>
+          <a href="<?php echo $this->getResultSearchUrl($dataProvider, $selection);?>#filters" class="selection-form--more">Больше фильтров</a>
         </div>
       <?php echo $selection->render->end()?>
     </div>
@@ -106,7 +105,7 @@
     ?>
 
     <div class="text-center" id="url-block">
-      <a href="<?php echo $resultSelectedUrl;?>" class="btn h50btn p15btn beige-bordered-btn s18 light">Посмотреть все</a>
+      <a href="<?php echo $this->getResultSearchUrl($dataProvider, $selection);?>" class="btn h50btn p15btn beige-bordered-btn s18 light">Посмотреть все</a>
     </div>
   </div>
 </section>

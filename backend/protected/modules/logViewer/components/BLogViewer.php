@@ -2,54 +2,48 @@
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2016 Shogo
+ * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.share.helpers.ImportHelper');
-
-class BBaseLogViewController extends BController
+class BLogViewer
 {
-  public $enabled = false;
+  protected $logDir;
 
-  public $name = '';
+  protected $logFileName;
 
-  public $logDirPath = 'protected/runtime';
+  protected $limit = 200;
 
-  public $logFileName = 'application.log';
-
-  public $showBy = 200;
-
-  public function actionIndex()
+  public function __construct($settings)
   {
-    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDirPath).$this->logFileName;
+    $this->limit = Arr::get($settings, 'limit');
+    $this->logDir = Arr::get($settings, 'path');
+    $this->logFileName = Arr::get($settings, 'file');
+  }
+
+  public function getLog()
+  {
+    $dataLog = "Нет данных";
+    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDir).$this->logFileName;
 
     if( file_exists($logPath) )
     {
       $log = $this->formatLog(file($logPath));
-
-      $log = array_slice(array_reverse($log), 0, $this->showBy);
+      $log = array_slice(array_reverse($log), 0, $this->limit);
 
       $dataLog = implode('', $log);
     }
-    else
-    {
-      $dataLog = "Нет данных";
-    }
 
-    Yii::app()->user->setReturnUrl($this->createUrl('//'.$this->route));
-    $this->render('index', array('dataLog' => $dataLog));
+    return $dataLog;
   }
 
-  public function actionClear()
+  public function removeLog()
   {
-    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDirPath).$this->logFileName;
+    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDir).$this->logFileName;
 
     if( file_exists($logPath) )
     {
       unlink($logPath);
     }
-
-    Yii::app()->request->redirect(Yii::app()->user->returnUrl);
   }
 
   protected function formatLog($log)

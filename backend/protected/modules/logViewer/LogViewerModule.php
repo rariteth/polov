@@ -7,7 +7,7 @@
  */
 class LogViewerModule extends BModule
 {
-  public $defaultController = 'BFrontendApplicationLog';
+  public $defaultController = 'BLogView';
 
   public $name = 'Просмотр логов';
 

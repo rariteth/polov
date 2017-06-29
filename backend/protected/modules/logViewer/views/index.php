@@ -1,14 +1,18 @@
 <?php
 /**
- * @var BBaseLogViewController $this
+ * @var BLogViewController $this
+ * @var array $navigation
+ * @var string $dataLog
+ * @var string $index
  */
 ?>
-<?php Yii::app()->breadcrumbs->show();?>
+<?php Yii::app()->controller->widget('bootstrap.widgets.TbMenu', $navigation)?>
+
 <div style="text-align: right; margin-right: 15px;" class="m10">
   <?php
   $this->widget('BButton', [
     'label' => 'Очистить',
-    'url' => $this->createUrl('clear'),
+    'url' => $this->createUrl('clear', ['index' => $index]),
     'htmlOptions' => ['onclick' => "if( !confirm('Вы действительно хотите очистить лог \"".CHtml::encode($this->name)."\"') ) return false;"]
   ]);
   ?>

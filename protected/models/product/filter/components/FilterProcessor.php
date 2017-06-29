@@ -150,8 +150,17 @@ class FilterProcessor extends CComponent
 
   protected function calcSelectedElementAndUnselectedItem($elementId, $itemId, $currentItemIdList)
   {
-    $notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
-    //$notCountedIds = $this->getMergedMaskUnselected($elementId, $itemId, $currentItemIdList);
+    // Возможны проблемы (этот блок закоментировать)
+    if( $this->elements[$elementId]->isMultiple() )
+    {
+      $notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
+    }
+    else
+    {
+      $notCountedIds = $this->getMergedMaskUnselected($elementId, $itemId, $currentItemIdList);
+    }
+    // этот раскоментировать
+    //$notCountedIds = $this->getMergedMask($elementId, $itemId, $currentItemIdList);
 
     if( $notCountedIds !== null )
     {

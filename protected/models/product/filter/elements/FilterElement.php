@@ -158,32 +158,22 @@ abstract class FilterElement extends CComponent
     });
   }
 
-  public function buildItems($items)
+  /**
+   * @param array $items
+   * @param FilterState $state
+   */
+  public function buildItems($items, $state)
   {
     $this->clear();
 
     foreach($items as $itemId => $amount)
     {
-      $this->items[$itemId] = Yii::createComponent(
-        array(
-          'id' => $itemId,
-          'class' => $this->itemClass,
-          'parent' => $this,
-          'amount' => $amount,
-          'popularPosition' => Arr::get($this->itemPositionList, $itemId)
-        )
-      );
+      $this->items[$itemId] = $this->createItem($itemId, $amount);
     }
 
-    $this->items = $this->sortItems($this->items);
-  }
+    $this->setSelected($state);
 
-  /**
-   * @param FilterState $state
-   */
-  public function setSelected(FilterState $state)
-  {
-    $this->selected = $state->isSelected($this->id) ? $state->offsetGet($this->id) : array();
+    $this->items = $this->sortItems($this->items);
   }
 
   /**
@@ -310,6 +300,34 @@ abstract class FilterElement extends CComponent
       throw new RuntimeException('Ошибка. Не известый тип сортировки');
 
     $this->sortingType = $sortingType;
+  }
+
+  /**
+   * @param FilterState $state
+   */
+  protected function setSelected(FilterState $state)
+  {
+    $this->selected = $state->isSelected($this->id) ? $state->offsetGet($this->id) : [];
+  }
+
+  /**
+   * @param $itemId
+   * @param int $amount
+   *
+   * @return FilterElementItem
+   */
+  protected function createItem($itemId, $amount = 0)
+  {
+    /**
+     * @var $item FilterElementItem
+     */
+    $item = new $this->itemClass;
+    $item->id = $itemId;
+    $item->setParent($this);
+    $item->setAmount($amount);
+    $item->setPopularPosition(Arr::get($this->itemPositionList, $itemId));
+
+    return $item;
   }
 
   protected function sortItems($items)

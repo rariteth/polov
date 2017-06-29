@@ -9,31 +9,44 @@
 
 class FilterElementParameter extends FilterElementCheckbox
 {
-  public $itemClass = 'FilterElementVariant';
-
   /**
    * @var ProductParameterVariant[]
    */
-  public $variants;
+  protected $variants;
 
-  public function init(Filter $parent)
+  /**
+   * @param ProductParameterVariant[] $variants
+   */
+  public function setVariants($variants = [])
   {
-    $this->itemLabels = CHtml::listData($this->variants, 'id', 'name');
-    parent::init($parent);
+    $this->variants = [];
+    $this->itemLabels = [];
+
+    foreach($variants as $variant)
+    {
+      $this->variants[$variant->id] = $variant;
+      $this->itemLabels[$variant->id] = $variant->name;
+    }
   }
 
-  public function buildItems($items)
+  /**
+   * @param $itemId
+   * @param int $amount
+   *
+   * @return FilterElementItem
+   */
+  protected function createItem($itemId, $amount = 0)
   {
-    parent::buildItems($items);
+    $item = new FilterElementVariant;
+    $item->id = $itemId;
+    $item->setParent($this);
+    $item->setAmount($amount);
 
-    foreach($this->variants as $variant)
-    {
-      if( isset($this->items[$variant->id]) )
-      {
-        $this->items[$variant->id]->notice = $variant->notice;
-        $this->items[$variant->id]->setPopularPosition($variant->position);
-        $this->items[$variant->id]->setHint($variant->hint);
-      }
-    }
+    $variant = $this->variants[$itemId];
+    $item->setPopularPosition($variant->position);
+    $item->notice = $variant->notice;
+    $item->setHint($variant->hint);
+
+    return $item;
   }
 }

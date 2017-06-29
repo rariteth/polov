@@ -333,8 +333,7 @@ class Filter extends CComponent
     foreach($this->elements as $element)
     {
       $availableValues = Arr::get($itemAmounts, $element->id, array());
-      $element->buildItems($availableValues);
-      $element->setSelected($this->state);
+      $element->buildItems($availableValues, $this->state);
     }
   }
 

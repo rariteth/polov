@@ -7,31 +7,45 @@
  */
 class FilterElementUrlParameter extends FilterElementUrl
 {
-  public $itemClass = 'FilterElementItemUrlParameter';
-
   /**
    * @var ProductParameterVariant[]
    */
-  public $variants;
+  protected $variants;
 
-  public function setItemLabels($variants = [])
+  /**
+   * @param ProductParameterVariant[] $variants
+   */
+  public function setVariants($variants = [])
   {
-    $this->variants = $variants;
-    $this->itemLabels = CHtml::listData($this->variants, 'id', 'name');
-  }
+    $this->variants = [];
+    $this->itemLabels = [];
 
-  public function buildItems($items)
-  {
-    parent::buildItems($items);
-
-    foreach($this->variants as $variant)
+    foreach($variants as $variant)
     {
-      if( isset($this->items[$variant->id]) )
-      {
-        $this->items[$variant->id]->notice = $variant->notice;
-        $this->items[$variant->id]->setPopularPosition($variant->position);
-        $this->items[$variant->id]->setHint($variant->hint);
-      }
+      $this->variants[$variant->id] = $variant;
+      $this->itemLabels[$variant->id] = $variant->name;
     }
   }
+
+  /**
+   * @param $itemId
+   * @param int $amount
+   *
+   * @return FilterElementItem
+   */
+  protected function createItem($itemId, $amount = 0)
+  {
+    $item = new FilterElementItemUrlParameter;
+    $item->id = $itemId;
+    $item->setParent($this);
+    $item->setAmount($amount);
+
+    $variant = $this->variants[$itemId];
+    $item->setPopularPosition($variant->position);
+    $item->notice = $variant->notice;
+    $item->setHint($variant->hint);
+
+    return $item;
+  }
+
 }

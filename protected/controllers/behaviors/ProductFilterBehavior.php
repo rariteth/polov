@@ -169,7 +169,7 @@ class ProductFilterBehavior extends SBehavior
         $parameterFilter->key = $parameter->key;
         $parameterFilter->label = $parameter->name;
         $parameterFilter->position = $parameter->selection_position;
-        $parameterFilter->setItemLabels($parameter->variants);
+        $parameterFilter->setVariants($parameter->variants);
         $parameterFilter->setShowPopular($parameter->show_popular);
         $parameterFilter->notice = $parameter->notice;
 

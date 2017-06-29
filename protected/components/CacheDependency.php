@@ -13,6 +13,8 @@ class CacheDependency
 
   protected $dependencyChain;
 
+  protected $dependencyChainFilter;
+
   private static $instance;
 
   /**
@@ -38,9 +40,14 @@ class CacheDependency
 
   public function getFilterDependency()
   {
-    $this->dependencyChain->getDependencies()->add(new CDbCacheDependency('SELECT last_modify from '.self::TABLE.' WHERE id = '.Yii::app()->db->quoteValueWithType(self::KEY_FILTER, PDO::PARAM_STR)));
+    if( is_null($this->dependencyChainFilter) )
+    {
+      $dependencies = $this->dependencyChain->getDependencies();
+      $dependencies[] = new CDbCacheDependency('SELECT last_modify from '.self::TABLE.' WHERE id = '.Yii::app()->db->quoteValueWithType(self::KEY_FILTER, PDO::PARAM_STR));
+      $this->dependencyChainFilter = new CChainedCacheDependency($dependencies);
+    }
 
-    return $this->dependencyChain;
+    return $this->dependencyChainFilter;
   }
 
   public function getDependency()

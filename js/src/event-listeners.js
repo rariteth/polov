@@ -91,6 +91,18 @@ if( argilla.event ) {
     }
   });
 
+  argilla.event.attachEventHandler('show.popup', function(data) {
+    if( data.selector === 'popup-requestProductbasket' ) {
+      tagManager.showProductRequest();
+    }
+  });
+
+  argilla.event.attachEventHandler('response.success', function(data) {
+    if( data.form === 'RequestProduct' ) {
+      tagManager.submitProductRequest();
+    }
+  });
+
   //favorite
   argilla.event.attachEventHandler('collection.add', function(data) {
     if( data.collection == 'favorite' ) {

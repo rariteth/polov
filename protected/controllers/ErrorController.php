@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
- *
  * @property string $errorCode
  * @property string $errorMessage
  */
@@ -80,8 +79,8 @@ class ErrorController extends FController
   {
     if( !empty(Yii::app()->errorHandler->error) )
     {
-      $this->error        = Yii::app()->errorHandler->error;
-      $this->errorCode    = Yii::app()->errorHandler->error['code'];
+      $this->error = Yii::app()->errorHandler->error;
+      $this->errorCode = Yii::app()->errorHandler->error['code'];
       $this->errorMessage = Yii::app()->errorHandler->error['message'];
     }
   }
@@ -101,6 +100,9 @@ class ErrorController extends FController
 
     if( $this->error['type'] == 'ErrorFilterException' )
     {
+      if( Yii::app()->request instanceof FilterHttpRequest )
+        return;
+
       $returnUrl = Yii::app()->user->returnUrl;
       Yii::app()->session[FilterState::COMMON_SESSION_KEY] = null;
       Yii::app()->request->redirect($returnUrl);

@@ -120,6 +120,16 @@ tagManager.submitCallback = function() {
   //argilla.message('Отправил заявку на обратный звонок');
 };
 
+tagManager.showProductRequest = function() {
+  this.getYa().reachGoal('OpenBuy');
+  this.getGa('send', 'event', 'Заказ товара не в наличии', 'Открыл');
+};
+
+tagManager.submitProductRequest = function() {
+  this.getYa().reachGoal('SendBuy');
+  this.getGa('send', 'event', 'Заказ товара не в наличии', 'Отправил');
+};
+
 tagManager.addToFavorite = function() {
   this.getYa().reachGoal('ClickFavorites');
   //argilla.message('Добавил товар в избранное');

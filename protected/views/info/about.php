@@ -110,7 +110,7 @@
       <div class="infographic">
         <div class="infographic--left">
           Мы<br> не продаем<br> алкоголь.<br> <span class="bb">Мы продаем<br> сервис.</span><br>
-          Наши момелье<br> помогут вам<br> разобраться<br> в винном<br> многообразии.
+          Наши сомелье<br> помогут вам<br> разобраться<br> в винном<br> многообразии.
         </div>
         <div class="infographic--right">
           <div class="item item-1">

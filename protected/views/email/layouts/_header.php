@@ -24,7 +24,7 @@
         </a>
       </td>
       <td style="vertical-align:middle;text-align:right;">
-        <img src="/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
+        <img src="<?php echo $host?>/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
         <?php foreach($phones as $phone) {?>
           <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;"><?php echo $phone->value?> <?php echo $phone->description?></a><br />
         <?php }?>
@@ -33,7 +33,7 @@
         <table>
           <tr>
             <td style="width: 100%">
-              <img src="/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
+              <img src="<?php echo $host?>/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
             </td>
             <td style="white-space: nowrap;">
               <?php if( $workTime = ViewHelper::contact()->notice ) {?>

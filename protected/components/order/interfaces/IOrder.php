@@ -109,4 +109,18 @@ interface IOrder
    * @param IStatus $status
    */
   public function setStatus($status);
+
+  /**
+   * Произвольное занчение
+   * @param string $field
+   * @param array|string $value
+   */
+  public function setCustomField($field, $value);
+
+  /**
+   * Возвращает поле $field
+   * @param string $field
+   * @return string|array
+   */
+  public function getCustomField($field);
 }

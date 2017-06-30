@@ -15,15 +15,17 @@ class ActivizmFactory
 {
   /**
    * @param array $response
+   *
    * @return Buyer
    */
   public static function createBuyer($response)
   {
     $data = [
-      'name' => $response['clientLastName']. ' ' . $response['clientPatronymicName']. ' ' . $response['clientFirstName'],
+      'name' => $response['clientLastName'].' '.$response['clientPatronymicName'].' '.$response['clientFirstName'],
       'email' => $response['clientEmail'],
       'phone' => $response['clientPhone'],
     ];
+
     return Buyer::createFromArray($data);
   }
 
@@ -40,6 +42,7 @@ class ActivizmFactory
       'address' => $response['address'],
       'sum' => 0,
     ];
+
     return Delivery::createFromArray($data);
   }
 
@@ -73,20 +76,23 @@ class ActivizmFactory
   {
     $buyer = static::createBuyer($response);
     $delivery = static::createDelivery($response);
-    $products = array_map(function($item){
+    $products = array_map(function ($item)
+    {
       return static::createProduct($item);
     }, $response['orderItems']);
 
-    $commentVariants = array_reduce($response['orderItems'], function($comment, $item){
-      if(isset($item['variant']))
-        $comment.= "{$item['title']}(#{$item['xmlOfferId']}) - {$item['variant']}" . PHP_EOL;
+    $commentVariants = array_reduce($response['orderItems'], function ($comment, $item)
+    {
+      if( isset($item['variant']) )
+        $comment .= "{$item['title']}(#{$item['xmlOfferId']}) - {$item['variant']}".PHP_EOL;
+
       return $comment;
     }, '');
 
-    $comment = 'Заказ от партнера: ' . PHP_EOL . "Activizm  id: {$response['orderNumber']} " . PHP_EOL . '---------' . PHP_EOL;
-    $comment .= 'Комментарий покупателя:' . PHP_EOL . $response['orderNotes'] . PHP_EOL . '---------' . PHP_EOL;
-    if(!empty($commentVariants))
-      $comment .= 'Варианты товаров: ' . PHP_EOL . $commentVariants;
+    $comment = 'Заказ от партнера: '.PHP_EOL."Activizm  id: {$response['orderNumber']} ".PHP_EOL.'---------'.PHP_EOL;
+    $comment .= 'Комментарий покупателя:'.PHP_EOL.$response['orderNotes'].PHP_EOL.'---------'.PHP_EOL;
+    if( !empty($commentVariants) )
+      $comment .= 'Варианты товаров: '.PHP_EOL.$commentVariants;
 
     $data = [
       'buyer' => $buyer,
@@ -100,6 +106,7 @@ class ActivizmFactory
     $order->calcSum();
     $order->setExternal('activizm', $response['orderNumber']);
     $order->getStatus()->setStatusExport('waiting');
+
     return $order;
   }
 
@@ -109,6 +116,7 @@ class ActivizmFactory
     $command->from('{{product}} AS product');
     $command->where('product.dump = 1 AND product.id = :id', [':id' => $productId]);
     $product = $command->queryRow();
+
     return empty($product) ? null : $product;
   }
 
@@ -118,6 +126,7 @@ class ActivizmFactory
     $command->from('{{product_offer}} AS offer');
     $command->where('offer.dump = 1 AND offer.product_id = :id', [':id' => $productId]);
     $offers = $command->queryAll();
+
     return empty($offers) ? null : current($offers);
   }
 }

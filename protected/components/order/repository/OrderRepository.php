@@ -69,6 +69,7 @@ class OrderRepository implements IOrderRepository
     $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $orderData['date_create']));
     $order->setManagerComment($orderData['order_comment']);
     $order->setComment($orderData['comment']);
+    $order->setCustomFields(json_decode($orderData['custom_fields'], true));
 
     $statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'id');
     $status = new Status();

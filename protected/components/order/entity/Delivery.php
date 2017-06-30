@@ -47,7 +47,7 @@ class Delivery implements IDelivery
   /**
    * @param string $typeId
    *
-*@return Delivery
+   * @return Delivery
    */
   public function setTypeId($typeId)
   {
@@ -91,7 +91,7 @@ class Delivery implements IDelivery
    */
   public function setSum($sum)
   {
-    $this->sum = (float) $sum;
+    $this->sum = (float)$sum;
 
     return $this;
   }

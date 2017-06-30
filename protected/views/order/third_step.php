@@ -11,8 +11,6 @@
     <section class="basket--content">
       <div class="basket--header">
         <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
-
-        
       </div>
     </section>
   </div>

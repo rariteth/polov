@@ -12,17 +12,7 @@
       <div class="basket--header">
         <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
 
-        <ul class="basket--steps">
-          <li>
-            <span>Шаг 1: Выбор товара</span>
-          </li>
-          <li>
-            <span>Шаг 2: Оформление заявки</span>
-          </li>
-          <li class="active">
-            <span>Заявка оформлена</span>
-          </li>
-        </ul>
+        
       </div>
     </section>
   </div>

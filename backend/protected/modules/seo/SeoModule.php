@@ -52,6 +52,11 @@ class SeoModule extends BModule
         'menu' => array('BSitemap', 'BSitemapExclusion'),
         'itemOptions' => array('class' => 'sitemap')
       ),
+      'BRobots' => array(
+        'label' => 'Robots.txt',
+        'menu' => array('BRobots',),
+        'itemOptions' => array('class' => 'robots')
+      ),
     );
   }
 }

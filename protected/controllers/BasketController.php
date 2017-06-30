@@ -33,7 +33,7 @@ class BasketController extends FController
     {
       $orderFactory = new \argilla\order\factory\BasketOrderFactory();
       $order = $orderFactory->createFastOrder($form->model, $fastOrderBasket);
-      $this->changeExternalOrderType($order);
+      $this->extendOrderData($order);
 
       $repository = new \argilla\order\repository\OrderRepository();
       $repository->createOrder($order);
@@ -64,6 +64,7 @@ class BasketController extends FController
     {
       $orderFactory = new \argilla\order\factory\BasketOrderFactory();
       $order = $orderFactory->createRequestProduct($form->model, $basket);
+      $this->extendOrderData($order);
 
       $repository = new \argilla\order\repository\OrderRepository();
       $repository->createOrder($order);
@@ -193,8 +194,13 @@ class BasketController extends FController
       $this->renderPartial('/panel/panel');
   }
 
-  private function changeExternalOrderType(\argilla\order\domains\Order $order)
+  private function extendOrderData(\argilla\order\domains\Order $order)
   {
+    if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
+    {
+      $order->setCustomField('roistat', $roistatCookie->value);
+    }
+
     if( $actionpayCookie = Yii::app()->request->cookies['actionpay'] )
     {
       $order->setExternal('actionpay', $actionpayCookie->value);

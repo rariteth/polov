@@ -136,11 +136,16 @@ class OrderController extends FController
     $orderFactory = new \argilla\order\factory\BasketOrderFactory();
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
-    if(!empty(Yii::app()->user->getId()))
+    if( !empty(Yii::app()->user->getId()) )
       $order->getBuyer()->setId(Yii::app()->user->getId());
 
-    if(Yii::app()->user->isCallcenterOperator())
+    if( Yii::app()->user->isCallcenterOperator() )
       $order->setOperatorId(Yii::app()->user->getId());
+
+    if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
+    {
+      $order->setCustomField('roistat', $roistatCookie->value);
+    }
 
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
@@ -160,7 +165,7 @@ class OrderController extends FController
 
   private function getSuccessUrl(\argilla\order\domains\Order $order)
   {
-    if(!empty($order->getPayment()) && $order->getPayment()->isEPay())
+    if( !empty($order->getPayment()) && $order->getPayment()->isEPay() )
     {
       //return (new AssistSystem($order->getId()))->renderWidget(true);
     }

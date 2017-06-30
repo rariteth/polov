@@ -14,7 +14,7 @@ use argilla\order\domains\Delivery;
 use argilla\order\domains\Product;
 use argilla\order\domains\Payment;
 
-use ViewHelper, Callback, Arr;
+use Yii, ViewHelper, Callback, Arr;
 
 class RetailCrmDataManager
 {
@@ -40,6 +40,11 @@ class RetailCrmDataManager
     $data['email'] = (!empty($callback->email) ? $callback->email : '');
     $data['customerComment'] = (!empty($callback->time) ? 'Просьба перезвонить в '.$callback->time.'.' : '').' '.$callback->content;
     $data['items'] = [];
+
+    if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
+    {
+      $data['customFields']['roistat'] = $roistatCookie->value;
+    }
 
     return $data;
   }
@@ -70,6 +75,9 @@ class RetailCrmDataManager
       $data['delivery']['address']['text'] = $order->getDelivery()->getAddress();
       $data['paymentType'] = $this->getPaymentCode($order);
     }
+
+    if( $roistatId = $order->getCustomField('roistat') )
+      $data['customFields']['roistat'] = $roistatId;
 
     $data['items'] = $this->getProductsData($order->getProducts());
 

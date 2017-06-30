@@ -47,9 +47,7 @@ Yii::import('frontend.share.helpers.VinoHelper');
           <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getPrice())?> руб.</div>
         </td>
         <td style="border-top: 2px solid #eee; font-size: 18px; text-align: center;">
-          <?php if ( isset($product->count) ) {?>
-            <?php echo $product->count?>
-          <?php }?>
+            <?php echo $product->getCount()?>
         </td>
         <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
           <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>

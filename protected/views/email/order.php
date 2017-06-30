@@ -25,18 +25,19 @@
         Благодарим Вас за заказ<br>
         <a href="<?php echo $host?>" target="_blank" style="color: #757575">в интернет-магазине Kupimvamvino</a>!<br>
         Ваш заказ принят в обработку.<br>
-        При заказе срочной доставки дождитесь SMS-уведомления
       </div>
     </td>
     <td style="background: #e3d9c8; padding: 27px 30px 17px; text-align: center;">
       <div style="font-size: 18px; line-height: 1.2">Номер Вашего заказа</div>
       <div style="font-size: 32px; line-height: 1.5; font-weight: bold; margin-bottom: 5px"><?php echo $order->getId()?></div>
+      <?php /*
       <div style="text-align: left">
         <div style="margin-bottom: 7px">
           <a href="" target="_blank" style="color: #4f4f4f"><img src="<?php echo $host?>/i/email/cart-icon.png" style="margin-right: 15px; vertical-align: middle;" /> Отслеживать заказ</a>
         </div>
         <a href="" target="_blank" style="color: #4f4f4f"><img src="<?php echo $host?>/i/email/cancel-icon.png" style="margin-right: 15px; vertical-align: middle;" />Аннулировать заказ</a>
       </div>
+      */?>
     </td>
   </tr>
 </table>

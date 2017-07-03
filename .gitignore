@@ -27,3 +27,5 @@
 /vendor
 ngrok
 /.well-known
+
+/robots.txt

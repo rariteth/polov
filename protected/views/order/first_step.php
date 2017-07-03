@@ -78,7 +78,7 @@
 
     <div class="basket-aside-wrapper js-basket-aside">
       <aside class="basket--aside">
-        <div class="basket-aside--caption">Ваша заявки</div>
+        <div class="basket-aside--caption">Ваша заявка</div>
 
         <?php if( $sumWithoutDiscount = WineHelper::getBasketSumWithoutDiscount() ) {?>
           <table class="basket-aside--table">

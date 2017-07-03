@@ -2,7 +2,6 @@
 /**
  * @author Dmitriy Ostashev <ostashev@shogo.ru>
  */
-$a = 0;
 ?>
 
 <div style="text-align: center; padding: 30px 0 60px">

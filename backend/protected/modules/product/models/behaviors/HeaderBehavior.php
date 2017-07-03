@@ -15,7 +15,7 @@ Yii::import('frontend.share.components.dao.DaoSeo');
  * @property CActiveRecord $owner
  * @property string $seoHeader
  */
-class HeaderBehavior extends SBehavior
+class HeaderBehavior extends SActiveRecordBehavior
 {
   /**
    * @var string название парамета
@@ -29,6 +29,10 @@ class HeaderBehavior extends SBehavior
 
   private $daoSeo;
 
+  private $seoHeader;
+
+  private $seoTemplate;
+
   public function init()
   {
     parent::init();
@@ -40,12 +44,34 @@ class HeaderBehavior extends SBehavior
 
   protected function getSeoHeader()
   {
+    if( $this->owner->isNewRecord )
+      return '';
+
     $headerData = $this->getDaoSeo()->getHeaderByAttributes(['parameter' => $this->getParameter(), 'value' => $this->getValue()], true);
 
     return Arr::get($headerData, 'header');
   }
 
+  public function afterSave($event)
+  {
+    if( $this->seoHeader )
+      $this->saveSeoHeader($this->seoHeader);
+
+    if( $this->seoTemplate )
+      $this->saveSeoTemplate($this->seoTemplate);
+  }
+
   protected function setSeoHeader($seoHeader)
+  {
+    $this->seoHeader = $seoHeader;
+  }
+
+  protected function setSeoTemplate($seoTemplate)
+  {
+    $this->seoTemplate = $seoTemplate;
+  }
+
+  protected function saveSeoHeader($seoHeader)
   {
     $parameter = $this->getParameter();
     $value = $this->getValue();
@@ -59,14 +85,7 @@ class HeaderBehavior extends SBehavior
     $this->getDaoSeo()->insertUpdateHeader($parameter, $value, $data);
   }
 
-  protected function getSeoTemplate()
-  {
-    $headerData = $this->getDaoSeo()->getHeaderByAttributes(['parameter' => $this->getParameter(), 'value' => $this->getValue()], true);
-
-    return Arr::get($headerData, 'template');
-  }
-
-  protected function setSeoTemplate($seoTemplate)
+  protected function saveSeoTemplate($seoTemplate)
   {
     $parameter = $this->getParameter();
     $value = $this->getValue();
@@ -76,6 +95,14 @@ class HeaderBehavior extends SBehavior
       'header' => $seoHeader,
       'template' => $seoTemplate
     ]);
+  }
+
+
+  protected function getSeoTemplate()
+  {
+    $headerData = $this->getDaoSeo()->getHeaderByAttributes(['parameter' => $this->getParameter(), 'value' => $this->getValue()], true);
+
+    return Arr::get($headerData, 'template');
   }
 
   private function getParameter()

@@ -71,9 +71,9 @@ class FacetAliasBehavior extends SBehavior
     $validator = new CSafeValidator();
     $validator->attributes = ['facetAlias', 'paramAlias', 'facetPosition'];
     $this->owner->validatorList->add($validator);
-    if( $this->owner->hasEvent('onAfterValidate') )
+    if( $this->owner->hasEvent('onAfterSave') )
     {
-      $this->owner->attachEventHandler('onAfterValidate', function(CEvent $event) {
+      $this->owner->attachEventHandler('onAfterSave', function(CEvent $event) {
         if( $event->sender instanceof BProductParamName )
         {
           if( !is_null($this->paramAlias) )
@@ -107,6 +107,9 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getFacetAlias()
   {
+    if( $this->owner->isNewRecord )
+      return '';
+
     $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
     return Arr::get($variantData, 'alias');
@@ -119,6 +122,9 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getParamAlias()
   {
+    if( $this->owner->isNewRecord )
+      return '';
+
     $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
 
     return Arr::get($parameterData, 'alias');
@@ -131,6 +137,9 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getFacetPosition()
   {
+    if( $this->owner->isNewRecord )
+      return '0';
+
     $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
     return Arr::get($variantData, 'position');

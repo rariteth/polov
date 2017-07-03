@@ -57,6 +57,21 @@ tagManager.pushData = function(data) {
   argilla.message(data);
 };
 
+tagManager.triggerList = {};
+
+tagManager.createTrigger = function(trigger) {
+  tagManager.triggerList[trigger] = trigger;
+};
+
+tagManager.isSetTrigger = function(trigger) {
+  return typeof(tagManager.triggerList[trigger]) !== "undefined";
+};
+
+tagManager.freeTrigger = function(trigger) {
+  if(tagManager.isSetTrigger)
+    delete tagManager.triggerList[trigger];
+};
+
 tagManager.addToBasketFromCatalog = function() {
   this.getYa().reachGoal('Buyvitrine');
   //argilla.message('Добавил товар в корзину на разводной');
@@ -89,35 +104,42 @@ tagManager.submitOrder = function() {
 tagManager.showOneClick = function() {
   this.getYa().reachGoal('OneClickOpen');
   this.getGa('send', 'event', 'Быстрый заказ', 'Вызов');
-  //argilla.message('Открыл заказ в 1 клик');
+
+  this.createTrigger('showOneClick');
 };
 
 tagManager.closeOneClick = function() {
+  if( !this.isSetTrigger('showOneClick') )
+    return;
+
   this.getYa().reachGoal('OneClickClose');
-  //argilla.message('Закрыл заказ в 1 клик');
 };
 
 tagManager.submitOneClick = function() {
   this.getYa().reachGoal('OneClickSend');
   this.getGa('send', 'event', 'Быстрый заказ', 'Отправил');
-  //argilla.message('Отправил заявку в 1 клик');
+
+  this.freeTrigger('showOneClick')
 };
 
 tagManager.showCallback = function() {
   this.getYa().reachGoal('CallOpen');
   this.getGa('send', 'event', 'Заказ звонка', 'Вызов');
-  //argilla.message('Открыл форму обратного звонка');
+
+  this.createTrigger('showCallback');
 };
 
 tagManager.closeCallback = function() {
+  if( !this.isSetTrigger('showCallback') )
+    return;
+
   this.getYa().reachGoal('CallClose');
-  //argilla.message('Закрыл форму обратного звонка');
 };
 
 tagManager.submitCallback = function() {
   this.getYa().reachGoal('CallSend');
   this.getGa('send', 'event', 'Заказ звонка', 'Отправил');
-  //argilla.message('Отправил заявку на обратный звонок');
+  this.freeTrigger('showCallback');
 };
 
 tagManager.showProductRequest = function() {

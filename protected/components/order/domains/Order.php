@@ -29,6 +29,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
     $this->setPayment(new Payment());
     $this->setBuyer(new Buyer());
     $this->setProducts([]);
+    $this->setCustomFields([]);
   }
 
   public function calcSum()
@@ -94,7 +95,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
     return $discount;
   }
 
-  function jsonSerialize()
+  public function jsonSerialize()
   {
     return [
       'id' => $this->getId(),

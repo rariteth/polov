@@ -20,7 +20,7 @@
 
       <?php $phonesText = array();?>
       <?php foreach(ViewHelper::phones() as $phone) {?>
-        <?php $phonesText[] = '<span class="s30 medium">'.$phone->value.' '.$phone->description.'</span>';?>
+        <?php $phonesText[] = $phone->renderPhone(['class' => 's30 medium'], true);?>
       <?php }?>
 
       <?php $defaultText = '<div class="text-container">

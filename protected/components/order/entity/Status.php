@@ -99,7 +99,7 @@ class Status implements IStatus
    */
   public function setVisible($visible)
   {
-    $this->visible = (bool) $visible;
+    $this->visible = (bool)$visible;
 
     return $this;
   }
@@ -111,7 +111,7 @@ class Status implements IStatus
    */
   public function setDeleted($deleted)
   {
-    $this->deleted = (bool) $deleted;
+    $this->deleted = (bool)$deleted;
 
     return $this;
   }
@@ -127,7 +127,7 @@ class Status implements IStatus
   /**
    * @param int $id
    *
-*@return Status
+   * @return Status
    */
   public function setId($id)
   {

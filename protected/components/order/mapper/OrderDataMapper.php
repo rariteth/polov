@@ -19,7 +19,7 @@ use argilla\order\interfaces\IProductItem;
 
 class OrderDataMapper
 {
-  public function getOrderValues(IOrder $order)
+  public function getOrderValues(Order $order)
   {
     $values = [
       'external_id' => $order->getExternalId(),
@@ -39,6 +39,7 @@ class OrderDataMapper
       'deleted' => $order->getStatus()->isDeleted(),
       'status_export' => $order->getStatus()->getStatusExport(),
       'status_for_user' => $order->getStatus()->getStatusForUser(),
+      'custom_fields' => json_encode($order->getCustomFields())
     ];
 
     return $values;

@@ -337,7 +337,7 @@ class Product implements IProduct, \JsonSerializable
     return $this->partitionId;
   }
 
-  function jsonSerialize()
+  public function jsonSerialize()
   {
     return [
       'id' => $this->getOwnerId(),

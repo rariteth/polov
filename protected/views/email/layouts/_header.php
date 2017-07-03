@@ -26,7 +26,7 @@
       <td style="vertical-align:middle;text-align:right;">
         <img src="<?php echo $host?>/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
         <?php foreach($phones as $phone) {?>
-          <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;"><?php echo $phone->value?> <?php echo $phone->description?></a><br />
+          <?php $phone->renderPhone(['style' => 'text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;'])?><br />
         <?php }?>
       </td>
       <td style="padding-right: 27px; text-align: right">

@@ -6,7 +6,7 @@
     },
     "autoload": {
         "psr-4": {
-            "argilla\\order\\": "protected/extensions/order/src/",
+            "argilla\\order\\": "protected/components/order/",
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
             "argilla\\basket\\": "protected/extensions/basket/",
             "argilla\\collection\\": "protected/components/collection/",

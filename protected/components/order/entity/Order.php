@@ -16,6 +16,8 @@ use argilla\order\interfaces\IPayment;
 use argilla\order\interfaces\IProduct;
 use argilla\order\interfaces\IStatus;
 
+use Arr;
+
 class Order implements IOrder
 {
   use ConfigurationTrait;
@@ -77,6 +79,9 @@ class Order implements IOrder
   /** @var IStatus */
   protected $status;
 
+  /** @var array $customFields - набор произвольныех полей по которым не требуется выборка */
+  protected $customFields;
+
   /**
    * @return int
    */
@@ -104,7 +109,8 @@ class Order implements IOrder
    */
   public function setOperatorId($id)
   {
-    $this->operatorId = (int) $id;
+    $this->operatorId = (int)$id;
+
     return $this;
   }
 
@@ -311,7 +317,7 @@ class Order implements IOrder
    */
   public function setSum($sum)
   {
-    $this->sum = (float) $sum;
+    $this->sum = (float)$sum;
 
     return $this;
   }
@@ -334,5 +340,44 @@ class Order implements IOrder
     $this->type = $type;
 
     return $this;
+  }
+
+  /**
+   * Произвольное занчение
+   *
+   * @param string $field
+   * @param array|string $value
+   */
+  public function setCustomField($field, $value)
+  {
+    $this->customFields[$field] = $value;
+  }
+
+  /**
+   * Возвращает поле $field
+   *
+   * @param string $field
+   *
+   * @return string|array
+   */
+  public function getCustomField($field)
+  {
+    return Arr::get($this->customFields, $field);
+  }
+
+  /**
+   * @return array
+   */
+  public function getCustomFields()
+  {
+    return $this->customFields;
+  }
+
+  /**
+   * @param $customFields
+   */
+  public function setCustomFields($customFields)
+  {
+    $this->customFields = $customFields;
   }
 }

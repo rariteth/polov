@@ -75,7 +75,17 @@ class Contact extends FActiveRecord
       if( $group->sysname === $groupName )
         return $group->fields;
 
-    return array();
+    return [];
+  }
+
+  /**
+   * @param $groupName
+   *
+   * @return ContactField
+   */
+  public function getField($groupName)
+  {
+    return Arr::reset($this->getFields($groupName));
   }
 
   /**
@@ -154,7 +164,7 @@ class Contact extends FActiveRecord
       'city_id' => 'city-'.$this->id,
       'href' => Yii::app()->createUrl('contact/shop', ['url' => $shop->url]),
       'url' => $shop->name,
-      'email' => Arr::reset($shop->getFields('emails')),
+      'email' => $shop->getField('emails'),
       'city' => $this->name,
       'address' => CHtml::tag('p', ['class' => 'address-icon'], $shop->address),
       'coordinates' => explode(',', $shop->coordinates),

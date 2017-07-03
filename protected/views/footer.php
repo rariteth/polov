@@ -32,9 +32,7 @@
         <?php if( ViewHelper::contact() ) {?>
           <div class="footer--phones">
             <?php foreach(ViewHelper::phones() as $phone) {?>
-              <a href="tel:<?php echo $phone->getClearPhone();?>">
-                <?php echo $phone->value.$phone->description;?>
-              </a><br>
+              <?php $phone->renderPhone();?><br>
             <?php } ?>
           </div>
         <?php } ?>
@@ -75,16 +73,12 @@
         <div class="m5">
           <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
 
-          <?php if( $email = Arr::get(ViewHelper::contact()->getFields('emails'), 0) ) {?>
+          <?php if( $email =ViewHelper::contact()->getField('emails') ) {?>
             <div class="footer--mail">
-              <a href="mailto:<?php echo $email;?>"><?php echo $email;?></a>
+              <?php echo $email->renderEmail();?>
             </div>
           <?php } ?>
         </div>
-
-        <?php /* if( ViewHelper::contact() ) {?>
-          <?php echo ViewHelper::contact()->address;?>
-        <?php } */ ?>
 
         <div>
           <a href="/polzovatelskoe_soglashenie/">Пользовательское соглашение</a>

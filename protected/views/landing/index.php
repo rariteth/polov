@@ -102,8 +102,8 @@
     Закажите звонок в удобное для Вас время:
   </p>
   <p class="text-center bb s24">
-    <span class="nowrap">8 (800) 222-40-89</span>,
-    <span class="nowrap">+7 (495) 109-09-69</span>
+    <span class="nowrap phone-1">8 (800) 222-40-89</span>,
+    <span class="nowrap phone-7">+7 (495) 109-09-69</span>
   </p>
   <p>
     Компания Kupimvamvino осуществляет услуги консультации и доставки и работает в строгом соответствии с законами Российской Федерации:

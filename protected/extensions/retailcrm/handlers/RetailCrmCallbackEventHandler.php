@@ -12,7 +12,7 @@ use League\Event\EventInterface;
 use argilla\ext\retailCrm\components\api\RetailCrmApi;
 use Callback;
 
-class RetailCrmCallbackEventHandler extends  AbstractListener
+class RetailCrmCallbackEventHandler extends AbstractListener
 {
   /**
    * @param EventInterface $event
@@ -20,7 +20,7 @@ class RetailCrmCallbackEventHandler extends  AbstractListener
    */
   public function handle(EventInterface $event, $param = null)
   {
-    $retailCrmManager = new RetailCrmApi();
+    $retailCrmManager = new RetailCrmApi(true);
     $retailCrmManager->createCallback($param);
   }
 }

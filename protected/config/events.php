@@ -6,6 +6,7 @@ Yii::import('frontend.components.event.listeners.*');
 return [
   'controller.beforeRender' => [
     new LoadPageEventListener,
+    new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler
     //new TagManagerListener,
     //new CreditSystemEventHandler,
   ],

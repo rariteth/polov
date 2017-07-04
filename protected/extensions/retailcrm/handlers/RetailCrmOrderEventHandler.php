@@ -19,7 +19,7 @@ class RetailCrmOrderEventHandler extends AbstractListener
    */
   public function handle(EventInterface $event, $param = null)
   {
-    $retailCrmManager = new RetailCrmApi();
+    $retailCrmManager = new RetailCrmApi(true);
     $retailCrmManager->createOrder($param);
   }
 }

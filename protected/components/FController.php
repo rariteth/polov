@@ -73,7 +73,9 @@ class FController extends CController
 
     // Для прогрева кэша вееличиваем время работы скрипта
     if( Yii::app()->request->getQuery('heatUp') )
-      ini_set('max_execution_time', 90);
+    {
+      Utils::longLife(3);
+    }
 
     $this->canonicalUrlManager = new CanonicalUrlManager(Yii::app()->urlManager);
   }

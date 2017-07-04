@@ -47,14 +47,21 @@ class RetailCrmApiConfig
     return $this->url;
   }
 
-  public function idDisabled()
+  public function isDisabled()
   {
-    return !$this->enabled;
+    return !$this->enabled || $this->isDisabledByCookie();
   }
 
   public function isLog()
   {
     return $this->log;
+  }
+
+  public function isDisabledByCookie()
+  {
+    $retailCrm = Yii::app()->request->cookies['retailcrm'];
+
+    return $retailCrm && $retailCrm->value === '0';
   }
 
   protected function configure()

@@ -36,9 +36,9 @@ class RetailCrmApi
    */
   private $client;
 
-  public function __construct()
+  public function __construct($catchErrors = false)
   {
-    $this->logger = new RetailCrmLogger('retail_crm.log', true, false);
+    $this->logger = new RetailCrmLogger('retail_crm.log', $catchErrors, false);
     $this->config = new RetailCrmApiConfig();
     $this->dataManager = new RetailCrmDataManager();
 
@@ -50,7 +50,7 @@ class RetailCrmApi
 
   public function createOrder(Order $order)
   {
-    if( $this->config->idDisabled() )
+    if( $this->config->isDisabled() )
       return;
 
     Utils::finishRequest();
@@ -75,7 +75,7 @@ class RetailCrmApi
 
   public function createCallback(Callback $model)
   {
-    if( $this->config->idDisabled() )
+    if( $this->config->isDisabled() )
       return;
 
     Utils::finishRequest();
@@ -108,6 +108,33 @@ class RetailCrmApi
     catch(CException $e)
     {
       $this->logger->error('Ошибка данных ослтатков в RetailCrm. '.$e->getMessage());
+    }
+  }
+
+  public function checkDebugMode()
+  {
+    if( $this->config->isDisabledByCookie() )
+    {
+      Yii::app()->clientScript->registerCss("RetailCrmDebugHint", "
+        .debug-alert{
+          position: fixed;
+          bottom: 10px;
+          color: #8a6d3b;
+          background-color: #fcf8e3;
+          border-color: #faebcc;
+          padding: 15px;
+          margin-bottom: 20px;
+          border: 1px solid transparent;
+          border-radius: 4px;
+        }
+      ");
+
+      Yii::app()->clientScript->registerScript("RetailCrmDebugHint", "
+      var node = document.createElement('div');
+      node.className = 'debug-alert';
+      node.appendChild(document.createTextNode('Внимание, включен режим отладки! Заказы в RetailCrm пердаватся не будт.'));
+      document.body.appendChild(node);
+      ", \CClientScript::POS_LOAD);
     }
   }
 

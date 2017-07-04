@@ -11,9 +11,12 @@ class LandingController extends FController
 {
   public $layout = 'landing';
 
-  public function actionIndex()
+  public function actionIndex($template)
   {
-    $this->render('index');
+    if( !in_array($template, array('welcome', 'greeting')) )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->render($template);
   }
 
   public function getMainUrl()

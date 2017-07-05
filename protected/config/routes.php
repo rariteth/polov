@@ -10,7 +10,7 @@ return array(
   'index' => array('index/index', 'pattern' => '/'),
 
   // landing
-  'landing' => array('landing/index', 'pattern' => 'welcome'),
+  'landing' => array('landing/index', 'pattern' => '<template:welcome|greeting>'),
 
   // search
   'search' => array('search/index', 'pattern' => 'search/<page:\d+>', 'defaultParams' => array('page' => 1)),

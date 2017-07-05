@@ -15,7 +15,7 @@
         <div class="contact--phone">
           <div class="contact--group-value">
             <?php foreach($contact->getFields('phones') as $phone) {?>
-              <a href="tel:<?php echo $phone->getClearPhone();?>">
+              <a href="tel:<?php echo $phone->getClearPhone();?>" class="phone-1">
                 <?php echo $phone->value.' '.$phone->description;?>
               </a>
             <?php }?>

@@ -42,8 +42,7 @@ class CanonicalUrlManager
   {
     if( $exception = $this->findException($canonicalUrl) )
     {
-      $url = trim($exception->canonical, '/');
-      $this->canonicalUrl = $this->createUrl($url);
+      $this->canonicalUrl = Yii::app()->request->getHostInfo().$exception->canonical;
     }
     else
     {

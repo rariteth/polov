@@ -15,6 +15,8 @@ class FBreadcrumbs extends CBreadcrumbs
 
   public $homeLink;
 
+  public $encodeLabel = false;
+
   public function init()
   {
     $this->tagName = 'ul';

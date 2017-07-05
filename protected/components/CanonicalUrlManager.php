@@ -40,7 +40,15 @@ class CanonicalUrlManager
 
   public function setUrl($canonicalUrl)
   {
-    $this->canonicalUrl = $canonicalUrl;
+    if( $exception = $this->findException($canonicalUrl) )
+    {
+      $url = trim($exception->canonical, '/');
+      $this->canonicalUrl = $this->createUrl($url);
+    }
+    else
+    {
+      $this->canonicalUrl = $canonicalUrl;
+    }
   }
 
   /**

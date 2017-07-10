@@ -97,8 +97,8 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery', 'numerical', 'integerOnly' => true),
-      array('url, name, articul, alt_name', 'length', 'max' => 255),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
+      array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, rating', 'numerical'),
 
@@ -112,7 +112,7 @@ class BProduct extends BActiveRecord
       array('price_old', 'compare', 'allowEmpty' => true, 'compareAttribute' => 'price', 'operator' => '>'),
 
       array('url', 'SUriValidator'),
-      array('name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
+      array('sync_id, name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('url', 'filter', 'filter' => array(Yii::app()->format, 'toLower')),
 
       array('section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),

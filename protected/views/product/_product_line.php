@@ -110,6 +110,7 @@
 
   <div class="product--third-column">
     <div class="product--article"><?php echo $data->getCode()?></div>
+    <?php /*
     <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
       <div class="product--availability is-avail">В наличии</div>
     <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
@@ -117,6 +118,7 @@
     <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
       <div class="product--availability avail-order">Под заказ</div>
     <?php } ?>
+    */ ?>
     <div class="product--price">
       <div class="product-price--label">
         Цена

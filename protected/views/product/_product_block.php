@@ -10,6 +10,7 @@
   <?php if( isset($widget->skin['showRemoveFavorite']) ) {?>
     <?php echo $this->favorite->ui->buttonRemove($data, null, ['class' => 'favorite--remove']);?>
   <?php }?>
+  <?php /*
   <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
     <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
   <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
@@ -18,7 +19,7 @@
     <?php /*if( PriceHelper::isNotEmpty($data->rating) ) {?>
       <div class="product--rating"><?php echo $data->rating;?></div>
     <?php }*/ ?>
-  <?php } ?>
+  <?php // } ?>
 
   <?php if( $data->getCode() ) {?>
     <div class="product--article"><?php echo $data->getCode()?></div>

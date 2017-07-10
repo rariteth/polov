@@ -20,6 +20,10 @@
 </div>
  */?>
 
+<?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
+  <div class="text-container m15"><?php echo $text?></div>
+<?php } ?>
+
 <div class="catalogue-sorting catalogue-sorting-top">
   {sorter}
 
@@ -27,10 +31,6 @@
     {pager}
   </div>
 </div>
-
-<?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container m15"><?php echo $text?></div>
-<?php } ?>
 
 {items}
 

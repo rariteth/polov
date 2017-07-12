@@ -103,7 +103,9 @@ body {
 }
 
 .header--row {
-  position: relative;
+  @media $not-mobile {
+    position: relative;
+  }
 
   @media $desktop {
     line-height: 36px;

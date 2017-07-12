@@ -24,15 +24,23 @@
         </a>
       </td>
       <td style="vertical-align:middle;text-align:right;">
-        <img src="<?php echo $host?>/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
-        <?php foreach($phones as $phone) {?>
-          <?php $phone->renderPhone(['style' => 'text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;'])?><br />
-        <?php }?>
+        <table>
+          <tr>
+            <td>
+              <img src="<?php echo $host?>/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
+            </td>
+            <td>
+              <?php foreach($phones as $phone) {?>
+                <?php $phone->renderPhone(['style' => 'text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;'])?><br />
+              <?php }?>
+            </td>
+          </tr>
+        </table>
       </td>
       <td style="padding-right: 27px; text-align: right">
         <table>
           <tr>
-            <td style="width: 100%">
+            <td style="width: 100%; text-align: right">
               <img src="<?php echo $host?>/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
             </td>
             <td style="white-space: nowrap;">

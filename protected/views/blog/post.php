@@ -29,7 +29,7 @@
       <div class="blog-header--stats">
 
         <div class="stat-item views"><?php echo $model->views ?></div>
-        <?php Yii::app()->cackle->commentsCount($model, ['class' => 'stat-item comments']);?>
+        <?php Yii::app()->cackle->commentsCount($model->id, ['class' => 'stat-item comments']);?>
         <div class="stat-item time"><?php echo $model->time_read ?></div>
 
       </div>

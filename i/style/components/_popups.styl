@@ -137,15 +137,17 @@
 
   &:after {
     content: attr(data-tooltip);
-    padding: 5px;
-    background: $beige;
+    padding: 10px 15px;
+    background: $white;
     color: $black;
+    border: 2px solid #bababa;
     font-size: 1.2rem;
-    line-height: 1.2;
+    line-height: 1.5;
     white-space: nowrap;
     position: absolute;
     left: 0; bottom: 100%;
     margin-bottom: 9px;
+    text-align: center;
     display: none;
     opacity: 0;
     transition: opacity .25s ease;
@@ -154,14 +156,18 @@
   &:before {
     content: '';
     display: block;
-    border: 4px solid transparent;
-    border-top-color: $beige;
+    width: 6px; height: 6px;
+    background: $white;
+    border-bottom: 2px solid #bababa;
+    border-left: 2px solid #bababa;
     position: absolute;
-    left: 5px; bottom: 100%;
-    margin-bottom: 2px;
+    left: 50%; bottom: 100%;
+    margin-bottom: 3px;
+    z-index: 10;
     display: none;
     opacity: 0;
     transition: opacity .25s ease;
+    transform: rotate(-45deg) translate(-50%, -100%);
   }
 
   &:hover{

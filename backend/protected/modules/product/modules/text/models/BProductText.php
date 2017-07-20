@@ -51,6 +51,7 @@ class BProductText extends BActiveRecord
 
     $criteria->compare('url', $this->url, true);
     $criteria->compare('visible', $this->visible);
+    $criteria->compare('regular_expression', $this->regular_expression);
     $criteria->compare('content', $this->content, true);
 
     return $criteria;

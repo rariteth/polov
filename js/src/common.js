@@ -177,6 +177,17 @@
     }
   });
 
+  //В карточке при изменени количества пересчитываем цены
+  $DOCUMENT.on('change', '.js-spinner .amount-basket', function(e) {
+    var amount = $(this).val();
+    var $price = $('.product-card--price .price');
+    $price.text(number_format($price.data('price') * amount));
+
+    var $priceOld = $('.product-card--price .old-price');
+    if($priceOld.length)
+      $priceOld.text(number_format($priceOld.data('price') * amount));
+  });
+
 
   // Overlay loader
   // --------------

@@ -28,9 +28,6 @@
                 <?php /* <div class="old-price">500 000</div> */?>
                 <div class="price">{price}</div>
               </div>
-              <div class="product-price--currency">
-                руб.
-              </div>
             </div>
           <?php $fastOrder->endTemplate()?>
         </div>

@@ -241,6 +241,8 @@ class BProduct extends BActiveRecord
       'select' => false,
     ]);
 
+    $criteria->compare('t.id', $this->id);
+
     foreach($this->getFilteredGridSettings() as $filteredGridSetting)
     {
       if( property_exists($this, $filteredGridSetting->name) || isset($this->getMetaData()->columns[$filteredGridSetting->name]) )

@@ -28,8 +28,12 @@ class OrderController extends FController
       $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
+    $scoreApi = new \argilla\modules\score\components\ScoreApi();
+    $scoreApi->setUserId(Yii::app()->user->getId());
+
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
+      'scoreApi' => $scoreApi
     ];
 
     $this->renderBasketFirstStep($data);

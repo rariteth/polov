@@ -2,6 +2,7 @@
 /**
  * @var BasketController $this
  * @var array $_data_
+ * @var \argilla\modules\score\components\ScoreApi $scoreApi
  */
 ?>
 
@@ -39,8 +40,9 @@
         ));
       ?>
 
-      <?php /*
+
       <div class="basket--footer">
+        <?php /*
         <div class="basket--discount-card">
           <form class="discount-form" action="/" method="post">
             <label for="basket-discount-card" class="basket-discount-card--label">
@@ -57,23 +59,25 @@
             </div>
           </form>
         </div>
-
-        <div class="basket--bonuses">
-          <form class="discount-form" action="/" method="post">
-            <label for="basket-discount-bonuses" class="basket-discount-bonuses--label">
-              Использовать бонусные баллы
-            </label>
-            <div class="form-field">
-              <input type="text" class="inp bonuses-inp" id="basket-discount-bonuses" />
-            </div>
-            <a href="#" class="form-reset"></a>
-            <div class="form-hint">
-              У вас есть 6 000 баллов. <a href="#">Можно использовать</a> 800 баллов
-            </div>
-          </form>
-        </div>
-      </div>
       */?>
+        <?php if( !Yii::app()->user->isGuest && $scoreApi->getBalance() > 0 ) {?>
+          <div class="basket--bonuses">
+            <form class="discount-form" action="/" method="post">
+              <label for="basket-discount-bonuses" class="basket-discount-bonuses--label">
+                Использовать бонусные баллы
+              </label>
+              <div class="form-field">
+                <input type="text" class="inp bonuses-inp" id="basket-discount-bonuses" />
+              </div>
+              <a href="#" class="form-reset"></a>
+              <div class="form-hint">
+                У вас есть <?php echo PriceHelper::number($scoreApi->getBalance());?> баллов. <a href="#">Можно использовать</a> <?php echo PriceHelper::number($scoreApi->getBalanceAllowedForBasket($this->basket));?> баллов
+              </div>
+            </form>
+          </div>
+        <?php }?>
+      </div>
+
     </section>
 
     <div class="basket-aside-wrapper js-basket-aside">

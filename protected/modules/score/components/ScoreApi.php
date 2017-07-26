@@ -7,12 +7,15 @@
  */
 namespace argilla\modules\score\components;
 
+use argilla\collection\FBasket;
 use argilla\modules\score\components\events\AbstractScoreEvent;
 
 use argilla\modules\score\components\events\AddScoresForOrderEvent;
 use argilla\modules\score\components\events\ChargeOffScoresForOrderEvent;
 use argilla\modules\score\components\events\RestoreScoresForOrderEvent;
+use argilla\order\entity\Order;
 use RuntimeException, DateTime, DateInterval;
+use Arr, DaoAssignment, DaoProduct, CDbCriteria;
 
 class ScoreApi
 {
@@ -44,8 +47,59 @@ class ScoreApi
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
   }
 
+  public function getBalance()
+  {
+    return 100;
+  }
+
+  public function getBalanceAllowedForBasket(FBasket $basket)
+  {
+    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+    $order = $orderFactory->create(null, null, null, $basket);
+
+    return $this->getBalanceAllowedForOrder($order);
+  }
+
+  public function getBalanceAllowedForOrder(Order $order)
+  {
+    $daoAssignment = new DaoAssignment();
+    $daoProduct = new DaoProduct();
+
+    $idList = [];
+    foreach($order->getProducts() as $product)
+      $idList[$product->getId()] = $product->getId();
+
+    $productsData = $daoProduct->getProductsByAttributes(['id' => $idList], true, 'id');
+    $criteria = new CDbCriteria();
+    $criteria->select = 'section_id';
+    $criteria->addInCondition('product_id', $idList);
+    $assignments = Arr::indexBy($daoAssignment->getAssignmentsRaw($criteria), 'product_id');
+    $sections = Arr::indexBy($daoAssignment->getStructureElements(DaoAssignment::PRODUCT_SECTION_TABLE, $assignments), 'id');
+
+    $maxAllowedValue = 0;
+
+    foreach($order->getProducts() as $product)
+    {
+      /*      if( !($productData = Arr::get($productsData, $product->getId())) )
+        continue;*/
+
+      if( !($sectionId = Arr::get($assignments, $product->getId())) )
+        continue;
+
+      if( !($sectionData = Arr::get($sections, $sectionId)) )
+        continue;
+
+      $maxScores = $product->getPrice() - $sectionData['minimal_price'];
+    }
+
+    return 50;
+  }
+
   public function calc(DateTime $date = null)
   {
+    if( is_null($date) )
+      $date = new DateTime();
+
     $criteria = new \CDbCriteria();
     $criteria->compare('user_id', $this->getUserId());
     $criteria->addCondition('last_date < "'.$date->format('Y-m-d').'"');
@@ -59,7 +113,7 @@ class ScoreApi
       $receipt += $item['scores'];
     }
 
-    return $data;
+    return $receipt;
   }
 
   /**

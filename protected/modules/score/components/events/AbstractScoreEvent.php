@@ -9,7 +9,7 @@ namespace argilla\modules\score\components\events;
 
 use argilla\order\domains\Order;
 
-use Yii, UserScoreEvent, DaoProduct;
+use Yii, UserScoreEvent, DaoProduct, ViewHelper;
 
 Yii::import('frontend.modules.score.models.UserScoreEvent');
 

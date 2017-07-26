@@ -77,9 +77,6 @@ class RetailCrmOrderWriter
     $products = [];
     foreach($items as $item)
     {
-      /*if( !$order->isCanceled() )
-          continue;*/
-
       $offer = Arr::get($item, 'offer');
 
       $product = new Product();

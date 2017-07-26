@@ -96,7 +96,10 @@ class RetailCrmDataManager
     $index = 0;
     foreach($products as $product)
     {
-      $productData[$index]['productId'] = $product->getOwnerId();
+      $productData[$index]['offer'] = [
+        'externalId' => $product->getOwnerId()
+      ];
+
       $productData[$index]['initialPrice'] = round($product->getPrice());
       $productData[$index]['quantity'] = $product->getCount();
       $productData[$index]['productName'] = $product->getName();

@@ -38,7 +38,7 @@ trait PriceTrait
 
     if( $discount = $this->getDiscountPercent() )
     {
-      $price = $price - PriceHelper::getPercent($price, $discount);
+      $price = $price - PriceHelper::calcPercent($price, $discount);
     }
 
     return $price;
@@ -66,7 +66,7 @@ trait PriceTrait
    */
   public function getRealDiscountPrice()
   {
-    $discountPrice = PriceHelper::getPercent($this->getPrice(), $this->getDiscountPercent());
+    $discountPrice = PriceHelper::calcPercent($this->getPrice(), $this->getDiscountPercent());
 
     //if( PriceHelper::isEmpty($this->getPriceOld()) )
     //{
@@ -74,7 +74,7 @@ trait PriceTrait
     //}
     /*    else
     {
-      $oldPriceDiscount = PriceHelper::getPercent($this->getPriceOld(), $this->getDiscountPercent());
+      $oldPriceDiscount = PriceHelper::calcPercent($this->getPriceOld(), $this->getDiscountPercent());
 
       if( ($this->getPrice() - $discountPrice) < ($this->getPriceOld() - $oldPriceDiscount) )
         return $discountPrice;

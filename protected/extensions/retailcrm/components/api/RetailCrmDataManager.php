@@ -85,7 +85,7 @@ class RetailCrmDataManager
   }
 
   /**
-   * @param argilla\order\domains\Product [] $products
+   * @param Product [] $products
    *
    * @return array
    */
@@ -96,6 +96,13 @@ class RetailCrmDataManager
     $index = 0;
     foreach($products as $product)
     {
+
+      $productData[$index]['id'] = $product->getId();
+      $productData[$index]['offer'] = [
+        //'id' => $product->getOwnerId(),
+        'xmlId' => $product->getGuid(),
+        'externalId' => $product->getOwnerId()
+      ];
       $productData[$index]['productId'] = $product->getOwnerId();
       $productData[$index]['initialPrice'] = round($product->getPrice());
       $productData[$index]['quantity'] = $product->getCount();
@@ -106,6 +113,7 @@ class RetailCrmDataManager
 
       $index++;
     }
+
 
     return $productData;
   }
@@ -118,20 +126,20 @@ class RetailCrmDataManager
   {
     if( $articul = $product->getArticul() )
     {
-      $parameters[] = [
+      $parameters['article'] = [
         'code' => 'article',
         'name' => 'Артикул',
         'value' => $articul
       ];
     }
 
-    foreach($product->items()->getItemsByType('ProductParameter') as $item)
+    foreach($product->items()->getItems() as $item)
     {
       $parameter['name'] = $item->getName();
       $parameter['value'] = $item->getValue();
-      $parameter['code'] = $item->getPk();
+      $parameter['code'] = $item->getType();
 
-      $parameters[] = $parameter;
+      $parameters[$parameter['code']] = $parameter;
     }
   }
 

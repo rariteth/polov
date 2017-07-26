@@ -41,6 +41,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $sync_id
  * @property integer $recommendable
  * @property integer $quick_delivery
+ * @property integer $score_percent
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -100,7 +101,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, rating', 'numerical'),
+      array('price, price_old, rating, score_percent', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {
@@ -223,7 +224,8 @@ class BProduct extends BActiveRecord
       'volume_id' => 'Объем',
       'recommendable' => 'Лидер продаж',
       'alt_name' => 'Алт. заголовок',
-      'quick_delivery' => 'Срочная доставка'
+      'quick_delivery' => 'Срочная доставка',
+      'score_percent' => 'Бонус(%)'
     ));
   }
 

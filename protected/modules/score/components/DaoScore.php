@@ -1,0 +1,41 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\modules\score\components;
+
+use AbstractDao;
+
+class DaoScore extends AbstractDao
+{
+  const USER_SCORE_TABLE = '{{user_score}}';
+
+  const USER_SCORE_EVENT_TABLE = '{{user_score_event}}';
+
+  public function add($data)
+  {
+    return $this->insertData(self::USER_SCORE_TABLE, $data);
+  }
+
+  public function getAllScoreRecords(\CDbCriteria $criteria)
+  {
+    return $this->indexData($this->getAllRecords(self::USER_SCORE_TABLE, $criteria, true), 'id');
+  }
+
+  public function getScoreRecord($attributes = [])
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::USER_SCORE_TABLE, $criteria, true);
+  }
+
+  public function getEvents($attributes = [])
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->indexData($this->getAllRecords(self::USER_SCORE_EVENT_TABLE, $criteria, true), 'id');
+  }
+}

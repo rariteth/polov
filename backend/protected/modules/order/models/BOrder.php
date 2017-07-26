@@ -211,7 +211,14 @@ class BOrder extends BActiveRecord
          */
         $oldModel = $this->findByPk($this->getPrimaryKey());
         if( $oldModel->status_id != $this->status_id )
-          $this->modelChangeStatus($oldModel);
+        {
+          $event = new CEvent();
+          $event->params = [
+            'old' => $oldModel,
+            'new' => $this
+          ];
+          $this->raiseEvent('onChangeOrderStatus', $event);
+        }
       }
 
       $this->recalc(false);
@@ -222,15 +229,28 @@ class BOrder extends BActiveRecord
     return false;
   }
 
+
+  public function onChangeOrderStatus(CEvent $event)
+  {
+    $old = $event->params['old'];
+    $new = $event->params['new'];
+
+    $this->modelChangeStatus($old, $new);
+  }
+
   /**
-   * @param BOrder $oldModel
+   * @param BOrder $old
+   * @param BOrder $new
    */
-  protected function modelChangeStatus(BOrder $oldModel)
+  protected function modelChangeStatus(BOrder $old, BOrder $new)
   {
     if( $status = $this->status )
     {
-      BOrderStatusHistory::model()->add($oldModel, $status);
-      Yii::app()->notification->send('Order'.Utils::toCamelCase($status->sysname).'Backend', array('model' => $this), $this->email);
+      BOrderStatusHistory::model()->add($old, $status);
+
+      Yii::app()->attachEventHandler('onEndRequest', function (CEvent $e) use ($status, $new) {
+        Yii::app()->notification->send('Order'.Utils::toCamelCase($status->sysname).'Backend', array('model' => $new), $new->email);
+      });
     }
   }
 

@@ -34,8 +34,10 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
 
   public function calcSum()
   {
-    $sum = array_reduce($this->getProducts(), function($sum, $product) {
+    $sum = array_reduce($this->getProducts(), function ($sum, $product)
+    {
       $sum += $product->getPrice() * $product->getCount();
+
       return $sum;
     }, 0);
     $this->setSum($sum);
@@ -79,6 +81,11 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
   public function cancel()
   {
     $this->getStatus()->setId(Status::ORDER_STATUS_CANCEL);
+  }
+
+  public function complete()
+  {
+    $this->getStatus()->setId(Status::ORDER_STATUS_COMPLETE);
   }
 
   /**

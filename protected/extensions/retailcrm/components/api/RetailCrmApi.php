@@ -32,9 +32,9 @@ class RetailCrmApi
   protected $dataManager;
 
   /**
-   * @var \RetailCrm\ApiClient $client
+   * @var \RetailCrm\Methods\V5\Orders|\RetailCrm\Methods\V5\Customers|\RetailCrm\Methods\V5\Stores|\RetailCrm\Methods\V5\References $client
    */
-  private $client;
+  protected $client;
 
   public function __construct($catchErrors = false)
   {
@@ -42,10 +42,12 @@ class RetailCrmApi
     $this->config = new RetailCrmApiConfig();
     $this->dataManager = new RetailCrmDataManager();
 
-    $this->client = new \RetailCrm\ApiClient(
+    $client = new \RetailCrm\ApiClient(
       $this->config->getUrl(),
       $this->config->getApiKey()
     );
+
+    $this->client = $client->request;
   }
 
   public function createOrder(Order $order)
@@ -111,6 +113,124 @@ class RetailCrmApi
     }
   }
 
+  /**
+   * @param array $filter
+   * @param int $page
+   * @param int $limit
+   *
+   * @return null
+   */
+  public function getOrders($filter = [], $page = 1, $limit = 100)
+  {
+    try
+    {
+      /**
+       * @var \RetailCrm\Response\ApiResponse $response
+       */
+      $response = $this->client->ordersList($filter, $page, $limit);
+    }
+    catch(\RetailCrm\Exception\CurlException $e)
+    {
+      if( $this->config->isLog() )
+        $this->logger->error("Сетевые проблемы. Ошибка подключения к retailCRM: ".$e->getMessage());
+
+      return null;
+    }
+
+    if( $response->isSuccessful() )
+    {
+      /**
+       * todo: Вернуть итератор
+       */
+      return $response->orders;
+    }
+    else
+    {
+      if( $this->config->isLog() )
+      {
+        $errorMessage = "Ошибка! [Статус HTTP-ответа ".$response->getStatusCode()."] ".$response->getErrorMsg().'.';
+        if( $response->offsetExists('errors') )
+          $errorMessage .= ' '.$response->offsetGet('errors');
+
+        $this->logger->error($errorMessage);
+      }
+    }
+
+    return null;
+  }
+
+  public function getStatusList()
+  {
+    try
+    {
+      /**
+       * @var \RetailCrm\Response\ApiResponse $response
+       */
+      $response = $this->client->statusesList();
+    }
+    catch(\RetailCrm\Exception\CurlException $e)
+    {
+      if( $this->config->isLog() )
+        $this->logger->error("Сетевые проблемы. Ошибка подключения к retailCRM: ".$e->getMessage());
+
+      return null;
+    }
+
+    if( $response->isSuccessful() )
+    {
+      return $response->statuses;
+    }
+    else
+    {
+      if( $this->config->isLog() )
+      {
+        $errorMessage = "Ошибка! [Статус HTTP-ответа ".$response->getStatusCode()."] ".$response->getErrorMsg().'.';
+        if( $response->offsetExists('errors') )
+          $errorMessage .= ' '.$response->offsetGet('errors');
+
+        $this->logger->error($errorMessage);
+      }
+    }
+
+    return null;
+  }
+
+  public function getStatusGroupList()
+  {
+    try
+    {
+      /**
+       * @var \RetailCrm\Response\ApiResponse $response
+       */
+      $response = $this->client->statusGroupsList();
+    }
+    catch(\RetailCrm\Exception\CurlException $e)
+    {
+      if( $this->config->isLog() )
+        $this->logger->error("Сетевые проблемы. Ошибка подключения к retailCRM: ".$e->getMessage());
+
+      return null;
+    }
+
+    if( $response->isSuccessful() )
+    {
+      return $response->statusGroups;
+    }
+    else
+    {
+      if( $this->config->isLog() )
+      {
+        $errorMessage = "Ошибка! [Статус HTTP-ответа ".$response->getStatusCode()."] ".$response->getErrorMsg().'.';
+        if( $response->offsetExists('errors') )
+          $errorMessage .= ' '.$response->offsetGet('errors');
+
+        $this->logger->error($errorMessage);
+      }
+    }
+
+    return null;
+  }
+
   public function checkDebugMode()
   {
     if( $this->config->isDisabledByCookie() )
@@ -136,6 +256,14 @@ class RetailCrmApi
       document.body.appendChild(node);
       ", \CClientScript::POS_LOAD);
     }
+  }
+
+  /**
+   * @return RetailCrmLogger
+   */
+  public function getLogger()
+  {
+    return $this->logger;
   }
 
   /**
@@ -171,7 +299,7 @@ class RetailCrmApi
     try
     {
       /**
-       * @var \RetailCrm\Response\ApiResponse
+       * @var \RetailCrm\Response\ApiResponse $response
        */
       $response = $this->client->customersList($filter);
     }

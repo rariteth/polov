@@ -34,6 +34,9 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
       $importManager->run();
 
+      //обновление available_for_order
+      $this->updateAvailableForOrder(Yii::app()->dbMssql, Yii::app()->db);
+
       $this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
@@ -44,6 +47,19 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       throw $e;
     }
     $this->transaction->commitTransaction();
+  }
+
+  /**
+   * Забираем список id из центральной базы со 2 склада
+   * и проставляем продуктам available_for_order = true;
+   *
+   * @param CDbConnection $msSql
+   * @param CDbConnection $db
+   */
+  protected function updateAvailableForOrder(CDbConnection $msSql, CDbConnection $db)
+  {
+    $list = $msSql->createCommand("SELECT t.id_assortment FROM dbo.t_remained_quantity (0,2) AS t")->queryColumn();
+    $db->createCommand()->update('{{product}}', ['available_for_order' => 1], ['in', 'sync_id', $list]);
   }
 
   private function reindex()

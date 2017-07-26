@@ -26,6 +26,7 @@
  * @property \argilla\ext\tagmanager\GoogleTagManager $tagmanager
  * @property EventManager $eventManager
  * @property Response $response
+ * @property CDbConnection $dbMssql The database eurowine connection.
  */
 class FApplication extends CWebApplication
 {

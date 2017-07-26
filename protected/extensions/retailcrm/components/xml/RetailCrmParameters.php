@@ -24,6 +24,16 @@ class RetailCrmParameters
     $this->setParameter($parameters, $value, 'Цвет', 'color');
   }
 
+  public function setAvailableForOrder(array &$parameters, $value)
+  {
+    $parameters['available_for_code'] = [
+      'code' => 'available_for_code',
+      'name' => 'Доступно для заказа',
+      'value' => (int)$value ? 'Да' : 'Нет',
+    ];
+    return $parameters;
+  }
+
   public function setParameter(array &$parameters, $value, $name, $code = null)
   {
     if( empty($value) )

@@ -80,32 +80,74 @@
       <aside class="basket--aside">
         <div class="basket-aside--caption">Ваша заявка</div>
 
-        <?php if( $sumWithoutDiscount = WineHelper::getBasketSumWithoutDiscount() ) {?>
-          <table class="basket-aside--table">
+        <div class="basket-aside--inner">
+          <?php /*
+          <div class="bonuses-block">
+            <?php if ( false ) { ?>
+              <div class="text-center">
+                <div class="bb">У вас пока нет бонусных баллов</div>
+                <div class="m15">Баллами можно оплачивать покупку</div>
+                1 балл = 1 рубль <a href="#" class="product-card--hint js-ajax-overlay"></a>
+              </div>
+            <?php } else if ( true ) { ?>
+              <div class="bonuses-block--top">
+                <div class="bonuses-block--value">7383</div>
+                <div class="group">
+                  <div class="medium">Всего бонусных баллов</div>
+                  вы можете использовать 5837
+                </div>
+              </div>
+              <div class="bonuses-block--bottom">
+                <input type="text" class="inp" placeholder="1 балл = 1 рубль" />
+                <span class="btn">Потратить</span>
+              </div>
+            <?php } ?>
+          </div>
+          */ ?>
+
+          <?php if( $sumWithoutDiscount = WineHelper::getBasketSumWithoutDiscount() ) {?>
+            <table class="basket-aside--table">
               <tr>
                 <th>Стоимость без скидки</th>
                 <td><?php echo PriceHelper::price($sumWithoutDiscount, ' руб.');?></td>
               </tr>
-              <?php /*
-              <tr>
-                <th>Скидка по дисконтной карте</th>
-                <td>12 855 руб.</td>
-              </tr>
-              <tr>
-                <th>Использование баллов</th>
-                <td>980 руб.</td>
-              </tr>
-              <tr>
-                <th>Будет использовано баллов</th>
-                <td>+800 баллов</td>
-              </tr>
-              */?>
-          </table>
-        <?php }?>
 
-        <div class="basket-aside--sum">Итого: <?php echo PriceHelper::price($this->basket->getSumTotal(), ' руб.')?></div>
-        <div class="basket-aside--btn">
-          <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
+                <?php /*
+                <tr>
+                  <th>Скидка по дисконтной карте</th>
+                  <td>12 855 руб.</td>
+                </tr>
+                <tr>
+                  <th>Использование баллов</th>
+                  <td>980 руб.</td>
+                </tr>
+                <tr>
+                  <th>Будет использовано баллов</th>
+                  <td>+800 баллов</td>
+                </tr>
+                */?>
+
+              <tr class="basket-aside--sum">
+                <th>
+                  Итого:
+                </th>
+                <td>
+                  <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб.</span>')?>
+                </td>
+              </tr>
+
+              <?php /*
+              <tr class="basket-aside--table-bonuses">
+                <th>Будет начислено баллов</th>
+                <td>+ 983 балла</td>
+              </tr>
+              */ ?>
+            </table>
+          <?php }?>
+
+          <div class="basket-aside--btn">
+            <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
+          </div>
         </div>
       </aside>
       <script>

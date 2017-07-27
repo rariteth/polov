@@ -112,6 +112,16 @@ class UserProfileController extends FController
     $this->render('history_orders', array('orderDataProvider' => $orderDataProvider));
   }
 
+  public function actionBonuses()
+  {
+    $this->breadcrumbs = array(
+      'Личный кабинет',
+      'История начисления бонусов',
+    );
+
+    $this->render('bonuses');
+  }
+
   public function actionSocial()
   {
     $this->breadcrumbs = array(
@@ -168,7 +178,7 @@ class UserProfileController extends FController
   {
     $menu = array(
       array(
-        'label' => 'История ваших заказов',
+        'label' => 'Мои заказы',
         'url' => array('userProfile/historyOrders'),
         'itemOptions' => array('class' => 'profile-history-icon')
       ),
@@ -183,8 +193,18 @@ class UserProfileController extends FController
         'itemOptions' => array('class' => 'profile-fav-icon')
       ),*/
       array(
+        'label' => 'Мои бонусы',
+        'url' => array('userProfile/bonuses'),
+        'itemOptions' => array('class' => 'profile-data-icon')
+      ),
+      array(
         'label' => 'Личные данные',
         'url' => array('userProfile/data'),
+        'itemOptions' => array('class' => 'profile-data-icon')
+      ),
+      array(
+        'label' => 'Смена пароля',
+        'url' => array('userProfile/changePassword'),
         'itemOptions' => array('class' => 'profile-data-icon')
       ),
       /*array(

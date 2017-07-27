@@ -58,6 +58,7 @@ return array(
   'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
+  'userProfileBonuses' => array('userProfile/bonuses', 'pattern' => 'user/bonuses'),
   'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
 

@@ -1,6 +1,6 @@
 <?php
 return array(
-  'class' => 'form registration-form m35',
+  'class' => 'form two-columns-form profile-form',
 
   'elements' => array(
     'oldPassword' => array('type' => 'password'),
@@ -12,9 +12,9 @@ return array(
 
   'buttons' => array(
     'submit' => array(
-      'type'  => 'button',
-      'value' => 'Сохранить',
-      'class' => 'btn red-contour-btn rounded-btn h34btn opensans s15 bb uppercase',
+      'type' => 'htmlButton',
+      'label' => 'Сохранить',
+      'class' => 'submit-button small'
     ),
   ),
 );

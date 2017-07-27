@@ -35,7 +35,7 @@ class CanonicalUrlManager
       $this->canonicalUrl = $this->createUrl($url);
     }
 
-    return $this->canonicalUrl;
+    return $this->removeParams($this->canonicalUrl);
   }
 
   public function setUrl($canonicalUrl)
@@ -48,6 +48,26 @@ class CanonicalUrlManager
     {
       $this->canonicalUrl = $canonicalUrl;
     }
+  }
+
+  /**
+   * Наворотили херню какую-то, теперь нужно отдельно обрезать параметры запроса у урла принудительно
+   * Передаётся урл, все параметры удаляются, остаются только те что прописаны в canonicalParams правила маршрута
+   * @param $url
+   *
+   * @return mixed|string
+   */
+  public function removeParams($url)
+  {
+    $query = [];
+    foreach($this->urlManager->rule->canonicalParams as $param)
+      if($value = Yii::app()->request->getParam($param))
+        $query[$param] = $value;
+
+    $_url = parse_url($url);
+    $_url['query'] = $query;
+    $_url = Utils::buildUrl($_url);
+    return $_url;
   }
 
   /**

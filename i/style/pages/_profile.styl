@@ -126,19 +126,28 @@
   }
 
   li {
-    @media $not-small-mobile {
-      + li {
-        margin-left: 40px;
-        position: relative;
+    + li {
+      margin-left: 40px;
+      position: relative;
+
+      &:before {
+        content: '/';
+        display: inline-block;
+        position: absolute;
+        right: 100%; top: 0;
+        margin-right: 18px;
+        font-size: 1.5rem;
+        font-weight: $medium;
+        color: #989898;
+      }
+
+      @media $small-mobile {
+        margin-left: 20px;
 
         &:before {
-          content: '/';
-          display: inline-block;
-          position: absolute;
-          right: 100%; top: 0;
-          margin-right: 18px;
-          font-size: 1.5rem;
-          font-weight: $medium;
+          margin-right: 9px;
+          font-weight: normal;
+          font-size: 1.2rem;
         }
       }
     }

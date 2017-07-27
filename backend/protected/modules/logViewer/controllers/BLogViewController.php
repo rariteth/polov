@@ -41,6 +41,11 @@ class BLogViewController extends BController
       'path' => 'protected/runtime',
       'file' => 'indexer.log',
     ],
+    [
+      'name' => 'RetailCrm',
+      'path' => 'protected/runtime',
+      'file' => 'retail_crm.log',
+    ],
   ];
 
   public function actionIndex($index = 0)

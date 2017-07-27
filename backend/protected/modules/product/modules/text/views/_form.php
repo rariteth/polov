@@ -21,6 +21,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'url'); ?>
 
+  <?php echo $form->checkBoxRow($model, 'regular_expression'); ?>
+
   <?php echo $form->ckeditorRow($model, 'content_upper'); ?>
 
   <?php echo $form->ckeditorRow($model, 'content'); ?>

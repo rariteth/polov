@@ -103,7 +103,8 @@ class RetailCrmOfferIterator extends SqlIterator
       'productName' =>XmlHelper::escape($product['name']),
       'picture' => isset($product['image']) ? $product['image'] : '',
       'vendor' => $this->getStructureAttributeByProductId($product['id'], 'category_name'),
-      'quantity' => $this->getQuantity($product)
+      'quantity' => $this->getQuantity($product),
+      'productActivity' => (int)$product['visible'] === 1 ? 'Y' : 'N',
     ];
 
     $this->fillParameters($product, $offer);
@@ -139,6 +140,7 @@ class RetailCrmOfferIterator extends SqlIterator
     $parameters = [];
 
     $this->retailParameter->setArticul($parameters, Arr::get($product, 'sync_id'));
+    $this->retailParameter->setAvailableForOrder($parameters, Arr::get($product, 'available_for_order'));
     $this->retailParameter->setSize($parameters, Arr::get($this->volumeReference, $product['volume_id']));
     $this->retailParameter->setColor($parameters, $this->getStructureAttributeByProductId($product['id'], 'type_name'));
 

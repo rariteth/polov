@@ -124,7 +124,7 @@ class RetailCrmXmlBuilder extends AbstractXmlBuilder
     if( isset($offer['quantity']) )
       $this->xmlWriter->writeAttribute('quantity', $offer['quantity']);
 
-    foreach(Arr::extract($offer, array('url', 'price', 'purchasePrice', 'categories', 'picture', 'name', 'xmlId', 'productName', 'vendor'))  as $attribute => $value)
+    foreach(Arr::extract($offer, array('url', 'price', 'purchasePrice', 'categories', 'picture', 'name', 'xmlId', 'productName', 'vendor', 'productActivity'))  as $attribute => $value)
     {
       if( empty($value) )
         continue;

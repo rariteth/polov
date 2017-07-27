@@ -35,6 +35,9 @@ class ProductIterator extends ProductSqlIterator
       $dataContainer->setProductAttribute('sync_id', $product['sync_id']);
       $dataContainer->setProductAttribute('price', $priceData['price']);
       $dataContainer->setProductAttribute('price_old', $priceData['price_old']);
+    } else {
+      $dataContainer->setProductAttribute('price', $product['price']);
+      $dataContainer->setProductAttribute('price_old', $product['price_old']);
     }
 
     $dataContainer->setRawData([

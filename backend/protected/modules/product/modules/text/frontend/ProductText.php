@@ -14,6 +14,7 @@
  * @property string $content_upper
  * @property string $img
  * @property bool $visible
+ * @property integer $regular_expression
  */
 class ProductText extends FActiveRecord
 {

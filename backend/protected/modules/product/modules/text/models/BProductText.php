@@ -16,6 +16,7 @@
  * @property string $content
  * @property string $content_upper
  * @property string $img
+ * @property string $regular_expression
  */
 class BProductText extends BActiveRecord
 {
@@ -23,7 +24,7 @@ class BProductText extends BActiveRecord
   {
     return array(
       array('url', 'required'),
-      array('id, visible', 'numerical', 'integerOnly' => true),
+      array('id, visible, regular_expression', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('content, content_upper', 'safe'),
       array('url, visible, content', 'safe', 'on' => 'search'),
@@ -35,6 +36,7 @@ class BProductText extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array(
       'content_upper' => 'Текс вверху',
       'content' => 'Текс внизу',
+      'regular_expression' => 'Регулярное выражение'
     ));
   }
 
@@ -49,6 +51,7 @@ class BProductText extends BActiveRecord
 
     $criteria->compare('url', $this->url, true);
     $criteria->compare('visible', $this->visible);
+    $criteria->compare('regular_expression', $this->regular_expression);
     $criteria->compare('content', $this->content, true);
 
     return $criteria;

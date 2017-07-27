@@ -41,6 +41,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $sync_id
  * @property integer $recommendable
  * @property integer $quick_delivery
+ * @property integer $available_for_order
  * @property integer $score_percent
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
@@ -101,7 +102,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, rating, score_percent', 'numerical'),
+      array('price, price_old, rating, available_for_order, score_percent', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {
@@ -225,6 +226,7 @@ class BProduct extends BActiveRecord
       'recommendable' => 'Лидер продаж',
       'alt_name' => 'Алт. заголовок',
       'quick_delivery' => 'Срочная доставка',
+      'available_for_order' => 'Доступно для заказа',
       'score_percent' => 'Бонус(%)'
     ));
   }
@@ -242,6 +244,8 @@ class BProduct extends BActiveRecord
     $criteria->with = array('assignment' => [
       'select' => false,
     ]);
+
+    $criteria->compare('t.id', $this->id);
 
     foreach($this->getFilteredGridSettings() as $filteredGridSetting)
     {

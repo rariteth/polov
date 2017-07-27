@@ -25,6 +25,10 @@ class IndexController extends FController
 
   public function actionIndex()
   {
+    $test = new \argilla\modules\score\components\ScoreApi();
+    $test->setUserId(1);
+    $r = $test->calc(DateTime::createFromFormat('Y-m-d', '2017-07-26'));
+
     $news = News::model()->main()->findAll();
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
     $rotator = Banner::model()->active()->getByLocationAll('rotator');

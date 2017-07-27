@@ -4,7 +4,6 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2015 Shogo
  * @license http://argilla.ru/LICENSE
- *
  * @link http://www.retailcrm.ru/docs/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B8/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%9C%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2APIV3
  */
 namespace argilla\ext\retailCrm\components\api;
@@ -96,14 +95,12 @@ class RetailCrmDataManager
     $index = 0;
     foreach($products as $product)
     {
-
       $productData[$index]['id'] = $product->getId();
       $productData[$index]['offer'] = [
         //'id' => $product->getOwnerId(),
         'xmlId' => $product->getGuid(),
         'externalId' => $product->getOwnerId()
       ];
-      $productData[$index]['productId'] = $product->getOwnerId();
       $productData[$index]['initialPrice'] = round($product->getPrice());
       $productData[$index]['quantity'] = $product->getCount();
       $productData[$index]['productName'] = $product->getName();

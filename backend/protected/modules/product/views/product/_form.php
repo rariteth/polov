@@ -107,6 +107,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
 
+  <?php echo $form->checkBoxRow($model, 'available_for_order');?>
+
   <?php //*************************************************** ?>
 
   <?php echo $form->checkBoxRow($model, 'main');?>

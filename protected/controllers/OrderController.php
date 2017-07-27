@@ -16,8 +16,14 @@ class OrderController extends FController
   {
     $this->breadcrumbs = array('Корзина');
 
+    $scoreApi = new \argilla\modules\score\components\ScoreApi();
+    $scoreApi->setUserId(Yii::app()->user->getId());
+
     if( Yii::app()->request->isAjaxRequest )
     {
+      if( ($score = Yii::app()->request->getParam('score')) !== null )
+        $scoreApi->spendScore($score);
+
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
       $this->basket->collection->refresh();
@@ -27,9 +33,6 @@ class OrderController extends FController
       $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
       $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
-
-    $scoreApi = new \argilla\modules\score\components\ScoreApi();
-    $scoreApi->setUserId(Yii::app()->user->getId());
 
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
@@ -150,6 +153,10 @@ class OrderController extends FController
     {
       $order->setCustomField('roistat', $roistatCookie->value);
     }
+
+    $scoreApi = new \argilla\modules\score\components\ScoreApi();
+    $scoreApi->setUserId(Yii::app()->user->getId());
+    $order->setCustomField('score', $scoreApi->getSpendScore());
 
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);

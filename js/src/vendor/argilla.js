@@ -16,6 +16,8 @@ argilla.parameters = {};
 
 argilla.calbackList = {};
 
+argilla.timers = {};
+
 /**
  * отложенные вызовы для callback
  * @type {null}
@@ -155,3 +157,23 @@ argilla.checkResponse = function(response, form) {
 
   $.mouseLoader(false);
 };
+
+argilla.startTimer =  function(timerIndex, callback, delay) {
+  argilla.stopTimer(timerIndex);
+  argilla.message('Запущен таймер ' + timerIndex);
+  argilla.timers[timerIndex] = setTimeout(callback, delay);
+};
+
+argilla.stopTimer = function(timerIndex) {
+  if(argilla.timers[timerIndex] !== undefined) {
+    argilla.message('Остановлен таймер ' + timerIndex);
+    clearTimeout(argilla.timers[timerIndex]);
+    delete argilla.timers[timerIndex];
+  }
+};
+
+argilla.generateUid = function (i) {
+  return function () {
+    return 'ag-uid-' + (++i);
+  };
+}(0);

@@ -14,8 +14,8 @@ use argilla\modules\score\components\events\AddScoresForOrderEvent;
 use argilla\modules\score\components\events\ChargeOffScoresForOrderEvent;
 use argilla\modules\score\components\events\RestoreScoresForOrderEvent;
 use argilla\order\entity\Order;
-use RuntimeException, DateTime, DateInterval;
-use Arr, DaoAssignment, DaoProduct, CDbCriteria;
+use Yii, RuntimeException, DateTime, DateInterval;
+use Arr, DaoAssignment, CDbCriteria, CHtml;
 
 class ScoreApi
 {
@@ -49,7 +49,7 @@ class ScoreApi
 
   public function getBalance()
   {
-    return 100;
+    return 700;
   }
 
   public function getBalanceAllowedForBasket(FBasket $basket)
@@ -63,36 +63,39 @@ class ScoreApi
   public function getBalanceAllowedForOrder(Order $order)
   {
     $daoAssignment = new DaoAssignment();
-    $daoProduct = new DaoProduct();
 
     $idList = [];
     foreach($order->getProducts() as $product)
-      $idList[$product->getId()] = $product->getId();
+      $idList[$product->getOwnerId()] = $product->getOwnerId();
 
-    $productsData = $daoProduct->getProductsByAttributes(['id' => $idList], true, 'id');
     $criteria = new CDbCriteria();
-    $criteria->select = 'section_id';
+    $criteria->select = 'section_id, product_id';
     $criteria->addInCondition('product_id', $idList);
-    $assignments = Arr::indexBy($daoAssignment->getAssignmentsRaw($criteria), 'product_id');
-    $sections = Arr::indexBy($daoAssignment->getStructureElements(DaoAssignment::PRODUCT_SECTION_TABLE, $assignments), 'id');
+    $assignments = CHtml::listData($daoAssignment->getAssignmentsRaw($criteria), 'product_id', 'section_id');
+    $sections = Arr::indexBy($daoAssignment->getStructureElements(DaoAssignment::PRODUCT_SECTION_TABLE, ['id' => $assignments]), 'id');
 
     $maxAllowedValue = 0;
 
     foreach($order->getProducts() as $product)
     {
-      /*      if( !($productData = Arr::get($productsData, $product->getId())) )
-        continue;*/
-
-      if( !($sectionId = Arr::get($assignments, $product->getId())) )
+      if( !($sectionId = Arr::get($assignments, $product->getOwnerId())) )
         continue;
 
       if( !($sectionData = Arr::get($sections, $sectionId)) )
         continue;
 
-      $maxScores = $product->getPrice() - $sectionData['minimal_price'];
+      $maxScores = intval($product->getPrice() - floatval($sectionData['minimal_price']));
+
+      /**
+       * Если товар стоит дешевле минимальной цены
+       */
+      if( $maxScores < 0 )
+        $maxScores = 0;
+
+      $maxAllowedValue += $maxScores * $product->getCount();
     }
 
-    return 50;
+    return $maxAllowedValue;
   }
 
   public function calc(DateTime $date = null)
@@ -114,6 +117,16 @@ class ScoreApi
     }
 
     return $receipt;
+  }
+
+  public function spendScore($score)
+  {
+    Yii::app()->session['__bonus_score'] = $score;
+  }
+
+  public function getSpendScore()
+  {
+    return Yii::app()->session['__bonus_score'];
   }
 
   /**

@@ -11,6 +11,21 @@
 
 <footer class="footer">
 
+  <?php /*
+  <div class="footer--bonuses">
+    <div class="wrapper wide">
+      <div class="inner">
+        <div class="bonuses">
+          <span class="bonuses--value">7383</span>
+          Всего бонусных баллов
+        </div>
+        Внимание, 10.09.2017 у вас сгорит 350 баллов.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
+        <a href="#" class="product-card--hint js-ajax-overlay"></a>
+      </div>
+    </div>
+  </div>
+  */ ?>
+
   <nav class="footer--menu">
     <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
 

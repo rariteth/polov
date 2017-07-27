@@ -9,12 +9,17 @@
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs');?>
 
-  <h1 class="h1 light m20"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
+  <div class="group">
+    <section class="profile-page">
+      <div class="profile-header">
+        <h1 class="h1 light m15"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
+        <?php $this->renderPartial('_menu', $_data_)?>
+      </div>
+    </section>
+  </div>
 
   <div class="group m30">
     <section class="profile-page">
-      <?php $this->renderPartial('_menu', $_data_)?>
-
       <table class="orders-table">
         <tr class="orders-table--header">
           <th>Дата</th>
@@ -40,11 +45,13 @@
     <?php /*
     <aside class="profile-aside">
       <div class="profile-bonuses">
-        <div class="s13 m15">Бонусные баллы</div>
         <div class="profile-bonuses--icon"></div>
-        <div class="profile-bonuses--caption">Общее количество бонусов:</div>
+        <div class="profile-bonuses--caption">Общее количество бонусных баллов</div>
+        <div class="profile-bonuses--text">
+          Вы можете оплатить бонусами<br>
+          от 20 до 40 % покупки
+        </div>
         <div class="profile-bonuses--value">660</div>
-        <div class="s13 m15">Вы можете оплатить бонусами от 20 до 40% покупки</div>
         <a href="" class="profile-bonuses--link">Подробнее</a>
       </div>
 
@@ -54,6 +61,6 @@
         <li>Воспользуйтесь срочной поставкой и получите <span class="medium">300 бонусов на следующую покупку</span></li>
       </ul>
     </aside>
- */?>
+    */ ?>
   </div>
 </div>

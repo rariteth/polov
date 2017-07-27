@@ -4,6 +4,7 @@ return array(
   'templateProfileData' => array('template/profileData', 'pattern' => 'templates/<url:(personal|personal_password|personal_history)>'),
   'templateBasket' => array('template/basket', 'pattern' => 'templates/basket_step_<step:(1|2|3)>'),
   'templateEmail' => array('template/email', 'pattern' => 'templates/email'),
+  'templateBonusEmail' => array('template/bonusEmail', 'pattern' => 'templates/bonus_email'),
   'template' => array('template/index', 'pattern' => 'templates/<url:\w+>'),
 
   // index
@@ -58,6 +59,7 @@ return array(
   'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
+  'userProfileBonuses' => array('userProfile/bonuses', 'pattern' => 'user/bonuses'),
   'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
 

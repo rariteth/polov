@@ -27,6 +27,8 @@ class ScoreApi
 
   private $balanceAllowed;
 
+  private $balance;
+
   public function __construct()
   {
     $this->daoScore = new DaoScore();
@@ -53,7 +55,12 @@ class ScoreApi
 
   public function getBalance()
   {
-    return 700;
+    if( is_null($this->balance) )
+    {
+      $this->balance = $this->calc(new DateTime());
+    }
+
+    return $this->balance;
   }
 
   public function getBalanceAllowedForBasket(FBasket $basket)
@@ -111,14 +118,11 @@ class ScoreApi
     return $this->balanceAllowed;
   }
 
-  public function calc(DateTime $date = null)
+  public function calc(DateTime $date)
   {
-    if( is_null($date) )
-      $date = new DateTime();
-
     $criteria = new \CDbCriteria();
     $criteria->compare('user_id', $this->getUserId());
-    $criteria->addCondition('last_date < "'.$date->format('Y-m-d').'"');
+    //$criteria->addCondition('last_date < "'.$date->format('Y-m-d').'"');
     //$criteria->params = [':date' => $date->format('Y-m-d')];
 
     $data = $this->daoScore->getAllScoreRecords($criteria);
@@ -126,6 +130,15 @@ class ScoreApi
     $receipt = 0;
     foreach($data as $item)
     {
+      if( in_array($item['user_score_event_id'], [DaoScore::ADD_FOR_ORDER, DaoScore::RESTORE_FOR_ORDER]) )
+      {
+        $lastDate = DateTime::createFromFormat('Y-m-d', $item['last_date']);
+        if( $lastDate->getTimestamp() < $date->getTimestamp() )
+        {
+          continue;
+        }
+      }
+
       $receipt += $item['scores'];
     }
 

@@ -7,9 +7,10 @@
  */
 namespace argilla\modules\score\components\events;
 
+use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 
-use PriceHelper, Arr, UserScoreEvent, Yii;
+use PriceHelper, Arr, Yii;
 
 class AddScoresEvent extends AbstractScoreEvent
 {
@@ -25,7 +26,7 @@ class AddScoresEvent extends AbstractScoreEvent
 
   public function getEventId()
   {
-    return UserScoreEvent::ADD_FOR_ORDER;
+    return DaoScore::ADD_FOR_ORDER;
   }
 
   public function getEventData()

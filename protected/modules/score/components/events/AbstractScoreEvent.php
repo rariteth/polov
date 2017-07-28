@@ -7,11 +7,10 @@
  */
 namespace argilla\modules\score\components\events;
 
+use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 use argilla\modules\score\components\ScoreApi;
-use Yii, UserScoreEvent, DaoProduct, ViewHelper;
-
-Yii::import('frontend.modules.score.models.UserScoreEvent');
+use Yii, DaoProduct, ViewHelper;
 
 abstract class AbstractScoreEvent
 {
@@ -31,7 +30,7 @@ abstract class AbstractScoreEvent
     {
       $event = $this->getScoreEvent();
 
-      $this->description = ViewHelper::replace($event->description, ['orderId' => $this->getEventData()]);
+      $this->description = ViewHelper::replace($event['description'], ['orderId' => $this->getEventData()]);
     }
 
     return $this->description;
@@ -51,11 +50,13 @@ abstract class AbstractScoreEvent
   }
 
   /**
-   * @return UserScoreEvent
+   * @return array
    */
   protected function getScoreEvent()
   {
-    return UserScoreEvent::model()->findByPk($this->getEventId());
+    $dao = new DaoScore();
+
+    return $dao->getEvent(['id' => $this->getEventId()]);
   }
 
   protected function getProductsData(Order $order)

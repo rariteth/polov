@@ -7,11 +7,10 @@
  */
 namespace argilla\modules\score\components\events;
 
+use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 
-use UserScoreEvent, Yii;
-
-Yii::import('frontend.modules.score.models.UserScoreEvent');
+use Yii;
 
 class ChargeOffScoresEvent extends AbstractScoreEvent
 {
@@ -25,7 +24,7 @@ class ChargeOffScoresEvent extends AbstractScoreEvent
 
   public function getEventId()
   {
-    return UserScoreEvent::CHARGE_FOR_ORDER;
+    return DaoScore::CHARGE_FOR_ORDER;
   }
 
   public function getEventData()

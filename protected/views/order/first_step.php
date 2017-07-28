@@ -32,17 +32,17 @@
       </div>
 
       <?php
-        $this->widget('FListView', array(
+        $this->widget('FListView', [
           'tagName' => null,
           'itemView' => 'products/_product_block',
           'template' => $this->renderPartial('products/_products', $_data_, true),
           'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
-        ));
+        ]);
       ?>
 
-
+      <?php /*
       <div class="basket--footer">
-        <?php /*
+
         <div class="basket--discount-card">
           <form class="discount-form" action="/" method="post">
             <label for="basket-discount-card" class="basket-discount-card--label">
@@ -59,7 +59,7 @@
             </div>
           </form>
         </div>
-      */?>
+
         <?php if( !Yii::app()->user->isGuest && $scoreApi->getBalance() > 0 ) {?>
           <div class="basket--bonuses">
             <form class="discount-form" action="/" method="post">
@@ -76,7 +76,7 @@
             </form>
           </div>
         <?php }?>
-      </div>
+      </div>     */?>
 
     </section>
 
@@ -85,9 +85,9 @@
         <div class="basket-aside--caption">Ваша заявка</div>
 
         <div class="basket-aside--inner">
-          <?php /*
+
           <div class="bonuses-block">
-            <?php if ( false ) { ?>
+            <?php if ( $scoreApi->getBalance() == 0 ) { ?>
               <div class="text-center">
                 <div class="bb">У вас пока нет бонусных баллов</div>
                 <div class="m15">Баллами можно оплачивать покупку</div>
@@ -95,19 +95,59 @@
               </div>
             <?php } else if ( true ) { ?>
               <div class="bonuses-block--top">
-                <div class="bonuses-block--value">7383</div>
+                <div class="bonuses-block--value"><?php echo PriceHelper::number($scoreApi->getBalance());?></div>
+                <?php $maxSpendScore = min($scoreApi->getBalance(), $scoreApi->getBalanceAllowedForBasket($this->basket));?>
                 <div class="group">
                   <div class="medium">Всего бонусных баллов</div>
-                  вы можете использовать 5837
+                  вы можете использовать <?php echo PriceHelper::number($maxSpendScore);?>
                 </div>
               </div>
               <div class="bonuses-block--bottom">
-                <input type="text" class="inp" placeholder="1 балл = 1 рубль" />
-                <span class="btn">Потратить</span>
+                <input id="js-bonuses-input" type="text" class="inp" placeholder="1 балл = 1 рубль" value="<?php echo $scoreApi->getSpendScore();?>"/>
+                <span class="btn" id="js-bonuses-apply" data-max-spend-score="<?php echo $maxSpendScore;?>">Потратить</span>
               </div>
+
+              <script language="JavaScript">
+                document.addEventListener('DOMContentLoaded', function() {
+
+                  function initBasketScripts() {
+                    $('#js-bonuses-input').typeNumberOnly();
+
+                    $('#js-bonuses-input').pressEnter(function(){
+                      $('#js-bonuses-apply').trigger('click');
+                    });
+
+                    $('#js-bonuses-apply').on('click', function(e) {
+                      e.preventDefault();
+
+                      var score = $('#js-bonuses-input').val();
+
+                      if( score === '' || score <= 0 ) {
+                        dialog('alert', 'Введите баллы!', { labels: { ok: 'Ok'} });
+                        return;
+                      }
+
+                      if( score > $(this).data('max-spend-score') ) {
+                        dialog('alert', 'Нельзя потратить больще чем ' + $(this).data('max-spend-score') + ' баллов', { labels: { ok: 'Ok'} });
+                        return;
+                      }
+
+                      $.fn.collection('<?php echo $this->basket->keyCollection?>').send({
+                        action : 'applyScore',
+                        data : {score : score}
+                      });
+                    });
+                  };
+
+                  initBasketScripts();
+
+                  $(document).on('afterReplaceWith', function(){
+                    initBasketScripts();
+                  });
+                });
+              </script>
             <?php } ?>
           </div>
-          */ ?>
 
           <?php if( $sumWithoutDiscount = WineHelper::getBasketSumWithoutDiscount() ) {?>
             <table class="basket-aside--table">
@@ -121,22 +161,27 @@
                   <th>Скидка по дисконтной карте</th>
                   <td>12 855 руб.</td>
                 </tr>
+ */?>
+              <?php if( $scoreApi->getSpendScore() ) {?>
                 <tr>
                   <th>Использование баллов</th>
-                  <td>980 руб.</td>
+                  <td><?php echo PriceHelper::number($scoreApi->getSpendScore());?> руб.</td>
                 </tr>
+              <?php }?>
+
+              <?php /*
                 <tr>
-                  <th>Будет использовано баллов</th>
+                  <th>Будет начисленно баллов</th>
                   <td>+800 баллов</td>
                 </tr>
-                */?>
+              */?>
 
               <tr class="basket-aside--sum">
                 <th>
                   Итого:
                 </th>
                 <td>
-                  <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб.</span>')?>
+                  <?php echo PriceHelper::price($this->basket->getSumTotal() - $scoreApi->getSpendScore(), ' <span class="currency">руб.</span>')?>
                 </td>
               </tr>
 

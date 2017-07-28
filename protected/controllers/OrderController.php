@@ -21,12 +21,11 @@ class OrderController extends FController
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      if( ($score = Yii::app()->request->getParam('score')) !== null )
-        $scoreApi->spendScore($score);
-
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
       $this->basket->collection->refresh();
+
+      $scoreApi->setSpendScoreFromBasket($this->basket);
     }
     else
     {
@@ -156,7 +155,12 @@ class OrderController extends FController
 
     $scoreApi = new \argilla\modules\score\components\ScoreApi();
     $scoreApi->setUserId(Yii::app()->user->getId());
-    $order->setCustomField('score', $scoreApi->getSpendScore());
+
+    if( $scoreApi->getSpendScore() > 0 )
+    {
+      $order->setCustomField('chargeOffScores', $scoreApi->getSpendScore());
+      $order->setSum($order->getSum() - $scoreApi->getSpendScore());
+    }
 
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);

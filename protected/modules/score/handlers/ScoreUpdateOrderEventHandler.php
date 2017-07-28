@@ -8,8 +8,8 @@
 namespace argilla\modules\score\handlers;
 
 use argilla\modules\score\components\ScoreApi;
-use argilla\modules\score\components\events\AddScoresForOrderEvent;
-use argilla\modules\score\components\events\RestoreScoresForOrderEvent;
+use argilla\modules\score\components\events\AddScoresEvent;
+use argilla\modules\score\components\events\RestoreScoresEvent;
 
 use argilla\order\domains\Status;
 use League\Event\AbstractListener;
@@ -34,19 +34,19 @@ class ScoreUpdateOrderEventHandler extends AbstractListener
     if( !($userId = $order->getBuyer()->getId()) )
       return;
 
-    //if( $order->getStatus()->getId() == $oldOrder->getStatus()->getId() )
-    //  return;
+    if( $order->getStatus()->getId() == $oldOrder->getStatus()->getId() )
+      return;
 
     $scoreApi = new ScoreApi();
     $scoreApi->setUserId($userId);
 
     if( $order->getStatus()->getId() == Status::ORDER_STATUS_COMPLETE )
     {
-      $scoreApi->handleEvent(new AddScoresForOrderEvent($order));
+      $scoreApi->handleEvent(new AddScoresEvent($order));
     }
     else if( $order->getStatus()->getId() == Status::ORDER_STATUS_CANCEL )
     {
-      $scoreApi->handleEvent(new RestoreScoresForOrderEvent($order));
+      $scoreApi->handleEvent(new RestoreScoresEvent($order));
     }
   }
 }

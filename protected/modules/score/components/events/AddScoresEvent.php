@@ -9,23 +9,18 @@ namespace argilla\modules\score\components\events;
 
 use argilla\order\domains\Order;
 
-use PriceHelper, Arr, UserScoreEvent, ViewHelper, Yii;
+use PriceHelper, Arr, UserScoreEvent, Yii;
 
-
-class AddScoresForOrderEvent extends AbstractScoreEvent
+class AddScoresEvent extends AbstractScoreEvent
 {
   protected $scores;
 
   protected $orderId;
 
-  protected $templateDescription;
-
   public function __construct(Order $order)
   {
     $this->orderId = $order->getId();
     $this->scores = $this->calcScores($order);
-    $event = $this->getScoreEvent();
-    $this->templateDescription = $event->description;
   }
 
   public function getEventId()

@@ -10,9 +10,9 @@ namespace argilla\modules\score\components;
 use argilla\collection\FBasket;
 use argilla\modules\score\components\events\AbstractScoreEvent;
 
-use argilla\modules\score\components\events\AddScoresForOrderEvent;
-use argilla\modules\score\components\events\ChargeOffScoresForOrderEvent;
-use argilla\modules\score\components\events\RestoreScoresForOrderEvent;
+use argilla\modules\score\components\events\AddScoresEvent;
+use argilla\modules\score\components\events\ChargeOffScoresEvent;
+use argilla\modules\score\components\events\RestoreScoresEvent;
 use argilla\order\entity\Order;
 use Yii, RuntimeException, DateTime, DateInterval;
 use Arr, DaoAssignment, CDbCriteria, CHtml;
@@ -24,6 +24,8 @@ class ScoreApi
   private $daoScore;
 
   private $userId;
+
+  private $balanceAllowed;
 
   public function __construct()
   {
@@ -37,11 +39,13 @@ class ScoreApi
 
   public function handleEvent(AbstractScoreEvent $event)
   {
-    if( $event instanceof AddScoresForOrderEvent )
+    $event->setScoreApi($this);
+
+    if( $event instanceof AddScoresEvent )
       $this->add($event);
-    else if( $event instanceof ChargeOffScoresForOrderEvent )
+    else if( $event instanceof ChargeOffScoresEvent )
       $this->chargeOff($event);
-    else if( $event instanceof RestoreScoresForOrderEvent )
+    else if( $event instanceof RestoreScoresEvent )
       $this->restore($event);
     else
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
@@ -54,48 +58,57 @@ class ScoreApi
 
   public function getBalanceAllowedForBasket(FBasket $basket)
   {
-    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
-    $order = $orderFactory->create(null, null, null, $basket);
+    if( is_null($this->balanceAllowed) )
+    {
+      $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+      $order = $orderFactory->create(null, null, null, $basket);
+      $this->getBalanceAllowedForOrder($order);
+    }
 
-    return $this->getBalanceAllowedForOrder($order);
+    return $this->balanceAllowed;
   }
 
   public function getBalanceAllowedForOrder(Order $order)
   {
-    $daoAssignment = new DaoAssignment();
-
-    $idList = [];
-    foreach($order->getProducts() as $product)
-      $idList[$product->getOwnerId()] = $product->getOwnerId();
-
-    $criteria = new CDbCriteria();
-    $criteria->select = 'section_id, product_id';
-    $criteria->addInCondition('product_id', $idList);
-    $assignments = CHtml::listData($daoAssignment->getAssignmentsRaw($criteria), 'product_id', 'section_id');
-    $sections = Arr::indexBy($daoAssignment->getStructureElements(DaoAssignment::PRODUCT_SECTION_TABLE, ['id' => $assignments]), 'id');
-
-    $maxAllowedValue = 0;
-
-    foreach($order->getProducts() as $product)
+    if( is_null($this->balanceAllowed) )
     {
-      if( !($sectionId = Arr::get($assignments, $product->getOwnerId())) )
-        continue;
+      $daoAssignment = new DaoAssignment();
 
-      if( !($sectionData = Arr::get($sections, $sectionId)) )
-        continue;
+      $idList = [];
+      foreach($order->getProducts() as $product)
+        $idList[$product->getOwnerId()] = $product->getOwnerId();
 
-      $maxScores = intval($product->getPrice() - floatval($sectionData['minimal_price']));
+      $criteria = new CDbCriteria();
+      $criteria->select = 'section_id, product_id';
+      $criteria->addInCondition('product_id', $idList);
+      $assignments = CHtml::listData($daoAssignment->getAssignmentsRaw($criteria), 'product_id', 'section_id');
+      $sections = Arr::indexBy($daoAssignment->getStructureElements(DaoAssignment::PRODUCT_SECTION_TABLE, ['id' => $assignments]), 'id');
 
-      /**
-       * Если товар стоит дешевле минимальной цены
-       */
-      if( $maxScores < 0 )
-        $maxScores = 0;
+      $maxAllowedValue = 0;
 
-      $maxAllowedValue += $maxScores * $product->getCount();
+      foreach($order->getProducts() as $product)
+      {
+        if( !($sectionId = Arr::get($assignments, $product->getOwnerId())) )
+          continue;
+
+        if( !($sectionData = Arr::get($sections, $sectionId)) )
+          continue;
+
+        $maxScores = intval($product->getPrice() - floatval($sectionData['minimal_price']));
+
+        /**
+         * Если товар стоит дешевле минимальной цены
+         */
+        if( $maxScores < 0 )
+          $maxScores = 0;
+
+        $maxAllowedValue += $maxScores * $product->getCount();
+      }
+
+      $this->balanceAllowed = $maxAllowedValue;
     }
 
-    return $maxAllowedValue;
+    return $this->balanceAllowed;
   }
 
   public function calc(DateTime $date = null)
@@ -119,8 +132,28 @@ class ScoreApi
     return $receipt;
   }
 
-  public function spendScore($score)
+  public function setSpendScoreFromBasket(FBasket $basket)
   {
+    if( Yii::app()->request->getParam('action') === 'applyScore' )
+    {
+      $score = intval(Arr::get(Yii::app()->request->getParam($basket->keyCollection), 'score'));
+    }
+    else
+    {
+      $score = $this->getSpendScore();
+    }
+
+    $allowedForSpend = $this->getBalanceAllowedForBasket($basket);
+
+    $this->setSpendScore($score, $allowedForSpend);
+  }
+
+  public function setSpendScore($score, $allowedForSpend)
+  {
+    $allowedToSpend = min($this->getBalance(), $allowedForSpend);
+    if( $score > $allowedToSpend )
+      $score = $allowedToSpend;
+
     Yii::app()->session['__bonus_score'] = $score;
   }
 

@@ -11,6 +11,21 @@
 
 <footer class="footer">
 
+  <?php /*
+  <div class="footer--bonuses">
+    <div class="wrapper wide">
+      <div class="inner">
+        <div class="bonuses">
+          <span class="bonuses--value">7383</span>
+          Всего бонусных баллов
+        </div>
+        Внимание, 10.09.2017 у вас сгорит 350 баллов.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
+        <a href="#" class="product-card--hint js-ajax-overlay"></a>
+      </div>
+    </div>
+  </div>
+  */ ?>
+
   <nav class="footer--menu">
     <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
 
@@ -54,20 +69,20 @@
         </p>
       </div>
 
-      <?php /*
       <div class="footer--socials">
         <div class="footer-socials--caption">Присоединяйтесь</div>
 
         <div class="footer-socials--list">
-          <a href="" target="_blank" class="sm-fb"></a>
-          <a href="" target="_blank" class="sm-vk"></a>
-          <a href="" target="_blank" class="sm-inst"></a>
+          <a href="https://vk.com/kupimvamvino" target="_blank" class="sm-vk"></a>
+          <a href="https://www.facebook.com/kupimvamvino/" target="_blank" class="sm-fb"></a>
+          <a href="https://www.instagram.com/kupimvamvino/" target="_blank" class="sm-inst"></a>
+          <?php /*
           <a href="" target="_blank" class="sm-ok"></a>
           <a href="" target="_blank" class="sm-gplus"></a>
           <a href="" target="_blank" class="sm-twit"></a>
+          */ ?>
         </div>
       </div>
-      */ ?>
 
       <div class="group footer--address-group">
         <div class="m5">

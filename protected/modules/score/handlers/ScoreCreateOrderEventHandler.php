@@ -36,5 +36,6 @@ class ScoreCreateOrderEventHandler extends AbstractListener
     $scoreApi = new ScoreApi();
     $scoreApi->setUserId($order->getBuyer()->getId());
     $scoreApi->handleEvent(new ChargeOffScoresEvent($order));
+    $scoreApi->setSpendScore(0, 0);
   }
 }

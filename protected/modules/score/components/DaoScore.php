@@ -15,7 +15,9 @@ class DaoScore extends AbstractDao
 
   const CHARGE_FOR_ORDER = 2;
 
-  const RESTORE_FOR_ORDER = 3;
+  const RESTORE_CHARGED_FOR_ORDER = 3;
+
+  const RESTORE_ADDED_FOR_ORDER = 4;
 
   const USER_SCORE_TABLE = '{{user_score}}';
 
@@ -50,5 +52,12 @@ class DaoScore extends AbstractDao
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->getOneRecord(self::USER_SCORE_EVENT_TABLE, $criteria);
+  }
+
+  public function updateScore($data, $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return parent::updateData(self::USER_SCORE_TABLE, $data, $criteria);
   }
 }

@@ -19,7 +19,9 @@ use argilla\order\interfaces\IOrderRepository;
 use argilla\order\interfaces\IProduct;
 use argilla\order\mapper\OrderDataMapper;
 
-\Yii::import('frontend.share.components.CurrentTransaction');
+use Yii, EventManager;
+
+Yii::import('frontend.share.components.CurrentTransaction');
 
 class OrderRepository implements IOrderRepository
 {
@@ -130,6 +132,8 @@ class OrderRepository implements IOrderRepository
   public function createOrder(IOrder $order)
   {
     $this->transaction->beginTransaction();
+
+    Yii::app()->eventManager->trigger(EventManager::ORDER_BEFORE_CREATE, $order);
 
     $orderId = $this->daoOrder->insertOrder($this->mapper->getOrderValues($order));
     $order->setId($orderId);

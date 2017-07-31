@@ -38,9 +38,17 @@ class RetailCrmController extends FController
       if( $orders = $retailCrmApi->getOrders(['numbers' => [$id]]) )
       {
         $retailCrmApi->getLogger()->log('Получены данные по заказу '.CHtml::encode($id));
-        $orderWriter = new RetailCrmOrderWriter();
-        $orderWriter->setRetailCrmStatuses($statusList);
-        $orderWriter->writeData(Arr::reset($orders));
+
+        try
+        {
+          $orderWriter = new RetailCrmOrderWriter();
+          $orderWriter->setRetailCrmStatuses($statusList);
+          $orderWriter->writeData(Arr::reset($orders));
+        }
+        catch(Exception $e)
+        {
+          $retailCrmApi->getLogger()->error($e->getMessage());
+        }
       }
     }
   }

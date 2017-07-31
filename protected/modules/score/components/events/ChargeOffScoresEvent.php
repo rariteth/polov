@@ -27,7 +27,7 @@ class ChargeOffScoresEvent extends AbstractScoreEvent
     return DaoScore::CHARGE_FOR_ORDER;
   }
 
-  public function getEventData()
+  public function getOrderId()
   {
     return $this->orderId;
   }
@@ -39,6 +39,6 @@ class ChargeOffScoresEvent extends AbstractScoreEvent
 
   protected function setScores(Order $order)
   {
-    $this->scores = $order->getCustomField('chargeOffScores') * -1;
+    $this->scores = intval($order->getCustomField('chargeOffScores')) * -1;
   }
 }

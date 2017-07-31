@@ -9,10 +9,11 @@ namespace argilla\modules\score\components;
 
 use argilla\collection\FBasket;
 use argilla\modules\score\components\events\AbstractScoreEvent;
-
 use argilla\modules\score\components\events\AddScoresEvent;
 use argilla\modules\score\components\events\ChargeOffScoresEvent;
-use argilla\modules\score\components\events\RestoreScoresEvent;
+use argilla\modules\score\components\events\RestoreAddedScoresEvent;
+use argilla\modules\score\components\events\RestoreChargedOffScoresEvent;
+use argilla\modules\score\components\events\CorrectChargedOffScoresEvent;
 use argilla\order\entity\Order;
 use Yii, RuntimeException, DateTime, DateInterval;
 use Arr, DaoAssignment, CDbCriteria, CHtml;
@@ -47,8 +48,12 @@ class ScoreApi
       $this->add($event);
     else if( $event instanceof ChargeOffScoresEvent )
       $this->chargeOff($event);
-    else if( $event instanceof RestoreScoresEvent )
-      $this->restore($event);
+    else if( $event instanceof RestoreChargedOffScoresEvent )
+      $this->restoreChargedOff($event);
+    else if( $event instanceof RestoreAddedScoresEvent )
+      $this->restoreAdded($event);
+    else if( $event instanceof CorrectChargedOffScoresEvent )
+      $this->correct($event);
     else
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
   }
@@ -130,7 +135,7 @@ class ScoreApi
     $receipt = 0;
     foreach($data as $item)
     {
-      if( in_array($item['user_score_event_id'], [DaoScore::ADD_FOR_ORDER, DaoScore::RESTORE_FOR_ORDER]) )
+      if( in_array($item['user_score_event_id'], [DaoScore::ADD_FOR_ORDER, DaoScore::RESTORE_CHARGED_FOR_ORDER]) )
       {
         $lastDate = DateTime::createFromFormat('Y-m-d', $item['last_date']);
         if( $lastDate->getTimestamp() < $date->getTimestamp() )
@@ -185,6 +190,9 @@ class ScoreApi
     if( empty($event->getScore()) )
       return;
 
+    if( $this->isSetEventRecord($event) )
+      return;
+
     $date = new DateTime();
     $date->add(new DateInterval('P'.$this->daysUntilBurn.'D'));
     $this->daoScore->add([
@@ -192,7 +200,7 @@ class ScoreApi
       'scores' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
-      'event_data' => $event->getEventData(),
+      'event_data' => $event->getOrderId(),
       'last_date' => $date->format('Y-m-d'),
     ]);
   }
@@ -204,23 +212,32 @@ class ScoreApi
    */
   protected function chargeOff(AbstractScoreEvent $event)
   {
+    if( empty($event->getScore()) )
+      return;
+
     $this->daoScore->add([
       'user_id' => $this->getUserId(),
       'scores' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
-      'event_data' => $event->getEventData(),
+      'event_data' => $event->getOrderId(),
       'last_date' => (new DateTime())->format('Y-m-d'),
     ]);
   }
 
   /**
-   * Снаятие блокировки
+   * Отмена списания
    *
    * @param AbstractScoreEvent $event
    */
-  protected function restore(AbstractScoreEvent $event)
+  protected function restoreChargedOff(AbstractScoreEvent $event)
   {
+    if( empty($event->getScore()) )
+      return;
+
+    if( $this->isSetEventRecord($event) )
+      return;
+
     $date = new DateTime();
     $date->add(new DateInterval('P'.$this->daysUntilBurn.'D'));
     $this->daoScore->add([
@@ -228,9 +245,59 @@ class ScoreApi
       'scores' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
-      'event_data' => $event->getEventData(),
+      'event_data' => $event->getOrderId(),
       'last_date' => $date->format('Y-m-d'),
     ]);
+  }
+
+  /**
+   * Отмена начисления
+   *
+   * @param RestoreAddedScoresEvent $event
+   */
+  protected function restoreAdded(RestoreAddedScoresEvent $event)
+  {
+    if( empty($event->getScore()) )
+      return;
+
+    if( $this->isSetEventRecord($event) )
+      return;
+
+    $date = new DateTime();
+    $this->daoScore->add([
+      'user_id' => $this->getUserId(),
+      'scores' => $event->getScore(),
+      'description' => $event->getDescription(),
+      'user_score_event_id' => $event->getEventId(),
+      'event_data' => $event->getOrderId(),
+      'last_date' => $date->format('Y-m-d'),
+    ]);
+  }
+
+  protected function correct(CorrectChargedOffScoresEvent $event)
+  {
+    $this->daoScore->updateScore(
+      [
+        'scores' => $event->getScore(),
+        'last_date' => (new DateTime())->format('Y-m-d')
+      ],
+      [
+        'user_id' => $this->getUserId(),
+        'user_score_event_id' => $event->getEventId(),
+        'event_data' => $event->getOrderId(),
+      ]
+    );
+  }
+
+  protected function isSetEventRecord(AbstractScoreEvent $event)
+  {
+    $record = $this->daoScore->getScoreRecord([
+      'user_id' => $this->getUserId(),
+      'user_score_event_id' => $event->getEventId(),
+      'event_data' => $event->getOrderId(),
+    ]);
+
+    return $record ? 1 : 0;
   }
 
   private function getUserId()

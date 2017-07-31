@@ -45,8 +45,9 @@ class RetailCrmOrderWriter
     if( !($order = $repository->getOrderById(($orderId))) )
       throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
 
-    //$this->refreshOrderStatus($order, $data);
+    $this->refreshOrderStatus($order, $data);
     $this->refreshOrderItems($order, $data['items']);
+    $order->setCustomField('chargeOffScores', $order->getDiscount());
     $order->setSum($data['summ']);
 
     $oldOrder = $repository->getOrderById($orderId);
@@ -83,9 +84,12 @@ class RetailCrmOrderWriter
       $product->setName($offer['name']);
       $product->setOwnerId($offer['externalId']);
       $product->setPrice($item['initialPrice']);
+      $product->setDiscount($item['discountTotal']);
       $product->setCount($item['quantity']);
-      $product->setSum($item['initialPrice'] * $item['quantity']);
-      $product->setGuid($offer['xmlId']);
+      $product->setSum(($item['initialPrice'] - $item['discountTotal']) * $item['quantity']);
+
+      if( isset($offer['xmlId']) )
+        $product->setGuid($offer['xmlId']);
 
       if( !empty($item['properties']) )
       {
@@ -126,6 +130,7 @@ class RetailCrmOrderWriter
         $product->setPrice($products[$productId]->getPrice());
         $product->setCount($products[$productId]->getCount());
         $product->setSum($products[$productId]->getSum());
+        $product->setDiscount($products[$productId]->getDiscount());
 
         $newProduct[] = $product;
 

@@ -29,7 +29,7 @@ class AddScoresEvent extends AbstractScoreEvent
     return DaoScore::ADD_FOR_ORDER;
   }
 
-  public function getEventData()
+  public function getOrderId()
   {
     return $this->orderId;
   }
@@ -56,6 +56,6 @@ class AddScoresEvent extends AbstractScoreEvent
       $scores += PriceHelper::calcPercent($productData['price'], $productData['score_percent']) * $product->getCount();
     }
 
-    return $scores;
+    return intval($scores);
   }
 }

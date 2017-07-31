@@ -27,6 +27,12 @@ return [
     new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
+  EventManager::ORDER_AFTER_CREATE => [
+    new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
+    //new PromoCodeEventHandler(),
+    //new OperatorOrderListener(),
+  ],
+
   EventManager::ORDER_AFTER_UPDATE => [
     new argilla\modules\score\handlers\ScoreUpdateOrderEventHandler()
   ],
@@ -39,9 +45,4 @@ return [
       new ExternalOrderListener(),
     ],*/
 
-    EventManager::ORDER_AFTER_CREATE => [
-      new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
-     //new PromoCodeEventHandler(),
-     //new OperatorOrderListener(),
-    ]
 ];

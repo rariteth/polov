@@ -96,7 +96,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
     $discount = 0;
     foreach($this->getProducts() as $product)
     {
-      $discount += $product->getDiscount();
+      $discount += $product->getDiscount() * $product->getCount();
     }
 
     return $discount;

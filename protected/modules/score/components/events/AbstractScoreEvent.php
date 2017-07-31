@@ -20,17 +20,17 @@ abstract class AbstractScoreEvent
 
   abstract public function getEventId();
 
-  abstract public function getEventData();
+  abstract public function getOrderId();
 
   abstract public function getScore();
 
   public function getDescription()
   {
-    if( $this->description )
+    if( is_null($this->description) )
     {
       $event = $this->getScoreEvent();
 
-      $this->description = ViewHelper::replace($event['description'], ['orderId' => $this->getEventData()]);
+      $this->description = ViewHelper::replace($event['description'], ['orderId' => $this->getOrderId()]);
     }
 
     return $this->description;

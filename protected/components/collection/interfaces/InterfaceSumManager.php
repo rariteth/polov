@@ -11,7 +11,11 @@ use argilla\collection\components\FCollection;
 
 interface InterfaceSumManager
 {
+  public function getItemSum($item);
+
   public function getSum(FCollection $collection);
 
-  public function getItemSum($item);
+  public function getSumTotal(FCollection $collection);
+
+  public function addCorrectSumTotalCondition(InterfaceSumTotalCondition $sumTotalCondition);
 }

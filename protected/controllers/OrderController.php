@@ -12,20 +12,30 @@ class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
 
+  private $scoreApi;
+
+  public function beforeAction($action)
+  {
+    parent::beforeAction($action);
+
+    $this->basket->addSumTotalCondition(new \argilla\modules\score\components\DiscountForScore($this->getScoreApi()));
+
+    $this->basket->collection->attachEventHandler('onAfterRefresh', function(){
+      $this->getScoreApi()->setSpendScoreFromBasket($this->basket);
+    });
+
+    return true;
+  }
+
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Корзина');
-
-    $scoreApi = new \argilla\modules\score\components\ScoreApi();
-    $scoreApi->setUserId(Yii::app()->user->getId());
 
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->processSubmitForm();
       $this->forward('basket/ajax', false);
       $this->basket->collection->refresh();
-
-      $scoreApi->setSpendScoreFromBasket($this->basket);
     }
     else
     {
@@ -35,7 +45,7 @@ class OrderController extends FController
 
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
-      'scoreApi' => $scoreApi
+      'scoreApi' => $this->getScoreApi()
     ];
 
     $this->renderBasketFirstStep($data);
@@ -153,13 +163,9 @@ class OrderController extends FController
       $order->setCustomField('roistat', $roistatCookie->value);
     }
 
-    $scoreApi = new \argilla\modules\score\components\ScoreApi();
-    $scoreApi->setUserId(Yii::app()->user->getId());
-
-    if( $scoreApi->getSpendScore() > 0 )
+    if( $this->getScoreApi()->getSpendScore() > 0 )
     {
-      $order->setCustomField('chargeOffScores', $scoreApi->getSpendScore());
-      $order->setSum($order->getSum() - $scoreApi->getSpendScore());
+      $order->setCustomField('chargeOffScores', $this->getScoreApi()->getSpendScore());
     }
 
     $repository = new \argilla\order\repository\OrderRepository();
@@ -186,5 +192,21 @@ class OrderController extends FController
     }
 
     return $this->createAbsoluteUrl('order/thirdStep');
+  }
+
+  /**
+   * @return \argilla\modules\score\components\ScoreApi
+   */
+  private function getScoreApi()
+  {
+    if( is_null($this->scoreApi) )
+    {
+      $scoreApi = new \argilla\modules\score\components\ScoreApi();
+      $scoreApi->setUserId(Yii::app()->user->getId());
+
+      $this->scoreApi = $scoreApi;
+    }
+
+    return $this->scoreApi;
   }
 }

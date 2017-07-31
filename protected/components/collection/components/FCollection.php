@@ -250,6 +250,11 @@ class FCollection extends AbstractCollection
   public function refresh()
   {
     $this->load();
+    $this->raiseEvent('onAfterRefresh', new \CEvent($this));
+  }
+
+  public function onAfterRefresh()
+  {
   }
 
   protected function update($reindexing = false)

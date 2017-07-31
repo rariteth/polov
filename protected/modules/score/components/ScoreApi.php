@@ -9,11 +9,11 @@ namespace argilla\modules\score\components;
 
 use argilla\collection\FBasket;
 use argilla\modules\score\components\events\AbstractScoreEvent;
-use argilla\modules\score\components\events\AddScoresEvent;
-use argilla\modules\score\components\events\ChargeOffScoresEvent;
-use argilla\modules\score\components\events\RestoreAddedScoresEvent;
-use argilla\modules\score\components\events\RestoreChargedOffScoresEvent;
-use argilla\modules\score\components\events\CorrectChargedOffScoresEvent;
+use argilla\modules\score\components\events\AddScoreEvent;
+use argilla\modules\score\components\events\ChargeOffScoreEvent;
+use argilla\modules\score\components\events\RestoreAddedScoreEvent;
+use argilla\modules\score\components\events\RestoreChargedOffScoreEvent;
+use argilla\modules\score\components\events\CorrectChargedOffScoreEvent;
 use argilla\order\entity\Order;
 use Yii, RuntimeException, DateTime, DateInterval;
 use Arr, DaoAssignment, CDbCriteria, CHtml;
@@ -44,15 +44,15 @@ class ScoreApi
   {
     $event->setScoreApi($this);
 
-    if( $event instanceof AddScoresEvent )
+    if( $event instanceof AddScoreEvent )
       $this->add($event);
-    else if( $event instanceof ChargeOffScoresEvent )
+    else if( $event instanceof ChargeOffScoreEvent )
       $this->chargeOff($event);
-    else if( $event instanceof RestoreChargedOffScoresEvent )
+    else if( $event instanceof RestoreChargedOffScoreEvent )
       $this->restoreChargedOff($event);
-    else if( $event instanceof RestoreAddedScoresEvent )
+    else if( $event instanceof RestoreAddedScoreEvent )
       $this->restoreAdded($event);
-    else if( $event instanceof CorrectChargedOffScoresEvent )
+    else if( $event instanceof CorrectChargedOffScoreEvent )
       $this->correct($event);
     else
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
@@ -106,15 +106,15 @@ class ScoreApi
         if( !($sectionData = Arr::get($sections, $sectionId)) )
           continue;
 
-        $maxScores = intval($product->getPrice() - floatval($sectionData['minimal_price']));
+        $maxScore = intval($product->getPrice() - floatval($sectionData['minimal_price']));
 
         /**
          * Если товар стоит дешевле минимальной цены
          */
-        if( $maxScores < 0 )
-          $maxScores = 0;
+        if( $maxScore < 0 )
+          $maxScore = 0;
 
-        $maxAllowedValue += $maxScores * $product->getCount();
+        $maxAllowedValue += $maxScore * $product->getCount();
       }
 
       $this->balanceAllowed = $maxAllowedValue;
@@ -144,7 +144,7 @@ class ScoreApi
         }
       }
 
-      $receipt += $item['scores'];
+      $receipt += $item['score'];
     }
 
     return $receipt;
@@ -197,7 +197,7 @@ class ScoreApi
     $date->add(new DateInterval('P'.$this->daysUntilBurn.'D'));
     $this->daoScore->add([
       'user_id' => $this->getUserId(),
-      'scores' => $event->getScore(),
+      'score' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
       'event_data' => $event->getOrderId(),
@@ -217,7 +217,7 @@ class ScoreApi
 
     $this->daoScore->add([
       'user_id' => $this->getUserId(),
-      'scores' => $event->getScore(),
+      'score' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
       'event_data' => $event->getOrderId(),
@@ -242,7 +242,7 @@ class ScoreApi
     $date->add(new DateInterval('P'.$this->daysUntilBurn.'D'));
     $this->daoScore->add([
       'user_id' => $this->getUserId(),
-      'scores' => $event->getScore(),
+      'score' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
       'event_data' => $event->getOrderId(),
@@ -252,10 +252,11 @@ class ScoreApi
 
   /**
    * Отмена начисления
+
    *
-   * @param RestoreAddedScoresEvent $event
+*@param RestoreAddedScoreEvent $event
    */
-  protected function restoreAdded(RestoreAddedScoresEvent $event)
+  protected function restoreAdded(RestoreAddedScoreEvent $event)
   {
     if( empty($event->getScore()) )
       return;
@@ -266,7 +267,7 @@ class ScoreApi
     $date = new DateTime();
     $this->daoScore->add([
       'user_id' => $this->getUserId(),
-      'scores' => $event->getScore(),
+      'score' => $event->getScore(),
       'description' => $event->getDescription(),
       'user_score_event_id' => $event->getEventId(),
       'event_data' => $event->getOrderId(),
@@ -274,11 +275,11 @@ class ScoreApi
     ]);
   }
 
-  protected function correct(CorrectChargedOffScoresEvent $event)
+  protected function correct(CorrectChargedOffScoreEvent $event)
   {
     $this->daoScore->updateScore(
       [
-        'scores' => $event->getScore(),
+        'score' => $event->getScore(),
         'last_date' => (new DateTime())->format('Y-m-d')
       ],
       [

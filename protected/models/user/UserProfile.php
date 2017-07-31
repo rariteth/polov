@@ -16,6 +16,8 @@
  * @property string $phone
  * @property string $birthday
  * @property string $discount
+ * @property string $score
+ * @property string $score_info
  */
 class UserProfile extends FActiveRecord
 {

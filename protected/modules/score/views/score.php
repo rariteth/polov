@@ -34,17 +34,17 @@
               </tr>
               <?php foreach($scoreManager->getScoreList() as $score) {?>
                 <tr>
-                  <?php if( $score->scores >= 0 ) {?>
+                  <?php if( $score->score >= 0 ) {?>
                     <td><span class="green bb">Приход</span></td>
                   <?php } else {?>
                     <td><span class="red bb">Расход</span></td>
                   <?php }?>
                   <td><?php echo $score->date;?></td>
                   <td><?php echo $score->description;?></td>
-                  <?php if( $score->scores >= 0 ) {?>
-                    <td><span class="green bb nowrap">+<?php echo $scoreManager->score($score->scores);?></span></td>
+                  <?php if( $score->score >= 0 ) {?>
+                    <td><span class="green bb nowrap">+<?php echo $scoreManager->score($score->score);?></span></td>
                   <?php } else {?>
-                    <td><span class="red bb nowrap">-<?php echo $scoreManager->score($score->scores);?></span></td>
+                    <td><span class="red bb nowrap">-<?php echo $scoreManager->score($score->score);?></span></td>
                   <?php }?>
                   <td><span class="bb nowrap"><?php echo $scoreManager->score($score->balance);?></span></td>
                 </tr>

@@ -23,7 +23,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListDefaultRow($model, 'user_id', CHtml::listData(BFrontendUser::model()->findAll(), 'id', 'fullName')); ?>
 
-    <?php echo $form->textFieldRow($model, 'scores'); ?>
+    <?php echo $form->textFieldRow($model, 'score'); ?>
 
     <?php echo $form->textFieldRow($model, 'description'); ?>
 

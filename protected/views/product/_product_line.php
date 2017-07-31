@@ -133,11 +133,12 @@
         руб.
       </div>
     </div>
-    <?php /*
-    <div class="product--bonuses">
-      +660 бонусов <a href="#" class="product--hint js-ajax-overlay"></a>
-    </div>
-    */?>
+
+    <?php if( $score = $data->getScore() ) {?>
+      <div class="product--bonuses">
+        <?php echo WineHelper::score($score);?> <a href="#" class="product--hint js-ajax-overlay"></a>
+      </div>
+    <?php }?>
 
     <div class="product--buttons">
       <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE*/ ) {?>

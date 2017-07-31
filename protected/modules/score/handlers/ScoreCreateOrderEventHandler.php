@@ -7,7 +7,7 @@
  */
 namespace argilla\modules\score\handlers;
 
-use argilla\modules\score\components\events\ChargeOffScoresEvent;
+use argilla\modules\score\components\events\ChargeOffScoreEvent;
 use argilla\modules\score\components\ScoreApi;
 
 use League\Event\AbstractListener;
@@ -30,12 +30,12 @@ class ScoreCreateOrderEventHandler extends AbstractListener
     if( !$order->getBuyer()->getId() )
       return;
 
-    if( !$order->getCustomField('chargeOffScores') )
+    if( !$order->getCustomField('chargeOffScore') )
       return;
 
     $scoreApi = new ScoreApi();
     $scoreApi->setUserId($order->getBuyer()->getId());
-    $scoreApi->handleEvent(new ChargeOffScoresEvent($order));
+    $scoreApi->handleEvent(new ChargeOffScoreEvent($order));
     $scoreApi->setSpendScore(0, 0);
   }
 }

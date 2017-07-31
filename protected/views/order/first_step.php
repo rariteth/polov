@@ -171,13 +171,6 @@
                 </tr>
               <?php }?>
 
-              <?php /*
-                <tr>
-                  <th>Будет начисленно баллов</th>
-                  <td>+800 баллов</td>
-                </tr>
-              */?>
-
               <tr class="basket-aside--sum">
                 <th>
                   Итого:
@@ -187,12 +180,13 @@
                 </td>
               </tr>
 
-              <?php /*
-              <tr class="basket-aside--table-bonuses">
-                <th>Будет начислено баллов</th>
-                <td>+ 983 балла</td>
-              </tr>
-              */ ?>
+              <?php if( $score = WineHelper::calcBasketScore($this->basket) ) {?>
+                <tr class="basket-aside--table-bonuses">
+                  <th>Будет начислено баллов</th>
+                  <td><?php echo WineHelper::score($score);?></td>
+                </tr>
+              <?php }?>
+
             </table>
           <?php }?>
 

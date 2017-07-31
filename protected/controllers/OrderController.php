@@ -165,7 +165,7 @@ class OrderController extends FController
 
     if( $this->getScoreApi()->getSpendScore() > 0 )
     {
-      $order->setCustomField('chargeOffScores', $this->getScoreApi()->getSpendScore());
+      $order->setCustomField('chargeOffScore', $this->getScoreApi()->getSpendScore());
     }
 
     $repository = new \argilla\order\repository\OrderRepository();

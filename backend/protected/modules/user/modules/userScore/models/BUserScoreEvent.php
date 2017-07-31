@@ -9,7 +9,7 @@
  *
  * @property string $id
  * @property string $name
- * @property integer $scores
+ * @property integer $score
  * @property string $description
  * @property integer $visible
  */
@@ -22,10 +22,10 @@ class BUserScoreEvent extends BActiveRecord
   public function rules()
   {
     return array(
-      array('name, scores', 'required'),
-      array('scores, visible', 'numerical', 'integerOnly' => true),
+      array('name, score', 'required'),
+      array('score, visible', 'numerical', 'integerOnly' => true),
       array('name, description', 'length', 'max' => 255),
-      array('id, name, scores, visible', 'safe', 'on' => 'search'),
+      array('id, name, score, visible', 'safe', 'on' => 'search'),
     );
   }
 
@@ -33,7 +33,7 @@ class BUserScoreEvent extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'name' => 'Название',
-      'scores' => 'Очки',
+      'score' => 'Очки по умолчанию',
       'visible' => 'Вид',
       'description' => 'Описание'
     ));
@@ -62,7 +62,7 @@ class BUserScoreEvent extends BActiveRecord
   {
     $criteria->compare('id', $this->id, true);
     $criteria->compare('name', $this->name, true);
-    $criteria->compare('scores', $this->scores);
+    $criteria->compare('score', $this->score);
     $criteria->compare('visible', $this->visible);
 
     return $criteria;

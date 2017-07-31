@@ -50,7 +50,7 @@ class BUserScoreEventManager extends CComponent
     $score->user_id = $userId;
     $score->user_score_event_id = $event->id;
     $score->description = ViewHelper::replace($event->description, array('orderId' => $orderId));
-    $score->scores = $event->scores;
+    $score->score = $event->score;
     $score->save();
   }
 

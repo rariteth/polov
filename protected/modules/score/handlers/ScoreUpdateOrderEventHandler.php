@@ -7,11 +7,11 @@
  */
 namespace argilla\modules\score\handlers;
 
-use argilla\modules\score\components\events\CorrectChargedOffScoresEvent;
-use argilla\modules\score\components\events\RestoreAddedScoresEvent;
+use argilla\modules\score\components\events\CorrectChargedOffScoreEvent;
+use argilla\modules\score\components\events\RestoreAddedScoreEvent;
 use argilla\modules\score\components\ScoreApi;
-use argilla\modules\score\components\events\AddScoresEvent;
-use argilla\modules\score\components\events\RestoreChargedOffScoresEvent;
+use argilla\modules\score\components\events\AddScoreEvent;
+use argilla\modules\score\components\events\RestoreChargedOffScoreEvent;
 
 use argilla\order\domains\Status;
 use League\Event\AbstractListener;
@@ -44,13 +44,13 @@ class ScoreUpdateOrderEventHandler extends AbstractListener
 
     if( $order->getStatus()->getId() == Status::ORDER_STATUS_COMPLETE )
     {
-      $scoreApi->handleEvent(new CorrectChargedOffScoresEvent($order));
-      $scoreApi->handleEvent(new AddScoresEvent($order));
+      $scoreApi->handleEvent(new CorrectChargedOffScoreEvent($order));
+      $scoreApi->handleEvent(new AddScoreEvent($order));
     }
     else if( $order->getStatus()->getId() == Status::ORDER_STATUS_CANCEL )
     {
-      $scoreApi->handleEvent(new RestoreChargedOffScoresEvent($order));
-      $scoreApi->handleEvent(new RestoreAddedScoresEvent($order));
+      $scoreApi->handleEvent(new RestoreChargedOffScoreEvent($order));
+      $scoreApi->handleEvent(new RestoreAddedScoreEvent($order));
     }
   }
 }

@@ -23,7 +23,7 @@
       <?php echo $form; ?>
     </section>
 
-    <?php /*
+
     <aside class="profile-aside">
       <div class="profile-bonuses">
         <div class="profile-bonuses--icon"></div>
@@ -42,6 +42,6 @@
         <li>Воспользуйтесь срочной поставкой и получите <span class="medium">300 бонусов на следующую покупку</span></li>
       </ul>
     </aside>
-    */ ?>
+
   </div>
 </div>

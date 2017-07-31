@@ -21,7 +21,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
-    <?php echo $form->textFieldRow($model, 'scores'); ?>
+    <?php echo $form->textFieldRow($model, 'score'); ?>
 
     <?php echo $form->textAreaRow($model, 'description'); ?>
 

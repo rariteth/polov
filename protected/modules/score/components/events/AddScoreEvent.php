@@ -12,16 +12,16 @@ use argilla\order\domains\Order;
 
 use PriceHelper, Arr, Yii;
 
-class AddScoresEvent extends AbstractScoreEvent
+class AddScoreEvent extends AbstractScoreEvent
 {
-  protected $scores;
+  protected $score;
 
   protected $orderId;
 
   public function __construct(Order $order)
   {
     $this->orderId = $order->getId();
-    $this->scores = $this->calcScores($order);
+    $this->score = $this->calcScore($order);
   }
 
   public function getEventId()
@@ -36,14 +36,14 @@ class AddScoresEvent extends AbstractScoreEvent
 
   public function getScore()
   {
-    return $this->scores;
+    return $this->score;
   }
 
-  protected function calcScores(Order $order)
+  protected function calcScore(Order $order)
   {
     $productsData = $this->getProductsData($order);
 
-    $scores = 0;
+    $score = 0;
 
     foreach($order->getProducts() as $product)
     {
@@ -53,9 +53,9 @@ class AddScoresEvent extends AbstractScoreEvent
       if( empty($productData['score_percent']) )
         continue;
 
-      $scores += PriceHelper::calcPercent($productData['price'], $productData['score_percent']) * $product->getCount();
+      $score += \WineHelper::calcScore($productData['price'], $productData['score_percent'], $product->getCount());
     }
 
-    return intval($scores);
+    return intval($score);
   }
 }

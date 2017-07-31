@@ -12,22 +12,14 @@ use argilla\order\domains\Order;
 
 use Yii;
 
-class CorrectChargedOffScoresEvent extends AbstractScoreEvent
+class ChargeOffScoreEvent extends AbstractScoreEvent
 {
-  protected $scores;
-
-  protected $order;
+  protected $score;
 
   public function __construct(Order $order)
   {
     $this->orderId = $order->getId();
-    $this->order = $order;
-    $this->setScores($order);
-  }
-
-  public function getOrder()
-  {
-    return $this->order;
+    $this->setScore($order);
   }
 
   public function getEventId()
@@ -42,11 +34,11 @@ class CorrectChargedOffScoresEvent extends AbstractScoreEvent
 
   public function getScore()
   {
-    return $this->scores;
+    return $this->score;
   }
 
-  protected function setScores(Order $order)
+  protected function setScore(Order $order)
   {
-    $this->scores = intval($order->getCustomField('chargeOffScores')) * -1;
+    $this->score = intval($order->getCustomField('chargeOffScore')) * -1;
   }
 }

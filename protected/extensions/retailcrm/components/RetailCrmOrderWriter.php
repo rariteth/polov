@@ -47,7 +47,7 @@ class RetailCrmOrderWriter
 
     $this->refreshOrderStatus($order, $data);
     $this->refreshOrderItems($order, $data['items']);
-    $order->setCustomField('chargeOffScores', $order->getDiscount());
+    $order->setCustomField('chargeOffScore', $order->getDiscount());
     $order->setSum($data['summ']);
 
     $oldOrder = $repository->getOrderById($orderId);

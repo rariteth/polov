@@ -7,13 +7,13 @@ class m150821_125633_score_tables extends CDbMigration
 		$this->execute("CREATE TABLE IF NOT EXISTS `{{user_score_event}}` (
 				`id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 			  `name` varchar(255) NOT NULL COMMENT 'Название',
-			  `scores` int(11) NOT NULL COMMENT 'Очки',
+			  `score` int(11) NOT NULL COMMENT 'Очки',
 			  `description` varchar(255) NOT NULL,
 			  `visible` tinyint(1) NOT NULL COMMENT 'Вид',
 			  PRIMARY KEY (`id`)
 			) ENGINE=InnoDB  DEFAULT CHARSET=utf8");
 
-		$this->execute("INSERT INTO `{{user_score_event}}` (`id`, `name`, `scores`, `description`, `visible`) VALUES
+		$this->execute("INSERT INTO `{{user_score_event}}` (`id`, `name`, `score`, `description`, `visible`) VALUES
 			(1, 'Пользователь привел друга', 100, 'Первый заказ №{orderId} по ссылке от друга оплачен и доставлен', 1),
 			(2, 'Пользователь пришел по ссылке друга', 50, 'Первый заказ друга №{orderId} оплачен и доставлен', 1),
 			(3, 'Ручное корректирование', 0, '', 1);	");
@@ -22,7 +22,7 @@ class m150821_125633_score_tables extends CDbMigration
 			  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 			  `user_score_event_id` int(10) unsigned NOT NULL COMMENT 'Событие',
 			  `user_id` int(10) unsigned NOT NULL COMMENT 'Пользователь',
-			  `scores` int(11) NOT NULL COMMENT 'Баллы',
+			  `score` int(11) NOT NULL COMMENT 'Баллы',
 			  `description` varchar(255) NOT NULL COMMENT 'Описание',
 			  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата',
 			  PRIMARY KEY (`id`),

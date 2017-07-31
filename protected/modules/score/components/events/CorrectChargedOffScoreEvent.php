@@ -12,23 +12,27 @@ use argilla\order\domains\Order;
 
 use Yii;
 
-class RestoreAddedScoresEvent extends AbstractScoreEvent
+class CorrectChargedOffScoreEvent extends AbstractScoreEvent
 {
-  protected $orderId;
+  protected $score;
 
-  protected $userId;
-
-  protected $scores;
+  protected $order;
 
   public function __construct(Order $order)
   {
     $this->orderId = $order->getId();
-    $this->userId = $order->getBuyer()->getId();
+    $this->order = $order;
+    $this->setScore($order);
+  }
+
+  public function getOrder()
+  {
+    return $this->order;
   }
 
   public function getEventId()
   {
-    return DaoScore::RESTORE_ADDED_FOR_ORDER;
+    return DaoScore::CHARGE_FOR_ORDER;
   }
 
   public function getOrderId()
@@ -38,18 +42,11 @@ class RestoreAddedScoresEvent extends AbstractScoreEvent
 
   public function getScore()
   {
-    if( is_null($this->scores) )
-    {
-      $daoScore = new DaoScore();
-      $chargeScoreRecord = $daoScore->getScoreRecord([
-        'event_data' => $this->orderId,
-        'user_id' => $this->userId,
-        'user_score_event_id' => DaoScore::ADD_FOR_ORDER
-      ]);
+    return $this->score;
+  }
 
-      $this->scores = intval($chargeScoreRecord['scores']) * -1;
-    }
-
-    return $this->scores;
+  protected function setScore(Order $order)
+  {
+    $this->score = intval($order->getCustomField('chargeOffScore')) * -1;
   }
 }

@@ -69,20 +69,20 @@
         </p>
       </div>
 
-      <?php /*
       <div class="footer--socials">
         <div class="footer-socials--caption">Присоединяйтесь</div>
 
         <div class="footer-socials--list">
-          <a href="" target="_blank" class="sm-fb"></a>
-          <a href="" target="_blank" class="sm-vk"></a>
-          <a href="" target="_blank" class="sm-inst"></a>
+          <a href="https://vk.com/kupimvamvino" target="_blank" class="sm-vk"></a>
+          <a href="https://www.facebook.com/kupimvamvino/" target="_blank" class="sm-fb"></a>
+          <a href="https://www.instagram.com/kupimvamvino/" target="_blank" class="sm-inst"></a>
+          <?php /*
           <a href="" target="_blank" class="sm-ok"></a>
           <a href="" target="_blank" class="sm-gplus"></a>
           <a href="" target="_blank" class="sm-twit"></a>
+          */ ?>
         </div>
       </div>
-      */ ?>
 
       <div class="group footer--address-group">
         <div class="m5">

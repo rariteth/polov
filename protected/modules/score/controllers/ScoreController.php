@@ -24,12 +24,17 @@ class ScoreController extends FController
   public function actionIndex()
   {
     $this->breadcrumbs = array(
-      'Мой профиль',
-      'Приведи друга',
+      'Личный кабинет',
+      'История начисления бонусов',
     );
 
-    $scoreManager = new ScoreManager(Yii::app()->user->id);
-    $this->render('score.views.score', array('scoreManager' => $scoreManager));
+    $daoScore = new \argilla\modules\score\components\DaoScore();
+    $criteria = new CDbCriteria();
+    $criteria->compare('user_id', Yii::app()->user->getId());
+    $criteria->order = 'date DESC';
+    $score = $daoScore->getAllScoreRecordsByCriteria($criteria);
+
+    $this->render('score.views.bonuses', ['score' => $score]);
   }
 
   public function getMenu()

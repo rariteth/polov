@@ -10,7 +10,8 @@
 <tr class="order--header js-order-header is-collapsed">
   <th><?php echo date("d.m.Y", strtotime($data->date_create))?></th>
   <th>№<?php echo $data->id?></th>
-  <th class="price-label"><?php echo PriceHelper::price($data->sum, ' руб.');?> <?php echo WineHelper::score();?> + 600 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a></th>
+  <th class="price-label"><?php echo PriceHelper::price($data->sum, ' руб.');?>
+    <?php if( $data->scoreAdded ) echo WineHelper::score($data->scoreAdded).' <a href="#" class="product-card--hint js-ajax-overlay"></a>';?>
   <th class="toggler-col"><span class="toggler js-toggle-history"><span class="collapsed-text">Подробнее</span><span class="expanded-text">Свернуть</span></span></th>
 </tr>
 <tr class="order--body">
@@ -26,7 +27,7 @@
       <?php foreach($data->products as $product) {?>
         <tr class="basket--product">
           <td class="basket-product--image">
-            <img src="/f/product/big_0_4_orig_285_356.jpg" alt="" />
+            <img src="<?php echo $product->history->img;?>" alt="" />
           </td>
           <td class="product--description">
             <div class="basket-product--name">

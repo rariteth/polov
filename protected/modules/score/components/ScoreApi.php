@@ -56,11 +56,13 @@ class ScoreApi
       $this->correct($event);
     else
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
+
+    $this->recalculateBalance();
   }
 
-  public function getBalance()
+  public function getBalance($force = false)
   {
-    if( is_null($this->balance) )
+    if( is_null($this->balance) || $force )
     {
       $this->balance = $this->calc(new DateTime());
     }
@@ -123,6 +125,19 @@ class ScoreApi
     return $this->balanceAllowed;
   }
 
+  public function getScoreList($orderIdList)
+  {
+    $items = $this->daoScore->getAllScoreRecords(['event_data' => $orderIdList, 'user_id' => $this->getUserId(), 'user_score_event_id' => DaoScore::ADD_FOR_ORDER]);
+
+    $data = [];
+    foreach($items as $item)
+    {
+      $data[$item['event_data']] = $item['score'];
+    }
+
+    return $data;
+  }
+
   public function calc(DateTime $date)
   {
     $criteria = new \CDbCriteria();
@@ -130,7 +145,7 @@ class ScoreApi
     //$criteria->addCondition('last_date < "'.$date->format('Y-m-d').'"');
     //$criteria->params = [':date' => $date->format('Y-m-d')];
 
-    $data = $this->daoScore->getAllScoreRecords($criteria);
+    $data = $this->daoScore->getAllScoreRecordsByCriteria($criteria);
 
     $receipt = 0;
     foreach($data as $item)
@@ -299,6 +314,12 @@ class ScoreApi
     ]);
 
     return $record ? 1 : 0;
+  }
+
+  protected function recalculateBalance()
+  {
+    $daoUser = new \DaoUser();
+    $daoUser->updateUserProfile(['score' => $this->getBalance(true)], ['user_id' => $this->getUserId()]);
   }
 
   private function getUserId()

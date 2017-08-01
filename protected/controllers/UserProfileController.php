@@ -108,18 +108,23 @@ class UserProfileController extends FController
     );
 
     $orderDataProvider = new FActiveDataProvider('OrderHistory');
+    $orderDataProvider->attachEventHandler('onAfterFetchData', function (CEvent $event) use (&$scoreList) {
+      /**
+       * @var FActiveDataProvider $dataProvider
+       */
+      $dataProvider = $event->sender;
+      $scoreApi = new \argilla\modules\score\components\ScoreApi();
+      $scoreApi->setUserId(Yii::app()->user->getId());
+      $scoreList = $scoreApi->getScoreList($dataProvider->getKeys());
 
-    $this->render('history_orders', array('orderDataProvider' => $orderDataProvider));
-  }
+      foreach($dataProvider->getData() as $item)
+      {
+        if( $score = Arr::get($scoreList, $item->id) )
+          $item->scoreAdded = $score;
+      }
+    });
 
-  public function actionBonuses()
-  {
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'История начисления бонусов',
-    );
-
-    $this->render('bonuses');
+    $this->render('history_orders', array('orderDataProvider' => $orderDataProvider, 'scoreList' => $scoreList));
   }
 
   public function actionSocial()
@@ -174,6 +179,7 @@ class UserProfileController extends FController
       }
     }
   }
+
   public function getMenu()
   {
     $menu = array(
@@ -194,7 +200,7 @@ class UserProfileController extends FController
       ),*/
       array(
         'label' => 'Мои бонусы',
-        'url' => array('userProfile/bonuses'),
+        'url' => array('score/score/index'),
         'itemOptions' => array('class' => 'profile-data-icon')
       ),
       array(

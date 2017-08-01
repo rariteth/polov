@@ -229,4 +229,29 @@ class ViewHelper
     }
   }
 
+  /*
+   * @param integer $month month (1-12)
+	 * @param string $width month name width. It can be 'wide', 'abbreviated' or 'narrow'.
+   */
+  public static function translateMonth($month, $width = 'wide')
+  {
+    return Yii::app()->locale->getMonthName(intval($month), $width, false);
+  }
+
+  /**
+   * @param DateTime $dateTime
+   * @param string $template {d},{Y},{rusMonth}|{rusMonthShort}
+   *
+   * @return string
+   */
+  public static function date(DateTime $dateTime, $template = '{d} {rusMonth} {Y}')
+  {
+    return self::replace($template, [
+      'd' => $dateTime->format('d'),
+      'rusMonth' => self::translateMonth($dateTime->format('m'), 'wide'),
+      'rusMonthMiddle' => mb_substr(self::translateMonth($dateTime->format('m'), 'wide'), 0, 3),
+      'rusMonthShort' => self::translateMonth($dateTime->format('m'), 'narrow'),
+      'Y' => $dateTime->format('Y')
+    ]);
+  }
 }

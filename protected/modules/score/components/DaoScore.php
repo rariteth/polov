@@ -28,9 +28,14 @@ class DaoScore extends AbstractDao
     return $this->insertData(self::USER_SCORE_TABLE, $data);
   }
 
-  public function getAllScoreRecords(\CDbCriteria $criteria)
+  public function getAllScoreRecordsByCriteria(\CDbCriteria $criteria)
   {
     return $this->indexData($this->getAllRecords(self::USER_SCORE_TABLE, $criteria, true), 'id');
+  }
+
+  public function getAllScoreRecords($attributes)
+  {
+    return $this->getAllScoreRecordsByCriteria($this->createCriteriaByAttributes($attributes));
   }
 
   public function getScoreRecord($attributes = [])

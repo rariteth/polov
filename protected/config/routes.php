@@ -61,7 +61,6 @@ return array(
   'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
-  'userProfileBonuses' => array('userProfile/bonuses', 'pattern' => 'user/bonuses'),
   'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
 
@@ -130,7 +129,7 @@ return array(
 
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),
+  'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>', 'models' => array('url' => 'News'), 'class' => 'DBRule'),
 
   // actions
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),

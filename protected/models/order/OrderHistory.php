@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.order
- *
  * @method static OrderHistory model(string $className = __CLASS__)
  */
 class OrderHistory extends Order
@@ -14,6 +13,8 @@ class OrderHistory extends Order
    * @var string
    */
   public $historyUrl;
+
+  public $scoreAdded;
 
   public function tableName()
   {
@@ -49,7 +50,7 @@ class OrderHistory extends Order
     foreach($mounts as $value)
     {
       $data[] = array(
-        'id'   => $value['year'].$value['mouth'],
+        'id' => $value['year'].$value['mouth'],
         'name' => Yii::app()->locale->getMonthName(intval($value['mouth']), 'wide', true).' '.$value['year'],
       );
     }
@@ -61,21 +62,21 @@ class OrderHistory extends Order
   {
     $criteria = new CDbCriteria;
     $criteria->condition = "DATE_FORMAT(date_create, '%Y%m') = :filter AND user_id = :user_id AND (deleted IS NULL OR deleted = 0)";
-    $criteria->params    = array(':filter' => $filter, ':user_id' => $userId);
+    $criteria->params = array(':filter' => $filter, ':user_id' => $userId);
 
     return $this->findAll($criteria);
   }
 
   public function renderFilter($filterKeys, $htmlOptions = array())
   {
-    $event   = 'change';
-    $id      = 'filerDate';
+    $event = 'change';
+    $id = 'filerDate';
     $handler = "location.href='".Yii::app()->controller->createUrl('user/history', array('filter' => ''))."' + $(this).val()";
 
     $cs = Yii::app()->getClientScript();
     $cs->registerCoreScript('jquery');
     $cs->registerCoreScript('yii');
-    $cs->registerScript('Yii.CHtml.#filerDate' . $id, "$('#$id').on('$event', function(){{$handler}});");
+    $cs->registerScript('Yii.CHtml.#filerDate'.$id, "$('#$id').on('$event', function(){{$handler}});");
 
     return CHtml::dropDownList('filerDate',
       isset($_GET['filter']) ? $_GET['filter'] : '',

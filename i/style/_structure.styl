@@ -493,7 +493,7 @@ a.header--basket-link {
     display: flex;
     justify-content: space-between;
 
-    @media $small-handheld {
+    @media $handheld {
       @media $not-small-mobile {
         flex-wrap: wrap;
       }
@@ -628,18 +628,18 @@ a.header--basket-link {
 .footer--socials {
   text-align: center;
 
-  @media $not-small-mobile {
+  /* @media $not-small-mobile {
     width: 23%;
   }
 
   @media $mobile {
     width: 35%;
-  }
+  } */
 
   @media $small-mobile {
-    width: 100%;
+    width: 50%;
     position: absolute;
-    left: 0; bottom: 10px;
+    left: 25%; bottom: 10px;
   }
 }
 

@@ -101,7 +101,7 @@
   <div class="about--section-5">
     <div class="blog-wrapper text-container info-text-container">
       <div class="info--caption">Сервис</div>
-      <!--noindex!-->
+      <!--noindex-->
       <p>
         Kupimvamvino не обычный магазин.<br>
         Проанализировав российский алкогольный рынок, мы поняли, чего в нем не хватает. Сервиса.<br>

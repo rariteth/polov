@@ -12,25 +12,6 @@ class BCommandController extends BController
 
   public $modelClass = 'BCommand';
 
-
-  public function actionExport()
-  {
-    $model = new BCommand();
-
-    $post = Yii::app()->request->getParam('BCommand', []);
-
-    $model->setAttributes(array_merge($post, [
-      'name' => date('Ymd_His') . ' Экспорт',
-    ]));
-
-    if(isset($post['parameters']))
-    {
-      $model->parameters = $post['parameters'];
-    }
-
-    $this->actionSave($model);
-  }
-
   public function actionRun($id)
   {
     $command = BCommand::model()->findByPk($id);
@@ -66,22 +47,25 @@ class BCommandController extends BController
       Yii::app()->session->close();
       fastcgi_finish_request();
 
-      $command->status = BCommand::STATUS_PROCESS;
-      $command->save();
-
-      try
-      {
-        $handler = $command->handler;
-        $handler = new $handler();
-        $result = $handler->handle($command->parameters);
-        $command->status = BCommand::STATUS_SUCCESS;
-        $command->save();
-      }
-      catch (Exception $e)
-      {
-        $command->status = BCommand::STATUS_ERROR;
-        $command->save(false);
-      }
+      $command->run();
     }
+  }
+
+  public function actionExport()
+  {
+    $model = new BCommand();
+
+    $post = Yii::app()->request->getParam('BCommand', []);
+
+    $model->setAttributes(array_merge($post, [
+      'name' => date('Ymd_His') . ' Экспорт',
+    ]));
+
+    if(isset($post['parameters']))
+    {
+      $model->parameters = $post['parameters'];
+    }
+
+    $this->actionSave($model);
   }
 }

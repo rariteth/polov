@@ -12,21 +12,12 @@
  * @property string $log
  * @property string $params
  *
- * @property BCommandBehaviorFile $file
+ * @property BCommandFileBehavior $file
+ *
  * @method BCommand model() static
  */
 class BCommand extends BActiveRecord
 {
-  const HANDLER_IMPORT_PRODUCT = 'BCommandHandlerImportProduct';
-
-  const HANDLER_IMPORT_GIFT = 'BCommandHandlerImportGift';
-
-  const HANDLER_IMPORT_PRODUCT_IMAGES = 'BCommandHandlerImportProductImages';
-
-  const HANDLER_EXPORT_PRODUCT = 'BCommandHandlerExportProduct';
-
-  const HANDLER_EXPORT_BIKE_PARAMETERS = 'BCommandHandlerExportBikeParameters';
-
   const STATUS_READY = 1;
 
   const STATUS_PROCESS = 2;
@@ -38,7 +29,10 @@ class BCommand extends BActiveRecord
   /** @var  BCommandProperty */
   public $parameters;
 
-  public static function listStatus()
+  /** @var  CUploadedFile */
+  public $uploader;
+
+  public static function statuses()
   {
     return [
       static::STATUS_READY => 'Ожидает',
@@ -48,15 +42,24 @@ class BCommand extends BActiveRecord
     ];
   }
 
-  public static function listHandlers()
+  public static function handlers()
+  {
+    return array_merge(static::exportHandlers(), static::importHandlers(), [
+    ]);
+  }
+
+  public static function exportHandlers()
   {
     return [
-      static::HANDLER_EXPORT_PRODUCT => 'Экспорт продуктов',
-      static::HANDLER_EXPORT_GIFT => 'Экспорт подарков',
-      static::HANDLER_IMPORT_PRODUCT => 'Импорт продуктов',
-      static::HANDLER_IMPORT_PRODUCT_IMAGES => 'Импорт изображений продуктов',
-      static::HANDLER_IMPORT_GIFT => 'Импорт подарков',
-      static::HANDLER_EXPORT_BIKE_PARAMETERS => 'Экспорт велосипедов с параметрами',
+      'BCommandHandlerExportProduct' => 'Экспорт товаров',
+      'BCommandHandlerExportABC' => 'Экспорт ABC',
+    ];
+  }
+
+  public static function importHandlers()
+  {
+    return [
+      'BCommandHandlerImportABC' => 'Импорт ABC',
     ];
   }
 
@@ -65,7 +68,6 @@ class BCommand extends BActiveRecord
     parent::init();
     $this->parameters = new BCommandProperty();
   }
-
 
   public function isReady()
   {
@@ -87,29 +89,41 @@ class BCommand extends BActiveRecord
     return $this->status == static::STATUS_ERROR;
   }
 
-  public function getStatusName()
+  public function isImportCommand()
   {
-    return isset(static::listStatus()[$this->status]) ? static::listStatus()[$this->status] : null;
+    return array_key_exists($this->handler, static::importHandlers());
   }
 
+  public function isExportCommand()
+  {
+    return array_key_exists($this->handler, static::exportHandlers());
+  }
+
+  public function getStatusName()
+  {
+    return isset(static::statuses()[$this->status]) ? static::statuses()[$this->status] : null;
+  }
 
   public function behaviors()
   {
     return [
+      'CTimestampBehavior' => [
+        'class' => 'zii.behaviors.CTimestampBehavior',
+        'createAttribute' => 'created',
+        'updateAttribute' => 'updated',
+      ],
       'file' => [
-        'class' => 'BCommandBehaviorFile',
-        'webDirectory' => '/f/upload/csv/',
-        'directory' => '/f/upload/csv/'
+        'class' => 'BCommandFileBehavior',
+        'root' => realpath(Yii::getPathOfAlias('frontend') . '/../'),
+        'dir' => '/f/upload/csv/',
       ],
     ];
   }
-
-
   public function rules()
   {
     return [
       ['name, handler', 'required'],
-      ['handler', 'in', 'range' => array_keys(static::listHandlers())],
+      ['handler', 'in', 'range' => array_keys(static::handlers())],
     ];
   }
 
@@ -131,55 +145,34 @@ class BCommand extends BActiveRecord
     return '{{command}}';
   }
 
+  public function run()
+  {
+    try  {
+      return call_user_func_array([$this->handler, 'handle'], [$this]);
+    } catch (Exception $e) {
+      $this->status = static::STATUS_ERROR;
+      $this->save(false);
+    }
+    return false;
+  }
+
   protected function beforeValidate()
   {
-    if(!parent::beforeValidate())
-      return false;
-
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
-      $source = $_FILES['BCommand']['tmp_name']['file'];
-      if(!file_exists($source)) {
-        $this->addError('handler', 'Не выбран загружаемый файл');
-        return false;
-      }
-    }
-    return true;
+    $this->uploader = CUploadedFile::getInstance($this, 'file.filename');
+    return parent::beforeValidate();
   }
+
 
   protected function beforeSave()
   {
-    if(!parent::beforeSave())
-      return false;
-
-    $this->updated = date('Y-m-d H:i:s');
-
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_EXPORT_PRODUCT, static::HANDLER_EXPORT_BIKE_PARAMETERS])) {
-      $this->file->setFilename(date('YmdHis') . '_export.csv');
-      $this->parameters['filename'] = $this->file->getFilename();
-      $this->parameters['filepath'] = $this->file->getFilePath();
-    }
-
-    if($this->isNewRecord && in_array($this->handler, [static::HANDLER_IMPORT_PRODUCT, static::HANDLER_IMPORT_PRODUCT_IMAGES])) {
-      $source = $_FILES['BCommand']['tmp_name']['file'];
-      $this->file->setFilename(date('YmdHis') . '_' . $_FILES['BCommand']['name']['file']);
-      move_uploaded_file($source, $this->file->getFilePath());
-      $this->parameters['filename'] = $this->file->getFilename();
-      $this->parameters['filepath'] = $this->file->getFilePath();
-    }
-
     $this->params = json_encode($this->parameters);
-    return true;
+    return parent::beforeSave();
   }
 
   protected function afterFind()
   {
     parent::afterFind();
     $this->parameters = json_decode($this->params, true);
-    if(!empty($this->parameters['filename']))
-    {
-      $this->file->setFilename($this->parameters['filename']);
-      $this->parameters['filepath'] = $this->file->getFilePath();
-    }
   }
 
   /**

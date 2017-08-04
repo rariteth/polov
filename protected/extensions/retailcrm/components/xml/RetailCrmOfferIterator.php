@@ -104,7 +104,7 @@ class RetailCrmOfferIterator extends SqlIterator
       'picture' => isset($product['image']) ? $product['image'] : '',
       'vendor' => $this->getStructureAttributeByProductId($product['id'], 'category_name'),
       'quantity' => $this->getQuantity($product),
-      'productActivity' => (int)$product['visible'] === 1 ? 'Y' : 'N',
+      'productActivity' => (int)$product['dump'] === 0 ? 'N' : 'Y',
     ];
 
     $this->fillParameters($product, $offer);

@@ -124,6 +124,18 @@ class BFrontendUser extends BActiveRecord
     $this->fullName = $fullName;
   }
 
+  public function getNameAndLogin()
+  {
+    $name = $this->profile->name;
+
+    if( !empty($name) )
+      $name .= '/';
+
+    $name .= $this->login;
+
+    return $name;
+  }
+
   /**
    * @param CDbCriteria $criteria
    *

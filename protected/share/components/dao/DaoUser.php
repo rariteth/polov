@@ -28,11 +28,28 @@ class DaoUser extends AbstractDao
     return $this->indexData($this->getAllRecords(self::USER_TABLE, $criteria, $cache), $indexBy);
   }
 
+  public function getUsersByCriteria(CDbCriteria $criteria, $cache = false, $indexBy = null)
+  {
+    return $this->indexData($this->getAllRecords(self::USER_TABLE, $criteria, $cache), $indexBy);
+  }
+
   public function getUserProfile($attributes)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->getOneRecord(self::USER_PROFILE_TABLE, $criteria, false);
+  }
+
+  public function getUserProfileList($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAllRecords(self::USER_PROFILE_TABLE, $criteria, false);
+  }
+
+  public function getUserProfileListByCriteria(CDbCriteria $criteria)
+  {
+    return $this->getAllRecords(self::USER_PROFILE_TABLE, $criteria, false);
   }
 
   public function updateUserProfile($data, $attributes)

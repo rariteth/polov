@@ -58,11 +58,19 @@ $config = array(
     'eventManager' => [
       'class' => 'frontend.components.event.EventManager',
     ],
+
+    'notification' => [
+      'class' => 'frontend.share.SNotification',
+    ],
   ),
 
-  'params' => array(
-    'mode' => 'console'
-  )
+  'params' => [
+    'mode' => 'console',
+    'YiiMailer' => [
+      'viewPath' => 'application.views.email',
+      'layoutPath' => 'application.views.email.layouts',
+    ]
+  ]
 );
 
 $config['commandMap'] = array(
@@ -74,6 +82,7 @@ $config['commandMap'] = array(
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
+  'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand']
 );
 
 return $config;

@@ -10,7 +10,7 @@ namespace argilla\modules\score\components\events;
 use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 
-use PriceHelper, Arr, Yii;
+use Arr, Yii, WineHelper, DateTime, DateInterval;
 
 class AddScoreEvent extends AbstractScoreEvent
 {
@@ -39,6 +39,13 @@ class AddScoreEvent extends AbstractScoreEvent
     return $this->score;
   }
 
+  public function getDate()
+  {
+    $date = new DateTime();
+    $date->add(new DateInterval('P'.$this->getScoreApi()->daysUntilBurn.'D'));
+    return $date->format('Y-m-d');
+  }
+
   protected function calcScore(Order $order)
   {
     $productsData = $this->getProductsData($order);
@@ -53,7 +60,7 @@ class AddScoreEvent extends AbstractScoreEvent
       if( empty($productData['score_percent']) )
         continue;
 
-      $score += \WineHelper::calcScore($productData['price'], $productData['score_percent'], $product->getCount());
+      $score += WineHelper::calcScore($productData['price'], $productData['score_percent'], $product->getCount());
     }
 
     return intval($score);

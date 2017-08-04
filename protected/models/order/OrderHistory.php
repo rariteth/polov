@@ -14,7 +14,7 @@ class OrderHistory extends Order
    */
   public $historyUrl;
 
-  public $scoreAdded;
+  public $scoreSpent;
 
   public function tableName()
   {

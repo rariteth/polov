@@ -56,7 +56,7 @@ class UserController extends FController
       $this->breadcrumbs = array('Регистрация');
 
       $registrationForm = new FForm('UserRegistration', new User());
-      $registrationForm->loadFromSession  = true;
+      $registrationForm->loadFromSession = true;
       $registrationForm->clearAfterSubmit = true;
       $registrationForm['profile']->model = new UserProfile(User::SCENARIO_REGISTRATION);
 
@@ -67,14 +67,13 @@ class UserController extends FController
 
       if( Yii::app()->request->isAjaxRequest && $registrationForm->save() )
       {
-
-          Yii::app()->notification->send(
-            'UserRegistration',
-            array(
-              'model' => $registrationForm->model,
-              'profile' => $registrationForm['profile']->model
-            ),
-            $registrationForm->model->email
+        Yii::app()->notification->send(
+          'UserRegistration',
+          array(
+            'model' => $registrationForm->model,
+            'profile' => $registrationForm['profile']->model
+          ),
+          $registrationForm->model->email
         );
 
         Yii::app()->notification->send(

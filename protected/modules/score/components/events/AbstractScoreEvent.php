@@ -10,7 +10,10 @@ namespace argilla\modules\score\components\events;
 use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 use argilla\modules\score\components\ScoreApi;
-use Yii, DaoProduct, ViewHelper;
+use Yii, DaoProduct, ViewHelper, DateTime;
+
+Yii::import('frontend.share.helpers.ViewHelper');
+Yii::import('frontend.share.components.dao.DaoProduct');
 
 abstract class AbstractScoreEvent
 {
@@ -39,6 +42,12 @@ abstract class AbstractScoreEvent
   public function setScoreApi($scoreApi)
   {
     $this->scoreApi = $scoreApi;
+  }
+
+  public function getDate()
+  {
+    $date = new DateTime();
+    return $date->format('Y-m-d');
   }
 
   /**

@@ -120,7 +120,7 @@ class UserProfileController extends FController
       foreach($dataProvider->getData() as $item)
       {
         if( $score = Arr::get($scoreList, $item->id) )
-          $item->scoreAdded = $score;
+          $item->scoreSpent = $score * -1;
       }
     });
 
@@ -218,6 +218,11 @@ class UserProfileController extends FController
         'url' => '',
         'itemOptions' => array('class' => 'profile-documents-icon')
       ),*/
+      array(
+        'label' => 'Выход',
+        'url' => array('user/logout'),
+        'itemOptions' => array('class' => 'profile-data-icon')
+      ),
     );
 
     return $menu;

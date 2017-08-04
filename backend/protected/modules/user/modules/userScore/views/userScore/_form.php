@@ -21,7 +21,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListDefaultRow($model, 'user_score_event_id', BUserScoreEvent::listData()); ?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'user_id', CHtml::listData(BFrontendUser::model()->findAll(), 'id', 'fullName')); ?>
+    <?php echo $form->dropDownListDefaultRow($model, 'user_id', CHtml::listData(BFrontendUser::model()->findAll(), 'id', 'nameAndLogin')); ?>
 
     <?php echo $form->textFieldRow($model, 'score'); ?>
 

@@ -36,7 +36,7 @@
         <?php foreach($score as $item) {?>
           <tr>
             <td><?php echo ViewHelper::date(DateTime::createFromFormat('Y-m-d H:i:s', $item['date']), '{d} {rusMonthMiddle} / {Y}');?></td>
-            <td>№<?php echo $item['event_data'];?></td>
+            <td><?php echo !empty($item['event_data']) ? '№'.$item['event_data'] : '';?></td>
             <td colspan="2"><?php echo $item['description'];?></td>
             <td><?php if($item['score'] > 0) echo '+'?><?php echo $item['score'];?></td>
           </tr>

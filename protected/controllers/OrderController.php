@@ -153,7 +153,15 @@ class OrderController extends FController
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
     if( !empty(Yii::app()->user->getId()) )
+    {
       $order->getBuyer()->setId(Yii::app()->user->getId());
+    }
+    else
+    {
+      $userManager = new UserManager();
+      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
+      $order->getBuyer()->setId($userId);
+    }
 
     if( Yii::app()->user->isCallcenterOperator() )
       $order->setOperatorId(Yii::app()->user->getId());

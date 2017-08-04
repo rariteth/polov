@@ -10,7 +10,7 @@ namespace argilla\modules\score\components\events;
 use argilla\modules\score\components\DaoScore;
 use argilla\order\domains\Order;
 
-use Yii;
+use Yii, DateTime, DateInterval;
 
 class RestoreChargedOffScoreEvent extends AbstractScoreEvent
 {
@@ -51,5 +51,12 @@ class RestoreChargedOffScoreEvent extends AbstractScoreEvent
     }
 
     return $this->score;
+  }
+
+  public function getDate()
+  {
+    $date = new DateTime();
+    $date->add(new DateInterval('P'.$this->getScoreApi()->daysUntilBurn.'D'));
+    return $date->format('Y-m-d');
   }
 }

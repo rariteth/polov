@@ -11,7 +11,7 @@
   <th><?php echo date("d.m.Y", strtotime($data->date_create))?></th>
   <th>№<?php echo $data->id?></th>
   <th class="price-label"><?php echo PriceHelper::price($data->sum, ' руб.');?>
-    <?php if( $data->scoreAdded ) echo WineHelper::score($data->scoreAdded).' <a href="#" class="product-card--hint js-ajax-overlay"></a>';?>
+    <?php if( $data->scoreSpent ) echo WineHelper::score($data->scoreSpent).' <a href="#" class="product-card--hint js-ajax-overlay"></a>';?>
   <th class="toggler-col"><span class="toggler js-toggle-history"><span class="collapsed-text">Подробнее</span><span class="expanded-text">Свернуть</span></span></th>
 </tr>
 <tr class="order--body">

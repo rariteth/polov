@@ -759,17 +759,25 @@
 
   var $description = $('.product-card--description');
   if ( !IS_MOBILE_WIDTH() && $description.length ) {
-    var $column = $('.product-card--third-column'),
-        initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
+    var setColumnHeight = function() {
+      var $column = $('.product-card--third-column'),
+          initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
 
-    $description.css('maxHeight', initialHeight);
+      $description.css('maxHeight', initialHeight);
 
-    if ( $description.find('.inner').height() > $description.innerHeight() ) {
-      $description.addClass('is-cropped');
+      if ( $description.find('.inner').height() > $description.innerHeight() ) {
+        $description.addClass('is-cropped');
+      }
+
+      $description.find('.js-toggle-description').click(function() {
+        $description.toggleClass('is-expanded')
+      });
     }
 
-    $description.find('.js-toggle-description').click(function() {
-      $description.toggleClass('is-expanded')
+    // setColumnHeight();
+
+    $('.product-card--second-column').imagesLoaded().progress(function() {
+      setColumnHeight();
     });
   }
 

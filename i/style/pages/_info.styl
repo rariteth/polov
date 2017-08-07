@@ -407,18 +407,34 @@
 .about--section-5 {
   background: url(/i/about-bg-4.jpg) no-repeat 50% / cover;
   padding: 95px 0 95px;
-  margin-bottom: 100px;
-  margin-top: 70px;
+  font-size: 2.4rem;
+
+  @media $small-mobile {
+    font-size: 1.8rem;
+  }
+
+  &:not(.homepage-about) {
+    margin-bottom: 100px;
+    margin-top: 70px;
+  }
 
   @media $small-mobile {
     margin-bottom: 50px;
     background: none;
     margin-top: 0;
     padding-top: 0;
+
+    &.homepage-about {
+      margin-top: 30px;
+    }
   }
 
   .info--caption {
     text-transform: none;
+
+    @media $small-handheld {
+      font-size: 3rem;
+    }
 
     @media $handheld {
       br {

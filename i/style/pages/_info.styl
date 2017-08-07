@@ -406,20 +406,29 @@
 
 .about--section-5 {
   background: url(/i/about-bg-4.jpg) no-repeat 50% / cover;
-  padding: 95px 0;
-  color: $white;
+  padding: 95px 0 95px;
   margin-bottom: 100px;
+  margin-top: 70px;
 
   @media $small-mobile {
     margin-bottom: 50px;
+    background: none;
+    margin-top: 0;
+    padding-top: 0;
   }
 
-  .info--caption:after {
-    background: $white;
+  .info--caption {
+    text-transform: none;
+
+    @media $handheld {
+      br {
+        display: none;
+      }
+    }
   }
 
   .infographic {
-    margin-top: 3em;
+    margin-top: 3em !important;
 
     @media $not-mobile {
       display: flex;
@@ -427,7 +436,13 @@
 
     &--left {
       font-size: 5.5rem;
-      line-height: 1.5;
+      line-height: 1.35;
+      flex: 1;
+
+      @media $handheld {
+        font-size: 4.5rem;
+        line-height: 1.5;
+      }
 
       @media $portrait-tablet {
         font-size: 4rem;
@@ -447,8 +462,7 @@
     }
 
     &--right {
-      flex: 1;
-      color: #3e617a;
+      flex: 1.5;
       font-size: 1.8rem;
       line-height: 1.5;
 
@@ -468,12 +482,24 @@
         }
       }
 
+      @media $mobile {
+        padding-left: 10%;
+      }
+
       @media $small-mobile {
-        padding-left: 100px;
+        padding-left: 0;
       }
 
       + .item {
         margin-top: 90px;
+
+        @media $handheld {
+          margin-top: 58px;
+        }
+
+        @media $small-handheld {
+          margin-top: 35px;
+        }
 
         @media $small-mobile {
           margin-top: 30px;
@@ -485,6 +511,7 @@
         font-weight: bold;
         text-transform: uppercase;
         line-height: 1.2;
+        color: #e3d9c8;
 
         @media $portrait-tablet {
           font-size: 4.5rem;
@@ -498,15 +525,15 @@
           font-size: 2.6rem;
         }
 
-        span {
+        /* span {
           opacity: .15;
-        }
+        } */
       }
 
       &--number {
         display: inline-block;
-        border-bottom: 5px solid #385971;
-        margin-right: 50px;
+        border-bottom: 5px solid #3f3f3f;
+        margin-right: 30px;
         position: relative;
 
         @media $small-mobile {
@@ -514,14 +541,15 @@
         }
 
         span {
-          opacity: .6;
+          /* opacity: .6; */
+          color: #3f3f3f;
         }
 
         &:before {
           content: '';
           display: block;
           height: 2px;
-          background: #385971;
+          background: #cecece;
           opacity: .4;
           position: absolute;
           right: 100%; bottom: -5px;
@@ -536,28 +564,51 @@
         position: relative;
       }
 
+      &--text {
+        padding-left: 80px;
+      }
+
       &--icon {
         position: absolute;
         right: 100%; top: 0;
-        width: 125px;
-        text-align: center;
+        width: 76px;
+        text-align: right;
+        margin-right: -40px;
+
+        @media $mobile {
+          margin-right: -25px;
+        }
+
+        @media $small-mobile {
+          margin-right: 0;
+          right: auto; left: 0;
+          text-align: center;
+        }
       }
 
       &.item-1 {
         .item--number:before {
-          width: 155px;
+          width: 220px;
         }
       }
 
       &.item-2 {
         .item--number:before {
-          width: 195px;
+          width: 340px;
+
+          @media $handheld {
+            width: 260px;
+          }
+
+          @media $small-handheld {
+            width: 200px;
+          }
         }
       }
 
       &.item-3 {
         .item--number:before {
-          width: 250px;
+          width: 225px;
         }
       }
     }

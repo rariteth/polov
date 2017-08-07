@@ -790,4 +790,41 @@
     $('#mobile-phones').stop(true, true).fadeOut().closest('.header--phones').removeClass('is-active');
   });
 
+
+  // Age confirm popup
+  // -----------------
+
+  var STORAGE_KEY = 'IS_AGE_CONFIRMED',
+      isAgeConfirmed = localStorage.getItem( STORAGE_KEY ),
+      $agePopup = $('#age-popup');
+
+  var showAgePopup = function() {
+    $.overlayLoader(true, {
+      node: $agePopup,
+      hideSelector: '.js-close-popup',
+      onHide: function() {
+        if ( !$agePopup.hasClass('is-confirmed') ) {
+          $.overlayLoader(true, {
+            node: $('#age-popup-warning'),
+            hideSelector: '.js-close-popup',
+            onHide: function() {
+              showAgePopup();
+            }
+          });
+        } else {
+          localStorage.setItem( STORAGE_KEY, true );
+        }
+      }
+    });
+  }
+
+  $('.js-confirm-age-popup').click(function() {
+    $agePopup.addClass('is-confirmed');
+    $.overlayLoader(false, $agePopup);
+  });
+
+  if ( !isAgeConfirmed ) {
+    showAgePopup();
+  }
+
 })();

@@ -2,8 +2,10 @@
 namespace argilla\catalog\repository;
 
 use argilla\catalog\dto\Category;
+use argilla\catalog\dto\Country;
 use argilla\catalog\dto\Product;
 use argilla\catalog\dto\ProductAssignment;
+use argilla\catalog\dto\ProductAvailable;
 use argilla\catalog\dto\ProductContent;
 use argilla\catalog\dto\Section;
 use argilla\catalog\dto\Type;
@@ -15,6 +17,9 @@ class ProductRepository
   /** @var  \CDbConnection */
   protected $db;
 
+  /** @var int */
+  protected $pageSize = 200;
+
   /**
    * ProductRepository constructor.
    *
@@ -25,72 +30,41 @@ class ProductRepository
     $this->db = $db;
   }
 
-  /**
-   * @param null $conditions
-   * @param array $params
-   *
-   * @return Product[]
-   */
-  public function findProductAll($conditions = null, $params = [], $pageSize = 200)
+  public function findProducts()
+  {
+    return $this->findProductsByCondition();
+  }
+
+  public function findProductsByCondition($conditions = null, $params = [])
   {
     $dataProvider = new \CSqlDataProvider($this->findCommand('{{product}}', $conditions, $params), [
       'totalItemCount' => $this->findCommand('{{product}}', $conditions, $params)->select('COUNT(*)')->queryScalar(),
       'pagination' => [
-        'pageSize' => $pageSize,
+        'pageSize' => $this->pageSize,
       ],
     ]);
-    $page = null;
+    $currentPage = null;
     $assignments = [];
-    $iterator = new \CDataProviderIterator($dataProvider, $pageSize);
-    foreach ($iterator as $row) {
-      if( $iterator->dataProvider->pagination->currentPage !== $page) {
-        $page = $iterator->dataProvider->pagination->currentPage;
-        $assignments = $this->findAssignmentsAll(['in', 'a.product_id', $iterator->dataProvider->getKeys(true)]);
-      }
-      $content = new ProductContent($row['name'], $row['notice'], $row['content'], $row['notice_brand']);
-      yield new Product(
-        $row['id'],
-        $row['sync_id'],
-        $row['url'],
-        $row['articul'],
-        $row['price'],
-        $content,
-        isset($assignments[$row['id']]) ? $assignments[$row['id']] : null
-      );
-    }
 
-    /*
-    $totalItemsCount = $this->findCommand('{{product}}', $conditions, $params)->select('COUNT(*)')->queryScalar();
-    $currentPage = 1;
-    $maxPage = round($totalItemsCount/$pageSize);
-    while($currentPage <= $maxPage) {
-      $currentPage++;
-      $rows = $this->findCommand('{{product}}', $conditions, $params)->limit($pageSize, $pageSize * $currentPage)->queryAll();
-      $keys = array_column($rows, 'id');
-      $assignments = $this->findAssignmentsAll(['in', 'a.product_id', $keys]);
-      foreach($rows as $row) {
-        $content = new ProductContent($row['name'], $row['notice'], $row['content'], $row['notice_brand']);
-
-        yield new Product(
-          $row['id'],
-          $row['sync_id'],
-          $row['url'],
-          $row['articul'],
-          $row['price'],
-          $content,
-          isset($assignments[$row['id']]) ? $assignments[$row['id']] : null
-        );
+    $iterator = new \CDataProviderIterator($dataProvider, $this->pageSize);
+    foreach($iterator as $row)
+    {
+      if( $iterator->dataProvider->pagination->currentPage !== $currentPage) {
+        $currentPage = $iterator->dataProvider->pagination->currentPage;
+        $assignments = $this->fetchProductAssignments(['in', 'a.product_id', $iterator->dataProvider->getKeys(true)]);
+        $assignments = \Arr::index($assignments, 'product_id');
       }
+      yield $this->product($row, isset($assignments[$row['id']]) ? $assignments[$row['id']] : null);
     }
-    */
   }
 
-  public function findAssignmentsAll($conditions = null, $params = [])
+  protected function fetchProductAssignments($conditions = null, $params = [])
   {
     $command = $this->findCommand('{{product_assignment}} as a', $conditions, $params)
       ->leftJoin('{{product_section}} as section', 'section.id = a.section_id')
       ->leftJoin('{{product_type}} as type', 'type.id = a.type_id')
       ->leftJoin('{{product_category}} as category', 'category.id = a.category_id')
+      ->leftJoin('{{product_country}} as country', 'country.id = a.country_id')
       ->leftJoin('{{product_year}} as year', 'year.id = a.year_id')
       ->select([
         'section.id as section_id',
@@ -105,48 +79,66 @@ class ProductRepository
         'category.url as category_url',
         'category.name as category_name',
 
+        'country.id as country_id',
+        'country.url as country_url',
+        'country.name as country_name',
+
         'year.id as year_id',
         'year.url as year_url',
         'year.name as year_name',
 
         'a.product_id as product_id',
       ]);
-    $assignments = [];
-    foreach ($command->queryAll() as $row) {
-      $section = empty($row['section_id']) ? null : new Section($row['section_id'], $row['section_name'], $row['section_url']);
-      $type = empty($row['type_id']) ? null : new Type($row['type_id'], $row['type_name'], $row['type_url']);
-      $category = empty($row['category_id']) ? null : new Category($row['category_id'], $row['category_name'], $row['category_url']);
-      $year = empty($row['year_id']) ? null : new Year($row['year_id'], $row['year_name'], $row['year_url']);
-      $assignments[$row['product_id']] = new ProductAssignment($section, $type, $category, $year);
-    }
-
-    return $assignments;
+    return $command->queryAll();
   }
 
   /**
-   * @param null $conditions
-   * @param array $params
+   * @param $productRow
+   * @param null $assignmentRow
    *
-   * @return Section[]
+   * @return Product
    */
-  public function findSectionAll($conditions = null, $params = [])
+  protected function product($productRow, $assignmentRow = null)
   {
-    return array_map(function($row) {
-      return new Section($row['id'], $row['name'], $row['url']);
-    }, $this->findCommand('{{product_section}}', $conditions, $params)->queryAll());
+    $productContent = new ProductContent(
+      $productRow['url'],
+      $productRow['name'],
+      $productRow['alt_name'],
+      $productRow['notice'],
+      $productRow['content'],
+      $productRow['notice_brand']
+    );
+
+    $productAvailable = new ProductAvailable(
+      $productRow['position'],
+      $productRow['visible'],
+      $productRow['dump']
+    );
+
+    return new Product(
+      $productRow['id'],
+      $productRow['sync_id'],
+      $productRow['articul'],
+      $productRow['price'],
+      $productAvailable,
+      $productContent,
+      $assignmentRow ? $this->productAssignment($assignmentRow) : null
+    );
   }
 
   /**
-   * @param null $conditions
-   * @param array $params
+   * @param $row
    *
-   * @return Type[]
+   * @return ProductAssignment
    */
-  public function findTypeAll($conditions = null, $params = [])
+  protected function productAssignment($row)
   {
-    return array_map(function($row) {
-      return new Type($row['id'], $row['name'], $row['url']);
-    }, $this->findCommand('{{type}}', $conditions, $params)->queryAll());
+    $section = empty($row['section_id']) ? null : new Section($row['section_id'], $row['section_name'], $row['section_url']);
+    $type = empty($row['type_id']) ? null : new Type($row['type_id'], $row['type_name'], $row['type_url']);
+    $category = empty($row['category_id']) ? null : new Category($row['category_id'], $row['category_name'], $row['category_url']);
+    $country = empty($row['country_id']) ? null : new Country($row['country_id'], $row['country_name'], $row['country_url']);
+    $year = empty($row['year_id']) ? null : new Year($row['year_id'], $row['year_name'], $row['year_url']);
+    return new ProductAssignment($section, $type, $category, $country, $year);
   }
 
   /**

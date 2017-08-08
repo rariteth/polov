@@ -24,7 +24,6 @@ class BCommandController extends BController
       echo CJSON::encode([
         'status' => $command::STATUS_SUCCESS,
         'message' => 'Выполнено',
-        'fileurl' => $command->file->getFileUrl()
       ]);
       Yii::app()->end();
     }
@@ -46,7 +45,6 @@ class BCommandController extends BController
       echo CJSON::encode(['status' => $command::STATUS_PROCESS, 'message' => 'Выполняется']);
       Yii::app()->session->close();
       fastcgi_finish_request();
-
       $command->run();
     }
   }

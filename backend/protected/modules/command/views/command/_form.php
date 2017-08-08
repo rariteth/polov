@@ -24,7 +24,11 @@ $form = $this->beginWidget('BActiveForm', ['id' => $model->getFormId()]);
 
     <?php echo $form->dropDownListRow($model, 'handler', ['-' => 'Не выбрано'] + $model::handlers()) ?>
 
-    <?php if(!$model->isNewRecord) { ?>
+    <?php if($model->isImportCommand() && $model->isReady() && !$model->file->isFileExist()) { ?>
+    <?php echo $form->fileFieldRow($model, 'uploaded'); ?>
+    <?php } ?>
+
+    <?php if($model->isExportCommand() || ($model->isImportCommand() && $model->file->isFileExist())) { ?>
     <tr>
       <th>Статус</th>
       <td>
@@ -37,11 +41,11 @@ $form = $this->beginWidget('BActiveForm', ['id' => $model->getFormId()]);
     </tr>
     <?php } ?>
 
-    <?php if($model->isExportCommand() && $model->isSuccess()) { ?>
+    <?php if($model->isExportCommand() && $model->isSuccess() && $model->file->isFileExist()) { ?>
       <tr>
         <th>Файл</th>
         <td>
-          <a href="#" target="_blank" download="download"> Скачать</a>
+          <a href="<?php echo $model->file->getUrl() ?>" target="_blank" download> Скачать</a>
         </td>
       </tr>
     <?php } ?>

@@ -10,8 +10,6 @@ class BCommandFileBehavior extends CActiveRecordBehavior
 
   private $dir;
 
-  private $filename;
-
   /**
    * @return string
    */
@@ -56,7 +54,7 @@ class BCommandFileBehavior extends CActiveRecordBehavior
    */
   public function getFilename()
   {
-    return $this->filename;
+    return $this->owner->parameters['filename'];
   }
 
   /**
@@ -64,12 +62,17 @@ class BCommandFileBehavior extends CActiveRecordBehavior
    */
   public function setFilename($filename)
   {
-    $this->filename = $filename;
+    $this->owner->parameters['filename'] = $filename;
   }
 
   public function getPath()
   {
     return $this->getRoot() . '/' . $this->getDir() . '/' . $this->getFilename();
+  }
+
+  public function isFileExist()
+  {
+    return isset($this->owner->parameters['filename']) && file_exists($this->getPath());
   }
 
   public function getUrl()

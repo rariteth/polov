@@ -20,9 +20,9 @@
         <?php echo $model->section->name ?>
 
       </div>
-      <div class="blog-header--caption">
+      <h1 class="blog-header--caption">
         <?php echo Yii::app()->meta->setHeader($model->name)?>
-      </div>
+      </h1>
       <div class="blog-header--subcaption">
         <?php echo $model->subcaption?>
       </div>

@@ -177,6 +177,17 @@
     }
   });
 
+  //В карточке при изменени количества пересчитываем цены
+  $DOCUMENT.on('change', '.js-spinner .amount-basket', function(e) {
+    var amount = $(this).val();
+    var $price = $('.product-card--price .price');
+    $price.text(number_format($price.data('price') * amount));
+
+    var $priceOld = $('.product-card--price .old-price');
+    if($priceOld.length)
+      $priceOld.text(number_format($priceOld.data('price') * amount));
+  });
+
 
   // Overlay loader
   // --------------
@@ -748,17 +759,25 @@
 
   var $description = $('.product-card--description');
   if ( !IS_MOBILE_WIDTH() && $description.length ) {
-    var $column = $('.product-card--third-column'),
-        initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
+    var setColumnHeight = function() {
+      var $column = $('.product-card--third-column'),
+          initialHeight = $column.height() - ($description.offset().top - $column.offset().top);
 
-    $description.css('maxHeight', initialHeight);
+      $description.css('maxHeight', initialHeight);
 
-    if ( $description.find('.inner').height() > $description.innerHeight() ) {
-      $description.addClass('is-cropped');
+      if ( $description.find('.inner').height() > $description.innerHeight() ) {
+        $description.addClass('is-cropped');
+      }
+
+      $description.find('.js-toggle-description').click(function() {
+        $description.toggleClass('is-expanded')
+      });
     }
 
-    $description.find('.js-toggle-description').click(function() {
-      $description.toggleClass('is-expanded')
+    // setColumnHeight();
+
+    $('.product-card--second-column').imagesLoaded().progress(function() {
+      setColumnHeight();
     });
   }
 
@@ -778,5 +797,42 @@
   $('.js-close-phones-popup, .js-mobile-callback-link').click(function() {
     $('#mobile-phones').stop(true, true).fadeOut().closest('.header--phones').removeClass('is-active');
   });
+
+
+  // Age confirm popup
+  // -----------------
+
+  var STORAGE_KEY = 'IS_AGE_CONFIRMED',
+      isAgeConfirmed = localStorage.getItem( STORAGE_KEY ),
+      $agePopup = $('#age-popup');
+
+  var showAgePopup = function() {
+    $.overlayLoader(true, {
+      node: $agePopup,
+      hideSelector: '.js-close-popup',
+      onHide: function() {
+        if ( !$agePopup.hasClass('is-confirmed') ) {
+          $.overlayLoader(true, {
+            node: $('#age-popup-warning'),
+            hideSelector: '.js-close-popup',
+            onHide: function() {
+              showAgePopup();
+            }
+          });
+        } else {
+          localStorage.setItem( STORAGE_KEY, true );
+        }
+      }
+    });
+  }
+
+  $('.js-confirm-age-popup').click(function() {
+    $agePopup.addClass('is-confirmed');
+    $.overlayLoader(false, $agePopup);
+  });
+
+  if ( !isAgeConfirmed ) {
+    showAgePopup();
+  }
 
 })();

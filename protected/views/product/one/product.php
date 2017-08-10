@@ -66,9 +66,9 @@
               </div>
               <div class="group">
                 <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
-                  <div class="old-price"><?php echo PriceHelper::price($model->getPriceOld(), null)?></div>
+                  <div class="old-price" data-price="<?php echo PriceHelper::price($model->getPriceOld(), null)?>"><?php echo PriceHelper::price($model->getPriceOld(), null)?></div>
                 <?php } ?>
-                <div class="price"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
+                <div class="price" data-price="<?php echo PriceHelper::price($model->getPrice(), null)?>"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
               </div>
               <div class="product-price--currency">
                 руб.

@@ -130,6 +130,82 @@
 }
 
 
+.age-popup {
+  background: $white url(/i/popup-kupim-bg.png) no-repeat 0 50% / auto 100%;
+
+  @media $not-small-mobile {
+    padding: 46px 130px 70px 95px;
+  }
+
+  @media $small-mobile {
+    padding: 30px 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  &--caption {
+    font-size: 6rem;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  &--subcaption {
+    font-size: 3.6rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  &--text {
+    line-height: 1.35;
+    padding-top: 30px;
+    margin-bottom: 30px;
+    position: relative;
+
+    @media $not-small-mobile {
+      font-size: 2.4rem;
+    }
+
+    @media $small-mobile {
+      font-size: 1.8rem;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 30px; height: 5px;
+      background: $dark-gray;
+      position: absolute;
+      lefT: 0; top: 0;
+    }
+  }
+
+  &--button {
+    @extend .btn;
+    width: 270px;
+    position: relative;
+    background: $beige;
+    color: $dark-gray;
+    font-size: 1.7rem;
+    font-weight: bold;
+    line-height: 59px;
+    text-transform: uppercase;
+
+    &:before {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 5px; top: 4px;
+      z-index: -1;
+      background: #8b8a89;
+    }
+  }
+}
+
+
 // Tooltips
 
 [data-tooltip] {

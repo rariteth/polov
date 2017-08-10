@@ -92,22 +92,27 @@ class PriceAndRemainderAggregator extends AbstractAggregator
 
   protected function setTotalAmount(AggregatorContainer $container)
   {
-    $amountMain = 0;
-    $amountOther = 0;
-
-    foreach($container->getRemainders() as $warehouseId => $amount)
+    $amount = [
+      'main' => null,
+      'other' => null,
+    ];
+    foreach($container->getRemainders() as $warehouse => $count)
     {
-      if( $warehouseId == WineHelper::MAIN_WAREHOUSE_ID )
-        $amountMain += $amount;
+      if($warehouse == WineHelper::MAIN_WAREHOUSE_ID)
+        $amount['main'] += $count;
       else
-        $amountOther += $amount;
+        $amount['other'] += $count;
     }
 
-    $container->setProductAttribute('amount_main', $amountMain);
-    $container->setProductAttribute('amount_other', $amountOther);
-    $totalAmount = $amountMain + $amountOther;
+    $container->setProductAttribute('amount_main', (int)$amount['main']);
+    $container->setProductAttribute('amount_other', (int)$amount['other']);
 
-    $container->setProductAttribute('dump', $totalAmount > 0 ? ProductDump::AVAILABLE : ProductDump::NOT_AVAILABLE);
+    if(array_sum($amount) > 0)
+      $container->setProductAttribute('dump', ProductDump::AVAILABLE);
+    elseif($amount['other'] !== null)
+      $container->setProductAttribute('dump', ProductDump::AVAILABLE_ORDER);
+    else
+      $container->setProductAttribute('dump', ProductDump::NOT_AVAILABLE);
   }
 
   protected function createRetailCrmOffer(AggregatorContainer $container)

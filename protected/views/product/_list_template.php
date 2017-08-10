@@ -21,7 +21,7 @@
  */?>
 
 <?php if( $model instanceof FActiveRecord && ($text = $this->getModelText($model)) && $this->isFirstPage() ) { ?>
-  <div class="text-container m15"><?php echo $text?></div>
+  <div class="text-container vitrine-text"><?php echo $text?></div>
 <?php } ?>
 
 <div class="catalogue-sorting catalogue-sorting-top">
@@ -39,5 +39,5 @@
 </div>
 
 <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-  <div class="text-container m15"><?php echo $text?></div>
+  <div class="text-container vitrine-text"><?php echo $text?></div>
 <?php } ?>

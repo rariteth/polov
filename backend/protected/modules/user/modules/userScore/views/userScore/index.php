@@ -15,6 +15,6 @@
       array('name' => 'score'),
       array('name' => 'description', 'filter' => false),
       array('name' => 'date', 'class' => 'BDatePickerColumn'),
-      array('class' => 'BButtonColumn'),
+      //array('class' => 'BButtonColumn'),
     ),
   ));

@@ -19,7 +19,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <table class="detail-view table table-striped table-bordered">
   <tbody>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'user_score_event_id', BUserScoreEvent::listData()); ?>
+    <?php echo $form->dropDownListRow($model, 'user_score_event_id', BUserScoreEvent::listData('id', 'name', new CDbCriteria(['condition' => 'id = '.\argilla\modules\score\components\DaoScore::CORRECTED_BY_MANAGER]))); ?>
 
     <?php echo $form->dropDownListDefaultRow($model, 'user_id', CHtml::listData(BFrontendUser::model()->findAll(), 'id', 'nameAndLogin')); ?>
 

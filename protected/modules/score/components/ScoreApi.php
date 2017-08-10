@@ -12,6 +12,7 @@ use argilla\modules\score\components\events\AbstractScoreEvent;
 use argilla\modules\score\components\events\AddScoreEvent;
 use argilla\modules\score\components\events\BurnOffScoreEvent;
 use argilla\modules\score\components\events\ChargeOffScoreEvent;
+use argilla\modules\score\components\events\CorrectByManagerEvent;
 use argilla\modules\score\components\events\RestoreAddedScoreEvent;
 use argilla\modules\score\components\events\RestoreChargedOffScoreEvent;
 use argilla\modules\score\components\events\CorrectChargedOffScoreEvent;
@@ -57,6 +58,8 @@ class ScoreApi
       $this->correct($event);
     else if( $event instanceof BurnOffScoreEvent )
       $this->burnOffScore($event);
+    else if( $event instanceof CorrectByManagerEvent )
+      $this->correctByManager($event);
 
     else
       throw new RuntimeException('Ошибка! Не извертый class '.get_class($event));
@@ -346,10 +349,25 @@ class ScoreApi
 
   protected function getCorrectedBurnOffDate(AbstractScoreEvent $event)
   {
-    if( !($event instanceof AddScoreEvent || $event instanceof RestoreChargedOffScoreEvent) )
+    if( !($event instanceof AddScoreEvent || $event instanceof RestoreChargedOffScoreEvent || $event instanceof CorrectByManagerEvent) )
+      return null;
+
+    if( $event instanceof CorrectByManagerEvent && $event->getScore() < 0 )
       return null;
 
     return $event->getDate();
+  }
+
+  protected function correctByManager(CorrectByManagerEvent $event)
+  {
+    $this->daoScore->add([
+      'user_id' => $this->getUserId(),
+      'score' => $event->getScore(),
+      'description' => $event->getDescription(),
+      'user_score_event_id' => $event->getEventId(),
+      'event_data' => $event->getOrderId(),
+      'last_date' => $event->getDate(),
+    ]);
   }
 
   private function getUserId()

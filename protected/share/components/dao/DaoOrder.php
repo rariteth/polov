@@ -112,6 +112,13 @@ class DaoOrder extends AbstractDao
     return $this->getOneRecord(self::ORDER_TABLE, $criteria, $useCache);
   }
 
+  public function getOrderListByAttribute($attributes, $useCache = false)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAllRecords(self::ORDER_TABLE, $criteria, $useCache);
+  }
+
   public function insertOrder($data)
   {
     return $this->insertData(self::ORDER_TABLE, $data);

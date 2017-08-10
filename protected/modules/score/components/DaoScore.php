@@ -21,6 +21,8 @@ class DaoScore extends AbstractDao
 
   const BURNT_SCORE = 5;
 
+  const CORRECTED_BY_MANAGER = 6;
+
   const USER_SCORE_TABLE = '{{user_score}}';
 
   const USER_SCORE_EVENT_TABLE = '{{user_score_event}}';

@@ -19,9 +19,15 @@
  */
 ?>
 
-Успешная автоматическая регистрация на сайте <?php echo $project?>.</br>
-Ваш лонин: <?php echo $login;?></br>
-Пароль: <?php echo $password;?></br>
+<div style="text-align: center; padding: 30px 10px 60px">
+  <div style="margin-bottom: 10px">
+    Успешная автоматическая регистрация на сайте <?php echo $project?>.
+  </div>
+  <div style="margin-bottom: 10px">
+    Ваш логин: <?php echo $login;?></br>
+    Пароль: <?php echo $password;?>
+  </div>
 
-<?php $url = $host.'/user/login/'?>
-Ссылка авторизации <a href="<?php echo $url?>"><?php echo $url?></a></br>
+  <?php $url = $host.'/user/login/'?>
+  Ссылка авторизации <a href="<?php echo $url?>"><?php echo $url?></a></br>
+</div>

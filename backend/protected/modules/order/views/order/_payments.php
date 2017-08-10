@@ -21,6 +21,6 @@
     array('name' => 'payment_id', 'header' => 'Оплата', 'value' => '$data ? $data->getTransactionUrl() : ""', 'type' => 'html'),
     array('name' => 'status', 'header' => 'Статус оплаты', 'value' => 'PlatronSystem::getStatus($data->status)'),
     array('name' => 'captured_status', 'header' => 'Статус клиринга'),
-    array('class' => 'BOrderPaymentColumn'),
+   // array('class' => 'BOrderPaymentColumn'),
   ),
 ));

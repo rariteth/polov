@@ -15,10 +15,6 @@
  */
 class BUserScoreEvent extends BActiveRecord
 {
-  const EVENT_INVITE_FROM = 1;
-
-  const EVENT_INVITE_TO = 2;
-
   public function rules()
   {
     return array(
@@ -33,7 +29,7 @@ class BUserScoreEvent extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'name' => 'Название',
-      'score' => 'Очки по умолчанию',
+      'score' => 'Баллы по умолчанию',
       'visible' => 'Вид',
       'description' => 'Описание'
     ));

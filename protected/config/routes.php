@@ -54,7 +54,6 @@ return array(
   'userRestoreConfirmed' => array('user/restoreConfirmed', 'pattern' => 'user/restore/<code:\w+>', 'shouldRemember' => false),
   'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
-  'userSubscribe' => array('user/subscribe', 'pattern' => 'user/subscribe'),
 
   // userProfile
   'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),
@@ -63,6 +62,7 @@ return array(
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
   'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
+  'userUnsubscribe' => array('userProfile/unsubscribe', 'pattern' => 'user/unsubscribe/<hash:(.*)>'),
 
   // forms
   'callback' => array('callback/index', 'pattern' => 'callback'),

@@ -15,6 +15,7 @@ use argilla\modules\score\components\events\ChargeOffScoreEvent;
 use argilla\modules\score\components\events\RestoreAddedScoreEvent;
 use argilla\modules\score\components\events\RestoreChargedOffScoreEvent;
 use argilla\modules\score\components\events\CorrectChargedOffScoreEvent;
+use argilla\modules\score\components\events\CorrectByManagerEvent;
 
 class ScoreManager
 {
@@ -50,6 +51,12 @@ class ScoreManager
   {
     $this->scoreApi->setUserId($userId);
     $this->scoreApi->handleEvent(new BurnOffScoreEvent());
+  }
+
+  public function correctByManager($userId, $score, $description)
+  {
+    $this->scoreApi->setUserId($userId);
+    $this->scoreApi->handleEvent(new CorrectByManagerEvent($score, $description));
   }
 
   public function getSpendScore()

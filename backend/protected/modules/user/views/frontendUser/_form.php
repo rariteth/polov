@@ -25,6 +25,7 @@
   <?php echo $form->textFieldRow($userProfile, 'address'); ?>
   <?php echo $form->textFieldRow($userProfile, 'birthday'); ?>
   <?php echo $form->textFieldRow($userProfile, 'discount'); ?>
+  <?php echo $form->checkBoxRow($userProfile, 'not_send_notification'); ?>
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
 

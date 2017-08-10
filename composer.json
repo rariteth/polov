@@ -12,7 +12,8 @@
             "argilla\\collection\\": "protected/components/collection/",
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
-            "argilla\\modules\\": "protected/modules/"
+            "argilla\\modules\\": "protected/modules/",
+            "argilla\\ext\\mailTemplateGenerator\\": "protected/extensions/mailTemplateGenerator/"
         }
     }
 }

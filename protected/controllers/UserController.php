@@ -154,13 +154,6 @@ class UserController extends FController
       $this->redirect(array('user/restore'));
   }
 
-  public function actionSubscribe()
-  {
-    if( !Yii::app()->request->isAjaxRequest )
-      throw new Http404Exception();
-
-    User::model()->updateByPk(Yii::app()->user->getId(), ['subscribed' => intval(Yii::app()->request->getParam('value', 0))]);
-  }
 
   private function socialRegistration($service)
   {

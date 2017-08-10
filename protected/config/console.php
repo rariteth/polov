@@ -66,11 +66,10 @@ $config = array(
 
   'params' => [
     'mode' => 'console',
-    'YiiMailer' => [
-      'viewPath' => 'application.views.email',
-      'layoutPath' => 'application.views.email.layouts',
-    ]
-  ]
+  ],
+
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru'
 );
 
 $config['commandMap'] = array(
@@ -82,7 +81,8 @@ $config['commandMap'] = array(
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
-  'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand']
+  'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
+  'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand']
 );
 
 return $config;

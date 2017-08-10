@@ -5,7 +5,6 @@ class m170731_130708_add_score_fields extends CDbMigration
 	public function up()
 	{
 		$this->execute("ALTER TABLE  `{{user_profile}}` ADD  `score` INT NOT NULL AFTER  `discount` ;");
-		$this->execute("ALTER TABLE  `{{user_profile}}` ADD  `score_info` VARCHAR (512) NOT NULL AFTER  `score` ;");
 	}
 
 	public function down()

@@ -17,11 +17,10 @@ class UserProfileController extends FController
 
   public function accessRules()
   {
-    return array(
-      array('deny',
-        'users' => array('?'),
-      ),
-    );
+    return [
+      ['deny', 'users' => ['?']],
+      ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']]
+    ];
   }
 
   public function actionProfile()
@@ -108,7 +107,8 @@ class UserProfileController extends FController
     );
 
     $orderDataProvider = new FActiveDataProvider('OrderHistory');
-    $orderDataProvider->attachEventHandler('onAfterFetchData', function (CEvent $event) use (&$scoreList) {
+    $orderDataProvider->attachEventHandler('onAfterFetchData', function (CEvent $event) use (&$scoreList)
+    {
       /**
        * @var FActiveDataProvider $dataProvider
        */
@@ -226,5 +226,16 @@ class UserProfileController extends FController
     );
 
     return $menu;
+  }
+
+  public function actionUnsubscribe($hash)
+  {
+    if( !($userProfile = UserProfile::model()->findByAttributes(['unsubscribe_notification_hash' => $hash])) )
+      throw new Http404Exception();
+
+    $userProfile->not_send_notification = 1;
+    $userProfile->save();
+
+    $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
   }
 }

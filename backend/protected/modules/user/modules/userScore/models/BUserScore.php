@@ -31,17 +31,6 @@ class BUserScore extends BActiveRecord
     );
   }
 
-  public function rules()
-  {
-    return array(
-      array('user_score_event_id, user_id, score, description', 'required'),
-      array('score', 'numerical', 'integerOnly' => true),
-      array('user_score_event_id, user_id', 'length', 'max' => 10),
-      array('description', 'length', 'max' => 255),
-      array('date', 'safe'),
-      array('id, user_score_event_id, user_id, score, date', 'safe', 'on' => 'search'),
-    );
-  }
 
   public function relations()
   {
@@ -67,6 +56,14 @@ class BUserScore extends BActiveRecord
       'description' => 'Описание',
       'date' => 'Дата',
     ));
+  }
+
+  public function getEventName()
+  {
+    if( empty($this->userScoreEvent) )
+      return '';
+
+    return $this->userScoreEvent->name;
   }
 
   /**

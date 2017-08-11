@@ -45,15 +45,6 @@ class ProductList extends BaseList
     $this->setImages();
     $this->setParameters();
 
-    if( !empty($this->assignmentFields) )
-      $this->setAssignments();
-
-    if( !empty($this->relations) )
-    {
-      foreach($this->relations as $relation)
-        $this->setRelations($relation);
-    }
-
     if( $this->autoloadModifications )
       $this->setModifications();
 
@@ -97,32 +88,6 @@ class ProductList extends BaseList
     $modelName::model()->setParameterValues($parameters);
   }
 
-  protected function setAssignments()
-  {
-    $criteria = new CDbCriteria(array('select' => 'a.product_id'));
-    $criteria->addInCondition('product_id', $this->dataProvider->getKeys(true));
-    $productAssignments = ProductAssignment::model()->getAssignments($criteria);
-
-    foreach($this->assignmentFields as $assignment)
-    {
-      $this->setAssignment($productAssignments, $assignment);
-    }
-  }
-
-  protected function setAssignment($productAssignments, $modelName)
-  {
-    $models = array();
-    $assignments = CHtml::listData($productAssignments, 'product_id', $modelName.'_id');
-    $keys = array_unique(array_values($assignments));
-    $records = $this->findRecords('id', 'Product'.ucfirst($modelName), $keys, new CDbCriteria(array('index' => 'id')));
-
-    foreach($assignments as $product => $assignment)
-    {
-      $models[$product] = Arr::get($records, $assignment, null);
-    }
-
-    $this->setRecords($modelName, $models);
-  }
 
   protected function setModifications()
   {

@@ -60,10 +60,13 @@ class BProduct extends BActiveRecord
 
       if( isset($this->getMetaData()->relations[$relation]) )
       {
-        if( is_array($this->$relation) )
-          $value = CHtml::listData($this->$relation, 'id', 'id');
-        else if( isset($this->$relation->id) )
-          $value = $this->$relation->id;
+        $relationValue = $this->getRelated($relation);
+
+        if( is_array($relationValue) )
+          $value = CHtml::listData($relationValue, 'id', 'id');
+
+        else if( isset($relationValue->id) )
+          $value = $relationValue->id;
       }
     }
     else
@@ -263,8 +266,12 @@ class BProduct extends BActiveRecord
     }
 
     foreach(BProductAssignment::model()->getFields() as $key => $field)
+    {
       if( !is_array($this->$key) )
+      {
         $criteria->compare('assignment.'.$key, $this->$key);
+      }
+    }
 
     return $criteria;
   }

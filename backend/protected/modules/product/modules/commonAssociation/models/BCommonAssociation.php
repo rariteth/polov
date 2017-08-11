@@ -8,7 +8,7 @@
  * Пример подключения в views:
  * 'columns' => array(
  *   array(
- *    'name' => 'color',
+ *     'name' => 'color',
  *     'widget' => 'commonAssociation.components.BCommonAssociationButton',
  *     'header' => 'Цвета',
  *     'class' => 'BPopupColumn',

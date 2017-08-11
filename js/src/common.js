@@ -768,11 +768,11 @@
       if ( $description.find('.inner').height() > $description.innerHeight() ) {
         $description.addClass('is-cropped');
       }
-
-      $description.find('.js-toggle-description').click(function() {
-        $description.toggleClass('is-expanded')
-      });
     }
+
+    $description.find('.js-toggle-description').click(function() {
+      $description.toggleClass('is-expanded')
+    });
 
     // setColumnHeight();
 

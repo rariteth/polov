@@ -129,7 +129,12 @@
                         }
 
                         if( score > $(this).data('max-spend-score') ) {
-                          dialog('alert', 'Нельзя потратить больще чем ' + $(this).data('max-spend-score') + ' баллов', { labels: { ok: 'Ok'} });
+
+                          if( $(this).data('max-spend-score') == 0 )
+                            dialog('alert', 'Вы не можете потратить баллы на эту покупку', { labels: { ok: 'Ok'} });
+                          else
+                            dialog('alert', 'Нельзя потратить больще чем ' + $(this).data('max-spend-score') + ' баллов', { labels: { ok: 'Ok'} });
+
                           return;
                         }
 

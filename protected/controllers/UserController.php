@@ -21,7 +21,7 @@ class UserController extends FController
   public function actionLogin()
   {
     if( !Yii::app()->user->isGuest )
-      $this->redirect($this->createUrl('userProfile/profile'), true, 200);
+      $this->redirect($this->createUrl('userProfile/historyOrders'), true, 200);
 
     $this->breadcrumbs = array('Вход');
 

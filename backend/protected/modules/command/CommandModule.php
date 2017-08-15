@@ -8,7 +8,7 @@ class CommandModule extends BModule
 
   public $name = 'Отложенные операции';
 
-  public $enabled = false;
+  public $enabled = true;
 
   public function init()
   {

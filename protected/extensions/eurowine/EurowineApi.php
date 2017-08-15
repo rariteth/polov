@@ -5,9 +5,8 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.eurowine.EurowineDbConnection');
-Yii::import('frontend.extensions.eurowine.EurowineDbConnectionPlug');
-Yii::import('frontend.extensions.eurowine.EurowineDbConntctionInterface');
+Yii::import('frontend.extensions.eurowine.*');
+
 
 class EurowineApi
 {
@@ -19,7 +18,9 @@ class EurowineApi
   public function __construct()
   {
     //$this->dataSource = new EurowineDbConnectionPlug();
-    $this->dataSource = new EurowineDbConnection();
+    //$this->dataSource = new EurowineDbConnection();
+    //$this->dataSource = new EurowineDbConnectionPlug();
+    $this->dataSource = new EWineMysqlRepository(Yii::app()->wine);
   }
 
   public function getWarehouses()

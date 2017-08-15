@@ -22,15 +22,6 @@ $config = array(
   'components' => array(
     'db' => require($globalConfig->frontendConfigPath.'/db.php'),
 
-    'wine' => [
-      'class' => 'system.db.CDbConnection',
-      'connectionString'   => 'mysql:host=localhost;dbname=wine',
-      'username'           => 'prog',
-      'password'           => '123',
-      'charset'            => 'utf8',
-    ],
-
-    /*
     'dbMssql' => array(
       'class' => 'system.db.CDbConnection',
       'connectionString' => 'odbc:MSSQLServer',
@@ -41,7 +32,6 @@ $config = array(
       'password' => 'cEgthrjyytrnjH',
       'charset' => 'utf8',
     ),
-    */
 
     'log' => array(
       'class' => 'CLogRouter',

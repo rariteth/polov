@@ -31,18 +31,4 @@ class XmlExportCommand extends LoggingCommand
       $this->logger->error($e->getMessage());
     }
   }
-
-  public function actionTest()
-  {
-    $i = 0;
-    $repository = new \argilla\catalog\repository\ProductRepository(Yii::app()->db);
-    foreach($repository->findProducts() as $product) {
-
-      echo $product->id .PHP_EOL;
-    }
-
-    echo $i . PHP_EOL;
-    echo sprintf('%0.5f',Yii::getLogger()->getExecutionTime()) .' c.' . PHP_EOL;
-    echo round(memory_get_peak_usage()/(1024*1024),2)."MB";
-  }
 }

@@ -9,15 +9,11 @@ class BCommandHandlerImportSyncId implements BCommandHandlerInterface
   public function handle(BCommand $command, $params = [])
   {
     foreach($this->products($command->file->getPath()) as $row) {
-      if(count($row) !== 3 || empty($row[1])) {
+      if(count($row) < 2 || empty($row[0])) {
         continue;
       }
 
-      if(isset($row[0])) {
-        Yii::app()->db->createCommand()->update('{{product}}', ['sync_id' => $row[1]], 'id = :id', [':id' => $row[0]]);
-      } else {
-        Yii::app()->db->createCommand()->update('{{product}}', ['sync_id' => $row[1]], 'articul = :articul', [':articul' => $row[2]]);
-      }
+      Yii::app()->db->createCommand()->update('{{product}}', ['sync_id' => $row[1]], 'id = :id', [':id' => $row[0]]);
     }
   }
 

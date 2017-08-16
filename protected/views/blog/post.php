@@ -118,3 +118,5 @@
   </div>
   */ ?>
 </section>
+
+<?php $this->renderPartial('_sets') ?>

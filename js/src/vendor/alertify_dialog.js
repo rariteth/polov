@@ -44,7 +44,7 @@
 
     alertify.set(_extend(_clone(ALERTIFY_DEFAULTS), opts));
     alertify[type](msg, cb, opts);
-    alertify.setFocus();
+
     return alertify.set(ALERTIFY_DEFAULTS);
   };
 

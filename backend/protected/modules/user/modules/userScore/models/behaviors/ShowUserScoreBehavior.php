@@ -32,6 +32,6 @@ class ShowUserScoreBehavior extends SBehavior
     if( empty($this->owner->profile->date_burn_score) )
       return '';
 
-    return DateTime::createFromFormat("Y-m-d", $this->owner->profile->date_burn_score)->format('m.d.Y');
+    return DateTime::createFromFormat("Y-m-d", $this->owner->profile->date_burn_score)->format('d.m.Y');
   }
 }

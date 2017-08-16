@@ -43,4 +43,11 @@
   </div>
 </div>
 
+  <div class="popup bonuses--hint" id="bonuses--hint">
+    <div class="popup--close js-close-popup"></div>
+    <?php echo $this->textBlockRegister('Подсказка по бонусным баллам', '', null);?>
+  </div>
+
+
+
 <?php //if( $this->id != 'order' ) $this->renderPartial('/panel/panel', $_data_)?>

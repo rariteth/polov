@@ -92,7 +92,7 @@
                 <div class="text-center">
                   <div class="bb">У вас пока нет бонусных баллов</div>
                   <div class="m15">Баллами можно оплачивать покупку</div>
-                  1 балл = 1 рубль <a href="#" class="product-card--hint js-ajax-overlay"></a>
+                  1 балл = 1 рубль <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
                 </div>
               <?php } else { ?>
                 <div class="bonuses-block--top">
@@ -105,7 +105,11 @@
                 </div>
                 <div class="bonuses-block--bottom">
                   <input id="js-bonuses-input" type="text" class="inp" placeholder="1 балл = 1 рубль" value="<?php echo $scoreApi->getSpendScore();?>"/>
-                  <span class="btn" id="js-bonuses-apply" data-max-spend-score="<?php echo $maxSpendScore;?>">Потратить</span>
+                  <?php if( empty($scoreApi->getSpendScore()) ) {?>
+                    <span class="btn" id="js-bonuses-apply" data-max-spend-score="<?php echo $maxSpendScore;?>">Потратить</span>
+                  <?php } else {?>
+                    <span class="btn" id="js-bonuses-cancel">Отмена</span>
+                  <?php }?>
                 </div>
 
                 <script language="JavaScript">
@@ -141,6 +145,14 @@
                         $.fn.collection('<?php echo $this->basket->keyCollection?>').send({
                           action : 'applyScore',
                           data : {score : score}
+                        });
+                      });
+
+                      $('#js-bonuses-cancel').on('click', function(e) {
+                        e.preventDefault();
+                        $.fn.collection('<?php echo $this->basket->keyCollection?>').send({
+                          action : 'applyScore',
+                          data : {score : 0}
                         });
                       });
                     };

@@ -93,7 +93,10 @@ class UserManager
     }
 
     $userProfile->name = $buyer->getName();
-    $password = Utils::generatePassword(6);
+
+    $passwordLength = empty($user->email) ? 4 : 6;
+
+    $password = Utils::generatePassword($passwordLength);
     $user->password = $password;
     $user->doHashPassword(null, null);
     $user->save(false);
@@ -115,7 +118,9 @@ class UserManager
     else if( $phone )
     {
       $smsSender = new SmsSender();
-      $message = 'Регистрация на kupimvamvino.ru, логин: '.$login.' пароль:'.$password;
+
+      // 70 символов max
+      $message = "Инфо о заказе https://kupimvamvino.ru/l\nЛогин ".$login."\nПароль ".$password;
       $response = $smsSender->send(ViewHelper::getClearPhone($phone, '7'), $message);
     }
   }

@@ -22,7 +22,7 @@
           <?php $burnOffDate = DateTime::createFromFormat('Y-m-d', Yii::app()->user->profile->date_burn_score)?>
           <?php if( !empty(Yii::app()->user->profile->score) && $burnOffDate->getTimestamp() > (new DateTime())->getTimestamp() ) {?>
             Внимание, <?php echo $burnOffDate->format('d.m.Y');?> у вас сгорит <?php echo Yii::app()->user->profile->score;?> <?php echo Utils::plural(Yii::app()->user->profile->score, 'балл,балла,баллов');?>.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
-            <a href="#" class="product-card--hint js-ajax-overlay"></a>
+            <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
           <?php }?>
         </div>
       </div>

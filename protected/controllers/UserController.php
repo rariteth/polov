@@ -41,6 +41,15 @@ class UserController extends FController
     $this->render('login', array('loginForm' => $loginForm));
   }
 
+  /**
+   * Редирект на обычную авторизацию
+   */
+  public function actionLoginShortUrl()
+  {
+    Yii::app()->user->setReturnUrl($this->createAbsoluteUrl('userProfile/historyOrders'));
+    $this->redirect($this->createUrl('user/login'));
+  }
+
   public function actionLogout()
   {
     $returnUrl = Yii::app()->user->returnUrl;

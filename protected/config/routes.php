@@ -49,6 +49,7 @@ return array(
 
   // user
   'userRegistration' => array('user/registration', 'pattern' => 'user/registration', 'shouldRemember' => false),
+  'userLoginShortUrl' => array('user/loginShortUrl', 'pattern' => 'l', 'shouldRemember' => false),
   'userLogin' => array('user/login', 'pattern' => 'user/login', 'shouldRemember' => false),
   'userLogout' => array('user/logout', 'pattern' => 'user/logout', 'shouldRemember' => false),
   'userRestoreConfirmed' => array('user/restoreConfirmed', 'pattern' => 'user/restore/<code:\w+>', 'shouldRemember' => false),

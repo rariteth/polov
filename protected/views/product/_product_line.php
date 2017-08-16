@@ -119,6 +119,12 @@
       <div class="product--availability avail-order">Под заказ</div>
     <?php } ?>
     */ ?>
+
+    <div class="product--bonuses">
+      <?php /* если бонусы не выводятся, обертку .product--bonuses оставляем */ ?>
+      <?php /* +660 бонусов<a href="#" class="product--hint js-ajax-overlay"></a> */ ?>
+    </div>
+
     <div class="product--price">
       <div class="product-price--label">
         Цена
@@ -133,11 +139,6 @@
         руб.
       </div>
     </div>
-    <?php /*
-    <div class="product--bonuses">
-      +660 бонусов <a href="#" class="product--hint js-ajax-overlay"></a>
-    </div>
-    */?>
 
     <div class="product--buttons">
       <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE*/ ) {?>

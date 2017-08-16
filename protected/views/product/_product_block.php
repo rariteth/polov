@@ -57,6 +57,10 @@
     <?php } ?>
   </div>
 
+  <div class="product--bonuses">
+    <?php /* +660 бонусов<a href="#" class="product--hint js-ajax-overlay"></a> */ ?>
+  </div>
+
   <div class="product--price">
     <div class="product-price--label">
       Цена

@@ -202,7 +202,8 @@ abstract class BProductStructure extends BActiveRecord
   private function buildVisibleCriteria($pk)
   {
     $criteria = new CDbCriteria();
-    $criteria->select = array('t.id');
+    $criteria->select = ['t.id'];
+    $criteria->join = [];
     $criteria->distinct = true;
     $criteria->compare(static::getRowName(get_called_class()), $pk);
 

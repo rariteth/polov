@@ -110,15 +110,17 @@
 
   <div class="product--third-column">
     <div class="product--article"><?php echo $data->getCode()?></div>
-    <?php /*
-    <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
-      <div class="product--availability is-avail">В наличии</div>
-    <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
-      <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
-    <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-      <div class="product--availability avail-order">Под заказ</div>
-    <?php } ?>
-    */ ?>
+
+    <?php if( Yii::app()->user->isCallcenterOperator() ) {?>
+      <?php if( $data->dump == ProductDump::AVAILABLE ) { ?>
+        <div class="product--availability is-avail">В наличии</div>
+      <?php } else if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
+        <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
+      <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+        <div class="product--availability avail-order">Под заказ</div>
+      <?php } ?>
+    <?php }?>
+
     <div class="product--price">
       <div class="product-price--label">
         Цена

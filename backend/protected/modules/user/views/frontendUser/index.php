@@ -18,7 +18,7 @@ $this->widget('BGridView', array(
     array('name' => 'userPhone', 'value' => '$data->profile ? $data->profile->phone : ""'),
     array('name' => 'ordersUrl', 'type' => 'html', 'filter' => false),
     array('name' => 'discount'),
-    array('name' => 'minishop_operator', 'class' => 'JToggleColumn'),
+    //array('name' => 'minishop_operator', 'class' => 'JToggleColumn'),
     array('name' => 'callcenter_operator', 'class' => 'JToggleColumn'),
     array('name' => 'callcenter_operator_id', 'class' => 'OnFlyEditField'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),

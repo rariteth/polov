@@ -11,7 +11,8 @@
             "argilla\\basket\\": "protected/extensions/basket/",
             "argilla\\collection\\": "protected/components/collection/",
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
-            "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/"
+            "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
+            "argilla\\catalog\\": "protected/extensions/catalog/src/"
         }
     }
 }

@@ -63,14 +63,13 @@
   </section>
 <?php }?>
 
-<?php if( $this->beginCache('index/showcase', array('duration' => 1070, 'dependency' => CacheDependency::getInstance()->getFilterDependency()))) { ?>
-  <?php if( $this->getShowCase()->isNotEmpty() ) {?>
-    <div class="wrapper text-center">
-      <div class="h1 thin m15">Хиты <span class="bb">продаж</span></div>
-    </div>
+<?php if( !Yii::app()->user->isCallcenterOperator() ) {?>
+  <?php if( $this->beginCache('index/showcase', array('duration' => 1070, 'dependency' => CacheDependency::getInstance()->getFilterDependency()))) { ?>
+    <?php $this->renderPartial('_showcase_block', $_data_);?>
+  <?php $this->endCache(); } ?>
+<?php } else {?>
+  <?php $this->renderPartial('_showcase_block', $_data_);?>
+<?php }?>
 
-    <?php $this->renderPartial('_showcase', array('showcase' => $this->getShowCase())); ?>
-  <?php }?>
-<?php $this->endCache(); } ?>
 
 <?php echo $this->textBlockRegister('Лучшие подборки на главной', '') ?>

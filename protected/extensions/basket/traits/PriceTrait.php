@@ -20,12 +20,12 @@ trait PriceTrait
 
   public function getPrice()
   {
-    return floatval($this->getAttribute('price'));
+    return round(floatval($this->getAttribute('price')));
   }
 
   public function getPriceOld()
   {
-    return floatval($this->getAttribute('price_old'));
+    return round(floatval($this->getAttribute('price_old')));
   }
 
   /**

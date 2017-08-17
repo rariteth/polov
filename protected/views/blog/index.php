@@ -65,6 +65,7 @@
     </div>
   </div>
 
+  <?php $this->renderPartial('_sets') ?>
 
   <?php //*/ ?>
   <div class="blog-bottom--subscription">

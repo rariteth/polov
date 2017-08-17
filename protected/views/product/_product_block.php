@@ -2,7 +2,6 @@
 /**
  * @var FController $this
  * @var Product $data
- * @var W
  */
 ?>
 
@@ -10,16 +9,19 @@
   <?php if( isset($widget->skin['showRemoveFavorite']) ) {?>
     <?php echo $this->favorite->ui->buttonRemove($data, null, ['class' => 'favorite--remove']);?>
   <?php }?>
-  <?php /*
-  <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
-    <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
-  <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-    <div class="product--availability avail-order">Под заказ</div>
-  <?php } else { ?>
-    <?php /*if( PriceHelper::isNotEmpty($data->rating) ) {?>
-      <div class="product--rating"><?php echo $data->rating;?></div>
-    <?php }*/ ?>
-  <?php // } ?>
+
+  <?php if( Yii::app()->user->isCallcenterOperator() ) {?>
+    <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
+      <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
+    <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+      <div class="product--availability avail-order">Под заказ</div>
+    <?php } else { ?>
+      <div class="product--availability is-avail"> В наличии</div>
+      <?php /*if( PriceHelper::isNotEmpty($data->rating) ) {?>
+        <div class="product--rating"><?php echo $data->rating;?></div>
+      <?php }*/ ?>
+    <?php } ?>
+  <?php }?>
 
   <?php if( $data->getCode() ) {?>
     <div class="product--article"><?php echo $data->getCode()?></div>
@@ -56,6 +58,12 @@
       <span class="icon sale">Акция</span>
     <?php } ?>
   </div>
+
+  <?php if( $score = $data->getScore() ) {?>
+    <div class="product--bonuses">
+      <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product--hint js-ajax-overlay"></a>
+    </div>
+  <?php }?>
 
   <div class="product--price">
     <div class="product-price--label">

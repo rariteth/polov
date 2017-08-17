@@ -1,6 +1,7 @@
 <?php
 return array(
   'class' => 'form two-columns-form registration-form',
+  'description' => '<br><p style="font-size: 10px; color: #999999;">Нажимая кнопку, Вы даете согласие на обработку персональных данных.<br>Данные используются для обратной связи и НЕ передаются третьим лицам.</p>',
 
   'elements' => array(
     'login' => array('type' => 'text', 'placeholder' => 'Логин'),

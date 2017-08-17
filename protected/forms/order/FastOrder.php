@@ -2,6 +2,7 @@
 $fastOrder = Yii::app()->controller->basket->ui->getFastOrderUI();
 return array(
   'id' => $fastOrder->formId,
+  'description' => '<br><br><p style="font-size: 10px; margin-left: 0px; color: #6d6861;">Нажимая кнопку, Вы даете согласие на обработку<br>персональных данных. Данные используются для<br>обратной связи и НЕ передаются третьим лицам.</p>',
 
   'class' => 'form two-columns-form one-click-form',
 

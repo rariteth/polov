@@ -136,7 +136,7 @@
 
     <?php if( $score = $data->getScore() ) {?>
       <div class="product--bonuses">
-        <?php echo WineHelper::score($score);?> <a href="#" class="product--hint js-ajax-overlay"></a>
+        <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product--hint js-ajax-overlay"></a>
       </div>
     <?php }?>
 

@@ -448,6 +448,48 @@
   });
 
 
+  $('.js-product-carousel-blog').each(function(){
+    var $this = $(this);
+    $this.data('html-backup', $this.html());
+    $this.tosrus({
+      slides: {
+        visible: CalcVisibleSlides()
+      }
+    });
+  });
+
+  TosCarouselWrapperWidthFix();
+
+  function CalcVisibleSlides(){
+    if (IS_DESKTOP_WIDTH()) return 4;
+    if (IS_NOTEBOOK_WIDTH()) return 4;
+    if (IS_SMALL_NOTEBOOK_WIDTH()) return 3;
+    if (IS_TABLET_WIDTH()) return 3;
+    if (IS_SMALL_MOBILE_WIDTH()) return 1;
+    if (IS_MOBILE_WIDTH()) return 2;
+    return 3;
+  };
+
+  $WINDOW.on('resize', function(){
+    $('.js-product-carousel-blog').each(function(){
+      var $this = $(this);
+      $this.empty();
+      $this.html( $this.data('html-backup') );
+      $(this).tosrus({
+        slides: {
+          visible: CalcVisibleSlides()
+        }
+      });
+    });
+    TosCarouselWrapperWidthFix();
+  });
+
+  function TosCarouselWrapperWidthFix(){
+    if (WINDOW_WIDTH < 1145 ){ $('.js-product-carousel-blog > .tos-wrapper').width('calc(100vw - 40px'); }
+    else { $('.js-product-carousel-blog > .tos-wrapper').width('100%');}};
+
+
+
   // Rotators
   // --------
 
@@ -768,11 +810,11 @@
       if ( $description.find('.inner').height() > $description.innerHeight() ) {
         $description.addClass('is-cropped');
       }
-
-      $description.find('.js-toggle-description').click(function() {
-        $description.toggleClass('is-expanded')
-      });
     }
+
+    $description.find('.js-toggle-description').click(function() {
+      $description.toggleClass('is-expanded')
+    });
 
     // setColumnHeight();
 

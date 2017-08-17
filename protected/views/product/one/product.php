@@ -66,9 +66,9 @@
               </div>
               <div class="group">
                 <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
-                  <div class="old-price" data-price="<?php echo PriceHelper::price($model->getPriceOld(), null)?>"><?php echo PriceHelper::price($model->getPriceOld(), null)?></div>
+                  <div class="old-price" data-price="<?php echo $model->getPriceOld()?>"><?php echo PriceHelper::price($model->getPriceOld(), null)?></div>
                 <?php } ?>
-                <div class="price" data-price="<?php echo PriceHelper::price($model->getPrice(), null)?>"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
+                <div class="price" data-price="<?php echo $model->getPrice() ?>"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
               </div>
               <div class="product-price--currency">
                 руб.
@@ -92,15 +92,17 @@
           </div>
           <div class="product-card--buttons">
             <?php echo $this->favorite->ui->buttonAdd($model, '', array('class' => 'product-card--fav-btn'), argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
-            <?php /*
-            <?php if( $model->dump == ProductDump::AVAILABLE ) { ?>
-              <div class="product--availability is-avail">В наличии</div>
-            <?php } else if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-              <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
-            <?php } else if( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
-              <div class="product--availability avail-order">Под заказ</div>
-            <?php } ?>
-            */ ?>
+
+            <?php if( Yii::app()->user->isCallcenterOperator() ) {?>
+              <?php if( $model->dump == ProductDump::AVAILABLE ) { ?>
+                <div class="product--availability is-avail">В наличии</div>
+              <?php } else if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+                <!--noindex--><div class="product--availability avail-not">Нет в наличии</div><!--/noindex-->
+              <?php } else if( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+                <div class="product--availability avail-order">Под заказ</div>
+              <?php } ?>
+            <?php }?>
+
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], ['class' => 'product-card--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
               <?php WineHelper::fastOrderButton($model)?>

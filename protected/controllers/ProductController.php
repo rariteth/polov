@@ -144,6 +144,10 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);
 
+    if( 1 ) {
+
+    }
+
     $this->renderPage(array($model), $criteria);
   }
 

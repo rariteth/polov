@@ -96,6 +96,7 @@ class PriceAndRemainderAggregator extends AbstractAggregator
       'main' => null,
       'other' => null,
     ];
+
     foreach($container->getRemainders() as $warehouse => $count)
     {
       if($warehouse == WineHelper::MAIN_WAREHOUSE_ID)
@@ -113,6 +114,11 @@ class PriceAndRemainderAggregator extends AbstractAggregator
       $container->setProductAttribute('dump', ProductDump::AVAILABLE_ORDER);
     else
       $container->setProductAttribute('dump', ProductDump::NOT_AVAILABLE);
+
+    if( is_null($amount['other']) )
+      $container->setProductAttribute('available_for_order', 0);
+    else
+      $container->setProductAttribute('available_for_order', 1);
   }
 
   protected function createRetailCrmOffer(AggregatorContainer $container)

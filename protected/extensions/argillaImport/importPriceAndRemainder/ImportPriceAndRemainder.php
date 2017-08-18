@@ -6,9 +6,12 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.config.PriceAndRemainderImportConfig');
+Yii::import('frontend.extensions.argillaImport.components.import.AbstractImport');
 
 class ImportPriceAndRemainder extends AbstractImport
 {
+  public $updateOnlyChanged = true;
+
   protected function createConfig()
   {
     return new PriceAndRemainderImportConfig($this->logger);
@@ -16,7 +19,9 @@ class ImportPriceAndRemainder extends AbstractImport
 
   protected function createWriter()
   {
-    return new PriceAndRemainderWriter($this->logger);
+    $writer = new PriceAndRemainderWriter($this->logger);
+    $writer->updateOnlyChanged = $this->updateOnlyChanged;
+    return $writer;
   }
 
   protected function createAggregator()

@@ -7,6 +7,8 @@
  */
 class PriceAndRemainderWriter extends AbstractWriter
 {
+  public $updateOnlyChanged = true;
+
   /**
    * @var RemainderWriter
    */
@@ -44,7 +46,7 @@ class PriceAndRemainderWriter extends AbstractWriter
 
   public function writeItem(array $itemData)
   {
-    if( !$itemData['changed'] )
+    if( $this->updateOnlyChanged && !$itemData['changed'] )
       return;
 
     if( !empty($itemData['retailCrmOffer']) )

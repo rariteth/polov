@@ -24,14 +24,17 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
-  public function actionIndex()
+  public function actionIndex($updateOnlyChanged = true)
   {
     $this->transaction->beginTransaction();
     try
     {
       $this->logger->startTimer(__CLASS__);
 
-      $importManager = new ImportManager(new ImportPriceAndRemainder($this->logger));
+      $import = new ImportPriceAndRemainder($this->logger);
+      $import->updateOnlyChanged = $updateOnlyChanged;
+
+      $importManager = new ImportManager($import);
       $importManager->run();
 
       $this->reindex();

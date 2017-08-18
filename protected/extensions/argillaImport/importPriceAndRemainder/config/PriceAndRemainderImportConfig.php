@@ -41,6 +41,7 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
     $writerConfig->addAllowedUpdateAttribute('dump');
     $writerConfig->addAllowedUpdateAttribute('amount_main');
     $writerConfig->addAllowedUpdateAttribute('amount_other');
+    $writerConfig->addAllowedUpdateAttribute('available_for_order');
 
     return $writerConfig;
   }

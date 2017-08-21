@@ -17,6 +17,7 @@ return array(
       'layout' => "{title}\n{elements}\n{description}\n{buttons}\n",
       'elements' => array(
         'name' => array('type' => 'text', 'placeholder' => 'Имя'),
+        'phone' => array('type' => 'tel', 'placeholder' => 'Телефон')
        )
     ),
   ),

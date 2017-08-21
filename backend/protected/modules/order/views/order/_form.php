@@ -74,6 +74,8 @@
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 
+   <?php echo $form->contentRow($model, 'custom_fields', json_encode($model->custom_fields))?>
+
   <tr>
     <td colspan="2" style="text-align: center">
       <div class="s-buttons s-buttons-additional">

@@ -29,6 +29,7 @@
  * @property BOrderDelivery $delivery
  * @property string $totalSum
  * @property string $status_export
+ * @property string $custom_fields
  */
 class BOrder extends BActiveRecord
 {

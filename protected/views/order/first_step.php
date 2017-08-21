@@ -86,7 +86,7 @@
 
         <div class="basket-aside--inner">
 
-          <?php if( !Yii::app()->user->isGuest ) {?>
+          <?php if( !Yii::app()->user->isGuest && !empty($scoreApi->getBalanceAllowedForBasket($this->basket)) ) {?>
             <div class="bonuses-block">
               <?php if ( empty($scoreApi->getBalance()) ) { ?>
                 <div class="text-center">

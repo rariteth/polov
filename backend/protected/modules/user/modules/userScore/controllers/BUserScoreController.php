@@ -28,6 +28,8 @@ class BUserScoreController extends BController
    */
   protected function actionSave($model)
   {
+    $model->setAttributes(Yii::app()->request->getParam(get_class($model)), false);
+
     // включает редирект на разводную
     $models = [$model];
     $this->performAjaxValidationForSeveralModels($models);

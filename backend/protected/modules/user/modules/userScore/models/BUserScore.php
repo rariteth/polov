@@ -31,7 +31,6 @@ class BUserScore extends BActiveRecord
     );
   }
 
-
   public function relations()
   {
     return array(

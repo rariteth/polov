@@ -5,38 +5,44 @@ Yii::import('frontend.components.event.listeners.*');
 
 return [
   'controller.beforeRender' => [
-    new LoadPageEventListener,
-    new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler
+    new LoadPageEventListener(),
+    new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler()
     //new TagManagerListener,
     //new CreditSystemEventHandler,
   ],
 
   EventManager::ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler
+    new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
   ],
 
   EventManager::FAST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::REQUEST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler
+    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+  ],
+
+  EventManager::ORDER_AFTER_CREATE => [
+    new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
+    //new PromoCodeEventHandler(),
+    //new OperatorOrderListener(),
+  ],
+
+  EventManager::ORDER_AFTER_UPDATE => [
+    new argilla\modules\score\handlers\ScoreUpdateOrderEventHandler()
   ],
 
   /*  EventManager::CALLBACK_SAVE => [
-      new CallbackListener,
+      new CallbackListener(),
     ],*/
 
   /*  'order.afterUpdate' => [
-      new ExternalOrderListener,
+      new ExternalOrderListener(),
     ],*/
 
-  /*  EventManager::ORDER_AFTER_CREATE => [
-     new PromoCodeEventHandler,
-     new OperatorOrderListener,
-    ]*/
 ];

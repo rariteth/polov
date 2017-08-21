@@ -2,7 +2,7 @@
     "name": "shogo/kupimvamvino",
     "require": {
         "league/event": "^2.1",
-        "retailcrm/api-client-php": "4.*"
+        "retailcrm/api-client-php": "~5.0"
     },
     "autoload": {
         "psr-4": {
@@ -12,6 +12,8 @@
             "argilla\\collection\\": "protected/components/collection/",
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
+            "argilla\\modules\\": "protected/modules/",
+            "argilla\\ext\\mailTemplateGenerator\\": "protected/extensions/mailTemplateGenerator/",
             "argilla\\catalog\\": "protected/extensions/catalog/src/"
         }
     }

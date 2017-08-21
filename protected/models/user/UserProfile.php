@@ -16,6 +16,9 @@
  * @property string $phone
  * @property string $birthday
  * @property string $discount
+ * @property string $score
+ * @property integer $not_send_notification
+ * @property string $unsubscribe_notification_hash
  */
 class UserProfile extends FActiveRecord
 {
@@ -24,6 +27,8 @@ class UserProfile extends FActiveRecord
     return array(
       array('name', 'required', 'except' => User::SCENARIO_REGISTRATION),
       array('name, last_name, patronymic, address, birthday, phone', 'safe'),
+      array('not_send_notification', 'safe'),
+      array('not_send_notification', 'generateHash')
     );
   }
 
@@ -37,6 +42,17 @@ class UserProfile extends FActiveRecord
     );
   }
 
+  public function generateHash()
+  {
+    if( !$this->not_send_notification && empty($this->unsubscribe_notification_hash) )
+    {
+      $currentTime = (new DateTime())->getTimestamp();
+      $this->unsubscribe_notification_hash = md5($this->user_id.$currentTime.'saltOne').md5(($currentTime + 3).'saltTwo');
+    }
+    else if( $this->not_send_notification )
+      $this->unsubscribe_notification_hash = '';
+  }
+
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
@@ -47,7 +63,8 @@ class UserProfile extends FActiveRecord
       'address' => 'Адрес',
       'bicycle' => 'Модель велосипеда',
       'birthday' => 'Дата рождения',
-      'discount' => 'Персональная скидка'
+      'discount' => 'Персональная скидка',
+      'not_send_notification' => 'Не присылать уведомления'
     ));
   }
 }

@@ -2,7 +2,6 @@
 /**
  * @var FController $this
  * @var Product $data
- * @var W
  */
 ?>
 
@@ -60,9 +59,11 @@
     <?php } ?>
   </div>
 
-  <div class="product--bonuses">
-    <?php /* +660 бонусов<a href="#" class="product--hint js-ajax-overlay"></a> */ ?>
-  </div>
+  <?php if( $score = $data->getScore() ) {?>
+    <div class="product--bonuses">
+      <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product--hint js-ajax-overlay"></a>
+    </div>
+  <?php }?>
 
   <div class="product--price">
     <div class="product-price--label">

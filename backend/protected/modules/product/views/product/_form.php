@@ -65,6 +65,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
 
+  <?php echo $form->textFieldRow($model, 'score_percent', array('class' => 'span2')); ?>
+
   <?php //*************************************************** ?>
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>

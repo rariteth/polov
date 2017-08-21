@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.contact
+ */
+Yii::import('frontend.share.components.SActiveRecord');
+/**
+ * Class ContactField
  * @property integer $id
  * @property integer $contact_id
  * @property integer $group_id
@@ -16,7 +20,7 @@
  * @property Contact $contact
  * @property ContactGroup $group
  */
-class ContactField extends FActiveRecord
+class ContactField extends SActiveRecord
 {
   public function tableName()
   {

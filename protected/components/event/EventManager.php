@@ -11,7 +11,10 @@ class EventManager extends CApplicationComponent
 
   const ORDER_AFTER_UPDATE = 'order.afterUpdate';
 
-  /** Событие возникает при успешном сохранении Заказа звонка */
+   /** Событие возникает перед сохранении заказа */
+  const ORDER_BEFORE_CREATE = 'order.beforeCreate';
+
+  /** Событие возникает при успешном сохранении заказа */
   const ORDER_AFTER_CREATE = 'order.afterCreate';
 
   /** Событие возникает при успешном сохранении заказа и после рендеринга*/

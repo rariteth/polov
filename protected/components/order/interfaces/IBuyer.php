@@ -34,6 +34,8 @@ interface IBuyer
    */
   public function getIp();
 
+  public function setId($id);
+
   public function setName($name);
 
   public function setEmail($email);

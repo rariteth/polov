@@ -46,6 +46,11 @@ class BLogViewController extends BController
       'path' => 'protected/runtime',
       'file' => 'retail_crm.log',
     ],
+    [
+      'name' => 'Авторегистрация',
+      'path' => 'protected/runtime',
+      'file' => 'autoregistration.log',
+    ],
   ];
 
   public function actionIndex($index = 0)

@@ -138,6 +138,13 @@ class OnFlyEditField extends BDataColumn
    */
   protected function getPrimaryKey($data)
   {
-    return $data instanceof BActiveRecord ? $data->getPrimaryKey() : $data['id'];
+    if( $this->grid->dataProvider instanceof CActiveDataProvider )
+    {
+      return $data->getPrimaryKey();
+    }
+    else
+    {
+      return $data[$this->grid->dataProvider->keyField];
+    }
   }
 }

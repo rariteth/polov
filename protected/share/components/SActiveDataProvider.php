@@ -7,11 +7,17 @@
  */
 class SActiveDataProvider extends CActiveDataProvider
 {
+  public $relations = [];
+
+  public $assignmentFields = [];
+
   public function fetchData()
   {
     $data = parent::fetchData();
+
     $this->setData($data);
     $this->afterFetchData();
+
     return $data;
   }
 
@@ -23,6 +29,129 @@ class SActiveDataProvider extends CActiveDataProvider
 
   public function onAfterFetchData($event)
   {
+    if( !empty($this->relations) )
+    {
+      foreach($this->relations as $relation)
+        $this->setRelations($relation);
+    }
+
+    if( !empty($this->assignmentFields) )
+      $this->setAssignments();
+
     $this->raiseEvent('onAfterFetchData', $event);
+  }
+
+  protected function setAssignments()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('product_id', $this->getKeys(true));
+    $daoAssignment = new DaoAssignment;
+    $productAssignments = $daoAssignment->getAssignmentsRaw($criteria);
+
+    foreach($this->assignmentFields as $assignment)
+    {
+      $this->setAssignment($productAssignments, $assignment);
+    }
+  }
+
+  protected function setAssignment($productAssignments, $modelName)
+  {
+    $models = array();
+    $assignments = CHtml::listData($productAssignments, 'product_id', $modelName.'_id');
+    $keys = array_unique(array_values($assignments));
+
+    $prefix = Yii::app()->params['mode'] === "backend" ? 'B' : '';
+    $records = $this->findRecords('id', $prefix.'Product'.ucfirst($modelName), $keys, new CDbCriteria(array('index' => 'id')));
+
+    foreach($assignments as $product => $assignment)
+    {
+      $models[$product] = Arr::get($records, $assignment, null);
+    }
+
+    $this->setRecords($modelName, $models);
+  }
+
+  protected function setRelations($relationName)
+  {
+    /**
+     * @var CActiveRelation $relation
+     */
+    $relation = $this->model->getMetaData()->relations[$relationName];
+    $foreignKey = is_array($relation->foreignKey) ? key($relation->foreignKey) : $relation->foreignKey;
+    $foreignKeyList = [];
+    foreach($this->getData() as $data)
+    {
+      $foreignKeyList[$data->id] = $data->{$foreignKey};
+    }
+
+    /**
+     * @var CActiveRecord $model
+     */
+    $model = new $relation->className;
+    $relationPk = $model->getTableSchema()->primaryKey;
+    $records = $this->findRecords($relationPk, $relation->className, $foreignKeyList);
+
+    $models = [];
+    foreach($records as $record)
+    {
+      $index = array_search($record[$relationPk], $foreignKeyList);
+
+      if( $relation instanceof CHasManyRelation )
+      {
+        $models[$index][] = $record;
+      }
+      else
+      {
+        $models[$index] = $record;
+      }
+    }
+
+    $this->setRecords($relationName, $models);
+  }
+
+  /**
+   * @param string $fk
+   * @param CActiveRecord $className
+   * @param array $keys
+   * @param CDbCriteria $criteria
+   *
+   * @return CActiveRecord[]
+   */
+  public function findRecords($fk, $className, array $keys = null, CDbCriteria $criteria = null)
+  {
+    if( !isset($criteria) )
+    {
+      $criteria = new CDbCriteria();
+    }
+
+    $criteria->addInCondition($fk, isset($keys) ? $keys : $this->getKeys(true));
+
+    return $className::model()->findAll($criteria);
+  }
+
+  /**
+   * @param string $modelName
+   * @param CActiveRecord[] $models
+   */
+  protected function setRecords($modelName, array $models)
+  {
+    /**
+     * @var CActiveRecord $item
+     */
+    foreach($this->getData() as $item)
+    {
+      $records = Arr::get($models, $item->id, array(null));
+
+      if( is_object($records) )
+      {
+        $useIndex = false;
+        $records = array($records);
+      }
+
+      foreach($records as $model)
+      {
+        $item->addRelatedRecord($modelName, $model, isset($useIndex) ? $useIndex : true);
+      }
+    }
   }
 }

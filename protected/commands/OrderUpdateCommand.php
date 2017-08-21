@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.*');
+Yii::import('frontend.share.helpers.*');
 
 use argilla\order\repository\OrderRepository;
 
@@ -18,6 +19,6 @@ class OrderUpdateCommand extends CConsoleCommand
     if( !($order = $repository->getOrderById($id)) )
       throw new RuntimeException('Не удалось найти заказ с id = '.$id);
 
-    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $order]));
+    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $order, 'oldOrder' => $order]));
   }
 }

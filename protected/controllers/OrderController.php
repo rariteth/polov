@@ -12,6 +12,21 @@ class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
 
+  private $scoreApi;
+
+  public function beforeAction($action)
+  {
+    parent::beforeAction($action);
+
+    $this->basket->addSumTotalCondition(new \argilla\modules\score\components\DiscountForScore($this->getScoreApi()));
+
+    $this->basket->collection->attachEventHandler('onAfterRefresh', function(){
+      $this->getScoreApi()->setSpendScoreFromBasket($this->basket);
+    });
+
+    return true;
+  }
+
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Корзина');
@@ -30,6 +45,7 @@ class OrderController extends FController
 
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
+      'scoreApi' => $this->getScoreApi()
     ];
 
     $this->renderBasketFirstStep($data);
@@ -137,7 +153,15 @@ class OrderController extends FController
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
     if( !empty(Yii::app()->user->getId()) )
+    {
       $order->getBuyer()->setId(Yii::app()->user->getId());
+    }
+    else
+    {
+      $userManager = new UserManager();
+      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
+      $order->getBuyer()->setId($userId);
+    }
 
     if( Yii::app()->user->isCallcenterOperator() )
       $order->setOperatorId(Yii::app()->user->getId());
@@ -145,6 +169,11 @@ class OrderController extends FController
     if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
     {
       $order->setCustomField('roistat', $roistatCookie->value);
+    }
+
+    if( $this->getScoreApi()->getSpendScore() > 0 )
+    {
+      $order->setCustomField('chargeOffScore', $this->getScoreApi()->getSpendScore());
     }
 
     $repository = new \argilla\order\repository\OrderRepository();
@@ -171,5 +200,21 @@ class OrderController extends FController
     }
 
     return $this->createAbsoluteUrl('order/thirdStep');
+  }
+
+  /**
+   * @return \argilla\modules\score\components\ScoreApi
+   */
+  private function getScoreApi()
+  {
+    if( is_null($this->scoreApi) )
+    {
+      $scoreApi = new \argilla\modules\score\components\ScoreApi();
+      $scoreApi->setUserId(Yii::app()->user->getId());
+
+      $this->scoreApi = $scoreApi;
+    }
+
+    return $this->scoreApi;
   }
 }

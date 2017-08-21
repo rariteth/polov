@@ -19,9 +19,9 @@ class Status extends \argilla\order\entity\Status
 
   const ORDER_STATUS_CANCEL = 6;
 
-  const ORDER_STATUS_DELIVERY = 9;
+  const ORDER_STATUS_DELIVERY = 5;
 
-  const ORDER_STATUS_COMPLETE = 10;
+  const ORDER_STATUS_COMPLETE = 7;
 
   public function __construct()
   {

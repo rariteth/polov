@@ -8,7 +8,7 @@
   <th>
     <div class="s-breadcrumbs">Товары</div>
     <div class="s-buttons s-buttons-additional">
-      <?php $this->widget('BAssignerButton', array(
+      <?php /*$this->widget('BAssignerButton', array(
         'type' => BButton::TYPE_INFO,
         'label' => 'Добавить',
         'assignerOptions' => array(
@@ -18,7 +18,7 @@
           'addButton' => true,
           'ajaxSubmitOnChange' => false
         ),
-      ))?>
+      ))*/?>
     </div>
   </th>
   <td style="text-align: center">

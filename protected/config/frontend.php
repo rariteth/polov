@@ -86,7 +86,9 @@ return array_merge_recursive(array(
     'frontend.components.banner.*',
   ),
 
-  'modules' => array(),
+  'modules' => array(
+    'score',
+  ),
 
   'components' => array(
     'db' => array_replace_recursive(require($globalConfig->frontendConfigPath.'/db.php'),

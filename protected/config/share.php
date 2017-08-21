@@ -31,7 +31,8 @@ return array(
       'numberFormat'   => array(
         'decimals'          => 0,
         'decimalSeparator'  => ',',
-        'thousandSeparator' => ' ')
+        'thousandSeparator' => ' '
+      )
     ),
 
     'phpThumb' => array(
@@ -41,13 +42,8 @@ return array(
       ),
     ),
 
-    'email' => array(
-      'class'    => 'ext.email.Email',
-      'delivery' => 'php',
-    ),
-
     'notification' => array(
-      'class' => 'share.SNotification',
+      'class' => 'frontend.share.SNotification',
     ),
 
     'dbGeoIp' => require($globalConfig->frontendConfigPath.'/db_geo_ip.php')

@@ -144,6 +144,7 @@ class BOrderController extends BController
     $payment = isset($model->payment) ? $model->payment : new BOrderPayment();
 
     $this->saveModels(array($model));
+
     $this->render('_form', array(
       'model' => $model,
       'modelDelivery' => $delivery,

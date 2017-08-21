@@ -136,6 +136,12 @@
       </div>
     </div>
 
+    <?php if( $score = $data->getScore() ) {?>
+      <div class="product--bonuses">
+        <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product--hint js-ajax-overlay"></a>
+      </div>
+    <?php }?>
+
     <div class="product--buttons">
       <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
         <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>

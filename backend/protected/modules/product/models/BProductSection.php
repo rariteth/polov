@@ -14,6 +14,7 @@
  * @property string $name
  * @property string $img
  * @property string $notice
+ * @property string $minimal_price
  * @property integer $visible
  *
  * @property BProductAssignment[] $productAssignments
@@ -36,7 +37,7 @@ class BProductSection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice', 'safe'),
+      array('name, notice, minimal_price', 'safe'),
     );
   }
 
@@ -46,5 +47,12 @@ class BProductSection extends BProductStructure
     $criteria->compare('t.name', $this->name, true);
 
     return $criteria;
+  }
+
+  public function attributeLabels()
+  {
+    return array_merge(parent::attributeLabels(), [
+      'minimal_price' => 'Мин. цена'
+    ]);
   }
 }

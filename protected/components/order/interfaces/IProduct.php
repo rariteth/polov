@@ -10,11 +10,14 @@ namespace argilla\order\interfaces;
 interface IProduct
 {
   /**
+   * primaryKey из таблицы {{order_product}}
+   *
    * @return integer
    */
   public function getId();
 
   /**
+   * primaryKey из таблицы {{order_product}}
    * @param integer $id
    *
    * @return $this
@@ -27,14 +30,14 @@ interface IProduct
   public function getOrderId();
 
   /**
+   * id элемента козины из внешней таблици, для продуктов это product_id
    * @return integer
    */
   public function getOwnerId();
 
   /**
+   * id элемента козины из внешней таблици, для продуктов это product_id
    * @param int $ownerId
-   *
-   * @return Product
    */
   public function setOwnerId($ownerId);
 

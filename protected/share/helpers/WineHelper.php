@@ -21,7 +21,7 @@ class WineHelper
 
   public static function hideCategory(Product $product)
   {
-    if( empty($product->category)  )
+    if( empty($product->category) )
       return true;
 
     if( $brand = $product->getParameterByKey(self::BRAND_PARAMETER_KEY) )
@@ -252,30 +252,6 @@ class WineHelper
     return Arr::get($iconClasses, $id, '');
   }
 
-  /*
-  public static function createSubmenuColor($label, $items)
-  {
-    if( empty($items) )
-      return '';
-
-    $iconClasses = [
-      1 => 'menu--white-wine',
-      2 => 'menu--red-wine',
-      3 => 'menu--pink-wine',
-    ];
-
-    $menu = '<li class="menu--group colors-group"><span class="menu-group--caption">'.$label.'</span><ul>';
-    foreach($items as $key => $item)
-    {
-      $menu .= '<li class="'.Arr::get($iconClasses, $key, '').'"><a href="'.CHtml::normalizeUrl($item['url']).'">'.$item['label'].'</a></li>';
-    }
-
-    $menu .= '</ul></li>';
-
-    return $menu;
-  }
-  */
-
   /**
    * @param $label
    * @param $items
@@ -301,6 +277,36 @@ class WineHelper
     $menu .= '</ul></li>';
 
     return $menu;
+  }
+
+  public static function calcScore($price, $scorePercent, $amount = 1)
+  {
+    return PriceHelper::calcPercent($price, $scorePercent) * $amount;
+  }
+
+  public static function calcBasketScore(\argilla\collection\FBasket $basket)
+  {
+    $score = 0;
+    foreach($basket->getCollection() as $product)
+    {
+      $score += $product->getScore() * $product->collectionAmount;
+    }
+
+    return $score;
+  }
+
+  public static function score($score, $template = '{plus}{score} {name}')
+  {
+    if( empty($score) )
+      return '';
+
+    return ViewHelper::replace($template, [
+        'plus' => '+',
+        'score' => $score,
+        'name' => Utils::plural($score, 'балл,балла,баллов')
+      ],
+      true
+    );
   }
 
   private static function getRatingList()

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -7,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.share.behaviors
  */
+Yii::import('frontend.share.behaviors.SBehavior');
+
 class CommonBehavior extends SBehavior
 {
   private $settings;
@@ -15,6 +16,7 @@ class CommonBehavior extends SBehavior
    * @var Contact
    */
   private $headerContacts;
+
   public function init()
   {
     Yii::import('frontend.models.contact.*');

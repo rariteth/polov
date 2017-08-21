@@ -14,6 +14,7 @@
  * @var argilla\order\domains\Order $order
  */
 Yii::import('frontend.share.helpers.VinoHelper');
+Yii::import('frontend.share.helpers.WineHelper');
 ?>
 <?php if( $order->getProducts() ) { ?>
   <div style="padding: 0 27px">
@@ -51,7 +52,9 @@ Yii::import('frontend.share.helpers.VinoHelper');
         </td>
         <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
           <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
-          <?php //+660 бонусов?>
+          <?php /*if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
+            <?php echo WineHelper::score($chargeOffScore);?>
+          <?php }*/?>
         </td>
       </tr>
     <?php }?>

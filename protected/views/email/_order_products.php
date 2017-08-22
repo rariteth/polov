@@ -59,6 +59,10 @@ Yii::import('frontend.share.helpers.WineHelper');
       </tr>
     <?php }?>
 
+    <?php if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
+      <?php echo WineHelper::score($chargeOffScore, 'Было списано {score} {name}');?>
+    <?php }?>
+
     <?php if( $order->getDelivery()->isShow() ) {?>
       <tr class="product total" style="background: white;">
         <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>

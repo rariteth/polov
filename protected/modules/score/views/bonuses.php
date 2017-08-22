@@ -20,7 +20,7 @@
 
   <div class="group m30">
     <section class="profile-page">
-
+      <div class="h3 bb uppercase m15">Мои бонусы</div>
       <table class="bonuses-history-table">
         <tr>
           <th>Дата</th>

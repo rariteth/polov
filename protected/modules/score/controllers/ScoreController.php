@@ -25,7 +25,7 @@ class ScoreController extends FController
   {
     $this->breadcrumbs = array(
       'Личный кабинет',
-      'История начисления бонусов',
+      'Мои бонусы',
     );
 
     $daoScore = new \argilla\modules\score\components\DaoScore();

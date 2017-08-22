@@ -6,15 +6,22 @@
  * @var FActiveDataProvider $orderDataProvider
  */
 ?>
+
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs');?>
 
-  <h1 class="h1 light m20"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
+  <div class="group">
+    <section class="profile-page">
+      <div class="profile-header">
+        <h1 class="h1 light m15"><?php echo Yii::app()->meta->setHeader('Личный кабинет')?></h1>
+        <?php $this->renderPartial('_menu', $_data_)?>
+      </div>
+    </section>
+  </div>
 
   <div class="group m30">
     <section class="profile-page">
-      <?php $this->renderPartial('_menu', $_data_)?>
-
+      <div class="h3 bb uppercase m15">История заказов</div>
       <?php if( $orderDataProvider->totalItemCount > 0 ) {?>
         <table class="orders-table">
           <tr class="orders-table--header">
@@ -41,7 +48,8 @@
       <?php }?>
     </section>
 
-  <?php $this->renderPartial('_score_block', $_data_)?>
+
+    <?php $this->renderPartial('_score_block', $_data_)?>
 
   </div>
 </div>

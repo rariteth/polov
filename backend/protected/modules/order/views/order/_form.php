@@ -74,7 +74,7 @@
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 
-   <?php echo $form->contentRow($model, 'custom_fields', json_encode($model->custom_fields))?>
+  <?php if( $score = $model->getCustomField('chargeOffScore') ) echo $form->contentRow($model, 'chargeOffScore', $score)?>
 
   <tr>
     <td colspan="2" style="text-align: center">

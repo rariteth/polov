@@ -93,7 +93,8 @@ class BOrder extends BActiveRecord
       'sum' => 'Стоимость заказа',
       'totalSum' => 'Итого (с доставкой)',
       'status_export' => 'Статус экспорта (1С)',
-      'operatorCode' => 'Код оператора'
+      'operatorCode' => 'Код оператора',
+      'chargeOffScore' => 'Списано баллов'
     ));
   }
 
@@ -182,6 +183,21 @@ class BOrder extends BActiveRecord
     return '';
   }
 
+  public function onChangeOrderStatus(CEvent $event)
+  {
+    $old = $event->params['old'];
+    $new = $event->params['new'];
+
+    $this->modelChangeStatus($old, $new);
+  }
+
+  public function getCustomField($field)
+  {
+    $data = json_decode($this->custom_fields, true);
+
+    return Arr::get($data, $field);
+  }
+
   /**
    * @param CDbCriteria $criteria
    */
@@ -228,15 +244,6 @@ class BOrder extends BActiveRecord
     }
 
     return false;
-  }
-
-
-  public function onChangeOrderStatus(CEvent $event)
-  {
-    $old = $event->params['old'];
-    $new = $event->params['new'];
-
-    $this->modelChangeStatus($old, $new);
   }
 
   /**

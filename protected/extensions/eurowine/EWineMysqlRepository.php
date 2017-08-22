@@ -7,9 +7,10 @@ class EWineMysqlRepository implements EurowineDbConntctionInterface
   /** @var  CDbConnection */
   private $db;
 
-  public function __construct(CDbConnection $db)
+  public function __construct()
   {
-    $this->db = $db;
+    $this->db = new CDbConnection('mysql:host=localhost;dbname=wine', 'prog', '123');
+    $this->db->charset = 'utf8';
   }
 
   public function getWarehouses()

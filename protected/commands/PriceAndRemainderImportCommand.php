@@ -49,7 +49,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $this->transaction->commitTransaction();
   }
 
-
   private function reindex()
   {
     $this->logger->log('Индексация фильтров', true);

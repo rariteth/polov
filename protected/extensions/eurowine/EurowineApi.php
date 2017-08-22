@@ -19,7 +19,7 @@ class EurowineApi
   {
     //$this->dataSource = new EurowineDbConnectionPlug();
     $this->dataSource = new EurowineDbConnection();
-    //$this->dataSource = new EWineMysqlRepository(Yii::app()->wine);
+    //$this->dataSource = new EWineMysqlRepository();
   }
 
   public function getWarehouses()

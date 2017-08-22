@@ -131,13 +131,8 @@ class PriceAndRemainderAggregator extends AbstractAggregator
 
     foreach($remainders as $warehouseId => $amount)
     {
-      $available = $amount;
-
-      if( intval($warehouseId) !== WineHelper::MAIN_WAREHOUSE_ID )
-        $available = $amount > 0 ? $amount : 1;
-
       $store = new RertailCrmStoreRemainder();
-      $store->setAvailable($available);
+      $store->setAvailable($amount);
       $store->setCode($warehouseId);
       $offer->addStore($store);
     }

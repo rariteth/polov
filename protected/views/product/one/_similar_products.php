@@ -23,6 +23,7 @@
         <div class="tabs-panel" id="tab-1">
           <div class="wrapper wide">
             <?php $this->widget('FListView', array(
+              'listName' => 'Аналоги / ' . $model->name,
               'id' => 'similar_product_list',
               'itemsCssClass' => 'vitrine tile-view',
               'dataProvider' => $similarDataProvider,

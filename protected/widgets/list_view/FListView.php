@@ -10,6 +10,8 @@ Yii::import('zii.widgets.CListView');
 
 class FListView extends CListView
 {
+  public $listName;
+
   public $separator = " ";
 
   public $template = "{pager}\n{items}\n{pager}";

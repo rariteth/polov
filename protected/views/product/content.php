@@ -52,6 +52,7 @@
         </div>
 
         <?php $this->widget('FListView', [
+          'listName' => $model instanceof ProductSection ? $model->name : '',
           'id' => 'product_list',
           'itemsCssClass' => 'vitrine catalogue'.($this->isTable() ? ' tile-view' : ' line-view'),
           'dataProvider' => $dataProvider,

@@ -44,6 +44,9 @@
     </div>
   </td>
   <td class="basket-product--remove">
-    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'btn'))?>
+    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array(
+      'class' => 'btn js-ee-remove',
+      'data-ee-remove' => json_encode($this->eeCommerce->remove($data)),
+    ))?>
   </td>
 </tr>

@@ -9,7 +9,7 @@
   <div class="wrapper wide">
     <?php $this->renderOverride('_breadcrumbs');?>
 
-    <div class="basket--group">
+    <div class="basket--group js-ee-checkout" data-ee-checkout="<?php echo $this->eeCommerce->json('checkout', [$this->basket->collection, 2]) ?>">
       <section class="basket--content">
         <div class="basket--header">
           <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>

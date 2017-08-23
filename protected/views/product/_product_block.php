@@ -6,7 +6,8 @@
  */
 ?>
 
-<div class="product">
+
+<div class="product js-ecommerce-impression" data-ecommerce="<?php echo $this->eeCommerce->json('impression', [$data, $widget->listName]) ?>">
   <?php if( isset($widget->skin['showRemoveFavorite']) ) {?>
     <?php echo $this->favorite->ui->buttonRemove($data, null, ['class' => 'favorite--remove']);?>
   <?php }?>
@@ -28,14 +29,16 @@
     <div class="product--article"><?php echo $data->getCode()?></div>
   <?php }?>
 
-  <a href="<?php echo $data->getUrl()?>" class="product--image">
+  <a href="<?php echo $data->getUrl()?>" class="product--image js-ecommerce-click" data-ecommerce="<?php echo $this->eeCommerce->json('click', [$data, $widget->listName]) ?>">
     <?php if( $image = $data->getImage() ) { ?>
       <img src="/i/sp.gif" alt="<?php echo CHtml::encode($data->getHeader())?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
     <?php } ?>
   </a>
 
   <div class="product--name">
-    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader()?></a>
+    <a href="<?php echo $data->getUrl()?>" class="js-ecommerce-click" data-ecommerce="<?php echo $this->eeCommerce->json('click', [$data, $widget->listName]) ?>">
+      <?php echo $data->getHeader()?>
+    </a>
   </div>
 
   <div class="product--icons">
@@ -81,11 +84,17 @@
 
   <div class="product--buttons">
     <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE */) {?>
-      <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+      <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], [
+        'class' => 'product--buy-btn js-ee-add',
+        'data-ee-add' => json_encode($this->eeCommerce->add($data, $widget->listName)),
+      ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
     <?php } else {?>
       <?php WineHelper::requestOrderButton($data)?>
     <?php }?>
-    <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
+    <?php echo $this->favorite->ui->buttonAdd($data, array('', ''), array(
+      'class' => 'product--fav-btn js-ecommerce-click',
+      'data-ecommerce' => json_encode($this->eeCommerce->click($data, $widget->listName)),
+    ), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>
 
   <?php /*if( $ratingCritics = WineHelper::getRatingCritics($data) ) {?>

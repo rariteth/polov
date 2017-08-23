@@ -15,7 +15,7 @@
 
 <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>
 
-<div class="product-card">
+<div class="product-card js-ecommerce-detail" data-ecommerce="<?php echo $this->eeCommerce->json('detail', [$model]) ?>">
   <div class="wrapper wide">
 
     <div class="product--actions">
@@ -102,7 +102,10 @@
             <?php }?>
 
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], ['class' => 'product-card--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+              <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], [
+                'class' => 'product-card--buy-btn js-ee-add',
+                'data-ee-add' => json_encode($this->eeCommerce->add($model, $model->section->name)),
+              ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
               <?php WineHelper::fastOrderButton($model)?>
             <?php } else {?>
               <?php WineHelper::requestOrderButton($model)?>

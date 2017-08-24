@@ -121,7 +121,7 @@ class UserManager
 
       // 70 символов max
       $message = "Инфо о заказе https://kupimvamvino.ru/l\nЛогин ".$login."\nПароль ".$password;
-      //$response = $smsSender->send(ViewHelper::getClearPhone($phone, '7'), $message);
+      $response = $smsSender->send(ViewHelper::getClearPhone($phone, '7'), $message);
     }
   }
 

@@ -101,38 +101,39 @@ class ECommerce {
     });
   }
 }
-
 window.ecommerce = new ECommerce();
 
 //---------------------------------------------------------
 //Регистрация обработчиков событий для расширенной торговли
 //---------------------------------------------------------
-$(document).on('detail.ecommerce', '.js-ecommerce-detail', function(event, data) {
-  var _ = $.extend({}, $(event.target).data('ecommerce'), data);
-  window.ecommerce.detail(_);
-});
 
-$(document).on('click.ecommerce', '.js-ecommerce-click', function(event, data) {
+//Клик по товару
+$(document).on('ecommerce.click', '.js-ecommerce-click', function(event, data) {
   var _ = $.extend({}, $(event.target).data('ecommerce'), data);
   window.ecommerce.click(_);
 });
 
-
-
-
-
+//Просмотр страницы товара
+$(document).on('ecommerce.detail', '.js-ecommerce-detail', function(event, data) {
+  var _ = $.extend({}, $(event.target).data('ecommerce'), data);
+  window.ecommerce.detail(_);
+});
 
 //Добавление товара в корзину
-$(document).on('click', '.js-ee-add', function(e) {
-  let add = $(this).data('eeAdd');
-  window.ecommerce.add(add);
+$(document).on('ecommerce.add', '.js-ecommerce-add', function(event, data) {
+  var _ = $.extend({}, $(event.target).data('ecommerce'), data);
+  window.ecommerce.add(_);
 });
 
 //Удаление товара из корзины
-$(document).on('click', '.js-ee-remove', function(e) {
-  let remove = $(this).data('eeRemove');
-  window.ecommerce.remove(remove);
+$(document).on('ecommerce.remove', '.js-ecommerce-remove', function(event, data) {
+  var _ = $.extend({}, $(event.target).data('ecommerce'), data);
+  window.ecommerce.remove(_);
 });
+
+
+
+
 
 //1 и 2 шаги заказа
 $(document).ready(function(){
@@ -156,9 +157,12 @@ $(document).ready(function(){
 (function(){
 
   //Просмотр карточки товара
-  $('.js-ecommerce-detail').trigger('detail.ecommerce');
+  $('.js-ecommerce-detail').trigger('ecommerce.detail');
 
-
+  //Клик по товару
+  $(document).on('click', '.js-ecommerce-click', function(e) {
+    $(this).trigger('ecommerce.click');
+  });
 
   let waiting = false,
     endScrollHandle,

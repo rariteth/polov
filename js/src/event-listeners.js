@@ -15,6 +15,7 @@ if( argilla.event ) {
   argilla.event.attachEventHandler('collection.add', function(data) {
     if( data.collection == 'basket' ) {
       tagManager.addToBasketFromAllPage();
+      $('.js-ecommerce-add[data-id="' + data.id + '"]').trigger('ecommerce.add');
 
       switch(argilla.getParam('route')) {
         case "product/one":
@@ -33,6 +34,12 @@ if( argilla.event ) {
         default:
           tagManager.addToBasketFromOtherPage();
       }
+    }
+  });
+
+  argilla.event.attachEventHandler('collection.remove', function(data) {
+    if (data.collection == 'basket') {
+      $('.js-ecommerce-remove[data-id="' + data.id + '"]').trigger('ecommerce.remove');
     }
   });
 

@@ -141,7 +141,8 @@
     <div class="product--buttons">
       <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
         <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], [
-          'class' => 'product--buy-btn'
+          'class' => 'product--buy-btn js-ecommerce-add',
+          'data-ecommerce' => json_encode($this->eeCommerce->add($data, $widget->listName)),
         ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
         <?php WineHelper::fastOrderButton($data)?>
       <?php } else {?>

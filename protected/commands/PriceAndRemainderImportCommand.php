@@ -5,15 +5,13 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-/*Yii::import('frontend.share.behaviors.*');
-Yii::import('backend.components.dumpStatus.*');
-Yii::import('frontend.extensions.importFrom1C.*');
-Yii::import('frontend.share.helpers.ImportHelper');
-Yii::import('frontend.share.components.product.*');*/
-
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
 
 Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.ImportPriceAndRemainder');
+Yii::import('frontend.share.components.product.ProductSqlIterator');
+Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 /**
  * Class PriceAndRemainderImportCommand
@@ -47,6 +45,46 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       throw $e;
     }
     $this->transaction->commitTransaction();
+  }
+
+  public function actionClearRemainders()
+  {
+    $retailCrmBuffer = new Buffer(240);
+    $retailCrmBuffer->setOnFullEventHandler(function($data) {
+      if( empty($data) )
+        return;
+      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
+      $retailCrmApi->updateRemainders($data);
+    });
+
+    $criteria = new CDbCriteria();
+    $iterator = new ProductSqlIterator($criteria);
+
+    foreach($iterator as $product)
+    {
+      $retailCrmBuffer->add($this->getRetailData($product));
+    }
+  }
+
+  private function getRetailData($product)
+  {
+    $offer = new RertailCrmStoreOffer();
+    $offer->setExternalId($product['id']);
+
+    $warehouses = [
+      1,
+      2
+    ];
+
+    foreach($warehouses as $warehouseId)
+    {
+      $store = new RertailCrmStoreRemainder();
+      $store->setAvailable(0);
+      $store->setCode($warehouseId);
+      $offer->addStore($store);
+    }
+
+    return $offer;
   }
 
   private function reindex()

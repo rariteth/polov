@@ -131,6 +131,8 @@ class PriceAndRemainderAggregator extends AbstractAggregator
 
     foreach($remainders as $warehouseId => $amount)
     {
+      $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;
+
       $store = new RertailCrmStoreRemainder();
       $store->setAvailable($amount);
       $store->setCode($warehouseId);

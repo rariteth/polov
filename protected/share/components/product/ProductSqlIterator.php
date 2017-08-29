@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.AbstractSqlIterator');
+Yii::import('frontend.share.components.dao.DaoProduct');
 
 class ProductSqlIterator extends AbstractSqlIterator
 {

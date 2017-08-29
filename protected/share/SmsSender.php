@@ -12,7 +12,7 @@ class SmsSender
   protected $password = 'kykejiba';
 
   protected $options = [
-    'originator' => 'RipCurl', // 11 макс
+    'originator' => 'KVV', // 11 макс
     'max_parts' => 1,
     'rus' => 1,
   ];

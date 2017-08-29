@@ -14,4 +14,13 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = new ElasticSearchIndexer(500);
     $indexer->indexProducts();
   }
+
+  public function actionTest()
+  {
+    $indexer = new ElasticSearchIndexer(1000);
+    $this->logger->startTimer('index');
+    $indexer->testIndex();
+
+    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци завершена');
+  }
 }

@@ -3,7 +3,8 @@
     "require": {
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",
-        "elasticsearch/elasticsearch": "~5.0"
+        "elasticsearch/elasticsearch": "~5.0",
+        "codemix/YiiElasticSearch": "^1.0"
     },
     "autoload": {
         "psr-4": {

@@ -11,16 +11,19 @@ use Elasticsearch\ClientBuilder;
 use Elasticsearch\Common\Exceptions\Missing404Exception;
 use Elasticsearch\Common\Exceptions\NoNodesAvailableException;
 use Yii, Exception;
-use DaoFacet;
+use DaoFacet, Arr, ProcessManager, Buffer;
+use YiiElasticSearch\Document;
 
 Yii::import('frontend.share.components.dao.*');
+Yii::import('frontend.share.components.ProcessManager');
+Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 class ElasticSearchIndexer
 {
   private $chunkSize;
 
   /**
-   * @var ClientBuilder
+   * @var Connection
    */
   private $client;
 
@@ -29,17 +32,74 @@ class ElasticSearchIndexer
    */
   private $daoFacet;
 
-  private $index = 'facet';
+  private $index = 'facet_bulk';
 
   private $type = 'products';
+
+  /*
+   * @var ProcessManager
+   */
+  private $pm;
 
   public function __construct($chunkSize = 25000)
   {
     $this->chunkSize = $chunkSize;
-    $clientBuilder = ClientBuilder::create();
-    $clientBuilder->setHosts(['127.0.0.1:9200']);
-    $this->client = $clientBuilder->build();
+    /*    $clientBuilder = ClientBuilder::create();
+        $clientBuilder->setHosts(['127.0.0.1:9200']);
+        $this->client = $clientBuilder->build();*/
+
+    $this->client = new Connection();
     $this->daoFacet = new DaoFacet();
+    $this->pm = new ProcessManager('ESIndexer');
+  }
+
+  public function testIndex()
+  {
+    $this->createMapping();
+    $facets = Arr::indexBy($this->daoFacet->getFacets([]), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+
+    $this->pm->onStart(count($facets));
+
+    $buffer = new Buffer($this->chunkSize);
+    $buffer->setOnFullEventHandler(function($data) {
+      $response = $this->client->multiIndex($data);
+    });
+
+    foreach($facets as $id => $items)
+    {
+      $document = new Document();
+      $document->setId(intval($id));
+      $document->setType($this->type);
+      $document->setIndex($this->index);
+
+      $preparedItems = Arr::indexBy($items, 'param_id');
+
+      $source = [];
+      foreach($preparedItems as $item)
+      {
+
+        if( Arr::isNested($item) )
+        {
+          foreach($item as $value)
+          {
+            $source[$value['param_id']][] = intval($value['value']);
+          }
+        }
+        else
+        {
+          // to-do: Преобразовывать к соответстующему типу
+          $source[$item['param_id']] = intval($item['value']);
+        }
+      }
+
+      $document->setSource($source);
+      $buffer->add($document);
+      $this->pm->onUpdate($id);
+    }
+
+    $buffer->raiseEventOnFull();
+
+    $this->pm->onFinish();
   }
 
   public function indexProducts(array $productIdList = null)
@@ -59,9 +119,9 @@ class ElasticSearchIndexer
   {
     try
     {
-      $mappings = $this->client->indices()->getMapping(['index' => $this->index, 'type' => $this->type]);
+      $e = $this->client->getMapping('sports');
     }
-    catch(Missing404Exception $e)
+    catch(Exception $e)
     {
       $this->createMapping();
     }
@@ -69,62 +129,18 @@ class ElasticSearchIndexer
 
   protected function createMapping()
   {
-
-    $params = [
-      'index' => 'facet',
-      'body' => [
-        'mappings' => [
-          'products' => [
-            '_source' => [
-              'enabled' => true
-            ],
-            'properties' => [
-              'first_name' => [
-                'type' => 'string',
-                'analyzer' => 'standard'
-              ],
-              'age' => [
-                'type' => 'integer'
-              ]
-            ]
-          ]
-        ]
-      ]
-    ];
-
-    $result = $this->client->indices()->putMapping($params);
-   return;
-
-
     $data = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
 
     $properties = [];
 
     foreach($data as $item)
     {
-      if( empty($item['data_type']) )
-        continue;
-
       $properties[$item['parameter']] = [
-        'type' => $item['data_type']
+        'type' => empty($item['data_type']) ? 'integer' : $item['data_type']
       ];
     }
 
-    $params = [
-      'index' => $this->index,
-      'body' => [
-        'mappings' => [
-          $this->type => [
-            '_source' => [
-              'enabled' => true
-            ],
-            'properties' => $properties
-          ]
-        ]
-      ]
-    ];
-
-    $this->client->indices()->putMapping($params);
+    $result = $this->client->putMapping($this->index, $this->type, $properties);
   }
 
   protected function deleteMapping()

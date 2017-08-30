@@ -10,7 +10,7 @@ Yii::import('frontend.extensions.argillaImport.components.import.AbstractImport'
 
 class ImportPriceAndRemainder extends AbstractImport
 {
-  public $updateOnlyChanged = true;
+  public $updateOnlyChanged = 1;
 
   protected function createConfig()
   {
@@ -20,17 +20,20 @@ class ImportPriceAndRemainder extends AbstractImport
   protected function createWriter()
   {
     $writer = new PriceAndRemainderWriter($this->logger);
-    $writer->updateOnlyChanged = $this->updateOnlyChanged;
     return $writer;
   }
 
   protected function createAggregator()
   {
-    return new PriceAndRemainderAggregator($this->logger);
+    $aggregator = new PriceAndRemainderAggregator($this->logger);
+    $aggregator->updateOnlyChanged = $this->updateOnlyChanged;
+    return $aggregator;
   }
 
   protected function createReader()
   {
-    return new PriceAndRemainderReader($this->logger);
+    $reader = new PriceAndRemainderReader($this->logger);
+    $reader->updateOnlyChanged = $this->updateOnlyChanged;
+    return $reader;
   }
 }

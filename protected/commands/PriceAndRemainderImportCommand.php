@@ -22,7 +22,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
-  public function actionIndex($updateOnlyChanged = true)
+  public function actionIndex($updateOnlyChanged = 1)
   {
     $this->transaction->beginTransaction();
     try
@@ -30,7 +30,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $this->logger->startTimer(__CLASS__);
 
       $import = new ImportPriceAndRemainder($this->logger);
-      $import->updateOnlyChanged = $updateOnlyChanged;
+      $import->updateOnlyChanged = intval($updateOnlyChanged);
 
       $importManager = new ImportManager($import);
       $importManager->run();

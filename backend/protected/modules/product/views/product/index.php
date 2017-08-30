@@ -42,7 +42,7 @@ $this->widget('BCustomColumnsGridView', array(
     [
       'name' => 'volume_id',
       'header' => 'Объем',
-      'value' => 'isset($data->volume) ? $data->volume->name : ""',
+      'value' => ' !empty($data->volume) ? $data->volume->name : ""',
       'filter' => BProductVolume::listData()
     ],
   ],

@@ -12,6 +12,8 @@ Yii::import('frontend.models.product.ProductDump');
 
 class PriceAndRemainderAggregator extends AbstractAggregator
 {
+  public $updateOnlyChanged = 1;
+
   /**
    * @var TempTableAggregatorConfig
    */
@@ -41,10 +43,8 @@ class PriceAndRemainderAggregator extends AbstractAggregator
     $data = array(
       'product' => $container->getProduct(),
       'productOld' => $container->getRawData(),
-      'changed' => $this->isChanged($container),
+      'changed' => $this->updateOnlyChanged ? $this->isChanged($container) : true,
       'retailCrmOffer' => $this->createRetailCrmOffer($container)
-      //'remainders' => $this->remaindersAggregate->prepareData($container->getRemainders()),
-      //'warehouses' => $this->remaindersAggregate->prepareWarehouses($container->getWarehouses())
     );
 
     return $data;

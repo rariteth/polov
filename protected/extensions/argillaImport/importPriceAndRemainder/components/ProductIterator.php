@@ -30,16 +30,14 @@ class ProductIterator extends ProductSqlIterator
     $dataContainer = new AggregatorContainer();
     $dataContainer->setProductAttribute('id', $product['id']);
     $dataContainer->setProductAttribute('sync_id', $product['sync_id']);
+    $dataContainer->setProductAttribute('price', $product['price']);
+    $dataContainer->setProductAttribute('price_old', $product['price_old']);
 
     if( $priceData = Arr::get($this->prices, $product['sync_id']) )
     {
-      $dataContainer->setProductAttribute('price', $priceData['price']);
+      if( !empty(floatval($priceData['price'])) )
+        $dataContainer->setProductAttribute('price', $priceData['price']);
       $dataContainer->setProductAttribute('price_old', $priceData['price_old']);
-    }
-    else
-    {
-      $dataContainer->setProductAttribute('price', $product['price']);
-      $dataContainer->setProductAttribute('price_old', $product['price_old']);
     }
 
     $dataContainer->setRawData([
@@ -56,7 +54,6 @@ class ProductIterator extends ProductSqlIterator
     {
       $dataContainer->setRemainders($remainder);
     }
-
     //$dataContainer->setWarehouses($this->warehouses);
 
     return $dataContainer;

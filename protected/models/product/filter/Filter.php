@@ -136,16 +136,27 @@ class Filter extends CComponent
   {
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
-    if( $cachedData = Yii::app()->cache->get($cacheId) )
+    if( $cachedData = Yii::app()->cache->get($cacheId) && 0 )
     {
       list($criteria, $itemAmounts, $this->elements, $amountTotal) = $cachedData;
     }
     else
     {
-      $dataProvider = new FilterDataProvider($this->state, $actionCriteria, $this->elements, $this->modelClass, $this->facetedModelClass);
-      $criteria = $dataProvider->getFilteredCriteria();
-      $itemAmounts = $dataProvider->getAmounts();
-      $amountTotal = $dataProvider->getAmountsTotal();
+      if( Yii::app()->request->getQuery('es') )
+      {
+        $ESProduct = new \argilla\elasticSearch\components\ElasticSearchProduct();
+        list($itemAmounts, $idList, $amountTotal) = $ESProduct->getAmounts($actionCriteria, $this->getState());
+
+        $criteria = new CDbCriteria();
+        SqlHelper::setFastInCondition($criteria, 't.id', $idList, SqlHelper::INT_TYPE);
+      }
+      else
+      {
+        $dataProvider = new FilterDataProvider($this->state, $actionCriteria, $this->elements, $this->modelClass, $this->facetedModelClass);
+        $criteria = $dataProvider->getFilteredCriteria();
+        $itemAmounts = $dataProvider->getAmounts();
+        $amountTotal = $dataProvider->getAmountsTotal();
+      }
 
       Yii::app()->cache->set(
         $cacheId,

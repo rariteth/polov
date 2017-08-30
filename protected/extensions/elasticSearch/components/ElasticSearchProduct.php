@@ -7,35 +7,10 @@
  */
 namespace argilla\elasticSearch\components;
 
+use argilla\elasticSearch\components\terms\TermBuilder;
 use YiiElasticSearch\Search;
 use DaoFacet, Arr, CDbCriteria, FilterState, stdClass;
 
-
-/*    $search->query = [
-      'bool' => [
-        'filter' => [
-          ['term' => ['section_id' => 3]],
-        ]
-      ],
-    ];*/
-
-/*    $search->post_filter = [
-      'bool' => [
-        'must' => [
-          ['term' => ['type_id' => 1]]
-        ]
-      ]
-    ];*/
-
-/*    $search->post_filter = [
-      'bool' => [
-        ['term' => ['type_id' => 1]]
-      ]
-    ];*/
-
-/*    $search->query = [
-      'match_all' => new \stdClass()
-    ];*/
 class ElasticSearchProduct
 {
   private $index = 'facet_bulk';
@@ -119,6 +94,7 @@ class ElasticSearchProduct
       $this->setAggregationForField($aggregations, $facet['parameter']);
     }
 
+
     $search->aggs = $aggregations;
   }
 
@@ -132,21 +108,9 @@ class ElasticSearchProduct
             'size' => 10000
           ]
         ]
-      ]
+      ],
+      'filter' => $this->termBuilder->buildFrom($field)
     ];
-
-    $this->setAggregationFilter($aggregations[$field], $field);
-    /*    $aggregations[$field] = [
-          'terms' => [
-            'field' => $field,
-            'size' => 10000
-          ]
-        ];*/
-  }
-
-  protected function setAggregationFilter(&$aggregations, $field)
-  {
-    $aggregations['filter'] = $this->termBuilder->buildFrom($field);
   }
 
   protected function extractAmounts(ResultSet $result)

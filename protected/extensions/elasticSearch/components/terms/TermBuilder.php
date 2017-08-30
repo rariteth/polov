@@ -5,10 +5,8 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\elasticSearch\components;
+namespace argilla\elasticSearch\components\terms;
 
-use argilla\elasticSearch\components\terms\EmptyTerm;
-use argilla\elasticSearch\components\terms\OneTerm;
 use Arr;
 
 class TermBuilder
@@ -28,8 +26,7 @@ class TermBuilder
     }
     else if( count($this->stateArray) > 1)
     {
-      new EmptyTerm();
-       //return $this->createMultiTerm($field);
+       return $this->createMultiTerm($field);
     }
 
     return new EmptyTerm();
@@ -38,28 +35,27 @@ class TermBuilder
 
   protected function createOneTerm($field)
   {
-    $value = Arr::get($this->stateArray, $field);
-
-    return new OneTerm($field, key($value));
+    if( $value = Arr::get($this->stateArray, $field) )
+    {
+      return new EmptyTerm();
+    }
+    else
+    {
+      return new OneTerm(key($this->stateArray), Arr::reset(Arr::reset($this->stateArray)));
+    }
   }
 
-  protected function createMultiTerm($field)
+  protected function createMultiTerm($filterField)
   {
-/*    foreach($stateArray as $field => $values)
+    $term = new MustTerm();
+    foreach($this->stateArray as $field => $values)
     {
-      if( count($values) > 1)
-      {
-        foreach($values as $value)
-        {
+      if( $filterField == $field )
+        continue;
 
-        }
-      }
-      else
-      {
+      $term->add($field, $values);
+    }
 
-      }
-    }*/
-
-    return [];
+    return $term;
   }
 }

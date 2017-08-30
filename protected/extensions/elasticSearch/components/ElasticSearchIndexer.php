@@ -7,10 +7,7 @@
  */
 namespace argilla\elasticSearch\components;
 
-use Elasticsearch\ClientBuilder;
-use Elasticsearch\Common\Exceptions\Missing404Exception;
-use Elasticsearch\Common\Exceptions\NoNodesAvailableException;
-use Yii, Exception;
+use Yii, Exception, CDbCriteria;
 use DaoFacet, Arr, ProcessManager, Buffer;
 use YiiElasticSearch\Document;
 
@@ -32,7 +29,7 @@ class ElasticSearchIndexer
    */
   private $daoFacet;
 
-  private $index = 'facet_bulk';
+  private $index = 'facet_bulk2';
 
   private $type = 'products';
 
@@ -41,13 +38,9 @@ class ElasticSearchIndexer
    */
   private $pm;
 
-  public function __construct($chunkSize = 25000)
+  public function __construct($chunkSize = 1000)
   {
     $this->chunkSize = $chunkSize;
-    /*    $clientBuilder = ClientBuilder::create();
-        $clientBuilder->setHosts(['127.0.0.1:9200']);
-        $this->client = $clientBuilder->build();*/
-
     $this->client = new Connection();
     $this->daoFacet = new DaoFacet();
     $this->pm = new ProcessManager('ESIndexer');
@@ -106,7 +99,7 @@ class ElasticSearchIndexer
   {
     try
     {
-      $this->checkMapping();
+      //$this->checkMapping();
       $this->index($productIdList);
     }
     catch(Exception $e)
@@ -120,6 +113,9 @@ class ElasticSearchIndexer
     try
     {
       $e = $this->client->getMapping('sports');
+
+      // Вычисляем хешь если поменялся, то удалюяем и перестраиваем
+      // Если нет то пбновляем только индекс
     }
     catch(Exception $e)
     {
@@ -129,11 +125,11 @@ class ElasticSearchIndexer
 
   protected function createMapping()
   {
-    $data = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
+    $filterFields = $this->daoFacet->getParametersByAttributes(['visible' => 1], true);
 
     $properties = [];
 
-    foreach($data as $item)
+    foreach($filterFields as $item)
     {
       $properties[$item['parameter']] = [
         'type' => empty($item['data_type']) ? 'integer' : $item['data_type']
@@ -145,67 +141,47 @@ class ElasticSearchIndexer
 
   protected function deleteMapping()
   {
+    $doc = new Document();
+    $doc->setIndex($this->index);
+    $doc->setType($this->type);
+
+    $result = $this->client->delete($doc);
   }
 
-  protected function index(array $productIdList = null, array $attributes = [])
+  protected function index(array $productIdList = null)
   {
-    $propertyList = BFacetedParameter::model()->getProperties();
-    $parameterList = BFacetedParameter::model()->getParameters();
+    $criteria = new CDbCriteria();
+    if( !empty($productIdList) )
+      $criteria->addInCondition('id', $productIdList);
 
-    if( !empty($attributes) )
-    {
-      $attributes = Arr::createWithSameKeys($attributes);
-      foreach($propertyList as $key => $item)
-      {
-        if( !isset($attributes[$item]) )
-          unset($propertyList[$key]);
-      }
+    $docIterator = new ProductDocumentIterator($criteria);
+    $filterFields = $this->daoFacet->getParametersByAttributes(['visible' => 1], true);
+    $docIterator->setDocumentFields($filterFields);
+    $docIterator->setIndex($this->index);
+    $docIterator->setType($this->type);
 
-      foreach($parameterList as $key => $item)
-      {
-        if( !isset($attributes[$item]) )
-          unset($parameterList[$key]);
-      }
-    }
+    $this->pm->onStart($docIterator->totalItemCount);
 
-    $this->indexByAttributes($productIdList, $propertyList, $parameterList);
-  }
-
-  protected function indexByAttributes(array $productIdList = null, $propertyList, $parameterList)
-  {
-    $iterator = new ElasticSearchDocumentIterator($propertyList, $this->chunkSize, $productIdList);
-
-    foreach($iterator as $document)
-    {
-      $result = $this->elasticSearch->index($document);
-    }
+    $buffer = new Buffer($this->chunkSize);
+    $buffer->setOnFullEventHandler(function($document) {
+      $response = $this->client->multiIndex($document);
+    });
 
     /**
-     * @var FacetPropertyIterator $facetPropertyIterator
+     * @var Document $document
      */
-    /*    $facetPropertyIterator = new $this->classFacetPropertyIterator($propertyList, $this->chunkSize, $productIdList);
-        $this->indexIterator($facetPropertyIterator);
-        $this->indexIterator(new FacetModificationPropertyIterator($propertyList, $this->chunkSize, $productIdList));
+    foreach($docIterator as $document)
+    {
+      $buffer->add($document);
+      $this->pm->onUpdate($document->getId());
+    }
 
-        $this->indexIterator(new FacetParameterIterator($parameterList, $this->chunkSize, $productIdList));
-        $this->indexIterator(new FacetOfferIterator($parameterList, $this->chunkSize, $productIdList));*/
+    $buffer->raiseEventOnFull();
+    $this->pm->onFinish();
   }
 
-  protected function indexIterator(SqlIterator $iterator)
+  protected function calcMappingHash($mappingData)
   {
-    /*    foreach($iterator as $attributes)
-        {
-          foreach($attributes as $attribute)
-          {
-            if( empty($attribute) )
-              return;
 
-            $this->e
-
-            $this->manyRecordInserter->addAttributes($attribute);
-          }
-
-          $this->manyRecordInserter->save();
-        }*/
   }
 }

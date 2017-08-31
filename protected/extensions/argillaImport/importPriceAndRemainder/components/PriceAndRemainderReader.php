@@ -7,9 +7,12 @@
  */
 Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
 Yii::import('frontend.share.components.SqlIterator');
+Yii::import('frontend.share.components.dao.*');
 
 class PriceAndRemainderReader extends AbstractReader
 {
+  public $updateOnlyChanged = 1;
+
   /**
    * @var ProductSqlIterator
    */
@@ -23,7 +26,12 @@ class PriceAndRemainderReader extends AbstractReader
   protected function createIterator()
   {
     $criteria = new CDbCriteria();
-    $criteria->addCondition('sync_id != ""');
+
+    if( $this->updateOnlyChanged )
+      $criteria->addCondition('sync_id != ""');
+
+    //Исключаем винные сеты refs #43942
+    $criteria->addNotInCondition('id', $this->getExceptionIdList());
 
     $productSqlIterator = new ProductIterator($criteria, DaoProduct::PRODUCT_TABLE, $this->config->getPartSize());
 
@@ -55,5 +63,14 @@ class PriceAndRemainderReader extends AbstractReader
   {
     $this->aggregator->finish();
     $this->logger->log('Импорт из временных таблиц завершен. Время выполнения '.$this->logger->finishTimer(get_class($this)), true);
+  }
+
+  protected function getExceptionIdList()
+  {
+    $daoAssignment = new DaoAssignment();
+    $criteria = new CDbCriteria();
+    $criteria->compare('section_id', 22); // 22 - сеты refs #43942
+
+    return array_keys(Arr::indexBy($daoAssignment->getAssignmentsRaw($criteria), 'product_id'));
   }
 }

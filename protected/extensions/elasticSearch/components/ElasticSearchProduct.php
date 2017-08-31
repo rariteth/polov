@@ -13,7 +13,7 @@ use DaoFacet, Arr, CDbCriteria, FilterState, stdClass;
 
 class ElasticSearchProduct
 {
-  private $index = 'facet_bulk';
+  private $index = 'facet';
 
   private $type = 'products';
 
@@ -89,11 +89,30 @@ class ElasticSearchProduct
     foreach($facets as $facet)
     {
       if( $facet['parameter'] == 'price' )
-        continue;
+      {
+        $field = $facet['parameter'];
+        $aggregations[$field]['aggs'][$field]['range'] = [
+          'field' => $field,
+          'keyed' => true,
+          'ranges' => [
+            ['key' => '0-499', 'to' => 500],
+            ['key' => '500-999', 'from' => 500, 'to' => 1000],
+            ['key' => '1000-1499', 'from' => 1000, 'to' => 1500],
+            ['key' => '1500-1999', 'from' => 1500, 'to' => 2000],
+            ['key' => '2000-2999', 'from' => 2000, 'to' => 3000],
+            ['key' => '3000-4999', 'from' => 3000, 'to' => 4000],
+            ['key' => '5000-9999', 'from' => 5000, 'to' => 10000],
+            ['key' => '10000-9999999', 'from' => 10000]
+          ]
+        ];
 
-      $this->setAggregationForField($aggregations, $facet['parameter']);
+        $aggregations[$field]['filter'] = $this->termBuilder->buildFrom($field);
+      }
+      else
+      {
+        $this->setAggregationForField($aggregations, $facet['parameter']);
+      }
     }
-
 
     $search->aggs = $aggregations;
   }
@@ -119,9 +138,14 @@ class ElasticSearchProduct
 
     foreach($result->getFacets() as $parameter => $item)
     {
-      foreach($item[$parameter]['buckets'] as $element)
+      foreach($item[$parameter]['buckets'] as $key => $element)
       {
-        $amounts[$parameter][$element['key']] = $element['doc_count'];
+        if( $parameter == 'price' )
+        {
+          $amounts[$parameter][$key] = $element['doc_count'];
+        }
+        else
+          $amounts[$parameter][$element['key']] = $element['doc_count'];
       }
     }
 
@@ -143,8 +167,10 @@ class ElasticSearchProduct
   {
     $criteria->condition;
 
+    preg_match('/\(\(\(([^\(\)]+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
+
     $terms = [];
-    $sql = strtr($criteria->condition, array("\n" => ' ', "\r" => '', '  ' => ' '));
+    $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
     $sql = trim(preg_replace('/\s+2/', '', $sql));
 
     if( $data = preg_split('/(AND)|(OR)/i', $sql, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) )
@@ -156,11 +182,28 @@ class ElasticSearchProduct
         {
           list($all, $filed, $value) = $matches;
           $filed = strtr($filed, ['a.' => '']);
-          $terms[] = [$filed => intval(Arr::get($criteria->params, $value, $value))];
+          $terms[] = ['assignment.'.$filed => intval(Arr::get($criteria->params, $value, $value))];
         }
       }
     }
 
     return $terms;
+  }
+
+  protected function setAggregationRange(&$aggregations, $field)
+  {
+    /*    $ranges = [];
+        foreach($ranges as $range)
+        {
+
+        }
+
+        $aggregations[$field]['aggs'][$field]['terms']['ranges'] = ;
+
+        "ranges" : [
+                        { "to" : 50 },
+                        { "from" : 50, "to" : 100 },
+                        { "from" : 100 }
+                    ]*/
   }
 }

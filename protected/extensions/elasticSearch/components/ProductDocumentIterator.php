@@ -57,7 +57,6 @@ class ProductDocumentIterator extends ProductSqlIterator
       if( $field['field_type'] === "parameter" )
         $this->parametersFields[$field['parameter']] = $field['parameter'];
     }
-
   }
 
   public function current()
@@ -93,7 +92,7 @@ class ProductDocumentIterator extends ProductSqlIterator
   {
     $assignmentCriteria = new CDbCriteria();
     $assignmentCriteria->addInCondition('product_id', $this->getKeys());
-    $assignmentCriteria->compare('visible', 1);
+    //$assignmentCriteria->compare('visible', 1);
     $this->assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw($assignmentCriteria), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $parameters = $this->daoParameter->getParametersByAttributes(['product_id' => $this->getKeys(), 'param_id' => $this->parametersFields]);
 
@@ -112,7 +111,7 @@ class ProductDocumentIterator extends ProductSqlIterator
   protected function getSource($product)
   {
     $source = [];
-    $assignments = Arr::get($this->assignments, $product['id']);
+    $assignments = Arr::get($this->assignments, $product['id'], []);
 
     foreach($assignments as $assignmentList)
     {
@@ -138,25 +137,6 @@ class ProductDocumentIterator extends ProductSqlIterator
     }
 
     return $source;
-/*    $preparedItems = Arr::indexBy($items, 'param_id');
-
-    $source = [];
-    foreach($preparedItems as $item)
-    {
-
-      if( Arr::isNested($item) )
-      {
-        foreach($item as $value)
-        {
-          $source[$value['param_id']][] = intval($value['value']);
-        }
-      }
-      else
-      {
-        // to-do: Преобразовывать к соответстующему типу
-        $source[$item['param_id']] = intval($item['value']);
-      }
-    } */
   }
 
   protected function setSourceElement(&$source, $fieldData, $product)
@@ -164,22 +144,31 @@ class ProductDocumentIterator extends ProductSqlIterator
     if( $fieldData['field_type'] === "product" )
     {
       $value = Arr::get($product, $fieldData['parameter']);
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type']);;
     }
     else if( $fieldData['field_type'] === "parameter" )
     {
       $parameters = Arr::get($this->parameters, $product['id'], []);
-      $groupedParameters = Arr::indexBy($parameters, $fieldData['parameter']);
-
-      $e = 4;
+      if( $parameter = Arr::get($parameters, $fieldData['parameter']) )
+      {
+        if( count($parameter) > 1 )
+        {
+          foreach($parameter as $value)
+          {
+            $source[$fieldData['parameter']][] = $this->formatValue($value, $fieldData['data_type']);
+          }
+        }
+        else
+        {
+          $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type']);
+        }
+      }
     }
     else if( $fieldData['field_type'] === "assignment" )
     {
       $value = Arr::get($source, 'assignment.'.$fieldData['parameter']);
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type']);;
     }
-
-    $value = $this->formatValue($value, $fieldData['data_type']);
-
-    $source[$fieldData['parameter']] = $value;
   }
 
   protected function formatValue($value, $type)

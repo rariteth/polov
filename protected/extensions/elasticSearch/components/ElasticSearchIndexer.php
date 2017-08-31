@@ -8,7 +8,7 @@
 namespace argilla\elasticSearch\components;
 
 use Yii, Exception, CDbCriteria;
-use DaoFacet, Arr, ProcessManager, Buffer;
+use DaoFacet,DaoAssignment, Arr, ProcessManager, Buffer;
 use YiiElasticSearch\Document;
 
 Yii::import('frontend.share.components.dao.*');
@@ -29,7 +29,7 @@ class ElasticSearchIndexer
    */
   private $daoFacet;
 
-  private $index = 'facet_bulk2';
+  private $index = 'facet';
 
   private $type = 'products';
 
@@ -99,7 +99,8 @@ class ElasticSearchIndexer
   {
     try
     {
-      //$this->checkMapping();
+      $this->deleteMapping();
+      $this->checkMapping();
       $this->index($productIdList);
     }
     catch(Exception $e)
@@ -112,8 +113,7 @@ class ElasticSearchIndexer
   {
     try
     {
-      $e = $this->client->getMapping('sports');
-
+      $mapping = $this->client->getMapping($this->index);
       // Вычисляем хешь если поменялся, то удалюяем и перестраиваем
       // Если нет то пбновляем только индекс
     }
@@ -143,14 +143,17 @@ class ElasticSearchIndexer
   {
     $doc = new Document();
     $doc->setIndex($this->index);
-    $doc->setType($this->type);
-
     $result = $this->client->delete($doc);
   }
 
   protected function index(array $productIdList = null)
   {
     $criteria = new CDbCriteria();
+    $criteria->compare('visible', 1);
+
+    if( $exceptionIdList = $this->getExceptionIdList() )
+      $criteria->addNotInCondition('id', $exceptionIdList);
+
     if( !empty($productIdList) )
       $criteria->addInCondition('id', $productIdList);
 
@@ -183,5 +186,15 @@ class ElasticSearchIndexer
   protected function calcMappingHash($mappingData)
   {
 
+  }
+
+  /** Исключаем продукты с выключенной видимостью в разделах */
+  protected function getExceptionIdList()
+  {
+    $daoAssignment = new DaoAssignment();
+    $criteria = new CDbCriteria();
+    $criteria->compare('visible', 0);
+
+    return array_keys(Arr::indexBy($daoAssignment->getAssignmentsRaw($criteria), 'product_id'));
   }
 }

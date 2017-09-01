@@ -117,7 +117,6 @@ class RetailCrmDataManager
       $index++;
     }
 
-
     return $productData;
   }
 

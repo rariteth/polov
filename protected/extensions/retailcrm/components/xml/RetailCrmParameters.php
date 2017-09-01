@@ -34,6 +34,28 @@ class RetailCrmParameters
     return $parameters;
   }
 
+  public function setAvailable(array &$parameters, $value)
+  {
+    $parameters['available'] = [
+      'code' => 'available',
+      'name' => 'В наличии',
+      'value' => (int)$value ? 'Да' : 'Нет',
+    ];
+
+    return $parameters;
+  }
+
+  public function setProviderInfo(array &$parameters, $value)
+  {
+    $parameters['provider_info'] = [
+      'code' => 'provider_info',
+      'name' => 'Поставщики',
+      'value' => $value,
+    ];
+
+    return $parameters;
+  }
+
   public function setParameter(array &$parameters, $value, $name, $code = null)
   {
     if( empty($value) )

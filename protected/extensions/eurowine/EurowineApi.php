@@ -17,8 +17,8 @@ class EurowineApi
 
   public function __construct()
   {
-    //$this->dataSource = new EurowineDbConnectionPlug();
-    $this->dataSource = new EurowineDbConnection();
+    $this->dataSource = new EurowineDbConnectionPlug();
+    //$this->dataSource = new EurowineDbConnection();
     //$this->dataSource = new EWineMysqlRepository();
   }
 
@@ -35,5 +35,10 @@ class EurowineApi
   public function getRemainders($uidList = null)
   {
     return $this->dataSource->getRemainders($uidList);
+  }
+
+  public function getProviders($uidList = null)
+  {
+    return $this->dataSource->getProviders($uidList);
   }
 }

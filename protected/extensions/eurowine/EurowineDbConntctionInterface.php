@@ -12,4 +12,6 @@ interface EurowineDbConntctionInterface
   public function getPrices($uidList = null);
 
   public function getRemainders($uidList = null);
+
+  public function getProviders($uidList = null);
 }

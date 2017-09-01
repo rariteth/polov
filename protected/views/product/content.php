@@ -45,7 +45,7 @@
 
       <section id="main" class="main-section">
 
-        <?php ViewHelper::header($headerManager->createHeader(), 'h1', ['class' => 'h1 light m10 catalogue--caption'])?>
+        <?php ViewHelper::header($headerManager->createHeader().' ('.$dataProvider->totalItemCount.')', 'h1', ['class' => 'h1 light m10 catalogue--caption'])?>
 
         <div class="mobile-filters-link only-small-handheld">
           <a href="#left" class="js-overlay">Фильтры</a>

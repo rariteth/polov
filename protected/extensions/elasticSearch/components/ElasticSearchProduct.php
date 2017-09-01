@@ -7,9 +7,10 @@
  */
 namespace argilla\elasticSearch\components;
 
+use argilla\elasticSearch\components\terms\MustCondition;
 use argilla\elasticSearch\components\terms\TermBuilder;
 use YiiElasticSearch\Search;
-use DaoFacet, Arr, CDbCriteria, FilterState, stdClass;
+use DaoFacet, Arr, CDbCriteria, FilterState, CHtml;
 
 class ElasticSearchProduct
 {
@@ -50,7 +51,6 @@ class ElasticSearchProduct
     $this->setAggregations($search, $state);
 
     $result = $this->client->search($search);
-
     $amounts = $this->extractAmounts($result);
     $productIdList = $this->extractProductIdList($result);
 
@@ -71,19 +71,24 @@ class ElasticSearchProduct
   {
     if( !$state->isEmpty() )
     {
-      $postFilter = [];
+      $must = new MustCondition();
       foreach($state->toArray() as $filed => $value)
       {
-        $postFilter['bool']['must'][]['term'] = [$filed => key($value)];
+        if( $filed !== 'price')
+          $must->addTerm($filed, $value);
+        else
+          $must->addRange($filed, $value);
       }
-      $search->post_filter = $postFilter;
+
+      $search->post_filter = $must;
     }
   }
 
   protected function setAggregations($search, FilterState $state)
   {
-    $this->termBuilder->setState($state->toArray());
     $facets = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
+    $this->termBuilder->setState($state->toArray());
+    $this->termBuilder->setFacetTypeList(CHtml::listData($facets, 'parameter', 'field_type'));
 
     $aggregations = [];
     foreach($facets as $facet)
@@ -188,22 +193,5 @@ class ElasticSearchProduct
     }
 
     return $terms;
-  }
-
-  protected function setAggregationRange(&$aggregations, $field)
-  {
-    /*    $ranges = [];
-        foreach($ranges as $range)
-        {
-
-        }
-
-        $aggregations[$field]['aggs'][$field]['terms']['ranges'] = ;
-
-        "ranges" : [
-                        { "to" : 50 },
-                        { "from" : 50, "to" : 100 },
-                        { "from" : 100 }
-                    ]*/
   }
 }

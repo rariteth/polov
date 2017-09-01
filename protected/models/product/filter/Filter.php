@@ -136,7 +136,7 @@ class Filter extends CComponent
   {
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
-    if( $cachedData = Yii::app()->cache->get($cacheId) && 0 )
+    if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
       list($criteria, $itemAmounts, $this->elements, $amountTotal) = $cachedData;
     }

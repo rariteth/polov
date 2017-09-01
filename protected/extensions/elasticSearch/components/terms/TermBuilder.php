@@ -13,49 +13,46 @@ class TermBuilder
 {
   private $stateArray;
 
+  private $facetTypeList;
+
+  public function setFacetTypeList($facetTypeList)
+  {
+    $this->facetTypeList = $facetTypeList;
+  }
+
   public function setState($stateArray)
   {
     $this->stateArray = $stateArray;
   }
 
-  public function buildFrom($field)
+  public function buildFrom($filterField)
   {
-    if( count($this->stateArray) === 1)
-    {
-      return $this->createOneTerm($field);
-    }
-    else if( count($this->stateArray) > 1)
-    {
-       return $this->createMultiTerm($field);
-    }
-
-    return new EmptyTerm();
-  }
-
-
-  protected function createOneTerm($field)
-  {
-    if( $value = Arr::get($this->stateArray, $field) )
-    {
-      return new EmptyTerm();
-    }
-    else
-    {
-      return new OneTerm(key($this->stateArray), Arr::reset(Arr::reset($this->stateArray)));
-    }
-  }
-
-  protected function createMultiTerm($filterField)
-  {
-    $term = new MustTerm();
+    $condition = new MustCondition();
     foreach($this->stateArray as $field => $values)
     {
       if( $filterField == $field )
         continue;
 
-      $term->add($field, $values);
+      switch($this->getTypeByField($field))
+      {
+        case 'term':
+          $condition->addTerm($field, $values);
+        break;
+
+        case 'range';
+          $condition->addRange($field, $values);
+        break;
+      }
     }
 
-    return $term;
+    return $condition;
+  }
+
+  protected function getTypeByField($field)
+  {
+    if( $field === 'price' )
+      return 'range';
+
+    return 'term';
   }
 }

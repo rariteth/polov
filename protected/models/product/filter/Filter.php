@@ -144,7 +144,7 @@ class Filter extends CComponent
     {
       if( 1 /*Yii::app()->request->getQuery('es')*/ )
       {
-        $ESProduct = new \argilla\elasticSearch\components\ElasticSearchProduct();
+        $ESProduct = new \argilla\elasticSearch\ElasticSearchProduct();
         list($itemAmounts, $idList, $amountTotal) = $ESProduct->getAmounts($actionCriteria, $this->getState());
 
         $criteria = new CDbCriteria();

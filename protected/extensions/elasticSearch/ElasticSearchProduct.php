@@ -5,8 +5,10 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\elasticSearch\components;
+namespace argilla\elasticSearch;
 
+use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
+use argilla\elasticSearch\components\yiiElasticSearchExtended\ResultSet;
 use argilla\elasticSearch\components\terms\MustCondition;
 use argilla\elasticSearch\components\terms\TermBuilder;
 use YiiElasticSearch\Search;
@@ -59,12 +61,12 @@ class ElasticSearchProduct
 
   protected function setQuery($search, $criteria)
   {
-    $query = [];
+    $condition = new MustCondition();
     foreach($this->parsTerms($criteria) as $term)
     {
-      $query['bool']['filter'][]['term'] = $term;
+      $condition->addTerm(key($term), $term);
     }
-    $search->query = $query;
+    $search->query = $condition;
   }
 
   protected function setPostFilter($search, FilterState $state)

@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use argilla\elasticSearch\components\ElasticSearchIndexer;
+use argilla\elasticSearch\ElasticSearchIndexer;
 
 class ElasticSearchCommand extends LoggingCommand
 {
@@ -14,15 +14,6 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = new ElasticSearchIndexer(1000);
     $this->logger->startTimer('index');
     $indexer->indexProducts();
-
-    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци завершена');
-  }
-
-  public function actionTest()
-  {
-    $indexer = new ElasticSearchIndexer(1000);
-    $this->logger->startTimer('index');
-    $indexer->testIndex();
 
     $this->logger->log($this->logger->finishTimer('index'), 'Индексаци завершена');
   }

@@ -29,8 +29,11 @@ class ProcessData
 
     if( $priceData = Arr::get($prices, $product['sync_id']) )
     {
-      $newData['price'] = $priceData['price'];
+      /*
+      if( floatval($priceData['price']) > 0 )
+        $newData['price'] = $priceData['price'];
       $newData['price_old'] = $priceData['price_old'];
+      */
     }
 
     $productRemainder = Arr::get($remainders, $product['sync_id'], []);

@@ -142,7 +142,7 @@ class Filter extends CComponent
     }
     else
     {
-      if( Yii::app()->request->getQuery('es') )
+      if( 1 /*Yii::app()->request->getQuery('es')*/ )
       {
         $ESProduct = new \argilla\elasticSearch\components\ElasticSearchProduct();
         list($itemAmounts, $idList, $amountTotal) = $ESProduct->getAmounts($actionCriteria, $this->getState());

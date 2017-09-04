@@ -18,8 +18,8 @@ class EurowineApi
   public function __construct()
   {
     //$this->dataSource = new EurowineDbConnectionPlug();
-    //$this->dataSource = new EurowineDbConnection();
-    $this->dataSource = new EWineMysqlRepository();
+    $this->dataSource = new EurowineDbConnection();
+    //$this->dataSource = new EWineMysqlRepository();
   }
 
   public function getWarehouses()

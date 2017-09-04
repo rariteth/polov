@@ -71,6 +71,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
     $command = $this->builder->createSqlCommand($sql);
 
+
     $data = [];
 
     foreach($command->queryAll() as $collIndex => $rows)

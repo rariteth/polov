@@ -45,4 +45,20 @@ class EurowineDbConnectionPlug implements EurowineDbConntctionInterface
       return array_search($item['id_assortment'], $uidList) !== false;
     });
   }
+
+  public function getProviders($uidList = null)
+  {
+    $data = [
+      ['id' => 1, 's_storage' => 1, 'id_dialer' => 1, 'name' => 'ЭКСПОСЕРВИС'],
+      ['id' => 2, 's_storage' => 2, 'id_dialer' => 2, 'name' => 'КЛАССИКА'],
+      ['id' => 4, 's_storage' => 2, 'id_dialer' => 3, 'name' => 'МБГ'],
+    ];
+
+    if( is_null($uidList) )
+      return $data;
+
+    return array_filter($data, function($item) use ($uidList) {
+      return array_search($item['id'], $uidList) !== false;
+    });
+  }
 }

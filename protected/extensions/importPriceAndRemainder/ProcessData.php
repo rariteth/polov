@@ -1,0 +1,148 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
+use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
+
+Yii::import('frontend.share.helpers.WineHelper');
+Yii::import('frontend.models.product.ProductDump');
+
+class ProcessData
+{
+  public function run($product, $prices, $remainders, $providers)
+  {
+    $oldData = [
+      'id' => $product['id'],
+      'sync_id' => $product['sync_id'],
+      'price' => $product['price'],
+      'price_old' => $product['price_old'],
+      'dump' => $product['dump'],
+      'amount_main' => $product['amount_main'],
+      'amount_other' => $product['amount_other'],
+    ];
+
+    $newData = $oldData;
+
+    if( $priceData = Arr::get($prices, $product['sync_id']) )
+    {
+      /*
+      if( floatval($priceData['price']) > 0 )
+        $newData['price'] = $priceData['price'];
+      $newData['price_old'] = $priceData['price_old'];
+      */
+    }
+
+    $productRemainder = Arr::get($remainders, $product['sync_id'], []);
+    $this->setAvailableData($newData, $productRemainder, $providers);
+
+    $changed = $this->isChanged($oldData, $newData);
+
+    return [
+      'product' => $newData,
+      'changed' => $changed,
+      'retailCrmOffer' => $this->createRetailCrmOffer($newData, $productRemainder)
+    ];
+  }
+
+  protected function isChanged($oldData, $newData)
+  {
+    $price = Arr::get($newData, 'price');
+    if( !is_null($price) )
+    {
+      if( floatval($price) !== floatval($oldData['price']) )
+        return true;
+    }
+
+    $priceOld = Arr::get($newData, 'price_old');
+    if( !is_null($priceOld) )
+    {
+      if( floatval($priceOld) !== floatval($oldData['price_old']) )
+        return true;
+    }
+
+    $dump = Arr::get($newData, 'dump');
+    if( !is_null($dump) )
+    {
+      if( intval($dump) !== intval($oldData['dump']) )
+        return true;
+    }
+
+    $amountMain = Arr::get($newData, 'amount_main');
+    if( !is_null($amountMain) )
+    {
+      if( intval($amountMain) !== intval($oldData['amount_main']) )
+        return true;
+    }
+
+    $amountOther = Arr::get($newData, 'amount_other');
+    if( !is_null($amountOther) )
+    {
+      if( intval($amountOther) !== intval($oldData['amount_other']) )
+        return true;
+    }
+
+    return false;
+  }
+
+  protected function setAvailableData(&$newData, $remainders, $providers)
+  {
+    $amount = [
+      'main' => null,
+      'other' => null,
+    ];
+
+    $providersInfo = [];
+    foreach($remainders as $warehouse => $count)
+    {
+      if( $warehouse == WineHelper::MAIN_WAREHOUSE_ID )
+        $amount['main'] += $count;
+      else
+        $amount['other'] += $count;
+
+      $providersInfo[$warehouse] = Arr::get($providers, $warehouse)['name'];
+    }
+
+    $newData['amount_main'] = (int)$amount['main'];
+    $newData['amount_other'] = (int)$amount['other'];
+
+    if( array_sum($amount) > 0 )
+      $newData['dump'] = ProductDump::AVAILABLE;
+    elseif( $amount['other'] !== null )
+      $newData['dump'] = ProductDump::AVAILABLE_ORDER;
+    else
+      $newData['dump'] = ProductDump::NOT_AVAILABLE;
+
+    if( is_null($amount['other']) )
+      $newData['available_for_order'] = 0;
+    else
+      $newData['available_for_order'] = 1;
+
+
+    $newData['provider_info'] = implode(', ', $providersInfo);
+  }
+
+  protected function createRetailCrmOffer($newData, $productRemainder)
+  {
+    if( empty($productRemainder) )
+      return null;
+
+    $offer = new RertailCrmStoreOffer();
+    $offer->setXmlId($newData['sync_id']);
+
+    foreach($productRemainder as $warehouseId => $amount)
+    {
+      $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;
+
+      $store = new RertailCrmStoreRemainder();
+      $store->setAvailable($amount);
+      $store->setCode($warehouseId);
+      $offer->addStore($store);
+    }
+
+    return $offer;
+  }
+}

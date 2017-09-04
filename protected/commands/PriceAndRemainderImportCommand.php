@@ -9,7 +9,7 @@ use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
 use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
 
 Yii::import('frontend.extensions.argillaImport.ImportManager');
-Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.ImportPriceAndRemainder');
+Yii::import('frontend.extensions.importPriceAndRemainder.ImportPriceAndRemainder');
 Yii::import('frontend.share.components.product.ProductSqlIterator');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
@@ -22,7 +22,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
-  public function actionIndex($updateOnlyChanged = 1)
+  public function actionUpdate($onlyChanged = 1)
   {
     $this->transaction->beginTransaction();
     try
@@ -30,10 +30,8 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $this->logger->startTimer(__CLASS__);
 
       $import = new ImportPriceAndRemainder($this->logger);
-      $import->updateOnlyChanged = intval($updateOnlyChanged);
-
-      $importManager = new ImportManager($import);
-      $importManager->run();
+      $import->updateOnlyChanged = intval($onlyChanged);
+      $import->run();
 
       $this->reindex();
 

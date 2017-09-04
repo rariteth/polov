@@ -16,6 +16,10 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   protected static $tableAssortment = 'dbo.assortment';
 
+  protected static $tableProvider = 'dbo.p_storages';
+
+  protected static $tableProviderInfo = 'dbo.dealers';
+
   /**
    * @var CDbConnection
    */
@@ -56,5 +60,28 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
     $command = $this->builder->createSqlCommand($sql);
 
     return $command->queryAll();
+  }
+
+  public function getProviders($uidList = null)
+  {
+    $sql = 'SELECT p.id, p.s_storage, p.id_dialer, i.name FROM '.self::$tableProvider.' AS p';
+    $sql .= ' JOIN '.self::$tableProviderInfo.' AS i ON i.id = p.id_dialer';
+    if( $uidList )
+      $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id', $uidList, SqlHelper::STRING_TYPE);
+
+    $command = $this->builder->createSqlCommand($sql);
+
+
+    $data = [];
+
+    foreach($command->queryAll() as $collIndex => $rows)
+    {
+      foreach($rows as $rowIndex => $value)
+      {
+        $data[$collIndex][$rowIndex] = iconv('ISO-8859-5', 'UTF-8', $value);
+      }
+    }
+
+    return $data;
   }
 }

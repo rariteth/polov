@@ -70,6 +70,17 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
       $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
-    return $command->queryAll();
+
+    $data = [];
+
+    foreach($command->queryAll() as $collIndex => $rows)
+    {
+      foreach($rows as $rowIndex => $value)
+      {
+        $data[$collIndex][$rows] = iconv('ISO-8859-5', 'UTF-8', $value);
+      }
+    }
+
+    return $data;
   }
 }

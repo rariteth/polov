@@ -62,6 +62,7 @@
           'ajaxUrl' => Yii::app()->request->getCurrentFilterUrl(),
           'enableHistory' => true,
           'ajaxType' => 'POST',
+          'afterAjaxUpdate' => 'function() { if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>")); }',
           'pager' => [
             'class' => 'IASPager',
             'maxButtonCount' => 5,
@@ -70,6 +71,14 @@
           ]
         ]);
         ?>
+
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            if ( !$('.pager .next').hasClass('hidden') ) {
+              $('.catalogue').append( $('<a href="' + $('.pager .next a').attr('href') + '" class="next-page-placeholder"><span>Следующая страница</span></a>') );
+            }
+          });
+        </script>
 
       </section>
     </div>

@@ -140,9 +140,11 @@ class RetailCrmOfferIterator extends SqlIterator
     $parameters = [];
 
     $this->retailParameter->setArticul($parameters, Arr::get($product, 'sync_id'));
+    $this->retailParameter->setAvailable($parameters, Arr::get($product, 'amount_main'));
     $this->retailParameter->setAvailableForOrder($parameters, Arr::get($product, 'available_for_order'));
     $this->retailParameter->setSize($parameters, Arr::get($this->volumeReference, $product['volume_id']));
     $this->retailParameter->setColor($parameters, $this->getStructureAttributeByProductId($product['id'], 'type_name'));
+    $this->retailParameter->setProviderInfo($parameters, Arr::get($product, 'provider_info'));
 
     $offer['params'] = $parameters;
   }

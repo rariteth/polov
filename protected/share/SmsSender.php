@@ -9,7 +9,7 @@ class SmsSender
 
   protected $login = 'shogo';
 
-  protected $password = 'kykejiba';
+  protected $password = 'mimf9Cc0';
 
   protected $options = [
     'originator' => 'KVV', // 11 макс

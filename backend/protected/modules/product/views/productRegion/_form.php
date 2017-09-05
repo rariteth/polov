@@ -1,5 +1,5 @@
 <?php
-/* @var BProductRegionController$this */
+/* @var BProductRegionController $this */
 /* @var BProductRegion $model */
 ?>
 

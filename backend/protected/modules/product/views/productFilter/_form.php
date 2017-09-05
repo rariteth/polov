@@ -29,6 +29,18 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'alias', ['class' => 'span2']); ?>
 
+    <?php if( $model->filter_type === BFacetParameter::RANGE ) {?>
+      <?php echo $this->widget('RelatedItemsWidget', [
+        'model' => $model,
+        'relation' => 'data',
+        'className' => 'FilterRange',
+        'attributes' => [
+          'from' => ['class' => 'span1'],
+          'to' => ['class' => 'span1'],
+        ]
+      ], true);?>
+    <?php }?>
+
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
     </tbody>

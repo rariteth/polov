@@ -78,7 +78,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
     {
       foreach($rows as $rowIndex => $value)
       {
-        $data[$collIndex][$rowIndex] = iconv('ISO-8859-5', 'UTF-8', $value);
+        $data[$collIndex][$rowIndex] = trim(iconv('ISO-8859-5', 'UTF-8', $value));
       }
     }
 

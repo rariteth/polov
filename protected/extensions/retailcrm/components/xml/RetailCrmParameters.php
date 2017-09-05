@@ -7,6 +7,8 @@
  */
 namespace argilla\ext\retailCrm\components\xml;
 
+use Utils;
+
 class RetailCrmParameters
 {
   public function setArticul(array &$parameters, $value)
@@ -47,10 +49,12 @@ class RetailCrmParameters
 
   public function setProviderInfo(array &$parameters, $value)
   {
+    $shortText = Utils::stripText($value, 250);
+
     $parameters['provider_info'] = [
       'code' => 'provider_info',
       'name' => 'Поставщики',
-      'value' => $value,
+      'value' => $shortText,
     ];
 
     return $parameters;

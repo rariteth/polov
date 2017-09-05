@@ -121,7 +121,6 @@ class ProcessData
     else
       $newData['available_for_order'] = 1;
 
-
     $newData['provider_info'] = implode(', ', $providersInfo);
   }
 

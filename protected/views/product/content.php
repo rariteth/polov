@@ -62,7 +62,10 @@
           'ajaxUrl' => Yii::app()->request->getCurrentFilterUrl(),
           'enableHistory' => true,
           'ajaxType' => 'POST',
-          'afterAjaxUpdate' => 'function() { if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>")); }',
+          'afterAjaxUpdate' => 'function() { if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
+              e.preventDefault();
+              $(".pager:first .next a").click();
+            })); }',
           'pager' => [
             'class' => 'IASPager',
             'maxButtonCount' => 5,
@@ -75,7 +78,10 @@
         <script>
           document.addEventListener('DOMContentLoaded', function() {
             if ( !$('.pager .next').hasClass('hidden') ) {
-              $('.catalogue').append( $('<a href="' + $('.pager .next a').attr('href') + '" class="next-page-placeholder"><span>Следующая страница</span></a>') );
+              $('.catalogue').append( $('<a href="' + $('.pager .next a').attr('href') + '" class="next-page-placeholder"><span>Следующая страница</span></a>').on('click', function(e) {
+                e.preventDefault();
+                $('.pager:first .next a').click();
+              }));
             }
           });
         </script>

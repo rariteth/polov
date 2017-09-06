@@ -111,4 +111,12 @@ class Connection extends \YiiElasticSearch\Connection
 
     return $this->perform($request, false);
   }
+
+  public function getIndexByAlias($alias)
+  {
+    $client = $this->getClient();
+    $request = $client->get($alias.'/_alias');
+
+    return $this->perform($request, false);
+  }
 }

@@ -33,9 +33,7 @@ class ElasticSearchIndexer
 
   private $alias = 'facet';
 
-  private $index = 'facet_current';
-
-  private $newIndex = 'facet_new';
+  private $indexPrefix = 'facet_';
 
   private $type = 'products';
 
@@ -56,19 +54,20 @@ class ElasticSearchIndexer
   {
     try
     {
-      if( $this->client->mappingExists($this->index) )
+      $newIndex = $this->indexPrefix.time();
+
+      if( $this->client->mappingExists($this->alias) )
       {
-        $this->createMapping($this->newIndex);
-        $this->index([], $this->newIndex);
-        $this->checkoutAlias($this->index, $this->newIndex, $this->alias);
-        $this->deleteIndex($this->index);
-        $this->copyIndex($this->newIndex, $this->index);
-        $this->checkoutAlias($this->newIndex, $this->index, $this->alias);
-        $this->deleteIndex($this->newIndex);
+        $data = $this->client->getIndexByAlias($this->alias);
+        $oldIndex = key($data);
+        $this->createMapping($newIndex);
+        $this->index([], $newIndex);
+        $this->checkoutAlias($oldIndex, $newIndex, $this->alias);
+        $this->deleteIndex($oldIndex);
       }
       else
       {
-        $this->firstIndex();
+        $this->firstIndex($newIndex);
       }
     }
     catch(Exception $e)
@@ -77,40 +76,40 @@ class ElasticSearchIndexer
     }
   }
 
-  protected function indexProducts(array $productIdList = null)
+  /*  protected function indexProducts(array $productIdList = null)
+    {
+      try
+      {
+        $this->deleteIndex($this->index);
+        $this->checkMapping($this->index);
+        $this->index($productIdList, $this->index);
+      }
+      catch(Exception $e)
+      {
+        throw $e;
+      }
+    }*/
+
+  protected function firstIndex($index)
   {
-    try
-    {
-      $this->deleteIndex($this->index);
-      $this->checkMapping($this->index);
-      $this->index($productIdList, $this->index);
-    }
-    catch(Exception $e)
-    {
-      throw $e;
-    }
+    $this->createMapping($index);
+    $this->index([], $index);
+    $this->setAlias($index, $this->alias);
   }
 
-  protected function firstIndex()
-  {
-    $this->createMapping($this->index);
-    $this->index([], $this->index);
-    $this->setAlias($this->index, $this->alias);
-  }
-
-  protected function checkMapping($index)
-  {
-    try
+  /*  protected function checkMapping($index)
     {
-      $mapping = $this->client->getMapping($index);
-      // Вычисляем хешь если поменялся, то удалюяем и перестраиваем
-      // Если нет то пбновляем только индекс
-    }
-    catch(Exception $e)
-    {
-      $this->createMapping($index);
-    }
-  }
+      try
+      {
+        $mapping = $this->client->getMapping($index);
+        // Вычисляем хешь если поменялся, то удалюяем и перестраиваем
+        // Если нет то пбновляем только индекс
+      }
+      catch(Exception $e)
+      {
+        $this->createMapping($index);
+      }
+    }*/
 
   protected function createMapping($index)
   {
@@ -176,10 +175,6 @@ class ElasticSearchIndexer
     $this->pm->onFinish();
   }
 
-  protected function calcMappingHash($mappingData)
-  {
-  }
-
   /** Исключаем продукты с выключенной видимостью в разделах */
   protected function getExceptionIdList()
   {
@@ -205,9 +200,9 @@ class ElasticSearchIndexer
     ]);
   }
 
-  protected function copyIndex($indexFrom, $indexTo)
-  {
-    $this->createMapping($indexTo);
-    $this->client->reindex($indexFrom, $indexTo);
-  }
+  /*  protected function copyIndex($indexFrom, $indexTo)
+    {
+      $this->createMapping($indexTo);
+      return $this->client->reindex($indexFrom, $indexTo);
+    }*/
 }

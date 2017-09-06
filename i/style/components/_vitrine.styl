@@ -641,11 +641,23 @@ product-fav-btn-prototype() {
       width: calc(75% - 15px);
       line-height: 486px;
       text-align: center;
+
+      &.thirty {
+        width: calc(50% - 15px);
+      }
+
+      &.sixty {
+        display: none;
+      }
     }
 
     @media $small-mobile {
       width: calc(50% - 15px);
       line-height: 353px;
+
+      &.thirty {
+        display: none;
+      }
     }
 
     @media only screen and (max-width: 420px) {

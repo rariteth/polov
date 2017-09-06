@@ -45,7 +45,7 @@
 
       <section id="main" class="main-section">
 
-        <div><?php ViewHelper::header($headerManager->createHeader(), 'h1', ['class' => 'h1 light m10 catalogue--caption'])?><?php //echo ' ('.$dataProvider->totalItemCount.')'?></div>
+        <div class="catalogue--caption"><?php ViewHelper::header($headerManager->createHeader(), 'h1', ['class' => 'h1 light'])?><?php echo '<span class="caption--counter">('.$dataProvider->totalItemCount.')</span>'?></div>
 
         <div class="mobile-filters-link only-small-handheld">
           <a href="#left" class="js-overlay">Фильтры</a>
@@ -62,11 +62,21 @@
           'ajaxUrl' => Yii::app()->request->getCurrentFilterUrl(),
           'enableHistory' => true,
           'ajaxType' => 'POST',
-          'afterAjaxUpdate' => 'function(id, data){$.fn.yiiListView.afterAjaxHandler(id, data);
-            if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
-              e.preventDefault();
-              $(".bottom-sorting .pager .next a").click();
-            })); $(".js-lazy-pic").unveil(200); }',
+          'afterAjaxUpdate' => 'function(id, data){
+            $.fn.yiiListView.afterAjaxHandler(id, data);
+            if (!$(".pager .next").hasClass("hidden")) {
+              $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
+                e.preventDefault();
+                $(".bottom-sorting .pager .next a").click();
+              }));
+              var size = $(".catalogue .product").length;
+              if ( size == 30 ) {
+                $(".next-page-placeholder").addClass("thirty");
+              } else if ( size == 60 ) {
+                $(".next-page-placeholder").addClass("sixty");
+              }
+            }
+            $(".js-lazy-pic").unveil(200); }',
           'pager' => [
             'class' => 'IASPager',
             'maxButtonCount' => 5,
@@ -83,6 +93,12 @@
                 e.preventDefault();
                 $('.bottom-sorting .pager .next a').click();
               }));
+              var size = $('.catalogue .product').length;
+              if ( size == 30 ) {
+                $('.next-page-placeholder').addClass('thirty');
+              } else if ( size == 60 ) {
+                $('.next-page-placeholder').addClass('sixty');
+              }
             }
           });
         </script>

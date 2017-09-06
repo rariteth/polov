@@ -21,6 +21,7 @@
 </div>
 
 <?php // Подтверждение возраста ?>
+<!--noindex-->
 <div class="popup age-popup" id="age-popup">
   <div class="popup--close js-close-popup"></div>
   <div class="age-popup--caption">18+</div>
@@ -42,11 +43,14 @@
     для посетителей, достигших 18 лет.
   </div>
 </div>
+<!--/noindex-->
 
+<!--noindex-->
   <div class="popup bonuses--hint" id="bonuses--hint">
     <div class="popup--close js-close-popup"></div>
     <?php echo $this->textBlockRegister('Подсказка по бонусным баллам', '', null);?>
   </div>
+<!--/noindex-->
 
 
 

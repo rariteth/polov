@@ -64,8 +64,8 @@
           'ajaxType' => 'POST',
           'afterAjaxUpdate' => 'function() { if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
               e.preventDefault();
-              $(".pager:first .next a").click();
-            })); }',
+              $(".bottom-sorting .pager .next a").click();
+            })); $(".js-lazy-pic").unveil(200); }',
           'pager' => [
             'class' => 'IASPager',
             'maxButtonCount' => 5,
@@ -80,7 +80,7 @@
             if ( !$('.pager .next').hasClass('hidden') ) {
               $('.catalogue').append( $('<a href="' + $('.pager .next a').attr('href') + '" class="next-page-placeholder"><span>Следующая страница</span></a>').on('click', function(e) {
                 e.preventDefault();
-                $('.pager:first .next a').click();
+                $('.bottom-sorting .pager .next a').click();
               }));
             }
           });

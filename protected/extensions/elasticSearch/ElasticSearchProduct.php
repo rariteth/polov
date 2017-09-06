@@ -16,7 +16,7 @@ use DaoFacet, Arr, CDbCriteria, FilterState, CHtml;
 
 class ElasticSearchProduct
 {
-  private $index = 'facet_test';
+  private $index = 'facet';
 
   private $type = 'products';
 

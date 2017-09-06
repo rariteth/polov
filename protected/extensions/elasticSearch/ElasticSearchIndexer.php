@@ -31,7 +31,7 @@ class ElasticSearchIndexer
    */
   private $daoFacet;
 
-  private $alias = 'facet_test';
+  private $alias = 'facet';
 
   private $index = 'facet_current';
 
@@ -54,7 +54,6 @@ class ElasticSearchIndexer
 
   public function reindex()
   {
-    //$this->pm->lock();
     try
     {
       if( $this->client->mappingExists($this->index) )
@@ -74,13 +73,11 @@ class ElasticSearchIndexer
     }
     catch(Exception $e)
     {
-      //$this->pm->unlock();
       throw $e;
     }
-    //$this->pm->unlock();
   }
 
-  public function indexProducts(array $productIdList = null)
+  protected function indexProducts(array $productIdList = null)
   {
     try
     {
@@ -94,7 +91,7 @@ class ElasticSearchIndexer
     }
   }
 
-  public function firstIndex()
+  protected function firstIndex()
   {
     $this->createMapping($this->index);
     $this->index([], $this->index);

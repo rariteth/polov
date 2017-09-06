@@ -2,9 +2,30 @@
 /*   -=========== Catalogue ===========-   */
 
 .catalogue--caption {
+  h1 {
+    display: inline-block;
+
+    @media $not-mobile {
+      margin-top: .75em;
+    }
+  }
+
+  .caption--counter {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 2.8rem;
+
+    @media $handheld {
+      font-size: 2rem;
+    }
+
+    @media $small-mobile {
+      font-size: 1.8rem;
+    }
+  }
+
   @media $not-mobile {
-    margin-top: .75em;
-    padding-bottom: 10px;
+    padding-bottom: 15px;
     min-height: 49px;
     border-bottom: 2px solid #ededed;
     margin-left: -15px;

@@ -11,7 +11,7 @@ Yii::import('backend.modules.product.components.facet.extended.*');
 Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('frontend.components.CacheDependency');
-Yii::import('backend.modules.product.models.BFacetedParameter');
+Yii::import('backend.modules.product.models.FacetParameter');
 
 /**
  * Class FacetIndexer
@@ -133,8 +133,8 @@ class FacetIndexer extends CComponent
 
   protected function index(array $productIdList = null, array $attributes = [])
   {
-    $propertyList = BFacetedParameter::model()->getProperties();
-    $parameterList = BFacetedParameter::model()->getParameters();
+    $propertyList = FacetParameter::model()->getProperties();
+    $parameterList = FacetParameter::model()->getParameters();
 
     if( !empty($attributes) )
     {

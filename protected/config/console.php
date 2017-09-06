@@ -82,7 +82,8 @@ $config['commandMap'] = array(
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
   'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
-  'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand']
+  'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
+  'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand']
 );
 
 return $config;

@@ -88,7 +88,6 @@ class ProductList extends BaseList
     $modelName::model()->setParameterValues($parameters);
   }
 
-
   protected function setModifications()
   {
     /**

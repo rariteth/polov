@@ -10,12 +10,12 @@ Yii::import('frontend.share.components.SActiveRecord');
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.share.components.dao.DaoAssignment');
 /**
- * Class BFacetedParameter
+ * Class FacetParameter
  * @property integer $id
  * @property string $parameter
- * @method static BFacetedParameter model($class = __CLASS__)
+ * @method static FacetParameter model($class = __CLASS__)
  */
-class BFacetedParameter extends SActiveRecord
+class FacetParameter extends SActiveRecord
 {
   public function tableName()
   {

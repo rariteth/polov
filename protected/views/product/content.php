@@ -62,7 +62,8 @@
           'ajaxUrl' => Yii::app()->request->getCurrentFilterUrl(),
           'enableHistory' => true,
           'ajaxType' => 'POST',
-          'afterAjaxUpdate' => 'function() { if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
+          'afterAjaxUpdate' => 'function(id, data){$.fn.yiiListView.afterAjaxHandler(id, data);
+            if (!$(".pager .next").hasClass("hidden")) $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
               e.preventDefault();
               $(".bottom-sorting .pager .next a").click();
             })); $(".js-lazy-pic").unveil(200); }',

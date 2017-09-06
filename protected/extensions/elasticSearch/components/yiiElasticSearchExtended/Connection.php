@@ -84,4 +84,31 @@ class Connection extends \YiiElasticSearch\Connection
 
     return $this->perform($request, $async);
   }
+
+  public function setAlias($index, $alias)
+  {
+    $client = $this->getClient();
+    $request = $client->put($index.'/_alias/'.$alias);
+
+    return $this->perform($request, false);
+  }
+
+  public function aliases(array $actions)
+  {
+    $client = $this->getClient();
+    $request = $client->post('_aliases')->setBody(json_encode(['actions' => $actions]));
+
+    return $this->perform($request, false);
+  }
+
+  public function reindex($sourceIndex, $destinationIndex)
+  {
+    $client = $this->getClient();
+    $request = $client->post('_reindex')->setBody(json_encode([
+      'source' => ['index' => $sourceIndex],
+      'dest' => ['index' => $destinationIndex]
+    ]));
+
+    return $this->perform($request, false);
+  }
 }

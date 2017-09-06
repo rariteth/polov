@@ -15,29 +15,18 @@ class BProductFilterController extends BController
 
   public $modelClass = 'BFacetParameter';
 
-  public function actionCreate()
+  public function actionReindex()
   {
-    $model = new $this->modelClass;
-    $model->attributes = Yii::app()->request->getQuery(get_class($model));
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+      ViewHelper::showFlash('Обновление фильтров началось и может занять несколько минут');
+      Utils::finishRequest();
+      Utils::longLife(15);
+      Utils::useDummyLogger();
 
-    $this->actionSave($model);
-  }
+      $esIndexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
+      $esIndexer->reindex();
+    });
 
-  /**
-   * @param $id
-   * @param string $modelClass
-   *
-   * @return mixed
-   * @throws CHttpException
-   */
-  public function loadModel($id, $modelClass = null)
-  {
-    $class = $modelClass ? $modelClass : $this->modelClass;
-    $model = $class::model()->findByPk($id);
-
-    if( $model === null )
-      throw new CHttpException(404, 'The requested page does not exist.');
-
-    return $model;
+    Yii::app()->request->redirect('/backend/product/productFilter/index');
   }
 }

@@ -10,6 +10,7 @@ Yii::app()->breadcrumbs->show();
 $this->widget('BGridView', array(
   'dataProvider' => $dataProvider,
   'filter' => $model,
+  'buttonsTemplate' => 'index_buttons',
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
     array('name' => 'name', 'class' => 'BEditColumn'),

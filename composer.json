@@ -8,6 +8,7 @@
     "autoload": {
         "psr-4": {
             "argilla\\order\\": "protected/components/order/",
+            "argilla\\filter\\": "protected/components/filter/",
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
             "argilla\\basket\\": "protected/extensions/basket/",
             "argilla\\collection\\": "protected/components/collection/",

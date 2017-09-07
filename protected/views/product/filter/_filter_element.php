@@ -15,7 +15,7 @@
     <span class="filters-group--toggler js-toggle-filters-group"></span>
   </div>
   <div class="filters-group--body<?php if ($element->isShowPopular() ) echo ' has-popular-items'?>">
-    <?php if ( $element->key == 'price' ) {
+    <?php if ( $element instanceof FilterElementSlider ) {
       $this->renderPartial('filter/_filter_price', array('element' => $filter->getElementByKey('price_slider', false), 'counter' => $counter) );
     } ?>
     <?php foreach($element->getItems() as $item) { ?>

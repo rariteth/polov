@@ -201,6 +201,11 @@ return array_merge_recursive(array(
     'response' => [
       'class' => 'Response'
     ],
+
+    'filter' => [
+      'class' => 'argilla\\filter\\FilterComponent',
+      'counterType' => 'elastic'
+    ]
   ),
 
   'controllerMap' => array(

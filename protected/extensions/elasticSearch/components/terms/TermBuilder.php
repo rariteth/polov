@@ -11,37 +11,27 @@ use Arr;
 
 class TermBuilder
 {
-  private $stateArray;
+  private $filterTypeList;
 
-  private $facetTypeList;
-
-  public function setFacetTypeList($facetTypeList)
+  public function setFilterTypeList($facetTypeList)
   {
-    $this->facetTypeList = $facetTypeList;
+    $this->filterTypeList = $facetTypeList;
   }
 
-  public function setState($stateArray)
-  {
-    $this->stateArray = $stateArray;
-  }
-
-  public function buildFrom($filterField)
+  public function buildMustConditionFromArray($array)
   {
     $condition = new MustCondition();
-    foreach($this->stateArray as $field => $values)
+    foreach($array as $field => $values)
     {
-      if( $filterField == $field )
-        continue;
-
       switch($this->getTypeByField($field))
       {
         case 'term':
           $condition->addTerm($field, $values);
-        break;
+          break;
 
         case 'range';
           $condition->addRange($field, $values);
-        break;
+          break;
       }
     }
 
@@ -50,9 +40,16 @@ class TermBuilder
 
   protected function getTypeByField($field)
   {
-    if( $field === 'price' )
-      return 'range';
-
-    return 'term';
+    switch(Arr::get($this->filterTypeList, $field))
+    {
+      case 'radio':
+        return 'term';
+      break;
+      case 'range':
+        return 'range';
+      break;
+      default:
+        return 'term';
+    }
   }
 }

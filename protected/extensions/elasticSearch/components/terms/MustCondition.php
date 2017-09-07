@@ -18,8 +18,6 @@ class MustCondition implements \JsonSerializable
 
   public function addRange($field, $valueList)
   {
-    //$this->conditionList['bool']['must'][] = new ShouldTerm($field, $valueList);
-
     list($gte, $lte) = explode('-', reset($valueList));
     $gte = floatval($gte);
     $lte = floatval($lte);

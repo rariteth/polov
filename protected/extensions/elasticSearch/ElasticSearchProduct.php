@@ -44,16 +44,21 @@ class ElasticSearchProduct
 
   public function getAmounts($criteria, FilterState $state)
   {
+    $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
+    $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
+    $this->termBuilder->setFilterTypeList($filterTypeList);
+
     $search = new Search($this->index, $this->type);
     $search->size = 100000;
     $search->stored_fields = [];
 
+    $stateArray = $state->toArray();
     $this->setQuery($search, $criteria);
-    $this->setPostFilter($search, $state);
-    $this->setAggregations($search, $state);
+    $this->setPostFilter($search, $stateArray);
+    $this->setAggregations($search, $stateArray, $facetList);
 
     $result = $this->client->search($search);
-    $amounts = $this->extractAmounts($result);
+    $amounts = $this->extractAmounts($result, $filterTypeList);
     $productIdList = $this->extractProductIdList($result);
 
     return [$amounts, $productIdList, $result->getTotal()];
@@ -69,77 +74,90 @@ class ElasticSearchProduct
     $search->query = $condition;
   }
 
-  protected function setPostFilter($search, FilterState $state)
+  protected function setPostFilter($search, $stateArray)
   {
-    if( !$state->isEmpty() )
+    if( !empty($stateArray) )
     {
-      $must = new MustCondition();
-      foreach($state->toArray() as $filed => $value)
-      {
-        if( $filed !== 'price')
-          $must->addTerm($filed, $value);
-        else
-          $must->addRange($filed, $value);
-      }
-
-      $search->post_filter = $must;
+      $search->post_filter = $this->termBuilder->buildMustConditionFromArray($stateArray);
     }
   }
 
-  protected function setAggregations($search, FilterState $state)
+  protected function setAggregations($search, $stateArray, $facetList)
   {
-    $facets = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
-    $this->termBuilder->setState($state->toArray());
-    $this->termBuilder->setFacetTypeList(CHtml::listData($facets, 'parameter', 'field_type'));
-
     $aggregations = [];
-    foreach($facets as $facet)
+    foreach($facetList as $facet)
     {
-      if( $facet['parameter'] == 'price' )
-      {
-        $field = $facet['parameter'];
-        $aggregations[$field]['aggs'][$field]['range'] = [
-          'field' => $field,
-          'keyed' => true,
-          'ranges' => [
-            ['key' => '0-499', 'to' => 500],
-            ['key' => '500-999', 'from' => 500, 'to' => 1000],
-            ['key' => '1000-1499', 'from' => 1000, 'to' => 1500],
-            ['key' => '1500-1999', 'from' => 1500, 'to' => 2000],
-            ['key' => '2000-2999', 'from' => 2000, 'to' => 3000],
-            ['key' => '3000-4999', 'from' => 3000, 'to' => 5000],
-            ['key' => '5000-9999', 'from' => 5000, 'to' => 10000],
-            ['key' => '10000-9999999', 'from' => 10000]
-          ]
-        ];
+      $filterStateArray = $stateArray;
+      $field = $facet['parameter'];
+      unset($filterStateArray[$field]);
 
-        $aggregations[$field]['filter'] = $this->termBuilder->buildFrom($field);
-      }
-      else
-      {
-        $this->setAggregationForField($aggregations, $facet['parameter']);
-      }
+      $this->setAggregationForField($aggregations, $facet);
+      if( isset($aggregations[$field]) )
+        $aggregations[$field]['filter'] = $this->termBuilder->buildMustConditionFromArray($filterStateArray);
     }
 
     $search->aggs = $aggregations;
   }
 
-  protected function setAggregationForField(&$aggregations, $field)
+  protected function setAggregationForField(&$aggregations, $facet)
   {
-    $aggregations[$field] = [
-      'aggs' => [
-        $field => [
-          'terms' => [
-            'field' => $field,
-            'size' => 10000
-          ]
-        ]
-      ],
-      'filter' => $this->termBuilder->buildFrom($field)
-    ];
+    $field = $facet['parameter'];
+    $filterType = $facet['filter_type'];
+
+    if( $filterType === "range" )
+    {
+      $rangeData = json_decode($facet['filter_data'], true);
+
+      if( empty($rangeData) )
+        return;
+
+      $ranges = [];
+      foreach($rangeData as $item)
+      {
+        $item['to'] = intval($item['to']);
+        $item['from'] = intval($item['from']);
+        if( empty($item['from']) )
+        {
+          $item['key'] = $item['from'].'-'.($item['to'] - 1);
+          unset($item['from']);
+        }
+        else if( empty($item['to']) )
+        {
+          $item['key'] = $item['from'].'-9999999';
+          unset($item['to']);
+        }
+        else
+        {
+          $item['key'] = $item['from'].'-'.($item['to'] - 1);
+        }
+        $ranges[] = $item;
+      }
+
+      $aggregations[$field]['aggs'][$field]['range'] = [
+        'field' => $field,
+        'keyed' => true,
+        'ranges' => $ranges
+      ];
+/*        ['key' => '0-499', 'to' => 500],
+        ['key' => '500-999', 'from' => 500, 'to' => 1000],
+        ['key' => '1000-1499', 'from' => 1000, 'to' => 1500],
+        ['key' => '1500-1999', 'from' => 1500, 'to' => 2000],
+        ['key' => '2000-2999', 'from' => 2000, 'to' => 3000],
+        ['key' => '3000-4999', 'from' => 3000, 'to' => 5000],
+        ['key' => '5000-9999', 'from' => 5000, 'to' => 10000],
+        ['key' => '10000-9999999', 'from' => 10000]*/
+
+    }
+    else
+    {
+      $aggregations[$field]['aggs'][$field]['terms'] = [
+        'field' => $field,
+        'size' => 10000
+      ];
+    }
   }
 
-  protected function extractAmounts(ResultSet $result)
+  protected function extractAmounts(ResultSet $result, $filterTypeList)
   {
     $amounts = [];
 
@@ -147,7 +165,7 @@ class ElasticSearchProduct
     {
       foreach($item[$parameter]['buckets'] as $key => $element)
       {
-        if( $parameter == 'price' )
+        if( Arr::get($filterTypeList, $parameter) == 'range' )
         {
           $amounts[$parameter][$key] = $element['doc_count'];
         }

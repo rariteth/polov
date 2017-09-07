@@ -67,13 +67,19 @@ class BFacetParameter extends FacetParameter
 
   public function beforeSave()
   {
-    $data = [];
-    foreach(Yii::app()->request->getPost('FilterRange') as $item)
-    {
-      $data[] = $item;
-    }
+    if( $this->isNewRecord )
+      return true;
 
-    $this->filter_data = json_encode($data);
+    if( $filterRangeData = Yii::app()->request->getPost('FilterRange') )
+    {
+      $data = [];
+      foreach($filterRangeData as $item)
+      {
+        $data[] = $item;
+      }
+
+      $this->filter_data = json_encode($data);
+    }
 
     return true;
   }

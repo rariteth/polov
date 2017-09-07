@@ -75,6 +75,9 @@ class BFacetParameter extends FacetParameter
       $data = [];
       foreach($filterRangeData as $item)
       {
+        if( empty($item['from']) && empty($item['to']) )
+          continue;
+
         $data[] = $item;
       }
 

@@ -8,7 +8,7 @@
 namespace argilla\filter\components\count;
 
 use argilla\elasticSearch\ElasticSearchProduct;
-use CDbCriteria;
+use CDbCriteria, Exception, Http404Exception;
 use SqlHelper;
 
 class ElasticFilterCounter extends AbstractFilterCounter
@@ -23,7 +23,18 @@ class ElasticFilterCounter extends AbstractFilterCounter
   {
     $ESProduct = new ElasticSearchProduct();
 
-    list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState());
+    try
+    {
+      list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState());
+    }
+    catch(Exception $e)
+    {
+      if( $e->getMessage() == "all shards failed")
+      {
+        throw new Http404Exception;
+      }
+    }
+
     $this->countList = $countList;
     $this->idList = $idList;
     $this->totalCount = $totalCount;

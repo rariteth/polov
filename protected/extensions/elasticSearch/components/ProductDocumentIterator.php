@@ -117,7 +117,6 @@ class ProductDocumentIterator extends ProductSqlIterator
     {
       if( Arr::isNested($assignmentList) )
       {
-        $e = 4;
         // Обработать ситуацию если есть множественная привязка assignment
       }
 

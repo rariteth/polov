@@ -76,40 +76,12 @@ class ElasticSearchIndexer
     }
   }
 
-  /*  protected function indexProducts(array $productIdList = null)
-    {
-      try
-      {
-        $this->deleteIndex($this->index);
-        $this->checkMapping($this->index);
-        $this->index($productIdList, $this->index);
-      }
-      catch(Exception $e)
-      {
-        throw $e;
-      }
-    }*/
-
   protected function firstIndex($index)
   {
     $this->createMapping($index);
     $this->index([], $index);
     $this->setAlias($index, $this->alias);
   }
-
-  /*  protected function checkMapping($index)
-    {
-      try
-      {
-        $mapping = $this->client->getMapping($index);
-        // Вычисляем хешь если поменялся, то удалюяем и перестраиваем
-        // Если нет то пбновляем только индекс
-      }
-      catch(Exception $e)
-      {
-        $this->createMapping($index);
-      }
-    }*/
 
   protected function createMapping($index)
   {
@@ -199,10 +171,4 @@ class ElasticSearchIndexer
       ['add' => ['index' => $indexNew, 'alias' => $alias]],
     ]);
   }
-
-  /*  protected function copyIndex($indexFrom, $indexTo)
-    {
-      $this->createMapping($indexTo);
-      return $this->client->reindex($indexFrom, $indexTo);
-    }*/
 }

@@ -21,6 +21,8 @@ class FilterComponent extends CApplicationComponent
 {
   public $counterType = 'facet';
 
+  public $type = 'url';
+
   public function createFilter($filerKey)
   {
     if( !in_array($this->counterType, ['facet', 'elastic']) )

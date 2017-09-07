@@ -868,3 +868,28 @@ a.header--basket-link {
     margin-right: 12px;
   }
 }
+
+.rotate-device-dummy {
+  display: none;
+  background: $black url(/i/rotate-tablet.png) no-repeat 50% 40%;
+  width: 100%; height: 100%;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 2000;
+  text-transform: uppercase;
+  font-size: 2rem;
+  font-weight: bold;
+  color: $beige;
+  text-align: center;
+
+  span {
+    position: absolute;
+    left: 50%; top: calc(40% + 120px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  @media only screen and (max-device-width: 1200px) and (min-device-width: 737px) and (orientation: portrait) {
+    display: block;
+  }
+}

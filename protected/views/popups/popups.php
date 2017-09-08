@@ -52,6 +52,8 @@
   </div>
 <!--/noindex-->
 
-
+<div class="rotate-device-dummy">
+  <span>Пожалуйста,<br> переверните устройство</span>
+</div>
 
 <?php //if( $this->id != 'order' ) $this->renderPartial('/panel/panel', $_data_)?>

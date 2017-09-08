@@ -17,7 +17,7 @@ use argilla\modules\score\components\events\RestoreAddedScoreEvent;
 use argilla\modules\score\components\events\RestoreChargedOffScoreEvent;
 use argilla\modules\score\components\events\CorrectChargedOffScoreEvent;
 use argilla\order\entity\Order;
-use Yii, RuntimeException, DateTime;
+use Yii, RuntimeException, DateTime, PriceHelper;
 use Arr, DaoAssignment, CDbCriteria, CHtml;
 
 class ScoreApi
@@ -116,12 +116,15 @@ class ScoreApi
           continue;
 
         $maxScore = intval($product->getPrice() - floatval($sectionData['minimal_price']));
+        $fiftyPercentOfPrice = PriceHelper::calcPercent($product->getPrice(), 50);
 
         /**
          * Если товар стоит дешевле минимальной цены
          */
         if( $maxScore < 0 )
           $maxScore = 0;
+        else if( $maxScore > $fiftyPercentOfPrice )
+          $maxScore = $fiftyPercentOfPrice;
 
         $maxAllowedValue += $maxScore * $product->getCount();
       }

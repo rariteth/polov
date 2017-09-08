@@ -29,6 +29,11 @@ class DaoFacet extends AbstractDao
     return $this->getOneRecord(self::FACETED_PARAMETER_TABLE, $criteria, $useCache);
   }
 
+  public function getParametersByCriteria(CDbCriteria $criteria, $useCache = false)
+  {
+    return $this->getAllRecords(self::FACETED_PARAMETER_TABLE, $criteria, $useCache);
+  }
+
   public function getVariantsByAttributes($attributes = [], $useCache = false, $indexBy = null)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);

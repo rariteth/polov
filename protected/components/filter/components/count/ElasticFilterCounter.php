@@ -29,9 +29,13 @@ class ElasticFilterCounter extends AbstractFilterCounter
     }
     catch(Exception $e)
     {
-      if( $e->getMessage() == "all shards failed")
+      if( $e->getMessage() == "all shards failed" )
       {
         throw new Http404Exception;
+      }
+      else
+      {
+        throw $e;
       }
     }
 

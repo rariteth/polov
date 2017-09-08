@@ -4,6 +4,7 @@ namespace argilla\filter;
 use argilla\filter\components\count\AbstractFilterCounter;
 use argilla\filter\components\count\ElasticFilterCounter;
 use argilla\filter\components\count\FacetFilterCounter;
+use argilla\filter\components\ElementFactory;
 
 use CHtml, Yii, CApplicationComponent, CDbCriteria;
 
@@ -29,10 +30,18 @@ class FilterComponent extends CApplicationComponent
       throw new \RuntimeException('counterType может быть facet или elastic');
 
     $counter = $this->counterType === 'facet' ? new FacetFilterCounter() : new ElasticFilterCounter();
-    return $this->crateOldFilter($filerKey, new UrlStateStorage(), $counter);
+
+    return $this->createOldFilter($filerKey, new UrlStateStorage(), $counter);
+    //return $this->createNewFilter($filerKey, new UrlStateStorage(), $counter);
   }
 
-  private function crateOldFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  private function createNewFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  {
+    $elementFactory = new ElementFactory();
+    $elementFactory->crateUrlFilter($filerKey, $stateStorage, $filterCounter);
+  }
+
+  private function createOldFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
   {
     $filter = new Filter($filerKey, $stateStorage, $filterCounter);
 
@@ -43,20 +52,13 @@ class FilterComponent extends CApplicationComponent
     $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $filter->addElement($type);
 
+    $daoFacet = new \DaoFacet();
+    $range = json_decode($daoFacet->getParameterByAttributes(['parameter' => 'price'])['filter_data'], true);
     $price = new FilterElementUrlRange();
     $price->id = 'price';
     $price->label = 'Цена руб.';
     $price->position = 200;
-    $price->setRanges([
-      [0, 499],
-      [500, 999],
-      [1000, 1499],
-      [1500, 1999],
-      [2000, 2999],
-      [3000, 4999],
-      [5000, 9999],
-      [10000, FilterElementUrlRange::MAX_RANGE],
-    ]);
+    $price->setRanges(\Arr::convertRangeToFilterLabels($range));
     $filter->addElement($price);
 
     $price = new FilterElementSlider();

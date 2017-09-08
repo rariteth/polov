@@ -12,14 +12,14 @@ class UserProfileController extends FController
 
   public function filters()
   {
-    return array('accessControl');
+    return ['accessControl'];
   }
 
   public function accessRules()
   {
     return [
-      ['deny', 'users' => ['?']],
-      ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']]
+      ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']],
+      ['deny', 'users' => ['?']]
     ];
   }
 

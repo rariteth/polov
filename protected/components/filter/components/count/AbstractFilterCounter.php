@@ -1,0 +1,41 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\filter\components\count;
+
+use CDbCriteria, Filter;
+
+abstract class AbstractFilterCounter
+{
+  /**
+   * @var CDbCriteria
+   */
+  protected $actionCriteria;
+
+  /**
+   * @var Filter
+   */
+  protected $filter;
+
+  public function setActionCriteria(CDbCriteria $actionCriteria)
+  {
+    $this->actionCriteria = $actionCriteria;
+  }
+
+  public function setFilter(Filter $filter)
+  {
+    $this->filter = $filter;
+  }
+
+  abstract public function count();
+
+  abstract public function getFilteredCriteria();
+
+  abstract public function getCountList();
+
+  abstract public function getTotalCount();
+}

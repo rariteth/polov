@@ -8,6 +8,7 @@
 
 /**
  * Class FOrderForm
+ *
  * @property Order $model
  */
 class FOrderForm extends FForm

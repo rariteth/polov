@@ -21,6 +21,11 @@ return array(
         'address' => array('type' => 'text'),
 
         'phone' => array('type' => 'tel'),
+
+        'not_send_notification' => array(
+          'layout' => '<div class="form-row"><div class="form-label"></div><div class="form-field"><label class="checkbox js-checkbox">{input} {label}</label>{hint}{error}</div></div>',
+          'type' => 'checkbox',
+        ),
       )
     ),
   ),

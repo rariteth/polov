@@ -106,7 +106,9 @@
             <?php echo $form->renderButtons()?>
           </div>
 
+          <!--noindex-->
           <p style="font-size: 10px; margin-left: 0px; margin-top: 16px; color: #999999;">Нажимая кнопку, Вы даете согласие на обработку<br>персональных данных. Данные используются для<br>обратной связи и НЕ передаются третьим лицам.</p>
+          <!--/noindex-->
 
         <?php echo $form->renderEnd()?>
 

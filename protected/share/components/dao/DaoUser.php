@@ -13,6 +13,8 @@ class DaoUser extends AbstractDao
 {
   const USER_TABLE = '{{user}}';
 
+  const USER_PROFILE_TABLE = '{{user_profile}}';
+
   public function getUserByAttributes($attributes)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
@@ -24,5 +26,36 @@ class DaoUser extends AbstractDao
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->indexData($this->getAllRecords(self::USER_TABLE, $criteria, $cache), $indexBy);
+  }
+
+  public function getUsersByCriteria(CDbCriteria $criteria, $cache = false, $indexBy = null)
+  {
+    return $this->indexData($this->getAllRecords(self::USER_TABLE, $criteria, $cache), $indexBy);
+  }
+
+  public function getUserProfile($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::USER_PROFILE_TABLE, $criteria, false);
+  }
+
+  public function getUserProfileList($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAllRecords(self::USER_PROFILE_TABLE, $criteria, false);
+  }
+
+  public function getUserProfileListByCriteria(CDbCriteria $criteria)
+  {
+    return $this->getAllRecords(self::USER_PROFILE_TABLE, $criteria, false);
+  }
+
+  public function updateUserProfile($data, $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->updateData(self::USER_PROFILE_TABLE, $data, $criteria);
   }
 }

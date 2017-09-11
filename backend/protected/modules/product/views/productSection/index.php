@@ -16,6 +16,7 @@ $this->widget('BGridView', array(
     array('name' => 'sync_id', 'class' => 'OnFlyEditField', 'filter' => false, 'htmlOptions' => ['class' => 'span4']),
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
+    array('name' => 'minimal_price', 'class' => 'OnFlyEditField', 'filter' => false,  'htmlOptions' => ['class' => 'span2']),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

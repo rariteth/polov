@@ -34,8 +34,7 @@ class ProductSelectionBehavior extends SBehavior
   {
     if( !isset($this->selection) )
     {
-      $stateStorage = new SessionStateStorage();
-      $this->selection = new Filter($filerKey, $stateStorage);
+      $this->selection = new Filter($filerKey, new SessionStateStorage(), new \argilla\filter\components\count\ElasticFilterCounter());
     }
 
     $type = new FilterElementRadio();
@@ -46,7 +45,7 @@ class ProductSelectionBehavior extends SBehavior
     $this->selection->addElement($type);
 
     $price = new FilterElementRangeSingle();
-    $price->id = ProductFilterBehavior::FILTER_PRICE;
+    $price->id = 'price';
     $price->label = 'Цена';
     $price->position = 200;
     $price->setRanges([

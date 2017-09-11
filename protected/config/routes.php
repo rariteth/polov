@@ -21,6 +21,8 @@ return array(
   'xmlExport' => array('xmlExport/index', 'pattern' => '<id:\w+>_xml', 'shouldRemember' => false),
   'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
 
+  'retailCrmRefreshOrder' => array('retailCrm/refreshOrder', 'pattern' => 'retail_crm/refresh_order',),
+
   // info
   'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),
 
@@ -47,21 +49,21 @@ return array(
 
   // user
   'userRegistration' => array('user/registration', 'pattern' => 'user/registration', 'shouldRemember' => false),
+  'userLoginShortUrl' => array('user/loginShortUrl', 'pattern' => 'l', 'shouldRemember' => false),
   'userLogin' => array('user/login', 'pattern' => 'user/login', 'shouldRemember' => false),
   'userLogout' => array('user/logout', 'pattern' => 'user/logout', 'shouldRemember' => false),
   'userRestoreConfirmed' => array('user/restoreConfirmed', 'pattern' => 'user/restore/<code:\w+>', 'shouldRemember' => false),
   'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
-  'userSubscribe' => array('user/subscribe', 'pattern' => 'user/subscribe'),
 
   // userProfile
   'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),
   'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
-  'userProfileBonuses' => array('userProfile/bonuses', 'pattern' => 'user/bonuses'),
   'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
+  'userUnsubscribe' => array('userProfile/unsubscribe', 'pattern' => 'user/unsubscribe/<hash:(.*)>'),
 
   // forms
   'callback' => array('callback/index', 'pattern' => 'callback'),
@@ -128,7 +130,7 @@ return array(
 
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>'),
+  'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>', 'models' => array('url' => 'News'), 'class' => 'DBRule'),
 
   // actions
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),

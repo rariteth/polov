@@ -72,7 +72,12 @@ abstract class CollectionManager
 
   public function getSumTotal()
   {
-    return $this->getSum();
+    return $this->sumManager->getSumTotal($this->collection);
+  }
+
+  public function addSumTotalCondition(\argilla\collection\interfaces\InterfaceSumTotalCondition $sumTotalCondition)
+  {
+    $this->sumManager->addCorrectSumTotalCondition($sumTotalCondition);
   }
 
   /**

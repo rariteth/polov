@@ -58,11 +58,18 @@ $config = array(
     'eventManager' => [
       'class' => 'frontend.components.event.EventManager',
     ],
+
+    'notification' => [
+      'class' => 'frontend.share.SNotification',
+    ],
   ),
 
-  'params' => array(
-    'mode' => 'console'
-  )
+  'params' => [
+    'mode' => 'console',
+  ],
+
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru'
 );
 
 $config['commandMap'] = array(
@@ -74,6 +81,9 @@ $config['commandMap'] = array(
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
+  'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
+  'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
+  'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand']
 );
 
 return $config;

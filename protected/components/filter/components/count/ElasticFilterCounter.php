@@ -1,0 +1,64 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\filter\components\count;
+
+use argilla\elasticSearch\ElasticSearchProduct;
+use CDbCriteria, Exception, Http404Exception;
+use SqlHelper;
+
+class ElasticFilterCounter extends AbstractFilterCounter
+{
+  private $countList;
+
+  private $totalCount;
+
+  private $idList;
+
+  public function count()
+  {
+    $ESProduct = new ElasticSearchProduct();
+
+    try
+    {
+      list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState());
+    }
+    catch(Exception $e)
+    {
+      if( $e->getMessage() == "all shards failed" )
+      {
+        throw new Http404Exception;
+      }
+      else
+      {
+        throw $e;
+      }
+    }
+
+    $this->countList = $countList;
+    $this->idList = $idList;
+    $this->totalCount = $totalCount;
+  }
+
+  public function getFilteredCriteria()
+  {
+    $criteria = new CDbCriteria();
+    SqlHelper::setFastInCondition($criteria, 't.id', $this->idList, SqlHelper::INT_TYPE);
+
+    return $criteria;
+  }
+
+  public function getCountList()
+  {
+    return $this->countList;
+  }
+
+  public function getTotalCount()
+  {
+    return $this->totalCount;
+  }
+}

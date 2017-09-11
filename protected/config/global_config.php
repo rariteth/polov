@@ -120,4 +120,6 @@ class GlobalConfig
 
 mb_internal_encoding("UTF-8");
 mb_http_output("UTF-8" );
+setlocale(LC_ALL, 'ru_RU');
+date_default_timezone_set('Europe/Moscow');
 $globalConfig = GlobalConfig::instance();

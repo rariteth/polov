@@ -4,7 +4,6 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- * @package 
  */
 class PriceHelper
 {
@@ -17,6 +16,7 @@ class PriceHelper
   /**
    * Проверяет пустое занчение
    * Поддерживает тип decimal
+   *
    * @param integer|string|decimal $value
    *
    * @return bool
@@ -34,6 +34,7 @@ class PriceHelper
   /**
    * Проверяет не пустое занчение
    * Поддерживает тип decimal
+   *
    * @param integer|string|decimal $value
    *
    * @return bool
@@ -45,6 +46,7 @@ class PriceHelper
 
   /**
    * Форматирует цену
+   *
    * @param $price
    * @param string $priceSuffix
    * @param string $alternativeText
@@ -66,11 +68,12 @@ class PriceHelper
    */
   public static function number($number, $defaultEmpty = self::ZERO)
   {
-    return  self::isNotEmpty($number) ? Yii::app()->format->formatNumber($number) : $defaultEmpty;
+    return self::isNotEmpty($number) ? Yii::app()->format->formatNumber($number) : $defaultEmpty;
   }
 
   /**
    * Возврашает разницу цен
+   *
    * @param $oldPrice
    * @param $price
    * @param bool $ceil округлять до целого
@@ -89,6 +92,7 @@ class PriceHelper
 
   /**
    * Возвращает процент "экономии"
+   *
    * @param $oldPrice
    * @param $price
    * @param bool $ceil округлять до целого
@@ -99,7 +103,7 @@ class PriceHelper
   {
     $economy = self::getEconomy($oldPrice, $price, $ceil);
 
-    return self::isNotEmpty($economy) ? self::getCalcPercent($economy, $oldPrice, $ceil) : 0;
+    return self::isNotEmpty($economy) ? self::findPercent($economy, $oldPrice, $ceil) : 0;
   }
 
   /**
@@ -112,7 +116,7 @@ class PriceHelper
    *
    * @return float процент
    */
-  public static function getCalcPercent($price, $ofPrice, $ceil = true, $round = 1)
+  public static function findPercent($price, $ofPrice, $ceil = true, $round = 1)
   {
     $percent = round(($price * 100) / $ofPrice, $round);
 
@@ -131,9 +135,9 @@ class PriceHelper
    *
    * @return float число
    */
-  public static function getPercent($price, $percent, $ceil = true)
+  public static function calcPercent($price, $percent, $ceil = true)
   {
-     $discount = $percent * $price / 100;
+    $discount = $percent * $price / 100;
 
     if( $ceil )
       $discount = ceil($discount);
@@ -143,13 +147,15 @@ class PriceHelper
 
   /**
    * Преобразует массив decimal во float
+   *
    * @param $array
    *
    * @return $array
    */
   public static function decimalToFloat($array)
   {
-    array_walk($array, function(&$value) {
+    array_walk($array, function (&$value)
+    {
       $value = floatval($value);
     });
 
@@ -163,6 +169,7 @@ class PriceHelper
 
   /**
    * Удалает из цены все символы кроме 0-9 и "."
+   *
    * @param $price
    *
    * @return mixed

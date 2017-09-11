@@ -43,7 +43,7 @@ class RelatedItemsWidget extends CWidget
 
   public $attributes = array('name');
 
-  protected $className;
+  public $className;
 
   public function run()
   {
@@ -52,7 +52,8 @@ class RelatedItemsWidget extends CWidget
       throw new CHttpException(500, '"model" have to be set!');
     }
 
-    $this->className = $this->model->getActiveRelation($this->relation)->className;
+    if( empty($this->className) )
+      $this->className = $this->model->getActiveRelation($this->relation)->className;
 
     $this->renderLabel();
     $this->renderElements();
@@ -105,14 +106,14 @@ class RelatedItemsWidget extends CWidget
   }
 
   /**
-   * @param SActiveRecord $element
+   * @param CModel $element
    * @param array $htmlOptions
    *
    * @internal param null $id
    */
-  protected function renderElement(SActiveRecord $element, $htmlOptions = array())
+  protected function renderElement(CModel $element, $htmlOptions = array())
   {
-    $id = Arr::get($htmlOptions, 'id', $element->getPrimaryKey());
+    $id = Arr::get($htmlOptions, 'id', $element->primaryKey);
     $htmlOptions['id'] = get_class($element).'-'.$id;
 
     echo CHtml::tag('li', $htmlOptions, false, false);

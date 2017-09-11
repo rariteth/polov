@@ -1,6 +1,6 @@
 <?php
 /**
- * @var CController $this
+ * @var @var CController|MailRenderBehavior|CommonBehavior $this
  *
  * @var Email $sender
  * @var string $subject

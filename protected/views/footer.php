@@ -11,20 +11,23 @@
 
 <footer class="footer">
 
-  <?php /*
-  <div class="footer--bonuses">
-    <div class="wrapper wide">
-      <div class="inner">
-        <div class="bonuses">
-          <span class="bonuses--value">7383</span>
-          Всего бонусных баллов
+  <?php if( !Yii::app()->user->isGuest && !empty(Yii::app()->user->profile->score) ) {?>
+    <div class="footer--bonuses">
+      <div class="wrapper wide">
+        <div class="inner">
+          <div class="bonuses">
+            <span class="bonuses--value"><?php echo Yii::app()->user->profile->score;?></span>
+            Всего бонусных баллов
+          </div>
+          <?php $burnOffDate = DateTime::createFromFormat('Y-m-d', Yii::app()->user->profile->date_burn_score)?>
+          <?php if( !empty(Yii::app()->user->profile->score) && $burnOffDate->getTimestamp() > (new DateTime())->getTimestamp() ) {?>
+            Внимание, <?php echo $burnOffDate->format('d.m.Y');?> у вас сгорит <?php echo Yii::app()->user->profile->score;?> <?php echo Utils::plural(Yii::app()->user->profile->score, 'балл,балла,баллов');?>.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
+            <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+          <?php }?>
         </div>
-        Внимание, 10.09.2017 у вас сгорит 350 баллов.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
-        <a href="#" class="product-card--hint js-ajax-overlay"></a>
       </div>
     </div>
-  </div>
-  */ ?>
+  <?php }?>
 
   <nav class="footer--menu">
     <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>

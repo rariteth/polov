@@ -9,7 +9,8 @@
  */
 ?>
 <?php if( $similarDataProvider->totalItemCount > 0 ) {?>
-  <div class="js-mobile-spoiler is-collapsed">
+
+  <div class="analogs-section js-mobile-spoiler <?php if ($model->dump != ProductDump::NOT_AVAILABLE) { ?> is-collapsed <?php } ?>">
     <div class="wrapper text-center">
       <div class="h1 m15 bb js-mobile-spoiler-anchor">Аналоги</div>
     </div>

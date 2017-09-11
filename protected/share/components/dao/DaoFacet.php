@@ -29,6 +29,11 @@ class DaoFacet extends AbstractDao
     return $this->getOneRecord(self::FACETED_PARAMETER_TABLE, $criteria, $useCache);
   }
 
+  public function getParametersByCriteria(CDbCriteria $criteria, $useCache = false)
+  {
+    return $this->getAllRecords(self::FACETED_PARAMETER_TABLE, $criteria, $useCache);
+  }
+
   public function getVariantsByAttributes($attributes = [], $useCache = false, $indexBy = null)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
@@ -41,6 +46,13 @@ class DaoFacet extends AbstractDao
     $criteria = $this->createCriteriaByAttributes($attributes);
 
     return $this->getOneRecord(self::FACETED_VARIANT_TABLE, $criteria, $useCache);
+  }
+
+  public function getFacets($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAllRecords(self::FACETED_SEARCH_TABLE, $criteria, false);
   }
 
   public function insertUpdateVariant($paramter, $variant, $data)

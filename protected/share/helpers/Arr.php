@@ -1203,4 +1203,29 @@ class Arr
 
     return null;
   }
+
+  public static function convertRangeToFilterLabels($elasticRange)
+  {
+    $ranges = [];
+
+    foreach($elasticRange as $item)
+    {
+      $item['to'] = intval($item['to']);
+      $item['from'] = intval($item['from']);
+      if( empty($item['from']) )
+      {
+        $ranges[] = [$item['from'], ($item['to'] - 1)];
+      }
+      else if( empty($item['to']) )
+      {
+        $ranges[] = [$item['from'], 9999999];
+      }
+      else
+      {
+        $ranges[] = [$item['from'], ($item['to'] - 1)];
+      }
+    }
+
+    return $ranges;
+  }
 }

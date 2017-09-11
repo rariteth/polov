@@ -1,6 +1,6 @@
 <?php
 /**
- * @var CController $this
+ * @var CController|MailRenderBehavior|CommonBehavior $this
  *
  * @var Email $sender
  * @var string $subject
@@ -44,8 +44,8 @@
               <img src="<?php echo $host?>/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
             </td>
             <td style="white-space: nowrap;">
-              <?php if( $workTime = ViewHelper::contact()->notice ) {?>
-                <?php echo $workTime;?>
+              <?php if( $headerContacts = $this->getHeaderContacts() ) {?>
+                <?php echo $headerContacts->notice;?>
               <?php }?>
             </td>
           </tr>

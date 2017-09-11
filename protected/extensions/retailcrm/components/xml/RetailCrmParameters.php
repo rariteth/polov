@@ -7,6 +7,8 @@
  */
 namespace argilla\ext\retailCrm\components\xml;
 
+use Utils;
+
 class RetailCrmParameters
 {
   public function setArticul(array &$parameters, $value)
@@ -31,6 +33,30 @@ class RetailCrmParameters
       'name' => 'Доступно для заказа',
       'value' => (int)$value ? 'Да' : 'Нет',
     ];
+    return $parameters;
+  }
+
+  public function setAvailable(array &$parameters, $value)
+  {
+    $parameters['available'] = [
+      'code' => 'available',
+      'name' => 'В наличии',
+      'value' => (int)$value ? 'Да' : 'Нет',
+    ];
+
+    return $parameters;
+  }
+
+  public function setProviderInfo(array &$parameters, $value)
+  {
+    $shortText = Utils::stripText($value, 250);
+
+    $parameters['provider_info'] = [
+      'code' => 'provider_info',
+      'name' => 'Поставщики',
+      'value' => $shortText,
+    ];
+
     return $parameters;
   }
 

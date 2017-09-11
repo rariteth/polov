@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.contact
+ */
+Yii::import('frontend.share.components.SActiveRecord');
+/**
+ * Class Contact
  *
  * @property integer $id
  * @property integer $parent
@@ -27,7 +31,7 @@
  *
  * @mixin ActiveImageBehavior
  */
-class Contact extends FActiveRecord
+class Contact extends SActiveRecord
 {
   public $image;
 

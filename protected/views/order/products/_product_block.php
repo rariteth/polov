@@ -36,11 +36,13 @@
     <div class="relative">
       <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
       <span class="s10 only-mobile">руб.</span>
-      <?php /*
-      <div class="basket-product--bonuses">
-        +660 бонусов <a href="#" class="product-card--hint js-ajax-overlay"></a>
-      </div>
-      */?>
+
+      <?php if( $score = $data->getScore() ) {?>
+        <div class="basket-product--bonuses">
+          <?php echo WineHelper::score($score * $data->collectionAmount);?><a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+        </div>
+      <?php }?>
+
     </div>
   </td>
   <td class="basket-product--remove">

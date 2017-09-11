@@ -17,6 +17,8 @@
  * @property string $phone
  * @property string $birthday
  * @property string $discount
+ *
+ * @property string $not_send_notification
  */
 class BUserProfile extends BActiveRecord
 {
@@ -35,7 +37,9 @@ class BUserProfile extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('last_name, patronymic, address, phone, birthday, coordinates, discount', 'safe')
+      array('last_name, patronymic, address, phone, birthday, coordinates, discount', 'safe'),
+      array('not_send_notification', 'safe'),
+      array('not_send_notification', 'generateHash')
     );
   }
 
@@ -47,6 +51,17 @@ class BUserProfile extends BActiveRecord
         'attribute' => 'birthday',
       )
     );
+  }
+
+  public function generateHash()
+  {
+    if( !$this->not_send_notification && empty($this->unsubscribe_notification_hash) )
+    {
+      $currentTime = (new DateTime())->getTimestamp();
+      $this->unsubscribe_notification_hash = md5($this->user_id.$currentTime.'saltOne').md5(($currentTime + 3).'saltTwo');
+    }
+    else if( $this->not_send_notification )
+      $this->unsubscribe_notification_hash = '';
   }
 
   /**
@@ -62,7 +77,8 @@ class BUserProfile extends BActiveRecord
       'address'      => 'Адрес',
       'birthday'     => 'Дата рождения',
       'coordinates'  => 'Координаты',
-      'discount' => 'Персональная скидка (%)'
+      'discount' => 'Персональная скидка (%)',
+      'not_send_notification' => 'Запретить отправку уведомлений'
     );
   }
 

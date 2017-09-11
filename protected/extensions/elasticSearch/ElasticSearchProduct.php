@@ -1,0 +1,217 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\elasticSearch;
+
+use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
+use argilla\elasticSearch\components\yiiElasticSearchExtended\ResultSet;
+use argilla\elasticSearch\components\terms\MustCondition;
+use argilla\elasticSearch\components\terms\TermBuilder;
+use YiiElasticSearch\Search;
+use DaoFacet, Arr, CDbCriteria, FilterState, CHtml;
+
+class ElasticSearchProduct
+{
+  private $index = 'facet';
+
+  private $type = 'products';
+
+  /**
+   * @var Connection
+   */
+  protected $client;
+
+  /**
+   * @var DaoFacet
+   */
+  private $daoFacet;
+
+  /**
+   * @var
+   */
+  protected $termBuilder;
+
+  public function __construct()
+  {
+    $this->client = new Connection();
+    $this->daoFacet = new DaoFacet();
+    $this->termBuilder = new TermBuilder();
+  }
+
+  public function getAmounts($criteria, FilterState $state)
+  {
+    $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
+    $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
+    $this->termBuilder->setFilterTypeList($filterTypeList);
+
+    $search = new Search($this->index, $this->type);
+    $search->size = 100000;
+    $search->stored_fields = [];
+
+    $stateArray = $state->toArray();
+    $this->setQuery($search, $criteria);
+    $this->setPostFilter($search, $stateArray);
+    $this->setAggregations($search, $stateArray, $facetList);
+
+    $result = $this->client->search($search);
+    $amounts = $this->extractAmounts($result, $filterTypeList);
+    $productIdList = $this->extractProductIdList($result);
+
+    return [$amounts, $productIdList, $result->getTotal()];
+  }
+
+  protected function setQuery($search, $criteria)
+  {
+    $condition = new MustCondition();
+    foreach($this->parsTerms($criteria) as $term)
+    {
+      $condition->addTerm(key($term), $term);
+    }
+    $search->query = $condition;
+  }
+
+  protected function setPostFilter($search, $stateArray)
+  {
+    if( !empty($stateArray) )
+    {
+      $search->post_filter = $this->termBuilder->buildMustConditionFromArray($stateArray);
+    }
+  }
+
+  protected function setAggregations($search, $stateArray, $facetList)
+  {
+    $aggregations = [];
+    foreach($facetList as $facet)
+    {
+      $filterStateArray = $stateArray;
+      $field = $facet['parameter'];
+      unset($filterStateArray[$field]);
+
+      $this->setAggregationForField($aggregations, $facet);
+      if( isset($aggregations[$field]) )
+        $aggregations[$field]['filter'] = $this->termBuilder->buildMustConditionFromArray($filterStateArray);
+    }
+
+    $search->aggs = $aggregations;
+  }
+
+  protected function setAggregationForField(&$aggregations, $facet)
+  {
+    $field = $facet['parameter'];
+    $filterType = $facet['filter_type'];
+
+    if( $filterType === "range" )
+    {
+      $rangeData = json_decode($facet['filter_data'], true);
+
+      if( empty($rangeData) )
+        return;
+
+      $ranges = [];
+      foreach($rangeData as $item)
+      {
+        $item['to'] = intval($item['to']);
+        $item['from'] = intval($item['from']);
+        if( empty($item['from']) )
+        {
+          $item['key'] = $item['from'].'-'.($item['to'] - 1);
+          unset($item['from']);
+        }
+        else if( empty($item['to']) )
+        {
+          $item['key'] = $item['from'].'-9999999';
+          unset($item['to']);
+        }
+        else
+        {
+          $item['key'] = $item['from'].'-'.($item['to'] - 1);
+        }
+        $ranges[] = $item;
+      }
+
+      $aggregations[$field]['aggs'][$field]['range'] = [
+        'field' => $field,
+        'keyed' => true,
+        'ranges' => $ranges
+      ];
+/*        ['key' => '0-499', 'to' => 500],
+        ['key' => '500-999', 'from' => 500, 'to' => 1000],
+        ['key' => '1000-1499', 'from' => 1000, 'to' => 1500],
+        ['key' => '1500-1999', 'from' => 1500, 'to' => 2000],
+        ['key' => '2000-2999', 'from' => 2000, 'to' => 3000],
+        ['key' => '3000-4999', 'from' => 3000, 'to' => 5000],
+        ['key' => '5000-9999', 'from' => 5000, 'to' => 10000],
+        ['key' => '10000-9999999', 'from' => 10000]*/
+
+    }
+    else
+    {
+      $aggregations[$field]['aggs'][$field]['terms'] = [
+        'field' => $field,
+        'size' => 10000
+      ];
+    }
+  }
+
+  protected function extractAmounts(ResultSet $result, $filterTypeList)
+  {
+    $amounts = [];
+
+    foreach($result->getFacets() as $parameter => $item)
+    {
+      foreach($item[$parameter]['buckets'] as $key => $element)
+      {
+        if( Arr::get($filterTypeList, $parameter) == 'range' )
+        {
+          $amounts[$parameter][$key] = $element['doc_count'];
+        }
+        else
+          $amounts[$parameter][$element['key']] = $element['doc_count'];
+      }
+    }
+
+    return $amounts;
+  }
+
+  protected function extractProductIdList(ResultSet $result)
+  {
+    $idList = [];
+    foreach($result->getResults() as $item)
+    {
+      $idList[] = $item->getId();
+    }
+
+    return $idList;
+  }
+
+  protected function parsTerms(CDbCriteria $criteria)
+  {
+    $criteria->condition;
+
+    preg_match('/\(\(\(([^\(\)]+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
+
+    $terms = [];
+    $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
+    $sql = trim(preg_replace('/\s+2/', '', $sql));
+
+    if( $data = preg_split('/(AND)|(OR)/i', $sql, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) )
+    {
+      foreach($data as $item)
+      {
+        $item = strtr($item, [' ' => '']);
+        if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
+        {
+          list($all, $filed, $value) = $matches;
+          $filed = strtr($filed, ['a.' => '']);
+          $terms[] = ['assignment.'.$filed => intval(Arr::get($criteria->params, $value, $value))];
+        }
+      }
+    }
+
+    return $terms;
+  }
+}

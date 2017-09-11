@@ -50,7 +50,9 @@ class BActiveForm extends TbActiveForm
    */
   public function contentRow($model, $attribute, $content)
   {
-    return $this->inputRow('content', $model, $attribute, $content);
+    $data = is_array($content) ? $content : ['content' => $content];
+
+    return $this->inputRow('content', $model, $attribute, $data);
   }
 
   /**

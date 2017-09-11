@@ -8,10 +8,28 @@
 namespace argilla\collection\components;
 
 use argilla\collection\interfaces\InterfaceSumManager;
+use argilla\collection\interfaces\InterfaceSumTotalCondition;
 use \FCollectionElementBehavior;
 
 class SumManager implements InterfaceSumManager
 {
+  /**
+   * @var InterfaceSumTotalCondition[]
+   */
+  protected $sumTotalCondition = [];
+
+  public function getSumTotal(FCollection $collection)
+  {
+    $sum = $this->getSum($collection);
+
+    foreach($this->sumTotalCondition as $condition)
+    {
+      $condition->correctSum($sum);
+    }
+
+    return $sum;
+  }
+
   public function getSum(FCollection $collection)
   {
     $sum = 0;
@@ -32,5 +50,10 @@ class SumManager implements InterfaceSumManager
   public function getItemSum($item)
   {
     return $item->collectionAmount * $item->getPriceWithDiscount();
+  }
+
+  public function addCorrectSumTotalCondition(InterfaceSumTotalCondition $sumTotalCondition)
+  {
+    $this->sumTotalCondition[] = $sumTotalCondition;
   }
 }

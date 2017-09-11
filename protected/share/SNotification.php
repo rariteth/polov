@@ -16,12 +16,22 @@
  */
 class SNotification extends CActiveRecord
 {
+  public $protocol = 'https';
+
+  public $mailComponent = [
+    'class' => 'frontend.extensions.email.Email',
+    'delivery' => 'php'
+  ];
+
   public $defaultSubject = "Письмо с сайта {projectName}";
 
   public $layout = 'main';
 
   public $from = "info@{projectName}";
 
+  /**
+   * @var Email
+   */
   private $emailComponent;
 
   public static function model($className = __CLASS__)
@@ -33,7 +43,8 @@ class SNotification extends CActiveRecord
   {
     parent::init();
 
-    $this->setEmailComponent();
+    $mailComponent = Yii::createComponent($this->mailComponent);
+    $this->setEmailComponent($mailComponent);
     $this->from = $this->replaceProjectName($this->from);
   }
 
@@ -141,9 +152,7 @@ class SNotification extends CActiveRecord
    */
   private function replaceProjectName($data)
   {
-    $projectName = isset(Yii::app()->params->project) ? Yii::app()->params->project : '';
-
-    return strtr($data, array('{projectName}' => $projectName));
+    return strtr($data, array('{projectName}' => $this->getProjectName()));
   }
 
   /**
@@ -192,21 +201,42 @@ class SNotification extends CActiveRecord
       $index = get_class($index);
     }
 
-    $vars['host'] = Yii::app()->request->hostInfo;
-    $vars['project'] = Yii::app()->params->project;
-    $vars['subject'] = Yii::app()->params->project;
-
-    if( Yii::app()->controller->asa('common') )
+    if( Yii::app()->params['mode'] !== "console" )
     {
-      if( $contact = Yii::app()->controller->getHeaderContacts() )
+      $vars['host'] = Yii::app()->request->hostInfo;
+    }
+    else
+    {
+      $vars['host'] = $this->protocol.'://'.$this->getProjectName();
+    }
+
+    $vars['project'] = $this->getProjectName();
+    $vars['subject'] = $this->getProjectName();
+
+    if( $controller = $this->emailComponent->getController() )
+    {
+      if( $controller->asa('common') )
       {
-        $vars['emails'] = $contact->getFields('emails');
-        $vars['email'] = Arr::get($vars['emails'], 0, '');
-        $vars['phones'] = $contact->getFields('phones');
-        $vars['phone'] = Arr::get($vars['phones'], 0, '');
+        if( $contact = $controller->getHeaderContacts() )
+        {
+          $vars['emails'] = $contact->getFields('emails');
+          $vars['email'] = Arr::get($vars['emails'], 0, '');
+          $vars['phones'] = $contact->getFields('phones');
+          $vars['phone'] = Arr::get($vars['phones'], 0, '');
+        }
       }
     }
 
     return $index;
+  }
+
+  private function getProjectName()
+  {
+    if( !empty(Yii::app()->params['project']) )
+      return Yii::app()->params['project'];
+
+    $frontend = require(GlobalConfig::instance()->frontendConfigPath.'/frontend.php');
+
+    return strtolower(Arr::get($frontend, 'name'));
   }
 }

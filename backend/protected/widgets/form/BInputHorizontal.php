@@ -5,9 +5,7 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.widgets.form
- *
  * Bootstrap horizontal form input widget.
- *
  * @since 0.9.8
  */
 
@@ -46,8 +44,8 @@ class BInputHorizontal extends BInput
   protected function text()
   {
     $attribute = $this->attribute;
-    $value     = $this->model->$attribute;
-    $format    = Arr::get($this->data, 'format', null);
+    $value = $this->model->$attribute;
+    $format = Arr::get($this->data, 'format', null);
 
     switch($format)
     {
@@ -71,7 +69,7 @@ class BInputHorizontal extends BInput
    */
   protected function checkBox()
   {
-     $this->label = CHtml::activeLabelEx($this->model, $this->attribute, array('class' => 'checkbox'));
+    $this->label = CHtml::activeLabelEx($this->model, $this->attribute, array('class' => 'checkbox'));
     echo $this->getLabel();
     echo '<td>';
     echo $this->form->checkBox($this->model, $this->attribute, $this->htmlOptions).PHP_EOL;
@@ -281,14 +279,14 @@ class BInputHorizontal extends BInput
 
     $this->widget('CAutoComplete',
       array(
+        'model' => get_class($this->model),
+        'name' => get_class($this->model).'['.$attribute.']',
+        'value' => $this->model->$attribute,
+        'url' => Yii::app()->controller->createUrl('autocomplete', array(
           'model' => get_class($this->model),
-          'name'  => get_class($this->model) . '[' . $attribute . ']',
-          'value' => $this->model->$attribute,
-          'url'   => Yii::app()->controller->createUrl('autocomplete', array(
-            'model' => get_class($this->model),
-            'field' => $attribute,
-          )),
-          'minChars' => 1,
+          'field' => $attribute,
+        )),
+        'minChars' => 1,
       )
     );
 
@@ -308,12 +306,12 @@ class BInputHorizontal extends BInput
     echo '</label>';
     echo '</th>';
     echo '<td>';
-    echo $this->widget('UploadWidget', array('model'       => $this->model,
-                                             'attribute'   => $this->attribute,
-                                             'multiple'    => $this->data['multiple'],
-                                             'gridOptions' => isset($this->data['gridOptions']) ? $this->data['gridOptions'] : array(),
-                                             'htmlOptions' => $this->htmlOptions,
-                                            ), true);
+    echo $this->widget('UploadWidget', array('model' => $this->model,
+      'attribute' => $this->attribute,
+      'multiple' => $this->data['multiple'],
+      'gridOptions' => isset($this->data['gridOptions']) ? $this->data['gridOptions'] : array(),
+      'htmlOptions' => $this->htmlOptions,
+    ), true);
 
     echo $this->getError().$this->getHint();
     echo '</td>';
@@ -323,11 +321,11 @@ class BInputHorizontal extends BInput
   {
     echo $this->getLabel();
     echo '<td>';
-    echo $this->widget('DependedInputWidget', array('model'       => $this->model,
-                                                       'attribute'   => $this->attribute,
-                                                       'htmlOptions' => $this->htmlOptions,
-                                                       'data'        => $this->data,
-                                                      ), true);
+    echo $this->widget('DependedInputWidget', array('model' => $this->model,
+      'attribute' => $this->attribute,
+      'htmlOptions' => $this->htmlOptions,
+      'data' => $this->data,
+    ), true);
 
     echo $this->getError().$this->getHint();
     echo '</td>';
@@ -348,7 +346,6 @@ class BInputHorizontal extends BInput
 
   /**
    * @TODO допилить кастомные пути для файла
-   *
    * @return void
    */
   protected function files()
@@ -358,9 +355,9 @@ class BInputHorizontal extends BInput
     echo $this->getLabel();
     echo '<td>';
 
-    foreach( $this->model->$attribute as $file )
+    foreach($this->model->$attribute as $file)
     {
-      echo CHtml::link($file->name, '/f/' . lcfirst(get_class($this->model)) . '/' .  $file->name);
+      echo CHtml::link($file->name, '/f/'.lcfirst(get_class($this->model)).'/'.$file->name);
       echo '<br />';
     }
 
@@ -403,9 +400,12 @@ class BInputHorizontal extends BInput
 
   protected function content()
   {
+    if( isset($this->data['label']) )
+      $this->label = Arr::cut($this->data, 'label', '');
+
     echo $this->getLabel();
     echo '<td>';
-    echo $this->data;
+    echo $this->data['content'];
     echo '</td>';
   }
 

@@ -25,14 +25,14 @@ class OrderModule extends BModule
 
   protected function getExtraDirectoriesToImport()
   {
-    return array(
+    return [
       'backend.modules.order.models.delivery.*',
       'backend.modules.order.models.payment.*',
       'backend.modules.order.models.product.*',
 
       'backend.modules.user.models.*',
       'backend.modules.product.models.*',
-      'backend.modules.product.models.behaviors.*',
-    );
+      'backend.modules.product.models.behaviors.*'
+    ];
   }
 }

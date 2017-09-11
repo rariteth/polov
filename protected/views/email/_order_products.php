@@ -14,10 +14,25 @@
  * @var argilla\order\domains\Order $order
  */
 Yii::import('frontend.share.helpers.VinoHelper');
+Yii::import('frontend.share.helpers.WineHelper');
 ?>
 <?php if( $order->getProducts() ) { ?>
   <div style="padding: 0 27px">
     <table class="products-table" style="border-spacing: 0; table-layout: fixed;">
+
+      <?php if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
+        <tr>
+          <th></th>
+          <th style="padding: 0 0 20px 10px; font-weight: bold; font-size: 15px; color: #979797; text-align: left">
+            <div style="margin-bottom: 5px">
+              <img src="<?php echo $host?>/i/email/bonus-icon.png" alt="" />
+            </div>
+            <?php echo WineHelper::score($chargeOffScore, 'Было списано {score} {name}');?>
+          </th>
+          <th colspan="3"></th>
+        </tr>
+      <?php }?>
+
       <tr>
         <th style="padding: 7px 10px; font-size: 13px;"></th>
         <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; text-align: left">Название товара</th>
@@ -51,7 +66,9 @@ Yii::import('frontend.share.helpers.VinoHelper');
         </td>
         <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
           <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
-          <?php //+660 бонусов?>
+          <?php /*if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
+            <?php echo WineHelper::score($chargeOffScore);?>
+          <?php }*/?>
         </td>
       </tr>
     <?php }?>

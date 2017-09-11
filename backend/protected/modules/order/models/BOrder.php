@@ -29,6 +29,7 @@
  * @property BOrderDelivery $delivery
  * @property string $totalSum
  * @property string $status_export
+ * @property string $custom_fields
  */
 class BOrder extends BActiveRecord
 {
@@ -92,7 +93,8 @@ class BOrder extends BActiveRecord
       'sum' => 'Стоимость заказа',
       'totalSum' => 'Итого (с доставкой)',
       'status_export' => 'Статус экспорта (1С)',
-      'operatorCode' => 'Код оператора'
+      'operatorCode' => 'Код оператора',
+      'chargeOffScore' => 'Списано баллов'
     ));
   }
 
@@ -181,6 +183,21 @@ class BOrder extends BActiveRecord
     return '';
   }
 
+  public function onChangeOrderStatus(CEvent $event)
+  {
+    $old = $event->params['old'];
+    $new = $event->params['new'];
+
+    $this->modelChangeStatus($old, $new);
+  }
+
+  public function getCustomField($field)
+  {
+    $data = json_decode($this->custom_fields, true);
+
+    return Arr::get($data, $field);
+  }
+
   /**
    * @param CDbCriteria $criteria
    */
@@ -211,7 +228,14 @@ class BOrder extends BActiveRecord
          */
         $oldModel = $this->findByPk($this->getPrimaryKey());
         if( $oldModel->status_id != $this->status_id )
-          $this->modelChangeStatus($oldModel);
+        {
+          $event = new CEvent();
+          $event->params = [
+            'old' => $oldModel,
+            'new' => $this
+          ];
+          $this->raiseEvent('onChangeOrderStatus', $event);
+        }
       }
 
       $this->recalc(false);
@@ -223,14 +247,18 @@ class BOrder extends BActiveRecord
   }
 
   /**
-   * @param BOrder $oldModel
+   * @param BOrder $old
+   * @param BOrder $new
    */
-  protected function modelChangeStatus(BOrder $oldModel)
+  protected function modelChangeStatus(BOrder $old, BOrder $new)
   {
     if( $status = $this->status )
     {
-      BOrderStatusHistory::model()->add($oldModel, $status);
-      Yii::app()->notification->send('Order'.Utils::toCamelCase($status->sysname).'Backend', array('model' => $this), $this->email);
+      BOrderStatusHistory::model()->add($old, $status);
+
+      Yii::app()->attachEventHandler('onEndRequest', function (CEvent $e) use ($status, $new) {
+        Yii::app()->notification->send('Order'.Utils::toCamelCase($status->sysname).'Backend', array('model' => $new), $new->email);
+      });
     }
   }
 

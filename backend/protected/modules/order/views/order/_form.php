@@ -21,7 +21,7 @@
         <?php }?>
       </td>
       <td style="text-align: right;">
-        <?php $this->renderPartial('_form_buttons', array('model' => $model)); ?>
+        <?php //$this->renderPartial('_form_buttons', array('model' => $model)); ?>
       </td>
     </tr>
   </table>
@@ -74,30 +74,36 @@
 
   <?php echo $form->textAreaRow($model, 'order_comment'); ?>
 
-  <tr><td colspan="2" style="text-align: center">
+  <?php if( $score = $model->getCustomField('chargeOffScore') ) echo $form->contentRow($model, 'chargeOffScore', $score)?>
+
+  <tr>
+    <td colspan="2" style="text-align: center">
       <div class="s-buttons s-buttons-additional">
-        <?php $this->widget('BButton', array(
+        <?php /*$this->widget('BButton', array(
           'buttonType' => 'submit',
           'type' => 'primary',
           'label' => $model->isNewRecord ? 'Создать' : 'Применить',
           'popupDepended' => false,
-        )); ?>
+        )); */?>
 
-        <?php $this->widget('BButton', array(
+        <?php /*$this->widget('BButton', array(
           'type' => BButton::BUTTON_LINK,
           'icon' => 'icon-share-alt',
           'label' => 'Отправить уведомление о заказе',
           'url' => $this->createUrl('/order/order/sendNotification', array('orderId' => $model->id))
-        ))?>
+        ))*/?>
       </div>
-    </td></tr>
+    </td>
+  </tr>
   </tbody>
 </table>
+
+<?php $this->widget('backend.modules.user.modules.userScore.views.ScoreHistoryWidget', ['orderId' => $model->id]);?>
 
 <?php if( $this->isUpdate() ) { ?>
   <?php $this->renderPartial('orderHistory', array('model' => $model));?>
   <?php $this->renderPartial('_payments', array('model' => $model));?>
 <?php } ?>
 
-<?php $this->renderPartial('_form_buttons', array('model' => $model));?>
+<?php //$this->renderPartial('_form_buttons', array('model' => $model));?>
 <?php $this->endWidget(); ?>

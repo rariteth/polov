@@ -11,6 +11,9 @@ Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
 Yii::import('frontend.components.CacheDependency');
+
+use argilla\filter\components\count\AbstractFilterCounter;
+
 /**
  * Class Filter
  * @property string $filterKey
@@ -20,16 +23,6 @@ Yii::import('frontend.components.CacheDependency');
  */
 class Filter extends CComponent
 {
-  /**
-   * @var string
-   */
-  public $modelClass = 'Product';
-
-  /**
-   * @var string
-   */
-  public $facetedModelClass = 'BFacetedSearch';
-
   /**
    * @var FilterElement[]
    */
@@ -58,15 +51,23 @@ class Filter extends CComponent
   private $hideElements = array();
 
   /**
+   * @var AbstractFilterCounter
+   */
+  private $filterCounter;
+
+  /**
    * @param string $filterKey - уникальный ключ фильтра
    * @param InterfaceStateStorage $stateStorage
+   * @param AbstractFilterCounter $filterCounter
    */
-  public function __construct($filterKey = null, $stateStorage)
+  public function __construct($filterKey = null, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
   {
     if( !isset($filterKey) )
     {
       $filterKey = $this->getDefaultFilterKey();
     }
+    $this->filterCounter = $filterCounter;
+    $this->filterCounter->setFilter($this);
 
     $this->filterKey = $filterKey;
     $this->render = new FilterRender($this);
@@ -136,16 +137,17 @@ class Filter extends CComponent
   {
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
-    if( $cachedData = Yii::app()->cache->get($cacheId) )
+    if( 0 && $cachedData = Yii::app()->cache->get($cacheId) )
     {
       list($criteria, $itemAmounts, $this->elements, $amountTotal) = $cachedData;
     }
     else
     {
-      $dataProvider = new FilterDataProvider($this->state, $actionCriteria, $this->elements, $this->modelClass, $this->facetedModelClass);
-      $criteria = $dataProvider->getFilteredCriteria();
-      $itemAmounts = $dataProvider->getAmounts();
-      $amountTotal = $dataProvider->getAmountsTotal();
+      $this->filterCounter->setActionCriteria($actionCriteria);
+      $this->filterCounter->count();
+      $criteria = $this->filterCounter->getFilteredCriteria();
+      $itemAmounts = $this->filterCounter->getCountList();
+      $amountTotal = $this->filterCounter->getTotalCount();
 
       Yii::app()->cache->set(
         $cacheId,
@@ -272,6 +274,12 @@ class Filter extends CComponent
       return $isNotExclude && ($allowedByAmount || $element->isSelected()) && !$element->isHidden();
     });
   }
+
+  public function getRawElements()
+  {
+    return $this->elements;
+  }
+
 
   /**
    * @param $key

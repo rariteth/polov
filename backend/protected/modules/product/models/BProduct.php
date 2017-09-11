@@ -42,6 +42,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $recommendable
  * @property integer $quick_delivery
  * @property integer $available_for_order
+ * @property integer $score_percent
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -59,10 +60,13 @@ class BProduct extends BActiveRecord
 
       if( isset($this->getMetaData()->relations[$relation]) )
       {
-        if( is_array($this->$relation) )
-          $value = CHtml::listData($this->$relation, 'id', 'id');
-        else if( isset($this->$relation->id) )
-          $value = $this->$relation->id;
+        $relationValue = $this->getRelated($relation);
+
+        if( is_array($relationValue) )
+          $value = CHtml::listData($relationValue, 'id', 'id');
+
+        else if( isset($relationValue->id) )
+          $value = $relationValue->id;
       }
     }
     else
@@ -101,7 +105,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, rating, available_for_order', 'numerical'),
+      array('price, price_old, rating, available_for_order, score_percent', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {
@@ -226,6 +230,7 @@ class BProduct extends BActiveRecord
       'alt_name' => 'Алт. заголовок',
       'quick_delivery' => 'Срочная доставка',
       'available_for_order' => 'Доступно для заказа',
+      'score_percent' => 'Бонус(%)'
     ));
   }
 
@@ -261,8 +266,12 @@ class BProduct extends BActiveRecord
     }
 
     foreach(BProductAssignment::model()->getFields() as $key => $field)
+    {
       if( !is_array($this->$key) )
+      {
         $criteria->compare('assignment.'.$key, $this->$key);
+      }
+    }
 
     return $criteria;
   }

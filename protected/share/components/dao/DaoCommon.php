@@ -60,4 +60,22 @@ class DaoCommon extends AbstractDao
 
     return new SqlIterator($criteria, $this->table, $chunkSize);
   }
+
+  /**
+   * @param array $attributes
+   *
+   * @return int
+   * @internal param CDbCriteria $criteria
+   */
+  public function delete($attributes)
+  {
+    $criteria = parent::createCriteriaByAttributes($attributes);
+
+    return parent::deleteData($this->table, $criteria);
+  }
+
+  public function insert($data)
+  {
+    return parent::insertData($this->table, $data);
+  }
 }

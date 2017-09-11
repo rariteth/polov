@@ -303,3 +303,41 @@ $small-label-width = 74px;
   margin-left: auto;
   margin-right: auto;
 }
+
+.restore-form {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+
+  @media $not-small-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-label {
+    width: 70px;
+
+    @media $small-mobile {
+      width: auto;
+      margin-bottom: 5px;
+    }
+  }
+
+  @media $not-small-mobile {
+    .form-field {
+      width: calc(100% - 100px);
+    }
+  }
+
+  .form-row {
+    @media $not-small-mobile {
+      width: calc(100% - 10px);
+      margin-right: 10px;
+    }
+
+    @media $small-mobile {
+      margin-bottom: 10px;
+    }
+  }
+}

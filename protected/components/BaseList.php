@@ -33,6 +33,10 @@ class BaseList extends CComponent
 
   public $sortingRange = array();
 
+  public $assignmentFields = [];
+
+  public $relations = [];
+
   /**
    * @var $products FActiveDataProvider
    */
@@ -251,6 +255,9 @@ class BaseList extends CComponent
 
     if( $this->fetchContent )
     {
+      $this->dataProvider->relations = $this->relations;
+      $this->dataProvider->assignmentFields = $this->assignmentFields;
+
       $this->dataProvider->attachEventHandler('onAfterFetchData', array($this, 'afterFetchData'));
       $this->dataProvider->attachEventHandler('onAfterFetchData', function($event) {
         $event->params['list'] = $this;
@@ -278,7 +285,7 @@ class BaseList extends CComponent
      */
     if( $imagesBehavior = $this->getModel()->asa('imagesBehavior') )
     {
-      $modelImages = $this->findRecords('parent', $imagesBehavior->imageClass, null, $imagesBehavior->getColorCriteria());
+      $modelImages = $this->getDataProvider()->findRecords('parent', $imagesBehavior->imageClass, null, $imagesBehavior->getColorCriteria());
 
       $images = array();
       foreach($modelImages as $image)
@@ -304,89 +311,7 @@ class BaseList extends CComponent
     }
   }
 
-  protected function setRelations($relationName)
-  {
-    /**
-     * @var CActiveRelation $relation
-     */
-    $relation = Product::model()->getMetaData()->relations[$relationName];
-    $foreignKey = is_array($relation->foreignKey) ? key($relation->foreignKey) : $relation->foreignKey;
-    $foreignKeyList = [];
-    foreach($this->getDataProvider()->getData() as $data)
-    {
-      $foreignKeyList[$data->id] = $data->{$foreignKey};
-    }
 
-    /**
-     * @var CActiveRecord $model
-     */
-    $model = new $relation->className;
-    $relationPk = $model->getTableSchema()->primaryKey;
-    $records = $this->findRecords($relationPk, $relation->className, $foreignKeyList);
-
-    $models = [];
-    foreach($records as $record)
-    {
-      $index = array_search($record[$relationPk], $foreignKeyList);
-
-      if( $relation instanceof CHasManyRelation )
-      {
-        $models[$index][] = $record;
-      }
-      else
-      {
-        $models[$index] = $record;
-      }
-    }
-
-    $this->setRecords($relationName, $models);
-  }
-
-  /**
-   * @param string $fk
-   * @param string $className
-   * @param array $keys
-   * @param CDbCriteria $criteria
-   *
-   * @return FActiveRecord[]
-   */
-  protected function findRecords($fk, $className, array $keys = null, CDbCriteria $criteria = null)
-  {
-    if( !isset($criteria) )
-    {
-      $criteria = new CDbCriteria();
-    }
-
-    $criteria->addInCondition($fk, isset($keys) ? $keys : $this->dataProvider->getKeys(true));
-
-    return $className::model()->findAll($criteria);
-  }
-
-  /**
-   * @param string $modelName
-   * @param FActiveRecord[] $models
-   */
-  protected function setRecords($modelName, array $models)
-  {
-    /**
-     * @var $product Product
-     */
-    foreach($this->dataProvider->getData() as $product)
-    {
-      $records = Arr::get($models, $product->id, array(null));
-
-      if( is_object($records) )
-      {
-        $useIndex = false;
-        $records = array($records);
-      }
-
-      foreach($records as $model)
-      {
-        $product->addRelatedRecord($modelName, $model, isset($useIndex) ? $useIndex : true);
-      }
-    }
-  }
 
   /**
    * @return CActiveRecord

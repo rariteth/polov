@@ -44,7 +44,7 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
   {
     if( $this->find() === null )
     {
-      $model = new BFacetedParameter();
+      $model = new FacetParameter();
       $model->parameter = $this->owner->id;
       $model->save();
 
@@ -56,7 +56,7 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
   {
     if( $this->find() )
     {
-      BFacetedParameter::model()->deleteAll($this->getCriteria());
+      FacetParameter::model()->deleteAll($this->getCriteria());
 
       $this->reindex();
     }
@@ -75,7 +75,7 @@ class BFacetedParameterBehavior extends SActiveRecordBehavior
    */
   private function find()
   {
-    return BFacetedParameter::model()->find($this->getCriteria());
+    return FacetParameter::model()->find($this->getCriteria());
   }
 
   /**

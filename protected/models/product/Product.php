@@ -41,6 +41,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $rating
  * @property integer $recommendable
  * @property string $sync_id
+ * @property string $score_percent
  *
  * @property ProductPartition $partition
  * @property ProductSection $section
@@ -227,5 +228,10 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
+  }
+
+  public function getScore()
+  {
+    return WineHelper::calcScore($this->getPrice(), $this->score_percent);
   }
 }

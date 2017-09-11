@@ -69,7 +69,10 @@ class ElasticSearchProduct
     $condition = new MustCondition();
     foreach($this->parsTerms($criteria) as $term)
     {
-      $condition->addTerm(key($term), $term);
+      if( Arr::isNested($term) )
+        $condition->addTerms(key($term), reset($term));
+      else
+        $condition->addTerm(key($term), $term);
     }
     $search->query = $condition;
   }
@@ -138,15 +141,6 @@ class ElasticSearchProduct
         'keyed' => true,
         'ranges' => $ranges
       ];
-/*        ['key' => '0-499', 'to' => 500],
-        ['key' => '500-999', 'from' => 500, 'to' => 1000],
-        ['key' => '1000-1499', 'from' => 1000, 'to' => 1500],
-        ['key' => '1500-1999', 'from' => 1500, 'to' => 2000],
-        ['key' => '2000-2999', 'from' => 2000, 'to' => 3000],
-        ['key' => '3000-4999', 'from' => 3000, 'to' => 5000],
-        ['key' => '5000-9999', 'from' => 5000, 'to' => 10000],
-        ['key' => '10000-9999999', 'from' => 10000]*/
-
     }
     else
     {
@@ -190,9 +184,7 @@ class ElasticSearchProduct
 
   protected function parsTerms(CDbCriteria $criteria)
   {
-    $criteria->condition;
-
-    preg_match('/\(\(\(([^\(\)]+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
+    preg_match('/\(\(\((.+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
 
     $terms = [];
     $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
@@ -203,7 +195,18 @@ class ElasticSearchProduct
       foreach($data as $item)
       {
         $item = strtr($item, [' ' => '']);
-        if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
+        if( preg_match('/(t.id)IN\((.+)\)/i', $item, $matches) )
+        {
+          $valueList = [];
+          $paramList = explode(',', $matches[2]);
+          foreach($paramList as $key)
+          {
+            $valueList[] = Arr::get($criteria->params, $key);
+          }
+
+          $terms[] = ['_id' => $valueList];
+        }
+        else if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
         {
           list($all, $filed, $value) = $matches;
           $filed = strtr($filed, ['a.' => '']);

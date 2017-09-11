@@ -16,6 +16,13 @@ class MustCondition implements \JsonSerializable
     $this->conditionList['bool']['must'][] = new ShouldTerm($field, $valueList);
   }
 
+  public function addTerms($field, array $valueList)
+  {
+    $this->conditionList['bool']['must'][] = [
+      'terms' => [$field => $valueList]
+    ];
+  }
+
   public function addRange($field, $valueList)
   {
     list($gte, $lte) = explode('-', reset($valueList));

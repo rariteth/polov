@@ -88,6 +88,6 @@ class TemplateGenerator
     if( !file_exists($path) )
       CFileHelper::createDirectory($path);
 
-    file_put_contents($path.'/'.$userId.'.template.html', $html);
+    file_put_contents($path.'/'.$userId.'.template', $html);
   }
 }

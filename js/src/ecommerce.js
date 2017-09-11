@@ -49,6 +49,7 @@ class ECommerce {
     });
   }
 
+  //добавление товара в корзину
   add(add) {
     this.push({
       'ecommerce': {
@@ -62,6 +63,7 @@ class ECommerce {
     });
   }
 
+  //Удаление товара из корзины
   remove(remove) {
     this.push({
       'ecommerce': {
@@ -131,30 +133,19 @@ $(document).on('ecommerce.remove', '.js-ecommerce-remove', function(event, data)
   window.ecommerce.remove(_);
 });
 
-
-
-
-
-//1 и 2 шаги заказа
-$(document).ready(function(){
-  if($('.js-ee-checkout').length === 0) {
-    return false;
-  }
-  let checkout = $('.js-ee-checkout').data('eeCheckout');
-  window.ecommerce.checkout(checkout);
+//Переход в корзину
+$(document).on('ecommerce.checkout', '.js-ecommerce-checkout', function(event, data) {
+  var _ = $.extend({}, $(event.target).data('ecommerce'), data);
+  window.ecommerce.checkout(_);
 });
 
-//Заказ оформлен. 3 шаг.
-$(document).ready(function(){
-  if($('.js-ee-purchase').length === 0) {
-    return false;
-  }
-  let purchase = $('.js-ee-purchase').data('eePurchase');
-  window.ecommerce.purchase(purchase);
-});
+//Заказ оформлен в js/src/tag-manager.js:196
 
 //Просмотр витрин товаров (разводные, хиты, аналоги, ...)
 (function(){
+
+  //Оформление заказа / переход в корзину
+  $('.js-ecommerce-checkout').trigger('ecommerce.checkout');
 
   //Просмотр карточки товара
   $('.js-ecommerce-detail').trigger('ecommerce.detail');
@@ -164,7 +155,7 @@ $(document).ready(function(){
     $(this).trigger('ecommerce.click');
   });
 
-  let waiting = false,
+  var waiting = false,
     endScrollHandle,
     viewed = [],
     clicked = [];
@@ -179,12 +170,12 @@ $(document).ready(function(){
   }
 
   function getVisibleProducts() {
-    let impressions = [];
+    var impressions = [];
     $('.js-ecommerce-impression').filter(function(index) {
-      let product = $(this).data('ecommerce');
+      var product = $(this).data('ecommerce');
       return isInScreen($(this)) && viewed.indexOf(product) == -1;
     }).each(function (index) {
-      let product = $(this).data('ecommerce');
+      var product = $(this).data('ecommerce');
       impressions.push(product);
       viewed.push(product);
     });
@@ -192,7 +183,7 @@ $(document).ready(function(){
   }
 
   function impressionsHandler() {
-    let products = getVisibleProducts();
+    var products = getVisibleProducts();
     if(products.length > 0) {
       window.ecommerce.impressions(products);
     }

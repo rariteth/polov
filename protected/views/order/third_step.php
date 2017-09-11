@@ -15,7 +15,7 @@
     </section>
   </div>
 
-  <section class="basket--success js-ee-purchase" data-ee-purchase="<?php echo $this->eeCommerce->json('purchase', [$order]) ?>">
+  <section class="basket--success js-ecommerce-purchase" data-ecommerce="<?php echo $this->eeCommerce->json('purchase', [$order]) ?>">
     <div class="inner">
 
       <?php $phonesText = array();?>

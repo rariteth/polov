@@ -47,7 +47,7 @@ class CorrectByManagerEvent extends AbstractScoreEvent
   {
     $date = new DateTime();
 
-    if( $this->score > 0 )
+    if( $this->score >= 0 )
       $date->add(new DateInterval('P'.$this->getScoreApi()->daysUntilBurn.'D'));
 
     return $date->format('Y-m-d');

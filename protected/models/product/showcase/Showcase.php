@@ -58,7 +58,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
     $criteria->mergeWith($this->criteria);
 
     $productList = new ProductList($criteria, null, false);
-    $dataProvider = $productList->getDataProvider();
+    $dataProvider = $productList->getRandomDataProvider();
 
     if( $dataProvider && $dataProvider->totalItemCount )
     {

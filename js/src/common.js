@@ -412,6 +412,7 @@
     $this.closest('li').addClass('is-active').siblings().removeClass('is-active');
     $panel.closest('.js-tabs').find('.tabs-panel').hide();
     $panel.fadeIn();
+    $panel.find('.js-lazy-pic').unveil(200);
   });
 
   $(function() {

@@ -64,7 +64,7 @@
           'ajaxType' => 'POST',
           'afterAjaxUpdate' => 'function(id, data){
             $.fn.yiiListView.afterAjaxHandler(id, data);
-            if (!$(".pager .next").hasClass("hidden")) {
+            if ($(".pager .next").length && !$(".pager .next").hasClass("hidden")) {
               $(".catalogue").append($("<a href=\'" + $(".pager .next a").attr("href") + "\' class=\'next-page-placeholder\'><span>Следующая страница</span></a>").on("click", function(e) {
                 e.preventDefault();
                 $(".bottom-sorting .pager .next a").click();
@@ -88,7 +88,7 @@
 
         <script>
           document.addEventListener('DOMContentLoaded', function() {
-            if ( !$('.pager .next').hasClass('hidden') ) {
+            if ( $('.pager .next').length && !$('.pager .next').hasClass('hidden') ) {
               $('.catalogue').append( $('<a href="' + $('.pager .next a').attr('href') + '" class="next-page-placeholder"><span>Следующая страница</span></a>').on('click', function(e) {
                 e.preventDefault();
                 $('.bottom-sorting .pager .next a').click();

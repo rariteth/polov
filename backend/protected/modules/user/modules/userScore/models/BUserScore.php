@@ -31,6 +31,13 @@ class BUserScore extends BActiveRecord
     );
   }
 
+  public function rules()
+  {
+    return [
+      ['user_id', 'required']
+    ];
+  }
+
   public function relations()
   {
     return array(

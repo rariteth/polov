@@ -8,6 +8,7 @@
 Yii::import('backend.modules.filter.components.BFilterManager');
 Yii::import('backend.modules.product.models.*');
 Yii::import('frontend.share.components.CurrentTransaction');
+Yii::import('backend.modules.tag.components.TagManager');
 
 class TagFromFilterBehavior extends SActiveRecordBehavior
 {
@@ -23,19 +24,24 @@ class TagFromFilterBehavior extends SActiveRecordBehavior
 
   public function afterSave($event)
   {
+    $this->updateRelatedProducts($event->sender);
+  }
+
+  public function updateRelatedProducts(BTag $tag)
+  {
     $filterManager = new BFilterManager();
 
-    if( !$filterManager->getFilterList(get_class($event->sender), $event->sender->id, 'BProduct') )
+    if( !$filterManager->getFilterList(get_class($tag), $tag->id, 'BProduct') )
       return;
 
-    $productIdList = $filterManager->getProductIdListBySourceModel($event->sender);
+    $productIdList = $filterManager->getProductIdListBySourceModel($tag);
     $tagManager = new TagManager();
 
     try
     {
       $this->transaction->beginTransaction();
-      $tagManager->clearTagItems($event->sender->id);
-      $tagManager->bindByIdList($event->sender, $productIdList);
+      $tagManager->clearTagItems($tag->id);
+      $tagManager->bindByIdList($tag, $productIdList);
       $this->transaction->commitTransaction();
     }
     catch(Exception $e)

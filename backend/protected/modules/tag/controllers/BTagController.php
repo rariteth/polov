@@ -21,7 +21,6 @@ class BTagController extends BController
         throw new RuntimeException("Ошибка. Не коректные данные");
 
       $tagManager = new TagManager();
-
       $tagName = Yii::app()->format->trim($data['name']);
 
       if( !$tag = BTag::model()->findByAttributes(array('name' => $tagName, 'group' => $data['group'])) )

@@ -42,6 +42,7 @@ class BFilterController extends BController
       Utils::useDummyLogger();
       $filterManager = new BFilterManager();
       $filterManager->refreshFilterAssociation();
+      $filterManager->refreshFilterTags();
     });
 
     if( empty(Yii::app()->params['apiMode']) )

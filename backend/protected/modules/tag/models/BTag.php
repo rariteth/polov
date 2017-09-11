@@ -13,6 +13,7 @@
  * @property string $name
  * @property string $url
  * @property string $group
+ * @mixin TagFromFilterBehavior
  */
 class BTag extends BActiveRecord
 {

@@ -91,6 +91,20 @@ class BFilterManager
     $processManager->onFinish();
   }
 
+  public function refreshFilterTags()
+  {
+    Yii::import('backend.modules.tag.models.BTag');
+    /**
+     * @var BTag[] $tagList
+     */
+    $tagList = BTag::model()->findAll();
+
+    foreach($tagList as $tag)
+    {
+      $tag->updateRelatedProducts($tag);
+    }
+  }
+
   public function clearAssociationByFilterModel(FilterModel $filter)
   {
     $this->associationManager->deleteAssociation($filter->source, $filter->source_id, $filter->destination);

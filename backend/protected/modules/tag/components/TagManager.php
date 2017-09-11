@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.ManyRecordInserter');
+Yii::import('backend.modules.tag.models.TagItem');
 
 class TagManager
 {

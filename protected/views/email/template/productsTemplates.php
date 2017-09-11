@@ -4,6 +4,8 @@
  * @var string $host
  * @var array $partsProducts
  * @var string $productTemplatePath
+ * @var string $productRowTemplatePath
+ * @var array $_data_
  */
 ?>
 <div style="padding: 0 27px 20px; font-weight: bold; font-size: 18px; background: #f7f5f5;">
@@ -17,26 +19,14 @@
   <table width="100%" cellpadding="0" cellspacing="0">
     <tr>
       <td style="width: 100px">&nbsp;</td>
-      <td>
-        <table width="534" cellpadding="0" cellspacing="0">
-          <?php foreach($partsProducts as $partProducts) {?>
+      <td style="align-content: center">
+        <table width="534" cellpadding="0" cellspacing="0" style="margin: auto;">
+          <?php foreach($partsProducts as $rowIndex => $partProducts) {?>
             <tr>
-              <td style="padding: 8px; background: #fff; text-align: center; color: #4f4f4f">
-                <?php if( isset($partProducts[0]) ) $this->renderInternal($productTemplatePath, array_merge($_data_, ['product' => $partProducts[0]]))?>
-              </td>
-              <td style="width: 10px">&nbsp;</td>
-              <td style="padding: 8px; background: #fff; text-align: center; color: #4f4f4f">
-                <?php if( isset($partProducts[1]) ) $this->renderInternal($productTemplatePath, array_merge($_data_, ['product' => $partProducts[1]]))?>
-              </td>
-              <td style="width: 10px">&nbsp;</td>
-              <td style="padding: 8px; background: #fff; text-align: center; color: #4f4f4f">
-                <?php if( isset($partProducts[2]) ) $this->renderInternal($productTemplatePath, array_merge($_data_, ['product' => $partProducts[2]]))?>
-              </td>
+              <?php $this->renderInternal($productRowTemplatePath, array_merge($_data_, ['partProducts' => $partProducts, 'rowIndex' => $rowIndex, 'partsCount' => count($partsProducts)]))?>
             </tr>
             <?php if( $partProducts !== end($partsProducts) ) {?>
-              <tr>
-                <td colspan="5" height="9" style="font-size: 0">&nbsp;</td>
-              </tr>
+              <tr><td colspan="5" height="9" style="font-size: 0">&nbsp;</td></tr>
             <?php }?>
           <?php }?>
         </table>

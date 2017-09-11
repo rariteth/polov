@@ -72,11 +72,13 @@ class TemplateGenerator
   {
     $templatePath = Yii::getPathOfAlias('frontend.views.email.template.productsTemplates').'.php';
     $productTemplatePath = Yii::getPathOfAlias('frontend.views.email.template.oneProduct').'.php';
+    $productRowTemplatePath = Yii::getPathOfAlias('frontend.views.email.template.rowProducts').'.php';
 
     $data = [
       'host' => 'https://kupimvamvino.ru',
       'partsProducts' => array_chunk($products, 3),
-      'productTemplatePath' => $productTemplatePath
+      'productTemplatePath' => $productTemplatePath,
+      'productRowTemplatePath' => $productRowTemplatePath
     ];
 
     $controller = new CController(__CLASS__);
@@ -86,6 +88,6 @@ class TemplateGenerator
     if( !file_exists($path) )
       CFileHelper::createDirectory($path);
 
-    file_put_contents($path.'/'.$userId.'.template', $html);
+    file_put_contents($path.'/'.$userId.'.template.html', $html);
   }
 }

@@ -59,11 +59,11 @@
     <?php } ?>
   </div>
 
-  <?php if( $score = $data->getScore() ) {?>
-    <div class="product--bonuses">
+  <div class="product--bonuses">
+    <?php if( $score = $data->getScore() ) {?>
       <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product--hint js-ajax-overlay"></a>
-    </div>
-  <?php }?>
+    <?php }?>
+  </div>
 
   <div class="product--price">
     <div class="product-price--label">

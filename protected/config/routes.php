@@ -144,6 +144,9 @@ return array(
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
 
+
+  'popup' => array('popup/popup', 'pattern' => 'popup/<popup:\w+>'),
+
   //region
   /*  'region' => array('region/index', 'pattern' => 'region'),
     'regionSearch' => array('region/search', 'pattern' => 'region/search'),

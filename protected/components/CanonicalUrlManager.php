@@ -25,6 +25,9 @@ class CanonicalUrlManager
 
   public function getUrl()
   {
+    if( Yii::app()->controller instanceof ErrorController )
+      return null;
+
     if( is_null($this->canonicalUrl) )
     {
       if( $exception = $this->findException(Yii::app()->controller->getCurrentUrl()) )

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <base href="<?php echo Yii::app()->homeUrl?>" />
 
-<?php echo CHtml::linkTag("canonical", null, Yii::app()->controller->getCanonicalUrlManager()->getUrl());?>
+<?php if( $canonicalUrl = Yii::app()->controller->getCanonicalUrlManager()->getUrl() ) echo CHtml::linkTag("canonical", null, $canonicalUrl);?>
 
 <?php echo CHtml::linkTag("stylesheet", null, Yii::app()->assetManager->publish(GlobalConfig::instance()->rootPath.'/i/style').'/css/st.css');?>
 

@@ -77,7 +77,7 @@
 
             <?php if( $score = $model->getScore() ) {?>
               <div class="product-card--bonuses">
-                <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+                <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
               </div>
             <?php }?>
 

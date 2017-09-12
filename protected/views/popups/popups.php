@@ -45,12 +45,12 @@
 </div>
 <!--/noindex-->
 
-<!--noindex-->
+  <!--noindex-->
   <div class="popup bonuses--hint" id="bonuses--hint">
     <div class="popup--close js-close-popup"></div>
-    <?php echo $this->textBlockRegister('Подсказка по бонусным баллам', '', null);?>
+    <div class="js-ajax-data"></div>
   </div>
-<!--/noindex-->
+  <!--/noindex-->
 
 <div class="rotate-device-dummy">
   <span>Пожалуйста,<br> переверните устройство</span>

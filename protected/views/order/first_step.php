@@ -92,7 +92,7 @@
                 <div class="text-center">
                   <div class="bb">У вас пока нет бонусных баллов</div>
                   <div class="m15">Баллами можно оплачивать покупку</div>
-                  1 балл = 1 рубль <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+                  1 балл = 1 рубль <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
                 </div>
               <?php } else { ?>
                 <div class="bonuses-block--top">

@@ -39,7 +39,7 @@
 
       <?php if( $score = $data->getScore() ) {?>
         <div class="basket-product--bonuses">
-          <?php echo WineHelper::score($score * $data->collectionAmount);?><a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+          <?php echo WineHelper::score($score * $data->collectionAmount);?><a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
         </div>
       <?php }?>
 

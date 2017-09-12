@@ -11,7 +11,7 @@
   <th><?php echo date("d.m.Y", strtotime($data->date_create))?></th>
   <th>№<?php echo $data->id?></th>
   <th class="price-label"><?php echo PriceHelper::price($data->sum, ' руб.');?>
-    <?php if( $data->scoreSpent ) echo WineHelper::score($data->scoreSpent).' <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>';?>
+    <?php if( $data->scoreSpent ) echo WineHelper::score($data->scoreSpent).' <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" data-ajax-params="" class="product-card--hint js-ajax-overlay"></a>';?>
   <th class="toggler-col"><span class="toggler js-toggle-history"><span class="collapsed-text">Подробнее</span><span class="expanded-text">Свернуть</span></span></th>
 </tr>
 <tr class="order--body">
@@ -59,7 +59,7 @@
               <?php echo PriceHelper::price($product->sum, '')?>
               <?php /*
               <div class="basket-product--bonuses">
-                +660 бонусов <a href="#bonuses--hint" class="product-card--hint js-ajax-overlay"></a>
+                +660 бонусов <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
               </div>
               */?>
             </div>

@@ -225,10 +225,11 @@
       onHide : function() { argilla.event.raise('hide.popup', {selector: $node});}
     });
 
+    var params = $this.data('ajax-params') === undefined ? '' : $this.data('ajax-params');
     $.ajax({
       type: $this.data('type'),
       url: $this.data('ajax-url'),
-      data: _parseAjaxOverlayParams($this.data('ajax-params')),
+      data: _parseAjaxOverlayParams(params),
       timeout: 10000,
 
       success: function(data) {

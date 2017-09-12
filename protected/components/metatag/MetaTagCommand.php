@@ -7,7 +7,7 @@
  */
 class MetaTagCommand
 {
-  const COMMAND_PATTERN = "/(ucfirst|upper|lower|wrap|implode|unique)+\([^\)]*\)/";
+  const COMMAND_PATTERN = "/(ucfirst|lcfirst|upper|lower|wrap|implode|unique)+\([^\)]*\)/";
 
   const COMMAND_ARGS = "/([a-z]+)\((.+)\)/";
 
@@ -88,6 +88,10 @@ class MetaTagCommand
       case 'unique':
         $clearThisCommand = strtr($string, [$command.'('.$args[0].')' => '']);
         return strpos($clearThisCommand, $args[0]) === false ? $args[0] : '';
+        break;
+
+      case 'lcfirst':
+        return Utils::lcfirst($args[0]);
         break;
 
       default:

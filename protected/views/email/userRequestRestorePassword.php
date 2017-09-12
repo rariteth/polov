@@ -12,7 +12,8 @@
  * @var ContactField[] $phones
  * @var ContactField $phone
  *
- * @var RestorePassword $model
+ * @var string $userName
+ * @var string $restoreUrl
  */
 ?>
 <div style="font-size: 24px; font-weight: bold; text-align: center; margin-bottom: 30px">
@@ -21,7 +22,7 @@
 
 <div style="padding: 0 20px">
   <div style="margin-bottom: 20px">
-    <div style="font-size: 24px">Здравствуйте<?php echo !empty($model->name) ? ', '.$model->name : ''; ?>!</div><br />
-    Для продолжения процедуры восстановления вам необходимо перейди по ссылке <a href="<?php echo $model->getRestoreUrl()?>"><?php echo $model->getRestoreUrl()?></a>
+    <div style="font-size: 24px">Здравствуйте<?php echo !empty($userName) ? ', '.$userName : ''; ?>!</div><br />
+    Для продолжения процедуры восстановления вам необходимо перейди по ссылке <a href="<?php echo $restoreUrl?>"><?php echo $restoreUrl?></a>
   </div>
 </div>

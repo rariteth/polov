@@ -2,86 +2,89 @@
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
+ * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
- * @package frontend.models.user
+ */
+/**
+ * Class RestorePassword
  *
- * @property User $user
+ * @property $email_or_phone
  */
 class RestorePassword extends CFormModel
 {
-  const GENERATE_RESTORE_CODE = 'generateRestoreCode';
-
-  const GENERATE_NEW_PASSWORD = 'generateNewPassword';
+  public $email_or_phone;
 
   public $email;
 
-  public $restoreCode;
+  public $phone;
 
-  private $user;
+  protected $userId;
+
+  /**
+   * @var UserManager
+   */
+  protected $userManager;
+
+  public function setUserManager(UserManager $userManager)
+  {
+    $this->userManager = $userManager;
+  }
 
   public function rules()
   {
-    return array(
-      array('email', 'required', 'on' => self::GENERATE_RESTORE_CODE),
-      array('email', 'email', 'on' => self::GENERATE_RESTORE_CODE),
-      array('email', 'exist', 'className' => 'User',  'message' => '{attribute} не найден в базе', 'on' => self::GENERATE_RESTORE_CODE),
-      array('email', 'generateRestoreCode', 'on' => self::GENERATE_RESTORE_CODE),
-
-      array('restoreCode', 'required', 'on' => self::GENERATE_NEW_PASSWORD),
-      array('restoreCode', 'generateNewPassword', 'on' => self::GENERATE_NEW_PASSWORD),
-    );
+    return [
+      ['email_or_phone', 'required'],
+      ['email_or_phone', 'checkField'],
+    ];
   }
 
-  public function getRestoreUrl()
+  public function attributeLabels()
   {
-    return Yii::app()->createAbsoluteUrl('user/restoreConfirmed', array('code' => $this->restoreCode));
+    return ['email_or_phone' => 'E-mail/Мобильный телефон'];
   }
 
-  public function generateRestoreCode($attribute, $params)
+  public function checkField()
   {
-    if( !empty($this->errors) )
-      return;
+    $this->email_or_phone = trim($this->email_or_phone);
 
-    $user = $this->getUser();
-    $this->restoreCode = md5(mt_rand().$user->id);
-    $user->setAttribute('restore_code', $this->restoreCode);
-
-    if( !$user->update(array('restore_code')) )
+    if( $this->isEmail($this->email_or_phone) )
     {
-      $this->addError('error', 'Ошибка генерации кода восстановления');
-    }
-  }
+      $emailValidator = new CEmailValidator();
+      if( !$emailValidator->validateValue($this->email_or_phone) )
+      {
+        $this->addError('email_or_phone', 'Не првапильные формат e-mail');
+        return;
+      }
+      $this->email = $this->email_or_phone;
 
-  public function generateNewPassword($attribute, $params)
-  {
-    if( !empty($this->errors) )
-      return;
-
-    if( $user = $this->getUser() )
-    {
-      $user->scenario = User::SCENARIO_CHANGE_PASSWORD;
-      $user->type = User::TYPE_USER;
-      $password = Utils::generatePassword(8);
-      $user->setAttribute('password', $password);
-      $user->doHashPassword(array(), array());
-      $user->save(false);
+      if( !($this->userId = $this->userManager->findUserIdByEmail($this->email)) )
+      {
+        $this->addError('email_or_phone', CHtml::encode($this->email_or_phone).' не найден');
+        return;
+      }
     }
     else
-      $this->addError('error', 'Неудалось найти пользователя');
+    {
+      $this->phone = $this->userManager->normalizePhone($this->email_or_phone);
+
+      if( !($this->userId = $this->userManager->findUserIdByPhone($this->phone)) )
+      {
+        $this->addError('email_or_phone', 'Телефон '.CHtml::encode($this->email_or_phone).' не найден');
+        return;
+      }
+    }
   }
 
   /**
-   * @return User
+   * return User
    */
-  public function getUser()
+  public function getUserId()
   {
-    if( is_null($this->user) )
-    {
-      $this->user = User::model()->findByAttributes(!is_null($this->email) ? array('email' => $this->email) : array('restore_code' => $this->restoreCode));
-    }
+    return $this->userId;
+  }
 
-    return $this->user;
+  protected function isEmail($field)
+  {
+    return strpos($field, '@') !== false;
   }
 }
-?>

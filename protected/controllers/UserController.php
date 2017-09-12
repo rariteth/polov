@@ -118,51 +118,50 @@ class UserController extends FController
   {
     $this->breadcrumbs = array('Восстановление пароля');
 
-    $restoreForm = new FForm('UserRestore', new RestorePassword(RestorePassword::GENERATE_RESTORE_CODE));
+    $userManager = new UserManager();
+    $model = new RestorePassword();
+    $model->setUserManager($userManager);
+
+    $restoreForm = new FForm('UserRestore', $model);
     $restoreForm->validateOnChange = false;
+    $restoreForm->setUserData = false;
     $restoreForm->ajaxValidation();
 
     if( Yii::app()->request->isAjaxRequest && $restoreForm->process() )
     {
-      Yii::app()->notification->send(
-        'UserRequestRestorePassword',
-        array('model' => $restoreForm->model),
-        $restoreForm->model->email
-      );
-
-      $restoreForm->responseSuccess(Yii::app()->controller->textBlockRegister(
-        'Email успешно отправлен',
-        'Вам на E-mail отправлены дальнейшие инструкции'
-      ));
+      if( !empty($model->email) )
+      {
+        $userManager->generateUrlForRestore($model->getUserId());
+        $restoreForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+          'Email успешно отправлен',
+          'Вам на E-mail отправлены дальнейшие инструкции'
+        ));
+      }
+      else
+      {
+        $userManager->restorePasswordThroughPhone($model->phone, $model->getUserId());
+        $restoreForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+          'Sms восстановления паролья успешно отправлено',
+          'На ваш номер телофона отправлено sms с новым паролем'
+        ));
+      }
     }
     else
       $this->render('restore', array('restoreForm' => $restoreForm));
   }
 
-  public function actionRestoreConfirmed($code)
+  public function actionRestorePasswordByHash($hash)
   {
     $this->breadcrumbs = array('Восстановление пароля');
 
-    $restorePassword = new RestorePassword(RestorePassword::GENERATE_NEW_PASSWORD);
-    $restorePassword->attributes = array('restoreCode' => $code);
+    if( !($user = User::model()->findByAttributes(['restore_code' => $hash])) )
+      $this->redirect(['user/restore']);
 
-    if( $restorePassword->validate() )
-    {
-      Yii::app()->notification->send(
-        'UserRestorePassword',
-        array(
-          'model' => $restorePassword,
-          'password' => $restorePassword->user->password
-        ),
-        $restorePassword->user->email
-      );
+    $userManager = new UserManager();
+    $userManager->restorePasswordThroughEmail($user->id);
 
-      $this->render('restore', array('restoreForm' => 'Новый пароль выслан на ваш E-mail.'));
-    }
-    else
-      $this->redirect(array('user/restore'));
+    $this->render('restore', ['restoreForm' => 'Новый пароль выслан на ваш E-mail.']);
   }
-
 
   private function socialRegistration($service)
   {

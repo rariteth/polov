@@ -87,6 +87,21 @@ class SNotification extends CActiveRecord
     }
   }
 
+  public function detectHost()
+  {
+    $host = '';
+    if( Yii::app()->params['mode'] !== "console" )
+    {
+      $host = Yii::app()->request->hostInfo;
+    }
+    else
+    {
+      $host = $this->protocol.'://'.$this->getProjectName();
+    }
+
+    return $host;
+  }
+
   private function setEmailComponent($component = null)
   {
     if( $component === null )
@@ -201,15 +216,7 @@ class SNotification extends CActiveRecord
       $index = get_class($index);
     }
 
-    if( Yii::app()->params['mode'] !== "console" )
-    {
-      $vars['host'] = Yii::app()->request->hostInfo;
-    }
-    else
-    {
-      $vars['host'] = $this->protocol.'://'.$this->getProjectName();
-    }
-
+    $vars['host'] = $this->detectHost();
     $vars['project'] = $this->getProjectName();
     $vars['subject'] = $this->getProjectName();
 

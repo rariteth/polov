@@ -1,16 +1,17 @@
 <?php
-return array(
+return [
   'class' => 'form two-columns-form restore-form m30',
 
-  'elements' => array(
-    'email'  => array('type' => 'text', 'placeholder' => 'E-mail')
-  ),
+  'elements' => [
+    'email_or_phone' => ['type' => 'text', 'placeholder' => 'E-mail или мобильнй телефон']
+  ],
 
-  'buttons'  => array(
-    'submit' => array(
+  'buttons'  => [
+    'submit' => [
       'type' => 'htmlButton',
       'label' => 'Восстановить',
       'class' => 'submit-button'
-    ),
-  )
-);
+    ],
+  ]
+];
+

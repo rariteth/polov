@@ -52,7 +52,7 @@ return array(
   'userLoginShortUrl' => array('user/loginShortUrl', 'pattern' => 'l', 'shouldRemember' => false),
   'userLogin' => array('user/login', 'pattern' => 'user/login', 'shouldRemember' => false),
   'userLogout' => array('user/logout', 'pattern' => 'user/logout', 'shouldRemember' => false),
-  'userRestoreConfirmed' => array('user/restoreConfirmed', 'pattern' => 'user/restore/<code:\w+>', 'shouldRemember' => false),
+  'userRestorePasswordByHash' => array('user/restorePasswordByHash', 'pattern' => 'user/restore/<hash:\w+>', 'shouldRemember' => false),
   'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
 

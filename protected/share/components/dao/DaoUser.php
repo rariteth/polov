@@ -58,4 +58,11 @@ class DaoUser extends AbstractDao
 
     return $this->updateData(self::USER_PROFILE_TABLE, $data, $criteria);
   }
+
+  public function updateUser($data, $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->updateData(self::USER_TABLE, $data, $criteria);
+  }
 }

@@ -8,6 +8,9 @@
 use argilla\order\interfaces\IBuyer;
 
 Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.models.user.User');
+Yii::import('frontend.models.user.PasswordManager');
+Yii::import('frontend.models.user.NotificationManager');
 
 class UserManager
 {
@@ -16,9 +19,17 @@ class UserManager
    */
   private $userDao;
 
+  private $passwordManager;
+
+  private $notificationManager;
+
+  private $userData;
+
   public function __construct()
   {
     $this->userDao = new DaoUser();
+    $this->passwordManager = new PasswordManager();
+    $this->notificationManager = new NotificationManager();
   }
 
   /**
@@ -93,64 +104,49 @@ class UserManager
     }
 
     $userProfile->name = $buyer->getName();
-
-    $passwordLength = empty($user->email) ? 4 : 6;
-
-    $password = Utils::generatePassword($passwordLength);
-    $user->password = $password;
-    $user->doHashPassword(null, null);
     $user->save(false);
     $userProfile->user_id = $user->id;
     $userProfile->save(false);
 
-    $this->sendNotification($user->login, $userProfile->name, $email, $phone, $password);
+    $passwordLength = empty($user->email) ? 4 : 6;
+    $password = $this->passwordManager->generatePassword($passwordLength);
+    $this->setPassword($password, $user->id);
+
+    $this->notificationManager->registrationNewUser($user->login, $userProfile->name, $email, $phone, $password);
 
     return $user->id;
   }
 
-  protected function sendNotification($login, $name, $email = null, $phone = null, $password)
+  public function generateUrlForRestore($userId)
   {
-    if( $email )
-    {
-      Yii::app()->notification->send('AutoRegistration', ['login' => $login, 'name' => $name, 'email' => $email, 'password' => $password], $email);
-      return;
-    }
-    else if( $phone )
-    {
-      $smsSender = new SmsSender();
-
-      // 70 символов max
-      $message = "Инфо о заказе https://kupimvamvino.ru/l\nЛогин ".$login."\nПароль ".$password;
-      $response = $smsSender->send(ViewHelper::getClearPhone($phone, '7'), $message);
-    }
+    $userData = $this->getUserData($userId);
+    $userProfileData = $this->userDao->getUserProfile(['user_id' => $userId]);
+    $restoreCode = md5(mt_rand().$userId);
+    $this->userDao->updateUser(['restore_code' => $restoreCode], ['id' => $userId]);
+    $restoreUrl = Yii::app()->notification->detectHost().'/user/restore/'.$restoreCode;
+    $this->notificationManager->sendRestoreUrlOnEmail($userData['email'], $userProfileData['name'], $restoreUrl);
   }
 
-  protected function findUserIdByEmail($email)
+  public function restorePasswordThroughEmail($userId)
   {
-    $email = $this->normalizeEmail($email);
-    $criteria = new CDbCriteria();
-    $criteria->condition = "email != ''";
-    $userList = $this->userDao->getUsersByCriteria($criteria);
+    $userData = $this->getUserData($userId);
+    $userProfileData = $this->userDao->getUserProfile(['user_id' => $userId]);
 
-    foreach($userList as $item)
-    {
-      $userEmail = $this->normalizeEmail(Arr::get($item, 'email'));
+    $newPassword = $this->passwordManager->generatePassword(6);
+    $this->setPassword($newPassword, $userId);
 
-      if( $email === $userEmail )
-        return $item['id'];
-    }
-
-    return null;
+    $this->notificationManager->generateNewPasswordForEmail($userData['email'], $userProfileData['name'], $userData['login'], $newPassword);
   }
 
-  protected function findUserIdByLogin($login)
+  public function restorePasswordThroughPhone($phone, $userId)
   {
-    $user = $this->userDao->getUserByAttributes(['login' => $login]);
-
-    return $user['id'];
+    $userData = $this->getUserData($userId);
+    $newPassword = $this->passwordManager->generatePassword(4);
+    $this->setPassword($newPassword, $userId);
+    $this->notificationManager->generateNewPasswordForPhone($phone, $userData['login'], $newPassword);
   }
 
-  protected function findUserIdByPhone($phone)
+  public function findUserIdByPhone($phone)
   {
     $phone = $this->normalizePhone($phone);
     $criteria = new CDbCriteria();
@@ -168,13 +164,55 @@ class UserManager
     return null;
   }
 
+  public function findUserIdByEmail($email)
+  {
+    $email = $this->normalizeEmail($email);
+    $criteria = new CDbCriteria();
+    $criteria->condition = "email != ''";
+    $userList = $this->userDao->getUsersByCriteria($criteria);
+
+    foreach($userList as $item)
+    {
+      $userEmail = $this->normalizeEmail(Arr::get($item, 'email'));
+
+      if( $email === $userEmail )
+        return $item['id'];
+    }
+
+    return null;
+  }
+
+  public function normalizePhone($phone)
+  {
+    return ViewHelper::getClearPhone($phone);
+  }
+
+  protected function setPassword($password, $userId)
+  {
+    $userData = $this->getUserData($userId);
+    $passwordHash = $this->passwordManager->createHash($userData['login'], $password);
+    $this->userDao->updateUser(['password_hash' => $passwordHash, 'restore_code' => ''], ['id' => $userId]);
+  }
+
+  protected function findUserIdByLogin($login)
+  {
+    $user = $this->userDao->getUserByAttributes(['login' => $login]);
+
+    return $user['id'];
+  }
+
   protected function normalizeEmail($email)
   {
     return trim(strtolower($email), ' ');
   }
 
-  protected function normalizePhone($phone)
+  protected function getUserData($userId, $refresh = false)
   {
-    return ViewHelper::getClearPhone($phone);
+    if( empty($this->userData[$userId]) || $refresh )
+    {
+      $this->userData[$userId] = $this->userDao->getUserByAttributes(['id' => $userId]);
+    }
+
+    return $this->userData[$userId];
   }
 }

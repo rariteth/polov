@@ -24,8 +24,10 @@
 <div style="padding: 0 20px">
   <div style="margin-bottom: 20px">
     <div style="font-size: 24px">Здравствуйте<?php echo !empty($userName) ? ', '.$userName : ''; ?>!</div><br />
-    Для Вас был создан новый пароль. Вы можете его смнить на сайте <a href="<?php echo Yii::app()->createAbsoluteUrl('userProfile/changePassword')?>" target="_blank"><?php echo strtoupper($project)?></a><br/>
-    Ваш логин: <?php echo $login?><br/>
-    Ваш новый пароль: <?php echo $password?><br/>
+    <div style="padding-left: 27px; padding-top: 40px; padding-bottom: 40px; color: #f7f5f5; font-size: 15px">
+      Для Вас был создан новый пароль. Вы можете его смнить на сайте <a href="<?php echo Yii::app()->createAbsoluteUrl('userProfile/changePassword')?>" target="_blank"><?php echo strtoupper($project)?></a><br/>
+      Ваш логин: <?php echo $login?><br/>
+      Ваш новый пароль: <?php echo $password?><br/>
+    </div>
   </div>
 </div>

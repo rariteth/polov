@@ -6,7 +6,9 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\ext\retailCrm\components\xml;
+
 use \Yii, \CEvent;
+
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.share.components.xml.StructureIndexCreator');
 Yii::import('frontend.share.components.SqlIterator');
@@ -75,7 +77,7 @@ class RetailCrmOfferIterator extends SqlIterator
   {
     $product = $data;
 
-    if( $images = Arr::get($this->imagesGroupByProduct, $product['id']))
+    if( $images = Arr::get($this->imagesGroupByProduct, $product['id']) )
     {
       $image = Arr::reset($images);
       if( !empty($image['name']) )
@@ -100,7 +102,7 @@ class RetailCrmOfferIterator extends SqlIterator
       'url' => $this->getUrl($product),
       'categories' => $this->buildAssociationIdList($this->catalogStructure, $product['id']),
       'name' => XmlHelper::escape($product['name']),
-      'productName' =>XmlHelper::escape($product['name']),
+      'productName' => XmlHelper::escape($product['name']),
       'picture' => isset($product['image']) ? $product['image'] : '',
       'vendor' => $this->getStructureAttributeByProductId($product['id'], 'category_name'),
       'quantity' => $this->getQuantity($product),
@@ -205,7 +207,7 @@ class RetailCrmOfferIterator extends SqlIterator
   {
     $data = Arr::get($this->assignmentsGroupByProduct, $productId, []);
 
-     return Arr::get(Arr::reset($data), $attribute);
+    return Arr::get(Arr::reset($data), $attribute);
   }
 
   protected function clearCache()
@@ -233,6 +235,7 @@ class RetailCrmOfferIterator extends SqlIterator
     $this->clearCache();
     $data = parent::loadPage();
     $this->fetchData($data);
+
     return $data;
   }
 

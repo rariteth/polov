@@ -160,7 +160,8 @@ class RetailCrmXmlBuilder extends AbstractXmlBuilder
       if( !empty($param['code']) )
         $this->xmlWriter->writeAttribute('code', XmlHelper::escape($param['code']));
 
-      $this->xmlWriter->text(XmlHelper::escape($param['value']));
+      //$this->xmlWriter->text(XmlHelper::escape($param['value']));
+      $this->xmlWriter->text($param['value']);
 
       $this->xmlWriter->endElement();
     }

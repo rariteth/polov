@@ -41,8 +41,7 @@ class MetaTagCommand
     if( !empty($matches[0]) )
     {
       $command = $matches[1];
-      $args = Arr::trim(explode(',', $matches[2]));
-      $value = $this->processCommand($command, $args, $string);
+      $value = $this->processCommand($command, $matches[2], $string);
 
       $string = strtr($string, array($matches[0] => $value));
       $string = $this->replaceCommands($string);
@@ -51,28 +50,30 @@ class MetaTagCommand
 
   /**
    * @param string $command
-   * @param array $args
+   * @param string $parameter
    * @param string $string
    *
    * @return string
    */
-  private function processCommand($command, $args, $string)
+  private function processCommand($command, $parameter, $string)
   {
+    $args = Arr::trim(explode(',', $parameter));
+
     if( empty($args[0]) )
       return '';
 
     switch($command)
     {
       case 'ucfirst':
-        return Utils::ucfirst($args[0]);
+        return Utils::ucfirst($parameter);
         break;
 
       case 'upper':
-        return mb_strtoupper($args[0]);
+        return mb_strtoupper($parameter);
         break;
 
       case 'lower':
-        return mb_strtolower($args[0]);
+        return mb_strtolower($parameter);
         break;
 
       case 'wrap':
@@ -91,11 +92,11 @@ class MetaTagCommand
         break;
 
       case 'lcfirst':
-        return Utils::lcfirst($args[0]);
+        return Utils::lcfirst($parameter);
         break;
 
       default:
-        return $args[0];
+        return $parameter;
     }
   }
 }

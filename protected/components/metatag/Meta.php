@@ -108,7 +108,7 @@ class Meta extends CApplicationComponent
    */
   public function getDescription()
   {
-    return $this->clear($this->description);
+    return $this->clear($this->description, true);
   }
 
   /**
@@ -240,7 +240,7 @@ class Meta extends CApplicationComponent
   {
     if( $clientScript = Yii::app()->clientScript )
     {
-      $clientScript->registerMetaTag($this->getDescription(), 'description', null, array(), 'description');
+      $clientScript->registerMetaTag($this->getDescription(), 'description', null, array('encode' => false), 'description');
       $clientScript->registerMetaTag($this->getKeywords(), 'keywords', null, array(), 'keywords');
 
       if( $this->noindex )
@@ -260,17 +260,44 @@ class Meta extends CApplicationComponent
    * Удаление переменных моделей в строке метатегов
    *
    * @param string $string
+   * @param bool $customHtmlEncode
    *
    * @return string
    */
-  private function clear($string)
+  private function clear($string, $customHtmlEncode = false)
   {
     $string = $this->replaceVariables($string);
     $string = preg_replace(self::VARIABLE_PATTERN, '', $string);
     $string = $this->metaTagCommand->exec($string);
+    if( $customHtmlEncode )
+      $string = $this->customEncode($string);
     $string = preg_replace('/\s+/', ' ', $string);
 
     return trim($string);
+  }
+
+  private function customEncode($string)
+  {
+    if( preg_match_all('/<do_not_encode>(.*)<\/do_not_encode>/U', $string, $matches) )
+    {
+      $tempString = $string;
+      $expressions = [];
+      foreach($matches[0] as $index => $expression)
+      {
+        $key = '__key'.$index;
+        $tempString = strtr($tempString, [$expression => $key]);
+        $expressions[$key] = $matches[1][$index];
+      }
+
+      $tempString = CHtml::encode($tempString);
+      $tempString = strtr($tempString, $expressions);
+
+      return $tempString;
+    }
+    else
+    {
+      return CHtml::encode($string);
+    }
   }
 
   /**

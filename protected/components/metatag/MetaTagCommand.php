@@ -7,7 +7,7 @@
  */
 class MetaTagCommand
 {
-  const COMMAND_PATTERN = "/(ucfirst|lcfirst|upper|lower|wrap|implode|unique)+\([^\)]*\)/";
+  const COMMAND_PATTERN = "/(ucfirst|lcfirst|upper|lower|wrap|implode|unique|noencode)+\([^\)]*\)/";
 
   const COMMAND_ARGS = "/([a-z]+)\((.+)\)/";
 
@@ -94,6 +94,10 @@ class MetaTagCommand
       case 'lcfirst':
         return Utils::lcfirst($parameter);
         break;
+
+      case 'noencode':
+        return '<do_not_encode>'.$parameter.'</do_not_encode>';
+       break;
 
       default:
         return $parameter;

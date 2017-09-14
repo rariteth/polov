@@ -5,11 +5,8 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.behaviors
- *
  * Поведение для работы с похожими и рекомендованными товарами
- *
  * Пример:
- *
  *  public function behaviors()
  *  {
  *    return array(
@@ -21,7 +18,6 @@
  *    ...
  *    );
  *  }
- *
  * @property Product $owner
  */
 class RelatedProductsBehavior extends AssociationBehavior
@@ -86,11 +82,108 @@ class RelatedProductsBehavior extends AssociationBehavior
     return $this->getProductList($criteria)->getDataProvider();
   }
 
+  public function elasticSimilarProducts()
+  {
+    $elastic = new \argilla\elasticSearch\ElasticSearchProduct();
+    $query = [];
+    $query['bool']['must'][] = ['term' => ['assignment.section_id' => $this->owner->section->id]];
+    $query['bool']['must'][] = ['terms' => ['dump' => [1, 2]]];
+
+    if( isset($this->owner->type) )
+      $query['bool']['must'][]['term'] = ['assignment.type_id' => $this->owner->type->id];
+
+    if( isset($this->owner->district) )
+      $this->setMust($query, 'district_id', $this->owner->district->id, 4);
+
+    if( isset($this->owner->region) )
+      $this->setMust($query, 'region_id', $this->owner->region->id, 3);
+
+    $percent = PriceHelper::calcPercent($this->owner->getPrice(), 15);
+
+    $query['bool']['should'][]['constant_score'] = [
+      'query' => ['range' => ['price' => ['gte' => $this->owner->getPrice() - $percent, 'lte' => $this->owner->getPrice() + $percent]]],
+      'boost' => 2
+    ];
+
+    if( isset($this->owner->volume) )
+      $this->setMust($query, 'volume_id', $this->owner->volume->id, 1.5);
+
+    if( isset($this->owner->country) )
+      $this->setMust($query, 'country_id', $this->owner->country->id, 1.4);
+
+    if( isset($this->owner->category) )
+      $this->setMust($query, 'category_id', $this->owner->category->id, 1.2);
+
+    $paramBoostList = [
+      17 => 2,
+      15 => 1.3,
+      3 => 1.1,
+      7 => 1,
+      10 => 0.9,
+      12 => 0.8,
+      13 => 0.7,
+      5 => 0.6,
+      6 => 0.5
+    ];
+
+    $daoParameter = new DaoParameter();
+    $parameters = $daoParameter->getParametersByAttributes(['product_id' => $this->owner->id]);
+
+    $groupedParameters = [];
+    foreach($parameters as $parameter)
+    {
+      if( !isset($paramBoostList[intval($parameter['param_id'])]) )
+        continue;
+
+      $groupedParameters[$parameter['param_id']][$parameter['variant_id']] = $parameter['variant_id'];
+    }
+
+    foreach($groupedParameters as $key => $values)
+    {
+      $this->setMust($query, $key, $values, Arr::get($paramBoostList, $key));
+    }
+
+    $productIdList = $elastic->getSimilar($query);
+
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $productIdList);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
+
+    return $this->getProductList($criteria)->getDataProvider();
+  }
+
+  private function setMust(&$query, $key, $value, $boost = 1)
+  {
+    if( is_array($value) )
+    {
+      foreach($value as $val)
+      {
+        if( is_null($val) )
+          continue;
+
+        $query['bool']['should'][]['constant_score'] = [
+          'boost' => $boost,
+          'query' => ['match' => [$key => $val]]
+        ];
+      }
+      /*      $query['bool']['should'][]['constant_score'] = [
+          'boost' => $boost,
+          'query' => ['terms' => [$key => array_keys($value)]]
+        ];*/
+    }
+    else
+    {
+      $query['bool']['should'][]['constant_score'] = [
+        'boost' => $boost,
+        'query' => ['match' => [$key => $value]]
+      ];
+    }
+  }
+
   /**
    * @param CDbCriteria $criteria
    *
    * @return ProductList
-   *
    */
   private function getProductList(CDbCriteria $criteria)
   {
@@ -120,7 +213,6 @@ class RelatedProductsBehavior extends AssociationBehavior
     }
     catch(CException $exception)
     {
-
     }
 
     return $relatedProducts;

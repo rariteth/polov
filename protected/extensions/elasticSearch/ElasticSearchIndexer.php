@@ -31,7 +31,7 @@ class ElasticSearchIndexer
    */
   private $daoFacet;
 
-  private $alias = 'facet';
+  private $alias = 'facet_test';
 
   private $indexPrefix = 'facet_';
 

@@ -163,7 +163,8 @@ class ProductController extends FController
 
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->getSimilarProducts(12, 't.amount_main DESC, t.amount_other DESC'),
+      'similarDataProvider' => $productModel->elasticSimilarProducts()
+        //$productModel->getSimilarProducts(12, 't.amount_main DESC, t.amount_other DESC'),
       //'relatedDataProvider' => $productModel->getRelatedProducts(5),
     );
 

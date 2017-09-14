@@ -29,9 +29,23 @@ product-price-prototype() {
   }
 
   .old-price {
-    font-size: 1.3rem;
+    font-size: 1.6rem;
+    font-weight: $light;
+    color: #9b9b9b;
     line-height: 1.2;
-    margin-bottom: 3px;
+
+    &:after {
+      content: '/';
+      display: inline;
+    }
+
+    + .group .price {
+      padding-left: 6px;
+    }
+
+    @media $small-handheld {
+      display: none;
+    }
   }
 
   .price {

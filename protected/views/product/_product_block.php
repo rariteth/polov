@@ -66,13 +66,15 @@
   </div>
 
   <div class="product--price">
+    <?php /*
     <div class="product-price--label">
       Цена
     </div>
+    */ ?>
+    <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+      <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
+    <?php } ?>
     <div class="group">
-      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-        <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
-      <?php } ?>
       <div class="price"><?php echo PriceHelper::price($data->getPrice(), null)?></div>
     </div>
     <div class="product-price--currency">

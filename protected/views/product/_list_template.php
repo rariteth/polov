@@ -6,7 +6,6 @@
  * @var Banner[] $banners
  */
 ?>
-
 <?php if( $menu = $this->getMenuBuilder()->getMenuFromCurrentUrl() ) {?>
   <div class="catalogue-tags">
     <?php foreach($menu as $item) {?>

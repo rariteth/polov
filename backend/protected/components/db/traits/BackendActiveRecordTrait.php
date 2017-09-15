@@ -42,9 +42,9 @@ trait BackendActiveRecordTrait
 
   public function relations()
   {
-    return array(
+    return array_merge(parent::relations(), [
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="'.get_class($this).'"'),
-    );
+    ]);
   }
 
   public function attributeLabels()

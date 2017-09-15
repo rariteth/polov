@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.models.menu.facade.MenuElement');
+Yii::import('backend.modules.menu.modules.urlMenu.models.UrlMenu');
 
 class BaseMenuBuilder
 {
@@ -45,6 +46,36 @@ class BaseMenuBuilder
 
     $menu = Menu::model()->getMenu($sysname);
 
+    $this->setCache($key, $menu);
+
+    return $menu;
+  }
+
+  /**
+   * @return MenuElement[]
+   */
+  public function getMenuFromCurrentUrl()
+  {
+    if( Yii::app()->request instanceof FilterHttpRequest )
+      $url = Yii::app()->request->getCurrentFilterUrl();
+    else
+      $url = Yii::app()->controller->getCurrentUrl();
+
+    $key = __METHOD__.$url;
+
+    if( $this->cacheExists($key) )
+      return $this->getCache($key);
+
+    $menu = [];
+
+    $urlMenuList = UrlMenu::model()->findAllByAttributes(['visible' => 1]);
+    foreach($urlMenuList as $urlMenu)
+    {
+      if( Utils::urlCompare($url, $urlMenu->pattern, $urlMenu->regular_expression) )
+      {
+        $menu = $urlMenu->createMenu();
+      }
+    }
     $this->setCache($key, $menu);
 
     return $menu;

@@ -441,6 +441,29 @@ class Utils
     return CacheDependency::getInstance()->getDependency();
   }
 
+  /**
+   * Сравнивает на совпадения url или соответствие регулярному выражению
+   * @param $url
+   * @param $urlPattern
+   * @param bool|false $regularExpression
+   *
+   * @return bool
+   */
+  public static function urlCompare($url, $urlPattern, $regularExpression = false)
+  {
+    if( !$regularExpression && $urlPattern == $url )
+    {
+      return true;
+    }
+    else if( @preg_match('/'.str_replace('/', '\/', $urlPattern).'/', $url)  )
+    {
+      return true;
+    }
+
+    return false;
+  }
+
+
   private static function getInitializationVector()
   {
     $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';

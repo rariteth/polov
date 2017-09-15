@@ -84,14 +84,8 @@ class CanonicalUrlManager
 
     foreach($canonicalExceptions as $canonical)
     {
-      if( !$canonical->regular_expression && $canonical->url_mask == $url )
-      {
+      if( Utils::urlCompare($url, $canonical->url_mask, $canonical->regular_expression) )
         return $canonical;
-      }
-      else if( @preg_match('/'.str_replace('/', '\/', $canonical->url_mask).'/', $url)  )
-      {
-        return $canonical;
-      }
     }
 
     return null;

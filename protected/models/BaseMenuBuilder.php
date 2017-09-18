@@ -61,11 +61,6 @@ class BaseMenuBuilder
     else
       $url = Yii::app()->controller->getCurrentUrl();
 
-    $key = __METHOD__.$url;
-
-    if( $this->cacheExists($key) )
-      return $this->getCache($key);
-
     $menu = [];
 
     $urlMenuList = UrlMenu::model()->findAllByAttributes(['visible' => 1]);
@@ -76,7 +71,6 @@ class BaseMenuBuilder
         $menu = $urlMenu->createMenu();
       }
     }
-    $this->setCache($key, $menu);
 
     return $menu;
   }

@@ -69,6 +69,7 @@ class ProductListFactory
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionId);
+    $criteria->compare('t.amount_main', '>0');
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
     $criteria->limit = $limit;
     $criteria->compare('t.recommendable', 1);

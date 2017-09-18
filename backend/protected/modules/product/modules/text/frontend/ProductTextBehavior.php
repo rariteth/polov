@@ -87,15 +87,8 @@ class ProductTextBehavior extends SBehavior
 
     foreach($this->listTexts as $text)
     {
-      if( $text->regular_expression )
-      {
-        if( @preg_match('/'.str_replace('/', '\/', $text->url).'/', $url) )
-          return $text;
-      }
-      else if( $text->url == $url )
-      {
+      if( Utils::urlCompare($url, $text->url, $text->regular_expression) )
         return $text;
-      }
     }
 
     return null;

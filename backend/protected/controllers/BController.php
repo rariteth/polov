@@ -437,7 +437,7 @@ abstract class BController extends CController
    * Проверям наличие в контроллере методов, чтобы сохранить данные из post
    *
    * @param array $unsavedKeys
-   * @param BActiveRecord $primaryModel
+   * @param CActiveRecord|BackendActiveRecordTrait $primaryModel
    *
    * @return bool
    */
@@ -445,18 +445,39 @@ abstract class BController extends CController
   {
     foreach($unsavedKeys as $key)
     {
+      $notBreakTransaction = true;
+
       $method = 'save'.$key;
       $data = Yii::app()->request->getPost($key);
 
-      if( empty($data) || !is_array($data) || !in_array($key, $this->getModelsAllowedForSave()) )
+      if( empty($data) || !is_array($data) )
         continue;
 
-      if( method_exists($this, $method) )
-        $result = call_user_func_array(array($this, $method), array($data, $primaryModel));
+      if( in_array($key, $this->getModelsAllowedForSave()) )
+      {
+        if( method_exists($this, $method) )
+        {
+          $notBreakTransaction = call_user_func_array(array($this, $method), array($data, $primaryModel));
+        }
+        else
+        {
+          $notBreakTransaction = $primaryModel->saveRelatedModels(array_search($key, $this->getModelsAllowedForSave()), $data);
+        }
+      }
       else
-        $result = $primaryModel->saveRelatedModels(array_search($key, $this->getModelsAllowedForSave()), $data);
+      {
+        $relations = $primaryModel->relations();
+        foreach($relations as $relationName => $relationData)
+        {
+          $relationModelName = Arr::get($relationData, 1);
+          if( $relationModelName == $key)
+          {
+            $notBreakTransaction = $primaryModel->saveRelatedModels($relationName, $data);
+          }
+        }
+      }
 
-      if( !$result )
+      if( !$notBreakTransaction )
         return false;
     }
 

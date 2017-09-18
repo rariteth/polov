@@ -14,7 +14,7 @@ class MenuElementList
 
   private $itemsList;
 
-  public function __construct(MenuItem $item)
+  public function __construct(IMenuItem $item)
   {
     $this->item = $item;
   }

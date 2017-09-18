@@ -16,7 +16,7 @@ class MenuElement implements ArrayAccess
 
   private $itemsList;
 
-  public function __construct(MenuItem $item)
+  public function __construct(IMenuItem $item)
   {
     $this->item = $item;
     $this->itemsList = new MenuElementList($item);

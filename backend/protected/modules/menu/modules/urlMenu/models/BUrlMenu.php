@@ -23,8 +23,12 @@ class BUrlMenu extends UrlMenu
 
   public function attributeLabels()
   {
-    return array_merge(parent::attributeLabels(), [
-      'items' => 'Меню'
-    ]);
+    return [
+      'items' => 'Меню',
+      'pattern' => 'url/регулярка',
+      'name' => 'Название',
+      'regular_expression' => 'Регулягное выражение',
+      'visible' => 'Видимость'
+    ];
   }
 }

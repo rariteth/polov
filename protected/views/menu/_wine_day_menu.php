@@ -7,7 +7,7 @@
 
 <?php if( $this->beginCache('menu/wine_of_day'.$sectionId, ['dependency' => CacheDependency::getInstance()->getFilterDependency()]) ) { ?>
 
-  <?php $dataProvider = ProductListFactory::getInstance()->createWineOfDataDataProvider(2, $sectionId)->getRandomDataProvider() ?>
+  <?php $dataProvider = ProductListFactory::getInstance()->createWineOfDataDataProvider(5, $sectionId)->getRandomDataProvider() ?>
   <?php if( $dataProvider->totalItemCount > 0 ) { ?>
     <li class="menu--column menu-slider-column">
       <div class="menu-slider-column--caption"><?php echo Utils::ucfirst(Arr::reset($dataProvider->getData())->section->name)?><br> со срочной доставкой</div>

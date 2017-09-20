@@ -15,21 +15,15 @@ Yii::import('frontend.share.components.dao.DaoParameter');
 
 class ElasticSearchSimilarProduct
 {
-  public function getSimilar()
-  {
-    $elastic = new ElasticSearchProduct();
-    $productIdList = $elastic->getSimilar($this->getQuery());
-
-    return $productIdList;
-  }
+  public $index = 'similar';
 
   public function getSimilarForProduct(Product $product)
   {
     $elastic = new ElasticSearchProduct();
+    $elastic->index = $this->index;
 
     $query = [];
-    $this->setMust($query, 'assignment.section_id', $product->section->id);
-    $this->setMust($query, 'dump', [1, 2]);
+    $this->setMust($query, 'dump', ["1", "2"]);
 
     $this->fillQuery($query, 1, $product);
 
@@ -53,18 +47,6 @@ class ElasticSearchSimilarProduct
     }
 
     return $attributes;
-  }
-
-  private function setMust(&$query, $field, $value)
-  {
-    if( is_array($value) )
-    {
-      $query['bool']['must'][] = ['terms' => [$field => $value]];
-    }
-    else
-    {
-      $query['bool']['must'][] = ['term' => [$field => $value]];
-    }
   }
 
   /**
@@ -100,14 +82,15 @@ class ElasticSearchSimilarProduct
 
     foreach($similarAttributes as $item)
     {
+      $conditionType = $item['condition_type'];
       $field = $item['parameter'];
-      $boost = $item['boost'];
+      $boost = floatval($item['boost']);
       switch($item['field_type'])
       {
         case 'assignment':
           if( isset($product->assignment) )
           {
-            $this->setShould($query, $field, $product->assignment->{$field}, $boost);
+            $this->setCondition($query, $field, $product->assignment->{$field}, $boost, $conditionType);
           }
           break;
 
@@ -122,7 +105,7 @@ class ElasticSearchSimilarProduct
             }
             else
             {
-              $this->setShould($query, $field, $product->{$field}, $boost);
+              $this->setCondition($query, $field, $product->{$field}, $boost, $conditionType);
             }
           }
           break;
@@ -132,11 +115,31 @@ class ElasticSearchSimilarProduct
           {
             foreach($variantList[$field] as $value)
             {
-              $this->setShould($query, $field, $value, $boost);
+              $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
           break;
       }
+    }
+  }
+
+  public function setCondition(&$query, $key, $value, $boost = 1, $conditionType)
+  {
+    if( $conditionType == "must" )
+      $this->setMust($query, $key, $value);
+    else
+      $this->setShould($query, $key, $value, $boost);
+  }
+
+  private function setMust(&$query, $field, $value)
+  {
+    if( is_array($value) )
+    {
+      $query['bool']['must'][] = ['terms' => [$field => $value]];
+    }
+    else
+    {
+      $query['bool']['must'][] = ['term' => [$field => $value]];
     }
   }
 
@@ -167,7 +170,7 @@ class ElasticSearchSimilarProduct
     {
       $query['bool']['should'][]['constant_score'] = [
         'boost' => $boost,
-        'query' => ['match' => [$key => $value]]
+        'query' => ['match' => [$key => intval($value)]]
       ];
     }
   }

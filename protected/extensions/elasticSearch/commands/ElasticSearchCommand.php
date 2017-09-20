@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 use argilla\elasticSearch\ElasticSearchIndexer;
+Yii::import('frontend.share.components.dao.DaoFacet');
 
 class ElasticSearchCommand extends LoggingCommand
 {
@@ -13,9 +14,28 @@ class ElasticSearchCommand extends LoggingCommand
   {
     $indexer = new ElasticSearchIndexer(1000);
     $this->logger->startTimer('index');
-   // $indexer->indexProducts();
+
+    $daoFacet = new DaoFacet();
+    $attributes = $daoFacet->getParametersByAttributes(['visible' => 1]);
+    $indexer->setIndexAttributes($attributes);
+
     $indexer->reindex();
 
-    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци завершена');
+    $this->logger->log($this->logger->finishTimer('index'), 'Индексаци фачетов завершена');
+  }
+
+  public function actionIndexSimilar()
+  {
+    $indexer = new ElasticSearchIndexer(1000);
+    $indexer->alias = 'similar';
+    $this->logger->startTimer('indexSimilar');
+
+    $similarProduct = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
+    $attributes = $similarProduct->getAllSimilarAttributes();
+    $indexer->setIndexAttributes($attributes);
+
+    $indexer->reindex();
+
+    $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци похожих продуктов завершена');
   }
 }

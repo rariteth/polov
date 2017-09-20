@@ -23,7 +23,7 @@ class ElasticSearchSimilarProduct
     $elastic->index = $this->index;
 
     $query = [];
-    $this->setMust($query, 'dump', ["1", "2"]);
+    $this->setMust($query, 'dump', ['1', '2']);
 
     $this->fillQuery($query, 1, $product);
 
@@ -31,7 +31,6 @@ class ElasticSearchSimilarProduct
 
     return $productIdList;
   }
-
 
   public function getAllSimilarAttributes()
   {
@@ -45,6 +44,12 @@ class ElasticSearchSimilarProduct
         'parameter' => $item['parameter']
       ];
     }
+
+    $attributes['dump'] = [
+      'field_type' => 'product',
+      'data_type' => 'integer',
+      'parameter' => 'dump'
+    ];
 
     return $attributes;
   }
@@ -92,7 +97,7 @@ class ElasticSearchSimilarProduct
           {
             $this->setCondition($query, $field, $product->assignment->{$field}, $boost, $conditionType);
           }
-          break;
+        break;
 
         case 'product':
           if( isset($product->{$field}) )
@@ -108,7 +113,7 @@ class ElasticSearchSimilarProduct
               $this->setCondition($query, $field, $product->{$field}, $boost, $conditionType);
             }
           }
-          break;
+        break;
 
         case 'parameter':
           if( isset($variantList[$field]) )
@@ -118,7 +123,7 @@ class ElasticSearchSimilarProduct
               $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
-          break;
+        break;
       }
     }
   }
@@ -170,7 +175,7 @@ class ElasticSearchSimilarProduct
     {
       $query['bool']['should'][]['constant_score'] = [
         'boost' => $boost,
-        'query' => ['match' => [$key => intval($value)]]
+        'query' => ['match' => [$key => $value]]
       ];
     }
   }

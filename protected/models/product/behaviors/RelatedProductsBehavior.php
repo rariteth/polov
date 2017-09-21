@@ -99,6 +99,7 @@ class RelatedProductsBehavior extends AssociationBehavior
       $criteria = new CDbCriteria();
       $criteria->addInCondition('t.id', $productIdList);
       $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
+      $criteria->limit = 12;
 
       $tabs->createTabByCriteria($similar->tab_name, $criteria);
     }

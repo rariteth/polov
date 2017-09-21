@@ -15,17 +15,16 @@ Yii::import('frontend.share.components.dao.DaoParameter');
 
 class ElasticSearchSimilarProduct
 {
-  public $index = 'similar';
+  public $index = 'similar_test';
 
-  public function getSimilarForProduct(Product $product)
+  public function getSimilarForProduct(Product $product, $similarId)
   {
     $elastic = new ElasticSearchProduct();
     $elastic->index = $this->index;
 
     $query = [];
     $this->setMust($query, 'dump', ['1', '2']);
-
-    $this->fillQuery($query, 1, $product);
+    $this->fillQuery($query, $similarId, $product);
 
     $productIdList = $elastic->getSimilar($query);
 

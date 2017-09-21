@@ -83,6 +83,8 @@ class ProductModule extends BModule
 
       'backend.modules.product.components.sync.export.*',
       'backend.modules.product.components.sync.import.*',
+
+      'backend.modules.product.modules.elastic.models.*'
     );
   }
 }

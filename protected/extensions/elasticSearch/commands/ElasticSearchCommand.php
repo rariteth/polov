@@ -27,7 +27,7 @@ class ElasticSearchCommand extends LoggingCommand
   public function actionIndexSimilar()
   {
     $indexer = new ElasticSearchIndexer(1000);
-    $indexer->alias = 'similar';
+    $indexer->alias = 'similar_test';
     $this->logger->startTimer('indexSimilar');
 
     $similarProduct = new \argilla\elasticSearch\ElasticSearchSimilarProduct();

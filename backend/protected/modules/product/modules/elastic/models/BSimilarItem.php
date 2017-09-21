@@ -26,4 +26,9 @@ class BSimilarItem extends SimilarItem
       'order' => 'IF(condition_type="should", 1, 0), boost DESC'
     ];
   }
+
+  protected function getSearchParams()
+  {
+    return ['pagination' => false];
+  }
 }

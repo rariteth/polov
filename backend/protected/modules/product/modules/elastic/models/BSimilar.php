@@ -10,4 +10,19 @@ Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
 class BSimilar extends Similar
 {
   use BackendActiveRecordTrait;
+
+  public function rules()
+  {
+    return [
+      ['name, tab_name', 'length', 'max' => 255],
+      ['position', 'numerical'],
+    ];
+  }
+
+  public function attributeLabels()
+  {
+    return array_merge(parent::attributeLabels(), [
+      'tab_name' => 'Название вкладки'
+    ]);
+  }
 }

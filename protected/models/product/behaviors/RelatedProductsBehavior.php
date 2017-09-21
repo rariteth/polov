@@ -82,16 +82,28 @@ class RelatedProductsBehavior extends AssociationBehavior
     return $this->getProductList($criteria)->getDataProvider();
   }
 
-  public function elasticSimilarProducts()
+  public function getElasticSimilarTabs()
   {
-    $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
-    $productIdList = $elastic->getSimilarForProduct($this->owner);
+    /**
+     * @var Similar[] $similarList
+     */
+    Yii::import('backend.modules.product.modules.elastic.models.Similar');
+    if( !($similarList = $this->owner->section->getAssociationForMe('Similar')->getModels()) )
+      return null;
 
-    $criteria = new CDbCriteria();
-    $criteria->addInCondition('t.id', $productIdList);
-    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
+    $tabs = new Showcase(new CDbCriteria());
+    foreach($similarList as $similar)
+    {
+      $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
+      $productIdList = $elastic->getSimilarForProduct($this->owner, $similar->id);
+      $criteria = new CDbCriteria();
+      $criteria->addInCondition('t.id', $productIdList);
+      $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
 
-    return $this->getProductList($criteria)->getDataProvider();
+      $tabs->createTabByCriteria($similar->tab_name, $criteria);
+    }
+
+    return $tabs;
   }
 
   /**

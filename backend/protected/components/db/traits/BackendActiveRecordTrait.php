@@ -47,62 +47,6 @@ trait BackendActiveRecordTrait
     ]);
   }
 
-  public function attributeLabels()
-  {
-    return CMap::mergeArray(parent::attributeLabels(), [
-      'id' => '#',
-      'section_id' => 'Раздел',
-      'category_id' => 'Категория',
-      'type_id' => 'Тип',
-      'collection_id' => 'Коллекция',
-      'country_id' => 'Страна',
-      'year_id' => 'Год',
-      'position' => 'Позиция',
-      'url' => 'Url',
-      'reference' => 'Ссылка',
-      'date' => 'Дата',
-      'notice' => 'Анонс',
-      'name' => 'Заголовок',
-      'articul' => 'Артикул',
-      'content' => 'Полный текст',
-      'img' => 'Изображение',
-      'upload' => 'Изображения',
-      'template' => 'Шаблон',
-      'visible' => 'Вид',
-      'main' => 'На главной',
-      'novelty' => 'Новинка',
-      'discount' => 'Скидка',
-      'delivery' => 'Доставка',
-      'dump' => 'Наличие',
-      'siblings' => 'Соседи',
-      'children' => 'Потомки',
-      'menu' => 'В меню',
-      'sitemap' => 'На карту сайта',
-      'tag' => 'Теги',
-      'price' => 'Цена',
-      'price_old' => 'Старая цена',
-      'key' => 'Ключ',
-      'location' => 'Расположение',
-      'group' => 'Группа',
-      'date_from' => 'Дата с...',
-      'date_to' => 'по ...',
-      'comment' => 'Комментарий',
-      'sum' => 'Сумма',
-      'email' => 'E-mail',
-      'phone' => 'Телефон',
-      'address' => 'Адрес',
-      'date_create' => 'Дата создания',
-      'status' => 'Статус',
-      'subject' => 'Тема',
-      'message' => 'Сообщение',
-      'password' => 'Пароль',
-      'type' => 'Тип',
-      'sysname' => 'Системное имя',
-      'model' => 'Модель',
-      'attribute' => 'Атрибут'
-    ]);
-  }
-
   /**
    * @return string
    */

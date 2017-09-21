@@ -4,63 +4,94 @@ namespace argilla\catalog\repository;
 use argilla\catalog\dto\Category;
 use argilla\catalog\dto\Country;
 use argilla\catalog\dto\Product;
-use argilla\catalog\dto\ProductAssignment;
-use argilla\catalog\dto\ProductAvailable;
-use argilla\catalog\dto\ProductContent;
 use argilla\catalog\dto\Section;
 use argilla\catalog\dto\Type;
 use argilla\catalog\dto\Year;
 use CDbConnection;
+use ElisDN\Hydrator\Hydrator;
 
 class ProductRepository
 {
   /** @var  \CDbConnection */
-  protected $db;
+  private $db;
 
-  /** @var int */
-  protected $pageSize = 200;
+  /** @var Hydrator  */
+  private $hydrator;
+
+  /** @var int Количество записей используемое в итераторе */
+  private $iterationSize;
 
   /**
    * ProductRepository constructor.
    *
    * @param \CDbConnection $db
+   * @param int $iterationSize
    */
-  public function __construct(\CDbConnection $db)
+  public function __construct(\CDbConnection $db, $iterationSize = 500)
   {
     $this->db = $db;
+    $this->iterationSize = $iterationSize;
+    $this->hydrator = new Hydrator();
   }
-
-  public function findProducts()
+  
+  /**
+   * @param array $query
+   *
+   * @return \Generator | Product[]
+   */
+  public function findProducts($query = [])
   {
-    return $this->findProductsByCondition();
-  }
-
-  public function findProductsByCondition($conditions = null, $params = [])
-  {
-    $dataProvider = new \CSqlDataProvider($this->findCommand('{{product}}', $conditions, $params), [
-      'totalItemCount' => $this->findCommand('{{product}}', $conditions, $params)->select('COUNT(*)')->queryScalar(),
+    $dataProvider = new \CSqlDataProvider($this->find('{{product}} as product', $query), [
+      'totalItemCount' => $this->find('{{product}} as product', $query)->select('COUNT(*)')->queryScalar(),
       'pagination' => [
-        'pageSize' => $this->pageSize,
+        'pageSize' => $this->iterationSize,
       ],
     ]);
-    $currentPage = null;
-    $assignments = [];
 
-    $iterator = new \CDataProviderIterator($dataProvider, $this->pageSize);
-    foreach($iterator as $row)
-    {
-      if( $iterator->dataProvider->pagination->currentPage !== $currentPage) {
+    $currentPage = null;
+    $iterator = new \CDataProviderIterator($dataProvider, $this->iterationSize);
+    foreach ($iterator as $row) {
+      if($iterator->dataProvider->pagination->currentPage !== $currentPage) {
         $currentPage = $iterator->dataProvider->pagination->currentPage;
-        $assignments = $this->fetchProductAssignments(['in', 'a.product_id', $iterator->dataProvider->getKeys(true)]);
-        $assignments = \Arr::index($assignments, 'product_id');
+        $keys = $iterator->dataProvider->getKeys(true);
+        $assignments = $this->fetchAssignments(['where' => ['in', 'a.product_id', $keys]]);
       }
-      yield $this->product($row, isset($assignments[$row['id']]) ? $assignments[$row['id']] : null);
+
+      $assignment = isset($assignments[$row['id']]) ? $assignments[$row['id']] : [];
+
+      yield $this->hydrator->hydrate(Product::class, [
+        'id' => $row['id'],
+        'syncId' => $row['sync_id'],
+        'articul' => $row['articul'],
+        'price' => $row['price'],
+        'position' => $row['position'],
+        'visible' => $row['visible'],
+        'dump' => $row['dump'],
+        'url' => $row['url'],
+        'name' => $row['name'],
+        'nameAlternative' => $row['alt_name'],
+        'notice' => $row['notice'],
+        'content' => $row['content'],
+        'noticeBrand' => $row['notice_brand'],
+        'section' => $assignment['section'] ?: null,
+        'type' => $assignment['type'] ?: null,
+        'category' => $assignment['category'] ?: null,
+        'year' => $assignment['year'] ?: null,
+        'country' => $assignment['country'] ?: null,
+      ]);
     }
   }
-
-  protected function fetchProductAssignments($conditions = null, $params = [])
+  
+  /**
+   * @param array $query
+   *
+   * @return array
+   */
+  protected function fetchAssignments($query = [])
   {
-    $command = $this->findCommand('{{product_assignment}} as a', $conditions, $params)
+    $assignments = [];
+
+    $command = $this->find('{{product_assignment}} as a', $query)
       ->leftJoin('{{product_section}} as section', 'section.id = a.section_id')
       ->leftJoin('{{product_type}} as type', 'type.id = a.type_id')
       ->leftJoin('{{product_category}} as category', 'category.id = a.category_id')
@@ -89,72 +120,63 @@ class ProductRepository
 
         'a.product_id as product_id',
       ]);
-    return $command->queryAll();
-  }
 
-  /**
-   * @param $productRow
-   * @param null $assignmentRow
-   *
-   * @return Product
-   */
-  protected function product($productRow, $assignmentRow = null)
-  {
-    $productContent = new ProductContent(
-      $productRow['url'],
-      $productRow['name'],
-      $productRow['alt_name'],
-      $productRow['notice'],
-      $productRow['content'],
-      $productRow['notice_brand']
-    );
+    foreach ($command->queryAll() as $row) {
 
-    $productAvailable = new ProductAvailable(
-      $productRow['position'],
-      $productRow['visible'],
-      $productRow['dump']
-    );
+      /** @var Section $section */
+      $section = empty($row['section_id']) ? null : $this->hydrator->hydrate(Section::class, [
+        'id' => $row['section_id'],
+        'name' => $row['section_name'],
+        'url' => $row['section_url'],
+      ]);
 
-    return new Product(
-      $productRow['id'],
-      $productRow['sync_id'],
-      $productRow['articul'],
-      $productRow['price'],
-      $productAvailable,
-      $productContent,
-      $assignmentRow ? $this->productAssignment($assignmentRow) : null
-    );
-  }
+      /** @var Type $type */
+      $type = empty($row['type_id']) ? null : $this->hydrator->hydrate(Type::class, [
+        'id' => $row['type_id'],
+        'name' => $row['type_name'],
+        'url' => $row['type_url'],
+      ]);
 
-  /**
-   * @param $row
-   *
-   * @return ProductAssignment
-   */
-  protected function productAssignment($row)
-  {
-    $section = empty($row['section_id']) ? null : new Section($row['section_id'], $row['section_name'], $row['section_url']);
-    $type = empty($row['type_id']) ? null : new Type($row['type_id'], $row['type_name'], $row['type_url']);
-    $category = empty($row['category_id']) ? null : new Category($row['category_id'], $row['category_name'], $row['category_url']);
-    $country = empty($row['country_id']) ? null : new Country($row['country_id'], $row['country_name'], $row['country_url']);
-    $year = empty($row['year_id']) ? null : new Year($row['year_id'], $row['year_name'], $row['year_url']);
-    return new ProductAssignment($section, $type, $category, $country, $year);
+      /** @var Category $category */
+      $category = empty($row['category_id']) ? null : $this->hydrator->hydrate(Category::class, [
+        'id' => $row['category_id'],
+        'name' => $row['category_name'],
+        'url' => $row['category_url'],
+      ]);
+
+      /** @var Year $year */
+      $year = empty($row['year_id']) ? null : $this->hydrator->hydrate(Year::class, [
+        'id' => $row['year_id'],
+        'name' => $row['year_name'],
+        'url' => $row['year_url'],
+      ]);
+
+      /** @var Country $country */
+      $country = empty($row['country_id']) ? null : $this->hydrator->hydrate(Country::class, [
+        'id' => $row['country_id'],
+        'name' => $row['country_name'],
+        'url' => $row['country_url'],
+      ]);
+
+      $assignments[$row['product_id']] = [
+        'section' => $section,
+        'type' => $type,
+        'category' => $category,
+        'year' => $year,
+        'country' => $country,
+      ];
+    }
+    return $assignments;
   }
 
   /**
    * @param $table
-   * @param null $conditions
-   * @param array $params
+   * @param array $query
    *
    * @return \CDbCommand
    */
-  protected function findCommand($table, $conditions = null, $params = [])
+  protected function find($table, $query = [])
   {
-    $command = $this->db->createCommand();
-    $command->from($table);
-    if($conditions !== null) {
-      $command->andWhere($conditions, $params);
-    }
-    return $command;
+    return new \CDbCommand($this->db, array_merge(['from' => $table], $query));
   }
 }

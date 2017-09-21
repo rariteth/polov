@@ -14,18 +14,4 @@ class Category
 
   /** @var  string */
   public $url;
-
-  /**
-   * Category constructor.
-   *
-   * @param $id
-   * @param $name
-   * @param $url
-   */
-  public function __construct($id, $name, $url)
-  {
-    $this->id = (int)$id;
-    $this->name = $name;
-    $this->url = $url;
-  }
 }

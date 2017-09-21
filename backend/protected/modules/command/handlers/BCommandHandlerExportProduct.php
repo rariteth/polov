@@ -11,19 +11,19 @@ class BCommandHandlerExportProduct implements BCommandHandlerInterface
     'articul' => 'Артикул',
     'price' => 'Цена',
 
-    'assignment.section.name' => 'Раздел',
-    'assignment.type.name' => 'Тип',
-    'assignment.category.name' => 'Производитель',
-    'assignment.country.name' => 'Страна',
-    'assignment.year.name' => 'Год',
+    'section.name' => 'Раздел',
+    'type.name' => 'Тип',
+    'category.name' => 'Производитель',
+    'country.name' => 'Страна',
+    'year.name' => 'Год',
 
-    'available.visible' => 'Видимость',
-    'available.dump' => 'Наличие',
-    'available.position' => 'Позиция',
+    'visible' => 'Видимость',
+    'dump' => 'Наличие',
+    'position' => 'Позиция',
 
-    'content.url' => 'url',
-    'content.name' => 'Заголовок',
-    'content.nameAlternative' => 'Альтернативный заголовок',
+    'url' => 'url',
+    'name' => 'Заголовок',
+    'nameAlternative' => 'Альтернативный заголовок',
   ];
 
   public function handle(BCommand $command, $params = [])

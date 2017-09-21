@@ -14,18 +14,4 @@ class Year
 
   /** @var  string */
   public $url;
-
-  /**
-   * Year constructor.
-   *
-   * @param $id
-   * @param $name
-   * @param $url
-   */
-  public function __construct($id, $name, $url)
-  {
-    $this->id = (int)$id;
-    $this->name = $name;
-    $this->url = $url;
-  }
 }

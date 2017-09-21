@@ -44,7 +44,7 @@ class BFacetParameter extends FacetParameter
   {
     return [
       ['field_type, data_type, filter_type', 'required'],
-      ['parameter, alias', 'length', 'max' => 255],
+      ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type', 'length', 'max' => 10],
       ['visible', 'numerical', 'integerOnly' => true]
     ];

@@ -5,11 +5,8 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.behaviors
- *
  * Поведение для работы с похожими и рекомендованными товарами
- *
  * Пример:
- *
  *  public function behaviors()
  *  {
  *    return array(
@@ -21,7 +18,6 @@
  *    ...
  *    );
  *  }
- *
  * @property Product $owner
  */
 class RelatedProductsBehavior extends AssociationBehavior
@@ -86,11 +82,22 @@ class RelatedProductsBehavior extends AssociationBehavior
     return $this->getProductList($criteria)->getDataProvider();
   }
 
+  public function elasticSimilarProducts()
+  {
+    $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
+    $productIdList = $elastic->getSimilarForProduct($this->owner);
+
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $productIdList);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
+
+    return $this->getProductList($criteria)->getDataProvider();
+  }
+
   /**
    * @param CDbCriteria $criteria
    *
    * @return ProductList
-   *
    */
   private function getProductList(CDbCriteria $criteria)
   {
@@ -120,7 +127,6 @@ class RelatedProductsBehavior extends AssociationBehavior
     }
     catch(CException $exception)
     {
-
     }
 
     return $relatedProducts;

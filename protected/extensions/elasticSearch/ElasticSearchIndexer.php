@@ -11,7 +11,7 @@ use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use Yii, Exception, CDbCriteria;
-use DaoFacet, DaoAssignment, Arr, ProcessManager, Buffer;
+use DaoAssignment, Arr, ProcessManager, Buffer;
 
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.share.components.ProcessManager');
@@ -19,6 +19,8 @@ Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 class ElasticSearchIndexer
 {
+  public $alias = 'facet';
+
   private $chunkSize;
 
   /**
@@ -26,12 +28,6 @@ class ElasticSearchIndexer
    */
   private $client;
 
-  /**
-   * @var DaoFacet
-   */
-  private $daoFacet;
-
-  private $alias = 'facet';
 
   private $indexPrefix = 'facet_';
 
@@ -42,12 +38,18 @@ class ElasticSearchIndexer
    */
   private $pm;
 
+  protected $indexAttributes;
+
   public function __construct($chunkSize = 1000)
   {
     $this->chunkSize = $chunkSize;
     $this->client = new Connection();
-    $this->daoFacet = new DaoFacet();
     $this->pm = new ProcessManager('ESIndexer');
+  }
+
+  public function setIndexAttributes(array $indexAttributes)
+  {
+    $this->indexAttributes = $indexAttributes;
   }
 
   public function reindex()
@@ -76,6 +78,11 @@ class ElasticSearchIndexer
     }
   }
 
+  protected function getIndexAttributes()
+  {
+    return $this->indexAttributes;
+  }
+
   protected function firstIndex($index)
   {
     $this->createMapping($index);
@@ -85,11 +92,9 @@ class ElasticSearchIndexer
 
   protected function createMapping($index)
   {
-    $filterFields = $this->daoFacet->getParametersByAttributes(['visible' => 1], true);
-
     $properties = [];
 
-    foreach($filterFields as $item)
+    foreach($this->getIndexAttributes() as $item)
     {
       $properties[$item['parameter']] = [
         'type' => empty($item['data_type']) ? 'integer' : $item['data_type']
@@ -121,16 +126,14 @@ class ElasticSearchIndexer
       $criteria->addInCondition('id', $productIdList);
 
     $docIterator = new ProductDocumentIterator($criteria);
-    $filterFields = $this->daoFacet->getParametersByAttributes(['visible' => 1], true);
-    $docIterator->setDocumentFields($filterFields);
+    $docIterator->setDocumentFields($this->getIndexAttributes());
     $docIterator->setIndex($index);
     $docIterator->setType($this->type);
 
     $this->pm->onStart($docIterator->totalItemCount);
 
     $buffer = new Buffer($this->chunkSize);
-    $buffer->setOnFullEventHandler(function ($document)
-    {
+    $buffer->setOnFullEventHandler(function ($document) {
       $response = $this->client->multiIndex($document);
     });
 

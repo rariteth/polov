@@ -1,0 +1,29 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2017 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
+
+class BSimilarItem extends SimilarItem
+{
+  use BackendActiveRecordTrait;
+
+  public function rules()
+  {
+    return [
+      ['parent, parameter, field_type, data_type, condition_type', 'required'],
+      ['name', 'length', 'max' => 255],
+      ['boost, visible', 'numerical']
+    ];
+  }
+
+  public function defaultScope()
+  {
+    return [
+      'order' => 'IF(condition_type="should", 1, 0), boost DESC'
+    ];
+  }
+}

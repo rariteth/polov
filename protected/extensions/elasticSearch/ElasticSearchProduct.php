@@ -16,7 +16,7 @@ use DaoFacet, Arr, CDbCriteria, FilterState, CHtml;
 
 class ElasticSearchProduct
 {
-  private $index = 'facet';
+  public $index = 'facet';
 
   private $type = 'products';
 
@@ -62,6 +62,20 @@ class ElasticSearchProduct
     $productIdList = $this->extractProductIdList($result);
 
     return [$amounts, $productIdList, $result->getTotal()];
+  }
+
+  public function getSimilar($query)
+  {
+    $search = new Search($this->index, $this->type);
+    $search->size = 13;
+    $search->stored_fields = [];
+
+    $search->query = $query;
+
+    $result = $this->client->search($search);
+    $productIdList = $this->extractProductIdList($result);
+
+    return $productIdList;
   }
 
   protected function setQuery($search, $criteria)

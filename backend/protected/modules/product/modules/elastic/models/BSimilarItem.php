@@ -16,7 +16,8 @@ class BSimilarItem extends SimilarItem
     return [
       ['parent, parameter, field_type, data_type, condition_type', 'required'],
       ['name', 'length', 'max' => 255],
-      ['boost, visible', 'numerical']
+      ['boost, visible', 'numerical'],
+      ['data_type', 'default', 'value' => 'integer']
     ];
   }
 

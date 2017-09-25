@@ -11,11 +11,20 @@ Yii::import('backend.modules.product.modules.elastic.models.SimilarItem');
  * Class Similar
  * @property integer $id
  * @property string $name
+ * @property string $tab_name
+ * @property integer $position
  */
 class Similar extends SActiveRecord
 {
   public function getItems()
   {
     return SimilarItem::model()->findAllByAttributes(['parent' => $this->id]);
+  }
+
+  public function defaultScope()
+  {
+    return [
+      'order' => 'IF(position=0, 1, 0), position ASC'
+    ];
   }
 }

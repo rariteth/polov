@@ -38,10 +38,14 @@ class BActiveDataProvider extends SActiveDataProvider
   public function __construct($modelClass, $config = array())
   {
     parent::__construct($modelClass, $config);
-    $this->setPagination([
-      'class' => 'BPagination',
-      'pageVar' => $this->getId().'_page',
-      'pageSizeVar' => $this->getId().'_count',
-    ]);
+
+    if( !isset( $config['pagination'] ) || $config['pagination'] !== false )
+    {
+      $this->setPagination([
+        'class' => 'BPagination',
+        'pageVar' => $this->getId().'_page',
+        'pageSizeVar' => $this->getId().'_count',
+      ]);
+    }
   }
 }

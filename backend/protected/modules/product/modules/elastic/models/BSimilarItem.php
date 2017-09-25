@@ -16,7 +16,8 @@ class BSimilarItem extends SimilarItem
     return [
       ['parent, parameter, field_type, data_type, condition_type', 'required'],
       ['name', 'length', 'max' => 255],
-      ['boost, visible', 'numerical']
+      ['boost, visible', 'numerical'],
+      ['data_type', 'default', 'value' => 'integer']
     ];
   }
 
@@ -25,5 +26,10 @@ class BSimilarItem extends SimilarItem
     return [
       'order' => 'IF(condition_type="should", 1, 0), boost DESC'
     ];
+  }
+
+  protected function getSearchParams()
+  {
+    return ['pagination' => false];
   }
 }

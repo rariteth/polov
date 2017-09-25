@@ -2,7 +2,7 @@
 /**
  * @var ProductController $this
  * @var Product $model
- * @var FActiveDataProvider $similarDataProvider
+ * @var Showcase $similarTabs
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
  * @var Product $model
@@ -215,6 +215,6 @@
     <?php }?>
   </div>
 
-  <?php $this->renderPartial('one/_similar_products', $_data_);?>
+  <?php $this->renderPartial('one/_similar_tabs', $_data_);?>
 
 </div>

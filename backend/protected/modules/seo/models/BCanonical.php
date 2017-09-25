@@ -11,10 +11,6 @@ Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
  */
 class BCanonical extends Canonical
 {
-  use BackendActiveRecordTrait{
-    BackendActiveRecordTrait::attributeLabels as attributeLabelsTrait;
-  }
-
   public function tableName()
   {
     return '{{seo_canonical}}';
@@ -42,7 +38,7 @@ class BCanonical extends Canonical
 
   public function attributeLabels()
   {
-    return CMap::mergeArray($this->attributeLabelsTrait(), [
+    return CMap::mergeArray(parent::attributeLabels(), [
       'url_mask' => 'Маска',
       'canonical' => 'Канонический url',
       'regular_expression' => 'Регулярное выражение'

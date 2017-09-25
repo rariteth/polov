@@ -17,6 +17,7 @@ product-price-prototype() {
   height: 35px;
   font-weight: $medium;
   text-align: center;
+  position: relative;
 
   @media $not-small-mobile {
     font-size: 1.4rem;
@@ -42,10 +43,6 @@ product-price-prototype() {
     + .group .price {
       padding-left: 6px;
     }
-
-    @media $small-handheld {
-      display: none;
-    }
   }
 
   .price {
@@ -54,6 +51,14 @@ product-price-prototype() {
     line-height: 1.1;
     color: $black;
     padding: 0 10px;
+  }
+
+  @media $small-handheld {
+    .product-price--currency {
+      position: absolute;
+      left: 50%; top: 100%;
+      transform: translateX(-50%);
+    }
   }
 }
 

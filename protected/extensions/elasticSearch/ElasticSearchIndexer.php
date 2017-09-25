@@ -11,15 +11,16 @@ use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use Yii, Exception, CDbCriteria;
-use DaoAssignment, Arr, ProcessManager, Buffer;
+use DaoAssignment, Arr, ProcessManager, Buffer, DaoFacet, Utils;
 
+Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 class ElasticSearchIndexer
 {
-  public $alias = 'facet';
+  private $alias = 'facet';
 
   private $chunkSize;
 
@@ -27,7 +28,6 @@ class ElasticSearchIndexer
    * @var Connection
    */
   private $client;
-
 
   private $indexPrefix = 'facet_';
 
@@ -44,16 +44,35 @@ class ElasticSearchIndexer
   {
     $this->chunkSize = $chunkSize;
     $this->client = new Connection();
-    $this->pm = new ProcessManager('ESIndexer');
+
   }
 
-  public function setIndexAttributes(array $indexAttributes)
+  public function reindexFilter()
+  {
+    $daoFacet = new DaoFacet();
+    $attributes = $daoFacet->getParametersByAttributes(['visible' => 1]);
+    $this->setIndexAttributes($attributes);
+    $this->reindex();
+  }
+
+  public function reindexSimilar()
+  {
+    $this->alias = 'similar';
+    $similarProduct = new ElasticSearchSimilarProduct();
+    $attributes = $similarProduct->getAllSimilarAttributes();
+    $this->setIndexAttributes($attributes);
+    $this->reindex();
+  }
+
+  protected function setIndexAttributes(array $indexAttributes)
   {
     $this->indexAttributes = $indexAttributes;
   }
 
-  public function reindex()
+  protected function reindex()
   {
+    $this->pm = new ProcessManager('ESIndexer'.Utils::ucfirst($this->alias));
+
     try
     {
       $newIndex = $this->indexPrefix.time();

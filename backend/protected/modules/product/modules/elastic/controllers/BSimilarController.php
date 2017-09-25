@@ -14,4 +14,19 @@ class BSimilarController extends BController
   public $modelClass = 'BSimilar';
 
   public $position = 300;
+
+  public function actionReindex()
+  {
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+      ViewHelper::showFlash('Обновление похожих товаров началось и может занять несколько минут');
+      Utils::finishRequest();
+      Utils::longLife(15);
+      Utils::useDummyLogger();
+
+      $esIndexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
+      $esIndexer->reindexSimilar();
+    });
+
+    Yii::app()->request->redirect('/backend/product/elastic/similar');
+  }
 }

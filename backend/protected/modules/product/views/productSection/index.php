@@ -17,6 +17,12 @@ $this->widget('BGridView', array(
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     array('name' => 'minimal_price', 'class' => 'OnFlyEditField', 'filter' => false,  'htmlOptions' => ['class' => 'span2']),
+    [
+      'name' => 'BSimilar',
+      'header' => 'Похожие',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '//product/elastic/similar/index',
+    ],
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

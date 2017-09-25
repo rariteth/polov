@@ -67,7 +67,7 @@ class ElasticSearchProduct
   public function getSimilar($query)
   {
     $search = new Search($this->index, $this->type);
-    $search->size = 13;
+    $search->size = 30;
     $search->stored_fields = [];
 
     $search->query = $query;

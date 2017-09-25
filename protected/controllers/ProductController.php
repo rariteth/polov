@@ -155,15 +155,13 @@ class ProductController extends FController
     $productModel = Product::model()->visible()->findByUrl($url);
 
     $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
-    /*    if( $productModel->type )
-      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];*/
     $this->breadcrumbs[] = $productModel->name;
 
     //$this->getVisited()->collection->add($productModel);
 
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->elasticSimilarProducts()
+      'similarTabs' => $productModel->getElasticSimilarTabs()
         //$productModel->getSimilarProducts(12, 't.amount_main DESC, t.amount_other DESC'),
       //'relatedDataProvider' => $productModel->getRelatedProducts(5),
     );

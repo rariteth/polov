@@ -17,15 +17,15 @@ class ElasticSearchSimilarProduct
 {
   public $index = 'similar';
 
-  public function getSimilarForProduct(Product $product)
+  public function getSimilarForProduct(Product $product, $similarId)
   {
     $elastic = new ElasticSearchProduct();
     $elastic->index = $this->index;
 
     $query = [];
+    $query['bool']['must_not'][] = ['term' => ['id' => $product->id]];
     $this->setMust($query, 'dump', ['1', '2']);
-
-    $this->fillQuery($query, 1, $product);
+    $this->fillQuery($query, $similarId, $product);
 
     $productIdList = $elastic->getSimilar($query);
 

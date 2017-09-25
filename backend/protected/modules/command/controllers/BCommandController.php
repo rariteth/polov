@@ -43,8 +43,8 @@ class BCommandController extends BController
     if($command->isReady())
     {
       echo CJSON::encode(['status' => $command::STATUS_PROCESS, 'message' => 'Выполняется']);
-      Yii::app()->session->close();
-      fastcgi_finish_request();
+      Utils::longLife(3);
+      Utils::finishRequest();
       $command->run();
     }
   }

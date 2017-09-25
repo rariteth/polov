@@ -14,23 +14,45 @@ class Product
 
   public $price;
 
-  /** @var  ProductAvailable */
-  public $available;
+  /** @var  int */
+  public $position;
 
-  /** @var ProductContent  */
+  /** @var  int */
+  public $visible;
+
+  /** @var  int */
+  public $dump;
+
+  /** @var  string */
+  public $url;
+
+  /** @var  string */
+  public $name;
+
+  /** @var  string */
+  public $nameAlternative;
+
+  /** @var  string */
+  public $notice;
+
+  /** @var  string */
   public $content;
 
-  /** @var  ProductAssignment */
-  public $assignment;
+  /** @var  string */
+  public $noticeBrand;
 
-  public function __construct($id, $syncId, $articul, $price, ProductAvailable $available, ProductContent $content, ProductAssignment $assignment)
-  {
-    $this->id = $id;
-    $this->syncId = $syncId;
-    $this->articul = $articul;
-    $this->price = $price;
-    $this->available = $available;
-    $this->content = $content;
-    $this->assignment = $assignment;
-  }
+  /** @var  Section */
+  public $section;
+
+  /** @var  Type */
+  public $type;
+
+  /** @var  Category */
+  public $category;
+
+  /** @var  Year */
+  public $year;
+
+  /** @var  Country */
+  public $country;
 }

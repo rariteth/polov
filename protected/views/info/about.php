@@ -21,8 +21,6 @@
           Мы погрузим Вас в него ровно настолько,<br>
           насколько Вы сами этого хотите.
         </p>
-
-        <a href="#responses" class="responses-link js-scroll-to">Оставьте свой отзыв</a>
       </div>
     </div>
   </div>
@@ -166,15 +164,8 @@
   <div class="blog-wrapper text-container info-text-container">
     <div class="info--caption">Ваши отзывы<br> мотивируют нас</div>
     <p>
-      Если Вам понравилась покупка в нашем магазине, оставьте небольшой <a href="#responses" class="js-scroll-to">отзыв</a>.<br>
-      Это очень мотивирует нашу команду!
-    </p>
-    <p>
-      Если же Вы наоборот недовольны качеством обслуживания или у Вас есть предложения по работе магазина, присылайте их в Службу Контроля Качества: <a href="mailto:kontrol@kupimvamvino.ru">kontrol@kupimvamvino.ru</a><br>
+      Если Вы недовольны качеством обслуживания или у Вас есть предложения по работе магазина, присылайте их в Службу Контроля Качества: <a href="mailto:kontrol@kupimvamvino.ru">kontrol@kupimvamvino.ru</a><br>
       Будем благодарны за обратную связь
     </p>
-    <div id="responses">
-      <?php echo Yii::app()->cackle->reviews($model);?>
-    </div>
   </div>
 </div>

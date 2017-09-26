@@ -27,12 +27,11 @@
     )); ?>
   </div>
 
-
-    <?php
-    $this->widget('ProcessWidget', [
-      'processName' => 'ESIndexer',
-      'dependedBlockCssClass' => 'button-block',
-      'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
-    ]);
-    ?>
+  <?php
+  $this->widget('ProcessWidget', [
+    'processName' => 'ESIndexerFacet',
+    'dependedBlockCssClass' => 'button-block',
+    'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
+  ]);
+  ?>
 </div>

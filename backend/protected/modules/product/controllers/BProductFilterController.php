@@ -24,7 +24,7 @@ class BProductFilterController extends BController
       Utils::useDummyLogger();
 
       $esIndexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
-      $esIndexer->reindex();
+      $esIndexer->reindexFilter();
     });
 
     Yii::app()->request->redirect('/backend/product/productFilter/index');

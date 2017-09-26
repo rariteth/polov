@@ -7,6 +7,7 @@
 Yii::app()->breadcrumbs->show();
 
 $this->widget('BGridView', [
+  'buttonsTemplate'  => 'index_buttons',
   'filter' => $model,
   'dataProvider' => $model->search(),
   'columns' => array(

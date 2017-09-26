@@ -109,7 +109,7 @@ class ProcessData
     $newData['amount_main'] = (int)$amount['main'];
     $newData['amount_other'] = (int)$amount['other'];
 
-    if( array_sum($amount) > 0 )
+    if( $amount['main'] > 0 )
       $newData['dump'] = ProductDump::AVAILABLE;
     elseif( $amount['other'] !== null )
       $newData['dump'] = ProductDump::AVAILABLE_ORDER;

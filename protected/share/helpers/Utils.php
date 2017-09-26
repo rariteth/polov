@@ -451,13 +451,15 @@ class Utils
    */
   public static function urlCompare($url, $urlPattern, $regularExpression = false)
   {
-    if( !$regularExpression && $urlPattern == $url )
+    if( !$regularExpression )
     {
-      return true;
+      if( $urlPattern == $url )
+        return true;
     }
-    else if( @preg_match('/'.str_replace('/', '\/', $urlPattern).'/', $url)  )
+    else
     {
-      return true;
+      if( @preg_match('/'.str_replace('/', '\/', $urlPattern).'/', $url) )
+        return true;
     }
 
     return false;

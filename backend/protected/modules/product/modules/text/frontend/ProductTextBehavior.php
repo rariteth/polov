@@ -88,7 +88,9 @@ class ProductTextBehavior extends SBehavior
     foreach($this->listTexts as $text)
     {
       if( Utils::urlCompare($url, $text->url, $text->regular_expression) )
+      {
         return $text;
+      }
     }
 
     return null;

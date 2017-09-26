@@ -15,11 +15,7 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer = new ElasticSearchIndexer(1000);
     $this->logger->startTimer('index');
 
-    $daoFacet = new DaoFacet();
-    $attributes = $daoFacet->getParametersByAttributes(['visible' => 1]);
-    $indexer->setIndexAttributes($attributes);
-
-    $indexer->reindex();
+    $indexer->reindexFilter();
 
     $this->logger->log($this->logger->finishTimer('index'), 'Индексаци фачетов завершена');
   }
@@ -27,14 +23,9 @@ class ElasticSearchCommand extends LoggingCommand
   public function actionIndexSimilar()
   {
     $indexer = new ElasticSearchIndexer(1000);
-    $indexer->alias = 'similar';
     $this->logger->startTimer('indexSimilar');
 
-    $similarProduct = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
-    $attributes = $similarProduct->getAllSimilarAttributes();
-    $indexer->setIndexAttributes($attributes);
-
-    $indexer->reindex();
+    $indexer->reindexSimilar();
 
     $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци похожих продуктов завершена');
   }

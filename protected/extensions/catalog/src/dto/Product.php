@@ -55,4 +55,15 @@ class Product
 
   /** @var  Country */
   public $country;
+
+  /** @var  Volume */
+  public $volume;
+
+  /** @var  null | ProductParameter[] */
+  public $parameters;
+
+  public function getVolumeEn()
+  {
+    return isset($this->volume, $this->volume->name) ? strtr($this->volume->name, ['л' => 'l', 'мл' => 'ml']) : null;
+  }
 }

@@ -209,6 +209,7 @@ class ElasticSearchProduct
       foreach($data as $item)
       {
         $item = strtr($item, [' ' => '']);
+        $item = trim($item, '()');
         if( preg_match('/(t.id)IN\((.+)\)/i', $item, $matches) )
         {
           $valueList = [];

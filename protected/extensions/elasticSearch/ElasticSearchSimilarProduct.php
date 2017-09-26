@@ -23,7 +23,7 @@ class ElasticSearchSimilarProduct
     $elastic->index = $this->index;
 
     $query = [];
-    $query['bool']['must_not'][] = ['term' => ['id' => $product->id]];
+    $query['bool']['must_not'][] = ['term' => ['_id' => $product->id]];
     $this->setMust($query, 'dump', ['1', '2']);
     $this->fillQuery($query, $similarId, $product);
 

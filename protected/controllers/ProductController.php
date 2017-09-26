@@ -155,7 +155,7 @@ class ProductController extends FController
     $productModel = Product::model()->visible()->findByUrl($url);
 
     $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
-    $this->breadcrumbs[] = $productModel->name;
+    $this->breadcrumbs[] = $productModel->getBreadcrumb();
 
     //$this->getVisited()->collection->add($productModel);
 

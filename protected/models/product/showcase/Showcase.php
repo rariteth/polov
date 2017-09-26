@@ -31,7 +31,7 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
    * @param $value
    * @param $parameters
    */
-  public function createTabByCondition($name, $column, $value, $parameters = array())
+  public function createTabByCondition($name, $column, $value, $parameters = [])
   {
     $criteria = new CDbCriteria();
     $criteria->compare($column, $value);
@@ -51,14 +51,19 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
   /**
    * @param $name
    * @param CDbCriteria $criteria
-   * @param $parameters
+   * @param array $parameters
+   * @param bool $randomSort
    */
-  public function createTabByCriteria($name, CDbCriteria $criteria, $parameters = array())
+  public function createTabByCriteria($name, CDbCriteria $criteria, $parameters = [], $randomSort = true)
   {
     $criteria->mergeWith($this->criteria);
 
     $productList = new ProductList($criteria, null, false);
-    $dataProvider = $productList->getRandomDataProvider();
+
+    if( $randomSort )
+      $dataProvider = $productList->getRandomDataProvider();
+    else
+      $dataProvider = $productList->getDataProvider();
 
     if( $dataProvider && $dataProvider->totalItemCount )
     {

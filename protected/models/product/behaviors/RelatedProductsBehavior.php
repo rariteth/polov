@@ -101,7 +101,7 @@ class RelatedProductsBehavior extends AssociationBehavior
       $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $productIdList)."')";
       $criteria->limit = 12;
 
-      $tabs->createTabByCriteria($similar->tab_name, $criteria);
+      $tabs->createTabByCriteria($similar->tab_name, $criteria, [], false);
     }
 
     return $tabs;

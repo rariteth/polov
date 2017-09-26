@@ -4,8 +4,10 @@ namespace argilla\catalog\repository;
 use argilla\catalog\dto\Category;
 use argilla\catalog\dto\Country;
 use argilla\catalog\dto\Product;
+use argilla\catalog\dto\ProductParameter;
 use argilla\catalog\dto\Section;
 use argilla\catalog\dto\Type;
+use argilla\catalog\dto\Volume;
 use argilla\catalog\dto\Year;
 use CDbConnection;
 use ElisDN\Hydrator\Hydrator;
@@ -41,7 +43,9 @@ class ProductRepository
    */
   public function findProducts($query = [])
   {
-    $dataProvider = new \CSqlDataProvider($this->find('{{product}} as product', $query), [
+    $command = $this->find('{{product}} as product', $query);
+
+    $dataProvider = new \CSqlDataProvider($command, [
       'totalItemCount' => $this->find('{{product}} as product', $query)->select('COUNT(*)')->queryScalar(),
       'pagination' => [
         'pageSize' => $this->iterationSize,
@@ -55,6 +59,8 @@ class ProductRepository
         $currentPage = $iterator->dataProvider->pagination->currentPage;
         $keys = $iterator->dataProvider->getKeys(true);
         $assignments = $this->fetchAssignments(['where' => ['in', 'a.product_id', $keys]]);
+        $parameters = $this->fetchParameters(['where' => ['in', 'param.product_id', $keys]]);
+        $volumes = $this->fetchVolumes(['where' => ['in', 'product.id', $keys]]);
       }
 
       $assignment = isset($assignments[$row['id']]) ? $assignments[$row['id']] : [];
@@ -73,11 +79,13 @@ class ProductRepository
         'notice' => $row['notice'],
         'content' => $row['content'],
         'noticeBrand' => $row['notice_brand'],
-        'section' => $assignment['section'] ?: null,
-        'type' => $assignment['type'] ?: null,
-        'category' => $assignment['category'] ?: null,
-        'year' => $assignment['year'] ?: null,
-        'country' => $assignment['country'] ?: null,
+        'section' => $assignment['section'] ? : null,
+        'type' => $assignment['type'] ? : null,
+        'category' => $assignment['category'] ? : null,
+        'year' => $assignment['year'] ? : null,
+        'country' => $assignment['country'] ? : null,
+        'volume' => isset($volumes[$row['volume_id']]) ? $volumes[$row['volume_id']] : null,
+        'parameters' => isset($parameters[$row['id']]) ? $parameters[$row['id']] : null,
       ]);
     }
   }
@@ -167,6 +175,67 @@ class ProductRepository
       ];
     }
     return $assignments;
+  }
+
+  /**
+   * @param array $query
+   *
+   * @return ProductParameter[] | array
+   */
+  protected function fetchParameters($query = [])
+  {
+    $parameters = [];
+
+    $command = $this->find('{{product_param}} as param', $query)
+      ->leftJoin('{{product_param_name}} as pname', 'pname.id = param.param_id')
+      ->leftJoin('{{product_param_variant}} as pvar', 'pvar.id = param.variant_id')
+      ->select([
+        'param.product_id',
+        'pname.id',
+        'pname.name',
+        'pname.type',
+        'pname.key',
+        new \CDbExpression('IF(param.value != "", param.value, GROUP_CONCAT(pvar.name)) AS value'),
+      ])
+      ->group('param.product_id, param.param_id');
+
+    foreach($command->queryAll() as $row) {
+      /** @var ProductParameter $parameter */
+      $parameter = $this->hydrator->hydrate(ProductParameter::class, [
+        'id' => $row['id'],
+        'name' => $row['name'],
+        'type' => $row['type'],
+        'value' => explode(',', $row['value']),
+      ]);
+      if(!isset($parameters[$row['product_id']])) {
+        $parameters[$row['product_id']] = [];
+      }
+      $parameters[$row['product_id']][$parameter->id] = $parameter;
+    }
+    return $parameters;
+  }
+
+  /**
+   * @param array $query
+   *
+   * @return Volume[]
+   */
+  protected function fetchVolumes($query = [])
+  {
+    $command = $this->find('{{product_volume}} as volume', $query)
+      ->leftJoin('{{product}} as product', 'product.volume_id = volume.id')
+      ->select('volume.*');
+
+    $volumes = [];
+    foreach ($command->queryAll() as $row) {
+      if(!isset($volumes[(int)$row['id']])) {
+        $volumes[$row['id']] = $this->hydrator->hydrate(Volume::class, [
+          'id' => (int) $row['id'],
+          'name' => $row['name']
+        ]);
+      }
+    }
+    return $volumes;
   }
 
   /**

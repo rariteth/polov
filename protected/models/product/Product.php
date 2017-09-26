@@ -10,10 +10,8 @@ Yii::import('frontend.models.product.components.OfferSorter');
 Yii::import('frontend.models.product.components.RelatedProductData');
 /**
  * Class Product
- *
  * @method static Product model(string $class = __CLASS__)
  * @method Product visible() scope
- *
  * @property integer $id
  * @property integer $parent
  * @property integer $position
@@ -25,7 +23,6 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property string $notice
  * @property string $content
  * @property string $parentsName
- *
  * @property integer $visible
  * @property integer $spec
  * @property integer $novelty
@@ -42,7 +39,6 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $recommendable
  * @property string $sync_id
  * @property string $score_percent
- *
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
@@ -51,18 +47,15 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property ProductCountry $country
  * @property ProductRegion $region
  * @property ProductDistrict $district
- *
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
  * @property News[] $reviews
  * @property ProductVideo[] $videos
- *
  * @mixin FCollectionElementBehavior
  * @property integer $collectionIndex
  * @property integer $collectionAmount
  * @property integer $collectionItems
  * @property ProductVolume $volume
- *
  * @mixin ProductParametersBehavior
  * @mixin ActiveImageBehavior
  * @mixin ProductDumpBehavior
@@ -233,5 +226,34 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   public function getScore()
   {
     return WineHelper::calcScore($this->getPrice(), $this->score_percent);
+  }
+
+  public function getBreadcrumb()
+  {
+    $dictionary = [
+      'Игристое вино',
+      CHtml::value($this, 'section.name'),
+    ];
+
+    $name = trim($this->name);
+
+    /**
+     * Если строка $haystack начинается с $needle возвращаем количество символов
+     * которые необходимо вырезать с начала строки. Иначе возвращаем false
+     * @param $haystack
+     * @param $needle
+     *
+     * @return bool|int
+     */
+    $subString = function ($haystack, $needle)
+    {
+      return ($pos = mb_stripos($haystack, $needle)) === 0 && ($len = mb_strlen($needle)) > 0 ? $len : false;
+    };
+
+    foreach($dictionary as $keyword)
+      if( ($pos = $subString($name, $keyword)) !== false )
+        return trim(mb_substr($name, $pos));
+
+    return $name;
   }
 }

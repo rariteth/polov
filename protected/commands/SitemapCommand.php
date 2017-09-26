@@ -16,7 +16,7 @@ class SitemapCommand extends CConsoleCommand
   public function actionIndex()
   {
     $sitemap = new \samdark\sitemap\Sitemap($this->sitemapDirectory . '/sitemap.xml');
-    foreach($this->repository->findProducts(['where' => ['visible = 1']]) as $product)
+    foreach($this->repository->findProducts(['where' => 'visible = 1']) as $product)
     {
       $sitemap->addItem($this->host . $product->url . '/', null, null, 0.8);
     }

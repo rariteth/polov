@@ -27,8 +27,8 @@ class FListViewSorting extends CWidget
           'Сортировка',
           'Не важно',
           'popular_up' => Yii::t('app', 'Сначала популярные'),
-          'price_up' => Yii::t('app', 'Сначала дешевые'),
-          'price_down' => Yii::t('app', 'Сначала дорогие'),
+          'price_up' => Yii::t('app', 'По возрастанию цены'),
+          'price_down' => Yii::t('app', 'По убыванию цены'),
         ],
         'options' => [0 => ['disabled' => true, 'selected' => true]]
       ]

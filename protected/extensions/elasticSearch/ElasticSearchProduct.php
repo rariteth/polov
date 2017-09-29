@@ -204,12 +204,11 @@ class ElasticSearchProduct
     $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
     $sql = trim(preg_replace('/\s+2/', '', $sql));
 
-    if( $data = preg_split('/(AND)|(OR)/i', $sql, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) )
+    if( $data = preg_split('/(\sAND\s)|(\sOR\s)/i', $sql, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) )
     {
       foreach($data as $item)
       {
         $item = strtr($item, [' ' => '']);
-        $item = trim($item, '()');
         if( preg_match('/(t.id)IN\((.+)\)/i', $item, $matches) )
         {
           $valueList = [];
@@ -220,12 +219,18 @@ class ElasticSearchProduct
           }
 
           $terms[] = ['_id' => $valueList];
+
+          continue;
         }
-        else if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
+
+        $item = trim($item, '()');
+        if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
         {
+
           list($all, $filed, $value) = $matches;
-          $filed = strtr($filed, ['a.' => '']);
-          $terms[] = ['assignment.'.$filed => intval(Arr::get($criteria->params, $value, $value))];
+
+          $preparedField = strtr($filed, ['a.' => 'assignment.', 't.' => '']);
+          $terms[] = [$preparedField=> intval(Arr::get($criteria->params, $value, $value))];
         }
       }
     }

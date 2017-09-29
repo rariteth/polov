@@ -76,13 +76,13 @@ class ElasticSearchSimilarProduct
 
     $daoParameter = new DaoParameter();
     $criteria = new CDbCriteria();
-    $criteria->addNotInCondition('param_id', $parameterIdList);
+    $criteria->addInCondition('param_id', $parameterIdList);
     $criteria->compare('product_id', $product->id);
 
     $variantList = [];
     foreach($daoParameter->getParametersByCriteria($criteria) as $item)
     {
-      $variantList['param_id'][] = $item['variant_id'];
+      $variantList[$item['param_id']][] = $item['variant_id'];
     }
 
     foreach($similarAttributes as $item)

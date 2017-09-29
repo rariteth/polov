@@ -43,6 +43,10 @@ product-price-prototype() {
     + .group .price {
       padding-left: 6px;
     }
+
+    @media $small-handheld {
+      display: none;
+    }
   }
 
   .price {
@@ -53,13 +57,13 @@ product-price-prototype() {
     padding: 0 10px;
   }
 
-  @media $small-handheld {
+  /* @media $small-handheld {
     .product-price--currency {
       position: absolute;
       left: 50%; top: 100%;
       transform: translateX(-50%);
     }
-  }
+  } */
 }
 
 product-params-prototype() {

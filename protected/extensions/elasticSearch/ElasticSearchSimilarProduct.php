@@ -162,7 +162,7 @@ class ElasticSearchSimilarProduct
     {
       foreach($value as $val)
       {
-        if( is_null($val) )
+        if( empty($val) )
           continue;
 
         $query['bool']['should'][]['constant_score'] = [
@@ -173,6 +173,9 @@ class ElasticSearchSimilarProduct
     }
     else
     {
+      if( empty($value) )
+        return;
+
       $query['bool']['should'][]['constant_score'] = [
         'boost' => $boost,
         'query' => ['match' => [$key => $value]]

@@ -17,11 +17,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <table class="detail-view table table-striped table-bordered">
     <tbody>
 
-    <?php echo $form->textFieldRow($model, 'name', ['class' => 'span2']); ?>
-
-    <?php echo $form->dropDownListDefaultRow($model, 'field_type', BFacetParameter::$FIELD_TYPES, ['class' => 'span2']); ?>
-
-    <?php echo $form->textFieldRow($model, 'parameter', ['class' => 'span2']); ?>
+    <?php $this->widget('backend.modules.product.components.filterAttributesHelper.FilterAttributesWidget', ['form' => $form, 'model' => $model])?>
 
     <?php echo $form->dropDownListDefaultRow($model, 'data_type', BFacetParameter::$DATA_TYPES, ['class' => 'span3']); ?>
 

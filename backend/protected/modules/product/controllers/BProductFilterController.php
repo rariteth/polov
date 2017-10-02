@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('backend.modules.product.components.facet.FilterRange');
+Yii::import('backend.modules.product.components.filterAttributesHelper.FilterAttributesHelper');
 
 class BProductFilterController extends BController
 {
@@ -28,5 +29,14 @@ class BProductFilterController extends BController
     });
 
     Yii::app()->request->redirect('/backend/product/productFilter/index');
+  }
+
+  public function actionHelper()
+  {
+    $type = Yii::app()->request->getParam('type');
+    $parameter = Yii::app()->request->getParam('parameter');
+
+    $attrHelper = new FilterAttributesHelper();
+    echo $attrHelper->getData($type, $parameter);
   }
 }

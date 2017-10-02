@@ -1,7 +1,31 @@
 <?php
-class ElasticAttributesHelper
+class FilterAttributesHelper
 {
-  public function getProductAttributes($parameter = null)
+  public function getData($type, $parameter)
+  {
+    $list = [];
+    switch($type)
+    {
+      case 'product':
+        $list = $this->getProductAttributes($parameter);
+        break;
+
+      case 'assignment':
+        $list = $this->getAssignmentAttributes($parameter);
+        break;
+
+      case 'parameter':
+        $list = $this->getParameterAttributes($parameter);
+        break;
+    }
+
+    return Yii::app()->controller->renderPartial('backend.modules.product.views.productFilter.helper', [
+      'type' => $type,
+      'list' => $list,
+    ], true);
+  }
+
+  protected function getProductAttributes($parameter = null)
   {
     $exceptions = ['id'];
 
@@ -22,7 +46,7 @@ class ElasticAttributesHelper
     return $attributes;
   }
 
-  public function getAssignmentAttributes($parameter = null)
+  protected function getAssignmentAttributes($parameter = null)
   {
     $structure = new BProductAssignment();
 
@@ -44,7 +68,7 @@ class ElasticAttributesHelper
     return $attributes;
   }
 
-  public function getParameterAttributes($parameter = null)
+  protected function getParameterAttributes($parameter = null)
   {
     $data = BProductParamName::model()->search();
 

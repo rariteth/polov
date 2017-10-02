@@ -16,9 +16,9 @@ $this->widget('BGridView', array(
     array('name' => 'name', 'class' => 'OnFlyEditField'),
     array('name' => 'parameter', 'class' => 'OnFlyEditField'),
     array('name' => 'alias', 'class' => 'OnFlyEditField'),
-    array('name' => 'fieldType', 'class' => 'OnFlyEditField', 'dropDown' => BFacetParameter::$FIELD_TYPES, 'filter' =>  BFacetParameter::$FIELD_TYPES , 'header' => 'Тип поля'),
-    array('name' => 'dataType', 'class' => 'OnFlyEditField',  'dropDown' => BFacetParameter::$DATA_TYPES, 'filter' => BFacetParameter::$DATA_TYPES),
-    array('name' => 'filterType', 'class' => 'OnFlyEditField',  'dropDown' => BFacetParameter::$FILTER_TYPES, 'filter' => BFacetParameter::$FILTER_TYPES),
+    array('name' => 'field_type', 'class' => 'OnFlyEditField', 'dropDown' => BFacetParameter::$FIELD_TYPES, 'filter' =>  BFacetParameter::$FIELD_TYPES, 'value' => 'Arr::get(BFacetParameter::$FIELD_TYPES, $data->field_type)', 'header' => 'Тип поля'),
+    array('name' => 'data_type', 'class' => 'OnFlyEditField', 'dropDown' => BFacetParameter::$DATA_TYPES, 'filter' => BFacetParameter::$DATA_TYPES, 'value' => 'Arr::get(BFacetParameter::$DATA_TYPES, $data->data_type)'),
+    array('name' => 'filter_type', 'class' => 'OnFlyEditField', 'dropDown' => BFacetParameter::$FILTER_TYPES, 'filter' => BFacetParameter::$FILTER_TYPES, 'value' => 'Arr::get(BFacetParameter::$FILTER_TYPES, $data->filter_type)'),
     array('name' => 'visible',  'class' => 'JToggleColumn'),
 
     array('class' => 'BButtonColumn'),

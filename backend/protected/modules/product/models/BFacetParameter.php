@@ -52,21 +52,6 @@ class BFacetParameter extends FacetParameter
     ];
   }
 
-  public function getFieldType()
-  {
-    return Arr::get(self::$FIELD_TYPES, $this->field_type, '');
-  }
-
-  public function getDataType()
-  {
-    return Arr::get(self::$DATA_TYPES, $this->data_type, '');
-  }
-
-  public function getFilterType()
-  {
-    return Arr::get(self::$FILTER_TYPES, $this->filter_type, '');
-  }
-
   public function beforeSave()
   {
     if( $this->isNewRecord )

@@ -16,7 +16,7 @@ class BFilter
     if( is_null($attributes) )
       $attributes = Yii::app()->request->getQuery($modelName, []);
 
-    return $this->creteModel($modelName, $attributes);
+    return $this->createModel($modelName, $attributes);
   }
 
   public function getPrimaryKeysList($modelName, $attributes = null)
@@ -24,7 +24,7 @@ class BFilter
     /**
      * @var BActiveRecord $model
      */
-    $model = $this->creteModel($modelName, $attributes);
+    $model = $this->createModel($modelName, $attributes);
     $pk = $model->metaData->tableSchema->primaryKey;
     $criteria = $model->getFinalSearchCriteria();
     $criteria->select = 't.'.$pk;
@@ -37,7 +37,7 @@ class BFilter
     return Arr::createWithSameKeys($command->queryColumn());
   }
 
-  protected function creteModel($modelName, $attributes)
+  protected function createModel($modelName, $attributes)
   {
     /**
      * @var BActiveRecord $model
@@ -49,10 +49,19 @@ class BFilter
     {
       try
       {
-        $model->{$attribute} = $value;
+        $methodName = 'set'.ucfirst($attribute);
+        if( method_exists($model, $methodName) )
+        {
+          call_user_func([$model, $methodName], $value);
+        }
+        else
+        {
+          $model->{$attribute} = $value;
+        }
       }
       catch(Exception $e)
       {
+
       }
     }
 

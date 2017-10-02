@@ -20,6 +20,7 @@ Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
  * @property string $filter_type;
  * @property string $filter_data;
  * @property integer $visible;
+ * @property string $eval_code;
  */
 class BFacetParameter extends FacetParameter
 {
@@ -46,7 +47,8 @@ class BFacetParameter extends FacetParameter
       ['field_type, data_type, filter_type', 'required'],
       ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type', 'length', 'max' => 10],
-      ['visible', 'numerical', 'integerOnly' => true]
+      ['visible', 'numerical', 'integerOnly' => true],
+      ['eval_code', 'checkEvalCode']
     ];
   }
 
@@ -118,5 +120,24 @@ class BFacetParameter extends FacetParameter
       'data_type' => 'Тип данных',
       'visible' => 'Вид'
     ]);
+  }
+
+  public function checkEvalCode()
+  {
+    if( !empty($this->eval_code) )
+    {
+      try
+      {
+        $result = eval("\$value=1;".$this->eval_code);
+        if( $result === null )
+          $this->addError('eval_code', 'Поле должно содежать return');
+      }
+      catch(Exception $e)
+      {
+        $this->addError('eval_code', $e->getMessage());
+      }
+    }
+
+    return true;
   }
 }

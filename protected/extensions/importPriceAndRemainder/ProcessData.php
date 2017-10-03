@@ -130,7 +130,17 @@ class ProcessData
     $offer = new RertailCrmStoreOffer();
     $offer->setXmlId($newData['sync_id']);
 
-    foreach($productRemainder as $warehouseId => $amount)
+    $store = new RertailCrmStoreRemainder();
+    $store->setAvailable($newData['amount_main']);
+    $store->setCode(1);
+    $offer->addStore($store);
+
+    $store = new RertailCrmStoreRemainder();
+    $store->setAvailable($newData['amount_other']);
+    $store->setCode(2);
+    $offer->addStore($store);
+
+/*    foreach($productRemainder as $warehouseId => $amount)
     {
       $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;
 
@@ -138,7 +148,7 @@ class ProcessData
       $store->setAvailable($amount);
       $store->setCode($warehouseId);
       $offer->addStore($store);
-    }
+    }*/
 
     return $offer;
   }

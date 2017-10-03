@@ -15,6 +15,9 @@ use argilla\order\domains\Payment;
 
 use Yii, ViewHelper, Callback, Arr;
 
+Yii::import('frontend.share.helpers.Arr');
+Yii::import('frontend.share.helpers.ViewHelper');
+
 class RetailCrmDataManager
 {
   public $orderPrefix = 'order-';

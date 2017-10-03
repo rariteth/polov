@@ -14,6 +14,9 @@ use argilla\order\repository\OrderRepository;
 
 use Utils, CException, Yii, Arr, RuntimeException, Callback, Exception;
 
+Yii::import('frontend.share.helpers.Utils');
+Yii::import('frontend.share.helpers.Arr');
+
 class RetailCrmApi
 {
   /**

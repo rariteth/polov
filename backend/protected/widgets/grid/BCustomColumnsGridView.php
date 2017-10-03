@@ -39,7 +39,7 @@ class BCustomColumnsGridView extends BGridView
     $columnAttributes = array(
       'name' => 'id',
       'class' => 'BPkColumn',
-      'filter' => true,
+      'filter' => null,
       'associationClass' => 'BAssociation',
     );
 

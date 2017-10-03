@@ -32,10 +32,10 @@ class BPkColumn extends BDataColumn
 
   public function init()
   {
-    $this->popup      = Yii::app()->controller->popup;
+    $this->popup = Yii::app()->controller->popup;
     $this->assocSrcId = Yii::app()->request->getQuery('srcId');
-    $this->assocSrc   = Yii::app()->request->getQuery('src');
-    $this->assocDst   = Yii::app()->request->getQuery('dst');
+    $this->assocSrc = Yii::app()->request->getQuery('src');
+    $this->assocDst = Yii::app()->request->getQuery('dst');
 
     if( $this->ajaxUrl === null )
     {
@@ -49,10 +49,17 @@ class BPkColumn extends BDataColumn
 
   public function renderFilterCell()
   {
-    if( $this->popup && $this->filter !== false )
+    if( $this->filter !== false )
     {
-      echo CHtml::activeLabel($this->grid->filter, 'Привязанные', array('id' => false));
-      echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => ''));
+      if( $this->popup )
+      {
+        echo CHtml::activeLabel($this->grid->filter, 'Привязанные', array('id' => false));
+        echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => ''));
+      }
+      else
+      {
+        parent::renderFilterCell();
+      }
     }
   }
 

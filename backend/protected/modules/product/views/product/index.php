@@ -13,7 +13,6 @@ $this->widget('BCustomColumnsGridView', array(
   'filter' => $model,
   'buttonsTemplate' => '_form_button_create',
   'columns' => [
-    ['name' => 'id'],
     [
       'name' => 'BProduct',
       'header' => 'Продукты',

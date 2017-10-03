@@ -57,7 +57,9 @@ class BGridView extends TbGridView
       return;
 
     if( $this->filterPosition !== self::FILTER_POS_SEPARATE )
+    {
       parent::renderFilter();
+    }
     else
     {
       echo "<div class=\"{$this->filterCssClass}\">\n";

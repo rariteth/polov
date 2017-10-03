@@ -20,8 +20,10 @@ use argilla\order\interfaces\IProduct;
 use argilla\order\mapper\OrderDataMapper;
 
 use Yii, EventManager;
+use DaoOrder, CurrentTransaction;
 
 Yii::import('frontend.share.components.CurrentTransaction');
+Yii::import('frontend.share.components.dao.DaoOrder');
 
 class OrderRepository implements IOrderRepository
 {
@@ -41,9 +43,9 @@ class OrderRepository implements IOrderRepository
 
   public function __construct()
   {
-    $this->daoOrder = new \DaoOrder();
+    $this->daoOrder = new DaoOrder();
     $this->mapper = new OrderDataMapper();
-    $this->transaction = new \CurrentTransaction();
+    $this->transaction = new CurrentTransaction();
     $this->productItemInsertor = $this->daoOrder->createProductItemIterator();
   }
 

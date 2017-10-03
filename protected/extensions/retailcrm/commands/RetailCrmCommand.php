@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 use argilla\ext\retailCrm\components\RetailCrmXml;
+use argilla\ext\retailCrm\components\api\RetailCrmApi;
 
 class RetailCrmCommand extends CConsoleCommand
 {
@@ -16,5 +17,15 @@ class RetailCrmCommand extends CConsoleCommand
     $retailCrmXml = new RetailCrmXml();
     $retailCrmXml->getBuilder()->alwaysForce = true;
     $retailCrmXml->buildXml();
+  }
+
+  public function actionCreateOrder($orderId)
+  {
+    $repository = new \argilla\order\repository\OrderRepository();
+    if( !($order = $repository->getOrderById($orderId)) )
+      throw new RuntimeException('Не удалось получить заказ с id'.$orderId);
+
+    $retailCrmManager = new RetailCrmApi(true);
+    $retailCrmManager->createOrder($order);
   }
 }

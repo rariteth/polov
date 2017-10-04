@@ -57,6 +57,12 @@ product-price-prototype() {
     padding: 0 10px;
   }
 
+  @media $small-handheld {
+    .product-price--label {
+      display: none;
+    }
+  }
+
   /* @media $small-handheld {
     .product-price--currency {
       position: absolute;

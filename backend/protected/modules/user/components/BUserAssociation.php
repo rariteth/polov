@@ -6,10 +6,15 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.user.components
  */
-class BUserAssociation extends BAssociation
+class BUserAssociation extends BAssociation implements AssociationInterface
 {
   public function getChecked($parameters)
   {
     return false;
   }
-} 
+
+  public function getAssociatedKeys($data = null)
+  {
+    return [];
+  }
+}

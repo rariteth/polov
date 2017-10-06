@@ -26,7 +26,7 @@
  * @property string $tag
  * @property string $association_group
  */
-class BCommonAssociation extends BActiveRecord
+class BCommonAssociation extends BActiveRecord implements AssociationInterface
 {
   public function tableName()
   {

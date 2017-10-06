@@ -8,7 +8,7 @@
 <div class="s-buttons s-buttons-top">
   <?php
     $assignerOptions = array(
-      'iframeUrl' => $this->createUrl("/product/product", array('popup' => true, 'BPkColumn[associationClass]' => 'BEmptyProductAssociation')),
+      'iframeUrl' => $this->createUrl("/product/product", array('popup' => true, 'BPkColumn[associationClass]' => 'tag.components.BTagAssociation', 'src' => 'product','srcId' => Yii::app()->request->getQuery('id'))),
       'submitUrl' => $this->createUrl("/tag/tag/assignmentTag/", array('id' => Yii::app()->request->getQuery('id'))),
       'updateGridId' => $grid->id,
       'addButton' => true,

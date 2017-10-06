@@ -15,7 +15,7 @@
  * @property string $dst_frontend
  * @property integer $dst_id
  */
-class BAssociation extends BActiveRecord
+class BAssociation extends BActiveRecord implements AssociationInterface
 {
   /**
    * @return string

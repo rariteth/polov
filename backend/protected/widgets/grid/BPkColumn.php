@@ -87,8 +87,8 @@ class BPkColumn extends BDataColumn
 
     $association = Yii::createComponent($this->associationClass);
 
-    if( !method_exists($association, 'getChecked') )
-      throw new CHttpException(500, 'Класс заданный свойством associationClass должен реализовывать метод getChecked().');
+    if( !($association instanceof AssociationInterface) )
+      throw new CHttpException(500, 'Класс '.get_class($association).' должен реализовывать интерфейс AssociationInterface');
 
     $status = $association->getChecked($parameters);
     if( $status )

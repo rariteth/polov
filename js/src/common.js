@@ -603,8 +603,8 @@
       }).detach().appendTo($popupBody.find('.filters-group--body'));
 
       var setPopupBodyHeight = function(popupIsHidden) {
-        var $lastItem = $popupBody.find('.checkbox-item:not(.long-list-toggler):last');
         if ( popupIsHidden ) $popup.show();
+        var $lastItem = $popupBody.find('.checkbox-item:not(.long-list-toggler):visible:last');
         $popupBody.css('height', 'auto').css('height', $popupBody.height() / 4);
         while ( $lastItem.position().left > $popupBody.width() ) {
           $popupBody.height( $popupBody.height() + $lastItem.height() );

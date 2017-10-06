@@ -53,7 +53,7 @@ class BPkColumn extends BDataColumn
     {
       if( $this->popup )
       {
-        echo CHtml::label('Привязанные', 'associated');
+        echo CHtml::label('Привязанные', null);
         echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => ''));
       }
       else

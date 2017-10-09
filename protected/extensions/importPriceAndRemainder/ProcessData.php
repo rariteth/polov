@@ -101,7 +101,13 @@ class ProcessData
       else
         $amount['other'] += $count;
 
-      $providersInfo[$warehouse] = Arr::get($providers, $warehouse)['name'];
+      if( $info = Arr::get($providers, $warehouse))
+      {
+        $providersInfo[$warehouse] = $info['name'];
+
+        if( !empty($info['delivery_day']) )
+          $providersInfo[$warehouse] .= ' ('.$info['delivery_day'].')';
+      }
     }
 
     $newData['amount_main'] = (int)$amount['main'];

@@ -21,7 +21,10 @@ class VivinoCommand extends CConsoleCommand
     $this->start();
     foreach($this->repository->findProducts(['where' => 'visible = 1 and dump != 0']) as $product)
     {
-      $this->writeProduct($product);
+      if((int)$product->section->id == 1)
+      {
+        $this->writeProduct($product);
+      }
     }
     $this->end();
   }

@@ -92,8 +92,8 @@
     // Добавить тестовое поле
     var textblockCounter = 0;
     $('.action.btn[data-action="add-textblock"]').on('click', function(){
-      var name    = $('<input type="text" style="width:250px" name="ContactTextBlock[new][' + textblockCounter + '][name]"    placeholder="Заголовок" />');
-      var sysname = $('<input type="text" style="width:250px" name="ContactTextBlock[new][' + textblockCounter + '][sysname]" placeholder="Системное имя" />');
+      var name    = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][name]"    placeholder="Заголовок" />');
+      var sysname = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][sysname]" placeholder="Системное имя" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить тестовый блок" class="btn btn-alone delete" />');

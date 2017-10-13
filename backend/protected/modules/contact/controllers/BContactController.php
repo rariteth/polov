@@ -145,7 +145,7 @@ class BContactController extends BController
    */
   protected function saveTextblock(BContact $model)
   {
-    $textblocks = Yii::app()->request->getPost('ContactTextBlock');
+    $textblocks = Yii::app()->request->getPost('BContactTextBlock');
 
     if( !empty($textblocks['new']) )
     {

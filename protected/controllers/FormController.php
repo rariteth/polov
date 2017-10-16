@@ -9,6 +9,7 @@ class FormController extends FController
     $model = $this->getModel('FormPartner');
     if($this->performAjaxValidation($model) && $model->save())
     {
+      $this->notify($model);
       echo json_encode([
         'status' => 'ok',
         'hideElements' => ['form-partner-body'],
@@ -46,5 +47,10 @@ class FormController extends FController
       'validateErrors' => CActiveForm::validate($model, null, false),
     ]);
     Yii::app()->end();
+  }
+
+  protected function notify(CModel $model)
+  {
+    Yii::app()->notification->send(get_class($model).'Backend', ['model' => $model]);
   }
 }

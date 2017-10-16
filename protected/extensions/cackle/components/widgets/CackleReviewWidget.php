@@ -14,6 +14,9 @@ class CackleReviewWidget extends CackleWidget
       'widget' => 'Review',
       'channel' => $this->getChannel(),
       'container' => $this->getContainer(),
+      'product' => [
+        'name' => CHtml::value($this, 'channel.name'),
+      ],
     ];
 
     if( !empty($this->ssoAuth) )

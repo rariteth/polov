@@ -10,7 +10,7 @@
 ?>
 
 <div class="wrapper wide">
-  <?php $this->renderPartial('/_breadcrumbs');?>
+  <?php $this->renderPartial('/_breadcrumbs_product');?>
 </div>
 
 <script type="text/javascript" src="//yastatic.net/share2/share.js" charset="utf-8"></script>

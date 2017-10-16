@@ -193,6 +193,21 @@ tagManager.ecommerce.purchase = function(order) {
     }
   });
 
+  window.ecommerce.purchase({
+      "actionField": {
+        "id" : order.id
+      },
+      "products": order.products.reduce(function(items, item, i, arr) {
+        items.push({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity
+        });
+        return items;
+      }, [])
+  });
+
   //Google ecommerce
   var transactionId = order.id;
   tagManager.getGa('require', 'ecommerce');

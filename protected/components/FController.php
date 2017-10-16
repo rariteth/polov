@@ -31,6 +31,9 @@ class FController extends CController
   /** @var array Теги ремаркетинга */
   public $marketingTags = [];
 
+  /** @var  \argilla\ext\tagmanager\EECommerce */
+  public $eeCommerce;
+
   /**
    * @var array $activeUrl
    */
@@ -248,6 +251,7 @@ class FController extends CController
   {
     if( parent::beforeAction($action) )
     {
+      $this->eeCommerce = new \argilla\ext\tagmanager\EECommerce();
       Yii::app()->eventManager->trigger('controller.beforeAction');
     }
 

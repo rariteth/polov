@@ -25,6 +25,7 @@
               'itemsCssClass' => 'vitrine tile-view',
               'dataProvider' => $tab->getRandomDataProvider(),
               'itemView' => '/product/_product_block',
+              'listName' => 'Хиты продаж'
             ));?>
           </div>
         </div>

@@ -299,6 +299,18 @@ $small-label-width = 74px;
   }
 }
 
+.form-partner {
+  @media $not-small-mobile {
+    .form-label {
+      width: 190px;
+    }
+
+    .form-field {
+      width: calc(100% - 190px);
+    }
+  }
+}
+
 .centered-form {
   margin-left: auto;
   margin-right: auto;

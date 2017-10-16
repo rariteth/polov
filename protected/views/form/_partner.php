@@ -18,7 +18,7 @@
       'method' => 'post',
       'action' => ['form/formPartner'],
       'enableAjaxValidation' => true,
-      'htmlOptions' => ['class' => 'form form-partner'],
+      'htmlOptions' => ['class' => 'form two-columns-form registration-form form-partner'],
     ]); ?>
 
     <div class="form-row">
@@ -70,21 +70,24 @@
 
     <div class="form-row">
       <div class="form-label"><?php echo $form->label($model, 'comment') ?></div>
-      <div class="form-field"><?php echo $form->textField($model, 'comment', ['class' => 'inp']) ?></div>
+      <div class="form-field"><?php echo $form->textArea($model, 'comment', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'comment') ?>
     </div>
 
-    <?php
-    echo CHtml::ajaxSubmitButton('Отправить', ['form/formPartner'], [
-      //'beforeSend' => 'function(){$.mouseLoader(true);}',
-      'dataType' => 'json',
-      'success' => 'function(response){
-            var form = $("#'.$form->id.'");
-            argilla.checkResponse(response, form);
-          }',
-      'error' => 'function(resp){alert(resp.responseText)}',
-    ], ['class' => 'btn submit-button small'])
-    ?>
+    <div class="form-submit">
+      <?php
+      echo CHtml::ajaxSubmitButton('Отправить', ['form/formPartner'], [
+        //'beforeSend' => 'function(){$.mouseLoader(true);}',
+        'dataType' => 'json',
+        'success' => 'function(response){
+              var form = $("#'.$form->id.'");
+              argilla.checkResponse(response, form);
+            }',
+        'error' => 'function(resp){alert(resp.responseText)}',
+      ], ['class' => 'btn submit-button small'])
+      ?>
+    </div>
+
     <?php $this->endWidget() ?>
   </div>
 

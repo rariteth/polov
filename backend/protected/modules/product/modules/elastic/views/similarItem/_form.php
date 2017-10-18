@@ -28,6 +28,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'condition_type', BSimilarItem::$CONDITION_TYPES, ['class' => 'span3']); ?>
 
+  <?php echo $form->textFieldRow($model, 'value'); ?>
+
   <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
   </tbody>

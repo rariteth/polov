@@ -59,7 +59,6 @@ class ElasticSearchSimilarProduct
     return $attributes;
   }
 
-
   public function setCondition(&$query, $key, $value, $boost = 1, $conditionType)
   {
     $this->usedFields[$key] = $key;
@@ -106,12 +105,14 @@ class ElasticSearchSimilarProduct
       $conditionType = $item['condition_type'];
       $field = $item['parameter'];
       $boost = floatval($item['boost']);
+      $replacingValue = $item['value'];
       switch($item['field_type'])
       {
         case 'assignment':
           if( isset($product->assignment) )
           {
-            $this->setCondition($query, $field, $product->assignment->{$field}, $boost, $conditionType);
+            $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->assignment->{$field};
+            $this->setCondition($query, $field, $value, $boost, $conditionType);
           }
           break;
 
@@ -126,7 +127,8 @@ class ElasticSearchSimilarProduct
             }
             else
             {
-              $this->setCondition($query, $field, $product->{$field}, $boost, $conditionType);
+              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->{$field};
+              $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
           break;
@@ -136,12 +138,21 @@ class ElasticSearchSimilarProduct
           {
             foreach($variantList[$field] as $value)
             {
+              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $value;
               $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
           break;
       }
     }
+  }
+
+  private function isNotEmptyValue($value)
+  {
+    if( $value === '' )
+      return false;
+
+    return true;
   }
 
   private function setMust(&$query, $field, $value)

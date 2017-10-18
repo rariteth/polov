@@ -92,7 +92,13 @@
     <?php if( empty($data) && !empty($_GET['text']) )
     { ?>
       <p class="m50">По запросу <span class="bb"><?php echo $query?></span> ничего не найдено.</p>
-      <?php Yii::app()->clientScript->registerScript('search404', "window.tagManager.getYa().reachGoal('search404', {query: '{$query}'});")?>
+      <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function(){
+          setTimeout(function(){
+            window.tagManager.getYa().reachGoal('search404', {query: '<?php echo $query ?>'});
+          }, 1000);
+        });
+      </script>
     <?php } ?>
   </div>
 </div>

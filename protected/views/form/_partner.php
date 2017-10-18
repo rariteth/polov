@@ -27,49 +27,49 @@
       <?php echo $form->error($model, 'orgname') ?>
     </div>
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'domain') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'domain') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'domain', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'domain') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'business') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'business') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'business', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'business') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'region') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'region') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'region', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'region') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'name') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'name') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'name', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'name') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'office_position') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'office_position') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'office_position', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'office_position') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'phone') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'phone') ?></div>
       <div class="form-field"><?php echo $form->telField($model, 'phone', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'phone') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'email') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'email') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'email', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'email') ?>
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->label($model, 'comment') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'comment') ?></div>
       <div class="form-field"><?php echo $form->textArea($model, 'comment', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'comment') ?>
     </div>

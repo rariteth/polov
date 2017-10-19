@@ -540,7 +540,8 @@
       info: 20px,
       clients: 21px,
       fav: 21px,
-      profile: 19px
+      profile: 19px,
+      partners: 28px
     }
 
     for $key, $value in $menu-items {
@@ -548,6 +549,11 @@
         background-image: url('/i/' + $key + '-icon.svg');
         background-size: $value auto;
       }
+    }
+
+    .partners-item a:before {
+      width: 28px;
+      margin-left: -1px;
     }
   }
 }

@@ -104,7 +104,7 @@
 
       <div class="header--col">
         <div class="header--row not-mobile">
-          <a href="/partners/">Поставщикам</a>
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Поставщикам</a>
         </div>
 
         <div class="header--row">

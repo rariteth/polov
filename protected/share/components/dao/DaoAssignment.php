@@ -24,6 +24,11 @@ class DaoAssignment extends AbstractDao
 
   protected $assignments;
 
+  public function getStructureElementsByCriteria($table, $criteria, $useCache = false)
+  {
+    return $this->getAllRecords($table, $criteria, $useCache);
+  }
+
   /**
    * @param $table
    * @param $attributes
@@ -34,7 +39,7 @@ class DaoAssignment extends AbstractDao
   public function getStructureElements($table, $attributes, $useCache = false)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
-    return $this->getAllRecords($table, $criteria, $useCache);
+    return $this->getStructureElementsByCriteria($table, $criteria, $useCache);
   }
 
   /**

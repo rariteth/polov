@@ -32,15 +32,29 @@ class BProductAssignmentColumn extends BDataColumn
   {
     if( is_string($this->filter) )
       echo $this->filter;
+
     else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
     {
       $relations = $this->grid->filter->relations();
-      $relation  = isset($relations[$this->name]) ? $relations[$this->name][1] : null;
+      $relation = isset($relations[$this->name]) ? $relations[$this->name][1] : null;
+
+      $dao = new DaoAssignment();
+      $criteria = new CDbCriteria();
+      $criteria->select = 'id, name';
+
+      if( empty($criteria->order) && Arr::get($this->grid->filter->tableSchema->columns, 'name') )
+        $criteria->order = $this->grid->filter->getTableAlias(false, false).'.name';
+
+      $data = $dao->getStructureElementsByCriteria(AssignmentHelper::modelToTableName(Yii::app()->cutClassPrefix($relation)), $criteria);
+      $list = [];
+      array_map(function($element) use (&$list) {
+        $list[$element['id']] = $element['name'];
+      }, $data);
 
       if( $relation )
       {
         echo CHtml::activeLabel($this->grid->filter, $this->name.'_id', array('id' => false));
-        echo CHtml::activeDropDownList($this->grid->filter, $this->name.'_id', $relation::listData(), array('id' => false, 'prompt' => ''));
+        echo CHtml::activeDropDownList($this->grid->filter, $this->name.'_id', $list, array('id' => false, 'prompt' => ''));
       }
     }
   }

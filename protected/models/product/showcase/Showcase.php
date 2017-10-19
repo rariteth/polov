@@ -18,11 +18,13 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
    */
   private $tabs = array();
 
-  public function __construct(CDbCriteria $defaultCriteria)
+  public function __construct(CDbCriteria $defaultCriteria, $checkDump = true)
   {
     $this->criteria = $defaultCriteria;
     $this->criteria->compare('t.visible', 1);
-    $this->criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
+
+    if( $checkDump )
+      $this->criteria->compare('dump', '<>'.ProductDump::NOT_AVAILABLE);
   }
 
   /**

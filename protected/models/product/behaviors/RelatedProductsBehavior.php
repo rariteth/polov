@@ -91,7 +91,7 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( !($similarList = $this->owner->section->getAssociationForMe('Similar')->getModels()) )
       return null;
 
-    $tabs = new Showcase(new CDbCriteria());
+    $tabs = new Showcase(new CDbCriteria(), false);
     foreach($similarList as $similar)
     {
       $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();

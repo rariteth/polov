@@ -7,7 +7,7 @@
  */
 namespace argilla\elasticSearch;
 
-use Yii, SimilarItem, Product, DaoParameter, CDbCriteria, PriceHelper;
+use Yii, SimilarItem, Product, DaoParameter, CDbCriteria, PriceHelper, Arr;
 
 Yii::import('backend.modules.product.modules.elastic.models.Similar');
 Yii::import('backend.modules.product.modules.elastic.models.SimilarItem');
@@ -17,6 +17,8 @@ class ElasticSearchSimilarProduct
 {
   public $index = 'similar';
 
+  private $usedFields;
+
   public function getSimilarForProduct(Product $product, $similarId)
   {
     $elastic = new ElasticSearchProduct();
@@ -24,8 +26,11 @@ class ElasticSearchSimilarProduct
 
     $query = [];
     $query['bool']['must_not'][] = ['term' => ['_id' => $product->id]];
-    $this->setMust($query, 'dump', ['1', '2']);
+
     $this->fillQuery($query, $similarId, $product);
+
+    if( !Arr::get($this->usedFields, 'dump') )
+      $this->setMust($query, 'dump', ['1', '2']);
 
     $productIdList = $elastic->getSimilar($query);
 
@@ -52,6 +57,16 @@ class ElasticSearchSimilarProduct
     ];
 
     return $attributes;
+  }
+
+  public function setCondition(&$query, $key, $value, $boost = 1, $conditionType)
+  {
+    $this->usedFields[$key] = $key;
+
+    if( $conditionType == "must" )
+      $this->setMust($query, $key, $value);
+    else
+      $this->setShould($query, $key, $value, $boost);
   }
 
   /**
@@ -90,14 +105,16 @@ class ElasticSearchSimilarProduct
       $conditionType = $item['condition_type'];
       $field = $item['parameter'];
       $boost = floatval($item['boost']);
+      $replacingValue = $item['value'];
       switch($item['field_type'])
       {
         case 'assignment':
           if( isset($product->assignment) )
           {
-            $this->setCondition($query, $field, $product->assignment->{$field}, $boost, $conditionType);
+            $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->assignment->{$field};
+            $this->setCondition($query, $field, $value, $boost, $conditionType);
           }
-        break;
+          break;
 
         case 'product':
           if( isset($product->{$field}) )
@@ -110,30 +127,32 @@ class ElasticSearchSimilarProduct
             }
             else
             {
-              $this->setCondition($query, $field, $product->{$field}, $boost, $conditionType);
+              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->{$field};
+              $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
-        break;
+          break;
 
         case 'parameter':
           if( isset($variantList[$field]) )
           {
             foreach($variantList[$field] as $value)
             {
+              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $value;
               $this->setCondition($query, $field, $value, $boost, $conditionType);
             }
           }
-        break;
+          break;
       }
     }
   }
 
-  public function setCondition(&$query, $key, $value, $boost = 1, $conditionType)
+  private function isNotEmptyValue($value)
   {
-    if( $conditionType == "must" )
-      $this->setMust($query, $key, $value);
-    else
-      $this->setShould($query, $key, $value, $boost);
+    if( $value === '' )
+      return false;
+
+    return true;
   }
 
   private function setMust(&$query, $field, $value)

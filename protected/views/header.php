@@ -53,6 +53,7 @@
           <a href="#callback-popup" class="header--callback-link js-overlay">Обратный звонок</a>
           <a href="<?php echo $this->createUrl('info/index', ['url' => 'blog']) ?>"
              class="header--blog-link not-mobile">Блог</a>
+          <?php $this->renderPartial('/_favorite_header'); ?>
           <?php /* <a href="<?php echo $this->createUrl('contact/index');?>" class="header--contact-link">Адреса магазинов</a> */ ?>
         </div>
 
@@ -103,7 +104,7 @@
 
       <div class="header--col">
         <div class="header--row not-mobile">
-          <?php $this->renderPartial('/_favorite_header'); ?>
+          <a href="/partners/">Поставщикам</a>
         </div>
 
         <div class="header--row">

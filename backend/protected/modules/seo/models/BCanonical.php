@@ -11,6 +11,8 @@ Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
  */
 class BCanonical extends Canonical
 {
+  use BackendActiveRecordTrait;
+
   public function tableName()
   {
     return '{{seo_canonical}}';

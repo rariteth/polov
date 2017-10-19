@@ -17,13 +17,13 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
   }
 "));?>
 <?php $this->favorite->ui->ajaxUpdate(['js-favorite-header', 'js-favorite-mobile-counter'])?>
-<div class="header--fav-link" id="js-favorite-header">
+<div id="js-favorite-header">
   <?php if( !$this->favorite->isEmpty() ) {?>
-    <a href="<?php echo $this->createUrl('favorite/index')?>" class="js-animate">
-      Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span>
-    </a>
-  <?php } else {?>
-      Избранное <span class="counter">(0)</span>
+    <div class="header--fav-link">
+      <a href="<?php echo $this->createUrl('favorite/index')?>" class="js-animate">
+        Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span>
+      </a>
+    </div>
   <?php }?>
 </div>
 

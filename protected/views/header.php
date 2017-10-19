@@ -103,7 +103,7 @@
       </div>
 
       <div class="header--col">
-        <div class="header--row not-mobile">
+        <div class="header--row only-desktop">
           <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Поставщикам</a>
         </div>
 

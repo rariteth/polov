@@ -57,6 +57,8 @@
           <?php /* <a href="<?php echo $this->createUrl('contact/index');?>" class="header--contact-link">Адреса магазинов</a> */ ?>
         </div>
 
+        <a href="<?php echo $this->createUrl('search/index')?>" class="header--mobile-search-link only-mobile js-mobile-search-link"></a>
+
         <form action="/search/" method="get" class="header--row header--search">
           <?php
           $this->widget('SearchWidget', array(
@@ -67,6 +69,7 @@
           ));
           ?>
           <input type="submit" value="Найти">
+          <span class="header--search-close only-mobile js-close-mobile-search"></span>
         </form>
 
       </div>

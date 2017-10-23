@@ -60,5 +60,9 @@ class JsonFieldBehavior extends SActiveRecordBehavior
 
       $this->owner->{$this->field} = json_encode($data);
     }
+    else
+    {
+      $this->owner->{$this->field} = json_encode($this->owner->{$this->field});
+    }
   }
 }

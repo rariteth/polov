@@ -68,24 +68,29 @@ class SetManager
       $setList = $this->getSetList($parent['id']);
       foreach($setList as $set)
       {
-        $price = intval($set['price']);
-        $priceOld = intval($set['price_old']) === 0 ? $price : intval($set['price_old']);
+        $price = $this->roundPrice($set['price']);
+        $priceOld = empty($this->roundPrice($set['price_old'])) ? $price : $this->roundPrice($set['price_old']);
 
         $totalPrice += $price;
         $totalPriceOld += $priceOld;
       }
 
-      if( $totalPriceOld >= $totalPrice )
+      if( $totalPriceOld <= $totalPrice )
         $totalPriceOld = 0;
 
-      if( intval($parent['price']) !== $totalPrice || intval($parent['price_old']) !== $totalPriceOld )
+      if( $this->roundPrice($parent['price']) !== $totalPrice || $this->roundPrice($parent['price_old']) !== $totalPriceOld )
       {
         $this->daoProduct->updateProduct(['price' => $totalPrice, 'price_old' => $totalPriceOld], $parent['id']);
       }
     }
   }
 
-  private function setProducts(IProduct $parentProduct, &$products)
+  private function roundPrice($price)
+  {
+    return round(floatval($price));
+  }
+
+  private function setProducts(Product $parentProduct, &$products)
   {
     if( !$parentProduct->items()->getItemByType('set') )
     {
@@ -95,29 +100,16 @@ class SetManager
     {
       $setParentList = $this->getSetList($parentProduct->getOwnerId());
 
-      $percent = 0;
-      if( $discount = $parentProduct->getDiscount() )
-      {
-        $percent = PriceHelper::findPercent($discount, $parentProduct->getPrice() + $discount);
-      }
-
       foreach($setParentList as $parentId => $set)
       {
         $product = new Product();
         $product->setName($set['name']);
 
-        $price = $set['price'];
-        if( $percent )
-        {
-          $discount = PriceHelper::calcPercent($price, $percent);
-          $price = $price - $discount;
-          $product->setDiscount($discount);
-        }
-
+        $price = $this->roundPrice($set['price']);
         $product->setPrice($price);
         $product->setOrderId($parentProduct->getOrderId());
         $product->setCount($parentProduct->getCount());
-        $product->setSum($parentProduct->getCount() * intval($price));
+        $product->setSum($parentProduct->getCount() * $price);
 
         $product->setOwnerId($set['id']);
         $product->setType('Product');
@@ -130,16 +122,44 @@ class SetManager
         $item->setType('set');
         $product->items()->addItem($item);
 
-/*        $item = new ProductItem();
+        $item = new ProductItem();
         $item->setName('Код на сайте');
         $item->setType('code');
         $item->setValue($set['id']);
-        $product->items()->addItem($item);*/
+        $product->items()->addItem($item);
         //$image = $element->getImage();
         //$product->setImage($image ? $image->pre : '');
 
         $products[] = $product;
       }
+
+      $this->setDiscount($parentProduct, $products);
+    }
+  }
+
+  /**
+   * @param Product $parentProduct
+   * @param Product[] $products
+   */
+  private function setDiscount(Product $parentProduct, &$products)
+  {
+    if( !$discount = $parentProduct->getDiscount() )
+      return;
+
+    $percent = PriceHelper::findPercent($discount, $parentProduct->getPrice() + $discount);
+
+    $discountBuffer = $discount;
+
+    foreach($products as $product)
+    {
+      $discount = PriceHelper::calcPercent($product->getPrice(), $percent);
+
+      if( end($products) == $product ) // Для последнего товара коректирукм скидку, чтобы пазл сошелся
+        $discount = $discountBuffer;
+
+      $product->setDiscount($discount);
+
+      $discountBuffer -= $discount;
     }
   }
 }

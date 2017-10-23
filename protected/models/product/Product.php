@@ -71,8 +71,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   protected $relatedData;
 
-  use argilla\basket\traits\PriceTrait;
-  use argilla\basket\traits\DiscountPromoCode;
+  use argilla\ext\set\PriceTraitWithSetDiscount;
 
   public function __get($name)
   {
@@ -196,6 +195,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     {
       $items[] = new FCollectionCustomParameter('Винтаж', $this->year->name, 'year');
     }
+
+    if( $this->set )
+    $items[] = new FCollectionCustomParameter('Сет', 'Да', 'set');
 
     return $items;
   }

@@ -17,4 +17,5 @@
     'type' => 'info',
     'popupDepended' => true,
   )); ?>
+
 </div>

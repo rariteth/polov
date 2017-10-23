@@ -111,6 +111,7 @@ class RetailCrmDataManager
         'externalId' => $product->getOwnerId()
       ];
       $productData[$index]['initialPrice'] = round($product->getPrice());
+      $productData[$index]['discountManualAmount'] = $product->getDiscount();
       $productData[$index]['quantity'] = $product->getCount();
       $productData[$index]['productName'] = $product->getName();
       $productData[$index]['properties'] = [];

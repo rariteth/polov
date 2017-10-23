@@ -300,13 +300,119 @@ $small-label-width = 74px;
 }
 
 .form-partner {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+
   @media $not-small-mobile {
     .form-label {
-      width: 190px;
+      width: 175px;
     }
 
     .form-field {
-      width: calc(100% - 190px);
+      width: calc(100% - 175px);
+    }
+  }
+
+  .form-group + .form-group,
+  .form-row + .form-group,
+  .form-group + .form-row,
+  .form-row + .form-row {
+    margin-top: 23px;
+
+    @media $mobile {
+      margin-top: 13px;
+    }
+  }
+
+  .form-label {
+    white-space: normal;
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-top: .5em;
+
+    &.two-lines-label {
+      margin-top: 0;
+    }
+
+    @media $mobile {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+  }
+
+  .submit-button {
+    line-height: 84px;
+    padding: 0 150px 0 45px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    bordered-btn(6px, $beige);
+    position: relative;
+
+    @media $mobile {
+      padding-right: 100px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    &:after {
+      content: '';
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 0;
+      width: 24px; height: 19px;
+      background: url(/i/more-icon.svg) no-repeat 50%;
+      position: absolute;
+      top: 50%; right: 45px;
+      transform: translateY(-50%);
+    }
+  }
+
+  @media $not-mobile {
+    .form-group {
+      display: flex;
+      justify-content: space-between;
+
+      .form-row {
+        flex: 1;
+      }
+
+      .form-row + .form-row {
+        margin-top: 0;
+        margin-left: 45px;
+
+        .form-label {
+          width: 90px;
+        }
+
+        .form-field {
+          width: calc(100% - 90px);
+        }
+      }
+    }
+
+    .quoted-field {
+      &:before, &:after {
+        display: block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2.4rem;
+      }
+
+      &:before {
+        content: '«';
+        right: 100%;
+        margin-right: 3px;
+      }
+
+      &:after {
+        content: '»';
+        left: 100%;
+        margin-left: 3px;
+      }
     }
   }
 }

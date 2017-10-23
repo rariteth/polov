@@ -65,6 +65,8 @@
     </div>
   </div>
 
+  <?php $this->renderPartial('_set_links') ?>
+
   <?php $this->renderPartial('_sets') ?>
 
   <?php //*/ ?>
@@ -73,5 +75,5 @@
       <?php echo $this->getSubscribeForm()->render() ?>
     </div>
   </div>
- <?php //*/ ?>
+  <?php //*/ ?>
 </section>

@@ -1018,16 +1018,26 @@ $blog-aside-width = 236px;
   }
 
   .blog-wrapper {
-    display: flex;
-    justify-content: space-between;
+    @media $not-mobile {
+      display: flex;
+      justify-content: space-between;
+    }
   }
 }
 
 .blog-bottom-sets--text {
   font-size: 2rem;
   line-height: 1.35;
-  max-width: 250px;
-  margin-right: 30px;
+
+  @media $not-mobile {
+    max-width: 250px;
+    margin-right: 30px;
+  }
+
+  @media $mobile {
+    margin-bottom: 30px;
+    font-size: 1.7rem;
+  }
 }
 
 .blog-bottom-sets--caption {
@@ -1036,13 +1046,24 @@ $blog-aside-width = 236px;
   line-height: 1.35;
   margin-bottom: 25px;
   padding-top: 30px;
+
+  @media $mobile {
+    font-size: 2.4rem;
+  }
 }
 
 .blog-bottom-sets--link {
+  display: inline-block;
   padding: 16px 16px 28px;
   background: $white;
   position: relative;
   line-height: 0;
+
+  @media $mobile {
+    @media $not-small-mobile {
+      max-width: 43%;
+    }
+  }
 
   img {
     transition: opacity .25s ease;

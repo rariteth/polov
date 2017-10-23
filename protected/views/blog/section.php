@@ -55,6 +55,10 @@
     </div>
   </div>
 
+  <?php $this->renderPartial('_set_links') ?>
+
+  <?php $this->renderPartial('_sets') ?>
+
   <div class="blog-bottom--subscription">
     <div class="wrapper">
       <?php echo $this->getSubscribeForm()->render() ?>

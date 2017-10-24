@@ -26,6 +26,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'tab_name'); ?>
 
+  <?php echo $form->checkBoxRow($model, 'for_operator_only'); ?>
+
   <?php $form->widget('SimilarItemWidget', [
     'modelName' => 'BSimilarItem',
     'modelAttribute' => 'parent',

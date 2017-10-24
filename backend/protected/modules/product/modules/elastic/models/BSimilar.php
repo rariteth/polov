@@ -15,14 +15,15 @@ class BSimilar extends Similar
   {
     return [
       ['name, tab_name', 'length', 'max' => 255],
-      ['position', 'numerical'],
+      ['position, for_operator_only', 'numerical'],
     ];
   }
 
   public function attributeLabels()
   {
     return array_merge(parent::attributeLabels(), [
-      'tab_name' => 'Название вкладки'
+      'tab_name' => 'Название вкладки',
+      'for_operator_only' => 'Показывать только оператору'
     ]);
   }
 }

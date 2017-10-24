@@ -84,15 +84,18 @@
 
     <div class="form-submit">
       <?php
-      echo CHtml::ajaxSubmitButton('Отправить', ['form/formPartner'], [
-        //'beforeSend' => 'function(){$.mouseLoader(true);}',
-        'dataType' => 'json',
-        'success' => 'function(response){
+      echo CHtml::htmlButton('Отправить', [
+        'ajax' => [
+          'url' => $this->createUrl('form/formPartner'),
+          'dataType' => 'json',
+          'success' => 'function(response){
               var form = $("#'.$form->id.'");
               argilla.checkResponse(response, form);
             }',
-        'error' => 'function(resp){alert(resp.responseText)}',
-      ], ['class' => 'btn submit-button small'])
+          'error' => 'function(resp){alert(resp.responseText)}',
+        ],
+        'class' => 'btn submit-button small'
+      ])
       ?>
     </div>
 

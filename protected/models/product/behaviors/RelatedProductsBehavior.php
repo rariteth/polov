@@ -94,6 +94,9 @@ class RelatedProductsBehavior extends AssociationBehavior
     $tabs = new Showcase(new CDbCriteria(), false);
     foreach($similarList as $similar)
     {
+      if( $similar->for_operator_only && !Yii::app()->user->data->callcenter_operator )
+        continue;
+
       $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
       $productIdList = $elastic->getSimilarForProduct($this->owner, $similar->id);
       $criteria = new CDbCriteria();

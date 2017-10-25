@@ -843,6 +843,20 @@
   });
 
 
+  // Mobile search
+  // -------------
+
+  $('.js-mobile-search-link').click(function(e) {
+    e.preventDefault();
+
+    $('.header--search').stop(true, true).fadeIn();
+  });
+
+  $('.js-close-mobile-search').click(function() {
+    $('.header--search').stop(true, true).fadeOut();
+  });
+
+
   // Age confirm popup
   // -----------------
 

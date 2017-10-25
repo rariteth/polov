@@ -88,6 +88,8 @@
   </div>
   <?php //*/ ?>
 
+  <?php $this->renderPartial('_set_links') ?>
+
   <?php //* ?>
   <div class="blog blog--other">
     <div class="blog-wrapper">

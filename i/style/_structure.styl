@@ -369,6 +369,12 @@ body {
   background: url(/i/about-icon.png) no-repeat 5px 50% / 14px auto;
 }
 
+.header--partners-link {
+  display: inline-block;
+  padding-left: 34px;
+  background: url(/i/partners-icon.svg) no-repeat 0 40% / 27px auto;
+}
+
 .header--profile-link {
   display: inline-block;
   padding-left: 31px;
@@ -400,8 +406,8 @@ body {
 
 .header--basket-link {
   display: inline-block;
-  padding-left: 28px;
-  background: url(/i/cart-icon.svg) no-repeat 0 50% / 21px auto;
+  padding-left: 34px;
+  background: url(/i/cart-icon.svg) no-repeat 5px 50% / 21px auto;
   font-weight: bold;
 
   @media $handheld {
@@ -425,6 +431,12 @@ a.header--basket-link {
   background: url(/i/cart-icon-filled.svg) no-repeat 0 50% / 21px auto;
 }
 
+.header--mobile-search-link {
+  display: inline-block;
+  width: 40px; height: $mobile-header-height;
+  background: url(/i/search-icon.svg) no-repeat 50% / auto 22px;
+}
+
 .header--search {
   position: relative;
 
@@ -446,6 +458,10 @@ a.header--basket-link {
     transform: translateY(-50%);
     background: url(/i/search-icon.svg) no-repeat 50% / 23px auto;
     font-size: 0;
+
+    @media $mobile {
+      right: 43px;
+    }
   }
 
   /* @media $desktop {
@@ -472,6 +488,23 @@ a.header--basket-link {
 
   @media $mobile {
     display: none;
+    position: absolute;
+    left: 0; top: 0;
+    box-sizing: border-box;
+    width: 100%;
+    background: $white;
+    padding-left: 10px;
+    padding-right: 50px;
+  }
+
+  .header--search-close {
+    display: block;
+    width: $mobile-header-height;
+    height: $mobile-header-height;
+    background: url(/i/cross-icon-big.png) no-repeat 50%;
+    position: absolute;
+    right: 0; top: 0;
+    opacity: .5;
   }
 }
 

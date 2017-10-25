@@ -454,12 +454,16 @@ class Utils
     if( !$regularExpression )
     {
       if( $urlPattern == $url )
+      {
         return true;
+      }
     }
     else
     {
       if( @preg_match('/'.str_replace('/', '\/', $urlPattern).'/', $url) )
+      {
         return true;
+      }
     }
 
     return false;

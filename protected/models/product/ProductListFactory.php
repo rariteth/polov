@@ -92,6 +92,20 @@ class ProductListFactory
     $this->initRelatedProductData($dataProvider);
   }
 
+  /**
+   * @param $idList
+   *
+   * @return ProductList
+   */
+  public function createProductListByIdList($idList)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->addInCondition('t.id', $idList);
+
+    $productList = new ProductList($criteria, false, false);
+    return $productList;
+  }
+
   protected function initRelatedProductData(CActiveDataProvider $dataProvider)
   {
     $relatedProductManager = new RelatedProductManager();

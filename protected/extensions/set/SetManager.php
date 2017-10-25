@@ -15,6 +15,7 @@ use Yii, DaoProduct, DaoAssociation, Arr, CDbCriteria, PriceHelper;
 
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.share.components.dao.DaoAssociation');
+Yii::import('frontend.share.helpers.PriceHelper');
 
 class SetManager
 {
@@ -28,19 +29,12 @@ class SetManager
     $this->daoAssociation = new DaoAssociation();
   }
 
-  public function fillOrder(Order $order)
+  public function getSetList($productId)
   {
-    $products = [];
-    foreach($order->getProducts() as $product)
-    {
-      $this->setProducts($product, $products);
-    }
-
-    $order->setProducts($products);
-    $order->calcSum();
+    return $this->daoProduct->getProductsByAttributes(['id' => $this->getSetIdList($productId)]);
   }
 
-  public function getSetList($productId)
+  public function getSetIdList($productId)
   {
     $data = Arr::indexBy($this->daoAssociation->getAssociationsByAttributes([
       'src' => 'BProduct',
@@ -48,9 +42,7 @@ class SetManager
       'dst' => 'BProduct'
     ]), 'dst_id');
 
-    $idList = array_keys($data);
-
-    return $this->daoProduct->getProductsByAttributes(['id' => $idList]);
+    return array_keys($data);
   }
 
   /** Проше обработать пачкой, а обновление для одной еденице пока не делать */
@@ -69,10 +61,13 @@ class SetManager
       foreach($setList as $set)
       {
         $price = $this->roundPrice($set['price']);
-        $priceOld = empty($this->roundPrice($set['price_old'])) ? $price : $this->roundPrice($set['price_old']);
-
         $totalPrice += $price;
-        $totalPriceOld += $priceOld;
+      }
+
+      if( $discountPercent = $this->detectDiscount($parent, 1) )
+      {
+        $totalPriceOld = $totalPrice;
+        $totalPrice = $totalPrice - PriceHelper::calcPercent($totalPrice, $discountPercent);
       }
 
       if( $totalPriceOld <= $totalPrice )
@@ -85,81 +80,27 @@ class SetManager
     }
   }
 
+  public function detectDiscount($productData, $amount = 1)
+  {
+    if( $productData['set'] )
+    {
+      $discountData = json_decode($productData['set_discount_matrix'], true);
+
+      foreach($discountData as $item)
+      {
+        $from = intval($item['from']);
+        $to = empty($item['to']) ? 99999999 : intval($item['to']);
+
+        if( $amount >= $from and $amount <= $to )
+          return intval($item['discount']);
+      }
+    }
+
+    return 0;
+  }
+
   private function roundPrice($price)
   {
     return round(floatval($price));
-  }
-
-  private function setProducts(Product $parentProduct, &$products)
-  {
-    if( !$parentProduct->items()->getItemByType('set') )
-    {
-      $products[] = $parentProduct;
-    }
-    else
-    {
-      $setParentList = $this->getSetList($parentProduct->getOwnerId());
-
-      foreach($setParentList as $parentId => $set)
-      {
-        $product = new Product();
-        $product->setName($set['name']);
-
-        $price = $this->roundPrice($set['price']);
-        $product->setPrice($price);
-        $product->setOrderId($parentProduct->getOrderId());
-        $product->setCount($parentProduct->getCount());
-        $product->setSum($parentProduct->getCount() * $price);
-
-        $product->setOwnerId($set['id']);
-        $product->setType('Product');
-        $product->setUrl(Yii::app()->createUrl('product/one', ['url' => $set['url']]));
-        $product->setArticul($set['articul']);
-
-        $item = new ProductItem();
-        $item->setName('В составе сета');
-        $item->setValue($parentProduct->getOwnerId());
-        $item->setType('set');
-        $product->items()->addItem($item);
-
-        $item = new ProductItem();
-        $item->setName('Код на сайте');
-        $item->setType('code');
-        $item->setValue($set['id']);
-        $product->items()->addItem($item);
-        //$image = $element->getImage();
-        //$product->setImage($image ? $image->pre : '');
-
-        $products[] = $product;
-      }
-
-      $this->setDiscount($parentProduct, $products);
-    }
-  }
-
-  /**
-   * @param Product $parentProduct
-   * @param Product[] $products
-   */
-  private function setDiscount(Product $parentProduct, &$products)
-  {
-    if( !$discount = $parentProduct->getDiscount() )
-      return;
-
-    $percent = PriceHelper::findPercent($discount, $parentProduct->getPrice() + $discount);
-
-    $discountBuffer = $discount;
-
-    foreach($products as $product)
-    {
-      $discount = PriceHelper::calcPercent($product->getPrice(), $percent);
-
-      if( end($products) == $product ) // Для последнего товара коректирукм скидку, чтобы пазл сошелся
-        $discount = $discountBuffer;
-
-      $product->setDiscount($discount);
-
-      $discountBuffer -= $discount;
-    }
   }
 }

@@ -48,7 +48,6 @@ class BasketOrderFactory
 
     // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
-
     $this->calcDelivery($order);
 
     return $order;
@@ -177,7 +176,7 @@ class BasketOrderFactory
    * @param Product $product
    * @param array $items
    */
-  private function setItems(Product &$product, $items)
+  protected function setItems(Product &$product, $items)
   {
     if( empty($items) )
       return;

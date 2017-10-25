@@ -22,7 +22,11 @@ class AssociationWidget extends CWidget
     $html = '';
     foreach($associatedProducts as $productData)
     {
-      $html .= $productData['name'].' ('.$productData['price'].')<br>';
+      $properties = '';
+      $properties .= ' вид: '.($productData['visible'] ? 'да' : 'нет');
+      $properties .= ' наличие: '.($productData['dump'] === 1 ? 'да' : 'нет');
+
+      $html .= $productData['name'].' ('.$productData['price'].$properties.')<br>';
     }
 
     echo '<tr class=""><th class=""><label>'.$this->label.'</label></th><td>'.$html.'</td></tr>';

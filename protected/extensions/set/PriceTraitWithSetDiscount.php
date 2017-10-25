@@ -13,33 +13,24 @@ trait PriceTraitWithSetDiscount
 {
   public function getDiscountPercent()
   {
-      /**
-       * @var Product $product
-       */
-      $product = $this;
-      if( $product->set )
-      {
-        $discountData = json_decode($product->set_discount_matrix, true);
-
-        foreach($discountData as $item)
-        {
-          $from = intval($item['from']);
-          $to = empty($item['to']) ? 99999999 : intval($item['to']);
-
-          if( $product->collectionAmount >= $from and $product->collectionAmount <= $to )
-            return intval($item['discount']);
-        }
-      }
-
+    /**
+     * @var Product $product
+     */
+    $product = $this;
+    if( $product->set )
+    {
+      return $this->findDiscount($product, $product->collectionAmount);
+    }
 
     return 0;
   }
 
   public function hasDiscount()
   {
-    $price = (int) $this->getPrice();
-    $priceOld = (int) $this->getPriceOld();
-    return $priceOld > $price ? true : false;
+    $price = (int)$this->getPrice();
+    $priceOld = (int)$this->getPriceOld();
+
+    return $priceOld > $price || $this->getDiscountPercent() > 0 ? true : false;
   }
 
   public function getPrice()
@@ -53,12 +44,11 @@ trait PriceTraitWithSetDiscount
   }
 
   /**
-   *
    * @return float
    */
   public function getPriceWithDiscount()
   {
-    $price = $this->getPrice();
+    $price = $this->getSetPrice();
 
     if( $discount = $this->getDiscountPercent() )
     {
@@ -90,20 +80,34 @@ trait PriceTraitWithSetDiscount
    */
   public function getRealDiscountPrice()
   {
-    $discountPrice = PriceHelper::calcPercent($this->getPrice(), $this->getDiscountPercent());
-
-    //if( PriceHelper::isEmpty($this->getPriceOld()) )
-    //{
-      return $discountPrice;
-    //}
-    /*    else
+    if( $this->set )
     {
-      $oldPriceDiscount = PriceHelper::calcPercent($this->getPriceOld(), $this->getDiscountPercent());
+      $discount = PriceHelper::calcPercent($this->getSetPrice(), $this->getDiscountPercent());
+      return $discount;
+    }
 
-      if( ($this->getPrice() - $discountPrice) < ($this->getPriceOld() - $oldPriceDiscount) )
-        return $discountPrice;
-      else
-        return $oldPriceDiscount;
-    }*/
+    return 0;
+  }
+
+  private function findDiscount($product, $amount)
+  {
+    $setManager = new SetManager();
+
+    return $setManager->detectDiscount($product, $amount);
+  }
+
+  /**
+   * Для работы с сетави возвращаем старую цено - это цена без сскидки
+   * @return float
+   */
+  private function getSetPrice()
+  {
+    if( $this->set )
+    {
+      if( !empty($this->getPriceOld()) )
+        return $this->getPriceOld();
+    }
+
+    return $this->getPrice();
   }
 }

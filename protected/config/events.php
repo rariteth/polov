@@ -12,7 +12,8 @@ return [
   ],
 
   EventManager::ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    new argilla\ext\set\HookHandlerBeforeRetail()
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [

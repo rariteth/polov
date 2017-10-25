@@ -53,6 +53,11 @@ class RetailCrmApi
     $this->client = $client->request;
   }
 
+  public function setDataManager($dataManager)
+  {
+    $this->dataManager = $dataManager;
+  }
+
   public function createOrder(Order $order)
   {
     if( $this->config->isDisabled() )

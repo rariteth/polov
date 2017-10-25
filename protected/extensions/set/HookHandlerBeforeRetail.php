@@ -8,9 +8,9 @@
 
 namespace argilla\ext\set;
 
-use argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
+use argilla\ext\retailCrm\components\api\RetailCrmApi;
 
 class HookHandlerBeforeRetail extends AbstractListener
 {
@@ -20,12 +20,9 @@ class HookHandlerBeforeRetail extends AbstractListener
    */
   public function handle(EventInterface $event, $param = null)
   {
-    $order = clone $param;
-
-    $setManager = new SetManager();
-    $setManager->fillOrder($order);
-
-    $retailCrmHandler = new RetailCrmOrderEventHandler();
-    $retailCrmHandler->handle($event, $order);
+    $retailCrmManager = new RetailCrmApi(true);
+    $dataManager = new RetailCrmDataManagerForSet();
+    $retailCrmManager->setDataManager($dataManager);
+    $retailCrmManager->createOrder($param);
   }
 }

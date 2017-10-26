@@ -179,13 +179,43 @@
 
   //В карточке при изменени количества пересчитываем цены
   $DOCUMENT.on('change', '.js-spinner .amount-basket', function(e) {
+
+    var findDiscount = function (amount) {
+      var discountList = $('.product-card--price .price').data('discount-data');
+      for(var i in discountList) {
+        var from = discountList[i].from;
+        var to = discountList[i].to == "" ? 99999999 : discountList[i].to;
+
+        if( amount >= from && amount <= to )
+          return discountList[i].discount;
+      }
+
+      return 0;
+    };
+
     var amount = $(this).val();
     var $price = $('.product-card--price .price');
-    $price.text(number_format($price.data('price') * amount));
-
     var $priceOld = $('.product-card--price .old-price');
+    var $score = $('.product-card--score');
+    var $economy = $('.product-card--economy');
+    var discount = findDiscount(amount);
+
+    var price = $price.data('price');
+    if( discount > 0 && $priceOld.length )
+    {
+      price = $priceOld.data('price') - Math.ceil($priceOld.data('price') * discount / 100);
+      $economy.text('-' + number_format(discount) + '%');
+    }
+    $price.text(number_format(price * amount));
+
+
     if($priceOld.length)
       $priceOld.text(number_format($priceOld.data('price') * amount));
+
+    if($score.length) {
+      var score = $score.data('score') * amount;
+      $score.text('+' + number_format(score) + ' ' + argilla.plural(score, ['балл', 'балла', 'баллов']));
+    }
   });
 
 

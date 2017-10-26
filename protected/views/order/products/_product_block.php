@@ -21,10 +21,12 @@
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
   <td class="basket-product--price">
-    <?php if( $data->getPriceOld() > 0 ) {?>
-      <s><?php echo PriceHelper::price($data->getPriceOld())?></s>
-    <?php }?>
-    <?php echo PriceHelper::price($data->getPriceWithDiscount())?>
+    <div class="group">
+      <?php if( $data->getPriceOld() > 0 ) {?>
+        <div class="old-price" style="color: #979797 !important;"><?php echo PriceHelper::price($data->getPriceOld())?></div>
+      <?php }?>
+      <?php echo PriceHelper::price($data->getPriceWithDiscount())?>
+    </div>
     <span class="s10 only-mobile">руб.</span>
   </td>
   <td class="basket-product--amount">

@@ -13,6 +13,8 @@ class WineHelper
 
   const GRAPES_PARAMETER_KEY = 'grapes';
 
+  const GRAPES_WITH_PERCENT_PARAMETER_KEY = 'grapesWithPercent';
+
   const BRAND_PARAMETER_KEY = 'brand';
 
   const MAIN_WAREHOUSE_ID = 1;
@@ -38,6 +40,14 @@ class WineHelper
     if( !($param instanceof ProductParameterName) )
       throw new RuntimeException('WineHelper::createFilterParamUrl используется только для ProductParameterName');
 
+    if( $param->key == self::GRAPES_WITH_PERCENT_PARAMETER_KEY )
+    {
+      if( $grapesParameter = $product->getParameterByKey(self::GRAPES_PARAMETER_KEY) )
+      {
+        return self::getKindOfGrapesUrls($product, $param, $grapesParameter);
+      }
+    }
+
     if( !$param->selection )
       return $param->value;
 
@@ -50,9 +60,15 @@ class WineHelper
       $urls[] = CHtml::link($value->name, $request->getFilterUrl([$param->id => $value->id], $route));
     }
 
-    return implode(', ', $urls);
+    return implode('<span class="product--param-separator">,</span>', $urls);
   }
 
+  /**
+   * @param Product $product
+   * @param ProductParameterName $param
+   *
+   * @return string
+   */
   public static function createFilterUrl(Product $product, $param)
   {
     if( $param instanceof ProductParameterName )
@@ -65,6 +81,34 @@ class WineHelper
     $route = Yii::app()->createUrl('product/section', ['section' => $product->section->url]);
 
     return $request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $route);
+  }
+
+  public static function getKindOfGrapesUrls(Product $product, $param, $grapesParameter)
+  {
+    $request = Yii::app()->request;
+    $route = Yii::app()->createUrl('product/section', ['section' => $product->section->url]);
+
+    $grapeUrls = [];
+    foreach($grapesParameter->getValues() as $value)
+    {
+      $name = self::clearVariantName($value->name);
+      $grapeUrls[$name] = $request->getFilterUrl([$grapesParameter->id => $value->id], $route);
+    }
+
+    $urls = [];
+    foreach($param->getValues() as $value)
+    {
+      $name = self::clearVariantName($value->name);
+      if( $url = Arr::get($grapeUrls, $name) )
+      {
+        if( preg_match('/([^\d]+)(\d+\%)/', $value->name, $matches) )
+          $urls[] = CHtml::link($matches[1], $url).'<span class="product--param-separator">'.$matches[2].'</span>';
+        else
+          $urls[] = CHtml::link($value->name, $url);
+      }
+    }
+
+    return implode(', ', $urls);
   }
 
   public static function getRegionUrl(Product $product)
@@ -301,10 +345,10 @@ class WineHelper
       return '';
 
     return ViewHelper::replace($template, [
-        'plus' => '+',
-        'score' => $score,
-        'name' => Utils::plural($score, 'балл,балла,баллов')
-      ],
+      'plus' => '+',
+      'score' => $score,
+      'name' => Utils::plural($score, 'балл,балла,баллов')
+    ],
       true
     );
   }
@@ -317,5 +361,13 @@ class WineHelper
     }
 
     return self::$ratingList;
+  }
+
+  private static function clearVariantName($name)
+  {
+    $name = preg_replace('/\d+\s?\%/', '', $name);
+    $name = preg_replace('/\s*/', '', $name);
+
+    return mb_strtolower($name);
   }
 }

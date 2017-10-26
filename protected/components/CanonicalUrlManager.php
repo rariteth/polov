@@ -80,6 +80,8 @@ class CanonicalUrlManager
    */
   protected function findException($url)
   {
+    $url = strtr($url, [Yii::app()->request->getHostInfo() => '']);
+
     $canonicalExceptions = Canonical::model()->visible()->sort()->findAll();
 
     foreach($canonicalExceptions as $canonical)

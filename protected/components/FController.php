@@ -80,6 +80,11 @@ class FController extends CController
       Utils::longLife(3);
     }
 
+    if( Yii::app()->request->getQuery('opcacheReset')  )
+    {
+      opcache_reset();
+    }
+
     $this->canonicalUrlManager = new CanonicalUrlManager(Yii::app()->urlManager);
   }
 

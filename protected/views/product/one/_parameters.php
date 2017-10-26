@@ -64,6 +64,7 @@
       <?php }?>
 
     <?php foreach($model->getParametersCard() as $parameter) {?>
+      <?php if( $parameter->key == WineHelper::GRAPES_PARAMETER_KEY ) continue; ?>
       <dl class="param">
         <dt class="product--param-name"><?php echo $parameter->name;?>:</dt>
         <dd class="product--param-value">

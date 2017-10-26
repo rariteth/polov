@@ -11,11 +11,13 @@ use argilla\order\domains\Order;
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
 use argilla\order\interfaces\IProduct;
-use Yii, DaoProduct, DaoAssociation, Arr, CDbCriteria, PriceHelper;
+use Yii, DaoProduct, DaoAssociation, Arr, CDbCriteria, PriceHelper, WineHelper;
 
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.share.components.dao.DaoAssociation');
 Yii::import('frontend.share.helpers.PriceHelper');
+Yii::import('frontend.share.helpers.WineHelper');
+Yii::import('frontend.share.helpers.Arr');
 
 class SetManager
 {
@@ -56,12 +58,14 @@ class SetManager
     {
       $totalPrice = 0;
       $totalPriceOld = 0;
+      $score = 0;
 
       $setList = $this->getSetList($parent['id']);
       foreach($setList as $set)
       {
         $price = $this->roundPrice($set['price']);
         $totalPrice += $price;
+        $score += WineHelper::calcScore($price, $set['score_percent']);
       }
 
       if( $discountPercent = $this->detectDiscount($parent, 1) )
@@ -73,9 +77,9 @@ class SetManager
       if( $totalPriceOld <= $totalPrice )
         $totalPriceOld = 0;
 
-      if( $this->roundPrice($parent['price']) !== $totalPrice || $this->roundPrice($parent['price_old']) !== $totalPriceOld )
+      if( $this->roundPrice($parent['price']) !== $totalPrice || $this->roundPrice($parent['price_old']) !== $totalPriceOld || $this->roundPrice($parent['set_score']) !== $score )
       {
-        $this->daoProduct->updateProduct(['price' => $totalPrice, 'price_old' => $totalPriceOld], $parent['id']);
+        $this->daoProduct->updateProduct(['price' => $totalPrice, 'price_old' => $totalPriceOld, 'set_score' => $score], $parent['id']);
       }
     }
   }

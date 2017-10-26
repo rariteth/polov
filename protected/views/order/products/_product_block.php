@@ -21,7 +21,10 @@
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
   <td class="basket-product--price">
-    <?php echo PriceHelper::price($data->getPrice())?>
+    <?php if( $data->getPriceOld() > 0 ) {?>
+      <s><?php echo PriceHelper::price($data->getPriceOld())?></s>
+    <?php }?>
+    <?php echo PriceHelper::price($data->getPriceWithDiscount())?>
     <span class="s10 only-mobile">руб.</span>
   </td>
   <td class="basket-product--amount">
@@ -34,7 +37,7 @@
   </td>
   <td class="basket-product--sum">
     <div class="relative">
-      <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
+      <?php echo PriceHelper::price($data->getPriceWithDiscount() * $data->collectionAmount)?>
       <span class="s10 only-mobile">руб.</span>
 
       <?php if( $score = $data->getScore() ) {?>

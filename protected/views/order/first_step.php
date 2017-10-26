@@ -197,6 +197,13 @@
                 </td>
               </tr>
 
+              <?php if( $economy = PriceHelper::getEconomy($sumWithoutDiscount,  $this->basket->getSumTotal()) ) {?>
+                <tr>
+                  <th>Вы экономите</th>
+                  <td><?php echo PriceHelper::price($economy, ' руб.');?></td>
+                </tr>
+              <?php }?>
+
               <?php if( $score = WineHelper::calcBasketScore($this->basket) ) {?>
                 <tr class="basket-aside--table-bonuses">
                   <th>Будет начислено баллов</th>

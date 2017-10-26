@@ -228,6 +228,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function getScore()
   {
+    if( $this->set )
+      return $this->set_score;
+
     return WineHelper::calcScore($this->getPrice(), $this->score_percent);
   }
 

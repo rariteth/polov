@@ -555,3 +555,67 @@
     }
   }
 }
+
+
+// Floating teaser
+
+.catalogue-teaser {
+  @extend .wrapper.wide;
+  display: none;
+  width: 100%;
+  position: fixed;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  line-height: 0;
+  box-sizing: border-box;
+
+  @media only screen and (max-width: $wide-wrapper-width + 19px) {
+    width: calc(100% - 20px);
+    margin: 0;
+  }
+
+  @media $mobile {
+    width: 100%;
+  }
+
+  a {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    opacity: 0;
+    max-height: 0;
+    transition: all .5s ease;
+
+    @media $not-mobile {
+      left: $aside-width + 15px;
+      width: "calc(100% - %s - 15px)" % $aside-width;
+    }
+
+    @media $mobile {
+      left: 0;
+      width: 100%;
+      background: #c5a189;
+      text-align: center;
+    }
+  }
+
+  &.is-enabled {
+    display: block;
+  }
+
+  &.is-active {
+    a {
+      opacity: 1;
+      max-height: 193px;
+    }
+  }
+
+  &--close {
+    display: block;
+    width: 40px; height: 40px;
+    position: absolute;
+    right: 0; top: 0;
+    background: url(/i/cross-icon-white.png) no-repeat 50%;
+    cursor: pointer;
+  }
+}

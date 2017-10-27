@@ -104,6 +104,16 @@
           });
         </script>
 
+        <?php /*
+        <div class="catalogue-teaser js-catalogue-teaser">
+          <a href="">
+            <img src="/i/sets-teaser.jpg" alt="" class="not-mobile" />
+            <img src="/i/sets-teaser-mobile.jpg" alt="" class="only-mobile" />
+            <span class="catalogue-teaser--close js-close"></span>
+          </a>
+        </div>
+        */ ?>
+
       </section>
     </div>
   </div>

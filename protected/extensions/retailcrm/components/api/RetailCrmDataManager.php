@@ -147,6 +147,12 @@ class RetailCrmDataManager
 
       $parameters[$parameter['code']] = $parameter;
     }
+
+    $parameters['orderProductId'] = [
+      'code' => 'orderProductId',
+      'name' => 'Id в заказе',
+      'value' => $product->getId()
+    ];
   }
 
   /**

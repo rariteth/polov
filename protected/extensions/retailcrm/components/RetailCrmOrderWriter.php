@@ -79,10 +79,20 @@ class RetailCrmOrderWriter
     foreach($items as $item)
     {
       $offer = Arr::get($item, 'offer');
-
       $product = new Product();
       $product->setName($offer['name']);
-      $product->setOwnerId($offer['externalId']);
+
+      if( isset($offer['externalId']) )
+      {
+        $product->setOwnerId($offer['externalId']);
+      }
+      else if( $productId = $this->getPropertyValue('code', $item) )
+      {
+        $product->setOwnerId($productId);
+      }
+
+      $unique = $this->getUniqueProductId($item);
+
       $product->setPrice($item['initialPrice']);
       $product->setDiscount($item['discountTotal']);
       $product->setCount($item['quantity']);
@@ -103,10 +113,26 @@ class RetailCrmOrderWriter
         }
       }
 
-      $products[$offer['externalId']] = $product;
+      $products[$unique] = $product;
     }
 
     $this->updateProducts($order, $products);
+  }
+
+  protected function getPropertyValue($code, $item)
+  {
+    if( !empty($item['properties']) )
+    {
+      foreach($item['properties'] as $property)
+      {
+        if( $property['code'] == $code )
+        {
+          return $property['value'];
+        }
+      }
+    }
+
+    return null;
   }
 
   /**
@@ -119,18 +145,27 @@ class RetailCrmOrderWriter
 
     foreach($order->getProducts() as $product)
     {
-      $productId = $product->getOwnerId();
+      if( $orderProductId = $product->getId() )
+      {
+        $productId = 'orderProductId'.$orderProductId;
+        $productData = Arr::get($products, $productId);
+      }
+      if( empty($productData) )
+      {
+        $productId = 'productId'.$product->getOwnerId();
+        $productData = Arr::get($products, $productId);
+      }
 
       /**
        * @var $product Product
        */
-      if( isset($products[$productId]) )
+      if( isset($productData) )
       {
-        $product->setName($products[$productId]->getName());
-        $product->setPrice($products[$productId]->getPrice());
-        $product->setCount($products[$productId]->getCount());
-        $product->setSum($products[$productId]->getSum());
-        $product->setDiscount($products[$productId]->getDiscount());
+        $product->setName($productData->getName());
+        $product->setPrice($productData->getPrice());
+        $product->setCount($productData->getCount());
+        $product->setSum($productData->getSum());
+        $product->setDiscount($productData->getDiscount());
 
         $newProduct[] = $product;
 
@@ -158,5 +193,23 @@ class RetailCrmOrderWriter
     {
       $order->getStatus()->setId($compliance['order_status_id']);
     }
+  }
+
+  protected function getUniqueProductId($item)
+  {
+    if( $orderProductId = $this->getPropertyValue('orderProductId', $item) )
+    {
+      $unique = 'orderProductId'.$orderProductId;
+    }
+    else if( !empty($item['offer']['externalId']) )
+    {
+      $unique = 'productId'.$item['offer']['externalId'];
+    }
+    else if( $productId = $this->getPropertyValue('code', $item) )
+    {
+      $unique = 'productId'.$productId;
+    }
+
+    return $unique;
   }
 }

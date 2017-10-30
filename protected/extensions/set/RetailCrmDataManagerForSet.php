@@ -24,15 +24,27 @@ class RetailCrmDataManagerForSet extends RetailCrmDataManager
   {
     $productData = [];
 
+    $uniqueOfferData = [];
+
     $index = 0;
     foreach($products as $product)
     {
       $productData[$index]['id'] = $product->getId();
-      $productData[$index]['offer'] = [
+
+      $offerData = [
         //'id' => $product->getOwnerId(),
         'xmlId' => $product->getGuid(),
         'externalId' => $product->getOwnerId()
       ];
+
+      // RetailСrm не добоаляет одинаковые продукты, поэтому так
+      $offerDataKey = serialize($offerData);
+      if( !isset($uniqueOfferData[$offerDataKey]) )
+      {
+        $productData[$index]['offer'] = $offerData;
+        $uniqueOfferData[$offerDataKey] = $offerDataKey;
+      }
+
       $productData[$index]['initialPrice'] = round($product->getPrice() - $product->getDiscount());
       //$productData[$index]['discountManualAmount'] = $product->getDiscount();
       $productData[$index]['quantity'] = $product->getCount();

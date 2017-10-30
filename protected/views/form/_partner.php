@@ -87,6 +87,7 @@
       echo CHtml::htmlButton('Отправить', [
         'ajax' => [
           'url' => $this->createUrl('form/formPartner'),
+          'type' => 'post',
           'dataType' => 'json',
           'success' => 'function(response){
               var form = $("#'.$form->id.'");
@@ -94,7 +95,8 @@
             }',
           'error' => 'function(resp){alert(resp.responseText)}',
         ],
-        'class' => 'btn submit-button small'
+        'class' => 'btn submit-button small',
+        'type' => 'submit',
       ])
       ?>
     </div>

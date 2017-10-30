@@ -84,4 +84,14 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
     return $data;
   }
+
+  public function getAssortment($uidList = null)
+  {
+    $sql = 'SELECT * FROM dbo.assortment AS a';
+    $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.id', $uidList, SqlHelper::STRING_TYPE);
+
+    $command = $this->builder->createSqlCommand($sql);
+
+    return $command->queryAll();
+  }
 }

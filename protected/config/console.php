@@ -84,7 +84,8 @@ $config['commandMap'] = [
   'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
   'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
   'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand'],
-  'refreshSetInfo' => ['class' => 'argilla\\ext\\set\\RefreshSetInfoCommand']
+  'refreshSetInfo' => ['class' => 'argilla\\ext\\set\\RefreshSetInfoCommand'],
+  'checkEurowineProduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct']
 ];
 
 return $config;

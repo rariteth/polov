@@ -55,7 +55,9 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
   public function getRemainders($uidList = null)
   {
     $sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
-    $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);
+
+    if( is_array($uidList) )
+      $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
 
@@ -88,7 +90,9 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
   public function getAssortment($uidList = null)
   {
     $sql = 'SELECT * FROM dbo.assortment AS a';
-    $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.id', $uidList, SqlHelper::STRING_TYPE);
+
+    if( is_array($uidList) )
+      $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.id', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
 

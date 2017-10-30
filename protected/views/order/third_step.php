@@ -41,7 +41,7 @@
         '{projectName}' => Yii::app()->params->project,
         '{orderId}' => $orderId,
         '{mainUrl}' => $this->createUrl('index/index'),
-        '{phones}' => count($phonesText) > 0 ? '<p class="s20 bb">Вы можете задать вопросы по '.Utils::plural(count($phonesText), 'телефону|телефонам').'<br>'.implode('', $phonesText).'</p>' : '',
+        '{phones}' => count($phonesText) > 0 ? '<p class="s20 bb">Вы можете задать вопросы по '.Utils::plural(count($phonesText), 'телефону|телефонам').'<br>'.implode('<br>', $phonesText).'</p>' : '',
       ))?>
 
     </div>

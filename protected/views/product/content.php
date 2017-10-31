@@ -5,6 +5,7 @@
  * @var array $_data_
  * @var FArrayDataProvider $dataProvider
  * @var HeaderManager $headerManager
+ * @var $bottom_banner Banner
  */
 ?>
 
@@ -104,15 +105,20 @@
           });
         </script>
 
-        <?php /*
-        <div class="catalogue-teaser js-catalogue-teaser">
-          <a href="">
-            <img src="/i/sets-teaser.jpg" alt="" class="not-mobile" />
-            <img src="/i/sets-teaser-mobile.jpg" alt="" class="only-mobile" />
-            <span class="catalogue-teaser--close js-close"></span>
-          </a>
-        </div>
-        */ ?>
+        <?php if($bottom_banner !== false) { ?>
+          <div class="catalogue-teaser js-catalogue-teaser">
+            <a href="<?php echo $bottom_banner->url ?>">
+              <?php if($bannerImage = $bottom_banner->image) { ?>
+              <img src="<?php echo $bannerImage ?>" alt="" class="not-mobile" />
+              <?php } ?>
+              <?php if($bannerImage = $bottom_banner->mobileImage) { ?>
+              <img src="<?php echo $bannerImage ?>" alt="" class="only-mobile" />
+              <?php } ?>
+              <span class="catalogue-teaser--close js-close"></span>
+            </a>
+          </div>
+          <?php unset($bannerImage); ?>
+        <?php } ?>
 
       </section>
     </div>

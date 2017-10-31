@@ -258,6 +258,7 @@ class ProductController extends FController
       'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
+      'bottom_banner' => Banner::model()->active()->getByCurrentUrl('catalog_bottom_popup'),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
       'left_banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left'),
     ]);

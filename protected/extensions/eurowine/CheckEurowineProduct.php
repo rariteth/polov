@@ -25,10 +25,8 @@ class CheckEurowineProduct extends CConsoleCommand
     $assortmentIdList = [];
     foreach($remainders as $item)
     {
-      if( $item['s_storage'] !== 1 )
-        continue;
-
-      $assortmentIdList[$item['id_assortment']] = $item['id_assortment'];
+      if( $item['s_storage'] == 1 )
+        $assortmentIdList[$item['id_assortment']] = $item['id_assortment'];
     }
 
     $products = $daoProduct->getProductsByAttributes(['sync_id' => $assortmentIdList], false, 'sync_id');
@@ -41,7 +39,6 @@ class CheckEurowineProduct extends CConsoleCommand
     }
 
     $newAssortmentData = $eurowineApi->getAssortment($newAssortment);
-    //$newAssortmentData = [['test', 'field2', 'русский язык']];
     $csv = $this->createCsv($newAssortmentData);
     $this->sendEmail($csv, count($newAssortmentData));
   }
@@ -52,7 +49,7 @@ class CheckEurowineProduct extends CConsoleCommand
 
     $yiiMail = new YiiMailer();
     $yiiMail->setFrom('info@kupimvamvino.ru', 'KupimVamVinoBot');
-    $yiiMail->setTo('tatarinov@shogo.ru');
+    $yiiMail->setTo(['tatarinov@shogo.ru', 'lomakin@shogo.ru']);
     $yiiMail->setSubject('Новые товары от '.date('Y.m.d'));
 
     if( $rowsCount > 0 )

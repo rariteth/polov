@@ -25,7 +25,7 @@ class CheckEurowineProduct extends CConsoleCommand
     $assortmentIdList = [];
     foreach($remainders as $item)
     {
-      if( $item['s_storage'] !== 1 )
+      if( $item['id_dealer'] !== 1 )
         continue;
 
       $assortmentIdList[$item['id_assortment']] = $item['id_assortment'];
@@ -41,24 +41,30 @@ class CheckEurowineProduct extends CConsoleCommand
     }
 
     $newAssortmentData = $eurowineApi->getAssortment($newAssortment);
-
     //$newAssortmentData = [['test', 'field2', 'русский язык']];
-
     $csv = $this->createCsv($newAssortmentData);
-    $this->sendEmail($csv);
+    $this->sendEmail($csv, count($newAssortmentData));
   }
 
-  protected function sendEmail($newAssortmentData)
+  protected function sendEmail($csv, $rowsCount)
   {
-
     Yii::app()->params[YiiMailer::CONFIG_PARAMS] = [];
 
     $yiiMail = new YiiMailer();
     $yiiMail->setFrom('info@kupimvamvino.ru', 'KupimVamVinoBot');
     $yiiMail->setTo('tatarinov@shogo.ru');
     $yiiMail->setSubject('Новые товары от '.date('Y.m.d'));
-    $yiiMail->setBody('Новые товары');
-    $yiiMail->addStringAttachment($newAssortmentData, 'new_assortment_'.date('Y_m_d').'.csv');
+
+    if( $rowsCount > 0 )
+    {
+      $yiiMail->setBody('Новые товары');
+      $yiiMail->addStringAttachment($csv, 'new_assortment_'.date('Y_m_d').'.csv');
+    }
+    else
+    {
+      $yiiMail->setBody('На текущий момоет новых товаров нет');
+    }
+
     $yiiMail->send();
   }
 

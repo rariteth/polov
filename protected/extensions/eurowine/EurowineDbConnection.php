@@ -54,7 +54,6 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getRemainders($uidList = null)
   {
-
     $sql = 'SELECT w.id_assortment, w.id_dealer AS s_storage, w.count_assortment AS res_count FROM dbo.get_assortmentDiallers_quantity(0,0) AS w';
     //$sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
 
@@ -68,8 +67,8 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getProviders($uidList = null)
   {
-    $sql = 'SELECT p.id, p.s_storage, p.id_dialer, i.name, i.delivery_day FROM '.self::$tableProvider.' AS p';
-    $sql .= ' JOIN '.self::$tableProviderInfo.' AS i ON i.id = p.id_dialer';
+    $sql = 'SELECT id, name, delivery_day FROM '.self::$tableProvider.' AS p';
+
     if( $uidList )
       $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id', $uidList, SqlHelper::STRING_TYPE);
 

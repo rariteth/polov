@@ -45,7 +45,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getPrices($uidList = null)
   {
-    $sql = 'SELECT p.id_assortment, p.price AS price, p.price_old AS price_old FROM '.self::$tablePrice.' AS p';
+    $sql = 'SELECT p.id_assortment, p.price AS price, p.price_old AS price_old, p.price_manual AS price_manual FROM '.self::$tablePrice.' AS p';
     $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);

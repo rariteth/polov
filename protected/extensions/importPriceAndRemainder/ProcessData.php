@@ -29,8 +29,15 @@ class ProcessData
 
     if( $priceData = Arr::get($prices, $product['sync_id']) )
     {
-      if( floatval($priceData['price']) > 0 )
+      if( floatval($priceData['price_manual']) > 0 )
+      {
+        $newData['price'] = $priceData['price_manual'];
+      }
+      else if( floatval($priceData['price']) > 0 )
+      {
         $newData['price'] = $priceData['price'];
+      }
+
       $newData['price_old'] = $priceData['price_old'];
     }
 
@@ -101,7 +108,7 @@ class ProcessData
       else
         $amount['other'] += $count;
 
-      if( $info = Arr::get($providers, $providerId))
+      if( $info = Arr::get($providers, $providerId) )
       {
         $providersInfo[$providerId] = $info['name'];
 
@@ -146,15 +153,15 @@ class ProcessData
     $store->setCode(2);
     $offer->addStore($store);
 
-/*    foreach($productRemainder as $warehouseId => $amount)
-    {
-      $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;
+    /*    foreach($productRemainder as $warehouseId => $amount)
+        {
+          $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;
 
-      $store = new RertailCrmStoreRemainder();
-      $store->setAvailable($amount);
-      $store->setCode($warehouseId);
-      $offer->addStore($store);
-    }*/
+          $store = new RertailCrmStoreRemainder();
+          $store->setAvailable($amount);
+          $store->setCode($warehouseId);
+          $offer->addStore($store);
+        }*/
 
     return $offer;
   }

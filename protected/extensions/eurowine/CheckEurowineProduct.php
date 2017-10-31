@@ -77,6 +77,6 @@ class CheckEurowineProduct extends CConsoleCommand
       $csvData[] = implode($delimiter, $item);
     }
 
-    return implode("\n", $csvData);
+    return implode("\n\r", $csvData);
   }
 }

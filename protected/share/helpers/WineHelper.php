@@ -151,7 +151,6 @@ class WineHelper
     /**
      * @var \argilla\basket\traits\PriceTrait $item
      */
-
     $sum = 0;
     foreach(Yii::app()->controller->basket->collection as $item)
     {

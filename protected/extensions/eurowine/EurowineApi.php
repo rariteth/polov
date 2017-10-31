@@ -41,4 +41,9 @@ class EurowineApi
   {
     return $this->dataSource->getProviders($uidList);
   }
+
+  public function getAssortment($uidList = null)
+  {
+    return $this->dataSource->getAssortment($uidList);
+  }
 }

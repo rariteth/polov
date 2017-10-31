@@ -36,7 +36,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
   {
     $sum = array_reduce($this->getProducts(), function ($sum, $product)
     {
-      $sum += $product->getPrice() * $product->getCount();
+      $sum += ($product->getPrice() - $product->getDiscount()) * $product->getCount();
 
       return $sum;
     }, 0);

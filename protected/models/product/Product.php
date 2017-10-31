@@ -39,6 +39,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $recommendable
  * @property string $sync_id
  * @property string $score_percent
+ * @property integer $set
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
@@ -71,8 +72,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   protected $relatedData;
 
-  use argilla\basket\traits\PriceTrait;
-  use argilla\basket\traits\DiscountPromoCode;
+  use argilla\ext\set\PriceTraitWithSetDiscount;
 
   public function __get($name)
   {
@@ -197,6 +197,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       $items[] = new FCollectionCustomParameter('Винтаж', $this->year->name, 'year');
     }
 
+    if( $this->set )
+    $items[] = new FCollectionCustomParameter('Сет', 'Да', 'set');
+
     return $items;
   }
 
@@ -225,6 +228,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function getScore()
   {
+    if( $this->set )
+      return $this->set_score;
+
     return WineHelper::calcScore($this->getPrice(), $this->score_percent);
   }
 

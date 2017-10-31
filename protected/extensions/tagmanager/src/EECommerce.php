@@ -115,7 +115,7 @@ class EECommerce
       'name' => $product->name,
       'id' => (int)$product->id,
       'price' => (int)$product->getPrice(),
-      'brand' => $product->category->name,
+      'brand' => !empty($product->category) ? $product->category->name : '',
       'category' => $product->section->name,
     ]);
   }

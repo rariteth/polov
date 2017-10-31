@@ -33,7 +33,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $import->updateOnlyChanged = intval($onlyChanged);
       $import->run();
 
-      $this->reindex();
+      //$this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
     }

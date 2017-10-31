@@ -94,19 +94,19 @@ class ProcessData
     ];
 
     $providersInfo = [];
-    foreach($remainders as $warehouse => $count)
+    foreach($remainders as $providerId => $count)
     {
-      if( $warehouse == WineHelper::MAIN_WAREHOUSE_ID )
+      if( $providerId == WineHelper::MAIN_WAREHOUSE_ID )
         $amount['main'] += $count;
       else
         $amount['other'] += $count;
 
-      if( $info = Arr::get($providers, $warehouse))
+      if( $info = Arr::get($providers, $providerId))
       {
-        $providersInfo[$warehouse] = $info['name'];
+        $providersInfo[$providerId] = $info['name'];
 
         if( !empty($info['delivery_day']) )
-          $providersInfo[$warehouse] .= ' ('.$info['delivery_day'].')';
+          $providersInfo[$providerId] .= ' ('.$info['delivery_day'].')';
       }
     }
 

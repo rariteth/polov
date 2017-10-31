@@ -41,7 +41,7 @@ class PriceAndRemainderIterator extends ProductSqlIterator
     $this->uidList = CHtml::listData($this->dataProvider->getData(), 'id', 'sync_id');
     $this->prices = Arr::indexBy($this->source->getPrices($this->uidList), 'id_assortment');
     $this->remainders = CHtml::listData($this->source->getRemainders($this->uidList), 's_storage', 'res_count', 'id_assortment');
-    $this->providers = Arr::indexBy($this->source->getProviders(), 'id');
+    $this->providers = Arr::indexBy($this->source->getProviders(), 'id_dialer');
   }
 
   public function clearCache()

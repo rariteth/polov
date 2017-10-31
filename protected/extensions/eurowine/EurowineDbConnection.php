@@ -54,7 +54,9 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getRemainders($uidList = null)
   {
-    $sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
+
+    $sql = 'SELECT w.id_assortment, w.id_dealer AS s_storage, w.count_assortment AS res_count FROM dbo.get_assortmentDiallers_quantity(0,0) AS w';
+    //$sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
 
     if( !empty($uidList) )
       $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);

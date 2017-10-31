@@ -74,18 +74,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
     $command = $this->builder->createSqlCommand($sql);
 
-
-    $data = [];
-
-    foreach($command->queryAll() as $collIndex => $rows)
-    {
-      foreach($rows as $rowIndex => $value)
-      {
-        $data[$collIndex][$rowIndex] = trim(iconv('ISO-8859-5', 'UTF-8', $value));
-      }
-    }
-
-    return $data;
+    return $this->decodeData($command->queryAll());
   }
 
   public function getAssortment($uidList = null)
@@ -97,6 +86,21 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
     $command = $this->builder->createSqlCommand($sql);
 
-    return $command->queryAll();
+    return $this->decodeData($command->queryAll());
+  }
+
+  protected function decodeData($array)
+  {
+    $data = [];
+
+    foreach($array as $collIndex => $rows)
+    {
+      foreach($rows as $rowIndex => $value)
+      {
+        $data[$collIndex][$rowIndex] = trim(iconv('ISO-8859-5', 'UTF-8', $value));
+      }
+    }
+
+    return $data;
   }
 }

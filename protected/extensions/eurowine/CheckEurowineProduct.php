@@ -25,7 +25,7 @@ class CheckEurowineProduct extends CConsoleCommand
     $assortmentIdList = [];
     foreach($remainders as $item)
     {
-      if( $item['id_dealer'] !== 1 )
+      if( $item['s_storage'] !== 1 )
         continue;
 
       $assortmentIdList[$item['id_assortment']] = $item['id_assortment'];

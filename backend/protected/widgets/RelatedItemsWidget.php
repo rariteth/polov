@@ -45,6 +45,8 @@ class RelatedItemsWidget extends CWidget
 
   public $className;
 
+  public $label;
+
   public function run()
   {
     if( !isset($this->model) )
@@ -63,7 +65,7 @@ class RelatedItemsWidget extends CWidget
   protected function renderLabel()
   {
     echo CHtml::openTag('th', array('class' => 'multi-list'));
-    echo CHtml::tag('label', array(), $this->model->getAttributeLabel($this->relation));
+    echo CHtml::tag('label', array(), !empty($this->label) ? $this->label : $this->model->getAttributeLabel($this->relation));
     echo CHtml::tag('div', array(), CHtml::tag('span', array('class' => 'btn btn-info action', 'id' => 'add-item-btn-'.$this->relation), 'Добавить'));
     echo CHtml::closeTag('th');
   }

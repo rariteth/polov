@@ -23,7 +23,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $volume_id
  * @property string $notice
  * @property string $content
- * @property integer $gift
+ * @property integer $set
  * @property integer $visible
  * @property integer $spec
  * @property integer $novelty
@@ -43,6 +43,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $quick_delivery
  * @property integer $available_for_order
  * @property integer $score_percent
+ * @property integer $set_discount_matrix
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -105,7 +106,7 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, rating, available_for_order, score_percent', 'numerical'),
+      array('price, price_old, rating, available_for_order, score_percent, set', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {
@@ -124,7 +125,7 @@ class BProduct extends BActiveRecord
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
-      array('video, model', 'safe')
+      array('video, model, set_discount_matrix', 'safe')
     );
   }
 
@@ -151,7 +152,8 @@ class BProduct extends BActiveRecord
       'commonAssociationYearBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'year'
-      )
+      ),
+      'jsonFieldBehavior' => ['class' => 'frontend.extensions.set.JsonFieldBehavior', 'field' => 'set_discount_matrix']
     );
   }
 
@@ -230,7 +232,8 @@ class BProduct extends BActiveRecord
       'alt_name' => 'Алт. заголовок',
       'quick_delivery' => 'Срочная доставка',
       'available_for_order' => 'Доступно для заказа',
-      'score_percent' => 'Бонус(%)'
+      'score_percent' => 'Бонус(%)',
+      'set' => 'Сет'
     ));
   }
 
@@ -242,7 +245,7 @@ class BProduct extends BActiveRecord
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->together = true;
-    $criteria->distinct = true;
+    $criteria->distinct = true; // если выключить будет быстрей, но нежно для фильтрации дублей множественных привязок
 
     $criteria->with = array('assignment' => [
       'select' => false,

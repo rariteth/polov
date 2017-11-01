@@ -45,7 +45,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getPrices($uidList = null)
   {
-    $sql = 'SELECT p.id_assortment, p.price AS price, p.price_old AS price_old FROM '.self::$tablePrice.' AS p';
+    $sql = 'SELECT p.id_assortment, p.price AS price, p.price_old AS price_old, p.price_manual AS price_manual FROM '.self::$tablePrice.' AS p';
     $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
@@ -54,8 +54,11 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getRemainders($uidList = null)
   {
-    $sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
-    $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);
+    $sql = 'SELECT w.id_assortment, w.id_dealer AS s_storage, w.count_assortment AS res_count FROM dbo.get_assortmentDiallers_quantity(0,0) AS w';
+    //$sql = 'SELECT w.id_assortment, w.s_storage AS s_storage, w.res_count AS res_count FROM dbo.t_remained_quantity (0,0) AS w';
+
+    if( !empty($uidList) )
+      $sql .= ' WHERE '.SqlHelper::createFastInCondition('w.id_assortment', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
 
@@ -64,17 +67,33 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getProviders($uidList = null)
   {
-    $sql = 'SELECT p.id, p.s_storage, p.id_dialer, i.name, i.delivery_day FROM '.self::$tableProvider.' AS p';
-    $sql .= ' JOIN '.self::$tableProviderInfo.' AS i ON i.id = p.id_dialer';
+    $sql = 'SELECT id, name, delivery_day FROM '.self::$tableProviderInfo.' AS p';
+
     if( $uidList )
       $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id', $uidList, SqlHelper::STRING_TYPE);
 
     $command = $this->builder->createSqlCommand($sql);
 
+    return $this->decodeData($command->queryAll());
+  }
 
+  public function getAssortment($uidList = null)
+  {
+    $sql = 'SELECT * FROM dbo.assortment AS a';
+
+    if( !empty($uidList) )
+      $sql .= ' WHERE '.SqlHelper::createFastInCondition('a.id', $uidList, SqlHelper::STRING_TYPE);
+
+    $command = $this->builder->createSqlCommand($sql);
+
+    return $this->decodeData($command->queryAll());
+  }
+
+  protected function decodeData($array)
+  {
     $data = [];
 
-    foreach($command->queryAll() as $collIndex => $rows)
+    foreach($array as $collIndex => $rows)
     {
       foreach($rows as $rowIndex => $value)
       {

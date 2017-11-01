@@ -97,7 +97,7 @@ class RetailCrmDataManager
    *
    * @return array
    */
-  private function getProductsData(array $products)
+  protected function getProductsData(array $products)
   {
     $productData = [];
 
@@ -111,6 +111,7 @@ class RetailCrmDataManager
         'externalId' => $product->getOwnerId()
       ];
       $productData[$index]['initialPrice'] = round($product->getPrice());
+      $productData[$index]['discountManualAmount'] = $product->getDiscount();
       $productData[$index]['quantity'] = $product->getCount();
       $productData[$index]['productName'] = $product->getName();
       $productData[$index]['properties'] = [];
@@ -127,7 +128,7 @@ class RetailCrmDataManager
    * @param array $parameters
    * @param Product $product
    */
-  private function setParameters(&$parameters, Product $product)
+  protected function setParameters(&$parameters, Product $product)
   {
     if( $articul = $product->getArticul() )
     {
@@ -146,6 +147,12 @@ class RetailCrmDataManager
 
       $parameters[$parameter['code']] = $parameter;
     }
+
+    $parameters['orderProductId'] = [
+      'code' => 'orderProductId',
+      'name' => 'Id в заказе',
+      'value' => $product->getId()
+    ];
   }
 
   /**
@@ -153,7 +160,7 @@ class RetailCrmDataManager
    * @param $index
    * @param Product $product
    */
-  private function setOptions(&$productData, &$index, $product)
+  protected function setOptions(&$productData, &$index, $product)
   {
     foreach($product->items()->getItemsByType('ProductOption') as $item)
     {

@@ -72,7 +72,7 @@ $config = array(
   'language' => 'ru'
 );
 
-$config['commandMap'] = array(
+$config['commandMap'] = [
   'migrate' => array(
     'class' => 'frontend.commands.components.SMigrateCommand',
     'migrationTable' => $config['components']['db']['tablePrefix'].'migration',
@@ -83,7 +83,9 @@ $config['commandMap'] = array(
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
   'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
   'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
-  'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand']
-);
+  'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand'],
+  'refreshSetInfo' => ['class' => 'argilla\\ext\\set\\RefreshSetInfoCommand'],
+  'checkEurowineProduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct']
+];
 
 return $config;

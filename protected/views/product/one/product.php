@@ -58,7 +58,7 @@
         <div class="product-card--buy-block">
           <div class="product-card--price-block">
             <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-              <div class="product-card--economy">-<?php echo $economy?>%</div>
+              <div class="product-card--economy" data-economy="<?php echo $economy;?>">-<?php echo $economy?>%</div>
             <?php } ?>
             <div class="product-card--price">
               <div class="product-price--label">
@@ -68,7 +68,7 @@
                 <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
                   <div class="old-price" data-price="<?php echo $model->getPriceOld()?>"><?php echo PriceHelper::price($model->getPriceOld(), null)?></div>
                 <?php } ?>
-                <div class="price" data-price="<?php echo $model->getPrice() ?>"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
+                <div class="price" data-price="<?php echo $model->getPrice() ?>" data-discount-data="<?php echo CHtml::encode($model->set_discount_matrix);?>"><?php echo PriceHelper::price($model->getPrice(), null)?></div>
               </div>
               <div class="product-price--currency">
                 руб.
@@ -77,7 +77,7 @@
 
             <?php if( $score = $model->getScore() ) {?>
               <div class="product-card--bonuses">
-                <?php echo WineHelper::score($score);?> <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
+                <span class="product-card--score" data-score="<?php echo $score;?>"><?php echo WineHelper::score($score);?></span> <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
               </div>
             <?php }?>
 
@@ -135,7 +135,7 @@
           </div>
           <div class="ya-share2"
                data-bare="true"
-               data-services="vkontakte,facebook,odnoklassniki,twitter,gplus"
+               data-services="vkontakte,facebook,odnoklassniki,twitter,gplus,viber,whatsapp,telegram"
                data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 30))?>"
                data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
                data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 150))?>"

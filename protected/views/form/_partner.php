@@ -9,8 +9,9 @@
 
 <div id="form-partner">
 
-  <div class="form-partner-success" style="display: none;">
-    Заявка успешно принята
+  <div class="form-partner-success text-center s20 bb m50" style="display: none;">
+    Ваша заявка принята.<br>
+    Наш менеджер свяжется с вами в ближайшее время.
   </div>
   <div class="form-partner-body">
   <?php /** @var CActiveForm $form */ ?>

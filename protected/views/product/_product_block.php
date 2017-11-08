@@ -74,7 +74,7 @@
   <div class="product--price">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
       <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
-    <?php } else { ?>
+    <?php } else if( 0 ) { //refs #45274?>
       <div class="product-price--label">
         Цена
       </div>

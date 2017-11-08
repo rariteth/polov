@@ -67,7 +67,7 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
 
   public function getProviders($uidList = null)
   {
-    $sql = 'SELECT id, name, delivery_day FROM '.self::$tableProviderInfo.' AS p';
+    $sql = 'SELECT id, name, delivery_day, criterion  FROM '.self::$tableProviderInfo.' AS p';
 
     if( $uidList )
       $sql .= ' WHERE '.SqlHelper::createFastInCondition('p.id', $uidList, SqlHelper::STRING_TYPE);

@@ -121,7 +121,7 @@
       <?php } else if( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
         <div class="product--availability avail-order">Под заказ</div>
       <?php } ?>
-      <?php if (false) { ?>
+      <?php if ($data->margin == 0 ) { ?>
         <div class="product--icon-unprofitable"><span>Маленькая<br> прибыль</span></div>
       <?php } ?>
     <?php }?>

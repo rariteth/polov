@@ -58,14 +58,12 @@ class SetManager
     {
       $totalPrice = 0;
       $totalPriceOld = 0;
-      $score = 0;
 
       $setList = $this->getSetList($parent['id']);
       foreach($setList as $set)
       {
         $price = $this->roundPrice($set['price']);
         $totalPrice += $price;
-        $score += WineHelper::calcScore($price, $set['score_percent']);
       }
 
       if( $discountPercent = $this->detectDiscount($parent, 1) )
@@ -77,9 +75,9 @@ class SetManager
       if( $totalPriceOld <= $totalPrice )
         $totalPriceOld = 0;
 
-      if( $this->roundPrice($parent['price']) !== $totalPrice || $this->roundPrice($parent['price_old']) !== $totalPriceOld || $this->roundPrice($parent['set_score']) !== $score )
+      if( $this->roundPrice($parent['price']) !== $totalPrice || $this->roundPrice($parent['price_old']) !== $totalPriceOld )
       {
-        $this->daoProduct->updateProduct(['price' => $totalPrice, 'price_old' => $totalPriceOld, 'set_score' => $score], $parent['id']);
+        $this->daoProduct->updateProduct(['price' => $totalPrice, 'price_old' => $totalPriceOld], $parent['id']);
       }
     }
   }

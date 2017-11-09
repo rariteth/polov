@@ -60,6 +60,9 @@ class AddScoreEvent extends AbstractScoreEvent
       if( empty($productData['score_percent']) )
         continue;
 
+      if( $product->items()->getItemByType('set') )
+        continue;
+
       $score += WineHelper::calcScore($productData['price'], $productData['score_percent'], $product->getCount());
     }
 

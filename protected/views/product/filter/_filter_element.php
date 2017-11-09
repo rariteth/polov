@@ -5,7 +5,7 @@
  * @var integer $counter
  */
 ?>
-<div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
+<div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 4 ? 1 : 0;?>" data-storage-key="filter">
   <div class="filters-group--caption">
     <?php echo $element->label?>
     <?php /* if ( $element->key == 'price' ) { ?>

@@ -45,6 +45,14 @@ class FilterComponent extends CApplicationComponent
   {
     $filter = new Filter($filerKey, $stateStorage, $filterCounter);
 
+    $fastDelivery = new FilterElementUrl();
+    $fastDelivery->id = 'amount_main';
+    $fastDelivery->label = 'Срочная доставка';
+    $fastDelivery->position = 50;
+    $fastDelivery->setItemLabels([1 => 'Да']);
+    $fastDelivery->showOne = true;
+    $filter->addElement($fastDelivery);
+
     $type = new FilterElementUrl();
     $type->id = 'type_id';
     $type->label = 'Цвет';

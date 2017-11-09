@@ -104,7 +104,7 @@
             <?php }?>
 
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], [
+              <?php echo $this->basket->ui->buttonAdd($model, ['В корзину', 'В корзине'], [
                 'class' => 'product-card--buy-btn js-ecommerce-add',
                 'data-ecommerce' => json_encode($this->eeCommerce->add($model, $model->section->name)),
               ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>

@@ -680,6 +680,49 @@
     }
   }
 
+  &.partners &--top {
+    background-image: url(/i/partners-top-1.jpg);
+    min-height: 717px;
+    margin-bottom: 50px;
+    color: $white;
+    font-size: 3rem;
+    font-weight: $light;
+    text-transform: none;
+
+    @media $notebook {
+      background-position: 65% 50%;
+      background-size: auto 100%;
+      min-height: 600px;
+    }
+
+    @media $mobile {
+      background-position: 100% 50%;
+      min-height: auto;
+      font-size: 2.4rem;
+    }
+  }
+
+  &.partners &--top-caption {
+    font-size: 6.3rem;
+    font-weight: $medium;
+    color: #00cfff;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    @media $notebook {
+      font-size: 4.3rem;
+    }
+
+    @media $handheld {
+      font-size: 3rem;
+    }
+
+    @media $mobile {
+      font-size: 2.4rem;
+    }
+  }
+
   &--section-1 {
     box-sizing: border-box;
     background: url(/i/partners-assortiment.png) no-repeat 50%;

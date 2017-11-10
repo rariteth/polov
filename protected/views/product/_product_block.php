@@ -22,7 +22,7 @@
         <div class="product--rating"><?php echo $data->rating;?></div>
       <?php }*/ ?>
     <?php } ?>
-    <?php if (false) { ?>
+    <?php if ($data->margin == 0 ) { ?>
       <div class="product--icon-unprofitable"><span>Маленькая<br> прибыль</span></div>
     <?php } ?>
   <?php }?>
@@ -74,7 +74,7 @@
   <div class="product--price">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
       <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>
-    <?php } else { ?>
+    <?php } else if( 0 ) { //refs #45274?>
       <div class="product-price--label">
         Цена
       </div>
@@ -89,7 +89,7 @@
 
   <div class="product--buttons">
     <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE */) {?>
-      <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], [
+      <?php echo $this->basket->ui->buttonAdd($data, ['В корзину', 'В корзине'], [
         'class' => 'product--buy-btn js-ecommerce-add',
         'data-ecommerce' => json_encode($this->eeCommerce->add($data, $widget->listName)),
       ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>

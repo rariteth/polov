@@ -50,7 +50,13 @@
 <div style="text-align: center; padding-top: 25px; padding-bottom: 15px; font-size: 25px; line-height: 1">
   <div style="font-size: 30px; font-weight: bold; line-height: 1.1">Большое спасибо за покупку!</div>
   <div>По всем вопросам звоните</div>
-  <div style="font-weight: bold; line-height: 1.2; margin-bottom: 15px"><?php echo $phone->value?> <?php echo $phone->description?></div>
+  <div style="font-weight: bold; line-height: 1.2; margin-bottom: 25px"><?php echo $phone->value?> <?php echo $phone->description?></div>
+  <div style="margin-bottom: 30px; text-align: center; line-height: 1.2; font-size: 17px;">
+    Статус Вашей заявки Вы можете узнать в личном кабинете
+    <div style="font-size: 15px; line-height: 2;">
+      <a href="https://kupimvamvino.ru/user/data/" target="_blank" style="color: #6f6c68">https://kupimvamvino.ru/user/data/</a>
+    </div>
+  </div>
   <a style="color:#fff;text-decoration:none;" href="<?php echo $host?>" target="_blank">
     <img src="<?php echo $host?>/i/email/gray-logo.png" alt="<?php echo Utils::ucfirst($project);?>" style="vertical-align: middle;" />
   </a>

@@ -35,6 +35,7 @@
             <div class="h3">Личные данные</div>
             <?php foreach(array('name', 'phone', 'email', 'comment') as $element) {?>
                <?php echo $form->renderElement($element);?>
+                <?php if( $element == 'email' ) {?><div class="form-row" style="margin-top: 5px;"><div class="form-field">Даем скидку 3% на первый заказ, если оставите свой e-mail</div></div><?php }?>
             <?php }?>
           </fieldset>
 

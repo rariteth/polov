@@ -104,7 +104,7 @@
             <?php }?>
 
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, ['Купить', 'В корзину'], [
+              <?php echo $this->basket->ui->buttonAdd($model, ['В корзину', 'В корзине'], [
                 'class' => 'product-card--buy-btn js-ecommerce-add',
                 'data-ecommerce' => json_encode($this->eeCommerce->add($model, $model->section->name)),
               ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
@@ -136,9 +136,9 @@
           <div class="ya-share2"
                data-bare="true"
                data-services="vkontakte,facebook,odnoklassniki,twitter,gplus,viber,whatsapp,telegram"
-               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 30))?>"
+               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 50))?>"
                data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 150))?>"
+               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 120))?>"
                data-event="click"
                data-event-name="product.share">
           </div>

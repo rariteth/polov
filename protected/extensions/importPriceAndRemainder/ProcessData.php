@@ -23,6 +23,7 @@ class ProcessData
       'dump' => $product['dump'],
       'amount_main' => $product['amount_main'],
       'amount_other' => $product['amount_other'],
+      'margin' => $product['margin'],
     ];
 
     $newData = $oldData;
@@ -90,6 +91,13 @@ class ProcessData
         return true;
     }
 
+    $margin = Arr::get($newData, 'margin');
+    if( !is_null($margin) )
+    {
+      if( intval($margin) !== intval($oldData['margin']) )
+        return true;
+    }
+
     return false;
   }
 
@@ -100,6 +108,7 @@ class ProcessData
       'other' => null,
     ];
 
+    $minMargin = null;
     $providersInfo = [];
     foreach($remainders as $providerId => $count)
     {
@@ -114,8 +123,18 @@ class ProcessData
 
         if( !empty($info['delivery_day']) )
           $providersInfo[$providerId] .= ' ('.$info['delivery_day'].')';
+
+        if( is_null($minMargin) )
+          $minMargin = $info['criterion'];
+        else
+          $minMargin = min($minMargin, $info['criterion']);
       }
     }
+
+    if( !is_null($minMargin) )
+      $newData['margin'] = $minMargin;
+
+    $newData['provider_info'] = implode(', ', $providersInfo);
 
     $newData['amount_main'] = (int)$amount['main'];
     $newData['amount_other'] = (int)$amount['other'];
@@ -131,6 +150,8 @@ class ProcessData
       $newData['available_for_order'] = 0;
     else
       $newData['available_for_order'] = 1;
+
+    $newData['provider_info'] = implode(', ', $providersInfo);
 
     $newData['provider_info'] = implode(', ', $providersInfo);
   }

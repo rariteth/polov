@@ -91,9 +91,9 @@
           <div class="ya-share2"
                data-bare="true"
                data-services="vkontakte,facebook,odnoklassniki,twitter,gplus,viber,whatsapp,telegram"
-               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 30))?>"
+               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 50))?>"
                data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 150))?>"
+               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 120))?>"
                data-event="click"
                data-event-name="product.share">
           </div>

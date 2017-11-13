@@ -148,8 +148,9 @@
 
         <?php $this->renderPartial('one/_years_list', $_data_);?>
 
-        <!--noindex-->
+
         <?php if ( !empty($model->notice) ) { ?>
+          <?php if(!$model->index_notice) echo '<!--noindex-->'; ?>
           <div class="product-card--description js-mobile-spoiler">
             <div class="inner">
               <div class="h1 thin m10 js-mobile-spoiler-anchor">Описание</div>
@@ -160,8 +161,9 @@
             </div>
             <span class="description--toggler js-toggle-description"><span class="collapsed-text">Читать далее</span><span class="expanded-text">Свернуть</span></span>
           </div>
+          <?php if(!$model->index_notice) echo '<!--/noindex-->'; ?>
         <?php } ?>
-        <!--/noindex-->
+
       </div>
     </div>
 

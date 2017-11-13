@@ -16,9 +16,6 @@
   </div>
 
   <div class="product--price">
-    <div class="product-price--label">
-      Цена
-    </div>
     <div class="group">
       <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
         <div class="old-price"><?php echo PriceHelper::price($data->getPriceOld(), null)?></div>

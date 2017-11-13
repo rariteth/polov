@@ -303,6 +303,10 @@
 
   $DOCUMENT.on('yiiListViewUpdated', function() {
     $('.js-lazy-pic').unveil(200);
+
+    $('.js-gallery').each(function() {
+      $(this).find('.js-gallery-item').tosrus(TOSRUS_DEFAULTS);
+    });
   });
 
   $BODY.on('click', '.bottom-sorting .page a', function() {

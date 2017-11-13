@@ -29,7 +29,7 @@ class TermBuilder
           $condition->addTerm($field, $values);
           break;
 
-        case 'range';
+        case 'range':
           $condition->addRange($field, $values);
           break;
       }
@@ -45,6 +45,7 @@ class TermBuilder
       case 'radio':
         return 'term';
       break;
+      case 'slider':
       case 'range':
         return 'range';
       break;

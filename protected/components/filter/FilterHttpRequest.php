@@ -5,8 +5,12 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+use argilla\filter\components\url\UrlFilterCoder;
+use argilla\filter\components\url\UrlFilterCoderWithAlias;
+
 Yii::import('frontend.models.product.filter.components.UrlFilterCoder');
 Yii::import('frontend.models.product.filter.components.UrlFilterCoderWithAlias');
+
 /**
  * Class FilterHttpRequest
  */

@@ -13,6 +13,7 @@ $this->widget('BGridView', array(
   'buttonsTemplate' => 'index_buttons',
   'columns' => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
+    array('name' => 'position', 'class' => 'OnFlyEditField'),
     array('name' => 'name', 'class' => 'OnFlyEditField'),
     array('name' => 'parameter', 'class' => 'OnFlyEditField'),
     array('name' => 'alias', 'class' => 'OnFlyEditField'),

@@ -6,13 +6,15 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+use argilla\filter\components\count\AbstractFilterCounter;
+use argilla\filter\components\storage\InterfaceStateStorage;
+use argilla\filter\components\FilterState;
+
 Yii::import('frontend.models.product.filter.components.*');
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
 Yii::import('frontend.components.CacheDependency');
-
-use argilla\filter\components\count\AbstractFilterCounter;
 
 /**
  * Class Filter
@@ -86,6 +88,7 @@ class Filter extends CComponent
 
     $filterElement->setItemPositionList(FilterFacet::getInstance()->getPositionListByParameter($filterElement->id));
     $this->elements[$filterElement->id] = $filterElement;
+    return $this;
   }
 
   public function addElementDependent(FilterElement $filterElement, $dependentId)
@@ -130,10 +133,11 @@ class Filter extends CComponent
 
   /**
    * @param CDbCriteria $actionCriteria
+   * @param FPagination|null $pagination
    *
    * @return CDbCriteria
    */
-  public function apply(CDbCriteria $actionCriteria)
+  public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 

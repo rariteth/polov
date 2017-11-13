@@ -6,7 +6,14 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+namespace argilla\filter\components;
 
+use argilla\filter\components\storage\InterfaceStateStorage;
+use argilla\filter\components\storage\SessionStateStorage;
+
+use Yii, CComponent, Arr;
+
+Yii::import('frontend.share.helpers.Arr');
 /**
  * Class FilterState
  */

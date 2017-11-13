@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package
  */
+use argilla\filter\components\FilterState;
+
 class FilterProcessor extends CComponent
 {
   /**

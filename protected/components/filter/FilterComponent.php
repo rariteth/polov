@@ -1,16 +1,9 @@
 <?php
 namespace argilla\filter;
 
-use argilla\filter\components\count\AbstractFilterCounter;
-use argilla\filter\components\count\ElasticFilterCounter;
-use argilla\filter\components\count\FacetFilterCounter;
 use argilla\filter\components\ElementFactory;
 
-use CHtml, Yii, CApplicationComponent, CDbCriteria;
-
-use UrlStateStorage, InterfaceStateStorage, Filter;
-use FilterElementUrl, FilterElementUrlRange, FilterElementSlider, FilterElement;
-use ProductCountry, ProductType, ProductRegion, ProductDistrict, ProductVolume, ProductYear, ProductCategory, ProductParameterName, FilterElementUrlColor, FilterElementUrlParameter;
+use Yii, CApplicationComponent;
 
 Yii::import('frontend.models.product.filter.components.UrlStateStorage');
 
@@ -26,22 +19,14 @@ class FilterComponent extends CApplicationComponent
 
   public function createFilter($filerKey)
   {
-    if( !in_array($this->counterType, ['facet', 'elastic']) )
-      throw new \RuntimeException('counterType может быть facet или elastic');
-
-    $counter = $this->counterType === 'facet' ? new FacetFilterCounter() : new ElasticFilterCounter();
-
-    return $this->createOldFilter($filerKey, new UrlStateStorage(), $counter);
-    //return $this->createNewFilter($filerKey, new UrlStateStorage(), $counter);
-  }
-
-  private function createNewFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
-  {
     $elementFactory = new ElementFactory();
-    $elementFactory->crateUrlFilter($filerKey, $stateStorage, $filterCounter);
+    $filter = $elementFactory->createFilter($filerKey, $this->type, $this->counterType);
+    $filter->sortElements();
+
+    return $filter;
   }
 
-  private function createOldFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  /*  private function createOldFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
   {
     $filter = new Filter($filerKey, $stateStorage, $filterCounter);
 
@@ -166,5 +151,5 @@ class FilterComponent extends CApplicationComponent
     $filter->sortElements();
 
     return $filter;
-  }
+  }*/
 }

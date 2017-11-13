@@ -9,6 +9,8 @@
  * @property array $htmlOptions
  * @property Filter $parent
  */
+use argilla\filter\components\FilterState;
+
 Yii::import('frontend.models.product.filter.render.RenderElement');
 
 abstract class FilterElement extends CComponent
@@ -358,8 +360,7 @@ abstract class FilterElement extends CComponent
     {
       if( !empty($this->itemPositionList) )
       {
-        uasort($items, function ($a, $b)
-        {
+        uasort($items, function ($a, $b) {
           $aPos = Arr::get($this->itemPositionList, $a->id, 0);
           $bPos = Arr::get($this->itemPositionList, $b->id, 0);
 

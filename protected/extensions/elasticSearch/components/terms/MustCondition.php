@@ -23,6 +23,53 @@ class MustCondition implements \JsonSerializable
     ];
   }
 
+  public function addByEqualSing($field, $valueList, $equalSign)
+  {
+    switch($equalSign)
+    {
+      case '<>':
+      case '!=':
+        $this->conditionList['bool']['must_not'][] = new ShouldTerm($field, [$valueList]);
+      break;
+
+      case '>':
+        $this->conditionList['bool']['must'][] = [
+          'range' => [
+            $field => ['gt' => $valueList]
+          ]
+        ];
+      break;
+
+      case '>=':
+        $this->conditionList['bool']['must'][] = [
+          'range' => [
+            $field => ['gte' => $valueList]
+          ]
+        ];
+        break;
+
+      case '<':
+        $this->conditionList['bool']['must'][] = [
+          'range' => [
+            $field => ['lt' => $valueList]
+          ]
+        ];
+        break;
+
+      case '<=':
+        $this->conditionList['bool']['must'][] = [
+          'range' => [
+            $field => ['lte' => $valueList]
+          ]
+        ];
+        break;
+
+      case '=':
+        $this->addTerm($field, [$valueList]);
+      break;
+    }
+  }
+
   public function addRange($field, $valueList)
   {
     list($gte, $lte) = explode('-', reset($valueList));

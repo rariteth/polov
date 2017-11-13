@@ -104,7 +104,7 @@ class ErrorController extends FController
         return;
 
       $returnUrl = Yii::app()->user->returnUrl;
-      Yii::app()->session[FilterState::COMMON_SESSION_KEY] = null;
+      Yii::app()->session[\argilla\filter\components\storage\SessionStateStorage::COMMON_SESSION_KEY] = null;
       Yii::app()->request->redirect($returnUrl);
     }
   }

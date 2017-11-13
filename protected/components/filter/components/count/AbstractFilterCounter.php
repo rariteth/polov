@@ -21,6 +21,10 @@ abstract class AbstractFilterCounter
    */
   protected $filter;
 
+  protected $offset = 0;
+
+  protected $size = 100000;
+
   public function setActionCriteria(CDbCriteria $actionCriteria)
   {
     $this->actionCriteria = $actionCriteria;
@@ -31,6 +35,16 @@ abstract class AbstractFilterCounter
     $this->filter = $filter;
   }
 
+  public function setOffset($offset)
+  {
+    $this->offset = $offset;
+  }
+
+  public function setSize($size)
+  {
+    $this->size = $size;
+  }
+
   abstract public function count();
 
   abstract public function getFilteredCriteria();
@@ -38,4 +52,5 @@ abstract class AbstractFilterCounter
   abstract public function getCountList();
 
   abstract public function getTotalCount();
+
 }

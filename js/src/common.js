@@ -1,11 +1,8 @@
 import Teaser from './modules/teaser.js';
+import mediaQueries from './media-queries-config.json';
 
 // Const
 // -----
-
-var mediaQueries = [
-  //=require media-queries-config.json
-][0];
 
 window.SMALL_MOBILE_WIDTH = mediaQueries.mobile.small;
 window.MOBILE_WIDTH = mediaQueries.mobile.portrait;

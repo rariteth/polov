@@ -3,7 +3,7 @@
  */
 var yaCounterId = '44670661';
 
-let tagManager = function() {
+window.tagManager = function() {
   return this;
 };
 

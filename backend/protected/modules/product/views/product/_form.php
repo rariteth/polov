@@ -61,17 +61,19 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'volume_id', BProductVolume::listData()); ?>
 
-  <?php echo $this->widget('RelatedItemsWidget', [
-    'model' => $model,
-    'relation' => 'set_discount_matrix',
-    'className' => 'FilterData',
-    'label' => 'Матрица скидок',
-    'attributes' => [
-      'from' => ['class' => 'span1'],
-      'to' => ['class' => 'span1'],
-      'discount' => ['class' => 'span1'],
-    ]
-  ], true);?>
+  <?php if( $this->isUpdate() ) {?>
+    <?php  echo $this->widget('RelatedItemsWidget', [
+      'model' => $model,
+      'relation' => 'set_discount_matrix',
+      'className' => 'FilterData',
+      'label' => 'Матрица скидок',
+      'attributes' => [
+        'from' => ['class' => 'span1'],
+        'to' => ['class' => 'span1'],
+        'discount' => ['class' => 'span1'],
+      ]
+    ], true);?>
+  <?php }?>
 
   <?php $this->widget('AssociationWidget', array('model' => $model));?>
 

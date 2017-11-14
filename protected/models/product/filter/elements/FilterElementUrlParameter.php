@@ -22,8 +22,8 @@ class FilterElementUrlParameter extends FilterElementUrl
 
     foreach($variants as $variant)
     {
-      $this->variants[$variant->id] = $variant;
-      $this->itemLabels[$variant->id] = $variant->name;
+      $this->variants[$variant['id']] = $variant;
+      $this->itemLabels[$variant['id']] = $variant['name'];
     }
   }
 
@@ -41,11 +41,10 @@ class FilterElementUrlParameter extends FilterElementUrl
     $item->setAmount($amount);
 
     $variant = $this->variants[$itemId];
-    $item->setPopularPosition($variant->position);
-    $item->notice = $variant->notice;
-    $item->setHint($variant->hint);
+    $item->setPopularPosition($variant['position']);
+    $item->notice = $variant['notice'];
+    $item->setHint($variant['hint']);
 
     return $item;
   }
-
 }

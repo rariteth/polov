@@ -33,6 +33,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php if( $model->filter_type == BFacetParameter::SLIDER ) echo $form->textFieldRow($model, 'slider_border_range', ['class' => 'span1']);?>
 
+    <?php echo $form->dropDownListRow($model, 'sorting_type', BFacetParameter::$SORTING_TYPES, ['class' => 'span3']); ?>
+
     <?php if( $model->filter_type !== BFacetParameter::RANGE ) echo $form->checkBoxRow($model, 'use_custom_items');?>
 
     <?php if( $model->filter_type !== BFacetParameter::RANGE && $model->use_custom_items ) {?>

@@ -16,7 +16,7 @@ use argilla\filter\components\count\FacetFilterCounter;
 use argilla\filter\components\count\ElasticFilterCounter;
 
 use Yii, CDbCriteria, RuntimeException, CHtml;
-use Filter, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
+use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
 use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
 use DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper, Arr;
 
@@ -146,7 +146,11 @@ class ElementFactory
       break;
 
       case 'radio':
-        $element = new FilterElementUrl();
+        if( $elementData['field_type'] == 'parameter' )
+          $element = new FilterElementUrlParameter();
+        else
+          $element = new FilterElementUrl();
+
       break;
     }
 
@@ -169,11 +173,13 @@ class ElementFactory
 
     if( $element instanceof FilterElementUrlParameter )
     {
-      $element->variants = $elementData['items'];
+      $element->setVariants( $elementData['items']);
     }
 
     if( $elementData['show_popular'] )
+    {
       $element->setShowPopular(true);
+    }
 
     if( $elementData['hidden'] && method_exists($element, 'setHidden') )
       $element->setHidden(true);
@@ -184,7 +190,10 @@ class ElementFactory
     if( $elementData['default_value'] )
       $element->setDefault($elementData['default_value']);
 
-    //$element->setSortingType(FilterElement::SORT_BY_POSITION);
+    if( isset($elementData['sorting_type']) )
+    {
+      $element->setSortingType($elementData['sorting_type']);
+    }
   }
 
   protected function getExtendedData(&$elementList)

@@ -43,6 +43,8 @@ class BFacetParameter extends FacetParameter
 
   public static $FILTER_TYPES = ['checkbox' => 'Checkbox', 'radio' => 'Radio', self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color Checkbox'];
 
+  public static $SORTING_TYPES = [0 => 'По алфавиту', 1 => 'По позиции'];
+
   use BackendActiveRecordTrait;
 
   protected $data;
@@ -59,7 +61,7 @@ class BFacetParameter extends FacetParameter
       ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type, default_value', 'length', 'max' => 10],
       ['notice', 'safe'],
-      ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent', 'numerical', 'integerOnly' => true],
+      ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
       ['eval_code', 'checkEvalCode']
     ];
   }
@@ -141,7 +143,8 @@ class BFacetParameter extends FacetParameter
       'slider_step' => 'Шаг',
       'slider_border_range' => 'Округление границ до',
       'empty_missing' => 'Не индексировать пустые значения',
-      'parent' => 'Родительски элемент'
+      'parent' => 'Родительски элемент',
+      'sorting_type' => 'Сортировка'
     ]);
   }
 

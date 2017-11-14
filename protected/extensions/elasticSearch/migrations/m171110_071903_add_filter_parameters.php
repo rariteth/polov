@@ -1,4 +1,9 @@
 <?php
+/**
+ * Команда миграции:
+ * protected/yiic migrate up --migrationPath=frontend.extensions.elasticSearch.migrations
+ */
+
 class m171110_071903_add_filter_parameters extends CDbMigration
 {
 	public function up()

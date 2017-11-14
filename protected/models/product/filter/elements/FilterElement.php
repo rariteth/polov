@@ -298,6 +298,8 @@ abstract class FilterElement extends CComponent
    */
   public function setSortingType($sortingType)
   {
+    $sortingType = intval($sortingType);
+
     if( !in_array($sortingType, [self::SORT_BY_ALPHABET, self::SORT_BY_POSITION]) )
       throw new RuntimeException('Ошибка. Не известый тип сортировки');
 

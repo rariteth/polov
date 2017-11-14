@@ -448,6 +448,13 @@ a.header--basket-link {
     padding: 0 36px 0 2px;
     width: 100%;
     font-size: 1.3rem;
+    -webkit-appearance: searchfield;
+
+    &::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      width: 10px; height: 10px;
+      background: url(/i/cross-icon.png) no-repeat 50%;
+    }
   }
 
   input[type="submit"] {

@@ -18,7 +18,7 @@ use argilla\filter\components\count\ElasticFilterCounter;
 use Yii, CDbCriteria, RuntimeException, CHtml;
 use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
 use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
-use DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper, Arr;
+use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper, Arr;
 
 Yii::import('frontend.share.components.dao.DaoParameter');
 Yii::import('frontend.share.helpers.SortingHelper');
@@ -45,18 +45,19 @@ class ElementFactory
     {
       case self::TYPE_URL:
         $storage = new UrlStateStorage();
-      break;
+        break;
 
       case self::TYPE_SESSION:
         $storage = new SessionStateStorage();
-      break;
+        break;
 
       case self::TYPE_GET:
         $storage = new SessionStateStorage();
-      break;
+        break;
     }
 
     $filter = $this->getFilter($filerKey, $storage, $this->createCounter($counterType));
+
     return $filter;
   }
 
@@ -105,11 +106,11 @@ class ElementFactory
       case 'range':
         $element = new FilterElementRange();
         $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
-      break;
+        break;
 
       case 'radio':
         $element = new FilterElementRadio();
-      break;
+        break;
 
       case 'checkbox':
 
@@ -118,17 +119,17 @@ class ElementFactory
         else
           $element = new FilterElementCheckbox();
 
-      break;
+        break;
 
       case 'color':
         $element = new FilterElementParameterColor();
-      break;
+        break;
 
       case 'slider':
         $element = new FilterElementSlider();
         $element->step = $elementData['slider_step'];
         $element->borderRange = $elementData['slider_border_range'];
-      break;
+        break;
     }
 
     $this->setElementOtherProperties($element, $elementData);
@@ -143,7 +144,7 @@ class ElementFactory
       case 'range':
         $element = new FilterElementUrlRange();
         $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
-      break;
+        break;
 
       case 'radio':
         if( $elementData['field_type'] == 'parameter' )
@@ -151,7 +152,7 @@ class ElementFactory
         else
           $element = new FilterElementUrl();
 
-      break;
+        break;
     }
 
     $this->setElementOtherProperties($element, $elementData);
@@ -173,7 +174,7 @@ class ElementFactory
 
     if( $element instanceof FilterElementUrlParameter )
     {
-      $element->setVariants( $elementData['items']);
+      $element->setVariants($elementData['items']);
     }
 
     if( $elementData['show_popular'] )
@@ -200,6 +201,7 @@ class ElementFactory
   {
     $parameters = [];
     $assignments = [];
+    $productFields = [];
     foreach($elementList as $index => $element)
     {
       if( $element['field_type'] == 'parameter' )
@@ -208,6 +210,16 @@ class ElementFactory
         $assignments[] = $element['parameter'];
       else if( $element['field_type'] == 'product' )
         $productFields[] = $element['parameter'];
+    }
+
+    $productData = [];
+    foreach($productFields as $productField)
+    {
+      $table = '{{product_'.strtr($productField, ['_id' => '']).'}}';
+
+      $daoCommon = new DaoCommon($table);
+      if( $daoCommon->isTableExists() )
+        $productData[$productField] = $daoCommon->getAll();
     }
 
     $daoParameter = new DaoParameter();
@@ -230,14 +242,27 @@ class ElementFactory
         $items = Arr::get($groupedVariantsData, $element['parameter'], []);
 
         if( empty($element['name']) )
+        {
           $elementList[$index]['name'] = Arr::get($parametersData, $element['parameter'], ['name' => ''])['name'];
+        }
       }
       else if( $element['field_type'] == 'assignment' )
       {
         $items = Arr::get($assignmentData, $element['parameter'], []);
       }
+      else if( $element['field_type'] == 'product' )
+      {
+        $items = Arr::get($productData, $element['parameter'], []);
+      }
 
-      uasort($items, SortingHelper::sortByPositionName());
+      if( !empty($items) )
+      {
+        if( isset(Arr::reset($items)['position']) )
+          uasort($items, SortingHelper::sortByPositionName());
+        else
+          uasort($items, SortingHelper::sortByName());
+      }
+
       $elementList[$index]['items'] = $items;
 
       if( $element['use_custom_items'] )

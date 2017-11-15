@@ -265,8 +265,10 @@ class ElementFactory
 
       $elementList[$index]['items'] = $items;
 
-      if( $element['use_custom_items'] )
-        $elementList[$index]['items'] = json_decode($element['filter_data']);
+      if( $element['use_custom_items'] && !empty($element['filter_data']) )
+      {
+        $elementList[$index]['items'] = json_decode($element['filter_data'], true);
+      }
     }
   }
 

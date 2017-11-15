@@ -7,6 +7,22 @@ class FormController extends FController
   public function actionFormPartner()
   {
     $model = $this->getModel('FormPartner');
+    $model->type = FormPartner::TYPE_PARTNER;
+    if($this->performAjaxValidation($model) && $model->save())
+    {
+      $this->notify($model);
+      echo json_encode([
+        'status' => 'ok',
+        'hideElements' => ['form-partner-body'],
+        'showElements' => ['form-partner-success'],
+      ]);
+    }
+  }
+
+  public function actionFormProvider()
+  {
+    $model = $this->getModel('FormPartner');
+    $model->type = FormPartner::TYPE_PROVIDER;
     if($this->performAjaxValidation($model) && $model->save())
     {
       $this->notify($model);

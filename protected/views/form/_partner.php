@@ -19,7 +19,11 @@
       'method' => 'post',
       'action' => ['form/formPartner'],
       'enableAjaxValidation' => true,
-      'htmlOptions' => ['class' => 'form two-columns-form registration-form form-partner'],
+      'htmlOptions' => [
+        'class' => 'form two-columns-form registration-form form-partner',
+        'enctype' => 'multipart/form-data',
+      ],
+
     ]); ?>
 
     <div class="form--caption">Ждем ваших предложений</div>
@@ -64,10 +68,9 @@
     </div>
 
     <div class="form-row">
-      <div class="form-label two-lines-label"><label>Презентация компании</label></div>
-      <div class="form-field file-field">
-        <input type="file" />
-      </div>
+      <div class="form-label two-lines-label"><?php echo $form->label($model, 'upload') ?></div>
+      <div class="form-field file-field"><?php echo $form->fileField($model, 'upload') ?></div>
+      <?php echo $form->error($model, 'upload') ?>
     </div>
 
     <div class="form-row">
@@ -77,22 +80,39 @@
     </div>
 
     <div class="form-submit">
+
       <?php
       echo CHtml::htmlButton('Отправить', [
-        'ajax' => [
-          'url' => $this->createUrl('form/formPartner'),
-          'type' => 'post',
-          'dataType' => 'json',
-          'success' => 'function(response){
-              var form = $("#'.$form->id.'");
-              argilla.checkResponse(response, form);
-            }',
-          'error' => 'function(resp){alert(resp.responseText)}',
-        ],
-        'class' => 'btn submit-button small',
+        'class' => 'btn submit-button small btn-form-submit',
         'type' => 'submit',
-      ])
+      ]);
       ?>
+      <script type="text/javascript">
+        window.addEventListener('DOMContentLoaded', function(){
+          $('body').on('click', '.btn-form-submit', function(e) {
+            e.preventDefault();
+            var form = $(this).parents("form");
+            var formData = new FormData(form[0]);
+
+            $.ajax({
+              url: form.attr('action'),
+              data: formData,
+              cache: false,
+              dataType: 'json',
+              contentType: false,
+              processData: false,
+              type: 'post',
+              error: function(resp) {
+                console.log(resp.responseText);
+              },
+              success: function(response) {
+                window.argilla.checkResponse(response, form);
+              }
+            });
+            return false;
+          });
+        });
+      </script>
     </div>
 
     <?php $this->endWidget() ?>

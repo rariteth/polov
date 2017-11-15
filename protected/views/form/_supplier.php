@@ -17,7 +17,7 @@
   <?php /** @var CActiveForm $form */ ?>
     <?php $form = $this->beginWidget('CActiveForm', [
       'method' => 'post',
-      'action' => ['form/formPartner'],
+      'action' => ['form/formProvider'],
       'enableAjaxValidation' => true,
       'htmlOptions' => ['class' => 'form two-columns-form registration-form form-partner'],
     ]); ?>
@@ -87,7 +87,7 @@
       <?php
       echo CHtml::htmlButton('Отправить', [
         'ajax' => [
-          'url' => $this->createUrl('form/formPartner'),
+          'url' => $this->createUrl('form/formProvider'),
           'type' => 'post',
           'dataType' => 'json',
           'success' => 'function(response){

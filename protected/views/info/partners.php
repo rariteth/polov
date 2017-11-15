@@ -19,33 +19,14 @@
   </div>
 */ ?>
 
-<div class="partners-page">
+<div class="partners-page partners">
 
   <div class="partners-page--top">
     <div class="wrapper wide">
-      В связи с расширением региональной сети приглашаем к&nbsp;сотрудничеству<br> партнеров
-    </div>
-  </div>
-
-  <div class="partners-page--section-1">
-    <div class="wrapper info-text-container">
-      <div class="info--caption">Все сегменты<br> алкогольной продукции</div>
-      Все сегменты алкогольной продукции:<br>
-      Вино, Шампанское, Пиво, Коньяк, Виски, Ликер, Арманьяк, Водка, Ром, Джин, Саке, Сидр, Кальвадос, Шнапс, Бренди, Аперитив, Кашаса, Абсент, Текила, Ром, Граппа
-    </div>
-  </div>
-
-  <div class="partners-page--section-2">
-    <div class="wrapper info-text-container">
-      <div class="info--caption">Сопутствующие категории</div>
-      Сыры, Соки, Деликатесы,<br> Шоколад, Вода, Штопоры,<br> Бокалы, Аксессуары
-    </div>
-  </div>
-
-  <div class="partners-page--section-3">
-    <div class="wrapper info-text-container">
-      <div class="info--caption">География &mdash;<br> вся Россия</div>
-      вся Россия от Калининграда<br> до Владивостока
+      <div class="partners-page--top-caption">Мы открыты<br> к взаимодействиям</div>
+      <div class="partners-page--top-text">
+        ...в сфере маркетинга (создание совместных продуктов, реклама, PR и т.д.), обеспечения операционной деятельности, развития сети продаж и других направлений с партнерами из&nbsp;любых сфер, практикующими схожие с нами подходы к ведению бизнеса
+      </div>
     </div>
   </div>
 

@@ -39,7 +39,7 @@ class FormPartner extends FActiveRecord
       ['orgname, name, region, office_position', 'length', 'max' => 255],
       ['orgname, domain, business, region, name, office_position, comment, file', 'safe'],
       ['visible, type', 'numerical', 'integerOnly' => true],
-      ['upload', 'file', 'allowEmpty' => true],
+      ['upload', 'file', 'allowEmpty' => true, 'types' => 'pdf, xls, xlsx, doc, docx, png, jpg, jpeg, odt, ppt, pptx'],
     ];
   }
 
@@ -84,11 +84,13 @@ class FormPartner extends FActiveRecord
     if(!parent::beforeSave())
       return false;
     if($this->upload instanceof CUploadedFile) {
-      $dir = Yii::getPathOfAlias('webroot.f.upload.forms');
+      $path = '/f/upload/forms';
+      $dir = Yii::getPathOfAlias('webroot'). $path;
+      $name =  uniqid() . '.' . $this->upload->extensionName;
       if(!is_writeable($dir))
         CFileHelper::createDirectory($dir, null, true);
-      $this->file = $dir . '/' . uniqid() . '.' . $this->upload->extensionName;
-      $this->upload->saveAs($this->file);
+      $this->file = $path . '/' . $name;
+      $this->upload->saveAs($dir . '/' . $name);
     }
     return true;
   }

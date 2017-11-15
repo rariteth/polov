@@ -44,6 +44,7 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $available_for_order
  * @property integer $score_percent
  * @property integer $set_discount_matrix
+ * @property integer $index_notice
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -103,7 +104,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id, index_notice', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old, rating, available_for_order, score_percent, set', 'numerical'),
@@ -233,7 +234,8 @@ class BProduct extends BActiveRecord
       'quick_delivery' => 'Срочная доставка',
       'available_for_order' => 'Доступно для заказа',
       'score_percent' => 'Бонус(%)',
-      'set' => 'Сет'
+      'set' => 'Сет',
+      'index_notice' => 'Индексировать описание',
     ));
   }
 

@@ -85,7 +85,8 @@ $config['commandMap'] = [
   'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
   'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand'],
   'refreshSetInfo' => ['class' => 'argilla\\ext\\set\\RefreshSetInfoCommand'],
-  'checkEurowineProduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct']
+  'checkEurowineProduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct'],
+  'updateBottleCount' => ['class' => 'frontend.extensions.eurowine.UpdateBottleCountInBoxCommand']
 ];
 
 return $config;

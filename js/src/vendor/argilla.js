@@ -6,7 +6,7 @@
  *
  */
 
-argilla = function() {
+window.argilla = function() {
   return this;
 };
 

@@ -24,6 +24,8 @@
     "babel-polyfill": "~6.16.0",
     "gulp-sourcemaps": "~1.9.0",
     "postcss-assets": "~4.1.0",
-    "gulp-stylus": "~2.6.0"
+    "gulp-stylus": "~2.6.0",
+    "babelify": "~6.2.0",
+    "gulp-browserify": "~0.5.1"
   }
 }

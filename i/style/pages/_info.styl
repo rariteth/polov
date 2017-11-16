@@ -689,6 +689,12 @@
     font-weight: $light;
     text-transform: none;
 
+    @media only screen and (max-width: 1440px) { // macbook resolution
+      background-position: 100% 50%;
+      background-size: auto 100%;
+      min-height: 615px;
+    }
+
     @media $notebook {
       background-position: 65% 50%;
       background-size: auto 100%;
@@ -709,6 +715,10 @@
     margin-bottom: 30px;
     text-transform: uppercase;
     white-space: nowrap;
+
+    @media only screen and (max-width: 1440px) { // macbook resolution
+      font-size: 5rem;
+    }
 
     @media $notebook {
       font-size: 4.3rem;

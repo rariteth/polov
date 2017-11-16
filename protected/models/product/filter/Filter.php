@@ -139,6 +139,9 @@ class Filter extends CComponent
    */
   public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
+    // Проверяем допустимость параметров для фильтра по ссылкам
+    $this->checkStateParameters();
+
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
@@ -333,6 +336,23 @@ class Filter extends CComponent
     uasort($this->elements, function(FilterElement $a, FilterElement $b){
       return $a->position > $b->position;
     });
+  }
+
+  protected function checkStateParameters()
+  {
+    if( Yii::app()->request instanceof FilterHttpRequest )
+    {
+      $state = $this->state->toArray();
+      $params = Yii::app()->request->getUrlParams();
+
+      foreach($params as $param => $value)
+      {
+        if( !isset($state[$param][$value]) )
+        {
+          throw new Http404Exception();
+        }
+      }
+    }
   }
 
   private function getDefaultFilterKey()

@@ -170,7 +170,7 @@ class ProcessData
     $offer->addStore($store);
 
     $store = new RertailCrmStoreRemainder();
-    $store->setAvailable($newData['amount_other']);
+    $store->setAvailable(0);
     $store->setCode(2);
     $offer->addStore($store);
 

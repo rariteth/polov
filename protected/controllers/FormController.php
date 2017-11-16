@@ -7,6 +7,26 @@ class FormController extends FController
   public function actionFormPartner()
   {
     $model = $this->getModel('FormPartner');
+    $model->type = FormPartner::TYPE_PARTNER;
+    if($this->performAjaxValidation($model) && $model->save())
+    {
+      $vars = ['exceptedAttributes' => ['upload']];
+      if($model->upload instanceof CUploadedFile) {
+        $vars['fields']['Презентация'] = rtrim(Yii::app()->homeUrl, '/') . $model->file;
+      }
+      $this->notify($model, $vars);
+      echo json_encode([
+        'status' => 'ok',
+        'hideElements' => ['form-partner-body'],
+        'showElements' => ['form-partner-success'],
+      ]);
+    }
+  }
+
+  public function actionFormProvider()
+  {
+    $model = $this->getModel('FormPartner');
+    $model->type = FormPartner::TYPE_PROVIDER;
     if($this->performAjaxValidation($model) && $model->save())
     {
       $this->notify($model);
@@ -49,8 +69,8 @@ class FormController extends FController
     Yii::app()->end();
   }
 
-  protected function notify(CModel $model)
+  protected function notify(CModel $model, $vars = [])
   {
-    Yii::app()->notification->send(get_class($model).'Backend', ['model' => $model]);
+    Yii::app()->notification->send(get_class($model).'Backend', array_merge($vars, ['model' => $model]));
   }
 }

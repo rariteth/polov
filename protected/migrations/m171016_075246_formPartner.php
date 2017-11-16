@@ -19,7 +19,7 @@ class m171016_075246_formPartner extends CDbMigration
 			'visible' => 'smallint not null default 1',
 			'created_at' => 'datetime',
 			'updated_at' => 'timestamp default current_timestamp on update current_timestamp',
-		]);
+		], 'ENGINE=InnoDB DEFAULT CHARSET=utf8');
 	}
 
 	public function safeDown()

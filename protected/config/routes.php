@@ -69,6 +69,7 @@ return array(
   'callback' => array('callback/index', 'pattern' => 'callback'),
   'response' => array('response/add', 'pattern' => 'add_response'),
   'partner' => ['form/formPartner', 'pattern' => 'form-partner'],
+  'provider' => ['form/formProvider', 'pattern' => 'form-provider'],
 
   // order
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),

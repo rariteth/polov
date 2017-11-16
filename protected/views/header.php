@@ -106,8 +106,16 @@
       </div>
 
       <div class="header--col">
-        <div class="header--row only-desktop">
-          <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Поставщикам</a>
+        <div class="header--row only-desktop has-dropdown">
+          <a class="header--cooperation-link">Сотрудничество</a>
+          <ul class="dropdown">
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'suppliers']) ?>" class="header--suppliers-link">Поставщикам</a>
+            </li>
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Партнерам</a>
+            </li>
+          </ul>
         </div>
 
         <div class="header--row">

@@ -19,48 +19,19 @@
       'method' => 'post',
       'action' => ['form/formPartner'],
       'enableAjaxValidation' => true,
-      'htmlOptions' => ['class' => 'form two-columns-form registration-form form-partner'],
+      'htmlOptions' => [
+        'class' => 'form two-columns-form registration-form form-partner',
+        'enctype' => 'multipart/form-data',
+      ],
+
     ]); ?>
 
-    <div class="form--caption">Ждем вашего письма</div>
-
-    <div class="form-group">
-      <div class="form-row">
-        <div class="form-label two-lines-label"> <?php echo $form->labelEx($model, 'orgname') ?></div>
-        <div class="form-field quoted-field"><?php echo $form->textField($model, 'orgname', ['class' => 'inp']) ?></div>
-        <?php echo $form->error($model, 'orgname') ?>
-      </div>
-      <div class="form-row">
-        <div class="form-label"><?php echo $form->labelEx($model, 'domain') ?></div>
-        <div class="form-field"><?php echo $form->textField($model, 'domain', ['class' => 'inp']) ?></div>
-        <?php echo $form->error($model, 'domain') ?>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <div class="form-row">
-        <div class="form-label two-lines-label"><?php echo $form->labelEx($model, 'business') ?></div>
-        <div class="form-field"><?php echo $form->textField($model, 'business', ['class' => 'inp']) ?></div>
-        <?php echo $form->error($model, 'business') ?>
-      </div>
-
-      <div class="form-row">
-        <div class="form-label"><?php echo $form->labelEx($model, 'region') ?></div>
-        <div class="form-field"><?php echo $form->textField($model, 'region', ['class' => 'inp']) ?></div>
-        <?php echo $form->error($model, 'region') ?>
-      </div>
-    </div>
+    <div class="form--caption">Ждем ваших предложений</div>
 
     <div class="form-row">
       <div class="form-label"><?php echo $form->labelEx($model, 'name') ?></div>
       <div class="form-field"><?php echo $form->textField($model, 'name', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'name') ?>
-    </div>
-
-    <div class="form-row">
-      <div class="form-label"><?php echo $form->labelEx($model, 'office_position') ?></div>
-      <div class="form-field"><?php echo $form->textField($model, 'office_position', ['class' => 'inp']) ?></div>
-      <?php echo $form->error($model, 'office_position') ?>
     </div>
 
     <div class="form-group">
@@ -78,28 +49,70 @@
     </div>
 
     <div class="form-row">
-      <div class="form-label"><?php echo $form->labelEx($model, 'comment') ?></div>
+      <div class="form-label"><?php echo $form->labelEx($model, 'office_position') ?></div>
+      <div class="form-field"><?php echo $form->textField($model, 'office_position', ['class' => 'inp']) ?></div>
+      <?php echo $form->error($model, 'office_position') ?>
+    </div>
+
+    <div class="form-group">
+      <div class="form-row">
+        <div class="form-label two-lines-label"> <?php echo $form->labelEx($model, 'orgname') ?></div>
+        <div class="form-field quoted-field"><?php echo $form->textField($model, 'orgname', ['class' => 'inp']) ?></div>
+        <?php echo $form->error($model, 'orgname') ?>
+      </div>
+      <div class="form-row">
+        <div class="form-label"><?php echo $form->labelEx($model, 'domain') ?></div>
+        <div class="form-field"><?php echo $form->textField($model, 'domain', ['class' => 'inp']) ?></div>
+        <?php echo $form->error($model, 'domain') ?>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-label two-lines-label"><?php echo $form->label($model, 'upload') ?></div>
+      <div class="form-field file-field"><?php echo $form->fileField($model, 'upload') ?></div>
+      <?php echo $form->error($model, 'upload') ?>
+    </div>
+
+    <div class="form-row">
+      <div class="form-label two-lines-label"><label>Описание предложения</label></div>
       <div class="form-field"><?php echo $form->textArea($model, 'comment', ['class' => 'inp']) ?></div>
       <?php echo $form->error($model, 'comment') ?>
     </div>
 
     <div class="form-submit">
+
       <?php
       echo CHtml::htmlButton('Отправить', [
-        'ajax' => [
-          'url' => $this->createUrl('form/formPartner'),
-          'type' => 'post',
-          'dataType' => 'json',
-          'success' => 'function(response){
-              var form = $("#'.$form->id.'");
-              argilla.checkResponse(response, form);
-            }',
-          'error' => 'function(resp){alert(resp.responseText)}',
-        ],
-        'class' => 'btn submit-button small',
+        'class' => 'btn submit-button small btn-form-submit',
         'type' => 'submit',
-      ])
+      ]);
       ?>
+      <script type="text/javascript">
+        window.addEventListener('DOMContentLoaded', function(){
+          $('body').on('click', '.btn-form-submit', function(e) {
+            e.preventDefault();
+            var form = $(this).parents("form");
+            var formData = new FormData(form[0]);
+
+            $.ajax({
+              url: form.attr('action'),
+              data: formData,
+              cache: false,
+              dataType: 'json',
+              contentType: false,
+              processData: false,
+              type: 'post',
+              error: function(resp) {
+                console.log(resp.responseText);
+              },
+              success: function(response) {
+                window.argilla.checkResponse(response, form);
+              }
+            });
+            return false;
+          });
+        });
+      </script>
     </div>
 
     <?php $this->endWidget() ?>

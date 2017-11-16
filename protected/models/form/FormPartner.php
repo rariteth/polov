@@ -15,9 +15,17 @@
  * @property integer $visible
  * @property string $created_at
  * @property string $updated_at
+ * @property integer $type
+ * @property string $file
  */
 class FormPartner extends FActiveRecord
 {
+  const TYPE_PARTNER = 1;
+
+  const TYPE_PROVIDER = 2;
+
+  public $upload;
+
   public function tableName()
   {
     return '{{form_partner}}';
@@ -29,8 +37,9 @@ class FormPartner extends FActiveRecord
       ['email, phone', 'required'],
       ['email', 'email'],
       ['orgname, name, region, office_position', 'length', 'max' => 255],
-      ['orgname, domain, business, region, name, office_position, comment', 'safe'],
-      ['visible', 'numerical', 'integerOnly' => true],
+      ['orgname, domain, business, region, name, office_position, comment, file', 'safe'],
+      ['visible, type', 'numerical', 'integerOnly' => true],
+      ['upload', 'file', 'allowEmpty' => true, 'types' => 'pdf, xls, xlsx, doc, docx, png, jpg, jpeg, odt, ppt, pptx'],
     ];
   }
 
@@ -46,6 +55,7 @@ class FormPartner extends FActiveRecord
       'phone' => 'Телефон',
       'email' => 'Email',
       'comment' => 'Комментарии',
+      'upload' => 'Презентация компании',
     ]);
   }
 
@@ -58,5 +68,30 @@ class FormPartner extends FActiveRecord
         'updateAttribute' => 'updated_at',
       ],
     ];
+  }
+
+  protected function beforeValidate()
+  {
+    if(!parent::beforeValidate())
+      return false;
+    $this->upload = CUploadedFile::getInstance($this, 'upload');
+    return true;
+  }
+
+
+  protected function beforeSave()
+  {
+    if(!parent::beforeSave())
+      return false;
+    if($this->upload instanceof CUploadedFile) {
+      $path = '/f/upload/forms';
+      $dir = Yii::getPathOfAlias('webroot'). $path;
+      $name =  uniqid() . '.' . $this->upload->extensionName;
+      if(!is_writeable($dir))
+        CFileHelper::createDirectory($dir, null, true);
+      $this->file = $path . '/' . $name;
+      $this->upload->saveAs($dir . '/' . $name);
+    }
+    return true;
   }
 }

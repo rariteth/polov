@@ -20,9 +20,23 @@
  * @property integer $visible
  * @property string $created_at
  * @property string $updated_at
+ * @property integer $type
+ * @property string file
  */
 class BFormPartner extends BActiveRecord
 {
+  const TYPE_PARTNER = 1;
+
+  const TYPE_PROVIDER = 2;
+
+  public static function typeLabels()
+  {
+    return [
+      self::TYPE_PARTNER => 'Партнер',
+      self::TYPE_PROVIDER => 'Поставщик',
+    ];
+  }
+
   public function behaviors()
   {
     return array(
@@ -36,10 +50,10 @@ class BFormPartner extends BActiveRecord
   public function rules()
   {
     return array(
-      array('visible', 'numerical', 'integerOnly' => true),
+      array('visible, type', 'numerical', 'integerOnly' => true),
       array('orgname, region, name, office_position, phone, email, comment', 'length', 'max' => 255),
       array('email', 'email'),
-      array('domain, business, created_at, updated_at', 'safe'),
+      array('domain, business, created_at, updated_at, file', 'safe'),
       array('id, orgname, domain, business, region, name, office_position, phone, email, comment, visible, created_at, updated_at', 'safe', 'on' => 'search'),
     );
   }

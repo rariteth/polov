@@ -928,4 +928,7 @@ if ( !isAgeConfirmed ) {
 // Catalogue banner
 // ----------------
 
-let teaser = new Teaser({selector: '.js-catalogue-teaser'});
+let teaser = new Teaser({
+  selector: '.js-catalogue-teaser',
+  daysToHide: 7,
+});

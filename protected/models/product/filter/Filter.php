@@ -329,13 +329,7 @@ class Filter extends CComponent
 
   public function sortElements()
   {
-    array_walk($this->elements, function(FilterElement $element){
-      $element->position == 0 ? $element->position = 99999 : $element->position;
-    });
-
-    uasort($this->elements, function(FilterElement $a, FilterElement $b){
-      return $a->position > $b->position;
-    });
+    uasort($this->elements, SortingHelper::sortByPosition());
   }
 
   protected function checkStateParameters()

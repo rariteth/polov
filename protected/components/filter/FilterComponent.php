@@ -21,7 +21,7 @@ class FilterComponent extends CApplicationComponent
   {
     $elementFactory = new ElementFactory();
     $filter = $elementFactory->createFilter($filerKey, $this->type, $this->counterType);
-    //$filter->sortElements();
+    $filter->sortElements();
 
     return $filter;
   }

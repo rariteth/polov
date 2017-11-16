@@ -42,25 +42,25 @@ export default class Teaser {
       }
     });
 
-    return true;
+    return this;
   }
 
   offScroll() {
     $WINDOW.off('scroll.teaser-scroll');
 
-    return true;
+    return this;
   }
 
   show() {
     this.$teaser.addClass('is-active');
 
-    return true;
+    return this;
   }
 
   hide() {
     this.$teaser.removeClass('is-active');
 
-    return true;
+    return this;
   }
 
   itsTimeToShow() {
@@ -78,7 +78,7 @@ export default class Teaser {
   enable() {
     this.$teaser.addClass('is-enabled');
 
-    return true;
+    return this;
   }
 
   disable() {
@@ -89,6 +89,6 @@ export default class Teaser {
 
     localStorage.setItem(this.STORAGE_KEY, current_date);
 
-    return true;
+    return this;
   }
 }

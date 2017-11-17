@@ -103,6 +103,9 @@
             <li>
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Партнерам</a>
             </li>
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>" class="header--offer-link"><span>Корпоративные<br> предложения</span></a>
+            </li>
           </ul>
         </div>
 

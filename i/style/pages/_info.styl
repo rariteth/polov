@@ -708,6 +708,29 @@
     }
   }
 
+  &.offer &--top {
+    background-image: url(/i/partners-top-2.jpg);
+    min-height: 444px;
+    color: $white;
+    font-size: 3rem;
+    font-weight: $light;
+    text-transform: none;
+    align-items: flex-start;
+    padding-top: 35px;
+    box-sizing: border-box;
+    text-align: center;
+
+    .wrapper {
+      padding-left: 0;
+    }
+
+    @media $mobile {
+      background-position: 50% 100%;
+      min-height: auto;
+      font-size: 2.4rem;
+    }
+  }
+
   &.partners &--top-caption {
     font-size: 6.3rem;
     font-weight: $medium;
@@ -729,6 +752,36 @@
     }
 
     @media $mobile {
+      font-size: 2.4rem;
+    }
+  }
+
+  &.offer &--top-caption {
+    font-size: 4.8rem;
+    font-weight: $medium;
+    color: $white;
+    text-transform: uppercase;
+    display: inline-block;
+    text-align: left;
+
+    span {
+      color: #00cfff;
+    }
+
+    @media only screen and (max-width: 1440px) { // macbook resolution
+      font-size: 4.5rem;
+    }
+
+    @media $notebook {
+      font-size: 4rem;
+    }
+
+    @media $handheld {
+      font-size: 3rem;
+    }
+
+    @media $mobile {
+      min-height: 300px;
       font-size: 2.4rem;
     }
   }
@@ -770,6 +823,53 @@
 
       .info--caption {
         font-size: 2.4rem;
+      }
+    }
+  }
+
+  &.offer &--section-1 {
+    margin-bottom: 50px;
+    background: url(/i/partners-assortiment-1.png) no-repeat 50%;
+    padding-bottom: 140px;
+    min-height: 744px;
+
+    @media $handheld {
+      background-position: 30% 50%;
+      min-height: 550px;
+      padding-bottom: 50px;
+    }
+
+    @media $mobile {
+      background: none;
+      min-height: auto;
+      padding-bottom: 0;
+    }
+
+    .wrapper {
+      padding-right: 7%;
+      padding-left: 30%;
+
+      @media only screen and (max-width: 1440px) { // macbook resolution
+        padding-left: 35%;
+      }
+
+      @media $handheld {
+        padding-left: 45%;
+        padding-right: 5%;
+        font-size: 2rem;
+
+        .info--caption {
+          font-size: 3rem;
+        }
+
+        br {
+          display: none;
+        }
+      }
+
+      @media $mobile {
+        padding-left: 0;
+        padding-right: 0;
       }
     }
   }

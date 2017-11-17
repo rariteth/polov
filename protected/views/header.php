@@ -59,19 +59,7 @@
 
         <a href="<?php echo $this->createUrl('search/index')?>" class="header--mobile-search-link only-mobile js-mobile-search-link"></a>
 
-        <form action="/search/" method="get" class="header--row header--search">
-          <?php
-          $this->widget('SearchWidget', array(
-            'inputOptions' => array(
-              'class' => 'inp',
-              'placeholder' => 'Я ищу...'
-            )
-          ));
-          ?>
-          <input type="submit" value="Найти">
-          <span class="header--search-close only-mobile js-close-mobile-search"></span>
-        </form>
-
+        <?php $this->renderPartial('/_search', $_data_);?>
       </div>
 
       <div class="header--col not-mobile">

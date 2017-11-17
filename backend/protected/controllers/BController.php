@@ -81,7 +81,7 @@ abstract class BController extends CController
       }
     }
 
-    if( in_array($action->id, array('index')) )
+    if( in_array($action->id, array('index')) && Yii::app()->request->getQuery('popup', 'false') === 'false')
     {
       $url = Yii::app()->request->url;
       Yii::app()->user->setState($this->uniqueId, $url);

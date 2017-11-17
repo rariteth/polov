@@ -21,6 +21,44 @@ class ParamCommand extends LoggingCommand
     $this->paramManager = new ParamManager();
   }
 
+  public function actionClearDoubleSpace($table, $field, $pk = 'id')
+  {
+    $table = SqlHelper::insertTablePrefix($table);
+    if( array_search($table, Yii::app()->db->getSchema()->tableNames) === false )
+    {
+      $this->logger->error('Не найдена таблица '.$table);
+      return;
+    }
+
+    $tableSchema = Yii::app()->db->getSchema()->getTable($table);
+    if( !$tableSchema->getColumn($field) )
+    {
+      $this->logger->error('Не найдено поле '.$field.' в таблице '.$table);
+      return;
+    }
+
+    if( !$tableSchema->getColumn($pk) )
+    {
+      $this->logger->error('Не найдено поле '.$pk.' в таблице '.$table);
+      return;
+    }
+
+    $criteria = new CDbCriteria();
+    $criteria->addSearchCondition($field, '  ');
+
+    $idList = Yii::app()->db->commandBuilder
+      ->createFindCommand($table, $criteria)
+      ->queryColumn();
+
+    if( !empty($idList) )
+    {
+
+      Yii::app()->db->commandBuilder
+        ->createSqlCommand("UPDATE `{$table}` SET `{$field}` = REPLACE(`{$field}`, '  ', ' ') WHERE `{$pk}` IN (".implode(', ', $idList).")")
+        ->execute();
+    }
+  }
+
   public function actionClearVariants()
   {
     $this->paramManager->removeVariantsWithoutAssignment();

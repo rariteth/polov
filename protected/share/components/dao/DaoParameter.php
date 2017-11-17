@@ -189,6 +189,13 @@ class DaoParameter extends AbstractDao
     return $this->deleteData(static::PARAMETER_TABLE, $criteria);
   }
 
+  public function deleteVariants(array $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->deleteData(static::VARIANT_TABLE, $criteria);
+  }
+
   /**
    * @param array $attributes
    * @param bool $useCache

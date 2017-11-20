@@ -25,7 +25,7 @@ class ElasticFilterCounter extends AbstractFilterCounter
 
     try
     {
-      list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState());
+      list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState(), $this->offset, $this->size);
     }
     catch(Exception $e)
     {
@@ -48,6 +48,7 @@ class ElasticFilterCounter extends AbstractFilterCounter
   {
     $criteria = new CDbCriteria();
     SqlHelper::setFastInCondition($criteria, 't.id', $this->idList, SqlHelper::INT_TYPE);
+    $criteria->order = "FIND_IN_SET(t.id, '".implode(',', $this->idList)."')";
 
     return $criteria;
   }

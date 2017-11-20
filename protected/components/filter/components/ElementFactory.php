@@ -8,25 +8,133 @@
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
-use InterfaceStateStorage, Filter;
-use FilterElementUrlRange, FilterElementUrl;
+use argilla\filter\components\storage\InterfaceStateStorage;
+use argilla\filter\components\storage\SessionStateStorage;
+use argilla\filter\components\storage\UrlStateStorage;
+
+use argilla\filter\components\count\FacetFilterCounter;
+use argilla\filter\components\count\ElasticFilterCounter;
+
+use Yii, CDbCriteria, RuntimeException, CHtml;
+use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
+use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
+use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper, Arr;
+
+Yii::import('frontend.share.components.dao.DaoParameter');
+Yii::import('frontend.share.helpers.SortingHelper');
+Yii::import('frontend.share.helpers.AssignmentHelper');
+Yii::import('frontend.share.helpers.Arr');
 
 class ElementFactory
 {
-  public function crateUrlFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  const TYPE_URL = 'url';
+
+  const TYPE_SESSION = 'session';
+
+  const TYPE_GET = 'get';
+
+  public function createFilter($filerKey, $type, $counterType)
+  {
+    if( !in_array($type, [self::TYPE_URL, self::TYPE_SESSION, self::TYPE_GET]) )
+      throw new RuntimeException('Не известный тип фильтра '.$type);
+
+    /**
+     * @var InterfaceStateStorage $storage
+     */
+    switch($type)
+    {
+      case self::TYPE_URL:
+        $storage = new UrlStateStorage();
+        break;
+
+      case self::TYPE_SESSION:
+        $storage = new SessionStateStorage();
+        break;
+
+      case self::TYPE_GET:
+        $storage = new SessionStateStorage();
+        break;
+    }
+
+    $filter = $this->getFilter($filerKey, $storage, $this->createCounter($counterType));
+
+    return $filter;
+  }
+
+  public function getFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
   {
     $filter = new Filter($filerKey, $stateStorage, $filterCounter);
 
     $elementList = $this->getElementDataList();
     $this->getExtendedData($elementList);
 
-    foreach($this->getElementDataList() as $elementData)
+    foreach($elementList as $elementData)
     {
-      $element = $this->createUrlElement($elementData);
-      $filter->addElement($element);
+      if( $stateStorage instanceof UrlStateStorage )
+      {
+        $element = $this->createUrlElement($elementData);
+      }
+      else
+      {
+        $element = $this->createElement($elementData);
+      }
+
+      if( $parentElementId = Arr::get($elementData, 'parent') )
+      {
+        $parentParameter = Arr::get($elementList[$parentElementId], 'parameter');
+        $filter->addElementDependent($element, $parentParameter);
+      }
+      else
+      {
+        $filter->addElement($element);
+      }
     }
 
     return $filter;
+  }
+
+  protected function createElement($elementData)
+  {
+    if( $elementData['hidden'] )
+      return null;
+
+    /**
+     * @var \FilterElement $element
+     */
+    switch($elementData['filter_type'])
+    {
+      case 'range':
+        $element = new FilterElementRange();
+        $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
+        break;
+
+      case 'radio':
+        $element = new FilterElementRadio();
+        break;
+
+      case 'checkbox':
+
+        if( $elementData['field_type'] == 'parameter' )
+          $element = new FilterElementParameter();
+        else
+          $element = new FilterElementCheckbox();
+
+        break;
+
+      case 'color':
+        $element = new FilterElementParameterColor();
+        break;
+
+      case 'slider':
+        $element = new FilterElementSlider();
+        $element->step = $elementData['slider_step'];
+        $element->borderRange = $elementData['slider_border_range'];
+        break;
+    }
+
+    $this->setElementOtherProperties($element, $elementData);
+
+    return $element;
   }
 
   protected function createUrlElement($elementData)
@@ -35,54 +143,150 @@ class ElementFactory
     {
       case 'range':
         $element = new FilterElementUrlRange();
-        $element->setRanges(\Arr::convertRangeToFilterLabels($elementData['filter_data']));
-      break;
+        $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
+        break;
 
       case 'radio':
-        $element = new FilterElementUrl();
-      break;
+        if( $elementData['field_type'] == 'parameter' )
+          $element = new FilterElementUrlParameter();
+        else
+          $element = new FilterElementUrl();
+
+        break;
     }
 
+    $this->setElementOtherProperties($element, $elementData);
+
+    return $element;
+  }
+
+  /**
+   * @param \FilterElement $element
+   * @param array $elementData
+   */
+  protected function setElementOtherProperties($element, $elementData)
+  {
     $element->id = $elementData['parameter'];
     $element->label = $elementData['name'];
     $element->position = $elementData['position'];
+    $element->itemLabels = CHtml::listData($elementData['items'], 'id', 'name');
+    $element->notice = $elementData['notice'];
+
+    if( $element instanceof FilterElementUrlParameter )
+    {
+      $element->setVariants($elementData['items']);
+    }
 
     if( $elementData['show_popular'] )
+    {
       $element->setShowPopular(true);
+    }
 
-    if( $elementData['hidden'] )
+    if( $elementData['hidden'] && method_exists($element, 'setHidden') )
       $element->setHidden(true);
 
-    //$element->setSortingType(FilterElement::SORT_BY_POSITION);
-    //$categoryElement->setItemLabels(ProductCategory::listData());
+    if( $elementData['show_one'] )
+      $element->showOne = true;
 
-    return $element;
+    if( $elementData['default_value'] )
+      $element->setDefault($elementData['default_value']);
+
+    if( isset($elementData['sorting_type']) )
+    {
+      $element->setSortingType($elementData['sorting_type']);
+    }
   }
 
   protected function getExtendedData(&$elementList)
   {
     $parameters = [];
     $assignments = [];
-    foreach($elementList as $element)
+    $productFields = [];
+    foreach($elementList as $index => $element)
     {
       if( $element['field_type'] == 'parameter' )
         $parameters[] = $element['parameter'];
-      if( $element['field_type'] == 'assignment' )
+      else if( $element['field_type'] == 'assignment' )
         $assignments[] = $element['parameter'];
+      else if( $element['field_type'] == 'product' )
+        $productFields[] = $element['parameter'];
     }
 
-    $daoParameter = new \DaoParameter();
-    $parametersData = $daoParameter->getParametersNameByAttributes(['id' => $parameters]);
-    $variantsData = $daoParameter->getVariantsByAttributes(['param_id' => $parameters]);
+    $productData = [];
+    foreach($productFields as $productField)
+    {
+      $table = '{{product_'.strtr($productField, ['_id' => '']).'}}';
+
+      $daoCommon = new DaoCommon($table);
+      if( $daoCommon->isTableExists() )
+        $productData[$productField] = $daoCommon->getAll();
+    }
+
+    $daoParameter = new DaoParameter();
+    $parametersData = $daoParameter->getParametersNameByAttributes(['id' => $parameters], false, 'id');
+    $groupedVariantsData = Arr::indexBy($daoParameter->getVariantsByAttributes(['param_id' => $parameters]), 'param_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+
+    $daoAssignment = new DaoAssignment();
+    $assignmentData = [];
+    foreach($assignments as $assignment)
+    {
+      $assignmentData[$assignment] = $daoAssignment->getStructureElements(AssignmentHelper::fieldToTableName($assignment), ['visible' => 1]);
+    }
+
+    foreach($elementList as $index => $element)
+    {
+      $items = [];
+
+      if( $element['field_type'] == 'parameter' )
+      {
+        $items = Arr::get($groupedVariantsData, $element['parameter'], []);
+
+        if( empty($element['name']) )
+        {
+          $elementList[$index]['name'] = Arr::get($parametersData, $element['parameter'], ['name' => ''])['name'];
+        }
+      }
+      else if( $element['field_type'] == 'assignment' )
+      {
+        $items = Arr::get($assignmentData, $element['parameter'], []);
+      }
+      else if( $element['field_type'] == 'product' )
+      {
+        $items = Arr::get($productData, $element['parameter'], []);
+      }
+
+      if( !empty($items) )
+      {
+        if( isset(Arr::reset($items)['position']) )
+          uasort($items, SortingHelper::sortByPositionName());
+        else
+          uasort($items, SortingHelper::sortByName());
+      }
+
+      $elementList[$index]['items'] = $items;
+
+      if( $element['use_custom_items'] && !empty($element['filter_data']) )
+      {
+        $elementList[$index]['items'] = json_decode($element['filter_data'], true);
+      }
+    }
   }
 
   protected function getElementDataList()
   {
-    $facetDao = new \DaoFacet();
-    $criteria = new \CDbCriteria();
+    $facetDao = new DaoFacet();
+    $criteria = new CDbCriteria();
     $criteria->compare('visible', 1);
     $criteria->order = 'position';
 
-    return $facetDao->getParametersByCriteria($criteria);
+    return Arr::indexBy($facetDao->getParametersByCriteria($criteria), 'id');
+  }
+
+  protected function createCounter($counterType)
+  {
+    if( !in_array($counterType, ['facet', 'elastic']) )
+      throw new RuntimeException('counterType может быть facet или elastic');
+
+    return $counterType === 'facet' ? new FacetFilterCounter() : new ElasticFilterCounter();
   }
 }

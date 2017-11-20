@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+use argilla\filter\components\FilterState;
+
 Yii::import('frontend.models.product.filter.components.FilterProcessor');
 Yii::import('frontend.components.CacheDependency');
 

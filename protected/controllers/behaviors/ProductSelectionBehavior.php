@@ -5,8 +5,8 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.models.product.filter.components.UrlStateStorage');
-Yii::import('frontend.models.product.filter.components.SessionStateStorage');
+use argilla\filter\components\storage\SessionStateStorage;
+use argilla\filter\components\count\ElasticFilterCounter;
 /**
  * Class ProductFilterBehavior
  * @property Filter $filter
@@ -34,7 +34,7 @@ class ProductSelectionBehavior extends SBehavior
   {
     if( !isset($this->selection) )
     {
-      $this->selection = new Filter($filerKey, new SessionStateStorage(), new \argilla\filter\components\count\ElasticFilterCounter());
+      $this->selection = new Filter($filerKey, new SessionStateStorage(), new ElasticFilterCounter());
     }
 
     $type = new FilterElementRadio();

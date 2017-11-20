@@ -11,8 +11,10 @@ use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\ResultSet;
 use argilla\elasticSearch\components\terms\MustCondition;
 use argilla\elasticSearch\components\terms\TermBuilder;
+use argilla\filter\components\FilterState;
 use YiiElasticSearch\Search;
-use DaoFacet, Arr, CDbCriteria, FilterState, CHtml;
+
+use DaoFacet, Arr, CDbCriteria, CHtml;
 
 class ElasticSearchProduct
 {
@@ -42,20 +44,22 @@ class ElasticSearchProduct
     $this->termBuilder = new TermBuilder();
   }
 
-  public function getAmounts($criteria, FilterState $state)
+  public function getAmounts($criteria, FilterState $state, $offset = 0, $size = 100000)
   {
     $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
     $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
     $this->termBuilder->setFilterTypeList($filterTypeList);
 
     $search = new Search($this->index, $this->type);
-    $search->size = 100000;
+    $search->size = $size;
+    $search->from = $offset;
     $search->stored_fields = [];
 
     $stateArray = $state->toArray();
     $this->setQuery($search, $criteria);
     $this->setPostFilter($search, $stateArray);
     $this->setAggregations($search, $stateArray, $facetList);
+    //$this->setSort($search, $criteria);
 
     $result = $this->client->search($search);
     $amounts = $this->extractAmounts($result, $filterTypeList);
@@ -69,7 +73,6 @@ class ElasticSearchProduct
     $search = new Search($this->index, $this->type);
     $search->size = 30;
     $search->stored_fields = [];
-
     $search->query = $query;
 
     $result = $this->client->search($search);
@@ -81,13 +84,7 @@ class ElasticSearchProduct
   protected function setQuery($search, $criteria)
   {
     $condition = new MustCondition();
-    foreach($this->parsTerms($criteria) as $term)
-    {
-      if( Arr::isNested($term) )
-        $condition->addTerms(key($term), reset($term));
-      else
-        $condition->addTerm(key($term), $term);
-    }
+    $this->setConditionByCriteria($criteria, $condition);
     $search->query = $condition;
   }
 
@@ -121,47 +118,54 @@ class ElasticSearchProduct
     $field = $facet['parameter'];
     $filterType = $facet['filter_type'];
 
-    if( $filterType === "range" )
+    switch($filterType)
     {
-      $rangeData = json_decode($facet['filter_data'], true);
+      case "range":
+        $rangeData = json_decode($facet['filter_data'], true);
 
-      if( empty($rangeData) )
-        return;
+        if( empty($rangeData) )
+          return;
 
-      $ranges = [];
-      foreach($rangeData as $item)
-      {
-        $item['to'] = intval($item['to']);
-        $item['from'] = intval($item['from']);
-        if( empty($item['from']) )
+        $ranges = [];
+        foreach($rangeData as $item)
         {
-          $item['key'] = $item['from'].'-'.($item['to'] - 1);
-          unset($item['from']);
+          $item['to'] = intval($item['to']);
+          $item['from'] = intval($item['from']);
+          if( empty($item['from']) )
+          {
+            $item['key'] = $item['from'].'-'.($item['to'] - 1);
+            unset($item['from']);
+          }
+          else if( empty($item['to']) )
+          {
+            $item['key'] = $item['from'].'-9999999';
+            unset($item['to']);
+          }
+          else
+          {
+            $item['key'] = $item['from'].'-'.($item['to'] - 1);
+          }
+          $ranges[] = $item;
         }
-        else if( empty($item['to']) )
-        {
-          $item['key'] = $item['from'].'-9999999';
-          unset($item['to']);
-        }
-        else
-        {
-          $item['key'] = $item['from'].'-'.($item['to'] - 1);
-        }
-        $ranges[] = $item;
-      }
 
-      $aggregations[$field]['aggs'][$field]['range'] = [
-        'field' => $field,
-        'keyed' => true,
-        'ranges' => $ranges
-      ];
-    }
-    else
-    {
-      $aggregations[$field]['aggs'][$field]['terms'] = [
-        'field' => $field,
-        'size' => 10000
-      ];
+        $aggregations[$field]['aggs'][$field]['range'] = [
+          'field' => $field,
+          'keyed' => true,
+          'ranges' => $ranges
+        ];
+        break;
+
+      case "slider":
+        $aggregations[$field]['aggs'][$field]['stats'] = [
+          'field' => $field,
+        ];
+        break;
+
+      default:
+        $aggregations[$field]['aggs'][$field]['terms'] = [
+          'field' => $field,
+          'size' => 10000
+        ];
     }
   }
 
@@ -171,14 +175,27 @@ class ElasticSearchProduct
 
     foreach($result->getFacets() as $parameter => $item)
     {
-      foreach($item[$parameter]['buckets'] as $key => $element)
+      if( Arr::get($filterTypeList, $parameter) == 'slider' )
       {
-        if( Arr::get($filterTypeList, $parameter) == 'range' )
+        $amounts[$parameter] = [
+          'amount' => $item['doc_count'],
+          'min' => $item[$parameter]['min'],
+          'max' => $item[$parameter]['max']
+        ];
+      }
+      else
+      {
+        foreach($item[$parameter]['buckets'] as $key => $element)
         {
-          $amounts[$parameter][$key] = $element['doc_count'];
+          if( Arr::get($filterTypeList, $parameter) == 'range' )
+          {
+            $amounts[$parameter][$key] = $element['doc_count'];
+          }
+          else
+          {
+            $amounts[$parameter][$element['key']] = $element['doc_count'];
+          }
         }
-        else
-          $amounts[$parameter][$element['key']] = $element['doc_count'];
       }
     }
 
@@ -196,11 +213,10 @@ class ElasticSearchProduct
     return $idList;
   }
 
-  protected function parsTerms(CDbCriteria $criteria)
+  protected function setConditionByCriteria(CDbCriteria $criteria, MustCondition $condition)
   {
     preg_match('/\(\(\((.+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
 
-    $terms = [];
     $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
     $sql = trim(preg_replace('/\s+2/', '', $sql));
 
@@ -209,6 +225,11 @@ class ElasticSearchProduct
       foreach($data as $item)
       {
         $item = strtr($item, [' ' => '']);
+        if( preg_match('/^\((.*)\)$/', $item, $innerMatches) )
+        {
+          $item = $innerMatches[1];
+        }
+
         if( preg_match('/(t.id)IN\((.+)\)/i', $item, $matches) )
         {
           $valueList = [];
@@ -218,23 +239,49 @@ class ElasticSearchProduct
             $valueList[] = Arr::get($criteria->params, $key);
           }
 
-          $terms[] = ['_id' => $valueList];
-
-          continue;
+          $condition->addTerms('_id', $valueList);
         }
-
-        $item = trim($item, '()');
-        if( preg_match('/([^\=]+)\=([^\=]+)/i', $item, $matches) )
+        else if( preg_match('/([^\=\<\>\!]+)(\=|\>|\<|\<\=|\>\=|\<\>|\!\=)([^\=]+)/i', $item, $matches) )
         {
-
-          list($all, $filed, $value) = $matches;
+          list($all, $filed, $equalSign, $value) = $matches;
 
           $preparedField = strtr($filed, ['a.' => 'assignment.', 't.' => '']);
-          $terms[] = [$preparedField=> intval(Arr::get($criteria->params, $value, $value))];
+
+          if( $preparedField == 'id' )
+            $preparedField = '_id';
+          $condition->addByEqualSing($preparedField, intval(Arr::get($criteria->params, $value, $value)), $equalSign);
         }
       }
     }
+  }
 
-    return $terms;
+  protected function setSort($search, CDbCriteria $criteria)
+  {
+    if( empty($criteria->order) )
+      return;
+
+    $string = strtr($criteria->order, array("\n" => ' ', "\r" => '', '  ' => ' '));
+    $string = trim(preg_replace('/\s+2/', '', $string));
+    //$data = preg_split('/IF\([^\)]+\),|,/i', $string, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+    $replace = [];
+    preg_match_all('/IF\([^\)]+\)/i', $string, $matches);
+    foreach($matches[0] as $key => $value)
+    {
+      $replace[$value] = ':par'.$key;
+    }
+    $string = strtr($string, $replace);
+    $orderList = explode(',', $string);
+    $sort = [];
+    foreach($orderList as $order)
+    {
+      $order = trim($order);
+      if( strpos($order, ':par') !== false )
+      {
+        continue;
+      }
+      list($key, $value) = explode(' ', trim($order));
+      $sort[][trim($key)] = strtolower(trim($value));
+    }
+    $search->sort = $sort;
   }
 }

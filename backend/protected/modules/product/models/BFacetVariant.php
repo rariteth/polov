@@ -5,16 +5,14 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class FilterRange extends CModel
+Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
+
+class BFacetVariant extends SActiveRecord
 {
-  public $primaryKey;
+  use BackendActiveRecordTrait;
 
-  public $from;
-
-  public $to;
-
-  public function attributeNames()
+  public function tableName()
   {
-    return [];
+    return '{{faceted_variant}}';
   }
 }

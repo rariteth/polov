@@ -102,7 +102,7 @@ abstract class RowGridWidget extends CWidget
     $this->addUpdateSelector('#'.$buttonId);
   }
 
-  private function renderGrid()
+  protected function renderGrid()
   {
     $this->controller->widget('BGridView', array(
       'id' => $this->getId(),
@@ -134,6 +134,11 @@ abstract class RowGridWidget extends CWidget
     );
   }
 
+  protected function isAvailable()
+  {
+    return !$this->controller->popup && $this->controller->isUpdate();
+  }
+
   private function registerUpdateScript()
   {
     Yii::app()->clientScript->registerScript($this->getId().'_grid_update_script', "
@@ -147,10 +152,5 @@ abstract class RowGridWidget extends CWidget
   private function addUpdateSelector($selector)
   {
     $this->updateSelectors[$selector] = $selector;
-  }
-
-  private function isAvailable()
-  {
-    return !$this->controller->popup && $this->controller->isUpdate();
   }
 }

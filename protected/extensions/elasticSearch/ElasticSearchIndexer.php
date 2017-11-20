@@ -44,7 +44,6 @@ class ElasticSearchIndexer
   {
     $this->chunkSize = $chunkSize;
     $this->client = new Connection();
-
   }
 
   public function reindexFilter()
@@ -71,7 +70,7 @@ class ElasticSearchIndexer
 
   protected function reindex()
   {
-    $this->pm = new ProcessManager('ESIndexer'.Utils::ucfirst($this->alias));
+    $this->pm = new ProcessManager('ESIndexer'.Utils::toCamelCase($this->alias));
 
     try
     {
@@ -115,9 +114,10 @@ class ElasticSearchIndexer
 
     foreach($this->getIndexAttributes() as $item)
     {
-      $properties[$item['parameter']] = [
-        'type' => empty($item['data_type']) ? 'integer' : $item['data_type']
-      ];
+      $properties[$item['parameter']]['type'] = empty($item['data_type']) ? 'integer' : $item['data_type'];
+
+      if( $item['data_type'] === "string" )
+        $properties[$item['parameter']]['fielddata'] = true;
     }
 
     $result = $this->client->putMapping($index, $this->type, $properties);
@@ -137,9 +137,6 @@ class ElasticSearchIndexer
   {
     $criteria = new CDbCriteria();
     $criteria->compare('visible', 1);
-
-    if( $exceptionIdList = $this->getExceptionIdList() )
-      $criteria->addNotInCondition('id', $exceptionIdList);
 
     if( !empty($productIdList) )
       $criteria->addInCondition('id', $productIdList);
@@ -161,22 +158,15 @@ class ElasticSearchIndexer
      */
     foreach($docIterator as $document)
     {
-      $buffer->add($document);
+      if( Arr::get($document->getSource(), 'assignment.visible') == '1' )
+      {
+        $buffer->add($document);
+      }
       $this->pm->onUpdate($document->getId());
     }
 
     $buffer->raiseEventOnFull();
     $this->pm->onFinish();
-  }
-
-  /** Исключаем продукты с выключенной видимостью в разделах */
-  protected function getExceptionIdList()
-  {
-    $daoAssignment = new DaoAssignment();
-    $criteria = new CDbCriteria();
-    $criteria->compare('visible', 0);
-
-    return array_keys(Arr::indexBy($daoAssignment->getAssignmentsRaw($criteria), 'product_id'));
   }
 
   protected function setAlias($index, $alias)

@@ -28,6 +28,7 @@
  * @property Response $response
  * @property CDbConnection $dbMssql The database eurowine connection.
  * @property argilla\filter\FilterComponent $filter
+ * @property FilterHttpRequest $request The request component.
  */
 class FApplication extends CWebApplication
 {

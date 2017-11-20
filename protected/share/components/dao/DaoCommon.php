@@ -20,6 +20,15 @@ class DaoCommon extends AbstractDao
     parent::__construct();
   }
 
+  public function isTableExists()
+  {
+    $fullTableName = SqlHelper::insertTablePrefix($this->table);
+    if( array_search($fullTableName, $this->builder->schema->tableNames) !== false )
+      return true;
+
+    return false;
+  }
+
   public function insertOrUpdate($keys, $data)
   {
     return parent::insertUpdate($this->table, $keys, $data);

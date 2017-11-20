@@ -196,7 +196,7 @@ return array_merge_recursive(array(
     ),
 
     'request' => [
-      'class' => 'frontend.models.product.filter.components.FilterHttpRequest'
+      'class' => 'frontend.components.filter.FilterHttpRequest'
     ],
 
     'response' => [

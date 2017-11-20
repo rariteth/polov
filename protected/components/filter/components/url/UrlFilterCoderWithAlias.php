@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\filter\components\url;
+
+use Yii, DaoFacet, FilterFacet, CHtml;
+
 Yii::import('frontend.share.components.dao.DaoFacet');
 Yii::import('frontend.models.product.filter.components.FilterFacet');
 

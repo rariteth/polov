@@ -11,6 +11,8 @@ use \YiiElasticSearch\DocumentInterface;
 
 class Connection extends \YiiElasticSearch\Connection
 {
+  public $baseUrl = "http://elastic:9200/";
+
   public function getMapping($index)
   {
     $client = $this->getClient();

@@ -5,7 +5,10 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.models.product.filter.components.InterfaceStateStorage');
+namespace argilla\filter\components\storage;
+
+use Yii, FilterHttpRequest;
+
 
 class UrlStateStorage implements InterfaceStateStorage
 {

@@ -92,13 +92,14 @@ class ProductDocumentIterator extends ProductSqlIterator
   {
     $assignmentCriteria = new CDbCriteria();
     $assignmentCriteria->addInCondition('product_id', $this->getKeys());
-    //$assignmentCriteria->compare('visible', 1);
+    $assignmentCriteria->compare('visible', 1);
     $this->assignments = Arr::indexBy($this->daoAssignment->getAssignmentsRaw($assignmentCriteria), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $parameters = $this->daoParameter->getParametersByAttributes(['product_id' => $this->getKeys(), 'param_id' => $this->parametersFields]);
 
     foreach($parameters as $parameter)
     {
-      $this->parameters[$parameter['product_id']][$parameter['param_id']][$parameter['variant_id']] = $parameter['variant_id'];
+      $value = is_null($parameter['variant_id']) ? $parameter['value'] : $parameter['variant_id'];
+      $this->parameters[$parameter['product_id']][$parameter['param_id']][$value] = $value;
     }
   }
 
@@ -112,26 +113,42 @@ class ProductDocumentIterator extends ProductSqlIterator
   {
     $source = [];
     $assignments = Arr::get($this->assignments, $product['id'], []);
+    $preparedAssignments = [];
 
     foreach($assignments as $assignmentList)
     {
-      if( Arr::isNested($assignmentList) )
-      {
-        // Обработать ситуацию если есть множественная привязка assignment
-      }
-
       foreach($assignmentList as $key => $value)
       {
         if( in_array($key, ['id', 'product_id']) )
           continue;
 
-        $source['assignment.'.$key] = intval($value);
+        $value = intval($value);
+
+        if( !isset($preparedAssignments[$key]) )
+        {
+          $preparedAssignments[$key] = $value;
+        }
+        else if( !is_array($preparedAssignments[$key]) )
+        {
+          if( $preparedAssignments[$key] !== $value )
+          {
+            $preparedAssignments[$key] = [$preparedAssignments[$key], $value];
+          }
+        }
+        else if( array_search($value, $preparedAssignments[$key]) === false )
+        {
+          $preparedAssignments[$key][] = $value;
+        }
       }
+    }
+
+    foreach($preparedAssignments as $key => $value)
+    {
+      $source['assignment.'.$key] = $value;
     }
 
     foreach($this->fields as $field)
     {
-      //$source['product.'.$key]
       $this->setSourceElement($source, $field, $product);
     }
 
@@ -143,7 +160,7 @@ class ProductDocumentIterator extends ProductSqlIterator
     if( $fieldData['field_type'] === "product" )
     {
       $value = Arr::get($product, $fieldData['parameter']);
-      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type']);;
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
     }
     else if( $fieldData['field_type'] === "parameter" )
     {
@@ -154,24 +171,39 @@ class ProductDocumentIterator extends ProductSqlIterator
         {
           foreach($parameter as $value)
           {
-            $source[$fieldData['parameter']][] = $this->formatValue($value, $fieldData['data_type']);
+            $source[$fieldData['parameter']][] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
           }
         }
         else
         {
-          $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type']);
+          $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type'], $fieldData);
         }
       }
     }
     else if( $fieldData['field_type'] === "assignment" )
     {
       $value = Arr::get($source, 'assignment.'.$fieldData['parameter']);
-      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type']);;
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
     }
+
+    if( $fieldData['empty_missing'] && empty($source[$fieldData['parameter']]) )
+      unset($source[$fieldData['parameter']]);
   }
 
-  protected function formatValue($value, $type)
+  protected function formatValue($value, $type, $fieldData = null)
   {
+    if( !empty($fieldData['eval_code']) )
+    {
+      try
+      {
+        $value = eval("\$value=".$value.";".$fieldData['eval_code']);
+      }
+      catch(\Exception $e)
+      {
+        $value = null;
+      }
+    }
+
     if( is_array($value) )
     {
       $formatValue = [];
@@ -190,6 +222,10 @@ class ProductDocumentIterator extends ProductSqlIterator
     else if( $type === "integer" )
     {
       $formatValue = intval($value);
+    }
+    else if( $type === "string" )
+    {
+      $formatValue = strval($value);
     }
     else
     {

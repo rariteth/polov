@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('backend.modules.product.components.facet.FilterRange');
+Yii::import('backend.modules.product.components.facet.FilterData');
 Yii::import('backend.modules.product.components.filterAttributesHelper.FilterAttributesHelper');
 
 class BProductFilterController extends BController

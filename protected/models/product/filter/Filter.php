@@ -6,13 +6,15 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product.filter
  */
+use argilla\filter\components\count\AbstractFilterCounter;
+use argilla\filter\components\storage\InterfaceStateStorage;
+use argilla\filter\components\FilterState;
+
 Yii::import('frontend.models.product.filter.components.*');
 Yii::import('frontend.models.product.filter.search.*');
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
 Yii::import('frontend.components.CacheDependency');
-
-use argilla\filter\components\count\AbstractFilterCounter;
 
 /**
  * Class Filter
@@ -86,6 +88,7 @@ class Filter extends CComponent
 
     $filterElement->setItemPositionList(FilterFacet::getInstance()->getPositionListByParameter($filterElement->id));
     $this->elements[$filterElement->id] = $filterElement;
+    return $this;
   }
 
   public function addElementDependent(FilterElement $filterElement, $dependentId)
@@ -130,11 +133,15 @@ class Filter extends CComponent
 
   /**
    * @param CDbCriteria $actionCriteria
+   * @param FPagination|null $pagination
    *
    * @return CDbCriteria
    */
-  public function apply(CDbCriteria $actionCriteria)
+  public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
+    // Проверяем допустимость параметров для фильтра по ссылкам
+    $this->checkStateParameters();
+
     $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
@@ -322,13 +329,24 @@ class Filter extends CComponent
 
   public function sortElements()
   {
-    array_walk($this->elements, function(FilterElement $element){
-      $element->position == 0 ? $element->position = 99999 : $element->position;
-    });
+    uasort($this->elements, SortingHelper::sortByPosition());
+  }
 
-    uasort($this->elements, function(FilterElement $a, FilterElement $b){
-      return $a->position > $b->position;
-    });
+  protected function checkStateParameters()
+  {
+    if( Yii::app()->request instanceof FilterHttpRequest )
+    {
+      $state = $this->state->toArray();
+      $params = Yii::app()->request->getUrlParams();
+
+      foreach($params as $param => $value)
+      {
+        if( !isset($state[$param][$value]) )
+        {
+          throw new Http404Exception();
+        }
+      }
+    }
   }
 
   private function getDefaultFilterKey()

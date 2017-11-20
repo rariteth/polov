@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
+Yii::import('backend.modules.product.models.FacetParameter');
+Yii::import('backend.modules.product.components.FilterData');
 /**
  * Class BFacetParameter
  *
@@ -21,16 +23,27 @@ Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
  * @property string $filter_data;
  * @property integer $visible;
  * @property string $eval_code;
+ * @property integer $use_custom_items;
+ * @property string $default_value;
+ * @property integer $show_one;
+ * @property string $notice;
+ * @property integer $slider_step;
+ * @property integer $slider_border_range;
+ * @property integer $empty_missing;
  */
 class BFacetParameter extends FacetParameter
 {
   const RANGE = 'range';
 
+  const SLIDER = 'slider';
+
   public static $FIELD_TYPES = ['product' => 'Поле продукта', 'assignment' => 'Раздел', 'parameter' => 'Параметр'];
 
   public static $DATA_TYPES = ['string' => 'Строка', 'integer' => 'Целое число', 'float' => 'Float'];
 
-  public static $FILTER_TYPES = ['checkbox' => 'Checkbox', 'radio' => 'Radio', self::RANGE => 'Range', 'slider' => 'Slider'];
+  public static $FILTER_TYPES = ['checkbox' => 'Checkbox', 'radio' => 'Radio', self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color Checkbox'];
+
+  public static $SORTING_TYPES = [0 => 'По алфавиту', 1 => 'По позиции'];
 
   use BackendActiveRecordTrait;
 
@@ -46,8 +59,9 @@ class BFacetParameter extends FacetParameter
     return [
       ['field_type, data_type, filter_type', 'required'],
       ['parameter, alias, name', 'length', 'max' => 255],
-      ['field_type, data_type', 'length', 'max' => 10],
-      ['visible', 'numerical', 'integerOnly' => true],
+      ['field_type, data_type, default_value', 'length', 'max' => 10],
+      ['notice', 'safe'],
+      ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
       ['eval_code', 'checkEvalCode']
     ];
   }
@@ -57,15 +71,29 @@ class BFacetParameter extends FacetParameter
     if( $this->isNewRecord )
       return true;
 
-    if( $filterRangeData = Yii::app()->request->getPost('FilterRange') )
+    if( $filterData = Yii::app()->request->getPost('FilterData') )
     {
       $data = [];
-      foreach($filterRangeData as $item)
+      foreach($filterData as $item)
       {
-        if( empty($item['from']) && empty($item['to']) )
+        $allEmptyVal = true;
+        foreach($item as $val)
+        {
+          if( !empty($val) )
+          {
+            $allEmptyVal = false;
+            break;
+          }
+        }
+
+        if( $allEmptyVal )
           continue;
 
-        $data[] = $item;
+        $filterDataModel = new FilterData();
+        $filterDataModel->setParent($this);
+        $filterDataModel->setParameters($item);
+
+        $data[] = $filterDataModel;
       }
 
       $this->filter_data = json_encode($data);
@@ -82,9 +110,8 @@ class BFacetParameter extends FacetParameter
     {
       foreach($data as $key => $item)
       {
-        $range = new FilterRange();
-        $range->from = $item['from'];
-        $range->to = $item['to'];
+        $range = new FilterData();
+        $range->setParameters($item);
         $range->primaryKey = $key;
         $this->data[] = $range;
       }
@@ -100,10 +127,24 @@ class BFacetParameter extends FacetParameter
   {
     return array_merge(parent::attributeLabels(), [
       'field_type' => 'Тип поля',
-      'parameter' => 'Элемент филтра',
+      'filter_type' => 'Тип фильтра',
+      'parameter' => 'Элемент фильтра',
       'alias' => 'Алиас',
       'data_type' => 'Тип данных',
-      'visible' => 'Вид'
+      'visible' => 'Включен',
+      'use_custom_items' => 'Свои значения фильтра',
+      'name' => 'Название',
+      'default_value' => 'Значение по умолчанию',
+      'hidden' => 'Скрытый',
+      'show_popular' => 'Показывть сначала популянное',
+      'position' => 'Позиция',
+      'show_one' => 'Показывать если доступно одно значение',
+      'notice' => 'Подсказка',
+      'slider_step' => 'Шаг',
+      'slider_border_range' => 'Округление границ до',
+      'empty_missing' => 'Не индексировать пустые значения',
+      'parent' => 'Родительски элемент',
+      'sorting_type' => 'Сортировка'
     ]);
   }
 

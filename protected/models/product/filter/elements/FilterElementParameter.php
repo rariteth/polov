@@ -24,8 +24,8 @@ class FilterElementParameter extends FilterElementCheckbox
 
     foreach($variants as $variant)
     {
-      $this->variants[$variant->id] = $variant;
-      $this->itemLabels[$variant->id] = $variant->name;
+      $this->variants[$variant['id']] = $variant;
+      $this->itemLabels[$variant['id']] = $variant['name'];
     }
   }
 
@@ -43,9 +43,9 @@ class FilterElementParameter extends FilterElementCheckbox
     $item->setAmount($amount);
 
     $variant = $this->variants[$itemId];
-    $item->setPopularPosition($variant->position);
-    $item->notice = $variant->notice;
-    $item->setHint($variant->hint);
+    $item->setPopularPosition($variant['position']);
+    $item->notice = $variant['notice'];
+    $item->setHint($variant['hint']);
 
     return $item;
   }

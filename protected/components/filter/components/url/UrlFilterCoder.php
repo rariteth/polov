@@ -5,6 +5,13 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\filter\components\url;
+
+use Yii, Arr, Utils;
+
+Yii::import('frontend.share.helpers.Arr');
+Yii::import('frontend.share.helpers.Utils');
+
 class UrlFilterCoder
 {
   protected $filerSuffix = '/';

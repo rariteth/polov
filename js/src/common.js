@@ -888,6 +888,26 @@ $('.js-close-mobile-search').click(function() {
 });
 
 
+// Search reset
+// ------------
+
+$('.js-clear-search').click(function() {
+  $(this).siblings('.inp').val('').trigger('change');
+});
+
+$('.js-clear-search').each(function() {
+  var $btn = $(this);
+  $btn.siblings('.inp').on('change keyup', function() {
+    var $inp = $(this);
+    if ( $inp.val().length == 0 ) {
+      $btn.addClass('hidden');
+    } else {
+      $btn.removeClass('hidden');
+    }
+  }).trigger('change');
+});
+
+
 // Age confirm popup
 // -----------------
 

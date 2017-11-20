@@ -16,5 +16,6 @@
   ));
   ?>
   <input type="submit" value="Найти">
+  <input type="button" class="header--search-clear js-clear-search hidden" />
   <span class="header--search-close only-mobile js-close-mobile-search"></span>
 </form>

@@ -29,8 +29,14 @@
         <?php /*
         <li class="clients-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'clients'])?>">Покупателям</a></li>
         */ ?>
+        <li class="suppliers-item">
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'suppliers']) ?>">Поставщикам</a>
+        </li>
         <li class="partners-item">
-          <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>">Поставщикам</a>
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>">Партнерам</a>
+        </li>
+        <li class="offer-item">
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>">Корпоративные предложения</a>
         </li>
         <li class="fav-item" id="js-favorite-mobile-counter"><a href="<?php echo $this->createUrl('favorite/index')?>">Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span></a></li>
         <li class="profile-item"><a href="<?php echo $this->createUrl('user/login')?>">Личный кабинет</a></li>

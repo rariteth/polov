@@ -223,3 +223,19 @@
   <?php $this->renderPartial('one/_similar_tabs', $_data_);?>
 
 </div>
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function(){
+      var targets = ['offerDetail1'];
+      <?php if($model->dump != 0) { ?>
+      targets.push('offerDetail2');
+      <?php } ?>
+      <?php if($model->dump == 1) { ?>
+      targets.push('offerDetail3');
+      <?php } ?>
+      targets.map(function(target){
+        window.tagManager.getYa().reachGoal(target);
+      });
+    }, 2000);
+  });
+</script>

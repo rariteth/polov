@@ -95,7 +95,7 @@
 
       <div class="header--col">
         <div class="header--row only-desktop has-dropdown">
-          <a class="header--cooperation-link">Сотрудничество</a>
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'cooperation']) ?>" class="header--cooperation-link">Сотрудничество</a>
           <ul class="dropdown">
             <li>
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'suppliers']) ?>" class="header--suppliers-link">Поставщикам</a>

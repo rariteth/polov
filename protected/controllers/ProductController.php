@@ -170,8 +170,12 @@ class ProductController extends FController
     {
       $this->renderPartial('_product_line', array('data' => $productModel));
     }
-    else
+    else if (true) {
       $this->render('one/product', $data);
+    }
+    else {
+      $this->render('one/set', $data);
+    }
   }
 
   public function isFirstPage()

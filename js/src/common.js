@@ -479,6 +479,9 @@ $('.js-product-carousel').tosrus({
     next: $('.js-gallery-next')
   }
 });
+if ( $('.js-product-carousel .item').length > 3 ) {
+  $('.js-gallery-next, .js-gallery-prev').show();
+}
 
 
 $('.js-product-carousel-blog').each(function(){

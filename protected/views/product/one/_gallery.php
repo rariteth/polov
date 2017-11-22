@@ -17,7 +17,7 @@
       <?php } ?>
     </div>
 
-    <div class="gallery-prev js-gallery-prev"></div>
-    <div class="gallery-next js-gallery-next"></div>
+    <div class="gallery-prev js-gallery-prev" style="display: none"></div>
+    <div class="gallery-next js-gallery-next" style="display: none"></div>
   </div>
 <?php } ?>

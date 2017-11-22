@@ -955,3 +955,18 @@ let teaser = new Teaser({
   selector: '.js-catalogue-teaser',
   daysToHide: 7,
 });
+
+
+// Expand vitrine text on mobiles
+// ------------------------------
+
+$('.vitrine-text').each(function() {
+  const $text = $(this);
+
+  if ( $text.height() > 60 ) {
+    $text.addClass('is-collapsable');
+    $text.click(() => {
+      $text.toggleClass('is-expanded');
+    });
+  }
+});

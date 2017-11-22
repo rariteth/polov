@@ -115,21 +115,38 @@
           </div>
         </div>
 
+        <div class="share-block only-mobile">
+          <div class="share-block--caption">
+            Поделиться
+          </div>
+          <div class="ya-share2"
+               data-bare="true"
+               data-services="vkontakte,facebook,odnoklassniki,twitter,gplus,viber,whatsapp,telegram"
+               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 50))?>"
+               data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
+               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 120))?>"
+               data-event="click"
+               data-event-name="product.share">
+          </div>
+        </div>
+
         <?php if (false) { ?>
-          <div class="product-card--boxes">
-            <div class="product-card--boxes-caption">Этот товар выгодно покупать ящиками!</div>
-            <div class="product-card--boxes-content">
-              <div class="column">
-                <p>Количество бутылок в ящике &mdash; 6 шт.</p>
-                <p>На один ящик скидка 10%.</p>
-                <p>Больше ящиков &mdash; больше скидка.</p>
+          <div class="product-card--boxes js-mobile-spoiler is-collapsed">
+            <div class="product-card--boxes-caption js-mobile-spoiler-anchor">Этот товар выгодно<br class="only-small-mobile"> покупать ящиками!</div>
+            <div class="js-mobile-spoiler-body">
+              <div class="product-card--boxes-content">
+                <div class="column">
+                  <p>Количество бутылок в ящике &mdash; 6 шт.</p>
+                  <p>На один ящик скидка 10%.</p>
+                  <p>Больше ящиков &mdash; больше скидка.</p>
+                </div>
+                <div class="column">
+                  <p>Цена ящика<br class="only-small-mobile"> <span class="product-card--boxes-price">12 580</span> руб.</p>
+                  <p>Выгода составит<br class="only-small-mobile"> <span class="product-card--boxes-price">3 200</span> руб.</p>
+                </div>
               </div>
-              <div class="column">
-                <p>Цена ящика <span class="product-card--boxes-price">12 580</span> руб.</p>
-                <p>Выгода составит <span class="product-card--boxes-price">3 200</span> руб.</p>
-              </div>
+              Чтобы получить скидку,<br class="only-small-mobile"> <span class="bb">положи в корзину более 6 шт этого товара</span> и&nbsp;назови оператору <span class="bb">кодовое слово: «Ящик»</span>
             </div>
-            Чтобы получить скидку, <span class="bb">положи в корзину более 6 шт этого товара</span> и назови оператору <span class="bb">кодовое слово: «Ящик»</span>
           </div>
         <?php } ?>
 
@@ -146,21 +163,6 @@
           </a>
         </div>
         */ ?>
-
-        <div class="share-block only-mobile">
-          <div class="share-block--caption">
-            Поделиться
-          </div>
-          <div class="ya-share2"
-               data-bare="true"
-               data-services="vkontakte,facebook,odnoklassniki,twitter,gplus,viber,whatsapp,telegram"
-               data-title="<?php echo CHtml::encode(Utils::stripText($model->getHeader(), 50))?>"
-               data-image="<?php echo ($image = $model->getImage()) ? $image->getAbsolutePath() : ''?>"
-               data-description="<?php echo CHtml::encode(Utils::stripText(strip_tags($model->notice), 120))?>"
-               data-event="click"
-               data-event-name="product.share">
-          </div>
-        </div>
 
         <?php $this->renderPartial('one/_volume_list', $_data_);?>
 

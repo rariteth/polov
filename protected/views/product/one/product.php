@@ -115,6 +115,24 @@
           </div>
         </div>
 
+        <?php if (false) { ?>
+          <div class="product-card--boxes">
+            <div class="product-card--boxes-caption">Этот товар выгодно покупать ящиками!</div>
+            <div class="product-card--boxes-content">
+              <div class="column">
+                <p>Количество бутылок в ящике &mdash; 6 шт.</p>
+                <p>На один ящик скидка 10%.</p>
+                <p>Больше ящиков &mdash; больше скидка.</p>
+              </div>
+              <div class="column">
+                <p>Цена ящика <span class="product-card--boxes-price">12 580</span> руб.</p>
+                <p>Выгода составит <span class="product-card--boxes-price">3 200</span> руб.</p>
+              </div>
+            </div>
+            Чтобы получить скидку, <span class="bb">положи в корзину более 6 шт этого товара</span> и назови оператору <span class="bb">кодовое слово: «Ящик»</span>
+          </div>
+        <?php } ?>
+
         <?php echo $this->textBlock('features_card');?>
 
         <?php /*

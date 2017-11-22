@@ -1415,3 +1415,42 @@
     background: url(/i/arrow-right.svg) no-repeat 50% / 50% auto;
   }
 }
+
+.product-card--boxes {
+  padding: 0 15px 15px;
+  margin: 0 25px 40px;
+  color: #acacac;
+  font-size: 1.2rem;
+  line-height: 2;
+  border-bottom: 1px solid rgba(#aaabab, .56);
+
+  &-caption {
+    color: $gray;
+    font-size: 3rem;
+    font-weight: $light;
+    margin-bottom: 15px;
+  }
+
+  &-content {
+    color: $gray;
+    margin-bottom: 30px;
+    display: flex;
+
+    .column {
+      flex: 1;
+
+      + .column {
+        margin-left: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+  }
+
+  &-price {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 0;
+  }
+}

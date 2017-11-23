@@ -11,7 +11,7 @@ use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use Yii, Exception, CDbCriteria;
-use DaoAssignment, Arr, ProcessManager, Buffer, DaoFacet, Utils;
+use Arr, ProcessManager, Buffer, DaoFacet, Utils;
 
 Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
@@ -20,18 +20,18 @@ Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 class ElasticSearchIndexer
 {
-  private $alias = 'facet';
-
-  private $chunkSize;
+  protected $alias = 'facet';
 
   /**
    * @var Connection
    */
-  private $client;
+  protected $client;
+
+  protected $type = 'products';
+
+  private $chunkSize;
 
   private $indexPrefix = 'facet_';
-
-  private $type = 'products';
 
   /*
    * @var ProcessManager
@@ -135,22 +135,12 @@ class ElasticSearchIndexer
 
   protected function index(array $productIdList = null, $index)
   {
-    $criteria = new CDbCriteria();
-    $criteria->compare('visible', 1);
-
-    if( !empty($productIdList) )
-      $criteria->addInCondition('id', $productIdList);
-
-    $docIterator = new ProductDocumentIterator($criteria);
-    $docIterator->setDocumentFields($this->getIndexAttributes());
-    $docIterator->setIndex($index);
-    $docIterator->setType($this->type);
-
+    $docIterator = $this->getIterator($productIdList, $index);
     $this->pm->onStart($docIterator->totalItemCount);
 
     $buffer = new Buffer($this->chunkSize);
     $buffer->setOnFullEventHandler(function ($document) {
-      $response = $this->client->multiIndex($document);
+     $response = $this->client->multiIndex($document);
     });
 
     /**
@@ -167,6 +157,23 @@ class ElasticSearchIndexer
 
     $buffer->raiseEventOnFull();
     $this->pm->onFinish();
+  }
+
+  protected function getIterator(array $productIdList = null, $index)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->compare('visible', 1);
+
+    if( !empty($productIdList) )
+      $criteria->addInCondition('id', $productIdList);
+
+
+    $docIterator = new ProductDocumentIterator($criteria);
+    $docIterator->setDocumentFields($this->getIndexAttributes());
+    $docIterator->setIndex($index);
+    $docIterator->setType($this->type);
+
+    return $docIterator;
   }
 
   protected function setAlias($index, $alias)

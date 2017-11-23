@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 use argilla\elasticSearch\ElasticSearchIndexer;
+use argilla\elasticSearch\ElasticSearchTextIndexer;
 Yii::import('frontend.share.components.dao.DaoFacet');
 
 class ElasticSearchCommand extends LoggingCommand
@@ -28,5 +29,15 @@ class ElasticSearchCommand extends LoggingCommand
     $indexer->reindexSimilar();
 
     $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци похожих продуктов завершена');
+  }
+
+  public function actionIndexSearch()
+  {
+    $indexer = new ElasticSearchTextIndexer(1000);
+    $this->logger->startTimer('indexSearch');
+
+    $indexer->reindexSearch();
+
+    $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци поиска завершена');
   }
 }

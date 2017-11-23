@@ -81,6 +81,63 @@ class ElasticSearchProduct
     return $productIdList;
   }
 
+  public function search($query, $offset = 0, $size = 100)
+  {
+    $search = new Search($this->index, $this->type);
+    $search->size = $size;
+    $search->from = $offset;
+    //$search->stored_fields = [];
+
+
+    /*    $search->query = [
+          'simple_query_string' => [
+            'query' => $query,
+            'fields' => [
+              'name',
+              'name_ex',
+              'description',
+              'parameter'
+            ],
+            'default_operator' => 'and'
+          ]
+        ];*/
+    /*
+        $search->query = [
+          'match' => [
+            ['all' => [
+              'query' => $query,
+              'fuzziness' => 'auto',
+              'operator' => 'and'
+            ]
+            ]
+          ]
+        ];*/
+
+    /*    $search->query = [
+          'fuzzy' => [
+            'all' => [
+              'value' => $query,
+              'fuzziness' => 'AUTO' // 0, 1, 2
+            ]
+          ]
+        ];*/
+
+    $search->query = [
+      'match' => [
+        'all' => [
+          'query' => $query,
+          'fuzziness' => 'auto', // 0, 1, 2
+          'operator' => 'and'
+        ]
+      ]
+    ];
+
+    $result = $this->client->search($search);
+    $productIdList = $this->extractProductIdList($result);
+
+    return $productIdList;
+  }
+
   protected function setQuery($search, $criteria)
   {
     $condition = new MustCondition();

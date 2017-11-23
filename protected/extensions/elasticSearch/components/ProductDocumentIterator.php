@@ -25,31 +25,34 @@ class ProductDocumentIterator extends ProductSqlIterator
 
   private $index;
 
-  private $fields;
+  protected $fields;
 
-  private $parametersFields;
+  protected $parametersFields;
 
-  private $productsFields;
+  protected $productsFields;
+
+  protected $assignmentFields;
 
   /**
    * @var DaoAssignment
    */
-  private $daoAssignment;
+  protected $daoAssignment;
 
   /**
    * @var DaoParameter
    */
-  private $daoParameter;
+  protected $daoParameter;
 
   public function setDocumentFields($fields)
   {
     $this->fields = $fields;
     $this->parametersFields = [];
     $this->productsFields = [];
+    $this->assignmentFields = [];
     foreach($this->fields as $field)
     {
       if( $field['field_type'] === "assignment" )
-        continue;
+         $this->assignmentFields[$field['parameter']] = $field['parameter'];
 
       if( $field['field_type'] === "product" )
         $this->productsFields[$field['parameter']] = $field['parameter'];
@@ -186,7 +189,7 @@ class ProductDocumentIterator extends ProductSqlIterator
       $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
     }
 
-    if( $fieldData['empty_missing'] && empty($source[$fieldData['parameter']]) )
+    if( isset($fieldData['empty_missing']) && $fieldData['empty_missing'] && empty($source[$fieldData['parameter']]) )
       unset($source[$fieldData['parameter']]);
   }
 

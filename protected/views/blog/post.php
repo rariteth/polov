@@ -21,7 +21,8 @@
 
       </div>
       <h1 class="blog-header--caption">
-        <?php echo Yii::app()->meta->setHeader($model->name)?>
+        <?php Yii::app()->meta->setHeader(html_entity_decode($model->name))?>
+        <?php echo $model->name ?>
       </h1>
       <div class="blog-header--subcaption">
         <?php echo $model->subcaption?>

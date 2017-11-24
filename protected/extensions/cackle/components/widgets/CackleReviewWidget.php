@@ -17,6 +17,10 @@ class CackleReviewWidget extends CackleWidget
       'product' => [
         'name' => CHtml::value($this, 'channel.name'),
       ],
+      'callback' => [
+        'ready' => ['%ready%'],
+      ],
+
     ];
 
     if( !empty($this->ssoAuth) )

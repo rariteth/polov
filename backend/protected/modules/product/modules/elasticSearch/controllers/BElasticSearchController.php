@@ -15,18 +15,18 @@ class BElasticSearchController extends BController
 
   public $position = 350;
 
-  /*  public function actionReindex()
-    {
-      Yii::app()->attachEventHandler('onEndRequest', function ($event) {
-        ViewHelper::showFlash('Обновление похожих товаров началось и может занять несколько минут');
-        Utils::finishRequest();
-        Utils::longLife(15);
-        Utils::useDummyLogger();
+  public function actionReindex()
+  {
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+      ViewHelper::showFlash('Обновление индекса поиска началось и может занять несколько минут');
+      Utils::finishRequest();
+      Utils::longLife(15);
+      Utils::useDummyLogger();
 
-        $esIndexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
-        $esIndexer->reindexSimilar();
-      });
+      $esIndexer = new argilla\elasticSearch\ElasticSearchTextIndexer(1000);
+      $esIndexer->reindexSearch();
+    });
 
-      Yii::app()->request->redirect('/backend/product/elastic/similar');
-    }*/
+    Yii::app()->request->redirect('/backend/product/elasticSearch/elasticSearch');
+  }
 }

@@ -167,7 +167,6 @@ class ElasticSearchIndexer
     if( !empty($productIdList) )
       $criteria->addInCondition('id', $productIdList);
 
-
     $docIterator = new ProductDocumentIterator($criteria);
     $docIterator->setDocumentFields($this->getIndexAttributes());
     $docIterator->setIndex($index);

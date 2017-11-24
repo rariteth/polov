@@ -10,7 +10,7 @@
     <?php
       $this->widget('BButton', [
         'type' => 'primary',
-        'label' => 'Переиндексировать фильтр',
+        'label' => 'Переиндексировать поиск',
         'htmlOptions' => [
           'name' => 'action',
           'value' => 'index'

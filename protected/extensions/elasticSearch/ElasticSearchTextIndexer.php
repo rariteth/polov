@@ -10,7 +10,7 @@ namespace argilla\elasticSearch;
 use argilla\elasticSearch\components\ProductSearchDocumentIterator;
 use Yii, CDbCriteria, ElasticSearch;
 
-Yii::import('backend.modules.products.elasticSearch.models.ElasticSearch');
+Yii::import('backend.modules.product.modules.elasticSearch.models.ElasticSearch');
 
 class ElasticSearchTextIndexer extends ElasticSearchIndexer
 {
@@ -27,7 +27,10 @@ class ElasticSearchTextIndexer extends ElasticSearchIndexer
      */
 
     $searchAttributes = new ElasticSearch();
-    $attributes = $searchAttributes->findAllByAttributes(['visible' => 1], 'order by boost');
+    $criteria = new CDbCriteria();
+    $criteria->compare('visible', 1);
+    $criteria->order = 'boost DESC';
+    $attributes = $searchAttributes->findAll($criteria);
 
     $this->setIndexAttributes($attributes);
     $this->reindex();

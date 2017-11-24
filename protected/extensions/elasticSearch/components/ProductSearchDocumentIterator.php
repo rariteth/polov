@@ -7,9 +7,10 @@
  */
 namespace argilla\elasticSearch\components;
 
-use Yii, Arr, AssignmentHelper;
+use Yii, Arr, AssignmentHelper, DaoCommon;
 
 Yii::import('frontend.share.helpers.AssignmentHelper');
+Yii::import('frontend.share.components.dao.DaoCommon');
 
 class ProductSearchDocumentIterator extends ProductDocumentIterator
 {
@@ -19,6 +20,8 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
 
   protected $parameterNameData;
 
+  protected $referenceProductData;
+
   protected function getSource($product)
   {
     $source = [
@@ -26,7 +29,8 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
       'name_ex' => [$product['name']],
       'description' => $product['notice'].' '.$product['content'],
       'parameter' => [],
-      'all' => $product['name']
+      //'all' => $product['name']
+      'all' => ''
     ];
 
     $this->setAssignmentData($source, $product);
@@ -52,7 +56,6 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
           $structureNames[$key] = $this->structureData[$key][$value]['name'];
       }
     }
-
 
     foreach($this->assignmentFields as $field)
     {
@@ -80,6 +83,11 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
     {
       $value = Arr::get($product, $field);
 
+      if( isset($this->referenceProductData[$field][$value]) )
+      {
+        $value = Arr::get($this->referenceProductData[$field][$value], 'name');
+      }
+
       if( !empty($value) )
       {
         $source['parameter'][] = $value;
@@ -88,7 +96,7 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
       //$source[$fieldData['parameter']] = $value;
     }
 
-    $source['all'] .= $product['notice'].' '.$product['content'];
+    //$source['all'] .= $product['notice'].' '.$product['content'];
   }
 
   protected function setParameterData(&$source, $product)
@@ -201,6 +209,21 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
     if( is_null($this->parameterNameData) )
     {
       $this->parameterNameData = $this->daoParameter->getParametersNameByAttributes(['id' => $this->parametersFields], false, 'id');
+    }
+
+    if( is_null($this->referenceProductData) )
+    {
+      $this->referenceProductData = [];
+      foreach($this->productsFields as $productField)
+      {
+        $table = '{{product_'.strtr($productField, ['_id' => '']).'}}';
+
+        $daoCommon = new DaoCommon($table);
+        if( $daoCommon->isTableExists() )
+        {
+          $this->referenceProductData[$productField] = Arr::indexBy($daoCommon->getAll(), 'id');
+        }
+      }
     }
   }
 }

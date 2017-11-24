@@ -27,6 +27,6 @@ class BElasticSearchController extends BController
       $esIndexer->reindexSearch();
     });
 
-    Yii::app()->request->redirect('/backend/product/elasticSearch/elasticSearch');
+    Yii::app()->request->redirect('/backend/product/elasticSearch/elasticSearch?reloadInSeconds=5');
   }
 }

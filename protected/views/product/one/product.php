@@ -33,7 +33,7 @@
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1 light m10'))?>
 
     <div class="product-card--main">
-      <div class="product-card--first-column js-mobile-spoiler is-collapsed">
+      <div class="product-card--first-column js-mobile-spoiler">
         <div class="js-mobile-spoiler-anchor only-mobile">Характеристики</div>
 
         <div class="js-mobile-spoiler-body">
@@ -171,7 +171,7 @@
 
         <?php if ( !empty($model->notice) ) { ?>
           <?php if(!$model->index_notice) echo '<!--noindex-->'; ?>
-          <div class="product-card--description js-mobile-spoiler">
+          <div class="product-card--description js-mobile-spoiler is-collapsed">
             <div class="inner">
               <div class="h1 thin m10 js-mobile-spoiler-anchor">Описание</div>
 

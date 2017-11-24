@@ -94,6 +94,7 @@ abstract class BController extends CController
     }
 
     Yii::app()->registerAjaxUpdateError();
+    $this->doRedirectAfterTimeout();
 
     return parent::beforeAction($action);
   }
@@ -141,6 +142,11 @@ abstract class BController extends CController
     {
       parent::redirect($url, $terminate, $statusCode);
     }
+  }
+
+  public function redirectAfterTimeout($url, $timeOutMilliseconds = 1000, $terminate = true, $statusCode = 302)
+  {
+    $this->redirect($url.'?reloadAfterTimeout='.intval($timeOutMilliseconds), $terminate = true, $statusCode = 302);
   }
 
   /**
@@ -241,6 +247,16 @@ abstract class BController extends CController
 
       echo implode("\n", $answer);
     }
+  }
+
+  protected function doRedirectAfterTimeout()
+  {
+    $redirectUrl = strtr(Yii::app()->request->getRequestUri(), ['reloadAfterTimeout='.Yii::app()->request->getQuery('reloadAfterTimeout') => '']);
+
+    if( $reloadAfterMs = intval(Yii::app()->request->getQuery('reloadAfterTimeout')) )
+      Yii::app()->getClientScript()->registerScript("reloadAfterScript", "setTimeout(function(){
+        window.location.href = '{$redirectUrl}';
+      }, {$reloadAfterMs});");
   }
 
   /**

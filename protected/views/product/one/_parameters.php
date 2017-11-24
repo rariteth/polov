@@ -49,7 +49,7 @@
         <dl class="param">
           <dt class="product--param-name">Цвет:</dt>
           <dd class="product--param-value">
-            <a href="<?php echo $this->createUrl('product/type', ['type' => $model->type->url]);?>"><?php echo $model->type->name;?></a>
+            <a href="<?php echo WineHelper::createFilterUrl($model, $model->type);?>"><?php echo $model->type->name;?></a>
           </dd>
         </dl>
       <?php }?>

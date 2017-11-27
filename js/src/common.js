@@ -479,6 +479,9 @@ $('.js-product-carousel').tosrus({
     next: $('.js-gallery-next')
   }
 });
+if ( $('.js-product-carousel .item').length > 3 ) {
+  $('.js-gallery-next, .js-gallery-prev').show();
+}
 
 
 $('.js-product-carousel-blog').each(function(){
@@ -888,6 +891,26 @@ $('.js-close-mobile-search').click(function() {
 });
 
 
+// Search reset
+// ------------
+
+$('.js-clear-search').click(function() {
+  $(this).siblings('.inp').val('').trigger('change');
+});
+
+$('.js-clear-search').each(function() {
+  var $btn = $(this);
+  $btn.siblings('.inp').on('change keyup', function() {
+    var $inp = $(this);
+    if ( $inp.val().length == 0 ) {
+      $btn.addClass('hidden');
+    } else {
+      $btn.removeClass('hidden');
+    }
+  }).trigger('change');
+});
+
+
 // Age confirm popup
 // -----------------
 
@@ -931,4 +954,19 @@ if ( !isAgeConfirmed ) {
 let teaser = new Teaser({
   selector: '.js-catalogue-teaser',
   daysToHide: 7,
+});
+
+
+// Expand vitrine text on mobiles
+// ------------------------------
+
+$('.vitrine-text').each(function() {
+  const $text = $(this);
+
+  if ( $text.height() > 60 ) {
+    $text.addClass('is-collapsable');
+    $text.click(() => {
+      $text.toggleClass('is-expanded');
+    });
+  }
 });

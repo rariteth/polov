@@ -10,7 +10,7 @@ export default class Teaser {
   }
 
   init() {
-    if ( this.$teaser.length && this.itsTimeToShow() ) {
+    if (this.$teaser.length && this.itsTimeToShow()) {
       this
         .enable()
         .onScroll();
@@ -68,7 +68,7 @@ export default class Teaser {
     let show_date = hide_date * 1 + this.hide_period;
     let current_date = new Date().getTime();
 
-    if ( !hide_date || current_date > show_date ) {
+    if (!hide_date || current_date > show_date) {
       return true;
     } else {
       return false;

@@ -40,7 +40,7 @@ class BProductCopier extends BAbstractModelCopier
   {
     $attributes = $copyAsModification ? array('parent' => $this->origin->id) : array();
 
-    $this->copy = $this->copyModel($this->origin, null, $attributes);
+    $this->copy = $this->copyModel($this->origin, ['set_discount_matrix', 'visible', 'id'], $attributes);
 
     $this->copyRelations($this->copy, $this->origin, 'assignment');
     $this->copyRelations($this->copy, $this->origin, 'associations');
@@ -86,6 +86,19 @@ class BProductCopier extends BAbstractModelCopier
     }
   }
 
+  protected function getThumbsPrefixList()
+  {
+    $prefixList = array();
+    $thumbsSettings = Arr::get(Yii::app()->getModule('product')->getThumbsSettings(), 'product');
+
+    foreach($thumbsSettings as $key => $value)
+    {
+      $prefixList[] = $key == 'origin' ? '' : $key.'_';
+    }
+
+    return $prefixList;
+  }
+
   protected function copyFiles($path, $fileName, $imageThumbsPrefixList)
   {
     if( !file_exists($path.$fileName) )
@@ -108,18 +121,5 @@ class BProductCopier extends BAbstractModelCopier
         return $newFileName;
       }
     }
-  }
-
-  protected function getThumbsPrefixList()
-  {
-    $prefixList = array();
-    $thumbsSettings = Arr::get(Yii::app()->getModule('product')->getThumbsSettings(), 'product');
-
-    foreach($thumbsSettings as $key => $value)
-    {
-      $prefixList[] = $key == 'origin' ? '' : $key.'_';
-    }
-
-    return $prefixList;
   }
 }

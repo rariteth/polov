@@ -115,20 +115,6 @@
           </div>
         </div>
 
-        <?php echo $this->textBlock('features_card');?>
-
-        <?php /*
-        <div class="product-card--availability">
-          <a href="#" class="product-card--shop is-avail">
-            м. Ленинский пр-т &mdash; в наличии
-          </a>
-
-          <a href="#" class="product-card--shop not-avail">
-            м. Савеловская &mdash; под заказ
-          </a>
-        </div>
-        */ ?>
-
         <div class="share-block only-mobile">
           <div class="share-block--caption">
             Поделиться
@@ -143,6 +129,40 @@
                data-event-name="product.share">
           </div>
         </div>
+
+        <?php if (false) { ?>
+          <div class="product-card--boxes js-mobile-spoiler is-collapsed">
+            <div class="product-card--boxes-caption js-mobile-spoiler-anchor">Этот товар выгодно<br class="only-small-mobile"> покупать ящиками!</div>
+            <div class="js-mobile-spoiler-body">
+              <div class="product-card--boxes-content">
+                <div class="column">
+                  <p>Количество бутылок в ящике &mdash; 6 шт.</p>
+                  <p>На один ящик скидка 10%.</p>
+                  <p>Больше ящиков &mdash; больше скидка.</p>
+                </div>
+                <div class="column">
+                  <p>Цена ящика<br class="only-small-mobile"> <span class="product-card--boxes-price">12 580</span> руб.</p>
+                  <p>Выгода составит<br class="only-small-mobile"> <span class="product-card--boxes-price">3 200</span> руб.</p>
+                </div>
+              </div>
+              Чтобы получить скидку,<br class="only-small-mobile"> <span class="bb">положи в корзину более 6 шт этого товара</span> и&nbsp;назови оператору <span class="bb">кодовое слово: «Ящик»</span>
+            </div>
+          </div>
+        <?php } ?>
+
+        <?php echo $this->textBlock('features_card');?>
+
+        <?php /*
+        <div class="product-card--availability">
+          <a href="#" class="product-card--shop is-avail">
+            м. Ленинский пр-т &mdash; в наличии
+          </a>
+
+          <a href="#" class="product-card--shop not-avail">
+            м. Савеловская &mdash; под заказ
+          </a>
+        </div>
+        */ ?>
 
         <?php $this->renderPartial('one/_volume_list', $_data_);?>
 
@@ -223,3 +243,19 @@
   <?php $this->renderPartial('one/_similar_tabs', $_data_);?>
 
 </div>
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function(){
+      var targets = ['offerDetail1'];
+      <?php if($model->dump != 0) { ?>
+      targets.push('offerDetail2');
+      <?php } ?>
+      <?php if($model->dump == 1) { ?>
+      targets.push('offerDetail3');
+      <?php } ?>
+      targets.map(function(target){
+        window.tagManager.getYa().reachGoal(target);
+      });
+    }, 2000);
+  });
+</script>

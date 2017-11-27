@@ -639,6 +639,125 @@
 
 // Partners
 
+.cooperation-page {
+  $blue = #00cfff;
+
+  margin-bottom: 50px;
+
+  .cooperation-page--item {
+    display: block;
+    position: relative;
+    color: $blue;
+
+    &:before {
+      content: '';
+      display: block;
+      padding-bottom: 32.04%;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 0; top: 0;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    span {
+      display: block;
+      position: absolute;
+      left: 0; top: 50%;
+      z-index: 10;
+      transform: translateY(-50%);
+      width: 100%;
+      font-size: 4.3rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      transition: color .25s ease;
+
+      @media $mobile {
+        font-size: 3rem;
+      }
+
+      @media $small-mobile {
+        font-size: 2.4rem;
+      }
+    }
+
+    &:hover {
+      color: $white;
+
+      &:after {
+        opacity: 1;
+      }
+    }
+  }
+
+  &--group {
+    @media $not-small-mobile {
+      display: flex;
+      margin-bottom: 2px;
+
+      .cooperation-page--item {
+        flex: 1;
+
+        &:before {
+          padding-bottom: 67.3%;
+        }
+      }
+    }
+
+    @media $mobile {
+      @media $not-small-mobile {
+        margin-bottom: 1px;
+      }
+    }
+
+    @media $small-mobile {
+      margin-bottom: 2px;
+    }
+
+    @media $small-mobile {
+      .cooperation-page--item:before {
+        padding-bottom: 68%;
+      }
+    }
+  }
+
+  .partners-item {
+    &:before {
+      background: url(/i/partners-bg.png) no-repeat 0 50% / contain;
+    }
+
+    &:after {
+      background: url(/i/partners-bg-active.png) no-repeat 0 50% / contain;
+    }
+  }
+
+  .suppliers-item {
+    &:before {
+      background: url(/i/suppliers-bg.png) no-repeat 100% 50% / contain;
+    }
+
+    &:after {
+      background: url(/i/suppliers-bg-active.png) no-repeat 100% 50% / contain;
+    }
+  }
+
+  .offer-item {
+    &:before {
+      background: url(/i/offer-bg.png) no-repeat 0 50% / contain;
+    }
+
+    &:after {
+      background: url(/i/offer-bg-active.png) no-repeat 0 50% / contain;
+    }
+  }
+}
+
 .partners-page {
   $blue = #8ed0ff;
 

@@ -29,8 +29,8 @@
         <?php /*
         <li class="clients-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'clients'])?>">Покупателям</a></li>
         */ ?>
-        <li class="partners-item">
-          <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>">Поставщикам</a>
+        <li class="cooperation-item">
+          <a href="<?php echo $this->createUrl('info/index', ['url' => 'cooperation']) ?>">Сотрудничество</a>
         </li>
         <li class="fav-item" id="js-favorite-mobile-counter"><a href="<?php echo $this->createUrl('favorite/index')?>">Избранное <span class="counter">(<?php echo $this->favorite->countAmount()?>)</span></a></li>
         <li class="profile-item"><a href="<?php echo $this->createUrl('user/login')?>">Личный кабинет</a></li>

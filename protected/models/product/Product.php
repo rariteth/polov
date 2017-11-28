@@ -65,6 +65,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @mixin TagBehavior
  * @mixin FeatureBehavior
  * @mixin CommonAssociationBehavior
+ * @mixin AssociationBehavior
  */
 class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
@@ -94,6 +95,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
       'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
       'commonAssociationBehavior' => array('class' => 'backend.modules.product.modules.commonAssociation.frontend.CommonAssociationBehavior'),
+      'associationBehavior' => array('class' => 'frontend.models.behaviors.AssociationBehavior'),
     );
   }
 
@@ -114,6 +116,11 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       //'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
       'volume' => array(self::BELONGS_TO, 'ProductVolume', 'volume_id'),
     );
+  }
+
+  public function getCompositionDataProvider()
+  {
+    return $this->getAssociationForMe('Product')->getList()->getDataProvider();
   }
 
   public function defaultScope()

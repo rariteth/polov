@@ -161,8 +161,9 @@ class ProductController extends FController
 
     $data = array(
       'model' => $productModel,
-      'similarTabs' => $productModel->getElasticSimilarTabs()
-        //$productModel->getSimilarProducts(12, 't.amount_main DESC, t.amount_other DESC'),
+      'similarTabs' => $productModel->getElasticSimilarTabs(),
+      'compositionDataProvider' => $productModel->getCompositionDataProvider(),
+      //$productModel->getSimilarProducts(12, 't.amount_main DESC, t.amount_other DESC'),
       //'relatedDataProvider' => $productModel->getRelatedProducts(5),
     );
 
@@ -170,11 +171,9 @@ class ProductController extends FController
     {
       $this->renderPartial('_product_line', array('data' => $productModel));
     }
-    else if (true) {
-      $this->render('one/product', $data);
-    }
-    else {
-      $this->render('one/set', $data);
+    else
+    {
+      $this->render($productModel->section->isSets() ? 'one/set' : 'one/product', $data);
     }
   }
 

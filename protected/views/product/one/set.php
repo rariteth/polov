@@ -6,6 +6,7 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
  * @var Product $model
+ * @var CDataProvider $compositionDataProvider
  */
 ?>
 
@@ -198,27 +199,30 @@
       </div>
     </div>
 
+    <?php if($compositionDataProvider->totalItemCount > 0) { ?>
     <div class="h1 light text-center m10 set-list-caption">
       В сет входят:
     </div>
+    <?php } ?>
   </div>
 
+  <?php if($compositionDataProvider->totalItemCount > 0) { ?>
   <div class="vitrine-tabs set-list-vitrine">
     <div class="tabs-content">
       <div class="wrapper wide">
-        <?php foreach($similarTabs as $tab) { ?>
-          <?php $this->widget('FListView', array(
-            // 'listName' => 'Аналоги / ' . $model->name,
-            // 'id' => 'similar_product_list'.$tab->prefix,
-            'itemsCssClass' => 'vitrine tile-view',
-            'dataProvider' => $tab->getDataProvider(),
-            'itemView' => '_product_block_set_part',
-          ));
-          ?>
-        <?php } ?>
+        <?php
+        $this->widget('FListView', [
+          'listName' => 'Состав сета / ' . $model->name,
+          'id' => 'sets_composition',
+          'itemsCssClass' => 'vitrine tile-view',
+          'dataProvider' => $model->getCompositionDataProvider(),
+          'itemView' => '_product_block_set_part',
+        ]);
+        ?>
       </div>
     </div>
   </div>
+  <?php } ?>
 
   <div class="wrapper wide">
     <div class="responses-double-section">

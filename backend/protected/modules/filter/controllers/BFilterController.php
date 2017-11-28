@@ -33,7 +33,6 @@ class BFilterController extends BController
     $this->saveModels(array($model));
   }
 
-
   public function actionRefreshAll()
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {

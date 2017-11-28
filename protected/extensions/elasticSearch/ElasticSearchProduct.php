@@ -85,7 +85,10 @@ class ElasticSearchProduct
   {
     if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
     {
-      $productIdList = $this->fuzzySearch($query, $offset, $size);
+      if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+      {
+        $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+      }
     }
 
     return $productIdList;
@@ -108,13 +111,13 @@ class ElasticSearchProduct
     return $this->doSearch($searchQuery, $offset, $size);
   }
 
-  public function fuzzySearch($query, $offset = 0, $size = 100)
+  public function fuzzySearch($query, $fuzzy = 'auto', $offset = 0, $size = 100)
   {
     $searchQuery = [
       'match' => [
         'all' => [
           'query' => $query,
-          'fuzziness' => 'auto', // 0, 1, 2
+          'fuzziness' => $fuzzy, // 0, 1, 2
           'operator' => 'and'
         ]
       ]

@@ -34,8 +34,10 @@ abstract class CackleWidget extends CWidget
     if( $container = $this->getContainer() )
       echo CHtml::tag('div', array('id' => $container), $this->getContent());
 
+
     $json = json_encode($this->widgetOptions);
     $json = str_replace('[]', '{}', $json);
+    $json = strtr($json, ['"%ready%"' => 'function(comment){$(".mc-form-prod").wrap($("<noindex />"))}']);
     Yii::app()->clientScript->registerScript('CackleScript#'.$this->getContainer(), "cackle_widget.push(".$json.");", CClientScript::POS_BEGIN);
   }
 

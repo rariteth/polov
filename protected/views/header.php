@@ -74,6 +74,9 @@
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy']) ?>" class="header--clients-link">Как
                 купить?</a>
             </li>
+            <li>
+              <a href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>" class="header--offer-link"><span>Корпоративные<br> предложения</span></a>
+            </li>
           </ul>
         </div>
 
@@ -102,9 +105,6 @@
             </li>
             <li>
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'partners']) ?>" class="header--partners-link">Партнерам</a>
-            </li>
-            <li>
-              <a href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>" class="header--offer-link"><span>Корпоративные<br> предложения</span></a>
             </li>
           </ul>
         </div>

@@ -29,8 +29,5 @@
         <span>Поставщикам</span>
       </a>
     </div>
-    <a class="cooperation-page--item offer-item" href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>">
-      <span>Корпоративные предложения</span>
-    </a>
   </div>
 </div>

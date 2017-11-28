@@ -83,46 +83,34 @@ class ElasticSearchProduct
 
   public function search($query, $offset = 0, $size = 100)
   {
-    $search = new Search($this->index, $this->type);
-    $search->size = $size;
-    $search->from = $offset;
-    //$search->stored_fields = [];
+    if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
+    {
+      $productIdList = $this->fuzzySearch($query, $offset, $size);
+    }
 
+    return $productIdList;
+  }
 
-    /*    $search->query = [
-          'simple_query_string' => [
-            'query' => $query,
-            'fields' => [
-              'name',
-              'name_ex',
-              'description',
-              'parameter'
-            ],
-            'default_operator' => 'and'
-          ]
-        ];*/
-    /*
-        $search->query = [
-          'match' => [
-            ['all' => [
-              'query' => $query,
-              'fuzziness' => 'auto',
-              'operator' => 'and'
-            ]
-            ]
-          ]
-        ];*/
+  public function simpleSearch($query, $offset = 0, $size = 100)
+  {
+    //Поиск прямого вхождения
+    $searchQuery = [
+      'simple_query_string' => [
+        'query' => $query,
+        'fields' => [
+          'keywords',
+          //'all',
+        ],
+        'default_operator' => 'and'
+      ]
+    ];
 
-    /*    $search->query = [
-          'fuzzy' => [
-            'all' => [
-              'value' => $query,
-              'fuzziness' => 'AUTO' // 0, 1, 2
-            ]
-          ]
-        ];*/
+    return $this->doSearch($searchQuery, $offset, $size);
+  }
 
-    $search->query = [
+  public function fuzzySearch($query, $offset = 0, $size = 100)
+  {
+    $searchQuery = [
       'match' => [
         'all' => [
           'query' => $query,
@@ -132,11 +120,23 @@ class ElasticSearchProduct
       ]
     ];
 
+    return $this->doSearch($searchQuery, $offset, $size);
+  }
+
+  protected function doSearch($searchQuery, $offset = 0, $size = 100)
+  {
+    $search = new Search($this->index, $this->type);
+    $search->size = $size;
+    $search->from = $offset;
+    //$search->stored_fields = [];
+    $search->query = $searchQuery;
+
     $result = $this->client->search($search);
     $productIdList = $this->extractProductIdList($result);
 
     return $productIdList;
   }
+
 
   protected function setQuery($search, $criteria)
   {

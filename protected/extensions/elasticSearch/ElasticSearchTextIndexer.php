@@ -54,6 +54,10 @@ class ElasticSearchTextIndexer extends ElasticSearchIndexer
       'all' => [
         'type' => 'string',
         'analyzer' => 'russian',
+      ],
+      'keywords' => [
+        'type' => 'string',
+        'analyzer' => 'russian_without_stemmer',
       ]
     ];
 
@@ -70,7 +74,7 @@ class ElasticSearchTextIndexer extends ElasticSearchIndexer
           ]
         ],
         'analyzer' => [
-          'default' => [
+          'russian_without_stemmer' => [
             'char_filter' => ['html_strip'],
             'tokenizer' => 'standard',
             'filter' => [

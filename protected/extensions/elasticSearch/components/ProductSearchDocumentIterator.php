@@ -30,7 +30,8 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
       'description' => $product['notice'].' '.$product['content'],
       'parameter' => [],
       //'all' => $product['name']
-      'all' => ''
+      'all' => '',
+      'keywords' => []
     ];
 
     $this->setAssignmentData($source, $product);
@@ -65,6 +66,7 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
       {
         $source['name_ex'][] = $value;
         $source['all'] .= ' '.$value;
+        $source['keywords'][] = $value;
       }
 
       foreach(Arr::get($this->assignments, $product['id'], []) as $assignment)
@@ -92,6 +94,7 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
       {
         $source['parameter'][] = $value;
         $source['all'] .= ' '.$value;
+        $source['keywords'][] = $value;
       }
       //$source[$fieldData['parameter']] = $value;
     }
@@ -122,13 +125,17 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
           if( !empty($source['parameter']) )
           {
             $source['all'] .= ' '.$parameterName;
+            $source['keywords'][] = $parameterName;
 
             foreach($parameter as $value)
             {
               $variantName = $this->variantData[$field][$value];
 
               if( !empty($variantName) )
+              {
                 $source['all'] .= ' '.$variantName;
+                $source['keywords'][] = $variantName;
+              }
             }
           }
         }
@@ -142,6 +149,8 @@ class ProductSearchDocumentIterator extends ProductDocumentIterator
           {
             $source['parameter'][] = $parameterName.' '.$variantName;
             $source['all'] .= ' '.$parameterName.' '.$variantName;
+            $source['keywords'][] = $parameterName;
+            $source['keywords'][] = $variantName;
           }
           //$source[$fieldData['parameter']] = $parameterName.' '.$variantName;
         }

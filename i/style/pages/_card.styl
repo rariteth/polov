@@ -380,6 +380,7 @@
     }
 
     @media $mobile {
+      font-size: 1.3rem;
       text-align: center;
       margin-bottom: 15px;
     }
@@ -450,6 +451,15 @@
     color: $gray;
     font-size: 3.1rem;
     line-height: 1.1;
+
+    @media $mobile {
+      display: block;
+      position: absolute;
+      right: 0; top: 0; left: auto; top: -29px;
+      font-size: 1.8rem;
+      text-align: center;
+      width: 86px;
+    }
   }
 }
 
@@ -487,6 +497,14 @@
   .set-card & {
     text-align: left;
 
+    @media $mobile {
+      justify-content: flex-start;
+
+      + .product-card--price {
+        margin-top: -15px;
+      }
+    }
+
     .group {
       white-space: nowrap;
 
@@ -504,6 +522,11 @@
 
       @media $mobile {
         display: inline-block;
+
+        + .group {
+          display: inline-block;
+          margin-left: 10px;
+        }
       }
     }
 
@@ -568,7 +591,11 @@
     .set-card & {
       display: block;
       position: absolute;
-      right: 0; top: 30px;
+      right: 0; top: 36px;
+
+      .spinner--units {
+        display: none;
+      }
     }
   }
 }
@@ -1008,8 +1035,10 @@
   }
 }
 
-@media $not-mobile {
-  .set-list-vitrine {
+.set-list-vitrine {
+  overflow: hidden;
+
+  @media $not-mobile {
     .tabs-content {
       margin-bottom: 50px;
     }

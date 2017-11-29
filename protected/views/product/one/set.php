@@ -72,7 +72,7 @@
               <div class="product-card--price">
                 <div class="group">
                   <div class="product-price--label">
-                    Стоимость вин, входящих в сет
+                    Стоимость вин<span class="not-mobile">, входящих в сет</span>
                   </div>
                   <div class="group">
                     <div class="old-price" data-price="<?php echo $model->getPriceOld()?>">
@@ -87,8 +87,8 @@
             <?php } ?>
             <div class="product-card--price">
               <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-                <div class="group not-mobile">
-                  <div class="product-price--label">
+                <div class="group">
+                  <div class="product-price--label not-mobile">
                     Скидка
                   </div>
                   <div class="product-card--economy" data-economy="<?php echo $economy;?>">-<?php echo $economy?>%</div>

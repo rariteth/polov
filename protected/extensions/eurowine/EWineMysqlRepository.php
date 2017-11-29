@@ -27,4 +27,17 @@ class EWineMysqlRepository implements EurowineDbConntctionInterface
   {
     return $this->db->createCommand()->select()->from('remainders')->where(['in', 'id_assortment', $uidList])->queryAll();
   }
+
+  public function getProviders($uidList = null)
+  {
+    // TODO: Implement getProviders() method.
+  }
+
+  public function getAssortment($uidList = null)
+  {
+    $command = $this->db->createCommand()->from('assortment');
+    if($uidList !== null)
+      $command->where(['in', 'id', $uidList]);
+    return $command->queryAll();
+  }
 }

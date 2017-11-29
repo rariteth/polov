@@ -41,6 +41,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property string $score_percent
  * @property integer $index_notice
  * @property integer $set
+ * @property integer $bottles_box
  * @property ProductPartition $partition
  * @property ProductSection $section
  * @property ProductType $type
@@ -269,5 +270,30 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
         return trim(mb_substr($name, $pos));
 
     return $name;
+  }
+
+  /**
+   * @return bool Можно ли купить ящик
+   */
+  public function isBoxPayable()
+  {
+    return $this->bottles_box > 1;
+  }
+
+  public function getBoxPrice(callable $discount = null)
+  {
+    if(!$this->isBoxPayable())
+      throw new DomainException('Данный товар не продаётся ящиками.');
+    return $this->bottles_box * $this->getPrice();
+  }
+
+  public function getBoxPriceWithDiscount($discount = 0.10)
+  {
+    return $this->getBoxPrice() - ($this->getBoxPrice() * $discount);
+  }
+
+  public function getBoxPriceEconomy()
+  {
+    return $this->getBoxPrice() - $this->getBoxPriceWithDiscount();
   }
 }

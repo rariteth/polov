@@ -61,6 +61,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'volume_id', BProductVolume::listData()); ?>
 
+  <?php echo $form->textFieldRow($model, 'bottles_box', ['class' => 'span1']) ?>
+
   <?php if( $this->isUpdate() ) {?>
 
     <?php  echo $this->widget('RelatedItemsWidget', [

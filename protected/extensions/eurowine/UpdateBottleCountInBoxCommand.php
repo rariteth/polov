@@ -45,7 +45,7 @@ class UpdateBottleCountInBoxCommand extends LoggingCommand
 
       $criteria = new CDbCriteria();
       $criteria->addInCondition('sync_id', $syncIdList);
-      $daoProduct->updateProductByCriteria(['box_count' => intval($bottlesCount)], $criteria);
+      $daoProduct->updateProductByCriteria(['bottles_box' => intval($bottlesCount)], $criteria);
     }
   }
 }

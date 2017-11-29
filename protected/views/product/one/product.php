@@ -130,25 +130,14 @@
           </div>
         </div>
 
-        <?php if (false) { ?>
-          <div class="product-card--boxes js-mobile-spoiler is-collapsed">
-            <div class="product-card--boxes-caption js-mobile-spoiler-anchor">Этот товар выгодно<br class="only-small-mobile"> покупать ящиками!</div>
-            <div class="js-mobile-spoiler-body">
-              <div class="product-card--boxes-content">
-                <div class="column">
-                  <p>Количество бутылок в ящике &mdash; 6 шт.</p>
-                  <p>На один ящик скидка 10%.</p>
-                  <p>Больше ящиков &mdash; больше скидка.</p>
-                </div>
-                <div class="column">
-                  <p>Цена ящика<br class="only-small-mobile"> <span class="product-card--boxes-price">12 580</span> руб.</p>
-                  <p>Выгода составит<br class="only-small-mobile"> <span class="product-card--boxes-price">3 200</span> руб.</p>
-                </div>
-              </div>
-              Чтобы получить скидку,<br class="only-small-mobile"> <span class="bb">положи в корзину более 6 шт этого товара</span> и&nbsp;назови оператору <span class="bb">кодовое слово: «Ящик»</span>
-            </div>
-          </div>
-        <?php } ?>
+        <?php if ($model->isBoxPayable()) {
+          echo $this->textBlock('product_box', [
+            '{{bottles_box}}' => $model->bottles_box,
+            '{{discount}}' => 10,
+            '{{box_price_with_discount}}' => PriceHelper::number($model->getBoxPriceWithDiscount()),
+            '{{box_economy}}' => PriceHelper::number($model->getBoxPriceEconomy()),
+          ]);
+        } ?>
 
         <?php echo $this->textBlock('features_card');?>
 

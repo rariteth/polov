@@ -44,8 +44,7 @@
 
   <div class="partners-page--section-3">
     <div class="wrapper info-text-container">
-      <div class="info--caption">География &mdash;<br> вся Россия</div>
-      вся Россия от Калининграда<br> до Владивостока
+      <div class="info--caption">Открыты к предложениям<br> из всех стран мира</div>
     </div>
   </div>
 

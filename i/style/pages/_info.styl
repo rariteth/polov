@@ -1071,7 +1071,13 @@
       font-size: 4.3rem;
       color: #8fffdf;
       text-align: left;
-      margin-bottom: 10%;
+      margin-bottom: 15%;
+
+      @media $notebook {
+        @media $not-mobile {
+          font-size: 3.6rem;
+        }
+      }
 
       &:after {
         display: none;
@@ -1080,13 +1086,11 @@
 
     @media $mobile {
       font-size: 2rem;
-      background-position: 40% 50%;
+      background-position: auto 250%;
       min-height: auto;
       padding-top: 35px;
       padding-bottom: 35px;
-      min-height: auto;
-      padding-top: 35px;
-      padding-bottom: 35px;
+      padding-right: 2%;
       margin-top: 0;
 
       .wrapper {
@@ -1094,6 +1098,7 @@
       }
 
       .info--caption {
+        text-align: right;
         font-size: 2.4rem;
       }
     }

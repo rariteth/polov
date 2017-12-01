@@ -53,7 +53,7 @@
 
   <div class="product--name">
     <a href="<?php echo $data->getUrl()?>" class="js-ecommerce-click" data-ecommerce="<?php echo $this->eeCommerce->json('click', [$data, $widget->listName]) ?>">
-      <?php echo $data->getHeader()?> <?php echo $data->profit?>
+      <?php echo $data->getHeader()?>
     </a>
   </div>
 

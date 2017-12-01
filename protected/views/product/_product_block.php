@@ -22,8 +22,8 @@
         <div class="product--rating"><?php echo $data->rating;?></div>
       <?php }*/ ?>
     <?php } ?>
-    <?php if (false) { ?>
-      <div class="product--icon-profit product--icon-profit_1"><i class="icon-profit--circle"></i></div>
+    <?php if (Yii::app()->user->isCallcenterOperator() && $data->isProfiable()) { ?>
+      <div class="product--icon-profit product--icon-profit_<?php echo $data->getProfit() ?>"><i class="icon-profit--circle"></i></div>
     <?php } ?>
   <?php }?>
 
@@ -53,7 +53,7 @@
 
   <div class="product--name">
     <a href="<?php echo $data->getUrl()?>" class="js-ecommerce-click" data-ecommerce="<?php echo $this->eeCommerce->json('click', [$data, $widget->listName]) ?>">
-      <?php echo $data->getHeader()?>
+      <?php echo $data->getHeader()?> <?php echo $data->profit?>
     </a>
   </div>
 

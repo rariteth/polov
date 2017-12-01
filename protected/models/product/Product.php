@@ -37,6 +37,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $sale
  * @property integer $rating
  * @property integer $recommendable
+ * @property integer $profit
  * @property string $sync_id
  * @property string $score_percent
  * @property integer $index_notice
@@ -270,6 +271,16 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
         return trim(mb_substr($name, $pos));
 
     return $name;
+  }
+
+  public function isProfiable()
+  {
+    return $this->getProfit() > -1;
+  }
+
+  public function getProfit()
+  {
+    return (int)$this->margin;
   }
 
   /**

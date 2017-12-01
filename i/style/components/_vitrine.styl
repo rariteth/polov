@@ -356,6 +356,7 @@ product-fav-btn-prototype() {
   .product--availability {
     position: absolute;
     top: 10px; left: 7px;
+    z-index: 10;
 
     &.avail-not {
       padding-left: 20px;
@@ -368,9 +369,10 @@ product-fav-btn-prototype() {
     }
   }
 
-  .product--icon-unprofitable {
+  .product--icon-profit {
     position: absolute;
-    left: 7px; top: 30px;
+    left: 7px; top: 45px;
+    z-index: 10;
   }
 
   .product--image {
@@ -1045,7 +1047,7 @@ product-fav-btn-prototype() {
     }
   }
 
-  .product--icon-unprofitable {
+  .product--icon-profit {
     display: inline-block;
     margin: -20px auto 20px;
   }
@@ -1131,18 +1133,157 @@ product-fav-btn-prototype() {
   padding-top: 2px;
 }
 
-.product--icon-unprofitable {
+.product--icon-profit {
   font-size: 1rem;
   font-weight: $medium;
   line-height: 30px;
-  padding-left: 30px;
-  background: url(/i/unprofitable-icon.svg) no-repeat 0 50% / 25px auto;
+  padding-left: 35px;
   text-align: left;
+  color: #b4b4b4;
+  position: relative;
 
-  span {
+  &:after {
     display: inline-block;
     vertical-align: middle;
     line-height: 1.1;
+    width: 60px;
+  }
+
+  .icon-profit--circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    overflow: hidden;
+    background: #929292;
+
+    &:before {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 0; top: 0;
+    }
+
+    &:after {
+      content: '';
+      display: block;
+      width: calc(100% - 4px); height: calc(100% - 4px);
+      line-height: 24px;
+      text-align: center;
+      background: $white;
+      border-radius: 50%;
+      position: absolute;
+      left: 2px; top: 2px;
+      font-size: 1.4rem;
+      font-style: normal;
+      color: #929292;
+    }
+  }
+}
+
+.product--icon-profit_0 {
+  &:after {
+    content: 'Низкая прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      background: #d9d9d9;
+    }
+
+    &:after {
+      content: '0';
+    }
+  }
+}
+
+.product--icon-profit_1 {
+  &:after {
+    content: 'Низкая прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      /* 20% = 162deg = 90 + ( 360 * .2 ) */
+      background-image: linear-gradient(162deg, transparent 50%, #d9d9d9 50%),
+                        linear-gradient(90deg, #d9d9d9 50%, transparent 50%);
+    }
+
+    &:after {
+      content: '1';
+    }
+  }
+}
+
+.product--icon-profit_2 {
+  &:after {
+    content: 'Средняя прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      /* 40% = 234deg = 90 + ( 360 * .4 ) */
+      background-image: linear-gradient(234deg, transparent 50%, #d9d9d9 50%),
+                        linear-gradient(90deg, #d9d9d9 50%, transparent 50%);
+    }
+
+    &:after {
+      content: '2';
+    }
+  }
+}
+
+.product--icon-profit_3 {
+  &:after {
+    content: 'Средняя прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      /* 60% = 126deg = -90 + ( 360 * .6 ) */
+      background-image: linear-gradient(126deg, transparent 50%, #929292 50%),
+                        linear-gradient(90deg, #d9d9d9 50%, transparent 50%);
+    }
+
+    &:after {
+      content: '3';
+    }
+  }
+}
+
+.product--icon-profit_4 {
+  &:after {
+    content: 'Высокая прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      /* 80% = 198deg = -90 + ( 360 * .8 ) */
+      background-image: linear-gradient(198deg, transparent 50%, #929292 50%),
+                        linear-gradient(90deg, #d9d9d9 50%, transparent 50%);
+    }
+
+    &:after {
+      content: '4';
+    }
+  }
+}
+
+.product--icon-profit_5 {
+  &:after {
+    content: 'Высокая прибыль';
+  }
+
+  .icon-profit--circle {
+    &:before {
+      background: transparent;
+    }
+
+    &:after {
+      content: '5';
+    }
   }
 }
 

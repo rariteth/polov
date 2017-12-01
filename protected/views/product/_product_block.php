@@ -22,8 +22,8 @@
         <div class="product--rating"><?php echo $data->rating;?></div>
       <?php }*/ ?>
     <?php } ?>
-    <?php if ($data->margin == 0 ) { ?>
-      <div class="product--icon-unprofitable"><span>Маленькая<br> прибыль</span></div>
+    <?php if (false) { ?>
+      <div class="product--icon-profit product--icon-profit_1"><i class="icon-profit--circle"></i></div>
     <?php } ?>
   <?php }?>
 

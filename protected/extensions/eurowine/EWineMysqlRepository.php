@@ -15,7 +15,7 @@ class EWineMysqlRepository implements EurowineDbConntctionInterface
 
   public function getWarehouses()
   {
-    return $this->db->createCommand()->select()->from('storages')->queryAll();
+    return $this->db->createCommand()->select()->from('s_storages')->queryAll();
   }
 
   public function getPrices($uidList = null)

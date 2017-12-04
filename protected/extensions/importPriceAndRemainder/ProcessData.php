@@ -19,7 +19,7 @@ class ProcessData
       'id' => $product['id'],
       'sync_id' => $product['sync_id'],
       'price' => $product['price'],
-      'price_old' => $product['price_old'],
+      // #45821 > 'price_old' => $product['price_old'],
       'dump' => $product['dump'],
       'amount_main' => $product['amount_main'],
       'amount_other' => $product['amount_other'],
@@ -39,7 +39,7 @@ class ProcessData
         $newData['price'] = $priceData['price'];
       }
 
-      $newData['price_old'] = $priceData['price_old'];
+      // #45821 > $newData['price_old'] = $priceData['price_old'];
     }
 
     $productRemainder = Arr::get($remainders, $product['sync_id'], []);

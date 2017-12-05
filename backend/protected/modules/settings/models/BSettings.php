@@ -16,7 +16,8 @@ class BSettings extends BActiveRecord
   {
     return array(
       array('param, value', 'required'),
-      array('param, value', 'length', 'max' => 255),
+      array('param', 'length', 'max' => 255),
+      array('value', 'length', 'max' => 65536),
       array('notice', 'safe'),
     );
   }

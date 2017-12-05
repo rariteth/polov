@@ -19,7 +19,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'param'); ?>
 
-  <?php echo $form->textFieldRow($model, 'value'); ?>
+  <?php echo $form->textAreaRow($model, 'value'); ?>
 
   <?php echo $form->textFieldRow($model, 'notice'); ?>
 

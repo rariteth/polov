@@ -45,4 +45,9 @@ class EurowineApi
   {
     return $this->dataSource->getAssortment($uidList);
   }
+
+  public function executeSqlQuery($sql)
+  {
+    return $this->dataSource->executeSqlQuery($sql);
+  }
 }

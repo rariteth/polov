@@ -81,6 +81,66 @@ class ElasticSearchProduct
     return $productIdList;
   }
 
+  public function search($query, $offset = 0, $size = 100)
+  {
+    if( !($productIdList = $this->simpleSearch($query, $offset, $size)) )
+    {
+      if( !($productIdList = $this->fuzzySearch($query, 1, $offset, $size)) )
+      {
+        $productIdList = $this->fuzzySearch($query, 2, $offset, $size);
+      }
+    }
+
+    return $productIdList;
+  }
+
+  public function simpleSearch($query, $offset = 0, $size = 100)
+  {
+    //Поиск прямого вхождения
+    $searchQuery = [
+      'simple_query_string' => [
+        'query' => $query,
+        'fields' => [
+          'keywords',
+          //'all',
+        ],
+        'default_operator' => 'and'
+      ]
+    ];
+
+    return $this->doSearch($searchQuery, $offset, $size);
+  }
+
+  public function fuzzySearch($query, $fuzzy = 'auto', $offset = 0, $size = 100)
+  {
+    $searchQuery = [
+      'match' => [
+        'all' => [
+          'query' => $query,
+          'fuzziness' => $fuzzy, // 0, 1, 2
+          'operator' => 'and'
+        ]
+      ]
+    ];
+
+    return $this->doSearch($searchQuery, $offset, $size);
+  }
+
+  protected function doSearch($searchQuery, $offset = 0, $size = 100)
+  {
+    $search = new Search($this->index, $this->type);
+    $search->size = $size;
+    $search->from = $offset;
+    //$search->stored_fields = [];
+    $search->query = $searchQuery;
+
+    $result = $this->client->search($search);
+    $productIdList = $this->extractProductIdList($result);
+
+    return $productIdList;
+  }
+
+
   protected function setQuery($search, $criteria)
   {
     $condition = new MustCondition();

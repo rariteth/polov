@@ -46,6 +46,8 @@ class BFilterController extends BController
     });
 
     if( empty(Yii::app()->params['apiMode']) )
-      Yii::app()->request->redirect('/backend/filter/filter');
+    {
+      $this->redirectAfterTimeout('/backend/filter/filter', 500);
+    }
   }
 }

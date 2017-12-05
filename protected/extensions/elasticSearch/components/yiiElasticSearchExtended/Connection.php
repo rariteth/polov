@@ -21,18 +21,18 @@ class Connection extends \YiiElasticSearch\Connection
     return $this->perform($request, false);
   }
 
-  public function putMapping($index, $type, $properties)
+  public function putMapping($index, $type, $properties, $settings = [])
   {
     $client = $this->getClient();
 
+    $settings = array_merge($settings, ['index' => [
+      'max_result_window' => 100000,
+      'number_of_shards' => 1,
+      'number_of_replicas' => 0
+    ]]);
+
     $data = [
-      'settings' => [
-        'index' => [
-          'max_result_window' => 100000,
-          'number_of_shards' => 1,
-          'number_of_replicas' => 0
-        ]
-      ],
+      'settings' => $settings,
       'mappings' => [
         $type => [
           'properties' => $properties

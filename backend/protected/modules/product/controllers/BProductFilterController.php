@@ -28,7 +28,7 @@ class BProductFilterController extends BController
       $esIndexer->reindexFilter();
     });
 
-    Yii::app()->request->redirect('/backend/product/productFilter/index');
+    $this->redirectAfterTimeout('/backend/product/productFilter/index', 500);
   }
 
   public function actionHelper()

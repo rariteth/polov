@@ -19,7 +19,8 @@ class SearchController extends FController
 
     if( $this->query )
     {
-      $dataSearch = $this->getData($this->query);
+      $dataSearch = $this->getDataElastic(500);
+      //$dataSearch = $this->getData($this->query);
     }
 
     $this->render('search', array(
@@ -34,7 +35,9 @@ class SearchController extends FController
 
     if( Yii::app()->request->isAjaxRequest && !empty($this->query) )
     {
-      $dataSearch = $this->getData($this->query, 10);
+      //$dataSearch = $this->getData($this->query, 10);
+      $dataSearch = $this->getDataElastic(10);
+
       $data = array();
 
       foreach($dataSearch as $product)
@@ -107,5 +110,22 @@ class SearchController extends FController
     $value = preg_replace('/('.$query.')/ui', '<strong>$1</strong>', $value);
 
     return $value;
+  }
+
+  public function getDataElastic($limit = 500)
+  {
+    $elastic = new  argilla\elasticSearch\ElasticSearchProduct();
+    $elastic->index = 'search';
+
+    $ids = $elastic->search($this->query, 0, $limit);
+
+    $criteria = new CDbCriteria();
+    $criteria->order = 'amount_main DESC, amount_other DESC';
+    $criteria->limit = $limit;
+
+    if( !empty($ids) )
+      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
+
+    return Product::model()->visible()->findAllByPk($ids, $criteria);
   }
 }

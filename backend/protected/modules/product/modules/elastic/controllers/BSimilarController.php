@@ -27,6 +27,6 @@ class BSimilarController extends BController
       $esIndexer->reindexSimilar();
     });
 
-    Yii::app()->request->redirect('/backend/product/elastic/similar');
+    $this->redirectAfterTimeout('/backend/product/elastic/similar', 500);
   }
 }

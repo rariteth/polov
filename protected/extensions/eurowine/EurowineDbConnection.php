@@ -89,6 +89,13 @@ class EurowineDbConnection implements EurowineDbConntctionInterface
     return $this->decodeData($command->queryAll());
   }
 
+  public function executeSqlQuery($sql)
+  {
+    $command = $this->builder->createSqlCommand($sql);
+
+    return $this->decodeData($command->queryAll());
+  }
+
   protected function decodeData($array)
   {
     $data = [];

@@ -93,6 +93,8 @@ class IndexerCommand extends LoggingCommand
 
   private function showSummary()
   {
+    $command = new PriceAndRemainderImportCommand();
+
     if( $this->insertedRecords )
     {
       $message = 'Обработано записей: '.Yii::app()->format->formatNumber($this->insertedRecords).PHP_EOL;

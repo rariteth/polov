@@ -13,6 +13,8 @@
  * @property string $value
  * @property string $notice
  */
+Yii::import('frontend.components.ar.FActiveRecord');
+
 class Settings extends FActiveRecord
 {
 

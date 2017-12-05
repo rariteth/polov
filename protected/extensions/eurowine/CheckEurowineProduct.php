@@ -8,9 +8,13 @@
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.extensions.eurowine.EurowineApi');
 Yii::import('frontend.extensions.YiiMailer.YiiMailer');
+Yii::import('frontend.models.Settings');
 
 class CheckEurowineProduct extends CConsoleCommand
 {
+  protected $defaultQuery = "SELECT * FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_assortment NOT IN
+      (SELECT id_assortment FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_dealer > 1) AND id_assortment NOT IN (11879,11895,11899,11902,11903) AND id_assortment NOT BETWEEN 11915 and 11925";
+
   public function actionIndex()
   {
     $this->startChecking();
@@ -18,9 +22,34 @@ class CheckEurowineProduct extends CConsoleCommand
 
   protected function startChecking()
   {
+    try
+    {
+      list($csv, $newAssortmentData) = $this->getData();
+      if( count($newAssortmentData) > 0  )
+      {
+        $message = 'Новые товары';
+      }
+      else
+      {
+        $message = 'На текущий момоет новых товаров нет';
+      }
+      $this->sendEmail($csv, $message);
+    }
+    catch(CException $e)
+    {
+      $message = $e->getMessage();
+
+      $this->sendEmail('', $message);
+    }
+  }
+
+  protected function getData()
+  {
     $daoProduct = new DaoProduct();
     $eurowineApi = new EurowineApi();
-    $remainders = $eurowineApi->getRemainders();
+    $settings = Settings::model()->findByAttributes(['param' => 'botQuery']);
+    $remainders = $eurowineApi->executeSqlQuery(!empty($settings->value) ? $settings->value : $this->defaultQuery);
+    //$remainders = $eurowineApi->getRemainders();
 
     $assortmentIdList = [];
     foreach($remainders as $item)
@@ -40,10 +69,11 @@ class CheckEurowineProduct extends CConsoleCommand
 
     $newAssortmentData = $eurowineApi->getAssortment($newAssortment);
     $csv = $this->createCsv($newAssortmentData);
-    $this->sendEmail($csv, count($newAssortmentData));
+
+    return [$csv, $newAssortmentData];
   }
 
-  protected function sendEmail($csv, $rowsCount)
+  protected function sendEmail($csv, $message)
   {
     Yii::app()->params[YiiMailer::CONFIG_PARAMS] = [];
 
@@ -52,17 +82,12 @@ class CheckEurowineProduct extends CConsoleCommand
     $yiiMail->setTo(['tatarinov@shogo.ru', 'lomakin@shogo.ru']);
     $yiiMail->setSubject('Новые товары от '.date('Y.m.d'));
 
-    if( $rowsCount > 0 )
+    $yiiMail->setBody('Новые товары', $message);
+
+    if( !empty($csv) )
     {
-      $yiiMail->setBody('Новые товары');
       $yiiMail->addStringAttachment($csv, 'new_assortment_'.date('Y_m_d').'.csv');
     }
-    else
-    {
-      $yiiMail->setBody('На текущий момоет новых товаров нет');
-    }
-
-    $yiiMail->send();
   }
 
   protected function createCsv($data, $delimiter = ';')

@@ -29,6 +29,12 @@ class BProductController extends BController
     ]);
   }
 
+
+  public function actionCheckNewProduct()
+  {
+
+  }
+
   /**
    * @throws CHttpException
    */

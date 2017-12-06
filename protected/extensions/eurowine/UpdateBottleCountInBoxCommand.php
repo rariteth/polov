@@ -13,39 +13,47 @@ class UpdateBottleCountInBoxCommand extends LoggingCommand
 {
   public function actionIndex()
   {
-    $this->updateBottleCount();
-  }
+    Yii::app()->db->createCommand()->update('{{product}}', ['bottles_box' => 0], 'bottles_box != 0');
 
-  private function updateBottleCount()
-  {
-    $daoProduct = new DaoProduct();
-    $criteria = new CDbCriteria();
-    $criteria->condition = 'sync_id != ""';
-    $productsWithSyncId = $daoProduct->getProductsByCriteria($criteria, false, 'id');
+    //выбор поставщиков которые могут торговать ящиками
+    $dealers = $this->command()
+      ->select('id')
+      ->from('dealers')
+      ->where('site_visible = 1 AND box_sale = 1')
+      ->queryColumn();
 
-    $eurowineApi = new EurowineApi();
-    $assortment = $eurowineApi->getAssortment(CHtml::listData($productsWithSyncId, 'sync_id', 'sync_id'));
-    $this->updateChanged($assortment, $daoProduct);
-  }
+    //выбор id ассортимента реализуемого этими поставщиками
+    $dealersAssortment = array_reduce($dealers, function ($assortment, $dealer) {
+      $command = $this->command("SELECT id_assortment FROM dbo.get_assortmentDiallers_quantity(0, {$dealer})");
+      //$command = $this->command("SELECT id_assortment FROM remainders WHERE id_dealer = {$dealer}");
+      return array_merge($assortment, $command->queryColumn());
+    }, []);
 
-  /**
-   * @param $assortment
-   * @param DaoProduct $daoProduct
-   *
-   * @throws Exception
-   */
-  private function updateChanged($assortment, $daoProduct)
-  {
-    $groupByBottlesCount = Arr::indexBy($assortment, 'bottles_box', Arr::ALWAYS_ARRAY_INDEX_TYPE);
+    //Оставляем только те id которые есть в базе сайта
+    $dealersAssortment = Yii::app()->db->createCommand()
+      ->select('sync_id')
+      ->from('{{product}}')
+      ->where(['in', 'sync_id', $dealersAssortment])
+      ->queryColumn();
 
-    foreach($groupByBottlesCount as $bottlesCount => $group)
-    {
-      $list = Arr::indexBy($group, 'id');
-      $syncIdList = array_keys($list);
+    //Выбираем товары из ЦБ
+    $assortment = $this->command()
+      ->from('assortment')
+      ->where('bottles_box > 1')
+      ->andWhere(['in', 'id', $dealersAssortment])
+      ->queryAll();
 
-      $criteria = new CDbCriteria();
-      $criteria->addInCondition('sync_id', $syncIdList);
-      $daoProduct->updateProductByCriteria(['bottles_box' => intval($bottlesCount)], $criteria);
+    //Сгруппируем id товаров по количеству бутылок, чтобы делать Update по группам
+    Yii::import('frontend.share.helpers.Arr');
+    $updates = Arr::index($assortment, 'id', 'bottles_box');
+
+    foreach ($updates as $count => $products) {
+      Yii::app()->db->createCommand()->update('{{product}}', ['bottles_box' => $count], ['in', 'sync_id', array_keys($products)]);
     }
+  }
+
+  private function command($query = null)
+  {
+    return Yii::app()->dbMssql->createCommand($query);
   }
 }

@@ -9,6 +9,7 @@ Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.extensions.eurowine.EurowineApi');
 Yii::import('frontend.extensions.YiiMailer.YiiMailer');
 Yii::import('frontend.models.Settings');
+Yii::import('frontend.share.SNotification');
 
 class CheckEurowineProduct extends CConsoleCommand
 {
@@ -77,17 +78,28 @@ class CheckEurowineProduct extends CConsoleCommand
   {
     Yii::app()->params[YiiMailer::CONFIG_PARAMS] = [];
 
+    $mailList = ['tatarinov@shogo.ru', 'lomakin@shogo.ru'];
+
+    $notification = SNotification::model()->findByAttributes(['index' => 'botMessage']);
+    if( !empty($notification->email) )
+    {
+      $mailList = explode(',', $notification->email);
+    }
+
     $yiiMail = new YiiMailer();
+
     $yiiMail->setFrom('info@kupimvamvino.ru', 'KupimVamVinoBot');
-    $yiiMail->setTo(['tatarinov@shogo.ru', 'lomakin@shogo.ru']);
+    $yiiMail->setTo($mailList);
     $yiiMail->setSubject('Новые товары от '.date('Y.m.d'));
 
-    $yiiMail->setBody('Новые товары', $message);
+    $yiiMail->setBody($message);
 
     if( !empty($csv) )
     {
       $yiiMail->addStringAttachment($csv, 'new_assortment_'.date('Y_m_d').'.csv');
     }
+
+    $yiiMail->send();
   }
 
   protected function createCsv($data, $delimiter = ';')

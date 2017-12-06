@@ -29,10 +29,19 @@ class BProductController extends BController
     ]);
   }
 
-
   public function actionCheckNewProduct()
   {
+    $runner = new CConsoleCommandRunner();
+    $runner->commands = [
+      'checkeurowineproduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct']
+    ];
 
+    ob_start();
+    $runner->run(['yiic', 'checkEurowineProduct']);
+    $result = ob_get_clean();
+
+    Yii::app()->user->setFlash('success', 'Запущена процедура поиска новых товаров. Резцльтат будет выслан на e-mail');
+    $this->redirect($this->getBackUrl());
   }
 
   /**

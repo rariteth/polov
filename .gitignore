@@ -20,6 +20,7 @@
 /protected/config/dcredit.php
 /protected/config/services.php
 /protected/config/db_geo_ip.php
+/protected/config/db_mssql.php
 
 /sitemap*.xml
 

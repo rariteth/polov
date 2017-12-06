@@ -9,6 +9,7 @@
  * @property string $name
  * @property string $url
  * @property string $group
+ * @property string $small_filter
  */
 class Tag extends CActiveRecord
 {
@@ -29,5 +30,10 @@ class Tag extends CActiveRecord
     return array(
       'condition' => $alias.'.visible=1',
     );
+  }
+
+  public function isSmallFilter()
+  {
+    return (int) $this->small_filter === 1;
   }
 }

@@ -21,17 +21,7 @@ $config = array(
 
   'components' => array(
     'db' => require($globalConfig->frontendConfigPath.'/db.php'),
-
-    'dbMssql' => array(
-      'class' => 'system.db.CDbConnection',
-      'connectionString' => 'odbc:MSSQLServer',
-      'driverMap' => array(
-        'odbc' => 'CMssqlSchema'
-      ),
-      'username' => 'imagazin',
-      'password' => 'cEgthrjyytrnjH',
-      'charset' => 'utf8',
-    ),
+    'dbMssql' => require($globalConfig->frontendConfigPath.'/db_mssql.php'),
 
     'log' => array(
       'class' => 'CLogRouter',

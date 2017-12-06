@@ -9,10 +9,12 @@ Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.extensions.eurowine.EurowineApi');
 Yii::import('frontend.extensions.YiiMailer.YiiMailer');
 Yii::import('frontend.models.Settings');
+Yii::import('frontend.share.SNotification');
+Yii::import('frontend.share.helpers.Utils');
 
 class CheckEurowineProduct extends CConsoleCommand
 {
-  protected $defaultQuery = "SELECT * FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_assortment NOT IN
+  protected $defaultQuery = "SELECT w.id_assortment, w.id_dealer AS s_storage, w.count_assortment AS res_count FROM dbo.get_assortmentDiallers_quantity (0,0) AS w WHERE id_assortment NOT IN
       (SELECT id_assortment FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_dealer > 1) AND id_assortment NOT IN (11879,11895,11899,11902,11903) AND id_assortment NOT BETWEEN 11915 and 11925";
 
   public function actionIndex()
@@ -22,6 +24,7 @@ class CheckEurowineProduct extends CConsoleCommand
 
   protected function startChecking()
   {
+    Utils::longLife(10);
     try
     {
       list($csv, $newAssortmentData) = $this->getData();
@@ -77,17 +80,28 @@ class CheckEurowineProduct extends CConsoleCommand
   {
     Yii::app()->params[YiiMailer::CONFIG_PARAMS] = [];
 
+    $mailList = ['tatarinov@shogo.ru', 'lomakin@shogo.ru'];
+
+    $notification = SNotification::model()->findByAttributes(['index' => 'botMessage']);
+    if( !empty($notification->email) )
+    {
+      $mailList = explode(',', $notification->email);
+    }
+
     $yiiMail = new YiiMailer();
+
     $yiiMail->setFrom('info@kupimvamvino.ru', 'KupimVamVinoBot');
-    $yiiMail->setTo(['tatarinov@shogo.ru', 'lomakin@shogo.ru']);
+    $yiiMail->setTo($mailList);
     $yiiMail->setSubject('Новые товары от '.date('Y.m.d'));
 
-    $yiiMail->setBody('Новые товары', $message);
+    $yiiMail->setBody($message);
 
     if( !empty($csv) )
     {
       $yiiMail->addStringAttachment($csv, 'new_assortment_'.date('Y_m_d').'.csv');
     }
+
+    $yiiMail->send();
   }
 
   protected function createCsv($data, $delimiter = ';')

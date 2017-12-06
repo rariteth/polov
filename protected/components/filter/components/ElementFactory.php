@@ -33,7 +33,9 @@ class ElementFactory
 
   const TYPE_GET = 'get';
 
-  public function createFilter($filerKey, $type, $counterType)
+  public $elementDataList;
+
+  public function createFilter($filterKey, $type, $counterType)
   {
     if( !in_array($type, [self::TYPE_URL, self::TYPE_SESSION, self::TYPE_GET]) )
       throw new RuntimeException('Не известный тип фильтра '.$type);
@@ -56,14 +58,14 @@ class ElementFactory
         break;
     }
 
-    $filter = $this->getFilter($filerKey, $storage, $this->createCounter($counterType));
+    $filter = $this->getFilter($filterKey, $storage, $this->createCounter($counterType));
 
     return $filter;
   }
 
-  public function getFilter($filerKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  public function getFilter($filterKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
   {
-    $filter = new Filter($filerKey, $stateStorage, $filterCounter);
+    $filter = new Filter($filterKey, $stateStorage, $filterCounter);
 
     $elementList = $this->getElementDataList();
     $this->getExtendedData($elementList);
@@ -91,6 +93,11 @@ class ElementFactory
     }
 
     return $filter;
+  }
+
+  public function setElementDataList($elementDataList)
+  {
+    $this->elementDataList = Arr::indexBy($elementDataList, 'id');
   }
 
   protected function createElement($elementData)
@@ -274,12 +281,17 @@ class ElementFactory
 
   protected function getElementDataList()
   {
-    $facetDao = new DaoFacet();
-    $criteria = new CDbCriteria();
-    $criteria->compare('visible', 1);
-    $criteria->order = 'position';
+    if( is_null($this->elementDataList) )
+    {
+      $facetDao = new DaoFacet();
+      $criteria = new CDbCriteria();
+      $criteria->compare('visible', 1);
+      $criteria->order = 'position';
 
-    return Arr::indexBy($facetDao->getParametersByCriteria($criteria), 'id');
+      $this->elementDataList = Arr::indexBy($facetDao->getParametersByCriteria($criteria), 'id');
+    }
+
+    return $this->elementDataList;
   }
 
   protected function createCounter($counterType)

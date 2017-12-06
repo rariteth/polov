@@ -10,10 +10,11 @@ Yii::import('frontend.extensions.eurowine.EurowineApi');
 Yii::import('frontend.extensions.YiiMailer.YiiMailer');
 Yii::import('frontend.models.Settings');
 Yii::import('frontend.share.SNotification');
+Yii::import('frontend.share.helpers.Utils');
 
 class CheckEurowineProduct extends CConsoleCommand
 {
-  protected $defaultQuery = "SELECT * FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_assortment NOT IN
+  protected $defaultQuery = "SELECT w.id_assortment, w.id_dealer AS s_storage, w.count_assortment AS res_count FROM dbo.get_assortmentDiallers_quantity (0,0) AS w WHERE id_assortment NOT IN
       (SELECT id_assortment FROM dbo.get_assortmentDiallers_quantity (0,0) WHERE id_dealer > 1) AND id_assortment NOT IN (11879,11895,11899,11902,11903) AND id_assortment NOT BETWEEN 11915 and 11925";
 
   public function actionIndex()
@@ -23,6 +24,7 @@ class CheckEurowineProduct extends CConsoleCommand
 
   protected function startChecking()
   {
+    Utils::longLife(10);
     try
     {
       list($csv, $newAssortmentData) = $this->getData();

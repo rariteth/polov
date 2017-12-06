@@ -29,6 +29,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php //echo $form->checkBoxRow($model, 'selection_visible');?>
 
+    <?php echo $form->checkBoxRow($model, 'small_filter');?>
+
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
     <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>

@@ -17,10 +17,20 @@ class FilterComponent extends CApplicationComponent
 
   public $type = 'url';
 
-  public function createFilter($filerKey)
+  public function createFilter($filterKey)
   {
     $elementFactory = new ElementFactory();
-    $filter = $elementFactory->createFilter($filerKey, $this->type, $this->counterType);
+    $filter = $elementFactory->createFilter($filterKey, $this->type, $this->counterType);
+    $filter->sortElements();
+
+    return $filter;
+  }
+
+  public function createFilterForElementDataList($filterKey, $elementDataList)
+  {
+    $elementFactory = new ElementFactory();
+    $elementFactory->setElementDataList($elementDataList);
+    $filter = $elementFactory->createFilter($filterKey, $this->type, $this->counterType);
     $filter->sortElements();
 
     return $filter;

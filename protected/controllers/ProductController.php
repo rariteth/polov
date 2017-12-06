@@ -144,6 +144,9 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);
 
+    if($model->isSmallFilter())
+      $this->setTagFilters();
+
     $this->renderPage(array($model), $criteria);
   }
 

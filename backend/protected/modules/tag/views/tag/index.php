@@ -14,6 +14,7 @@
       array('name' => 'group', 'filter' => TagModule::$tagGroupList),
       array('class' => 'JToggleColumn', 'name' => 'catalog_visible'),
       array('class' => 'JToggleColumn', 'name' => 'selection_visible'),
+      array('class' => 'JToggleColumn', 'name' => 'small_filter'),
       array('class' => 'JToggleColumn', 'name' => 'visible'),
       array('class' => 'BButtonColumn'),
     ),

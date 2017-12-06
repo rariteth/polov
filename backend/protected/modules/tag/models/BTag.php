@@ -13,6 +13,7 @@
  * @property string $name
  * @property string $url
  * @property string $group
+ * @property string $small_filter
  * @mixin TagFromFilterBehavior
  */
 class BTag extends BActiveRecord
@@ -31,7 +32,7 @@ class BTag extends BActiveRecord
       array('name, url', 'unique'),
       array('name, group, url', 'required'),
       array('name, group, url', 'length', 'max' => 255),
-      array('visible, catalog_visible, selection_visible', 'numerical', 'integerOnly' => true),
+      array('visible, catalog_visible, selection_visible, small_filter', 'numerical', 'integerOnly' => true),
       array('id, name, group', 'safe', 'on' => 'search'),
     );
   }
@@ -43,6 +44,7 @@ class BTag extends BActiveRecord
       'group' => 'Группа',
       'catalog_visible' => 'Отображать в каталоге',
       'selection_visible' => 'Отображать в подборе',
+      'small_filter' => 'Упрощенный фильтр'
     ));
   }
 

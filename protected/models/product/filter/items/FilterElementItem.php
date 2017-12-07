@@ -120,6 +120,11 @@ class FilterElementItem extends CComponent
     return false;
   }
 
+  public function isNoIndex()
+  {
+    return $this->isSelected() || ($this->parent->id == 'amount_main' && $this->label == 'Да');
+  }
+
   public function isDisabled()
   {
     return isset($this->parent->disabled[$this->id]);

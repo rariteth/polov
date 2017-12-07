@@ -19,17 +19,17 @@
       $this->renderPartial('filter/_filter_price', array('element' => $filter->getElementByKey('price_slider', false), 'counter' => $counter) );
     } ?>
     <?php foreach($element->getItems() as $item) { ?>
-      <?php echo $item->isSelected() ? '<!--noindex-->' : '' ?>
+      <?php echo $item->isNoIndex() ? '<!--noindex-->' : '' ?>
       <div class="checkbox-item<?php if ($item->isSelected()) echo ' is-checked' ?><?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
         <?php
           if( $item->isSelected() )
             $item->renderRemoveButton('{labelTitle}', ['class' => 'checkbox js-checkbox is-checked', 'rel' => 'nofollow']);
           else
-            $item->render('{labelTitle}', [], ['class' => 'checkbox js-checkbox'], '');
+            $item->render('{labelTitle}', [], array_merge(['class' => 'checkbox js-checkbox'], $item->isNoIndex() ? ['rel' => 'nofollow'] : []), '');
           echo '&nbsp;<span class="text-right">('.$item->getAmount().')</span>'
         ?>
       </div>
-      <?php echo $item->isSelected() ? '<!--/noindex-->' : '' ?>
+      <?php echo $item->isNoIndex() ? '<!--/noindex-->' : '' ?>
     <?php } ?>
     <?php if ( $element->isShowPopular() ) {?>
       <div class="checkbox-item long-list-toggler js-toggle-long-list"><span class="collapsed-text">Еще</span><span class="expanded-text">Свернуть</span></div>

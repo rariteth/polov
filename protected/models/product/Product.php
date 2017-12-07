@@ -288,7 +288,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public function isBoxPayable()
   {
-    return $this->bottles_box > 1;
+    return empty($this->getPriceOld()) && $this->bottles_box > 1;
   }
 
   public function getBoxPrice()

@@ -18,7 +18,14 @@ class FilterHttpRequest extends CHttpRequest
 {
   public $filterKey = 'f';
 
+  /**
+   * @var bool Если есть alias, то на него будет производится редирект
+   */
+  public $autoRedirectToAlias = false;
+
   protected $_requestUri;
+
+  protected $rawRequestUri;
 
   /**
    * @var UrlFilterCoder
@@ -31,6 +38,7 @@ class FilterHttpRequest extends CHttpRequest
   {
     $this->urlCoder = new UrlFilterCoderWithAlias();
     $this->replaceFilterData();
+    $this->redirectToAlias();
     parent::init();
   }
 
@@ -63,10 +71,35 @@ class FilterHttpRequest extends CHttpRequest
     return $this->urlParams;
   }
 
+  public function getRawRequestUri()
+  {
+    return $this->rawRequestUri;
+  }
+
+  private function redirectToAlias()
+  {
+    if( !$this->autoRedirectToAlias )
+      return;
+
+    Yii::app()->attachEventHandler('onBeforeControllerAction', function(CEvent $applicationEvent) {
+
+      Yii::app()->controller->attachEventHandler('onBeforeRender', function(CEvent $controllerEvent) {
+
+        $filterUrl = $this->getCurrentFilterUrl();
+        $rawUrl = $this->getRawRequestUri();
+        if( $rawUrl != $filterUrl )
+          $this->redirect($filterUrl);
+
+      });
+
+    });
+  }
+
   private function replaceFilterData()
   {
     list($uri, $filterParams) = $this->urlCoder->decode($this->getRequestUri(), $this->filterKey);
 
+    $this->rawRequestUri = $this->_requestUri;
     $this->_requestUri = $uri;
     $this->urlParams = $filterParams;
   }

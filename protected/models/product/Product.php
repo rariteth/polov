@@ -288,10 +288,10 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public function isBoxPayable()
   {
-    return false && $this->bottles_box > 1;
+    return $this->bottles_box > 1;
   }
 
-  public function getBoxPrice(callable $discount = null)
+  public function getBoxPrice()
   {
     if(!$this->isBoxPayable())
       throw new DomainException('Данный товар не продаётся ящиками.');

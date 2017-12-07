@@ -196,7 +196,8 @@ return array_merge_recursive(array(
     ),
 
     'request' => [
-      'class' => 'frontend.components.filter.FilterHttpRequest'
+      'class' => 'frontend.components.filter.FilterHttpRequest',
+      'autoRedirectToAlias' => true
     ],
 
     'response' => [

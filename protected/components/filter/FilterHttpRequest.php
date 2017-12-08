@@ -83,6 +83,11 @@ class FilterHttpRequest extends CHttpRequest
 
     Yii::app()->attachEventHandler('onBeforeControllerAction', function(CEvent $applicationEvent) {
 
+      if( Yii::app()->controller->id !== "product")
+      {
+        return;
+      }
+
       Yii::app()->controller->attachEventHandler('onBeforeRender', function(CEvent $controllerEvent) {
 
         $filterUrl = $this->getCurrentFilterUrl();

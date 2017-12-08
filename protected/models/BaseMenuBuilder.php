@@ -63,12 +63,17 @@ class BaseMenuBuilder
 
     $menu = [];
 
-    $urlMenuList = UrlMenu::model()->findAllByAttributes(['visible' => 1]);
+    $criteria = new CDbCriteria();
+    $criteria->compare('visible', 1);
+    $criteria->order = 'regular_expression ASC';
+
+    $urlMenuList = UrlMenu::model()->findAll($criteria);
     foreach($urlMenuList as $urlMenu)
     {
       if( Utils::urlCompare($url, $urlMenu->pattern, $urlMenu->regular_expression) )
       {
         $menu = $urlMenu->createMenu();
+        break;
       }
     }
 

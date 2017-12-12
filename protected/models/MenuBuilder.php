@@ -24,7 +24,7 @@ class MenuBuilder extends BaseMenuBuilder
     $menu[] = [
       'label' => 'Акции',
       'position' => '100500',
-      'url' => ['product/tag', 'tag' => 'novogodnee_predlozhenie'],
+      'url' => ['product/tag', 'url' => 'novogodnee_predlozhenie'],
     ];
 
     $this->setCache($cacheKey, $menu);

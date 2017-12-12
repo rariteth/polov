@@ -93,7 +93,7 @@ class FilterHttpRequest extends CHttpRequest
         $filterUrl = $this->getCurrentFilterUrl();
         $rawUrl = $this->getRawRequestUri();
         if( $rawUrl != $filterUrl )
-          $this->redirect($filterUrl);
+          $this->redirect($filterUrl, true, 301);
 
       });
 

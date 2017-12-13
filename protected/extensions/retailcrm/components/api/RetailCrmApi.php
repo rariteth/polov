@@ -113,11 +113,24 @@ class RetailCrmApi
     {
       $result = $this->client->storeInventoriesUpload($offers);
       $this->logger->log('Данных для записи в retailCrm '.count($offers), true);
-      $this->logger->log('Ответ от storeInventoriesUpload: '.print_r($result, true), true);
+      $resultText = print_r($result, true);
+
+      if( strpos($resultText, "error") !== false )
+      {
+        $this->logger->error('Ответ от storeInventoriesUpload: '.$resultText, true);
+      }
+      else if( strpos($resultText, "notFound") !== false || strpos($resultText, "warning") !== false)
+      {
+        $this->logger->warning('Ответ от storeInventoriesUpload: '.$resultText, true);
+      }
+      else
+      {
+        $this->logger->log('Ответ от storeInventoriesUpload: '.$resultText, true);
+      }
     }
     catch(CException $e)
     {
-      $this->logger->error('Ошибка данных ослтатков в RetailCrm. '.$e->getMessage());
+      $this->logger->error('Ошибка в данных об остатках в RetailCrm. '.$e->getMessage());
     }
   }
 

@@ -115,6 +115,10 @@ class ProcessData
         if( $info['site_visible'] != "1" )
           continue;
 
+        if( $count < 0 )
+          continue;
+
+
         $providersInfo[$providerId] = $info['name'];
 
         if( !empty($info['delivery_day']) )
@@ -145,7 +149,6 @@ class ProcessData
       $newData['margin'] = $minMargin;
 
     $newData['provider_info'] = $providersInfoString;
-
     $newData['amount_main'] = (int)$mainAmount;
     $newData['amount_other'] = (int)$otherAmount;
 

@@ -28,6 +28,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'condition_type', BSimilarItem::$CONDITION_TYPES, ['class' => 'span3']); ?>
 
+  <?php echo $form->radioButtonListRow($model, 'value_type', ['OR' => 'ИЛИ', 'AND' => 'И']); ?>
+
   <?php //echo $form->textFieldRow($model, 'value'); ?>
 
   <?php echo $this->widget('RelatedItemsWidget', [

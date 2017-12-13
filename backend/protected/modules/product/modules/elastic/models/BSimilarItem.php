@@ -25,6 +25,7 @@ class BSimilarItem extends SimilarItem
       ['name', 'length', 'max' => 255],
       //['value', 'length', 'max' => 255],
       ['boost, visible', 'numerical'],
+      ['value_type', 'length', 'max' => 3],
       ['data_type', 'default', 'value' => 'integer'],
       ['eval_code', 'checkEvalCode']
     ];
@@ -40,7 +41,8 @@ class BSimilarItem extends SimilarItem
   public function attributeLabels()
   {
     return array_merge(parent::attributeLabels(), [
-      'value' => 'Значение'
+      'value' => 'Значение',
+      'value_type' => 'Объединять значение по'
     ]);
   }
 

@@ -111,10 +111,22 @@ class ElasticSearchSimilarProduct
       $replacingValue = $item['value'];
       if( Utils::isJson($replacingValue) )
       {
+        $valueList = [];
         foreach(json_decode($replacingValue, true) as $jsonItem)
         {
-          $replacingValue = $jsonItem['value'];
-          $this->fillQueryItem($query, $item, $product, $replacingValue, $boost, $conditionType, $field);
+          $valueList[] = $jsonItem['value'];
+        }
+
+        if( $item['value_type'] === "AND" )
+        {
+          foreach($valueList as $value)
+          {
+            $this->fillQueryItem($query, $item, $product, $value, $boost, $conditionType, $field);
+          }
+        }
+        else if( $item['value_type'] === "OR" )
+        {
+          $this->fillQueryItem($query, $item, $product, $valueList, $boost, $conditionType, $field);
         }
       }
       else

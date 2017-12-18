@@ -203,6 +203,10 @@ class ProductDocumentIterator extends ProductSqlIterator
         {
           $evalValue = '"'.strtr($value, ['"' => '\"']) .'"';
         }
+        else
+        {
+          $evalValue = $value;
+        }
 
         $value = eval("\$value=".$evalValue.";".$fieldData['eval_code']);
       }

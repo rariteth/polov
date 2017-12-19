@@ -28,18 +28,20 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'condition_type', BSimilarItem::$CONDITION_TYPES, ['class' => 'span3']); ?>
 
-  <?php echo $form->radioButtonListRow($model, 'value_type', ['OR' => 'ИЛИ', 'AND' => 'И']); ?>
+  <?php if( $this->isUpdate() ) {?>
+    <?php echo $form->radioButtonListRow($model, 'value_type', ['OR' => 'ИЛИ', 'AND' => 'И']); ?>
 
-  <?php //echo $form->textFieldRow($model, 'value'); ?>
+    <?php //echo $form->textFieldRow($model, 'value'); ?>
 
-  <?php echo $this->widget('RelatedItemsWidget', [
-    'model' => $model,
-    'relation' => 'value',
-    'className' => 'FilterData',
-    'attributes' => [
-      'value' => ['class' => 'span3'],
-    ]
-  ], true);?>
+    <?php echo $this->widget('RelatedItemsWidget', [
+      'model' => $model,
+      'relation' => 'value',
+      'className' => 'FilterData',
+      'attributes' => [
+        'value' => ['class' => 'span3'],
+      ]
+    ], true);?>
+  <?php }?>
 
   <?php echo $form->textAreaRow($model, 'eval_code', ['class' => 'span2', 'hint' => 'Пример: return $value > 10 ? 0 : 1;']); ?>
 

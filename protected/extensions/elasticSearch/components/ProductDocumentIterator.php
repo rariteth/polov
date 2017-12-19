@@ -205,13 +205,24 @@ class ProductDocumentIterator extends ProductSqlIterator
         }
         else
         {
-          $evalValue = $value;
+          $evalValue = $value === "" ? "null" : $value;
         }
 
-        $value = eval("\$value=".$evalValue.";".$fieldData['eval_code']);
+        $value = @eval("\$value=".$evalValue.";".$fieldData['eval_code']);
       }
-      catch(\Exception $e)
+      catch(\ParseError $e)
       {
+        restore_error_handler();
+        $value = null;
+      }
+      catch(\Error $e)
+      {
+        restore_error_handler();
+        $value = null;
+      }
+      catch(\CException $e)
+      {
+        restore_error_handler();
         $value = null;
       }
     }

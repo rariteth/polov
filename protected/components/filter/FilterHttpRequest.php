@@ -89,12 +89,14 @@ class FilterHttpRequest extends CHttpRequest
       }
 
       Yii::app()->controller->attachEventHandler('onBeforeRender', function(CEvent $controllerEvent) {
-
         $filterUrl = $this->getCurrentFilterUrl();
-        $rawUrl = $this->getRawRequestUri();
-        if( $rawUrl != $filterUrl )
-          $this->redirect($filterUrl, true, 301);
+        $page = Arr::get(Yii::app()->controller->getActionParams(false), 'page');
+        $rawUrlWithoutPagination = preg_replace('/(.*)\/'.$page.'\/$/', '$1/', $this->getRawRequestUri());
 
+        if( $rawUrlWithoutPagination != $filterUrl )
+        {
+          $this->redirect($filterUrl, true, 301);
+        }
       });
 
     });

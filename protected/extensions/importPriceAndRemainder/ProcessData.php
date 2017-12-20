@@ -101,24 +101,24 @@ class ProcessData
     return false;
   }
 
-  protected function setAvailableData(&$newData, $remainders, $providers)
+  protected function getRemaindersDataRemainders($remainders, $providers)
   {
-    $amount = [
-      'main' => null,
-      'other' => null,
-    ];
-
+    $mainAmount = null;
+    $otherAmount = null;
     $minMargin = null;
     $providersInfo = [];
+
     foreach($remainders as $providerId => $count)
     {
-      if( $providerId == WineHelper::MAIN_WAREHOUSE_ID )
-        $amount['main'] += $count;
-      else
-        $amount['other'] += $count;
-
       if( $info = Arr::get($providers, $providerId) )
       {
+        if( $info['site_visible'] != "1" )
+          continue;
+
+        if( $count < 0 )
+          continue;
+
+
         $providersInfo[$providerId] = $info['name'];
 
         if( !empty($info['delivery_day']) )
@@ -128,32 +128,41 @@ class ProcessData
           $minMargin = $info['criterion'];
         else
           $minMargin = min($minMargin, $info['criterion']);
+
+        if( $providerId == WineHelper::MAIN_WAREHOUSE_ID )
+          $mainAmount += $count;
+        else
+          $otherAmount += $count;
       }
     }
+
+    $providersInfoString = implode(', ', $providersInfo);
+
+    return [$mainAmount, $otherAmount, $minMargin, $providersInfoString];
+  }
+
+  protected function setAvailableData(&$newData, $remainders, $providers)
+  {
+    list($mainAmount, $otherAmount, $minMargin, $providersInfoString) = $this->getRemaindersDataRemainders($remainders, $providers);
 
     if( !is_null($minMargin) )
       $newData['margin'] = $minMargin;
 
-    $newData['provider_info'] = implode(', ', $providersInfo);
+    $newData['provider_info'] = $providersInfoString;
+    $newData['amount_main'] = (int)$mainAmount;
+    $newData['amount_other'] = (int)$otherAmount;
 
-    $newData['amount_main'] = (int)$amount['main'];
-    $newData['amount_other'] = (int)$amount['other'];
-
-    if( $amount['main'] > 0 )
+    if( $mainAmount > 0 )
       $newData['dump'] = ProductDump::AVAILABLE;
-    elseif( $amount['other'] !== null )
+    elseif( $otherAmount !== null )
       $newData['dump'] = ProductDump::AVAILABLE_ORDER;
     else
       $newData['dump'] = ProductDump::NOT_AVAILABLE;
 
-    if( is_null($amount['other']) )
+    if( is_null($otherAmount) )
       $newData['available_for_order'] = 0;
     else
       $newData['available_for_order'] = 1;
-
-    $newData['provider_info'] = implode(', ', $providersInfo);
-
-    $newData['provider_info'] = implode(', ', $providersInfo);
   }
 
   protected function createRetailCrmOffer($newData, $productRemainder)

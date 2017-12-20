@@ -11,13 +11,23 @@ class BSimilarItem extends SimilarItem
 {
   use BackendActiveRecordTrait;
 
+  public function behaviors()
+  {
+    return CMap::mergeArray(parent::behaviors(), [
+      'jsonFieldBehavior' => ['class' => 'frontend.extensions.set.JsonFieldBehavior', 'field' => 'value'
+      ]]);
+  }
+
   public function rules()
   {
     return [
       ['parent, parameter, field_type, data_type, condition_type', 'required'],
-      ['name, value', 'length', 'max' => 255],
+      ['name', 'length', 'max' => 255],
+      //['value', 'length', 'max' => 255],
       ['boost, visible', 'numerical'],
-      ['data_type', 'default', 'value' => 'integer']
+      ['value_type', 'length', 'max' => 3],
+      ['data_type', 'default', 'value' => 'integer'],
+      ['eval_code', 'checkEvalCode']
     ];
   }
 
@@ -31,12 +41,32 @@ class BSimilarItem extends SimilarItem
   public function attributeLabels()
   {
     return array_merge(parent::attributeLabels(), [
-      'value' => 'Значение'
+      'value' => 'Значение',
+      'value_type' => 'Объединять значение по'
     ]);
   }
 
   protected function getSearchParams()
   {
     return ['pagination' => false];
+  }
+
+  public function checkEvalCode()
+  {
+    if( !empty($this->eval_code) )
+    {
+      try
+      {
+        $result = eval("\$value=1;".$this->eval_code);
+        if( $result === null )
+          $this->addError('eval_code', 'Поле должно содежать return');
+      }
+      catch(Exception $e)
+      {
+        $this->addError('eval_code', $e->getMessage());
+      }
+    }
+
+    return true;
   }
 }

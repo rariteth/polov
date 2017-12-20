@@ -19,12 +19,22 @@ class JsonFieldBehavior extends SActiveRecordBehavior
 
     if( $data = json_decode($this->owner->{$this->field}, true) )
     {
-      foreach($data as $key => $item)
+      if( !is_array($data) )
       {
         $filterDataModel = new FilterData();
-        $filterDataModel->setParameters($item);
-        $filterDataModel->primaryKey = $key;
+        $filterDataModel->setParameters($data);
+        $filterDataModel->primaryKey = $this->field;
         $list[] = $filterDataModel;
+      }
+      else
+      {
+        foreach($data as $key => $item)
+        {
+          $filterDataModel = new FilterData();
+          $filterDataModel->setParameters($item);
+          $filterDataModel->primaryKey = $key;
+          $list[] = $filterDataModel;
+        }
       }
     }
 

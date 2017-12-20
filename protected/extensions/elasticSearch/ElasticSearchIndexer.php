@@ -117,7 +117,11 @@ class ElasticSearchIndexer
       $properties[$item['parameter']]['type'] = empty($item['data_type']) ? 'integer' : $item['data_type'];
 
       if( $item['data_type'] === "string" )
-        $properties[$item['parameter']]['fielddata'] = true;
+      {
+        //$properties[$item['parameter']]['fielddata'] = true;
+        $properties[$item['parameter']]['index'] = "not_analyzed";
+        $properties[$item['parameter']]['type'] = "keyword";
+      }
     }
 
     $result = $this->client->putMapping($index, $this->type, $properties);

@@ -7,11 +7,12 @@
  */
 namespace argilla\elasticSearch;
 
-use Yii, SimilarItem, Product, DaoParameter, CDbCriteria, PriceHelper, Arr;
+use Yii, SimilarItem, Product, DaoParameter, CDbCriteria, PriceHelper, Arr, Utils;
 
 Yii::import('backend.modules.product.modules.elastic.models.Similar');
 Yii::import('backend.modules.product.modules.elastic.models.SimilarItem');
 Yii::import('frontend.share.components.dao.DaoParameter');
+Yii::import('frontend.share.helper.Utils');
 
 class ElasticSearchSimilarProduct
 {
@@ -46,7 +47,8 @@ class ElasticSearchSimilarProduct
       $attributes[$item['parameter']] = [
         'field_type' => $item['field_type'],
         'data_type' => $item['data_type'],
-        'parameter' => $item['parameter']
+        'parameter' => $item['parameter'],
+        'eval_code' => $item['eval_code']
       ];
     }
 
@@ -105,45 +107,74 @@ class ElasticSearchSimilarProduct
       $conditionType = $item['condition_type'];
       $field = $item['parameter'];
       $boost = floatval($item['boost']);
+
       $replacingValue = $item['value'];
-      switch($item['field_type'])
+      if( Utils::isJson($replacingValue) )
       {
-        case 'assignment':
-          if( isset($product->assignment) )
+        $valueList = [];
+        foreach(json_decode($replacingValue, true) as $jsonItem)
+        {
+          $valueList[] = $jsonItem['value'];
+        }
+
+        if( $item['value_type'] === "AND" )
+        {
+          foreach($valueList as $value)
           {
-            $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->assignment->{$field};
+            $this->fillQueryItem($query, $item, $product, $value, $boost, $conditionType, $field);
+          }
+        }
+        else if( $item['value_type'] === "OR" )
+        {
+          $this->fillQueryItem($query, $item, $product, $valueList, $boost, $conditionType, $field);
+        }
+      }
+      else
+      {
+        $this->fillQueryItem($query, $item, $product, $replacingValue, $boost, $conditionType, $field);
+      }
+    }
+  }
+
+  private function fillQueryItem(&$query, $item, Product $product, $replacingValue, $boost, $conditionType, $field)
+  {
+    switch($item['field_type'])
+    {
+      case 'assignment':
+        if( isset($product->assignment) )
+        {
+          $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->assignment->{$field};
+          $this->setCondition($query, $field, $value, $boost, $conditionType);
+        }
+        break;
+
+      case 'product':
+        if( isset($product->{$field}) )
+        {
+          if( $field == 'price' )
+          {
+            $price = $product->getPrice();
+            $percent = PriceHelper::calcPercent($price, 15);
+            $this->setRange($query, $field, intval($price - $percent), intval($price + $percent), $boost);
+          }
+          else
+          {
+            $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->{$field};
             $this->setCondition($query, $field, $value, $boost, $conditionType);
           }
-          break;
+        }
+        break;
 
-        case 'product':
-          if( isset($product->{$field}) )
+      case 'parameter':
+        if( isset($variantList[$field]) )
+        {
+          foreach($variantList[$field] as $value)
           {
-            if( $field == 'price' )
-            {
-              $price = $product->getPrice();
-              $percent = PriceHelper::calcPercent($price, 15);
-              $this->setRange($query, $field, intval($price - $percent), intval($price + $percent), $boost);
-            }
-            else
-            {
-              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $product->{$field};
-              $this->setCondition($query, $field, $value, $boost, $conditionType);
-            }
+            $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $value;
+            $this->setCondition($query, $field, $value, $boost, $conditionType);
           }
-          break;
-
-        case 'parameter':
-          if( isset($variantList[$field]) )
-          {
-            foreach($variantList[$field] as $value)
-            {
-              $value = $this->isNotEmptyValue($replacingValue) ? $replacingValue : $value;
-              $this->setCondition($query, $field, $value, $boost, $conditionType);
-            }
-          }
-          break;
-      }
+        }
+        break;
     }
   }
 

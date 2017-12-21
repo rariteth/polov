@@ -42,7 +42,8 @@ class ProcessData
       // #45821 > $newData['price_old'] = $priceData['price_old'];
     }
 
-    $productRemainder = Arr::get($remainders, $product['sync_id'], []);
+    $productRemainder = Arr::get($remainders, $product['id'], []);
+
     $this->setAvailableData($newData, $productRemainder, $providers);
 
     $changed = $this->isChanged($oldData, $newData);

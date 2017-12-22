@@ -42,7 +42,7 @@ trait PriceTraitWithSetDiscount
   {
     $priceOld = round(floatval($this->getAttribute('price_old')));
     $price = $this->getPrice();
-    return (($priceOld - $price) / $price * 100) >= 5 ? $priceOld : 0;
+    return (int)(($priceOld - $price) / $price * 100) >= 5 ? $priceOld : 0;
   }
 
   /**

@@ -14,7 +14,7 @@
   </div>
  <?php }?>
 
-<?php if( $model instanceof FActiveRecord && $this->isFirstPage() && ($text = $this->getModelText($model)) || ($text = $this->getText()) ) { ?>
+<?php if( $model instanceof FActiveRecord && $this->isFirstPage() && (($text = $this->getModelText($model)) || ($text = $this->getText())) ) { ?>
   <div class="text-container vitrine-text"><?php echo $text?></div>
 <?php } ?>
 

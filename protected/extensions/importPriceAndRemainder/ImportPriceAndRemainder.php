@@ -34,8 +34,8 @@ class ImportPriceAndRemainder
       if( empty($data) )
         return;
 
-      //$retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
-      //$retailCrmApi->updateRemainders($data);
+      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
+      $retailCrmApi->updateRemainders($data);
     });
 
     $this->daoProduct = new DaoProduct();

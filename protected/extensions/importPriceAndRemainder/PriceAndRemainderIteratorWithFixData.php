@@ -37,7 +37,10 @@ class PriceAndRemainderIteratorWithFixData extends PriceAndRemainderIterator
 
     foreach($this->remainders as $productId => $remainder)
     {
-      $newRemainders[$productId] = $remainder;
+      foreach($remainder as $warehouseId => $amount)
+      {
+        $newRemainders[$productId][$warehouseId] = $amount;
+      }
     }
 
     $this->remainders = $newRemainders;

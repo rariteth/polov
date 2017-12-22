@@ -172,7 +172,15 @@ class ProcessData
       return null;
 
     $offer = new RertailCrmStoreOffer();
-    $offer->setXmlId($newData['sync_id']);
+
+    if( !empty($newData['sync_id']) )
+    {
+      $offer->setXmlId($newData['sync_id']);
+    }
+    else
+    {
+      $offer->setExternalId($newData['id']);
+    }
 
     $store = new RertailCrmStoreRemainder();
     $store->setAvailable($newData['amount_main']);

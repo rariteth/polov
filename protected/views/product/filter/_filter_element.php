@@ -23,10 +23,9 @@
       <div class="checkbox-item<?php if ($item->isSelected()) echo ' is-checked' ?><?php echo $item->isPopular() ? ' popular' : ''?>" data-order="<?php echo $item->getPopularPosition()?>">
         <?php
           if( $item->isSelected() )
-            $item->renderRemoveButton('{labelTitle}', ['class' => 'checkbox js-checkbox is-checked', 'rel' => 'nofollow']);
+            $item->renderRemoveButton('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', ['class' => 'checkbox js-checkbox is-checked', 'rel' => 'nofollow']);
           else
-            $item->render('{labelTitle}', [], array_merge(['class' => 'checkbox js-checkbox'], $item->isNoIndex() ? ['rel' => 'nofollow'] : []), '');
-          echo '&nbsp;<span class="text-right">('.$item->getAmount().')</span>'
+            $item->render('{labelTitle}&nbsp;<span class="text-right">({amount})</span>', [], array_merge(['class' => 'checkbox js-checkbox'], $item->isNoIndex() ? ['rel' => 'nofollow'] : []), '');
         ?>
       </div>
       <?php echo $item->isNoIndex() ? '<!--/noindex-->' : '' ?>

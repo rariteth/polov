@@ -9,6 +9,7 @@ Yii::import('frontend.share.components.product.ProductSqlIterator');
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.share.components.dao.DaoAssignment');
 Yii::import('frontend.extensions.importPriceAndRemainder.PriceAndRemainderIterator');
+Yii::import('frontend.extensions.importPriceAndRemainder.PriceAndRemainderIteratorWithFixData');
 
 class ImportPriceAndRemainder
 {
@@ -32,6 +33,7 @@ class ImportPriceAndRemainder
     $this->retailCrmBuffer->setOnFullEventHandler(function($data) {
       if( empty($data) )
         return;
+
       $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
       $retailCrmApi->updateRemainders($data);
     });
@@ -80,7 +82,8 @@ class ImportPriceAndRemainder
     //Исключаем винные сеты refs #43942
     $criteria->addNotInCondition('id', $this->getExceptionIdList());
 
-    $productSqlIterator = new PriceAndRemainderIterator($criteria, DaoProduct::PRODUCT_TABLE, 1000);
+    //$productSqlIterator = new PriceAndRemainderIterator($criteria, DaoProduct::PRODUCT_TABLE, 1000);
+    $productSqlIterator = new PriceAndRemainderIteratorWithFixData($criteria, DaoProduct::PRODUCT_TABLE, 1000);
 
     return $productSqlIterator;
   }

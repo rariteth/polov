@@ -42,7 +42,8 @@ class ProcessData
       // #45821 > $newData['price_old'] = $priceData['price_old'];
     }
 
-    $productRemainder = Arr::get($remainders, $product['sync_id'], []);
+    $productRemainder = Arr::get($remainders, $product['id'], []);
+
     $this->setAvailableData($newData, $productRemainder, $providers);
 
     $changed = $this->isChanged($oldData, $newData);
@@ -171,7 +172,15 @@ class ProcessData
       return null;
 
     $offer = new RertailCrmStoreOffer();
-    $offer->setXmlId($newData['sync_id']);
+
+    if( !empty($newData['sync_id']) )
+    {
+      $offer->setXmlId($newData['sync_id']);
+    }
+    else
+    {
+      $offer->setExternalId($newData['id']);
+    }
 
     $store = new RertailCrmStoreRemainder();
     $store->setAvailable($newData['amount_main']);

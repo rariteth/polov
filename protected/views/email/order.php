@@ -47,6 +47,20 @@
 </div>
 <?php echo Yii::app()->controller->renderPartial('frontend.views.email._order_products', $_data_); ?>
 
+
+
+<div style="padding-top: 25px; padding-bottom: 15px; padding-left: 20px; padding-right: 20px; font-size: 18px; line-height: 1">
+
+  <div>В связи с новогодним ажиотажем и официальными выходными днями у поставщиков до 9 января возможны перебои с отгрузками. Сроки выполнения Ваших заявок могут быть увеличены.</div>
+  <div>Мы продолжаем принимать Ваши заявки и консультировать Вас:</div>
+
+  <div style="padding-top: 10px; text-align: center;"> c 31 декабря по 1 января - нерабочие дни</div>
+  <div style="text-align: center;"> c 2 января по 8 января - с 9:00 до 18:00</div>
+  <div style="text-align: center;"> с 9 января - с 9:00 до 21:00</div>
+
+</div>
+
+
 <div style="text-align: center; padding-top: 25px; padding-bottom: 15px; font-size: 25px; line-height: 1">
   <div style="font-size: 30px; font-weight: bold; line-height: 1.1">Большое спасибо за покупку!</div>
   <div>По всем вопросам звоните</div>

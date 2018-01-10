@@ -42,6 +42,8 @@ trait PriceTraitWithSetDiscount
   {
     $priceOld = round(floatval($this->getAttribute('price_old')));
     $price = $this->getPrice();
+    if($priceOld < $price || $price == 0)
+      return 0;
     return (int)(($priceOld - $price) / $price * 100) >= 5 ? $priceOld : 0;
   }
 

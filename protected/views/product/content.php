@@ -21,7 +21,9 @@
 
         <div class="filters-border">
           <?php // $this->renderPartial('_menu', $_data_)?>
+          <!--noindex-->
           <?php $this->renderPartial('filter/_filters', $_data_);?>
+          <!--/noindex-->
         </div>
 
         <?php if( $content = $this->getAssignmentContent('catalogLeft', [$this->getCurrentSection()]) ) {?>

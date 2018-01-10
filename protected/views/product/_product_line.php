@@ -22,7 +22,7 @@
     <div class="product--image-wrapper">
       <a href="<?php echo $data->getUrl()?>" class="product--image js-ecommerce-click" data-ecommerce="<?php echo $this->eeCommerce->json('click', [$data, $widget->listName]) ?>">
         <?php if( $image = $data->getImage() ) { ?>
-          <img src="/i/sp.gif" alt="<?php echo CHtml::encode($data->getHeader())?>" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
+          <img src="/i/sp.gif" class="js-animate-image js-lazy-pic" data-src="<?php echo $image->pre?>" />
         <?php } ?>
       </a>
       <?php if( $image = $data->getImage() ) { ?>

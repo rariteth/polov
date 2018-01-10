@@ -93,9 +93,11 @@ abstract class AbstractXmlBuilder extends CComponent
   {
     if( file_exists($this->xmlWriter->getFilePath()) )
     {
+      ob_clean();
       header('Content-Type: application/xml; charset='.$this->charset);
       header('Content-Length: '.filesize($this->xmlWriter->getFilePath()));
       readfile($this->xmlWriter->getFilePath());
+      exit;
     }
   }
 

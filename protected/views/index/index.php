@@ -51,18 +51,6 @@
   <?php }?>
 <?php }?>
 
-<?php echo $this->textBlockRegister('Текст на главной после ротатора', '') ?>
-
-<?php if( $mainFeatureText = $this->textBlock('main_features') ) {?>
-  <section class="shop-features not-small-mobile m35">
-    <div class="wrapper wide">
-      <div class="shop-features-list">
-        <?php echo $mainFeatureText;?>
-      </div>
-    </div>
-  </section>
-<?php }?>
-
 <?php if( !Yii::app()->user->isCallcenterOperator() ) {?>
   <?php if( $this->beginCache('index/showcase', array('duration' => 1070, 'dependency' => CacheDependency::getInstance()->getFilterDependency()))) { ?>
     <?php $this->renderPartial('_showcase_block', $_data_);?>
@@ -70,6 +58,5 @@
 <?php } else {?>
   <?php $this->renderPartial('_showcase_block', $_data_);?>
 <?php }?>
-
 
 <?php echo $this->textBlockRegister('Лучшие подборки на главной', '') ?>

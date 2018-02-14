@@ -112,7 +112,7 @@ class UserManager
     $password = $this->passwordManager->generatePassword($passwordLength);
     $this->setPassword($password, $user->id);
 
-    $this->notificationManager->registrationNewUser($user->login, $userProfile->name, $email, $phone, $password);
+    //TODO: refs #47089 $this->notificationManager->registrationNewUser($user->login, $userProfile->name, $email, $phone, $password);
 
     return $user->id;
   }
@@ -124,7 +124,7 @@ class UserManager
     $restoreCode = md5(mt_rand().$userId);
     $this->userDao->updateUser(['restore_code' => $restoreCode], ['id' => $userId]);
     $restoreUrl = Yii::app()->notification->detectHost().'/user/restore/'.$restoreCode;
-    $this->notificationManager->sendRestoreUrlOnEmail($userData['email'], $userProfileData['name'], $restoreUrl);
+    //TODO: refs #47089 $this->notificationManager->sendRestoreUrlOnEmail($userData['email'], $userProfileData['name'], $restoreUrl);
   }
 
   public function restorePasswordThroughEmail($userId)
@@ -143,7 +143,7 @@ class UserManager
     $userData = $this->getUserData($userId);
     $newPassword = $this->passwordManager->generatePassword(4);
     $this->setPassword($newPassword, $userId);
-    $this->notificationManager->generateNewPasswordForPhone($phone, $userData['login'], $newPassword);
+    //TODO: refs #47089 $this->notificationManager->generateNewPasswordForPhone($phone, $userData['login'], $newPassword);
   }
 
   public function findUserIdByPhone($phone)

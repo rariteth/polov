@@ -29,7 +29,7 @@ class OrderController extends FController
 
   public function actionFirstStep()
   {
-    $this->breadcrumbs = array('Корзина');
+    $this->breadcrumbs = array('Список позиций');
 
     if( Yii::app()->request->isAjaxRequest )
     {
@@ -56,7 +56,7 @@ class OrderController extends FController
     if( $this->basket->isEmpty() )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
-    $this->breadcrumbs = array('Корзина');
+    $this->breadcrumbs = array('Ваши контакты');
 
     $orderForm = $this->processSubmitForm();
 
@@ -79,7 +79,7 @@ class OrderController extends FController
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');
 
-    $this->breadcrumbs = array('Корзина');
+    $this->breadcrumbs = array('Заявка оформлена');
 
     $this->render('third_step', array(
       'orderId' => $orderId,

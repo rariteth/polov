@@ -130,20 +130,6 @@
           </div>
         </div>
 
-        <?php echo $this->textBlock('features_card');?>
-
-        <?php /*
-        <div class="product-card--availability">
-          <a href="#" class="product-card--shop is-avail">
-            м. Ленинский пр-т &mdash; в наличии
-          </a>
-
-          <a href="#" class="product-card--shop not-avail">
-            м. Савеловская &mdash; под заказ
-          </a>
-        </div>
-        */ ?>
-
         <?php $this->renderPartial('one/_volume_list', $_data_);?>
 
         <?php $this->renderPartial('one/_years_list', $_data_);?>

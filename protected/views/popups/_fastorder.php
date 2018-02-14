@@ -34,9 +34,9 @@
       </div>
 
       <div class="fast-order--form">
-        <div class="h3 medium text-center m30">Форма быстрой заявки</div>
+        <div class="h3 medium text-center m30">Требуется консультация</div>
         <div id="<?php echo $fastOrder->successMessageId?>" style="display: none">
-          <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Заказ успешно отправлен')?>
+          <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Мы свяжемся с Вами в ближайшее время.')?>
         </div>
         <?php echo $this->fastOrderForm?>
       </div>

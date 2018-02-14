@@ -12,16 +12,16 @@
     <div class="basket--group js-ecommerce-checkout" data-ecommerce="<?php echo $this->eeCommerce->json('checkout', [$this->basket->collection, 2]) ?>">
       <section class="basket--content">
         <div class="basket--header">
-          <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваша корзина')?></h1>
+          <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваши контакты')?></h1>
 
           <ul class="basket--steps">
             <li>
               <a href="<?php echo $this->createUrl('order/firstStep')?>">
-                Шаг 1: Выбор товара
+                Шаг 1: Список позиций
               </a>
             </li>
             <li class="active">
-              <span>Шаг 2: Оформление заявки</span>
+              <span>Шаг 2: Ваши контакты</span>
             </li>
             <li>
               <span>Заявка оформлена</span>
@@ -35,7 +35,6 @@
             <div class="h3">Личные данные</div>
             <?php foreach(array('name', 'phone', 'email', 'comment') as $element) {?>
                <?php echo $form->renderElement($element);?>
-                <?php if( $element == 'email' ) {?><div class="form-row" style="margin-top: 5px;"><div class="form-field">Даем скидку 3% на первый заказ, если оставите свой e-mail</div></div><?php }?>
             <?php }?>
           </fieldset>
 

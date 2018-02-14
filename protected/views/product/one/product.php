@@ -104,7 +104,7 @@
             <?php }?>
 
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, ['В корзину', 'В корзине'], [
+              <?php echo $this->basket->ui->buttonAdd($model, ['Хочу купить', 'Хочу купить'], [
                 'class' => 'product-card--buy-btn js-ecommerce-add',
                 'data-ecommerce' => json_encode($this->eeCommerce->add($model, $model->section->name)),
               ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
@@ -129,15 +129,6 @@
                data-event-name="product.share">
           </div>
         </div>
-
-        <?php if ($model->isBoxPayable()) {
-          echo $this->textBlock('product_box', [
-            '{{bottles_box}}' => $model->bottles_box,
-            '{{discount}}' => 10,
-            '{{box_price_with_discount}}' => PriceHelper::number($model->getBoxPriceWithDiscount()),
-            '{{box_economy}}' => PriceHelper::number($model->getBoxPriceEconomy()),
-          ]);
-        } ?>
 
         <?php echo $this->textBlock('features_card');?>
 

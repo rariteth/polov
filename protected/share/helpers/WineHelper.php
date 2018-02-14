@@ -259,7 +259,7 @@ class WineHelper
 
   public static function fastOrderButton(Product $model)
   {
-    echo Yii::app()->controller->basket->ui->getFastOrderUI()->button($model, 'Заявка в 1 клик', array('class' => 'product-card--fast-order-link'), array(
+    echo Yii::app()->controller->basket->ui->getFastOrderUI()->button($model, 'Требуется консультация', array('class' => 'product-card--fast-order-link'), array(
       'url' => $model->getUrl(),
       'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
       'img' => $model->getImage()->pre,

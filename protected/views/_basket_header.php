@@ -20,11 +20,11 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
 <div id="js-wrapper-basket-header">
   <?php if( !$this->basket->isEmpty() ) {?>
     <a href="<?php echo $this->createUrl('order/firstStep')?>" class="header--basket-link js-animate">
-      Корзина <span class="counter">(<?php echo $this->basket->countAmount()?>)</span>
+      Хочу купить <span class="counter">(<?php echo $this->basket->countAmount()?>)</span>
     </a>
   <?php } else {?>
     <div class="header--basket-link js-animate">
-      Корзина <span class="counter">(0)</span>
+      Хочу купить <span class="counter">(0)</span>
     </div>
   <?php }?>
 </div>

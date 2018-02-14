@@ -9,8 +9,8 @@
     <th></th>
     <th class="basket-table--name-label">Наименование товара</th>
     <th>Цена, руб.</th>
-    <th>Количество</th>
-    <th>Стоимость, руб.</th>
+
+
     <th></th>
   </tr>
 

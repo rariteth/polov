@@ -64,7 +64,7 @@
 
       <div class="header--col not-mobile">
         <div class="header--row only-desktop has-dropdown">
-          <a class="header--howto-link">Покупателям</a>
+          <a class="header--howto-link">Посетителям</a>
           <ul class="dropdown">
             <li>
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'about']) ?>" class="header--about-link">О
@@ -78,21 +78,6 @@
               <a href="<?php echo $this->createUrl('info/index', ['url' => 'offer']) ?>" class="header--offer-link"><span>Корпоративные<br> предложения</span></a>
             </li>
           </ul>
-        </div>
-
-        <div class="header--row">
-          <?php if( Yii::app()->user->isGuest )
-          { ?>
-            <a href="#login-popup" class="header--profile-link js-overlay">
-              Личный кабинет
-            </a>
-          <?php }
-          else
-          { ?>
-            <a href="<?php echo $this->createUrl('user/data'); ?>" class="header--profile-link">
-              <?php echo Yii::app()->user->getName(); ?>
-            </a>
-          <?php } ?>
         </div>
       </div>
 

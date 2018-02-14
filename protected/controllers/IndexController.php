@@ -48,9 +48,9 @@ class IndexController extends FController
 
     $showcase = new Showcase($criteria);
 
-    $showcase->createTabByCondition('Акция', 't.discount', 1);
+    //$showcase->createTabByCondition('Акция', 't.discount', 1);
     $showcase->createTabByCondition('Лидеры продаж', 't.recommendable', 1);
-    $showcase->createTabByCondition('Популярные новинки', 't.novelty', 1);
+    //$showcase->createTabByCondition('Популярные новинки', 't.novelty', 1);
     return $showcase;
   }
 

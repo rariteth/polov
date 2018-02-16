@@ -1,0 +1,163 @@
+
+/* -========== Mission Banner ===========- */
+
+.mission {
+  width: 100%;
+  box-sizing: border-box;
+  color: #9C9895;
+  font-size: 15px;
+  line-height: 1.5;
+
+  // .block-a{ outline: 1px solid #ff832c; }
+  // .block-b{ outline: 1px solid #f374ff; }
+  // .block-c{ outline: 1px solid #ff5a71; }
+  // .wrapper_2 { background-color: pink; }
+
+  .bg {
+    background: #E4D8C8;
+  }
+  .wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    max-width: 1650px;
+  }
+  .wrapper_1 {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .wrapper_2 {
+    display: none;
+    height: 21px;
+  }
+  .block-a {
+    display: flex;
+    -ms-flex-preferred-size: 25%;
+    flex-basis: 25%;
+    max-width: 25%;
+    flex-shrink: 0;
+    background-image: url('/i/kvv-logo.jpg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .block-b {
+    display: flex;
+    -ms-flex-preferred-size: calc(100% - 25% - 100px);
+    flex-basis: calc(100% - 25% - 100px);
+    max-width: calc(100% - 25% - 100px);
+    flex-grow: 1;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .block-c {
+    display: flex;
+    -ms-flex-preferred-size: 100px;
+    flex-basis: 100px;
+    max-width: 100px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-x {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    background-image: url('/i/mission_icon_close.svg');
+    cursor: pointer;
+  }
+  .btn-ok {
+    display: flex;
+    width: 16px;
+    height: 16px;
+    margin-left: 10px;
+    margin-top: 2px;
+    float: right;
+    background-image: url('/i/mission_icon_ok.svg');
+  }
+  .message {
+    background: #E4D8C8;
+    position: absolute;
+    right: 0;
+    z-index: 1000;
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 10px 5% 10px 20px;
+  }
+}
+
+@media only screen and (max-width: 1024px){
+
+  .mission {
+    margin-top: 48px;
+
+    .block-a{
+      -ms-flex-preferred-size: 0%;
+      flex-basis: 0%;
+      max-width: 0%;
+      flex-shrink: 1;
+    }
+    .block-b {
+      -ms-flex-preferred-size: calc(100% - 50px);
+      flex-basis: calc(100% - 50px);
+      max-width: calc(100% - 50px);
+      padding-right: 0;
+    }
+    .block-c {
+      -ms-flex-preferred-size: 50px;
+      flex-basis: 50px;
+      max-width: 50px;
+    }
+    .btn-x{
+      width: 24px;
+      height: 24px;
+    }
+    .message{
+      z-index: 0;
+    }
+  }
+}
+
+@media only screen and (max-width: 768px){
+  .mission{
+    color: #6e6a67;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+@media only screen and (max-width: 480px){
+
+  .mission{
+
+    .wrapper{
+      flex-direction: column;
+    }
+    .wrapper_1{
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    .block-b{
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    .block-c{
+      padding-top: 10px;
+    }
+    .block-b{
+      -ms-flex-preferred-size: 100%;
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+    .block-c {
+      -ms-flex-preferred-size: 100%;
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+    .message{
+      padding: 10px 10px 10px 15px
+    }
+  }
+}

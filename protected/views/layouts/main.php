@@ -20,6 +20,28 @@
 </script>
 <?php echo Yii::app()->tagmanager->getBodyCode();?>
 
+
+<?php if(!in_array(Yii::app()->controller->route,array('basket/index','basket/checkout','basket/success'))) {?>
+
+  <div class="mission">
+    <div class="bg">
+      <div class="wrapper wrapper_1">
+        <div class="block-a"></div>
+        <div class="block-b">Социальная миссия проекта КупимВамВино бороться с фальсификатом, незаконной торговлей алкоголем, информировать вас о лучших предложениях и ценах на качественную алкогольную продукцию! Мы НЕ являемся интернет витриной, интернет магазином, площадкой по продаже алкоголя. Мы НЕ продаём алкоголь, но мы знаем о нем многое и готовы делится этой информацией с вами! Наши эксперты проконсультируют вас, предоставят исчерпывающую информацию по вашему запросу. При необходимости, мы подберем и отрекомендуем надёжного поставщика, с качественной, легальной продукцией и с гарантированно лучшей ценой!</div>
+        <div class="block-c"><div class="btn-x"></div></div>
+      </div>
+    </div>
+    <div class="wrapper_2">
+      <div class="message">
+        <span>Социальная миссия проекта КупимВамВино</span>
+        <span class="btn-ok"></span>
+      </div>
+    </div>
+  </div>
+
+<?php }?>
+
+
 <div id="structure">
 
   <?php $this->renderOverride('header');?>

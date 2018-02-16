@@ -970,3 +970,30 @@ $('.vitrine-text').each(function() {
     });
   }
 });
+
+
+// Mission banner
+// --------------
+
+function getCookie(name) {
+  var matches = document.cookie.match(new RegExp(
+    "(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"
+  ));
+  return matches ? decodeURIComponent(matches[1]) : undefined;
+}
+
+if(getCookie('bannerClosed') == 'true'){
+  $('.mission .wrapper_1').hide();
+  $('.mission .wrapper_2').show();
+}
+$('.mission .btn-x').on('click', function(){
+  $('.mission .wrapper_1').slideUp();
+  $('.mission .wrapper_2').slideDown();
+  document.cookie = "bannerClosed=true";
+});
+$('.mission .message').on('click', function(){
+  $('.mission .wrapper_2').fadeOut();
+  $('.mission .wrapper_1').slideDown();
+  document.cookie = "bannerClosed=";
+});
+

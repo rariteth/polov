@@ -997,3 +997,16 @@ $('.mission .message').on('click', function(){
   document.cookie = "bannerClosed=";
 });
 
+// fix flickering fullsize banner when it is in closed state
+$('.mission').show();
+$WINDOW.on('scroll', function(){
+  var y = $WINDOW.scrollTop();
+  if (y > 2){
+    $('.mission').addClass('mission-fixed');
+    $('.mission .wrapper_1').slideUp(250);
+    $('.mission .wrapper_2').slideDown();
+    document.cookie = "bannerClosed=true";
+  } else {
+    $('.mission').removeClass('mission-fixed');
+  }
+});

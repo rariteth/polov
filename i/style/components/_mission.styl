@@ -1,17 +1,14 @@
 
 /* -========== Mission Banner ===========- */
 
+
 .mission {
+  display: none;
   width: 100%;
   box-sizing: border-box;
   color: #9C9895;
   font-size: 15px;
   line-height: 1.5;
-
-  // .block-a{ outline: 1px solid #ff832c; }
-  // .block-b{ outline: 1px solid #f374ff; }
-  // .block-c{ outline: 1px solid #ff5a71; }
-  // .wrapper_2 { background-color: pink; }
 
   .bg {
     background: #E4D8C8;
@@ -87,6 +84,13 @@
     padding: 10px 5% 10px 20px;
   }
 }
+.mission-fixed{
+  position: fixed;
+  z-index: 1000;
+}
+.mission--spacer-xxs{
+  display: none;
+}
 
 @media only screen and (max-width: 1024px){
 
@@ -158,6 +162,31 @@
     }
     .message{
       padding: 10px 10px 10px 15px
+    }
+  }
+}
+
+@media only screen and (max-width: 360px) {
+
+  .mission{
+    .message{
+      box-sizing: border-box;
+      display: inline-block;
+      width: 100%;
+
+      span.spoiler-text{
+        display: inline-block
+        padding-left: 110px;
+      }
+      span.btn-ok{
+        display: inline-block;
+        padding-top: 14px;
+        background-repeat: no-repeat;
+        float: none;
+      }
+    }
+    .mission--spacer-xxs {
+      display: block;
     }
   }
 }

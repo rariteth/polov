@@ -33,7 +33,7 @@
     </div>
     <div class="wrapper_2">
       <div class="message">
-        <span>Социальная миссия проекта КупимВамВино</span>
+        <span class="spoiler-text">Мы не продаем алкоголь,<br class="mission--spacer-xxs"> а делимся информацией</span>
         <span class="btn-ok"></span>
       </div>
     </div>

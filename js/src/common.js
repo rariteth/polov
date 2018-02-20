@@ -999,6 +999,7 @@ $('.mission .message').on('click', function(){
 
 // fix flickering fullsize banner when it is in closed state
 $('.mission').show();
+
 $WINDOW.on('scroll', function(){
   var y = $WINDOW.scrollTop();
   if (y > 2){

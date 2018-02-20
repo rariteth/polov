@@ -37,13 +37,12 @@
 
           <div class="header--row only-desktop">
             <div class="header--worktime">
-              <?php if( $workTime = ViewHelper::contact()->notice )
-              { ?>
+              <?php if( $workTime = ViewHelper::contact()->notice ) { ?>
                 <?php echo $workTime; ?>
               <?php } ?>
+              <p>Оказываем консультации по телефону</p>
             </div>
           </div>
-
         <?php } ?>
       </div>
 

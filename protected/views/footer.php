@@ -101,7 +101,7 @@
         </div>
 
         <div>
-          <a href="/polzovatelskoe_soglashenie/">Пользовательское соглашение</a>
+          <a href="/politika_konfidencialnosti/">Пользовательское соглашение</a>
         </div>
       </div>
     </div>

@@ -22,7 +22,6 @@
       <ul>
         <li class="search-item"><a href="<?php echo $this->createUrl('search/index')?>">Поиск по сайту</a></li>
         <li class="blog-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'blog'])?>">Блог</a></li>
-        <li class="clients-item"><a href="<?php echo $this->createUrl('info/index', ['url' => 'how_buy'])?>">Как купить?</a></li>
         <li class="info-item">
           <a href="<?php echo $this->createUrl('info/index', ['url' => 'about']) ?>">О компании</a>
         </li>

@@ -103,7 +103,7 @@
     width: 16px;
     height: 16px;
     margin-left: 10px;
-    padding-top: 2px;
+    margin-top: 3px;
     float: right;
     background-image: url('/i/mission_icon_ok.svg');
     background-repeat: no-repeat;
@@ -149,12 +149,12 @@
       flex-basis: 50px;
       max-width: 50px;
     }
+    .message{
+      z-index: 0;
+    }
     .btn-x{
       width: 24px;
       height: 24px;
-    }
-    .message{
-      z-index: 0;
     }
   }
 }
@@ -167,6 +167,9 @@
 
     .message{
       width: 100%;
+    }
+    .btn-ok{
+      margin-top: 0;
     }
   }
 }
@@ -222,6 +225,9 @@
   .mission{
     .message{
       font-size: 11px;
+    }
+    .btn-ok {
+      margin-top: -2px;
     }
   }
 }

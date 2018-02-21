@@ -21,7 +21,7 @@
 <?php echo Yii::app()->tagmanager->getBodyCode();?>
 
 <?php if(!in_array(Yii::app()->controller->route,array('basket/index','basket/checkout','basket/success'))) {?>
-
+  <!--noindex-->
   <div class="mission">
     <div class="bg">
       <div class="wrapper wrapper_1">
@@ -37,7 +37,7 @@
       </div>
     </div>
   </div>
-
+  <!--/noindex-->
 <?php }?>
 
 

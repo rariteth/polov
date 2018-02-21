@@ -1,6 +1,38 @@
 
 /* -========== Mission Banner ===========- */
 
+/*
+.mission{
+  outline: 2px solid red;
+
+  .wrapper_1 {
+    outline: 2px solid orangered;
+
+    .block-a {
+      outline: 2px solid hotpink;
+    }
+    .block-b {
+      outline: 2px solid purple;
+    }
+    .block-c {
+      outline: 2px solid springgreen;
+    }
+  }
+  .wrapper_2 {
+    outline: 2px solid orange;
+
+    .message{
+      outline: 2px solid #7bff00;
+    }
+    .spoiler-text{
+      outline: 2px solid #609940;
+    }
+    .btn-ok {
+      outline: 2px solid #993f11;
+    }
+  }
+}
+*/
 
 .mission {
   display: none;
@@ -9,6 +41,7 @@
   color: #9C9895;
   font-size: 15px;
   line-height: 1.5;
+  z-index: 1000;
 
   .bg {
     background: #E4D8C8;
@@ -70,9 +103,10 @@
     width: 16px;
     height: 16px;
     margin-left: 10px;
-    margin-top: 2px;
+    padding-top: 2px;
     float: right;
     background-image: url('/i/mission_icon_ok.svg');
+    background-repeat: no-repeat;
   }
   .message {
     background: #E4D8C8;
@@ -80,22 +114,23 @@
     right: 0;
     z-index: 1000;
     white-space: nowrap;
+    box-sizing: border-box;
     cursor: pointer;
     padding: 10px 5% 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: row;
   }
 }
 .mission-fixed{
   position: fixed;
-  z-index: 1000;
-}
-.mission--spacer-xxs{
-  display: none;
 }
 
 @media only screen and (max-width: 1024px){
 
   .mission {
     margin-top: 48px;
+    z-index: 1;
 
     .block-a{
       -ms-flex-preferred-size: 0%;
@@ -129,6 +164,10 @@
     color: #6e6a67;
     font-size: 13px;
     line-height: 1.4;
+
+    .message{
+      width: 100%;
+    }
   }
 }
 
@@ -161,7 +200,7 @@
       max-width: 100%;
     }
     .message{
-      padding: 10px 10px 10px 15px
+      padding: 10px 10px 10px 15px;
     }
   }
 }
@@ -170,23 +209,7 @@
 
   .mission{
     .message{
-      box-sizing: border-box;
-      display: inline-block;
-      width: 100%;
-
-      span.spoiler-text{
-        display: inline-block
-        padding-left: 110px;
-      }
-      span.btn-ok{
-        display: inline-block;
-        padding-top: 14px;
-        background-repeat: no-repeat;
-        float: none;
-      }
-    }
-    .mission--spacer-xxs {
-      display: block;
+      font-size: 11px;
     }
   }
 }

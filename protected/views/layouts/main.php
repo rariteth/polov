@@ -20,7 +20,6 @@
 </script>
 <?php echo Yii::app()->tagmanager->getBodyCode();?>
 
-
 <?php if(!in_array(Yii::app()->controller->route,array('basket/index','basket/checkout','basket/success'))) {?>
 
   <div class="mission">
@@ -33,7 +32,7 @@
     </div>
     <div class="wrapper_2">
       <div class="message">
-        <span class="spoiler-text">Мы не продаем алкоголь,<br class="mission--spacer-xxs"> а делимся информацией</span>
+        <span class="spoiler-text">Мы не продаем алкоголь, а делимся информацией</span>
         <span class="btn-ok"></span>
       </div>
     </div>

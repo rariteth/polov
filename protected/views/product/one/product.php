@@ -105,7 +105,7 @@
 
             <?php if( true /*$model->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, ['', ''], [
-                'class' => 'product-card--buy-btn product-card--buy-btn-image2 js-ecommerce-add',
+                'class' => 'product-card--buy-btn product--card--buy-btn-btn-image js-ecommerce-add',
                 'data-ecommerce' => json_encode($this->eeCommerce->add($model, $model->section->name)),
               ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
               <?php WineHelper::fastOrderButton($model)?>

@@ -164,8 +164,8 @@
     <div class="product--buttons">
       <?php if( true /*$data->dump != ProductDump::NOT_AVAILABLE*/ ) {?>
         <!--noindex-->
-        <?php echo $this->basket->ui->buttonAdd($data, ['Хочу купить', 'Хочу купить'], [
-          'class' => 'product--buy-btn js-ecommerce-add',
+        <?php echo $this->basket->ui->buttonAdd($data, ['', ''], [
+          'class' => 'product--buy-btn product--buy-btn-image-3 js-ecommerce-add',
           'data-ecommerce' => json_encode($this->eeCommerce->add($data, $widget->listName)),
         ], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
         <!--/noindex-->

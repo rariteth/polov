@@ -158,9 +158,9 @@
     </div>
   </div>
 
-  <?php if( $content = $this->getAssignmentContent('card', [$model->section]) ) {?>
+  <?php /* if( $content = $this->getAssignmentContent('card', [$model->section]) ) {?>
     <?php echo $content;?>
-  <?php }?>
+  <?php } */ ?>
 
 
   <?php /*

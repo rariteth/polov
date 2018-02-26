@@ -12,6 +12,7 @@
       <a href="#mobile-menu" class="header--menu-link not-desktop js-toggle-menu"><span class="bars"></span></a>
       <a class="header--logo" href="<?php echo $this->createUrl('index/index') ?>" rel="home">KupimVamVino</a>
 
+      <?php /*
       <div class="header--col">
         <?php if( ViewHelper::contact() )
         { ?>
@@ -45,6 +46,7 @@
           </div>
         <?php } ?>
       </div>
+      */ ?>
 
       <div class="header--col search-col">
 

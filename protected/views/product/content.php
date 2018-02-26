@@ -26,11 +26,11 @@
           <!--/noindex-->
         </div>
 
-        <?php if( $content = $this->getAssignmentContent('catalogLeft', [$this->getCurrentSection()]) ) {?>
+        <?php /* if( $content = $this->getAssignmentContent('catalogLeft', [$this->getCurrentSection()]) ) {?>
           <!--noindex-->
           <?php echo $content;?>
           <!--/noindex-->
-        <?php }?>
+        <?php } */ ?>
 
         <?php $this->renderPartial('_wine_day', $_data_);?>
 

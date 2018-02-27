@@ -47,19 +47,19 @@
       </a>
 
       <div class="group footer--phones-group">
-        <?php if( ViewHelper::contact() ) {?>
-          <div class="footer--phones">
-            <?php foreach(ViewHelper::phones() as $phone) {?>
+        <?php if( ViewHelper::contact() && ($phones = ViewHelper::phones()) && !empty($phones) ) {?>
+          <?php foreach($phones as $phone) {?>
+            <div class="footer--phones">
               <?php $phone->renderPhone();?><br>
-            <?php } ?>
           </div>
+          <?php } ?>
         <?php } ?>
 
+        <?php if( $workTime = ViewHelper::contact()->notice ) {?>
         <div class="footer--worktime">
-          <?php if( $workTime = ViewHelper::contact()->notice ) {?>
             <?php echo $workTime;?>
-          <?php }?>
         </div>
+        <?php }?>
       </div>
 
       <div class="footer--disclaimer">

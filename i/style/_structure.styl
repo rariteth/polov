@@ -318,7 +318,11 @@ body {
 .header--address-row {
   @media $handheld {
     @media $not-mobile {
-      display: none;
+      /* display: none; */
+
+      .header--blog-link {
+        display: none;
+      }
     }
   }
 }
@@ -329,7 +333,13 @@ body {
   background: url(/i/callback-icon.svg) no-repeat 0 50% / 19px auto;
 
   @media $mobile {
-    display: none;
+    font-size: 0;
+  }
+
+  @media $handheld {
+    @media $not-mobile {
+      margin-right: 20px;
+    }
   }
 }
 

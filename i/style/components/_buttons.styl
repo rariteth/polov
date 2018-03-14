@@ -7,6 +7,7 @@
   text-align: center;
   cursor: pointer;
   user-select: none;
+  transition: all .25s ease;
 }
 
 // use box-shadow instead of border to preserve button line-height
@@ -25,102 +26,40 @@ bordered-btn($border, $color) {
 
 .black-btn {
   background: $black;
-  color: $black;
-
-  &:hover {
-    color: $black;
-  }
-}
-
-.beige-btn {
-  background: $beige;
-  color: $black;
-
-  &:hover {
-    background: lighten($beige, 5);
-    color: $black;
-  }
-}
-
-.dark-gray-btn {
-  background: $dark-gray;
   color: $white;
-
-  &:hover {
-    color: $white;
-  }
 }
 
-.beige-bordered-btn {
-  color: $dark-gray;
-  bordered-btn(3px, $beige);
-  transition: background-color .25s ease;
-  background: transparent;
-
-  &:hover {
-    color: $dark-gray;
-    background: $beige;
-  }
-}
-
-.dark-bordered-btn {
-  color: $dark-gray;
-  bordered-btn(3px, $dark-gray);
-  transition: all .25s ease;
-
-  &:hover {
-    color: $white;
-    background: $dark-gray;
-  }
-}
-
-.gray-bordered-btn {
+.white-btn {
+  background: $white;
   color: $black;
-  bordered-btn(3px, $border-gray);
-  transition: all .25s ease;
+}
 
+.turq-btn {
+  background: $turq;
+  color: $black;
+}
+
+.peach-btn {
+  background: $peach;
+  color: $black;
+}
+
+.black-btn_hover {
   &:hover {
+    background: $black;
+    color: $white;
+  }
+}
+
+.peach-btn_hover {
+  &:hover {
+    background: $peach;
     color: $black;
-    background: $border-gray;
   }
 }
 
-.white-bordered-btn {
-  color: $dark-gray;
-  bordered-btn(3px, $white);
-  transition: background-color .25s ease;
-  background: transparent;
-
-  &:hover {
-    color: $dark-gray;
-    background: $white;
-  }
-}
-
-.more-btn {
-  &:after {
-    content: '';
-    display: inline-block;
-    vertical-align: middle;
-    line-height: 0;
-    width: 24px; height: 19px;
-    background: url(/i/more-icon.svg) no-repeat 50%;
-    margin-left: 6px;
-  }
-}
-
-.back-btn {
-  &:before {
-    content: '';
-    display: inline-block;
-    vertical-align: middle;
-    line-height: 0;
-    width: 24px; height: 19px;
-    background: url(/i/more-icon.svg) no-repeat 50%;
-    margin-right: 6px;
-    transform: rotate(180deg);
-    margin-bottom: 2px;
-  }
+.rounded-btn {
+  border-radius: 19px;
 }
 
 
@@ -130,37 +69,10 @@ bordered-btn($border, $color) {
   width: 100%;
 }
 
-.h38btn {
-  line-height: 38px;
+.h40btn {
+  line-height: 40px;
 }
 
-.h41btn {
-  line-height: 41px;
-}
-
-.h50btn {
-  line-height: 50px;
-}
-
-.p15btn {
-  padding: 0 15px;
-}
-
-.p20btn {
-  padding: 0 20px;
-}
-
-
-// Spicific buttons
-
-.submit-button {
-  @extend .btn, .p20btn, .beige-bordered-btn;
-
-  &:not(.small) {
-    @extend .h50btn, .s18, .light;
-  }
-
-  &.small {
-    @extend .s13, .h38btn;
-  }
+.r20btn {
+  border-radius: 20px;
 }

@@ -1,4 +1,0 @@
-<FilesMatch "^source_.*$">
-  Order Allow,Deny
-  Deny from all
-</FilesMatch>

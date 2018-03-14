@@ -1,313 +1,98 @@
 
 /*   -=========== Contact ===========-   */
 
-@media $mobile {
-  .contact--caption {
-    text-align: center;
-  }
-}
-
-.contact {
-  display: flex;
-  justify-content: space-between;
-
-  @media $small-handheld {
-    flex-direction: column;
-  }
-
-  &--info,
-  &--map {
-    flex: 1;
-  }
-
-  &.long {
-    align-items: flex-start;
-  }
-}
-
 @media $small-handheld {
-  .contact--info {
-    order: 2;
-  }
-
-  .contact--map {
-    order: 1;
+  .contact-page {
+    padding-top: 30px;
   }
 }
 
-.contact--phone {
-  font-size: 2.2rem;
-  font-weight: bold;
-  line-height: 1.2;
-}
+.contact--caption {
+  @extend .h1;
+  text-transform: lowercase;
+  margin-bottom: 50px;
+  padding-bottom: 20px;
+  position: relative;
 
-.contact--phone {
-  font-size: 2.9rem;
-  font-weight: bold;
-  line-height: 1.2;
-
-  .contact--group-value {
-    background: url(/i/phone-icon.svg) no-repeat 0 50% / 25px auto;
+  &:after {
+    content: '';
+    display: block;
+    width: 31px; height: 2px;
+    background: $black;
+    position: absolute;
+    left: 0; top: 100%;
   }
-}
-
-.contact--worktime {
-  font-size: 2rem;
-  font-weight: $light;
-  margin-top: 15px;
-
-  .contact--group-value {
-    background: url(/i/time-icon.svg) no-repeat 0 50% / 17px auto;
-  }
-}
-
-.contact--group-value {
-  padding-left: 32px;
-
-  @media $not-mobile {
-    box-sizing: border-box;
-    display: inline-block;
-    vertical-align: middle;
-    width: 340px;
-  }
-}
-
-.contact--group-description {
-  display: inline-block;
-  vertical-align: middle;
-  font-size: 1.7rem;
-  font-weight: normal;
 }
 
 .contact--map {
   position: relative;
 
-  @media $not-mobile {
-    min-height: 390px;
+  > .map {
+    width: 100%;
+    height: 430px;
   }
+}
 
-  @media $mobile {
-    margin-bottom: 15px;
-  }
+.contact--info {
+  margin-bottom: 100px;
 
-  .contact.long & {
-    height: 390px;
+  @media $small-handheld {
+    margin-bottom: 30px;
+
+    .row {
+      flex-wrap: wrap;
+    }
+
+    .column {
+      width: calc(50% - 10px);
+      margin-bottom: 30px;
+    }
   }
 
   @media $not-small-handheld {
-    margin-left: 15px;
-  }
-
-  > .map {
-    width: 100%;
-    height: 100%;
-
-    @media $small-handheld {
-      height: 390px;
-      margin-bottom: 30px;
-    }
-
-    @media $mobile {
-      display: none;
-      width: calc(100% + 20px);
-      margin-left: -10px;
-      margin-right: -10px;
-
-      .static-map + & {
-        display: none;
-      }
+    .column + .column {
+      margin-left: 20px;
     }
   }
-
-  @media $not-mobile {
-    .static-map {
-      display: none;
-    }
-  }
-}
-
-.contact--somelier {
-  background: $almost-white;
-  display: flex;
-  align-items: center;
-  margin-top: 35px;
 
   @media $mobile {
-    display: none;
-  }
-
-  .somelier--image {
-    position: relative;
-    line-height: 0;
-    flex-shrink: 0;
-  }
-
-  .somelier--name {
-    position: absolute;
-    right: -10%; bottom: 35px;
-    background: rgba($white, .55);
-    border: 4px solid $beige;
-    padding: 20px 7px;
-    font-size: 2.2rem;
-    font-weight: bold;
-    line-height: 1.2;
-    text-align: center;
-    color: $black;
-
-    div {
-      font-size: 1.4rem;
-      font-weight: normal;
-      font-style: italic;
-    }
-
-    @media $mobile {
-      right: 20px;
-    }
-  }
-
-  .somelier--text {
-    flex: 1;
-    font-size: 1.3rem;
-    line-height: 2;
-
-    @media $desktop {
-      padding: 20px 15%;
-    }
-
-    @media $tablet {
-      padding: 20px 20px 20px 35px;
-    }
-
-    @media $mobile {
-      text-align: center;
-      font-size: 1.3rem;
+    .column {
+      width: 100%;
     }
   }
 }
 
-@media $not-mobile {
-  .contact--shops-section {
-    padding-top: 62px;
-    position: relative;
-    z-index: 1;
-
-    &:before {
-      content: '';
-      display: block;
-      width: 100%; height: 244px;
-      position: absolute;
-      left: 0; top: 0;
-      z-index: -1;
-      background: $beige;
-    }
-  }
+.contact--group + .contact--group {
+  margin-top: 30px;
 }
 
-.contact--shops-list {
-  margin-bottom: 50px;
+.contact--group-caption {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-transform: lowercase;
+  margin-bottom: 15px;
+}
 
-  @media $desktop {
-    display: flex;
-    justify-content: space-between;
-  }
+.contact--group-text {
+  font-size: 1.4rem;
+  line-height: 1.75;
+}
 
-  .shop {
-    @media $not-small-mobile {
-      display: flex;
-      align-items: center;
-      background: $almost-white;
-    }
-
-    @media $desktop {
-      width: calc(50% - 10px);
-    }
-
-    @media $handheld {
-      + .shop {
-        margin-top: 20px;
-      }
-    }
-  }
-
-  .shop--image {
-    line-height: 0;
-  }
-
-  .shop--content {
-    flex: 1;
-    padding: 40px 50px;
-    text-align: center;
-
-    @media $notebook {
-      padding: 20px;
-    }
-
-    @media $mobile {
-      padding: 20px;
-    }
-  }
-
-  .shop--name {
-    font-size: 2.2rem;
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 15px;
-
-    @media $notebook {
-      font-size: 1.8rem;
-    }
-
-    @media $mobile {
-      font-size: 1.6rem;
-    }
-  }
-
-  .shop--phone {
-    font-size: 3.2rem;
-    font-weight: $medium;
-    margin-bottom: 20px;
-    white-space: nowrap;
-
-    @media $notebook {
-      font-size: 2.4rem;
-    }
-
-    @media $mobile {
-      font-size: 2rem;
-    }
-
-    &:before {
-      content: '';
-      display: inline-block;
-      vertical-align: middle;
-      width: 24px; height: 25px;
-      background: url(/i/phone-icon.svg) no-repeat 50% / contain;
-      margin-right: 15px;
-      margin-top: -5px;
-    }
-  }
-
-  .shop--address {
-    font-size: 1.3rem;
-    line-height: 1.5;
-  }
-
-  .shop--worktime {
-    font-size: 1.4rem;
-    line-height: 1.5;
-  }
-
-  .shop--link {
+.contact--group_emails {
+  .item + .item {
     margin-top: 15px;
+  }
 
-    a {
-      @extend .btn, .beige-bordered-btn, .h38btn, .p20btn;
-    }
+  .item a {
+    text-decoration: none;
+    font-weight: bold;
+  }
 
-    a span {
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 1;
-    }
+  .item--description {
+    display: block;
+  }
+
+  .item_callback-link a {
+    text-decoration: underline;
   }
 }

@@ -54,48 +54,77 @@
 
 .wrapper {
   box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  width: (200% / 3);
 
-  @media only screen and (min-width: $wrapper-width + 20px) {
-    margin-left: auto;
-    margin-right: auto;
+  @media $not-large-desktop {
+    width: calc(100% - 40px);
+  }
+}
 
-    &:not(.wide) {
-      max-width: $wrapper-width;
-    }
+.wrapper_info {
+  max-width: $text-wrapper;
+}
 
-    &.wide {
-      max-width: $wide-wrapper-width;
-    }
+
+// Grid
+
+.row {
+  display: flex;
+
+  &:not(.row_equal-heights) {
+    align-items: flex-start;
+  }
+}
+
+.row_wrap {
+  flex-wrap: wrap;
+}
+
+.row_justify {
+  justify-content: space-between;
+}
+
+for $i in (1..12) {
+  .column_{$i} {
+    flex-basis: ($i * 100% / 12);
   }
 
-  &:not(.wide) {
-    @media only screen and (max-width: $wrapper-width + 19px) {
-      margin-left: 10px;
-      margin-right: 10px;
-    }
+  .column_offset-{$i} {
+    margin-left: ($i * 100% / 12);
   }
+}
 
-  &.wide {
-    @media only screen and (max-width: $wide-wrapper-width + 19px) {
-      margin-left: 10px;
-      margin-right: 10px;
+@media $not-large-desktop {
+  for $i in (1..12) {
+    .column_xl-{$i} {
+      flex-basis: ($i * 100% / 12);
     }
   }
 }
 
-.text-wrapper {
-  max-width: $text-wrapper-width;
-
-  @media only screen and (min-width: $text-wrapper-width + 20px) {
-    &:not(.left-aligned) {
-      margin-left: auto;
-      margin-right: auto;
+@media $notebook {
+  for $i in (1..12) {
+    .column_md-{$i} {
+      flex-basis: ($i * 100% / 12);
     }
   }
+}
 
-  @media only screen and (max-width: $text-wrapper-width + 19px) {
-    margin-left: 10px;
-    margin-right: 10px;
+@media $tablet {
+  for $i in (1..12) {
+    .column_sm-{$i} {
+      flex-basis: ($i * 100% / 12);
+    }
+  }
+}
+
+@media $mobile {
+  for $i in (1..12) {
+    .column_xs-{$i} {
+      flex-basis: ($i * 100% / 12);
+    }
   }
 }
 
@@ -161,12 +190,6 @@ for $i in (0..20) {
   }
 }
 
-@media $not-small-mobile {
-  .only-small-mobile {
-    display: none !important;
-  }
-}
-
 @media $desktop {
   .not-desktop { // mobile + tablet
     display: none !important;
@@ -179,20 +202,14 @@ for $i in (0..20) {
   }
 }
 
-@media $small-mobile {
-  .not-small-mobile {
+@media $small-handheld {
+  .not-small-handheld {
     display: none !important;
   }
 }
 
 @media $not-small-handheld {
   .only-small-handheld {
-    display: none !important;
-  }
-}
-
-@media $small-handheld {
-  .not-small-handheld {
     display: none !important;
   }
 }

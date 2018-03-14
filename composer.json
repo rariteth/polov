@@ -1,11 +1,8 @@
 {
-    "name": "shogo/kupimvamvino",
+    "name": "shogo/gitinvest",
     "require": {
         "league/event": "^2.1",
-        "retailcrm/api-client-php": "~5.0",
-        "codemix/YiiElasticSearch": "^1.0",
-        "samdark/sitemap": "^2.0",
-        "elisdn/php-hydrator": "^1.0"
+        "retailcrm/api-client-php": "~5.0"
     },
     "autoload": {
         "psr-4": {
@@ -17,10 +14,7 @@
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
             "argilla\\modules\\": "protected/modules/",
-            "argilla\\ext\\mailTemplateGenerator\\": "protected/extensions/mailTemplateGenerator/",
-            "argilla\\catalog\\": "protected/extensions/catalog/src/",
-            "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
-            "argilla\\ext\\set\\": "protected/extensions/set/"
+            "argilla\\catalog\\": "protected/extensions/catalog/src/"
         }
     }
 }

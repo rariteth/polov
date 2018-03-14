@@ -17,7 +17,7 @@ if( YII_DEBUG )
 
 return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
-  'name' => 'kupimvamvino.ru',
+  'name' => 'gitinvest.ru',
   'defaultController' => 'index',
   'preload' => array('requestRedirect', 'eventManager'),
 
@@ -206,7 +206,7 @@ return array_merge_recursive(array(
 
     'filter' => [
       'class' => 'argilla\\filter\\FilterComponent',
-      'counterType' => 'elastic'
+      'counterType' => 'facet'
     ]
   ),
 

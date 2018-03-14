@@ -1,0 +1,57 @@
+
+/*   -=========== Common components ===========-   */
+
+.product-icons-prototype {
+  .icon {
+    display: block;
+    width: 30px; height: @width;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+
+  .icon + .icon {
+    margin-top: 18px;
+  }
+
+  .icon_discount {
+    background: #badfe8 url(/i/percent-icon.png) no-repeat 50%;
+  }
+
+  .icon_leader {
+    background: url(/i/star-icon.png) no-repeat 50%;
+    border: 1px solid $gray;
+  }
+
+  .icon_new {
+    background: url(/i/new-icon.png) no-repeat 50%;
+    border: 1px solid $gray;
+  }
+}
+
+.product-params-table-prototype {
+  letter-spacing: 1px;
+
+  th {
+    text-align: left;
+  }
+
+  th, td {
+    @media $not-mobile {
+      padding-bottom: 15px;
+    }
+
+    @media $mobile {
+      display: block;
+    }
+  }
+
+  @media $mobile {
+    tr {
+      display: block;
+    }
+
+    tr + tr {
+      margin-top: 15px;
+    }
+  }
+}

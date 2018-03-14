@@ -9,8 +9,6 @@ textarea {
 }
 
 .form {
-  clearfix();
-
   span.required {
     color: $warning-color;
   }
@@ -20,17 +18,15 @@ textarea {
 .textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: 0 15px;
-  line-height: 46px;
+  padding: .3125em;
+  line-height: 1.25em;
   color: lighten($text-color, 5);
-  border: 2px solid $border-gray;
-  font-size: 1.8rem;
-  font-weight: $light;
+  border: 1px solid lighten($black, 5);
   transition: all .25s ease;
 
   &:focus {
     color: $text-color;
-    /* border-color: $black; */
+    border-color: $black;
   }
 
   .form-field.error > & {
@@ -39,109 +35,101 @@ textarea {
   }
 }
 
-.checkbox,
-.radio {
-  padding-left: 38px;
+.spinner {
+  display: inline-block;
+  padding-left: 30px;
+  padding-right: 30px;
   position: relative;
 
-  input {
-    display: none;
+  .spinner-down,
+  .spinner-up {
+    display: block;
+    width: 25px; height: 100%;
+    position: absolute;
+    top: 0;
+    font-size: 2.4rem;
+    background: transparent;
+  }
+
+  .spinner-down {
+    left: 0;
+    font-size: 0;
+
+    &:before {
+      content: '';
+      display: block;
+      width: 11px; height: 2px;
+      background: $black;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .spinner-up {
+    right: 0;
+  }
+
+  .inp {
+    width: 67px; height: 40px;
+    box-sizing: border-box;
+    line-height: 36px;
+    border: 2px solid $black;
+    border-radius: 19px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+}
+
+.radio {
+  padding-left: 40px;
+  padding-top: .1em;
+  position: relative;
+  color: $gray;
+
+  &:not(.checked) {
+    cursor: pointer;
   }
 
   &:before {
     content: '';
     display: block;
-    width: 17px; height: 17px;
-    border: 1px solid $dark-gray;
+    width: 20px; height: 20px;
     border-radius: 50%;
-    background: $white;
+    box-sizing: border-box;
+    border: 2px solid $gray;
     position: absolute;
-    left: 0; top: -.2em;
-    transition: background-color .25s ease;
+    left: 0; top: 0;
+    transition: border-color .25s ease;
   }
 
-  &.is-checked {
+  &:after {
+    content: '';
+    display: block;
+    width: 10px; height: 10px;
+    background: $black;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .25s ease;
+    position: absolute;
+    left: 5px; top: 5px;
+  }
+
+  &.checked {
+    color: $black;
+
     &:before {
-      background: $dark-gray;
-    }
-  }
-}
-
-.form .radio-item {
-  margin-top: 20px;
-
-  @media $not-small-mobile {
-    white-space: nowrap;
-  }
-
-  img {
-    margin-left: 25px;
-    vertical-align: middle;
-
-    @media $not-small-mobile {
-      margin-top: -30px;
-      margin-bottom: -30px;
+      border-color: $black;
     }
 
-    @media $small-mobile {
-      margin-bottom: 10px;
+    &:after {
+      opacity: 1;
     }
   }
-}
 
-.form .label-hint {
-  display: inline-block;
-  vertical-align: middle;
-  width: 17px; height: 17px;
-  background: url(/i/question-icon.svg) no-repeat 50% / contain;
-  margin-left: 10px;
-  margin-top: -.25em;
-}
-
-.spinner {
-  display: inline-block;
-  vertical-align: middle;
-  padding: 0 38px;
-  position: relative;
-
-  .inp {
-    width: 46px; height: 46px;
-    line-height: 46px;
-    border: 2px solid #bababa;
-    padding: 0;
-    text-align: center;
-    font-size: 1.8rem;
-    font-weight: $light;
-    background: transparent;
-  }
-
-  .spinner--down,
-  .spinner--up {
-    display: block;
-    width: 30px; height: 46px;
-    position: absolute;
-    top: 0;
-    cursor: pointer;
-    background: url(/i/arrow-right.svg) no-repeat 50% / 11px auto;
-  }
-
-  .spinner--down {
-    left: 0;
-    transform: rotate(180deg);
-  }
-
-  .spinner--up {
-    right: 0;
-  }
-
-  .spinner--units {
-    display: block;
-    margin-top: 10px;
-    font-size: 1.4rem;
-    font-weight: $medium;
-    line-height: 1.2;
-    color: $gray;
-    text-align: center;
+  input {
+    display: none;
   }
 }
 
@@ -154,21 +142,10 @@ textarea {
     }
 
     .two-columns-form & {
-      margin-top: 13px;
-
-      .popup & {
-        margin-top: 25px;
-      }
+      margin-top: 1.25em;
     }
   }
 }
-
-.two-columns-form .radio-form-row + .form-row {
-  margin-top: 30px;
-}
-
-$label-width = 160px;
-$small-label-width = 74px;
 
 .form-label {
   .one-column-form & {
@@ -176,24 +153,7 @@ $small-label-width = 74px;
   }
 
   .two-columns-form & {
-    font-size: 1.4rem;
-    line-height: 1.2;
-
-    @media $not-small-mobile {
-      float: left;
-      width: $label-width;
-      margin-top: 1.25em;
-    }
-
-    @media $small-mobile {
-      text-align: center;
-    }
-  }
-
-  @media $not-small-mobile {
-    .small-form & {
-      width: $small-label-width;
-    }
+    float: left;
   }
 }
 
@@ -201,30 +161,15 @@ $small-label-width = 74px;
   position: relative;
 
   .two-columns-form & {
-    @media $not-small-mobile {
-      float: right;
-      width: 'calc(100% - %s)' % ($label-width + 15px);
-    }
-  }
-
-  @media $not-small-mobile {
-    .small-form & {
-      width: 'calc(100% - %s)' % ($small-label-width + 10px);
-    }
-  }
-
-  &.file-field {
-    margin-top: 1em;
+    float: right;
   }
 
   .errorMessage {
     display: none;
     font-size: 1.2rem;
     line-height: 1em;
-    padding: 1px 0 3px;
-    text-align: center;
-    background: $warning-color;
-    color: $white;
+    padding: 5px 0 3px 40px;
+    color: $warning-color;
 
     .two-columns-form & {
       position: absolute
@@ -235,7 +180,7 @@ $small-label-width = 74px;
   }
 
   &.error {
-    margin-bottom: 16px;
+    margin-bottom: .25em;
 
     .errorMessage {
       display: block;
@@ -243,223 +188,109 @@ $small-label-width = 74px;
   }
 }
 
-.form-hint {
-  margin-top: 20px;
-  font-size: 1.3rem;
-  line-height: 1.2;
-}
-
 .form-submit {
-  text-align: center;
-
-  @media $not-small-mobile {
-    .two-columns-form & {
-      float: right;
-    }
-  }
-
-  .popup & {
-    margin-top: 30px;
-  }
-}
-
-@media $not-small-mobile {
-  .small-form {
-    width: 250px;
-  }
-}
-
-.login-form .form-submit {
-  .register-btn {
-    display: inline-block;
-    margin-top: 10px;
-  }
-
-  .login-btn {
-    padding: 0 25px 0 40px;
-
-    &:after {
-      content: '';
-      display: inline-block;
-      vertical-align: middle;
-      margin-left: 15px;
-      width: 43px; height: 20px;
-      background: url(/i/login-icon.svg) no-repeat 50% / contain;
-      margin-top: -3px;
-    }
-  }
-}
-
-.registration-form {
-  max-width: 500px;
-  margin-bottom: 50px;
-
-  .form-label {
-    white-space: nowrap;
-  }
-
-  .form-submit {
-    margin-top: 30px;
-  }
-}
-
-.form-partner {
-  max-width: 920px;
-  margin-left: auto;
-  margin-right: auto;
-
-  @media $not-small-mobile {
-    .form-label {
-      width: 175px;
-    }
-
-    .form-field {
-      width: calc(100% - 175px);
-    }
-  }
-
-  .form-group + .form-group,
-  .form-row + .form-group,
-  .form-group + .form-row,
-  .form-row + .form-row {
-    margin-top: 23px;
-
-    @media $mobile {
-      margin-top: 13px;
-    }
-  }
-
-  .form-label {
-    white-space: normal;
-    font-size: 2.4rem;
-    line-height: 1;
-    margin-top: .5em;
-
-    &.two-lines-label {
-      margin-top: 0;
-    }
-
-    @media $mobile {
-      font-size: 2rem;
-      margin-bottom: 5px;
-    }
+  .two-columns-form & {
+    float: right;
   }
 
   .submit-button {
-    line-height: 84px;
-    padding: 0 150px 0 45px;
-    font-size: 2rem;
+    @extend .btn, .turq-btn, .black-btn_hover;
+    line-height: 54px;
+    padding: 0 55px;
+    border-radius: 24px;
+  }
+}
+
+.form-field .inp {
+  border: none;
+  background: $almost-white;
+  border-radius: 25px;
+  line-height: 54px;
+  padding: 0 40px;
+  font-size: 1.4rem;
+}
+
+.form-hint {
+  font-size: 1.2rem;
+  margin-top: 20px;
+
+  &, a {
+    color: $gray;
+  }
+}
+
+
+// Order form
+// ----------
+
+.order-form {
+  .fieldset + .fieldset {
+    margin-top: 50px;
+  }
+
+  .fieldset--caption {
+    font-size: 1.9rem;
     font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    bordered-btn(6px, $beige);
-    position: relative;
-
-    @media $mobile {
-      padding-right: 100px;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    &:after {
-      content: '';
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 0;
-      width: 24px; height: 19px;
-      background: url(/i/more-icon.svg) no-repeat 50%;
-      position: absolute;
-      top: 50%; right: 45px;
-      transform: translateY(-50%);
-    }
+    font-variant: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    border-bottom: 1px solid $gray;
+    margin-bottom: 30px;
   }
 
-  @media $not-mobile {
-    .form-group {
-      display: flex;
-      justify-content: space-between;
+  .fieldset:first-child .fieldset--caption {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 
-      .form-row {
-        flex: 1;
-      }
+  .radio-input + .radio-input {
+    margin-top: 10px;
+  }
 
-      .form-row + .form-row {
-        margin-top: 0;
-        margin-left: 45px;
+  .form-row + .form-row {
+    margin-top: 25px;
+  }
 
-        .form-label {
-          width: 90px;
-        }
-
-        .form-field {
-          width: calc(100% - 90px);
-        }
-      }
-    }
-
-    .quoted-field {
-      &:before, &:after {
-        display: block;
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 2.4rem;
-      }
-
-      &:before {
-        content: '«';
-        right: 100%;
-        margin-right: 3px;
-      }
-
-      &:after {
-        content: '»';
-        left: 100%;
-        margin-left: 3px;
-      }
-    }
+  .form-field {
+    max-width: 572px;
   }
 }
 
-.centered-form {
-  margin-left: auto;
-  margin-right: auto;
+
+// Callback form
+// -------------
+
+.callback-form {
+  .form-row + .form-row {
+    margin-top: 27px;
+  }
+
+  .form-submit {
+    margin-top: 45px;
+  }
 }
 
-.restore-form {
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
 
-  @media $not-small-mobile {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+// Fast order form
+// ---------------
+
+.fast-order-form {
+  width: 560px;
+
+  @media $portrait-tablet {
+    width: 320px;
   }
 
-  .form-label {
-    width: 210px;
-
-    @media $small-mobile {
-      width: auto;
-      margin-bottom: 5px;
-    }
+  @media $mobile {
+    width: 280px;
   }
 
-  @media $not-small-mobile {
-    .form-field {
-      width: calc(100% - 210px);
-    }
+  .form-row + .form-row {
+    margin-top: 27px;
   }
 
-  .form-row {
-    @media $not-small-mobile {
-      width: calc(100% - 10px);
-      margin-right: 10px;
-    }
-
-    @media $small-mobile {
-      margin-bottom: 10px;
-    }
+  .form-submit {
+    margin-top: 45px;
   }
 }

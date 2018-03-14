@@ -1,7 +1,8 @@
 
 /*   -=========== Imports ===========-   */
 
-@import "base/_fonts";
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&subset=cyrillic');
+
 @import "_variables";
 @import "_utils";
 
@@ -10,35 +11,35 @@
 @import "vendor/_perfect-scrollbar";
 @import "vendor/_jquery.tosrus.all";
 @import "vendor/_jquery.uniloader";
+@import "vendor/_slick";
+
+@import "_overrides"; // override vendor styles
 
 @import "base/_resets";
 @import "base/_typography";
 @import "base/_layout";
 @import "base/_print";
 
+@import "components/_common";
 @import "components/_buttons";
+@import "components/_tabs";
 @import "components/_forms";
 @import "components/_menus";
 @import "components/_popups";
 @import "components/_carousels";
-@import "components/_tabs";
+@import "components/_spoilers";
 @import "components/_vitrine";
-@import "components/_filters";
-@import "components/_sharing";
-@import "components/_mobile_spoilers";
-@import "components/_mission";
+@import "components/_filter";
+@import "components/_actions-rotator";
+// @import "components/_instagram";
 
 @import "pages/_homepage";
 @import "pages/_catalogue";
 @import "pages/_card";
-@import "pages/_basket";
 @import "pages/_contacts";
-@import "pages/_profile";
-@import "pages/_search";
+@import "pages/_order";
+@import "pages/_brands";
 @import "pages/_info";
-@import "pages/_blog";
 @import "pages/_errors";
 
 @import "_structure";
-
-@import "_overrides"; // override vendor styles

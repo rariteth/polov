@@ -2,8 +2,7 @@
 /*   -=========== Typography ===========-   */
 
 html {
-  font: $root-font-size / $line-height $font-family;
-  font-weight: $light;
+  font: $root-font-size / $line-height $master-font;
 
   @media $mobile {
     font-size: $root-mobile-font-size;
@@ -30,45 +29,52 @@ body {
 // Headings
 
 .h1, .h2, .h3, .h4 {
+  font-weight: bold;
   line-height: 1.2;
 }
 
 .h1 {
-  font-size: 3.7rem;
+  font-size: 3rem;
 
   @media $handheld {
-    font-size: 2.5rem;
-
-    &.bb {
-      font-weight: $light;
-    }
+    font-size: 2.6rem;
   }
 
-  @media $small-mobile {
-    font-size: 1.8rem;
+  @media $mobile {
+    font-size: 2.4rem;
   }
 }
 
 .h2 {
   font-size: 2.2rem;
-
-  @media $handheld {
-    &.bb {
-      font-weight: $light;
-    }
-
-    &.uppercase {
-      text-transform: none;
-    }
-  }
 }
 
 .h3 {
   font-size: 1.8rem;
+  font-weight: bold;
+  text-transform: lowercase;
+  letter-spacing: 1px;
 }
 
 .h4 {
   font-size: 1rem;
+}
+
+
+.subcaption {
+  @extend .h1;
+  text-transform: lowercase;
+  padding-bottom: 35px;
+  position: relative;
+
+  &:after {
+    content: '';
+    display: block;
+    width: 31px; height: 2px;
+    background: $black;
+    position: absolute;
+    left: 0; bottom: 0;
+  }
 }
 
 
@@ -94,6 +100,7 @@ sub {
 
 a {
   color: $link-color;
+  transition: color .25s ease;
 
   &:hover {
     color: $hovered-link-color;
@@ -143,10 +150,6 @@ for $i in (10..40) {
   }
 }
 
-.line-height-big {
-  line-height: 1.5;
-}
-
 
 // Font weight
 
@@ -186,6 +189,10 @@ for $i in (10..40) {
 
 .uppercase, .upcase {
   text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
 }
 
 .nocase {
@@ -238,23 +245,26 @@ for $i in (10..40) {
 .text-container {
   clearfix();
 
-  * + *:not(.no-margin):not(br) {
-    margin-top: 1em;
+  * + *:not(.no-margin) {
+    margin-top: 1.5em;
   }
 
   ol {
-    margin-left: 1em;
+    margin-left: 1.5em;
     list-style-position: outside;
   }
 
   ul > li {
     list-style: none;
+    padding-left: 1em;
+    position: relative;
 
     &:before {
       content: '●';
       font-size: .75em;
       display: inline-block;
-      margin-right: .5em;
+      position: absolute;
+      left: 0; top: .25em;
     }
   }
 
@@ -265,6 +275,14 @@ for $i in (10..40) {
       margin-left: 1em;
     }
   }
+
+  .subcaption {
+    padding-bottom: .5em;
+
+    + * {
+      margin-top: 1.5em;
+    }
+  }
 }
 
 // HR
@@ -273,10 +291,6 @@ hr {
   height: 1px;
   margin: .5em 0;
   background: $black;
-
-  &.gray {
-    background: #989898;
-  }
 }
 
 // Icons
@@ -289,12 +303,20 @@ hr {
 
 .video {
   position: relative;
-  padding: 0 0 42.5%;
+  padding-bottom: (9 / 21) * 100%; // 21:9 aspect ratio
 
   > iframe {
     width: 100%;
     height: 100%;
     position: absolute;
     left: 0; top: 0;
+  }
+
+  &.ar-16by9 {
+    padding-bottom: (9 / 16) * 100%; // 16:9 aspect ratio
+  }
+
+  &.ar-4by3 {
+    padding-bottom: (3 / 4) * 100%; // 4:3 aspect ratio
   }
 }

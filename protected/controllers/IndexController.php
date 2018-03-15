@@ -8,20 +8,9 @@
  */
 /**
  * Class IndexController
- * @mixin ProductSelectionBehavior
  */
 class IndexController extends FController
 {
-  private $resultSearchUrl;
-
-  public function behaviors()
-  {
-    return array_merge(
-      parent::behaviors(), [
-        'productSelectionBehavior' => ['class' => 'ProductSelectionBehavior']
-      ]
-    );
-  }
 
   public function actionIndex()
   {
@@ -29,15 +18,10 @@ class IndexController extends FController
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
 
-    $selection = $this->getSelection(true, 'selection');
-    $dataProvider = $this->createDataProvider($selection);
-
     $this->render('index', array(
       'banners' => $banners,
       'rotator' => $rotator,
-      'news' => $news,
-      'selection' => $selection,
-      'dataProvider' => $dataProvider,
+      'news' => $news
     ));
   }
 
@@ -50,43 +34,8 @@ class IndexController extends FController
 
     //$showcase->createTabByCondition('Акция', 't.discount', 1);
     $showcase->createTabByCondition('Лидеры продаж', 't.recommendable', 1);
+
     //$showcase->createTabByCondition('Популярные новинки', 't.novelty', 1);
     return $showcase;
-  }
-
-  public function getResultSearchUrl(FActiveDataProvider $dataProvider, Filter $selection)
-  {
-    if( is_null($this->resultSearchUrl) )
-    {
-      $this->resultSearchUrl = $this->createResultSelectedUrl($dataProvider, $selection);
-    }
-
-    return $this->resultSearchUrl;
-  }
-
-  protected function createDataProvider($selection)
-  {
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', ProductSection::WINE_ID);
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, 'default', $selection, true);
-    $productList->pagination = new FPagination();
-    $productList->pagination->setPageSize(6);
-
-    return $productList->getDataProvider();
-  }
-
-  protected function createResultSelectedUrl(FActiveDataProvider $dataProvider, Filter $selection)
-  {
-    $dataProvider->fetchData();
-    $parameters = [];
-
-    foreach($selection->getSelectedItems() as $item)
-    {
-      $parameters[$item->getParent()->id] = $item->id;
-    }
-
-    $route = $this->createUrl('product/section', ['section' => ProductSection::model()->findByPk(ProductSection::WINE_ID)->url]);
-
-    return Yii::app()->request->getFilterUrl($parameters, $route);
   }
 }

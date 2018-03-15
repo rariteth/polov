@@ -2,7 +2,8 @@
     "name": "shogo/gitinvest",
     "require": {
         "league/event": "^2.1",
-        "retailcrm/api-client-php": "~5.0"
+        "retailcrm/api-client-php": "~5.0",
+        "codemix/YiiElasticSearch": "^1.0"
     },
     "autoload": {
         "psr-4": {
@@ -14,7 +15,8 @@
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
             "argilla\\modules\\": "protected/modules/",
-            "argilla\\catalog\\": "protected/extensions/catalog/src/"
+            "argilla\\catalog\\": "protected/extensions/catalog/src/",
+            "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/"
         }
     }
 }

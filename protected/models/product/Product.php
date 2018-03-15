@@ -76,7 +76,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   protected $relatedData;
 
-  use argilla\ext\set\PriceTraitWithSetDiscount;
+  use argilla\basket\traits\PriceTrait;
+  use argilla\basket\traits\DiscountDummy;
 
   public function __get($name)
   {

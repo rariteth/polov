@@ -3,137 +3,124 @@
  * @var FController $this
  */
 ?>
-<?php //Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.js')?>
-<?php //Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.dom.js')?>
-<?php //Yii::app()->clientScript->registerScriptFile('js/src/vendor/argilla.event.js')?>
-<?php //Yii::app()->clientScript->registerScriptFile('js/src/event-listeners.js')?>
-<?php //Yii::app()->clientScript->registerScriptFile('js/src/tag-manager.js')?>
 
 <footer class="footer">
-
-  <?php if( !Yii::app()->user->isGuest && !empty(Yii::app()->user->profile->score) ) {?>
-    <div class="footer--bonuses">
-      <div class="wrapper wide">
-        <div class="inner">
-          <div class="bonuses">
-            <span class="bonuses--value"><?php echo Yii::app()->user->profile->score;?></span>
-            Всего бонусных баллов
+  <div class="wrapper">
+    <div class="row">
+      <div class="column column_3 column_sm-4">
+        <div class="column--caption">Контакты</div>
+        <?php if( ViewHelper::contact() ) {?>
+          <div class="footer--contact">
+            <?php $phones = ViewHelper::phones(); ?>
+            <?php if( count($phones = ViewHelper::phones()) > 0 ) { ?>
+              <p>
+                <a href="tel:<?php echo $phones[0]->getClearPhone();?>">
+                  <?php echo $phones[0]->value.' '.$phones[0]->description;?>
+                </a>
+              </p>
+            <?php } ?>
+            <p class="no-margin">
+              <a class="js-overlay" href="#callback-popup">Заказать обратный звонок</a>
+            </p>
+            <?php $emails = ViewHelper::emails(); ?>
+            <?php if( count($emails = ViewHelper::emails()) > 0 ) { ?>
+              <p>
+                <a href="mailto:<?php echo $emails[0]->value;?>">
+                  <?php echo $emails[0]->value;?>
+                </a>
+              </p>
+            <?php } ?>
+            <p>
+              <?php echo ViewHelper::contact()->address;?>
+            </p>
+            <p>&nbsp;</p>
+            <p class="footer--socials">
+              <?php foreach (ViewHelper::socials() as $key => $social) {?>
+                <a class="sm-<?php echo $social->description;?>" href="<?php echo $social->value;?>" target="_blank">
+                </a>
+              <?php } ?>
+            </p>
           </div>
-          <?php $burnOffDate = DateTime::createFromFormat('Y-m-d', Yii::app()->user->profile->date_burn_score)?>
-          <?php if( !empty(Yii::app()->user->profile->score) && $burnOffDate->getTimestamp() > (new DateTime())->getTimestamp() ) {?>
-            Внимание, <?php echo $burnOffDate->format('d.m.Y');?> у вас сгорит <?php echo Yii::app()->user->profile->score;?> <?php echo Utils::plural(Yii::app()->user->profile->score, 'балл,балла,баллов');?>.<span class="not-small-mobile"> Не упустите выгоду, потратьте свои баллы</span>
-            <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
-          <?php }?>
-        </div>
-      </div>
-    </div>
-  <?php }?>
-
-  <nav class="footer--menu">
-    <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
-
-    <ul class="wrapper wide">
-
-      <?php foreach($this->getMenuBuilder()->getTopMenu() as $item) {?>
-        <li><a href="<?php echo !empty($item['url']) ? CHtml::normalizeUrl($item['url']) : ''?>"><?php echo $item['label']?></a></li>
-      <?php }?>
-    </ul>
-  </nav>
-
-  <div class="footer--inner">
-    <div class="wrapper wide">
-      <a class="footer--logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">
-        KupimVamVino
-      </a>
-
-      <div class="group footer--phones-group">
-        <?php if( ViewHelper::contact() && ($phones = ViewHelper::phones()) && !empty($phones) ) {?>
-          <?php foreach($phones as $phone) {?>
-            <div class="footer--phones">
-              <?php $phone->renderPhone();?><br>
-          </div>
-          <?php } ?>
         <?php } ?>
-
-        <?php if( $workTime = ViewHelper::contact()->notice ) {?>
-        <div class="footer--worktime">
-            <?php echo $workTime;?>
-        </div>
-        <?php }?>
       </div>
 
-      <div class="footer--disclaimer">
-        <!--noindex-->
-        <p>
-          Контент сайта предназначен для лиц старше 18-ти лет
-        </p>
-        <p>
-          Предоставляя kupimvamvino.ru свои контактные данные,<br>
-          Вы подтверждаете свое совершеннолетие.
-        </p>
-        <!--/noindex-->
-      </div>
+      <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
 
-      <div class="footer--socials">
-        <div class="footer-socials--caption">Присоединяйтесь</div>
-
-        <div class="footer-socials--list">
-          <a href="https://vk.com/kupimvamvino" target="_blank" class="sm-vk"></a>
-          <a href="https://www.facebook.com/kupimvamvino/" target="_blank" class="sm-fb"></a>
-          <a href="https://www.instagram.com/kupimvamvino/" target="_blank" class="sm-inst"></a>
-          <?php /*
-          <a href="" target="_blank" class="sm-ok"></a>
-          <a href="" target="_blank" class="sm-gplus"></a>
-          <a href="" target="_blank" class="sm-twit"></a>
-          */ ?>
+      <div class="column column_6 column_md-5 column_sm-4 not-small-handheld">
+        <div class="column--caption">Информация</div>
+        <div class="row">
+          <div class="column column_6">
+            <nav class="footer--menu">
+              <ul>
+                <li><a href="">о магазине</a></li>
+                <li><a href="">доставка и оплата</a></li>
+                <li><a href="">полезное</a></li>
+                <li><a href="">помощь</a></li>
+                <li><a href="">публичная оферта</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="column column_6">
+            <nav class="footer--menu">
+              <ul>
+                <li><a href="">возврат и обмен</a></li>
+                <li><a href="">отзывы</a></li>
+                <li><a href="">оптовикам</a></li>
+                <li><a href="">поставщикам</a></li>
+                <li><a href="">карта сайта</a></li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </div>
 
-      <div class="group footer--address-group">
-        <div class="m5">
-          <a href="<?php echo $this->createUrl('contact/index')?>" class="footer--address">Контакты</a>
-
-          <?php if( $email =ViewHelper::contact()->getField('emails') ) {?>
-            <div class="footer--mail">
-              <?php echo $email->renderEmail();?>
+      <div class="column column_3 column_md-4 column_sm-4 not-small-handheld">
+        <div class="column--caption">Подписка на акции</div>
+        <form class="footer--subscribe" action="/" method="post">
+          <input class="inp" type="email" placeholder="Введите ваш email" />
+          <input class="btn" type="submit" />
+        </form>
+        <div class="footer--subscribe-hint">
+          Не пропускайте скидки и специальные<br>
+          предложения. Подписывайтесь.
+        </div>
+        <div class="footer--payment-row">
+          <div class="footer--group">
+            <div class="footer--payment-row-caption">к оплате принимаются</div>
+            <div class="footer--payment">
+              <img src="/i/pay-mastercard-white.png" alt="MasterCard" />
+              <img src="/i/pay-visa-white.png" alt="VISA" />
+              <img src="/i/pay-cash-white.png" alt="Наличные" />
             </div>
-          <?php } ?>
-        </div>
+          </div>
+          <div class="footer--group">
+            <div class="footer--payment-row-caption">наш рейтинг</div>
+            <div class="footer--rating">
 
-        <div>
-          <a href="/politika_konfidencialnosti/">Пользовательское соглашение</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="footer--copyright-line">
-    <div class="wrapper wide">
-      <div class="footer--shogo-copyright">
-        <?php echo $this->getCopyright('shogo');?>
-      </div>
-
-      <?php /*
-      <a href="<?php echo $this->createUrl('link/index')?>" class="footer--link">Ресурсы по теме</a>
-      */ ?>
-
-      <div class="footer--copyright">
-        <?php echo $this->getCopyright('copyright');?>
-      </div>
-
-      <div class="footer--pay">
-        <img src="/i/pay-visa.png" alt="" />
-        <img src="/i/pay-mastercard.png" alt="" />
-        <img src="/i/pay-maestro.png" alt="" />
-        <img src="/i/pay-paypal.png" alt="" />
-      </div>
+    <div class="hidden">
+      <?php foreach($this->counters as $counter) {?>
+        <?php echo $counter?>
+      <?php } ?>
     </div>
   </div>
 
-  <div class="footer--counters">
-    <?php foreach($this->counters as $counter) {?>
-      <?php echo $counter?>
-    <?php } ?>
+  <div class="footer--copyright">
+    <div class="wrapper">
+      <div class="row">
+        <div class="column column_9">
+          <?php echo $this->getCopyright('copyright');?>
+        </div>
+        <div class="column column_3">
+          <?php echo $this->getCopyright('shogo');?>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
 

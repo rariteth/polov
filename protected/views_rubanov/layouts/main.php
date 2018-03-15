@@ -10,26 +10,28 @@
  * @var string $content
  */
 ?>
-<head>
-  <?php $this->renderPartial('/layouts/head');?>
-  <?php echo Yii::app()->tagmanager->getHeadCode();?>
-</head>
+
+<?php $this->renderPartial('/layouts/head');?>
+
 <body>
-<?php echo Yii::app()->tagmanager->getBodyCode();?>
 
 <div id="structure">
 
-  <?php $this->renderOverride('/landing/header');?>
+  <?php $this->renderOverride('header');?>
 
-  <div id="content" class="landing-content">
+  <div id="content">
     <?php echo $content; ?>
   </div>
 
 </div>
 
-<?php $this->renderOverride('/landing/footer');?>
+<?php $this->renderOverride('footer');?>
 
-<?php //if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
+<div class="rotate-device-warning">
+  <span>Пожалуйста,<br> переверните устройство</span>
+</div>
+
+<?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
 
 </body>
 </html>

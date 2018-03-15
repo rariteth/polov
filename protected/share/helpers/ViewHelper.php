@@ -195,6 +195,32 @@ class ViewHelper
   }
 
   /**
+   * @return ContactField[]
+   */
+  public static function emails()
+  {
+    if( $contact = self::contact() )
+    {
+      return $contact->getFields('emails');
+    }
+
+    return array();
+  }
+
+  /**
+   * @return ContactField[]
+   */
+  public static function socials()
+  {
+    if( $contact = self::contact() )
+    {
+      return $contact->getFields('socials');
+    }
+
+    return array();
+  }
+
+  /**
    * Показать flash сообщение
    *
    * @param $message

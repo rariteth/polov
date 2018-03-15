@@ -13,4 +13,6 @@ class BProductCountryController extends BController
   public $name = 'Страны';
 
   public $modelClass = 'BProductCountry';
+
+  public $enabled = false;
 }

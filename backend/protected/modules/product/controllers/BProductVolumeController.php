@@ -12,4 +12,6 @@ class BProductVolumeController extends BController
   public $name = 'Объемы';
 
   public $modelClass = 'BProductVolume';
+
+  public $enabled = false;
 }

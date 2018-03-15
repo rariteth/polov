@@ -21,8 +21,7 @@ class ProductModule extends BModule
   {
     return [
       'type' => 'section',
-      'region' => 'country',
-      'district' => 'region'
+      'collection' => 'type'
     ];
   }
 
@@ -33,9 +32,7 @@ class ProductModule extends BModule
   public function getStructureLabels()
   {
     return [
-      'type' => 'Тип',
-      'region' => 'Страна',
-      'district' => 'Регион'
+      'type' => 'Коллекция',
     ];
   }
 

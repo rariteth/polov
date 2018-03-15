@@ -13,4 +13,6 @@ class BProductYearController extends BController
   public $name = 'Года';
 
   public $modelClass = 'BProductYear';
+
+  public $enabled = false;
 }

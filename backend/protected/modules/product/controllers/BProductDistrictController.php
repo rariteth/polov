@@ -13,4 +13,6 @@ class BProductDistrictController extends BController
   public $name = 'Район';
 
   public $modelClass = 'BProductDistrict';
+
+  public $enabled = false;
 }

@@ -1,4 +1,4 @@
-<?php
+    <?php
 /**
  * @var News $data
  * @var integer $index

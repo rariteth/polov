@@ -12,4 +12,6 @@ class BRatingController extends BController
   public $name = 'Рейтинг';
 
   public $modelClass = 'BRating';
+
+  public $enabled = false;
 }

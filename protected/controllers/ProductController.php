@@ -100,15 +100,6 @@ class ProductController extends FController
     $this->renderPage([$sectionModel], $criteria);
   }
 
-  public function actionWine()
-  {
-    $this->breadcrumbs = array('Вино');
-
-    $data = array();
-
-    $this->render('wine', $data);
-  }
-
   public function actionType($type)
   {
     /**
@@ -130,7 +121,7 @@ class ProductController extends FController
     $this->renderPage(array($typeModel, $typeModel->section), $criteria);
   }
 
-  public function actionTag($url)
+  /*  public function actionTag($url)
   {
     Yii::import('backend.modules.tag.models.Tag');
     $model = Tag::model()->findByAttributes(['url' => $url]);
@@ -148,7 +139,7 @@ class ProductController extends FController
       $this->setTagFilters();
 
     $this->renderPage(array($model), $criteria);
-  }
+  }*/
 
   public function actionOne($url)
   {
@@ -185,7 +176,7 @@ class ProductController extends FController
     return (int)Yii::app()->request->getParam('page', 1) === 1;
   }
 
-  public function actionAddThroughPopup()
+  /*  public function actionAddThroughPopup()
   {
     $model = Product::model()->findByPk(Yii::app()->request->getPost('id'));
 
@@ -193,15 +184,8 @@ class ProductController extends FController
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
-  }
+  }*/
 
-  public function actionRatingHint($id)
-  {
-    if( !($rating = Rating::model()->findByPk($id)) || !Yii::app()->request->isAjaxRequest )
-      throw new Http404Exception();
-
-    $this->renderPartial('/product/_rating_hint', ['rating' => $rating]);
-  }
 
   public function getShowCase($sectionId)
   {

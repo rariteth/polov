@@ -74,6 +74,11 @@ class ImportDataProcessor
     {
       $value = DateTime::createFromFormat($filter['formatDate'], $value)->format('Y-m-d H:i:s');
     }
+    if( isset($filter['valueDelimiter']) )
+    {
+      $value = $this->sliceValues($value, $filter['valueDelimiter']);
+    }
+
 
     return $value;
   }
@@ -124,10 +129,28 @@ class ImportDataProcessor
       'template:begin{value}end',
       'isset',
       'formatDate:inputFormat',
-      'prefix:value'
+      'prefix:value',
+      'valueDelimiter:";"'
     );
 
     return implode('|', $help);
+  }
+
+  protected function sliceValues($value, $valueDelimiter)
+  {
+    if( is_array($value) )
+      return $value;
+
+    if( !empty($valueDelimiter) )
+    {
+      $values = explode($valueDelimiter, $value);
+      foreach($values as $key => $valueItem)
+        $values[$key] = trim($valueItem);
+
+      return $values;
+    }
+
+    return [$value];
   }
 
   protected function createFilter($properties)

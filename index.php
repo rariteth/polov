@@ -1,5 +1,4 @@
 <?php
-
 /**
  * @var GlobalConfig $globalConfig
  */

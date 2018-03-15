@@ -19,29 +19,14 @@ class BProductController extends BController
     $model = $this->createFilterModel();
 
     $dataProvider = $model->search();
-    $dataProvider->relations = ['volume'];
-    $dataProvider->assignmentFields = ['section', 'category', 'type', 'country', 'region', 'district', 'year'];
+    $dataProvider->relations = [];
+    $dataProvider->assignmentFields = ['section', 'category', 'type', 'partition'];
     $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setFetchData']);
 
     $this->render('index', [
       'model' => $model,
       'dataProvider' => $dataProvider,
     ]);
-  }
-
-  public function actionCheckNewProduct()
-  {
-    $runner = new CConsoleCommandRunner();
-    $runner->commands = [
-      'checkeurowineproduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct']
-    ];
-
-    ob_start();
-    $runner->run(['yiic', 'checkEurowineProduct']);
-    $result = ob_get_clean();
-
-    Yii::app()->user->setFlash('success', 'Запущена процедура поиска новых товаров. Резцльтат будет выслан на e-mail');
-    $this->redirect($this->getBackUrl());
   }
 
   /**

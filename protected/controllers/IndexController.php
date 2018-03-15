@@ -11,7 +11,6 @@
  */
 class IndexController extends FController
 {
-
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();

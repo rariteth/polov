@@ -27,17 +27,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->textFieldRow($model, 'rating', array('class' => 'span1')); ?>
-
-  <?php echo $form->textFieldRow($model, 'amount_marks', array('class' => 'span1')); ?>
-
   <?php //echo $form->textFieldRow($model, 'model'); ?>
 
   <?php //*************************************************** ?>
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
-  <?php echo $form->textFieldRow($model, 'alt_name'); ?>
+  <?php //echo $form->textFieldRow($model, 'alt_name'); ?>
 
   <?php echo $form->urlRow($model, 'url'); ?>
 
@@ -47,47 +43,15 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'sync_id'); ?>
 
-  <?php //echo $form->textFieldRow($model, 'unit'); ?>
-
   <?php //*************************************************** ?>
 
-  <?php echo $form->dependedInputsChainRow($model, ['section_id', 'type_id']); ?>
+  <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id', 'type_id']); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
-
-  <?php echo $form->dependedInputsChainRow($model, ['country_id', 'region_id', 'district_id']); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'year_id', BProductYear::listData()); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'volume_id', BProductVolume::listData()); ?>
-
-  <?php echo $form->textFieldRow($model, 'bottles_box', ['class' => 'span1']) ?>
-
-  <?php if( $this->isUpdate() ) {?>
-
-    <?php  echo $this->widget('RelatedItemsWidget', [
-      'model' => $model,
-      'relation' => 'set_discount_matrix',
-      'className' => 'FilterData',
-      'label' => 'Матрица скидок',
-      'attributes' => [
-        'from' => ['class' => 'span1'],
-        'to' => ['class' => 'span1'],
-        'discount' => ['class' => 'span1'],
-      ]
-    ], true);?>
-
-    <?php $this->widget('AssociationWidget', array('model' => $model));?>
-
-    <?php echo $form->associationButtonRow($model, 'Состав сета', 'BProduct', 'index')?>
-
-  <?php }?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
-
-  <?php if( !$model->set ) echo $form->textFieldRow($model, 'score_percent', array('class' => 'span2')); ?>
 
   <?php //*************************************************** ?>
 
@@ -111,8 +75,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
-  <?php echo $form->checkBoxRow($model, 'index_notice'); ?>
-
   <?php echo $form->ckeditorRow($model, 'content');?>
 
   <?php //*************************************************** ?>
@@ -131,8 +93,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
 
-  <?php echo $form->checkBoxRow($model, 'available_for_order');?>
-
   <?php //*************************************************** ?>
 
   <?php echo $form->checkBoxRow($model, 'main');?>
@@ -144,10 +104,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php // echo $form->checkBoxRow($model, 'spec');?>
 
   <?php echo $form->checkBoxRow($model, 'recommendable');?>
-
-  <?php echo $form->checkBoxRow($model, 'quick_delivery');?>
-
-  <?php echo $form->checkBoxRow($model, 'set');?>
 
   <?php //*************************************************** ?>
 

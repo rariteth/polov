@@ -28,9 +28,8 @@ class CsvImportConfig extends AbstractImportConfig
   {
     $writerConfig = new ProductWriterConfig();
     $writerConfig->setAssignmentStructure(array(
+      'section_id' => 'partition_id',
       'type_id' => 'section_id',
-      'region_id' => 'country_id',
-      'district_id' => 'region_id',
     ));
 
     $writerConfig->setUniqueAttribute('id');
@@ -51,7 +50,7 @@ class CsvImportConfig extends AbstractImportConfig
   {
     $readerConfig = new CsvReaderConfig();
     $readerConfig->setPartSize(1000);
-    $readerConfig->setCsvDelimiter(';');
+    $readerConfig->setCsvDelimiter(',');
     $readerConfig->setImportDirectory('f/import_csv');
     $readerConfig->setHeaderRowIndex(1);
     $readerConfig->setSkipTopRowAmount(1);

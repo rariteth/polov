@@ -25,6 +25,8 @@ class CsvImageAggregator extends AbstractAggregator
    */
   protected $config;
 
+  protected $rowList = ['image', 'gallery'];
+
   public function init()
   {
     parent::init();
@@ -51,7 +53,7 @@ class CsvImageAggregator extends AbstractAggregator
     $images = array();
     foreach($preparedImageData as $key => $item)
     {
-      foreach(Arr::extract($item, array('image', 'gallery')) as $imageType => $file)
+      foreach(Arr::extract($item, $this->rowList) as $imageType => $file)
       {
         if( $imageContainer = $this->createImageContainer($imageType, $file, $key, Arr::get($item, 'newName')) )
         {
@@ -88,12 +90,20 @@ class CsvImageAggregator extends AbstractAggregator
           $imageContainer->setType(ImageContainer::TYPE_GALLERY);
       break;
 
-      case 'gallery':
+/*      case 'gallery':
         $imageContainer->setType(ImageContainer::TYPE_GALLERY);
-      break;
+      break;*/
 
       default:
-        throw new RuntimeException('Не известный тип изображения '.$imageType.' проверьте конфигурацию ini файла');
+        if( array_search($imageType, $this->rowList) === false )
+        {
+          throw new RuntimeException('Не известный тип изображения '.$imageType.' проверьте конфигурацию ini файла');
+        }
+        $imageContainer->setType($imageType);
+      break;
+
+      //default:
+        //throw new RuntimeException('Не известный тип изображения '.$imageType.' проверьте конфигурацию ini файла');
     }
 
     return $imageContainer;
@@ -107,7 +117,7 @@ class CsvImageAggregator extends AbstractAggregator
       return;
     }
 
-    foreach(Arr::extract($data, array('image', 'gallery')) as $imageType => $file)
+    foreach(Arr::extract($data, $this->rowList) as $imageType => $file)
     {
       if( empty($file) )
         continue;

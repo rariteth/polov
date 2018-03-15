@@ -20,10 +20,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property string $articul
  * @property string $price
  * @property string $price_old
- * @property string $volume_id
  * @property string $notice
  * @property string $content
- * @property integer $set
  * @property integer $visible
  * @property integer $spec
  * @property integer $novelty
@@ -33,19 +31,12 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $archive
  * @property integer $xml
  * @property integer $sale
- * @property integer $special_price
  * @property integer $section_id
  * @property integer $type_id
  * @property integer $category_id
  * @property integer $collection_id
  * @property string $sync_id
  * @property integer $recommendable
- * @property integer $quick_delivery
- * @property integer $available_for_order
- * @property integer $score_percent
- * @property integer $set_discount_matrix
- * @property integer $index_notice
- * @property integer $bottles_box
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
@@ -105,10 +96,10 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, volume_id, index_notice, bottles_box', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, rating, available_for_order, score_percent, set', 'numerical'),
+      array('price, price_old', 'numerical'),
 
       array('price_old', 'filter', 'filter' => function ($value)
       {
@@ -123,11 +114,11 @@ class BProduct extends BActiveRecord
       array('sync_id, name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('url', 'filter', 'filter' => array(Yii::app()->format, 'toLower')),
 
-      array('section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
+      array('parent_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
-      array('video, model, set_discount_matrix', 'safe')
+      array('video, model', 'safe')
     );
   }
 
@@ -165,17 +156,12 @@ class BProduct extends BActiveRecord
       'assignment' => array(self::HAS_MANY, 'BProductAssignment', 'product_id'),
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="bproduct"'),
       'products' => array(self::HAS_MANY, 'BProduct', 'dst_id', 'on' => 'dst="product"', 'through' => 'associations'),
-      //'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
+      'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
       //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
-      'year' => array(self::HAS_ONE, 'BProductYear', 'year_id', 'through' => 'assignment'),
-      'country' => array(self::HAS_ONE, 'BProductCountry', 'country_id', 'through' => 'assignment'),
-      'region' => array(self::HAS_ONE, 'BProductRegion', 'region_id', 'through' => 'assignment'),
       'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
-      'volume' => array(self::BELONGS_TO, 'BProductVolume', 'volume_id'),
-      //'videos' => array(self::HAS_MANY, 'BProductVideo', 'parent'),
     );
   }
 
@@ -229,15 +215,8 @@ class BProduct extends BActiveRecord
       'video' => 'Видео',
       'model' => 'Модель',
       'videos' => 'Видео',
-      'volume_id' => 'Объем',
       'recommendable' => 'Лидер продаж',
       'alt_name' => 'Алт. заголовок',
-      'quick_delivery' => 'Срочная доставка',
-      'available_for_order' => 'Доступно для заказа',
-      'score_percent' => 'Бонус(%)',
-      'set' => 'Сет',
-      'index_notice' => 'Индексировать описание',
-      'bottles_box' => 'Бутылок в ящике',
     ));
   }
 

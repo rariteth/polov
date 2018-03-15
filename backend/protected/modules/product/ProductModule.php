@@ -20,8 +20,8 @@ class ProductModule extends BModule
   public function getStructureDeclaration()
   {
     return [
+      'section' => 'partition',
       'type' => 'section',
-      'collection' => 'type'
     ];
   }
 
@@ -32,7 +32,8 @@ class ProductModule extends BModule
   public function getStructureLabels()
   {
     return [
-      'type' => 'Коллекция',
+      'section' => 'Основной раздел',
+      'type' => 'Раздел',
     ];
   }
 
@@ -41,8 +42,8 @@ class ProductModule extends BModule
     return array(
       'product' => array(
         'origin' => array(4500, 4500),
-        'big' => array(400, 600),
-        'pre' => array(250, 250),
+        'big' => array(466, 1012),
+        'pre' => array(218, 600),
       )
     );
   }

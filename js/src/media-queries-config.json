@@ -12,5 +12,7 @@
     "small": 1200,
     "normal": 1400
   },
-  "medium-res": 1600
+  "desktop": {
+    "large": 1600
+  }
 }

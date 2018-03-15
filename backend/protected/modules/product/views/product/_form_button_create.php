@@ -18,11 +18,4 @@
     'popupDepended' => true,
   )); ?>
 
-  <?php $this->widget('BButton', array(
-    'label' => 'Проверить новые товары',
-    'url' => $this->createUrl('checkNewProduct'),
-    'type' => 'info',
-    'popupDepended' => false,
-  )); ?>
-
 </div>

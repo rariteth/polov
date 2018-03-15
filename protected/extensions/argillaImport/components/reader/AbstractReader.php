@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.components.base.logClass.InterfaceLogClass');
+Yii::import('frontend.extensions.argillaImport.components.reader.InterfaceReader');
 
 abstract class AbstractReader extends AbstractLogClass implements InterfaceReader
 {

@@ -5,19 +5,29 @@
  */
 ?>
 
-<?php if( $images = $model->getImages('gallery') ) { ?>
-  <div id="product-carousel" class="product-gallery">
-    <div class="js-product-carousel">
-      <?php foreach($images as $image) { ?>
+<?php $gallery = array_merge($model->getImages(), $model->getImages('gallery')); ?>
+<?php if( $model->getImages('gallery') ) { ?>
+  <div class="product-card--gallery">
+    <div class="js-product-gallery">
+      <?php foreach($gallery as $image) { ?>
         <div class="item">
-          <a href="<?php echo $image?>" class="js-gallery-item">
-            <img src="<?php echo $image->pre?>" alt="" />
-          </a>
+          <img src="<?php echo $image->pre?>" alt="" />
         </div>
       <?php } ?>
     </div>
+  </div>
+<?php } ?>
 
-    <div class="gallery-prev js-gallery-prev" style="display: none"></div>
-    <div class="gallery-next js-gallery-next" style="display: none"></div>
+<?php if( $model->getImage() ) { ?>
+  <div class="product-card--main-image">
+    <ul class="js-product-main-image js-gallery">
+      <?php foreach($gallery as $image) { ?>
+      <li>
+        <a href="<?php echo $image?>" class="js-gallery-item">
+          <img src="<?php echo $image?>" alt="" />
+        </a>
+      </li>
+      <?php } ?>
+    </ul>
   </div>
 <?php } ?>

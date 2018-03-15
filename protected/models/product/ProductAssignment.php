@@ -23,14 +23,11 @@ class ProductAssignment extends FActiveRecord
   {
     return array(
       'product' => array(self::BELONGS_TO, 'ProductProduct', 'product_id'),
+      'partition' => array(self::BELONGS_TO, 'ProductPartition', 'partition_id'),
       'section' => array(self::BELONGS_TO, 'ProductSection', 'section_id'),
       'type' => array(self::BELONGS_TO, 'ProductType', 'type_id'),
       'category' => array(self::BELONGS_TO, 'ProductCategory', 'category_id'),
       //'collection' => array(self::BELONGS_TO, 'ProductCollection', 'collection_id'),
-      'year' => array(self::BELONGS_TO, 'ProductYear', 'year_id'),
-      'country' => array(self::BELONGS_TO, 'ProductCountry', 'country_id'),
-      'region' => array(self::BELONGS_TO, 'ProductRegion', 'region_id'),
-      'district' => array(self::BELONGS_TO, 'ProductDistrict', 'district_id'),
     );
   }
 
@@ -103,16 +100,12 @@ class ProductAssignment extends FActiveRecord
     $criteria = new CDbCriteria();
 
     $criteria->select = array(
-      'a.section_id, a.collection_id, a.category_id, a.type_id, a.partition_id, a.year_id',
+      'a.section_id, a.collection_id, a.category_id, a.type_id, a.partition_id',
       'section.name AS section_name, section.url AS section_url, section.position AS section_position',
-      'type.name AS type_name, type.url AS type_url, type.position AS type_position, type.icon AS type_icon, type.icon_frame AS type_frame, type.img AS type_img',
+      'type.name AS type_name, type.url AS type_url, type.position AS type_position, type.icon AS type_icon, type.img AS type_img',
       'category.name AS category_name, category.url AS category_url',
       //'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
-      //'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
-      'year.name AS year_name',
-      'a.country_id, country.name AS country_name',
-      'a.region_id, region.name AS region_name',
-      'a.district_id, district.name AS district_name',
+      'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
     );
 
     $condition = implode(" AND ", array(
@@ -125,12 +118,8 @@ class ProductAssignment extends FActiveRecord
       'type' => ProductType::table(),
       'category' => ProductCategory::table(),
       //'collection' => ProductCollection::table(),
-      //'partition' => ProductPartition::table(),
+      'partition' => ProductPartition::table(),
       'product' => Product::table(),
-      'year' => ProductYear::table(),
-      'country' => ProductCountry::table(),
-      'region' => ProductRegion::table(),
-      'district' => ProductDistrict::table()
     );
 
     array_walk($join, function(&$value, $key){

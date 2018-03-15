@@ -8,7 +8,7 @@
  */
 class BProductCollectionController extends BController
 {
-  public $enabled = true;
+  public $enabled = false;
 
   public $position = 35;
 

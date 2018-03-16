@@ -4,52 +4,90 @@
  * @var FOrderForm $form
  */
 ?>
+<div class="order-page">
+  <div class="wrapper">
+    <h1 class="order-page--caption">
+      <?php echo Yii::app()->meta->setHeader('Ваша корзина')?>
+    </h1>
 
-<div class="no-overflow">
-  <div class="wrapper wide">
-    <?php $this->renderOverride('_breadcrumbs');?>
+    <?php echo $form->renderBegin()?>
+    <div class="order-page--container">
+      <section class="order-page--content">
+        <ul class="order-steps">
+          <li>
+            <a href="<?php echo $this->createUrl('order/firstStep')?>">
+              Выбор товара
+            </a>
+          </li>
+          <li class="is-active">
+            <span>Оформление заказа</span>
+          </li>
+          <li>
+            <span>Заказ оформлен</span>
+          </li>
+        </ul>
 
-    <div class="basket--group js-ecommerce-checkout" data-ecommerce="<?php echo $this->eeCommerce->json('checkout', [$this->basket->collection, 2]) ?>">
-      <section class="basket--content">
-        <div class="basket--header">
-          <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Ваши контакты')?></h1>
-
-          <ul class="basket--steps">
-            <li>
-              <a href="<?php echo $this->createUrl('order/firstStep')?>">
-                Шаг 1: Список позиций
-              </a>
-            </li>
-            <li class="active">
-              <span>Шаг 2: Ваши контакты</span>
-            </li>
-            <li>
-              <span>Заявка оформлена</span>
-            </li>
-          </ul>
-        </div>
-
-        <?php echo $form->renderBegin()?>
-
-          <fieldset>
-            <div class="h3">Личные данные</div>
-            <?php foreach(array('name', 'phone', 'email', 'comment') as $element) {?>
-               <?php echo $form->renderElement($element);?>
+        <section class="form--fields">
+          <fieldset class="fieldset">
+            <div class="fieldset--caption">Доставка</div>
+            <?php foreach(array('delivery_type_id', 'address') as $element) {?>
+              <?php echo $form->getDeliveryForm()->renderElement($element);?>
             <?php }?>
           </fieldset>
 
-          <div class="form-submit">
-            <?php echo $form->renderButtons()?>
-          </div>
+          <fieldset class="fieldset">
+            <div class="fieldset--caption">Способ оплаты</div>
+            <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
+            <?php /*
+              <div id="js-platron-block">
+                <?php echo $form->getPaymentForm()->renderElement('system_payment_type_id');?>
+              </div>
+              */ ?>
+          </fieldset>
 
-          <!--noindex-->
-          <p style="font-size: 10px; margin-left: 0px; margin-top: 16px; color: #999999;">Нажимая кнопку, Вы даете согласие на обработку<br>персональных данных. Данные используются для<br>обратной связи и НЕ передаются третьим лицам.</p>
-          <!--/noindex-->
+          <fieldset class="fieldset">
+            <div class="fieldset--caption">Данные для связи</div>
+            <?php foreach(array('name', 'phone', 'email') as $element) {?>
+              <?php echo $form->renderElement($element);?>
+            <?php }?>
+          </fieldset>
 
-        <?php echo $form->renderEnd()?>
-
+          <?php /*
+            <fieldset class="fieldset">
+              <?php echo $form->renderElement('comment');?>
+            </fieldset>
+            */ ?>
+        </section>
       </section>
+
+      <aside class="order-page--aside">
+        <div class="order-page--aside-caption">Ваш заказ</div>
+        <div class="order-page--aside-price">
+          <div class="order-page--aside-price-label">Стоимость товаров:</div>
+          <div class="order-page--aside-price-value">
+            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
+          </div>
+        </div>
+
+        <?php /*
+        <div class="order-page--aside-price">
+          <div class="order-page--aside-price-label">Стоимость доставки:</div>
+          <div class="order-page--aside-price-value">
+            650 руб
+          </div>
+        </div>
+        */?>
+
+        <div class="order-page--aside-price order-page--aside-price_total">
+          <div class="order-page--aside-price-label">Итого:</div>
+          <div class="order-page--aside-price-value">
+            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
+          </div>
+        </div>
+        <?php echo $form->renderButtons()?>
+      </aside>
     </div>
+    <?php echo $form->renderEnd()?>
   </div>
 </div>
 

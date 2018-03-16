@@ -15,8 +15,6 @@ class FListViewPageSize extends CWidget
 
   public $labelTag = 'div';
 
-  public $inputCssClass = 'js-page-size-widget';
-
   public $template = '{label}{input}';
 
   /**
@@ -30,6 +28,8 @@ class FListViewPageSize extends CWidget
   ];
 
   public $postUrl;
+
+  private $inputCssClass = 'js-page-size-widget';
 
   const DEFAULT_ITEM_INDEX = '-1';
 

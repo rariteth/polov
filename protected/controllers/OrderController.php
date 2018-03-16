@@ -14,19 +14,6 @@ class OrderController extends FController
 
   private $scoreApi;
 
-  public function beforeAction($action)
-  {
-    parent::beforeAction($action);
-
-    $this->basket->addSumTotalCondition(new \argilla\modules\score\components\DiscountForScore($this->getScoreApi()));
-
-    $this->basket->collection->attachEventHandler('onAfterRefresh', function(){
-      $this->getScoreApi()->setSpendScoreFromBasket($this->basket);
-    });
-
-    return true;
-  }
-
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Список позиций');
@@ -45,7 +32,6 @@ class OrderController extends FController
 
     $data = [
       'deliveryJsonData' => $this->getDeliveryJsonData(),
-      'scoreApi' => $this->getScoreApi()
     ];
 
     $this->renderBasketFirstStep($data);
@@ -149,8 +135,7 @@ class OrderController extends FController
 
   private function createOrder(FOrderForm $orderForm)
   {
-    //$orderFactory = new \argilla\order\factory\BasketOrderFactory();
-    $orderFactory = new \argilla\ext\set\SetOrderFactory();
+    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
 
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
@@ -171,11 +156,6 @@ class OrderController extends FController
     if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
     {
       $order->setCustomField('roistat', $roistatCookie->value);
-    }
-
-    if( $this->getScoreApi()->getSpendScore() > 0 )
-    {
-      $order->setCustomField('chargeOffScore', $this->getScoreApi()->getSpendScore());
     }
 
     $repository = new \argilla\order\repository\OrderRepository();
@@ -202,21 +182,5 @@ class OrderController extends FController
     }
 
     return $this->createAbsoluteUrl('order/thirdStep');
-  }
-
-  /**
-   * @return \argilla\modules\score\components\ScoreApi
-   */
-  private function getScoreApi()
-  {
-    if( is_null($this->scoreApi) )
-    {
-      $scoreApi = new \argilla\modules\score\components\ScoreApi();
-      $scoreApi->setUserId(Yii::app()->user->getId());
-
-      $this->scoreApi = $scoreApi;
-    }
-
-    return $this->scoreApi;
   }
 }

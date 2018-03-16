@@ -2,105 +2,60 @@
 /**
  * @var BasketController $this
  * @var array $_data_
- * @var \argilla\modules\score\components\ScoreApi $scoreApi
  */
 ?>
 
-<div class="wrapper wide">
-  <?php $this->renderOverride('_breadcrumbs');?>
+<div class="order-page">
+  <div class="wrapper">
+    <h1 class="order-page--caption">
+      <?php echo Yii::app()->meta->setHeader('Ваша корзина')?>
+    </h1>
 
-  <div class="basket--group js-ecommerce-checkout" data-ecommerce="<?php echo $this->eeCommerce->json('checkout', [$this->basket->collection, 1]) ?>">
-    <section class="basket--content">
-      <div class="basket--header">
-        <h1 class="h1 light"><?php echo Yii::app()->meta->setHeader('Список позиций')?></h1>
-
-        <ul class="basket--steps">
-          <li class="active">
-            <span>Шаг 1: Список позиций</span>
+    <div class="order-page--container">
+      <section class="order-page--content">
+        <ul class="order-steps">
+          <li class="is-active">
+            <span>Выбор товара</span>
           </li>
           <li>
             <a href="<?php echo $this->createUrl('order/secondStep')?>">
-              Шаг 2: Ваши контакты
+              Оформление заказа
             </a>
           </li>
           <li>
-            <span>Заявка оформлена</span>
+            <span>Заказ оформлен</span>
           </li>
         </ul>
 
-        <a href="<?php echo $this->createUrl('order/secondStep')?>" class="only-mobile">Перейти на следующий шаг</a>
-      </div>
-
-      <?php
+        <?php
         $this->widget('FListView', [
           'tagName' => null,
           'itemView' => 'products/_product_block',
           'template' => $this->renderPartial('products/_products', $_data_, true),
           'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
         ]);
-      ?>
+        ?>
 
-      <?php /*
-      <div class="basket--footer">
-
-        <div class="basket--discount-card">
-          <form class="discount-form" action="/" method="post">
-            <label for="basket-discount-card" class="basket-discount-card--label">
-              Номер дисконтной карты
-            </label>
-            <div class="form-field">
-              <input type="text" class="inp" id="basket-discount-card" />
-              <div class="form-success-message">
-                Карта успешно активирована
-              </div>
-            </div>
-            <div class="form-submit">
-              <button class="basket-discount-card--submit">Применить</button>
-            </div>
-          </form>
+        <div class="order-page--footer">
+          <?php $this->widget('ReturnButtonWidget', array(
+            'text' => 'Продолжить покупки',
+            'htmlOptions' => array('class' => 'order-page--back-button')
+          ))?>
         </div>
+      </section>
 
-        <?php if( !Yii::app()->user->isGuest && $scoreApi->getBalance() > 0 ) {?>
-          <div class="basket--bonuses">
-            <form class="discount-form" action="/" method="post">
-              <label for="basket-discount-bonuses" class="basket-discount-bonuses--label">
-                Использовать бонусные баллы
-              </label>
-              <div class="form-field">
-                <input type="text" class="inp bonuses-inp" id="basket-discount-bonuses" />
-              </div>
-              <a href="#" class="form-reset"></a>
-              <div class="form-hint">
-                У вас есть <?php echo PriceHelper::number($scoreApi->getBalance());?> баллов. <a href="#">Можно использовать</a> <?php echo PriceHelper::number($scoreApi->getBalanceAllowedForBasket($this->basket));?> баллов
-              </div>
-            </form>
-          </div>
-        <?php }?>
-      </div>     */?>
-
-    </section>
-
-    <div class="basket-aside-wrapper js-basket-aside">
-      <aside class="basket--aside">
-        <div class="basket-aside--caption">Ваша заявка</div>
-
-        <div class="basket-aside--inner">
-
-
-
-          <div class="basket-aside--btn">
-            <a href="<?php echo $this->createUrl('order/secondStep')?>">Следующий шаг</a>
+      <aside class="order-page--aside">
+        <div class="order-page--aside-caption">Ваш заказ</div>
+        <div class="order-page--aside-price order-page--aside-price_total">
+          <div class="order-page--aside-price-label">Итого:</div>
+          <div class="order-page--aside-price-value">
+            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
           </div>
         </div>
+        <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--aside-button">
+          Оформить заказ
+        </a>
       </aside>
-      <script>
-        document.addEventListener('DOMContentLoaded', function() {
-          $(function() {
-            if ( WINDOW_WIDTH > PORTRAIT_TABLET_WIDTH || WINDOW_WIDTH <= SMALL_MOBILE_WIDTH ) return;
-            $('.basket--aside').css('margin-top', -$('.basket--footer').height());
-          });
-        });
-      </script>
     </div>
   </div>
 </div>

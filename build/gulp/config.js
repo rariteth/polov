@@ -3,9 +3,9 @@ var argv = require('yargs').argv;
 var path = require('path');
 
 var rootPath = path.join(__dirname, '../../');
-var sassTempDir = '~sasstemp_' + new Date().getTime();
 
-var es2015 = require('babel-preset-es2015-nostrict');
+
+
 
 var vendorScripts = [
   rootPath + 'js/src/vendor/jquery.js',
@@ -26,7 +26,7 @@ module.exports = {
       rootPath + 'js/src/*.js',
     ],
     watchSrc: argv['vendor'] ? vendorScripts : [
-      rootPath + 'js/src/common.js',
+      rootPath + 'js/src/*.js',
       rootPath + 'js/src/modules/**/*.js',
     ],
   },
@@ -41,7 +41,7 @@ module.exports = {
   },
 
   autoprefixer: {
-    browsers: ['last 5 versions'],
+    browsers: ['> 2%', 'last 2 versions', 'iOS >=7'],
     cascade: false,
   },
 

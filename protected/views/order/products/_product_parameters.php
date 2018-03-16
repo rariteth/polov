@@ -6,30 +6,24 @@
  * @var ProductParameterName $item
  */
 ?>
-<table class="basket-product--params">
-  <?php if( $data->getCode() ) {?>
-    <tr>
-      <td colspan="2" class="basket-product--article"><?php echo $data->getCode();?></td>
-    </tr>
-  <?php }?>
-  <?php if( !empty($data->volume) ) {?>
-    <tr>
-      <td class="basket-product-param--label">Объем</td>
-      <td class="basket-product-param--value"><?php echo $data->volume->name;?></td>
-    </tr>
-  <?php }?>
-  <?php if( !empty($data->year) ) {?>
-    <tr>
-      <td class="basket-product-param--label">Винтаж</td>
-      <td class="basket-product-param--value"><?php echo $data->year->name;?></td>
-    </tr>
+
+<div class="product--params">
+  <?php if( $data->getArticul() ) {?>
+    <dl class="item">
+      <dt class="item--label">Код<span class="not-mobile"> товара</span>:</dt>
+      <dd class="item--value"><?php echo $data->getArticul();?></dd>
+    </dl>
   <?php }?>
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>
-      <tr>
-        <td class="basket-product-param--label"><?php echo $item->parameterName->name?>:</td>
-        <td class="basket-product-param--value"><?php echo $item->variant->name?></td>
-      </tr>
+      <dl class="item">
+        <dt class="item--label"><?php echo $item->parameterName->name?>:</dt>
+        <dd class="item--value"><?php echo $item->variant->name?></dd>
+      </dl>
     <?php }?>
   <?php }?>
-</table>
+  <dl class="item item_color">
+    <dt class="item--label">Цвет</dt>
+    <dd class="item--value"><div class="item--color" style="background: #939393"></div></dd>
+  </dl>
+</div>

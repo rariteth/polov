@@ -6,33 +6,59 @@
  * @var Banner[] $banners
  */
 ?>
-<?php if( $menu = $this->getMenuBuilder()->getMenuFromCurrentUrl() ) {?>
-  <div class="catalogue-tags">
-    <?php foreach($menu as $item) {?>
-      <a href="<?php echo $item->getUrl();?>" class="tag"><?php echo $item->getLabel();?></a>
+
+  <div class="catalogue-page--group">
+    
+    <?php $this->renderPartial('filter/_filters', $_data_);?>
+
+    <div class="catalogue-page--pre js-catalogue-pre">
+      <div class="container">
+        <?php $this->renderPartial('/_breadcrumbs');?>
+        <div class="catalogue-page--caption-line">
+          <h1 class="catalogue-page--caption"><?php echo $model->name;?></h1>
+
+          <div class="catalogue--sorting">
+            {sorter}
+          </div>
+        </div>
+      </div>
+
+    <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
+      <div class="catalogue-page--categories-list">
+        <div class="container">
+          <?php foreach($menu as $id => $item) {?>
+            <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+          <?php }?>
+        </div>
+      </div>
     <?php }?>
+
+      <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
+      <?php if($this->isFirstPage() && $text ) { ?>
+        <div class="container">
+          <div class="text-container"><?php echo $text?></div>
+        </div>
+      <?php } ?>
+
+      <a href="" class="catalogue-page--teaser not-mobile">
+        <img src="/f/images/teaser-1.jpg" alt="" />
+      </a>
+      <a href="" class="catalogue-page--teaser only-mobile">
+        <img src="/f/images/teaser-1-mob.jpg" alt="" />
+      </a>
+    </div>
   </div>
- <?php }?>
-
-<?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
-<?php if($this->isFirstPage() && $text ) { ?>
-  <div class="text-container vitrine-text"><?php echo $text?></div>
-<?php } ?>
-
-<div class="catalogue-sorting catalogue-sorting-top">
-  {sorter}
-
-  <div class="catalogue-sorting--item">
-    {pager}
-  </div>
-</div>
 
 {items}
 
-<div class="catalogue-sorting bottom-sorting">
+<div class="wrapper">
   {pager}
 </div>
 
 <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-  <div class="text-container vitrine-text"><?php echo $text?></div>
+  <div class="wrapper catalogue-page--bottom">
+    <div class="text-container">
+      <?php echo $text?>
+    </div>
+  </div>
 <?php } ?>

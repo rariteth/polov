@@ -4,6 +4,8 @@
 <!--[if IE 8]>         <html class="no-js lt-ie9" lang="ru"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js" lang="ru"> <!--<![endif]-->
 
+
+
 <?php
 /**
  * @var FController $this

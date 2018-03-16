@@ -81,7 +81,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function __get($name)
   {
-    if( in_array($name, array('price', 'price_old', 'articul')) )
+    if( in_array($name, array('price', 'price_old')) )
       throw new CHttpException(500, 'Ошибка! Прямой вызов свойства '.$name.' запрещен, используйте метод get'.Utils::toCamelCase($name));
 
     return parent::__get($name);
@@ -196,20 +196,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $items = [];
 
-    $items[] = new FCollectionCustomParameter('Код на сайте', $this->getCode(), 'code');
-
-    if( !empty($this->volume) )
-    {
-      $items[] = new FCollectionCustomParameter('Объем', $this->volume->name, 'volume');
-    }
-
-    if( !empty($this->year) )
-    {
-      $items[] = new FCollectionCustomParameter('Винтаж', $this->year->name, 'year');
-    }
-
-    if( $this->set )
-    $items[] = new FCollectionCustomParameter('Сет', 'Да', 'set');
+    //$items[] = new FCollectionCustomParameter('Код на сайте', $this->getCode(), 'code');
 
     return $items;
   }
@@ -221,7 +208,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   public function getArticul()
   {
-    return $this->sync_id;
+    return $this->articul;
   }
 
   /**
@@ -235,77 +222,5 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
-  }
-
-  public function getScore()
-  {
-    if( $this->set )
-      return null;
-
-    return WineHelper::calcScore($this->getPrice(), $this->score_percent);
-  }
-
-  public function getBreadcrumb()
-  {
-    $dictionary = [
-      'Игристое вино',
-      CHtml::value($this, 'section.name'),
-    ];
-
-    $name = trim($this->name);
-
-    /**
-     * Если строка $haystack начинается с $needle возвращаем количество символов
-     * которые необходимо вырезать с начала строки. Иначе возвращаем false
-     * @param $haystack
-     * @param $needle
-     *
-     * @return bool|int
-     */
-    $subString = function ($haystack, $needle)
-    {
-      return ($pos = mb_stripos($haystack, $needle)) === 0 && ($len = mb_strlen($needle)) > 0 ? $len : false;
-    };
-
-    foreach($dictionary as $keyword)
-      if( ($pos = $subString($name, $keyword)) !== false )
-        return trim(mb_substr($name, $pos));
-
-    return $name;
-  }
-
-  public function isProfiable()
-  {
-    return $this->getProfit() > -1;
-  }
-
-  public function getProfit()
-  {
-    return (int)$this->margin;
-  }
-
-  /**
-   * @return bool Можно ли купить ящик
-   */
-  public function isBoxPayable()
-  {
-    return empty($this->getPriceOld()) && $this->bottles_box > 1;
-  }
-
-  public function getBoxPrice()
-  {
-    if(!$this->isBoxPayable())
-      throw new DomainException('Данный товар не продаётся ящиками.');
-    return $this->bottles_box * $this->getPrice();
-  }
-
-  public function getBoxPriceWithDiscount($discount = 0.10)
-  {
-    return $this->getBoxPrice() - ($this->getBoxPrice() * $discount);
-  }
-
-  public function getBoxPriceEconomy()
-  {
-    return $this->getBoxPrice() - $this->getBoxPriceWithDiscount();
   }
 }

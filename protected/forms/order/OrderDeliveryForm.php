@@ -9,13 +9,15 @@ return array(
     'delivery_type_id' => array(
       'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
       'type' => 'radiolist',
+      'separator' => '',
       'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
-      'template' => '<div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div>',
+      'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
     'address' => array(
       'type' => 'text',
-      'required' => true
+      'required' => true,
+      'placeholder' => 'Адрес доставки'
     ),
 
     /*    'distance' => array(

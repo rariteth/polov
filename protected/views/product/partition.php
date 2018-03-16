@@ -50,19 +50,19 @@
   </div>
   <a class="item item_bottom-caption" href="" style="background-image: url('/f/images/cat-1.jpg')">
     <div class="item--caption">садовая
-мебель<i class="arrow-icon"></i></div>
+      мебель<i class="arrow-icon"></i></div>
   </a>
   <a class="item item_top-caption" href="" style="background-image: url('/f/images/cat-2.jpg')">
     <div class="item--caption">отдых
-и пикник<i class="arrow-icon"></i></div>
+      и пикник<i class="arrow-icon"></i></div>
   </a>
   <a class="item item_bottom-caption" href="" style="background-image: url('/f/images/cat-3.jpg')">
     <div class="item--caption">садовый инвентарь
-и инструменты<i class="arrow-icon"></i></div>
+      и инструменты<i class="arrow-icon"></i></div>
   </a>
   <a class="item item_top-caption" href="" style="background-image: url('/f/images/cat-4.jpg')">
     <div class="item--caption">садовый
-декор<i class="arrow-icon"></i></div>
+      декор<i class="arrow-icon"></i></div>
   </a>
 </div>
 

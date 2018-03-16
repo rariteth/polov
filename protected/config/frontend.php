@@ -195,18 +195,14 @@ return array_merge_recursive(array(
       'disabled' => false,
     ),
 
-    'request' => [
-      'class' => 'frontend.components.filter.FilterHttpRequest',
-      'autoRedirectToAlias' => true
-    ],
-
     'response' => [
       'class' => 'Response'
     ],
 
     'filter' => [
       'class' => 'argilla\\filter\\FilterComponent',
-      'counterType' => 'facet'
+      'counterType' => 'facet',
+      'type' => 'session'
     ]
   ),
 

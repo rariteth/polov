@@ -46,6 +46,7 @@ class MenuBuilder extends BaseMenuBuilder
 
     return $menu;
   }
+
   /**
    * @return array
    */
@@ -80,6 +81,14 @@ class MenuBuilder extends BaseMenuBuilder
     $this->setCache($cacheKey, $menu);
 
     return $menu;
+  }
+
+  public function getSectionMenuByPartitionId($partitionId)
+  {
+    if( $menu = Arr::get($this->getPartitionSectionTypeMenu(), $partitionId) )
+      return $menu['items'];
+
+    return [];
   }
 
   private function buildPartitionItem($item)

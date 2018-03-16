@@ -35,7 +35,7 @@ class ProductController extends FController
       ),
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [30, 45, 60, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]],
+        'pageSizeRange' => [5, 30, 45, 60, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]],
         'defaultIndex' => 1
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
@@ -77,6 +77,28 @@ class ProductController extends FController
     $criteria->compare('a.category_id', $modelCategory->id);
 
     $this->renderPage([$modelCategory], $criteria);
+  }
+
+  public function actionPartition($partition)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+
+    $this->breadcrumbs = array(
+      $partitionModel->name
+    );
+
+    $this->activeUrl = array(
+      array('product/partition', 'partition' => $partitionModel->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+
+    $this->render('partition', []);
+    //$this->renderPage([$partitionModel], $criteria);
   }
 
   public function actionSection($section)
@@ -149,7 +171,6 @@ class ProductController extends FController
     $productModel = Product::model()->visible()->findByUrl($url);
 
     $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
-    $this->breadcrumbs[] = $productModel->getBreadcrumb();
 
     //$this->getVisited()->collection->add($productModel);
 
@@ -227,9 +248,6 @@ class ProductController extends FController
 
   private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
   {
-    if( Yii::app()->request instanceof FilterHttpRequest )
-      $this->getCanonicalUrlManager()->setUrl(Yii::app()->request->getCurrentFilterUrl(true));
-
     $this->setCurrentSection($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());

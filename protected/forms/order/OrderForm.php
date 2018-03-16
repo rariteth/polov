@@ -1,20 +1,28 @@
 <?php
+
+
 return array(
 
-  'class' => 'form two-columns-form order-form',
+  'class' => 'form order-form',
+
+  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
 
     'name' => array(
-      'type' => 'text'
+      'type' => 'text',
+      'placeholder' => 'Имя'
     ),
 
     'phone' => array(
-      'type' => 'tel'
+      'type' => 'tel',
+      'placeholder' => 'Телефон*',
+      'required' => true
     ),
 
     'email' => array(
-      'type' => 'text'
+      'type' => 'text',
+      'placeholder' => 'Email'
     ),
 
     FOrderForm::PAYMENT_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderPaymentForm').'.php',
@@ -28,9 +36,9 @@ return array(
 
   'buttons' => array('submit' => array(
     'type' => 'htmlButton',
-    'label' => 'Оформить заявку',
-    'class' => 'js-order-submit-button submit-button',
-    'data-event' => 'click',
-    'data-event-name' => 'order.submit'
+    'label' => 'Отправить',
+    'class' => 'order-page--aside-button',
+
+
   ))
 );

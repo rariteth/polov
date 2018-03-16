@@ -6,34 +6,36 @@
  * @var array $_data_
  */
 ?>
-<tr class="basket--product">
-  <td class="basket-product--image">
+<tr class="product">
+  <td class="product--image">
     <?php if( $data->getImage() ) {?>
       <a href="<?php echo $data->getUrl()?>">
         <img src="<?php echo $data->getImage()->pre;?>" alt="<?php echo CHtml::encode($data->name)?>">
       </a>
     <?php }?>
   </td>
-  <td class="basket-product--description">
-    <a href="<?php echo $data->getUrl()?>" class="basket-product--name">
-      <?php echo $data->name?>
-    </a>
+  <td class="product--description">
+    <div class="product--name">
+      <a href="<?php echo $data->getUrl()?>">
+        <?php echo $data->name?>
+      </a>
+    </div>
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
-  <td class="basket-product--price">
-    <div class="group">
-      <?php if( $data->getPriceOld() > 0 ) {?>
-        <div class="old-price" style="color: #979797 !important;"><?php echo PriceHelper::price($data->getPriceOld())?></div>
-      <?php }?>
-      <?php echo PriceHelper::price($data->getPriceWithDiscount())?>
-    </div>
-    <span class="s10 only-mobile">руб.</span>
+  <td class="product--price">
+    <?php echo PriceHelper::price($data->getPrice())?>
   </td>
-
-  <td class="basket-product--remove">
-    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array(
-      'class' => 'btn js-ecommerce-remove',
-      'data-ecommerce' => json_encode($this->eeCommerce->remove($data)),
-    ))?>
+  <td class="product--amount">
+    <div class="spinner js-spinner">
+      <button class="spinner-down js-spinner-down">-</button>
+      <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
+      <button class="spinner-up js-spinner-up">+</button>
+    </div>
+  </td>
+  <td class="product--price">
+    <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
+  </td>
+  <td class="product--controls">
+    <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'product--remove-button'))?>
   </td>
 </tr>

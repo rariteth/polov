@@ -107,7 +107,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php //echo $form->checkBoxRow($model, 'hit');?>
+  <?php echo $form->checkBoxRow($model, 'hit');?>
 
   <?php //echo $form->checkBoxRow($model, 'action');?>
 

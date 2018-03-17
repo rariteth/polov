@@ -138,12 +138,26 @@ class Banner extends FActiveRecord
    * @param array $imageOptions
    * @param array $linkOptions
    * @param bool $return
+   * @param bool $mobile
    *
    * @return string
    */
-  public function render($imageOptions = array(), $linkOptions = array(), $return = false)
+  public function render($imageOptions = array(), $linkOptions = array(), $return = false, $mobile = false)
   {
-    $image = CHtml::image($this->image, '', $imageOptions);
+    if( $mobile )
+    {
+      if( empty($this->mobileImage) )
+        return '';
+
+      $image = CHtml::image($this->mobileImage, '', $imageOptions);
+    }
+    else
+    {
+      if( !$this->image->isNotEmpty() )
+        return '';
+
+      $image = CHtml::image($this->image, '', $imageOptions);
+    }
 
     if( !empty($this->code) )
       $image .= $this->code;

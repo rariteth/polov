@@ -16,13 +16,8 @@ class BannerModule extends BModule
 
   public static $bannerLocations = array(
     'all' => 'Не важно', // Для доступа по url без привязки к локации
-    'rotator' => 'Ротатор на главной',
     'main_banner' => 'Банеры на главной',
-    'catalog_bottom_popup' => 'Каталог низ (всплывающий)',
     'catalog' => 'Каталог верх',
-    'catalog_left' => 'Каталог слева',
-    'catalog_left_selection' => 'Каталог слева от подбора',
-    'partition' => 'Основной раздел',
     'partition_rotator' => 'Ротатор в основных разделах',
   );
 

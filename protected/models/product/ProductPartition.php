@@ -14,9 +14,7 @@
  * @property string $name
  * @property string $img
  * @property string $notice
- * @property string $text_delivery_card
- * @property string $text_delivery_list
- * @property string $features
+ * @property string $content
  * @property integer $visible
  */
 class ProductPartition extends FActiveRecord
@@ -27,5 +25,15 @@ class ProductPartition extends FActiveRecord
     return [
       'condition' => $alias.'.visible = 1',
     ];
+  }
+
+  /**
+   * @return ProductSection[]
+   */
+  public function getSections()
+  {
+    $sectionIdList = CHtml::listData(ProductTreeAssignment::model()->findAllByAttributes(['dst' => 'partition', 'dst_id' => $this->id, 'src' => 'section']), 'src_id', 'src_id');
+
+    return ProductSection::model()->findAllByPk($sectionIdList);
   }
 }

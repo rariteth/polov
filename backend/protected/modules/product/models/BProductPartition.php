@@ -14,9 +14,7 @@
  * @property string $name
  * @property string $img
  * @property string $notice
- * @property string $text_delivery_card
- * @property string $text_delivery_list
- * @property string $features
+ * @property string $content
  * @property integer $visible
  *
  * @property BProductAssignment[] $productAssignments
@@ -30,7 +28,7 @@ class BProductPartition extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice, text_delivery_card, text_delivery_list, features', 'safe'),
+      array('name, notice, content', 'safe'),
     );
   }
 
@@ -38,9 +36,6 @@ class BProductPartition extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'parentId' => 'Основной раздел',
-      'text_delivery_card' => 'Текст доставки в карточке',
-      'text_delivery_list' => 'Текст доставки на разводных',
-      'features' => 'Преимущества в карточке',
     ));
   }
 

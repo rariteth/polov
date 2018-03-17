@@ -1,7 +1,7 @@
 <section class="catalogue-menu-section">
   <div class="wrapper">
     <div class="catalogue-menu-subsection">
-      <a class="catalogue-menu-section--caption" href="">Каталог товаров</a>
+      <a class="catalogue-menu-section--caption" href="#">Каталог товаров</a>
       <div class="not-mobile">
         <a class="catalogue-menu-section--subcaption" href="">Товары для дачи, сада и огорода</a>
         <div class="row">

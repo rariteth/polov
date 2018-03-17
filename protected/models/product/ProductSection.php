@@ -23,12 +23,6 @@
  */
 class ProductSection extends FActiveRecord
 {
-  const WINE_ID = 1;
-
-  const CHAMPAGNE_ID = 3;
-
-  const SETS_ID = 22;
-
   public function behaviors()
   {
     return array(
@@ -47,16 +41,16 @@ class ProductSection extends FActiveRecord
     );
   }
 
+  public function getUrl()
+  {
+    return Yii::app()->createUrl('product/section', ['section' => $this->url]);
+  }
+
   public function relations()
   {
     return array(
       'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="section"'),
       'partition' => array(self::HAS_ONE, 'ProductPartition', 'dst_id', 'condition' => 'dst="partition"', 'through' => 'assignment'),
     );
-  }
-
-  public function isSets()
-  {
-    return $this->id == static::SETS_ID;
   }
 }

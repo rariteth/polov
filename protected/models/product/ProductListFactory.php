@@ -51,28 +51,13 @@ class ProductListFactory
     return $productList;
   }
 
-  public function createWineOfDataDataProvider($limit, $sectionId = null)
+  public function createPartitionDataProvider($limit, $partitionId)
   {
-    /**
-     * @var ProductSection $section
-     */
-
-    if( is_null($sectionId) )
-    {
-      $sectionId = ProductSection::WINE_ID;
-      if( Yii::app()->controller instanceof ProductController )
-      {
-        if( $section = Yii::app()->controller->getCurrentSection() )
-          $sectionId = $section->id;
-      }
-    }
-
     $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', $sectionId);
-    $criteria->compare('t.amount_main', '>0');
+    $criteria->compare('a.partition_id', $partitionId);
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
+    $criteria->compare('t.hit', 1);
     $criteria->limit = $limit;
-    $criteria->compare('t.recommendable', 1);
 
     return $this->createProductListForProductController($criteria, false, false, true, false);
   }

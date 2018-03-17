@@ -4,160 +4,23 @@
  * @var Filter $filter
  */
 ?>
+<?php if( isset($filter) ) { ?>
   <aside class="filter">
     <div class="filter--scroll js-filter-scroll">
-      <div class="filter--group js-collapsible-filter-group">
-        <div class="filter--group-header js-collapsible-filter-group-trigger">
-          <div class="filter--group-name">Типы</div>
-          <i class="filter--group-arrow"></i>
-        </div>
-        <div class="filter--group-body">
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              10 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              2 ступени
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              3 ступени
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              4 ступени
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              5 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              6 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              7 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              8 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              9 ступеней
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Деревянные
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Диэлектрические
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Для кухни
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Для кухни
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Пластиковые
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Приставные
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Профессиональные
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              С резиновыми ступенями
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Складные
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Стальные
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Стеклопластиковые
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Стул-стремянка
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Телескопические
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Трансформеры
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Трехсекционные
-              <input type="checkbox" />
-            </label>
-          </div>
-        </div>
-      </div>
+
+      <?php echo $filter->render->begin() ?>
+
+      <?php $counter = 1;?>
+      <?php foreach($filter->getElements(true, ['price_slider']) as $element) { ?>
+        <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+          <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
+        <?php } else {?>
+          <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+        <?php } ?>
+        <?php $counter++;?>
+      <?php } ?>
+
+      <?php echo $filter->render->end()?>
 
       <div class="filter--group">
         <div class="filter--group-header">
@@ -212,72 +75,6 @@
           </div>
           <div class="filter--checkbox">
             <label class="js-checkbox">
-              Зубр / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Ника / 8 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Нова / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибин / 4 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибртех / 9 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Алюмет / 1 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Вихрь / 2 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Зубр / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Ника / 8 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Нова / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибин / 4 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
               Сибртех / 9 шт
               <input type="checkbox" />
             </label>
@@ -295,42 +92,6 @@
           <div class="filter--checkbox">
             <label class="js-checkbox">
               Алюмет / 1 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Вихрь / 2 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Зубр / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Ника / 8 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Нова / 3 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибин / 4 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибртех / 9 шт
               <input type="checkbox" />
             </label>
           </div>
@@ -352,40 +113,15 @@
               <input type="checkbox" />
             </label>
           </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #80618c">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #75bcb9">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #e0d484">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #dc976d">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #88cef2">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #6a8d9f">
-              <input type="checkbox" />
-            </label>
-          </div>
         </div>
       </div>
     </div>
   </aside>
+
+<?php }?>
+
+
+
 
 <?php /*
 <?php if( isset($filter) ) { ?>

@@ -1,18 +1,28 @@
 <?php
 return array(
-  'class' => 'form two-columns-form small-form callback-form',
-  'description' => '<!--noindex--><br><p style="font-size: 10px; margin-left: 50px; color: #6d6861; margin-bottom: 0;">Нажимая кнопку, Вы даете согласие на обработку персональных данных. Данные используются для обратной связи и НЕ передаются третьим лицам.</p><!--/noindex-->',
+  'class' => 'form callback-form',
+
+  'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
-    'phone' => array('type' => 'tel', 'class' => 'inp js-autofocus-inp'),
-    'name' => array('type' => 'text'),
+    'phone' => array(
+      'type' => 'tel',
+      'placeholder' => 'Номер телефона',
+    ),
+    'name' => array(
+      'type' => 'text',
+      'placeholder' => 'Ваше имя',
+    ),
+    '<div class="form-hint">
+      Нажимая на кнопку Заказать звонок, я подтверждаю, что ознакомлен и согласен с <a href="/oferta/" target="_blank">Политикой конфиденциальности</a> и даю письменное согласие на обработку своих персональных данных.
+    </div>',
   ),
 
   'buttons' => array(
     'submit' => array(
       'type' => 'button',
-      'class' => 'submit-btn',
-      'value' => 'Перезвоните мне'
+      'class' => 'submit-button',
+      'value' => 'Заказать звонок'
     )
   ),
 );

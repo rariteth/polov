@@ -135,7 +135,9 @@ class ProductController extends FController
     $typeModel = ProductType::model()->findByUrl($type);
 
     $this->breadcrumbs = array(
+      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
       $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
+      $typeModel->name
     );
 
     $this->activeUrl = array(

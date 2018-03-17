@@ -10,12 +10,7 @@
   <div class="column column_8 column_xl-6 column_sm-12 column_xs-12 no-overflow">
     <?php $this->renderPartial('_rotator', $_data_)?>
   </div>
-  <div class="column column_2 column_xl-3 not-small-handheld">
-    <a class="teaser-tile" href=""><img src="/f/images/teaser-tile-1.jpg" alt="" /></a>
-  </div>
-  <div class="column column_2 column_xl-3 not-small-handheld">
-    <a class="teaser-tile" href=""><img src="/f/images/teaser-tile-2.jpg" alt="" /></a>
-  </div>
+  <?php echo $this->textBlockRegister('Банеры справа от ротатора')?>
 </div>
 
 <?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>

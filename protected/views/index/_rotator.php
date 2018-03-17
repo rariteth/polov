@@ -4,12 +4,15 @@
  * @var Banner[]|array $rotator
  */
 ?>
-<?php if( !empty($rotator) ) { ?>
-  <div class="rotator-wrapper main-rotator-wrapper">
-    <div id="main-rotator" class="main-rotator js-slideshow">
-      <?php foreach($rotator as $banner) { ?>
-        <a href="<?php echo $banner->url?>"><img src="<?php echo $banner->image?>" alt="<?php echo CHtml::encode($banner->title)?>" /></a>
-      <?php }?>
-    </div>
+
+<?php if( !empty($banners) ) { ?>
+  <div class="actions-rotator js-slideshow">
+    <?php foreach($banners as $banner) { ?>
+      <div class="item"<?php echo $banner->image ? ' style="background-url(\"'.$banner->image.'\");"' : ''?>>
+        <div class="wrapper">
+          <?php echo $banner->code;?>
+        </div>
+      </div>
+    <?php } ?>
   </div>
-<?php }?>
+<?php } ?>

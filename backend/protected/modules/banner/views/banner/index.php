@@ -17,7 +17,7 @@
     array('name' => 'title', 'header' => 'Название'),
     array('name' => 'period', 'filter' => false),
     array('name' => 'location', 'class' => 'OnFlyEditField', 'dropDown' => BannerModule::$bannerLocations, 'filter' => BannerModule::$bannerLocations),
-    array('name' => 'group', 'class' => 'OnFlyEditField', 'dropDown' => BannerModule::$bannerGroups, 'filter' => BannerModule::$bannerGroups),
+    //array('name' => 'group', 'class' => 'OnFlyEditField', 'dropDown' => BannerModule::$bannerGroups, 'filter' => BannerModule::$bannerGroups),
     array('name' => 'pagelist', 'header' => 'Страницы'),
     array('name' => 'img', 'class' => 'BImageColumn', 'filter' => false),
     array('name' => 'img_mobile', 'class' => 'BImageColumn', 'filter' => false),

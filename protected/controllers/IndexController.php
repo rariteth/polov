@@ -16,11 +16,13 @@ class IndexController extends FController
     $news = News::model()->main()->findAll();
     $banners = Banner::model()->active()->getByLocationAll('main_banner');
     $rotator = Banner::model()->active()->getByLocationAll('rotator');
+    $categories = ProductCategory::model()->main()->findAll();
 
     $this->render('index', array(
       'banners' => $banners,
       'rotator' => $rotator,
-      'news' => $news
+      'news' => $news,
+      'categories' => $categories,
     ));
   }
 

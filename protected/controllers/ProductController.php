@@ -193,7 +193,7 @@ class ProductController extends FController
     }
     else
     {
-      $this->render($productModel->section->isSets() ? 'one/set' : 'one/product', $data);
+      $this->render('one/product', $data);
     }
   }
 

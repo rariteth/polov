@@ -16,15 +16,15 @@ return [
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
   ],
 
   EventManager::FAST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::REQUEST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::ORDER_AFTER_CREATE => [

@@ -20,9 +20,15 @@
       <div class="product--availability">в наличии</div>
     <?php }?>
     <div class="product--icons">
-      <div class="icon icon_discount"></div>
-      <div class="icon icon_leader"></div>
-      <div class="icon icon_new"></div>
+      <?php if( $data->discount ) { ?>
+        <div class="icon icon_discount"></div>
+      <?php } ?>
+      <?php if( $data->spec ) { ?>
+        <div class="icon icon_leader"></div>
+      <?php } ?>
+      <?php if( $data->novelty ) { ?>
+        <div class="icon icon_new"></div>
+      <?php } ?>
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>
@@ -34,7 +40,10 @@
         <?php }?>
         <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб</span>')?></div>
       </div>
-      <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+
+      <?php if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>
+        <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+      <?php }?>
     </div>
   </div>
 </div>

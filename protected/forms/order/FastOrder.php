@@ -2,9 +2,8 @@
 $fastOrder = Yii::app()->controller->basket->ui->getFastOrderUI();
 return array(
   'id' => $fastOrder->formId,
-  'description' => '<!--noindex--><br><br><p style="font-size: 10px; margin-left: 0px; color: #6d6861;">Нажимая кнопку, Вы даете согласие на обработку<br>персональных данных. Данные используются для<br>обратной связи и НЕ передаются третьим лицам.</p><!--/noindex-->',
 
-  'class' => 'form two-columns-form one-click-form',
+  'class' => 'form fast-order-form',
 
   'elements' => array(
    'name' => array('type' => 'text'),
@@ -14,14 +13,14 @@ return array(
    'email' => array('type' => 'text'),
 
     '<div class="form-hint">',
-      'Чтобы получить консультацию, укажите Ваше имя и номер телефона. Наши менеджеры свяжутся с Вами в ближайшее время.',
+      'Нажимая на кнопку Заказать звонок, я подтверждаю, что ознакомлен и согласен с Политикой конфиденциальности и даю письменое согласие на обработку своих персональных данных.',
     '</div>'
   ),
 
   'buttons' => array(
     $fastOrder->buttonSubmit(
-      'Получить консультацию',
-      array('class' => 'submit-btn')
+      'Оформить заказ',
+      array('class' => 'submit-button')
     ),
   )
 );

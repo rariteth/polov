@@ -27,17 +27,15 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
-      'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC, margin DESC, amount_main DESC, amount_other DESC',
-      'popular_up' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC, margin DESC, amount_main DESC, amount_other DESC',
-      'price_up' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price ASC, margin DESC, amount_main DESC, amount_other DESC',
-      'price_down' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price DESC, margin DESC, amount_main DESC, amount_other DESC',
+      'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
+      'popular_up' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
+      'price_up' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price ASC',
+      'price_down' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price DESC',
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
-      'available_up' => 'amount_main DESC, amount_other DESC',
-      'available_down' => 'amount_main ASC, amount_other ASC',
     ];
-    $productList->assignmentFields = ['section', 'type', 'category', 'year', 'country', 'region', 'district'];
-    $productList->relations = ['volume'];
+    $productList->assignmentFields = ['section', 'type', 'category', 'partition'];
+    $productList->relations = [];
 
     if( $isTable )
       $paramCondition = [$productList->getTablePrefix().'.section' => 1];

@@ -16,7 +16,7 @@
         <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
         <?php } else if( $element instanceof FilterElementSlider  ) {?>
-          <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+          <?php //$this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } ?>
@@ -25,6 +25,7 @@
 
       <?php echo $filter->render->end()?>
 
+      <?php /*
       <div class="filter--group js-collapsible-filter-group js-collapsible-filter-group">
         <div class="filter--group-header js-collapsible-filter-group-trigger">
           <div class="filter--group-name">Бренды</div>
@@ -85,6 +86,7 @@
           </div>
         </div>
       </div>
+      */?>
     </div>
   </aside>
 

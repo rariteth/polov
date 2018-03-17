@@ -106,24 +106,13 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     return array(
       'assignment' => array(self::HAS_ONE, 'ProductAssignment', 'product_id', 'alias' => 'a'),
-      //'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
+      'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
-      'country' => array(self::HAS_ONE, 'ProductCountry', array('country_id' => 'id'), 'through' => 'assignment'),
-      'region' => array(self::HAS_ONE, 'ProductRegion', array('region_id' => 'id'), 'through' => 'assignment'),
-      'district' => array(self::HAS_ONE, 'ProductDistrict', array('district_id' => 'id'), 'through' => 'assignment'),
-      'year' => array(self::HAS_ONE, 'ProductYear', array('year_id' => 'id'), 'through' => 'assignment'),
       //'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
-      //'videos' => array(self::HAS_MANY, 'ProductVideo', 'parent'),
-      'volume' => array(self::BELONGS_TO, 'ProductVolume', 'volume_id'),
     );
-  }
-
-  public function getCompositionDataProvider()
-  {
-    return $this->getAssociationForMe('Product')->getList()->getDataProvider();
   }
 
   public function defaultScope()

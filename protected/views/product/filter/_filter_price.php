@@ -13,33 +13,20 @@
     <div class="filter--price-labels">
       <div class="filter--group-part">
         <label class="filter--price-label-item" for="filter-<?php echo $element->key?>-min">от</label>
-        <input type="text" class="inp" id="filter-<?php echo $element->key?>-min" />
+        <input type="text" class="inp" id="filter-<?php echo $element->key?>-min" value="<?php echo $element->selectedMin?>"/>
       </div>
       <div class="filter--group-part">
         <label class="filter--price-label-item" for="filter-<?php echo $element->key?>-max">до</label>
-        <input type="text" class="inp" id="filter-<?php echo $element->key?>-max" />
+        <input type="text" class="inp" id="filter-<?php echo $element->key?>-max"  value="0<?php echo $element->selectedMax?>" />
       </div>
     </div>
 
-    <div class="filter--price-slider js-filter-price-slider"></div>
+    <div class="filter--price-slider js-filter-<?php echo $element->key?>-slider"></div>
     <?php $element->render()?>
-    <div class="slider--tooltip" id="filter-<?php echo $element->key?>-tooltip">Выбрано товаров: <span id="filter-<?php echo $element->key?>-tooltip-counter"></span> <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
+    <div class="slider--tooltip" style="display: none" id="filter-<?php echo $element->key?>-tooltip">Выбрано товаров: <span id="filter-<?php echo $element->key?>-tooltip-counter"></span> <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
   </div>
 </div>
 
-<div class="filters--slider" style="display: none" id="price-slider-block">
-  <div class="slider--inputs">
-    <span class="slider--label">от</span>
-    <input id="filter-<?php echo $element->key?>-min" class="inp slider--inp" type="text" value="0<?php // echo $element->selectedMin?>" />
-    <span class="slider--label">до</span>
-    <input id="filter-<?php echo $element->key?>-max" class="inp slider--inp" type="text" value="5000<?php // echo $element->selectedMax?>" />
-    <span class="slider--label">руб.</span>
-  </div>
-  <div class="slider--body">
-    <div id="filter-<?php echo $element->key?>-slider"></div>
-    <?php $element->render()?>
-    <div class="slider--tooltip" id="filter-<?php echo $element->key?>-tooltip">Выбрано товаров: <span id="filter-<?php echo $element->key?>-tooltip-counter"></span> <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
-  </div>
   <script>
     var initFilter_<?php echo $element->key?> = function(){
       var key = '<?php echo $element->key?>';
@@ -47,8 +34,7 @@
 
       $('#filter-' + key + '-slider').filterSlider({
         easing: easing,
-        // ranges :  <?php echo json_encode($element)?>,
-        ranges: [0, 60000, 0, 5000, 10],
+        ranges :  <?php echo json_encode($element)?>,
         controls : {
           hiddenInput    : '#filter-'+key+'-input',
           minInput       : '#filter-'+key+'-min',
@@ -62,12 +48,13 @@
     };
 
     document.addEventListener('DOMContentLoaded', function() {
-      $DOCUMENT.on('ready yiiListViewUpdated', function() {
+      $(document).on('ready yiiListViewUpdated', function() {
         initFilter_<?php echo $element->key?>();
       }).trigger('ready');
     });
   </script>
+
+
   <div class="text-center">
     <button class="submit-btn" id="filter-submit" style="display: none">Применить</button>
   </div>
-</div>

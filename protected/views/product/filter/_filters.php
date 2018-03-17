@@ -25,9 +25,6 @@
 
       <?php echo $filter->render->end()?>
 
-
-
-
       <div class="filter--group js-collapsible-filter-group js-collapsible-filter-group">
         <div class="filter--group-header js-collapsible-filter-group-trigger">
           <div class="filter--group-name">Бренды</div>

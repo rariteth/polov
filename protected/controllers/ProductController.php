@@ -35,7 +35,7 @@ class ProductController extends FController
       ),
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [5, 30, 45, 60, PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]],
+        'pageSizeRange' => [21, 33, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
         'defaultIndex' => 1
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
@@ -112,9 +112,10 @@ class ProductController extends FController
      */
     $sectionModel = ProductSection::model()->findByUrl($section);
 
-    $this->breadcrumbs = array(
+    $this->breadcrumbs = [
+      $sectionModel->partition->name =>  ['product/partition', 'partition' => $sectionModel->partition->url],
       $sectionModel->name
-    );
+    ];
 
     $this->activeUrl = array(
       array('product/section', 'section' => $sectionModel->url),
@@ -210,7 +211,6 @@ class ProductController extends FController
 
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
   }*/
-
 
   public function getShowCase($sectionId)
   {

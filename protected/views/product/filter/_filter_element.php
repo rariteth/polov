@@ -5,12 +5,30 @@
  * @var integer $counter
  */
 ?>
+<div class="filter--group js-collapsible-filter-group">
+  <div class="filter--group-header js-collapsible-filter-group-trigger">
+    <div class="filter--group-name"><?php echo $element->label?></div>
+    <i class="filter--group-arrow"></i>
+  </div>
+  <div class="filter--group-body">
+    <?php foreach($element->getItems() as $item) { ?>
+      <div class="filter--checkbox">
+        <?php
+        if( $item->isSelected() )
+          $item->renderRemoveButton('{labelTitle}', ['class' => 'checkbox js-checkbox is-checked']);
+        else
+          $item->render('{labelTitle}', [], ['class' => 'js-checkbox'], '');
+        ?>
+      </div>
+    <?php } ?>
+  </div>
+</div>
+
+<?php /*
+
 <div class="filters--group is-collapsed" data-index="<?php echo $element->id;?>" data-default-show="<?php echo $counter <= 4 ? 1 : 0;?>" data-storage-key="filter">
   <div class="filters-group--caption">
-    <?php echo $element->label?>
-    <?php /* if ( $element->key == 'price' ) { ?>
-      <a href="#" class="filters-group-caption--control js-chose-price">Указать точно</a>
-    <?php } */ ?>
+
     <?php // <a href="#param-description-popup" class="filters-group--hint js-ajax-overlay"></a> ?>
     <span class="filters-group--toggler js-toggle-filters-group"></span>
   </div>
@@ -35,3 +53,4 @@
     <?php } ?>
   </div>
 </div>
+*/?>

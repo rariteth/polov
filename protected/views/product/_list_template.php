@@ -40,12 +40,11 @@
         </div>
       <?php } ?>
 
-      <a href="" class="catalogue-page--teaser not-mobile">
-        <img src="/f/images/teaser-1.jpg" alt="" />
-      </a>
-      <a href="" class="catalogue-page--teaser only-mobile">
-        <img src="/f/images/teaser-1-mob.jpg" alt="" />
-      </a>
+
+      <?php foreach($banners as $banner) {?>
+        <?php $banner->render([], ['class' => 'catalogue-page--teaser not-mobile'])?>
+        <?php $banner->render([], ['class' => 'catalogue-page--teaser only-mobile'], false, true)?>
+      <?php }?>
     </div>
   </div>
 

@@ -12,7 +12,7 @@ class ContactController extends FController
   {
     $model = Contact::model()->findByAttributes(['sysname' => 'contacts']);
     $this->breadcrumbs = ['Контакты'];
-    
+
     $this->render('index', ['model' => $model]);
   }
 }

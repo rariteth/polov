@@ -6,40 +6,27 @@
 <?php $fastOrder = $this->basket->ui->getFastOrderUI();?>
 <?php $fastOrder->beginPopup(['class' => 'popup fast-order-popup'])?>
   <!--noindex-->
-<?php echo $fastOrder->buttonClose(['class' => 'popup--close']);?>
+  <?php echo $fastOrder->buttonClose(['class' => 'popup--close']);?>
 
-    <div class="fast-order-group">
-      <div class="vitrine tile-view">
-        <div class="fast-order--product">
-          <?php $fastOrder->beginTemplate()?>
-          {rating}
-          {articul}
-            <a href="{url}" class="product--image">
-              <img src="{img}" alt="{name}" class="animate-image" />
-            </a>
-            <div class="product--name">
-              <a href="{url}">{name}</a>
-            </div>
-            <div class="product--price">
-              <div class="product-price--label">
-                Цена
-              </div>
-              <div class="group">
-                <?php /* <div class="old-price">500 000</div> */?>
-                <div class="price">{price}</div>
-              </div>
-            </div>
-          <?php $fastOrder->endTemplate()?>
-        </div>
+  <div class="fast-order-popup--layout">
+    <?php $fastOrder->beginTemplate()?>
+    <div class="fast-order-popup--info">
+      <div class="fast-order-popup--pic">
+        <a href="{url}"><img src="{img}" alt="" /></a>
       </div>
-
-      <div class="fast-order--form">
-        <div class="h3 medium text-center m30">Требуется консультация</div>
-        <div id="<?php echo $fastOrder->successMessageId?>" style="display: none">
-          <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Мы свяжемся с Вами в ближайшее время.')?>
-        </div>
-        <?php echo $this->fastOrderForm?>
-      </div>
+      <div class="fast-order-popup--name"><a href="{url}">{name}</a></div>
+      <?php // <div class="fast-order-popup--price">{price}</div> ?>
     </div>
+    <?php $fastOrder->endTemplate()?>
+
+    <div class="fast-order-popup--right">
+      <div class="fast-order-popup--caption">Быстрый заказ</div>
+      <div id="<?php echo $fastOrder->successMessageId?>" style="display: none">
+        <?php echo $this->textBlockRegister('Успешный быстрый заказ', 'Мы свяжемся с Вами в ближайшее время.')?>
+      </div>
+      <?php echo $this->fastOrderForm?>
+    </div>
+  </div>
+
   <!--/noindex-->
 <?php $fastOrder->endPopup()?>

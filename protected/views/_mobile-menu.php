@@ -68,9 +68,11 @@
     <li><a href="">Бренды</a></li>
   </ul>
 
+  <?php /* ?>
   <div class="mobile-menu--city-container">
     <a class="mobile-menu--city js-header-city" href="#city-popup">Москва</a>
   </div>
+  <?php */ ?>
 
   <ul class="info-menu">
     <li><a href="<?php echo $this->createUrl('info/index', ['url' => 'payment_and_delivery'])?>">Доставка и оплата</a></li>

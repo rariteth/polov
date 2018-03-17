@@ -56,10 +56,11 @@
   {pager}
 </div>
 
-<?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
-  <div class="wrapper catalogue-page--bottom">
+
+<div class="wrapper catalogue-page--bottom">
+  <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
     <div class="text-container">
       <?php echo $text?>
     </div>
-  </div>
-<?php } ?>
+  <?php } ?>
+</div>

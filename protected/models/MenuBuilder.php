@@ -32,14 +32,14 @@ class MenuBuilder extends BaseMenuBuilder
       }
     }
 
-    $menu[] = [
+    /*$menu[] = [
       'label' => 'Скидки',
       'url' => '#'
-    ];
+    ];*/
 
     $menu[] = [
       'label' => 'Бренды',
-      'url' => '#'
+      'url' => ['product/categories']
     ];
 
     $this->setCache($cacheKey, $menu);

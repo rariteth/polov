@@ -38,6 +38,10 @@ class FListView extends CListView
 
   public $ajaxVar = null;
 
+  public $beforeItemsBlock;
+
+  public $afterItemsBlock;
+
   public function renderPager()
   {
     if( !$this->enablePagination )
@@ -93,6 +97,9 @@ class FListView extends CListView
     if( $this->itemsTagName !== null )
       echo CHtml::openTag($this->itemsTagName, array('class' => $this->itemsCssClass))."\n";
 
+    if( isset($this->beforeItemsBlock) )
+      echo $this->beforeItemsBlock;
+
     $data = $this->dataProvider->getData();
     if( ($n = count($data)) > 0 )
     {
@@ -116,6 +123,9 @@ class FListView extends CListView
     }
     else
       $this->renderEmptyText();
+
+    if( isset($this->afterItemsBlock) )
+      echo $this->afterItemsBlock;
 
     if( $this->itemsTagName !== null )
       echo CHtml::closeTag($this->itemsTagName);

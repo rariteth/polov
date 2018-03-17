@@ -18,8 +18,8 @@ class CallbackController extends FController
       $this->callbackForm->sendNotificationBackend(['fields' => ['Просмотренныйе товары' => $lastProductsList]]);
       $callbackModel = $this->callbackForm->model;
 
-      Yii::app()->eventManager->trigger(EventManager::CALLBACK_SAVE, $callbackModel);
-      Yii::app()->eventManager->triggerEndRequest(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
+      //Yii::app()->eventManager->trigger(EventManager::CALLBACK_SAVE, $callbackModel);
+      //Yii::app()->eventManager->triggerEndRequest(EventManager::CALLBACK_AFTER_RENDER, $callbackModel);
 
       $formMessage = $this->textBlockRegister(
         'Обратный звонок',

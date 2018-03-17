@@ -22,6 +22,7 @@
     <div class="product--icons">
       <div class="icon icon_discount"></div>
       <div class="icon icon_leader"></div>
+      <div class="icon icon_new"></div>
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>

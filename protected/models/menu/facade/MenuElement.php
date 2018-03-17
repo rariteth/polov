@@ -42,7 +42,7 @@ class MenuElement implements ArrayAccess
       break;
     }
 
-    throw new RuntimeException('Не допустимое индекс '.$offset);
+    throw new RuntimeException('Не допустимый индекс '.$offset);
   }
 
   public function offsetSet($offset, $value)

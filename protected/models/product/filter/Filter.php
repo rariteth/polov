@@ -287,7 +287,6 @@ class Filter extends CComponent
     return $this->elements;
   }
 
-
   /**
    * @param $key
    * @param bool|true $onlyActive

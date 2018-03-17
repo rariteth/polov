@@ -5,6 +5,28 @@
  */
 ?>
 
+<div class="filter--group filter--group_price">
+  <div class="filter--group-header">
+    <div class="filter--group-name">Цена</div>
+  </div>
+  <div class="filter--group-body filter--group-body_price">
+    <div class="filter--price-labels">
+      <div class="filter--group-part">
+        <label class="filter--price-label-item" for="filter-<?php echo $element->key?>-min">от</label>
+        <input type="text" class="inp" id="filter-<?php echo $element->key?>-min" />
+      </div>
+      <div class="filter--group-part">
+        <label class="filter--price-label-item" for="filter-<?php echo $element->key?>-max">до</label>
+        <input type="text" class="inp" id="filter-<?php echo $element->key?>-max" />
+      </div>
+    </div>
+
+    <div class="filter--price-slider js-filter-price-slider"></div>
+    <?php $element->render()?>
+    <div class="slider--tooltip" id="filter-<?php echo $element->key?>-tooltip">Выбрано товаров: <span id="filter-<?php echo $element->key?>-tooltip-counter"></span> <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
+  </div>
+</div>
+
 <div class="filters--slider" style="display: none" id="price-slider-block">
   <div class="slider--inputs">
     <span class="slider--label">от</span>

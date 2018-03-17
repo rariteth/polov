@@ -9,11 +9,14 @@
     <div class="filter--scroll js-filter-scroll">
 
       <?php echo $filter->render->begin() ?>
+      <?php $filter->render->setSubmitType(FilterRender::HISTORY_SUBMIT_TYPE)?>
 
       <?php $counter = 1;?>
-      <?php foreach($filter->getElements(true, ['price_slider']) as $element) { ?>
+      <?php foreach($filter->getElements(true) as $element) { ?>
         <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
+        <?php } else if( $element instanceof FilterElementSlider  ) {?>
+          <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } ?>
@@ -22,38 +25,8 @@
 
       <?php echo $filter->render->end()?>
 
-      <div class="filter--group">
-        <div class="filter--group-header">
-          <div class="filter--group-name">Скидка</div>
-        </div>
-        <div class="filter--group-body">
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              18 шт. товаров
-              <input type="checkbox" />
-            </label>
-          </div>
-        </div>
-      </div>
 
-      <div class="filter--group filter--group_price">
-        <div class="filter--group-header">
-          <div class="filter--group-name">Цена</div>
-        </div>
-        <div class="filter--group-body filter--group-body_price">
-          <div class="filter--price-labels">
-            <div class="filter--group-part">
-              <label class="filter--price-label-item" for="filter-price-min">от</label>
-              <input type="text" class="inp" id="filter-price-min" />
-            </div>
-            <div class="filter--group-part">
-              <label class="filter--price-label-item" for="filter-price-max">до</label>
-              <input type="text" class="inp" id="filter-price-max" />
-            </div>
-          </div>
-          <div class="filter--price-slider js-filter-price-slider"></div>
-        </div>
-      </div>
+
 
       <div class="filter--group js-collapsible-filter-group js-collapsible-filter-group">
         <div class="filter--group-header js-collapsible-filter-group-trigger">

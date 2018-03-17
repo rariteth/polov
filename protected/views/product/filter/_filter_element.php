@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FilterElementUrl $element
+ * @var FilterElement $element
  * @var integer $counter
  */
 ?>
@@ -15,9 +15,9 @@
       <div class="filter--checkbox">
         <?php
         if( $item->isSelected() )
-          $item->renderRemoveButton('{labelTitle}', ['class' => 'checkbox js-checkbox is-checked']);
+          $item->render('{beginLabel}{labelTitle} / {amount} шт {input}{endLabel}', [], ['class' => 'js-checkbox checked'], '');
         else
-          $item->render('{labelTitle}', [], ['class' => 'js-checkbox'], '');
+          $item->render('{beginLabel}{labelTitle} / {amount} шт {input}{endLabel}', [], ['class' => 'js-checkbox'], '');
         ?>
       </div>
     <?php } ?>

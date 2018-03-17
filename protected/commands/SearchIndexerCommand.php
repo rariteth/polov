@@ -54,7 +54,7 @@ class SearchIndexerCommand extends LoggingCommand
   {
     $this->logger->log('Начало индексации поиска');
     $this->index();
-    $this->logger->log('Индексеция фильтров завершена', true, true);
+    $this->logger->log('Индексация фильтров завершена', true, true);
   }
 
   protected function index()
@@ -81,15 +81,12 @@ class SearchIndexerCommand extends LoggingCommand
      * REPAIR TABLE <TableName> QUICK;
      */
 
-    $selectAttributeString = 'p.name, p.alt_name, p.articul, p.sync_id, p.id, t.name, c.name, country.name, volume.name';
+    $selectAttributeString = 'p.name, p.articul, p.sync_id, p.id, t.name, c.name';
     $sql = "INSERT INTO ".self::FULLTEXT_SEARCH_TABLE." SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', ".$selectAttributeString.")) AS CHAR) AS name  FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
         LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
         LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
         LEFT OUTER JOIN {{product_type}} AS t ON a.type_id = t.id
-        LEFT OUTER JOIN {{product_country}} AS country ON a.country_id = country.id
-        LEFT OUTER JOIN {{product_year}} AS year ON a.year_id = year.id
-        LEFT OUTER JOIN {{product_volume}} AS volume ON p.volume_id = volume.id        
         ";
     $command = $this->builder->createSqlCommand($sql);
     $command->execute();

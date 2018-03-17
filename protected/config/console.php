@@ -21,7 +21,6 @@ $config = array(
 
   'components' => array(
     'db' => require($globalConfig->frontendConfigPath.'/db.php'),
-    'dbMssql' => require($globalConfig->frontendConfigPath.'/db_mssql.php'),
 
     'log' => array(
       'class' => 'CLogRouter',

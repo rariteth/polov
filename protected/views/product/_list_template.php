@@ -23,16 +23,14 @@
         </div>
       </div>
 
-    <?php if( $model instanceof ProductSection) {?>
-      <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
-        <div class="catalogue-page--categories-list">
-          <div class="container">
-            <?php foreach($menu as $id => $item) {?>
-              <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
-            <?php }?>
-          </div>
+    <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
+      <div class="catalogue-page--categories-list">
+        <div class="container">
+          <?php foreach($menu as $id => $item) {?>
+            <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+          <?php }?>
         </div>
-      <?php }?>
+      </div>
     <?php }?>
 
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
@@ -56,11 +54,10 @@
   {pager}
 </div>
 
-
-<div class="wrapper catalogue-page--bottom">
-  <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
+<?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
+  <div class="wrapper catalogue-page--bottom">
     <div class="text-container">
       <?php echo $text?>
     </div>
-  <?php } ?>
-</div>
+  </div>
+<?php } ?>

@@ -36,24 +36,6 @@
       </dl>
     <?php }?>
 
-    <?php if( !WineHelper::hideCategory($model) ) {?>
-      <dl class="param">
-        <dt class="product--param-name">Производитель:</dt>
-        <dd class="product--param-value">
-          <a href="<?php echo WineHelper::createFilterUrl($model, $model->category);?>"><?php echo $model->category->name;?></a>
-        </dd>
-      </dl>
-    <?php }?>
-
-      <?php if( $model->type && in_array($model->section->id, [ProductSection::WINE_ID, ProductSection::CHAMPAGNE_ID]) ) {?>
-        <dl class="param">
-          <dt class="product--param-name">Цвет:</dt>
-          <dd class="product--param-value">
-            <a href="<?php echo WineHelper::createFilterUrl($model, $model->type);?>"><?php echo $model->type->name;?></a>
-          </dd>
-        </dl>
-      <?php }?>
-
       <?php if( $model->volume ) {?>
         <dl class="param">
           <dt class="product--param-name">Объем:</dt>

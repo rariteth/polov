@@ -32,6 +32,7 @@ class ProductModule extends BModule
   public function getStructureLabels()
   {
     return [
+      'partition' => 'Основной раздел',
       'section' => 'Основной раздел',
       'type' => 'Раздел',
     ];

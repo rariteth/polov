@@ -114,7 +114,7 @@ class BProduct extends BActiveRecord
       array('sync_id, name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('url', 'filter', 'filter' => array(Yii::app()->format, 'toLower')),
 
-      array('parent_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
+      //array('parent_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
@@ -146,7 +146,6 @@ class BProduct extends BActiveRecord
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'year'
       ),
-      'jsonFieldBehavior' => ['class' => 'frontend.extensions.set.JsonFieldBehavior', 'field' => 'set_discount_matrix']
     );
   }
 
@@ -209,7 +208,7 @@ class BProduct extends BActiveRecord
       'spec' => 'Лидер продаж',
       'sync_id' => 'Код',
       'sale' => 'Тотальная распродажа',
-      'hit' => 'Хит_продаж',
+      'hit' => 'Популярно',
       'action' => 'Акция',
       'rating' => 'Рейтинг',
       'video' => 'Видео',

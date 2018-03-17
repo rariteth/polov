@@ -17,6 +17,8 @@ $this->basket->ui->addAfterAjaxScript(new CJavaScriptExpression("
   }
 "));?>
 
+
+
 <?php $this->basket->ui->ajaxUpdate('js-wrapper-basket-header')?>
 
 <div class="header--basket<?php echo !$this->basket->isEmpty() ? ' is-filled' : '' ?>" id="js-wrapper-basket-header">

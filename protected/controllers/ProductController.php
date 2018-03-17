@@ -94,11 +94,15 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.partition_id', $partitionModel->id);
+    $productList = ProductListFactory::getInstance()->createPartitionDataProvider(11, $partitionModel->id);
 
-    $this->render('partition', []);
-    //$this->renderPage([$partitionModel], $criteria);
+    $banners = Banner::model()->getByCurrentUrlAll('partition_rotator');
+
+    $this->render('partition', [
+      'banners' => $banners,
+      'partition' => $partitionModel,
+      'dataProvider' => $productList->getDataProvider()
+    ]);
   }
 
   public function actionSection($section)
@@ -266,9 +270,7 @@ class ProductController extends FController
       'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $this->getFilter(),
-      'bottom_banner' => Banner::model()->active()->getByCurrentUrl('catalog_bottom_popup'),
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
-      'left_banners' => Banner::model()->active()->getByCurrentUrlAll('catalog_left'),
     ]);
 
     if( Yii::app()->request->isAjaxRequest )

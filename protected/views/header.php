@@ -103,8 +103,9 @@
         <input class="btn" type="submit" value="Найти">
       </form>
 
+      <?php /*
       <a class="header--favorites" href="">Избранное</a>
-
+      */?>
       <?php /*
       <a class="header--favorites is-filled" href=""><span class="header--favorites-counter">10</span>Избранное</a>
       */ ?>

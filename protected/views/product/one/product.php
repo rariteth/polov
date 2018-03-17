@@ -39,7 +39,9 @@
         <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'product-card--caption not-small-handheld'))?>
 
         <div class="product-card--avail-row">
+
           <div class="product-card--variants">
+            <?php /*
             <a class="item" href="">
               <img src="/f/images/color-1.png" alt="" />
             </a>
@@ -52,11 +54,21 @@
             <a class="item" href="">
               <img src="/f/images/color-4.png" alt="" />
             </a>
+            */?>
           </div>
 
+
           <div class="product-card--group">
-            <div class="product-card--avail">В наличии</div>
-            <a class="product-card--fav-btn" href="#">В избранное</a>
+            <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
+              <div class="product-card--avail">Нет в наличии</div>
+            <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+              <div class="product-card--avail">Под заказ</div>
+            <?php } else { ?>
+              <div class="product-card--avail">В наличии</div>
+            <?php }?>
+            <?php /*
+              <a class="product-card--fav-btn" href="#">В избранное</a>
+            */?>
           </div>
         </div>
 
@@ -76,7 +88,7 @@
 
         <div class="product-card--buy-block">
           <div class="product-card--group product-card--group_buttons text-center">
-            <?php if( $model->dump ) {?>
+            <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div>
                 <?php echo $this->basket->ui->buttonAdd($model, array('В корзину', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               </div>
@@ -131,6 +143,7 @@
       <div class="column column_right">
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard()))?>
 
+        <?php /*
         <div class="product-card--responses">
           <div class="product-card--responses-hint">
             Используете этот товар, знаете его плюсы и минусы?<br> Поделитесь мнением с другими пользователями.
@@ -146,6 +159,7 @@
             </div>
           </div>
         </div>
+        */?>
       </div>
     </div>
   </div>

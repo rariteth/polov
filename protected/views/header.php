@@ -46,7 +46,9 @@
           </ul>
       </div>
 
+      <?php /* ?>
       <a class="header--city js-header-city" href="#city-popup">Москва</a>
+      <?php */ ?>
 
       <?php /*
       <div class="city-confirm-popup" id="city-confirm-popup">
@@ -103,7 +105,9 @@
         <input class="btn" type="submit" value="Найти">
       </form>
 
+      <?php /*
       <a class="header--favorites" href="">Избранное</a>
+      */ ?>
 
       <?php /*
       <a class="header--favorites is-filled" href=""><span class="header--favorites-counter">10</span>Избранное</a>

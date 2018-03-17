@@ -116,8 +116,6 @@ return array_merge_recursive(array(
       )
     ),
 
-    'dbMssql' => require($globalConfig->frontendConfigPath.'/db_mssql.php'),
-
     'bootstrap' => array(
       'class' => 'ext.bootstrap.components.Bootstrap',
     ),

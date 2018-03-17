@@ -20,8 +20,17 @@
       <div class="product--availability">в наличии</div>
     <?php }?>
     <div class="product--icons">
-      <div class="icon icon_discount"></div>
-      <div class="icon icon_leader"></div>
+      <?php if( $data->discount ) { ?>
+        <div class="icon icon_discount"></div>
+      <?php } ?>
+      <?php if( $data->spec ) { ?>
+        <div class="icon icon_leader"></div>
+      <?php } ?>
+      <?php if( $model->novelty ) { ?>
+        <span class="icon icon_new" title="Новинка"></span>
+      <?php } ?>
+
+
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>

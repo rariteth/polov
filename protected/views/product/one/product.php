@@ -4,7 +4,6 @@
  * @var Product $model
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
- * @var FActiveDataProvider $colorsDataProvider
  * @var array $_data_
  * @var Product $product
  */
@@ -130,7 +129,7 @@
       </div>
 
       <div class="column column_right">
-        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->parameters))?>
+        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard()))?>
 
         <div class="product-card--responses">
           <div class="product-card--responses-hint">
@@ -153,7 +152,7 @@
 </div>
 
 <div class="product-card--additional">
-  <?php // if( $relatedDataProvider->totalItemCount > 0 ) { ?>
+  <?php  if( $relatedDataProvider->totalItemCount > 0 ) { ?>
   <div class="spoiler spoiler_mobile js-mobile-spoiler is-collapsed-on-mobile">
     <div class="wrapper only-mobile">
       <div class="spoiler--header js-mobile-spoiler-anchor">
@@ -165,161 +164,29 @@
       <section class="additional-vitrine js-vitrine-wrapper">
         <header class="additional-vitrine--header">
           <div class="additional-vitrine--header-content">
-            <div class="additional-vitrine--caption">сопутствующие товары</div>
+            <?php echo $this->textBlockRegister('Текст сопутствующие товары в карточке', '<div class="additional-vitrine--caption">сопутствующие товары</div>
             <div class="additional-vitrine--description">
               <p>Рекомендуем также обратить внимание на эти товары</p>
               <p>Они вам пригодятся.</p>
-            </div>
+            </div>', null);?>
             <div class="additional-vitrine--controls">
               <button class="additional-vitrine--arrow additional-vitrine--arrow_prev js-vitrine-prev"></button>
               <button class="additional-vitrine--arrow additional-vitrine--arrow_next js-vitrine-next"></button>
             </div>
           </div>
         </header>
-        <div class="vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider">
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">нет в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-                <div class="icon icon_new"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Ваза для цветов</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">под заказ</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Блюдо для выпечки</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Корзина для хлеба</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">нет в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-                <div class="icon icon_new"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Ваза для цветов</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">под заказ</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Блюдо для выпечки</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Корзина для хлеба</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <?php /* $this->widget('FListView', array(
-            'htmlOptions' => array('class' => 'vitrine m30'),
+        <?php $this->widget('FListView', array(
+            'htmlOptions' => array('class' => 'vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider'),
             'dataProvider' => $relatedDataProvider,
+            'itemsTagName' => null,
             'itemView' => '/product/_product_block',
-          )); */ ?>
+          )); ?>
       </section>
     </div>
   </div>
-  <?php // } ?>
+  <?php } ?>
 
-  <?php // if( $similarDataProvider->totalItemCount > 0 ) { ?>
+  <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
   <div class="spoiler spoiler_mobile js-mobile-spoiler is-collapsed-on-mobile">
     <div class="wrapper only-mobile">
       <div class="spoiler--header js-mobile-spoiler-anchor">
@@ -329,152 +196,19 @@
     </div>
     <div class="spoiler--body js-mobile-spoiler-body">
       <section class="additional-vitrine js-vitrine-wrapper">
-        <div class="vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider">
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">нет в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-                <div class="icon icon_new"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Ваза для цветов</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">под заказ</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Блюдо для выпечки</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Корзина для хлеба</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">нет в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-                <div class="icon icon_new"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Ваза для цветов</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">под заказ</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-                <div class="icon icon_leader"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Блюдо для выпечки</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-          <div class="product">
-            <div class="product--content">
-              <a class="product--image" href="">
-                <img src="/f/product/product_1.jpg" alt="" />
-              </a>
-              <div class="product--availability">в наличии</div>
-              <div class="product--icons">
-                <div class="icon icon_discount"></div>
-              </div>
-              <div class="product--name">
-                <a href="">Корзина для хлеба</a>
-              </div>
-              <div class="product--footer">
-                <div class="product--price-group">
-                  <div class="product--old-price">350 <span class="currency">руб</span></div>
-                  <div class="product--price">300 <span class="currency">руб</span></div>
-                </div>
-                <a href="" class="product--buy-btn">Купить</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <?php /* $this->widget('FListView', array(
-            'htmlOptions' => array('class' => 'vitrine m30'),
+        <?php $this->widget('FListView', array(
+            'htmlOptions' => array('class' => 'vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider'),
+            'itemsTagName' => null,
             'dataProvider' => $similarDataProvider,
             'itemView' => '/product/_product_block',
-          )); */?>
+          )); ?>
         <header class="additional-vitrine--header additional-vitrine--header_with-bg">
           <div class="additional-vitrine--header-content">
-            <div class="additional-vitrine--caption">аналоги</div>
+            <?php echo $this->textBlockRegister('Текст аналоги в карточке', '<div class="additional-vitrine--caption">аналоги</div>
             <div class="additional-vitrine--description">
               <p>Рекомендуем также обратить внимание на эти товары</p>
               <p>Они вам пригодятся.</p>
-            </div>
+            </div>', null);?>
             <div class="additional-vitrine--controls">
               <button class="additional-vitrine--arrow additional-vitrine--arrow_prev js-vitrine-prev"></button>
               <button class="additional-vitrine--arrow additional-vitrine--arrow_next js-vitrine-next"></button>
@@ -484,7 +218,7 @@
       </section>
     </div>
   </div>
-  <?php // } ?>
+  <?php  } ?>
 
   <div class="catalogue-menu-spoiler js-catalogue-menu-spoiler">
     <?php $this->renderPartial('/_catalogue_menu', $_data_)?>

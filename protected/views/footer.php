@@ -49,28 +49,17 @@
       <div class="column column_6 column_md-5 column_sm-4 not-small-handheld">
         <div class="column--caption">Информация</div>
         <div class="row">
+          <?php foreach(Arr::divide($this->getMenuBuilder()->getMenu('bottom')) as $part) { ?>
           <div class="column column_6">
             <nav class="footer--menu">
               <ul>
-                <li><a href="">о магазине</a></li>
-                <li><a href="">доставка и оплата</a></li>
-                <li><a href="">полезное</a></li>
-                <li><a href="">помощь</a></li>
-                <li><a href="">публичная оферта</a></li>
+                <?php foreach($part as $item) { ?>
+                  <li><a href="<?php echo $item->getUrl()?>"><?php echo $item->getLabel()?></a></li>
+                <?php } ?>
               </ul>
             </nav>
           </div>
-          <div class="column column_6">
-            <nav class="footer--menu">
-              <ul>
-                <li><a href="">возврат и обмен</a></li>
-                <li><a href="">отзывы</a></li>
-                <li><a href="">оптовикам</a></li>
-                <li><a href="">поставщикам</a></li>
-                <li><a href="">карта сайта</a></li>
-              </ul>
-            </nav>
-          </div>
+          <?php } ?>
         </div>
       </div>
 

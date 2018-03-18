@@ -125,7 +125,7 @@
 
     <div class="row">
       <div class="column column_left">
-        <?php if( !empty($model->content) ) { ?>
+        <?php if( !empty($model->notice) ) { ?>
           <div class="spoiler js-spoiler">
             <div class="spoiler--header js-spoiler-anchor">
               Описание
@@ -133,7 +133,7 @@
             </div>
             <div class="spoiler--body js-spoiler-body">
               <div class="text-container">
-                <?php echo $model->content?>
+                <?php echo $model->notice?>
               </div>
             </div>
           </div>

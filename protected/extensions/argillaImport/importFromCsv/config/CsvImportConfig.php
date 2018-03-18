@@ -33,14 +33,15 @@ class CsvImportConfig extends AbstractImportConfig
     ));
 
     $writerConfig->setUniqueAttribute('id');
+    $writerConfig->addAllowedUpdateAttribute('notice');
+   /*  $writerConfig->addAllowedUpdateAttribute('name');
 
-    $writerConfig->addAllowedUpdateAttribute('name');
     $writerConfig->addAllowedUpdateAttribute('visible');
     $writerConfig->addAllowedUpdateAttribute('notice');
     $writerConfig->addAllowedUpdateAttribute('content');
     $writerConfig->addAllowedUpdateAttribute('url');
     $writerConfig->addAllowedUpdateAttribute('articul');
-    $writerConfig->addAllowedUpdateAttribute('price');
+    $writerConfig->addAllowedUpdateAttribute('price');*/
     //$writerConfig->addAllowedUpdateAttribute('dump');
 
     return $writerConfig;

@@ -40,7 +40,6 @@ class RetailCrmXml
     if( is_null($this->builder) )
     {
       $criteria = new CDbCriteria();
-      $criteria->addCondition('t.price > 0');
       $dataProvider = new RetailCrmDataProvider($criteria);
       $dataProvider->catalogStructure = [
         'partition',

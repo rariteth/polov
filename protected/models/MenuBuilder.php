@@ -91,6 +91,34 @@ class MenuBuilder extends BaseMenuBuilder
     return [];
   }
 
+  public function getCategoryTypeMenu()
+  {
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = array();
+    $assignments = $this->getAssignments();
+
+    foreach($assignments as $item)
+    {
+      if( !empty($item['category_id']) && !isset($menu[$item['category_id']]) )
+      {
+        $menu[$item['category_id']] = $this->buildCategoryItem($item);
+      }
+
+      if( !empty($item['category_id']) && !empty($item['type_id']) && !isset($menu[$item['category_id']]['items'][$item['type_id']]) )
+      {
+        $menu[$item['category_id']]['items'][$item['type_id']] = $this->buildTypeCategoryItem($item);
+      }
+    }
+
+    $this->sortRecursive($menu);
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
   private function buildPartitionItem($item)
   {
     return array(
@@ -117,8 +145,25 @@ class MenuBuilder extends BaseMenuBuilder
       'label' => $item['type_name'],
       'position' => $item['type_position'],
       'url' => array('product/type', 'type' => $item['type_url']),
-      //'img' => $this->buildImage($item['type_img']),
-      //'icon' => $this->buildImage($item['type_icon']),
+    );
+  }
+
+  private function buildCategoryItem($item)
+  {
+    return array(
+      'label' => $item['category_name'],
+      'position' => $item['category_position'],
+      'url' => array('product/category', 'category' => $item['category_url']),
+      'items' => array(),
+    );
+  }
+
+  private function buildTypeCategoryItem($item)
+  {
+    return array(
+      'label' => $item['type_name'],
+      'position' => $item['type_position'],
+      'url' => array('product/typeCategory', 'type' => $item['type_url'], 'category' => $item['category_url'])
     );
   }
 }

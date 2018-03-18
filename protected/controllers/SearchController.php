@@ -19,8 +19,8 @@ class SearchController extends FController
 
     if( $this->query )
     {
-      $dataSearch = $this->getDataElastic(500);
-      //$dataSearch = $this->getData($this->query);
+      //$dataSearch = $this->getDataElastic(500);
+      $dataSearch = $this->getData($this->query);
     }
 
     $this->render('search', array(
@@ -71,7 +71,7 @@ class SearchController extends FController
     $ids = $command->queryColumn();
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'amount_main DESC, amount_other DESC';
+    $criteria->order = 'dump DESC';
     $criteria->limit = $limit;
 
     if( !empty($ids) )

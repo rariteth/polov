@@ -56,6 +56,7 @@ class BProductCategory extends BProductStructure
       'img_popular' => 'Изображение на разводной брендов',
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
+      'popular' => 'Выводить в популярных',
     ));
   }
 }

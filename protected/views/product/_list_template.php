@@ -23,7 +23,7 @@
         </div>
       </div>
 
-    <?php if( $model instanceof ProductSection) {?>
+      <?php if( $model instanceof ProductSection) {?>
       <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
         <div class="catalogue-page--categories-list">
           <div class="container">
@@ -33,7 +33,7 @@
           </div>
         </div>
       <?php }?>
-    <?php }?>
+      <?php }?>
 
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
       <?php if($this->isFirstPage() && $text ) { ?>
@@ -41,7 +41,6 @@
           <div class="text-container"><?php echo $text?></div>
         </div>
       <?php } ?>
-
 
       <?php foreach($banners as $banner) {?>
         <?php $banner->render([], ['class' => 'catalogue-page--teaser not-mobile'])?>
@@ -56,11 +55,10 @@
   {pager}
 </div>
 
-
-<div class="wrapper catalogue-page--bottom">
-  <?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
+<?php if( ($text = $this->getBottomText()) && $this->isFirstPage() ) { ?>
+  <div class="wrapper catalogue-page--bottom">
     <div class="text-container">
       <?php echo $text?>
     </div>
-  <?php } ?>
-</div>
+  </div>
+<?php } ?>

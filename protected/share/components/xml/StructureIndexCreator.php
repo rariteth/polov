@@ -8,6 +8,7 @@
 class StructureIndexCreator
 {
   protected $structureIndexPrefix = array(
+    'partition' => 'partition',
     'section' => 'section',
     'type' => 'type',
     'category' => 'category',

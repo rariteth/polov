@@ -42,10 +42,11 @@ class RetailCrmXml
       $criteria = new CDbCriteria();
       $dataProvider = new RetailCrmDataProvider($criteria);
       $dataProvider->catalogStructure = [
+        'partition',
         'section',
         'type'
       ];
-      $dataProvider->setShop(new ShopXmlElement('kupimvamvino.ru', 'kupimvamvino', 'http://kupimvamvino.ru'));
+      $dataProvider->setShop(new ShopXmlElement('pro-uyut.ru', 'pro-uyut', 'http://pro-uyut.ru'));
 
       $this->builder = new RetailCrmXmlBuilder();
       $this->builder->dataProvider = $dataProvider;

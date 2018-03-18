@@ -81,12 +81,6 @@ class RetailCrmDataManager
     if( $roistatId = $order->getCustomField('roistat') )
       $data['customFields']['roistat'] = $roistatId;
 
-    //Передаем бонусные баллы в скидку
-    if( $chargeOffScore = $order->getCustomField('chargeOffScore') )
-    {
-      $data['discountManualAmount'] = $chargeOffScore;
-    }
-
     $data['items'] = $this->getProductsData($order->getProducts());
 
     return $data;

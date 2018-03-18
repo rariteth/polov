@@ -14,6 +14,8 @@ class DaoAssignment extends AbstractDao
 
   const PRODUCT_TREE_ASSIGNMENT_TABLE = '{{product_tree_assignment}}';
 
+  const PRODUCT_PARTITION_TABLE = '{{product_partition}}';
+
   const PRODUCT_SECTION_TABLE = '{{product_section}}';
 
   const PRODUCT_TYPE_TABLE = '{{product_type}}';
@@ -135,18 +137,20 @@ class DaoAssignment extends AbstractDao
     $criteria = new CDbCriteria(array('distinct' => true));
 
     $criteria->select = array(
-      'a.section_id, a.collection_id, a.category_id, a.type_id',
+      'a.section_id, a.category_id, a.type_id, a.partition_id',
+      'partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position',
       'section.name AS section_name, section.url AS section_url, section.position AS section_position',
       'type.name AS type_name, type.url AS type_url, type.position AS type_position',
       'category.name AS category_name, category.url AS category_url, category.position AS category_position',
-      'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
+      //'collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position',
     );
 
     $join = array(
+      'partition' => self::PRODUCT_SECTION_TABLE,
       'section' => self::PRODUCT_SECTION_TABLE,
       'type' => self::PRODUCT_TYPE_TABLE,
       'category' => self::PRODUCT_CATEGORY_TABLE,
-      'collection' => self::PRODUCT_COLLECTION_TABLE,
+      //'collection' => self::PRODUCT_COLLECTION_TABLE,
       'product' => DaoProduct::PRODUCT_TABLE,
     );
 

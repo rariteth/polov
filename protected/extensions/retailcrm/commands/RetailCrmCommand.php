@@ -10,7 +10,7 @@ use argilla\ext\retailCrm\components\api\RetailCrmApi;
 
 class RetailCrmCommand extends CConsoleCommand
 {
-  public function actionRefreshIcml($serverName = 'kupimvamvino.ru')
+  public function actionRefreshIcml($serverName = 'pro-uyut.ru')
   {
     $_SERVER['SERVER_NAME'] = $serverName;
 

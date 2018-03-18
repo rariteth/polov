@@ -23,15 +23,17 @@
         </div>
       </div>
 
-    <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
-      <div class="catalogue-page--categories-list">
-        <div class="container">
-          <?php foreach($menu as $id => $item) {?>
-            <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
-          <?php }?>
+      <?php if( $model instanceof ProductSection) {?>
+      <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
+        <div class="catalogue-page--categories-list">
+          <div class="container">
+            <?php foreach($menu as $id => $item) {?>
+              <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+            <?php }?>
+          </div>
         </div>
-      </div>
-    <?php }?>
+      <?php }?>
+      <?php }?>
 
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
       <?php if($this->isFirstPage() && $text ) { ?>
@@ -39,7 +41,6 @@
           <div class="text-container"><?php echo $text?></div>
         </div>
       <?php } ?>
-
 
       <?php foreach($banners as $banner) {?>
         <?php $banner->render([], ['class' => 'catalogue-page--teaser not-mobile'])?>

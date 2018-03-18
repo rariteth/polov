@@ -12,5 +12,7 @@
 
 <?php $this->renderPartial('/popups/_fastorder', $_data_)?>
 
+<?php $this->renderPartial('/popups/_request', $_data_)?>
+
 
 <?php //if( $this->id != 'order' ) $this->renderPartial('/panel/panel', $_data_)?>

@@ -92,23 +92,25 @@
               <div>
                 <?php echo $this->basket->ui->buttonAdd($model, array('В корзину', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
               </div>
-              <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', array('class' => 'product-card--fast-order-btn'), array(
-                'url' => $model->getUrl(),
-                'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
-                'img' => $model->getImage()->pre,
-                'name' => $model->name
-              ))?>
+              <?php GitinvestHelper::fastOrderButton($model)?>
             <?php } else {?>
               <a class="product-card--buy-btn disabled">Нет в наличии</a>
+              <?php GitinvestHelper::requestOrderButton($model)?>
             <?php }?>
           </div>
-          <div class="product-card--group product-card--group_amount">
-            <div class="spinner js-spinner">
-              <button class="spinner-down js-spinner-down">-</button>
-              <input class="inp" type="text" value="1" />
-              <button class="spinner-up js-spinner-up">+</button>
+
+
+          <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
+            <div class="product-card--group product-card--group_amount">
+              <div class="spinner js-spinner">
+                <button class="spinner-down js-spinner-down">-</button>
+                <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp']);?>
+                <input class="inp" type="text" value="1" />
+                <button class="spinner-up js-spinner-up">+</button>
+              </div>
             </div>
-          </div>
+          <?php }?>
+
           <div class="product-card--group product-card--group_price">
             <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
               <div class="product-card--old-price"><?php echo PriceHelper::price($model->getPriceOld())?></div>

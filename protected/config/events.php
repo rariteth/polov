@@ -24,7 +24,7 @@ return [
   ],
 
   EventManager::REQUEST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::ORDER_AFTER_CREATE => [

@@ -3,7 +3,7 @@ $requestProduct = Yii::app()->controller->basket->ui->getRequestUI();
 return array(
   'id' => $requestProduct->formId,
 
-  'class' => 'form two-columns-form one-click-form',
+  'class' => 'form fast-order-form',
 
   'elements' => array(
    'name' => array('type' => 'text'),
@@ -13,14 +13,14 @@ return array(
    'email' => array('type' => 'text'),
 
     '<div class="form-hint">',
-      'Чтобы оформить заявку, укажите Ваше имя и номер телефона. Наши менеджеры свяжутся с Вами в ближайшее время',
+    'Нажимая на кнопку Оформить заявку, я подтверждаю, что ознакомлен и согласен с Политикой конфиденциальности и даю письменое согласие на обработку своих персональных данных.',
     '</div>'
   ),
 
   'buttons' => array(
     $requestProduct->buttonSubmit(
-      'Оформить заявку',
-      array('class' => 'submit-btn')
+      'Оформить заказ',
+      array('class' => 'submit-button')
     ),
   )
 );

@@ -257,29 +257,6 @@ class WineHelper
     return CHtml::tag('span', $htmlOptions, '');
   }
 
-  public static function fastOrderButton(Product $model)
-  {
-    echo Yii::app()->controller->basket->ui->getFastOrderUI()->button($model, 'Требуется консультация', array('class' => 'product-card--fast-order-link'), array(
-      'url' => $model->getUrl(),
-      'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
-      'img' => $model->getImage()->pre,
-      'name' => $model->name,
-      'rating' => PriceHelper::isNotEmpty($model->rating) ? '<div class="product--rating">'.$model->rating.'</div>' : '',
-      'articul' => !empty($model->getCode()) ? '<div class="product--article">'.$model->getCode().'</div>' : '',
-    ));
-  }
-
-  public static function requestOrderButton(Product $model)
-  {
-    echo Yii::app()->controller->basket->ui->getRequestUI()->button($model, 'Оставить заявку', array('class' => 'product--buy-btn avail-not'), array(
-      'url' => $model->getUrl(),
-      'price' => PriceHelper::price($model->getPrice(), ' <span class="currency">руб.</span>'),
-      'img' => $model->getImage()->pre,
-      'name' => $model->name,
-      'rating' => PriceHelper::isNotEmpty($model->rating) ? '<div class="product--rating">'.$model->rating.'</div>' : '',
-      'articul' => !empty($model->getCode()) ? '<div class="product--article">'.$model->getCode().'</div>' : '',
-    ));
-  }
 
   public static function getColorClass($id)
   {

@@ -7,6 +7,8 @@
  */
 class BFormPartnerController extends BController
 {
+  public $enabled = false;
+
   public $position = 100;
 
   public $name = 'Партнеры';

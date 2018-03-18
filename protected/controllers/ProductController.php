@@ -56,9 +56,10 @@ class ProductController extends FController
     $popularCriteria->compare('t.popular', 1);
     $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
 
-    $this->render('categories/categories', array(
+    $this->render('categories', array(
       'categories' => ProductCategory::model()->sortByLetters($categories),
       'popularCategories' => $popularCategories,
+      'menu' => $this->getMenuBuilder()->getCategoryTypeMenu(),
     ));
   }
 
@@ -148,6 +149,33 @@ class ProductController extends FController
     $criteria->compare('a.type_id', $typeModel->id);
 
     $this->renderPage(array($typeModel, $typeModel->section), $criteria);
+  }
+
+  public function actionTypeCategory($type, $category)
+  {
+    /**
+     * @var ProductType $typeModel
+     * @var ProductCategory $categoryModel
+     */
+    $typeModel = ProductType::model()->findByUrl($type);
+    $categoryModel = ProductCategory::model()->findByUrl($category);
+
+    $this->breadcrumbs = array(
+      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
+      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
+      $typeModel->name => array('product/type', 'type' => $typeModel->url),
+      $categoryModel->name,
+    );
+
+    $this->activeUrl = array(
+      array('product/type', 'type' => $typeModel->url),
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.type_id', $typeModel->id);
+    $criteria->compare('a.category_id', $categoryModel->id);
+
+    $this->renderPage(array($typeModel, $typeModel->section, $categoryModel), $criteria);
   }
 
   /*  public function actionTag($url)

@@ -6,9 +6,8 @@
  * @var Banner[] $banners
  */
 ?>
-
   <div class="catalogue-page--group">
-    
+
     <?php $this->renderPartial('filter/_filters', $_data_);?>
 
     <div class="catalogue-page--pre js-catalogue-pre">

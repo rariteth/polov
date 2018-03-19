@@ -46,7 +46,7 @@ $(function() {
 
     $geolocation_popup.find('.js-change-city').click(function() {
       $geolocation_popup.fadeOut();
-      showCityPopup();
+      //showCityPopup();
     });
   }
 

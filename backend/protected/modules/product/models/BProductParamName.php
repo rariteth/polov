@@ -62,7 +62,7 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
-      'facetedParameterBehavior' => array('class' => 'backend.modules.product.models.behaviors.BFacetedParameterBehavior'),
+      //'facetedParameterBehavior' => array('class' => 'backend.modules.product.models.behaviors.BFacetedParameterBehavior'),
       'structureFilterBehavior' => array('class' => 'BStructureFilterBehavior', 'filterByAttribute' => 'section_id', 'label' => 'Раздел'),
       'facetAliasBehavior' => ['class' => 'FacetAliasBehavior']
     );

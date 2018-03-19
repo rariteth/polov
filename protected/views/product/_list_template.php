@@ -23,11 +23,11 @@
       </div>
 
       <?php if( $model instanceof ProductSection) {?>
-      <?php if( $menu = $this->getMenuBuilder()->getSectionMenuByPartitionId($model->partition->id) ) {?>
+      <?php if( $menu = $this->getMenuBuilder()->getTypeMenuByPartitionSectionId($model->partition->id, $model->id) ) {?>
         <div class="catalogue-page--categories-list">
           <div class="container">
             <?php foreach($menu as $id => $item) {?>
-              <li <?php echo $model->id == $id ? ' class="is-active"' : ''?>><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+              <li><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
             <?php }?>
           </div>
         </div>

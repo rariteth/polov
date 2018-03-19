@@ -91,6 +91,16 @@ class MenuBuilder extends BaseMenuBuilder
     return [];
   }
 
+  public function getTypeMenuByPartitionSectionId($partitionId, $sectionId)
+  {
+    $menu = $this->getPartitionSectionTypeMenu();
+
+    if( isset($menu[$partitionId]) && isset($menu[$partitionId]['items'][$sectionId]) )
+      return $menu[$partitionId]['items'][$sectionId]['items'];
+
+    return [];
+  }
+
   public function getCategoryTypeMenu()
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());

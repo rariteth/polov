@@ -472,16 +472,26 @@ body.mobile-menu-is-opened {
 
   a {
     text-decoration: none;
+
+    @media $small-handheld {
+      display: block;
+      width: 100%; height: 100%;
+    }
   }
 
   @media $small-handheld {
     font-size: 0;
     width: 40px; height: @width;
+    line-height: 0;
     background-position: 50%;
     padding: 0;
     position: absolute;
     top: 50%; right: 10px;
     transform: translateY(-50%);
+
+    > div {
+      height: 100%;
+    }
   }
 }
 
@@ -497,6 +507,20 @@ body.mobile-menu-is-opened {
     font-weight: normal;
     margin-left: 3px;
     margin-right: 3px;
+  }
+
+  @media $small-handheld {
+    position: absolute;
+    right: -5px; top: -2px;
+    font-size: 1rem;
+    background: $white;
+    border-radius: 50%;
+    width: 12px; height: @width;
+    line-height: @width;
+
+    &:after {
+      display: none;
+    }
   }
 }
 
@@ -724,12 +748,12 @@ body.mobile-menu-is-opened {
     white-space: nowrap;
   }
 
-  @media only screen and (max-device-width: 700px) and (min-device-width: 480px) and (orientation: landscape) {
+  @media only screen and (max-device-width: 736px) and (min-device-width: 480px) and (orientation: landscape) {
     display: block;
   }
 }
 
-@media only screen and (max-device-width: 700px) and (min-device-width: 480px) and (orientation: landscape) {
+@media only screen and (max-device-width: 736px) and (min-device-width: 480px) and (orientation: landscape) {
   body {
     height: 100vh;
     overflow: hidden;

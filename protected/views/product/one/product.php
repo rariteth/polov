@@ -94,7 +94,6 @@
               </div>
               <?php GitinvestHelper::fastOrderButton($model)?>
             <?php } else {?>
-              <a class="product-card--buy-btn disabled">Нет в наличии</a>
               <?php GitinvestHelper::requestOrderButton($model)?>
             <?php }?>
           </div>

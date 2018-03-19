@@ -27,8 +27,8 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
-      'default' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
-      'popular_up' => 'IF(dump=0, 1, 0), IF(position=0, 1, 0), position ASC',
+      'default' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
+      'popular_up' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
       'price_up' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price ASC',
       'price_down' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price DESC',
       'name_up' => 'name ASC',

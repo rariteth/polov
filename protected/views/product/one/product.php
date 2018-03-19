@@ -75,7 +75,7 @@
         <div class="product-card--delivery">
           <div class="product-card--delivery-header">
             <div class="product-card--delivery-caption">
-              Доставка и оплата в <a href="#" class="product-card--delivery-city js-change-delivery-city">г. Москва</a>
+              Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city">г. Москва</a>
             </div>
             <div class="product-card--article">
               <?php echo $model->getArticul(); ?>
@@ -235,7 +235,7 @@
   </div>
   <?php  } ?>
 
-  <div class="catalogue-menu-spoiler js-catalogue-menu-spoiler">
+  <div class="catalogue-menu-spoiler js-catalogue-menu-spoiler not-mobile">
     <?php $this->renderPartial('/_catalogue_menu', $_data_)?>
 
     <button class="bottom-catalogue-link js-toggle-catalogue-menu">Каталог товаров</button>

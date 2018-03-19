@@ -84,7 +84,7 @@ $('.js-brands-menu .js-item-trigger').click(function() {
   $(this).closest('li').toggleClass('is-active').siblings().removeClass('is-active');
 
   $BODY.on('click.close-brands-menu', function(e) {
-    if ($(e.target).closest('.js-brands-menu').length) {
+    if ($(e.target).closest('.js-item-trigger').length || $(e.target).closest('.item--details').length ) {
       e.stopPropagation();
       return;
     }

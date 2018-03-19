@@ -33,7 +33,6 @@ $(function() {
     const $geolocation_popup = $('#city-confirm-popup');
     let popup_width = $geolocation_popup.outerWidth();
 
-
     $geolocation_popup.css({
       left: $anchor.position().left - popup_width / 2,
     });

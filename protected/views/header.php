@@ -96,9 +96,10 @@
       <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="header--search">
         <?php
           $this->widget('SearchWidget', array(
+            'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',
             'inputOptions' => array(
               'class' => 'inp',
-              'placeholder' => 'поиск по каталогу / у нас более 20 000 тысяч товаров'
+              'placeholder' => 'поиск по каталогу / у нас более 20 000 тысяч товаров',
             )
           ));
         ?>

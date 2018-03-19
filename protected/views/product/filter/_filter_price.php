@@ -30,10 +30,8 @@
   <script>
     var initFilter_<?php echo $element->key?> = function(){
       var key = '<?php echo $element->key?>';
-      var easing = key === 'price_slider';
 
       $('#filter-' + key + '-slider').filterSlider({
-        easing: easing,
         ranges :  <?php echo json_encode($element)?>,
         controls : {
           hiddenInput    : '#filter-'+key+'-input',
@@ -53,7 +51,6 @@
       }).trigger('ready');
     });
   </script>
-
 
   <div class="text-center">
     <button class="submit-btn" id="filter-submit" style="display: none">Применить</button>

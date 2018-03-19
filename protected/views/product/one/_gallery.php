@@ -18,14 +18,16 @@
   </div>
 <?php } ?>
 
-<?php if( $image = $model->getImage() ) { ?>
+<?php if( $model->getImage() ) { ?>
   <div class="product-card--main-image">
     <ul class="js-product-main-image js-gallery">
+      <?php foreach($gallery as $image) { ?>
       <li>
         <a href="<?php echo $image?>" class="js-gallery-item">
-          <img src="<?php echo $image->big?>" alt="" />
+          <img src="<?php echo $image?>" alt="" />
         </a>
       </li>
+      <?php } ?>
     </ul>
   </div>
 <?php } ?>

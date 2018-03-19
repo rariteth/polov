@@ -3060,6 +3060,11 @@ textarea {
   text-transform: lowercase;
   position: relative;
 }
+@media only screen and (max-width: 812px) {
+  .header--menu ul:not(.dropdown) > li > a {
+    font-size: 1.3rem;
+  }
+}
 .header--menu ul:not(.dropdown) > li > a:after {
   content: '';
   display: block;

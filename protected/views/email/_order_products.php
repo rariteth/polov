@@ -13,89 +13,109 @@
  *
  * @var argilla\order\domains\Order $order
  */
-Yii::import('frontend.share.helpers.VinoHelper');
-Yii::import('frontend.share.helpers.WineHelper');
+Yii::import('frontend.models.order.delivery.OrderDeliveryType');
 ?>
 <?php if( $order->getProducts() ) { ?>
-  <div style="padding: 0 27px">
-    <table class="products-table" style="border-spacing: 0; table-layout: fixed;">
-
-      <?php if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
-        <tr>
-          <th></th>
-          <th style="padding: 0 0 20px 10px; font-weight: bold; font-size: 15px; color: #979797; text-align: left">
-            <div style="margin-bottom: 5px">
-              <img src="<?php echo $host?>/i/email/bonus-icon.png" alt="" />
-            </div>
-            <?php echo WineHelper::score($chargeOffScore, 'Было списано {score} {name}');?>
-          </th>
-          <th colspan="3"></th>
-        </tr>
-      <?php }?>
-
-      <tr>
-        <th style="padding: 7px 10px; font-size: 13px;"></th>
-        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; text-align: left">Название товара</th>
-        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; white-space: nowrap;">Цена, руб.</th>
-        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal;">Количество</th>
-        <th style="padding: 7px 10px; font-size: 13px; font-weight: normal; white-space: nowrap;">Стоимость, руб.</th>
-      </tr>
-    <?php foreach($order->getProducts() as $key => $product) { ?>
-      <tr class="product">
-        <td style="padding: 10px 20px 15px 5px; border-top: 2px solid #eee; text-align: center;">
-          <?php if( $product->getImage() ) {?>
-            <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: black; text-decoration: none;">
-              <img src="<?php echo $host.$product->getImage()?>" alt="" style="max-height: 100px; max-width: 72px;">
-            </a>
-          <?php } ?>
-        </td>
-        <td style="padding: 10px 5px 15px 10px; border-top: 2px solid #eee;">
-          <a href="<?php echo $host.$product->getUrl()?>" target="_blank" style="color: #4f4f4f; font-size: 16px; font-weight: bold; line-height: 1.5; text-decoration: none;"><?php echo $product->getName()?></a>
-          <?php if ( $product->getArticul() ) { ?>
-            <div class="s14 m3" style="font-size: 14px; line-height: 1.5; margin-bottom: 0.3em;"><?php echo $product->getArticul()?></div>
-          <?php } ?>
-          <?php foreach($product->items()->getFilteredItems(['hiddenParameter'])as $item) {?>
-            <div style="font-size: 14px; line-height: 1.5;"><?php echo $item->getName()?>: <span style="font-weight: bold"><?php echo $item->getValue()?></span></div>
+  <table cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td style="padding:30px 60px">
+        <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px">
+          <tr>
+            <td colspan="2" style="border-bottom: 1px solid #939393; padding: 0 0 12px; font-size: 24px; font-weight: bold; color: #000">вы заказали</td>
+            <td style="text-align: center; border-bottom: 1px solid #939393; padding: 0 0 12px; color: #939393; font-size: 12px">Цена<br> руб</td>
+            <td style="text-align: center; border-bottom: 1px solid #939393; padding: 0 0 12px; color: #939393; font-size: 12px">Количество<br> шт</td>
+            <td style="text-align: center; border-bottom: 1px solid #939393; padding: 0 0 12px; color: #939393; font-size: 12px">Стоимость<br> руб</td>
+          </tr>
+          <?php foreach( $order->getProducts() as $key => $product ) { ?>
+            <tr>
+              <td style="border-bottom: 1px solid #939393; padding: 40px 0 30px">
+                <?php if( $product->getImage() ) {?>
+                  <a href="<?php echo $host.$product->getUrl()?>" target="_blank">
+                    <img src="<?php echo $host.$product->getImage()?>" alt="" width="150" />
+                  </a>
+                <?php }?>
+              </td>
+              <td style="border-bottom: 1px solid #939393; padding: 40px 0 30px">
+                <div style="font-size: 14px; font-weight: bold; padding-bottom: 10px"><?php echo $product->getName()?></div>
+                <div style="color: #939393; padding-bottom: 10px">
+                  Код товара: <?php echo $product->getArticul()?>
+                </div>
+                <?php /*if( $parameters = $product->getItems('ProductParameter', array('ProductOption')) ) {?>
+                  <?php foreach($parameters as $parameter) {?>
+                    <div style="font-size: 16px"><?php echo $parameter->name?>: <?php echo $parameter->value?></div>
+                  <?php }?>
+                <?php } */?>
+              </td>
+              <td style="border-bottom: 1px solid #939393; padding: 40px 10px 30px; text-align: center; font-size: 14px; font-weight: bold; padding-bottom: 60px">
+                <?php echo PriceHelper::price($product->getPrice())?>
+              </td>
+              <td style="border-bottom: 1px solid #939393; padding: 40px 10px 30px; text-align: center; font-size: 14px; font-weight: bold; padding-bottom: 60px">
+                <?php echo $product->getCount()?>
+              </td>
+              <td style="border-bottom: 1px solid #939393; padding: 40px 10px 30px; text-align: center; font-size: 14px; font-weight: bold; padding-bottom: 60px">
+                <?php echo PriceHelper::price($product->getSum())?>
+              </td>
+            </tr>
           <?php }?>
-        </td>
-        <td class="nowrap" style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center;">
-          <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getPrice())?> руб.</div>
-        </td>
-        <td style="border-top: 2px solid #eee; font-size: 18px; text-align: center;">
-            <?php echo $product->getCount()?>
-        </td>
-        <td style="padding: 15px 5px; border-top: 2px solid #eee; white-space: nowrap; text-align: center">
-          <div style="font-size: 20px; font-weight: bold; line-height: 1.5;"><?php echo PriceHelper::price($product->getSum())?> руб.</div>
-          <?php /*if( $chargeOffScore = $order->getCustomField('chargeOffScore') ) {?>
-            <?php echo WineHelper::score($chargeOffScore);?>
-          <?php }*/?>
-        </td>
-      </tr>
-    <?php }?>
-
-    <?php if( $order->getDelivery()->isShow() ) {?>
-      <tr class="product total" style="background: white;">
-        <td class="text-center" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;"></td>
-        <td class="text-center" colspan="2" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; text-align: center;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-          Доставка:
-        </div>
-        </td>
-        <td class="nowrap" style="padding: 15px 5px; padding-bottom: 4px; padding-top: 4px; white-space: nowrap;">
-          <div class="s18 bb" style="font-size: 18px; font-weight: bold; line-height: 1.5;">
-            <?php if( $order->getDelivery()->isFree() ) {?>
-              Бесплатно
-            <?php } else {?>
-              <?php echo PriceHelper::price($order->getDelivery()->getSum(), ' руб.')?>
+          <?php /* if( $options = $product->getItems('ProductOption') ) {?>
+            <?php foreach($options as $option) {?>
+              <tr>
+                <td></td>
+                <td style="background: #f2f2f2; border: 1px solid #e5e5e5">
+                  <?php echo $option->value?>
+                </td>
+                <td style="background: #f2f2f2; border: 1px solid #e5e5e5; text-align: center">
+                </td>
+                <td style="background: #f2f2f2; border: 1px solid #e5e5e5; text-align: center">
+                  <?php echo $option->amount?>
+                </td>
+                <td style="background: #f2f2f2; border: 1px solid #e5e5e5; text-align: center">
+                  <span style="font-size: 22px; font-weight: bold"><?php echo PriceHelper::price($option->price * $option->amount)?></span>
+                </td>
+              </tr>
             <?php }?>
-          </div>
-        </td>
-      </tr>
-    <?php }?>
-    </table>
-  </div>
-
-  <div style="text-align: center; background: #e3d9c8; padding: 10px 0; font-size: 18px; line-height: 1.2">
-    Итого: <span style="font-size: 32px; font-weight: bold; line-height: 1.2"><?php echo PriceHelper::price($order->getTotalSum(), ' руб.')?></span>
-  </div>
+          <?php } */?>
+          <?php /* if( isset($model->discount) && PriceHelper::isNotEmpty($model->discount) ) {?>
+            <tr>
+              <td colspan="3" style="text-align: right; padding-right: 20px; font-size: 16px">
+                Скидка:
+              </td>
+              <td style="text-align: center; font-size: 22px; font-weight: bold">
+                <?php echo PriceHelper::price($model->discount)?>%
+              </td>
+            </tr>
+          <?php } */?>
+          <tr>
+            <td colspan="5">
+              <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px">
+                <tr>
+                  <td style="padding-top: 35px; width: 50%">
+                    <?php /* ?>
+                    <a href="" target="_blank">
+                      <img src="<?php echo $host?>/i/email/track-button.png" alt="Отслеживать заказ" />
+                    </a>
+                    <?php */ ?>
+                  </td>
+                  <td style="padding-top: 25px; text-align: right; font-size: 24px; font-weight: bold; color: #939393; white-space: nowrap">
+                    <?php /*if( PriceHelper::isNotEmpty($order->deliveryPrice) || $order->getDelivery()->deliveryType->isFreeDelivery($order->getSum())) {?>
+                      <div style="font-size: 14px; padding-bottom: 10px">доставка</div>
+                      <?php if( $order->getDelivery()->deliveryType->isFreeDelivery($order->getSum()) ) {?>
+                        Бесплатно
+                      <?php } else {?>
+                        <?php //echo PriceHelper::price($model->deliveryPrice, ' руб')?>
+                      <?php }?>
+                    <?php } */ ?>
+                  </td>
+                  <td style="padding-top: 25px; padding-left: 80px; text-align: right; font-size: 24px; font-weight: bold; color: #000; white-space: nowrap">
+                    <div style="font-size: 14px; padding-bottom: 10px">итого</div>
+                    <?php echo PriceHelper::price($order->getTotalSum(), ' руб')?>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 <?php }?>

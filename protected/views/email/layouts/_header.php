@@ -1,6 +1,6 @@
 <?php
 /**
- * @var CController|MailRenderBehavior|CommonBehavior $this
+ * @var CController $this
  *
  * @var Email $sender
  * @var string $subject
@@ -14,42 +14,26 @@
  */
 ?>
 <!-- header -->
-<div style="width:100%;background:#fff;padding:8px 0 5px;border-bottom: 1px solid #c5c5c5">
+<div style="width:100%;padding:20px 0;">
 
   <table style="margin:auto;" cellpadding="0" cellspacing="0" width="800" align="center">
     <tr>
-      <td style="padding-left: 27px; vertical-align:middle;text-align:left; width: 40%">
-        <a style="color:#fff;text-decoration:none;" href="<?php echo $host?>" target="_blank">
-          <img src="<?php echo $host?>/i/email/logo.png" alt="<?php echo Utils::ucfirst($project);?>" style="vertical-align: middle;" />
+      <td style="vertical-align:middle;text-align:left;padding-left:60px;width:60%">
+        <a style="color:#fff;text-decoration:none;" href="<?php echo $host?>">
+          <img src="<?php echo $host?>/i/prouyut-logo.png" alt="<?php echo Utils::ucfirst($project);?>" width="76" />
         </a>
       </td>
       <td style="vertical-align:middle;text-align:right;">
-        <table>
-          <tr>
-            <td>
-              <img src="<?php echo $host?>/i/email/phone-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
-            </td>
-            <td>
-              <?php foreach($phones as $phone) {?>
-                <?php $phone->renderPhone(['style' => 'text-decoration:none;color:#4f4f4f;font-size: 17px;font-weight: bold;'])?><br />
-              <?php }?>
-            </td>
-          </tr>
-        </table>
+        <?php foreach($phones as $phone) {?>
+          <div>
+            <a href="tel:<?php echo $phone->getClearPhone();?>" style="text-decoration:none;color:#939393;font-size:12px;font-weight:bold;line-height:14px;"><?php echo $phone->value?> <?php echo $phone->description?></a>
+          </div>
+        <?php }?>
       </td>
-      <td style="padding-right: 27px; text-align: right">
-        <table>
-          <tr>
-            <td style="width: 100%; text-align: right">
-              <img src="<?php echo $host?>/i/email/time-icon.png" alt="" style="margin-right: 5px; vertical-align: middle;" />
-            </td>
-            <td style="white-space: nowrap;">
-              <?php if( $headerContacts = $this->getHeaderContacts() ) {?>
-                <?php echo $headerContacts->notice;?>
-              <?php }?>
-            </td>
-          </tr>
-        </table>
+      <td style="color:#939393;font-size:12px;font-weight:bold;line-height:14px;padding-right:60px;padding-left:45px">
+        <?php if( $workTime = ViewHelper::contact()->notice ) {?>
+          <?php echo $workTime;?>
+        <?php }?>
       </td>
     </tr>
   </table>

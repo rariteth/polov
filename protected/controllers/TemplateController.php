@@ -98,7 +98,7 @@ class TemplateController extends FController
       $data['phone'] = Arr::get($data['phones'], 0, '');
     }
     $repository = new \argilla\order\repository\OrderRepository();
-    $data['model'] = $repository->getOrderById(2);
+    $data['model'] = $repository->getOrderById(21);
     $data['order'] = $data['model'];
 
     $content = $this->renderPartial('frontend.views.email.order', $data, true);

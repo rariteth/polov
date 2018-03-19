@@ -11,7 +11,7 @@
   <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo count($data); ?></span></h1>
 </div>
 
-<div class="catalogue-page">
+<div class="search-page">
   <?php if( !empty($data) ) { ?>
     <?php $this->widget('FListView', array(
     'itemsCssClass' => 'vitrine tile-view',

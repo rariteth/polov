@@ -34,17 +34,17 @@
               <?php echo ViewHelper::contact()->address;?>
             </p>
             <p>&nbsp;</p>
+            <?php /* ?>
             <p class="footer--socials">
               <?php foreach (ViewHelper::socials() as $key => $social) {?>
                 <a class="sm-<?php echo $social->description;?>" href="<?php echo $social->value;?>" target="_blank">
                 </a>
               <?php } ?>
             </p>
+            <?php */ ?>
           </div>
         <?php } ?>
       </div>
-
-      <?php // ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom'))?>
 
       <div class="column column_6 column_md-5 column_sm-4 not-small-handheld">
         <div class="column--caption">Информация</div>
@@ -64,6 +64,7 @@
       </div>
 
       <div class="column column_3 column_md-4 column_sm-4 not-small-handheld">
+        <?php /* ?>
         <div class="column--caption">Подписка на акции</div>
         <form class="footer--subscribe" action="/" method="post">
           <input class="inp" type="email" placeholder="Введите ваш email" />
@@ -73,6 +74,7 @@
           Не пропускайте скидки и специальные<br>
           предложения. Подписывайтесь.
         </div>
+        <?php */ ?>
         <div class="footer--payment-row">
           <div class="footer--group">
             <div class="footer--payment-row-caption">к оплате принимаются</div>
@@ -82,12 +84,13 @@
               <img src="/i/pay-cash-white.png" alt="Наличные" />
             </div>
           </div>
+          <?php /* ?>
           <div class="footer--group">
             <div class="footer--payment-row-caption">наш рейтинг</div>
             <div class="footer--rating">
-
             </div>
           </div>
+          <?php */ ?>
         </div>
       </div>
     </div>

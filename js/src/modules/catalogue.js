@@ -25,7 +25,7 @@ import { $WINDOW } from './globals';
   $('.js-filter-scroll').perfectScrollbar({
     maxScrollbarLength: 300,
     wheelPropagation: true,
-  })
+  });
 
   $('.js-collapsible-filter-group-trigger').click(function() {
     $(this).closest('.js-collapsible-filter-group').toggleClass('is-collapsed');

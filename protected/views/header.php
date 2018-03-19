@@ -46,9 +46,9 @@
           </ul>
       </div>
 
-      <?php /* ?>
-      <a class="header--city js-header-city" href="#city-popup">Москва</a>
-      <?php */ ?>
+
+      <a style="display: none;" class="header--city js-header-city" href="#city-popup">Москва</a>
+
 
       <?php /*
       <div class="city-confirm-popup" id="city-confirm-popup">
@@ -96,9 +96,10 @@
       <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="header--search">
         <?php
           $this->widget('SearchWidget', array(
+            'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',
             'inputOptions' => array(
               'class' => 'inp',
-              'placeholder' => 'поиск по каталогу / у нас более 20 000 тысяч товаров'
+              'placeholder' => 'поиск по каталогу / у нас более 20 000 тысяч товаров',
             )
           ));
         ?>

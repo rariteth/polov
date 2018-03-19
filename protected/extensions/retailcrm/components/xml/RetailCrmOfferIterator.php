@@ -15,8 +15,8 @@ Yii::import('frontend.share.components.SqlIterator');
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.models.ProductVolume');
 Yii::import('frontend.models.product.ProductDump');
-use \SqlIterator, \Arr, \DaoProductImage, \DaoAssignment, \StructureIndexCreator;
-use \CDbCriteria, \XmlHelper, \ProductDump, \ProductVolume;
+use \SqlIterator, \Arr, \DaoProductImage, \DaoAssignment, \DaoParameter, \StructureIndexCreator;
+use \CDbCriteria, \XmlHelper, \ProductDump;
 
 class RetailCrmOfferIterator extends SqlIterator
 {
@@ -27,6 +27,8 @@ class RetailCrmOfferIterator extends SqlIterator
   public $assignmentsGroupByProduct = [];
 
   public $imagesGroupByProduct = [];
+
+  public $parametersGroupByProduct = [];
 
   public $structureData = [];
 
@@ -46,16 +48,27 @@ class RetailCrmOfferIterator extends SqlIterator
   protected $daoAssignment;
 
   /**
+   * @var DaoParameter
+   */
+  protected $daoParameter;
+
+  /**
    * @var RetailCrmParameters
    */
   protected $retailParameter;
+
+  protected $paramNameList = [];
+  protected $paramNameIdList = [];
 
   public function init()
   {
     $this->daoProductImage = new DaoProductImage();
     $this->daoAssignment = new DaoAssignment();
+    $this->daoParameter = new DaoParameter();
+
     $this->structureIndexerCreator = new StructureIndexCreator();
     $this->retailParameter = new RetailCrmParameters();
+    $this->getParamNames();
   }
 
   public function current()
@@ -185,18 +198,27 @@ class RetailCrmOfferIterator extends SqlIterator
     $criteria->addInCondition('product.id', $this->keys);
     $criteria->select = 'a.id, product.id AS product_id';
 
-    $this->assignmentsGroupByProduct = array();
-    $this->imagesGroupByProduct = array();
-
+    $this->assignmentsGroupByProduct = [];
     foreach($this->daoAssignment->getAssignments($criteria) as $assignment)
     {
       $this->assignmentsGroupByProduct[$assignment['product_id']][$assignment['id']] = $assignment;
     }
 
+    $this->imagesGroupByProduct = [];
     foreach($this->daoProductImage->getImagesByAttributes(['parent' => $this->keys, 'type' => 'main']) as $image)
     {
       $this->imagesGroupByProduct[$image['parent']][$image['id']] = $image;
     }
+
+    //$this->parametersGroupByProduct = [];
+    //$paramList = $this->daoParameter->getParameterNameByAttributes(['id' => $this->keys, 'param_id' => $this->paramNameIdList]);
+  }
+
+  protected function getParamNames()
+  {
+    $paramNameList = $this->daoParameter->getParametersNameByAttributes(['`key`' => ['weight', 'length', 'width', 'height']]);
+    $this->paramNameList = \CHtml::listData($paramNameList, 'id', 'name', 'key');
+    $this->paramNameIdList = \CHtml::listData($paramNameList, 'id', 'id');
   }
 
   protected function getStructureAttributeByProductId($productId, $attribute)

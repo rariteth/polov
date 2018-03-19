@@ -185,7 +185,13 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $items = [];
 
-    //$items[] = new FCollectionCustomParameter('Код на сайте', $this->getCode(), 'code');
+    $parameters = $this->getParametersByKeys(['weight', 'length', 'width', 'height']);
+
+    foreach($parameters as $parameter)
+    {
+      $param = new FCollectionCustomParameter($parameter->name, $parameter->value, $parameter->key, $parameter->variant->id);
+      $items[] = $param;
+    }
 
     return $items;
   }

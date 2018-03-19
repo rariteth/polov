@@ -13,7 +13,7 @@
 
       <?php $counter = 1;?>
       <?php foreach($filter->getElements(true) as $element) { ?>
-        <?php if( $element->key == ProductFilterBehavior::FILTER_COLOR ) { ?>
+        <?php if( $element instanceof FilterElementParameterColor ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
         <?php } else if( $element instanceof FilterElementSlider  ) {?>
           <?php //$this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>

@@ -179,7 +179,7 @@ class ElementFactory
     $element->itemLabels = CHtml::listData($elementData['items'], 'id', 'name');
     $element->notice = $elementData['notice'];
 
-    if( $element instanceof FilterElementUrlParameter )
+    if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter  )
     {
       $element->setVariants($elementData['items']);
     }

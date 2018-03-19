@@ -38,6 +38,14 @@
     border-radius: 2px;
     background: $black !important;
   }
+
+  .submit-btn {
+    @extend .btn, .black-btn_hover;
+    bordered-btn(2px, $black);
+    background: transparent;
+    line-height: 30px;
+    padding: 0 20px;
+  }
 }
 
 .filter--scroll {
@@ -315,4 +323,8 @@
       transform: translate(-50%, -50%);
     }
   }
+}
+
+.slider--tooltip {
+  padding-top: 10px;
 }

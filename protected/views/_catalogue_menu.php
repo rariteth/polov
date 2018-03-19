@@ -3,11 +3,11 @@
  * @var IndexController $this
  */
 ?>
-<section class="catalogue-menu-section">
+<section class="catalogue-menu-section not-mobile">
   <div class="wrapper">
 
     <div class="catalogue-menu-subsection">
-      <a class="catalogue-menu-section--caption" href="#">Каталог товаров</a>
+      <div class="catalogue-menu-section--caption">Каталог товаров</div>
     </div>
 
     <?php foreach($this->getMenuBuilder()->getPartitionSectionTypeMenu() as $partition) { ?>

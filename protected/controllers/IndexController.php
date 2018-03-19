@@ -28,7 +28,7 @@ class IndexController extends FController
   {
     $criteria = new CDbCriteria(array('limit' => 8));
     $criteria->compare('t.main', 1);
-    $criteria->compare('t.dump', 1);
+    $criteria->compare('t.dump', ProductDump::AVAILABLE);
 
     $showcase = new Showcase($criteria);
     $showcase->createTabByCondition('Акция', 't.discount', 1);

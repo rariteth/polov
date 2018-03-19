@@ -75,7 +75,7 @@
         <div class="product-card--delivery">
           <div class="product-card--delivery-header">
             <div class="product-card--delivery-caption">
-              Доставка и оплата в <a href="#" class="product-card--delivery-city js-change-delivery-city">г. Москва</a>
+              Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city">г. Москва</a>
             </div>
             <div class="product-card--article">
               <?php echo $model->getArticul(); ?>

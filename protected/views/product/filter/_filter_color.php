@@ -13,7 +13,7 @@
 
       <?php foreach($element->items as $item) { ?>
         <div class="filter--colorbox">
-          <label class="js-checkbox" style="background: <?php echo $item->notice?>">
+          <label class="js-checkbox <?php echo $item->isSelected() ? ' checked' : ''?>" style="background: <?php echo $item->notice?>">
             <?php echo CHtml::checkBox($item->name, $item->isSelected(), array('id' => $item->cssId, 'value' => $item->id, 'class' => 'hidden'));?>
           </label>
         </div>

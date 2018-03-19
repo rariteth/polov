@@ -46,9 +46,9 @@
           </ul>
       </div>
 
-      <?php /* ?>
-      <a class="header--city js-header-city" href="#city-popup">Москва</a>
-      <?php */ ?>
+
+      <a style="display: none;" class="header--city js-header-city" href="#city-popup">Москва</a>
+
 
       <?php /*
       <div class="city-confirm-popup" id="city-confirm-popup">

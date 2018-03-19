@@ -31,6 +31,7 @@
   <?php }?>
 </div>
 
+<?php if($dataProvider->totalItemCount > 0) { ?>
   <?php
     $this->widget('FListView', [
       'id' => 'product_list',
@@ -43,29 +44,7 @@
       'itemView' => '/product/_product_block',
     ]);
   ?>
-
-<div class="brands-section">
-  <div class="wrapper">
-    <div class="brands-section--caption">Бренды</div>
-    <div class="brands-list">
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-2.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-3.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-4.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-5.png" alt="" />
-      </a>
-    </div>
-  </div>
-</div>
+<?php } ?>
 
 <?php if( !empty($partition->content) ) {?>
   <div class="wrapper page-bottom-text">

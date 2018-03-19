@@ -105,7 +105,6 @@
               <div class="spinner js-spinner">
                 <button class="spinner-down js-spinner-down">-</button>
                 <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp']);?>
-                <input class="inp" type="text" value="1" />
                 <button class="spinner-up js-spinner-up">+</button>
               </div>
             </div>

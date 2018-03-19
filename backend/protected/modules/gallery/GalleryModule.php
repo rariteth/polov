@@ -12,6 +12,8 @@ class GalleryModule extends BModule
 
   public $name = 'Фотогалерея';
 
+  public $enabled = false;
+
   public function getThumbsSettings()
   {
     return array(

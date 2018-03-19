@@ -17,18 +17,19 @@
       </div>
       <div class="filter--group-part">
         <label class="filter--price-label-item" for="filter-<?php echo $element->key?>-max">до</label>
-        <input type="text" class="inp" id="filter-<?php echo $element->key?>-max"  value="0<?php echo $element->selectedMax?>" />
+        <input type="text" class="inp" id="filter-<?php echo $element->key?>-max"  value="<?php echo $element->selectedMax?>" />
       </div>
     </div>
 
-    <div class="filter--price-slider js-filter-<?php echo $element->key?>-slider"></div>
+    <div id="filter-<?php echo $element->key?>-slider" class="filter--price-slider"></div>
     <?php $element->render()?>
-    <div class="slider--tooltip" style="display: none" id="filter-<?php echo $element->key?>-tooltip">Выбрано товаров: <span id="filter-<?php echo $element->key?>-tooltip-counter"></span> <a href="#" id="filter-<?php echo $element->key?>-tooltip-button">Показать</a></div>
+    <div class="slider--tooltip" style="display: none" id="filter-tooltip">Выбрано товаров: <span id="filter-tooltip-counter">0</span> <a href="#" id="filter-tooltip-button">Показать</a></div>
   </div>
 </div>
 
   <script>
     var initFilter_<?php echo $element->key?> = function(){
+
       var key = '<?php echo $element->key?>';
 
       $('#filter-' + key + '-slider').filterSlider({
@@ -37,9 +38,9 @@
           hiddenInput    : '#filter-'+key+'-input',
           minInput       : '#filter-'+key+'-min',
           maxInput       : '#filter-'+key+'-max',
-          tooltip        : '#filter-'+key+'-tooltip',
-          tooltipButton  : '#filter-'+key+'-tooltip-button',
-          tooltipCounter : '#filter-'+key+'-tooltip-counter',
+          tooltip        : '#filter-tooltip',
+          tooltipButton  : '#filter-tooltip-button',
+          tooltipCounter : '#filter-tooltip-counter',
           filterButton   : '#filter-submit'
         }
       });

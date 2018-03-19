@@ -16,7 +16,7 @@
         <?php if( $element instanceof FilterElementParameterColor ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
         <?php } else if( $element instanceof FilterElementSlider  ) {?>
-          <?php //$this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+          <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } ?>
@@ -92,7 +92,7 @@
 
   <script language="JavaScript">
 
-    document.addEventListener('DOMContentLoaded', function() {
+/*    document.addEventListener('DOMContentLoaded', function() {
       var setCollapsedFilters = function(attachHeaderListener) {
         var toggleBlockClass = 'filters--group';
         var collapseButtonClass = 'js-toggle-filters-group';
@@ -148,7 +148,7 @@
       });
 
 
-    });
+    });*/
 
   </script>
 

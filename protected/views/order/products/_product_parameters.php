@@ -22,8 +22,10 @@
       </dl>
     <?php }?>
   <?php }?>
+  <?php /* ?>
   <dl class="item item_color">
     <dt class="item--label">Цвет</dt>
     <dd class="item--value"><div class="item--color" style="background: #939393"></div></dd>
   </dl>
+ <?php */ ?>
 </div>

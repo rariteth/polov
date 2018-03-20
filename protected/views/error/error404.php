@@ -3,12 +3,7 @@
  * @var ErrorController $this
  */
 ?>
-<header class="error-header">
-  <div class="error-header--group">
-    <a class="error-logo" href="<?php echo $this->createUrl('index/index')?>" rel="home">Про Уют</a>
-    <div class="error-slogan">профессиональный подход<br> к созданию уюта</div>
-  </div>
-</header>
+<?php $this->renderOverride('header');?>
 <div class="error-text">
   <h1 class="error-code">404</h1>
   <div class="error-note">

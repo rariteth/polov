@@ -14,6 +14,9 @@ class Payment extends \argilla\order\entity\Payment
 
   const TYPE_CASH = 1;
 
+  /** Банковский перевод  */
+  const NON_CASH = 2;
+
   /** Банковской картой на сайте */
   const TYPE_CARD = 3;
 

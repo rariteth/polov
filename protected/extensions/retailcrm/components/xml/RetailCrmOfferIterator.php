@@ -58,7 +58,8 @@ class RetailCrmOfferIterator extends SqlIterator
   protected $retailParameter;
 
   protected $paramNameList = [];
-  protected $paramNameIdList = [];
+
+  protected $variants = [];
 
   public function init()
   {
@@ -149,13 +150,10 @@ class RetailCrmOfferIterator extends SqlIterator
    */
   protected function fillParameters(array $product, array &$offer)
   {
-    $parameters = [];
+    $parameters = Arr::get($this->parametersGroupByProduct, $product['id'], []);
 
     $this->retailParameter->setArticul($parameters, Arr::get($product, 'articul'));
     $this->retailParameter->setAvailable($parameters, Arr::get($product, 'dump'));
-    //$this->retailParameter->setAvailableForOrder($parameters, Arr::get($product, 'available_for_order'));
-    //$this->retailParameter->setColor($parameters, $this->getStructureAttributeByProductId($product['id'], 'type_name'));
-    //$this->retailParameter->setProviderInfo($parameters, Arr::get($product, 'provider_info'));
 
     $offer['params'] = $parameters;
   }
@@ -210,15 +208,30 @@ class RetailCrmOfferIterator extends SqlIterator
       $this->imagesGroupByProduct[$image['parent']][$image['id']] = $image;
     }
 
-    //$this->parametersGroupByProduct = [];
-    //$paramList = $this->daoParameter->getParameterNameByAttributes(['id' => $this->keys, 'param_id' => $this->paramNameIdList]);
+    $this->parametersGroupByProduct = [];
+    $paramList = $this->daoParameter->getParametersByAttributes(['product_id' => $this->keys, 'param_id' => array_keys($this->paramNameList)]);
+    if( $paramList )
+    {
+      foreach($paramList as $item)
+      {
+        $value = !empty($item['variant_id']) ? Arr::get(Arr::get($this->variants, $item['variant_id'], []), 'name', '') : $item['value'];
+        $paramId = $item['param_id'];
+        $productId = $item['product_id'];
+        $paramName = $this->paramNameList[$item['param_id']];
+
+        $this->parametersGroupByProduct[$productId][$paramId] = [
+          'code' => $paramName['key'],
+          'name' => $paramName['name'],
+          'value' => $value,
+        ];
+      }
+    }
   }
 
   protected function getParamNames()
   {
-    $paramNameList = $this->daoParameter->getParametersNameByAttributes(['`key`' => ['weight', 'length', 'width', 'height']]);
-    $this->paramNameList = \CHtml::listData($paramNameList, 'id', 'name', 'key');
-    $this->paramNameIdList = \CHtml::listData($paramNameList, 'id', 'id');
+    $this->paramNameList = $this->daoParameter->getParametersNameByAttributes(['`key`' => ['weight', 'length', 'width', 'height']], false, 'id');
+    $this->variants = $this->daoParameter->getVariantsByAttributes(['param_id' => array_keys($this->paramNameList)], false, 'id');
   }
 
   protected function getStructureAttributeByProductId($productId, $attribute)

@@ -177,10 +177,10 @@ class RetailCrmDataManager
       return '';
 
     $deliverCodeList = [
-      Delivery::TYPE_SELF => 'self-delivery',
-      Delivery::TYPE_MOSCOW => 'courier',
-      //OrderDeliveryType::DELIVERY_MOSCOW_REGION => 'courier',
-      //OrderDeliveryType::DELIVERY_REGION => 'russian-post'
+      Delivery::TYPE_SELF => 'self-delivery-krekshino',
+      Delivery::TYPE_MOSCOW => 'courier-moscow-ontime',
+      \OrderDeliveryType::DELIVERY_MOSCOW_REGION => 'courier-mo-ontime',
+      \OrderDeliveryType::DELIVERY_REGION => 'courier-ru-point'
     ];
 
     return Arr::get($deliverCodeList, $order->getDelivery()->getTypeId(), '');
@@ -193,8 +193,8 @@ class RetailCrmDataManager
 
     $paymentCodeList = [
       Payment::TYPE_CASH => 'cash',
-      Payment::TYPE_CARD => 'bank-card',
-      Payment::TYPE_ECASH => 'e-money',
+      Payment::NON_CASH => 'bank-transfer',
+      Payment::TYPE_ECASH => 'bank-card-site',
     ];
 
     return Arr::get($paymentCodeList, $order->getPayment()->getId(), '');

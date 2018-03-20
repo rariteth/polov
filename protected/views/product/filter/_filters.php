@@ -6,10 +6,27 @@
 ?>
 <?php if( isset($filter) ) { ?>
   <aside class="filter">
-    <div class="filter--scroll js-filter-scroll ">
-
+    <div class="filter--scroll js-filter-scroll">
       <?php echo $filter->render->begin() ?>
       <?php $filter->render->setSubmitType(FilterRender::HISTORY_SUBMIT_TYPE)?>
+
+      <?php /*
+      <div class="filter--group">
+        <div class="filter--group-header">
+          <div class="filter--group-name">Ваш выбор</div>
+        </div>
+        <div class="filter--group-body">
+          <div class="selected-item">
+            Тип: Тенты и шатры для дачи
+            <a class="selected-item--remove"></a>
+          </div>
+          <div class="selected-item">
+            Тип: Садовые качели
+            <a class="selected-item--remove"></a>
+          </div>
+        </div>
+      </div>
+      */ ?>
 
       <?php $counter = 1;?>
       <?php foreach($filter->getElements(true) as $element) { ?>

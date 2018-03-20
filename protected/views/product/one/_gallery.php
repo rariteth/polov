@@ -11,7 +11,7 @@
     <div class="js-product-gallery">
       <?php foreach($gallery as $image) { ?>
         <div class="item">
-          <img src="<?php echo $image->pre?>" alt="" />
+          <img src="<?php echo $image->pre?>" alt="Фото товара <?php echo $model->getHeader()?>" title="Фото товара <?php echo $model->getHeader()?>" />
         </div>
       <?php } ?>
     </div>
@@ -24,7 +24,7 @@
       <?php foreach($gallery as $image) { ?>
       <li>
         <a href="<?php echo $image?>" class="js-gallery-item">
-          <img src="<?php echo $image?>" alt="" />
+          <img src="<?php echo $image?>" alt="Фото товара <?php echo $model->getHeader()?>" title="Фото товара <?php echo $model->getHeader()?>" />
         </a>
       </li>
       <?php } ?>

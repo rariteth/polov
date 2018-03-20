@@ -18,7 +18,7 @@
     'listOfDropDowns' => [[
       'template' => '{input}',
       'items' => [
-        'default' => 'Не важно',
+        'default' => 'Порядок. Не важно',
         'popular_up' => Yii::t('app', 'Сначала популярные'),
         'price_up' => Yii::t('app', 'Сначала дешевые'),
         'price_down' => Yii::t('app', 'Сначала дорогие'),

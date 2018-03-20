@@ -14,11 +14,17 @@
     display: inline-flex !important;
     flex-direction: column;
     justify-content: center;
-    background: url(/i/action-bg.jpg) no-repeat 50%;
+    background: url(/i/action-bg.jpg) no-repeat 50% / cover;
 
     @media $large-desktop {
       .row & {
         padding-left: 8%;
+      }
+    }
+
+    @media $desktop {
+      @media $not-large-desktop {
+        height: 525px;
       }
     }
 

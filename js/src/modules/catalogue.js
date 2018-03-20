@@ -22,7 +22,7 @@ import { $WINDOW } from './globals';
       marginBottom: calculated_height < product_list_height ? -product_height * 3 : -product_list_height,
     });
 
-    $filter_scroll.css('height', $filter.outerHeight()).perfectScrollbar('update');
+    $filter_scroll.css('height', $filter.height() - 30).perfectScrollbar('update'); // 30px margins
   }
 
 

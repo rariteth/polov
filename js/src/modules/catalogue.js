@@ -14,7 +14,8 @@ import { $WINDOW } from './globals';
     const product_height = $catalogue_page.find('.vitrine .product').outerHeight();
 
     let calculated_height = $catalogue_pre.height() + product_height * 3;
-    let product_list_height = $('#product_list').height();
+    // let product_list_height = $('#product_list').height();
+    let product_list_height = $('.vitrine').height() + $catalogue_pre.height();
 
     $filter.css({
       maxHeight: calculated_height < product_list_height ? calculated_height : product_list_height,

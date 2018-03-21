@@ -286,7 +286,7 @@ class ProductController extends FController
     $productList->pagination = new FilterPagination();
     $dataProvider = $productList->getDataProvider();
 
-    $this->getFilter()->setSelectedModels($models);
+    //$this->getFilter()->setSelectedModels($models);
 
     $headerManager = new HeaderManager();
     $headerManager->setModels($models);

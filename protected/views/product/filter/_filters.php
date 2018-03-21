@@ -13,6 +13,8 @@
       <?php echo $form->begin() ?>
       <?php $form->submitThroughHistory()?>
 
+      <?php $this->renderPartial('filter/_selected_elements', $_data_);?>  
+
       <?php $counter = 1;?>
       <?php foreach($filter->getElements(true) as $element) { ?>
         <?php if( $element->isColor() ) { ?>

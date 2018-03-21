@@ -184,7 +184,6 @@ class Filter
    *
    * @return FilterElementItem[]
    */
-
   public function getSelectedItems($withDefault = true)
   {
     $selected = array();

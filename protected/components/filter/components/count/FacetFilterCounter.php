@@ -6,8 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\filter\components\count;
-
-use FilterDataProvider;
+use  argilla\filter\components\facet\FilterDataProvider;
 
 class FacetFilterCounter extends AbstractFilterCounter
 {

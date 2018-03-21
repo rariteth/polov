@@ -1,21 +1,23 @@
 <?php
 /**
  * @var ProductController $this
- * @var Filter $filter
+ * @var argilla\filter\components\Filter $filter
  */
 ?>
 <?php if( isset($filter) ) { ?>
+
   <aside class="filter">
     <div class="filter--scroll js-filter-scroll ">
+      <?php $form = $filter->ui()->form()?>
 
-      <?php echo $filter->render->begin() ?>
-      <?php $filter->render->setSubmitType(FilterRender::HISTORY_SUBMIT_TYPE)?>
+      <?php echo $form->begin() ?>
+      <?php $form->submitThroughHistory()?>
 
       <?php $counter = 1;?>
       <?php foreach($filter->getElements(true) as $element) { ?>
-        <?php if( $element instanceof FilterElementParameterColor ) { ?>
+        <?php if( $element->isColor() ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
-        <?php } else if( $element instanceof FilterElementSlider  ) {?>
+        <?php } else if( $element->isSlider() ) {?>
           <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
@@ -23,134 +25,10 @@
         <?php $counter++;?>
       <?php } ?>
 
-      <?php echo $filter->render->end()?>
+      <?php echo $form->end()?>
 
-      <?php /*
-      <div class="filter--group js-collapsible-filter-group js-collapsible-filter-group">
-        <div class="filter--group-header js-collapsible-filter-group-trigger">
-          <div class="filter--group-name">Бренды</div>
-          <i class="filter--group-arrow"></i>
-        </div>
-        <div class="filter--group-body js-short-filter-body">
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Алюмет / 1 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Вихрь / 2 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Сибртех / 9 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-          <button class="filter--toggler-button js-toggle-short-filter"></button>
-        </div>
-      </div>
-
-      <div class="filter--group js-collapsible-filter-group is-collapsed">
-        <div class="filter--group-header js-collapsible-filter-group-trigger">
-          <div class="filter--group-name">Максимальная нагрузка</div>
-          <i class="filter--group-arrow"></i>
-        </div>
-        <div class="filter--group-body">
-          <div class="filter--checkbox">
-            <label class="js-checkbox">
-              Алюмет / 1 шт
-              <input type="checkbox" />
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="filter--group">
-        <div class="filter--group-header">
-          <div class="filter--group-name">Цвет</div>
-        </div>
-        <div class="filter--group-body filter--group-body_colors">
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #c86692">
-              <input type="checkbox" />
-            </label>
-          </div>
-          <div class="filter--colorbox">
-            <label class="js-checkbox" style="background: #666dc8">
-              <input type="checkbox" />
-            </label>
-          </div>
-        </div>
-      </div>
-      */?>
     </div>
   </aside>
-
-  <script language="JavaScript">
-
-/*    document.addEventListener('DOMContentLoaded', function() {
-      var setCollapsedFilters = function(attachHeaderListener) {
-        var toggleBlockClass = 'filters--group';
-        var collapseButtonClass = 'js-toggle-filters-group';
-        var collapsedClass = 'is-collapsed';
-
-        var dataStorageKey = 'storage-key';
-        var dataToggleBlockIndex = 'index';
-        var dataDefaultShow = 'default-show';
-
-        if (typeof(localStorage) == 'undefined') {
-          console.log('This browser does not support HTML5 localStorage. Try upgrading.');
-        }
-        else {
-          $('.' + toggleBlockClass).each(function() {
-            var index = $(this).data(dataStorageKey) + $(this).data(dataToggleBlockIndex);
-            if (localStorage[index] == 'collapsed')
-            {
-              $(this).addClass(collapsedClass);
-            }
-            else if(localStorage[index] == 'opened')
-            {
-              $(this).removeClass(collapsedClass);
-            }
-            else if($(this).data(dataDefaultShow) === 1)
-            {
-              $(this).removeClass(collapsedClass);
-            }
-          });
-        }
-
-        if( attachHeaderListener ) {
-          $('body').on('click', '.' + collapseButtonClass, function() {
-            var $item = $(this).closest('.' + toggleBlockClass);
-            var index = $item.data(dataStorageKey) + $item.data(dataToggleBlockIndex);
-            $item.toggleClass(collapsedClass);
-            if($(this).closest('.' + toggleBlockClass).hasClass(collapsedClass)) {
-              localStorage.setItem(index, 'collapsed');
-            } else {
-              localStorage.setItem(index, 'opened');
-            }
-          });
-        }
-      };
-
-
-
-      setCollapsedFilters(true);
-
-
-
-      $(document).on('yiiListViewUpdated', function() {
-        setCollapsedFilters(false);
-      });
-
-
-    });*/
-
-  </script>
 
 <?php }?>
 
@@ -214,56 +92,6 @@
   <script language="JavaScript">
 
     document.addEventListener('DOMContentLoaded', function() {
-      var setCollapsedFilters = function(attachHeaderListener) {
-        var toggleBlockClass = 'filters--group';
-        var collapseButtonClass = 'js-toggle-filters-group';
-        var collapsedClass = 'is-collapsed';
-
-        var dataStorageKey = 'storage-key';
-        var dataToggleBlockIndex = 'index';
-        var dataDefaultShow = 'default-show';
-
-        if (typeof(localStorage) == 'undefined') {
-          console.log('This browser does not support HTML5 localStorage. Try upgrading.');
-        }
-        else {
-          $('.' + toggleBlockClass).each(function() {
-            var index = $(this).data(dataStorageKey) + $(this).data(dataToggleBlockIndex);
-            if (localStorage[index] == 'collapsed')
-            {
-              $(this).addClass(collapsedClass);
-            }
-            else if(localStorage[index] == 'opened')
-            {
-              $(this).removeClass(collapsedClass);
-            }
-            else if($(this).data(dataDefaultShow) === 1)
-            {
-              $(this).removeClass(collapsedClass);
-            }
-          });
-        }
-
-        if( attachHeaderListener ) {
-          $('body').on('click', '.' + collapseButtonClass, function() {
-            var $item = $(this).closest('.' + toggleBlockClass);
-            var index = $item.data(dataStorageKey) + $item.data(dataToggleBlockIndex);
-            $item.toggleClass(collapsedClass);
-            if($(this).closest('.' + toggleBlockClass).hasClass(collapsedClass)) {
-              localStorage.setItem(index, 'collapsed');
-            } else {
-              localStorage.setItem(index, 'opened');
-            }
-          });
-        }
-      };
-
-      setCollapsedFilters(true);
-
-      $(document).on('yiiListViewUpdated', function() {
-        setCollapsedFilters(false);
-      });
-
       // На мобильных сразу открываем фильтры, если зашли на страницу по кнопке из подбора на главной
       if ( WINDOW_WIDTH < 800 ) {
         if ( document.location.hash == '#filters' )  {

@@ -4,7 +4,10 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- *
+ */
+use argilla\filter\components\Filter;
+/**
+ * Class BaseList
  * @property CDbCriteria $criteria
  */
 class BaseList extends CComponent

@@ -7,7 +7,8 @@
  */
 namespace argilla\filter\components\count;
 
-use CDbCriteria, Filter;
+use argilla\filter\components\Filter;
+use CDbCriteria;
 
 abstract class AbstractFilterCounter
 {

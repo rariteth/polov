@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FilterElementSlider $element
+ * @var \argilla\filter\components\elements\FilterElementSlider $element
  */
 ?>
 

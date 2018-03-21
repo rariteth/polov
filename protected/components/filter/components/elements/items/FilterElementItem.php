@@ -12,6 +12,8 @@ use argilla\filter\components\Filter;
 use argilla\filter\components\elements\FilterElement;
 
 use CComponent, Arr, CHtml, ViewHelper, CMap;
+use Yii, CClientScript;
+
 /**
  * Class FilterElementItem
  * @property string $amount
@@ -45,11 +47,6 @@ class FilterElementItem extends CComponent
 
   protected $hint;
 
-  public function init()
-  {
-    parent::init();
-  }
-
   public function getFilter()
   {
     return $this->parent->parent;
@@ -59,7 +56,7 @@ class FilterElementItem extends CComponent
   {
     if( !isset($this->label) )
     {
-      $this->setLabel(Arr::get($this->parent->itemLabels, $this->id, self::UNDEFINED_NAME));
+      $this->setLabel(Arr::get($this->parent->getItemLabels(), $this->id, self::UNDEFINED_NAME));
     }
 
     return $this->label;

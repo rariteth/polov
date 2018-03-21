@@ -9,5 +9,5 @@ namespace argilla\filter\components\elements;
 
 class FilterElementParameterColor extends FilterElementParameter
 {
-  public $itemClass = 'FilterElementVariantColor';
+  public $itemClass = 'argilla\\filter\\components\\elements\\items\\FilterElementVariantColor';
 }

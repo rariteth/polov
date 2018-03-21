@@ -11,7 +11,7 @@ use argilla\filter\components\elements\FilterElementRange;
 
 class FilterElementUrlRange extends FilterElementRange
 {
-  public $itemClass = 'FilterElementItemUrl';
+  public $itemClass = 'argilla\\filter\\components\\elements\\items\\url\FilterElementItemUrl';
 
   /**
    * @return string

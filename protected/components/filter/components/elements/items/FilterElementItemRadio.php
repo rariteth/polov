@@ -7,6 +7,8 @@
  */
 namespace argilla\filter\components\elements\items;
 
+use CMap, CHtml;
+
 class FilterElementItemRadio extends FilterElementItem
 {
   protected function renderInput($htmlOptions = array())

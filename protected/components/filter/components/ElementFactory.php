@@ -8,6 +8,7 @@
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
+use argilla\filter\components\elements\FilterElement;
 use argilla\filter\components\elements\FilterElementCheckbox;
 use argilla\filter\components\elements\FilterElementParameter;
 use argilla\filter\components\elements\FilterElementParameterColor;
@@ -93,6 +94,9 @@ class ElementFactory
         $element = $this->createElement($elementData);
       }
 
+      if( is_null($element) )
+        continue;
+
       if( $parentElementId = Arr::get($elementData, 'parent') )
       {
         $parentParameter = Arr::get($elementList[$parentElementId], 'parameter');
@@ -158,6 +162,8 @@ class ElementFactory
 
   protected function createUrlElement($elementData)
   {
+    $element = null;
+
     switch($elementData['filter_type'])
     {
       case 'range':
@@ -174,13 +180,14 @@ class ElementFactory
         break;
     }
 
-    $this->setElementOtherProperties($element, $elementData);
+    if( !is_null($element) )
+      $this->setElementOtherProperties($element, $elementData);
 
     return $element;
   }
 
   /**
-   * @param \FilterElement $element
+   * @param FilterElement $element
    * @param array $elementData
    */
   protected function setElementOtherProperties($element, $elementData)
@@ -188,7 +195,7 @@ class ElementFactory
     $element->id = $elementData['parameter'];
     $element->label = $elementData['name'];
     $element->position = $elementData['position'];
-    $element->itemLabels = CHtml::listData($elementData['items'], 'id', 'name');
+    $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
 
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter  )

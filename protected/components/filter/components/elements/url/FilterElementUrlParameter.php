@@ -7,6 +7,9 @@
  */
 namespace argilla\filter\components\elements\url;
 
+use argilla\filter\components\elements\items\url\FilterElementItemUrlParameter;
+use ProductParameterVariant;
+
 class FilterElementUrlParameter extends FilterElementUrl
 {
   /**
@@ -33,7 +36,7 @@ class FilterElementUrlParameter extends FilterElementUrl
    * @param $itemId
    * @param int $amount
    *
-   * @return FilterElementItem
+   * @return FilterElementItemUrlParameter
    */
   protected function createItem($itemId, $amount = 0)
   {

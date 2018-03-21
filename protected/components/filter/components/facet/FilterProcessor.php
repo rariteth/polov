@@ -7,6 +7,7 @@
  */
 namespace argilla\filter\components\facet;
 
+use argilla\filter\components\elements\FilterElement;
 use argilla\filter\components\FilterState;
 use Arr;
 use CComponent;

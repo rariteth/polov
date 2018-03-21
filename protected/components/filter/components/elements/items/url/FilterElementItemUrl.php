@@ -7,6 +7,15 @@
  */
 namespace argilla\filter\components\elements\items\url;
 
+
+use argilla\filter\components\elements\items\FilterElementItem;
+use argilla\filter\components\elements\items\FilterElementItemSelected;
+use Arr;
+use CHtml;
+use FilterHttpRequest;
+use ViewHelper;
+use Yii;
+
 class FilterElementItemUrl extends FilterElementItem
 {
   public function render($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')

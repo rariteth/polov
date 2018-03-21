@@ -17,7 +17,7 @@ class FilterElementUrl extends FilterElement
 {
   protected $alias;
 
-  public $itemClass = 'FilterElementItemUrl';
+  public $itemClass = 'argilla\\filter\\components\\elements\\items\\url\\FilterElementItemUrl';
 
   public function getAlias()
   {

@@ -14,7 +14,7 @@
       <div class="container">
         <?php $this->renderPartial('/_breadcrumbs');?>
         <div class="catalogue-page--caption-line">
-          <h1 class="catalogue-page--caption"><?php echo $model->name;?></h1>
+          <h1 class="catalogue-page--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
           <div class="catalogue--sorting">
             {sorter}

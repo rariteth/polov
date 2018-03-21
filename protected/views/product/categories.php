@@ -9,7 +9,7 @@
   <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
 
-    <h1 class="brands-page--caption">Популярные бренды</h1>
+    <h1 class="brands-page--caption"><?php echo Yii::app()->meta->setHeader('Популярные бренды')?></h1>
 
     <?php if( !empty($popularCategories) ) { ?>
     <ul class="brands-page--popular brands-page--menu js-brands-menu">

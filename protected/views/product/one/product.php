@@ -36,7 +36,12 @@
       </div>
 
       <div class="column column_right">
-        <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'product-card--caption not-small-handheld'))?>
+        <div class="product-card--caption-group">
+          <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'product-card--caption not-small-handheld'))?>
+          <div class="product-card--article">
+            <?php echo $model->getArticul(); ?>
+          </div>
+        </div>
 
         <div class="product-card--avail-row">
 
@@ -57,7 +62,6 @@
             */?>
           </div>
 
-
           <div class="product-card--group">
             <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
               <div class="product-card--avail">Нет в наличии</div>
@@ -76,9 +80,6 @@
           <div class="product-card--delivery-header">
             <div class="product-card--delivery-caption">
               Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city">г. Москва</a>
-            </div>
-            <div class="product-card--article">
-              <?php echo $model->getArticul(); ?>
             </div>
           </div>
           <div class="product-card--delivery-content">

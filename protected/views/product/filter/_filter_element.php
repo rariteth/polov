@@ -16,9 +16,9 @@
       <div class="filter--checkbox">
         <?php
         if( $item->isSelected() )
-          $item->render('{beginLabel}{labelTitle} / {amount} шт {input}{endLabel}', [], ['class' => 'js-checkbox checked'], '');
+          $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox checked'], '');
         else
-          $item->render('{beginLabel}{labelTitle} / {amount} шт {input}{endLabel}', [], ['class' => 'js-checkbox'], '');
+          $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox'], '');
         ?>
       </div>
     <?php } ?>

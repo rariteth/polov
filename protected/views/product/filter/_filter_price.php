@@ -25,7 +25,6 @@
     <?php $element->render()?>
     <div class="slider--tooltip" style="display: none" id="filter-tooltip">Выбрано товаров: <span id="filter-tooltip-counter">0</span> <a href="#" id="filter-tooltip-button">Показать</a></div>
   </div>
-</div>
 
   <script>
     var initFilter_<?php echo $element->key?> = function(){
@@ -56,3 +55,4 @@
   <div class="text-center">
     <button class="submit-btn" id="filter-submit" style="display: none">Применить</button>
   </div>
+</div>

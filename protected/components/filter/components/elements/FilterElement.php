@@ -83,11 +83,6 @@ abstract class FilterElement extends CComponent
   protected $itemPositionList = [];
 
   /**
-   * @var InterfaceFilterRender
-   */
-  protected $render;
-
-  /**
    * @var boolean
    */
   protected $hidden;
@@ -277,21 +272,6 @@ abstract class FilterElement extends CComponent
   public function setItemPositionList($itemPositionList)
   {
     $this->itemPositionList = $itemPositionList;
-  }
-
-  public function getRender()
-  {
-    if( is_null($this->render) )
-    {
-      $this->render = new RenderElement();
-    }
-
-    return $this->render;
-  }
-
-  public function setRender(InterfaceFilterRender $render)
-  {
-    $this->render = $render;
   }
 
   public function setHidden($hidden)

@@ -9,11 +9,11 @@
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
+use argilla\filter\components\ElementList;
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
 use argilla\filter\components\storage\InterfaceStateStorage;
 use argilla\filter\components\elements\FilterElement;
-
 use argilla\filter\components\facet\FilterFacet;
 
 use argilla\filter\components\ui\FilterUi;
@@ -29,11 +29,6 @@ Yii::import('frontend.components.CacheDependency');
  */
 class Filter
 {
-  /**
-   * @var FilterElement[]
-   */
-  private $elements = array();
-
   /**
    * @var FilterUi
    */
@@ -52,14 +47,14 @@ class Filter
   private $defaultSelectedItems = array();
 
   /**
-   * @var array
-   */
-  private $hideElements = array();
-
-  /**
    * @var AbstractFilterCounter
    */
   private $filterCounter;
+
+  /**
+   * @var ElementList
+   */
+  private $elementList;
 
   /**
    * @param string $filterKey - уникальный ключ фильтра
@@ -81,6 +76,8 @@ class Filter
 
     $this->state = new FilterState($stateStorage);
     $this->state->processState(Yii::app()->request->getParam($this->filterKey, []));
+
+    $this->elementList = new ElementList();
   }
 
   public function addElement(FilterElement $filterElement)
@@ -91,7 +88,8 @@ class Filter
     $filterElement->init($this);
 
     $filterElement->setItemPositionList(FilterFacet::getInstance()->getPositionListByParameter($filterElement->id));
-    $this->elements[$filterElement->id] = $filterElement;
+    $this->elementList->add($filterElement);
+
     return $this;
   }
 
@@ -109,6 +107,14 @@ class Filter
     }
 
     $this->addElement($filterElement);
+  }
+
+  /**
+   * @return ElementList
+   */
+  public function elements()
+  {
+    return $this->elementList;
   }
 
   /**
@@ -140,17 +146,19 @@ class Filter
    * @param FPagination|null $pagination
    *
    * @return CDbCriteria
+   * @throws Http404Exception
    */
   public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
     // Проверяем допустимость параметров для фильтра по ссылкам
     $this->checkStateParameters();
 
-    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements)));
+    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements()->getAll())));
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
-      list($criteria, $itemAmounts, $this->elements, $amountTotal) = $cachedData;
+      list($criteria, $itemAmounts, $elements, $amountTotal) = $cachedData;
+      $this->elements()->addArray($elements);
     }
     else
     {
@@ -165,7 +173,7 @@ class Filter
         [
           $criteria,
           $itemAmounts,
-          $this->elements,
+          $this->elements()->getAll(),
           $amountTotal
         ],
         0,
@@ -188,7 +196,7 @@ class Filter
   {
     $selected = array();
 
-    foreach($this->elements as $element)
+    foreach($this->elements()->getAll() as $element)
     {
       if( $element->getDefault() )
         $this->defaultSelectedItems = CMap::mergeArray($this->defaultSelectedItems, $element->getSelectedItems());
@@ -204,7 +212,7 @@ class Filter
 
   public function showClearButton()
   {
-    foreach($this->elements as $element)
+    foreach($this->elements()->getAll() as $element)
     {
       if( !($selectedItems = $element->getSelectedItems()) )
         continue;
@@ -235,9 +243,9 @@ class Filter
       if( !($model instanceof FActiveRecord) )
         return null;
 
-      if( $element = $this->getElementByKey(AssignmentHelper::modelToField(get_class($model)), false) )
+      if( $element = $this->elements()->filter()->byIdList([AssignmentHelper::modelToField(get_class($model))])->getOne() )
       {
-        $this->hideElements[] = $element->id;
+        $element->setHidden(true);
       }
 
       $selectedElement = new FilterElementItemSelected();
@@ -252,73 +260,6 @@ class Filter
     $this->setDefaultSelectedItems($items);
   }
 
-  public function removeElement($elementId)
-  {
-    if( isset($this->elements[$elementId]) )
-      unset($this->elements[$elementId]);
-  }
-
-  /**
-   * @param array $hideElements ключи или идентификаторы фильтра которые не будут возвращатся getElements
-   */
-  public function setHideElements(array $hideElements)
-  {
-    $this->hideElements = $hideElements;
-  }
-
-  /**
-   * @param boolean $onlyMultiItems default true
-   * @param array $excludeIds
-   *
-   * @return FilterElement[]
-   */
-  public function getElements($onlyMultiItems = false, array $excludeIds = array())
-  {
-    $excludeIds = CMap::mergeArray($excludeIds, $this->hideElements);
-
-    return array_filter($this->elements, function(FilterElement $element) use ($excludeIds, $onlyMultiItems) {
-      $isNotExclude = !(in_array($element->id, $excludeIds) || in_array($element->key, $excludeIds));
-      $minimalAmount = $onlyMultiItems && !$element->showOne ? 1 : 0;
-      $allowedByAmount = count($element->getItems()) > $minimalAmount;
-
-      return $isNotExclude && ($allowedByAmount || $element->isSelected()) && !$element->isHidden();
-    });
-  }
-
-  public function getRawElements()
-  {
-    return $this->elements;
-  }
-
-  /**
-   * @param $key
-   * @param bool|true $onlyActive
-   *
-   * @return FilterElement|null
-   */
-  public function getElementByKey($key, $onlyActive = true)
-  {
-    foreach($this->elements as $element)
-    {
-      if( $element->key == $key )
-      {
-        $minimalAmount = !$element->showOne ? 1 : 0;
-        if( (count($element->getItems()) > $minimalAmount && $onlyActive) || $onlyActive === false )
-          return $element;
-      }
-    }
-
-    return null;
-  }
-
-  public function getElementsByKeys(array $keys)
-  {
-    return array_filter($this->elements, function(FilterElement $element) use ($keys) {
-      $minimalAmount = !$element->showOne ? 1 : 0;
-      return in_array($element->key, $keys) && count($element->getItems()) > $minimalAmount;
-    });
-  }
-
   /**
    * @param array $elementsIds
    */
@@ -327,11 +268,6 @@ class Filter
     foreach($elementsIds as $id)
       if( isset($this->elements[$id]) )
         $this->elements[$id]->disableAll();
-  }
-
-  public function sortElements()
-  {
-    uasort($this->elements, SortingHelper::sortByPosition());
   }
 
   protected function checkStateParameters()
@@ -358,7 +294,7 @@ class Filter
 
   private function buildItems($itemAmounts)
   {
-    foreach($this->elements as $element)
+    foreach($this->elements()->getAll() as $element)
     {
       $availableValues = Arr::get($itemAmounts, $element->id, array());
       $element->buildItems($availableValues, $this->state);

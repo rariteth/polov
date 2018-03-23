@@ -25,11 +25,17 @@ $this->widget('BGridView', [
       'iframeAction' => '/product/group/productGroup/index',
     ],
     [
+      'name' => 'BTag',
+      'header' => 'Теги',
+      'class' => 'BPopupColumn',
+      'iframeAction' => '/tag/tag/index',
+    ],
+/*    [
       'name' => 'BProduct',
       'header' => 'Услуги',
       'class' => 'BPopupColumn',
       'iframeAction' => '/product/product',
-    ],
+    ],*/
     ['class' => 'JToggleColumn', 'name' => 'visible'],
     ['class' => 'BButtonColumn'],
   ],

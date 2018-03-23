@@ -55,11 +55,6 @@ class FilterElementUi
     return ' '.$this->cssClassCollapseButton;
   }
 
-  /*  public function collapseToggler($htmlOptions = [], $content = '', $tag = 'div')
-  {
-    return CHtml::tag($tag, $htmlOptions, $content);
-  }*/
-
   public function end()
   {
     return CHtml::closeTag($this->tag);

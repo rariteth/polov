@@ -2,6 +2,7 @@
 /**
  * @var ProductController $this
  * @var argilla\filter\components\Filter $filter
+ * @var array $_data_
  */
 ?>
 <?php if( isset($filter) ) { ?>
@@ -16,7 +17,7 @@
       <?php $this->renderPartial('filter/_selected_elements', $_data_);?>  
 
       <?php $counter = 1;?>
-      <?php foreach($filter->getElements(true) as $element) { ?>
+      <?php foreach($filter->elements()->filter()->onlyMultipleItems()->withoutHidden()->getAll() as $element) { ?>
         <?php if( $element->isColor() ) { ?>
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
         <?php } else if( $element->isSlider() ) {?>

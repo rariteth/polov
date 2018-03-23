@@ -34,6 +34,6 @@ class Tag extends CActiveRecord
 
   public function isSmallFilter()
   {
-    return (int) $this->small_filter === 1;
+    return (int) $this->small_filter == 1;
   }
 }

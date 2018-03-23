@@ -23,17 +23,29 @@
       </div>
 
       <?php if( $model instanceof ProductSection) {?>
-      <?php if( $menu = $this->getMenuBuilder()->getTypeMenuByPartitionSectionId($model->partition->id, $model->id) ) {?>
-        <div class="catalogue-page--categories-list">
-          <div class="container">
-            <ul>
-              <?php foreach($menu as $id => $item) {?>
-                <li><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
-              <?php }?>
-            </ul>
+        <?php if( $menu = $this->getMenuBuilder()->getTypeMenuByPartitionSectionId($model->partition->id, $model->id) ) {?>
+          <div class="catalogue-page--categories-list">
+            <div class="container">
+              <ul>
+                <?php foreach($menu as $id => $item) {?>
+                  <li><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+                <?php }?>
+              </ul>
+            </div>
           </div>
-        </div>
-      <?php }?>
+        <?php }?>
+      <?php } else if( $model instanceof ProductType ) {?>
+        <?php if( $menu = $this->getMenuBuilder()->getTypeTagMenu($model) ) {?>
+          <div class="catalogue-page--categories-list">
+            <div class="container">
+              <ul>
+                <?php foreach($menu as $id => $item) {?>
+                  <li><a href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a></li>
+                <?php }?>
+              </ul>
+            </div>
+          </div>
+        <?php }?>
       <?php }?>
 
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>

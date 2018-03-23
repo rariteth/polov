@@ -11,7 +11,6 @@ Yii::import('frontend.models.product.components.HeaderManager');
  * Class ProductController
  *
  * @mixin ProductTextBehavior
- * @mixin ProductFilterBehavior
  * @mixin ProductSortingBehavior
  * @mixin TableListToggleBehavior
  * @mixin PaginationBehavior
@@ -28,7 +27,6 @@ class ProductController extends FController
   {
     return CMap::mergeArray(parent::behaviors(), array(
       'productTextBehavior' => array('class' => 'backend.modules.product.modules.text.frontend.ProductTextBehavior'),
-      'productFilterBehavior' => array('class' => 'ProductFilterBehavior'),
       'productSortingBehavior' => array(
         'class' => 'ProductSortingBehavior',
         'defaultSorting' => 'default',
@@ -77,7 +75,8 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
 
-    $this->renderPage([$modelCategory], $criteria);
+    $filter = Yii::app()->filter->createByGroups(['category']);
+    $this->renderPage([$modelCategory], $criteria, [], $filter);
   }
 
   public function actionPartition($partition)
@@ -124,7 +123,6 @@ class ProductController extends FController
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
-
     $this->renderPage([$sectionModel], $criteria);
   }
 
@@ -175,10 +173,11 @@ class ProductController extends FController
     $criteria->compare('a.type_id', $typeModel->id);
     $criteria->compare('a.category_id', $categoryModel->id);
 
-    $this->renderPage(array($typeModel, $typeModel->section, $categoryModel), $criteria);
+    $filter = Yii::app()->filter->createByGroups(['category']);
+    $this->renderPage(array($typeModel, $typeModel->section, $categoryModel), $criteria, [], $filter);
   }
 
-  /*  public function actionTag($url)
+  public function actionTag($url)
   {
     Yii::import('backend.modules.tag.models.Tag');
     $model = Tag::model()->findByAttributes(['url' => $url]);
@@ -192,11 +191,10 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);
 
-    if($model->isSmallFilter())
-      $this->setTagFilters();
+    $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : null;
 
-    $this->renderPage(array($model), $criteria);
-  }*/
+    $this->renderPage([$model], $criteria, [], $filter);
+  }
 
   public function actionOne($url)
   {
@@ -278,26 +276,36 @@ class ProductController extends FController
     }
   }
 
-  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [])
+  /**
+   * @param array $models
+   * @param CDbCriteria $criteria
+   * @param array $renderData
+   * @param \argilla\filter\components\Filter|null $filter
+   *
+   * @throws CException
+   */
+  private function renderPage(array $models, CDbCriteria $criteria, $renderData = [], $filter = null)
   {
+    if( is_null($filter) )
+      $filter = Yii::app()->filter->createCommon();
+
     $this->setCurrentSection($models);
 
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $this->getFilter(), $this->isTable());
-    $productList->pagination = new FilterPagination();
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
     $dataProvider = $productList->getDataProvider();
 
-    //$this->getFilter()->setSelectedModels($models);
+    //$filter->setSelectedModels($models);
 
     $headerManager = new HeaderManager();
     $headerManager->setModels($models);
-    $headerManager->setFilter($this->getFilter());
+    $headerManager->setFilter($filter);
 
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
       'model' => Arr::reset($models),
       'models' => $models,
       'dataProvider' => $dataProvider,
-      'filter' => $this->getFilter(),
+      'filter' => $filter,
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
     ]);
 

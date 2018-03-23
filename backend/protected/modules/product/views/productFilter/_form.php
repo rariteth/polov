@@ -77,14 +77,26 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->checkBoxRow($model, 'visible');?>
 
-    <?php $form->widget('FilterVariantWidget', [
+    <?php echo $form->checkBoxListRow($model, 'groups_json', BFacetGroup::listData('group', 'name'));?>
+
+    <?php /* echo $this->widget('RelatedItemsWidget', [
+      'model' => $model,
+      'relation' => 'data',
+      'className' => 'FilterData',
+      'attributes' => [
+        'id' => ['class' => 'span1'],
+        'name' => ['class' => 'span1'],
+      ]
+    ], true);/ ?>
+
+    <?php /*$form->widget('FilterVariantWidget', [
       'templateButtonColumn' => '',
       'modelName' => 'BFacetVariant',
       'modelAttribute' => 'parameter',
       'modelId' => $model->parameter,
       'urlRoute' => 'BSimilarItem',
       'urlCreate' => $this->createUrl('//product/elastic/similarItem/create', ['BFacetVariant' => Yii::app()->request->getQuery('BFacetVariant', ['parent' => $model->id]), 'popup' => true]),
-    ]);?>
+    ]);*/?>
 
     </tbody>
   </table>

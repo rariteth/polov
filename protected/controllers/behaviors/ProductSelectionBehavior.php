@@ -8,7 +8,7 @@
 use argilla\filter\components\storage\SessionStateStorage;
 use argilla\filter\components\count\ElasticFilterCounter;
 /**
- * Class ProductFilterBehavior
+ * Class ProductSelectionBehavior
  * @property Filter $filter
  * @property ProductController $owner
  */
@@ -78,6 +78,6 @@ class ProductSelectionBehavior extends SBehavior
       $this->selection->addElement($parameterFilter);
     }
 
-    $this->selection->sortElements();
+    $this->selection->elements()->sort();
   }
 }

@@ -28,6 +28,7 @@ use argilla\filter\components\Filter;
 
 use argilla\filter\components\elements\FilterElementSlider;
 
+use argilla\filter\FilterComponent;
 use Yii, CDbCriteria, RuntimeException, CHtml, Arr;
 //use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
 //use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
@@ -47,6 +48,8 @@ class ElementFactory
   const TYPE_GET = 'get';
 
   public $elementDataList;
+
+  protected $groups = [];
 
   public function createFilter($filterKey, $type, $counterType)
   {
@@ -71,20 +74,41 @@ class ElementFactory
         break;
     }
 
-    $filter = $this->getFilter($filterKey, $storage, $this->createCounter($counterType));
+    $filter = new Filter($filterKey, $storage, $this->createCounter($counterType));
+    $this->setElements($filter, $storage);
+    $filter->elements()->sort();
 
     return $filter;
   }
 
-  public function getFilter($filterKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  public function setElements(Filter $filter, $stateStorage)
   {
-    $filter = new Filter($filterKey, $stateStorage, $filterCounter);
-
     $elementList = $this->getElementDataList();
     $this->getExtendedData($elementList);
 
     foreach($elementList as $elementData)
     {
+      if( !empty($this->groups) )
+      {
+        $groups = !empty($elementData['groups_json']) ? json_decode($elementData['groups_json'], true) : [];
+
+        $intersect = false;
+
+        foreach($groups as $group)
+        {
+          if( isset($this->groups[$group]) )
+          {
+            $intersect = true;
+            break;
+          }
+        }
+
+        if( !$intersect )
+        {
+          continue;
+        }
+      }
+
       if( $stateStorage instanceof UrlStateStorage )
       {
         $element = $this->createUrlElement($elementData);
@@ -116,13 +140,21 @@ class ElementFactory
     $this->elementDataList = Arr::indexBy($elementDataList, 'id');
   }
 
+  public function filterByGroups($groups)
+  {
+    foreach($groups as $group)
+    {
+      $this->groups[$group] = $group;
+    }
+  }
+
   protected function createElement($elementData)
   {
     if( $elementData['hidden'] )
       return null;
 
     /**
-     * @var \FilterElement $element
+     * @var FilterElement $element
      */
     switch($elementData['filter_type'])
     {

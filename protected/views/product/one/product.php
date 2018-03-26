@@ -138,7 +138,10 @@
           </div>
         <?php } ?>
 
-        <div class="ya-share2 product-card--sharing" data-services="vkontakte,facebook,odnoklassniki,gplus,twitter" data-bare></div>
+        <div class="product-card--sharing">
+          <div class="product-card--sharing-caption">Поделиться:</div>
+          <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,gplus,twitter" data-bare></div>
+        </div>
       </div>
 
       <div class="column column_right">

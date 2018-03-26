@@ -10,16 +10,19 @@
       <div class="filter--group-name">Ваш выбор</div>
     </div>
 
-    <?php foreach($items as $item) { ?>
-      <?php if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected ) { ?>
-        <div class="selected-item">
-          <?php echo $item->label?>
-        </div>
-      <?php } else {?>
-        <div class="selected-item">
-          <?php $item->renderRemoveButton($item->getParent()->label.': '.$item->label, ['class' => 'selected-item--remove'])?>
-        </div>
-      <?php }?>
-    <?php } ?>
+    <div class="filter--group-body">
+      <?php foreach($items as $item) { ?>
+        <?php if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected ) { ?>
+          <div class="selected-item">
+            <?php echo $item->label?>
+          </div>
+        <?php } else {?>
+          <div class="selected-item">
+            <?php echo $item->getParent()->label.': '.$item->label ?>
+            <?php $item->renderRemoveButton('', ['class' => 'selected-item--remove'])?>
+          </div>
+        <?php }?>
+      <?php } ?>
+    </div>
   </div>
 <?php }?>

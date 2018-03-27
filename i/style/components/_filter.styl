@@ -119,6 +119,10 @@
   right: 0; top: .7em;
   transition: all .25s ease;
 
+  @media $not-large-desktop {
+    top: .4rem;
+  }
+
   .is-collapsed & {
     transform: rotate(180deg);
   }

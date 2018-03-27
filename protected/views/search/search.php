@@ -8,7 +8,9 @@
 <div class="wrapper wide">
   <?php $this->renderPartial('/_breadcrumbs'); ?>
 
-  <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo count($data); ?></span></h1>
+  <?php if(count($data) > 0) { ?>
+    <h1 class="h1 light m20">Результаты поиска по запросу: <?php echo $query?> <span class="caption-amount">Найдено <?php echo count($data); ?></span></h1>
+  <?php } ?>
 </div>
 
 <div class="search-page">
@@ -27,16 +29,20 @@
     )));
     ?>
   <?php } ?>
-
-  <?php if( empty($data) && !empty($_GET['text']) ) { ?>
-    <p class="m50">По запросу <span class="bb"><?php echo $query?></span> ничего не найдено.</p>
-    <script type="text/javascript">
-      document.addEventListener('DOMContentLoaded', function(){
-        setTimeout(function(){
-          window.tagManager.getYa().reachGoal('search404', {query: '<?php echo $query ?>'});
-        }, 1000);
-      });
-    </script>
-  <?php } ?>
 </div>
 
+<?php if( empty($data) && !empty($_GET['text']) ) { ?>
+<div class="wrapper nofloat">
+  <div class="text-container m20">
+    <p class="m50">По запросу <span class="bb"><?php echo $query?></span> ничего не найдено.</p>
+  </div>
+</div>
+
+<script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+            window.tagManager.getYa().reachGoal('search404', {query: '<?php echo $query ?>'});
+        }, 1000);
+    });
+</script>
+<?php } ?>

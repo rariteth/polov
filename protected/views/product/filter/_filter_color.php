@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FilterElementParameterColor $element
+ * @var argilla\filter\components\elements\FilterElementParameterColor $element
  */
 ?>
   <div class="filter--group">

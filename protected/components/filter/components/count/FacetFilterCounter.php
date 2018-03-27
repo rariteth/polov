@@ -6,21 +6,10 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\filter\components\count;
-
-use FilterDataProvider;
+use  argilla\filter\components\facet\FilterDataProvider;
 
 class FacetFilterCounter extends AbstractFilterCounter
 {
-  /**
-   * @var string
-   */
-  public $modelClass = 'Product';
-
-  /**
-   * @var string
-   */
-  public $facetedModelClass = 'BFacetedSearch';
-
   /**
    * @var FilterDataProvider
    */
@@ -28,7 +17,7 @@ class FacetFilterCounter extends AbstractFilterCounter
 
   public function count()
   {
-    $this->facetDataProvider = new FilterDataProvider($this->filter->getState(), $this->actionCriteria, $this->filter->getRawElements(), $this->modelClass, $this->facetedModelClass);
+    $this->facetDataProvider = new FilterDataProvider($this->filter->getState(), $this->actionCriteria, $this->filter->elements()->getAll());
   }
 
   public function getFilteredCriteria()

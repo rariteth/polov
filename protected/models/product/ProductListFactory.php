@@ -17,11 +17,12 @@ class ProductListFactory
   /**
    * @param CDbCriteria $criteria
    * @param $sorting
-   * @param $filter
+   * @param argilla\filter\components\Filter|null $filter
    * @param $isTable
    * @param bool $pagination
    *
    * @return ProductList
+   * @throws CException
    */
   public function createProductListForProductController(CDbCriteria $criteria, $sorting, $filter, $isTable, $pagination = true)
   {
@@ -45,6 +46,11 @@ class ProductListFactory
     $productList->parametersCriteria->addColumnCondition($paramCondition, 'OR', 'OR');
 
     $productList->attachEventHandler('onAfterFetchData', [$this, 'setRelatedProductData']);
+
+    if( Yii::app()->request instanceof FilterHttpRequest )
+    {
+      $productList->pagination = new FilterPagination();
+    }
 
     return $productList;
   }

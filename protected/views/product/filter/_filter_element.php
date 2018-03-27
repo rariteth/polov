@@ -1,12 +1,13 @@
 <?php
 /**
  * @var ProductController $this
- * @var FilterElement $element
+ * @var argilla\filter\components\elements\FilterElement $element
  * @var integer $counter
  */
 ?>
-<div class="filter--group js-collapsible-filter-group">
-  <div class="filter--group-header js-collapsible-filter-group-trigger">
+<?php echo $element->ui()->begin('filter--group', $counter > 2 ? 1 : 0);?>
+
+  <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
     <div class="filter--group-name"><?php echo $element->label?></div>
     <i class="filter--group-arrow"></i>
   </div>
@@ -22,7 +23,8 @@
       </div>
     <?php } ?>
   </div>
-</div>
+
+<?php echo $element->ui()->end();?>
 
 <?php /*
 
@@ -34,7 +36,7 @@
   </div>
   <div class="filters-group--body<?php if ($element->isShowPopular() ) echo ' has-popular-items'?>">
     <?php if ( $element instanceof FilterElementSlider ) {
-      $this->renderPartial('filter/_filter_price', array('element' => $filter->getElementByKey('price_slider', false), 'counter' => $counter) );
+      $this->renderPartial('filter/_filter_price', array('element' => $filter->elements()->getByKey('price_slider', false), 'counter' => $counter) );
     } ?>
     <?php foreach($element->getItems() as $item) { ?>
       <?php echo $item->isNoIndex() ? '<!--noindex-->' : '' ?>

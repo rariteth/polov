@@ -91,7 +91,7 @@
           <div class="product-card--group product-card--group_buttons text-center">
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div>
-                <?php echo $this->basket->ui->buttonAdd($model, array('В корзину', 'В корзине'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')))?>
+                <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
               </div>
               <?php GitinvestHelper::fastOrderButton($model)?>
             <?php } else {?>
@@ -138,7 +138,10 @@
           </div>
         <?php } ?>
 
-        <div class="ya-share2 product-card--sharing" data-services="vkontakte,facebook,odnoklassniki,gplus,twitter" data-bare></div>
+        <div class="product-card--sharing">
+          <div class="product-card--sharing-caption">Поделиться:</div>
+          <div class="ya-share2" data-services="vkontakte,facebook,odnoklassniki,gplus,twitter" data-bare></div>
+        </div>
       </div>
 
       <div class="column column_right">

@@ -7,7 +7,7 @@
  */
 class FilterVariantWidget extends RowGridWidget
 {
-  public $header = 'Варианты фильтора';
+  public $header = 'Варианты фильтра';
 
   public function run()
   {

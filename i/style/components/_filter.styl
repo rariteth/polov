@@ -119,6 +119,10 @@
   right: 0; top: .7em;
   transition: all .25s ease;
 
+  @media $not-large-desktop {
+    top: .4rem;
+  }
+
   .is-collapsed & {
     transform: rotate(180deg);
   }
@@ -153,6 +157,10 @@
   letter-spacing: 1px;
   line-height: 1;
   padding-right: 15px;
+
+  @media $not-large-desktop {
+    font-size: 1.6rem;
+  }
 }
 
 .filter--group-body {

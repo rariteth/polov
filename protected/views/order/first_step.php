@@ -11,6 +11,11 @@
       <?php echo Yii::app()->meta->setHeader('Ваша корзина')?>
     </h1>
 
+    <?php $this->widget('ReturnButtonWidget', array(
+      'text' => 'Продолжить покупки',
+      'htmlOptions' => array('class' => 'order-page--back-link')
+    ))?>
+
     <div class="order-page--container">
       <section class="order-page--content">
         <ul class="order-steps">
@@ -37,10 +42,7 @@
         ?>
 
         <div class="order-page--footer">
-          <?php $this->widget('ReturnButtonWidget', array(
-            'text' => 'Продолжить покупки',
-            'htmlOptions' => array('class' => 'order-page--back-button')
-          ))?>
+
         </div>
       </section>
 

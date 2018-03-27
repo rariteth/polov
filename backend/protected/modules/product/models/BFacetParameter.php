@@ -30,6 +30,7 @@ Yii::import('backend.modules.product.components.FilterData');
  * @property integer $slider_step;
  * @property integer $slider_border_range;
  * @property integer $empty_missing;
+ * @property string $groups_json;
  */
 class BFacetParameter extends FacetParameter
 {
@@ -60,7 +61,7 @@ class BFacetParameter extends FacetParameter
       ['field_type, data_type, filter_type', 'required'],
       ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type, default_value', 'length', 'max' => 10],
-      ['notice', 'safe'],
+      ['notice, groups_json', 'safe'],
       ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
       ['eval_code', 'checkEvalCode']
     ];
@@ -68,6 +69,9 @@ class BFacetParameter extends FacetParameter
 
   public function beforeSave()
   {
+    if( is_array($this->groups_json) )
+      $this->groups_json = json_encode($this->groups_json);
+
     if( $this->isNewRecord )
       return true;
 
@@ -116,6 +120,9 @@ class BFacetParameter extends FacetParameter
         $this->data[] = $range;
       }
     }
+
+    if( !is_array($this->groups_json) )
+      $this->groups_json = json_decode($this->groups_json);
   }
 
   public function getData()
@@ -144,7 +151,8 @@ class BFacetParameter extends FacetParameter
       'slider_border_range' => 'Округление границ до',
       'empty_missing' => 'Не индексировать пустые значения',
       'parent' => 'Родительски элемент',
-      'sorting_type' => 'Сортировка'
+      'sorting_type' => 'Сортировка',
+      'groups_json' => 'Группа',
     ]);
   }
 

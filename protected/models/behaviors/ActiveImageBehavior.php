@@ -63,7 +63,9 @@ class ActiveImageBehavior extends SBehavior
   {
     if( !isset($this->images) )
     {
-      $criteria = $this->getColorCriteria();
+      $criteria = new CDbCriteria();
+      $criteria->order = 'IF(position = 0, 1, 0), position';
+      //$criteria = $this->getColorCriteria();
       $criteria->compare('parent', $this->owner->getPrimaryKey());
       /**
        * @var FActiveRecord $model
@@ -133,7 +135,7 @@ class ActiveImageBehavior extends SBehavior
     $controller = Yii::app()->controller;
     if( $filter = $controller->getFilter(false) )
     {
-      if( $color = $filter->getElementByKey(ProductFilterBehavior::FILTER_COLOR) )
+      if( $color = $filter->elements()->filter()->byIdList([ProductFilterBehavior::FILTER_COLOR])->getOne() )
       {
         /**
          * @var FilterElementItem $selectedItem

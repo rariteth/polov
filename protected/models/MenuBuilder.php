@@ -101,6 +101,22 @@ class MenuBuilder extends BaseMenuBuilder
     return [];
   }
 
+  public function getTypeTagMenu(ProductType $type)
+  {
+    $menu = [];
+
+    $models = $type->getAssociationForMe('Tag')->getModels();
+    foreach($models as $model)
+    {
+      $menu[] = [
+        'label' => $model->name,
+        'url' => ['product/tag', 'url' => $model->url]
+      ];
+    }
+
+    return $menu;
+  }
+
   public function getCategoryTypeMenu()
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());

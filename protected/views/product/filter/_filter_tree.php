@@ -1,13 +1,13 @@
 <?php
 /**
- * @var Filter $filter
+ * @var \argilla\filter\components\Filter $filter
  * @var integer $counter
  */
 ?>
-<?php if( $country = $filter->getElementByKey('country_id', false) ) {?>
+<?php if( $country = $filter->elements()->getByKey('country_id', false) ) {?>
 
-  <?php $region = $filter->getElementByKey('region_id', false)?>
-  <?php $district = $filter->getElementByKey('district_id', false)?>
+  <?php $region = $filter->elements()->getByKey('region_id', false)?>
+  <?php $district = $filter->elements()->getByKey('district_id', false)?>
   <div class="filters--group is-collapsed" data-index="<?php echo $country->id;?>" data-default-show="<?php echo $counter <= 3 ? 1 : 0;?>" data-storage-key="filter">
     <div class="filters-group--caption">
 Регион

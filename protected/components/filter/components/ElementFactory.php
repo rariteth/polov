@@ -8,6 +8,15 @@
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
+use argilla\filter\components\elements\FilterElement;
+use argilla\filter\components\elements\FilterElementCheckbox;
+use argilla\filter\components\elements\FilterElementParameter;
+use argilla\filter\components\elements\FilterElementParameterColor;
+use argilla\filter\components\elements\FilterElementRadio;
+use argilla\filter\components\elements\FilterElementRange;
+use argilla\filter\components\elements\url\FilterElementUrl;
+use argilla\filter\components\elements\url\FilterElementUrlParameter;
+use argilla\filter\components\elements\url\FilterElementUrlRange;
 use argilla\filter\components\storage\InterfaceStateStorage;
 use argilla\filter\components\storage\SessionStateStorage;
 use argilla\filter\components\storage\UrlStateStorage;
@@ -15,10 +24,15 @@ use argilla\filter\components\storage\UrlStateStorage;
 use argilla\filter\components\count\FacetFilterCounter;
 use argilla\filter\components\count\ElasticFilterCounter;
 
-use Yii, CDbCriteria, RuntimeException, CHtml;
-use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
-use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
-use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper, Arr;
+use argilla\filter\components\Filter;
+
+use argilla\filter\components\elements\FilterElementSlider;
+
+use argilla\filter\FilterComponent;
+use Yii, CDbCriteria, RuntimeException, CHtml, Arr;
+//use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
+//use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
+use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper;
 
 Yii::import('frontend.share.components.dao.DaoParameter');
 Yii::import('frontend.share.helpers.SortingHelper');
@@ -34,6 +48,8 @@ class ElementFactory
   const TYPE_GET = 'get';
 
   public $elementDataList;
+
+  protected $groups = [];
 
   public function createFilter($filterKey, $type, $counterType)
   {
@@ -58,20 +74,41 @@ class ElementFactory
         break;
     }
 
-    $filter = $this->getFilter($filterKey, $storage, $this->createCounter($counterType));
+    $filter = new Filter($filterKey, $storage, $this->createCounter($counterType));
+    $this->setElements($filter, $storage);
+    $filter->elements()->sort();
 
     return $filter;
   }
 
-  public function getFilter($filterKey, InterfaceStateStorage $stateStorage, AbstractFilterCounter $filterCounter)
+  public function setElements(Filter $filter, $stateStorage)
   {
-    $filter = new Filter($filterKey, $stateStorage, $filterCounter);
-
     $elementList = $this->getElementDataList();
     $this->getExtendedData($elementList);
 
     foreach($elementList as $elementData)
     {
+      if( !empty($this->groups) )
+      {
+        $groups = !empty($elementData['groups_json']) ? json_decode($elementData['groups_json'], true) : [];
+
+        $intersect = false;
+
+        foreach($groups as $group)
+        {
+          if( isset($this->groups[$group]) )
+          {
+            $intersect = true;
+            break;
+          }
+        }
+
+        if( !$intersect )
+        {
+          continue;
+        }
+      }
+
       if( $stateStorage instanceof UrlStateStorage )
       {
         $element = $this->createUrlElement($elementData);
@@ -80,6 +117,9 @@ class ElementFactory
       {
         $element = $this->createElement($elementData);
       }
+
+      if( is_null($element) )
+        continue;
 
       if( $parentElementId = Arr::get($elementData, 'parent') )
       {
@@ -100,13 +140,21 @@ class ElementFactory
     $this->elementDataList = Arr::indexBy($elementDataList, 'id');
   }
 
+  public function filterByGroups($groups)
+  {
+    foreach($groups as $group)
+    {
+      $this->groups[$group] = $group;
+    }
+  }
+
   protected function createElement($elementData)
   {
     if( $elementData['hidden'] )
       return null;
 
     /**
-     * @var \FilterElement $element
+     * @var FilterElement $element
      */
     switch($elementData['filter_type'])
     {
@@ -146,6 +194,8 @@ class ElementFactory
 
   protected function createUrlElement($elementData)
   {
+    $element = null;
+
     switch($elementData['filter_type'])
     {
       case 'range':
@@ -162,13 +212,14 @@ class ElementFactory
         break;
     }
 
-    $this->setElementOtherProperties($element, $elementData);
+    if( !is_null($element) )
+      $this->setElementOtherProperties($element, $elementData);
 
     return $element;
   }
 
   /**
-   * @param \FilterElement $element
+   * @param FilterElement $element
    * @param array $elementData
    */
   protected function setElementOtherProperties($element, $elementData)
@@ -176,7 +227,7 @@ class ElementFactory
     $element->id = $elementData['parameter'];
     $element->label = $elementData['name'];
     $element->position = $elementData['position'];
-    $element->itemLabels = CHtml::listData($elementData['items'], 'id', 'name');
+    $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
 
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter  )

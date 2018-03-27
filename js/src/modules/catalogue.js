@@ -32,9 +32,9 @@ import { $WINDOW } from './globals';
       wheelPropagation: true,
     });
 
-    $('.js-collapsible-filter-group-trigger').click(function() {
+    /*$('.js-collapsible-filter-group-trigger').click(function() {
       $(this).closest('.js-collapsible-filter-group').toggleClass('is-collapsed');
-    });
+    });*/
 
     $('.js-toggle-short-filter').click(function() {
       $(this).closest('.js-short-filter-body').toggleClass('is-expanded');

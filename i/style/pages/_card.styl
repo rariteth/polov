@@ -411,10 +411,23 @@
 
   .currency {
     font-weight: bold;
+    font-size: 2.8rem;
+  }
+
+  @media $tablet {
+    font-size: 2.8rem;
+
+    .currency {
+      font-size: 2.4rem;
+    }
   }
 
   @media $mobile {
     font-size: 2.4rem;
+
+    .currency {
+      font-size: 2rem;
+    }
   }
 }
 
@@ -488,12 +501,22 @@
 }
 
 .product-card--sharing {
+  display: flex;
+  align-items: center;
   margin-bottom: 50px;
   margin-top: 30px;
 
   @media $mobile {
     display: none;
   }
+}
+
+.product-card--sharing-caption {
+  margin-right: 15px;
+  margin-top: 5px;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-size: 1.8rem;
 }
 
 @media $mobile {

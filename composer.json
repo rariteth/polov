@@ -16,7 +16,9 @@
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
             "argilla\\modules\\": "protected/modules/",
             "argilla\\catalog\\": "protected/extensions/catalog/src/",
-            "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/"
+            "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
+            "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
+            "argilla\\ext\\location\\": "protected/extensions/location/"
         }
     }
 }

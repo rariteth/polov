@@ -203,13 +203,12 @@ class BAllRegion extends BAvailableRegion
      */
     $model = new $modelName;
 
-    if( !($model = $model->findByPk($id)) )
-    {
-      $model->name = $name;
-      $model->id = $id;
-      $model->save(false);
-    }
+    if( $record = $model->findByPk($id) )
+      return $record->id;
 
+    $model->name = $name;
+    $model->id = $id;
+    $model->save(false);
     return $model->id;
   }
 }

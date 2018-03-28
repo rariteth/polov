@@ -4,7 +4,6 @@
  * @var FActiveDataProvider $dataProvider
  */
 ?>
-
 <?php
 $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
   if (action == 'remove') {
@@ -31,7 +30,6 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
         'id' => 'favorite-list',
         'itemsCssClass' => 'vitrine  tile-view',
         'dataProvider' => $dataProvider,
-        //'template' => $this->renderPartial('_list_template', $_data_, true),
         'sorterTemplate' => '_sorting',
         'itemView' => '/favorite/_product_block',
         'skin' => ['showRemoveFavorite' => 1],

@@ -215,3 +215,10 @@
 .table tr.group td i {
   color: #666666 !important;
 }
+
+.checkbox-list .checkbox {
+  padding-bottom: 3px;
+  padding-top: 3px;
+  margin-bottom: 3px;
+  margin-right: 3px;
+}

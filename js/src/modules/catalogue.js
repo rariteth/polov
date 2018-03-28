@@ -1,4 +1,4 @@
-import { $WINDOW } from './globals';
+import { $WINDOW, $BODY } from './globals';
 
 (() => {
   const $catalogue_page = $('.catalogue-page');
@@ -50,4 +50,14 @@ import { $WINDOW } from './globals';
 
 $('.js-toggle-catalogue-menu').click(function() {
   $(this).closest('.js-catalogue-menu-spoiler').toggleClass('is-expanded');
+});
+
+$BODY.on('click', '.js-show-mobile-filter', function() {
+  let $filter = $('.filter');
+  $filter.stop(true, true).fadeIn();
+});
+
+$BODY.on('click', '.js-hide-mobile-filter', function() {
+  let $filter = $('.filter');
+  $filter.stop(true, true).fadeOut();
 });

@@ -22,6 +22,15 @@
 
   @media $small-handheld {
     display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 274px;
+    left: 0 !important;
+    top: $mobile-header-height;
+    height: 'calc(100vh - %s)' % $mobile-header-height !important;
+    margin-bottom: 0 !important;
+    overflow: visible;
+    box-shadow: 0 5px 20px rgba($black, .15);
   }
 
   .ps-scrollbar-y-rail {
@@ -91,6 +100,17 @@
   max-height: calc(100% - 30px);
   position: relative;
   overflow: hidden;
+
+  @media $small-handheld {
+    padding: 30px 25px 0;
+    margin-top: 0;
+    max-height: 100%;
+    height: 100% !important;
+
+    .ps-scrollbar-y-rail {
+      display: none !important;
+    }
+  }
 }
 
 .filter--group + .filter--group {

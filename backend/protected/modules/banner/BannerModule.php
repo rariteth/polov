@@ -24,7 +24,7 @@ class BannerModule extends BModule
   public static $bannerGroups = array(
     '1/3' => '1/3',
     '2/3' => '2/3',
-    'line' => 'Line',
+    //'line' => 'Line',
   );
 
   public function getUploadPath()

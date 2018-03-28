@@ -2,7 +2,7 @@
 class BannerManager
 {
   /**
-   * @var BannerGroup[]
+   * @var BannerList[]
    */
   protected $bannerGroups = array();
 
@@ -11,8 +11,8 @@ class BannerManager
    */
   public function fill($banners)
   {
-    $this->bannerGroups[] = new BannerGroup();
-    $this->bannerGroups[] = new BannerGroup();
+    $this->bannerGroups[] = new BannerList([]);
+    $this->bannerGroups[] = new BannerList([]);
 
     $groupList = array('1/3', '2/3', 'line', 'big');
 
@@ -29,7 +29,7 @@ class BannerManager
   }
 
   /**
-   * @return BannerGroup[]
+   * @return BannerList[]
    */
   public function getBannerGroups()
   {

@@ -1,7 +1,15 @@
 <?php
-class BannerGroup
+class BannerList
 {
   protected $elements;
+
+  public function __construct(array $banners)
+  {
+    foreach($banners as $banner)
+    {
+      $this->setElement($banner->group, $banner);
+    }
+  }
 
   /**
    * @param $group

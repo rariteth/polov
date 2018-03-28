@@ -2,15 +2,18 @@
 /**
  * @var IndexController $this
  * @var array $_data_
- * @var Banner[] $banners
  * @var ProductCategory[] $categories
+ * @var BannerList $bannerList
  */
 ?>
 <div class="row row_equal-heights">
   <div class="column column_8 column_xl-6 column_sm-12 column_xs-12 no-overflow">
-    <?php $this->renderPartial('_rotator', $_data_)?>
+    <?php $this->renderPartial('_rotator', ['banners' => $bannerList->getElements('2/3')])?>
   </div>
-  <?php echo $this->textBlockRegister('Банеры справа от ротатора')?>
+
+  <?php foreach($bannerList->getElements('1/3') as $banner) {?>
+    <div class="column column_2 column_xl-3 not-small-handheld nova"><a class="teaser-tile" href="<?php echo $banner->url;?>" style="background: url(<?php echo $banner->image?>) no-repeat 0 50% / cover">&nbsp;</a></div>
+  <?php }?>
 </div>
 
 <?php if($this->beginCache('index/showcase', array('duration' => 300))) { ?>

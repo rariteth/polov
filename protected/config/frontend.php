@@ -164,7 +164,9 @@ return array_merge_recursive(array(
     ),
 
     'location' => array(
-      'class' => 'FLocation'
+      'class' => 'argilla\\ext\\location\\Location',
+      'resolverClass' => 'argilla\\ext\\dadata\\LocationResolver',
+      'defaultLocationId' => '0c5b2444-70a0-4932-980c-b4dc0d3f02b5'
     ),
 
     'promo' => array(
@@ -205,7 +207,8 @@ return array_merge_recursive(array(
   ),
 
   'controllerMap' => array(
-    'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController'
+    'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
+    'location' => 'argilla\\ext\\location\\LocationController'
     //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
     //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'

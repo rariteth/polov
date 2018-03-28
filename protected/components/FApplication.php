@@ -19,11 +19,11 @@
  * @property EPhpThumb $phpThumb
  * @property Meta $meta
  * @property CAttributeCollection $params
- * @property FLocation $location
+ * @property argilla\ext\location\Location $location
  * @property PromoManager $promo
  * @property CreditSystem $credit
  * @property Cackle $cackle
- * @property \argilla\ext\tagmanager\GoogleTagManager $tagmanager
+ * @property argilla\ext\tagmanager\GoogleTagManager $tagmanager
  * @property EventManager $eventManager
  * @property Response $response
  * @property CDbConnection $dbMssql The database eurowine connection.

@@ -47,17 +47,15 @@
       </div>
 
 
-      <a style="display: none;" class="header--city js-header-city" href="#city-popup">Москва</a>
+      <a class="header--city js-header-city" style="cursor: pointer"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
 
-
-      <?php /*
       <div class="city-confirm-popup" id="city-confirm-popup">
         <div class="city-confirm-popup--text">
           Информация о доставке<br>
           будет отображаться для региона
         </div>
         <div class="city-confirm-popup--city">
-          г. Новокузнецк
+          г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?>
         </div>
         <div class="city-confirm-popup--controls">
           <button class="city-confirm-popup--accept-button js-save-city">Все верно</button>
@@ -68,26 +66,36 @@
       <div class="popup city-popup" id="city-popup">
         <button class="popup--close js-close-popup"></button>
         <div class="city-popup--caption">Укажите ваш город</div>
-        <form class="city-popup--form" action="/" method="post">
-          <input class="inp" type="text" placeholder="Доставляем по всей России, начните набирать свой город" />
+        <form class="city-popup--form js-city-form" action="<?php echo Yii::app()->createUrl('location/setByAddress')?>" method="post">
+          <input name="address" id="address" class="inp" type="text" placeholder="Доставляем по всей России, начните набирать свой город" />
           <input class="btn" type="submit" value="Сохранить" />
         </form>
+        <?php Yii::app()->clientScript->registerCssFile('https://cdn.jsdelivr.net/npm/suggestions-jquery@17.10.0/dist/css/suggestions.min.css');?>
+        <?php Yii::app()->clientScript->registerScriptFile('https://cdn.jsdelivr.net/npm/suggestions-jquery@17.10.0/dist/js/jquery.suggestions.min.js');?>
+        <script type="text/javascript">
+
+          document.addEventListener('DOMContentLoaded', function() {
+
+              $("#address").suggestions({
+                token: "f4dbb0ed5d42b725e3d38c0921067486c6ae7d5f",
+                type: "ADDRESS",
+                bounds: "city",
+                /* Вызывается, когда пользователь выбирает одну из подсказок */
+                onSelect: function(suggestion) {
+                  console.log(suggestion);
+                  $('.js-city-form').submit();
+                }
+            });
+
+          });
+        </script>
+
         <div class="city-popup--cities-list js-cities-list">
-          <div class="item js-apply-city">Москва</div>
-          <div class="item js-apply-city">Санкт-Петербург</div>
-          <div class="item js-apply-city">Екатеринбург</div>
-          <div class="item js-apply-city">Казань</div>
-          <div class="item js-apply-city">Краснодар</div>
-          <div class="item js-apply-city">Красноярск</div>
-          <div class="item js-apply-city">Нижний Новгород</div>
-          <div class="item js-apply-city">Новосибирск</div>
-          <div class="item js-apply-city">Пермь</div>
-          <div class="item js-apply-city">Ростов-на-Дону</div>
-          <div class="item js-apply-city">Уфа</div>
-          <div class="item js-apply-city">Челябинск</div>
+          <?php foreach(Yii::app()->location->getPopularCityList() as $item) {?>
+            <div class="item js-apply-city"><?php echo $item->getCity();?></div>
+          <?php }?>
         </div>
       </div>
-      */?>
     </div>
 
     <?php $this->renderPartial('/_menu', $_data_);?>

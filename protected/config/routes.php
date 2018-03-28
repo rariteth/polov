@@ -137,6 +137,9 @@ return array(
   // actions
   'actionOne' => array('action/one', 'pattern' => 'actions/<url:[\w\-]+>'),
 
+  'locationSetByAddress' => ['location/setByAddress', 'pattern' => 'location/address'],
+  'locationConfirmed' => ['location/confirm', 'pattern' => 'location/confirm'],
+
   // link
   'linkIndex' => array('link/index', 'pattern' => 'resources/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'linkSection' => array('link/section', 'pattern' => 'resources/<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),

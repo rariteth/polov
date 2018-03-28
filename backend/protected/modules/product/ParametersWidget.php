@@ -241,7 +241,7 @@ class ParametersWidget extends CWidget
 
         var highlight = function(parent) {
           parent.children(unitSelector).removeClass('highlightedElement');
-          parent.find(unitSelectedSelector).parent().addClass('highlightedElement');
+          parent.find(unitSelectedSelector).closest(unitSelector).addClass('highlightedElement');
         };
 
         $(parentBlockSelector).on('click', unitSelector, function(e) {

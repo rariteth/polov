@@ -205,3 +205,13 @@
 .filetree li.disabled-all a {
   color: #888888!important;
 }
+
+.table tr.group td {
+  font-weight: bolder;
+  background-color: #DBE2E8!important;
+}
+
+.table tr.group td a:not(.btn),
+.table tr.group td i {
+  color: #666666 !important;
+}

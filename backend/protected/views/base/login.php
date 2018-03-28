@@ -21,11 +21,11 @@
       ]);?>
 
       <div class="form-group">
-        <?php echo $form->textFieldRow($model, 'username', array('class' => 'form-control')); ?>
+        <?php echo $form->textFieldRow($model, 'username', array('class' => 'form-control', 'errorOptions' => ['class' => 'text-red'])); ?>
       </div>
 
       <div class="form-group has-feedback">
-        <?php echo $form->passwordFieldRow($model, 'password', array('class' => 'form-control')); ?>
+        <?php echo $form->passwordFieldRow($model, 'password', array('class' => 'form-control', 'errorOptions' => ['class' => 'text-red'])); ?>
         <span class="glyphicon glyphicon-lock form-control-feedback"></span>
       </div>
 

@@ -20,7 +20,7 @@
   </ol>
 </div>
 
-<?php /*if( !Yii::app()->user->isGuest ) { ?>
+<?php /* ?>
 <div class="alert alert-warning alert-dismissible">
   <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
   <h4><i class="icon fa fa-warning"></i> Alert!</h4>
@@ -30,8 +30,7 @@
 <div class="flash" id="flash-message">
   <?php $this->widget('bootstrap.widgets.TbAlert'); ?>
 </div>
-<?php } */?>
-
+<?php */ ?>
 
 <section class="content">
   <?php echo $content; ?>

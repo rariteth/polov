@@ -328,7 +328,7 @@ class TbActiveForm extends CActiveForm
 			$htmlOptions['value'] = $value;
 			$htmlOptions['id'] = $baseID.'_'.$id++;
 			$option = CHtml::$method($name, $checked, $htmlOptions);
-			$label = CHtml::label($label, $htmlOptions['id'], $labelOptions);
+			$labelField = CHtml::label($label, $htmlOptions['id'], $labelOptions);
 			$items[] = strtr($template, array(
 				'{labelCssClass}' => $labelCssClass,
 				'{input}' => $option,

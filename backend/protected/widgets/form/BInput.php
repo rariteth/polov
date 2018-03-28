@@ -16,6 +16,8 @@ abstract class BInput extends TbInput
 
   public $popupHintText;
 
+  public $errorOptions = ['class' => 'text-red'];
+
   public function run()
   {
     switch ($this->type)

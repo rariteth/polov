@@ -47,7 +47,7 @@
       </div>
 
 
-      <a class="header--city js-header-city" href="#city-popup"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
+      <a class="header--city js-header-city" style="cursor: pointer"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
 
       <div class="city-confirm-popup" id="city-confirm-popup">
         <div class="city-confirm-popup--text">

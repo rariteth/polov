@@ -30,6 +30,7 @@ $(function() {
   const $cities_list = $('.js-cities-list');
   const $selected_city = $('.js-apply-city');
   const $city_form = $('.js-city-form');
+  const $delivery_city = $('.js-change-delivery-city');
 
   if (!saved_city) {
     const $geolocation_popup = $('#city-confirm-popup');
@@ -41,9 +42,11 @@ $(function() {
     $geolocation_popup.fadeIn();
 
     $geolocation_popup.find('.js-save-city').click(function() {
-      $.post('location/confirm/', {}, function(data) {
+
+      confirmCity(function(data) {
         localStorage.setItem(STORAGE_KEY, $anchor.text());
       });
+
       $geolocation_popup.fadeOut();
     });
 
@@ -55,24 +58,31 @@ $(function() {
 
   $selected_city.on('click', function(e) {
     e.preventDefault();
-
-    $.post('location/address/', {'address' : $(this).text()}, function(data) {
-        location.reload();
-    });
-
+    selectCityByAddress($(this).text());
   });
 
   $city_form.on('submit', function(e) {
     e.preventDefault();
-
-    $.post('location/address/', {'address' : $('#address').val()}, function(data) {
-      location.reload();
-    });
+    selectCityByAddress($('#address').val());
   });
 
-  $anchor.click(function() {
+  $anchor.click(function(e) {
     showCityPopup();
   });
+
+  $delivery_city.click(function(e) {
+    showCityPopup();
+  });
+
+  function selectCityByAddress(address) {
+    $.post('location/address/', {'address' : address}, function(data) {
+      location.reload();
+    });
+  }
+
+  function confirmCity(callback) {
+    $.post('location/confirm/', {}, callback);
+  }
 
   function showCityPopup() {
     $.overlayLoader(true, {

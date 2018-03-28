@@ -44,19 +44,24 @@ class OnFlyWidget extends CWidget
   public function run()
   {
     $htmlOptions = CMap::mergeArray($this->htmlOptions, array(
-      'data-onflyedit' => implode('-', array($this->attribute, is_array($this->primaryKey) ? implode('-', $this->primaryKey) : $this->primaryKey)),
+      'data-onflyedit' => implode('-', array($this->attribute, $this->primaryKey)),
       'data-ajax-url' => $this->ajaxUrl,
     ));
 
     switch($this->type)
     {
       case self::TYPE_INPUT;
-        $htmlOptions['class'] = 'onfly-edit';
-        $html = CHtml::tag('span', $htmlOptions, $this->value);
+        $htmlOptions['class'] = 'onfly-edit disabled';
+        $htmlOptions['value'] = $this->value;
+
+        $html = '';
+        $html .= CHtml::tag('span', $htmlOptions, $this->value);
+        $html .= '<div class="tools pull-right"><i class="fa fa-edit text-gray"></i></div>';
+        $html .= '</div>';
       break;
 
       case self::TYPE_DROPDOWN;
-        $htmlOptions['class'] = 'onfly-edit-dropdown';
+        $htmlOptions['class'] = 'onfly-edit-dropdown form-control input-sm';
         $htmlOptions['style'] = 'margin-bottom: 0px; width: auto;';
 
         $html = CHtml::dropDownList('', $this->value, $this->items, $htmlOptions);

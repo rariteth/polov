@@ -43,6 +43,7 @@ class DependedInputWidget extends CWidget
                                    $this->attribute,
                                    array('' => 'Не задано') + $listData,
                                    array(
+                                     'class' => 'form-control',
                                      'ajax' => array(
                                        'type'   => 'POST',
                                        'dataType' => 'json',

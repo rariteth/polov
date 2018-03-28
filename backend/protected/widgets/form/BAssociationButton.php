@@ -51,7 +51,7 @@ class BAssociationButton extends CWidget
       'encodeLabel' => false,
       'bindHandlerByClass' => 'js-'.str_replace('_', '-',Utils::toSnakeCase($this->name)).'-association',
       'htmlOptions' => array(
-        'class' => 'btn-assign'.($this->count ? " active" : ""),
+        'class' => 'btn btn-flat fa fa-magnet btn-assign'.($this->count ? " btn-primary is-active" : " btn-default"),
         'href' => '#'.($this->count ? $this->count : ''),
         'rel' => 'tooltip',
         'data-original-title' => 'Привязка',

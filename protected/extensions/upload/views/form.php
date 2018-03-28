@@ -15,8 +15,8 @@
   <div class="row-fluid fileupload-buttonbar">
     <div class="col-lg-7">
       <!-- The fileinput-button span is used to style the file input field as button -->
-      <span class="btn btn-success fileinput-button">
-          <i class="glyphicon glyphicon-plus"></i>
+      <span class="btn btn-success btn-flat fileinput-button">
+          <i class="fa fa-plus"></i>
           <span>Добавить файл<?php echo $this->multiple ? "ы" : ""?>...</span>
         <?php
         if ($this->hasModel()) :
@@ -28,15 +28,19 @@
       </span>
 
       <?php if( $this->multiple ) { ?>
-        <button type="submit" class="btn btn-success start">
+        <button type="submit" class="btn btn-primary btn-flat start">
+          <i class="fa fa-upload"></i>
           <span>Начать загрузку</span>
         </button>
-        <button type="reset" class="btn btn-warning cancel">
+        <button type="reset" class="btn btn-danger btn-flat cancel">
+          <i class="fa fa-remove"></i>
           <span>Отменить</span>
         </button>
-        <button type="button" class="btn btn-danger delete">
+        <?php /* ?>
+        <button type="button" class="btn btn-danger btn-flat delete">
           <span>Удалить</span>
         </button>
+        <?php */ ?>
       <?php } ?>
       <!-- The global file processing state -->
       <span class="fileupload-process"></span>

@@ -92,8 +92,11 @@ class BApplication extends CWebApplication
   protected function init()
   {
     $this->setModules($this->findModules(Yii::getPathOfAlias('backend')));
-
     $this->params->project = preg_replace("/^www./", '', Yii::app()->request->serverName);
+
+    $clientScript = Yii::app()->getClientScript();
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/vendor/AdminLTE/bower_components/bootstrap/dist/js/bootstrap.min.js', SClientScript::POS_HEAD);
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/vendor/AdminLTE/dist/js/adminlte.min.js', SClientScript::POS_HEAD);
 
     parent::init();
   }

@@ -8,17 +8,28 @@
  */
 Yii::import('bootstrap.widgets.TbButtonColumn');
 
-/**
- * Class BButtonColumn
- */
 class BButtonColumn extends TbButtonColumn
 {
   public $template = '{update} {delete}';
+
+  public $buttons = array(
+    'update' => array(
+      'options' => array('class' => 'update btn btn-primary btn-flat fa fa-pencil'),
+    ),
+    'delete' => array(
+      'options' => array('class' => 'update btn btn-primary btn-flat fa fa-remove'),
+    ),
+  );
 
   public $header = 'Действия';
 
   public function renderFilterCell()
   {
     return;
+  }
+
+  public function isFilterEmpty()
+  {
+    return true;
   }
 }

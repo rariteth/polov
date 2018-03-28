@@ -355,7 +355,7 @@ class BActiveForm extends TbActiveForm
   public function renderRequire()
   {
     ob_start();
-    echo CHtml::tag('p', array('class' => 'alert alert-info'));
+    echo CHtml::tag('p', array('class' => 'alert bg-light-blue'));
     echo 'Поля, отмеченные знаком ';
     echo CHtml::tag('span', array('class' => 'required')).'*'.CHtml::closeTag('span');
     echo ', обязательны к заполнению.';

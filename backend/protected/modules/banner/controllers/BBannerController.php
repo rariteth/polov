@@ -12,7 +12,7 @@ class BBannerController extends BController
 
   public $modelClass = 'BBanner';
 
-  public $position = 10;
+  public $position = 40;
 
   protected function getModelsAllowedForSave()
   {

@@ -1,0 +1,207 @@
+.center {
+  text-align: center;
+}
+
+.filter-container [class^="col-"] > :not(label),
+.filter-container .btn {
+  margin-top: 25px;
+}
+
+.filter-container [class^="col-"] > label + * {
+  margin-top: 0;
+}
+
+.btn-assign.is-active {
+  position: relative;
+}
+
+.btn-assign.is-active span {
+  display: inline-block;
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  padding: 0 2px;
+  font-size: 10px;
+  background: #4883be;
+  line-height: 12px;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.form-horizontal .navbar {
+  min-height: 0;
+}
+
+.extender-container {
+  display: inline-block;
+  white-space: nowrap;
+  margin-top: 5px;
+}
+
+.extender-translit-result {
+  margin-left: 10px;
+}
+
+.form-control {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 800px;
+  margin-right: 10px;
+}
+
+.detail-view > tbody > tr > th {
+  text-align: right;
+  padding-top: 1em;
+}
+
+.table th.toggle-column,
+.table th.button-column,
+.table td.toggle-column,
+.table td.button-column {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.table .table {
+  margin-bottom: 10px;
+}
+
+.detail-view .multi-list ul {
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.multi-list-header-col {
+  font-weight: bold;
+  display: inline-block;
+  margin-top: .5em;
+}
+
+.detail-view .multi-list ul li {
+  margin-bottom: 5px;
+}
+
+.detail-view .multi-list ul li a.delete {
+  margin-top: 2px;
+  vertical-align: top;
+  margin-left: 15px;
+}
+
+.detail-view thead th,
+.detail-view table th {
+  width: auto;
+}
+
+.detail-view th,
+.group-view th:first-child,
+.group-view td:first-child {
+  width: 12%;
+  min-width: 120px;
+}
+
+.overlay-white {
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: #fff;
+  background: rgba(255,255,255,0.7);
+}
+
+.img-resize-popup {
+  position: fixed;
+  z-index: 2001;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  text-align: center;
+}
+
+.img-resize-inner {
+  display: inline-block;
+  vertical-align:middle;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.img-resize-inner img {
+  margin-bottom: 20px;
+}
+
+.img-resize-popup:before {
+  content: '';
+  margin-right: -0.25em;
+  display: inline-block;
+  vertical-align: middle;
+  height: 100%;
+  width: 0px;
+}
+
+#treeview-actions {
+  display: none;
+  position: absolute;
+  z-index: 1032;
+  top: 100%;
+  left: 100%;
+  padding-left: 5px;
+  margin-top: -3px;
+}
+
+.filetree {
+  padding: 10px;
+}
+
+.filetree ul {
+  background: transparent;
+}
+
+.filetree li {
+  line-height: 14px;
+}
+
+.filetree li.folder > a,
+.filetree li.file > a {
+  display: inline-block;
+  padding: 0 0 1px 21px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+.filetree li.folder.expandable > a {
+  background-image: url('data:image/gif;base64,R0lGODlhEAAOANUAAP//////uv//mf//nP/4k//vieTk5P/kf//bdf/Ub8bGxsHBwdu3cdu3Ure3t7a2tqampsyZNMuYM8mWMceUL8WSLcKPKsCNKL2KJbqHIreEH7WCHbOBG7B+GKx6FKt5E6h2EKd1D6VzDaNxC6BuCJ5sBpxqBJpoAplnAf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEHACkALAAAAAAQAA4AAAZ6wJQwQpxMhMhkKgJoBgIWg3LIaFitDExGo+F0hJKmeCz2KFITwWDNbg9CjhRFQK/b6aNHqiIg+P+AAiR6FgIFh4iJAiV6FwIHkJGSAiZ6GAIImZqbAid6GQIJoqOkAihxKRsbHR0fICIiJCQmKBALSAsPuru8t1O/SEEAOw==');
+}
+
+.filetree li.folder > a {
+  background-image: url('data:image/gif;base64,R0lGODlhEAAOANUAAP////r7/P//pf//mf//nP/4k//viffwif/rhOTk5P/kf/Dkev/bdf/XhP3VcMbGxsHBweLBUNq/bLe3t7a2tte4QOKzQ6amps+iJsmgIcyZNMuYM8aaGsaaGcmWMcKPKr2KJbqHIreEH7OBG7B+GKx6FKd1D6VzDaNxC6JwCqBuCJ5sBpxqBJpoAplnAf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEHAC8ALAAAAAAQAA4AAAZ9wJdQQ/R4hMjkSwNoBgKfhHIIIFitAFBIJBqRhJvq9dpslh4vD6DAbrsJpklnTq/PIwgUpTMY+yUdDSp7AwNubQQHHQ4rFC98BpGSkQIZFiyOfAMKnJ0KAhUYLY6PAwynqKcLHC4TQh0nsbIpKSsrLRcQSBAUvb6/ulPCSEEAOw==');
+}
+
+.filetree li.file > a {
+  background-image: url('data:image/gif;base64,R0lGODlhEAAOANUAAP////7+/v39/fz9//v7+/j7//b6//P5//f39+32//T09en1/+Tx/+Hw/9vt/9Hp/9vn99jl9snk/9nh7cPh/8Df/7rd/87T/8bGxsDA/8HBwZS/8re3t5K877a2tpG46o+z5Yyu35Oq0oqo2Yep3JCjy4eh0lWn7YSbyoGVw3+OvH2JtnqDsHSAsnN+sHJ8rm96rHV4o213qGt0pWlwomdtnmVqml5hkP///wAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEHADgALAAAAAAQAA4AAAZ/QNyGRCySWrikEtcBAAgEhGLSEi2Tn4DTWYC0TqUrSEAWFAqRlhqzDHELifgl4+IsR4NBPO7ov+xKJgYGcQ0NfQ8wgEkoB4WHDg8PMos4KQsLhogSEjOVKpmQD5wUNJUrDAyIoxQUNZUsoqMSFRY2lTG5urs3GlcaHsHCwb5KQQA7');
+}
+
+.filetree li.current > a {
+  font-weight: bolder;
+}
+
+.filetree li#node_1 > a {
+  text-decoration: none;
+  cursor: default;
+  color: #000000 !important;
+}
+
+.filetree * {
+  color: #162B3F!important;
+}
+
+.filetree li.disabled > a,
+.filetree li.disabled-all a {
+  color: #888888!important;
+}

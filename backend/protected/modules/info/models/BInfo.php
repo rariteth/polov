@@ -78,13 +78,13 @@ class BInfo extends BAbstractMenuEntry
   public function getTreeActions()
   {
     return array(
-      'add'      => array('title' => 'Добавить', 'url' => array('create' => array('parent' => '$data["id"]'))),
-      'visible'  => array('title' => 'Видимость', 'class' => 'view'),
-      'siblings' => 'Соседи',
-      'children' => 'Потомки',
-      'menu'     => 'В меню',
-      'sitemap'  => 'На карте сайта',
-      'delete'   => array('title' => 'Удалить', 'url' => array('delete' => array('id' => '$data["id"]'))),
+      'add'      => array('title' => 'Добавить', 'url' => array('create' => array('parent' => '$data["id"]')), 'class' => 'fa fa-plus'),
+      'visible'  => array('title' => 'Видимость', 'class' => 'fa fa-eye'),
+      'siblings' => array('title' => 'Соседи', 'class' => 'fa fa-ellipsis-h'),
+      'children' => array('title' => 'Потомки', 'class' => 'fa fa-cubes'),
+      'menu'     => array('title' => 'В меню', 'class' => 'fa fa-navicon'),
+      'sitemap'  => array('title' => 'На карте сайта', 'class' => 'fa fa-sitemap'),
+      'delete'   => array('title' => 'Удалить', 'url' => array('delete' => array('id' => '$data["id"]')), 'class' => 'fa fa-remove'),
     );
   }
 

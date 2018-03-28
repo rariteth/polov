@@ -71,10 +71,6 @@ abstract class BInput extends TbInput
         $this->content();
         break;
 
-      case 'checkboxTree':
-        $this->checkboxTree();
-        break;
-
       default:
         parent::run();
     }
@@ -87,6 +83,11 @@ abstract class BInput extends TbInput
 
     if( $this->hasModel() && !empty($this->attribute) && empty($this->htmlOptions['popupHint']) )
       $this->popupHintText = $this->model->getPopupHint($this->attribute);
+
+    if (isset($this->htmlOptions['class']))
+      $this->htmlOptions['class'] .= ' form-control';
+    else
+      $this->htmlOptions['class'] = 'form-control';
 
     parent::processHtmlOptions();
 

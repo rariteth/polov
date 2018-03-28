@@ -38,8 +38,8 @@ abstract class ImageGrid extends BGridView
       'header' => 'Изоб.',
       'class' => 'EImageColumn',
       'imagePathExpression' => '!empty($data["thmb"]) ? $data["thmb"] : $data["path"]',
-      'htmlOptions' => array('class' => 'center image-column', 'style' => 'width:6.5%'),
-      'style' => 'max-width: 20px; cursor: pointer',
+      'htmlOptions' => array('class' => 'center image-column', 'style' => 'width: 1%'),
+      'style' => 'max-width: 40px; cursor: pointer',
     );
   }
 

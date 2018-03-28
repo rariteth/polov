@@ -67,7 +67,7 @@ var assigner = {
     {
       options.buttons.push({
         'text': 'Выбрать',
-        'cssClass': 'btn btn-primary popup_add',
+        'cssClass': 'btn btn-primary btn-flat popup_add',
         'onClick': function(e) {
           e.preventDefault();
           if( options.selectButtonClickHandler ) {
@@ -79,7 +79,7 @@ var assigner = {
       });
       options.buttons.push({
           'text': '<span>Выделить все</span><span>Снять выделение</span>',
-          'cssClass': 'btn btn-info popup_select',
+          'cssClass': 'btn btn-primary btn-flat popup_select',
           'onClick': function(e, element) {
             e.preventDefault();
             var checkboxes = $('iframe').contents().find('input[type=checkbox].select');
@@ -98,7 +98,7 @@ var assigner = {
 
     options.buttons.push({
       'text': 'Закрыть',
-      'cssClass': 'btn btn-danger popup_close',
+      'cssClass': 'btn btn-danger btn-flat popup_close',
       'onClick': function(e) {
         e.preventDefault();
       },
@@ -269,7 +269,7 @@ var assigner = {
   _createButton: function(button, index, prefix, parentId) {
     var cssClass = button.cssClass !== undefined ? button.cssClass : '';
     var id = 'assigner' + prefix + '_'+ index;
-    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
+    var html = '<div class="col-xs-12"><a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a></div>';
     $('#' + parentId).append(html);
 
     return id;

@@ -69,12 +69,13 @@ class BInputHorizontal extends BInput
    */
   protected function checkBox()
   {
-    $this->label = CHtml::activeLabelEx($this->model, $this->attribute, array('class' => 'checkbox'));
+    $this->htmlOptions['class'] = '';
+    $this->label = CHtml::activeLabelEx($this->model, $this->attribute);
     echo $this->getLabel();
-    echo '<td>';
+    echo '<td><span class="checkbox"><label>';
     echo $this->form->checkBox($this->model, $this->attribute, $this->htmlOptions).PHP_EOL;
     echo $this->getError().$this->getHint();
-    echo '</td>';
+    echo '</label></span></td>';
   }
 
   /**

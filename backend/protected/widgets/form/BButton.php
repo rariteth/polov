@@ -17,6 +17,8 @@ class BButton extends TbButton
    */
   public $popupDepended = false;
 
+  public $htmlOptions = ['class' => 'btn btn-primary btn-flat'];
+
   public function run()
   {
     if( $this->popupDepended === false || !Yii::app()->controller->popup )

@@ -66,7 +66,7 @@ class RelatedItemsWidget extends CWidget
   {
     echo CHtml::openTag('th', array('class' => 'multi-list'));
     echo CHtml::tag('label', array(), !empty($this->label) ? $this->label : $this->model->getAttributeLabel($this->relation));
-    echo CHtml::tag('div', array(), CHtml::tag('span', array('class' => 'btn btn-info action', 'id' => 'add-item-btn-'.$this->relation), 'Добавить'));
+    echo CHtml::tag('div', array(), CHtml::tag('span', array('class' => 'btn btn-primary btn-flat action', 'id' => 'add-item-btn-'.$this->relation), 'Добавить'));
     echo CHtml::closeTag('th');
   }
 
@@ -78,10 +78,10 @@ class RelatedItemsWidget extends CWidget
     $this->renderHeader($element);
 
     echo CHtml::openTag('ul', array('class' => 'multi-list-items'));
-    $this->renderElement($element, array('id' => 'template', 'style' => 'display: none;'));
+    $this->renderElement($element, array('id' => 'template', 'style' => 'display: none;', 'class' => 'row no-gutters'));
 
     foreach($this->model->{$this->relation} as $element)
-      $this->renderElement($element);
+      $this->renderElement($element, array('class' => 'row no-gutters'));
 
     echo CHtml::closeTag('ul');
     echo CHtml::closeTag('td');
@@ -92,7 +92,7 @@ class RelatedItemsWidget extends CWidget
    */
   protected function renderHeader($element)
   {
-    echo CHtml::openTag('ul', array('class' => 'multi-list-header clearfix'));
+    echo CHtml::openTag('ul', array('class' => 'multi-list-header row no-gutters'));
     foreach($this->attributes as $key => $attributeOptions)
     {
       if( is_null($attributeOptions) )
@@ -100,7 +100,7 @@ class RelatedItemsWidget extends CWidget
 
       $name = is_array($attributeOptions) ? $key : $attributeOptions;
       $label = Arr::cut($attributeOptions, 'label', $element->getAttributeLabel($name));
-      echo CHtml::tag('li', array('class' => 'multi-list-header-col'), $label, false);
+      echo CHtml::tag('li', array('class' => 'multi-list-header-col col-md-3'), $label, false);
       echo '&nbsp;';
     }
 
@@ -129,7 +129,7 @@ class RelatedItemsWidget extends CWidget
       $tag = Arr::get($attributeOptions, 'tag', 'input');
       $type = Arr::get($attributeOptions, 'type', 'text');
 
-      $options = Arr::get($attributeOptions, 'htmlOptions', array('class' => 'span4'));
+      $options = Arr::get($attributeOptions, 'htmlOptions', array('class' => 'col-md-4'));
 
       if( isset($attributeOptions['class']) )
         $options['class'] = $attributeOptions['class'];
@@ -137,6 +137,7 @@ class RelatedItemsWidget extends CWidget
       $options['name'] = "{$this->className}[{$id}][{$attribute}]";
       $options['value'] = $element->$attribute;
 
+      echo CHtml::openTag('span', array('class' => 'col-md-3'));
       if( is_string($tag) )
       {
         switch($tag)
@@ -212,6 +213,7 @@ class RelatedItemsWidget extends CWidget
         call_user_func_array($tag, array($element, $options));
       }
 
+      echo CHtml::closeTag('span');
       echo '&nbsp;';
     }
 
@@ -229,7 +231,7 @@ class RelatedItemsWidget extends CWidget
         'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
         'error' => 'function(){alert("Невозможно удалить элемент!")}'),
       array(
-        'class' => 'btn btn-alone delete',
+       'class' => 'btn btn-primary btn-flat fa fa-remove',
         'rel' => 'tooltip',
         'data-original-title' => 'Удалить элемент'
       )

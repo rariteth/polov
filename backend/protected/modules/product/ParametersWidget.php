@@ -58,15 +58,22 @@ class ParametersWidget extends CWidget
     if( !$this->isAvailable() )
       return;
 
-    echo CHtml::openTag('div', array('class' => 'group-view', 'id' => 'product-parameters'));
+    echo CHtml::openTag('div', array('class' => 'group-view box box-primary', 'id' => 'product-parameters'));
+    echo CHtml::openTag('div', array('class' => 'box-header'));
+
+    echo '<i class="fa fa-list-alt"></i><h3 class="box-title">Параметры</h3>';
+    echo '<div class="box-tools pull-right"><button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button></div>';
+    echo CHtml::closeTag('div');
+
+    echo CHtml::openTag('div', array('class' => 'box-body filter-container'));
     $this->renderTable();
+    echo CHtml::closeTag('div');
     echo CHtml::closeTag('div');
   }
 
   private function renderTable()
   {
     echo '<table class="items table table-striped table-bordered param-table">';
-    echo '<thead><tr><th>Параметры</th><th>Значения</th></tr></thead>';
     echo '<tbody>';
     $this->renderBody();
     echo '</tbody>';
@@ -79,7 +86,7 @@ class ParametersWidget extends CWidget
     {
       if( $parameter->isGroup() )
       {
-        echo '<tr class="group"><td colspan="2">'.$parameter->name.'</td></tr>';
+        echo '<tr><th colspan="2"><h4 class="text-light-blue">'.$parameter->name.'<h4></th></tr>';
       }
       else
       {
@@ -123,19 +130,27 @@ class ParametersWidget extends CWidget
     {
       case 'text':
       case 'slider':
-        echo CHtml::activeTextField($param, "[$param->id]value");
+        echo CHtml::tag('div', array(), false, false);
+        echo CHtml::activeTextField($param, "[$param->id]value", array('class' => 'form-control'));
+        echo CHtml::closeTag('div');
       break;
 
       case 'checkbox':
-        $this->renderCheckboxList($param);
+        echo CHtml::tag('div', array(), false, false);
+        echo $this->form->checkBoxList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="col-md-3 {labelCssClass}"><label>{input}{label}</label></span>'));
+        echo CHtml::closeTag('div');
       break;
 
       case 'select':
-        echo $this->form->dropDownList($param, "[$param->id]value", array('' => 'Не задано') + CHtml::listData($param->variants, 'id', 'name'));
+        echo CHtml::tag('div', array(), false, false);
+        echo $this->form->dropDownList($param, "[$param->id]value", array('' => 'Не задано') + CHtml::listData($param->variants, 'id', 'name'), array('class' => 'form-control'));
+        echo CHtml::closeTag('div');
       break;
 
       case 'radio':
-        $this->renderRadioList($param);
+        echo CHtml::tag('div', array(), false, false);
+        echo $this->form->radioButtonList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="col-md-3 {labelCssClass}"><label>{input}{label}</label></span>'));
+        echo CHtml::closeTag('div');
       break;
     }
   }

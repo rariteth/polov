@@ -6,7 +6,6 @@
 Yii::app()->breadcrumbs->show();
 
 $this->widget('BGridView', array(
-  'template' => "{summary}\n{items}\n{pagesize}\n{pager}\n{scripts}",
   'filter' => $model,
   'dataProvider' => $model->search(),
   'columns' => array(
@@ -40,7 +39,7 @@ $this->widget('BGridView', array(
     array(
       'name' => 'always_free_delivery',
       'class' => 'JToggleColumn',
-      'filter' => CHtml::listData($model->yesNoList(), 'id', 'name'),
+      'filter' => false,
       'header' => 'Всегда беспл. доставка',
     ),
     array('name' => 'visible', 'class' => 'JToggleColumn', 'filter' => CHtml::listData($model->yesNoList(), 'id', 'name')),

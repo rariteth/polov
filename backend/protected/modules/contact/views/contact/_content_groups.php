@@ -20,14 +20,14 @@
       <td class="field-add-cell" data-group="<?=$group->id?>">
 
         <!-- GROUP FIELDS -->
-        <ul style="list-style:none;margin:0;cursor:pointer" class="sortable">
+        <ul style="list-style:none;margin:0;padding:0;cursor:pointer" class="sortable">
           <?php if( !empty($group->contactFields) ):?>
             <?php foreach( $group->contactFields as $field ):?>
               <li style="margin-bottom:5px" data-fid="<?=$field->id?>" data-position="<?=$field->position?>">
-                <i class="icon-move"></i>
-                <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('style' => 'width: 250px;'))?>
-                <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('style' => 'width: 500px;'))?>
-                <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete"></a>
+            <i class="icon-move fa fa-arrows"></i>
+            <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
+            <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 500px;'))?>
+            <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete btn-flat btn-primary fa fa-remove"></a>
               </li>
             <?php endforeach;?>
           <?php endif;?>

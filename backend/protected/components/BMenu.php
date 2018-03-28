@@ -15,10 +15,10 @@ Yii::import('backend.modules.brac.models');
 class BMenu extends CComponent
 {
   public $groupNames = array(
-    'content'  => 'Контент',
-    'seo'      => 'SEO',
-    'settings' => 'Настройки',
-    'help'     => 'Помощь',
+    'content'  => ['label' => '<i class="fa fa-edit"></i> Контент', 'position' => 10],
+    'seo'      => ['label' => '<i class="fa fa-space-shuttle"></i> SEO', 'position' => 20],
+    'settings' => ['label' => '<i class="fa fa-gears"></i> Настройки', 'position' => 30],
+    'help'     => ['label' => '<i class="fa fa-question"></i> Помощь', 'position' => 40],
   );
 
   private $groups = array();
@@ -42,6 +42,19 @@ class BMenu extends CComponent
    */
   private $currentGroup;
 
+  private $icons = [
+    'form' => 'fa-edit',
+    'product' => 'fa-th',
+    'banner' => 'fa-file-image-o',
+    'order' => 'fa-credit-card',
+    'contact' => 'fa-map-pin',
+    'news' => 'fa-newspaper-o',
+    'user' => 'fa-user',
+    'textblock' => 'fa-file-text-o',
+    'gallery' => 'fa-camera',
+    'info' => 'fa-folder-open-o',
+  ];
+
   public function init()
   {
     $this->controller = Yii::app()->controller;
@@ -51,7 +64,6 @@ class BMenu extends CComponent
       $this->currentGroup = $this->currentModule->group;
 
     $this->buildStructure(Yii::app()->getModules());
-
     $this->sort();
   }
 
@@ -152,7 +164,7 @@ class BMenu extends CComponent
         }
       }
 
-      if( $module->getModules() )
+      if( $modules = $module->getModules() )
       {
         $this->buildStructure($module->getModules(), $module);
       }
@@ -213,13 +225,15 @@ class BMenu extends CComponent
         return false;
 
       $controllerId = $module->getControllerId($controllerClass);
+      $groupName = Arr::get($this->groupNames, $module->group, []);
 
       $this->groups[$module->group] = array(
-        'label' => Arr::get($this->groupNames, $module->group, $module->group),
+        'label' => $groupName['label'],
+        'position' => $groupName['position'],
         'url' => $module->createUrl($controllerId),
         'route' => implode('/', array($module->getName(),  $controllerId)),
         'active' => $this->currentGroup == $module->group,
-        'itemOptions' => array('class' => $module->group)
+        'itemOptions' => array('class' => 'group-'.$module->group)
       );
     }
 
@@ -245,7 +259,8 @@ class BMenu extends CComponent
       'active' => $this->isModuleActive($module),
       'itemOptions' => array('class' => $module->id),
       'position' => $module->position,
-      'module' => $module
+      'module' => $module,
+      'icon' => isset($this->icons[$module->id]) ? $this->icons[$module->id] : 'fa-book',
     );
   }
 
@@ -277,6 +292,7 @@ class BMenu extends CComponent
             {
               $this->modules[$module->group][$key] = $menuItem;
               $this->modules[$module->group][$key]['url'] = $module->createUrl($controllerId);
+              $this->modules[$module->group][$key]['active'] = false;
             }
 
             $this->modules[$module->group][$key]['menu'][$controllerId] = $controllerName;
@@ -292,9 +308,10 @@ class BMenu extends CComponent
   }
 
   /**
+   * @param string $moduleId
    * @param BModule $module
    *
-   * @return array
+   * @return array()
    */
   private function createSubmodulesMenu($module)
   {
@@ -364,6 +381,9 @@ class BMenu extends CComponent
 
   private function sortGroups()
   {
+    uasort($this->groups, function($a, $b) {
+      return $a['position'] > $b['position'];
+    });
   }
 
   private function sortModules()

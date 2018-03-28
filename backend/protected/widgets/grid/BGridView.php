@@ -12,11 +12,24 @@ class BGridView extends TbGridView
 {
   const FILTER_POS_SEPARATE = 'separate';
 
-  public $type = 'striped bordered';
-
   public $enableHistory = true;
 
-  public $template = "{filters}\n{buttons}\n{summary}\n{items}\n{pagesize}\n{pager}\n{buttons}\n{scripts}";
+  public $template = "<div class='box box-default filters'>{filters}</div>
+                      <div class='box box-default'>
+                        <div class='box-body'>
+                          <div class='row'>
+                            <div class='col-sm-5'>{summary}</div>
+                            <div class='col-sm-7'>{buttons}</div>
+                          </div>
+                          <div class='row'>&nbsp;</div>
+                          <div class='row'><div class='col-sm-12'>{items}</div></div>
+                          <div class='row'>
+                            <div class='col-sm-5'>{pagesize}</div>
+                            <div class='col-sm-7'>{pager}</div>
+                          </div>
+                          <div class='row'><div class='col-sm-12'>{buttons}</div></div>
+                        </div>
+                      </div>{scripts}";
 
   public $buttonsTemplate = '//_form_button_create';
 
@@ -26,12 +39,28 @@ class BGridView extends TbGridView
 
   public $ajaxUpdate = 'flash-message';
 
+  public $itemsCssClass = 'table-bordered table-hover items';
+
   public $ajaxUpdateError;
 
   /**
    * @var BActiveDataProvider
    */
   public $dataProvider;
+
+  public $pagerCssClass = 'pull-right grid-pager';
+
+  public $pager = array(
+    'class' => 'CLinkPager',
+    'htmlOptions' => array('class' => 'pagination'),
+    'selectedPageCssClass' => 'active',
+    'firstPageLabel' => false,
+    'lastPageLabel' => false,
+    'prevPageLabel' => '←',
+    'nextPageLabel' => '→',
+    'hiddenPageCssClass' => 'disabled',
+    'header' => '',
+  );
 
   public function init()
   {
@@ -62,17 +91,26 @@ class BGridView extends TbGridView
     }
     else
     {
-      echo "<div class=\"{$this->filterCssClass}\">\n";
+      echo "<div class=\"box-header with-border {$this->filterCssClass}\"><i class=\"fa fa-filter\"></i><h3 class=\"box-title\">Фильтр</h3>";
+        echo "<div class=\"box-tools pull-right\">";
+        echo "<button type=\"button\" class=\"btn btn-box-tool\" data-widget=\"collapse\"><i class=\"fa fa-minus\"></i></button>";
+        echo "</div>";
+      echo "</div>";
+
+      echo '<div class="box-body filter-container">';
       foreach($this->columns as $column)
       {
-        echo '<div class="filter-container">';
         /**
          * @var BDataColumn $column
          */
-        $column->renderFilterCell();
-        echo '</div>';
+        if( !$column->isFilterEmpty() )
+        {
+          echo "<div class=\"col-xs-2\">";
+          $column->renderFilterCell();
+          echo "</div>";
+        }
       }
-      echo "<a href=\"".'?'.(!empty($this->owner->popup) ? 'popup=1' : '')."\" rel=\"tooltip\" class=\"btn btn-clear update\" title=\"Очистить\">Очистить</a>";
+      echo "<a href=\"".'?'.(!empty($this->owner->popup) ? 'popup=1' : '')."\" rel=\"tooltip\" class=\"btn btn-default btn-flat\" title=\"Очистить\">Очистить</a>";
       echo "</div>\n";
     }
   }

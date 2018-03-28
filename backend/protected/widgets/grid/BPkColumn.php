@@ -54,13 +54,18 @@ class BPkColumn extends BDataColumn
       if( $this->popup )
       {
         echo CHtml::label('Привязанные', null);
-        echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => ''));
+        echo CHtml::activeDropDownList($this->grid->filter, 'associated', CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2'));
       }
       else
       {
         parent::renderFilterCell();
       }
     }
+  }
+
+  public function isFilterEmpty()
+  {
+    return !($this->popup && $this->filter !== false);
   }
 
   protected function renderDataCellContent($row, $data)

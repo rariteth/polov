@@ -55,6 +55,43 @@
         </div>
       <?php } ?>
 
+      <?php if (false) { ?>
+        <div class="catalogue--tags">
+          <div class="container">
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
+            <a class="item" href="">Лейки</a>
+            <a class="item" href="">Стремянки алюминиевые</a>
+            <a class="item" href="">Товары для дома</a>
+            <a class="item" href="">Интерьер</a>
+          </div>
+        </div>
+      <?php } ?>
+
       <?php foreach($banners as $banner) {?>
         <?php $banner->render([], ['class' => 'catalogue-page--teaser not-mobile'])?>
         <?php $banner->render([], ['class' => 'catalogue-page--teaser only-mobile'], false, true)?>

@@ -7,14 +7,17 @@
 ?>
 <?php if( isset($filter) ) { ?>
 
+  <button class="mobile-filters-link js-show-mobile-filter"></button>
+
   <aside class="filter">
-    <div class="filter--scroll js-filter-scroll ">
+    <button class="mobile-filters-link js-hide-mobile-filter"></button>
+    <div class="filter--scroll js-filter-scroll">
       <?php $form = $filter->ui()->form()?>
 
       <?php echo $form->begin() ?>
       <?php $form->submitThroughHistory()?>
 
-      <?php $this->renderPartial('filter/_selected_elements', $_data_);?>  
+      <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
 
       <?php $counter = 1;?>
       <?php foreach($filter->elements()->filter()->onlyMultipleItems()->withoutHidden()->getAll() as $element) { ?>

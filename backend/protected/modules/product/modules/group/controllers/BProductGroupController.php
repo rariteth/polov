@@ -10,7 +10,7 @@ class BProductGroupController extends BController
 {
   public $position = 75;
 
-  public $name = 'Витрины товаров';
+  public $name = 'Группы товаров';
 
   public $modelClass = 'BProductGroup';
 }

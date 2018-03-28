@@ -79,7 +79,7 @@
         <div class="product-card--delivery">
           <div class="product-card--delivery-header">
             <div class="product-card--delivery-caption">
-              Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
+              Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city" style="cursor: poi">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
             </div>
           </div>
           <div class="product-card--delivery-content">

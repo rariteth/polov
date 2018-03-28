@@ -37,6 +37,7 @@ class LocationStorage
   {
     $session = Yii::app()->session[self::SESSION_PREFIX];
     $session['confirmed'] = true;
+    Yii::app()->session[self::SESSION_PREFIX] = $session;
   }
 
   public function isConfirmed()

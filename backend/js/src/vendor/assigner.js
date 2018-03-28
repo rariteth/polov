@@ -211,12 +211,12 @@ var assigner = {
     $('#assign-frame').attr('scrolling', 'auto');
     $('#assign-frame').attr('frameborder', '0');
     $('#assign-frame').attr('src', options.iframeUrl);
-    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 26 - 43 - 43) + 'px', 'margin' : '44px 0', 'z-index' : '11'});
+    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 12 * 2 - 54 * 2) + 'px', 'margin' : '54px 0', 'z-index' : '11'});
 
     $('#main-assign').show();
     $('#main-assign').css({
       'width'       : options.width  ? options.width : (szs[0] - 24) + 'px',
-      'height'      : options.height ? options.height: (szs[1] - 24) + 'px',
+      'height'      : options.height ? options.height: (szs[1] - 10 * 2) + 'px',
       'position'    : (ie ? 'absolute' : 'fixed'),
       'text-align'  : 'center',
       'top'         : options.top ? options.top : 10,
@@ -241,7 +241,7 @@ var assigner = {
         if( !options.height )
         {
           $('#main-assign').css('height', (szs[1] - 24) + 'px');
-          $('#assign-frame').css('height', (szs[1] - 26 - 43 - 43) + 'px');
+          $('#assign-frame').css('height', (szs[1] - 10 * 2 - 54 * 2) + 'px');
         }
       }
     });

@@ -41,6 +41,8 @@
         <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб</span>')?></div>
       </div>
 
+      <?php echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product-card--buy-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
+
       <?php if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>
         <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
       <?php }?>

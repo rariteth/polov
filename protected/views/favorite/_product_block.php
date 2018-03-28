@@ -1,0 +1,50 @@
+<?php
+/**
+ * @var FController $this
+ * @var Product $data
+ */
+?>
+
+<div class="product">
+  <div class="product--content">
+    <a class="product--image" href="<?php echo $data->getUrl()?>">
+      <?php if( $image = $data->getImage() ) { ?>
+        <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getName())?>" />
+      <?php } ?>
+    </a>
+    <?php echo $this->favorite->ui->buttonRemove($data, '[x]', ['class' => '']);?>
+    <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
+      <div class="product--availability">нет в наличии</div>
+    <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>
+      <div class="product--availability">под заказ</div>
+    <?php } else { ?>
+      <div class="product--availability">в наличии</div>
+    <?php }?>
+    <div class="product--icons">
+      <?php if( $data->discount ) { ?>
+        <div class="icon icon_discount"></div>
+      <?php } ?>
+      <?php if( $data->spec ) { ?>
+        <div class="icon icon_leader"></div>
+      <?php } ?>
+      <?php if( $data->novelty ) { ?>
+        <div class="icon icon_new"></div>
+      <?php } ?>
+    </div>
+    <div class="product--name">
+      <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>
+    </div>
+    <div class="product--footer">
+      <div class="product--price-group">
+        <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб</span>')?></div>
+        <?php }?>
+        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб</span>')?></div>
+      </div>
+
+      <?php if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>
+        <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+      <?php }?>
+    </div>
+  </div>
+</div>

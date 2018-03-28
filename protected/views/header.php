@@ -64,15 +64,7 @@
         ?>
         <input class="btn" type="submit" value="Найти">
       </form>
-
-      <?php /*
-      <a class="header--favorites" href="">Избранное</a>
-      */ ?>
-
-      <?php /*
-      <a class="header--favorites is-filled" href=""><span class="header--favorites-counter">10</span>Избранное</a>
-      */ ?>
-
+      <?php $this->renderPartial('/_favorite_header', $_data_);?>
       <?php $this->renderPartial('/_basket_header');?>
     </div>
   </div>

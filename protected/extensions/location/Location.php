@@ -100,7 +100,7 @@ class Location extends CApplicationComponent
   private function resolve()
   {
     $currentLocation = null;
-    $currentLocation = $this->getResolverLocation()->resolveByIp('77.253.222.0');
+    $currentLocation = $this->getResolverLocation()->resolveByIp(\Yii::app()->request->userHost);
     if( is_null($currentLocation) )
       $currentLocation = $this->getResolverLocation()->getById($this->defaultLocationId);
 

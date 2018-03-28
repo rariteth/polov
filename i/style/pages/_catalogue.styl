@@ -638,6 +638,24 @@
   }
 }
 
+.catalogue--tags {
+  .item {
+    font-size: 1.2rem;
+    line-height: 1.75;
+    color: $gray;
+    margin-right: 15px;
+    text-decoration: none;
+
+    &:hover {
+      color: $black;
+    }
+  }
+
+  @media $mobile {
+    display: none;
+  }
+}
+
 .mobile-filters-link {
   @extend .btn;
   background: transparent;

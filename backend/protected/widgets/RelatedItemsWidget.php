@@ -129,10 +129,10 @@ class RelatedItemsWidget extends CWidget
       $tag = Arr::get($attributeOptions, 'tag', 'input');
       $type = Arr::get($attributeOptions, 'type', 'text');
 
-      $options = Arr::get($attributeOptions, 'htmlOptions', array('class' => 'col-md-4'));
+      $options = Arr::get($attributeOptions, 'htmlOptions', array('class' => 'col-md-4 form-control input-sm'));
 
       if( isset($attributeOptions['class']) )
-        $options['class'] = $attributeOptions['class'];
+        $options['class'] .= ' '.$attributeOptions['class'];
 
       $options['name'] = "{$this->className}[{$id}][{$attribute}]";
       $options['value'] = $element->$attribute;
@@ -174,8 +174,7 @@ class RelatedItemsWidget extends CWidget
                 'dateFormat' => $format
               ),
               'htmlOptions' => array(
-                'class' => 'form-control'
-                // 'style' => 'width: 170px'
+                'class' => 'form-control input-sm'
               )
             ));
 

@@ -53,6 +53,9 @@ class BMenu extends CComponent
     'textblock' => 'fa-file-text-o',
     'gallery' => 'fa-camera',
     'info' => 'fa-folder-open-o',
+    'region' => 'fa-location-arrow',
+    'tag' => 'fa-tags',
+    'filter' => 'fa-filter',
   ];
 
   public function init()
@@ -65,6 +68,14 @@ class BMenu extends CComponent
 
     $this->buildStructure(Yii::app()->getModules());
     $this->sort();
+  }
+
+  public function menuIsCollapsed()
+  {
+    $cookies = Yii::app()->request->getCookies();
+    $value = $cookies->contains('BACKEND_MENU_IS_COLLAPSED') ? $cookies['BACKEND_MENU_IS_COLLAPSED']->value : false;
+
+    return $value === 'true' ? true : false;
   }
 
   public function getGroups()

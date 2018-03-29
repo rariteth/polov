@@ -15,7 +15,7 @@
   <div class="row-fluid fileupload-buttonbar">
     <div>
       <!-- The fileinput-button span is used to style the file input field as button -->
-      <span class="btn btn-success btn-flat fileinput-button">
+      <span class="btn btn-primary btn-flat fileinput-button">
           <i class="fa fa-plus"></i>
           <span>Добавить файл<?php echo $this->multiple ? "ы" : ""?>...</span>
         <?php

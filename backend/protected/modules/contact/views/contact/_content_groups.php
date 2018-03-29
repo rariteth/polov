@@ -13,8 +13,8 @@
         <?=$group->name?><br />
         <span style="color: #5b5b5b; font-weight: normal;">[<?php echo $group->sysname?>]</span>
         <!-- ADD FIELD -->
-        <div style="margin-top:10px"><span class="btn btn-info action" data-group="<?=$group->id?>" data-action="field">Добавить поле</span></div>
-        <div style="margin-top:10px"><span class="btn btn-danger delete-group" data-group="<?=$group->id?>" data-action="field">Удалить группу</span></div>
+        <div style="margin-top:10px"><span class="btn btn-primary btn-flat action" data-group="<?=$group->id?>" data-action="field">Добавить поле</span></div>
+        <div style="margin-top:10px"><span class="btn btn-danger btn-flat delete-group" data-group="<?=$group->id?>" data-action="field">Удалить группу</span></div>
         <!-- END ADD FIELD -->
       </th>
       <td class="field-add-cell" data-group="<?=$group->id?>">
@@ -70,7 +70,7 @@
 <!-- ADD FIELDGROUP -->
 <tr>
   <th>
-    <span data-action="group" class="btn btn-info action">Добавить группу</span>
+    <span data-action="group" class="btn btn-primary btn-flat action">Добавить группу</span>
   </th>
   <td id="group-add-cell"></td>
 </tr>
@@ -80,7 +80,7 @@
 
 <tr>
   <th>
-    <span data-action="add-textblock" class="btn btn-info action">Добавить текстовое поле</span>
+    <span data-action="add-textblock" class="btn btn-primary btn-flat action">Добавить текстовое поле</span>
   </th>
   <td id="textblock-add-cell"></td>
 </tr>

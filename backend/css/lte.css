@@ -15,6 +15,10 @@ img {
   margin-top: 0;
 }
 
+.filter-container label {
+  font-size: small;
+}
+
 .btn-assign.is-active {
   position: relative;
 }

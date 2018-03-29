@@ -3,6 +3,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title><?php echo CHtml::encode($this->pageTitle);?></title>
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <link rel="icon" type="image/png" href="/favicon.png" />
 
   <link rel="stylesheet" href="/backend/vendor/AdminLTE/bower_components/bootstrap/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/backend/vendor/AdminLTE/bower_components/font-awesome/css/font-awesome.min.css">

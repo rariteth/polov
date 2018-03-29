@@ -341,9 +341,9 @@ abstract class TbInput extends CInputWidget
 			$htmlOptions = $this->hintOptions;
 
 			if (isset($htmlOptions['class']))
-				$htmlOptions['class'] .= ' help-block';
+				$htmlOptions['class'] .= ' help-block text-light-blue';
 			else
-				$htmlOptions['class'] = 'help-block';
+				$htmlOptions['class'] = 'help-block text-light-blue';
 
 			return CHtml::tag('p', $htmlOptions, $this->hintText);
 		}

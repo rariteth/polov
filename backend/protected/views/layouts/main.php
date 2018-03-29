@@ -8,12 +8,13 @@
 
 <?php $this->renderPartial('//layouts/head')?>
 
-<body class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition skin-blue sidebar-mini<?php echo Yii::app()->menu->menuIsCollapsed() ? ' sidebar-collapse' : ''?>">
   <div class="wrapper">
 
     <header class="main-header">
       <a href="<?php echo Yii::app()->getFrontendUrl()?>" target="_blank" class="logo">
-        <?php echo Yii::app()->request->getServerName()?>
+        <span class="logo-mini"><?php echo mb_strtoupper(substr(Yii::app()->request->getServerName(), 0, 1))?></span>
+        <span class="logo-lg small"><?php echo Yii::app()->request->getServerName()?></span>
       </a>
 
       <nav class="navbar navbar-static-top" role="navigation">
@@ -82,14 +83,14 @@
 
   <script type="text/javascript">
     $(function() {
-      var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
       // var menuIsCollapsed = localStorage.getItem(STORAGE_KEY);
-      var collapsedClass = 'sidebar-collapse';
-      var $BODY = $('body');
-
       // if (menuIsCollapsed && menuIsCollapsed != 'false') {
       //   $BODY.addClass(collapsedClass);
       // }
+
+      var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
+      var collapsedClass = 'sidebar-collapse';
+      var $BODY = $('body');
 
       $('.sidebar-toggle').click(function() {
         // menuIsCollapsed = !$BODY.hasClass(collapsedClass);

@@ -229,7 +229,7 @@ class ParametersWidget extends CWidget
     Yii::app()->clientScript->registerCss('highlightCss', '
     .highlightedElement {
       border-radius: 7px;
-      background-color: #9eeeaf;
+      background-color: #a6d3ed;
     }');
 
     Yii::app()->clientScript->registerScript('highlightListScript', "

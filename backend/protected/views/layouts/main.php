@@ -79,5 +79,23 @@
     <?php $this->renderPartial('//layouts/footer')?>
 
   </div>
+
+  <script type="text/javascript">
+    $(function() {
+      var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
+      var menuIsCollapsed = localStorage.getItem(STORAGE_KEY);
+      var collapsedClass = 'sidebar-collapse';
+      var $BODY = $('body');
+
+      if (menuIsCollapsed && menuIsCollapsed != 'false') {
+        $BODY.addClass(collapsedClass);
+      }
+
+      $('.sidebar-toggle').click(function() {
+        menuIsCollapsed = !$BODY.hasClass(collapsedClass);
+        localStorage.setItem(STORAGE_KEY, menuIsCollapsed);
+      });
+    });
+  </script>
 </body>
 </html>

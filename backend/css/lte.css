@@ -222,3 +222,8 @@
   margin-bottom: 3px;
   margin-right: 3px;
 }
+
+.table-text {
+  padding-top: 7px;
+  display: block;
+}

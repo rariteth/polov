@@ -39,6 +39,13 @@
         token: "f4dbb0ed5d42b725e3d38c0921067486c6ae7d5f",
         type: "ADDRESS",
         bounds: "city",
+        constraints: {
+          label: "",
+          locations: {
+            city_type_full: "город",
+            country: 'россия'
+          }
+        },
         /* Вызывается, когда пользователь выбирает одну из подсказок */
         onSelect: function(suggestion) {
           $('.js-city-form').submit();

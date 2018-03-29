@@ -20,8 +20,8 @@
   </ol>
 </div>
 
-<?php /* ?>
-<div class="alert alert-warning alert-dismissible">
+<?php /*
+<div class="alert alert-warning alert-dismissible alert-floating">
   <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
   <h4><i class="icon fa fa-warning"></i> Alert!</h4>
   Warning alert preview. This alert is dismissable.
@@ -30,7 +30,7 @@
 <div class="flash" id="flash-message">
   <?php $this->widget('bootstrap.widgets.TbAlert'); ?>
 </div>
-<?php */ ?>
+*/ ?>
 
 <section class="content">
   <?php echo $content; ?>

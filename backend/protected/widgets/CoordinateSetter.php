@@ -32,11 +32,11 @@ class CoordinateSetter extends CWidget
     $url = Yii::app()->controller->createUrl('coordinates', array('popup' => true, 'id' => $this->model->id, 'attribute' => $this->attribute));
 
     echo CHtml::tag('div', array(
-      'class' => 'coordinateSetter',
+      'class' => 'coordinateSetter btn btn-default btn-sm fa fa-map-o',
       'data-iframeurl' => $url,
       'onClick' => 'assigner.apply(this, {width : "800", height : "500"}); return false',
-    ), '&nbsp;');
+    ), '');
 
-    echo $form->textField($this->model, $this->attribute, array('class' => 'span4'));
+    echo $form->textField($this->model, $this->attribute, array('class' => 'form-control'));
   }
 }

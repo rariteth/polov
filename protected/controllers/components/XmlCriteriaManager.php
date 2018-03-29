@@ -51,7 +51,7 @@ class XmlCriteriaManager
 
   protected function excludeByProduct()
   {
-    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1 AND t.status_call = 0']);
+    $offerCriteria = new CDbCriteria(['condition' => 't.visible = 1 AND t.price > 0 AND t.dump = 1']);
     $offerCriteria->addNotInCondition('t.id', $this->getExcludedIdListByStructure());
     //Эти товары не лежат в уценке но имеют в названии "уценка"
     $offerCriteria->addNotInCondition('t.id', [237222, 237225, 237226, 237227, 243830, 244115, 244215, 244216, 249188, 254181]);

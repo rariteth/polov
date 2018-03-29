@@ -135,9 +135,9 @@ class BProduct extends BActiveRecord
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),
-      'updateProductPrice' => array(
+/*      'updateProductPrice' => array(
         'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-      ),
+      ),*/
       'commonAssociationBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'color'

@@ -21,6 +21,6 @@ class BUpdateProductPriceBehavior extends SActiveRecordBehavior
     else if( $this->owner instanceof BProduct )
       $productId = $this->owner->id;
 
-    $productUpdateManager->updateByProductIsList(array($productId));
+    $productUpdateManager->updateByProductIdList(array($productId));
   }
 }

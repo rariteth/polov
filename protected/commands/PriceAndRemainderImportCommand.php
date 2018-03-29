@@ -12,6 +12,7 @@ Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.importFrom1C.PriceAndRemainderImport');
 Yii::import('frontend.share.components.product.ProductSqlIterator');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
+Yii::import('backend.components.dumpStatus.DumpStatusManager');
 
 /**
  * Class PriceAndRemainderImportCommand
@@ -29,11 +30,8 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     {
       $this->logger->startTimer(__CLASS__);
 
-      $import = new PriceAndRemainderImport();
-      $import->logger = $this->logger;
-      //$import->updateOnlyChanged = intval($onlyChanged);
-      $import->run();
-
+      $this->updatePriceAndRemainder(false);
+      $this->updateDumpStatus();
       //$this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
@@ -63,6 +61,26 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     {
       $retailCrmBuffer->add($this->getRetailData($product));
     }
+  }
+
+  protected function updatePriceAndRemainder($clear)
+  {
+    $import = new PriceAndRemainderImport();
+    $import->logger = $this->logger;
+    //$import->attachEventHandler('onFilesRemoved', [$this, 'removeAllowingFile']);
+
+    if( $clear )
+      $import->clear();
+
+    $import->run();
+  }
+
+  protected function updateDumpStatus()
+  {
+    $this->logger->log('Обновление статуса остатков');
+
+    $dumpStatusManager = new DumpStatusManager();
+    $dumpStatusManager->update();
   }
 
   private function getRetailData($product)

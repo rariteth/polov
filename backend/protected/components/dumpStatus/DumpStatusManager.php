@@ -8,7 +8,7 @@
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.*');
-
+Yii::import('backend.components.dumpStatus.ReminderIterator');
 class DumpStatusManager
 {
   /**
@@ -197,7 +197,6 @@ class DumpStatusManager
   protected function updateStatusCallProducts()
   {
     $criteria = new CDbCriteria();
-    $criteria->compare('status_call', 1);
     $this->daoProduct->updateProductByCriteria(['dump' => 1], $criteria);
   }
 

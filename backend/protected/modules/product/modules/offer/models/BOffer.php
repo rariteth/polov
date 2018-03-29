@@ -17,17 +17,12 @@
  * @property string $content
  * @property string $visible
  * @property BProduct $product
+ * @mixin BRemaindersBehavior
+ * @mixin BUpdateProductPriceBehavior
  */
 class BOffer extends BActiveRecord
 {
-  /**
-   * @var RemainderList
-   */
-  protected $remainderList;
-
   protected $productSyncId;
-
-  protected $remainderManager;
 
   /**
    * @var
@@ -43,7 +38,8 @@ class BOffer extends BActiveRecord
   {
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
-      'updateProductPrice' => array('class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior')
+      'updateProductPrice' => array('class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior'),
+      'remainderBehavior' => array('class' => 'backend.modules.product.models.behaviors.BRemaindersBehavior')
     );
   }
 
@@ -93,42 +89,6 @@ class BOffer extends BActiveRecord
   public function setProductSyncId($productSyncId)
   {
     $this->productSyncId = $productSyncId;
-  }
-
-  public function getRemainder($warehouseId)
-  {
-    $remainderManager = $this->getRemainderManager();
-
-    if( $warehouse = Arr::get($remainderManager->getWarehouses(), $warehouseId) )
-      return $this->getRemainderList()->getAmount($warehouse, $this);
-
-    return '';
-  }
-
-  /**
-   * @return RemainderManager
-   */
-  public function getRemainderManager()
-  {
-    if( is_null($this->remainderManager)  )
-      $this->remainderManager = new RemainderManager();
-
-    return $this->remainderManager;
-  }
-
-  public function getRemainderList()
-  {
-    if( is_null($this->remainderList) )
-    {
-      $this->setRemainderList($this->getRemainderManager()->createRemainderListByOffers(array($this)));
-    }
-
-    return $this->remainderList;
-  }
-
-  public function setRemainderList($remainderList)
-  {
-    $this->remainderList = $remainderList;
   }
 
   /**

@@ -27,7 +27,7 @@ class ProductUpdateManager
     $this->init();
   }
 
-  public function updateByProductIsList($productIdList = array())
+  public function updateByProductIdList($productIdList = array())
   {
     $offers = Arr::indexBy($this->daoOffers->getOffersByAttributes(array('product_id' => $productIdList)), 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
 

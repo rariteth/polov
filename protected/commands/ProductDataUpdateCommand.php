@@ -17,7 +17,7 @@ class ProductDataUpdateCommand extends LoggingCommand
     $productUpdateManager = new ProductUpdateManager();
     $productSqlIterator = new ProductSqlIterator(new CDbCriteria());
     $productSqlIterator->attachEventHandler('onFetchData', function (CEvent $e) use ($productUpdateManager) {
-      $productUpdateManager->updateByProductIsList($e->params['keys']);
+      $productUpdateManager->updateByProductIdList($e->params['keys']);
     });
 
     $productSqlIterator->run();

@@ -27,7 +27,7 @@
   <div class="city-popup--caption">Укажите ваш город</div>
   <form class="city-popup--form js-city-form" action="<?php echo Yii::app()->createUrl('location/setByAddress')?>" method="post">
     <input name="address" id="address" class="inp" type="text" placeholder="Доставляем по всей России, начните набирать свой город" />
-    <input class="btn" type="submit" value="Сохранить" />
+    <input class="btn" type="submit" value="Применить" />
   </form>
   <?php Yii::app()->clientScript->registerCssFile('https://cdn.jsdelivr.net/npm/suggestions-jquery@17.10.0/dist/css/suggestions.min.css');?>
   <?php Yii::app()->clientScript->registerScriptFile('https://cdn.jsdelivr.net/npm/suggestions-jquery@17.10.0/dist/js/jquery.suggestions.min.js');?>
@@ -48,7 +48,7 @@
         },
         /* Вызывается, когда пользователь выбирает одну из подсказок */
         onSelect: function(suggestion) {
-          $('.js-city-form').submit();
+          // $('.js-city-form').submit();
         }
       });
 

@@ -78,7 +78,7 @@
             <div class="product-card--delivery-caption">
               Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city" style="cursor: poi">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
             </div>
-            <?php echo $this->favorite->ui->buttonAdd($model, 'В избранное', array('class' => 'product-card--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
+            <?php echo $this->favorite->ui->buttonAdd($model, ['В избранное', 'В избранном'], array('class' => 'product-card--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
           </div>
           <div class="product-card--delivery-content">
             <?php echo $this->textBlockRegister('Текст о доставке в карточке', 'Текст о доставке');?>

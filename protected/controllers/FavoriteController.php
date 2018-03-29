@@ -16,6 +16,8 @@ class FavoriteController extends FController
 
   public function actionIndex()
   {
+    $this->breadcrumbs = array('Избранное');
+
     $productList = $this->favorite->collection->getList();
 
     if( Yii::app()->request->isAjaxRequest )

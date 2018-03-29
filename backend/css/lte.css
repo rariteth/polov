@@ -363,3 +363,11 @@ th a:hover {
   margin-left: 10px;
   max-width: 250px;
 }
+
+.wysiwyg-container {
+  padding-top: 5px;
+}
+
+.markItUpHeader ul a {
+  box-sizing: content-box;
+}

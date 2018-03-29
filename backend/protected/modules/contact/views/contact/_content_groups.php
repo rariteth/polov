@@ -26,7 +26,7 @@
               <li style="margin-bottom:5px" data-fid="<?=$field->id?>" data-position="<?=$field->position?>">
             <i class="icon-move fa fa-arrows"></i>
             <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
-            <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 500px;'))?>
+            <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
             <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete btn-flat btn-primary fa fa-remove"></a>
               </li>
             <?php endforeach;?>
@@ -56,7 +56,7 @@
                 <?php echo CHtml::textField(get_class($textblock) . '[' . $textblock->id . '][name]', $textblock->name, array('style' => 'width: 250px'))?><br />
                 <strong>[<?php echo $textblock->sysname?>]</strong>
               </div>
-              <?php echo CHtml::textArea(get_class($textblock) . '[' . $textblock->id . '][content]', $textblock->content, array('style' => 'max-width: 500px;vertival-align: top; margin-left: 4px;')); ?>
+              <?php echo CHtml::textArea(get_class($textblock) . '[' . $textblock->id . '][content]', $textblock->content, array('style' => 'max-width: 250px;vertival-align: top; margin-left: 4px;')); ?>
               <a href="#" rel="tooltip" data-textblock-id="<?=$textblock->id?>" title="Удалить поле" class="btn btn-alone delete" style="vertical-align: top;"></a>
             </div>
           </li>
@@ -155,7 +155,7 @@
       var name = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][value]" />');
 
       // создание поля с описанием поля
-      var description = $('<input type="text" style="width:500px" name="BContactField[new][' + last_id + '][' + group + '][description]" />');
+      var description = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][description]" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить поле" style="background:none;content:none;" class="btn btn-alone delete" />');

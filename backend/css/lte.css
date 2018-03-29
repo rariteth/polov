@@ -220,6 +220,11 @@ td.span1 {
   width: 6%;
 }
 
+th a,
+th a:hover {
+  color: #333;
+}
+
 .checkbox-list .checkbox {
   padding-bottom: 3px;
   padding-top: 3px;
@@ -274,4 +279,35 @@ td.span1 {
   margin-top: -1px;
   margin-bottom: -1px;
   width: 100%;
+}
+
+.sort-link {
+  display: block;
+  position: relative;
+  padding-right: 28px;
+}
+
+.caret {
+  border: none;
+  width: auto; height: auto;
+  position: absolute;
+  right: 8px; top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.caret:after {
+  font-family: 'Glyphicons Halflings';
+  opacity: .2;
+  content: '\e150';
+}
+
+.sort-link.asc .caret:after {
+  content: '\e155';
+  opacity: .5;
+}
+
+.sort-link.desc .caret:after {
+  content: '\e156';
+  opacity: .5;
 }

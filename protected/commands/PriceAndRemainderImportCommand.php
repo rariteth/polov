@@ -9,7 +9,7 @@ use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
 use \argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
 
 Yii::import('frontend.extensions.argillaImport.ImportManager');
-Yii::import('frontend.extensions.importPriceAndRemainder.ImportPriceAndRemainder');
+Yii::import('frontend.extensions.importFrom1C.PriceAndRemainderImport');
 Yii::import('frontend.share.components.product.ProductSqlIterator');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
@@ -29,8 +29,9 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     {
       $this->logger->startTimer(__CLASS__);
 
-      $import = new ImportPriceAndRemainder($this->logger);
-      $import->updateOnlyChanged = intval($onlyChanged);
+      $import = new PriceAndRemainderImport();
+      $import->logger = $this->logger;
+      //$import->updateOnlyChanged = intval($onlyChanged);
       $import->run();
 
       //$this->reindex();
@@ -43,12 +44,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       throw $e;
     }
     $this->transaction->commitTransaction();
-
-    try {
-      $this->disableSetsOutOfStock();
-    } catch (CException $e) {
-      $this->logger->log($e->getMessage());
-    }
   }
 
   public function actionClearRemainders()
@@ -102,111 +97,5 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $path = Yii::getPathOfAlias('frontend.config.production').'.php';
     if( file_exists($path) )
       touch($path);
-  }
-
-  /**
-   * @return bool
-   * @throws CException
-   */
-  private function disableSetsOutOfStock()
-  {
-    $disabled = $this->getOutOfStockSets();
-    if(!empty($disabled))
-      $this->disableSets($disabled);
-
-    $enabled = $this->getInStockSets();
-    if(!empty($enabled))
-      $this->enableSets($enabled);
-
-    if(empty($disabled) && empty($enabled))
-      return false;
-
-    $this->notify($disabled, $enabled);
-  }
-
-  /**
-   * Получаем список сетов у которых есть выключенные товары
-   * @return array
-   * @throws CException
-   */
-  private function getOutOfStockSets()
-  {
-    $sql = <<<SQL
-    SELECT DISTINCT src_id
-    FROM {{association}} AS association
-    LEFT JOIN {{product}} AS p ON p.id = association.dst_id
-    WHERE src = 'BProduct' AND src_id IN (
-      # Выбираем список сетов отображаемых сейчас на сайте
-      SELECT 
-        pin.id
-      FROM {{product}} AS pin
-      LEFT JOIN {{product_assignment}} AS a ON a.product_id = pin.id 
-      WHERE a.section_id = :section_id AND pin.visible = 1
-    ) AND p.dump = 0;
-SQL;
-    return Yii::app()->db->createCommand($sql)->queryColumn([':section_id' => 22]);
-  }
-
-  /**
-   * @return array Список сетов, которые имеют в своём составе товары только в наличии
-   * @throws CException
-   */
-  private function getInStockSets()
-  {
-    $sql = <<<SQL
-    SELECT src_id
-    FROM {{association}} AS association
-    LEFT JOIN {{product}} AS p ON p.id = association.dst_id
-    WHERE src = 'BProduct' AND src_id IN (      
-      SELECT 
-        pin.id
-      FROM {{product}} AS pin
-      LEFT JOIN {{product_assignment}} AS a ON a.product_id = pin.id 
-      WHERE a.section_id = :section_id AND pin.visible = 0 
-    )
-    GROUP BY src_id
-    HAVING MIN(p.dump) != 0;
-SQL;
-    return Yii::app()->db->createCommand($sql)->queryColumn([':section_id' => 22]);
-  }
-
-  /**
-   * @param $sets
-   * @return int
-   */
-  private function disableSets($sets)
-  {
-    $command = Yii::app()->db->createCommand();
-    return $command->update('{{product}}', ['visible' => 0], ['in', 'id', $sets]);
-  }
-
-  /**
-   * @param $sets
-   * @return int
-   */
-  private function enableSets($sets)
-  {
-    $command = Yii::app()->db->createCommand();
-    return $command->update('{{product}}', ['visible' => 1], ['in', 'id', $sets]);
-  }
-
-  /**
-   * @param array $disabled
-   * @param array $enabled
-   * @throws CException
-   */
-  private function notify($disabled = [], $enabled = [])
-  {
-    Yii::import('frontend.share.helpers.*');
-
-    $disabled = array_map(function ($id) {
-      return 'https://kupimvamvino.ru/backend/product/product/update/'.$id;
-    }, $disabled);
-
-    $enabled = array_map(function ($id) {
-      return 'https://kupimvamvino.ru/backend/product/product/update/'.$id;
-    }, $enabled);
-
-    return Yii::app()->notification->send('OutOfStockSetBackend', ['disabled' => $disabled, 'enabled' => $enabled], null, 'backend');
   }
 }

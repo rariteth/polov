@@ -53,6 +53,12 @@ img {
   margin-right: 10px;
 }
 
+@media only screen and (max-width: 1600px) {
+  .col-md-9 .form-control {
+    max-width: 530px;
+  }
+}
+
 .detail-view > tbody > tr > th {
   text-align: right;
   padding-top: 1em;
@@ -97,6 +103,7 @@ img {
 .detail-view thead th,
 .detail-view table th {
   width: auto;
+  min-width: 0;
 }
 
 .detail-view th,

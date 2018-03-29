@@ -13,7 +13,7 @@
 
   <!-- The fileupload-buttonbar contains buttons to add/delete files and start/cancel the upload -->
   <div class="row-fluid fileupload-buttonbar">
-    <div class="col-lg-7">
+    <div>
       <!-- The fileinput-button span is used to style the file input field as button -->
       <span class="btn btn-success btn-flat fileinput-button">
           <i class="fa fa-plus"></i>

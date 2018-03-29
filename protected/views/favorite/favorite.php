@@ -11,7 +11,6 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     $('body').trigger('yiiListViewUpdated');
   }
 "));?>
-<div class="catalogue-page">
 
   <div class="catalogue-page--group">
     <div class="catalogue-page--pre js-catalogue-pre">
@@ -49,4 +48,3 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     <?php $this->renderPartial('/_catalogue_menu', $_data_)?>
     <button class="bottom-catalogue-link js-toggle-catalogue-menu">Каталог товаров</button>
   </div>
-</div>

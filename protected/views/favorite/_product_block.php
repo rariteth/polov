@@ -12,7 +12,7 @@
         <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getName())?>" />
       <?php } ?>
     </a>
-    <?php echo $this->favorite->ui->buttonRemove($data, '[x]', ['class' => '']);?>
+    <?php echo $this->favorite->ui->buttonRemove($data, '[x]', ['class' => 'product--remove']);?>
     <?php if ( $data->dump == ProductDump::NOT_AVAILABLE ) { ?>
       <div class="product--availability">нет в наличии</div>
     <?php } else if ( $data->dump == ProductDump::AVAILABLE_ORDER ) { ?>

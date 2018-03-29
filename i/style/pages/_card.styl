@@ -255,9 +255,9 @@
   font-size: 1.2rem;
   text-decoration: none;
   line-height: 23px;
-  padding-left: 40px;
+  padding-left: 35px;
   background: url(/i/heart-icon.png) no-repeat 0 50%;
-  margin-top: 10px;
+  margin-left: 10px;
 
   &, &:hover {
     color: $gray;
@@ -265,6 +265,10 @@
 
   @media $mobile {
     display: none;
+  }
+
+  &.active {
+    background-image: url(/i/heart-icon-filled.png);
   }
 }
 

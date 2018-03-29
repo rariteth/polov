@@ -70,9 +70,6 @@
             <?php } else { ?>
               <div class="product-card--avail">В наличии</div>
             <?php }?>
-            <?php /*
-              <a class="product-card--fav-btn" href="#">В избранное</a>
-            */?>
           </div>
         </div>
 
@@ -81,6 +78,7 @@
             <div class="product-card--delivery-caption">
               Доставка и оплата в <a class="product-card--delivery-city js-change-delivery-city" style="cursor: poi">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
             </div>
+            <?php echo $this->favorite->ui->buttonAdd($model, 'В избранное', array('class' => 'product-card--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
           </div>
           <div class="product-card--delivery-content">
             <?php echo $this->textBlockRegister('Текст о доставке в карточке', 'Текст о доставке');?>
@@ -89,8 +87,6 @@
 
         <div class="product-card--buy-block">
           <div class="product-card--group product-card--group_buttons text-center">
-            <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--buy-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
-
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div>
                 <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>

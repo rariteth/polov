@@ -98,7 +98,6 @@
   </tbody>
 </table>
 
-<?php $this->widget('backend.modules.user.modules.userScore.views.ScoreHistoryWidget', ['orderId' => $model->id]);?>
 
 <?php if( $this->isUpdate() ) { ?>
   <?php $this->renderPartial('orderHistory', array('model' => $model));?>

@@ -100,7 +100,7 @@ class RelatedItemsWidget extends CWidget
 
       $name = is_array($attributeOptions) ? $key : $attributeOptions;
       $label = Arr::cut($attributeOptions, 'label', $element->getAttributeLabel($name));
-      echo CHtml::tag('li', array('class' => 'multi-list-header-col col-md-3'), $label, false);
+      echo CHtml::tag('li', array('class' => 'multi-list-header-col col-md-2', 'style' => 'padding-right: 0;'), $label, false);
       echo '&nbsp;';
     }
 
@@ -137,7 +137,7 @@ class RelatedItemsWidget extends CWidget
       $options['name'] = "{$this->className}[{$id}][{$attribute}]";
       $options['value'] = $element->$attribute;
 
-      echo CHtml::openTag('span', array('class' => 'col-md-3'));
+      echo CHtml::openTag('span', array('class' => 'col-md-2', 'style' => 'padding-right: 0;'));
       if( is_string($tag) )
       {
         switch($tag)
@@ -174,7 +174,8 @@ class RelatedItemsWidget extends CWidget
                 'dateFormat' => $format
               ),
               'htmlOptions' => array(
-                'style' => 'width: 170px'
+                'class' => 'form-control'
+                // 'style' => 'width: 170px'
               )
             ));
 
@@ -268,18 +269,19 @@ class RelatedItemsWidget extends CWidget
         $(ul).append(li);
       });
 
-      var setHeaderSizes = function() {
-        $('.multi-list-header li').each(function(index) {
-          var width = $('ul.multi-list-items li:eq(1)').children().eq(index).outerWidth();
-          $(this).width(width);
-        });
-      };
+     //  var setHeaderSizes = function() {
+     //    $('.multi-list-header li').each(function(index) {
+     //      var width = $('ul.multi-list-items li:eq(1)').children().eq(index).outerWidth();
+     //      $(this).width(width);
+     //    });
+     //  };
 
-     setHeaderSizes();
+     // setHeaderSizes();
 
-      $(window).on('resize', function() {
-        setHeaderSizes()
-      });", CClientScript::POS_READY);
+     //  $(window).on('resize', function() {
+     //    setHeaderSizes()
+     //  });
+      ", CClientScript::POS_READY);
   }
 
   protected function renderColorPickerScript()

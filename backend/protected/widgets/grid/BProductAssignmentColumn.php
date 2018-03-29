@@ -54,7 +54,7 @@ class BProductAssignmentColumn extends BDataColumn
       if( $relation )
       {
         echo CHtml::activeLabel($this->grid->filter, $this->name.'_id', array('id' => false));
-        echo CHtml::activeDropDownList($this->grid->filter, $this->name.'_id', $list, array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2'));
+        echo CHtml::activeDropDownList($this->grid->filter, $this->name.'_id', $list, array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2 input-sm'));
       }
     }
   }

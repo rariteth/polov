@@ -35,13 +35,13 @@ class JToggleColumn extends BDataColumn
    * @var string the label for the toggle button. Defaults to "toggle".
    * Note that the label will not be HTML-encoded when rendering.
    */
-  public $checkedButtonLabel = '<i class="btn btn-primary btn-flat fa fa-toggle-on"></i>';
+  public $checkedButtonLabel = '<i class="btn btn-primary btn-flat btn-xs fa fa-toggle-on"></i>';
 
   /**
    * @var string the label for the toggle button. Defaults to "toggle".
    * Note that the label will not be HTML-encoded when rendering.
    */
-  public $uncheckedButtonLabel = '<i class="btn btn-default btn-flat fa fa-toggle-off"></i>';
+  public $uncheckedButtonLabel = '<i class="btn btn-default btn-flat btn-xs fa fa-toggle-off"></i>';
 
   public $checkedButtonTitle;
 
@@ -304,7 +304,7 @@ EOD;
     else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
     {
       echo CHtml::activeLabel($this->grid->filter, $this->name, array('id' => false));
-      echo CHtml::activeDropDownList($this->grid->filter, $this->name, CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2'));
+      echo CHtml::activeDropDownList($this->grid->filter, $this->name, CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2 input-sm'));
     }
   }
 }

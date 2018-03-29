@@ -24,8 +24,8 @@ class BGridView extends TbGridView
                           <div class='row'>&nbsp;</div>
                           <div class='row'><div class='col-sm-12'>{items}</div></div>
                           <div class='row'>
-                            <div class='col-sm-5'>{pagesize}</div>
-                            <div class='col-sm-7'>{pager}</div>
+                            <div class='col-sm-1'>{pagesize}</div>
+                            <div class='col-sm-11'>{pager}</div>
                           </div>
                           <div class='row'><div class='col-sm-12'>{buttons}</div></div>
                         </div>
@@ -110,7 +110,7 @@ class BGridView extends TbGridView
           echo "</div>";
         }
       }
-      echo "<a href=\"".'?'.(!empty($this->owner->popup) ? 'popup=1' : '')."\" rel=\"tooltip\" class=\"btn btn-default btn-flat\" title=\"Очистить\">Очистить</a>";
+      echo "<a href=\"".'?'.(!empty($this->owner->popup) ? 'popup=1' : '')."\" rel=\"tooltip\" class=\"btn btn-default btn-sm btn-flat\" title=\"Очистить\">Очистить</a>";
       echo "</div>\n";
     }
   }

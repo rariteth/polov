@@ -83,18 +83,26 @@
   <script type="text/javascript">
     $(function() {
       var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
-      var menuIsCollapsed = localStorage.getItem(STORAGE_KEY);
+      // var menuIsCollapsed = localStorage.getItem(STORAGE_KEY);
       var collapsedClass = 'sidebar-collapse';
       var $BODY = $('body');
 
-      if (menuIsCollapsed && menuIsCollapsed != 'false') {
-        $BODY.addClass(collapsedClass);
-      }
+      // if (menuIsCollapsed && menuIsCollapsed != 'false') {
+      //   $BODY.addClass(collapsedClass);
+      // }
 
       $('.sidebar-toggle').click(function() {
-        menuIsCollapsed = !$BODY.hasClass(collapsedClass);
-        localStorage.setItem(STORAGE_KEY, menuIsCollapsed);
+        // menuIsCollapsed = !$BODY.hasClass(collapsedClass);
+        // localStorage.setItem(STORAGE_KEY, menuIsCollapsed);
+        var menuIsCollapsed = !$BODY.hasClass(collapsedClass);
+        setCookie(STORAGE_KEY, menuIsCollapsed);
       });
+
+      function setCookie(key, value) {
+        var expires = new Date();
+        expires.setTime(expires.getTime() + (1 * 24 * 60 * 60 * 1000));
+        document.cookie = key + '=' + value + ';path=/;expires=' + expires.toUTCString();
+      }
     });
   </script>
 </body>

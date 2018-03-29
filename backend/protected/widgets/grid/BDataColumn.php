@@ -84,7 +84,7 @@ class BDataColumn extends TbDataColumn
 
   protected function addCustomThemeClass($htmlOptions)
   {
-    $class = 'form-control col-xs-2';
+    $class = 'form-control col-xs-2 input-sm';
 
     if (isset($htmlOptions['class']))
       $htmlOptions['class'] .= ' '.$class;

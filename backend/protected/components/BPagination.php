@@ -79,12 +79,12 @@ class BPagination extends CPagination
    */
   public function getPageSizeForm()
   {
-    $formProperties = ['class' => 'page-size col-xs-3'];
+    $formProperties = ['class' => 'page-size'];
     $selector = str_replace(' ', '.', $formProperties['class']);
 
     $form = CHtml::beginForm($this->actionUrl, 'get', $formProperties);
-    $form .= CHtml::tag('span', ['class' => 'page-size-title'], 'Отображать по: ');
-    $form .= CHtml::dropDownList($this->pageSizeVar, $this->getPageSize(), $this->pageSizeList, ['class' => 'form-control']);
+    $form .= CHtml::tag('span', ['class' => 'page-size-title'], 'Отображать&nbsp;по: ');
+    $form .= CHtml::dropDownList($this->pageSizeVar, $this->getPageSize(), $this->pageSizeList, ['class' => 'form-control input-sm']);
     $form .= CHtml::endForm();
 
     $formChangeHandler = <<<JS

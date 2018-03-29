@@ -84,10 +84,12 @@ class BInputHorizontal extends BInput
    */
   protected function checkBoxList()
   {
+    $this->htmlOptions['class'] = '';
     echo $this->getLabel();
+
     echo '<td>';
-    echo CHtml::openTag('div', CMap::mergeArray(array('style' => 'float: left'), isset($this->htmlOptions['id']) ? array('id' => $this->htmlOptions['id']) : array()));
-    echo $this->form->checkBoxList($this->model, $this->attribute, $this->data, $this->htmlOptions);
+    echo CHtml::openTag('div', CMap::mergeArray(array('class' => 'checkbox-list'), isset($this->htmlOptions['id']) ? array('id' => $this->htmlOptions['id']) : array()));
+    echo $this->form->checkBoxList($this->model, $this->attribute, $this->data, CMap::mergeArray(array('template' => '<span class="{labelCssClass}"><label>{input}{label}</label></span>'), $this->htmlOptions));
     echo CHtml::closeTag('div');
     echo $this->getError().$this->getHint();
     echo '</td>';

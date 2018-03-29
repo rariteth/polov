@@ -14,10 +14,10 @@ class BButtonColumn extends TbButtonColumn
 
   public $buttons = array(
     'update' => array(
-      'options' => array('class' => 'update btn btn-primary btn-flat fa fa-pencil'),
+      'options' => array('class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil'),
     ),
     'delete' => array(
-      'options' => array('class' => 'update btn btn-primary btn-flat fa fa-remove'),
+      'options' => array('class' => 'delete btn btn-primary btn-flat btn-xs fa fa-remove'),
     ),
   );
 

@@ -54,9 +54,9 @@ class OnFlyWidget extends CWidget
         $htmlOptions['class'] = 'onfly-edit disabled';
         $htmlOptions['value'] = $this->value;
 
-        $html = '';
+        $html = '<div class="onfly-wrapper">';
         $html .= CHtml::tag('span', $htmlOptions, $this->value);
-        $html .= '<div class="tools pull-right"><i class="fa fa-edit text-gray"></i></div>';
+        $html .= '<div class="tools"><i class="fa fa-edit text-gray"></i></div>';
         $html .= '</div>';
       break;
 

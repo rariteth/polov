@@ -216,6 +216,10 @@
   color: #666666 !important;
 }
 
+td.span1 {
+  width: 6%;
+}
+
 .checkbox-list .checkbox {
   padding-bottom: 3px;
   padding-top: 3px;
@@ -226,4 +230,48 @@
 .table-text {
   padding-top: 7px;
   display: block;
+}
+
+.onfly-wrapper {
+  position: relative;
+}
+
+.onfly-wrapper .tools {
+  position: absolute;
+  right: 0; top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.onfly-wrapper:hover .tools {
+  opacity: 1;
+}
+
+.onfly-edit-fixed ~ .tools {
+  display: none;
+}
+
+.onfly-edit {
+  display: block;
+  width: calc(100% - 15px);
+}
+
+.onfly-wrapper i:hover {
+  color: #333 !important;
+}
+
+.onfly-edit, .onfly-edit-fixed {
+  display: block;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  line-height: 1.42857143;
+}
+
+.onfly-edit-fixed {
+  margin-top: -1px;
+  margin-bottom: -1px;
+  width: 100%;
 }

@@ -106,7 +106,7 @@
       function setCookie(key, value, forCurrentPage) {
         var expires = new Date();
         expires.setTime(expires.getTime() + (1 * 24 * 60 * 60 * 1000));
-        document.cookie = key + '=' + value + forCurrentPage ? '' : ';path=/' + ';expires=' + expires.toUTCString();
+        document.cookie = key + '=' + value + (forCurrentPage ? '' : ';path=/') + ';expires=' + expires.toUTCString();
       }
     });
   </script>

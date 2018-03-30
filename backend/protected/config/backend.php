@@ -84,8 +84,8 @@ return array_merge_recursive(array(
       'coreScriptPosition' => 0,
       'packages' => array(
         'jquery' => array(
-          'baseUrl' => 'vendor/AdminLTE/bower_components/jquery/dist/',
-          'js' => array(YII_DEBUG ? 'jquery.js' : 'jquery.min.js'),
+          'baseUrl' => 'js/adminlte/',
+          'js' => array('jquery.min.js'),
         ),
       ),
     ),

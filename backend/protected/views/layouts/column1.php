@@ -16,8 +16,6 @@
   <?php echo $content; ?>
 </section>
 
-<?php $this->endContent(); ?>
-
 <div class="flash" id="flash-message">
   <?php $this->widget('bootstrap.widgets.TbAlert', [
     'alerts' => [
@@ -28,3 +26,5 @@
     ],
   ]); ?>
 </div>
+
+<?php $this->endContent(); ?>

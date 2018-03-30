@@ -22,7 +22,7 @@ class BGridView extends TbGridView
                             <div class='col-sm-7'>{buttons}</div>
                           </div>
                           <div class='row'>&nbsp;</div>
-                          <div class='row'><div class='col-sm-12'>{items}</div></div>
+                          <div class='row'><div class='col-sm-12'><div class='table-responsive'>{items}</div></div></div>
                           <div class='row'>
                             <div class='col-sm-1'>{pagesize}</div>
                             <div class='col-sm-11'>{pager}</div>

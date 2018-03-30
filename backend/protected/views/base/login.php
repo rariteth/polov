@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var BController $this
  * @var TbActiveForm $form
  * @var LoginForm $model
  */
@@ -7,8 +8,10 @@
 
 <div class="login-box">
 
-  <img title="Argilla" alt="Argilla" src="<?php echo Yii::app()->homeUrl?>/i/sp.gif" />
-  <div class="login-logo">Авторизация</div>
+  <?php if( !$this->popup ) { ?>
+    <img title="Argilla" alt="Argilla" src="<?php echo Yii::app()->homeUrl?>/i/sp.gif" />
+    <div class="login-logo">Авторизация</div>
+  <?php } ?>
 
   <div class="login-box-body">
 

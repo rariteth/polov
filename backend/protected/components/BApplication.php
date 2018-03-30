@@ -95,8 +95,8 @@ class BApplication extends CWebApplication
     $this->params->project = preg_replace("/^www./", '', Yii::app()->request->serverName);
 
     $clientScript = Yii::app()->getClientScript();
-    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/vendor/AdminLTE/bower_components/bootstrap/dist/js/bootstrap.min.js', SClientScript::POS_HEAD);
-    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/vendor/AdminLTE/dist/js/adminlte.min.js', SClientScript::POS_HEAD);
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/bootstrap.min.js', SClientScript::POS_HEAD);
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/adminlte.min.js', SClientScript::POS_HEAD);
 
     parent::init();
   }

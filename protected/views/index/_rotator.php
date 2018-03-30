@@ -8,7 +8,7 @@
 <?php if( !empty($banners) ) { ?>
   <div class="actions-rotator js-slideshow">
     <?php foreach($banners as $banner) { ?>
-      <div class="item" style="<?php echo ($banner->image ? ' background-url(\''.$banner->image.'\');' : '')?>">
+      <div class="item" style="<?php echo ($banner->image ? ' background-image: url(\''.$banner->image.'\');' : '')?>">
         <div class="wrapper">
           <?php echo $banner->code;?>
         </div>

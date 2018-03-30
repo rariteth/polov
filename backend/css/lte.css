@@ -264,7 +264,7 @@ th a:hover {
   opacity: 0;
 }
 
-.onfly-wrapper:hover .tools {
+tr:hover .onfly-wrapper .tools {
   opacity: 1;
 }
 
@@ -275,6 +275,10 @@ th a:hover {
 .onfly-edit {
   display: block;
   width: calc(100% - 15px);
+}
+
+.onfly-wrapper i {
+  cursor: pointer;
 }
 
 .onfly-wrapper i:hover {

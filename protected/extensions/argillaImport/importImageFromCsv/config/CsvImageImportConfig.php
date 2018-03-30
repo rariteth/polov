@@ -28,7 +28,7 @@ class CsvImageImportConfig extends AbstractImportConfig
     $writerConfig = new CsvImageWriterConfig();
     $writerConfig->setUniqueAttribute('id');
     $writerConfig->setUploadPath('f/product');
-    $writerConfig->setSourcePath('f/src');
+    $writerConfig->setSourcePath('f/src2');
     $writerConfig->setDefaultJpegQuality(97);
     $writerConfig->addPreview('origin', 4500, 4500);
     $writerConfig->addPreview('big', 466, 1012);

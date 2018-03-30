@@ -83,26 +83,30 @@
 
   <script type="text/javascript">
     $(function() {
-      // var menuIsCollapsed = localStorage.getItem(STORAGE_KEY);
-      // if (menuIsCollapsed && menuIsCollapsed != 'false') {
-      //   $BODY.addClass(collapsedClass);
-      // }
-
+      // Запоминаем состояние меню (свернуто/развернуто)
+      var $body = $('body');
       var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
       var collapsedClass = 'sidebar-collapse';
-      var $BODY = $('body');
 
       $('.sidebar-toggle').click(function() {
-        // menuIsCollapsed = !$BODY.hasClass(collapsedClass);
-        // localStorage.setItem(STORAGE_KEY, menuIsCollapsed);
-        var menuIsCollapsed = !$BODY.hasClass(collapsedClass);
-        setCookie(STORAGE_KEY, menuIsCollapsed);
+        var menuIsCollapsed = !$body.hasClass(collapsedClass);
+        setCookie(STORAGE_KEY, menuIsCollapsed, false);
       });
 
-      function setCookie(key, value) {
+      // То же самое для фильтров, но для каждой конкретной страницы
+      var $filters = $('.filters');
+      var FILTERS_STORAGE_KEY = 'BACKEND_FILTERS_IS_COLLAPSED';
+      var collapsedFiltersClass = 'collapsed-box';
+
+      $filters.find('.btn-box-tool').click(function() {
+        var filtersIsCollapsed = !$filters.hasClass(collapsedFiltersClass);
+        setCookie(FILTERS_STORAGE_KEY, menuIsCollapsed, true);
+      });
+
+      function setCookie(key, value, forCurrentPage) {
         var expires = new Date();
         expires.setTime(expires.getTime() + (1 * 24 * 60 * 60 * 1000));
-        document.cookie = key + '=' + value + ';path=/;expires=' + expires.toUTCString();
+        document.cookie = key + '=' + value + forCurrentPage ? '' : ';path=/' + ';expires=' + expires.toUTCString();
       }
     });
   </script>

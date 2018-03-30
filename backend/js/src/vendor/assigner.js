@@ -108,7 +108,7 @@ var assigner = {
 
     assigner._cretePopup(options);
 
-    $('iframe').load(function()
+    $('iframe').on('load', function()
     {
       if( options.afterLoad )
         options.afterLoad();

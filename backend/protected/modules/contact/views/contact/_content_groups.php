@@ -51,7 +51,7 @@
         <?php foreach( $model->textblocks as $textblock ):?>
           <li style="cursor: pointer;padding-bottom: 15px;" data-textblock-id="<?php echo $textblock->id?>">
             <div style="display:table-cell;width:900px">
-              <i class="icon-move" style="vertical-align: top;float: left;margin-top: 6px;"></i>
+              <i class="icon-move fa fa-arrows" style="vertical-align: top;float: left;margin-top: 6px;"></i>
               <div style="vertical-align: top; float: left; padding-left: 4px;text-align: center;">
                 <?php echo CHtml::textField(get_class($textblock) . '[' . $textblock->id . '][name]', $textblock->name, array('style' => 'width: 250px'))?><br />
                 <strong>[<?php echo $textblock->sysname?>]</strong>
@@ -92,8 +92,8 @@
     // Добавить тестовое поле
     var textblockCounter = 0;
     $('.action.btn[data-action="add-textblock"]').on('click', function(){
-      var name    = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][name]"    placeholder="Заголовок" />');
-      var sysname = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][sysname]" placeholder="Системное имя" />');
+      var name    = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][name]" class="form-control" placeholder="Заголовок" />');
+      var sysname = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][sysname]" class="form-control" placeholder="Системное имя" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить тестовый блок" class="btn btn-alone delete" />');
@@ -118,10 +118,10 @@
     var group_counter = 1;
     $('.action.btn[data-action="group"]').on('click', function(){
       // создание поля с названием поля
-      var name    = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][name]" placeholder="Название" />');
+      var name    = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][name]" class="form-control" placeholder="Название" />');
 
       // создание поля с системным именем поля
-      var sysname = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][sysname]" placeholder="Системное имя" />');
+      var sysname = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][sysname]" class="form-control" placeholder="Системное имя" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить поле" class="btn btn-alone delete" />');
@@ -146,16 +146,16 @@
     $('.action.btn[data-action="field"]').on('click', function(){
       var group = $(this).attr('data-group'),
         list = $('.field-add-cell[data-group=' + group + '] ul');
-      var last_id = list.find('li').size();
+      var last_id = list.find('li').length;
 
       // создание иконки
-      var icon = $('<i class="icon-move" style="background:none;"/>');
+      var icon = $('<i class="icon-move fa fa-arrows" style="background:none;"/>');
 
       // создание поля со значением поля
-      var name = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][value]" />');
+      var name = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][value]" class="form-control" />');
 
       // создание поля с описанием поля
-      var description = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][description]" />');
+      var description = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][description]" class="form-control" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить поле" style="background:none;content:none;" class="btn btn-alone delete" />');

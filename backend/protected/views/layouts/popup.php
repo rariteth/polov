@@ -7,6 +7,7 @@
 <html>
 
 <?php $this->renderPartial('//layouts/head')?>
+<?php Yii::app()->getClientScript()->registerCoreScript('jquery')?>
 
 <body style="padding-top: 0px;">
 <div class="row-fluid">

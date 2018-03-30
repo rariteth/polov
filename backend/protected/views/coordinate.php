@@ -15,7 +15,7 @@
 
   <div>
     <label for="coordinates">Адрес:</label>
-    <input type="text" id="address" value="<?php echo $address?>" style="width: 300px" />
+    <input type="text" id="address" value="<?php echo strip_tags(str_replace('<br />', ' ', $address))?>" style="width: 300px" />
     <a class="btn btn-alone update" id="getAddress" href="#" style="margin-bottom: 10px"></a>
   </div>
 </div>
@@ -28,7 +28,7 @@
   //<![CDATA
   jQuery(function($)
   {
-    var btnApply = $('<a class="btn btn-primary" href="#" style="margin-right: 5px;">Выбрать</a>');
+    var btnApply = $('<a class="btn btn-primary btn-flat" href="#" style="margin-right: 5px;">Выбрать</a>');
     $(btnApply).on('click', function(e){
       $(window.parent.document).find('#<?php echo $attribute?>').val($('#coordinates').val());
       window.parent.assigner.close();

@@ -14,7 +14,7 @@ class BGridView extends TbGridView
 
   public $enableHistory = true;
 
-  public $template = "<div class='box box-default filters'>{filters}</div>
+  public $template = "<div class='box box-default filters {is-collapsed}'>{filters}</div>
                       <div class='box box-default'>
                         <div class='box-body'>
                           <div class='row'>
@@ -71,6 +71,7 @@ class BGridView extends TbGridView
       }';
     }
 
+    $this->template = preg_replace('/{is-collapsed}/', $this->filterIsCollapsed() ? 'collapsed-box' : '', $this->template);
     parent::init();
   }
 
@@ -78,6 +79,14 @@ class BGridView extends TbGridView
   {
     if( $this->filter !== null && $this->filterPosition === self::FILTER_POS_SEPARATE )
       $this->renderFilter();
+  }
+
+  public function filterIsCollapsed()
+  {
+    $cookies = Yii::app()->request->getCookies();
+    $value = $cookies->contains('BACKEND_FILTERS_IS_COLLAPSED') ? $cookies['BACKEND_FILTERS_IS_COLLAPSED']->value : false;
+
+    return $value === 'true' ? true : false;
   }
 
   public function renderFilter()

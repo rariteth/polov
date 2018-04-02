@@ -21,14 +21,20 @@
     <?php }?>
     <div class="product--icons">
       <?php if( $data->discount ) { ?>
-        <div class="icon icon_discount"></div>
+        <div class="icon icon_discount" title="Акция"></div>
       <?php } ?>
       <?php if( $data->spec ) { ?>
-        <div class="icon icon_leader"></div>
+        <div class="icon icon_leader" title="Хит продаж"></div>
       <?php } ?>
       <?php if( $data->novelty ) { ?>
-        <div class="icon icon_new"></div>
+        <div class="icon icon_new" title="Новинка"></div>
       <?php } ?>
+
+      <?php /*
+        <div class="icon icon_free-delivery" title="Бесплатная доставка"></div>
+        <div class="icon icon_fast-delivery" title="Быстрая доставка"></div>
+        <div class="icon icon_best-price" title="Лучшая цена"></div>
+      */ ?>
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>

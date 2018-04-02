@@ -199,8 +199,8 @@ var assigner = {
     }).on('click', function(){assigner.close();});
 
     $('body').append('<div id="main-assign" style="display:none; background-color: white;" class="SUI_editor_popup"><div id="main-assign-inner" style="position:relative; background-color: white;"></div></div>')
-    $('#main-assign-inner').append('<div id="main-assign-buttons-top" style="position: absolute; left: 0; top : 0; width: 100%; padding: 10px 0; text-align: right; border-top: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
-    $('#main-assign-inner').append('<div id="main-assign-buttons-bottom" style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
+    $('#main-assign-inner').append('<div style="position: absolute; left: 0; top : 0; width: 100%; padding: 10px 0; text-align: right; border-top: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"><div class="col-xs-12" id="main-assign-buttons-top"></div></div>');
+    $('#main-assign-inner').append('<div style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"><div class="col-xs-12" id="main-assign-buttons-bottom"></div></div>');
 
     for(var i in options.buttons)
     {
@@ -269,7 +269,7 @@ var assigner = {
   _createButton: function(button, index, prefix, parentId) {
     var cssClass = button.cssClass !== undefined ? button.cssClass : '';
     var id = 'assigner' + prefix + '_'+ index;
-    var html = '<div class="col-xs-12"><a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a></div>';
+    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
     $('#' + parentId).append(html);
 
     return id;

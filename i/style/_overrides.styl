@@ -3,34 +3,37 @@
 
 .ui-autocomplete {
   z-index: 1010;
-  width: 240px !important;
   max-height: 431px;
   overflow: auto;
   background: $white;
   list-style: none;
   word-wrap: break-word;
+  box-shadow: 0 3px 15px rgba($black, .2);
+  padding-top: 10px;
+  padding-bottom: 20px;
 }
 .ui-menu {
   .ui-menu-item {
     padding: 0;
     > a {
       display: block;
-      color: $black;
+      color: $gray;
     }
     &:hover {
       z-index: 10;
     }
-    + .ui-menu-item {
-      margin-top: -1px;
-    }
   }
 }
 .autocomplete-item {
-  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
   background: white;
-  border: 1px solid $black;
+  font-size: 1.2rem;
+  cursor: pointer;
   &:hover {
-    border-color: $black;
+    color: $black;
     z-index: 10;
   }
   span {
@@ -57,7 +60,7 @@
   }
 }
 .autocomplete-price {
-  padding-top: 10px;
+  margin-left: 15px;
 }
 
 

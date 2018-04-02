@@ -121,7 +121,7 @@
       });
     };
 
-    var city = '<?php echo Yii::app()->location->getName()?>, ';
+    var city = '<?php echo Yii::app()->location->getCurrentLocation()->getCity()?>, ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
     var currencySuffix = ' <span class="s16 grey">руб.</span>';

@@ -20,7 +20,7 @@ class RegionController extends FController
 
       if( !empty($model) )
       {
-        Yii::app()->location->change($model->id);
+       // Yii::app()->location->change($model->id);
         echo json_encode(array('status' => 'OK'));
         Yii::app()->end();
       }
@@ -62,7 +62,7 @@ class RegionController extends FController
     if( !Yii::app()->request->isAjaxRequest )
       throw new CHttpException(404, 'Страница не найдена');
 
-    Yii::app()->location->cancelConfirmRegion();
+   // Yii::app()->location->cancelConfirmRegion();
   }
 
   private function findCoincidence($query)

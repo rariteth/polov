@@ -20,9 +20,9 @@
 
 <div class="row row_equal-heights goods-sections">
   <div class="goods-sections--caption">
-    <div class="subcaption">
+    <h1 class="subcaption">
       <?php echo $partition->name;?>
-    </div>
+    </h1>
   </div>
   <?php foreach($partition->getSections() as $key => $section) {?>
     <a class="item<?php echo $key%2 ? ' item_bottom-caption' : ' item_top-caption';?>" href="<?php echo $section->getUrl();?>" style="background-image: url('<?php echo $section->image?>')">

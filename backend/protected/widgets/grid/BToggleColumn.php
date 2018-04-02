@@ -22,16 +22,22 @@ class BToggleColumn extends JToggleColumn
     if( $this->uncheckedButtonImageUrl === null )
       $this->uncheckedButtonImageUrl = $this->getAssetsUrl().'/toggle-off.png';
 
+    if( $this->checkedButtonTitle === null )
+      $this->checkedButtonTitle = Yii::t('toggle_column', 'Выключить');
+    if( $this->uncheckedButtonTitle === null )
+      $this->uncheckedButtonTitle = Yii::t('toggle_column', 'Включить');
+
     if( $this->action === null )
       $this->action = 'toggle';
 
     if( !isset($this->toggle_button['htmlOptions']) )
       $this->toggle_button['htmlOptions'] = array('rel' => 'tooltip');
 
-    $this->toggle_button['htmlOptions']['data-alt-on'] = $this->checkedButtonLabel;
-    $this->toggle_button['htmlOptions']['data-alt-off'] = $this->uncheckedButtonLabel;
-    $this->toggle_button['htmlOptions']['data-src-on'] = $this->checkedButtonImageUrl;
-    $this->toggle_button['htmlOptions']['data-src-off'] = $this->uncheckedButtonImageUrl;
+    $this->toggle_button['htmlOptions']['data-alt-on'] = $this->checkedButtonTitle;
+    $this->toggle_button['htmlOptions']['data-alt-off'] = $this->uncheckedButtonTitle;
+
+    $this->toggle_button['htmlOptions']['data-src-on'] = preg_replace('/.*class="(.+)".*/', '$1', $this->checkedButtonLabel);
+    $this->toggle_button['htmlOptions']['data-src-off'] = preg_replace('/.*class="(.+)".*/', '$1', $this->uncheckedButtonLabel);;
 
     $this->toggle_button = array(
       'url' => $this->ajaxUrl ? $this->ajaxUrl : 'Yii::app()->controller->createUrl("'.$this->action.'", array("id" => $data["primaryKey"], "attribute" => "'.$this->name.'"))',
@@ -55,18 +61,16 @@ function() {
 		type:'POST',
 		url:$(this).attr('href'),$csrf
 		success:function(data) {
-		  var img = self.find('img');
+		  var i = self.find('i');
 		  if( data == 'on' )
 		  {
 		    self.attr('title', self.data('alt-on'));
-        img.attr('alt', self.data('alt-on'));
-        img.attr('src', self.data('src-on'));
+		    i.removeClass(self.data('src-off')).addClass(self.data('src-on'));
 		  }
 		  else if( data == 'off' )
 		  {
 		    self.attr('title', self.data('alt-off'));
-        img.attr('alt', self.data('alt-off'));
-        img.attr('src', self.data('src-off'));
+		    i.removeClass(self.data('src-on')).addClass(self.data('src-off'));
 		  }
 		  else
 		  {

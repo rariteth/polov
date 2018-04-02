@@ -80,14 +80,15 @@ class BPagination extends CPagination
   public function getPageSizeForm()
   {
     $formProperties = ['class' => 'page-size'];
+    $selector = str_replace(' ', '.', $formProperties['class']);
 
     $form = CHtml::beginForm($this->actionUrl, 'get', $formProperties);
-    $form .= CHtml::tag('span', ['class' => 'page-size-title'], 'Отображать по: ');
-    $form .= CHtml::dropDownList($this->pageSizeVar, $this->getPageSize(), $this->pageSizeList);
+    $form .= CHtml::tag('span', ['class' => 'page-size-title'], 'Отображать&nbsp;по: ');
+    $form .= CHtml::dropDownList($this->pageSizeVar, $this->getPageSize(), $this->pageSizeList, ['class' => 'form-control input-sm']);
     $form .= CHtml::endForm();
 
     $formChangeHandler = <<<JS
-$('body').on('change', '.{$formProperties['class']} select', function(){
+$('body').on('change', '.{$selector} select', function(){
   if ( window.History.enabled ) {
       var url = $(this).parents('form').attr('action').split('?');
       var params = url[1] === undefined ? [] : $.deparam.querystring('?'+url[1]);

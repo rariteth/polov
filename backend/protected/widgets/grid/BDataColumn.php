@@ -47,37 +47,51 @@ class BDataColumn extends TbDataColumn
     parent::renderFooterCell();
   }
 
+  public function isFilterEmpty()
+  {
+    if( is_string($this->filter) )
+      return false;
+    else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
+      return false;
+
+    return true;
+  }
+
   protected function renderFilterDivContent()
   {
     if( is_string($this->filter) )
       echo $this->filter;
     else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
     {
-      echo CHtml::activeLabel($this->grid->filter, $this->name, array('id' => false, 'label' => $this->header));
-
       if( is_array($this->filter) )
       {
-        $htmlOptions = CMap::mergeArray(
-          array(
-            'id' => false,
-            'prompt' => ''
-          ),
-          $this->htmlOptions
-        );
+        $htmlOptions = CMap::mergeArray(array('id' => false, 'prompt' => ''), $this->htmlOptions);
+        $htmlOptions = $this->addCustomThemeClass($htmlOptions);
 
+        echo CHtml::activeLabel($this->grid->filter, $this->name, array('id' => false, 'label' => $this->header));
         echo CHtml::activeDropDownList($this->grid->filter, $this->name, $this->filter, $htmlOptions);
       }
       else if( $this->filter === null )
       {
-        $htmlOptions = CMap::mergeArray(
-          array(
-            'id' => false,
-          ),
-          $this->htmlOptions
-        );
+        $htmlOptions = CMap::mergeArray(array('id' => false), $this->htmlOptions);
+        $htmlOptions = $this->addCustomThemeClass($htmlOptions);
 
+        echo CHtml::activeLabel($this->grid->filter, $this->name, array('id' => false, 'label' => $this->header));
         echo CHtml::activeTextField($this->grid->filter, $this->name, $htmlOptions);
       }
     }
   }
+
+  protected function addCustomThemeClass($htmlOptions)
+  {
+    $class = 'form-control col-xs-2 input-sm';
+
+    if (isset($htmlOptions['class']))
+      $htmlOptions['class'] .= ' '.$class;
+    else
+      $htmlOptions['class'] = $class;
+
+    return $htmlOptions;
+  }
+
 }

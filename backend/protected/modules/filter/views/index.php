@@ -3,7 +3,7 @@ Yii::app()->breadcrumbs->show();
 
 $this->widget('BGridView', [
   'filter' => $model,
-  'template' => "{filters}\n{buttons}\n{summary}\n{items}\n{pagesize}\n{pager}\n{scripts}",
+  //'template' => "{filters}\n{buttons}\n{summary}\n{items}\n{pagesize}\n{pager}\n{scripts}",
   'dataProvider' => $model->search(),
   'buttonsTemplate' => 'index_buttons',
   'columns' => [

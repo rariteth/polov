@@ -81,7 +81,13 @@ return array_merge_recursive(array(
 
     'clientScript' => array(
       'class' => 'ext.mainscript.components.SClientScript',
-      'coreScriptPosition' => 0
+      'coreScriptPosition' => 0,
+      'packages' => array(
+        'jquery' => array(
+          'baseUrl' => 'js/adminlte/',
+          'js' => array('jquery.min.js'),
+        ),
+      ),
     ),
 
     'assetManager' => array(

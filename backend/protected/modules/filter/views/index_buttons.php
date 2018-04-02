@@ -4,16 +4,17 @@
  * @var BActiveRecord $model
  */
 ?>
-<div class="s-buttons s-buttons-top">
+<div class="pull-right">
 
   <div class="button-block">
     <?php
       $this->widget('BButton', [
         'type' => 'primary',
-        'label' => 'Обновить все',
+        'label' => 'Обновить фильтры',
         'htmlOptions' => [
           'name' => 'action',
-          'value' => 'index'
+          'value' => 'index',
+          'class' => 'btn-flat',
         ],
         'url' => $this->createUrl('refreshAll'),
       ]);

@@ -36,7 +36,8 @@ class TreeviewActionsWidget extends CWidget
   {
     $jdata = array();
 
-    echo CHtml::openTag('div', array('id' => 'treeview-actions'));
+    echo CHtml::openTag('div', array('id' => 'treeview-actions', 'class' => 'controls'));
+    echo CHtml::openTag('div', array('class' => 'btn-group'));
 
     foreach($actions as $id => $action)
     {
@@ -65,9 +66,10 @@ class TreeviewActionsWidget extends CWidget
           'title' => $title,
           'data-action' => $id,
           'onClick' => $onClick,
-          'class' => 'btn btn-small '.$class)).PHP_EOL;
+          'class' => 'btn btn-default btn-xs '.$class)).PHP_EOL;
     }
 
+    echo CHtml::closeTag('div');
     echo CHtml::closeTag('div');
 
     $jdata = CJavaScript::encode($jdata);

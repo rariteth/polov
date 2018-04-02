@@ -13,21 +13,21 @@
         <?=$group->name?><br />
         <span style="color: #5b5b5b; font-weight: normal;">[<?php echo $group->sysname?>]</span>
         <!-- ADD FIELD -->
-        <div style="margin-top:10px"><span class="btn btn-info action" data-group="<?=$group->id?>" data-action="field">Добавить поле</span></div>
-        <div style="margin-top:10px"><span class="btn btn-danger delete-group" data-group="<?=$group->id?>" data-action="field">Удалить группу</span></div>
+        <div style="margin-top:10px"><span class="btn btn-primary btn-flat action" data-group="<?=$group->id?>" data-action="field">Добавить поле</span></div>
+        <div style="margin-top:10px"><span class="btn btn-danger btn-flat delete-group" data-group="<?=$group->id?>" data-action="field">Удалить группу</span></div>
         <!-- END ADD FIELD -->
       </th>
       <td class="field-add-cell" data-group="<?=$group->id?>">
 
         <!-- GROUP FIELDS -->
-        <ul style="list-style:none;margin:0;cursor:pointer" class="sortable">
+        <ul style="list-style:none;margin:0;padding:0;cursor:pointer" class="sortable">
           <?php if( !empty($group->contactFields) ):?>
             <?php foreach( $group->contactFields as $field ):?>
               <li style="margin-bottom:5px" data-fid="<?=$field->id?>" data-position="<?=$field->position?>">
-                <i class="icon-move"></i>
-                <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('style' => 'width: 250px;'))?>
-                <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('style' => 'width: 500px;'))?>
-                <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete"></a>
+            <i class="icon-move fa fa-arrows"></i>
+            <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
+            <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
+            <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete btn-flat btn-primary fa fa-remove"></a>
               </li>
             <?php endforeach;?>
           <?php endif;?>
@@ -51,12 +51,12 @@
         <?php foreach( $model->textblocks as $textblock ):?>
           <li style="cursor: pointer;padding-bottom: 15px;" data-textblock-id="<?php echo $textblock->id?>">
             <div style="display:table-cell;width:900px">
-              <i class="icon-move" style="vertical-align: top;float: left;margin-top: 6px;"></i>
+              <i class="icon-move fa fa-arrows" style="vertical-align: top;float: left;margin-top: 6px;"></i>
               <div style="vertical-align: top; float: left; padding-left: 4px;text-align: center;">
                 <?php echo CHtml::textField(get_class($textblock) . '[' . $textblock->id . '][name]', $textblock->name, array('style' => 'width: 250px'))?><br />
                 <strong>[<?php echo $textblock->sysname?>]</strong>
               </div>
-              <?php echo CHtml::textArea(get_class($textblock) . '[' . $textblock->id . '][content]', $textblock->content, array('style' => 'max-width: 500px;vertival-align: top; margin-left: 4px;')); ?>
+              <?php echo CHtml::textArea(get_class($textblock) . '[' . $textblock->id . '][content]', $textblock->content, array('style' => 'max-width: 250px;vertival-align: top; margin-left: 4px;')); ?>
               <a href="#" rel="tooltip" data-textblock-id="<?=$textblock->id?>" title="Удалить поле" class="btn btn-alone delete" style="vertical-align: top;"></a>
             </div>
           </li>
@@ -70,7 +70,7 @@
 <!-- ADD FIELDGROUP -->
 <tr>
   <th>
-    <span data-action="group" class="btn btn-info action">Добавить группу</span>
+    <span data-action="group" class="btn btn-primary btn-flat action">Добавить группу</span>
   </th>
   <td id="group-add-cell"></td>
 </tr>
@@ -80,7 +80,7 @@
 
 <tr>
   <th>
-    <span data-action="add-textblock" class="btn btn-info action">Добавить текстовое поле</span>
+    <span data-action="add-textblock" class="btn btn-primary btn-flat action">Добавить текстовое поле</span>
   </th>
   <td id="textblock-add-cell"></td>
 </tr>
@@ -92,8 +92,8 @@
     // Добавить тестовое поле
     var textblockCounter = 0;
     $('.action.btn[data-action="add-textblock"]').on('click', function(){
-      var name    = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][name]"    placeholder="Заголовок" />');
-      var sysname = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][sysname]" placeholder="Системное имя" />');
+      var name    = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][name]" class="form-control" placeholder="Заголовок" />');
+      var sysname = $('<input type="text" style="width:250px" name="BContactTextBlock[new][' + textblockCounter + '][sysname]" class="form-control" placeholder="Системное имя" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить тестовый блок" class="btn btn-alone delete" />');
@@ -118,10 +118,10 @@
     var group_counter = 1;
     $('.action.btn[data-action="group"]').on('click', function(){
       // создание поля с названием поля
-      var name    = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][name]" placeholder="Название" />');
+      var name    = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][name]" class="form-control" placeholder="Название" />');
 
       // создание поля с системным именем поля
-      var sysname = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][sysname]" placeholder="Системное имя" />');
+      var sysname = $('<input type="text" style="width:250px" name="BContactGroup[' + group_counter + '][sysname]" class="form-control" placeholder="Системное имя" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить поле" class="btn btn-alone delete" />');
@@ -146,16 +146,16 @@
     $('.action.btn[data-action="field"]').on('click', function(){
       var group = $(this).attr('data-group'),
         list = $('.field-add-cell[data-group=' + group + '] ul');
-      var last_id = list.find('li').size();
+      var last_id = list.find('li').length;
 
       // создание иконки
-      var icon = $('<i class="icon-move" style="background:none;"/>');
+      var icon = $('<i class="icon-move fa fa-arrows" style="background:none;"/>');
 
       // создание поля со значением поля
-      var name = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][value]" />');
+      var name = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][value]" class="form-control" />');
 
       // создание поля с описанием поля
-      var description = $('<input type="text" style="width:500px" name="BContactField[new][' + last_id + '][' + group + '][description]" />');
+      var description = $('<input type="text" style="width:250px" name="BContactField[new][' + last_id + '][' + group + '][description]" class="form-control" />');
 
       // создание кнопки "Удалить"
       var button_delete = $('<a href="#" rel="tooltip" title="Удалить поле" style="background:none;content:none;" class="btn btn-alone delete" />');

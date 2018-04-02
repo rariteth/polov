@@ -50,7 +50,7 @@ class BActiveForm extends TbActiveForm
    */
   public function contentRow($model, $attribute, $content)
   {
-    $data = is_array($content) ? $content : ['content' => $content];
+    $data = is_array($content) ? $content : ['content' => '<span class="table-text">'.$content.'</span>'];
 
     return $this->inputRow('content', $model, $attribute, $data);
   }
@@ -355,10 +355,12 @@ class BActiveForm extends TbActiveForm
   public function renderRequire()
   {
     ob_start();
-    echo CHtml::tag('p', array('class' => 'alert alert-info'));
+    echo CHtml::tag('p', array('class' => 'pull-left'));
+    echo CHtml::tag('code', array('class' => 'text-light-blue'));
     echo 'Поля, отмеченные знаком ';
     echo CHtml::tag('span', array('class' => 'required')).'*'.CHtml::closeTag('span');
     echo ', обязательны к заполнению.';
+    echo CHtml::closeTag('code');
     echo CHtml::closeTag('p');
 
     return ob_get_clean();

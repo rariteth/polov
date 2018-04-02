@@ -13,4 +13,6 @@ class DatePickerWidget extends CJuiDatePicker
   public $language = 'ru';
 
   public $options = array('showAnim' => 'fold');
+
+  public $htmlOptions = array('class' => 'form-control');
 }

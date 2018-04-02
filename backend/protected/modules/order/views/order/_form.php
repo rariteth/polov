@@ -54,7 +54,7 @@
       <th>
         <label for="BOrderDelivery_delivery_price">Стоимость доставки</label></th>
         <td style="vertical-align: center">
-          <?php echo $form->textField($modelDelivery, 'delivery_price', array('class' => 'span1')); ?>
+          <?php echo $form->textField($modelDelivery, 'delivery_price', array('class' => 'span1 form-control')); ?>
           <?php //echo CHtml::label($form->checkBox($modelDelivery, 'free_delivery', array('class' => 'span1')).' Бесплатная доставка', CHtml::activeId($modelDelivery, 'free_delivery'))?>
         </td>
     </tr>

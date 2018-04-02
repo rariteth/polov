@@ -27,7 +27,7 @@
   <?php echo $form->textAreaRow($model, 'description'); ?>
 
   <?php if( !$model->isNewRecord ):?>
-  <?php echo $form->checkBoxListRow($model, 'tasks', array_diff(BRbacTask::getTasks(), Yii::app()->authManager->defaultRoles));?>
+  <?php echo $form->checkBoxListRow($model, 'tasks', array_diff(BRbacTask::getTasks(), Yii::app()->authManager->defaultRoles), array('template' => '<span class="col-md-3 {labelCssClass}"><label>{input}{label}</label></span>'));?>
   <?php endif;?>
 
 </tbody>

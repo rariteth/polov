@@ -67,7 +67,7 @@ var assigner = {
     {
       options.buttons.push({
         'text': 'Выбрать',
-        'cssClass': 'btn btn-primary popup_add',
+        'cssClass': 'btn btn-primary btn-flat popup_add',
         'onClick': function(e) {
           e.preventDefault();
           if( options.selectButtonClickHandler ) {
@@ -79,7 +79,7 @@ var assigner = {
       });
       options.buttons.push({
           'text': '<span>Выделить все</span><span>Снять выделение</span>',
-          'cssClass': 'btn btn-info popup_select',
+          'cssClass': 'btn btn-primary btn-flat popup_select',
           'onClick': function(e, element) {
             e.preventDefault();
             var checkboxes = $('iframe').contents().find('input[type=checkbox].select');
@@ -98,7 +98,7 @@ var assigner = {
 
     options.buttons.push({
       'text': 'Закрыть',
-      'cssClass': 'btn btn-danger popup_close',
+      'cssClass': 'btn btn-danger btn-flat popup_close',
       'onClick': function(e) {
         e.preventDefault();
       },
@@ -108,7 +108,7 @@ var assigner = {
 
     assigner._cretePopup(options);
 
-    $('iframe').load(function()
+    $('iframe').on('load', function()
     {
       if( options.afterLoad )
         options.afterLoad();
@@ -211,12 +211,12 @@ var assigner = {
     $('#assign-frame').attr('scrolling', 'auto');
     $('#assign-frame').attr('frameborder', '0');
     $('#assign-frame').attr('src', options.iframeUrl);
-    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 26 - 43 - 43) + 'px', 'margin' : '44px 0', 'z-index' : '11'});
+    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 12 * 2 - 54 * 2) + 'px', 'margin' : '54px 0', 'z-index' : '11'});
 
     $('#main-assign').show();
     $('#main-assign').css({
       'width'       : options.width  ? options.width : (szs[0] - 24) + 'px',
-      'height'      : options.height ? options.height: (szs[1] - 24) + 'px',
+      'height'      : options.height ? options.height: (szs[1] - 10 * 2) + 'px',
       'position'    : (ie ? 'absolute' : 'fixed'),
       'text-align'  : 'center',
       'top'         : options.top ? options.top : 10,
@@ -241,7 +241,7 @@ var assigner = {
         if( !options.height )
         {
           $('#main-assign').css('height', (szs[1] - 24) + 'px');
-          $('#assign-frame').css('height', (szs[1] - 26 - 43 - 43) + 'px');
+          $('#assign-frame').css('height', (szs[1] - 10 * 2 - 54 * 2) + 'px');
         }
       }
     });
@@ -269,7 +269,7 @@ var assigner = {
   _createButton: function(button, index, prefix, parentId) {
     var cssClass = button.cssClass !== undefined ? button.cssClass : '';
     var id = 'assigner' + prefix + '_'+ index;
-    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
+    var html = '<div class="col-xs-12"><a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a></div>';
     $('#' + parentId).append(html);
 
     return id;

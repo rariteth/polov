@@ -18,7 +18,8 @@
             "argilla\\catalog\\": "protected/extensions/catalog/src/",
             "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
-            "argilla\\ext\\location\\": "protected/extensions/location/"
+            "argilla\\ext\\location\\": "protected/extensions/location/",
+            "argilla\\ext\\onTime\\": "protected/extensions/onTime/"
         }
     }
 }

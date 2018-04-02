@@ -12,8 +12,6 @@ class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
 
-  private $scoreApi;
-
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Список позиций');

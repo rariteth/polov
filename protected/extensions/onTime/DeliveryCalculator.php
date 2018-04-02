@@ -1,0 +1,90 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\onTime;
+
+use argilla\ext\onTime\api\Delivery;
+use argilla\ext\onTime\api\OnTimeApi;
+
+class DeliveryCalculator
+{
+  const TARIFF_WAREHOUSE_TO_WAREHOUSE = 136; // склад - склад
+  /**
+   * @var OnTimeApi
+   */
+  private $api;
+
+  public function __construct()
+  {
+    $config = new OnTimeConfig('Onwer54449', 'C50403E9-17D3-4A7D-89D2-1BDF9F0AB5AA');
+    $this->api = new OnTimeApi($config);
+  }
+
+  /**
+   * @param string $fiasCode
+   * @param Parcel[] $parcels
+   *
+   * @return Delivery;
+   * @throws ParcelsNotValidException
+   * @throws \CException
+   * @throws \Exception
+   */
+  public function calcDelivery(string $fiasCode, array $parcels)
+  {
+    $this->validateParcels($parcels);
+
+    $commonParcel = $this->mergeParcels($parcels);
+    $deliveryList = $this->api->getDeliveryList($fiasCode, $commonParcel);
+
+    if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_WAREHOUSE_TO_WAREHOUSE)) )
+    {
+      throw new \Exception();
+    }
+
+    return reset($list);
+  }
+
+  public function getErrorInformation()
+  {
+    return 'Стоимость доставки уточняйте у менеджера';
+  }
+
+  /**
+   * @param Parcel[] $parcels
+   *
+   * @throws ParcelsNotValidException
+   */
+  private function validateParcels(array $parcels)
+  {
+    foreach($parcels as $parcel)
+    {
+      $parcel->validate();
+    }
+  }
+
+  /**
+   * @param Parcel[] $parcels
+   *
+   * @return Parcel
+   */
+  private function mergeParcels(array $parcels)
+  {
+    $commonParcel = new Parcel();
+
+    foreach($parcels as $parcel)
+    {
+      $commonParcel->setWeight($commonParcel->getWeight() + $parcel->getWeight());
+      $commonParcel->setHeight($commonParcel->getHeight() + $parcel->getHeight());
+      $commonParcel->setLength($commonParcel->getLength() + $parcel->getLength());
+      $commonParcel->setWidth($commonParcel->getWeight() + $parcel->getWidth());
+      $commonParcel->setDeclaredPrice($commonParcel->getDeclaredPrice() + $parcel->getDeclaredPrice());
+      $commonParcel->setCashOnDelivery($commonParcel->getCashOnDelivery() + $parcel->getCashOnDelivery());
+    }
+
+    return $commonParcel;
+  }
+}

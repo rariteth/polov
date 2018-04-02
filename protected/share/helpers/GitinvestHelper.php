@@ -27,4 +27,33 @@ class GitinvestHelper
     ));
   }
 
+  public static function renderDeliveryInfo(Product $product, $htmlOptions = [])
+  {
+    $deliveryCalculator = new argilla\ext\onTime\DeliveryCalculator();
+    $content = [];
+    try
+    {
+      $delivery = $deliveryCalculator->calcDelivery(Yii::app()->location->getCurrentLocation()->getId(), [$product->createParcel()]);
+      if( $totalCost = $delivery->getTotalCost() )
+        $content[] = '<p>Стоимость доставки от '.$totalCost.' руб.</p>';
+
+      $deliveryTime = [];
+      if( $min = $delivery->getDeliveryPeriodMin() )
+        $deliveryTime[] = $min;
+      if( $max = $delivery->getDeliveryPeriodMax() )
+        $deliveryTime[] = $max;
+
+      if( !empty($deliveryTime) )
+      {
+        $content[] = '<p>Срок доставки: '.implode('-', $deliveryTime).' дня</p>';
+      }
+      $content[] = '<p>Принимаем к оплате <img alt="MasterCard" src="/i/pay-mastercard.png"> <img alt="VISA" src="/i/pay-visa.png"> <img alt="Наличные" src="/i/pay-cash.png"></p>';
+    }
+    catch(Exception $exception)
+    {
+      $content[] = $deliveryCalculator->getErrorInformation();
+    }
+
+    echo CHtml::tag('div', $htmlOptions, implode("\n", $content));
+  }
 }

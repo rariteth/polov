@@ -28,11 +28,11 @@ class GitinvestHelper
   }
 
   /**
-   * @param Product[] $products
+   * @param Product[]|IteratorAggregate $products
    *
    * @return \argilla\ext\onTime\Parcel[]
    */
-  public static function createParcelList(array $products)
+  public static function createParcelList($products)
   {
     $parcelList = [];
     foreach($products as $product)
@@ -44,9 +44,9 @@ class GitinvestHelper
   }
 
   /**
-   * @param $deliveryInformation \argilla\ext\onTime\DeliveryInformation
+   * @param $deliveryInformation argilla\ext\onTime\DeliveryInformation
    *
-   * @return array
+   * @return string
    */
   public static function renderDeliveryInfo($deliveryInformation)
   {
@@ -68,6 +68,4 @@ class GitinvestHelper
 
     return implode("\n", $content);
   }
-
-
 }

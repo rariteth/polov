@@ -205,13 +205,14 @@ class ProductController extends FController
 
     $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
 
-    //$this->getVisited()->collection->add($productModel);
+    $deliveryService = new \argilla\ext\onTime\DeliveryService();
+    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList([$productModel]));
 
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12),
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
-      'deliveryService' => new \argilla\ext\onTime\DeliveryService()
+      'deliveryInformation' => $deliveryInformation
     );
 
     if( Yii::app()->request->isAjaxRequest )

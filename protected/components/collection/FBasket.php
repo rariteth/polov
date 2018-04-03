@@ -24,17 +24,6 @@ class FBasket extends CollectionManager
    */
   public $ui;
 
-  public function hasSpecialProducts()
-  {
-    foreach($this->collection->getIterator() as $item)
-    {
-      $hasSpecial = $item instanceof ProductOffer ? $item->product->special_price : $item->special_price;
-      if($hasSpecial)
-        return true;
-    }
-    return false;
-  }
-
   protected function createUI()
   {
     return new BasketUI($this->keyCollection, $this->collection);

@@ -74,7 +74,6 @@ class DeliveryService
     return reset($list);
   }
 
-
   /**
    * @param Parcel[] $parcels
    *

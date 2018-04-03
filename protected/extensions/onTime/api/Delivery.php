@@ -108,7 +108,7 @@ class Delivery
    */
   public function getTotalCost()
   {
-    return $this->TotalCost;
+    return ceil($this->TotalCost);
   }
 
   /**

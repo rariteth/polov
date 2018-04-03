@@ -28,11 +28,7 @@ class OrderController extends FController
       $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
     }
 
-    $data = [
-      'deliveryJsonData' => $this->getDeliveryJsonData(),
-    ];
-
-    $this->renderBasketFirstStep($data);
+    $this->renderBasketFirstStep();
   }
 
   public function actionSecondStep()
@@ -44,9 +40,14 @@ class OrderController extends FController
 
     $orderForm = $this->processSubmitForm();
 
+    $deliveryService = new argilla\ext\onTime\DeliveryService();
+    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList($this->basket->getCollection()));
+
     $this->render('second_step', array(
       'form' => $orderForm,
       'model' => $orderForm->model,
+      'deliveryInformation' => $deliveryInformation,
+      'deliveryJsonData' => $this->getDeliveryJsonData(),
     ));
   }
 
@@ -128,12 +129,56 @@ class OrderController extends FController
     $order = $orderFactory->create(null, null, null, $this->basket);
     $deliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
 
+    $deliveryService = new argilla\ext\onTime\DeliveryService();
+
+    $parcelList = GitinvestHelper::createParcelList($this->basket->getCollection());
+    $currentDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
+    $moscowDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
+
+    if( $moscowDeliveryInformation->isValid() )
+    {
+      $moscow = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW);
+      $moscow->setDeliveryPrice($moscowDeliveryInformation->getDeliveryPrice());
+    }
+
+    if( $currentDeliveryInformation->isValid() )
+    {
+      $moscowRegion = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW_REGION);
+      $moscowRegion->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
+
+      $region = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_REGION);
+      $region->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
+    }
+
     return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));
+  }
+
+  private function fixDelivery(\argilla\order\domains\Delivery $delivery)
+  {
+    if( $delivery->getTypeId() == OrderDeliveryType::SELF_DELIVERY )
+      return;
+
+    $deliveryService = new argilla\ext\onTime\DeliveryService();
+    $parcelList = GitinvestHelper::createParcelList($this->basket->getCollection());
+
+    if( in_array($delivery->getTypeId(), [OrderDeliveryType::DELIVERY_REGION, OrderDeliveryType::DELIVERY_MOSCOW_REGION]) )
+    {
+      $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
+    }
+    else if( $delivery->getTypeId() == OrderDeliveryType::DELIVERY_MOSCOW )
+    {
+      $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
+    }
+
+    if( $deliveryInformation->isValid() )
+    {
+      $delivery->setSum($deliveryInformation->getDeliveryPrice());
+    }
   }
 
   private function createOrder(FOrderForm $orderForm)
   {
-    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+    $orderFactory = new argilla\order\factory\BasketOrderFactory();
 
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
 
@@ -155,6 +200,8 @@ class OrderController extends FController
     {
       $order->setCustomField('roistat', $roistatCookie->value);
     }
+
+    $this->fixDelivery($order->getDelivery());
 
     $repository = new \argilla\order\repository\OrderRepository();
     $repository->createOrder($order);

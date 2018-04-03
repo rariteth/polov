@@ -226,19 +226,21 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $parcel = new argilla\ext\onTime\Parcel();
 
+    $multiplier = !empty($this->collectionAmount) ? $this->collectionAmount :  1;
+
     if( $weight = $this->getParameterByKey('weight') )
-      $parcel->setWeight($weight->value);
+      $parcel->setWeight($weight->value * $multiplier);
 
     if( $width = $this->getParameterByKey('width') )
-      $parcel->setWidth($width->value);
+      $parcel->setWidth($width->value * $multiplier);
 
     if( $height = $this->getParameterByKey('height') )
-      $parcel->setHeight($height->value);
+      $parcel->setHeight($height->value * $multiplier);
 
     if( $length = $this->getParameterByKey('length') )
-      $parcel->setLength($length->value);
+      $parcel->setLength($length->value * $multiplier);
 
-    $parcel->setDeclaredPrice(floatval($this->getPrice()));
+    $parcel->setDeclaredPrice(floatval($this->getPrice() * $multiplier));
 
     $parcel->setCashOnDelivery(0);
 

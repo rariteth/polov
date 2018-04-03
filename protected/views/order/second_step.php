@@ -2,6 +2,8 @@
 /**
  * @var BasketController $this
  * @var FOrderForm $form
+ * @var \argilla\ext\onTime\DeliveryInformation $deliveryInformation
+ * @var string $deliveryJsonData
  */
 ?>
 <div class="order-page">
@@ -34,8 +36,14 @@
               <?php echo $form->getDeliveryForm()->renderElement($element);?>
             <?php }?>
 
-            <?php GitinvestHelper::renderDeliveryInfo($this->getBasket()->getCollection())?>
           </fieldset>
+
+          <div class="js-delivery-block">
+            <?php if( $deliveryInformation->isValid() ) {?>
+              Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
+            <?php }?>
+            <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+          </div>
 
           <fieldset class="fieldset">
             <div class="fieldset--caption">Способ оплаты</div>
@@ -71,19 +79,19 @@
           </div>
         </div>
 
-        <?php /*
-        <div class="order-page--aside-price">
-          <div class="order-page--aside-price-label">Стоимость доставки:</div>
-          <div class="order-page--aside-price-value">
-            650 руб
+        <?php if( $deliveryInformation->isValid() ) {?>
+          <div class="order-page--aside-price js-delivery-block">
+            <div class="order-page--aside-price-label">Стоимость доставки:</div>
+            <div class="order-page--aside-price-value">
+              <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб
+            </div>
           </div>
-        </div>
-        */?>
+        <?php }?>
 
         <div class="order-page--aside-price order-page--aside-price_total">
           <div class="order-page--aside-price-label">Итого:</div>
-          <div class="order-page--aside-price-value">
-            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
+          <div class="order-page--aside-price-value" >
+            <span class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?></span>
           </div>
         </div>
         <?php echo $form->renderButtons()?>
@@ -97,48 +105,24 @@
 
   document.addEventListener('DOMContentLoaded', function() {
 
-    function inArray(value, array) {
-      for(var i=0; i<array.length; i++) {
-        if(value == array[i]) return true;
-      }
-
-      return false;
-    }
-
-    jQuery.fn.forceNumericOnly = function() {
-      return this.each(function()
-      {
-        $(this).keydown(function(e)
-        {
-          var key = e.charCode || e.keyCode || 0;
-          // Разрешаем backspace, tab, delete, стрелки, обычные цифры и цифры на дополнительной клавиатуре
-          return (
-          key == 8 ||
-          key == 9 ||
-          key == 46 ||
-          (key >= 37 && key <= 40) ||
-          (key >= 48 && key <= 57) ||
-          (key >= 96 && key <= 105));
-        });
-      });
-    };
-
+    var deliveryData = <?php echo $deliveryJsonData;?>;
     var city = '<?php echo Yii::app()->location->getCurrentLocation()->getCity()?>, ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
-    var currencySuffix = ' <span class="s16 grey">руб.</span>';
+    var currencySuffix = ' <span class="currency">руб</span>';
 
     var delivery = {
       self: <?php echo OrderDeliveryType::SELF_DELIVERY?>,
       region: <?php echo OrderDeliveryType::DELIVERY_REGION?>,
       moscow: <?php echo OrderDeliveryType::DELIVERY_MOSCOW?>, // сейчас и Москва и Московский регион
-      //moscowRegion: <?php echo OrderDeliveryType::DELIVERY_MOSCOW_REGION?>,
+      moscowRegion: <?php echo OrderDeliveryType::DELIVERY_MOSCOW_REGION?>,
       fast: <?php echo OrderDeliveryType::DELIVERY_FAST?>
     };
 
     // Список только доставок, без самовывоза
     var deliveryList = [
       delivery.moscow,
+      delivery.moscowRegion,
       delivery.region,
       delivery.fast
     ];
@@ -159,8 +143,7 @@
 
     var radioBlockContainer = 'div';
     var distanceMkad = $('#OrderDelivery_distance');
-
-    distanceMkad.forceNumericOnly();
+    distanceMkad.typeNumberOnly();
     distanceMkad.on('keyup', function() {
       $(this).change();
     });
@@ -168,10 +151,9 @@
     var checkDelivery = function(deliveryTypeId, element) {
 
       function init() {
-/*        window.validatePopup();
         _checkFormField();
         _calcDelivery();
-        _checkMinimalPrice();*/
+        //_checkMinimalPrice();
       };
 
       function _setTotalPrice(price)  {
@@ -208,7 +190,7 @@
 
             $('#OrderDelivery_address').val(city).trigger('change');
 
-            $('.js-delivery-calc-link').show();
+            //$('.js-delivery-calc-link').show();
             break;
 
           case delivery.moscow.toString():
@@ -227,7 +209,7 @@
             if($('#OrderDelivery_address').val() == city)
               $('#OrderDelivery_address').val('').trigger('change');
 
-            $('.js-delivery-calc-link').hide();
+            //$('.js-delivery-calc-link').hide();
             break;
         }
       };
@@ -312,7 +294,7 @@
       var showElementsList = [];
       var hideElementsList = [];
       allElements.each(function() {
-        if( inArray($(this).val(), idList) )
+        if( argilla.inArray($(this).val(), idList) )
           showElementsList.push($(this));
         else
           hideElementsList.push($(this))

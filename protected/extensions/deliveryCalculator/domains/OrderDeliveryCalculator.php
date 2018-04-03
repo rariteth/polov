@@ -40,6 +40,16 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
   }
 
   /**
+   * @param $id
+   *
+   * @return \argilla\deliveryCalculator\domains\DeliveryRule
+   */
+  public function getDeliveryById($id)
+  {
+    return $this->deliveryTypeRules[$id];
+  }
+
+  /**
    * @param IOrder $order
    *
    * @return array

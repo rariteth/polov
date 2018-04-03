@@ -184,6 +184,9 @@ class BGridView extends TbGridView
     $afterAjaxUpdate = "function(id) {
       jQuery('.tooltip').remove();
       jQuery('.flash').animate({opacity: 0.5}, 5000).fadeOut('fast');
+      
+      jQuery(\"[data-widget='collapse']\").closest('.box').boxWidget();
+      if( window.initFiltersStateSaving ) initFiltersStateSaving();
     }";
 
     Yii::app()->clientScript->registerScript(

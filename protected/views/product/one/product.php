@@ -6,7 +6,7 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var array $_data_
  * @var Product $product
- * @var argilla\ext\onTime\DeliveryCalculator $deliveryCalculator
+ * @var argilla\ext\onTime\DeliveryService $deliveryService
  */
 ?>
 
@@ -82,8 +82,12 @@
             <?php echo $this->favorite->ui->buttonAdd($model, ['В избранное', 'В избранном'], array('class' => 'product-card--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
           </div>
           <div class="product-card--delivery-content">
-            <?php GitinvestHelper::renderDeliveryInfo($model, ['class' => 'product-card--delivery-content']);?>
-            <?php //echo $this->textBlockRegister('Текст о доставке в карточке', 'Текст о доставке');?>
+            <?php $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList([$model]))?>
+            <div class="product-card--delivery-content">
+               <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation);?>
+              <p>Принимаем к оплате <img alt="MasterCard" src="/i/pay-mastercard.png"> <img alt="VISA" src="/i/pay-visa.png"> <img alt="Наличные" src="/i/pay-cash.png"></p>
+              <?php //echo $this->textBlockRegister('Текст о доставке в карточке', 'Текст о доставке');?>
+            </div>
           </div>
         </div>
 

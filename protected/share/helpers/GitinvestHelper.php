@@ -27,33 +27,47 @@ class GitinvestHelper
     ));
   }
 
-  public static function renderDeliveryInfo(Product $product, $htmlOptions = [])
+  /**
+   * @param Product[] $products
+   *
+   * @return \argilla\ext\onTime\Parcel[]
+   */
+  public static function createParcelList(array $products)
   {
-    $deliveryCalculator = new argilla\ext\onTime\DeliveryCalculator();
-    $content = [];
-    try
+    $parcelList = [];
+    foreach($products as $product)
     {
-      $delivery = $deliveryCalculator->calcDelivery(Yii::app()->location->getCurrentLocation()->getId(), [$product->createParcel()]);
-      if( $totalCost = $delivery->getTotalCost() )
-        $content[] = '<p>Стоимость доставки от '.$totalCost.' руб.</p>';
-
-      $deliveryTime = [];
-      if( $min = $delivery->getDeliveryPeriodMin() )
-        $deliveryTime[] = $min;
-      if( $max = $delivery->getDeliveryPeriodMax() )
-        $deliveryTime[] = $max;
-
-      if( !empty($deliveryTime) )
-      {
-        $content[] = '<p>Срок доставки: '.implode('-', $deliveryTime).' дня</p>';
-      }
-      $content[] = '<p>Принимаем к оплате <img alt="MasterCard" src="/i/pay-mastercard.png"> <img alt="VISA" src="/i/pay-visa.png"> <img alt="Наличные" src="/i/pay-cash.png"></p>';
-    }
-    catch(Exception $exception)
-    {
-      $content[] = $deliveryCalculator->getErrorInformation();
+      $parcelList[] = $product->createParcel();
     }
 
-    echo CHtml::tag('div', $htmlOptions, implode("\n", $content));
+    return $parcelList;
   }
+
+  /**
+   * @param $deliveryInformation \argilla\ext\onTime\DeliveryInformation
+   *
+   * @return array
+   */
+  public static function renderDeliveryInfo($deliveryInformation)
+  {
+    $content = [];
+    if( $deliveryInformation->isValid() )
+    {
+      if( $deliveryInformation->getDeliveryPrice() )
+        $content[] = '<p>Стоимость доставки от '.$deliveryInformation->getDeliveryPrice().' руб.</p>';
+
+      if( $deliveryPeriod = $deliveryInformation->getDeliveryPeriodText() )
+      {
+        $content[] = '<p>Срок доставки: '.$deliveryPeriod.' дня</p>';
+      }
+    }
+    else
+    {
+      $content[] = Yii::app()->controller->textBlockRegister('', 'Стоимость доставки уточняйте у менеджера');
+    }
+
+    return implode("\n", $content);
+  }
+
+
 }

@@ -10,7 +10,7 @@ namespace argilla\ext\onTime;
 use argilla\ext\onTime\api\Delivery;
 use argilla\ext\onTime\api\OnTimeApi;
 
-class DeliveryCalculator
+class DeliveryService
 {
   const TARIFF_WAREHOUSE_TO_WAREHOUSE = 136; // склад - склад
   /**
@@ -26,6 +26,32 @@ class DeliveryCalculator
 
   /**
    * @param string $fiasCode
+   * @param array $parcels
+   *
+   * @return DeliveryInformation
+   */
+  public function getDeliveryInformation(string $fiasCode, array $parcels)
+  {
+    $deliveryInformation = new DeliveryInformation();
+
+    try
+    {
+      $delivery = $this->getDelivery($fiasCode, $parcels);
+      $deliveryInformation->setDeliveryPrice($delivery->getTotalCost());
+      $deliveryInformation->setDeliveryMinPeriod($delivery->getDeliveryPeriodMin());
+      $deliveryInformation->setDeliveryMaxPeriod($delivery->getDeliveryPeriodMax());
+      $deliveryInformation->setValid(true);
+    }
+    catch(\Exception $exception)
+    {
+      $deliveryInformation->setValid(false);
+    }
+
+    return $deliveryInformation;
+  }
+
+  /**
+   * @param string $fiasCode
    * @param Parcel[] $parcels
    *
    * @return Delivery;
@@ -33,7 +59,7 @@ class DeliveryCalculator
    * @throws \CException
    * @throws \Exception
    */
-  public function calcDelivery(string $fiasCode, array $parcels)
+  private function getDelivery(string $fiasCode, array $parcels)
   {
     $this->validateParcels($parcels);
 
@@ -48,10 +74,6 @@ class DeliveryCalculator
     return reset($list);
   }
 
-  public function getErrorInformation()
-  {
-    return 'Стоимость доставки уточняйте у менеджера';
-  }
 
   /**
    * @param Parcel[] $parcels

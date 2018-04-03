@@ -33,6 +33,8 @@
             <?php foreach(array('delivery_type_id', 'address') as $element) {?>
               <?php echo $form->getDeliveryForm()->renderElement($element);?>
             <?php }?>
+
+            <?php GitinvestHelper::renderDeliveryInfo($this->getBasket()->getCollection())?>
           </fieldset>
 
           <fieldset class="fieldset">

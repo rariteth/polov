@@ -211,6 +211,7 @@ class ProductController extends FController
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12),
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
+      'deliveryService' => new \argilla\ext\onTime\DeliveryService()
     );
 
     if( Yii::app()->request->isAjaxRequest )

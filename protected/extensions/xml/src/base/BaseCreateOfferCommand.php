@@ -55,16 +55,16 @@ abstract class BaseCreateOfferCommand
     $sid = $assignments['section_id'];
     $tid = $assignments['type_id'];
     $cid = $assignments['collection_id'];
-    $bid = $assignments[$currentCategory . '_bitrix_id'];
-    return XmlHelper::getCategoryId($sid, $tid, $cid, $bid);
+    //$bid = $assignments[$currentCategory . '_bitrix_id'];
+    return XmlHelper::getCategoryId($sid, $tid, $cid);
   }
 
   public function getMarketCategory()
   {
     $market = [
-      $this->assignments['section_market_category'],
-      $this->assignments['type_market_category'],
-      $this->assignments['collection_market_category'],
+      $this->assignments['section_name'],
+      $this->assignments['type_name'],
+      $this->assignments['collection_name'],
     ];
 
     $category = array_reduce($market, function($category, $item){
@@ -89,7 +89,7 @@ abstract class BaseCreateOfferCommand
 
   public function getDeliveryOptions()
   {
-    if($this->assignments['partition_id'] == SportivHelper::PARTITION_ID_FITNESS)
+    if($this->assignments['partition_id'] == 4/*SportivHelper::PARTITION_ID_FITNESS*/)
       return 400;
 
     return (int) $this->get('price') > 10000 ? false : 400;
@@ -144,9 +144,9 @@ abstract class BaseCreateOfferCommand
   public function getCountryOfOrigin()
   {
     $parameters = $this->parameters;
-    if(!empty($parameters[SportivHelper::PARAM_ID_BIKES_MANUFACTURER]))
+    if(!empty($parameters[38/*SportivHelper::PARAM_ID_BIKES_MANUFACTURER*/]))
     {
-      $countryParam = reset($parameters[SportivHelper::PARAM_ID_BIKES_MANUFACTURER]);
+      $countryParam = reset($parameters[38/*SportivHelper::PARAM_ID_BIKES_MANUFACTURER*/]);
       return empty($countryParam['value']) ? false : $countryParam['value'];
     }
     return false;
@@ -159,7 +159,7 @@ abstract class BaseCreateOfferCommand
   public function getParamColors()
   {
     $colors = array_filter($this->parameters, function($key){
-      return in_array($key, SportivHelper::PARAM_LIST_PRODUCT_COLORS);
+      return in_array($key, [83, 175, 297]/*SportivHelper::PARAM_LIST_PRODUCT_COLORS*/);
     }, ARRAY_FILTER_USE_KEY);
 
     return empty($colors) ? [] : reset($colors);
@@ -173,7 +173,7 @@ abstract class BaseCreateOfferCommand
   public function getOfferSizeManufacturer()
   {
     $sizes = array_filter($this->offerParameters, function($key){
-      return $key == SportivHelper::PARAM_OFFER_SIZE_MANUFACTURER;
+      return $key == 305/*SportivHelper::PARAM_OFFER_SIZE_MANUFACTURER*/;
     }, ARRAY_FILTER_USE_KEY);
 
     return empty($sizes) ? [] : reset($sizes);
@@ -187,7 +187,7 @@ abstract class BaseCreateOfferCommand
   public function getOfferSizeUniversal()
   {
     $sizes = array_filter($this->offerParameters, function($key){
-      return $key == SportivHelper::PARAM_OFFER_SIZE_UNIVERSAL;
+      return $key == 304/*SportivHelper::PARAM_OFFER_SIZE_UNIVERSAL*/;
     }, ARRAY_FILTER_USE_KEY);
 
     return empty($sizes) ? [] : reset($sizes);

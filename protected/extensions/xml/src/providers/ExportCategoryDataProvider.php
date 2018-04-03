@@ -18,9 +18,9 @@ class ExportCategoryDataProvider extends CComponent
     $criteria->distinct = true;
     $criteria->select = "
       a.partition_id, a.section_id, a.collection_id, a.category_id, a.type_id,
-      section.bitrix_id as section_bitrix_id, section.name AS section_name,
-      type.bitrix_id AS type_bitrix_id, type.name AS type_name,
-      collection.bitrix_id AS collection_bitrix_id, collection.name AS collection_name
+      section.name AS section_name,
+      type.name AS type_name,
+      collection.name AS collection_name
     ";
     $criteria->join = "
         LEFT JOIN {{product_partition}} AS partition ON partition.id = a.partition_id
@@ -84,13 +84,13 @@ class ExportCategoryDataProvider extends CComponent
     $name = $arr[$element . '_name'];
 
     if($element == 'collection') {
-      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], $arr['collection_id'], $arr[$element . '_bitrix_id']);
-      $parent = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0, $arr['type_bitrix_id']);
+      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], $arr['collection_id']);
+      $parent = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0);
     } elseif ($element == 'type') {
-      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0, $arr[$element . '_bitrix_id']);
-      $parent = XmlHelper::getCategoryId($arr['section_id'], 0, 0, $arr['section_bitrix_id']);
+      $id = XmlHelper::getCategoryId($arr['section_id'], $arr['type_id'], 0);
+      $parent = XmlHelper::getCategoryId($arr['section_id'], 0, 0);
     } else {
-      $id = XmlHelper::getCategoryId($arr['section_id'], 0, 0, $arr[$element . '_bitrix_id']);
+      $id = XmlHelper::getCategoryId($arr['section_id'], 0, 0);
       $parent = null;
     }
 

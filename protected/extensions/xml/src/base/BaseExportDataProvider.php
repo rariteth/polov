@@ -78,11 +78,11 @@ abstract class BaseExportDataProvider extends CComponent
 
     $criteria->select = "
       a.id, a.partition_id, a.section_id, a.collection_id, a.category_id, a.type_id, a.product_id,
-      section.bitrix_id as section_bitrix_id, type.bitrix_id AS type_bitrix_id, collection.bitrix_id AS collection_bitrix_id,
+      #section.bitrix_id as section_bitrix_id, type.bitrix_id AS type_bitrix_id, collection.bitrix_id AS collection_bitrix_id,
       partition.name AS partition_name, partition.url AS partition_url, partition.position AS partition_position,
-      section.name AS section_name, section.url AS section_url, section.position AS section_position, section.market_category AS section_market_category,
-      type.name AS type_name, type.url AS type_url, type.position AS type_position, type.market_category AS type_market_category,
-      collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position, collection.market_category AS collection_market_category,
+      section.name AS section_name, section.url AS section_url, section.position AS section_position,
+      type.name AS type_name, type.url AS type_url, type.position AS type_position,
+      collection.name AS collection_name, collection.url AS collection_url, collection.position AS collection_position,
       category.name AS category_name, category.warranty AS category_warranty
     ";
     $criteria->join = "

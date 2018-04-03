@@ -99,12 +99,12 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $price = $this->get('price');
 
     $note = null;
-    if($section == SportivHelper::SECTION_ID_BIKE) {
+    if($section == 3/*SportivHelper::SECTION_ID_BIKE*/) {
       //Велосипеды
       $note = $specialPrice ? 'Финальные скидки сезона. Доставка без предоплаты' : 'Вернем 10% цены. Доставка без предоплаты';
-    } elseif (in_array($section, [SportivHelper::SECTION_ID_EQUIPMENT, SportivHelper::SECTION_ID_ACCESSORY])) {
+    } elseif (in_array($section, [5/*SportivHelper::SECTION_ID_EQUIPMENT*/, 4/*SportivHelper::SECTION_ID_ACCESSORY*/])) {
       $note = $specialPrice ? 'Финальные скидки сезона' : 'Нал., б/н, Visa/Mastercard без комиссии, кредит';
-    } elseif($partition == SportivHelper::PARTITION_ID_FITNESS) {
+    } elseif($partition == 4/*SportivHelper::PARTITION_ID_FITNESS*/) {
       //Для тренажеров с признаком - Подарок ( в зависимости от цены)
       if($gift)
         $note = (int)$price < 15000 ? 'Вернем до 15% цены. Нал., б/н, карта без %,кредит' : 'Вернем до 15% цены. Доставка по Москве бесплатно';
@@ -150,7 +150,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
       'days' => '2-4',
       'order-before' => 16,
     ];
-    $delivery['cost'] = SportivHelper::getDeliveryPrice($this->getId(), $this->assignments['partition_id'], $this->getPrice());
+    $delivery['cost'] = 0; //SportivHelper::getDeliveryPrice($this->getId(), $this->assignments['partition_id'], $this->getPrice());
     $delivery['days'] = $this->isStoredInMainStorage($this->remainders) ? '1' : '2-4';
     return [['name' => 'option', 'value' => null, 'attributes' => $delivery]];
   }
@@ -188,7 +188,7 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     foreach($offers as $offer)
     {
       $inMainStorage = array_filter($offer, function($remainder){
-        return SportivHelper::isMainWarehouse($remainder['warehouse_id']) && $remainder['amount'] > 0;
+        return 1/*SportivHelper::isMainWarehouse($remainder['warehouse_id'])*/ && $remainder['amount'] > 0;
       });
       if(!empty($inMainStorage))
         return true;

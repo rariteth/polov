@@ -99,7 +99,7 @@
         var FILTERS_STORAGE_KEY = 'BACKEND_FILTERS_IS_COLLAPSED';
         var collapsedFiltersClass = 'collapsed-box';
 
-        $filters.find('.btn-box-tool').click(function() {
+        $filters.find('.js-tool-collapse').click(function() {
           var filtersIsCollapsed = !$filters.hasClass(collapsedFiltersClass);
           setCookie(FILTERS_STORAGE_KEY, filtersIsCollapsed, true);
         });

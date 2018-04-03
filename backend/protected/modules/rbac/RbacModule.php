@@ -14,6 +14,8 @@ class RbacModule extends BModule
 
   public $group = 'settings';
 
+  public $position = 20;
+
   public $controllerMap = [
     'rbacOperation' => 'BRbacOperationController',
     'rbacRole' => 'BRbacRoleController',

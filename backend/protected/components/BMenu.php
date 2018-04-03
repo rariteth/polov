@@ -43,11 +43,12 @@ class BMenu extends CComponent
   private $currentGroup;
 
   private $icons = [
+    // content
     'form' => 'fa-edit',
     'product' => 'fa-th',
     'banner' => 'fa-file-image-o',
     'order' => 'fa-credit-card',
-    'contact' => 'fa-map-pin',
+    'contact' => 'fa-phone',
     'news' => 'fa-newspaper-o',
     'user' => 'fa-user',
     'textblock' => 'fa-file-text-o',
@@ -56,6 +57,14 @@ class BMenu extends CComponent
     'region' => 'fa-location-arrow',
     'tag' => 'fa-tags',
     'filter' => 'fa-filter',
+
+    // settings
+    'rbac' => 'fa-lock',
+    'settings' => 'fa-wrench',
+    'logViewer' => 'fa-file-text-o',
+    'notification' => 'fa-envelope-o',
+
+    // seo - see SeoModule.php
   ];
 
   public function init()
@@ -405,7 +414,10 @@ class BMenu extends CComponent
     foreach($this->modules as $key => $data)
     {
       uasort($this->modules[$key], function($a, $b) {
-        return $a['label'] > $b['label'];
+        if( !empty($a['position']) && !empty($b['position']) )
+          return $a['position'] > $b['position'];
+        else
+          return $a['label'] > $b['label'];
       });
     }
   }

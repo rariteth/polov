@@ -8,7 +8,7 @@
  */
 class SeoModule extends BModule
 {
-  public $defaultController = 'BSitemap';
+  public $defaultController = 'BRobots';
 
   public $group = 'seo';
 
@@ -21,49 +21,49 @@ class SeoModule extends BModule
         'label' => 'Мета теги',
         'menu' => array('BMetaRoute', 'BMetaMask'),
         'itemOptions' => array('class' => 'seopanel'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-flask',
       ),
       'BCanonical' => array(
         'label' => 'Канонические ссылки',
         'menu' => array('BCanonical'),
         'itemOptions' => array('class' => 'seopanel'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-random',
       ),
       'BCounters' => array(
         'label' => 'Счетчики',
         'menu' => array('BCounters'),
         'itemOptions' => array('class' => 'counters'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-code',
       ),
       'BLinkBlock' => array(
         'label' => 'Ссылочный блок',
         'menu' => array('BLinkBlock'),
         'itemOptions' => array('class' => 'linksblock'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-trademark',
       ),
       'BLink' => array(
         'label' => 'Каталог ссылок',
         'menu' => array('BLink', 'BLinkSection'),
         'itemOptions' => array('class' => 'links'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-link',
       ),
       'BRedirects' => array(
         'label' => 'Редиректы',
         'menu' => array('BRedirect'),
         'itemOptions' => array('class' => 'redirect'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-retweet',
       ),
       'BSitemap' => array(
         'label' => 'SitemapXML',
         'menu' => array('BSitemap', 'BSitemapExclusion'),
         'itemOptions' => array('class' => 'sitemap'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-sitemap',
       ),
       'BRobots' => array(
         'label' => 'Robots.txt',
         'menu' => array('BRobots'),
         'itemOptions' => array('class' => 'robots'),
-        'icon' => 'fa-book',
+        'icon' => 'fa-file-text-o',
       ),
     );
   }

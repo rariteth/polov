@@ -13,4 +13,6 @@ class SettingsModule extends BModule
   public $name = 'Настройки';
 
   public $group = 'settings';
+
+  public $position = 30;
 }

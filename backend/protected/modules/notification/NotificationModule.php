@@ -9,6 +9,10 @@
 class NotificationModule extends BModule
 {
   public $defaultController = 'BNotification';
+
   public $name = 'Уведомления';
+
   public $group = 'settings';
+
+  public $position = 40;
 }

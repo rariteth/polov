@@ -94,14 +94,19 @@
       });
 
       // То же самое для фильтров, но для каждой конкретной страницы
-      var $filters = $('.filters');
-      var FILTERS_STORAGE_KEY = 'BACKEND_FILTERS_IS_COLLAPSED';
-      var collapsedFiltersClass = 'collapsed-box';
+      function initFiltersStateSaving() {
+        var $filters = $('.filters');
+        var FILTERS_STORAGE_KEY = 'BACKEND_FILTERS_IS_COLLAPSED';
+        var collapsedFiltersClass = 'collapsed-box';
 
-      $filters.find('.btn-box-tool').click(function() {
-        var filtersIsCollapsed = !$filters.hasClass(collapsedFiltersClass);
-        setCookie(FILTERS_STORAGE_KEY, filtersIsCollapsed, true);
-      });
+        $filters.find('.btn-box-tool').click(function() {
+          var filtersIsCollapsed = !$filters.hasClass(collapsedFiltersClass);
+          setCookie(FILTERS_STORAGE_KEY, filtersIsCollapsed, true);
+        });
+      }
+
+      initFiltersStateSaving();
+      window.initFiltersStateSaving = initFiltersStateSaving;
 
       function setCookie(key, value, forCurrentPage) {
         var expires = new Date();

@@ -35,6 +35,10 @@ class BGridView extends TbGridView
 
   public $filterPosition = 'separate';
 
+  public $filterTools = [
+    "<button type=\"button\" class=\"btn btn-box-tool js-tool-collapse\" data-widget=\"collapse\"><i class=\"fa fa-minus\"></i></button>",
+  ];
+
   public $afterAjaxUpdate = 'notifyGridObservers';
 
   public $ajaxUpdate = 'flash-message';
@@ -42,6 +46,8 @@ class BGridView extends TbGridView
   public $itemsCssClass = 'table-bordered table-hover items';
 
   public $ajaxUpdateError;
+
+  public $hidePopupToggleColumns = true;
 
   /**
    * @var BActiveDataProvider
@@ -102,7 +108,8 @@ class BGridView extends TbGridView
     {
       echo "<div class=\"box-header with-border {$this->filterCssClass}\"><i class=\"fa fa-filter\"></i><h3 class=\"box-title\">Фильтр</h3>";
         echo "<div class=\"box-tools pull-right\">";
-        echo "<button type=\"button\" class=\"btn btn-box-tool\" data-widget=\"collapse\"><i class=\"fa fa-minus\"></i></button>";
+        foreach($this->filterTools as $tool)
+          echo $tool;
         echo "</div>";
       echo "</div>";
 
@@ -205,9 +212,12 @@ class BGridView extends TbGridView
       else if( Yii::app()->controller->popup )
       {
         if( in_array($column['class'], array('BButtonColumn', 'BPopupColumn')) )
+        {
           unset($this->columns[$i]);
-        else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn') ) )
+        }
+        else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn')) && $this->hidePopupToggleColumns ) {
           $this->columns[$i]['hideColumn'] = true;
+        }
       }
     }
 

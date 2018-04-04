@@ -39,9 +39,7 @@
           </fieldset>
 
           <div class="js-delivery-block">
-            <?php if( $deliveryInformation->isValid() ) {?>
-              Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
-            <?php }?>
+             Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
             <div class="js-delivery-info">
               <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
             </div>
@@ -108,7 +106,8 @@
   document.addEventListener('DOMContentLoaded', function() {
 
     var deliveryData = <?php echo $deliveryJsonData;?>;
-    var city = '<?php echo Yii::app()->location->getCurrentLocation()->getCity()?>, ';
+    var city = '<?php echo Yii::app()->location->getCurrentLocation()->getCity()?>';
+    var cityAddress = city + ', ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
     var currencySuffix = ' <span class="currency">руб</span>';
@@ -184,31 +183,34 @@
 
       function _checkFormField() {
 
+        $('.js-city').text(city);
+
         switch(deliveryTypeId)
         {
           // Доставка в регионы
           case delivery.region.toString():
-            showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
-
-            $('#OrderDelivery_address').val(city).trigger('change');
-
+          case delivery.moscowRegion.toString():
+            //showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
+            $('#OrderDelivery_address').val(cityAddress).trigger('change');
             //$('.js-delivery-calc-link').show();
             break;
 
           case delivery.moscow.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
+            $('.js-city').text('Москва');
+            $('#OrderDelivery_address').val('Москва, ').trigger('change');
+            //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
             break;
 
           case delivery.self.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
+            //showPaymentElements([pay.cash, pay.bankCard, pay.bankTransfer]);
             break;
 
           case delivery.fast.toString():
-            showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
+            //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit]);
             break;
 
           default:
-            if($('#OrderDelivery_address').val() == city)
+            if($('#OrderDelivery_address').val() == cityAddress)
               $('#OrderDelivery_address').val('').trigger('change');
 
             //$('.js-delivery-calc-link').hide();

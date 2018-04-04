@@ -5,7 +5,7 @@
  * @var BGridView $grid
  */
 ?>
-<div class="s-buttons s-buttons-top">
+<div class="pull-right">
   <?php
   $this->widget('BAssignerButton', array(
     'label' => 'Добавить',

@@ -269,7 +269,7 @@ var assigner = {
   _createButton: function(button, index, prefix, parentId) {
     var cssClass = button.cssClass !== undefined ? button.cssClass : '';
     var id = 'assigner' + prefix + '_'+ index;
-    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
+    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>&nbsp;';
     $('#' + parentId).append(html);
 
     return id;

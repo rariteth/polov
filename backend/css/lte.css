@@ -308,7 +308,7 @@ tr:hover .onfly-wrapper .tools {
   padding-right: 28px;
 }
 
-.caret {
+.sort-link .caret {
   border: none;
   width: auto; height: auto;
   position: absolute;
@@ -317,7 +317,7 @@ tr:hover .onfly-wrapper .tools {
   transform: translateY(-50%);
 }
 
-.caret:after {
+.sort-link .caret:after {
   font-family: 'Glyphicons Halflings';
   opacity: .2;
   content: '\e150';

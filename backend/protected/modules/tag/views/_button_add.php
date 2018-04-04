@@ -5,7 +5,7 @@
  * @var BGridView $grid
  */
 ?>
-<div class="s-buttons s-buttons-top">
+<div class="pull-right">
   <?php
     $assignerOptions = array(
       'iframeUrl' => $this->createUrl("/product/product", array('popup' => true, 'BPkColumn[associationClass]' => 'tag.components.BTagAssociation', 'src' => 'product','srcId' => Yii::app()->request->getQuery('id'))),
@@ -17,8 +17,8 @@
     );
 
     $button = $this->widget('BButton', array(
-      'htmlOptions' => array('class' => 'add-tag btn'),
-      'type' => BButton::TYPE_INFO,
+      'htmlOptions' => array('class' => 'add-tag btn btn-flat'),
+      'type' => 'primary',
       'label' => 'Добавить',
     ));
     $selectSelector = 'add-tag';
@@ -33,10 +33,10 @@
   <?php
     $this->widget('BButton', [
       'htmlOptions' => [
-        'class' => 'btn',
+        'class' => 'btn btn-flat',
         'confirm' => 'Вы действительно хотите очистить список привязок?'
       ],
-      'type' => BButton::TYPE_CLEAR,
+      'type' => 'danger',
       'label' => 'Очистить',
       'url' => $this->createUrl('tag/clearTagItems', ['id' => Yii::app()->request->getParam('id')])
     ]);

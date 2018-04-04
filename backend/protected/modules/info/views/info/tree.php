@@ -6,22 +6,29 @@
  */
 ?>
 
-<aside id="sidebar" class="span4">
-  <table class="table table-striped table-bordered">
-    <thead><tr><th>Структура</th></tr></thead>
-    <tbody>
-    <tr>
-      <td>
+<div class="row">
+
+  <div class="col-md-3">
+    <div class="box box-solid">
+      <div class="box-header with-border">
+        <h3 class="box-title">Структура</h3>
+
+        <div class="box-tools">
+          <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="box-body">
         <?php $this->renderPartial('_tree', $_data_)?>
-      </td>
-    </tr>
-    </tbody>
-  </table>
+        <?php $this->widget('TreeviewActionsWidget', array('model' => $model));?>
+      </div>
 
-  <?php $this->widget('TreeviewActionsWidget', array('model' => $model));?>
+    </div>
+  </div>
 
-</aside>
+  <div class="col-md-9">
+    <?php echo $this->renderPartial('_form', array('model' => $model, 'path' => $path)); ?>
+  </div>
 
-<section id="content" class="offset4">
-  <?php echo $this->renderPartial('_form', array('model' => $model, 'path' => $path)); ?>
-</section>
+</div>

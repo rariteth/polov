@@ -74,7 +74,9 @@ class BaseController extends BController
       }
     }
 
+    $this->layout = 'login';
     $this->pageTitle = Yii::app()->params->project.' - Авторизация';
+
     $this->render('login', array('model' => $model));
   }
 

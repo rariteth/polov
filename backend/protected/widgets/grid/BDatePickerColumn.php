@@ -14,7 +14,7 @@ class BDatePickerColumn extends BDataColumn
   {
     if( $this->filter !== false )
     {
-      $htmlOptionsFrom = array();
+      $htmlOptionsFrom = array('class' => 'form-control');
       $nameFrom        = $this->name.'_from';
       CHtml::resolveNameID($this->grid->filter, $nameFrom, $htmlOptionsFrom);
       echo CHtml::activeLabelEx($this->grid->filter, $nameFrom);
@@ -24,10 +24,10 @@ class BDatePickerColumn extends BDataColumn
         'htmlOptions' => $htmlOptionsFrom,
       ));
 
-      echo '</div><div class="filter-container">';
+      echo '</div><div class="col-xs-2">';
 
-      $htmlOptionsTo = array();
-      $nameTo        = $this->name.'_to';
+      $htmlOptionsTo = array('class' => 'form-control');
+      $nameTo = $this->name.'_to';
       CHtml::resolveNameID($this->grid->filter, $nameTo, $htmlOptionsTo);
       echo CHtml::activeLabelEx($this->grid->filter, $nameTo);
 

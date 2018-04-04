@@ -265,13 +265,16 @@ class UploadWidget extends CJuiInputWidget
   private function registerDropZoneScript()
   {
     Yii::app()->clientScript->registerScript(__CLASS__.'DropZoneScript#'.$this->htmlOptions['gridId'], "
-      $(document).bind('dragover', function (e) {
+      $(function() {
         var dropzoneContainer = $('#{$this->htmlOptions['gridId']}');
-        var dropzone = $('<div id=\"dropzone\" />').html('<p>Перетащите файлы сюда</p>').appendTo(dropzoneContainer);
+        var dropzone = $('<div id=\"dropzone-{$this->htmlOptions['gridId']}\" class=\"backend-dropzone\" />').html('<p>Перетащите файлы сюда</p>').appendTo(dropzoneContainer);
+      });
 
+      $(document).bind('dragover', function (e) {
         setTimeout(function() {
-          var dropZone = $('#dropzone'),
-              timeout = window.dropZoneTimeout;
+          var dropZone = $('#dropzone-{$this->htmlOptions['gridId']}'),
+              timeout = window['dropZone{$this->htmlOptions['gridId']}Timeout'];
+          console.log(timeout);
           if (!timeout) {
               dropZone.addClass('in');
           } else {
@@ -291,8 +294,8 @@ class UploadWidget extends CJuiInputWidget
           } else {
               dropZone.removeClass('hover');
           }
-          window.dropZoneTimeout = setTimeout(function () {
-              window.dropZoneTimeout = null;
+          window['dropZone{$this->htmlOptions['gridId']}Timeout'] = setTimeout(function () {
+              window['dropZone{$this->htmlOptions['gridId']}Timeout'] = null;
               dropZone.removeClass('in hover');
           }, 100);
         }, 0);

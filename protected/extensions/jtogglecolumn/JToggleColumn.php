@@ -35,13 +35,17 @@ class JToggleColumn extends BDataColumn
    * @var string the label for the toggle button. Defaults to "toggle".
    * Note that the label will not be HTML-encoded when rendering.
    */
-  public $checkedButtonLabel;
+  public $checkedButtonLabel = '<i class="btn btn-primary btn-flat btn-xs fa fa-toggle-on"></i>';
 
   /**
    * @var string the label for the toggle button. Defaults to "toggle".
    * Note that the label will not be HTML-encoded when rendering.
    */
-  public $uncheckedButtonLabel;
+  public $uncheckedButtonLabel = '<i class="btn btn-default btn-flat btn-xs fa fa-toggle-off"></i>';
+
+  public $checkedButtonTitle;
+
+  public $uncheckedButtonTitle;
 
   /**
    * @var string the image URL for the toggle button. If not set, an integrated image will be used.
@@ -90,6 +94,8 @@ class JToggleColumn extends BDataColumn
    */
   public $ajaxUrl;
 
+  public $labelType = 'html';
+
   /**
    * @var string Assets url
    */
@@ -137,6 +143,11 @@ class JToggleColumn extends BDataColumn
       $this->checkedButtonImageUrl = $this->getAssetsUrl().'/toggle-on.png';
     if( $this->uncheckedButtonImageUrl === null )
       $this->uncheckedButtonImageUrl = $this->getAssetsUrl().'/toggle-off.png';
+
+    if( $this->checkedButtonTitle === null )
+      $this->checkedButtonTitle = Yii::t('toggle_column', 'Выключить');
+    if( $this->uncheckedButtonTitle === null )
+      $this->uncheckedButtonTitle = Yii::t('toggle_column', 'Включить');
 
     if( $this->action === null )
       $this->action = 'toggle';
@@ -241,16 +252,22 @@ EOD;
 
     $button['imageUrl'] = $checked ? $this->checkedButtonImageUrl : $this->uncheckedButtonImageUrl;
     $button['label']    = $checked ? $this->checkedButtonLabel : $this->uncheckedButtonLabel;
+    $button['title']    = $checked ? $this->checkedButtonTitle : $this->uncheckedButtonTitle;
 
     $label   = $button['label'];
+    $title   = $button['title'];
     $url     = isset($button['url']) ? $this->evaluateExpression($button['url'], array('data' => $data, 'row' => $row)) : '#';
     $options = isset($button['options']) ? $button['options'] : array();
     if( !isset($options['title']) )
-      $options['title'] = $label;
-    if( isset($button['imageUrl']) && is_string($button['imageUrl']) )
-      echo CHtml::link(CHtml::image($button['imageUrl'], $label), $url, $options);
-    else
-      echo CHtml::link($label, $url, $options);
+      $options['title'] = $title;
+
+    switch($this->labelType){
+      case 'html':
+        echo CHtml::link($button['label'], $url, $options);
+        break;
+      default:
+        echo CHtml::link(CHtml::encode($button['label']), $url, $options);
+    }
   }
 
   /**
@@ -287,7 +304,7 @@ EOD;
     else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
     {
       echo CHtml::activeLabel($this->grid->filter, $this->name, array('id' => false));
-      echo CHtml::activeDropDownList($this->grid->filter, $this->name, CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => ''));
+      echo CHtml::activeDropDownList($this->grid->filter, $this->name, CHtml::listData($this->grid->filter->yesNoList(), 'id', 'name'), array('id' => false, 'prompt' => '', 'class' => 'form-control col-xs-2 input-sm'));
     }
   }
 }

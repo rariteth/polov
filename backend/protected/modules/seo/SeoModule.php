@@ -8,7 +8,7 @@
  */
 class SeoModule extends BModule
 {
-  public $defaultController = 'BSitemap';
+  public $defaultController = 'BRobots';
 
   public $group = 'seo';
 
@@ -20,42 +20,50 @@ class SeoModule extends BModule
       'BMeta' => array(
         'label' => 'Мета теги',
         'menu' => array('BMetaRoute', 'BMetaMask'),
-        'itemOptions' => array('class' => 'seopanel')
+        'itemOptions' => array('class' => 'seopanel'),
+        'icon' => 'fa-flask',
       ),
       'BCanonical' => array(
         'label' => 'Канонические ссылки',
         'menu' => array('BCanonical'),
-        'itemOptions' => array('class' => 'seopanel')
+        'itemOptions' => array('class' => 'seopanel'),
+        'icon' => 'fa-random',
       ),
       'BCounters' => array(
         'label' => 'Счетчики',
         'menu' => array('BCounters'),
-        'itemOptions' => array('class' => 'counters')
+        'itemOptions' => array('class' => 'counters'),
+        'icon' => 'fa-code',
       ),
       'BLinkBlock' => array(
         'label' => 'Ссылочный блок',
         'menu' => array('BLinkBlock'),
-        'itemOptions' => array('class' => 'linksblock')
+        'itemOptions' => array('class' => 'linksblock'),
+        'icon' => 'fa-trademark',
       ),
       'BLink' => array(
         'label' => 'Каталог ссылок',
         'menu' => array('BLink', 'BLinkSection'),
-        'itemOptions' => array('class' => 'links')
+        'itemOptions' => array('class' => 'links'),
+        'icon' => 'fa-link',
       ),
       'BRedirects' => array(
         'label' => 'Редиректы',
         'menu' => array('BRedirect'),
-        'itemOptions' => array('class' => 'redirect')
+        'itemOptions' => array('class' => 'redirect'),
+        'icon' => 'fa-retweet',
       ),
       'BSitemap' => array(
         'label' => 'SitemapXML',
         'menu' => array('BSitemap', 'BSitemapExclusion'),
-        'itemOptions' => array('class' => 'sitemap')
+        'itemOptions' => array('class' => 'sitemap'),
+        'icon' => 'fa-sitemap',
       ),
       'BRobots' => array(
         'label' => 'Robots.txt',
-        'menu' => array('BRobots',),
-        'itemOptions' => array('class' => 'robots')
+        'menu' => array('BRobots'),
+        'itemOptions' => array('class' => 'robots'),
+        'icon' => 'fa-file-text-o',
       ),
     );
   }

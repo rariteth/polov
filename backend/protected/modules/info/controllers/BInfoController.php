@@ -8,8 +8,6 @@
  */
 class BInfoController extends BController
 {
-  public $layout = '//layouts/column2';
-
   public $modelClass = 'BInfo';
 
   public $name = 'Информация';

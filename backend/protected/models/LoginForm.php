@@ -40,7 +40,7 @@ class LoginForm extends CFormModel
     {
       $this->_identity = new BUserIdentity($this->username, $this->password);
       if( !$this->_identity->authenticate() )
-        $this->addError('password', 'Incorrect username or password.');
+        $this->addError('password', 'Неверное "Имя пользователя" или "Пароль"');
     }
   }
 

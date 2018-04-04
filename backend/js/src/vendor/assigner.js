@@ -67,7 +67,7 @@ var assigner = {
     {
       options.buttons.push({
         'text': 'Выбрать',
-        'cssClass': 'btn btn-primary popup_add',
+        'cssClass': 'btn btn-primary btn-flat popup_add',
         'onClick': function(e) {
           e.preventDefault();
           if( options.selectButtonClickHandler ) {
@@ -79,7 +79,7 @@ var assigner = {
       });
       options.buttons.push({
           'text': '<span>Выделить все</span><span>Снять выделение</span>',
-          'cssClass': 'btn btn-info popup_select',
+          'cssClass': 'btn btn-primary btn-flat popup_select',
           'onClick': function(e, element) {
             e.preventDefault();
             var checkboxes = $('iframe').contents().find('input[type=checkbox].select');
@@ -98,7 +98,7 @@ var assigner = {
 
     options.buttons.push({
       'text': 'Закрыть',
-      'cssClass': 'btn btn-danger popup_close',
+      'cssClass': 'btn btn-danger btn-flat popup_close',
       'onClick': function(e) {
         e.preventDefault();
       },
@@ -108,7 +108,7 @@ var assigner = {
 
     assigner._cretePopup(options);
 
-    $('iframe').load(function()
+    $('iframe').on('load', function()
     {
       if( options.afterLoad )
         options.afterLoad();
@@ -199,8 +199,8 @@ var assigner = {
     }).on('click', function(){assigner.close();});
 
     $('body').append('<div id="main-assign" style="display:none; background-color: white;" class="SUI_editor_popup"><div id="main-assign-inner" style="position:relative; background-color: white;"></div></div>')
-    $('#main-assign-inner').append('<div id="main-assign-buttons-top" style="position: absolute; left: 0; top : 0; width: 100%; padding: 10px 0; text-align: right; border-top: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
-    $('#main-assign-inner').append('<div id="main-assign-buttons-bottom" style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"></div>');
+    $('#main-assign-inner').append('<div style="position: absolute; left: 0; top : 0; width: 100%; padding: 10px 0; text-align: right; border-top: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"><div class="col-xs-12" id="main-assign-buttons-top"></div></div>');
+    $('#main-assign-inner').append('<div style="position: absolute; left: 0; bottom : 0; width: 100%; padding: 10px 0; text-align: right; border-bottom: 0; border-left: 0; border-right: 0;" class="SUI_editor_popup"><div class="col-xs-12" id="main-assign-buttons-bottom"></div></div>');
 
     for(var i in options.buttons)
     {
@@ -211,12 +211,12 @@ var assigner = {
     $('#assign-frame').attr('scrolling', 'auto');
     $('#assign-frame').attr('frameborder', '0');
     $('#assign-frame').attr('src', options.iframeUrl);
-    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 26 - 43 - 43) + 'px', 'margin' : '44px 0', 'z-index' : '11'});
+    $('#assign-frame').css({'width' : options.width ? options.width : (szs[0] - 24) + 'px', 'height' : options.height ? options.height : (szs[1] - 12 * 2 - 54 * 2) + 'px', 'margin' : '54px 0', 'z-index' : '11'});
 
     $('#main-assign').show();
     $('#main-assign').css({
       'width'       : options.width  ? options.width : (szs[0] - 24) + 'px',
-      'height'      : options.height ? options.height: (szs[1] - 24) + 'px',
+      'height'      : options.height ? options.height: (szs[1] - 10 * 2) + 'px',
       'position'    : (ie ? 'absolute' : 'fixed'),
       'text-align'  : 'center',
       'top'         : options.top ? options.top : 10,
@@ -241,7 +241,7 @@ var assigner = {
         if( !options.height )
         {
           $('#main-assign').css('height', (szs[1] - 24) + 'px');
-          $('#assign-frame').css('height', (szs[1] - 26 - 43 - 43) + 'px');
+          $('#assign-frame').css('height', (szs[1] - 10 * 2 - 54 * 2) + 'px');
         }
       }
     });

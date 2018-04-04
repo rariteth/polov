@@ -21,7 +21,7 @@
       ))*/?>
     </div>
   </th>
-  <td style="text-align: center">
+  <td>
 <?php
 $onFlyAjaxUrl = Yii::app()->controller->createUrl('/order/orderProduct/onflyedit');
 $this->widget('BGridView', array(
@@ -98,7 +98,12 @@ $this->widget('BGridView', array(
             'class' => 'add js-add-order-product-item',
           ),
 	        'visible' => 'isset($data->allowedAddParameter) && $data->allowedAddParameter',
-        )
+        ),
+        'delete' => array(
+          'options'=> array(
+            'class' => 'btn btn-flat btn-primary btn-xs fa fa-remove',
+          ),
+        ),
       )
     ),
   ),

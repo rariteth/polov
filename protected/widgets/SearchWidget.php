@@ -55,7 +55,7 @@ class SearchWidget extends CWidget
           minLength: 2,
           delay: 300,
           search: '',
-          position: { my : 'left top-1px', collision: 'flip flip' },
+          position: { my : 'left top+22px', collision: 'flip flip' },
           source: function(query, setData) {
             var array = [];
             $.post('".$this->url."', {'query' : query.term}, function(resp) {

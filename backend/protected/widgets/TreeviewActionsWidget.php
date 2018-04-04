@@ -36,7 +36,8 @@ class TreeviewActionsWidget extends CWidget
   {
     $jdata = array();
 
-    echo CHtml::openTag('div', array('id' => 'treeview-actions'));
+    echo CHtml::openTag('div', array('id' => 'treeview-actions', 'class' => 'controls'));
+    echo CHtml::openTag('div', array('class' => 'btn-group'));
 
     foreach($actions as $id => $action)
     {
@@ -65,9 +66,10 @@ class TreeviewActionsWidget extends CWidget
           'title' => $title,
           'data-action' => $id,
           'onClick' => $onClick,
-          'class' => 'btn btn-small '.$class)).PHP_EOL;
+          'class' => 'btn btn-default btn-xs '.$class)).PHP_EOL;
     }
 
+    echo CHtml::closeTag('div');
     echo CHtml::closeTag('div');
 
     $jdata = CJavaScript::encode($jdata);
@@ -120,7 +122,8 @@ class TreeviewActionsWidget extends CWidget
             for(var i in treeActions[id])
             {
               var button = $(target).find('[data-action='+i+']');
-              button.toggleClass('disabled', treeActions[id][i].disabled);
+              button.toggleClass('btn-default', treeActions[id][i].disabled);
+              button.toggleClass('btn-primary', !treeActions[id][i].disabled);
               button.attr('href', treeActions[id][i].url);
               button.data('toggle', treeActions[id][i].toggle);
               button.data('id', id);
@@ -164,7 +167,7 @@ class TreeviewActionsWidget extends CWidget
 
         var callback = function(resp)
         {
-          $(self).toggleClass('disabled');
+          $(self).toggleClass('btn-default btn-primary');
           treeActions[id][action].disabled = !treeActions[id][action].disabled;
 
           if( treeActions[id].visible )
@@ -284,6 +287,7 @@ class TreeviewActionsWidget extends CWidget
                 targetSelector.removeClass('file').addClass('folder collapsable').html(htmlContent);
                 $(this).appendTo(targetSelector.children('ul'));
               }
+              $(targetSelector).removeClass('drop-hover');
             }
             else
               $(this).appendTo(tree);

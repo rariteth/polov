@@ -35,8 +35,8 @@ class SearchController extends FController
 
     if( Yii::app()->request->isAjaxRequest && !empty($this->query) )
     {
-      //$dataSearch = $this->getData($this->query, 10);
-      $dataSearch = $this->getDataElastic(10);
+      $dataSearch = $this->getData($this->query, 10);
+      //$dataSearch = $this->getDataElastic(10);
 
       $data = array();
 

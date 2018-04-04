@@ -11,18 +11,18 @@
             <td class="error" colspan="2"><span class="label label-important">{%=locale.fileupload.error%}</span> {%=locale.fileupload.errors[file.error] || file.error%}</td>
         {% } else { %}
           <td colspan="2">
-              <div class="progress progress-success progress-striped active"><div class="bar" style="width:0%;"></div></div>
+              <div class="progress progress-success progress-striped active"><div class="progress-bar" style="width:0%;"></div></div>
           </td>
         {% } %}
         <td class="button-column">
             {% if (!i && !o.options.autoUpload ) { %}
               <span class="start">
-                  <button class="add" rel="tooltip" title="Начать"></button>
+                  <button class="btn btn-primary btn-flat fa fa-upload add" rel="tooltip" title="Загрузить"></button>
               </span>
             {% } %}
             {% if (!i) { %}
                <span class="cancel">
-                    <button class="delete" rel="tooltip" title="Отменить"></button>
+                    <button class="btn btn-primary btn-flat fa fa-remove delete" rel="tooltip" title="Отменить"></button>
                 </span>
             {% } %}
         </td>

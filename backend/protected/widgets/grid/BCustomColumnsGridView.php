@@ -31,6 +31,8 @@ class BCustomColumnsGridView extends BGridView
 
   public function init()
   {
+    $this->filterTools = CMap::mergeArray([$this->getSettingsToolButton()], $this->filterTools);
+
     $this->templateColumns = $this->columns;
     $this->columns = $this->getGridColumns();
 
@@ -142,5 +144,21 @@ class BCustomColumnsGridView extends BGridView
     {
       return false;
     }
+  }
+
+  protected function getSettingsToolButton()
+  {
+    $button = $this->widget('BAssignerButton', [
+      'label' => '<i class="fa fa-gear"></i>',
+      'encodeLabel' => false,
+      'assignerOptions' => array(
+        'iframeUrl' => $this->owner->createUrl("/settings/gridSettings/index/", ['popup' => true]),
+        'updateGridId' => $this->id
+      ),
+      'htmlOptions' => ['class' => 'btn btn-box-tool'],
+      'popupDepended' => true,
+    ], true);
+
+    return $button;
   }
 }

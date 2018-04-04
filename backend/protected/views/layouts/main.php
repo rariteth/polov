@@ -4,78 +4,116 @@
  */
 ?>
 <!DOCTYPE html>
-<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="ru"> <![endif]-->
-<!--[if IE 7]><html class="no-js lt-ie9 lt-ie8" lang="ru"> <![endif]-->
-<!--[if IE 8]><html class="no-js lt-ie9" lang="ru"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="ru"> <!--<![endif]-->
+<html>
 
 <?php $this->renderPartial('//layouts/head')?>
 
-<body>
-  <?php $this->widget('bootstrap.widgets.TbNavbar', array(
-    'type' => 'null',
-    'brand' => '<img title="Argilla" alt="Argilla" src="'.Yii::app()->homeUrl.'i/sp.gif" />',
-    'brandUrl' => Yii::app()->homeUrl,
-    'collapse' => true,
-    'fluid' => true,
-    'htmlOptions' => array('class' => 's-header'),
-    'items' => array(
-      CHtml::tag('h1', array('class' => 'title'), 'CMS '.CHtml::tag('a', array('href' => Yii::app()->getFrontendUrl(), 'rel' => 'external'), Yii::app()->request->getServerName())),
-      Yii::app()->user->isGuest ? array() : array(
-        'class' => 'bootstrap.widgets.TbMenu',
-        'htmlOptions' => array('class' => 's-topnav pull-right'),
-        'items' => CMap::mergeArray(
-          isset(Yii::app()->menu) ? Yii::app()->menu->getGroups() : array(),
-          array(array('label' => 'Выход ('.Yii::app()->user->name.')',
-            'url' => array('/base/logout'),
-            'itemOptions' => array('class' => 'logout')
-          ))
-        )
-      ),
-    ),
-  )); ?>
+<body class="hold-transition skin-blue sidebar-mini<?php echo Yii::app()->menu->menuIsCollapsed() ? ' sidebar-collapse' : ''?>">
+  <div class="wrapper">
 
-  <?php if( !Yii::app()->user->isGuest ) { ?>
-    <?php $this->widget('bootstrap.widgets.TbNavbar', array(
-      'type' => 'pills',
-      'brand' => false,
-      'collapse' => true,
-      'fluid' => true,
-      'htmlOptions' => array('class' => 's-subnav'),
-      'items' => array(
-        array(
-          'class' => 'bootstrap.widgets.TbMenu',
-          'type' => 'pills',
-          'stacked' => false,
-          'items' => Yii::app()->menu->getModules()
-        ),
-      ),
-    )); ?>
-  <?php } ?>
+    <header class="main-header">
+      <a href="<?php echo Yii::app()->getFrontendUrl()?>" target="_blank" class="logo">
+        <span class="logo-mini"><?php echo mb_strtoupper(substr(Yii::app()->request->getServerName(), 0, 1))?></span>
+        <span class="logo-lg small"><?php echo Yii::app()->request->getServerName()?></span>
+      </a>
 
-  <div class="s-shader navbar-fixed-top"></div>
+      <nav class="navbar navbar-static-top" role="navigation">
 
-  <?php if( !Yii::app()->user->isGuest ) { ?>
-    <div class="flash" id="flash-message">
-      <?php $this->widget('bootstrap.widgets.TbAlert'); ?>
+        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+          <span class="sr-only">Свернуть</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </a>
+
+        <div class="navbar-custom-menu">
+          <?php $this->widget('zii.widgets.CMenu', [
+            'htmlOptions' => ['class' => 'nav navbar-nav'],
+            'encodeLabel' => false,
+            'items' => CMap::mergeArray(isset(Yii::app()->menu) ? Yii::app()->menu->getGroups() : [],
+              [[
+                'label' => '<i class="fa fa-user"></i> Выход ('.Yii::app()->user->name.')',
+                'url' => array('/base/logout'),
+                'itemOptions' => array('class' => 'logout'),
+              ]]
+            )
+          ])?>
+        </div>
+      </nav>
+    </header>
+
+    <aside class="main-sidebar">
+      <section class="sidebar">
+        <ul class="sidebar-menu" data-widget="tree">
+          <li class="header">МОДУЛИ</li>
+          <?php if( $modules = Yii::app()->menu->getModules(false) ) { ?>
+            <?php foreach($modules as $module) { ?>
+              <li class="<?php echo !empty($submodules) ? 'treeview1' : ''?><?php echo $module['active'] ? ' active' : ''?>">
+                <a href="<?php echo $module['url']?>">
+                  <i class="fa <?php echo $module['icon']?>"></i> <span><?php echo $module['label']?></span>
+                  <span class="pull-right-container">
+                  <i class="fa fa-angle-left pull-right"></i>
+                </span>
+                </a>
+                <?php if( $module['active'] && ($submodules = Yii::app()->menu->getSubmodules()) ) { ?>
+                <ul class="treeview-menu">
+                  <?php foreach($submodules as $submodule) { ?>
+                    <li class="<?php echo $submodule['active'] ? 'active' : ''?>">
+                      <a href="<?php echo $submodule['url']?>"><i class="fa fa-circle-o<?php echo $submodule['active'] ? ' text-light-blue' : ''?>"></i>
+                        <?php echo $submodule['label']?>
+                      </a>
+                    </li>
+                  <?php } ?>
+                </ul>
+                <?php } ?>
+              </li>
+            <?php } ?>
+          <?php } ?>
+        </ul>
+      </section>
+    </aside>
+
+    <div class="content-wrapper">
+      <?php echo $content;?>
     </div>
-  <?php } ?>
 
-  <div class="container-fluid s-container" id="top">
-    <?php if( !Yii::app()->user->isGuest && isset($this->module) ) { ?>
-      <div class="s-title">
-        <h1 class="<?php echo $this->module->getHeaderCssClass();?>"><?php echo $this->module->name;?></h1>
-      </div>
-      <?php $this->widget('bootstrap.widgets.TbMenu', array(
-          'type'=> 'tabs',
-          'stacked' => false,
-          'items'   => Yii::app()->menu->getSubmodules(),
-       )); ?>
-    <?php } ?>
+    <?php $this->renderPartial('//layouts/footer')?>
 
-    <?php echo $content;?>
   </div>
 
-  <?php $this->renderPartial('//layouts/footer')?>
+  <script type="text/javascript">
+    $(function() {
+      // Запоминаем состояние меню (свернуто/развернуто)
+      var $body = $('body');
+      var STORAGE_KEY = 'BACKEND_MENU_IS_COLLAPSED';
+      var collapsedClass = 'sidebar-collapse';
+
+      $('.sidebar-toggle').click(function() {
+        var menuIsCollapsed = !$body.hasClass(collapsedClass);
+        setCookie(STORAGE_KEY, menuIsCollapsed, false);
+      });
+
+      // То же самое для фильтров, но для каждой конкретной страницы
+      function initFiltersStateSaving() {
+        var $filters = $('.filters');
+        var FILTERS_STORAGE_KEY = 'BACKEND_FILTERS_IS_COLLAPSED';
+        var collapsedFiltersClass = 'collapsed-box';
+
+        $filters.find('.js-tool-collapse').click(function() {
+          var filtersIsCollapsed = !$filters.hasClass(collapsedFiltersClass);
+          setCookie(FILTERS_STORAGE_KEY, filtersIsCollapsed, true);
+        });
+      }
+
+      initFiltersStateSaving();
+      window.initFiltersStateSaving = initFiltersStateSaving;
+
+      function setCookie(key, value, forCurrentPage) {
+        var expires = new Date();
+        expires.setTime(expires.getTime() + (1 * 24 * 60 * 60 * 1000));
+        document.cookie = key + '=' + value + (forCurrentPage ? ';path=' + window.location.pathname : ';path=/') + ';expires=' + expires.toUTCString();
+      }
+    });
+  </script>
 </body>
 </html>

@@ -14,10 +14,15 @@
     {
       $(elem).addClass('onfly-edit');
 
-      $(elem).on('click', function(e)
+      $(elem).on('dblclick', function(e)
       {
         e.stopPropagation();
         methods.buildInput(this, options);
+      });
+
+      $(elem).closest('.onfly-wrapper').find('.fa-edit').on('click', function(e) {
+        e.stopPropagation();
+        methods.buildInput($(this).closest('.onfly-wrapper').find('.onfly-edit')[0], options);
       });
     },
 
@@ -35,12 +40,15 @@
       inp.style.fontFamily = $(elem).css('fontFamily');
       inp.style.fontSize   = $(elem).css('fontSize');
       inp.style.lineHeight = $(elem).css('lineHeight');
+      $(inp).attr('rows', 1);
 
       var old_text = $(inp).text();
       if( $(inp).text() === '[не задано]' )
         $(inp).text('');
 
       elem.parentNode.insertBefore(inp, elem);
+
+      $(inp).select();
 
       $(document).on('click.onfly', function(e)
       {
@@ -138,7 +146,7 @@
     {
       elem.innerHTML = inp.value;
       elem.innerHTML = elem.innerHTML.replace(/\n/g, '<br />');
-      
+
       inp.value = '';
 
       methods.removeInput(elem, inp, options);

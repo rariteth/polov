@@ -12,4 +12,6 @@ class LogViewerModule extends BModule
   public $name = 'Просмотр логов';
 
   public $group = 'settings';
+
+  public $position = 10;
 }

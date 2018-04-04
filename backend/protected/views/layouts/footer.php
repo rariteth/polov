@@ -1,7 +1,6 @@
-<?php if( !Yii::app()->user->isGuest ) { ?>
-  <footer class="container-fluid s-footer">
-    <hr />
-    &copy; <?php echo date('Y'); ?>, <a rel="external" href="http://shogo.ru">Shogo.Ru</a>. Все права защищены.<br />
-    <?php echo preg_replace('#.$#', '', Yii::powered()); ?> и <a rel="external" href="http://twitter.github.com/bootstrap/">Twitter Bootstrap</a>.
-  </footer>
-<?php } ?>
+<footer class="main-footer">
+  <div class="pull-right hidden-xs">
+    <?php echo preg_replace('#.$#', '', Yii::powered()); ?> и <a target="_blank" href="https://adminlte.io">AdminLTE</a>.
+  </div>
+  <strong>Copyright &copy; <?php echo date('Y'); ?>, <a target="_blank" href="http://shogo.ru">Shogo.ru</a>.</strong> Все права защищены.<br />
+</footer>

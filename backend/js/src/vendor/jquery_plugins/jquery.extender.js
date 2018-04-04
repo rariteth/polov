@@ -65,7 +65,7 @@
         $(this).data('extended-translit', options);
 
         var self = this,
-            button = $('<a href="#" class="extender-button extender-translit-apply" rel="tooltip" title="Применить транслитерированный URL"></a>'),
+            button = $('<a href="#" class="btn btn-default btn-sm fa fa-language extender-button extender-translit-apply" rel="tooltip" title="Применить транслитерированный URL"></a>'),
             result = $('<span class="extender-translit-result">[]</span>');
 
         var inject = $().add(button).add(result),

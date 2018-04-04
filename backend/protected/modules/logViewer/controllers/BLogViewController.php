@@ -86,6 +86,15 @@ class BLogViewController extends BController
       ];
     }
 
+    $tabs[] = [
+      'label' => CHtml::link('<i class="fa fa-refresh"></i>', $this->createUrl('clear', ['index' => $currentIndex]), [
+        'onClick' => 'if( !confirm(\'Вы действительно хотите очистить лог \"'.$this->settings[$currentIndex]['name'].'\"\') ) return false;',
+        'title' => 'Очистить',
+      ]),
+      'encodeLabel' => false,
+      'itemOptions' => ['class' => 'pull-right'],
+    ];
+
     return ['items' => $tabs, 'type' => 'tabs'];
   }
 

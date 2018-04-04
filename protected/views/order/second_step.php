@@ -42,7 +42,9 @@
             <?php if( $deliveryInformation->isValid() ) {?>
               Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <?php echo Yii::app()->location->getCurrentLocation()->getCity();?></a>
             <?php }?>
-            <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+            <div class="js-delivery-info">
+              <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+            </div>
           </div>
 
           <fieldset class="fieldset">
@@ -83,7 +85,7 @@
           <div class="order-page--aside-price js-delivery-block">
             <div class="order-page--aside-price-label">Стоимость доставки:</div>
             <div class="order-page--aside-price-value">
-              <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб
+              <span class="js-delivery-price"><?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб</span>
             </div>
           </div>
         <?php }?>
@@ -234,6 +236,8 @@
           }
 
           $('.js-delivery-block').show();
+          $('.js-delivery-info').html(deliveryType.deliveryInfo);
+
         }
         else {
           $('.js-delivery-block').hide();

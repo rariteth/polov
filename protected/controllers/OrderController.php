@@ -139,15 +139,18 @@ class OrderController extends FController
     {
       $moscow = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW);
       $moscow->setDeliveryPrice($moscowDeliveryInformation->getDeliveryPrice());
+      $moscow->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($moscowDeliveryInformation));
     }
 
     if( $currentDeliveryInformation->isValid() )
     {
       $moscowRegion = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW_REGION);
       $moscowRegion->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
+      $moscowRegion->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($currentDeliveryInformation));
 
       $region = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_REGION);
       $region->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
+      $region->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($currentDeliveryInformation));
     }
 
     return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));

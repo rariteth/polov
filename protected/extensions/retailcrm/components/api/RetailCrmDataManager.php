@@ -74,7 +74,9 @@ class RetailCrmDataManager
     if( !$order->getDelivery()->isEmpty() )
     {
       $data['delivery']['code'] = $this->getDeliveryCode($order);
+      //$data['delivery']['address']['city'] = $order->getDelivery()->getAddress();
       $data['delivery']['address']['text'] = $order->getDelivery()->getAddress();
+      $data['delivery']['cost'] = $order->getDelivery()->getSum();
       $data['paymentType'] = $this->getPaymentCode($order);
     }
 

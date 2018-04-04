@@ -13,6 +13,8 @@ use argilla\ext\onTime\api\OnTimeApi;
 class DeliveryService
 {
   const TARIFF_WAREHOUSE_TO_WAREHOUSE = 136; // склад - склад
+
+  const TARIFF_MOSCOW = 1; // Не срочно
   /**
    * @var OnTimeApi
    */
@@ -68,7 +70,8 @@ class DeliveryService
 
     if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_WAREHOUSE_TO_WAREHOUSE)) )
     {
-      throw new \Exception();
+      if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_MOSCOW)) )
+        throw new \Exception();
     }
 
     return reset($list);

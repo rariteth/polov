@@ -59,7 +59,8 @@ class OrderController extends FController
     if( !($orderId = Yii::app()->session['orderId']) )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
-    $order = Order::model()->findByPk($orderId);
+    $orderRepository = new argilla\order\repository\OrderRepository();
+    $order = $orderRepository->getOrderById($orderId);
 
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');
@@ -69,7 +70,7 @@ class OrderController extends FController
     $this->render('third_step', array(
       'orderId' => $orderId,
       'order' => $order,
-      'username' => $order->name,
+      'username' => $order->getBuyer()->getName()
     ));
   }
 

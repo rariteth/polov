@@ -28,14 +28,18 @@ return [
   ],
 
   EventManager::ORDER_AFTER_CREATE => [
-    new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
+    //new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
     //new PromoCodeEventHandler(),
     //new OperatorOrderListener(),
   ],
 
   EventManager::ORDER_AFTER_UPDATE => [
-    new argilla\modules\score\handlers\ScoreUpdateOrderEventHandler()
+    //new argilla\modules\score\handlers\ScoreUpdateOrderEventHandler()
   ],
+
+  EventManager::CONTROLLER_BEFORE_RENDER => [
+    new argilla\ext\sbrf\OrderEventHandler()
+  ]
 
   /*  EventManager::CALLBACK_SAVE => [
       new CallbackListener(),

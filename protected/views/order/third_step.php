@@ -2,6 +2,7 @@
 /**
  * @var BasketController $this
  * @var integer $orderId
+ * @var string|null $paymentResultMessage
  */
 ?>
 
@@ -22,12 +23,18 @@
     <a href="{mainUrl}" class="order-success-page--button">Вернуться на главную</a>';?>
 
   <div class="order-success-page--content">
+
+    <?php if( !empty(Yii::app()->params['paymentResultMessage']) ) {?>
+      <div class="m25">Статус оплаты: <?php echo Yii::app()->params['paymentResultMessage'];?></div>
+    <?php }?>
     <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
       // '{projectName}' => Yii::app()->params->project,
       '{orderId}' => $orderId,
       '{mainUrl}' => $this->createUrl('index/index'),
       // '{phones}' => count($phonesText) > 0 ? '<p class="s17">Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':</p>'.implode('', $phonesText) : '',
     ))?>
+
+
   </div>
 </div>
 

@@ -31,11 +31,11 @@ class BLogViewController extends BController
       'file' => 'price_and_remainder_import.log',
       'limit' => 300
     ],
-    [
+/*    [
       'name' => 'Прогрев кэша',
       'path' => 'protected/runtime',
       'file' => 'heat_up_cache.log',
-    ],
+    ],*/
     [
       'name' => 'Индексатор фильтра',
       'path' => 'protected/runtime',
@@ -47,10 +47,15 @@ class BLogViewController extends BController
       'file' => 'retail_crm.log',
     ],
     [
+      'name' => 'SBRF',
+      'path' => 'protected/runtime',
+      'file' => 'sbrf.log',
+    ],
+/*    [
       'name' => 'Авторегистрация',
       'path' => 'protected/runtime',
       'file' => 'autoregistration.log',
-    ],
+    ],*/
   ];
 
   public function actionIndex($index = 0)

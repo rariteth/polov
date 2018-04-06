@@ -13,30 +13,24 @@ class SBRFApi
 {
   private $client;
 
-  public function __construct()
+  public function __construct($config)
   {
-    $config = new Config();
-    $config->setLogin('pro-uyut-api');
-    $config->setPassword('pro-uyut');
-    $config->setDebugMode(true);
-    $config->setReturnUrl(\Yii::app()->createAbsoluteUrl());
-    $config->setDescriptionTemplate('Оплата заказа №{orderId} на сайте '.\Yii::app()->name);
-
     $this->client = new SBRFClient();
     $this->client->configure($config);
   }
 
-  public function payOrder(\argilla\order\domains\Order $order)
+  public function payOrder(\argilla\order\domains\Order $order, $sumWithDeliveryPrice)
   {
-    $orderSBRF = $this->client->registerOrder($order->getId(), $order->getSum(), $this->formatProductList($order->getProducts()));
+    $sum = $sumWithDeliveryPrice ? $order->getTotalSum() : $order->getSum();
+    $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->formatProductList($order->getProducts()));
     \Yii::app()->request->redirect($orderSBRF->getFormUrl());
   }
 
-  public function getOrderStatusName($orderId)
+  public function getOrderStatusName($sbrfOrderId)
   {
-    $result = $this->client->getOrderStatus('ce485d31-d9f8-7f69-ce48-5d3104b0b56b');
+    $result = $this->client->getOrderStatus($sbrfOrderId);
 
-    $name = $result->getOrderStatus()->getStatusName();
+    return $result->getOrderStatus()->getStatusName();
   }
 
   /**

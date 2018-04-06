@@ -87,6 +87,6 @@ class SBRFClient extends SoapClient
   private function checkResult(\stdClass $result)
   {
     if( $result->errorCode !== 0  )
-      throw new \Exception($result->errorMessage, $result->errorCode);
+      throw new SBRFException($result->errorMessage, $result->errorCode);
   }
 }

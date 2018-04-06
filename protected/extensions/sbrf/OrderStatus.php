@@ -39,6 +39,6 @@ class OrderStatus
    */
   public function getStatusName(): string
   {
-    return self::$statusValues[$this->status];
+    return isset(self::$statusValues[$this->status]) ? self::$statusValues[$this->status] : 'Ошибка. Статус оплаты не определен';
   }
 }

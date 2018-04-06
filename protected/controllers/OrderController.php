@@ -159,7 +159,7 @@ class OrderController extends FController
 
   private function fixDelivery(\argilla\order\domains\Delivery $delivery)
   {
-    if( $delivery->getTypeId() == OrderDeliveryType::SELF_DELIVERY )
+    if( empty($delivery->getTypeId()) || $delivery->getTypeId() == OrderDeliveryType::SELF_DELIVERY )
       return;
 
     $deliveryService = new argilla\ext\onTime\DeliveryService();

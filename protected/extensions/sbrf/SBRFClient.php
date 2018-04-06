@@ -7,7 +7,6 @@
  */
 namespace argilla\ext\sbrf;
 use WsdlToPhp\WsSecurity\WsSecurity;
-
 use SoapClient;
 
 /**
@@ -16,7 +15,6 @@ use SoapClient;
  */
 class SBRFClient extends SoapClient
 {
-
   /**
    * @var Config
    */
@@ -33,9 +31,10 @@ class SBRFClient extends SoapClient
   /**
    * @param string $orderId
    * @param float $orderSum
-   * @throws \Exception
+   * @param array $products
    *
    * @return Order
+   * @throws SBRFException
    */
   public function registerOrder($orderId, $orderSum, $products = [])
   {

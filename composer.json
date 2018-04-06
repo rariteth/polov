@@ -3,7 +3,8 @@
     "require": {
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",
-        "codemix/YiiElasticSearch": "^1.0"
+        "codemix/YiiElasticSearch": "^1.0",
+        "wsdltophp/wssecurity": "^1.0"
     },
     "autoload": {
         "psr-4": {
@@ -19,7 +20,8 @@
             "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
             "argilla\\ext\\location\\": "protected/extensions/location/",
-            "argilla\\ext\\onTime\\": "protected/extensions/onTime/"
+            "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
+            "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/"
         }
     }
 }

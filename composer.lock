@@ -4,8 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "cec2e64bd5c8d4d8de9b483b63a94786",
-    "content-hash": "292635d246fc5dc8bfa804fcf22959d9",
+    "content-hash": "d872aa862f8050d9f24ade68df139d3a",
     "packages": [
         {
             "name": "codemix/yiielasticsearch",
@@ -42,7 +41,7 @@
                 }
             ],
             "description": "Elastic Search client for Yii",
-            "time": "2016-07-06 07:05:47"
+            "time": "2016-07-06T07:05:47+00:00"
         },
         {
             "name": "guzzle/guzzle",
@@ -138,7 +137,7 @@
                 "web service"
             ],
             "abandoned": "guzzlehttp/guzzle",
-            "time": "2015-03-18 18:23:50"
+            "time": "2015-03-18T18:23:50+00:00"
         },
         {
             "name": "league/event",
@@ -188,7 +187,7 @@
                 "event",
                 "listener"
             ],
-            "time": "2015-05-21 12:24:47"
+            "time": "2015-05-21T12:24:47+00:00"
         },
         {
             "name": "retailcrm/api-client-php",
@@ -241,7 +240,7 @@
                 "rest",
                 "retailCRM"
             ],
-            "time": "2018-03-06 11:01:00"
+            "time": "2018-03-06T11:01:00+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -301,7 +300,56 @@
             ],
             "description": "Symfony EventDispatcher Component",
             "homepage": "https://symfony.com",
-            "time": "2018-02-11 16:53:59"
+            "time": "2018-02-11T16:53:59+00:00"
+        },
+        {
+            "name": "wsdltophp/wssecurity",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/WsdlToPhp/WsSecurity.git",
+                "reference": "9f7ed9af4a3ca8bf30cd47ba8e14cb41a4262ac3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/WsdlToPhp/WsSecurity/zipball/9f7ed9af4a3ca8bf30cd47ba8e14cb41a4262ac3",
+                "reference": "9f7ed9af4a3ca8bf30cd47ba8e14cb41a4262ac3",
+                "shasum": ""
+            },
+            "require": {
+                "ext-soap": "*",
+                "php": ">=5.3"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^2.0",
+                "phpunit/phpunit": "^4.8 || ^6.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "WsdlToPhp\\WsSecurity\\": "src",
+                    "WsdlToPhp\\WsSecurity\\Tests\\": "tests"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Mikaël DELSOL",
+                    "email": "contact@wsdltophp.com",
+                    "homepage": "https://www.wsdltophp.com",
+                    "role": "Owner"
+                }
+            ],
+            "description": "Allows to easily add Ws Security header to a SOAP Request",
+            "keywords": [
+                "php",
+                "soap",
+                "wsse"
+            ],
+            "time": "2017-05-21T12:42:14+00:00"
         }
     ],
     "packages-dev": [],

@@ -11,7 +11,13 @@ class Config
 {
   const CURRENCY_RUB = 643;
 
-  private $debugMode;
+  //'https://62.76.205.3:443/payment/webservices/merchant-ws?wsdl';
+  const WSDL_URL = 'https://securepayments.sberbank.ru/payment/webservices/merchant-ws?wsdl';
+
+  //'https://62.76.205.110:443/payment/webservices/merchant-ws?wsdl';
+  const WSDL_URL_DEBUG = 'https://3dsec.sberbank.ru/payment/webservices/merchant-ws?wsdl';
+
+  private $debugMode = true;
 
   private $login;
 
@@ -109,5 +115,13 @@ class Config
   public function setDescriptionTemplate($descriptionTemplate)
   {
     $this->descriptionTemplate = $descriptionTemplate;
+  }
+
+  /**
+   * @return string
+   */
+  public function getWSDLUrl()
+  {
+    return $this->isDebugMode() ? self::WSDL_URL_DEBUG : self::WSDL_URL;
   }
 }

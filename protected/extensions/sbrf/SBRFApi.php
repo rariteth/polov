@@ -13,9 +13,14 @@ class SBRFApi
 {
   private $client;
 
-  public function __construct($config)
+  /**
+   * SBRFApi constructor.
+   *
+   * @param Config $config
+   */
+  public function __construct(Config $config)
   {
-    $this->client = new SBRFClient();
+    $this->client = new SBRFClient($config->getWSDLUrl());
     $this->client->configure($config);
   }
 

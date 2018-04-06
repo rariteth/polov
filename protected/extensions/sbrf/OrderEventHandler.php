@@ -67,7 +67,7 @@ class OrderEventHandler extends AbstractListener
     $config = new Config();
     $config->setLogin('pro-uyut-api');
     $config->setPassword('pro-uyut');
-    //$config->setDebugMode(true);
+    $config->setDebugMode(true);
     $config->setReturnUrl(Yii::app()->createAbsoluteUrl('order/thirdStep', [self::ACTION_NAME => 1]));
     $config->setDescriptionTemplate('Оплата заказа №{orderId} на сайте '.Yii::app()->name);
 

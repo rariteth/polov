@@ -16,18 +16,11 @@ use SoapClient;
  */
 class SBRFClient extends SoapClient
 {
-  const URL_WSDL = 'https://3dsec.sberbank.ru/payment/webservices/merchant-ws?wsdl';
 
   /**
    * @var Config
    */
   private $config;
-
-  public function __construct($wsdl = self::URL_WSDL, $options = [])
-  {
-    parent::__construct($wsdl, $options);
-
-  }
 
   public function configure(Config $config)
   {

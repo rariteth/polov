@@ -20,7 +20,15 @@ class SBRFApi
    */
   public function __construct(Config $config)
   {
-    $this->client = new SBRFClient($config->getWSDLUrl());
+    $context = stream_context_create([
+      'ssl' => [
+        'verify_peer' => false,
+        'verify_peer_name' => false,
+        'allow_self_signed' => true
+      ]
+    ]);
+
+    $this->client = new SBRFClient($config->getWSDLUrl(), ['stream_context' => $context]);
     $this->client->configure($config);
   }
 

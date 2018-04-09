@@ -29,7 +29,7 @@ window.setCollapsedFilters = function(attachHeaderListener) {
   }
 
   if( attachHeaderListener ) {
-    $('body').on('click', '.' + collapseButtonClass, function() {
+    $('body').on('click touchend', '.' + collapseButtonClass, function() {
       var $item = $(this).closest('.' + toggleBlockClass);
       var index = $item.data(dataStorageKey) + $item.data(dataToggleBlockIndex);
       $item.toggleClass(collapsedClass);

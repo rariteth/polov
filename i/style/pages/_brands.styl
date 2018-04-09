@@ -21,7 +21,7 @@
 
 .brands-page--popular {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   margin-bottom: 50px;
   border-bottom: 1px solid $light-gray;
@@ -37,17 +37,21 @@
     list-style: none;
     display: flex;
     align-items: center;
+    width: 20%;
+    justify-content: center;
+    margin-bottom: 20px;
 
     @media $mobile {
       flex-direction: column;
+      width: 100%;
     }
   }
 
-  @media $not-mobile {
+  /* @media $not-mobile {
     .item + .item {
       margin-left: 20px;
     }
-  }
+  } */
 }
 
 .brands-page--menu {

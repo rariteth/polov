@@ -49,18 +49,16 @@ class OrderBundle
 
     if( !empty($order->getDelivery()->getSum()) )
     {
-      $instance->cartItems[] = //['items' => [ [
-        [
+      $instance->cartItems[] = [
         'positionId' => 'delivery',
         'name' => 'Доставка',
-          'quantity' => [
-            'value' => 1,
-            'measure' => 'шт.',
-          ],
-        'itemAmount' => 1,
-        'itemPrice' => $order->getDelivery()->getSum(),
+        'quantity' => [
+          '_' => 1,
+          'measure' => 'штук',
+        ],
+        'itemAmount' => (int)($order->getDelivery()->getSum() * 100),
+        'itemPrice' => (int)($order->getDelivery()->getSum() * 100),
         'itemCode' => 'delivery',
-      //]
       ];
     }
 
@@ -69,18 +67,16 @@ class OrderBundle
 
   public function addCartItems(IProduct $product)
   {
-    $this->cartItems[] =// ['items' => [
-      [
+    $this->cartItems[] = [
       'positionId' => $product->getId(),
       'name' => \CHtml::encode($product->getName()),
       'quantity' => [
-        'value' => $product->getCount(),
-        'measure' => 'шт.',
+        '_' => $product->getCount(),
+        'measure' => 'штук',
       ],
-      'itemAmount' => $product->getSum(),
-      'itemPrice' => $product->getPrice(),
+      'itemAmount' => (int)($product->getSum() * 100),
+      'itemPrice' => (int)($product->getPrice() * 100),
       'itemCode' => $product->getOwnerId()
-    //]
     ];
   }
 

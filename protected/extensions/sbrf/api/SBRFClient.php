@@ -57,6 +57,7 @@ class SBRFClient extends SoapClient
       $parameters['orderBundle'] = $orderBundle->toArray();
 
     $result = parent::registerOrder($parameters);
+
     $this->checkResult($result);
 
     return Order::createFromStd($result);

@@ -183,10 +183,7 @@ class OrderController extends FController
   private function createOrder(FOrderForm $orderForm)
   {
     $orderFactory = new argilla\order\factory\BasketOrderFactory();
-
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
-    //$rep = new argilla\order\repository\OrderRepository();
-    //$order = $rep->getOrderById(49);
 
     if( !empty(Yii::app()->user->getId()) )
     {

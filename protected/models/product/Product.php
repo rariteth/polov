@@ -226,7 +226,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $parcel = new argilla\ext\onTime\Parcel();
 
-    $multiplier = !empty($this->collectionAmount) ? $this->collectionAmount :  1;
+    $multiplier = 1;
+    //$multiplier = !empty($this->collectionAmount) ? $this->collectionAmount :  1;
 
     if( $weight = $this->getParameterByKey('weight') )
       $parcel->setWeight(floatval($weight->value) * $multiplier);

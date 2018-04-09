@@ -37,7 +37,13 @@ class GitinvestHelper
     $parcelList = [];
     foreach($products as $product)
     {
-      $parcelList[] = $product->createParcel();
+      $amount = !empty($product->collectionAmount) ? $product->collectionAmount :  1;
+
+      $parcel = $product->createParcel();
+      for($i = 0; $i < $amount; $i++)
+      {
+        $parcelList[] = $parcel;
+      }
     }
 
     return $parcelList;

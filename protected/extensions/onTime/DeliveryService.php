@@ -99,12 +99,36 @@ class DeliveryService
   {
     $commonParcel = new Parcel();
 
+    $maxHeight = 0;
+    $maxLength = 0;
+    $maxWidth = 0;
+
+    foreach($parcels as $parcel)
+    {
+      $maxHeight = max($maxHeight, $parcel->getHeight());
+      $maxLength = max($maxLength, $parcel->getLength());
+      $maxWidth = max($maxWidth, $parcel->getWidth());
+    }
+
+    $max = [
+      'Height' => $maxHeight,
+      'Length' => $maxLength,
+      'Width' => $maxWidth
+    ];
+
+    asort($max);
+    $attrForSum = key($max);
+    unset($max[$attrForSum]);
+
+    foreach($max as $attr => $value)
+    {
+      $commonParcel->{'set'.$attr}($value);
+    }
+
     foreach($parcels as $parcel)
     {
       $commonParcel->setWeight($commonParcel->getWeight() + $parcel->getWeight());
-      $commonParcel->setHeight($commonParcel->getHeight() + $parcel->getHeight());
-      $commonParcel->setLength($commonParcel->getLength() + $parcel->getLength());
-      $commonParcel->setWidth($commonParcel->getWeight() + $parcel->getWidth());
+      $commonParcel->{'set'.$attrForSum}($commonParcel->{'get'.$attrForSum}() + $parcel->{'get'.$attrForSum}());
       $commonParcel->setDeclaredPrice($commonParcel->getDeclaredPrice() + $parcel->getDeclaredPrice());
       $commonParcel->setCashOnDelivery($commonParcel->getCashOnDelivery() + $parcel->getCashOnDelivery());
     }

@@ -54,7 +54,7 @@ class GitinvestHelper
     if( $deliveryInformation->isValid() )
     {
       if( $deliveryInformation->getDeliveryPrice() )
-        $content[] = '<p>Стоимость доставки от '.$deliveryInformation->getDeliveryPrice().' руб.</p>';
+        $content[] = '<p>Стоимость доставки: '.$deliveryInformation->getDeliveryPrice().' руб.</p>';
 
       if( $deliveryPeriod = $deliveryInformation->getDeliveryPeriodText() )
       {

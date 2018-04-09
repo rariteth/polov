@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\sbrf;
+namespace argilla\ext\sbrf\api;
 
 class OrderStatus
 {

@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\sbrf;
+namespace argilla\ext\sbrf\api;
 
 use stdClass;
 

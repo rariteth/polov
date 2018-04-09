@@ -227,6 +227,9 @@ class OrderController extends FController
   {
     if( !empty($order->getPayment()) && $order->getPayment()->isEPay() )
     {
+      $sbrfService = new \argilla\ext\sbrf\SBRFService();
+      return $sbrfService->getPaymentUrl($order);
+
       //return (new AssistSystem($order->getId()))->renderWidget(true);
     }
 

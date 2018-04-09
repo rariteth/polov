@@ -5,8 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\sbrf;
+namespace argilla\ext\sbrf\api;
 
+use argilla\ext\sbrf\Config;
 use argilla\order\interfaces\IProduct;
 
 class SBRFApi
@@ -24,18 +25,23 @@ class SBRFApi
     $this->client->configure($config);
   }
 
-  public function payOrder(\argilla\order\domains\Order $order, $sumWithDeliveryPrice)
+  public function getPaymentUrl(\argilla\order\domains\Order $order, $sumWithDeliveryPrice)
   {
     $sum = $sumWithDeliveryPrice ? $order->getTotalSum() : $order->getSum();
     $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->formatProductList($order->getProducts()));
-    \Yii::app()->request->redirect($orderSBRF->getFormUrl());
+
+    return $orderSBRF->getFormUrl();
   }
 
-  public function getOrderStatusName($sbrfOrderId)
+  /**
+   * @param $sbrfOrderId
+   *
+   * @return OrderInfo
+   * @throws \Exception
+   */
+  public function getOrderInfo($sbrfOrderId)
   {
-    $result = $this->client->getOrderStatus($sbrfOrderId);
-
-    return $result->getOrderStatus()->getStatusName();
+    return $this->client->getOrderStatus($sbrfOrderId);
   }
 
   /**

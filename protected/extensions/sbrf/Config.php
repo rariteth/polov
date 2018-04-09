@@ -25,6 +25,8 @@ class Config
 
   private $returnUrl;
 
+  private $failUrl;
+
   private $descriptionTemplate;
 
   /**
@@ -123,5 +125,21 @@ class Config
   public function getWSDLUrl()
   {
     return $this->isDebugMode() ? self::WSDL_URL_DEBUG : self::WSDL_URL;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getFailUrl()
+  {
+    return $this->failUrl;
+  }
+
+  /**
+   * @param mixed $failUrl
+   */
+  public function setFailUrl($failUrl)
+  {
+    $this->failUrl = $failUrl;
   }
 }

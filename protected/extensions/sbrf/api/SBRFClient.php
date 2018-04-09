@@ -5,7 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\sbrf;
+namespace argilla\ext\sbrf\api;
+use argilla\ext\sbrf\Config;
+use argilla\ext\sbrf\SBRFException;
 use WsdlToPhp\WsSecurity\WsSecurity;
 use SoapClient;
 
@@ -43,8 +45,10 @@ class SBRFClient extends SoapClient
       'amount' => (int)($orderSum * 100),
       'currency' => $this->config->getCurrency(),
       'returnUrl' => $this->config->getReturnUrl(),
-      //'failUrl' => $failUrl,
     ];
+
+    if( $failUrl = $this->config->getFailUrl() )
+      $parameters['failUrl'] = $failUrl;
 
     if( $description = $this->config->getDescriptionTemplate($orderId))
       $parameters['description'] = $description;

@@ -31,6 +31,8 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $archive
  * @property integer $xml
  * @property integer $sale
+ * @property integer $quick_delivery
+ * @property integer $free_delivery
  * @property integer $section_id
  * @property integer $type_id
  * @property integer $category_id
@@ -96,7 +98,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old', 'numerical'),
@@ -205,12 +207,18 @@ class BProduct extends BActiveRecord
       'district_id' => 'Район',
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
-      'spec' => 'Хит продаж',
+
       'sync_id' => 'Код',
       'sale' => 'Тотальная распродажа',
       'hit' => 'Популярно',
+
       'action' => 'Акция',
-      'discount' => 'Акция',
+      'novelty' => 'Новинка',
+      'spec' => 'Хит продаж',
+      'discount' => 'Лучшая цена',
+      'quick_delivery' => 'Быстрая доставка',
+      'free_delivery' => 'Бесплатная доставка',
+
       'rating' => 'Рейтинг',
       'video' => 'Видео',
       'model' => 'Модель',

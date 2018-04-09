@@ -20,7 +20,7 @@
       <div class="product--availability">в наличии</div>
     <?php }?>
     <div class="product--icons">
-      <?php if( $data->discount ) { ?>
+      <?php if( $data->action ) { ?>
         <div class="icon icon_discount" title="Акция"></div>
       <?php } ?>
       <?php if( $data->spec ) { ?>
@@ -29,12 +29,16 @@
       <?php if( $data->novelty ) { ?>
         <div class="icon icon_new" title="Новинка"></div>
       <?php } ?>
-
-      <?php /*
+      <?php if( $data->free_delivery ) { ?>
         <div class="icon icon_free-delivery" title="Бесплатная доставка"></div>
+      <?php } ?>
+      <?php if( $data->quick_delivery ) { ?>
         <div class="icon icon_fast-delivery" title="Быстрая доставка"></div>
+      <?php } ?>
+      <?php if( $data->discount ) { ?>
         <div class="icon icon_best-price" title="Лучшая цена"></div>
-      */ ?>
+      <?php } ?>
+
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>

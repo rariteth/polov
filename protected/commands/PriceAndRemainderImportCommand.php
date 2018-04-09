@@ -32,7 +32,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
       $this->updatePriceAndRemainder(false);
       $this->updateDumpStatus();
-      //$this->reindex();
+      $this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
     }

@@ -37,8 +37,8 @@ class PriceAndRemainderImport extends CComponent
       $this->logger->startTimer(__CLASS__);
       $this->logger->log('Начало импорта цен и остатков');
 
-      //$this->prepareTemporaryDB();
-      //$this->readXmlData();
+      $this->prepareTemporaryDB();
+      $this->readXmlData();
       $this->importToArgilla();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Время импорта: '));
@@ -73,9 +73,9 @@ class PriceAndRemainderImport extends CComponent
   {
     $this->logger->log('Начало обработки xml данных');
     $fileProcessor = new FilesProcessor($this->logger);
-    $fileProcessor->path = 'f/1c_exchange/price';
+    $fileProcessor->path = 'f/1c';
     $fileProcessor->workDir = 'f/import_from_1c/price_temp';
-    //$fileProcessor->backupPath = 'f/import_from_1c/price_backup';
+    $fileProcessor->backupPath = 'f/import_from_1c/price_backup';
     $fileProcessor->attachEventHandler('onFilesRemoved', [$this, 'onFilesRemoved']);
     $fileProcessor->process();
 

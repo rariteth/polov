@@ -33,12 +33,12 @@ class SBRFClient extends SoapClient
   /**
    * @param string $orderId
    * @param float $orderSum
-   * @param array $products
+   * @param OrderBundle $orderBundle
    *
    * @return Order
    * @throws SBRFException
    */
-  public function registerOrder($orderId, $orderSum, $products = [])
+  public function registerOrder($orderId, $orderSum, $orderBundle = null)
   {
     $parameters = [
       'merchantOrderNumber' => $orderId,
@@ -53,8 +53,8 @@ class SBRFClient extends SoapClient
     if( $description = $this->config->getDescriptionTemplate($orderId))
       $parameters['description'] = $description;
 
-    if( !empty($products) )
-      $parameters['params'] = $products;
+    if( !is_null($orderBundle) )
+      $parameters['orderBundle'] = $orderBundle->toArray();
 
     $result = parent::registerOrder($parameters);
     $this->checkResult($result);

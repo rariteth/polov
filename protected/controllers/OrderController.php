@@ -53,8 +53,8 @@ class OrderController extends FController
 
   public function actionThirdStep()
   {
-    if( $this->basket->isEmpty() && !Yii::app()->session->get('orderSuccess', false) )
-      Yii::app()->request->redirect($this->createUrl('order/firstStep'));
+    //if( $this->basket->isEmpty() && !Yii::app()->session->get('orderSuccess', false) )
+//      Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
     if( !($orderId = Yii::app()->session['orderId']) )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
@@ -62,8 +62,8 @@ class OrderController extends FController
     $orderRepository = new argilla\order\repository\OrderRepository();
     $order = $orderRepository->getOrderById($orderId);
 
-    Yii::app()->session->remove('orderId');
-    Yii::app()->session->remove('orderSuccess');
+    //Yii::app()->session->remove('orderId');
+    //Yii::app()->session->remove('orderSuccess');
 
     $this->breadcrumbs = array('Заявка оформлена');
 
@@ -185,6 +185,8 @@ class OrderController extends FController
     $orderFactory = new argilla\order\factory\BasketOrderFactory();
 
     $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
+    //$rep = new argilla\order\repository\OrderRepository();
+    //$order = $rep->getOrderById(49);
 
     if( !empty(Yii::app()->user->getId()) )
     {

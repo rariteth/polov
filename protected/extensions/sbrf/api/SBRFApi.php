@@ -9,7 +9,7 @@ namespace argilla\ext\sbrf\api;
 
 use argilla\ext\sbrf\Config;
 use argilla\order\interfaces\IProduct;
-
+use argilla\order\domains\Order;
 class SBRFApi
 {
   private $client;
@@ -25,10 +25,10 @@ class SBRFApi
     $this->client->configure($config);
   }
 
-  public function getPaymentUrl(\argilla\order\domains\Order $order, $sumWithDeliveryPrice)
+  public function getPaymentUrl(Order $order, $sumWithDeliveryPrice)
   {
     $sum = $sumWithDeliveryPrice ? $order->getTotalSum() : $order->getSum();
-    $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->formatProductList($order->getProducts()));
+    $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->createOrderBundle($order));
 
     return $orderSBRF->getFormUrl();
   }
@@ -45,20 +45,12 @@ class SBRFApi
   }
 
   /**
-   * @param IProduct[] $products
+   * @param Order $order
    *
-   * @return array
+   * @return OrderBundle
    */
-  private function formatProductList($products)
+  private function createOrderBundle(Order $order)
   {
-    $productList = [];
-    foreach($products as $product)
-    {
-      $productList[] = [
-        'name' => $product->getName(),
-        'value' => $product->getPrice()
-      ];
-    }
-    return $productList;
+    return OrderBundle::createByOrder($order);
   }
 }

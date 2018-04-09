@@ -18,7 +18,6 @@ if ($order_aside.length && !IS_MOBILE_WIDTH()) {
     if (offset < 0) {
       $order_aside.css('top', 0);
     } else if (offset >= 0) {
-      console.log(max_offset, scroll_top);
       if (scroll_top < max_offset - PANEL_OFFSET) {
         $order_aside.css('top', offset);
       } else {

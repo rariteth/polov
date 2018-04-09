@@ -38,7 +38,6 @@
       <?php if( $data->discount ) { ?>
         <div class="icon icon_best-price" title="Лучшая цена"></div>
       <?php } ?>
-
     </div>
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>

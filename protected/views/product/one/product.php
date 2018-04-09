@@ -24,14 +24,23 @@
         <?php $this->renderPartial('one/_gallery', $_data_)?>
 
         <div class="product-card--icons">
-          <?php if( $model->discount ) { ?>
-            <span class="icon icon_discount" title="Скидка"></span>
+          <?php if( $model->action ) { ?>
+            <span class="icon icon_discount" title="Акция"></span>
           <?php } ?>
           <?php if( $model->spec ) { ?>
             <span class="icon icon_leader" title="Хит продаж"></span>
           <?php } ?>
           <?php if( $model->novelty ) { ?>
             <span class="icon icon_new" title="Новинка"></span>
+          <?php } ?>
+          <?php if( $model->free_delivery ) { ?>
+            <span class="icon icon_free-delivery" title="Бесплатная доставка"></span>
+          <?php } ?>
+          <?php if( $model->quick_delivery ) { ?>
+            <span class="icon icon_fast-delivery" title="Быстрая доставка"></span>
+          <?php } ?>
+          <?php if( $model->discount ) { ?>
+            <span class="icon icon_best-price" title="Лучшая цена"></span>
           <?php } ?>
         </div>
       </div>

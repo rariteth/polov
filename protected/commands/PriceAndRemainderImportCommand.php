@@ -32,6 +32,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
       $this->updatePriceAndRemainder(false);
       $this->updateDumpStatus();
+      $this->setDataToRetailCrm();
       $this->reindex();
 
       $this->logger->log($this->logger->finishTimer(__CLASS__, 'Суммарное время выполнения: '), true);
@@ -44,23 +45,10 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $this->transaction->commitTransaction();
   }
 
-  public function actionClearRemainders()
+  public function setDataToRetailCrm()
   {
-    $retailCrmBuffer = new Buffer(240);
-    $retailCrmBuffer->setOnFullEventHandler(function($data) {
-      if( empty($data) )
-        return;
-      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
-      $retailCrmApi->updateRemainders($data);
-    });
-
-    $criteria = new CDbCriteria();
-    $iterator = new ProductSqlIterator($criteria);
-
-    foreach($iterator as $product)
-    {
-      $retailCrmBuffer->add($this->getRetailData($product));
-    }
+    $retailRemainders = new \argilla\ext\retailCrm\Remainders();
+    $retailRemainders->setToRetail();
   }
 
   protected function updatePriceAndRemainder($clear)
@@ -81,27 +69,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
     $dumpStatusManager = new DumpStatusManager();
     $dumpStatusManager->update();
-  }
-
-  private function getRetailData($product)
-  {
-    $offer = new RertailCrmStoreOffer();
-    $offer->setExternalId($product['id']);
-
-    $warehouses = [
-      1,
-      2
-    ];
-
-    foreach($warehouses as $warehouseId)
-    {
-      $store = new RertailCrmStoreRemainder();
-      $store->setAvailable(0);
-      $store->setCode($warehouseId);
-      $offer->addStore($store);
-    }
-
-    return $offer;
   }
 
   private function reindex()

@@ -64,7 +64,7 @@ class GitinvestHelper
 
       if( $deliveryPeriod = $deliveryInformation->getDeliveryPeriodText() )
       {
-        $content[] = '<p>Срок доставки: '.$deliveryPeriod.' дня</p>';
+        $content[] = '<p>Срок доставки: '.$deliveryPeriod.' '.Utils::plural($deliveryInformation->getDeliveryMaxPeriod(), 'день,дня,дней').'</p>';
       }
     }
     else

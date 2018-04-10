@@ -68,13 +68,32 @@ class DeliveryService
     $commonParcel = $this->mergeParcels($parcels);
     $deliveryList = $this->api->getDeliveryList($fiasCode, $commonParcel);
 
-    if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_WAREHOUSE_TO_WAREHOUSE)) )
+    if( $cheapestDelivery = $deliveryList->getCheapestTariff() )
+    {
+      $this->setMoscowDeliveryPeriod($cheapestDelivery);
+      return $cheapestDelivery;
+    }
+
+    throw new \Exception('Не удалсь определить доставку');
+    /*if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_WAREHOUSE_TO_WAREHOUSE)) )
     {
       if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_MOSCOW)) )
         throw new \Exception();
     }
 
-    return reset($list);
+    return reset($list);*/
+  }
+
+  protected function setMoscowDeliveryPeriod(Delivery $delivery)
+  {
+    if( $delivery->getTariffId() == self::TARIFF_MOSCOW )
+    {
+      if( empty($delivery->getDeliveryPeriodMin()) )
+        $delivery->setDeliveryPeriodMin(1);
+
+      if( empty($delivery->getDeliveryPeriodMax()) )
+        $delivery->setDeliveryPeriodMax(2);
+    }
   }
 
   /**

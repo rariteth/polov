@@ -38,7 +38,7 @@
 
           </fieldset>
 
-          <div class="js-delivery-block">
+          <div class="js-delivery-block" style="display: none;">
              Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
             <div class="js-delivery-info">
               <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
@@ -79,14 +79,18 @@
           </div>
         </div>
 
-        <?php if( $deliveryInformation->isValid() ) {?>
-          <div class="order-page--aside-price js-delivery-block">
+
+          <div class="order-page--aside-price js-delivery-block" style="display: none;">
             <div class="order-page--aside-price-label">Стоимость доставки:</div>
             <div class="order-page--aside-price-value">
-              <span class="js-delivery-price"><?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб</span>
+              <span class="js-delivery-price">
+                <?php if( $deliveryInformation->isValid() ) {?>
+                  <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб
+                <?php }?>
+              </span>
             </div>
           </div>
-        <?php }?>
+
 
         <div class="order-page--aside-price order-page--aside-price_total">
           <div class="order-page--aside-price-label">Итого:</div>

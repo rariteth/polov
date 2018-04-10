@@ -68,4 +68,22 @@ class DeliveryList
 
     return $filteredList;
   }
+
+  public function getCheapestTariff()
+  {
+    if( empty($this->list) )
+      return null;
+
+    $list = [];
+    foreach($this->list as $key => $item)
+    {
+      $list[$key] = $item->getTotalCost();
+    }
+
+    asort($list);
+    reset($list);
+    $cheapestKey = key($list);
+
+    return $this->list[$cheapestKey];
+  }
 }

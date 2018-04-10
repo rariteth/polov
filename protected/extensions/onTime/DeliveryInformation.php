@@ -89,7 +89,12 @@ class DeliveryInformation
       $deliveryTime[] = $this->deliveryMaxPeriod;
 
     if( !empty($deliveryTime) )
+    {
+      if( $this->deliveryMinPeriod == $this->deliveryMaxPeriod )
+        return $this->deliveryMaxPeriod;
+
       return implode('-', $deliveryTime);
+    }
 
     return null;
   }

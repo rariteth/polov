@@ -131,11 +131,9 @@ class OrderController extends FController
     $deliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
 
     $deliveryService = new argilla\ext\onTime\DeliveryService();
-
     $parcelList = GitinvestHelper::createParcelList($this->basket->getCollection());
-    $currentDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
-    $moscowDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
 
+    $moscowDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
     if( $moscowDeliveryInformation->isValid() )
     {
       $moscow = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW);
@@ -143,6 +141,7 @@ class OrderController extends FController
       $moscow->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($moscowDeliveryInformation));
     }
 
+    $currentDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
     if( $currentDeliveryInformation->isValid() )
     {
       $moscowRegion = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW_REGION);

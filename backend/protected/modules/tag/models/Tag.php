@@ -7,6 +7,7 @@
  *
  * @property integer $id
  * @property string $name
+ * @property string $header
  * @property string $url
  * @property string $group
  * @property string $small_filter

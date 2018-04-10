@@ -31,7 +31,7 @@ class BTag extends BActiveRecord
       array('name, url', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('name, url', 'unique'),
       array('name, group, url', 'required'),
-      array('name, group, url', 'length', 'max' => 255),
+      array('name, group, url, header', 'length', 'max' => 255),
       array('visible, catalog_visible, selection_visible, small_filter', 'numerical', 'integerOnly' => true),
       array('id, name, group', 'safe', 'on' => 'search'),
     );
@@ -44,7 +44,8 @@ class BTag extends BActiveRecord
       'group' => 'Группа',
       'catalog_visible' => 'Отображать в каталоге',
       'selection_visible' => 'Отображать в подборе',
-      'small_filter' => 'Упрощенный фильтр'
+      'small_filter' => 'Упрощенный фильтр',
+      'header' => 'Заголовок'
     ));
   }
 

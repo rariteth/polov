@@ -14,7 +14,7 @@
       <div class="container">
         <?php $this->renderPartial('/_breadcrumbs');?>
         <div class="catalogue-page--caption-line">
-          <h1 class="catalogue-page--caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
+          <h1 class="catalogue-page--caption"><?php echo Yii::app()->meta->setHeader(!empty($model->header) ? $model->header : $model->name)?></h1>
 
           <div class="catalogue--sorting">
             {sorter}
@@ -34,7 +34,7 @@
             </div>
           </div>
         <?php }?>
-      <?php } else if( $model instanceof ProductType ) {?>
+      <?php } /* else if( $model instanceof ProductType ) {?>
         <?php if( $menu = $this->getMenuBuilder()->getTypeTagMenu($model) ) {?>
           <div class="catalogue-page--categories-list">
             <div class="container">
@@ -46,7 +46,7 @@
             </div>
           </div>
         <?php }?>
-      <?php }?>
+      <?php }*/?>
 
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
       <?php if($this->isFirstPage() && $text ) { ?>
@@ -55,41 +55,16 @@
         </div>
       <?php } ?>
 
-      <?php if (false) { ?>
-        <div class="catalogue--tags">
-          <div class="container">
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
-            <a class="item" href="">Товары для ухода за одеждой и мебелью</a>
-            <a class="item" href="">Лейки</a>
-            <a class="item" href="">Стремянки алюминиевые</a>
-            <a class="item" href="">Товары для дома</a>
-            <a class="item" href="">Интерьер</a>
+      <?php if( $model instanceof ProductType )  {?>
+        <?php if ($menu = $this->getMenuBuilder()->getTypeTagMenu($model)) { ?>
+          <div class="catalogue--tags">
+            <div class="container">
+              <?php foreach($menu as $item) {?>
+                <a class="item" href="<?php echo CHtml::normalizeUrl($item['url'])?>"><?php echo $item['label']?></a>
+              <?php }?>
+            </div>
           </div>
-        </div>
+        <?php } ?>
       <?php } ?>
 
       <?php foreach($banners as $banner) {?>

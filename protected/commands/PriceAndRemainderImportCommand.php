@@ -45,10 +45,58 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $this->transaction->commitTransaction();
   }
 
-  public function setDataToRetailCrm()
+  public function actionClearRemainders()
+  {
+    $retailCrmBuffer = new Buffer(240);
+    $retailCrmBuffer->setOnFullEventHandler(function($data) {
+      if( empty($data) )
+        return;
+      $retailCrmApi = new \argilla\ext\retailCrm\components\api\RetailCrmApi();
+      $retailCrmApi->updateRemainders($data);
+    });
+
+    $criteria = new CDbCriteria();
+    $iterator = new ProductSqlIterator($criteria);
+
+    foreach($iterator as $product)
+    {
+      $retailCrmBuffer->add($this->getRetailData($product));
+    }
+  }
+
+  protected function setDataToRetailCrm()
   {
     $retailRemainders = new \argilla\ext\retailCrm\Remainders();
     $retailRemainders->setToRetail();
+  }
+
+  protected function updateDumpStatus()
+  {
+    $this->logger->log('Обновление статуса остатков');
+
+    $dumpStatusManager = new DumpStatusManager();
+    $dumpStatusManager->update();
+  }
+
+  private function getRetailData($product)
+  {
+    $offer = new RertailCrmStoreOffer();
+    $offer->setExternalId($product['id']);
+    $offer->setXmlId($product['sync_id']);
+
+    $warehouses = [
+      'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад
+    ];
+
+    foreach($warehouses as $warehouseId)
+    {
+      $store = new RertailCrmStoreRemainder();
+      $store->setAvailable(0);
+      $store->setCode($warehouseId);
+      $offer->addStore($store);
+    }
+
+    return $offer;
   }
 
   protected function updatePriceAndRemainder($clear)
@@ -61,14 +109,6 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
       $import->clear();
 
     $import->run();
-  }
-
-  protected function updateDumpStatus()
-  {
-    $this->logger->log('Обновление статуса остатков');
-
-    $dumpStatusManager = new DumpStatusManager();
-    $dumpStatusManager->update();
   }
 
   private function reindex()

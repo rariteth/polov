@@ -52,8 +52,8 @@ class Remainders
   private function fillRetailCrmData(array $product)
   {
     $offer = new RertailCrmStoreOffer();
-    //$offer->setExternalId($product['id']);
-    $offer->setXmlId($product['sync_id']);
+    $offer->setExternalId($product['id']);
+    //$offer->setXmlId($product['sync_id']);
 
     foreach($this->warehouses as $retailWarehouseId => $warehouseId)
     {

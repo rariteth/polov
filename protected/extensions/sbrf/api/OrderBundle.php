@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\sbrf\api;
 
+use argilla\order\domains\Product;
 use argilla\order\interfaces\IProduct;
 use DateTime;
 
@@ -47,21 +48,6 @@ class OrderBundle
       $instance->addCartItems($product);
     }
 
-    if( !empty($order->getDelivery()->getSum()) )
-    {
-      $instance->cartItems[] = [
-        'positionId' => 'delivery',
-        'name' => 'Доставка',
-        'quantity' => [
-          '_' => 1,
-          'measure' => 'штук',
-        ],
-        'itemAmount' => (int)($order->getDelivery()->getSum() * 100),
-        'itemPrice' => (int)($order->getDelivery()->getSum() * 100),
-        'itemCode' => 'delivery',
-      ];
-    }
-
     return $instance;
   }
 
@@ -78,6 +64,24 @@ class OrderBundle
       'itemPrice' => (int)($product->getPrice() * 100),
       'itemCode' => $product->getOwnerId()
     ];
+  }
+
+  public function addDeliveryItem($sum)
+  {
+    if( !empty($sum) )
+    {
+      $this->cartItems[] = [
+        'positionId' => 'delivery',
+        'name' => 'Доставка',
+        'quantity' => [
+          '_' => 1,
+          'measure' => 'штук',
+        ],
+        'itemAmount' => (int)($sum * 100),
+        'itemPrice' => (int)($sum * 100),
+        'itemCode' => 'delivery',
+      ];
+    }
   }
 
   /**

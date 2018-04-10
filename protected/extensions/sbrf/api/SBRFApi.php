@@ -28,7 +28,7 @@ class SBRFApi
   public function getPaymentUrl(Order $order, $sumWithDeliveryPrice)
   {
     $sum = $sumWithDeliveryPrice ? $order->getTotalSum() : $order->getSum();
-    $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->createOrderBundle($order));
+    $orderSBRF = $this->client->registerOrder($order->getId(), $sum, $this->createOrderBundle($order, $sumWithDeliveryPrice));
 
     return $orderSBRF->getFormUrl();
   }
@@ -46,11 +46,15 @@ class SBRFApi
 
   /**
    * @param Order $order
+   * @param $sumWithDeliveryPrice
    *
    * @return OrderBundle
    */
-  private function createOrderBundle(Order $order)
+  private function createOrderBundle(Order $order, $sumWithDeliveryPrice)
   {
-    return OrderBundle::createByOrder($order);
+    $bundle = OrderBundle::createByOrder($order);
+    if( $sumWithDeliveryPrice )
+      $bundle->addDeliveryItem($order->getDelivery()->getSum());
+    return $bundle;
   }
 }

@@ -82,10 +82,10 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
   {
     $offer = new RertailCrmStoreOffer();
     $offer->setExternalId($product['id']);
-    $offer->setXmlId($product['sync_id']);
+    //$offer->setXmlId($product['sync_id']);
 
     $warehouses = [
-      'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад
+      'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад,
     ];
 
     foreach($warehouses as $warehouseId)

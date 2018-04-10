@@ -23,6 +23,12 @@
           </div>
         <?php }?>
       <?php } ?>
+
+      <?php if( false ) { ?>
+        <div class="text-right">
+          <a href="#" class="filter--reset-button">Сбросить фильтры</a>
+        </div>
+      <?php } ?>
     </div>
   </div>
 <?php }?>

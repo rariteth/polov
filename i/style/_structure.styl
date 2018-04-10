@@ -196,7 +196,8 @@ body.mobile-menu-is-opened {
   line-height: 1.2;
   padding-left: 38px;
   font-weight: bold;
-  background: url(/i/callback-icon.png) no-repeat 0 50%;
+  background: url(/i/callback-icon.svg) no-repeat 0 50%;
+  background-size: size('i/callback-icon.svg');
 
   &, &:hover {
     color: $gray;
@@ -304,6 +305,7 @@ body.mobile-menu-is-opened {
 
 .header--city {
   background: url(/i/geolocation-icon.png) no-repeat 0 50%;
+  background-size: size('i/geolocation-icon.png');
   padding-left: 40px;
 
   &, &:hover {
@@ -444,14 +446,16 @@ body.mobile-menu-is-opened {
     left: 0; top: 50%;
     transform: translateY(-50%);
     width: width('i/search-icon.png'); height: height('i/search-icon.png');
-    background: url(/i/search-icon.png) no-repeat 50%;
+    background: url(/i/search-icon.svg) no-repeat 50%;
+    background-size: contain;
   }
 }
 
 .header--favorites {
   display: block;
   padding-left: 40px;
-  background: url(/i/heart-icon.png) no-repeat 0 50%;
+  background: url(/i/heart-icon.svg) no-repeat 0 50%;
+  background-size: size('i/heart-icon.png');
   color: $gray;
   text-decoration: none;
 
@@ -461,7 +465,7 @@ body.mobile-menu-is-opened {
 
   &.is-filled {
     padding-left: 30px;
-    background-image: url(/i/heart-icon-filled.png);
+    background-image: url(/i/heart-icon-filled.svg);
   }
 }
 
@@ -469,10 +473,11 @@ body.mobile-menu-is-opened {
   margin-left: 20px;
   color: $gray;
   padding-left: 42px;
-  background: url(/i/basket-icon.png) no-repeat 0 50%;
+  background: url(/i/basket-icon.svg) no-repeat 0 50%;
+  background-size: size('i/basket-icon.svg');
 
   &.is-filled {
-    background-image: url(/i/basket-icon-filled.png);
+    background-image: url(/i/basket-icon-filled.svg);
 
     @media $not-small-handheld {
      padding-left: 30px;
@@ -684,7 +689,8 @@ body.mobile-menu-is-opened {
 
   .btn {
     width: width('i/submit-arrow.png'); height: height('i/submit-arrow.png');
-    background: url(/i/submit-arrow.png) no-repeat 50%;
+    background: url(/i/submit-arrow.svg) no-repeat 50%;
+    background-size: contain;
     font-size: 0;
     position: absolute;
     right: 0; top: 50%;

@@ -93,6 +93,16 @@
   }
 }
 
+.filter--reset-button {
+  display: inline-block;
+  text-decoration: none;
+  border-bottom: 1px dashed $black;
+  margin-top: 20px;
+  font-weight: bold;
+  text-transform: lowercase;
+  font-variant: small-caps;
+}
+
 .filter--scroll {
   box-sizing: border-box;
   padding: 64px 43px;
@@ -102,7 +112,7 @@
   overflow: hidden;
 
   @media $small-handheld {
-    padding: 30px 25px 0;
+    padding: 30px 25px;
     margin-top: 0;
     max-height: 100%;
     height: 100% !important;
@@ -221,9 +231,10 @@
     content: '';
     display: block;
     width: width('i/check.png'); height: height('i/check.png');
-    background: url(/i/check.png) no-repeat 100% 50%;
+    background: url(/i/check.svg) no-repeat 100% 50%;
+    background-size: contain;
     position: absolute;
-    right: 0; top: .35em;
+    right: 0; top: .55em;
     opacity: 0;
     transition: opacity .25s ease;
   }

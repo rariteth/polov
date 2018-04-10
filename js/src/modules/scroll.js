@@ -37,3 +37,17 @@ if (!IS_MOBILE_WIDTH()) {
 
   $BODY.append($go_top_btn);
 }
+
+
+// Scroll to catalogue
+// -------------------
+
+$('.js-catalogue-link').click(function(e) {
+  e.preventDefault();
+
+  if (IS_MOBILE_WIDTH()) {
+    $('.js-toggle-mobile-menu:first').click();
+  } else {
+    $WINDOW.scrollTo($('.catalogue-menu-section'), { duration: 200, offset: 0 });
+  }
+});

@@ -75,6 +75,7 @@ $(function() {
   });
 
   function selectCityByAddress(address) {
+    $.mouseLoader(true);
     $.post('location/address/', {'address' : address}, function(data) {
       location.reload();
     });

@@ -153,7 +153,7 @@
   .is-active a {
     font-weight: bold;
     padding-right: 35px;
-    background: url(/i/check.png) no-repeat 100% .5em;
+    background: url(/i/check.svg) no-repeat 100% .5em;
   }
 
   @media (min-width: $notebook-breakpoint + 1px) {
@@ -607,7 +607,8 @@
     flex: 1;
 
     @media $not-mobile {
-      justify-content: flex-end;
+      justify-content: flex-start;
+      margin-left: 5%;
     }
 
     @media $mobile {
@@ -615,12 +616,14 @@
     }
 
     .item {
-      margin-left: 10%;
+      width: 20%;
+      text-align: center;
       margin-top: 10px;
       margin-bottom: 10px;
       text-decoration: none;
 
       @media $mobile {
+        width: auto;
         margin-left: 5%;
         margin-right: 5%;
       }
@@ -693,7 +696,7 @@
     position: absolute;
     left: 100%;
     margin-top: - ($mobile-header-height / 2);
-    z-index: -1;
+    z-index: 0;
     overflow: hidden;
   }
 

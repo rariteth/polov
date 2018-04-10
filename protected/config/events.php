@@ -39,7 +39,7 @@ return [
   ],
 
   EventManager::CONTROLLER_BEFORE_RENDER => [
-    //new argilla\ext\sbrf\OrderEventHandler()
+    new argilla\ext\sbrf\OrderEventHandler()
   ]
 
   /*  EventManager::CALLBACK_SAVE => [

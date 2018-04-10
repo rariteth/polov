@@ -27,7 +27,7 @@ class PriceAndRemainderReader extends AbstractReader
 
     $this->offerIterator = new ProductIterator(new CDbCriteria(), DaoProduct::PRODUCT_TABLE, $this->config->getPartSize());
     $this->offerIterator->priceType = '70fca0b5-2741-11e8-9629-00155d00720d';
-    $this->offerIterator->oldPriceType = 'HZ';
+    $this->offerIterator->oldPriceType = '1e61037c-3bae-11e8-a68f-00155d00720d';
 
     //$this->offerIterator = new OfferIterator(new CDbCriteria(), DaoOffer::OFFER_TABLE, $this->config->getPartSize());
     //$this->productSqlIterator->setLogger($this->logger);

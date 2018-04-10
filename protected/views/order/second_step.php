@@ -286,17 +286,9 @@
       }
     }
 
-    function getElementByNameAndValue(name, value) {
-
-      if( value === undefined )
-        return $('[name=' + name + '][type!=hidden]');
-
-      return $('[name=' + name + '][type!=hidden][value=' + value + ']');
-    }
-
     function showPaymentElements(idList)
     {
-      var allElements = getElementByNameAndValue('OrderPayment\\[payment_type_id\\]');
+      var allElements = argilla.dom.getElementByName('OrderPayment[payment_type_id]');
       var showElementsList = [];
       var hideElementsList = [];
       allElements.each(function() {

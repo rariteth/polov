@@ -17,7 +17,7 @@ $this->widget('BGridView', [
           new CDbCriteria(['order' => 'id'])
         )
       ),
-      'header' => 'Ститус на сайте'
+      'header' => 'Статус на сайте'
     ],
   ],
 ]);

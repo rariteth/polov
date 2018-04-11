@@ -60,7 +60,7 @@ $('.js-header-menu .js-first-level-anchor').on('mouseenter.js-header-menu', func
 });
 
 $('.js-toggle-mobile-menu').click(() => {
-  $BODY.toggleClass('mobile-menu-is-opened')
+  $BODY.toggleClass('mobile-menu-is-opened');
   $('#mobile-menu .js-menu .is-hovered').removeClass('is-hovered');
 });
 

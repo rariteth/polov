@@ -79,6 +79,7 @@
           <div class="footer--group">
             <div class="footer--payment-row-caption">к оплате принимаются</div>
             <div class="footer--payment">
+              <img src="/i/pay-mir-white.png" alt="МИР" />
               <img src="/i/pay-mastercard-white.png" alt="MasterCard" />
               <img src="/i/pay-visa-white.png" alt="VISA" />
               <img src="/i/pay-cash-white.png" alt="Наличные" />

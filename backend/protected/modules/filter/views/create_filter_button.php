@@ -6,7 +6,7 @@
  */
 ?>
 
-<div class="s-buttons s-buttons-top">
+<div class="pull-right">
   <?php
     $this->widget('BAssignerButton', [
       'label' => 'Создать',
@@ -16,7 +16,7 @@
         'addButton' => false,
         'buttons' => [[
           'text' => 'Создать',
-          'cssClass' => 'btn btn-info mr5',
+          'cssClass' => 'btn btn-primary btn-flat',
           'onClick' => new CJavaScriptExpression("function(){
             var createUrl = '".$this->createUrl("/filter/filter/create")."';
             var filterData = $('iframe').contents().find('.filters select, .filters input').serialize();
@@ -56,7 +56,7 @@
           'updateGrid' => true
         ]]
       ],
-      'type' => 'info',
+      'type' => 'primary',
       'popupDepended' => false,
     ]);
   ?>

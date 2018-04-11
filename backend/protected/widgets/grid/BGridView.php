@@ -17,11 +17,10 @@ class BGridView extends TbGridView
   public $template = "<div class='box box-default filters {is-collapsed}'>{filters}</div>
                       <div class='box box-default'>
                         <div class='box-body'>
-                          <div class='row'>
+                          <div class='row margin-bottom'>
                             <div class='col-sm-5'>{summary}</div>
                             <div class='col-sm-7'>{buttons}</div>
                           </div>
-                          <div class='row'>&nbsp;</div>
                           <div class='row'><div class='col-sm-12'><div class='table-responsive'>{items}</div></div></div>
                           <div class='row'>
                             <div class='col-sm-1'>{pagesize}</div>

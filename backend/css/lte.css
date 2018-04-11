@@ -308,7 +308,7 @@ tr:hover .onfly-wrapper .tools {
   padding-right: 28px;
 }
 
-.caret {
+.sort-link .caret {
   border: none;
   width: auto; height: auto;
   position: absolute;
@@ -317,7 +317,7 @@ tr:hover .onfly-wrapper .tools {
   transform: translateY(-50%);
 }
 
-.caret:after {
+.sort-link .caret:after {
   font-family: 'Glyphicons Halflings';
   opacity: .2;
   content: '\e150';
@@ -439,4 +439,16 @@ tr:hover .onfly-wrapper .tools {
 
 .sidebar-mini:not(.sidebar-mini-expand-feature).sidebar-collapse .sidebar-menu>li:hover>a>.pull-right-container {
   left: 210px !important;
+}
+
+.btn.popup_select span {
+  display: none;
+}
+
+.btn.popup_select:not(.active) span:first-child {
+  display: inline;
+}
+
+.btn.popup_select.active span:last-child {
+  display: inline;
 }

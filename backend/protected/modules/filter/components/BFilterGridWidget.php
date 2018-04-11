@@ -84,7 +84,7 @@ class BFilterGridWidget extends CWidget
     Yii::app()->controller->popup = false;
     $grid = $this->controller->widget('BGridView', [
       'dataProvider' => new CArrayDataProvider($this->filterList, ['pagination' => false]),
-      'template' => "{buttons}\n{items}\n{pager}\n{scripts}",
+      'template' => "<div class='navbar'>{buttons}</div>\n{items}\n{pager}\n{scripts}",
       'filter' => $this->model,
       'buttonsTemplate' => 'backend.modules.filter.views.create_filter_button',
       'columns' => $offerColumns

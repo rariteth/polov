@@ -89,7 +89,7 @@ abstract class RowGridWidget extends CWidget
   {
     $buttonId = $this->getId().'_add_button';
 
-    echo CHtml::openTag('div', array('class' => 's-buttons s-buttons-top'));
+    echo CHtml::openTag('div', array('class' => 'pull-right'));
     $this->widget('BButton', array(
       'htmlOptions' => array('id' => $buttonId),
       'label' => 'Добавить',

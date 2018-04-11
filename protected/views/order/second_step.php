@@ -36,14 +36,15 @@
               <?php echo $form->getDeliveryForm()->renderElement($element);?>
             <?php }?>
 
-          </fieldset>
-
-          <div class="js-delivery-block" style="display: none;">
-             Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
-            <div class="js-delivery-info">
-              <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+            <div class="order-page--delivery-info js-delivery-block" style="display: none;">
+              <div class="js-delivery-city-block">
+                Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
+              </div>
+              <div class="js-delivery-info">
+                <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+              </div>
             </div>
-          </div>
+          </fieldset>
 
           <fieldset class="fieldset">
             <div class="fieldset--caption">Способ оплаты</div>
@@ -193,15 +194,20 @@
         {
           // Доставка в регионы
           case delivery.region.toString():
+            $('.js-delivery-city-block').show();
+            break;
+
           case delivery.moscowRegion.toString():
             //showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
             $('#OrderDelivery_address').val(cityAddress).trigger('change');
             //$('.js-delivery-calc-link').show();
+            $('.js-delivery-city-block').show();
             break;
 
           case delivery.moscow.toString():
             $('.js-city').text('Москва');
             $('#OrderDelivery_address').val('Москва, ').trigger('change');
+            $('.js-delivery-city-block').hide();
             //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
             break;
 

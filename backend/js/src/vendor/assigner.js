@@ -139,6 +139,9 @@ var assigner = {
       }
     });
 
+    $('body').css('overflow', 'hidden');
+    $('body > .wrapper').css('overflow', 'scroll');
+
     if( options.afterShow )
       options.afterShow();
   },
@@ -150,6 +153,8 @@ var assigner = {
   {
     $('#saver').remove();
     $('#main-assign').remove();
+    $('body').css('overflow', 'auto');
+    $('body > .wrapper').css('overflow', 'auto');
   },
 
   _destroy : function(options) {

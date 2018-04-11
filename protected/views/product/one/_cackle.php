@@ -14,7 +14,7 @@
       <i class="icon only-mobile"></i>
     </div>
     <div class="spoiler--body js-mobile-spoiler-body">
-      <?php echo Yii::app()->cackle->comments($model);?>
+      <?php echo Yii::app()->cackle->reviews($model);?>
     </div>
   </div>
 </div>

@@ -49,7 +49,7 @@ $this->widget('BGridView', array(
       'name' => 'price',
       'header' => 'Цена',
       'value' => 'PriceHelper::isNotEmpty($data->price) ? PriceHelper::price($data->price) : ""',
-      'htmlOptions' => array('class' => 'span2'),
+      'htmlOptions' => array('class' => 'span2', 'style' => 'width: 120px'),
       'class' => 'BConditionDataColumn',
       'columns' => array(
         array('class' => 'BDataColumn'),
@@ -60,7 +60,7 @@ $this->widget('BGridView', array(
     array(
       'name' => 'discount',
       'header' => 'Скидка',
-      'htmlOptions' => array('class' => 'span2'),
+      'htmlOptions' => array('class' => 'span2', 'style' => 'width: 120px'),
       'value' => 'PriceHelper::isNotEmpty($data->discount) ? floatval($data->discount) : ""',
       'class' => 'BConditionDataColumn',
       'columns' => array(
@@ -73,7 +73,7 @@ $this->widget('BGridView', array(
       'name' => 'count',
       'header' => 'Количество',
       'value' => '!empty($data->count) ? $data->count : ""',
-      'htmlOptions' => array('class' => 'span2'),
+      'htmlOptions' => array('class' => 'span2', 'style' => 'width: 120px'),
       'class' => 'BConditionDataColumn',
       'columns' => array(
         array('class' => 'BDataColumn'),
@@ -81,7 +81,7 @@ $this->widget('BGridView', array(
       ),
       'condition' => '($data instanceof BOrderProduct) ? 1 : 0;'
     ),
-    array('name' => 'sum', 'header' => 'Сумма', 'value' => 'PriceHelper::isNotEmpty($data->sum) ? PriceHelper::price($data->sum) : ""'),
+    array('name' => 'sum', 'header' => 'Сумма', 'value' => 'PriceHelper::isNotEmpty($data->sum) ? PriceHelper::price($data->sum) : ""', 'htmlOptions' => array('class' => 'span2', 'style' => 'width: 120px')),
     array(
       'class' => 'BButtonColumn',
       'template' => '{selectParameter} {delete}',

@@ -139,6 +139,9 @@ var assigner = {
       }
     });
 
+    $('body').css('overflow', 'hidden');
+    $('body > .wrapper').css('overflow', 'scroll');
+
     if( options.afterShow )
       options.afterShow();
   },
@@ -150,6 +153,8 @@ var assigner = {
   {
     $('#saver').remove();
     $('#main-assign').remove();
+    $('body').css('overflow', 'auto');
+    $('body > .wrapper').css('overflow', 'auto');
   },
 
   _destroy : function(options) {
@@ -269,7 +274,7 @@ var assigner = {
   _createButton: function(button, index, prefix, parentId) {
     var cssClass = button.cssClass !== undefined ? button.cssClass : '';
     var id = 'assigner' + prefix + '_'+ index;
-    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>';
+    var html = '<a href="#" class="' + cssClass + '" id="'+id+'" data-index="' + index + '">' + button.text + '</a>&nbsp;';
     $('#' + parentId).append(html);
 
     return id;

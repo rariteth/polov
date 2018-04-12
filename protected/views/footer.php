@@ -46,11 +46,11 @@
         <?php } ?>
       </div>
 
-      <div class="column column_6 column_md-5 column_sm-4 not-small-handheld">
-        <div class="column--caption">Информация</div>
-        <div class="row">
+      <div class="column column_6 column_md-5 column_sm-4">
+        <div class="column--caption info-menu-link js-toggle-mobile-info">Информация</div>
+        <div class="row info-menu">
           <?php foreach(Arr::divide($this->getMenuBuilder()->getMenu('bottom')) as $part) { ?>
-          <div class="column column_6">
+          <div class="column column_6 menu-column">
             <nav class="footer--menu">
               <ul>
                 <?php foreach($part as $item) { ?>

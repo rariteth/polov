@@ -594,6 +594,40 @@ body.mobile-menu-is-opened {
     .column + .column {
       margin-top: 45px;
     }
+
+    .menu-column + .menu-column {
+      margin-top: 1.5em;
+    }
+
+    .info-menu {
+      display: none;
+    }
+
+    .info-menu-link {
+      bordered-btn(2px, $white);
+      width: 100%;
+      height: 56px;
+      line-height: 52px;
+      padding: 0;
+      text-align: center;
+
+      &:after {
+        display: none;
+      }
+
+      &:before {
+        content: '';
+        display: block;
+        width: 7px; height: 7px;
+        border-right: 2px solid $white;
+        border-top: 2px solid $white;
+        position: absolute;
+        left: 50%; top: 50%;
+        margin-left: 96px;
+        margin-top: 2px;
+        transform: rotate(45deg) translate(-50%, -50%);
+      }
+    }
   }
 
   @media $portrait-tablet {

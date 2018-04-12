@@ -92,3 +92,8 @@ $('.js-brands-menu .js-item-trigger').click(function() {
     $BODY.off('click.close-brands-menu');
   });
 });
+
+
+$('.js-toggle-mobile-info').click(function() {
+  $(this).next().stop(true, true).fadeToggle();
+});

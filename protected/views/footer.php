@@ -30,9 +30,7 @@
                 </a>
               </p>
             <?php } ?>
-            <p>
-              <?php echo ViewHelper::contact()->address;?>
-            </p>
+            <?php echo ViewHelper::contact()->address;?>
             <?php /* ?>
             <p>&nbsp;</p>
             <p class="footer--socials">

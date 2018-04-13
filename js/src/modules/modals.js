@@ -21,8 +21,6 @@ $DOCUMENT.on('overlayLoaderShow', (e, $node) => {
 
 // Geolocation popup
 $(function() {
-  if (IS_MOBILE_WIDTH()) return;
-
   const STORAGE_KEY = 'USER_CITY';
   let saved_city = localStorage.getItem(STORAGE_KEY);
   const $cities_popup = $('#city-popup');
@@ -32,28 +30,30 @@ $(function() {
   const $city_form = $('.js-city-form');
   const $delivery_city = $('.js-change-delivery-city');
 
-  if (!saved_city) {
-    const $geolocation_popup = $('#city-confirm-popup');
-    let popup_width = $geolocation_popup.outerWidth();
+  if (!IS_MOBILE_WIDTH()) {
+    if (!saved_city) {
+      const $geolocation_popup = $('#city-confirm-popup');
+      let popup_width = $geolocation_popup.outerWidth();
 
-    $geolocation_popup.css({
-      left: $anchor.position().left - popup_width / 2,
-    });
-    $geolocation_popup.fadeIn();
+      $geolocation_popup.css({
+        left: $anchor.position().left - popup_width / 2,
+      });
+      $geolocation_popup.fadeIn();
 
-    $geolocation_popup.find('.js-save-city').click(function() {
+      $geolocation_popup.find('.js-save-city').click(function() {
 
-      confirmCity(function(data) {
-        localStorage.setItem(STORAGE_KEY, $anchor.text());
+        confirmCity(function(data) {
+          localStorage.setItem(STORAGE_KEY, $anchor.text());
+        });
+
+        $geolocation_popup.fadeOut();
       });
 
-      $geolocation_popup.fadeOut();
-    });
-
-    $geolocation_popup.find('.js-change-city').click(function() {
-      $geolocation_popup.fadeOut();
-      showCityPopup();
-    });
+      $geolocation_popup.find('.js-change-city').click(function() {
+        $geolocation_popup.fadeOut();
+        showCityPopup();
+      });
+    }
   }
 
   $selected_city.on('click', function(e) {

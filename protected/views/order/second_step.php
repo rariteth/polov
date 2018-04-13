@@ -194,12 +194,14 @@
         {
           // Доставка в регионы
           case delivery.region.toString():
+            $('#OrderDelivery_address').val(cityAddress).trigger('change');
             $('.js-delivery-city-block').show();
             break;
 
           case delivery.moscowRegion.toString():
             //showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
-            $('#OrderDelivery_address').val(cityAddress).trigger('change');
+            // $('#OrderDelivery_address').val(cityAddress).trigger('change');
+            $('#OrderDelivery_address').val('Московская область, ').trigger('change');
             //$('.js-delivery-calc-link').show();
             $('.js-delivery-city-block').show();
             break;

@@ -458,6 +458,7 @@ body.mobile-menu-is-opened {
   background-size: size('i/heart-icon.png');
   color: $gray;
   text-decoration: none;
+  position: relative;
 
   @media $small-handheld {
     display: none;
@@ -466,6 +467,24 @@ body.mobile-menu-is-opened {
   &.is-filled {
     padding-left: 30px;
     background-image: url(/i/heart-icon-filled.svg);
+
+    &, .header--favorites-counter:after {
+      color: $black;
+    }
+
+    @media $not-small-handheld {
+      &:before {
+        content: '';
+        display: block;
+        width: calc(100% + 20px); height: 35px;
+        border-radius: 20px;
+        background: $turq;
+        position: absolute;
+        left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+      }
+    }
   }
 }
 
@@ -475,12 +494,29 @@ body.mobile-menu-is-opened {
   padding-left: 42px;
   background: url(/i/basket-icon.svg) no-repeat 0 50%;
   background-size: size('i/basket-icon.svg');
+  position: relative;
 
   &.is-filled {
     background-image: url(/i/basket-icon-filled.svg);
 
+    &, .header--basket-counter:after {
+      color: $black;
+    }
+
     @media $not-small-handheld {
      padding-left: 30px;
+
+      &:before {
+        content: '';
+        display: block;
+        width: calc(100% + 20px); height: 35px;
+        border-radius: 20px;
+        background: $turq;
+        position: absolute;
+        left: 50%; top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+      }
     }
   }
 
@@ -777,6 +813,36 @@ body.mobile-menu-is-opened {
   height: 37px;
   line-height: @height;
   background: $white;
+}
+
+.go-top-btn {
+  @extend .btn;
+  width: 40px; height: @width;
+  position: fixed;
+  left: 15px; bottom: 15px;
+  z-index: 1000;
+  overflow: hidden;
+  max-height: 0
+  opacity: 0;
+  background: $peach;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 18px; height: 18px;
+    border-top: 2px solid $black;
+    border-right: 2px solid $black;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: rotate(-45deg) translate(-50%, -50%);
+    transform-origin: center top;
+    margin-left: -3px;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    max-height: @width;
+  }
 }
 
 

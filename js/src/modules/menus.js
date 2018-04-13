@@ -95,5 +95,5 @@ $('.js-brands-menu .js-item-trigger').click(function() {
 
 
 $('.js-toggle-mobile-info').click(function() {
-  $(this).next().stop(true, true).fadeToggle();
+  $(this).toggleClass('is-active').next().stop(true, true).fadeToggle();
 });

@@ -218,7 +218,7 @@
           )); ?>
         <header class="additional-vitrine--header additional-vitrine--header_with-bg">
           <div class="additional-vitrine--header-content">
-            <?php echo $this->textBlockRegister('Текст аналоги в карточке', '<div class="additional-vitrine--caption">аналоги</div>
+            <?php echo $this->textBlock('Текст аналоги в карточке', '<div class="additional-vitrine--caption">аналоги</div>
             <div class="additional-vitrine--description">
               <p>Рекомендуем также обратить внимание на эти товары</p>
               <p>Они вам пригодятся.</p>

@@ -48,6 +48,8 @@
         <?php }?>
       <?php }*/?>
 
+      <button class="mobile-filters-link only-small-handheld js-show-mobile-filter">Фильтры</button>
+
       <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
       <?php if($this->isFirstPage() && $text ) { ?>
         <div class="container">

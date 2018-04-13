@@ -7,10 +7,12 @@
 ?>
 <?php if( isset($filter) ) { ?>
 
+  <?php /*
   <button class="mobile-filters-link js-show-mobile-filter"></button>
+  */ ?>
 
   <aside class="filter">
-    <button class="mobile-filters-link js-hide-mobile-filter"></button>
+    <button class="mobile-filters-close js-hide-mobile-filter"></button>
     <div class="filter--scroll js-filter-scroll">
       <?php $form = $filter->ui()->form()?>
 

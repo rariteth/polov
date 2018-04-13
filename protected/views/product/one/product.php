@@ -93,7 +93,13 @@
           <div class="product-card--delivery-content">
             <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation);?>
             <?php if( $deliveryInformation->isValid() ) {?>
-              <p>Принимаем к оплате <img alt="МИР" src="/i/pay-mir.png"> <img alt="MasterCard" src="/i/pay-mastercard.png"> <img alt="VISA" src="/i/pay-visa.png"> <img alt="Наличные" src="/i/pay-cash.png"></p>
+              <p>
+                Принимаем к оплате
+                <img alt="МИР" src="/i/pay-mir-color.png">
+                <img alt="MasterCard" src="/i/pay-mastercard-color.png">
+                <img alt="VISA" src="/i/pay-visa-color.png">
+                <img alt="Наличные" src="/i/pay-cash-color.png">
+              </p>
             <?php }?>
             <?php //echo $this->textBlockRegister('Текст о доставке в карточке', 'Текст о доставке');?>
           </div>

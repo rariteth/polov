@@ -587,6 +587,10 @@ body.mobile-menu-is-opened {
 // Footer
 
 .footer {
+  .row {
+    align-items: stretch;
+  }
+
   .column--caption {
     font-size: 3rem;
     font-weight: bold;
@@ -662,6 +666,11 @@ body.mobile-menu-is-opened {
         margin-left: 96px;
         margin-top: 2px;
         transform: rotate(45deg) translate(-50%, -50%);
+      }
+
+      &.is-active:before {
+        transform: rotate(135deg) translate(-50%, -50%);
+        margin-top: -5px;
       }
     }
   }
@@ -778,6 +787,12 @@ body.mobile-menu-is-opened {
 .footer--payment-row {
   display: flex;
   justify-content: space-between;
+  flex-direction: column;
+  height: 100%;
+
+  a {
+    text-decoration: none;
+  }
 
   @media $large-desktop {
     margin-right: -57px;

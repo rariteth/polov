@@ -100,8 +100,16 @@
 }
 
 .catalogue-page--categories-list {
-  border-bottom: 1px solid $light-gray;
-  margin-bottom: 40px;
+  @media $not-small-handheld {
+    margin-bottom: 40px;
+    border-bottom: 1px solid $light-gray;
+  }
+
+  @media $small-handheld {
+    .container {
+      margin-bottom: 10px;
+    }
+  }
 
   @media $mobile {
     margin-bottom: 0;
@@ -662,7 +670,14 @@
 }
 
 .mobile-filters-link {
-  @extend .btn;
+  @extend .btn, .black-btn, .rounded-btn, .h40btn;
+  width: 160px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 30px;
+
+  /* @extend .btn;
   background: transparent;
   width: 21px; height: 42px;
   position: fixed;
@@ -704,5 +719,5 @@
 
   @media $not-small-handheld {
     display: none;
-  }
+  } */
 }

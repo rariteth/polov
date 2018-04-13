@@ -90,9 +90,6 @@
             </div>
           </div>
           <?php */ ?>
-          <div class="footer--group">
-            <a href="<?php echo $this->createUrl('sitemap/index')?>">Карта сайта</a>
-          </div>
         </div>
       </div>
     </div>

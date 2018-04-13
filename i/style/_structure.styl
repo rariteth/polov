@@ -587,6 +587,10 @@ body.mobile-menu-is-opened {
 // Footer
 
 .footer {
+  .row {
+    align-items: stretch;
+  }
+
   .column--caption {
     font-size: 3rem;
     font-weight: bold;
@@ -778,6 +782,12 @@ body.mobile-menu-is-opened {
 .footer--payment-row {
   display: flex;
   justify-content: space-between;
+  flex-direction: column;
+  height: 100%;
+
+  a {
+    text-decoration: none;
+  }
 
   @media $large-desktop {
     margin-right: -57px;

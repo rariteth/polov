@@ -33,8 +33,8 @@
             <p>
               <?php echo ViewHelper::contact()->address;?>
             </p>
-            <p>&nbsp;</p>
             <?php /* ?>
+            <p>&nbsp;</p>
             <p class="footer--socials">
               <?php foreach (ViewHelper::socials() as $key => $social) {?>
                 <a class="sm-<?php echo $social->description;?>" href="<?php echo $social->value;?>" target="_blank">
@@ -92,6 +92,9 @@
             </div>
           </div>
           <?php */ ?>
+          <div class="footer--group">
+            <a href="<?php echo $this->createUrl('sitemap/index')?>">Карта сайта</a>
+          </div>
         </div>
       </div>
     </div>

@@ -67,9 +67,13 @@ class ImportCommand extends AbstractImportCommand
         $this->importOrders();
         break;
 
+      case 'tags':
+        $this->importTags();
+        break;
+
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags'.PHP_EOL;
     }
   }
 
@@ -198,6 +202,17 @@ class ImportCommand extends AbstractImportCommand
     Yii::import('frontend.extensions.argillaImport.importSimple.ImportSimple');
 
     $import = new ImportManager(new ImportSimple($this->logger));
+    $import->run();
+  }
+
+  protected function importTags()
+  {
+    Yii::import('frontend.extensions.argillaImport.importTags.*');
+    Yii::import('frontend.extensions.argillaImport.importTags.config.*');
+    Yii::import('frontend.extensions.argillaImport.importTags.components.*');
+    Yii::import('frontend.extensions.argillaImport.components.writer.*');
+
+    $import =  new ImportManager(new ImportTags($this->logger));
     $import->run();
   }
 }

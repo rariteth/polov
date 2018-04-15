@@ -7,6 +7,7 @@
  */
 Yii::import('frontend.extensions.argillaImport.components.import.ImportInterface');
 Yii::import('frontend.extensions.argillaImport.components.base.logClass.InterfaceLogClass');
+Yii::import('frontend.share.components.FileLogManager');
 
 abstract class AbstractImport implements ImportInterface, InterfaceLogClass
 {

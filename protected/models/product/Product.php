@@ -79,6 +79,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountDummy;
 
+  private $colors;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -246,5 +248,37 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     $parcel->setCashOnDelivery(0);
 
     return $parcel;
+  }
+
+  /**
+   * @return array
+   * @throws CHttpException
+   */
+  public function getColors()
+  {
+    if( is_null($this->colors) )
+    {
+      $this->colors = [];
+
+      $colors = $this->getCommonAssociation('color')->getModels();
+      if( $colors )
+      {
+        /**
+         * @var Product $product
+         */
+        foreach($colors as $product)
+        {
+          if( $parameter = $product->getParameterByKey('color') )
+          {
+            $this->colors[] = [
+              'label' => $parameter->value,
+              'url' => $product->getUrl()
+            ];
+          }
+        }
+      }
+    }
+
+    return $this->colors;
   }
 }

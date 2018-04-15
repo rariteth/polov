@@ -22,7 +22,6 @@
     <div class="row row_no-margin">
       <div class="column column_left column_gallery">
         <?php $this->renderPartial('one/_gallery', $_data_)?>
-
         <div class="product-card--icons">
           <?php if( $model->action ) { ?>
             <span class="icon icon_discount" title="Акция"></span>
@@ -43,7 +42,16 @@
             <span class="icon icon_best-price" title="Лучшая цена"></span>
           <?php } ?>
         </div>
+
+        <?php if( $colors = $model->getColors() ) {?>
+          <div>
+            <?php foreach($colors as $color) {?>
+              &nbsp;<a href="<?php echo $color['url']?>"><?php echo $color['label'];?></a>
+            <?php }?>
+          </div>
+        <?php }?>
       </div>
+
 
       <div class="column column_right">
         <div class="product-card--caption-group">

@@ -2,6 +2,7 @@
 /**
  * @var ProductController $this
  * @var Product $model
+ * @var Product $color
  */
 ?>
 

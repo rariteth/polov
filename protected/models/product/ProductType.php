@@ -22,6 +22,7 @@
  * @method static ProductType model(string $class = __CLASS__)
  * @mixin AssociationBehavior
  * @mixin SingleImageBehavior
+ * @mixin TagBehavior
  */
 class ProductType extends FActiveRecord
 {
@@ -42,6 +43,7 @@ class ProductType extends FActiveRecord
       'iconBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'imagePathProperty' => 'iconImage', 'imageNameProperty' => 'icon'),
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior'),
       'associationBehavior' => array('class' => 'AssociationBehavior'),
+      'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
     );
   }
 

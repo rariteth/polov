@@ -65,7 +65,7 @@ class TagBehavior extends CBehavior
     );
 
     $criteria = new CDbCriteria();
-    $criteria->select = 'a.type_id, tag.name, tag.id';
+    $criteria->select = 'a.type_id, tag.name, tag.id, tag.url';
     $criteria->index = 'a.type_id';
     $criteria->compare('a.visible', 1);
     $criteria->compare('p.visible', 1);

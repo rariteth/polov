@@ -103,16 +103,26 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getTypeTagMenu(ProductType $type)
   {
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
     $menu = [];
 
-    $models = $type->getAssociationForMe('Tag')->getModels();
-    foreach($models as $model)
+    $tags = $type->getTagGroupedByType();
+
+    $typeTags = Arr::get($tags, $type->id, []);
+    foreach($typeTags as $tag)
     {
-      $menu[] = [
-        'label' => $model->name,
-        'url' => ['product/tag', 'url' => $model->url]
+      $menu[$tag['id']] = [
+        'label' => $tag['name'],
+        'url' => ['product/tag', 'url' => $tag['url']]
       ];
     }
+
+
+    $this->sortRecursive($menu);
+    $this->setCache($cacheKey, $menu);
 
     return $menu;
   }

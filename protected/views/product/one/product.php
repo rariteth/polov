@@ -44,7 +44,7 @@
         </div>
 
         <?php if( $colors = $model->getColors() ) {?>
-          <div>
+          <div class="color-list">
             <?php foreach($colors as $color) {?>
               &nbsp;<a href="<?php echo $color['url']?>"><?php echo $color['label'];?></a>
             <?php }?>

@@ -2,7 +2,7 @@
 /**
  * @var IndexController $this
  * @var array $_data_
- * @var ProductCategory[] $categories
+ * @var ProductCategory[] $popularCategories
  * @var BannerList $bannerList
  */
 ?>
@@ -37,13 +37,16 @@
   </div>
 </div>
 
+
 <div class="brands-section">
   <div class="wrapper">
     <div class="brands-section--caption">Бренды</div>
     <div class="brands-list">
-      <?php foreach($categories as $category) { ?>
+      <?php foreach($popularCategories as $category) { ?>
       <a class="item" href="<?php echo $this->createUrl('product/category', ['category' => $category->url])?>">
-        <img src="<?php echo $category->image?>" alt="" />
+        <div class="item--logo js-item-trigger">
+          <img src="<?php echo $category->imagePopular?>" alt="<?php echo $category->name?>" />
+        </div>
       </a>
       <?php } ?>
     </div>

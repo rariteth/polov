@@ -14,14 +14,16 @@ class IndexController extends FController
   public function actionIndex()
   {
     $news = News::model()->main()->findAll();
-
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
-    $categories = ProductCategory::model()->main()->findAll();
+
+    $popularCriteria = new CDbCriteria();
+    $popularCriteria->compare('t.popular', 1);
+    $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
 
     $this->render('index', array(
       'bannerList' => $bannerList,
       'news' => $news,
-      'categories' => $categories,
+      'popularCategories' => $popularCategories,
     ));
   }
 

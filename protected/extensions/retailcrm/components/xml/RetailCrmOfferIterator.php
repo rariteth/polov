@@ -139,7 +139,7 @@ class RetailCrmOfferIterator extends SqlIterator
 
   protected function getUrl($product)
   {
-    return $this->getHost().'/'.$product['url'];
+    return $this->getHost().'/p-'.$product['url'];
   }
 
   /**

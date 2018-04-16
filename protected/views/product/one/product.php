@@ -42,16 +42,7 @@
             <span class="icon icon_best-price" title="Лучшая цена"></span>
           <?php } ?>
         </div>
-
-        <?php if( $colors = $model->getColors() ) {?>
-          <div class="color-list">
-            <?php foreach($colors as $color) {?>
-              &nbsp;<a href="<?php echo $color['url']?>"><?php echo $color['label'];?></a>
-            <?php }?>
-          </div>
-        <?php }?>
       </div>
-
 
       <div class="column column_right">
         <div class="product-card--caption-group">
@@ -62,22 +53,27 @@
         </div>
 
         <div class="product-card--avail-row">
-
           <div class="product-card--variants">
-            <?php /*
-            <a class="item" href="">
-              <img src="/f/images/color-1.png" alt="" />
-            </a>
-            <a class="item" href="">
-              <img src="/f/images/color-2.png" alt="" />
-            </a>
-            <a class="item" href="">
-              <img src="/f/images/color-3.png" alt="" />
-            </a>
-            <a class="item" href="">
-              <img src="/f/images/color-4.png" alt="" />
-            </a>
-            */?>
+            <?php if( $colors = $model->getColors() ) {?>
+              <?php foreach($colors as $color) {?>
+                &nbsp;<a class="item" href="<?php echo $color['url']?>" style="background: <?php echo $color['color'];?>" title="<?php echo $color['label'];?>"></a>
+              <?php }?>
+
+              <?php /*
+              <a class="item" href="">
+                <img src="/f/images/color-1.png" alt="" />
+              </a>
+              <a class="item" href="">
+                <img src="/f/images/color-2.png" alt="" />
+              </a>
+              <a class="item" href="">
+                <img src="/f/images/color-3.png" alt="" />
+              </a>
+              <a class="item" href="">
+                <img src="/f/images/color-4.png" alt="" />
+              </a>
+              */?>
+            <?php }?>
           </div>
 
           <div class="product-card--group">

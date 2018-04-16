@@ -16,7 +16,8 @@
  * ),
  *
  */
-
+Yii::import('backend.components.db.BActiveRecord');
+Yii::import('backend.components.AssociationInterface');
 /**
  * Class BCommonAssociation
  *

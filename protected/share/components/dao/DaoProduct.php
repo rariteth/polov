@@ -13,6 +13,13 @@ class DaoProduct extends AbstractDao
 {
   const PRODUCT_TABLE = '{{product}}';
 
+  public function getProductByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getOneRecord(self::PRODUCT_TABLE, $criteria);
+  }
+
   /**
    * @param $attributes
    * @param bool $useCache

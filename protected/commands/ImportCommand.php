@@ -71,9 +71,13 @@ class ImportCommand extends AbstractImportCommand
         $this->importTags();
         break;
 
+      case 'commonassociation':
+        $this->importCommonAssociation();
+        break;
+
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation'.PHP_EOL;
     }
   }
 
@@ -133,6 +137,18 @@ class ImportCommand extends AbstractImportCommand
     }
 
     $import = new ImportManager(new ImportFromCsv($this->logger));
+    $import->run();
+  }
+
+
+  protected function importCommonAssociation()
+  {
+    Yii::import('frontend.extensions.argillaImport.importCommonAssociation.*');
+    Yii::import('frontend.extensions.argillaImport.importCommonAssociation.config.*');
+    Yii::import('frontend.extensions.argillaImport.importCommonAssociation.components.*');
+    Yii::import('frontend.extensions.argillaImport.components.writer.*');
+
+    $import = new ImportManager(new ImportCommonAssociation($this->logger));
     $import->run();
   }
 

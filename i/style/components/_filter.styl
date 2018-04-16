@@ -416,6 +416,10 @@
   right: 0; top: 0;
   z-index: 10;
 
+  @media $not-small-handheld {
+    display: none;
+  }
+
   &:before, &:after {
     content: '';
     display: block;

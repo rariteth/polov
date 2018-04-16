@@ -192,6 +192,7 @@ class ProcessData
     $store->setCode(2);
     $offer->addStore($store);
 
+
     /*    foreach($productRemainder as $warehouseId => $amount)
         {
           $warehouseId = $warehouseId > 2 ? 2 : $warehouseId;

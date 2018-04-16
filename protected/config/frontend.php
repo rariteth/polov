@@ -192,7 +192,7 @@ return array_merge_recursive(array(
     'tagmanager' => array(
       'class' => 'argilla\\ext\\tagmanager\\GoogleTagManager',
       'uid' => 'GTM-MJ649SX',
-      'disabled' => false,
+      'disabled' => true,
     ),
 
     'response' => [

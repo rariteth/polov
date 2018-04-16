@@ -44,7 +44,11 @@ class RertailCrmStoreRemainder implements \JsonSerializable
    */
   public function setAvailable($available)
   {
-    $this->available = intval($available);
+    $available = intval($available);
+    if( $available < 0 )
+      $available = 0;
+
+    $this->available = $available;
   }
 
   /**

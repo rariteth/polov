@@ -32,6 +32,8 @@ class RetailCrmApiConfig
 
   protected $log;
 
+  protected $site;
+
   public function __construct()
   {
     $this->configure();
@@ -64,6 +66,11 @@ class RetailCrmApiConfig
     return $retailCrm && $retailCrm->value === '0';
   }
 
+  public function getSite()
+  {
+    return $this->site;
+  }
+
   protected function configure()
   {
     $configPath = Yii::getPathOfAlias('frontend.config.retail_crm').'.php';
@@ -81,6 +88,9 @@ class RetailCrmApiConfig
 
       if( isset($config['debug']) )
         $this->debug = $config['debug'];
+
+      if( isset($config['site']) )
+        $this->site = $config['site'];
 
       $this->enabled = $config['enabled'];
     }

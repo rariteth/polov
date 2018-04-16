@@ -64,7 +64,7 @@ class DumpStatusManager
 
   protected function updateByCriteria(CDbCriteria $criteria)
   {
-    $this->clearGarbage();
+    //$this->clearGarbage();
     $this->setDisabledOffers();
     $this->setRemaindersData($criteria);
     $this->updateAvailable();

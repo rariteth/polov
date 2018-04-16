@@ -8,5 +8,7 @@ return array(
 
   'enabled' => true,
 
-  'log' => true
+  'log' => true,
+
+  //'site' => '', // если несколько сайтов, то лучще указать
 );

@@ -111,7 +111,7 @@ class RetailCrmApi
   {
     try
     {
-      $result = $this->client->storeInventoriesUpload($offers);
+      $result = $this->client->storeInventoriesUpload($offers, $this->config->getSite());
       $this->logger->log('Данных для записи в retailCrm '.count($offers), true);
       $resultText = print_r($result, true);
 

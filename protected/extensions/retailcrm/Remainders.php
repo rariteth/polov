@@ -33,7 +33,7 @@ class Remainders
     $this->retailCrmBuffer = $this->createBuffer();
     $this->dao = new DaoWarehouse();
     $this->warehouses = [
-      7 => 'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад
+      'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад
     ];
   }
 
@@ -43,19 +43,32 @@ class Remainders
 
     foreach($iterator as $product)
     {
-      $this->fillRetailCrmData($product);
+      $this->setDumpData($product);
     }
 
     $this->retailCrmBuffer->raiseEventOnFull();
   }
 
-  private function fillRetailCrmData(array $product)
+  public function clearRemainders()
+  {
+    $criteria = new CDbCriteria();
+    $iterator = new ProductSqlIterator($criteria);
+
+    foreach($iterator as $product)
+    {
+      $this->setClearedDumpData($product);
+    }
+
+    $this->retailCrmBuffer->raiseEventOnFull();
+  }
+
+  private function setDumpData(array $product)
   {
     $offer = new RertailCrmStoreOffer();
     $offer->setExternalId($product['id']);
     //$offer->setXmlId($product['sync_id']);
 
-    foreach($this->warehouses as $retailWarehouseId => $warehouseId)
+    foreach($this->warehouses as $warehouseId)
     {
       if( !isset($this->dumpList[$product['sync_id']],$this->dumpList[$product['sync_id']][$warehouseId]) )
         continue;
@@ -99,6 +112,23 @@ class Remainders
     $iterator->attachEventHandler('onFetchData', [$this, 'fillRemainders']);
 
     return $iterator;
+  }
+
+  private function setClearedDumpData($product)
+  {
+    $offer = new RertailCrmStoreOffer();
+    $offer->setExternalId($product['id']);
+    //$offer->setXmlId($product['sync_id']);
+
+    foreach($this->warehouses as $warehouseId)
+    {
+      $store = new RertailCrmStoreRemainder();
+      $store->setAvailable(0);
+      $store->setCode($warehouseId);
+      $offer->addStore($store);
+
+      $this->retailCrmBuffer->add($offer);
+    }
   }
 
   public function fillRemainders(CEvent $event)

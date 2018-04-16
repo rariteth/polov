@@ -252,7 +252,6 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   /**
    * @return array
-   * @throws CHttpException
    */
   public function getColors()
   {
@@ -272,7 +271,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
           {
             $this->colors[] = [
               'label' => $parameter->value,
-              'url' => $product->getUrl()
+              'url' => $product->getUrl(),
+              'color' => $parameter->variant->notice
             ];
           }
         }

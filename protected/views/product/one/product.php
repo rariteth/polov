@@ -56,7 +56,8 @@
           <div class="product-card--variants">
             <?php if( $colors = $model->getColors() ) {?>
               <?php foreach($colors as $color) {?>
-                &nbsp;<a class="item" href="<?php echo $color['url']?>" style="background: <?php echo $color['color'];?>" title="<?php echo $color['label'];?>"></a>
+                <?php $item_style = $color['color'] != '#ffffff' ? 'background: '.$color['color'] : 'border: 1px solid #333' ?>
+                &nbsp;<a class="item" href="<?php echo $color['url']?>" style="<?php echo $item_style ?>" title="<?php echo $color['label'];?>"></a>
               <?php }?>
 
               <?php /*

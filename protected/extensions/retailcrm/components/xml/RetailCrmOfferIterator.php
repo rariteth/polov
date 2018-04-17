@@ -120,6 +120,9 @@ class RetailCrmOfferIterator extends SqlIterator
       'productActivity' => (int)$product['dump'] === 0 ? 'N' : 'Y',
     ];
 
+    if( isset($product['purchase_price']) )
+      $offer['purchasePrice'] = round($product['purchase_price']);
+
     $this->fillParameters($product, $offer);
 
     return $offer;

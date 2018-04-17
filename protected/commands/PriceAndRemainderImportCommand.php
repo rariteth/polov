@@ -23,7 +23,7 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
 
   public $loggingEnvironmentsByError = true;
 
-  public function actionUpdate($onlyChanged = 1)
+  public function actionUpdate()
   {
     $this->transaction->beginTransaction();
     try

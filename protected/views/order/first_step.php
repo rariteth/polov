@@ -51,7 +51,7 @@
         <div class="order-page--aside-price order-page--aside-price_total">
           <div class="order-page--aside-price-label">Итого:</div>
           <div class="order-page--aside-price-value">
-            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
+            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
           </div>
         </div>
         <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--aside-button">

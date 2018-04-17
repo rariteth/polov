@@ -88,26 +88,8 @@ class ElementFactory
 
     foreach($elementList as $elementData)
     {
-      if( !empty($this->groups) )
-      {
-        $groups = !empty($elementData['groups_json']) ? json_decode($elementData['groups_json'], true) : [];
-
-        $intersect = false;
-
-        foreach($groups as $group)
-        {
-          if( isset($this->groups[$group]) )
-          {
-            $intersect = true;
-            break;
-          }
-        }
-
-        if( !$intersect )
-        {
-          continue;
-        }
-      }
+      if( !$this->resolveByGroup($elementData) )
+        continue;
 
       if( $stateStorage instanceof UrlStateStorage )
       {
@@ -150,9 +132,6 @@ class ElementFactory
 
   protected function createElement($elementData)
   {
-    if( $elementData['hidden'] )
-      return null;
-
     /**
      * @var FilterElement $element
      */
@@ -351,5 +330,36 @@ class ElementFactory
       throw new RuntimeException('counterType может быть facet или elastic');
 
     return $counterType === 'facet' ? new FacetFilterCounter() : new ElasticFilterCounter();
+  }
+
+  protected function resolveByGroup($elementData)
+  {
+    if( !empty($this->groups) )
+    {
+      $groups = !empty($elementData['groups_json']) ? json_decode($elementData['groups_json'], true) : [];
+
+      $intersect = false;
+
+      foreach($groups as $group)
+      {
+        if( isset($this->groups[$group]) )
+        {
+          $intersect = true;
+          break;
+        }
+      }
+
+      if( !$intersect )
+      {
+        return false;
+      }
+    }
+    else
+    {
+      if( $elementData['hidden'] )
+        return false;
+    }
+
+    return true;
   }
 }

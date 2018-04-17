@@ -5,7 +5,7 @@
  * @var integer $counter
  */
 ?>
-<?php echo $element->ui()->begin('filter--group', $counter > 2 ? 1 : 0);?>
+<?php echo $element->ui()->begin('filter--group', $counter > 1 ? 1 : 0);?>
 
   <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
     <div class="filter--group-name"><?php echo $element->label?></div>

@@ -4,9 +4,11 @@
  * @var argilla\filter\components\elements\FilterElementParameterColor $element
  */
 ?>
-  <div class="filter--group">
-    <div class="filter--group-header">
+<?php echo $element->ui()->begin('filter--group', $counter > 1 ? 1 : 0);?>
+
+    <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
       <div class="filter--group-name"><?php echo $element->label;?></div>
+      <i class="filter--group-arrow"></i>
     </div>
 
     <div class="filter--group-body filter--group-body_colors">
@@ -20,4 +22,5 @@
       <?php } ?>
 
     </div>
-  </div>
+
+<?php echo $element->ui()->end();?>

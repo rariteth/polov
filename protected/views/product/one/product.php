@@ -138,7 +138,7 @@
               <div class="product-card--old-price"><?php echo PriceHelper::price($model->getPriceOld())?></div>
             <?php } ?>
             <div class="product-card--price">
-              <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency">руб</span>')?>
+              <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
             </div>
           </div>
         </div>

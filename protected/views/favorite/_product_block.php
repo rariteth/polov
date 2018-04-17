@@ -37,9 +37,9 @@
     <div class="product--footer">
       <div class="product--price-group">
         <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб</span>')?></div>
+          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?></div>
         <?php }?>
-        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб</span>')?></div>
+        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
       </div>
 
       <?php if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>

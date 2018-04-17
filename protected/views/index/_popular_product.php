@@ -30,7 +30,7 @@
             <div class="price"><?php echo PriceHelper::price($product->getPrice(), null)?></div>
           </div>
           <div class="product-price--currency">
-            руб.
+            <span>₽</span>
           </div>
         </div>
       </a>

@@ -104,14 +104,18 @@ class FilterForm
     Yii::app()->clientScript->registerScript('renderSubmitButton'.$this->parent->getFilterKey(), $script, CClientScript::POS_LOAD);
   }
 
-  public function renderClearFilterButton($text, $htmlOptions = array(), $isAllowedShow = true)
+  public function renderClearFilterButton($text, $htmlOptions = array(), $isAllowedShow = true, $template = '{link}')
   {
     if( $isAllowedShow && !$this->parent->showClearButton() )
       return;
 
     $htmlOptions['id'] = $this->clearFilterButtonId;
     $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
-    echo CHtml::link($text, null, $htmlOptions);
+    $out = \ViewHelper::replace($template, [
+      'link' => CHtml::link($text, null, $htmlOptions)
+    ]);
+
+    echo $out;
   }
 
   protected function renderScripts()

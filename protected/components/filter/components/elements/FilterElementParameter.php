@@ -48,6 +48,11 @@ class FilterElementParameter extends FilterElementCheckbox
     $item->setParent($this);
     $item->setAmount($amount);
 
+    /*    if( !isset($this->variants[$itemId]) )
+    {
+      $e = 4;
+    }*/
+
     $variant = $this->variants[$itemId];
     $item->setPopularPosition($variant['position']);
     $item->notice = $variant['notice'];

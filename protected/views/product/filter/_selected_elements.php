@@ -24,11 +24,8 @@
         <?php }?>
       <?php } ?>
 
-      <?php if( false ) { ?>
-        <div class="text-right">
-          <a href="#" class="filter--reset-button">Сбросить фильтры</a>
-        </div>
-      <?php } ?>
+      <?php echo $filter->ui()->form()->renderClearFilterButton('Сбросить все фильтры', ['class' => 'filter--reset-button', 'rel' => 'nofollow'], true, '<div class="text-right">{link}</div>');?>
+
     </div>
   </div>
 <?php }?>

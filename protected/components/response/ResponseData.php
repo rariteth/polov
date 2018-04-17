@@ -97,7 +97,7 @@ class ResponseData
     $data = ['status' => 'ok'];
 
     if( $this->scrollTo )
-      $response['scrollTo'] = $this->scrollTo;
+      $data['scrollTo'] = $this->scrollTo;
 
     if( $this->redirectUrl )
       $data['redirect'] = $this->redirectUrl;

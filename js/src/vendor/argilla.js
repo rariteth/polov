@@ -143,7 +143,7 @@ argilla.checkResponse = function(response, form) {
 
       form.data("settings").submitting = false;
       if( response.scrollTo !== undefined )
-        scroll_to(response.scrollTo.to, response.scrollTo.time, response.scrollTo.topMargin);
+        argilla.dom.scrollTo(response.scrollTo.to, response.scrollTo.time, response.scrollTo.topMargin);
     }
 
     if( response.messageForm !== undefined )
@@ -151,7 +151,7 @@ argilla.checkResponse = function(response, form) {
       form.html('<div id=\'form-success-message\'>' + response.messageForm + '</div>');
 
       if( response.scrollOnMessage === true )
-        scroll_to('#form-success-message');
+        argilla.dom.scrollTo('#form-success-message');
     }
   }
 

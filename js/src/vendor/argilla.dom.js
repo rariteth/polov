@@ -28,7 +28,7 @@ if (argilla) {
     {
       if( $('#' + this.errorID).length )
       {
-        form.yiiactiveform.updateInput(this, messages, form)
+        form.yiiactiveform.updateInput(this, messages, form);
         delete messages[this.id];
       }
     });
@@ -40,7 +40,7 @@ if (argilla) {
 
     if(error.length)
       alert(error.join("\n"));
-  }
+  };
 
   argilla.dom.updateElements = function(data)
   {
@@ -94,4 +94,8 @@ if (argilla) {
           $('.' + data[i]).remove();
     }
   };
+
+  argilla.dom.scrollTo = function(selector, speed, topMargin) {
+    $(window).scrollTo(selector, { duration: speed, offset: topMargin});
+  }
 }

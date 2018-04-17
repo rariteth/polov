@@ -203,7 +203,13 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    $this->breadcrumbs = [$productModel->section->name => ['product/section', 'section' => $productModel->section->url]];
+    $this->breadcrumbs = [
+      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
+      $productModel->section->name => ['product/section', 'section' => $productModel->section->url],
+    ];
+
+    if( isset($productModel->type) )
+      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
 
     $deliveryService = new \argilla\ext\onTime\DeliveryService();
     $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList([$productModel]));

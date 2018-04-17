@@ -62,6 +62,7 @@ class SearchController extends FController
   public function getData($query = null, $limit = 500)
   {
     $query = mb_strtolower(trim($query));
+    $query = strtr($query, ['-' => ' ', '.' => ' ', '/' => ' ', '\\' => ' ', ',' => ' ']);
     $query = (preg_replace('/(\s)/', '$1+', '+'.trim($query)));
 
     $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(

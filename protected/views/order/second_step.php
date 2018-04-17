@@ -76,7 +76,7 @@
         <div class="order-page--aside-price">
           <div class="order-page--aside-price-label">Стоимость товаров:</div>
           <div class="order-page--aside-price-value">
-            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?>
+            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
           </div>
         </div>
 
@@ -86,7 +86,7 @@
             <div class="order-page--aside-price-value">
               <span class="js-delivery-price">
                 <?php if( $deliveryInformation->isValid() ) {?>
-                  <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> руб
+                  <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> <span class="currency"><span>₽</span></span>
                 <?php }?>
               </span>
             </div>
@@ -96,7 +96,7 @@
         <div class="order-page--aside-price order-page--aside-price_total">
           <div class="order-page--aside-price-label">Итого:</div>
           <div class="order-page--aside-price-value" >
-            <span class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency">руб</span>')?></span>
+            <span class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?></span>
           </div>
         </div>
         <?php echo $form->renderButtons()?>
@@ -115,7 +115,7 @@
     var cityAddress = city + ', ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
-    var currencySuffix = ' <span class="currency">руб</span>';
+    var currencySuffix = ' <span class="currency"><span>₽</span></span>';
 
     var delivery = {
       self: <?php echo OrderDeliveryType::SELF_DELIVERY?>,

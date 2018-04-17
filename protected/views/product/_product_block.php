@@ -45,9 +45,9 @@
     <div class="product--footer">
       <div class="product--price-group">
         <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency">руб</span>')?></div>
+          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?></div>
         <?php }?>
-        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency">руб</span>')?></div>
+        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
       </div>
 
       <?php // echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product-card--buy-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>

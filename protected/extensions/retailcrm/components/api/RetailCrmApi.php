@@ -8,6 +8,7 @@
 namespace argilla\ext\retailCrm\components\api;
 
 use argilla\ext\retailCrm\components\RetailCrmLogger;
+use argilla\ext\retailCrm\components\api\elements\Prices;
 use argilla\order\domains\Order;
 use argilla\order\domains\Status;
 use argilla\order\repository\OrderRepository;
@@ -277,6 +278,38 @@ class RetailCrmApi
       document.body.appendChild(node);
       ", \CClientScript::POS_LOAD);
     }
+  }
+
+  /**
+   * @param Prices[] $prices
+   */
+  public function updatePrice(array $prices)
+  {
+    try
+    {
+      $result = $this->client->storePricesUpload($prices, $this->config->getSite());
+      $this->logger->log('Передано '.count($prices).' цен', true);
+      $resultText = print_r($result, true);
+
+      if( strpos($resultText, "error") !== false )
+      {
+        $this->logger->error('Ответ от storePricesUpload: '.$resultText, true);
+      }
+      else if( strpos($resultText, "notFound") !== false || strpos($resultText, "warning") !== false)
+      {
+        $this->logger->warning('Ответ от storePricesUpload: '.$resultText, true);
+      }
+      else
+      {
+        $this->logger->log('Ответ от storePricesUpload: '.$resultText, true);
+      }
+    }
+    catch(CException $e)
+    {
+      $this->logger->error('Ошибка в данных о ценах RetailCrm. '.$e->getMessage());
+    }
+
+    ///api/v5/store/prices/upload
   }
 
   /**

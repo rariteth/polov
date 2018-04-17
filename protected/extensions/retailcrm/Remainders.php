@@ -11,6 +11,7 @@ namespace argilla\ext\retailCrm;
 use argilla\ext\retailCrm\components\api\elements\RertailCrmStoreOffer;
 use argilla\ext\retailCrm\components\api\elements\RertailCrmStoreRemainder;
 use argilla\ext\retailCrm\components\api\RetailCrmApi;
+use argilla\ext\retailCrm\components\api\elements\Prices;
 use Yii, Buffer, CDbCriteria, CEvent, DaoWarehouse, ProductSqlIterator, Arr;
 
 Yii::import('frontend.share.components.product.ProductSqlIterator');
@@ -20,7 +21,9 @@ Yii::import('frontend.share.components.dao.DaoWarehouse');
 
 class Remainders
 {
-  private $retailCrmBuffer;
+  private $remaindersBuffer;
+
+  private $pricesBuffer;
 
   private $dao;
 
@@ -30,7 +33,9 @@ class Remainders
 
   public function __construct()
   {
-    $this->retailCrmBuffer = $this->createBuffer();
+    $this->remaindersBuffer = $this->createRemaindersBuffer();
+    $this->pricesBuffer = $this->createPricesBuffer();
+
     $this->dao = new DaoWarehouse();
     $this->warehouses = [
       'a7528717-c99e-11e1-b96d-1c6f65de1ed4' // Основной склад
@@ -44,9 +49,11 @@ class Remainders
     foreach($iterator as $product)
     {
       $this->setDumpData($product);
+      $this->setPrices($product);
     }
 
-    $this->retailCrmBuffer->raiseEventOnFull();
+    $this->remaindersBuffer->raiseEventOnFull();
+    $this->pricesBuffer->raiseEventOnFull();
   }
 
   public function clearRemainders()
@@ -59,10 +66,10 @@ class Remainders
       $this->setClearedDumpData($product);
     }
 
-    $this->retailCrmBuffer->raiseEventOnFull();
+    $this->remaindersBuffer->raiseEventOnFull();
   }
 
-  private function setDumpData(array $product)
+  private function setDumpData($product)
   {
     $offer = new RertailCrmStoreOffer();
     $offer->setExternalId($product['id']);
@@ -78,13 +85,18 @@ class Remainders
       $store = new RertailCrmStoreRemainder();
       $store->setAvailable($amount);
       $store->setCode($warehouseId);
+
+      if( isset($product['purchase_price']) )
+        $store->setPurchasePrice($product['purchase_price']);
+
       $offer->addStore($store);
 
-      $this->retailCrmBuffer->add($offer);
+
+      $this->remaindersBuffer->add($offer);
     }
   }
 
-  private function createBuffer()
+  private function createRemaindersBuffer()
   {
     $retailCrmBuffer = new Buffer(240);
     $retailCrmBuffer->setOnFullEventHandler(function ($data) {
@@ -93,6 +105,20 @@ class Remainders
 
       $retailCrmApi = new RetailCrmApi();
       $retailCrmApi->updateRemainders($data);
+    });
+
+    return $retailCrmBuffer;
+  }
+
+  private function createPricesBuffer()
+  {
+    $retailCrmBuffer = new Buffer(240);
+    $retailCrmBuffer->setOnFullEventHandler(function ($data) {
+      if( empty($data) )
+        return;
+
+      $retailCrmApi = new RetailCrmApi();
+      $retailCrmApi->updatePrice($data);
     });
 
     return $retailCrmBuffer;
@@ -127,8 +153,22 @@ class Remainders
       $store->setCode($warehouseId);
       $offer->addStore($store);
 
-      $this->retailCrmBuffer->add($offer);
+      $this->remaindersBuffer->add($offer);
     }
+  }
+
+  /**
+   * @param $product
+   */
+  private function setPrices($product)
+  {
+    $price = round($product['price']);
+    $prices = new Prices();
+    //$prices->setExternalId($product['id']);
+    $prices->setXmlId($product['sync_id']);
+    $prices->addPrice($price, 'retail'); // розничная
+
+    $this->pricesBuffer->add($prices);
   }
 
   public function fillRemainders(CEvent $event)

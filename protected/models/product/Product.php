@@ -259,7 +259,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     {
       $this->colors = [];
 
-      $colors = $this->getCommonAssociation('color')->getModels();
+      $colors = $this->getCommonAssociation('color', true)->getModels();
       if( $colors )
       {
         /**
@@ -272,7 +272,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
             $this->colors[] = [
               'label' => $parameter->value,
               'url' => $product->getUrl(),
-              'color' => $parameter->variant->notice
+              'color' => $parameter->variant->notice,
+              'active' => $product->id == $this->id
             ];
           }
         }

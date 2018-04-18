@@ -12,24 +12,22 @@ class BTreeButton extends BButtonColumn
   public function init()
   {
     $this->buttons['add'] = [
-      'label' => '',
+      'label' => 'Добавить меню',
+      'icon' => 'pencil',
       'url' => [$this, 'createAddMenuUrl'],
       'click' => $this->getScript(),
       'options' => [
-        'rel' => 'tooltip',
-        'class' => 'add',
-        'data-original-title' => 'Добавить меню',
+        'class' => 'add btn btn-primary btn-flat btn-xs fa fa-plus',
       ]
     ];
 
     $this->buttons['addElement'] = [
-      'label' => '',
+      'label' => 'Добавить элемент',
       'url' => [$this, 'createAddCustomMenuItemUrl'],
+      'icon' => 'pencil',
       'click' => $this->getScript(),
       'options' => [
-        'rel' => 'tooltip',
-        'class' => 'add',
-        'data-original-title' => 'Добавить элемент',
+        'class' => 'add btn btn-primary btn-flat btn-xs fa fa-plus-circle',
       ]
     ];
 

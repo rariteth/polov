@@ -13,8 +13,14 @@
     'popupDepended' => true,
   )); */?>
   <?php $this->widget('BButton', array(
+    'label' => 'Деиствия',
+    'url' => $this->createUrl('operations', [get_class($model) => Yii::app()->request->getQuery(get_class($model), [])]),
+    'popupDepended' => true,
+  )); ?>
+
+  <?php $this->widget('BButton', array(
     'label' => 'Добавить',
-    'url' => $this->createUrl('create', [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())]),
+    'url' => $this->createUrl('create', [get_class($model) => Yii::app()->request->getQuery(get_class($model), [])]),
     'popupDepended' => true,
   )); ?>
 

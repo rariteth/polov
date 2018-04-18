@@ -11,7 +11,7 @@
 $this->widget('BCustomColumnsGridView', array(
   'dataProvider' => $dataProvider,
   'filter' => $model,
-  'buttonsTemplate' => '_form_button_create',
+  'buttonsTemplate' => 'buttons/_form_button_create',
   'columns' => [
     [
       'name' => 'BProduct',

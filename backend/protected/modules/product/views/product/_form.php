@@ -134,7 +134,7 @@ $this->widget('BGridView', array(
 ));*/
 ?>
 
-<?php $this->widget('ParametersWidget', array('model' => $model, 'form' => $form));?>
+<?php $this->widget('backend.modules.product.widgets.ParametersWidget', array('model' => $model, 'form' => $form));?>
 
 <?php $this->renderPartial('//_form_buttons', array('model' => $model)); ?>
 <?php $this->endWidget(); ?>

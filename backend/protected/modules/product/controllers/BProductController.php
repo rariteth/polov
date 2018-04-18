@@ -29,6 +29,40 @@ class BProductController extends BController
     ]);
   }
 
+  public function actionOperations()
+  {
+    if( Yii::app()->request->isAjaxRequest && Yii::app()->request->getParam('operationAction') )
+    {
+      $groupOperations = new GroupOperations();
+      $operationAction = Yii::app()->request->getParam('operationAction');
+      $idList = Yii::app()->request->getParam('idList');
+      switch($operationAction)
+      {
+        case 'visible';
+          $groupOperations->setVisible($idList);
+        break;
+
+        case 'invisible';
+           $groupOperations->setInvisible($idList);
+        break;
+      }
+    }
+    else
+    {
+      $this->popup = true;
+      $model = $this->createFilterModel();
+      $dataProvider = $model->search();
+      $dataProvider->relations = [];
+      $dataProvider->assignmentFields = ['section', 'category', 'type', 'partition'];
+      $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setFetchData']);
+
+      $this->render('operations', [
+        'model' => $model,
+        'dataProvider' => $dataProvider,
+      ]);
+    }
+  }
+
   /**
    * @throws CHttpException
    */

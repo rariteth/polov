@@ -29,6 +29,13 @@ class BCustomColumnsGridView extends BGridView
 {
   public $templateColumns = array();
 
+  public $defaultIdColumnAttribute = [
+    'name' => 'id',
+    'class' => 'BPkColumn',
+    'filter' => null,
+    'associationClass' => 'BAssociation',
+  ];
+
   public function init()
   {
     $this->filterTools = CMap::mergeArray([$this->getSettingsToolButton()], $this->filterTools);
@@ -38,16 +45,13 @@ class BCustomColumnsGridView extends BGridView
 
     array_push($this->columns, array('class' => 'BButtonColumn'));
 
-    $columnAttributes = array(
-      'name' => 'id',
-      'class' => 'BPkColumn',
-      'filter' => null,
-      'associationClass' => 'BAssociation',
-    );
-
     if( Yii::app()->controller->popup && $bPkColumnAttributes = Yii::app()->request->getParam('BPkColumn') )
     {
-      $columnAttributes = CMap::mergeArray($columnAttributes, $bPkColumnAttributes);
+      $columnAttributes = CMap::mergeArray($this->defaultIdColumnAttribute, $bPkColumnAttributes);
+    }
+    else
+    {
+      $columnAttributes = $this->defaultIdColumnAttribute;
     }
 
     array_unshift($this->columns, $columnAttributes);

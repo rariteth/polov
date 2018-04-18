@@ -89,7 +89,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
       ]
     ], true);/ ?>
 
-    <?php /*$form->widget('FilterVariantWidget', [
+    <?php /*$form->widget('backend.modules.product.widgets.FilterVariantWidget', [
       'templateButtonColumn' => '',
       'modelName' => 'BFacetVariant',
       'modelAttribute' => 'parameter',

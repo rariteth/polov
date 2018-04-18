@@ -33,6 +33,8 @@
             </a>
           </div>
         <?php }?>
+
+        <a href="#callback-popup" class="js-overlay">Заказать звонок</a>
       </div>
 
       <div class="mobile-menu--worktime">

@@ -224,6 +224,20 @@ body.mobile-menu-is-opened {
 
   @media $small-handheld {
     display: none;
+    position: absolute;
+    background: $white;
+    padding: 20px;
+    z-index: 999;
+    text-align: right;
+
+    a {
+      font-size: 2rem;
+      color: $black;
+    }
+
+    .item + .item {
+      margin-top: .5em;
+    }
   }
 }
 

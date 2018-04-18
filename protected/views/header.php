@@ -15,10 +15,12 @@
   </div>
   <div class="column column_8 column_xl-10">
     <div class="header--line header--line_1">
-      <a href="#callback-popup" class="header--callback-link js-overlay">Обратный<br> звонок</a>
+      <a href="#callback-popup" class="header--callback-link js-overlay not-small-handheld">Обратный<br> звонок</a>
+
+      <a href="#mobile-phones-popup" class="header--callback-link js-overlay only-small-handheld"></a>
 
       <?php if( ViewHelper::contact() ) {?>
-        <div class="header--phones">
+        <div class="header--phones" id="mobile-phones-popup">
           <?php foreach(ViewHelper::phones() as $phone) {?>
             <div class="item">
               <a href="tel:<?php echo $phone->getClearPhone();?>">

@@ -152,13 +152,13 @@ body.mobile-menu-is-opened {
   display: inline-block;
   vertical-align: middle;
   width: width('i/prouyut-logo.png'); height: height('i/prouyut-logo.png');
-  background: url(/i/prouyut-logo.png) no-repeat 50%;
+  background: url(/i/prouyut-logo.svg) no-repeat 50%;
   font-size: 0;
   text-decoration: none;
 
   @media $small-handheld {
-    background: url(/i/prouyut-small-logo.png) no-repeat 50%;
-    width: width('i/prouyut-small-logo.png'); height: 100%;
+    background: url(/i/prouyut-logo-horizontal.svg) no-repeat 50% / contain;
+    width: 90px; height: 35px;
     position: absolute;
     left: 50%; top: 50%;
     transform: translate(-50%, -50%);

@@ -120,6 +120,7 @@ return array(
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
+  'productCatalogMenu' => array('product/catalogMenu', 'pattern' => 'catalog_menu'),
 
   //'productRatingHint' => array('product/ratingHint', 'pattern' => 'rating_hint/<id:[\w\-]+>'),
 

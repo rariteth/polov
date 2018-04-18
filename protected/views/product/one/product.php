@@ -245,9 +245,5 @@
   </div>
   <?php  } ?>
 
-  <div class="catalogue-menu-spoiler js-catalogue-menu-spoiler not-mobile">
-    <?php $this->renderPartial('/_catalogue_menu', $_data_)?>
-
-    <button class="bottom-catalogue-link js-toggle-catalogue-menu">Каталог товаров</button>
-  </div>
+  <?php $this->renderPartial('/product/_catalog_menu_block', $_data_);?>
 </div>

@@ -49,6 +49,13 @@ import { $WINDOW, $BODY } from './globals';
 })();
 
 $('.js-toggle-catalogue-menu').click(function() {
+
+  if( $('.js-catalog-menu-ajax-block').html() == '' )
+  {
+    $.post('catalog_menu/', {}, function(data) {
+      $('.js-catalog-menu-ajax-block').html($('<div>'+data+'</div>').find('.js-catalog-menu-ajax-block').html());
+    });
+  }
   $(this).closest('.js-catalogue-menu-spoiler').toggleClass('is-expanded');
 });
 

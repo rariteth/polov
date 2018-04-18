@@ -3,7 +3,7 @@
  * @var IndexController $this
  */
 ?>
-<section class="catalogue-menu-section not-mobile">
+<section class="catalogue-menu-section not-mobile js-catalog-menu-ajax-block">
   <div class="wrapper">
 
     <div class="catalogue-menu-subsection">

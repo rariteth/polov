@@ -48,19 +48,4 @@ class BTag extends BActiveRecord
       'header' => 'Заголовок'
     ));
   }
-
-  /**
-   * @param CDbCriteria $criteria
-   *
-   * @return CDbCriteria
-   */
-  protected function getSearchCriteria(CDbCriteria $criteria)
-  {
-    $criteria->compare('id', $this->id);
-    $criteria->compare('name', $this->name, true);
-    $criteria->compare('url', $this->url, true);
-    $criteria->compare('`group`', $this->group, true);
-
-    return $criteria;
-  }
 }

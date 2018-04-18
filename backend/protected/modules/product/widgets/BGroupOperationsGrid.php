@@ -46,7 +46,7 @@ class BGroupOperationsGrid extends BCustomColumnsGridView
       {
         $this->columns[$i]['class'] = 'BDataColumn';
       }
-      else if( Yii::app()->controller->popup )
+      else
       {
         if( in_array($column['class'], array('BButtonColumn', 'BPopupColumn')) )
         {
@@ -54,8 +54,7 @@ class BGroupOperationsGrid extends BCustomColumnsGridView
         }
         else if( in_array($column['class'], array('JToggleColumn', 'BToggleColumn')) )
         {
-          $this->columns[$i]['class'] = 'BDataColumn';
-          $this->columns[$i]['value'] = 'empty($data->'. $this->columns[$i]['name'].') ? "Нет" : "Да"';
+          $this->columns[$i]['class'] = 'BYesNoColumn';
         }
       }
     }

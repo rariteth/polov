@@ -49,7 +49,6 @@ class BProductController extends BController
     }
     else
     {
-      $this->popup = true;
       $model = $this->createFilterModel();
       $dataProvider = $model->search();
       $dataProvider->relations = [];

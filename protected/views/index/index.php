@@ -53,4 +53,4 @@
   </div>
 </div>
 
-<?php $this->renderPartial('/_catalogue_menu', $_data_)?>
+<?php $this->renderPartial('/product/_catalog_menu', $_data_)?>

@@ -9,7 +9,7 @@ Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.*');
 Yii::import('backend.components.dumpStatus.ReminderIterator');
-class DumpStatusManager
+class OffersDumpManager
 {
   /**
    * @var DaoWarehouse
@@ -131,7 +131,7 @@ class DumpStatusManager
     if( !empty($this->notAvailableOffers) )
       $this->updateRecords($this->notAvailableOffers, array($this, 'makeUpdateQuery'), array('table' => DaoOffer::OFFER_TABLE, 'dumpValue' => 0));
 
-    $this->updateStatusCallProducts();
+    //$this->updateStatusCallProducts();
   }
 
   protected function updateAvailableProducts()

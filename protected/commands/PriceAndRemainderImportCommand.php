@@ -12,7 +12,7 @@ Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.importFrom1C.PriceAndRemainderImport');
 Yii::import('frontend.share.components.product.ProductSqlIterator');
 Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
-Yii::import('backend.components.dumpStatus.DumpStatusManager');
+Yii::import('backend.components.dumpStatus.ProductsDumpManager');
 
 /**
  * Class PriceAndRemainderImportCommand
@@ -61,8 +61,8 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
   {
     $this->logger->log('Обновление статуса остатков');
 
-    $dumpStatusManager = new DumpStatusManager();
-    $dumpStatusManager->update();
+    $dumpManager = new ProductsDumpManager();
+    $dumpManager->update();
   }
 
   protected function updatePriceAndRemainder($clear)

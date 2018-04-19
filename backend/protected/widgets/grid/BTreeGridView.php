@@ -33,7 +33,6 @@ class BTreeGridView extends BGridView
 
         jQuery.fn.yiiGridView.addObserver('".$this->getId()."', function() {
           initTree();
-          console.log('test');
         });
       });
     ", SClientScript::POS_END);

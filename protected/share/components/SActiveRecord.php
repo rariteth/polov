@@ -72,7 +72,7 @@ class SActiveRecord extends CActiveRecord
     return [
       'id' => '#',
       'section_id' => 'Раздел',
-      'category_id' => 'Категория',
+      'category_id' => 'Производитель',
       'type_id' => 'Тип',
       'collection_id' => 'Коллекция',
       'country_id' => 'Страна',

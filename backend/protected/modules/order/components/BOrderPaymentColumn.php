@@ -16,7 +16,7 @@ class BOrderPaymentColumn extends BButtonColumn
       'label' => 'Обновить статус',
       'icon' => 'pencil',
       'options' => array(
-        'class' => 'add',
+        'class' => 'add btn btn-primary btn-flat btn-xs fa fa-refresh',
       ),
     );
 
@@ -24,7 +24,7 @@ class BOrderPaymentColumn extends BButtonColumn
       'label' => 'Провести клиринг',
       'icon' => 'pencil',
       'options' => array(
-        'class' => 'copy',
+        'class' => 'copy btn btn-primary btn-flat btn-xs fa fa-copy',
       ),
     );
   }

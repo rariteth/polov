@@ -14,7 +14,7 @@ $grid = $this->widget('BTreeGridView', [
       'name' => 'position',
       'class' => 'BConditionDataColumn',
       'htmlOptions' => ['class' => 'span2'],
-      'header' => 'позиция',
+      'header' => 'Позиция',
       'columns' => [
         ['class' => 'BDataColumn', 'value' => ''],
         ['class' => 'OnFlyEditField', 'gridUpdate' => true]

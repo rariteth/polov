@@ -19,7 +19,7 @@ class ParamButtons extends BButtonColumn
       'url' => 'Yii::app()->controller->createUrl("create", array("parent" => $data->primaryKey))',
       'icon' => 'pencil',
       'options' => array(
-        'class' => 'add'
+        'class' => 'update btn btn-primary btn-flat btn-xs fa fa-plus'
       )
     );
   }

@@ -18,13 +18,12 @@ class BButtonMenu extends BButtonColumn
     }";
 
     $this->buttons['updateItem'] = array(
-      'label' => '',
+      'label' => 'Редактировать',
+      'icon' => 'pencil',
       'url' => 'Yii::app()->controller->createUrl("menuCustomItem/update", array("id" => $data->primaryKey, "popup" => true))',
       'click' => new CJavaScriptExpression($script),
       'options' => array(
-        'rel' => 'tooltip',
-        'class' => 'update',
-        'data-original-title' => 'Редактировать',
+        'class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil',
       )
     );
 

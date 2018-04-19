@@ -24,7 +24,7 @@ class BOrderButtonColumn extends BButtonColumn
         "BFrontendUser[fullName]" => $data->name,
         "popup" => true
       ))',
-      'options' => array('class' => 'add'),
+      'options' => array('class' => 'btn btn-primary btn-flat btn-xs fa fa-user'),
     );
 
     $this->registerPopupScript();
@@ -50,7 +50,7 @@ class BOrderButtonColumn extends BButtonColumn
     ));
 
     Yii::app()->clientScript->registerScript('userSearchPopup', "
-      jQuery('body').on('click', '.items a.add', function(e){
+      jQuery('body').on('click', '.items a.fa-user', function(e){
         e.preventDefault();
         var options = {$assignerOptions};
         options.iframeUrl = $(this).attr('href');

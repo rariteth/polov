@@ -45,11 +45,13 @@ $this->widget('BGridView', array(
 <script>
   //<![CDATA[
   document.addEventListener('DOMContentLoaded', function() {
-    var headerTooltips = function() {
-      jQuery('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');
-    };
-    jQuery.fn.yiiGridView.addObserver('yw0', headerTooltips);
-    headerTooltips();
+    $(function() {
+      var headerTooltips = function() {
+        jQuery('th[rel="tooltip"] > span').tooltip().css('border-bottom', '1px dashed');
+      };
+      jQuery.fn.yiiGridView.addObserver('yw0', headerTooltips);
+      headerTooltips();
+    });
   });
   //]]>
 </script>

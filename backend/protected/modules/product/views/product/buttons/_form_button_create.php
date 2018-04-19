@@ -13,7 +13,7 @@
     'popupDepended' => true,
   )); */?>
   <?php $this->widget('BButton', array(
-    'label' => 'Деиствия',
+    'label' => 'Действия',
     'url' => $this->createUrl('operations', [get_class($model) => Yii::app()->request->getQuery(get_class($model), [])]),
     'popupDepended' => true,
   )); ?>

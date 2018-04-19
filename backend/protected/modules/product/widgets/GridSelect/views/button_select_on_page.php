@@ -5,6 +5,6 @@
   </a>
   <ul class="dropdown-menu">
     <li><a href="#" class="js-select-grid-items">Выделить все</a></li>
-    <li><a href="#" class="js-unselect-grid-items">Снаять выделение</a></li>
+    <li><a href="#" class="js-unselect-grid-items">Снять выделение</a></li>
   </ul>
 </div>

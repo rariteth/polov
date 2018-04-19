@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.menu
+ */
+Yii::import('frontend.models.menu.facade.MenuElement');
+
+/**
+ * Class Menu
  * @method static Menu model(string $class = __CLASS__)
  * @property int $id
  * @property string $name
@@ -12,11 +17,6 @@
  * @property string $url
  * @property int $visible
  * @property MenuItem[] $items
- */
-Yii::import('frontend.models.menu.facade.MenuElement');
-
-/**
- * Class Menu
  */
 class Menu extends FActiveRecord implements IMenuItem
 {
@@ -151,7 +151,7 @@ class Menu extends FActiveRecord implements IMenuItem
          * @var FActiveRecord $model
          */
         $model = $modelClass::model();
-        $this->models = CMap::mergeArray($this->models, $model->findAllByPk($modelPk));
+        $this->models = CMap::mergeArray($this->models, $model->resetScope()->findAllByPk($modelPk));
       }
 
       $this->setModels();
@@ -160,17 +160,38 @@ class Menu extends FActiveRecord implements IMenuItem
 
   protected function setModels()
   {
+    $invisibleItemsList = [];
     foreach($this->models as $model)
     {
-      foreach($this->items as $menuItem)
+      foreach($this->items as $key => $menuItem)
       {
         if( $menuItem->item_id === $model->getPrimaryKey() && $menuItem->frontend_model === get_class($model) )
         {
+          if( isset($model->visible)  )
+          {
+            if( empty($model->visible) )
+            {
+              $invisibleItemsList[] = $key;
+              continue;
+            }
+          }
+
           $menuItem->setModel($model);
           $model->setDepth(isset($this->depth) ? $this->depth - 1 : null);
           break;
         }
       }
+    }
+
+    if( !empty($invisibleItemsList) )
+    {
+      $tempItems = $this->items;
+      // Удалмем элементиы с отключенными моделями
+      foreach($invisibleItemsList as $key)
+      {
+        unset($tempItems[$key]);
+      }
+      $this->items = $tempItems;
     }
   }
 }

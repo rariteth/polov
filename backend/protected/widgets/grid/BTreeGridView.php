@@ -20,19 +20,22 @@ class BTreeGridView extends BGridView
   {
     Yii::app()->clientScript->registerScript(__CLASS__.'#'.$this->getId(), "
       document.addEventListener('DOMContentLoaded', function() {
+        $(function() {
 
-        function initTree()
-        {
-          $('#".$this->getId()." table.table').treegrid({
-            'initialState': 'collapsed',
-            'saveState': true
-          });
-        }
+          function initTree()
+          {
+            $('#".$this->getId()." table.table').treegrid({
+              'initialState': 'collapsed',
+              'saveState': true
+            });
+          }
 
-        initTree();
-
-        jQuery.fn.yiiGridView.addObserver('".$this->getId()."', function() {
           initTree();
+
+          jQuery.fn.yiiGridView.addObserver('".$this->getId()."', function() {
+            initTree();
+          });
+
         });
       });
     ", SClientScript::POS_END);

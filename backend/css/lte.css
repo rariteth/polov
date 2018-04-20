@@ -452,3 +452,8 @@ tr:hover .onfly-wrapper .tools {
 .btn.popup_select.active span:last-child {
   display: inline;
 }
+
+.treegrid-expander {
+  vertical-align: top;
+  margin-top: 2px;
+}

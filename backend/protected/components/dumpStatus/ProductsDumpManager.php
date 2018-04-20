@@ -17,11 +17,6 @@ class ProductsDumpManager
   protected $daoWarehouse;
 
   /**
-   * @var DaoOffer
-   */
-  protected $daoOffer;
-
-  /**
    * @var DaoProduct
    */
   protected $daoProduct;
@@ -111,27 +106,17 @@ class ProductsDumpManager
 
   protected function updateAvailable()
   {
+    //$this->updateNoDataProducts();
     $this->updateAvailableProducts();
   }
 
   protected function updateAvailableProducts()
   {
     if( !empty($this->notAvailableProduct) )
-      $this->updateRecords($this->notAvailableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProduct::PRODUCT_TABLE, 'dumpValue' => 0));
+      $this->updateRecords($this->notAvailableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProduct::PRODUCT_TABLE, 'dumpValue' => 2));
 
     if( !empty($this->availableProduct) )
       $this->updateRecords($this->availableProduct, array($this, 'makeUpdateQuery'), array('table' => DaoProduct::PRODUCT_TABLE, 'dumpValue' => 1));
-  }
-
-  protected function getProductIdListByOffersSyncId()
-  {
-    $criteria = new CDbCriteria();
-    $criteria->select = 'product_id, sync_id';
-    $criteria->distinct = true;
-    SqlHelper::setFastInCondition($criteria, 'sync_id', $this->offersWithEmptyProducts, SqlHelper::STRING_TYPE);
-    $command = Yii::app()->db->schema->commandBuilder->createFindCommand(DaoOffer::OFFER_TABLE, $criteria);
-
-    return CHtml::listData($command->queryAll(), 'sync_id', 'product_id');
   }
 
   protected function updateAvailableProductsByIdList($productIdList, $available)
@@ -139,15 +124,6 @@ class ProductsDumpManager
     $criteria = new CDbCriteria();
     SqlHelper::setFastInCondition($criteria, 'id', $productIdList, SqlHelper::INT_TYPE);
     Yii::app()->db->commandBuilder->createUpdateCommand(DaoProduct::PRODUCT_TABLE, array('dump' => $available), $criteria)->execute();
-  }
-
-  protected function updateNoDataOffers()
-  {
-    $allOfferIsList = array_unique(array_merge($this->availableOffers, $this->notAvailableOffers));
-
-    $criteria = new CDbCriteria();
-    $criteria->addNotInCondition('sync_id', $allOfferIsList);
-    $this->daoOffer->updateOfferByCriteria(['dump' => 0], $criteria);
   }
 
   protected function updateNoDataProducts()
@@ -171,45 +147,15 @@ class ProductsDumpManager
     unset($this->notAvailableProduct[$productId]);
   }
 
-  protected function setNotAvailableOffer($offerId)
-  {
-    if( !isset($this->availableOffers[$offerId]) )
-      $this->notAvailableOffers[$offerId] = $offerId;
-  }
-
   protected function setNotAvailableProduct($productId)
   {
     if( !isset($this->availableProduct[$productId]) )
       $this->notAvailableProduct[$productId] = $productId;
   }
 
-  /**
-   * Удаляет остатки по не существующим торговым предложениям
-   */
-  protected function clearGarbage()
-  {
-    $findCriteria = new CDbCriteria();
-    $findCriteria->select = 't.offer_sync_id';
-    $findCriteria->join = 'LEFT OUTER JOIN '.DaoOffer::OFFER_TABLE.' AS o ON o.sync_id = t.offer_sync_id';
-    $findCriteria->condition = 'o.sync_id IS NULL';
-
-    $findCommand = Yii::app()->db->schema->commandBuilder->createFindCommand(DaoWarehouse::REMAINDER_TABLE, $findCriteria);
-    $garbageOffersSyncIdList = $findCommand->queryColumn();
-
-    if( !empty($garbageOffersSyncIdList) )
-    {
-      $deleteCriteria = new CDbCriteria();
-      SqlHelper::setFastInCondition($deleteCriteria, 'offer_sync_id', $garbageOffersSyncIdList, SqlHelper::STRING_TYPE);
-
-      $deleteCommand = Yii::app()->db->schema->commandBuilder->createDeleteCommand(DaoWarehouse::REMAINDER_TABLE, $deleteCriteria);
-      $deleteCommand->execute();
-    }
-  }
-
   protected function init()
   {
     $this->daoWarehouse = new DaoWarehouse();
-    $this->daoOffer = new DaoOffer();
     $this->daoProduct = new DaoProduct();
   }
 }

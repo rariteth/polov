@@ -12,7 +12,7 @@
   </div>
 
   <?php foreach($bannerList->getElements('1/3') as $banner) {?>
-    <div class="column column_2 column_xl-3 only-desktop nova"><a class="teaser-tile" href="<?php echo $banner->url;?>" style="background: url(<?php echo $banner->image?>) no-repeat 0 50% / cover"><span class="teaser-tile--text"><?php echo $banner->code?></span></a></div>
+    <div class="column column_2 column_xl-3 only-desktop nova"><a class="teaser-tile" href="<?php echo $banner->url;?>" style="background: url(<?php echo $banner->image?>) no-repeat 0 50% / cover"><?php echo $banner->code?></a></div>
   <?php }?>
 </div>
 

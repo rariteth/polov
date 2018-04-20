@@ -11,7 +11,15 @@ use Arr;
 
 class DaDataApi
 {
-  protected $token = 'f4dbb0ed5d42b725e3d38c0921067486c6ae7d5f';
+  /**
+   * @var DaDataConfig
+   */
+  private $config;
+
+  public function __construct(DaDataConfig $config)
+  {
+    $this->config = $config;
+  }
 
   public function getByIp($ip)
   {
@@ -19,7 +27,7 @@ class DaDataApi
     $client = new \Guzzle\Http\Client();
     $headers = [
       'Accept' => 'application/json',
-      'Authorization' => 'Token '.$this->token
+      'Authorization' => 'Token '.$this->config->getToken()
     ];
     $request = $client->createRequest('GET', $url, $headers)->send();
 
@@ -45,7 +53,7 @@ class DaDataApi
     $client = new \Guzzle\Http\Client();
     $headers = [
       'Accept' => 'application/json',
-      'Authorization' => 'Token '.$this->token,
+      'Authorization' => 'Token '.$this->config->getToken(),
       'Content-Type' => 'application/json'
     ];
 
@@ -69,7 +77,7 @@ class DaDataApi
     $client = new \Guzzle\Http\Client();
     $headers = [
       'Accept' => 'application/json',
-      'Authorization' => 'Token '.$this->token,
+      'Authorization' => 'Token '.$this->config->getToken(),
       'Content-Type' => 'application/json'
     ];
 

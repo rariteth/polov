@@ -17,7 +17,7 @@ class LocationResolver implements ResolverLocationInterface
 
   public function __construct()
   {
-    $this->client = new DaDataApi();
+    $this->client = new DaDataApi(new DaDataConfig());
   }
 
   public function resolveByIp($ip)

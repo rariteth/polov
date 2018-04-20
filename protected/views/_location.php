@@ -39,7 +39,7 @@
       document.addEventListener('DOMContentLoaded', function() {
 
         $("#address").suggestions({
-          token: "f4dbb0ed5d42b725e3d38c0921067486c6ae7d5f",
+          token: "<?php echo (new \argilla\ext\dadata\DaDataConfig())->getToken()?>",
           type: "ADDRESS",
           bounds: "city",
           constraints: {

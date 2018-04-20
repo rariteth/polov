@@ -36,12 +36,6 @@ class FLocation extends CApplicationComponent
     $ip = Yii::app()->request->userHostAddress;
     $sessionIndex = '__cityId'.$ip;
 
-    $client = $this->getSource();
-
-    $byIp = $client->resolveByIp('217.170.124.106');
-    $byAddress = $client->resolveByAddress('Г. Тула');
-
-
     if( empty(Yii::app()->session[$sessionIndex]) )
       Yii::app()->session[$sessionIndex] = $this->resolve($ip);
 
@@ -137,12 +131,5 @@ class FLocation extends CApplicationComponent
     $id = GeoIp::model()->findCityIndexByIp($ip);
 
     return RegionTree::model()->findByPk($id) ? $id : self::MOSCOW;
-  }
-
-  private function getSource()
-  {
-    $client = new DaDataApi();
-
-    return $client;
   }
 }

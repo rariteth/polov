@@ -17,14 +17,18 @@ class OrderEventHandler extends AbstractListener
 {
   /**
    * @param EventInterface $event
-   * @param \CEvent $param
+   * @param \argilla\order\domains\Order $param
    */
   public function handle(EventInterface $event, $param = null)
   {
     if( Yii::app()->controller->route == 'order/thirdStep')
     {
-      $sbrfService = new SBRFService();
-      $sbrfService->setResultMessage();
+      $order = $param->params['data']['order'];
+      if( $order->getPayment()->isEPay() )
+      {
+        $sbrfService = new SBRFService();
+        $sbrfService->setResultMessage();
+      }
     }
   }
 }

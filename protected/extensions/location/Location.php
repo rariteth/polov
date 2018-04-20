@@ -8,7 +8,8 @@
 namespace argilla\ext\location;
 
 use argilla\ext\location\interfaces\ResolverLocationInterface;
-use CApplicationComponent;
+use CApplicationComponent, Exception, CException;
+use Yii;
 
 class Location extends CApplicationComponent
 {
@@ -31,15 +32,39 @@ class Location extends CApplicationComponent
    */
   private $storage;
 
+  /**
+   * @var SafeMode
+   */
+  private $safeMode;
+
   public function init()
   {
     parent::init();
 
-    $this->currentLocation = $this->getStorage()->loadLocation();
+    $this->safeMode = new SafeMode();
+
+    if( $this->safeMode->isOn() )
+    {
+      $this->currentLocation = $this->safeMode->getLocation();
+    }
+    else
+    {
+      $this->currentLocation = $this->getStorage()->loadLocation();
+    }
+
+
     if( is_null($this->currentLocation) )
     {
-      $this->currentLocation = $this->resolve();
-      $this->getStorage()->save($this->currentLocation);
+      try
+      {
+        $this->currentLocation = $this->resolve();
+        $this->getStorage()->save($this->currentLocation);
+      }
+      catch(Exception $e)
+      {
+        $this->safeMode->on();
+        $this->currentLocation = $this->safeMode->getLocation();
+      }
     }
   }
 
@@ -53,11 +78,11 @@ class Location extends CApplicationComponent
 
   /**
    * @return LocationObject[]
-   * @throws \CException
+   * @throws CException
    */
   public function getPopularCityList()
   {
-    \Yii::import('frontend.models.geoip.City');
+    Yii::import('frontend.models.geoip.City');
     $cityList = [];
 
     foreach(\City::model()->defaultCityScope()->findAll() as $item)
@@ -78,11 +103,18 @@ class Location extends CApplicationComponent
 
   public function setLocationByAddress($address)
   {
-    if( $location = $this->getResolverLocation()->resolveByCity($address) )
+    try
     {
-      $this->currentLocation = $location;
-      $this->getStorage()->save($this->currentLocation);
-      $this->getStorage()->confirm();
+      if( $location = $this->getResolverLocation()->resolveByCity($address) )
+      {
+        $this->currentLocation = $location;
+        $this->getStorage()->save($this->currentLocation);
+        $this->getStorage()->confirm();
+      }
+    }
+    catch(Exception $e)
+    {
+      $this->safeMode->on();
     }
   }
 
@@ -92,6 +124,11 @@ class Location extends CApplicationComponent
   public function isConfirmed()
   {
     return $this->getStorage()->isConfirmed();
+  }
+
+  public function isSafeMode()
+  {
+    return $this->safeMode->isOn();
   }
 
   /**
@@ -104,9 +141,7 @@ class Location extends CApplicationComponent
     if( is_null($currentLocation) )
       $currentLocation = $this->getResolverLocation()->getById($this->defaultLocationId);
 
-
     return $currentLocation;
-    //$this->currentLocation = $this->getResolverLocation()->resolveByCity('Богородицк');
   }
 
   /**
@@ -129,5 +164,10 @@ class Location extends CApplicationComponent
       $this->storage = new LocationStorage();
 
     return $this->storage;
+  }
+
+  private function setSafeMode()
+  {
+    $this->safeMode = true;
   }
 }

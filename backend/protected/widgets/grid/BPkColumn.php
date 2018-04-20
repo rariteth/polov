@@ -22,7 +22,7 @@ class BPkColumn extends BDataColumn
 
   public $associationClass = 'BAssociation';
 
-  protected $popup = false;
+  public $popup;
 
   protected $assocSrcId;
 
@@ -32,7 +32,9 @@ class BPkColumn extends BDataColumn
 
   public function init()
   {
-    $this->popup = Yii::app()->controller->popup;
+    if( is_null($this->popup) )
+      $this->popup = Yii::app()->controller->popup;
+
     $this->assocSrcId = Yii::app()->request->getQuery('srcId');
     $this->assocSrc = Yii::app()->request->getQuery('src');
     $this->assocDst = Yii::app()->request->getQuery('dst');

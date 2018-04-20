@@ -29,6 +29,7 @@ class BGroupOperationsGrid extends BCustomColumnsGridView
     'class' => 'BPkColumn',
     'filter' => null,
     'associationClass' => 'BEmptyProductAssociation',
+    'popup' => true
   ];
 
   public $hidePopupToggleColumns = false;

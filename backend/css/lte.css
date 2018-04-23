@@ -457,3 +457,9 @@ tr:hover .onfly-wrapper .tools {
   vertical-align: top;
   margin-top: 2px;
 }
+
+.show-list-button {
+  display: inline-block;
+  margin-left: 14px;
+  margin-top: 3px;
+}

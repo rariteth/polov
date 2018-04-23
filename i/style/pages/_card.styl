@@ -380,6 +380,7 @@
   }
 
   .product-card--group_buttons {
+    width: 128px;
     order: 2;
   }
 
@@ -402,6 +403,16 @@
 
   @media $mobile {
     width: 128px;
+  }
+
+  &.is-fixed:not(.disabled) {
+    width: 100%;
+    position: fixed;
+    left: 0; bottom: 0;
+    z-index: 100;
+    border-radius: 0;
+    text-transform: uppercase;
+    font-weight: bold;
   }
 }
 

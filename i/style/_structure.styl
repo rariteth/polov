@@ -459,9 +459,10 @@ body.mobile-menu-is-opened {
     position: absolute;
     left: 0; top: 50%;
     transform: translateY(-50%);
-    width: width('i/search-icon.png'); height: height('i/search-icon.png');
-    background: url(/i/search-icon.svg) no-repeat 50%;
-    background-size: contain;
+    width: 40px; height: @width;
+    border-radius: 50%;
+    background: $turq url(/i/search-icon-white.svg) no-repeat 50% / 21px auto;
+    font-size: 0;
   }
 }
 

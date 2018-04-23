@@ -48,7 +48,7 @@
           </ul>
       </div>
 
-      <?php //$this->renderPartial('/_location', $_data_);?>
+      <?php $this->renderPartial('/_location', $_data_);?>
     </div>
 
     <?php $this->renderPartial('/_menu', $_data_);?>

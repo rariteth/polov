@@ -267,7 +267,7 @@ class ParametersWidget extends CWidget
         var hideElements = function(parent, maxOpened) {
           if( parent.children(unitSelector).length > maxOpened ) {
             parent.children(unitSelector).hide();
-            parent.find(unitSelectedSelector).parent().show();
+            parent.find(unitSelectedSelector).closest('span').show();
             parent.append('<a href=\"#\" class=\"show-list-button\" style=\"color: #0063ee\">[+] Показать все</a>');
             parent.find('.hide-list-button').remove();
           }

@@ -125,7 +125,7 @@ abstract class BInput extends TbInput
         'rel' => 'tooltip',
         'title' => $popupHint
       ),
-      '<i class="icon-comment"></i>&nbsp;'.$label
+      '<i class="fa fa-question-circle"></i>&nbsp;'.$label
     );
   }
 }

@@ -22,7 +22,7 @@
             var filterData = $('iframe').contents().find('.filters select, .filters input').serialize();
             
             var descriptionArray = [];
-            $.each($('iframe').contents().find('.filters .filter-container'), function() {
+            $.each($('iframe').contents().find('.filters .filter-container div'), function() {
               var element = $(this).find('input, select');
               var label = $(this).find('label').text();
               

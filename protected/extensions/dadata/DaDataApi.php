@@ -27,7 +27,9 @@ class DaDataApi
     $client = new \Guzzle\Http\Client();
     $headers = [
       'Accept' => 'application/json',
-      'Authorization' => 'Token '.$this->config->getToken()
+      'Authorization' => 'Token '.$this->config->getToken(),
+      'Origin' => $this->config->getHost(),
+      'Referer' => $this->config->getHost().'/',
     ];
     $request = $client->createRequest('GET', $url, $headers)->send();
 
@@ -54,7 +56,9 @@ class DaDataApi
     $headers = [
       'Accept' => 'application/json',
       'Authorization' => 'Token '.$this->config->getToken(),
-      'Content-Type' => 'application/json'
+      'Content-Type' => 'application/json',
+      'Origin' => $this->config->getHost(),
+      'Referer' => $this->config->getHost().'/',
     ];
 
     $query = json_encode([
@@ -78,7 +82,9 @@ class DaDataApi
     $headers = [
       'Accept' => 'application/json',
       'Authorization' => 'Token '.$this->config->getToken(),
-      'Content-Type' => 'application/json'
+      'Content-Type' => 'application/json',
+      'Origin' => $this->config->getHost(),
+      'Referer' => $this->config->getHost().'/',
     ];
 
     $query = json_encode([

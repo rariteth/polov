@@ -8,7 +8,7 @@
 class ApiController extends BController
 {
   protected $tokenList = [
-    '4jfv0h1s94a7di462g6a23fs604o6e33bg29'
+    'fffad5d9af208e844cae18bb15bd7529'
   ];
 
   public function beforeAction($action)

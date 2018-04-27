@@ -10,6 +10,7 @@ import './modules/galleries';
 import './modules/rotators';
 import './modules/spoilers';
 import './modules/catalogue';
+import './modules/card';
 import './modules/order';
 // import ClosableTeaser from './modules/widgets/closable-teaser';
 

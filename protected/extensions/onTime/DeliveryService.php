@@ -22,7 +22,7 @@ class DeliveryService
 
   public function __construct()
   {
-    $config = new OnTimeConfig('Onwer54449', 'C50403E9-17D3-4A7D-89D2-1BDF9F0AB5AA');
+    $config = new OnTimeConfig('login', 'token');
     $this->api = new OnTimeApi($config);
   }
 

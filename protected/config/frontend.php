@@ -17,7 +17,7 @@ if( YII_DEBUG )
 
 return array_merge_recursive(array(
   'basePath' => $globalConfig->frontendPath,
-  'name' => 'pro-uyut.ru',
+  'name' => 'oboima.ru',
   'defaultController' => 'index',
   'preload' => array('requestRedirect', 'eventManager'),
 

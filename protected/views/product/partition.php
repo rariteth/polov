@@ -53,5 +53,3 @@
     </div>
   </div>
 <?php }?>
-
-<?php $this->renderPartial('/product/_catalog_menu_block', $_data_);?>

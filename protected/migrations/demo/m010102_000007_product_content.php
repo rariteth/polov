@@ -6,6 +6,8 @@ class m010102_000007_product_content extends CDbMigration
 
 	public function up()
 	{
+    $this->execute("INSERT INTO `{{product_partition}}` (`id`, `position`, `url`, `name`, `visible`) VALUES (1, 0, 'wood', 'Лес', 1)");
+	  
     $this->execute("INSERT INTO `{{product_section}}` (`id`, `position`, `url`, `name`, `img`, `notice`, `visible`) VALUES
       (1, 0, 'elki', 'Елки', '', '<p>Посадка деревьев &ndash; по-настоящему сложный процесс, который можно доверить только профессионалам. Мы гарантируем высокое качество посадочного материала и ответственное отношение к предоставлению услуг. Стоимость посадки деревьев и кустарников несопоставима с теми материальными и душевными тратами, которые могут возникнуть в случае плохого роста или гибели растения.</p>\r\n', 1),
       (2, 0, 'yablonya', 'Яблоня', '', '<p>Созревание наступает в начале сентября, и хранятся яблоки после съема до конца февраля, имеют высокую транспортабельность.</p>\r\n', 1)");
@@ -22,12 +24,12 @@ class m010102_000007_product_content extends CDbMigration
       (2, 0, 'osennii', 'Осеннии', '', '', 1),
       (3, 0, 'zimnie', 'Зимние', '', '', 1);");
 
-    $this->execute("INSERT INTO `{{product_assignment}}` (`id`, `product_id`, `section_id`, `type_id`, `category_id`, `collection_id`, `visible`) VALUES
-      (2, 1, 2, 0, 0, 0, 1),
-      (3, 2, 2, 1, 0, 0, 1),
-      (4, 3, 2, 2, 0, 0, 1),
-      (5, 4, 2, 3, 0, 0, 1),
-      (6, 5, 2, 1, 0, 0, 1);");
+    $this->execute("INSERT INTO `{{product_assignment}}` (`id`, `product_id`, `partition_id`, `section_id`, `type_id`, `category_id`, `collection_id`, `visible`) VALUES
+      (2, 1, 1, 2, 0, 0, 0, 1),
+      (3, 2, 1, 2, 1, 0, 0, 1),
+      (4, 3, 1, 2, 2, 0, 0, 1),
+      (5, 4, 1, 2, 3, 0, 0, 1),
+      (6, 5, 1, 2, 1, 0, 0, 1);");
 
     $this->execute("INSERT INTO `{{product_param_name}}` (`id`, `parent`, `position`, `visible`, `name`, `notice`, `img`, `type`, `key`, `product`, `section`, `section_list`, `selection`) VALUES
       (2, 1, 0, 0, 'Параметры', '', '', 'text', '', 0, 0, 0, 0),
@@ -90,6 +92,7 @@ class m010102_000007_product_content extends CDbMigration
 
     $this->delete('{{product}}', 'id IN (1, 2, 3, 4, 5)');
     $this->delete('{{product_assignment}}', 'id IN ( 2, 3, 4, 5, 6)');
+    $this->delete('{{product_partition}}', 'id IN (1)');
     $this->delete('{{product_section}}', 'id IN (1, 2)');
     $this->delete('{{product_type}}', 'id IN (1, 2, 3)');
     $this->delete('{{product_tree_assignment}}', 'src_id IN (1, 2, 3)');

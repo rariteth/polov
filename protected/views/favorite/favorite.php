@@ -44,5 +44,4 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     <?php }?>
   </div>
 
-  <?php $this->renderPartial('/product/_catalog_menu_block', $_data_);?>
 </div>

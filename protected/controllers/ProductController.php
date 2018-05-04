@@ -231,10 +231,6 @@ class ProductController extends FController
     }
   }
 
-  public function actionCatalogMenu()
-  {
-    $this->renderPartial('/product/_catalog_menu', []);
-  }
 
   public function isFirstPage()
   {

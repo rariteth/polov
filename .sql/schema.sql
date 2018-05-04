@@ -16,13 +16,13 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Table structure for table `argilla_action`
+-- Table structure for table `oboima_action`
 --
 
-DROP TABLE IF EXISTS `argilla_action`;
+DROP TABLE IF EXISTS `oboima_action`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_action` (
+CREATE TABLE `oboima_action` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL DEFAULT '10',
   `partition_id` int(11) NOT NULL,
@@ -39,13 +39,13 @@ CREATE TABLE `argilla_action` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_action_period`
+-- Table structure for table `oboima_action_period`
 --
 
-DROP TABLE IF EXISTS `argilla_action_period`;
+DROP TABLE IF EXISTS `oboima_action_period`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_action_period` (
+CREATE TABLE `oboima_action_period` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `action_id` int(11) NOT NULL,
   `position` int(11) NOT NULL DEFAULT '10',
@@ -54,19 +54,18 @@ CREATE TABLE `argilla_action_period` (
   `date_to` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `postition` (`position`),
-  KEY `action_id` (`action_id`),
-  CONSTRAINT `argilla_action_period_ibfk_1` FOREIGN KEY (`action_id`) REFERENCES `argilla_action` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `action_id` (`action_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_association`
+-- Table structure for table `oboima_association`
 --
 
-DROP TABLE IF EXISTS `argilla_association`;
+DROP TABLE IF EXISTS `oboima_association`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_association` (
+CREATE TABLE `oboima_association` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `src` varchar(50) NOT NULL,
   `src_frontend` varchar(255) NOT NULL,
@@ -82,32 +81,31 @@ CREATE TABLE `argilla_association` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_auth_assignment`
+-- Table structure for table `oboima_auth_assignment`
 --
 
-DROP TABLE IF EXISTS `argilla_auth_assignment`;
+DROP TABLE IF EXISTS `oboima_auth_assignment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_auth_assignment` (
+CREATE TABLE `oboima_auth_assignment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `itemname` varchar(64) NOT NULL,
   `userid` varchar(64) NOT NULL,
   `bizrule` text,
   `data` text,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `itemname` (`itemname`,`userid`),
-  CONSTRAINT `AuthAssignment_ibfk_1` FOREIGN KEY (`itemname`) REFERENCES `argilla_auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
+  UNIQUE KEY `itemname` (`itemname`,`userid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_auth_item`
+-- Table structure for table `oboima_auth_item`
 --
 
-DROP TABLE IF EXISTS `argilla_auth_item`;
+DROP TABLE IF EXISTS `oboima_auth_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_auth_item` (
+CREATE TABLE `oboima_auth_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -121,30 +119,28 @@ CREATE TABLE `argilla_auth_item` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_auth_item_child`
+-- Table structure for table `oboima_auth_item_child`
 --
 
-DROP TABLE IF EXISTS `argilla_auth_item_child`;
+DROP TABLE IF EXISTS `oboima_auth_item_child`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_auth_item_child` (
+CREATE TABLE `oboima_auth_item_child` (
   `parent` varchar(64) NOT NULL,
   `child` varchar(64) NOT NULL,
   PRIMARY KEY (`parent`,`child`),
-  KEY `child` (`child`),
-  CONSTRAINT `AuthItemChild_ibfk_1` FOREIGN KEY (`parent`) REFERENCES `argilla_auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `AuthItemChild_ibfk_2` FOREIGN KEY (`child`) REFERENCES `argilla_auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `child` (`child`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_auth_user`
+-- Table structure for table `oboima_auth_user`
 --
 
-DROP TABLE IF EXISTS `argilla_auth_user`;
+DROP TABLE IF EXISTS `oboima_auth_user`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_auth_user` (
+CREATE TABLE `oboima_auth_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(128) NOT NULL,
   `password` varchar(32) NOT NULL,
@@ -154,13 +150,13 @@ CREATE TABLE `argilla_auth_user` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_banner`
+-- Table structure for table `oboima_banner`
 --
 
-DROP TABLE IF EXISTS `argilla_banner`;
+DROP TABLE IF EXISTS `oboima_banner`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_banner` (
+CREATE TABLE `oboima_banner` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL DEFAULT '10',
   `location` varchar(255) NOT NULL,
@@ -184,13 +180,13 @@ CREATE TABLE `argilla_banner` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_banner_period`
+-- Table structure for table `oboima_banner_period`
 --
 
-DROP TABLE IF EXISTS `argilla_banner_period`;
+DROP TABLE IF EXISTS `oboima_banner_period`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_banner_period` (
+CREATE TABLE `oboima_banner_period` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `banner_id` int(11) NOT NULL,
   `position` int(11) NOT NULL DEFAULT '10',
@@ -199,19 +195,172 @@ CREATE TABLE `argilla_banner_period` (
   `date_to` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `postition` (`position`),
-  KEY `banner_id` (`banner_id`),
-  CONSTRAINT `argilla_banner_period_ibfk_1` FOREIGN KEY (`banner_id`) REFERENCES `argilla_banner` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `banner_id` (`banner_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_cackle_comment`
+-- Table structure for table `oboima_blog_author`
 --
 
-DROP TABLE IF EXISTS `argilla_cackle_comment`;
+DROP TABLE IF EXISTS `oboima_blog_author`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_cackle_comment` (
+CREATE TABLE `oboima_blog_author` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `url` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `notice` varchar(255) DEFAULT NULL,
+  `img` varchar(255) DEFAULT NULL,
+  `department` text,
+  `position` int(11) DEFAULT '500',
+  `visible` smallint(6) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_blog_author_url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_blog_post`
+--
+
+DROP TABLE IF EXISTS `oboima_blog_post`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_blog_post` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `section_id` int(11) NOT NULL DEFAULT '1',
+  `position` int(11) NOT NULL DEFAULT '500',
+  `url` varchar(255) NOT NULL,
+  `visible` smallint(6) NOT NULL,
+  `main` smallint(6) NOT NULL DEFAULT '0',
+  `date` date DEFAULT NULL,
+  `author_id` int(11) NOT NULL DEFAULT '0',
+  `redactor_id` int(11) NOT NULL DEFAULT '0',
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `subcaption` varchar(255) NOT NULL DEFAULT '',
+  `notice` text NOT NULL,
+  `content` text NOT NULL,
+  `img` varchar(255) NOT NULL,
+  `views` int(11) NOT NULL DEFAULT '0',
+  `time_read` varchar(255) NOT NULL DEFAULT '',
+  `meta_title` text,
+  `meta_description` text,
+  PRIMARY KEY (`id`),
+  KEY `fk_blog_section` (`section_id`),
+  CONSTRAINT `fk_blog_section` FOREIGN KEY (`section_id`) REFERENCES `oboima_blog_section` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_blog_post_img`
+--
+
+DROP TABLE IF EXISTS `oboima_blog_post_img`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_blog_post_img` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `parent` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `notice` varchar(255) NOT NULL,
+  `type` varchar(255) NOT NULL DEFAULT 'main',
+  `position` int(11) NOT NULL DEFAULT '500',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_blog_section`
+--
+
+DROP TABLE IF EXISTS `oboima_blog_section`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_blog_section` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `position` int(11) DEFAULT '500',
+  `url` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `notice` text NOT NULL,
+  `img` text NOT NULL,
+  `visible` smallint(6) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_blog_section_url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_blog_section_img`
+--
+
+DROP TABLE IF EXISTS `oboima_blog_section_img`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_blog_section_img` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `parent` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `notice` varchar(255) NOT NULL,
+  `type` varchar(255) NOT NULL DEFAULT 'main',
+  `position` int(11) NOT NULL DEFAULT '500',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_blog_subscriber`
+--
+
+DROP TABLE IF EXISTS `oboima_blog_subscriber`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_blog_subscriber` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `email` varchar(255) NOT NULL,
+  `confimation_key` varchar(32) NOT NULL,
+  `active` int(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_blog_subscribers_email` (`email`),
+  KEY `idx_blog_subscribers_active` (`active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_cache_dependency`
+--
+
+DROP TABLE IF EXISTS `oboima_cache_dependency`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_cache_dependency` (
+  `id` varchar(255) NOT NULL,
+  `last_modify` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_cache_url`
+--
+
+DROP TABLE IF EXISTS `oboima_cache_url`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_cache_url` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `url` varchar(255) NOT NULL COMMENT 'Url',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_cackle_comment`
+--
+
+DROP TABLE IF EXISTS `oboima_cackle_comment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_cackle_comment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `channel` text NOT NULL,
   `url` varchar(255) NOT NULL DEFAULT '',
@@ -229,13 +378,13 @@ CREATE TABLE `argilla_cackle_comment` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_cackle_review`
+-- Table structure for table `oboima_cackle_review`
 --
 
-DROP TABLE IF EXISTS `argilla_cackle_review`;
+DROP TABLE IF EXISTS `oboima_cackle_review`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_cackle_review` (
+CREATE TABLE `oboima_cackle_review` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `channel` varchar(255) NOT NULL DEFAULT '',
   `url` varchar(255) NOT NULL DEFAULT '',
@@ -258,13 +407,13 @@ CREATE TABLE `argilla_cackle_review` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_callback`
+-- Table structure for table `oboima_callback`
 --
 
-DROP TABLE IF EXISTS `argilla_callback`;
+DROP TABLE IF EXISTS `oboima_callback`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_callback` (
+CREATE TABLE `oboima_callback` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `phone` varchar(255) NOT NULL,
@@ -272,41 +421,67 @@ CREATE TABLE `argilla_callback` (
   `content` text NOT NULL,
   `result` text NOT NULL,
   `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `retail_crm_url` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_contact`
+-- Table structure for table `oboima_command`
 --
 
-DROP TABLE IF EXISTS `argilla_contact`;
+DROP TABLE IF EXISTS `oboima_command`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_contact` (
+CREATE TABLE `oboima_command` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `handler` varchar(255) NOT NULL,
+  `status` smallint(6) NOT NULL DEFAULT '1',
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated` datetime NOT NULL,
+  `log` text,
+  `params` text,
+  `used_memory` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_contact`
+--
+
+DROP TABLE IF EXISTS `oboima_contact`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_contact` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `parent` int(10) unsigned NOT NULL,
   `position` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `sysname` varchar(255) NOT NULL,
   `url` varchar(127) NOT NULL,
   `address` text,
+  `coordinates` varchar(256) NOT NULL,
+  `work_time` varchar(512) NOT NULL,
   `notice` text,
   `img` varchar(512) NOT NULL,
   `img_big` varchar(512) NOT NULL,
   `map` text,
+  `mobile_map` text NOT NULL,
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_contact_field`
+-- Table structure for table `oboima_contact_field`
 --
 
-DROP TABLE IF EXISTS `argilla_contact_field`;
+DROP TABLE IF EXISTS `oboima_contact_field`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_contact_field` (
+CREATE TABLE `oboima_contact_field` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `group_id` int(11) NOT NULL,
   `value` varchar(511) NOT NULL,
@@ -314,19 +489,18 @@ CREATE TABLE `argilla_contact_field` (
   `position` int(1) NOT NULL DEFAULT '10',
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
-  KEY `fk_argilla_contact_field_gid` (`group_id`),
-  CONSTRAINT `fk_argilla_contact_field_gid` FOREIGN KEY (`group_id`) REFERENCES `argilla_contact_group` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  KEY `fk_oboima_contact_field_gid` (`group_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_contact_group`
+-- Table structure for table `oboima_contact_group`
 --
 
-DROP TABLE IF EXISTS `argilla_contact_group`;
+DROP TABLE IF EXISTS `oboima_contact_group`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_contact_group` (
+CREATE TABLE `oboima_contact_group` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `sysname` varchar(63) NOT NULL,
   `contact_id` int(11) NOT NULL,
@@ -334,20 +508,19 @@ CREATE TABLE `argilla_contact_group` (
   `position` int(11) NOT NULL DEFAULT '10',
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
-  KEY `fk_argilla_contact_group_cid` (`contact_id`),
-  KEY `sysname` (`sysname`),
-  CONSTRAINT `fk_argilla_contact_group_cid` FOREIGN KEY (`contact_id`) REFERENCES `argilla_contact` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  KEY `fk_oboima_contact_group_cid` (`contact_id`),
+  KEY `sysname` (`sysname`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Группы полей контактов';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_contact_image`
+-- Table structure for table `oboima_contact_image`
 --
 
-DROP TABLE IF EXISTS `argilla_contact_image`;
+DROP TABLE IF EXISTS `oboima_contact_image`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_contact_image` (
+CREATE TABLE `oboima_contact_image` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -361,13 +534,13 @@ CREATE TABLE `argilla_contact_image` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_contact_textblock`
+-- Table structure for table `oboima_contact_textblock`
 --
 
-DROP TABLE IF EXISTS `argilla_contact_textblock`;
+DROP TABLE IF EXISTS `oboima_contact_textblock`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_contact_textblock` (
+CREATE TABLE `oboima_contact_textblock` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `contact_id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -376,38 +549,72 @@ CREATE TABLE `argilla_contact_textblock` (
   `position` int(11) DEFAULT NULL,
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
-  KEY `fk_argilla_contact_textblock_1` (`contact_id`),
-  CONSTRAINT `fk_argilla_contact_textblock_1` FOREIGN KEY (`contact_id`) REFERENCES `argilla_contact` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `fk_oboima_contact_textblock_1` (`contact_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_faceted_parameter`
+-- Table structure for table `oboima_faceted_group`
 --
 
-DROP TABLE IF EXISTS `argilla_faceted_parameter`;
+DROP TABLE IF EXISTS `oboima_faceted_group`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_faceted_parameter` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `parameter` varchar(255) NOT NULL,
+CREATE TABLE `oboima_faceted_group` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL COMMENT 'Название',
+  `group` varchar(255) NOT NULL COMMENT 'Группа',
+  `visible` tinyint(1) NOT NULL COMMENT 'Вид',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_faceted_search`
+-- Table structure for table `oboima_faceted_parameter`
 --
 
-DROP TABLE IF EXISTS `argilla_faceted_search`;
+DROP TABLE IF EXISTS `oboima_faceted_parameter`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_faceted_search` (
+CREATE TABLE `oboima_faceted_parameter` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `position` int(11) NOT NULL,
+  `parent` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `parameter` varchar(255) NOT NULL,
+  `alias` varchar(255) DEFAULT NULL,
+  `field_type` varchar(10) NOT NULL,
+  `data_type` varchar(10) NOT NULL DEFAULT 'integer',
+  `filter_type` varchar(10) NOT NULL DEFAULT 'radio',
+  `filter_data` text NOT NULL,
+  `show_popular` tinyint(1) NOT NULL,
+  `hidden` tinyint(1) NOT NULL,
+  `visible` tinyint(1) NOT NULL DEFAULT '1',
+  `eval_code` varchar(512) NOT NULL,
+  `use_custom_items` tinyint(4) NOT NULL DEFAULT '0',
+  `default_value` varchar(10) NOT NULL,
+  `show_one` tinyint(1) NOT NULL,
+  `notice` text NOT NULL,
+  `slider_step` int(11) NOT NULL DEFAULT '1',
+  `slider_border_range` int(11) NOT NULL,
+  `empty_missing` tinyint(1) NOT NULL,
+  `sorting_type` tinyint(1) NOT NULL,
+  `groups_json` text NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_faceted_search`
+--
+
+DROP TABLE IF EXISTS `oboima_faceted_search`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_faceted_search` (
   `product_id` int(10) unsigned NOT NULL,
   `param_id` varchar(50) NOT NULL,
   `value` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`id`),
   UNIQUE KEY `unique` (`product_id`,`param_id`,`value`),
   KEY `product_id` (`product_id`),
   KEY `product_param` (`product_id`,`param_id`)
@@ -415,13 +622,30 @@ CREATE TABLE `argilla_faceted_search` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_filter`
+-- Table structure for table `oboima_faceted_variant`
 --
 
-DROP TABLE IF EXISTS `argilla_filter`;
+DROP TABLE IF EXISTS `oboima_faceted_variant`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_filter` (
+CREATE TABLE `oboima_faceted_variant` (
+  `parameter` varchar(255) NOT NULL,
+  `variant` varchar(255) NOT NULL,
+  `alias` varchar(255) DEFAULT NULL,
+  `position` int(11) NOT NULL,
+  PRIMARY KEY (`parameter`,`variant`),
+  UNIQUE KEY `parameter` (`parameter`,`alias`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_filter`
+--
+
+DROP TABLE IF EXISTS `oboima_filter`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_filter` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `description` varchar(255) NOT NULL,
   `source` varchar(255) NOT NULL,
@@ -434,13 +658,38 @@ CREATE TABLE `argilla_filter` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_fulltext_search`
+-- Table structure for table `oboima_form_partner`
 --
 
-DROP TABLE IF EXISTS `argilla_fulltext_search`;
+DROP TABLE IF EXISTS `oboima_form_partner`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_fulltext_search` (
+CREATE TABLE `oboima_form_partner` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `orgname` varchar(255) NOT NULL DEFAULT '',
+  `domain` text NOT NULL,
+  `business` text NOT NULL,
+  `region` varchar(255) NOT NULL DEFAULT '',
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `office_position` varchar(255) NOT NULL DEFAULT '',
+  `phone` varchar(255) NOT NULL DEFAULT '',
+  `email` varchar(255) NOT NULL DEFAULT '',
+  `comment` text NOT NULL,
+  `visible` smallint(6) NOT NULL DEFAULT '1',
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_fulltext_search`
+--
+
+DROP TABLE IF EXISTS `oboima_fulltext_search`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_fulltext_search` (
   `id` bigint(10) unsigned NOT NULL AUTO_INCREMENT,
   `product_id` bigint(20) unsigned NOT NULL,
   `name` text NOT NULL,
@@ -451,13 +700,13 @@ CREATE TABLE `argilla_fulltext_search` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_gallery`
+-- Table structure for table `oboima_gallery`
 --
 
-DROP TABLE IF EXISTS `argilla_gallery`;
+DROP TABLE IF EXISTS `oboima_gallery`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_gallery` (
+CREATE TABLE `oboima_gallery` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
@@ -468,13 +717,13 @@ CREATE TABLE `argilla_gallery` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_gallery_image`
+-- Table structure for table `oboima_gallery_image`
 --
 
-DROP TABLE IF EXISTS `argilla_gallery_image`;
+DROP TABLE IF EXISTS `oboima_gallery_image`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_gallery_image` (
+CREATE TABLE `oboima_gallery_image` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `parent` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -483,19 +732,18 @@ CREATE TABLE `argilla_gallery_image` (
   `notice` varchar(255) NOT NULL,
   `position` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `fk_gallery_image_1` (`parent`),
-  CONSTRAINT `fk_gallery_image_1` FOREIGN KEY (`parent`) REFERENCES `argilla_gallery` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  KEY `fk_gallery_image_1` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_geoip`
+-- Table structure for table `oboima_geoip`
 --
 
-DROP TABLE IF EXISTS `argilla_geoip`;
+DROP TABLE IF EXISTS `oboima_geoip`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_geoip` (
+CREATE TABLE `oboima_geoip` (
   `id` int(11) NOT NULL,
   `country_id` varchar(255) NOT NULL,
   `federal_district_id` varchar(255) NOT NULL,
@@ -507,13 +755,13 @@ CREATE TABLE `argilla_geoip` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_geoip_city`
+-- Table structure for table `oboima_geoip_city`
 --
 
-DROP TABLE IF EXISTS `argilla_geoip_city`;
+DROP TABLE IF EXISTS `oboima_geoip_city`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_geoip_city` (
+CREATE TABLE `oboima_geoip_city` (
   `id` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
@@ -521,13 +769,13 @@ CREATE TABLE `argilla_geoip_city` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_geoip_country`
+-- Table structure for table `oboima_geoip_country`
 --
 
-DROP TABLE IF EXISTS `argilla_geoip_country`;
+DROP TABLE IF EXISTS `oboima_geoip_country`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_geoip_country` (
+CREATE TABLE `oboima_geoip_country` (
   `id` varchar(2) NOT NULL,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
@@ -535,13 +783,13 @@ CREATE TABLE `argilla_geoip_country` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_geoip_federal_district`
+-- Table structure for table `oboima_geoip_federal_district`
 --
 
-DROP TABLE IF EXISTS `argilla_geoip_federal_district`;
+DROP TABLE IF EXISTS `oboima_geoip_federal_district`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_geoip_federal_district` (
+CREATE TABLE `oboima_geoip_federal_district` (
   `id` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
@@ -549,13 +797,13 @@ CREATE TABLE `argilla_geoip_federal_district` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_geoip_region`
+-- Table structure for table `oboima_geoip_region`
 --
 
-DROP TABLE IF EXISTS `argilla_geoip_region`;
+DROP TABLE IF EXISTS `oboima_geoip_region`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_geoip_region` (
+CREATE TABLE `oboima_geoip_region` (
   `id` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
@@ -563,13 +811,13 @@ CREATE TABLE `argilla_geoip_region` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_hint`
+-- Table structure for table `oboima_hint`
 --
 
-DROP TABLE IF EXISTS `argilla_hint`;
+DROP TABLE IF EXISTS `oboima_hint`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_hint` (
+CREATE TABLE `oboima_hint` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `model` varchar(255) NOT NULL,
   `attribute` varchar(255) NOT NULL,
@@ -581,13 +829,13 @@ CREATE TABLE `argilla_hint` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_info`
+-- Table structure for table `oboima_info`
 --
 
-DROP TABLE IF EXISTS `argilla_info`;
+DROP TABLE IF EXISTS `oboima_info`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_info` (
+CREATE TABLE `oboima_info` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `lft` int(10) unsigned NOT NULL,
   `rgt` int(10) unsigned NOT NULL,
@@ -616,13 +864,13 @@ CREATE TABLE `argilla_info` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_info_files`
+-- Table structure for table `oboima_info_files`
 --
 
-DROP TABLE IF EXISTS `argilla_info_files`;
+DROP TABLE IF EXISTS `oboima_info_files`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_info_files` (
+CREATE TABLE `oboima_info_files` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -636,13 +884,13 @@ CREATE TABLE `argilla_info_files` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_menu`
+-- Table structure for table `oboima_menu`
 --
 
-DROP TABLE IF EXISTS `argilla_menu`;
+DROP TABLE IF EXISTS `oboima_menu`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_menu` (
+CREATE TABLE `oboima_menu` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `sysname` varchar(255) NOT NULL,
@@ -653,13 +901,13 @@ CREATE TABLE `argilla_menu` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_menu_custom_item`
+-- Table structure for table `oboima_menu_custom_item`
 --
 
-DROP TABLE IF EXISTS `argilla_menu_custom_item`;
+DROP TABLE IF EXISTS `oboima_menu_custom_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_menu_custom_item` (
+CREATE TABLE `oboima_menu_custom_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `url` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -670,50 +918,51 @@ CREATE TABLE `argilla_menu_custom_item` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_menu_custom_item_data`
+-- Table structure for table `oboima_menu_custom_item_data`
 --
 
-DROP TABLE IF EXISTS `argilla_menu_custom_item_data`;
+DROP TABLE IF EXISTS `oboima_menu_custom_item_data`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_menu_custom_item_data` (
+CREATE TABLE `oboima_menu_custom_item_data` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `parent` int(11) NOT NULL,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `value` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`),
-  KEY `fk_argilla_menu_custom_item_data_1` (`parent`),
-  CONSTRAINT `fk_argilla_menu_custom_item_data_1` FOREIGN KEY (`parent`) REFERENCES `argilla_menu_custom_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `fk_oboima_menu_custom_item_data_1` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_menu_item`
+-- Table structure for table `oboima_menu_item`
 --
 
-DROP TABLE IF EXISTS `argilla_menu_item`;
+DROP TABLE IF EXISTS `oboima_menu_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_menu_item` (
+CREATE TABLE `oboima_menu_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `menu_id` int(11) NOT NULL,
   `item_id` int(11) DEFAULT NULL,
   `type` varchar(255) NOT NULL,
   `frontend_model` varchar(255) NOT NULL,
   `position` int(11) NOT NULL DEFAULT '10',
+  `img` varchar(255) NOT NULL,
+  `css_class` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_migration`
+-- Table structure for table `oboima_migration`
 --
 
-DROP TABLE IF EXISTS `argilla_migration`;
+DROP TABLE IF EXISTS `oboima_migration`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_migration` (
+CREATE TABLE `oboima_migration` (
   `version` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `apply_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`version`)
@@ -721,13 +970,13 @@ CREATE TABLE `argilla_migration` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_news`
+-- Table structure for table `oboima_news`
 --
 
-DROP TABLE IF EXISTS `argilla_news`;
+DROP TABLE IF EXISTS `oboima_news`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_news` (
+CREATE TABLE `oboima_news` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `section_id` int(10) unsigned NOT NULL DEFAULT '1',
   `position` int(11) DEFAULT '0',
@@ -737,23 +986,23 @@ CREATE TABLE `argilla_news` (
   `date` date DEFAULT NULL,
   `notice` text,
   `name` text,
+  `subcaption` varchar(1024) NOT NULL,
   `content` text,
   `img` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `url` (`url`),
-  KEY `section_id` (`section_id`),
-  CONSTRAINT `argilla_news_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `argilla_news_section` (`id`) ON UPDATE CASCADE
+  KEY `section_id` (`section_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_news_img`
+-- Table structure for table `oboima_news_img`
 --
 
-DROP TABLE IF EXISTS `argilla_news_img`;
+DROP TABLE IF EXISTS `oboima_news_img`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_news_img` (
+CREATE TABLE `oboima_news_img` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -766,13 +1015,13 @@ CREATE TABLE `argilla_news_img` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_news_section`
+-- Table structure for table `oboima_news_section`
 --
 
-DROP TABLE IF EXISTS `argilla_news_section`;
+DROP TABLE IF EXISTS `oboima_news_section`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_news_section` (
+CREATE TABLE `oboima_news_section` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) DEFAULT '0',
   `url` varchar(255) NOT NULL,
@@ -785,13 +1034,13 @@ CREATE TABLE `argilla_news_section` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_notification`
+-- Table structure for table `oboima_notification`
 --
 
-DROP TABLE IF EXISTS `argilla_notification`;
+DROP TABLE IF EXISTS `oboima_notification`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_notification` (
+CREATE TABLE `oboima_notification` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `index` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -806,13 +1055,13 @@ CREATE TABLE `argilla_notification` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order`
+-- Table structure for table `oboima_order`
 --
 
-DROP TABLE IF EXISTS `argilla_order`;
+DROP TABLE IF EXISTS `oboima_order`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order` (
+CREATE TABLE `oboima_order` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `external_id` varchar(255) NOT NULL,
   `user_id` int(10) unsigned DEFAULT NULL,
@@ -828,25 +1077,26 @@ CREATE TABLE `argilla_order` (
   `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `status_id` int(10) unsigned NOT NULL DEFAULT '7',
   `order_comment` varchar(255) NOT NULL,
+  `retail_crm_url` varchar(255) NOT NULL,
   `deleted` tinyint(1) NOT NULL,
   `date_export` varchar(255) NOT NULL,
   `status_export` varchar(255) NOT NULL DEFAULT 'waiting',
   `status_for_user` varchar(255) NOT NULL,
+  `custom_fields` mediumtext NOT NULL COMMENT 'Json',
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
-  KEY `idx_order_marketId` (`external_id`),
-  CONSTRAINT `user_id` FOREIGN KEY (`user_id`) REFERENCES `argilla_user` (`id`) ON UPDATE CASCADE
+  KEY `idx_order_marketId` (`external_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_delivery`
+-- Table structure for table `oboima_order_delivery`
 --
 
-DROP TABLE IF EXISTS `argilla_order_delivery`;
+DROP TABLE IF EXISTS `oboima_order_delivery`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_delivery` (
+CREATE TABLE `oboima_order_delivery` (
   `order_id` int(10) unsigned NOT NULL,
   `delivery_type_id` int(10) unsigned NOT NULL,
   `delivery_price` decimal(10,2) NOT NULL,
@@ -854,19 +1104,18 @@ CREATE TABLE `argilla_order_delivery` (
   `distance` int(11) NOT NULL,
   `free_delivery` tinyint(1) NOT NULL,
   PRIMARY KEY (`order_id`),
-  KEY `delivery_type_id` (`delivery_type_id`),
-  CONSTRAINT `argilla_order_delivery_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `argilla_order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `delivery_type_id` (`delivery_type_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_delivery_type`
+-- Table structure for table `oboima_order_delivery_type`
 --
 
-DROP TABLE IF EXISTS `argilla_order_delivery_type`;
+DROP TABLE IF EXISTS `oboima_order_delivery_type`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_delivery_type` (
+CREATE TABLE `oboima_order_delivery_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -883,13 +1132,13 @@ CREATE TABLE `argilla_order_delivery_type` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_delivery_type_item`
+-- Table structure for table `oboima_order_delivery_type_item`
 --
 
-DROP TABLE IF EXISTS `argilla_order_delivery_type_item`;
+DROP TABLE IF EXISTS `oboima_order_delivery_type_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_delivery_type_item` (
+CREATE TABLE `oboima_order_delivery_type_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_delivery_type_id` int(10) unsigned NOT NULL,
   `name` varchar(255) CHARACTER SET koi8r NOT NULL,
@@ -903,13 +1152,13 @@ CREATE TABLE `argilla_order_delivery_type_item` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_payment`
+-- Table structure for table `oboima_order_payment`
 --
 
-DROP TABLE IF EXISTS `argilla_order_payment`;
+DROP TABLE IF EXISTS `oboima_order_payment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_payment` (
+CREATE TABLE `oboima_order_payment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `payment_type_id` int(10) unsigned DEFAULT NULL,
@@ -920,19 +1169,18 @@ CREATE TABLE `argilla_order_payment` (
   `captured_status` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `order_id` (`order_id`),
-  KEY `payment_type_id` (`payment_type_id`),
-  CONSTRAINT `argilla_order_payment_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `argilla_order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `payment_type_id` (`payment_type_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_payment_type`
+-- Table structure for table `oboima_order_payment_type`
 --
 
-DROP TABLE IF EXISTS `argilla_order_payment_type`;
+DROP TABLE IF EXISTS `oboima_order_payment_type`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_payment_type` (
+CREATE TABLE `oboima_order_payment_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `parent_id` int(10) unsigned NOT NULL,
   `name` varchar(128) NOT NULL,
@@ -949,13 +1197,13 @@ CREATE TABLE `argilla_order_payment_type` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_payment_type_item`
+-- Table structure for table `oboima_order_payment_type_item`
 --
 
-DROP TABLE IF EXISTS `argilla_order_payment_type_item`;
+DROP TABLE IF EXISTS `oboima_order_payment_type_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_payment_type_item` (
+CREATE TABLE `oboima_order_payment_type_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_payment_type_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -964,13 +1212,13 @@ CREATE TABLE `argilla_order_payment_type_item` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_product`
+-- Table structure for table `oboima_order_product`
 --
 
-DROP TABLE IF EXISTS `argilla_order_product`;
+DROP TABLE IF EXISTS `oboima_order_product`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_product` (
+CREATE TABLE `oboima_order_product` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `name` varchar(512) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -979,19 +1227,18 @@ CREATE TABLE `argilla_order_product` (
   `discount` decimal(10,2) NOT NULL,
   `sum` decimal(10,2) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `order` (`order_id`),
-  CONSTRAINT `argilla_order_product_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `argilla_order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `order` (`order_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_product_history`
+-- Table structure for table `oboima_order_product_history`
 --
 
-DROP TABLE IF EXISTS `argilla_order_product_history`;
+DROP TABLE IF EXISTS `oboima_order_product_history`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_product_history` (
+CREATE TABLE `oboima_order_product_history` (
   `order_product_id` int(10) unsigned NOT NULL,
   `id` int(10) unsigned NOT NULL,
   `type` varchar(50) NOT NULL,
@@ -1001,19 +1248,18 @@ CREATE TABLE `argilla_order_product_history` (
   `external_id` varchar(255) NOT NULL,
   `paritition_id` int(10) unsigned NOT NULL,
   UNIQUE KEY `order_product_id` (`order_product_id`),
-  KEY `product_id` (`id`),
-  CONSTRAINT `id` FOREIGN KEY (`order_product_id`) REFERENCES `argilla_order_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `product_id` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_product_item`
+-- Table structure for table `oboima_order_product_item`
 --
 
-DROP TABLE IF EXISTS `argilla_order_product_item`;
+DROP TABLE IF EXISTS `oboima_order_product_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_product_item` (
+CREATE TABLE `oboima_order_product_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_product_id` int(10) unsigned NOT NULL,
   `type` varchar(255) NOT NULL,
@@ -1028,13 +1274,13 @@ CREATE TABLE `argilla_order_product_item` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_promo_code`
+-- Table structure for table `oboima_order_promo_code`
 --
 
-DROP TABLE IF EXISTS `argilla_order_promo_code`;
+DROP TABLE IF EXISTS `oboima_order_promo_code`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_promo_code` (
+CREATE TABLE `oboima_order_promo_code` (
   `order_id` int(11) NOT NULL,
   `promo_code` varchar(255) NOT NULL,
   KEY `order_id` (`order_id`)
@@ -1042,13 +1288,13 @@ CREATE TABLE `argilla_order_promo_code` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_status`
+-- Table structure for table `oboima_order_status`
 --
 
-DROP TABLE IF EXISTS `argilla_order_status`;
+DROP TABLE IF EXISTS `oboima_order_status`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_status` (
+CREATE TABLE `oboima_order_status` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -1059,13 +1305,13 @@ CREATE TABLE `argilla_order_status` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_order_status_history`
+-- Table structure for table `oboima_order_status_history`
 --
 
-DROP TABLE IF EXISTS `argilla_order_status_history`;
+DROP TABLE IF EXISTS `oboima_order_status_history`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_order_status_history` (
+CREATE TABLE `oboima_order_status_history` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `user_id` int(10) unsigned NOT NULL,
@@ -1078,13 +1324,13 @@ CREATE TABLE `argilla_order_status_history` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_platron_payment_type`
+-- Table structure for table `oboima_platron_payment_type`
 --
 
-DROP TABLE IF EXISTS `argilla_platron_payment_type`;
+DROP TABLE IF EXISTS `oboima_platron_payment_type`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_platron_payment_type` (
+CREATE TABLE `oboima_platron_payment_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `key` varchar(50) NOT NULL,
   `name` varchar(128) NOT NULL,
@@ -1097,31 +1343,38 @@ CREATE TABLE `argilla_platron_payment_type` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product`
+-- Table structure for table `oboima_product`
 --
 
-DROP TABLE IF EXISTS `argilla_product`;
+DROP TABLE IF EXISTS `oboima_product`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product` (
+CREATE TABLE `oboima_product` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `parent` int(11) DEFAULT NULL,
   `position` int(11) DEFAULT '0',
   `url` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
+  `alt_name` varchar(255) NOT NULL,
+  `model` varchar(255) NOT NULL,
   `articul` varchar(255) NOT NULL,
   `price` decimal(10,2) NOT NULL,
   `currency_id` int(10) unsigned DEFAULT NULL,
   `price_old` decimal(10,2) NOT NULL,
+  `volume_id` int(10) unsigned NOT NULL,
+  `rating` decimal(2,1) NOT NULL,
+  `amount_marks` int(11) NOT NULL,
   `notice` text,
   `content` text,
+  `notice_brand` text NOT NULL,
   `visible` tinyint(1) NOT NULL,
   `spec` tinyint(1) NOT NULL,
   `novelty` tinyint(1) NOT NULL,
   `main` tinyint(1) NOT NULL,
   `discount` tinyint(1) NOT NULL,
   `dump` tinyint(1) NOT NULL,
+  `available_for_order` int(11) DEFAULT '0',
   `archive` tinyint(1) NOT NULL,
   `xml` tinyint(1) NOT NULL,
   `sale` tinyint(1) NOT NULL,
@@ -1129,24 +1382,38 @@ CREATE TABLE `argilla_product` (
   `unit` varchar(255) NOT NULL,
   `hit` tinyint(1) NOT NULL,
   `action` tinyint(1) NOT NULL,
+  `recommendable` tinyint(1) NOT NULL,
+  `quick_delivery` tinyint(1) NOT NULL,
+  `free_delivery` tinyint(1) NOT NULL,
+  `amount_main` int(11) NOT NULL,
+  `amount_other` int(11) NOT NULL,
+  `score_percent` int(11) NOT NULL,
+  `provider_info` text NOT NULL,
+  `set` tinyint(1) NOT NULL,
+  `set_discount_matrix` text NOT NULL,
+  `margin` int(11) NOT NULL DEFAULT '-1',
+  `index_notice` smallint(6) NOT NULL DEFAULT '0',
+  `bottles_box` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `currency_id` (`currency_id`),
   KEY `url` (`url`),
   KEY `sync_id` (`sync_id`),
   KEY `idx_product_visible` (`visible`),
   KEY `idx_product_dump` (`dump`),
-  CONSTRAINT `argilla_product_ibfk_1` FOREIGN KEY (`currency_id`) REFERENCES `argilla_product_currency` (`id`) ON UPDATE CASCADE
+  KEY `volume_id` (`volume_id`),
+  KEY `id` (`id`,`visible`,`dump`),
+  KEY `articul` (`articul`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_assignment`
+-- Table structure for table `oboima_product_assignment`
 --
 
-DROP TABLE IF EXISTS `argilla_product_assignment`;
+DROP TABLE IF EXISTS `oboima_product_assignment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_assignment` (
+CREATE TABLE `oboima_product_assignment` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `partition_id` int(10) unsigned NOT NULL,
   `product_id` int(10) unsigned NOT NULL,
@@ -1155,6 +1422,9 @@ CREATE TABLE `argilla_product_assignment` (
   `category_id` int(10) unsigned NOT NULL,
   `collection_id` int(10) unsigned NOT NULL,
   `year_id` int(10) unsigned NOT NULL,
+  `country_id` int(10) unsigned NOT NULL,
+  `region_id` int(10) unsigned NOT NULL,
+  `district_id` int(10) unsigned NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `product_id` (`product_id`),
@@ -1163,19 +1433,24 @@ CREATE TABLE `argilla_product_assignment` (
   KEY `collection_id` (`collection_id`),
   KEY `type_id` (`type_id`),
   KEY `visible` (`visible`),
-  KEY `common` (`section_id`,`category_id`,`collection_id`,`type_id`),
-  KEY `idx_product_assignment_partition_id` (`partition_id`)
+  KEY `idx_product_assignment_partition_id` (`partition_id`),
+  KEY `country_id` (`country_id`),
+  KEY `region_id` (`region_id`),
+  KEY `district_id` (`district_id`),
+  KEY `partition_id` (`partition_id`),
+  KEY `common` (`section_id`,`type_id`,`category_id`,`year_id`,`country_id`,`region_id`,`district_id`),
+  KEY `product_id_2` (`product_id`,`visible`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_assignment_content`
+-- Table structure for table `oboima_product_assignment_content`
 --
 
-DROP TABLE IF EXISTS `argilla_product_assignment_content`;
+DROP TABLE IF EXISTS `oboima_product_assignment_content`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_assignment_content` (
+CREATE TABLE `oboima_product_assignment_content` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `section_id` int(10) unsigned NOT NULL,
   `type_id` int(10) unsigned NOT NULL,
@@ -1194,13 +1469,13 @@ CREATE TABLE `argilla_product_assignment_content` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_category`
+-- Table structure for table `oboima_product_category`
 --
 
-DROP TABLE IF EXISTS `argilla_product_category`;
+DROP TABLE IF EXISTS `oboima_product_category`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_category` (
+CREATE TABLE `oboima_product_category` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT NULL,
@@ -1222,21 +1497,20 @@ CREATE TABLE `argilla_product_category` (
   `warranty` smallint(1) NOT NULL DEFAULT '0' COMMENT 'Гарантия производителя',
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `argilla_product_category_ibfk_1` (`group_id`),
+  KEY `oboima_product_category_ibfk_1` (`group_id`),
   KEY `sync_id` (`sync_id`),
-  KEY `url` (`url`),
-  CONSTRAINT `argilla_product_category_ibfk_1` FOREIGN KEY (`group_id`) REFERENCES `argilla_product_category` (`id`)
+  KEY `url` (`url`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_category_group`
+-- Table structure for table `oboima_product_category_group`
 --
 
-DROP TABLE IF EXISTS `argilla_product_category_group`;
+DROP TABLE IF EXISTS `oboima_product_category_group`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_category_group` (
+CREATE TABLE `oboima_product_category_group` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) DEFAULT NULL,
   `name` varchar(255) NOT NULL,
@@ -1246,22 +1520,20 @@ CREATE TABLE `argilla_product_category_group` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_collection`
+-- Table structure for table `oboima_product_collection`
 --
 
-DROP TABLE IF EXISTS `argilla_product_collection`;
+DROP TABLE IF EXISTS `oboima_product_collection`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_collection` (
+CREATE TABLE `oboima_product_collection` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
-  `bitrix_id` int(11) NOT NULL COMMENT 'ID который был в 1С-Битрикс',
   `position` int(11) DEFAULT NULL,
   `url` varchar(255) NOT NULL,
   `img` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL DEFAULT '',
   `notice` text,
-  `market_category` text NOT NULL COMMENT 'Категория в ЯМаркете',
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`),
@@ -1270,13 +1542,13 @@ CREATE TABLE `argilla_product_collection` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_common_association`
+-- Table structure for table `oboima_product_common_association`
 --
 
-DROP TABLE IF EXISTS `argilla_product_common_association`;
+DROP TABLE IF EXISTS `oboima_product_common_association`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_common_association` (
+CREATE TABLE `oboima_product_common_association` (
   `pk` int(10) unsigned NOT NULL,
   `tag` varchar(255) NOT NULL,
   `association_group` varchar(255) NOT NULL DEFAULT 'default',
@@ -1285,19 +1557,38 @@ CREATE TABLE `argilla_product_common_association` (
   KEY `tag` (`tag`),
   KEY `association_group` (`association_group`),
   KEY `tag_2` (`tag`,`association_group`),
-  KEY `pk_3` (`pk`,`association_group`),
-  CONSTRAINT `argilla_product_common_association_ibfk_1` FOREIGN KEY (`pk`) REFERENCES `argilla_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `pk_3` (`pk`,`association_group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_currency`
+-- Table structure for table `oboima_product_country`
 --
 
-DROP TABLE IF EXISTS `argilla_product_currency`;
+DROP TABLE IF EXISTS `oboima_product_country`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_currency` (
+CREATE TABLE `oboima_product_country` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `position` int(11) DEFAULT NULL,
+  `url` varchar(255) NOT NULL,
+  `img` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `notice` text,
+  `visible` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_product_currency`
+--
+
+DROP TABLE IF EXISTS `oboima_product_currency`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_product_currency` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1309,13 +1600,33 @@ CREATE TABLE `argilla_product_currency` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_dump`
+-- Table structure for table `oboima_product_district`
 --
 
-DROP TABLE IF EXISTS `argilla_product_dump`;
+DROP TABLE IF EXISTS `oboima_product_district`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_dump` (
+CREATE TABLE `oboima_product_district` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `position` int(11) DEFAULT NULL,
+  `url` varchar(255) NOT NULL,
+  `img` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `notice` text,
+  `visible` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_product_dump`
+--
+
+DROP TABLE IF EXISTS `oboima_product_dump`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_product_dump` (
   `id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,
@@ -1324,13 +1635,13 @@ CREATE TABLE `argilla_product_dump` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_feature`
+-- Table structure for table `oboima_product_feature`
 --
 
-DROP TABLE IF EXISTS `argilla_product_feature`;
+DROP TABLE IF EXISTS `oboima_product_feature`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_feature` (
+CREATE TABLE `oboima_product_feature` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(10) unsigned NOT NULL,
   `img` varchar(255) NOT NULL,
@@ -1342,13 +1653,13 @@ CREATE TABLE `argilla_product_feature` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_group`
+-- Table structure for table `oboima_product_group`
 --
 
-DROP TABLE IF EXISTS `argilla_product_group`;
+DROP TABLE IF EXISTS `oboima_product_group`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_group` (
+CREATE TABLE `oboima_product_group` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `partition_id` int(11) NOT NULL,
   `section_id` int(11) NOT NULL,
@@ -1360,13 +1671,13 @@ CREATE TABLE `argilla_product_group` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_img`
+-- Table structure for table `oboima_product_img`
 --
 
-DROP TABLE IF EXISTS `argilla_product_img`;
+DROP TABLE IF EXISTS `oboima_product_img`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_img` (
+CREATE TABLE `oboima_product_img` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -1379,13 +1690,13 @@ CREATE TABLE `argilla_product_img` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_offer`
+-- Table structure for table `oboima_product_offer`
 --
 
-DROP TABLE IF EXISTS `argilla_product_offer`;
+DROP TABLE IF EXISTS `oboima_product_offer`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_offer` (
+CREATE TABLE `oboima_product_offer` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `articul` varchar(255) NOT NULL,
@@ -1405,19 +1716,18 @@ CREATE TABLE `argilla_product_offer` (
   KEY `idx_product_offer_sync_id` (`sync_id`),
   KEY `idx_product_offer_product_id` (`product_id`),
   KEY `idx_product_offer_dump` (`dump`),
-  KEY `idx_product_offer_visible` (`visible`),
-  CONSTRAINT `argilla_product_offer_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `argilla_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `idx_product_offer_visible` (`visible`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_offer_param`
+-- Table structure for table `oboima_product_offer_param`
 --
 
-DROP TABLE IF EXISTS `argilla_product_offer_param`;
+DROP TABLE IF EXISTS `oboima_product_offer_param`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_offer_param` (
+CREATE TABLE `oboima_product_offer_param` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `param_id` int(10) unsigned NOT NULL DEFAULT '0',
   `offer_id` int(10) unsigned NOT NULL DEFAULT '0',
@@ -1427,25 +1737,18 @@ CREATE TABLE `argilla_product_offer_param` (
   UNIQUE KEY `value` (`param_id`,`offer_id`,`variant_id`),
   KEY `product_id` (`offer_id`),
   KEY `param_id` (`param_id`),
-  KEY `variant_id` (`variant_id`),
-  CONSTRAINT `argilla_product_offer_param_ibfk_7` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_1` FOREIGN KEY (`offer_id`) REFERENCES `argilla_product_offer` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_3` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_4` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_5` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_offer_param_ibfk_6` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `variant_id` (`variant_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_param`
+-- Table structure for table `oboima_product_param`
 --
 
-DROP TABLE IF EXISTS `argilla_product_param`;
+DROP TABLE IF EXISTS `oboima_product_param`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_param` (
+CREATE TABLE `oboima_product_param` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `param_id` int(10) unsigned NOT NULL DEFAULT '0',
   `product_id` int(10) unsigned NOT NULL DEFAULT '0',
@@ -1455,21 +1758,18 @@ CREATE TABLE `argilla_product_param` (
   UNIQUE KEY `value` (`param_id`,`product_id`,`variant_id`),
   KEY `product_id` (`product_id`),
   KEY `param_id` (`param_id`),
-  KEY `variant_id` (`variant_id`),
-  CONSTRAINT `argilla_product_param_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `argilla_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `argilla_product_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`),
-  CONSTRAINT `argilla_product_param_ibfk_3` FOREIGN KEY (`variant_id`) REFERENCES `argilla_product_param_variant` (`id`)
+  KEY `variant_id` (`variant_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_param_assignment`
+-- Table structure for table `oboima_product_param_assignment`
 --
 
-DROP TABLE IF EXISTS `argilla_product_param_assignment`;
+DROP TABLE IF EXISTS `oboima_product_param_assignment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_param_assignment` (
+CREATE TABLE `oboima_product_param_assignment` (
   `param_id` int(10) unsigned NOT NULL,
   `partition_id` int(10) unsigned NOT NULL,
   `section_id` int(10) unsigned NOT NULL,
@@ -1481,19 +1781,18 @@ CREATE TABLE `argilla_product_param_assignment` (
   KEY `section_id` (`section_id`),
   KEY `category_id` (`category_id`),
   KEY `year_id` (`collection_id`),
-  KEY `type_id` (`type_id`),
-  CONSTRAINT `argilla_product_param_assignment_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `type_id` (`type_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_param_name`
+-- Table structure for table `oboima_product_param_name`
 --
 
-DROP TABLE IF EXISTS `argilla_product_param_name`;
+DROP TABLE IF EXISTS `oboima_product_param_name`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_param_name` (
+CREATE TABLE `oboima_product_param_name` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `parent` int(10) unsigned DEFAULT NULL,
@@ -1508,24 +1807,26 @@ CREATE TABLE `argilla_product_param_name` (
   `product` tinyint(1) NOT NULL,
   `section` tinyint(1) NOT NULL,
   `section_list` tinyint(1) NOT NULL DEFAULT '0',
+  `system` tinyint(1) NOT NULL,
   `selection` tinyint(1) NOT NULL DEFAULT '0',
   `subgroup` varchar(50) NOT NULL,
   `show_popular` tinyint(4) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`),
   KEY `sync_id` (`sync_id`),
-  CONSTRAINT `argilla_product_param_name_ibfk_2` FOREIGN KEY (`parent`) REFERENCES `argilla_product_param_name` (`id`)
+  KEY `system` (`system`),
+  KEY `position` (`position`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_param_variant`
+-- Table structure for table `oboima_product_param_variant`
 --
 
-DROP TABLE IF EXISTS `argilla_product_param_variant`;
+DROP TABLE IF EXISTS `oboima_product_param_variant`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_param_variant` (
+CREATE TABLE `oboima_product_param_variant` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `param_id` int(10) unsigned NOT NULL,
@@ -1536,28 +1837,25 @@ CREATE TABLE `argilla_product_param_variant` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `value` (`param_id`,`name`(64)),
   KEY `param_id` (`param_id`),
-  KEY `sync_id` (`sync_id`),
-  CONSTRAINT `argilla_product_param_variants_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `argilla_product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `sync_id` (`sync_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_partition`
+-- Table structure for table `oboima_product_partition`
 --
 
-DROP TABLE IF EXISTS `argilla_product_partition`;
+DROP TABLE IF EXISTS `oboima_product_partition`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_partition` (
+CREATE TABLE `oboima_product_partition` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '0',
   `url` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
   `notice` text,
-  `text_delivery_card` text NOT NULL,
-  `text_delivery_list` text NOT NULL,
-  `features` text NOT NULL,
+  `content` mediumtext NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`)
@@ -1565,27 +1863,47 @@ CREATE TABLE `argilla_product_partition` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Temporary table structure for view `argilla_product_search_index`
+-- Table structure for table `oboima_product_region`
 --
 
-DROP TABLE IF EXISTS `argilla_product_search_index`;
-/*!50001 DROP VIEW IF EXISTS `argilla_product_search_index`*/;
+DROP TABLE IF EXISTS `oboima_product_region`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_product_region` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `position` int(11) DEFAULT NULL,
+  `url` varchar(255) NOT NULL,
+  `img` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL DEFAULT '',
+  `notice` text,
+  `visible` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `url` (`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Temporary table structure for view `oboima_product_search_index`
+--
+
+DROP TABLE IF EXISTS `oboima_product_search_index`;
+/*!50001 DROP VIEW IF EXISTS `oboima_product_search_index`*/;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8;
-/*!50001 CREATE TABLE `argilla_product_search_index` (
+/*!50001 CREATE TABLE `oboima_product_search_index` (
  `id` tinyint NOT NULL,
   `name` tinyint NOT NULL
 ) ENGINE=MyISAM */;
 SET character_set_client = @saved_cs_client;
 
 --
--- Table structure for table `argilla_product_section`
+-- Table structure for table `oboima_product_section`
 --
 
-DROP TABLE IF EXISTS `argilla_product_section`;
+DROP TABLE IF EXISTS `oboima_product_section`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_section` (
+CREATE TABLE `oboima_product_section` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -1593,6 +1911,7 @@ CREATE TABLE `argilla_product_section` (
   `name` varchar(255) NOT NULL,
   `img` varchar(255) NOT NULL,
   `notice` text,
+  `minimal_price` decimal(10,2) NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`),
@@ -1601,32 +1920,33 @@ CREATE TABLE `argilla_product_section` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_text`
+-- Table structure for table `oboima_product_text`
 --
 
-DROP TABLE IF EXISTS `argilla_product_text`;
+DROP TABLE IF EXISTS `oboima_product_text`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_text` (
+CREATE TABLE `oboima_product_text` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
   `url` varchar(255) DEFAULT NULL,
   `visible` tinyint(1) DEFAULT '0',
   `content` text,
   `content_upper` text,
+  `regular_expression` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `visible` (`visible`,`url`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_tree_assignment`
+-- Table structure for table `oboima_product_tree_assignment`
 --
 
-DROP TABLE IF EXISTS `argilla_product_tree_assignment`;
+DROP TABLE IF EXISTS `oboima_product_tree_assignment`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_tree_assignment` (
+CREATE TABLE `oboima_product_tree_assignment` (
   `src` varchar(50) NOT NULL,
   `src_id` int(10) unsigned NOT NULL,
   `dst` varchar(50) NOT NULL,
@@ -1636,13 +1956,13 @@ CREATE TABLE `argilla_product_tree_assignment` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_type`
+-- Table structure for table `oboima_product_type`
 --
 
-DROP TABLE IF EXISTS `argilla_product_type`;
+DROP TABLE IF EXISTS `oboima_product_type`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_type` (
+CREATE TABLE `oboima_product_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `bitrix_id` int(11) NOT NULL COMMENT 'ID который был в 1С-Битрикс',
@@ -1664,13 +1984,13 @@ CREATE TABLE `argilla_product_type` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_type_menu`
+-- Table structure for table `oboima_product_type_menu`
 --
 
-DROP TABLE IF EXISTS `argilla_product_type_menu`;
+DROP TABLE IF EXISTS `oboima_product_type_menu`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_type_menu` (
+CREATE TABLE `oboima_product_type_menu` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `type_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -1682,13 +2002,13 @@ CREATE TABLE `argilla_product_type_menu` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_unit`
+-- Table structure for table `oboima_product_unit`
 --
 
-DROP TABLE IF EXISTS `argilla_product_unit`;
+DROP TABLE IF EXISTS `oboima_product_unit`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_unit` (
+CREATE TABLE `oboima_product_unit` (
   `type_id` int(10) NOT NULL DEFAULT '0',
   `category` varchar(255) NOT NULL DEFAULT '',
   `unit` varchar(255) NOT NULL DEFAULT 'INT'
@@ -1696,13 +2016,13 @@ CREATE TABLE `argilla_product_unit` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_video`
+-- Table structure for table `oboima_product_video`
 --
 
-DROP TABLE IF EXISTS `argilla_product_video`;
+DROP TABLE IF EXISTS `oboima_product_video`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_video` (
+CREATE TABLE `oboima_product_video` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `position` varchar(10) NOT NULL DEFAULT '500',
@@ -1716,13 +2036,29 @@ CREATE TABLE `argilla_product_video` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_product_year`
+-- Table structure for table `oboima_product_volume`
 --
 
-DROP TABLE IF EXISTS `argilla_product_year`;
+DROP TABLE IF EXISTS `oboima_product_volume`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_product_year` (
+CREATE TABLE `oboima_product_volume` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `position` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `visible` tinyint(1) DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=koi8r;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_product_year`
+--
+
+DROP TABLE IF EXISTS `oboima_product_year`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_product_year` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -1736,13 +2072,13 @@ CREATE TABLE `argilla_product_year` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_promo_code`
+-- Table structure for table `oboima_promo_code`
 --
 
-DROP TABLE IF EXISTS `argilla_promo_code`;
+DROP TABLE IF EXISTS `oboima_promo_code`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_promo_code` (
+CREATE TABLE `oboima_promo_code` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `code` varchar(255) NOT NULL,
   `discount` decimal(5,2) NOT NULL,
@@ -1757,13 +2093,13 @@ CREATE TABLE `argilla_promo_code` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_promo_code_period`
+-- Table structure for table `oboima_promo_code_period`
 --
 
-DROP TABLE IF EXISTS `argilla_promo_code_period`;
+DROP TABLE IF EXISTS `oboima_promo_code_period`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_promo_code_period` (
+CREATE TABLE `oboima_promo_code_period` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `promo_code_id` int(11) NOT NULL,
   `position` int(11) NOT NULL DEFAULT '10',
@@ -1772,19 +2108,34 @@ CREATE TABLE `argilla_promo_code_period` (
   `date_to` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `postition` (`position`),
-  KEY `promo_code_id` (`promo_code_id`),
-  CONSTRAINT `argilla_promo_code_period_ibfk_1` FOREIGN KEY (`promo_code_id`) REFERENCES `argilla_promo_code` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `promo_code_id` (`promo_code_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_remainder`
+-- Table structure for table `oboima_rating`
 --
 
-DROP TABLE IF EXISTS `argilla_remainder`;
+DROP TABLE IF EXISTS `oboima_rating`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_remainder` (
+CREATE TABLE `oboima_rating` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `sysname` varchar(255) NOT NULL,
+  `notice` text NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_sysname` (`sysname`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_remainder`
+--
+
+DROP TABLE IF EXISTS `oboima_remainder`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_remainder` (
   `product_sync_id` varchar(255) NOT NULL,
   `offer_sync_id` varchar(255) NOT NULL,
   `warehouse_sync_id` varchar(255) NOT NULL,
@@ -1797,13 +2148,13 @@ CREATE TABLE `argilla_remainder` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_response`
+-- Table structure for table `oboima_response`
 --
 
-DROP TABLE IF EXISTS `argilla_response`;
+DROP TABLE IF EXISTS `oboima_response`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_response` (
+CREATE TABLE `oboima_response` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `product_id` int(10) unsigned DEFAULT NULL,
@@ -1812,20 +2163,52 @@ CREATE TABLE `argilla_response` (
   `content` text,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  KEY `product_id` (`product_id`),
-  CONSTRAINT `argilla_response_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `argilla_product` (`id`),
-  CONSTRAINT `argilla_response_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `argilla_product` (`id`)
+  KEY `product_id` (`product_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_canonical`
+-- Table structure for table `oboima_retailcrm_status`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_canonical`;
+DROP TABLE IF EXISTS `oboima_retailcrm_status`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_canonical` (
+CREATE TABLE `oboima_retailcrm_status` (
+  `code` varchar(255) NOT NULL,
+  `order_status_id` int(10) unsigned DEFAULT NULL,
+  PRIMARY KEY (`code`),
+  KEY `order_status_id` (`order_status_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_search`
+--
+
+DROP TABLE IF EXISTS `oboima_search`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_search` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `boost` float NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `parameter` varchar(255) NOT NULL,
+  `field_type` varchar(10) NOT NULL,
+  `data_type` varchar(10) NOT NULL DEFAULT 'string',
+  `visible` tinyint(1) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_seo_canonical`
+--
+
+DROP TABLE IF EXISTS `oboima_seo_canonical`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_seo_canonical` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `url_mask` varchar(255) NOT NULL,
   `regular_expression` tinyint(4) NOT NULL,
@@ -1837,13 +2220,13 @@ CREATE TABLE `argilla_seo_canonical` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_counters`
+-- Table structure for table `oboima_seo_counters`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_counters`;
+DROP TABLE IF EXISTS `oboima_seo_counters`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_counters` (
+CREATE TABLE `oboima_seo_counters` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `code` text CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -1854,13 +2237,29 @@ CREATE TABLE `argilla_seo_counters` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_link`
+-- Table structure for table `oboima_seo_header`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_link`;
+DROP TABLE IF EXISTS `oboima_seo_header`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_link` (
+CREATE TABLE `oboima_seo_header` (
+  `parameter` varchar(255) CHARACTER SET utf8 NOT NULL,
+  `value` varchar(255) CHARACTER SET utf8 NOT NULL,
+  `header` varchar(255) CHARACTER SET utf8 NOT NULL,
+  `template` varchar(512) CHARACTER SET utf8 NOT NULL,
+  PRIMARY KEY (`parameter`,`value`)
+) ENGINE=InnoDB DEFAULT CHARSET=koi8r;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_seo_link`
+--
+
+DROP TABLE IF EXISTS `oboima_seo_link`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_seo_link` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `section_id` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1873,19 +2272,18 @@ CREATE TABLE `argilla_seo_link` (
   `visible` int(1) unsigned NOT NULL DEFAULT '0',
   `position` int(11) DEFAULT '20',
   PRIMARY KEY (`id`),
-  KEY `links_section_id_links_section_id_idx` (`section_id`),
-  CONSTRAINT `links_section_id_links_section_id` FOREIGN KEY (`section_id`) REFERENCES `argilla_seo_link_section` (`id`) ON UPDATE CASCADE
+  KEY `links_section_id_links_section_id_idx` (`section_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_link_block`
+-- Table structure for table `oboima_seo_link_block`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_link_block`;
+DROP TABLE IF EXISTS `oboima_seo_link_block`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_link_block` (
+CREATE TABLE `oboima_seo_link_block` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `code` text CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -1898,13 +2296,13 @@ CREATE TABLE `argilla_seo_link_block` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_link_section`
+-- Table structure for table `oboima_seo_link_section`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_link_section`;
+DROP TABLE IF EXISTS `oboima_seo_link_section`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_link_section` (
+CREATE TABLE `oboima_seo_link_section` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
@@ -1915,13 +2313,13 @@ CREATE TABLE `argilla_seo_link_section` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_meta_mask`
+-- Table structure for table `oboima_seo_meta_mask`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_meta_mask`;
+DROP TABLE IF EXISTS `oboima_seo_meta_mask`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_meta_mask` (
+CREATE TABLE `oboima_seo_meta_mask` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `url_mask` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1937,13 +2335,13 @@ CREATE TABLE `argilla_seo_meta_mask` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_meta_route`
+-- Table structure for table `oboima_seo_meta_route`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_meta_route`;
+DROP TABLE IF EXISTS `oboima_seo_meta_route`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_meta_route` (
+CREATE TABLE `oboima_seo_meta_route` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1960,13 +2358,13 @@ CREATE TABLE `argilla_seo_meta_route` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_redirect`
+-- Table structure for table `oboima_seo_redirect`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_redirect`;
+DROP TABLE IF EXISTS `oboima_seo_redirect`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_redirect` (
+CREATE TABLE `oboima_seo_redirect` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `base` varchar(255) NOT NULL,
   `target` varchar(255) NOT NULL,
@@ -1980,13 +2378,13 @@ CREATE TABLE `argilla_seo_redirect` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_sitemap_exclusion`
+-- Table structure for table `oboima_seo_sitemap_exclusion`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_sitemap_exclusion`;
+DROP TABLE IF EXISTS `oboima_seo_sitemap_exclusion`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_sitemap_exclusion` (
+CREATE TABLE `oboima_seo_sitemap_exclusion` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `lastmod` tinyint(1) NOT NULL DEFAULT '0',
@@ -1999,13 +2397,13 @@ CREATE TABLE `argilla_seo_sitemap_exclusion` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_seo_sitemap_route`
+-- Table structure for table `oboima_seo_sitemap_route`
 --
 
-DROP TABLE IF EXISTS `argilla_seo_sitemap_route`;
+DROP TABLE IF EXISTS `oboima_seo_sitemap_route`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_seo_sitemap_route` (
+CREATE TABLE `oboima_seo_sitemap_route` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `lastmod` tinyint(1) NOT NULL DEFAULT '0',
@@ -2018,16 +2416,16 @@ CREATE TABLE `argilla_seo_sitemap_route` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_settings`
+-- Table structure for table `oboima_settings`
 --
 
-DROP TABLE IF EXISTS `argilla_settings`;
+DROP TABLE IF EXISTS `oboima_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_settings` (
+CREATE TABLE `oboima_settings` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `param` varchar(255) NOT NULL,
-  `value` varchar(255) NOT NULL,
+  `value` text NOT NULL,
   `notice` text,
   PRIMARY KEY (`id`),
   KEY `param` (`param`)
@@ -2035,13 +2433,13 @@ CREATE TABLE `argilla_settings` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_settings_grid`
+-- Table structure for table `oboima_settings_grid`
 --
 
-DROP TABLE IF EXISTS `argilla_settings_grid`;
+DROP TABLE IF EXISTS `oboima_settings_grid`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_settings_grid` (
+CREATE TABLE `oboima_settings_grid` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) DEFAULT '0',
   `name` varchar(255) NOT NULL,
@@ -2055,52 +2453,95 @@ CREATE TABLE `argilla_settings_grid` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_tag`
+-- Table structure for table `oboima_similar`
 --
 
-DROP TABLE IF EXISTS `argilla_tag`;
+DROP TABLE IF EXISTS `oboima_similar`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_tag` (
+CREATE TABLE `oboima_similar` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `tab_name` varchar(255) NOT NULL,
+  `position` int(11) NOT NULL,
+  `for_operator_only` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_similar_item`
+--
+
+DROP TABLE IF EXISTS `oboima_similar_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_similar_item` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `boost` float NOT NULL,
+  `parent` int(10) unsigned NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `parameter` varchar(255) NOT NULL,
+  `field_type` varchar(10) NOT NULL,
+  `data_type` varchar(10) NOT NULL DEFAULT 'integer',
+  `condition_type` varchar(10) NOT NULL DEFAULT 'should',
+  `visible` tinyint(1) NOT NULL DEFAULT '1',
+  `eval_code` text NOT NULL,
+  `value` text NOT NULL,
+  `value_type` enum('OR','AND') NOT NULL DEFAULT 'OR',
+  PRIMARY KEY (`id`),
+  KEY `parent` (`parent`),
+  CONSTRAINT `oboima_similar_item_ibfk_1` FOREIGN KEY (`parent`) REFERENCES `oboima_similar` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_tag`
+--
+
+DROP TABLE IF EXISTS `oboima_tag`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_tag` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL COMMENT 'Тег',
+  `header` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `group` varchar(255) NOT NULL COMMENT 'Группа',
   `catalog_visible` int(11) NOT NULL DEFAULT '1',
   `selection_visible` tinyint(1) NOT NULL DEFAULT '0',
   `visible` tinyint(1) NOT NULL DEFAULT '1',
+  `small_filter` smallint(6) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `name_UNIQUE` (`name`),
   KEY `group` (`group`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_tag_item`
+-- Table structure for table `oboima_tag_item`
 --
 
-DROP TABLE IF EXISTS `argilla_tag_item`;
+DROP TABLE IF EXISTS `oboima_tag_item`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_tag_item` (
+CREATE TABLE `oboima_tag_item` (
   `item_id` int(10) unsigned NOT NULL,
   `tag_id` int(11) NOT NULL,
   `group` varchar(255) NOT NULL,
   PRIMARY KEY (`tag_id`,`item_id`),
   UNIQUE KEY `item_id` (`item_id`,`tag_id`,`group`),
-  KEY `fk_product_tag` (`tag_id`),
-  CONSTRAINT `fk_product_tag` FOREIGN KEY (`tag_id`) REFERENCES `argilla_tag` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `fk_product_tag` (`tag_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_text_block`
+-- Table structure for table `oboima_text_block`
 --
 
-DROP TABLE IF EXISTS `argilla_text_block`;
+DROP TABLE IF EXISTS `oboima_text_block`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_text_block` (
+CREATE TABLE `oboima_text_block` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `location` varchar(255) NOT NULL DEFAULT '',
   `name` varchar(255) NOT NULL,
@@ -2115,13 +2556,52 @@ CREATE TABLE `argilla_text_block` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_user`
+-- Table structure for table `oboima_url_menu`
 --
 
-DROP TABLE IF EXISTS `argilla_user`;
+DROP TABLE IF EXISTS `oboima_url_menu`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_user` (
+CREATE TABLE `oboima_url_menu` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `pattern` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `regular_expression` tinyint(1) NOT NULL,
+  `position` int(11) NOT NULL,
+  `visible` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `product_id` (`pattern`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_url_menu_item`
+--
+
+DROP TABLE IF EXISTS `oboima_url_menu_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_url_menu_item` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `parent` int(10) unsigned NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `position` int(11) NOT NULL,
+  `url` varchar(255) NOT NULL,
+  `visible` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `parent` (`parent`),
+  CONSTRAINT `oboima_url_menu_item_ibfk_1` FOREIGN KEY (`parent`) REFERENCES `oboima_url_menu` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_user`
+--
+
+DROP TABLE IF EXISTS `oboima_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_user` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `login` varchar(255) NOT NULL,
@@ -2141,13 +2621,13 @@ CREATE TABLE `argilla_user` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_user_profile`
+-- Table structure for table `oboima_user_profile`
 --
 
-DROP TABLE IF EXISTS `argilla_user_profile`;
+DROP TABLE IF EXISTS `oboima_user_profile`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_user_profile` (
+CREATE TABLE `oboima_user_profile` (
   `user_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `last_name` varchar(255) NOT NULL,
@@ -2156,19 +2636,63 @@ CREATE TABLE `argilla_user_profile` (
   `phone` varchar(255) NOT NULL,
   `birthday` date DEFAULT NULL,
   `discount` decimal(5,2) NOT NULL,
-  PRIMARY KEY (`user_id`),
-  CONSTRAINT `argilla_user_profile_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `argilla_user` (`id`) ON DELETE CASCADE
+  `score` int(11) NOT NULL,
+  `date_burn_score` date DEFAULT NULL,
+  `not_send_notification` int(11) NOT NULL,
+  `unsubscribe_notification_hash` varchar(32) NOT NULL,
+  PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_user_social`
+-- Table structure for table `oboima_user_score`
 --
 
-DROP TABLE IF EXISTS `argilla_user_social`;
+DROP TABLE IF EXISTS `oboima_user_score`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_user_social` (
+CREATE TABLE `oboima_user_score` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_score_event_id` int(10) unsigned NOT NULL COMMENT 'Событие',
+  `event_data` varchar(255) NOT NULL,
+  `user_id` int(10) unsigned NOT NULL COMMENT 'Пользователь',
+  `score` int(11) NOT NULL COMMENT 'Баллы',
+  `description` varchar(255) NOT NULL COMMENT 'Описание',
+  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата',
+  `last_date` date NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `user_score_event_id` (`user_score_event_id`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `oboima_user_score_ibfk_1` FOREIGN KEY (`user_score_event_id`) REFERENCES `oboima_user_score_event` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `oboima_user_score_ibfk_3` FOREIGN KEY (`user_id`) REFERENCES `oboima_user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_user_score_event`
+--
+
+DROP TABLE IF EXISTS `oboima_user_score_event`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_user_score_event` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL COMMENT 'Название',
+  `score` int(11) NOT NULL COMMENT 'Очки',
+  `description` varchar(255) NOT NULL,
+  `visible` tinyint(1) NOT NULL COMMENT 'Вид',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `oboima_user_social`
+--
+
+DROP TABLE IF EXISTS `oboima_user_social`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_user_social` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `service_name` varchar(255) NOT NULL,
@@ -2182,13 +2706,13 @@ CREATE TABLE `argilla_user_social` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_vacancy`
+-- Table structure for table `oboima_vacancy`
 --
 
-DROP TABLE IF EXISTS `argilla_vacancy`;
+DROP TABLE IF EXISTS `oboima_vacancy`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_vacancy` (
+CREATE TABLE `oboima_vacancy` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `name` varchar(255) NOT NULL,
@@ -2200,13 +2724,13 @@ CREATE TABLE `argilla_vacancy` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_vacancy_file`
+-- Table structure for table `oboima_vacancy_file`
 --
 
-DROP TABLE IF EXISTS `argilla_vacancy_file`;
+DROP TABLE IF EXISTS `oboima_vacancy_file`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_vacancy_file` (
+CREATE TABLE `oboima_vacancy_file` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -2217,13 +2741,13 @@ CREATE TABLE `argilla_vacancy_file` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Table structure for table `argilla_warehouse`
+-- Table structure for table `oboima_warehouse`
 --
 
-DROP TABLE IF EXISTS `argilla_warehouse`;
+DROP TABLE IF EXISTS `oboima_warehouse`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `argilla_warehouse` (
+CREATE TABLE `oboima_warehouse` (
   `sync_id` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
   `name_site` varchar(255) NOT NULL,
@@ -2233,15 +2757,30 @@ CREATE TABLE `argilla_warehouse` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `oboima_wysiwyg_type`
+--
+
+DROP TABLE IF EXISTS `oboima_wysiwyg_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `oboima_wysiwyg_type` (
+  `id` varchar(255) NOT NULL,
+  `url` varchar(255) NOT NULL,
+  `type` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`,`url`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 
 --
--- Final view structure for view `argilla_product_search_index`
+
+--
+-- Final view structure for view `oboima_product_search_index`
 --
 
-/*!50001 DROP TABLE IF EXISTS `argilla_product_search_index`*/;
-/*!50001 DROP VIEW IF EXISTS `argilla_product_search_index`*/;
+/*!50001 DROP TABLE IF EXISTS `oboima_product_search_index`*/;
+/*!50001 DROP VIEW IF EXISTS `oboima_product_search_index`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
 /*!50001 SET @saved_cs_results         = @@character_set_results */;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
@@ -2250,7 +2789,7 @@ CREATE TABLE `argilla_warehouse` (
 /*!50001 SET collation_connection      = utf8_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=CURRENT_USER SQL SECURITY DEFINER */
-/*!50001 VIEW `argilla_product_search_index` AS select `p`.`id` AS `id`,cast(concat_ws(' ',`p`.`name`,`p`.`articul`,`s`.`name`,`c`.`name`) as char charset utf8) AS `name` from (((`argilla_product` `p` join `argilla_product_assignment` `a` on((`p`.`id` = `a`.`product_id`))) left join `argilla_product_section` `s` on((`a`.`section_id` = `s`.`id`))) left join `argilla_product_category` `c` on((`a`.`category_id` = `c`.`id`))) */;
+/*!50001 VIEW `oboima_product_search_index` AS select `p`.`id` AS `id`,cast(concat_ws(' ',`p`.`name`,`p`.`articul`,`s`.`name`,`c`.`name`) as char charset utf8) AS `name` from (((`oboima_product` `p` join `oboima_product_assignment` `a` on((`p`.`id` = `a`.`product_id`))) left join `oboima_product_section` `s` on((`a`.`section_id` = `s`.`id`))) left join `oboima_product_category` `c` on((`a`.`category_id` = `c`.`id`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
@@ -2263,5 +2802,3 @@ CREATE TABLE `argilla_warehouse` (
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
-

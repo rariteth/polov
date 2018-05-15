@@ -1,4 +1,4 @@
-import { $BODY, IS_DESKTOP, IS_MOBILE } from './globals';
+import { $WINDOW, $BODY, IS_DESKTOP, IS_MOBILE, TABLET_WIDTH } from './globals';
 
 const $menus = $('.js-menu');
 
@@ -25,75 +25,48 @@ if (IS_MOBILE) {
     const $parent = $anchor.parent();
     const has_dropdown = $parent.hasClass('has-dropdown');
     const is_hovered = $parent.hasClass('is-hovered');
+    const link = $anchor.attr('href');
 
     $parent.siblings().removeClass('is-hovered');
 
     if (!has_dropdown) {
       location.href = $anchor.attr('href');
     } else {
-      if (is_hovered) {
-        location.href = $anchor.attr('href');
+      if (is_hovered && link) {
+        location.href = link;
       } else {
-        $parent.addClass('is-hovered');
+        $parent.toggleClass('is-hovered');
       }
     }
   });
 }
 
-$('.js-header-menu .js-first-level-anchor').on('mouseenter.js-header-menu', function() {
-  const $anchor = $(this);
-  const $parent = $anchor.parent();
-  const $child = $anchor.find('> ul');
+$('.js-toggle-mobile-menu').click(function(e) {
+  e.preventDefault();
 
-  $child.css('maxHeight', 'none');
+  let opened_class = 'menu-is-opened';
 
-  let max_height = Math.max($parent.height(), $child.height());
+  $BODY.toggleClass(opened_class);
 
-  $parent.add($child).height(max_height);
-}).on('mouseleave.js-header-menu', function() {
-  const $anchor = $(this);
-  const $parent = $anchor.parent();
-  const $child = $anchor.find('> ul');
+  if ($BODY.hasClass(opened_class)) {
+    $BODY.on('click.close-menu', function(e) {
+      let $target = $(e.target);
 
-  $parent.css('height', 'auto');
-  $child.css('maxHeight', '100%');
+      if ($target.closest('.mobile-menu').length || $target.hasClass('js-toggle-mobile-menu')) {
+        e.stopPropagation();
+        return false;
+      }
+
+      $BODY.removeClass(opened_class).off('click.close-menu');
+    });
+  } else {
+    $BODY.removeClass(opened_class).off('click.close-menu');
+  }
 });
 
-$('.js-toggle-mobile-menu').click(() => {
-  $BODY.toggleClass('mobile-menu-is-opened');
-  $('#mobile-menu .js-menu .is-hovered').removeClass('is-hovered');
-});
+$('.js-toggle-menu-item').click(function(e) {
+  e.preventDefault();
+  e.stopPropagation();
 
-
-$('.js-popular-brands-menu').each(function() {
-  const $menu = $(this);
-  const $items = $menu.find('li');
-  const $parent_menu = $menu.closest('li');
-  const COLUMNS = 3;
-  let items_per_column = Math.ceil($items.length / COLUMNS);
-
-  $parent_menu.addClass('is-active');
-  let menu_height = items_per_column * $items.outerHeight();
-  $parent_menu.removeClass('is-active');
-
-  $menu.height(menu_height);
-});
-
-
-$('.js-brands-menu .js-item-trigger').click(function() {
-  $(this).closest('li').toggleClass('is-active').siblings().removeClass('is-active');
-
-  $BODY.on('click.close-brands-menu', function(e) {
-    if ($(e.target).closest('.js-item-trigger').length || $(e.target).closest('.item--details').length ) {
-      e.stopPropagation();
-      return;
-    }
-    $('.js-brands-menu li.is-active').removeClass('is-active');
-    $BODY.off('click.close-brands-menu');
-  });
-});
-
-
-$('.js-toggle-mobile-info').click(function() {
-  $(this).toggleClass('is-active').next().stop(true, true).fadeToggle();
+  $(this).closest('.has-dropdown').toggleClass('is-hovered');
 });

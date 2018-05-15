@@ -14,9 +14,9 @@ $DOCUMENT.on('initSelectric yiiListViewUpdated', () => {
 // Checkboxes
 // ----------
 
-$('.js-checkbox input').on('change initCheckboxes', function() {
+$('.checkbox input').on('change initCheckboxes', function() {
   const $inp = $(this);
-  const $label = $inp.closest('.js-checkbox');
+  const $label = $inp.closest('.checkbox');
 
   if ($inp.prop('checked')) {
     $label.addClass('checked');
@@ -29,11 +29,11 @@ $('.js-checkbox input').on('change initCheckboxes', function() {
 // Radio buttons
 // -------------
 
-$('.js-radio input').on('change initRadio', function() {
+$('.radio input').on('change initRadio', function() {
   const $inp = $(this);
   const $group = $('[name="' + $inp.attr('name') + '"]');
-  const $labels = $group.closest('.js-radio');
-  const $selected_item = $labels.find('input').filter(':checked').closest('.js-radio');
+  const $labels = $group.closest('.radio');
+  const $selected_item = $labels.find('input').filter(':checked').closest('.radio');
 
   $labels.removeClass('checked');
   $selected_item.addClass('checked');

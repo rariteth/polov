@@ -73,7 +73,7 @@ $DOCUMENT.on('keyup paste', '.js-spinner .inp', function(e) {
   const $input = $(this);
   const may_be_zero = $input.data('zero') ? $input.data('zero') : false;
 
-  if (!may_be_zero && $input.val() === 0 || $input.val() == '') {
+  if (!may_be_zero && $input.val() === 0) {
     $input.val(1);
   }
 });

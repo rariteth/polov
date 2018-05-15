@@ -1,4 +1,3 @@
-import './modules/body-width-fix';
 import './modules/modals';
 import './modules/forms';
 import './modules/masks';
@@ -8,11 +7,20 @@ import './modules/menus';
 import './modules/tabs';
 import './modules/galleries';
 import './modules/rotators';
-import './modules/spoilers';
-import './modules/catalogue';
-import './modules/card';
-import './modules/order';
+// import InstagramWidget from './modules/widgets/instagram';
 // import ClosableTeaser from './modules/widgets/closable-teaser';
+
+
+// Init instagram widget
+// ---------------------
+
+// const instagram = new InstagramWidget({
+//   limit: {
+//     default: 12,
+//     mobile: 4,
+//   },
+// });
+
 
 // Init closable teaser
 // --------------------

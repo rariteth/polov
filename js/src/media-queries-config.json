@@ -1,6 +1,6 @@
 {
   "mobile": {
-    "landscape": 812,
+    "landscape": 800,
     "portrait": 700,
     "small": 480
   },
@@ -11,8 +11,5 @@
   "notebook": {
     "small": 1200,
     "normal": 1400
-  },
-  "desktop": {
-    "large": 1600
   }
 }

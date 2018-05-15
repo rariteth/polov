@@ -33,7 +33,7 @@
   <span>Пожалуйста,<br> переверните устройство</span>
 </div>
 
-<?php $this->renderPartial('/_pswp'); ?>
+<?php // $this->renderPartial('/_pswp'); ?>
 
 <?php //if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
 

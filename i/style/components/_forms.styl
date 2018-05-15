@@ -18,11 +18,12 @@ textarea {
 .textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: .3125em;
+  padding: .33em 20px;
   line-height: 1.25em;
   color: lighten($text-color, 5);
-  border: 1px solid lighten($black, 5);
+  border: 1px solid #bdbdbd;
   transition: all .25s ease;
+  font-size: 2rem;
 
   &:focus {
     color: $text-color;
@@ -35,114 +36,16 @@ textarea {
   }
 }
 
-.spinner {
-  display: inline-block;
-  padding-left: 30px;
-  padding-right: 30px;
-  position: relative;
-
-  .spinner-down,
-  .spinner-up {
-    display: block;
-    width: 25px; height: 100%;
-    position: absolute;
-    top: 0;
-    font-size: 2.4rem;
-    background: transparent;
-  }
-
-  .spinner-down {
-    left: 0;
-    font-size: 0;
-
-    &:before {
-      content: '';
-      display: block;
-      width: 11px; height: 2px;
-      background: $black;
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-    }
-  }
-
-  .spinner-up {
-    right: 0;
-  }
-
-  .inp {
-    width: 67px; height: 40px;
-    box-sizing: border-box;
-    line-height: 36px;
-    border: 2px solid $black;
-    border-radius: 19px;
-    text-align: center;
-    font-size: 1.4rem;
-    font-weight: bold;
-  }
-}
-
-.radio {
-  padding-left: 40px;
-  padding-top: .1em;
-  position: relative;
-  color: $gray;
-
-  &:not(.checked) {
-    cursor: pointer;
-  }
-
-  &:before {
-    content: '';
-    display: block;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    box-sizing: border-box;
-    border: 2px solid $gray;
-    position: absolute;
-    left: 0; top: 0;
-    transition: border-color .25s ease;
-  }
-
-  &:after {
-    content: '';
-    display: block;
-    width: 10px; height: 10px;
-    background: $black;
-    border-radius: 50%;
-    opacity: 0;
-    transition: opacity .25s ease;
-    position: absolute;
-    left: 5px; top: 5px;
-  }
-
-  &.checked {
-    color: $black;
-
-    &:before {
-      border-color: $black;
-    }
-
-    &:after {
-      opacity: 1;
-    }
-  }
-
-  input {
-    display: none;
-  }
-}
-
 .form-row {
   clearfix();
 
   + .form-row {
     .one-column-form & {
-      margin-top: .5em;
+      margin-top: 2.25em;
     }
 
     .two-columns-form & {
-      margin-top: 1.25em;
+      margin-top: 1.5em;
     }
   }
 }
@@ -167,134 +70,70 @@ textarea {
   .errorMessage {
     display: none;
     font-size: 1.2rem;
-    line-height: 1em;
-    padding: 5px 0 3px 40px;
+    line-height: 1.1;
     color: $warning-color;
-
-    .two-columns-form & {
-      position: absolute
-      left: 0; bottom: 0;
-      transform: translateY(100%);
-      width: 100%;
-    }
+    position: absolute
+    left: 0; top: 100%;
+    margin-top: 10px;
+    width: 100%;
   }
 
   &.error {
-    margin-bottom: .25em;
-
     .errorMessage {
       display: block;
     }
   }
 }
 
-.form-submit {
+.form-hint {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #000;
+
+  span.required {
+    font-size: 1.8rem;
+    color: #000;
+  }
+
+  .one-column-form & {
+    margin-top: 2em;
+  }
+
   .two-columns-form & {
-    float: right;
+    margin-top: 1.25em;
+  }
+}
+
+.form-submit {
+  .one-column-form & {
+    margin-top: 2em;
+    text-align: center;
+  }
+
+  .two-columns-form & {
+    margin-top: 1.25em;
   }
 
   .submit-button {
-    @extend .btn, .turq-btn, .black-btn_hover;
-    line-height: 54px;
-    padding: 0 55px;
-    border-radius: 24px;
-  }
-}
+    @extend .btn, .blue-btn, .h40btn, .rounded-btn;
+    padding: 0 50px 0 25px;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(#000, .25);
+    position: relative;
 
-.form-field .inp {
-  border: none;
-  background: $almost-white;
-  border-radius: 25px;
-  line-height: 54px;
-  padding: 0 40px;
-  font-size: 1.4rem;
-}
-
-.form-hint {
-  font-size: 1.2rem;
-  margin-top: 20px;
-
-  &, a {
-    color: $gray;
-  }
-}
-
-
-// Order form
-// ----------
-
-.order-form {
-  .fieldset + .fieldset {
-    margin-top: 50px;
-  }
-
-  .fieldset--caption {
-    font-size: 1.9rem;
-    font-weight: bold;
-    font-variant: small-caps;
-    text-transform: lowercase;
-    letter-spacing: 1px;
-    padding: 10px 0;
-    border-bottom: 1px solid $gray;
-    margin-bottom: 30px;
-  }
-
-  .fieldset:first-child .fieldset--caption {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .radio-input + .radio-input {
-    margin-top: 10px;
-  }
-
-  .form-row + .form-row {
-    margin-top: 25px;
-  }
-
-  .form-field {
-    max-width: 572px;
-  }
-}
-
-
-// Callback form
-// -------------
-
-.callback-form {
-  .form-row + .form-row {
-    margin-top: 27px;
-  }
-
-  .form-submit {
-    margin-top: 45px;
-
-    @media $mobile {
-      text-align: center;
+    &:after {
+      content: '';
+      display: block;
+      background: url(/i/right-arrow-icon.svg) no-repeat 50%;
+      width: width('i/right-arrow-icon.svg'); height: height('i/right-arrow-icon.svg');
+      position: absolute;
+      right: 23px; top: 50%;
+      transform: translateY(-50%);
     }
   }
 }
 
 
-// Fast order form
-// ---------------
-
-.fast-order-form {
-  width: 560px;
-
-  @media $portrait-tablet {
-    width: 320px;
-  }
-
-  @media $mobile {
-    width: 280px;
-  }
-
-  .form-row + .form-row {
-    margin-top: 27px;
-  }
-
-  .form-submit {
-    margin-top: 45px;
-  }
+.callback-form {
+  max-width: 415px;
 }

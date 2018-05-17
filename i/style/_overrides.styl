@@ -59,3 +59,61 @@
 .autocomplete-price {
   padding-top: 10px;
 }
+
+
+// Selectric
+
+.select-container {
+  display: inline-block;
+}
+
+.selectric {
+  border: 1px solid #BDBDBD;
+  background: $white;
+  color: #000;
+  height: 41px;
+  line-height: @height - 3px;
+  text-align: left;
+
+  .label {
+    font-size: 2rem;
+    margin-left: 25px;
+    margin-right: 47px;
+  }
+
+  .button {
+    width: 47px; height: 100%;
+
+    &:after {
+      display: none;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      box-sizing: border-box;
+      width: 8px; height: 8px;
+      border-left: 3px solid #000;
+      border-bottom: 3px solid #000;
+      border-radius: 1px;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: rotate(-45deg) translate(50%, -50%);
+      margin-left: -3px;
+    }
+  }
+}
+
+.selectric-items {
+  text-align: left;
+
+  li {
+    padding-left: 25px;
+    padding-right: 25px;
+    font-size: 1.6rem;
+  }
+
+  .disabled {
+    display: none;
+  }
+}

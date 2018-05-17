@@ -14,14 +14,14 @@ $DOCUMENT.on('initSelectric yiiListViewUpdated', () => {
 // Checkboxes
 // ----------
 
-$('.checkbox input').on('change initCheckboxes', function() {
+$('.js-checkbox input').on('change initCheckboxes', function() {
   const $inp = $(this);
-  const $label = $inp.closest('.checkbox');
+  const $label = $inp.closest('.js-checkbox');
 
   if ($inp.prop('checked')) {
-    $label.addClass('checked');
+    $label.addClass('is-checked');
   } else {
-    $label.removeClass('checked');
+    $label.removeClass('is-checked');
   }
 }).trigger('initCheckboxes');
 
@@ -29,12 +29,12 @@ $('.checkbox input').on('change initCheckboxes', function() {
 // Radio buttons
 // -------------
 
-$('.radio input').on('change initRadio', function() {
+$('.js-radio input').on('change initRadio', function() {
   const $inp = $(this);
   const $group = $('[name="' + $inp.attr('name') + '"]');
-  const $labels = $group.closest('.radio');
-  const $selected_item = $labels.find('input').filter(':checked').closest('.radio');
+  const $labels = $group.closest('.js-radio');
+  const $selected_item = $labels.find('input').filter(':checked').closest('.js-radio');
 
-  $labels.removeClass('checked');
-  $selected_item.addClass('checked');
+  $labels.removeClass('is-checked');
+  $selected_item.addClass('is-checked');
 }).trigger('initRadio');

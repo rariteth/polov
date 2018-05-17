@@ -6,7 +6,7 @@
  * @var FActiveDataProvider $dataProvider
  */
 ?>
-<?php if( $banners ) {?>
+<?php /* if( $banners ) {?>
   <div class="actions-rotator js-slideshow">
     <?php foreach($banners as $banner) {?>
       <div class="item" <?php echo $banner->image ? 'style="background-url(\"'.$banner->image.'\");"' : ''?>>
@@ -16,7 +16,7 @@
       </div>
     <?php }?>
   </div>
-<?php }?>
+<?php } */ ?>
 
 <div class="row row_equal-heights goods-sections">
   <div class="goods-sections--caption">
@@ -30,6 +30,14 @@
     </a>
   <?php }?>
 </div>
+
+<?php if( !empty($partition->content) ) {?>
+  <div class="wrapper page-bottom-text">
+    <div class="text-container">
+      <?php echo $partition->content?>
+    </div>
+  </div>
+<?php }?>
 
 <?php if($dataProvider->totalItemCount > 0) { ?>
   <?php
@@ -46,10 +54,4 @@
   ?>
 <?php } ?>
 
-<?php if( !empty($partition->content) ) {?>
-  <div class="wrapper page-bottom-text">
-    <div class="text-container">
-      <?php echo $partition->content?>
-    </div>
-  </div>
-<?php }?>
+

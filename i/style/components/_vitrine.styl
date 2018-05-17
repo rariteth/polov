@@ -32,14 +32,6 @@
     padding-top: 35px;
     padding-bottom: 35px;
 
-    @media $not-notebook {
-      flex-basis: calc(20% - 16px);
-
-      &:not(:nth-child(5n + 5)) {
-        margin-right: 20px;
-      }
-    }
-
     @media $notebook {
       flex-basis: calc(25% - 15px);
 
@@ -241,6 +233,30 @@
     .product--buy-btn,
     .product--fav-btn {
       opacity: 1;
+    }
+  }
+}
+
+.vitrine:not(.vitrine_catalogue) {
+  .product {
+    @media $not-notebook {
+      flex-basis: calc(20% - 16px);
+
+      &:not(:nth-child(5n + 5)) {
+        margin-right: 20px;
+      }
+    }
+  }
+}
+
+.vitrine_catalogue {
+  .product {
+    @media $not-notebook {
+      flex-basis: calc(25% - 15px);
+
+      &:not(:nth-child(4n + 4)) {
+        margin-right: 20px;
+      }
     }
   }
 }

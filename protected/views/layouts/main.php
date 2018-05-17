@@ -35,7 +35,7 @@
 
 <?php // $this->renderPartial('/_pswp'); ?>
 
-<?php //if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
+<?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
 
 </body>
 </html>

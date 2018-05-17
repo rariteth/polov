@@ -22,6 +22,20 @@ body {
   position: relative;
 }
 
+.left-aside {
+  float: left;
+  width: calc(20% - 10px);
+}
+
+.main-section {
+  position: relative;
+}
+
+.left-aside + .main-section {
+  float: right;
+  width: calc(80% - 10px);
+}
+
 .footer {
   position: relative;
   background: #333;

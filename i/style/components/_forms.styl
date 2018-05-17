@@ -36,6 +36,39 @@ textarea {
   }
 }
 
+.checkbox,
+.radio {
+  padding-left: 33px;
+  position: relative;
+  font-size: 1.2rem;
+  padding-top: .15em;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:before {
+    content: '';
+    display: block;
+    width: 18px; height: @width;
+    box-sizing: border-box;
+    position: absolute;
+    left: 0; top: 0;
+    border: 1px solid #c4c4c4;
+    background: $white;
+    border-radius: 50%;
+  }
+
+  &.is-checked:before {
+    background: #000;
+    border-color: #000;
+  }
+
+  input {
+    display: none;
+  }
+}
+
 .form-row {
   clearfix();
 

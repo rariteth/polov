@@ -26,10 +26,11 @@ bordered-btn($border, $color) {
 
 .black-btn {
   background-color: $black;
-  color: $black;
+  color: $white;
 
   &:hover {
-    color: $black;
+    color: $white;
+    background-color: lighten($black, 10);
   }
 }
 

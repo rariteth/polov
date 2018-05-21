@@ -401,3 +401,98 @@ Stack trace:
 REQUEST_URI=/p-oboi_bn_international/
 in /var/www/oboima/protected/controllers/ProductController.php (208)
 in /var/www/oboima/index.php (27)
+2018/05/17 14:46:55 [error] [php] Trying to get property of non-object (/var/www/oboima/protected/controllers/ProductController.php:208)
+Stack trace:
+#0 /var/www/yii/framework/web/actions/CInlineAction.php(47): CInlineAction->runWithParamsInternal()
+#1 /var/www/yii/framework/web/CController.php(308): CInlineAction->runWithParams()
+#2 /var/www/yii/framework/web/CController.php(286): ProductController->runAction()
+#3 /var/www/yii/framework/web/CController.php(265): ProductController->runActionWithFilters()
+#4 /var/www/yii/framework/web/CWebApplication.php(282): ProductController->run()
+#5 /var/www/yii/framework/web/CWebApplication.php(141): FApplication->runController()
+#6 /var/www/yii/framework/base/CApplication.php(185): FApplication->processRequest()
+#7 /var/www/oboima/index.php(27): FApplication->run()
+REQUEST_URI=/p-oboi_bn_international/
+in /var/www/oboima/protected/controllers/ProductController.php (208)
+in /var/www/oboima/index.php (27)
+2018/05/17 14:47:17 [error] [php] Trying to get property of non-object (/var/www/oboima/protected/controllers/ProductController.php:208)
+Stack trace:
+#0 /var/www/yii/framework/web/actions/CInlineAction.php(47): CInlineAction->runWithParamsInternal()
+#1 /var/www/yii/framework/web/CController.php(308): CInlineAction->runWithParams()
+#2 /var/www/yii/framework/web/CController.php(286): ProductController->runAction()
+#3 /var/www/yii/framework/web/CController.php(265): ProductController->runActionWithFilters()
+#4 /var/www/yii/framework/web/CWebApplication.php(282): ProductController->run()
+#5 /var/www/yii/framework/web/CWebApplication.php(141): FApplication->runController()
+#6 /var/www/yii/framework/base/CApplication.php(185): FApplication->processRequest()
+#7 /var/www/oboima/index.php(27): FApplication->run()
+REQUEST_URI=/p-oboi_bn_international/
+in /var/www/oboima/protected/controllers/ProductController.php (208)
+in /var/www/oboima/index.php (27)
+2018/05/17 14:47:25 [error] [exception.CHttpException.404] CHttpException: Невозможно обработать запрос "p-p-oboi_bn_international". in /var/www/yii/framework/web/CUrlManager.php:376
+Stack trace:
+#0 /var/www/oboima/protected/components/url/FUrlManager.php(113): CUrlManager->parseUrl(Object(CHttpRequest))
+#1 /var/www/yii/framework/web/CWebApplication.php(140): FUrlManager->parseUrl(Object(CHttpRequest))
+#2 /var/www/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#3 /var/www/oboima/index.php(27): CApplication->run()
+#4 {main}
+REQUEST_URI=/p-p-oboi_bn_international/
+HTTP_REFERER=http://oboima.dev2.shogo.ru/
+---
+2018/05/17 14:48:37 [error] [php] Trying to get property of non-object (/var/www/oboima/protected/controllers/ProductController.php:208)
+Stack trace:
+#0 /var/www/yii/framework/web/actions/CInlineAction.php(47): CInlineAction->runWithParamsInternal()
+#1 /var/www/yii/framework/web/CController.php(308): CInlineAction->runWithParams()
+#2 /var/www/yii/framework/web/CController.php(286): ProductController->runAction()
+#3 /var/www/yii/framework/web/CController.php(265): ProductController->runActionWithFilters()
+#4 /var/www/yii/framework/web/CWebApplication.php(282): ProductController->run()
+#5 /var/www/yii/framework/web/CWebApplication.php(141): FApplication->runController()
+#6 /var/www/yii/framework/base/CApplication.php(185): FApplication->processRequest()
+#7 /var/www/oboima/index.php(27): FApplication->run()
+REQUEST_URI=/p-oboi_bn_international/
+in /var/www/oboima/protected/controllers/ProductController.php (208)
+in /var/www/oboima/index.php (27)
+2018/05/18 14:19:37 [error] [php] Undefined variable: gallery (/var/www/oboima/protected/views/product/one/_gallery.php:12)
+Stack trace:
+#0 /var/www/yii/framework/web/CController.php(872): ProductController->renderFile()
+#1 /var/www/oboima/protected/views/product/one/product.php(27): ProductController->renderPartial()
+#2 /var/www/yii/framework/web/CBaseController.php(126): require()
+#3 /var/www/yii/framework/web/CBaseController.php(95): ProductController->renderInternal()
+#4 /var/www/yii/framework/web/CController.php(872): ProductController->renderFile()
+#5 /var/www/oboima/protected/components/FController.php(138): ProductController->renderPartial()
+#6 /var/www/oboima/protected/controllers/ProductController.php(230): ProductController->render()
+#7 unknown(0): ProductController->actionOne()
+#8 /var/www/yii/framework/web/actions/CAction.php(109): ReflectionMethod->invokeArgs()
+#9 /var/www/yii/framework/web/actions/CInlineAction.php(47): CInlineAction->runWithParamsInternal()
+#10 /var/www/yii/framework/web/CController.php(308): CInlineAction->runWithParams()
+#11 /var/www/yii/framework/web/CController.php(286): ProductController->runAction()
+#12 /var/www/yii/framework/web/CController.php(265): ProductController->runActionWithFilters()
+#13 /var/www/yii/framework/web/CWebApplication.php(282): ProductController->run()
+#14 /var/www/yii/framework/web/CWebApplication.php(141): FApplication->runController()
+#15 /var/www/yii/framework/base/CApplication.php(185): FApplication->processRequest()
+#16 /var/www/oboima/index.php(27): FApplication->run()
+REQUEST_URI=/p-oboi_bn_international/
+in /var/www/oboima/protected/views/product/one/_gallery.php (12)
+in /var/www/oboima/protected/views/product/one/product.php (27)
+in /var/www/oboima/protected/components/FController.php (138)
+2018/05/18 16:18:17 [error] [exception.CException] CException: В классе Product и его поведениях не найден метод или замыкание с именем "getDiscount". in /var/www/yii/framework/base/CComponent.php:266
+Stack trace:
+#0 /var/www/yii/framework/db/ar/CActiveRecord.php(229): CComponent->__call('getDiscount', Array)
+#1 /var/www/oboima/protected/views/product/one/product.php(71): CActiveRecord->__call('getDiscount', Array)
+#2 /var/www/yii/framework/web/CBaseController.php(126): require('/var/www/oboima...')
+#3 /var/www/yii/framework/web/CBaseController.php(95): CBaseController->renderInternal('/var/www/oboima...', Array, true)
+#4 /var/www/yii/framework/web/CController.php(872): CBaseController->renderFile('/var/www/oboima...', Array, true)
+#5 /var/www/oboima/protected/components/FController.php(138): CController->renderPartial('one/product', Array, true)
+#6 /var/www/oboima/protected/controllers/ProductController.php(230): FController->render('one/product', Array)
+#7 [internal function]: ProductController->actionOne('oboi_bn_interna...')
+#8 /var/www/yii/framework/web/actions/CAction.php(109): ReflectionMethod->invokeArgs(Object(ProductController), Array)
+#9 /var/www/yii/framework/web/actions/CInlineAction.php(47): CAction->runWithParamsInternal(Object(ProductController), Object(ReflectionMethod), Array)
+#10 /var/www/yii/framework/web/CController.php(308): CInlineAction->runWithParams(Array)
+#11 /var/www/yii/framework/web/CController.php(286): CController->runAction(Object(CInlineAction))
+#12 /var/www/yii/framework/web/CController.php(265): CController->runActionWithFilters(Object(CInlineAction), Array)
+#13 /var/www/yii/framework/web/CWebApplication.php(282): CController->run('one')
+#14 /var/www/yii/framework/web/CWebApplication.php(141): CWebApplication->runController('product/one')
+#15 /var/www/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#16 /var/www/oboima/index.php(27): CApplication->run()
+#17 {main}
+REQUEST_URI=/p-oboi_bn_international/
+HTTP_REFERER=http://oboima.dev2.shogo.ru/
+---

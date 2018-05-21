@@ -141,6 +141,9 @@
             </li>
             <li>
               <a href="/templates/catalogue_level_2/" data-description="">Каталог (2 уровень)</a>
+              <ul>
+              <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
+              </ul>
             </li>
             <?php /*
             <li>

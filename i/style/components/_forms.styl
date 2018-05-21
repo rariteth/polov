@@ -69,6 +69,55 @@ textarea {
   }
 }
 
+.spinner {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 32px;
+  position: relative;
+
+  .inp {
+    border: none;
+    width: 40px;
+    padding: 0;
+    text-align: center;
+    font-size: 1.8rem;
+  }
+
+  .spinner-up,
+  .spinner-down {
+    @extend .btn;
+    box-sizing: border-box;
+    vertical-align: middle;
+    width: 30px; height: @width;
+    line-height: 17px;
+    text-align: center;
+    border: 2px solid #bdbdbd;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.8rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .spinner-down {
+    left: 0;
+  }
+
+  .spinner-up {
+    right: 0;
+  }
+
+  .spinner-unit {
+    position: absolute;
+    left: 50%; top: 100%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 1.4rem;
+  }
+}
+
+
 .form-row {
   clearfix();
 

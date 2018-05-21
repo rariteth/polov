@@ -10,6 +10,8 @@ import './modules/rotators';
 import './modules/filters';
 import './modules/catalogue';
 import './modules/alphabet-filter';
+import './modules/back-button';
+import './modules/spoilers';
 // import InstagramWidget from './modules/widgets/instagram';
 // import ClosableTeaser from './modules/widgets/closable-teaser';
 

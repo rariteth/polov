@@ -296,6 +296,7 @@
             <div class="product--image">
               <img src="/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
             </div>
+            <div class="product--date-seen">30.03.2018</div>
             <div class="product--name">
               Арт. OP22208
             </div>

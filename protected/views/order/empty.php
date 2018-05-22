@@ -7,7 +7,11 @@
 
 <div class="empty-basket-page">
   <div class="wrapper">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Корзина пуста');?></h1>
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+
+  <div class="wrapper">
+    <?php /* <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Корзина пуста');?></h1> ?> */ ?>
 
     <div class="text-center">
       <div class="m35">

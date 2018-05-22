@@ -6,10 +6,10 @@
 ?>
 <table class="order-table">
   <tr>
-    <th colspan="2"></th>
-    <th>Цена / руб</th>
+    <th colspan="2">Товар</th>
+    <th>Цена, руб.</th>
     <th>Количество</th>
-    <th>Стоимость / руб</th>
+    <th>Стоимость, руб.</th>
     <th></th>
   </tr>
 

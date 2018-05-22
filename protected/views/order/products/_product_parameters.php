@@ -10,7 +10,7 @@
 <div class="product--params">
   <?php if( $data->getArticul() ) {?>
     <dl class="item">
-      <dt class="item--label">Код<span class="not-mobile"> товара</span>:</dt>
+      <dt class="item--label">Артикул:</dt>
       <dd class="item--value"><?php echo $data->getArticul();?></dd>
     </dl>
   <?php }?>

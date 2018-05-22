@@ -6,35 +6,49 @@
  */
 ?>
 
-<div class="order-success-page">
-  <?php /* $phonesText = array();?>
-  <?php foreach(ViewHelper::phones() as $phone) {?>
-    <?php $phonesText[] = '<p class="m45" style="font-size:44px;margin-top:15px"><span class="blue">'.$phone->value.'</span> '.$phone->description.'</p>';?>
-  <?php } */ ?>
+<div class="order-page">
+  <div class="wrapper">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
 
-  <?php $defaultText = '<p class="order-success-page--caption">Ваш заказ<br class="only-mobile" /> был принят</p>
-    <p class="order-success-page--number-caption">номер вашего заказа</p>
-    <p class="order-success-page--number">{orderId}</p>
-    <p class="order-success-page--text">
-      В ближайшее время наш менеджер свяжется с Вами<br>
-      для уточнения необходимых деталей.<br>
-      Благодарим Вас за покупку на нашем сайте!
-    </p>
-    <a href="{mainUrl}" class="order-success-page--button">Вернуться на главную</a>';?>
+  <h1 class="order-page--caption">
+    <span><?php echo Yii::app()->meta->setHeader('Ваш заказ принят')?></span>
+  </h1>
 
-  <div class="order-success-page--content">
+  <div class="wrapper">
+    <div class="order-success">
+      <?php $phonesText = array();?>
+      <?php foreach(ViewHelper::phones() as $phone) {?>
+        <?php $phonesText[] = '<br><a href="tel:'.$phone->value.$phone->description.'">'.$phone->value.' '.$phone->description.'</a>';?>
+      <?php } ?>
 
-    <?php if( !empty(Yii::app()->params['paymentResultMessage']) ) {?>
-      <div class="m25">Статус оплаты: <?php echo Yii::app()->params['paymentResultMessage'];?></div>
-    <?php }?>
-    <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
-      // '{projectName}' => Yii::app()->params->project,
-      '{orderId}' => $orderId,
-      '{mainUrl}' => $this->createUrl('index/index'),
-      // '{phones}' => count($phonesText) > 0 ? '<p class="s17">Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':</p>'.implode('', $phonesText) : '',
-    ))?>
+      <?php $defaultText = '<p>Ваш заказ был успешно принят и находится в обработке.</p>
+        <p>Номер вашего заказа: <span class="order-success--number">{orderId}</span></p>
+        <p>
+          В ближайшее время наш менеджер<br>
+          свяжется с Вами для уточнения необходимых деталей.<br>
+          после чего Вы сможете оплатить заказ.
+        </p>
+        <p class="order-success--thanks">
+          Благодарим Вас<br>
+          за совершение покупок на {projectName}!
+        </p>
+        {phones}
+        <p>
+          <a href="{mainUrl}" class="order-success--button">Вернуться на главную</a>
+        </p>';?>
 
+        <?php if( !empty(Yii::app()->params['paymentResultMessage']) ) {?>
+          <div class="m25">Статус оплаты: <?php echo Yii::app()->params['paymentResultMessage'];?></div>
+        <?php }?>
+        <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
+          '{projectName}' => Yii::app()->params->project,
+          '{orderId}' => $orderId,
+          '{mainUrl}' => $this->createUrl('index/index'),
+          '{phones}' => count($phonesText) > 0 ? '<p class="order-success--phones">Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':'.implode('', $phonesText) : ''.'</p>',
+        ))?>
 
+    </div>
   </div>
 </div>
 

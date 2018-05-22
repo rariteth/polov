@@ -219,3 +219,64 @@ textarea {
 .callback-form {
   max-width: 415px;
 }
+
+
+.order-form {
+  .form-row + .form-row,
+  .form-row + .fieldset--caption,
+  .fieldset--caption + .form-row {
+    margin-top: 2em;
+  }
+
+  .radio-input + .radio-input {
+    margin-top: 1em;
+  }
+
+  .fieldset--caption_radio-caption {
+    padding-left: 20px;
+  }
+
+  .form-submit {
+    text-align: right;
+  }
+
+  .submit-button {
+    font-size: 2.2rem;
+    padding: 0 25px;
+    height: 49px;
+    line-height: 42px;
+
+    &:after {
+      display: none;
+    }
+  }
+
+  .radio {
+    padding-top: 0;
+    padding-left: 20px;
+    font-size: 1.6rem;
+
+    &:before {
+      width: 12px; height: @width;
+      background: #d9dfe7;
+      border: none;
+      top: 4px;
+    }
+
+    &.is-checked:before {
+      background: $blue;
+    }
+  }
+}
+
+.order-form--price {
+  margin-top: .5em;
+  font-size: 2.4rem;
+  white-space: nowrap;
+  color: #000;
+}
+
+.order-form--price-value {
+  font-size: 3.6rem;
+  margin-left: 10px;
+}

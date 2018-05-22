@@ -24,16 +24,19 @@
   </td>
   <td class="product--price">
     <?php echo PriceHelper::price($data->getPrice())?>
+    <span class="currency"><span>₽</span></span>
   </td>
   <td class="product--amount">
     <div class="spinner js-spinner">
-      <button class="spinner-down js-spinner-down">-</button>
+      <button class="spinner-down js-spinner-down">–</button>
       <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <button class="spinner-up js-spinner-up">+</button>
+      <div class="spinner-unit">рулонов</div>
     </div>
   </td>
   <td class="product--price">
     <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
+    <span class="currency"><span>₽</span></span>
   </td>
   <td class="product--controls">
     <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'product--remove-button'))?>

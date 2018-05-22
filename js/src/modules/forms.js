@@ -38,3 +38,9 @@ $('.js-radio input').on('change initRadio', function() {
   $labels.removeClass('is-checked');
   $selected_item.addClass('is-checked');
 }).trigger('initRadio');
+
+
+// Textarea autosize
+// -----------------
+
+autosize($('textarea'));

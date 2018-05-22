@@ -3,7 +3,7 @@
 
 return array(
 
-  'class' => 'form order-form',
+  'class' => 'form one-column-form order-form',
 
   'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
@@ -11,12 +11,12 @@ return array(
 
     'name' => array(
       'type' => 'text',
-      'placeholder' => 'Имя'
+      'placeholder' => 'Ваше имя*'
     ),
 
     'phone' => array(
       'type' => 'tel',
-      'placeholder' => 'Телефон*',
+      'placeholder' => 'Номер телефона*',
       'required' => true
     ),
 
@@ -30,15 +30,15 @@ return array(
     FOrderForm::DELIVERY_FORM => require Yii::getPathOfAlias(FOrderForm::$DEFAULT_FORMS_PATH.'OrderDeliveryForm').'.php',
 
     'comment' => array(
-      'type' => 'textarea'
+      'type' => 'textarea',
+      'placeholder' => 'Комментарий к заказу',
+      'rows' => 3
     ),
   ),
 
   'buttons' => array('submit' => array(
     'type' => 'htmlButton',
-    'label' => 'Отправить',
-    'class' => 'order-page--aside-button',
-
-
+    'label' => 'Отправить заказ',
+    'class' => 'submit-button',
   ))
 );

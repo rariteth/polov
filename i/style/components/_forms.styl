@@ -76,6 +76,7 @@ textarea {
   position: relative;
 
   .inp {
+    vertical-align: middle;
     border: none;
     width: 40px;
     padding: 0;
@@ -279,4 +280,41 @@ textarea {
 .order-form--price-value {
   font-size: 3.6rem;
   margin-left: 10px;
+}
+
+
+.bookmarks-form {
+  width: 385px;
+  flex-shrink: 0;
+
+  .form-row + .form-row {
+    margin-top: 2em;
+  }
+
+  .submit-button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 10px 15px 60px;
+    height: auto;
+    font-size: 2.2rem;
+    line-height: 1.1;
+
+    > span {
+      display: inline-block;
+      text-align: left;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 85px; height: 100%;
+      background: url(/i/check-big.svg) no-repeat 50%;
+      position: absolute;
+      lefT: 0; top: 0;
+    }
+
+    &:after {
+      display: none;
+    }
+  }
 }

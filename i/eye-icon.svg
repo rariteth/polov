@@ -1,4 +1,1 @@
-<svg width="17" height="8" viewBox="0 0 17 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="3.46154" cy="3.5" rx="3.46154" ry="3.5" transform="translate(5.03857 1)" fill="#828282"/>
-<path d="M0 3.5C1.73077 1.75 4.26923 0 7.5 0C10.7308 0 13.8462 2.33333 15 3.5" transform="translate(1 1)" stroke="#828282"/>
-</svg>
+<svg width="17" height="8" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="3.462" cy="3.5" rx="3.462" ry="3.5" transform="translate(5.039 1)" fill="#828282"/><path d="M1 4.5C2.73 2.75 5.27 1 8.5 1c3.23 0 6.346 2.333 7.5 3.5" stroke="#828282"/></svg>

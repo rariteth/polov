@@ -188,6 +188,7 @@
             </ul>
           */ ?>
         </li>
+        <li><a href="/templates/bookmarks/" data-description="">Закладки</a></li>
       <?php // <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li> ?>
     </ul>
   </div>

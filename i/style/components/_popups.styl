@@ -201,3 +201,62 @@
   box-shadow: 0 4px 20px rgba(#000, .25);
   margin-bottom: 20px;
 }
+
+
+// Basket success popup
+
+.basket-success-popup {
+  box-sizing: border-box;
+  padding: 35px 30px 30px;
+  width: 500px;
+}
+
+.basket-success-popup--content {
+  padding-left: 235px;
+  padding-top: 20px;
+  padding-bottom: 30px;
+  background: url(/i/success-pic.svg) no-repeat 18px 0 / 156px auto;
+  font-size: 1.8rem;
+  color: #000;
+  margin-bottom: 20px;
+
+  p + p {
+    margin-top: 1em;
+  }
+}
+
+.basket-success-popup--highlighted-text {
+  font-size: 2.4rem;
+  line-height: 18px * 1.2;
+}
+
+.basket-success-popup--controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.basket-success-popup--back-button {
+  @extend .btn, .gray-bordered-btn, .rounded-btn, .h40btn;
+  font-size: 1.6rem;
+  color: #828282;
+  padding: 0 25px 0 40px;
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 6px; height: @width;
+    border-top: 2px solid #828282;
+    border-left: 2px solid #828282;
+    position: absolute;
+    left: 20px; top: 50%;
+    transform: rotate(-45deg) translateY(-50%);
+  }
+}
+
+.basket-success-popup--order-button {
+  @extend .btn, .blue-btn, .rounded-btn, .h40btn;
+  font-size: 2.2rem;
+  padding: 0 25px;
+  box-shadow: 0 4px 20px rgba(#000, .25);
+}

@@ -15,7 +15,7 @@
     </ul>
 
     <div class="tabs-content">
-      <div class="wrapper">
+      <div class="vitrine-paddings">
         <?php foreach($showcase as $tab) { ?>
         <div class="tabs-panel" id="<?php echo $tab->prefix?>">
           <?php $this->widget('FListView', array(

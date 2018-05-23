@@ -41,6 +41,7 @@
 .catalogue-page--text {
   font-size: 1.4rem;
   margin-bottom: 35px;
+  max-width: 1200px;
 
   @media $small-mobile {
     padding-left: 60px;
@@ -218,7 +219,7 @@
 
   .item {
     text-align: center;
-    flex-basis: calc(25% - 15px);
+    flex-basis: calc(20% - 16px);
   }
 
   .item + .item {
@@ -323,11 +324,11 @@
 
   .item {
     @media $desktop {
-      &:nth-child(4) ~ .item {
+      &:nth-child(5) ~ .item {
         margin-top: 40px;
       }
 
-      &:nth-child(4n + 1) {
+      &:nth-child(5n + 1) {
         margin-left: 0;
       }
     }

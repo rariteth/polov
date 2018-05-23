@@ -8,7 +8,7 @@
   </div>
 
   <div class="catalogue-page--content">
-    <main class="wrapper group">
+    <main class="group">
       <aside class="left-aside left-aside_filter-aside" id="filter-aside">
         <button class="filter-aside-close not-desktop js-close-mobile-filter"></button>
         <form class="filter" action="/" method="post">
@@ -269,7 +269,7 @@
         </div>
 
         <div class="vitrine vitrine_catalogue">
-          <?php for ($i = 1; $i <= 12; $i++) { ?>
+          <?php for ($i = 1; $i <= 15; $i++) { ?>
             <div class="product">
               <div class="product--name">
                 <a href="/p-oboi_bn_international/">Обои BN International</a>

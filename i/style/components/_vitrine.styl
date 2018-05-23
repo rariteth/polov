@@ -1,6 +1,18 @@
 
 /*   -=========== Vitrine ===========-   */
 
+.vitrine-paddings {
+  @media $desktop {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  @media $handheld {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
 .vitrine {
   display: flex;
   align-items: flex-start;
@@ -8,13 +20,13 @@
   margin-left: auto;
   margin-right: auto;
 
-  @media $notebook {
+  /* @media $notebook {
     max-width: 1060px;
-  }
+  } */
 
-  @media $landscape-tablet {
+  /* @media $landscape-tablet {
     max-width: 790px;
-  }
+  } */
 
   @media $small-handheld {
     max-width: 520px;
@@ -33,20 +45,16 @@
     padding-bottom: 35px;
 
     @media $notebook {
-      flex-basis: calc(25% - 15px);
-
-      &:not(:nth-child(4n + 4)) {
-        margin-right: 20px;
-      }
+      flex-basis: calc(16.66% - 17px);
     }
 
     @media $landscape-tablet {
-      flex-basis: calc(33.33% - 14px);
+      flex-basis: calc(20% - 8px);
       padding-top: 20px;
       padding-bottom: 20px;
 
-      &:not(:nth-child(3n + 3)) {
-        margin-right: 20px;
+      &:not(:nth-child(4n + 4)) {
+        margin-right: 10px;
       }
     }
 
@@ -239,10 +247,18 @@
 
 .vitrine:not(.vitrine_catalogue) {
   .product {
-    @media $not-notebook {
+    @media $notebook {
       flex-basis: calc(20% - 16px);
 
       &:not(:nth-child(5n + 5)) {
+        margin-right: 20px;
+      }
+    }
+
+    @media $not-notebook {
+      flex-basis: calc(16.66% - 17px);
+
+      &:not(:nth-child(6n + 6)) {
         margin-right: 20px;
       }
     }
@@ -252,10 +268,18 @@
 .vitrine_catalogue {
   .product {
     @media $not-notebook {
-      flex-basis: calc(25% - 15px);
+      flex-basis: calc(20% - 16px);
+
+      &:not(:nth-child(5n + 5)) {
+        margin-right: 20px;
+      }
+    }
+
+    @media $notebook {
+      flex-basis: calc(25% - 8px);
 
       &:not(:nth-child(4n + 4)) {
-        margin-right: 20px;
+        margin-right: 10px;
       }
     }
   }
@@ -263,19 +287,19 @@
 
 .vitrine_three-lines {
   @media $not-notebook {
-    .product:nth-child(15) ~ .product {
+    .product:nth-child(18) ~ .product {
       display: none;
     }
   }
 
   @media $notebook {
-    .product:nth-child(12) ~ .product {
+    .product:nth-child(18) ~ .product {
       display: none;
     }
   }
 
   @media $landscape-tablet {
-    .product:nth-child(9) ~ .product {
+    .product:nth-child(12) ~ .product {
       display: none;
     }
   }

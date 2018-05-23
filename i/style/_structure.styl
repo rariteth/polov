@@ -24,7 +24,9 @@ body {
 
 .left-aside {
   float: left;
-  width: calc(20% - 10px);
+  width: calc(18% - 10px);
+  box-sizing: border-box;
+  padding-left: 35px;
 }
 
 .main-section {
@@ -33,7 +35,13 @@ body {
 
 .left-aside + .main-section {
   float: right;
-  width: calc(80% - 10px);
+  width: calc(82% - 10px);
+  box-sizing: border-box;
+  padding-right: 15px;
+
+  @media $notebook {
+    padding-right: 40px;
+  }
 }
 
 .footer {

@@ -64,3 +64,140 @@
     padding-right: 17px;
   }
 }
+
+
+// Calculator popup
+
+.calculator-popup {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 440px;
+  padding-left: 27px;
+  padding-right: 27px;
+  color: #000;
+
+  .popup--caption {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    margin-left: -@padding-left;
+    margin-right: -@padding-right;
+  }
+
+  .calculator-popup--tab {
+    box-shadow: 0 -3px 3px rgba(#000, .15);
+    padding-left: @padding-left;
+    padding-right: @padding-right;
+    margin-left: -@padding-left;
+    margin-right: -@padding-right;
+    padding-top: 30px;
+  }
+
+  .form-row + .form-row {
+    margin-top: 18px;
+  }
+}
+
+.calculator-popup--sizes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+
+  @media $small-mobile {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  dt, dd {
+    display: inline-block;
+  }
+
+  .item:after {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+
+  .item_length {
+    &:after {
+      content: url(/i/height-icon.svg);
+    }
+  }
+
+  .item_width {
+    &:after {
+      content: url(/i/width-icon.svg);
+    }
+  }
+}
+
+.calculator-popup--tabs-menu ul {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  li {
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    width: 120px;
+    line-height: 30px;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  li:not(.is-active) a {
+    background: $blue;
+    color: $white;
+    cursor: pointer;
+  }
+
+  li.is-active a {
+    padding-top: 5px;
+    background: $white;
+    color: #000;
+    position: relative;
+    box-shadow: 0 -3px 3px rgba(#000, .15);
+
+    &:after {
+      content: '';
+      display: block;
+      width: 100%; height: 10px;
+      background: $white;
+      position: absolute;
+      left: 0; top: 100%;
+    }
+  }
+}
+
+.calculator-popup--result-caption {
+  margin-top: 20px;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.calculator-popup--result {
+  width: 46px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  margin-bottom: 25px;
+
+  &:focus {
+    border-color: #bdbdbd;
+  }
+}
+
+.calculator-popup--submit-btn {
+  @extend .btn, .blue-btn, .rounded-btn;
+  line-height: 44px;
+  height: 49px;
+  padding: 0 30px;
+  font-size: 2.2rem;
+  box-shadow: 0 4px 20px rgba(#000, .25);
+  margin-bottom: 20px;
+}

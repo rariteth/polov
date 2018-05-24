@@ -23,10 +23,16 @@
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>
   </td>
   <td class="product--price">
+    <div class="only-small-mobile product--mobile-label">
+      Цена, <span class="currency">₽</span>
+    </div>
     <?php echo PriceHelper::price($data->getPrice())?>
     <span class="currency"><span>₽</span></span>
   </td>
   <td class="product--amount">
+    <div class="only-small-mobile product--mobile-label">
+      Количество
+    </div>
     <div class="spinner js-spinner">
       <button class="spinner-down js-spinner-down">–</button>
       <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
@@ -35,6 +41,9 @@
     </div>
   </td>
   <td class="product--price">
+    <div class="only-small-mobile product--mobile-label">
+      Стоимость, <span class="currency">₽</span>
+    </div>
     <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
     <span class="currency"><span>₽</span></span>
   </td>

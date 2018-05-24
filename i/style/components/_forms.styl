@@ -25,6 +25,12 @@ textarea {
   transition: all .25s ease;
   font-size: 2rem;
 
+  @media $small-handheld {
+    font-size: 1.4rem;
+    padding-top: .75em;
+    padding-bottom: .75em;
+  }
+
   &:focus {
     color: $text-color;
     border-color: $black;
@@ -157,8 +163,11 @@ textarea {
     color: $warning-color;
     position: absolute
     left: 0; top: 100%;
-    margin-top: 10px;
     width: 100%;
+
+    @media $not-small-mobile {
+      margin-top: 10px;
+    }
   }
 
   &.error {
@@ -191,6 +200,10 @@ textarea {
   .one-column-form & {
     margin-top: 2em;
     text-align: center;
+
+    @media $small-mobile {
+      margin-top: 1.5em;
+    }
   }
 
   .two-columns-form & {
@@ -227,6 +240,10 @@ textarea {
   .form-row + .fieldset--caption,
   .fieldset--caption + .form-row {
     margin-top: 2em;
+
+    @media $small-mobile {
+      margin-top: 1.25em;
+    }
   }
 
   .radio-input + .radio-input {
@@ -237,8 +254,20 @@ textarea {
     padding-left: 20px;
   }
 
+  @media $small-handheld {
+    .fieldset--caption {
+      font-size: 1.6rem;
+    }
+  }
+
   .form-submit {
-    text-align: right;
+    @media $not-small-handheld {
+      text-align: right;
+    }
+
+    @media $small-handheld {
+      text-align: center;
+    }
   }
 
   .submit-button {
@@ -275,11 +304,27 @@ textarea {
   font-size: 2.4rem;
   white-space: nowrap;
   color: #000;
+
+  @media $small-handheld {
+    display: block;
+    font-size: 1.8rem;
+    text-align: center;
+  }
 }
 
 .order-form--price-value {
   font-size: 3.6rem;
-  margin-left: 10px;
+
+  @media $not-small-handheld {
+    margin-left: 10px;
+  }
+
+  @media $small-handheld {
+    display: block;
+    font-size: 2.4rem;
+    text-align: center;
+    margin-top: 5px;
+  }
 }
 
 

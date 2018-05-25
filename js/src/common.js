@@ -13,27 +13,19 @@ import './modules/alphabet-filter';
 import './modules/back-button';
 import './modules/spoilers';
 import './modules/chat';
-// import InstagramWidget from './modules/widgets/instagram';
-// import ClosableTeaser from './modules/widgets/closable-teaser';
-
-
-// Init instagram widget
-// ---------------------
-
-// const instagram = new InstagramWidget({
-//   limit: {
-//     default: 12,
-//     mobile: 4,
-//   },
-// });
+import ClosableTeaser from './modules/widgets/closable-teaser';
 
 
 // Init closable teaser
 // --------------------
 
-// const teaser = new ClosableTeaser({
-//   selector: '.js-floating-teaser',
-//   closeSelector: '.js-close-floating-teaser',
-//   storageKey: 'TEASER_HIDE_DATE',
-//   daysToHide: 7,
-// });
+const $preHeader = $('.js-pre-header');
+if ($preHeader.length) {
+  const storageKey = `TEASER_HIDE_DATE_${$preHeader.data('storage-id')}`;
+  const teaser = new ClosableTeaser({
+    selector: '.js-pre-header',
+    closeSelector: '.js-close-pre-header',
+    storageKey,
+    daysToHide: 7,
+  });
+}

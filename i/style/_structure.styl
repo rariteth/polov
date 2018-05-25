@@ -60,6 +60,63 @@ body {
 }
 
 
+// Pre header
+
+.pre-header {
+  display: none;
+  background: url(/i/pre-header-bg.jpg) 50%;
+}
+
+.pre-header--flex-container {
+  display: flex;
+  align-items: center;
+  min-height: 136px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.pre-header--content {
+  box-sizing: border-box;
+  width: 920px;
+  max-width: calc(100vw - 20px);
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  padding-right: 50px;
+  position: relative;
+}
+
+.pre-header--close {
+  @extend .btn;
+  width: 30px; height: @width;
+  border-radius: 50%;
+  background: $white;
+  box-shadow: 0 2px 8px rgba(#000, .15);
+  position: absolute;
+  right: 0; top: 50%;
+  transform: rotate(-45deg) translate(50%, -50%);
+
+  &:before, &:after {
+    content: '';
+    display: block;
+    background: $blue;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &:before {
+    widtH: 15px; height: 1px;
+  }
+
+  &:after {
+    width: 1px; height: 15px;
+  }
+}
+
+
 // Header
 
 .header {

@@ -12,6 +12,7 @@ import './modules/catalogue';
 import './modules/alphabet-filter';
 import './modules/back-button';
 import './modules/spoilers';
+import './modules/chat';
 // import InstagramWidget from './modules/widgets/instagram';
 // import ClosableTeaser from './modules/widgets/closable-teaser';
 

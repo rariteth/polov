@@ -44,3 +44,11 @@ $('.js-radio input').on('change initRadio', function() {
 // -----------------
 
 autosize($('textarea'));
+
+
+// Fileinputs
+// ----------
+
+$('.js-fileinput input').change(function() {
+  $(this).closest('.js-fileinput').parent().find('.js-fileinput-filename').text($(this).val());
+});

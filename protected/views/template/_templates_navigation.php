@@ -157,6 +157,12 @@
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
             <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
             <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
+            <li>
+              <a href="/templates/order_history/" data-description="">История заказов</a>
+              <ul>
+              <li><a href="/templates/order_history_item/" data-description="">Заказ</a></li>
+              </ul>
+            </li>
             <?php /*
               <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
               <li>

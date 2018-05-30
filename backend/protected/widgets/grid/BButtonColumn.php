@@ -12,14 +12,9 @@ class BButtonColumn extends TbButtonColumn
 {
   public $template = '{update} {delete}';
 
-  public $buttons = array(
-    'update' => array(
-      'options' => array('class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil'),
-    ),
-    'delete' => array(
-      'options' => array('class' => 'delete btn btn-primary btn-flat btn-xs fa fa-remove'),
-    ),
-  );
+  public $updateButtonOptions = array('class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil');
+
+  public $deleteButtonOptions = array('class' => 'delete btn btn-primary btn-flat btn-xs fa fa-remove');
 
   public $header = 'Действия';
 

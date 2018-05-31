@@ -134,16 +134,36 @@
           <a href="<?php echo $this->createUrl('index/index');?>" data-description="">Главная</a>
           <ul>
             <li>
-              <a href="<?php echo $this->createUrl('product/section', array('section' => 'vino'));?>" data-description="">Каталог</a>
+              <a href="/templates/catalogue_collections/" data-description="">Коллекции</a>
+            </li>
+            <li>
+              <a href="/templates/catalogue_level_1/" data-description="">Каталог (1 уровень)</a>
+            </li>
+            <li>
+              <a href="/templates/catalogue_level_2/" data-description="">Каталог (2 уровень)</a>
+              <ul>
+              <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'oboi_bn_international'));?>" data-description="">Карточка</a></li>
+              </ul>
+            </li>
+            <?php /*
+            <li>
+              <a href="<?php echo $this->createUrl('product/section', array('section' => 'wallpapers'));?>" data-description="">Каталог</a>
               <ul>
                 <li><a href="<?php echo $this->createUrl('product/one', array('url' => 'vino_paul_sapin_petit_theatre_mise_en_scene_red_semi_sweet_187_ml_1'));?>" data-description="">Карточка</a></li>
               </ul>
             </li>
-            <li><a href="<?php echo $this->createUrl('product/wine');?>" data-description="">Вино</a></li>
+            */ ?>
             <li><a href="<?php echo $this->createUrl('order/firstStep');?>" data-description="">Корзина (пустая)</a></li>
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
             <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
             <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
+            <li>
+              <a href="/templates/order_history/" data-description="">История заказов</a>
+              <ul>
+              <li><a href="/templates/order_history_item/" data-description="">Заказ</a></li>
+              </ul>
+            </li>
+            <?php /*
               <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
               <li>
                 <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>" data-description="">Новости</a>
@@ -172,8 +192,10 @@
               </li>
               <li><a href="<?php echo $this->createUrl('sitemap/index');?>" data-description="">Карта сайта</a></li>
             </ul>
+          */ ?>
         </li>
-      <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
+        <li><a href="/templates/bookmarks/" data-description="">Закладки</a></li>
+      <?php // <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li> ?>
     </ul>
   </div>
   <div class="templates-navigation-header">Примечание:</div>

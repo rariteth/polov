@@ -1,4 +1,3 @@
-import './modules/body-width-fix';
 import './modules/modals';
 import './modules/forms';
 import './modules/masks';
@@ -8,18 +7,25 @@ import './modules/menus';
 import './modules/tabs';
 import './modules/galleries';
 import './modules/rotators';
-import './modules/spoilers';
+import './modules/filters';
 import './modules/catalogue';
-import './modules/card';
-import './modules/order';
-// import ClosableTeaser from './modules/widgets/closable-teaser';
+import './modules/alphabet-filter';
+import './modules/back-button';
+import './modules/spoilers';
+import './modules/chat';
+import ClosableTeaser from './modules/widgets/closable-teaser';
+
 
 // Init closable teaser
 // --------------------
 
-// const teaser = new ClosableTeaser({
-//   selector: '.js-floating-teaser',
-//   closeSelector: '.js-close-floating-teaser',
-//   storageKey: 'TEASER_HIDE_DATE',
-//   daysToHide: 7,
-// });
+const $preHeader = $('.js-pre-header');
+if ($preHeader.length) {
+  const storageKey = `TEASER_HIDE_DATE_${$preHeader.data('storage-id')}`;
+  const teaser = new ClosableTeaser({
+    selector: '.js-pre-header',
+    closeSelector: '.js-close-pre-header',
+    storageKey,
+    daysToHide: 7,
+  });
+}

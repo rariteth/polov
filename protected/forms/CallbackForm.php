@@ -1,32 +1,32 @@
 <?php
 return array(
-  'class' => 'form callback-form',
+  'class' => 'form one-column-form callback-form',
 
   'elementsLayout' => '<div class="form-row"><div class="form-field">{input}{error}<div class="form-field-hint">{hint}</div></div></div>',
 
   'elements' => array(
     'phone' => array(
       'type' => 'tel',
-      'placeholder' => 'Номер телефона',
+      'placeholder' => 'Номер телефона *',
     ),
     'name' => array(
       'type' => 'text',
       'placeholder' => 'Ваше имя',
     ),
-    'content' => array(
-      'type' => 'textarea',
-      'placeholder' => 'Комментарий',
-    ),
+    // 'content' => array(
+    //   'type' => 'textarea',
+    //   'placeholder' => 'Комментарий',
+    // ),
     '<div class="form-hint">
-      Нажимая на кнопку Заказать звонок, я подтверждаю, что ознакомлен и согласен с <a href="/oferta/" target="_blank">Политикой конфиденциальности</a> и даю письменное согласие на обработку своих персональных данных.
+      <span class="required">*</span> Нажимая на кнопку "Заказать звонок", я подтверждаю, что ознакомлен и&nbsp;согласен с <a href="/oferta/" target="_blank">Политикой конфиденциальности</a> и даю письменное согласие на&nbsp;обработку своих персональных данных.
     </div>',
   ),
 
   'buttons' => array(
     'submit' => array(
-      'type' => 'button',
+      'type' => 'htmlButton',
       'class' => 'submit-button',
-      'value' => 'Заказать звонок'
+      'label' => 'Заказать звонок'
     )
   ),
 );

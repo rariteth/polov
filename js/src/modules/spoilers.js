@@ -6,5 +6,5 @@ $('.js-spoiler-anchor').click(function() {
 
 $('.js-mobile-spoiler-anchor').click(function() {
   if (!IS_MOBILE_WIDTH()) return;
-  $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed-on-mobile');
+  $(this).closest('.js-mobile-spoiler').toggleClass('is-collapsed');
 });

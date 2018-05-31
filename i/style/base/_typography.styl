@@ -3,6 +3,7 @@
 
 html {
   font: $root-font-size / $line-height $master-font;
+  font-weight: $light;
 
   @media $mobile {
     font-size: $root-mobile-font-size;
@@ -29,51 +30,50 @@ body {
 // Headings
 
 .h1, .h2, .h3, .h4 {
-  font-weight: bold;
+  font-weight: normal;
   line-height: 1.2;
 }
 
 .h1 {
-  font-size: 3rem;
+  @media $not-notebook {
+    font-size: 4.2rem;
+  }
 
-  @media $handheld {
-    font-size: 2.6rem;
+  @media $notebook {
+    font-size: 3.5rem;
+  }
+
+  @media $tablet {
+    font-size: 2.8rem;
   }
 
   @media $mobile {
-    font-size: 2.4rem;
+    font-size: 1.8rem;
   }
 }
 
 .h2 {
-  font-size: 2.2rem;
+  font-size: 3.5rem;
+
+  @media $notebook {
+    font-size: 2.4rem;
+  }
+
+  @media $tablet {
+    font-size: 2.5rem;
+  }
+
+  @media $mobile {
+    font-size: 2rem;
+  }
 }
 
 .h3 {
   font-size: 1.8rem;
-  font-weight: bold;
-  text-transform: lowercase;
-  letter-spacing: 1px;
 }
 
 .h4 {
   font-size: 1rem;
-}
-
-
-.subcaption {
-  @extend .h1;
-  padding-bottom: 35px;
-  position: relative;
-
-  &:after {
-    content: '';
-    display: block;
-    width: 31px; height: 2px;
-    background: $black;
-    position: absolute;
-    left: 0; bottom: 0;
-  }
 }
 
 
@@ -99,7 +99,6 @@ sub {
 
 a {
   color: $link-color;
-  transition: color .25s ease;
 
   &:hover {
     color: $hovered-link-color;
@@ -190,10 +189,6 @@ for $i in (10..40) {
   text-transform: uppercase;
 }
 
-.lowercase {
-  text-transform: lowercase;
-}
-
 .nocase {
   text-transform: none !important;
 }
@@ -245,25 +240,22 @@ for $i in (10..40) {
   clearfix();
 
   * + *:not(.no-margin) {
-    margin-top: 1.5em;
+    margin-top: 1em;
   }
 
   ol {
-    margin-left: 1.5em;
+    margin-left: 1em;
     list-style-position: outside;
   }
 
   ul > li {
     list-style: none;
-    padding-left: 1em;
-    position: relative;
 
     &:before {
       content: '●';
       font-size: .75em;
       display: inline-block;
-      position: absolute;
-      left: 0; top: .25em;
+      margin-right: .5em;
     }
   }
 
@@ -272,14 +264,6 @@ for $i in (10..40) {
 
     > ul, ol {
       margin-left: 1em;
-    }
-  }
-
-  .subcaption {
-    padding-bottom: .5em;
-
-    + * {
-      margin-top: 1.5em;
     }
   }
 }

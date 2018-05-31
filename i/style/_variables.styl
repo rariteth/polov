@@ -4,15 +4,13 @@
 // Colors
 
 $white = #fff;
-$black = #000;
-$red = #ef8c8c;
-$gray = #939393;
-$light-gray = #cdcdcd;
-$turq = #aae0ea;
-$dark-turq = #9bd1db;
-$almost-white = #ebebeb;
-$peach = #ffd3ac;
-$dark-peach = #f9bf8f;
+$black = #4f4f4f;
+$red = #eb5757;
+$gray = #bdbdbd;
+$dark-gray = #4f4f4f;
+$light-gray = #e5e8ed;
+$blue = #97cdfa;
+$dark-blue = #5ca5e1;
 
 $body-bg = $white;
 $text-color = $black;
@@ -23,22 +21,24 @@ $hovered-link-color = $black;
 
 // Fonts
 
-$master-font = 'Open Sans', sans-serif;
+$master-font = 'Didact Gothic', sans-serif;
 $root-font-size = 10px;
 $root-mobile-font-size = $root-font-size;
-$font-size = 1.4rem;
-$line-height = 1.35;
+$font-size = 1.8rem;
+$line-height = 1.2;
 
 $thin = 100;
 $light = 300;
 $medium = 500;
-$semi-bold = 600;
 
 
 // Structure
 
-$mobile-header-height = 60px;
-$text-wrapper = 960px;
+$wrapper-width = 1329px;
+$header-height = 197px;
+$tablet-header-height = 149px;
+$mobile-header-height = 55px;
+$footer-height = 200px;
 
 
 // Media queries
@@ -51,7 +51,6 @@ $landscape-tablet-breakpoint = unit($media-vars.tablet.landscape, 'px');
 $portrait-tablet-breakpoint = unit($media-vars.tablet.portrait, 'px');
 $small-notebook-breakpoint = unit($media-vars.notebook.small, 'px');
 $notebook-breakpoint = unit($media-vars.notebook.normal, 'px');
-$large-desktop-breakpoint = unit($media-vars.desktop.large, 'px');
 
 $small-mobile = "only screen and (max-width: $small-mobile-breakpoint)";
 $not-small-mobile = "only screen and (min-width: $small-mobile-breakpoint + 1px)";
@@ -60,16 +59,17 @@ $not-mobile = "only screen and (min-width: $mobile-breakpoint + 1px)";
 $landscape-mobile = "only screen and (max-width: $landscape-mobile-breakpoint)";
 $not-landscape-mobile = "only screen and (min-width: $landscape-mobile-breakpoint + 1px)";
 $tablet = "only screen and (max-width: $landscape-tablet-breakpoint) and (min-width: $portrait-tablet-breakpoint)";
-$landscape-tablet = "only screen and (max-width: $landscape-tablet-breakpoint) and (min-width: $portrait-tablet-breakpoint) and (orientation: landscape)";
-$portrait-tablet = "only screen and (max-width: $landscape-tablet-breakpoint) and (min-width: $portrait-tablet-breakpoint) and (orientation: portrait)";
+$landscape-tablet = "only screen and (max-device-width: $landscape-tablet-breakpoint) and (min-device-width: $portrait-tablet-breakpoint) and (orientation: landscape)";
+$portrait-tablet = "only screen and (max-device-width: $landscape-tablet-breakpoint) and (min-device-width: $portrait-tablet-breakpoint) and (orientation: portrait)";
 $small-notebook = "only screen and (max-width: $small-notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
 $notebook = "only screen and (max-width: $notebook-breakpoint) and (min-width: $landscape-tablet-breakpoint + 1px)";
+$not-notebook = "only screen and (min-width: $notebook-breakpoint + 1px)";
 $desktop = "only screen and (min-width: $landscape-tablet-breakpoint + 1px)";
 $handheld = "only screen and (max-width: $landscape-tablet-breakpoint)";
 $small-handheld = "only screen and (max-width: $portrait-tablet-breakpoint)";
 $not-small-handheld = "only screen and (min-width: $portrait-tablet-breakpoint + 1px)";
-$large-desktop = "only screen and (min-width: $large-desktop-breakpoint + 1px)";
-$not-large-desktop = "only screen and (max-width: $large-desktop-breakpoint)";
+$bigger-than-wrapper = "only screen and (min-width: $wrapper-width + 21px)";
+$less-than-wrapper = "only screen and (max-width: $wrapper-width + 20px)";
 
 // *
 // mobiles and portrait tablets counts as $mobile

@@ -4,9 +4,6 @@ var path = require('path');
 
 var rootPath = path.join(__dirname, '../../');
 
-
-
-
 var vendorScripts = [
   rootPath + 'js/src/vendor/jquery.js',
   rootPath + 'js/src/vendor/jquery-ui.js',
@@ -38,6 +35,10 @@ module.exports = {
     ],
     watchSrc: rootPath + 'i/style/**/*.styl',
     dest: rootPath + 'i/style/css/',
+  },
+
+  images: {
+    path: rootPath + 'i/',
   },
 
   autoprefixer: {

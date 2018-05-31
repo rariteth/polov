@@ -6,91 +6,84 @@
 
 <footer class="footer">
   <div class="wrapper">
-    <div class="row">
-      <div class="column column_3 column_sm-4">
-        <div class="column--caption">Контакты</div>
-        <?php if( ViewHelper::contact() ) {?>
-          <div class="footer--contact">
+    <div class="footer--content">
+      <div class="footer--column footer--column_justify">
+        <div class="footer--group footer--group_phones">
+          <div class="footer--phones">
             <?php $phones = ViewHelper::phones(); ?>
-            <?php if( count($phones = ViewHelper::phones()) > 0 ) { ?>
-              <p>
-                <a href="tel:<?php echo $phones[0]->getClearPhone();?>">
-                  <?php echo $phones[0]->value.' '.$phones[0]->description;?>
-                </a>
-              </p>
-            <?php } ?>
-            <p class="no-margin">
-              <a class="js-overlay" href="#callback-popup">Заказать обратный звонок</a>
-            </p>
-            <?php $emails = ViewHelper::emails(); ?>
-            <?php if( count($emails = ViewHelper::emails()) > 0 ) { ?>
-              <p>
-                <a href="mailto:<?php echo $emails[0]->value;?>">
-                  <?php echo $emails[0]->value;?>
-                </a>
-              </p>
-            <?php } ?>
-            <?php echo ViewHelper::contact()->address;?>
-            <?php /* ?>
-            <p>&nbsp;</p>
-            <p class="footer--socials">
-              <?php foreach (ViewHelper::socials() as $key => $social) {?>
-                <a class="sm-<?php echo $social->description;?>" href="<?php echo $social->value;?>" target="_blank">
-                </a>
+            <?php if( count($phones) > 0 ) { ?>
+              <?php foreach ($phones as $key => $phone) {?>
+                <p class="item">
+                  <a href="tel:<?php echo $phone->getClearPhone();?>">
+                    <?php echo $phone->value.' '.$phone->description;?>
+                  </a>
+                </p>
               <?php } ?>
-            </p>
-            <?php */ ?>
+            <?php } ?>
           </div>
-        <?php } ?>
-      </div>
-
-      <div class="column column_6 column_md-5 column_sm-4">
-        <div class="column--caption info-menu-link js-toggle-mobile-info">Информация</div>
-        <div class="row info-menu">
-          <?php foreach(Arr::divide($this->getMenuBuilder()->getMenu('bottom')) as $part) { ?>
-          <div class="column column_6 menu-column">
-            <nav class="footer--menu">
-              <ul>
-                <?php foreach($part as $item) { ?>
-                  <li><a href="<?php echo $item->getUrl()?>"><?php echo $item->getLabel()?></a></li>
-                <?php } ?>
-              </ul>
-            </nav>
+          <div class="footer--callback">
+            <a class="js-overlay" href="#callback-popup">Обратный звонок</a>
           </div>
+        </div>
+        <div class="footer--socials">
+          <?php foreach (ViewHelper::socials() as $key => $social) {?>
+            <a class="item item_<?php echo $social->description;?>" href="<?php echo $social->value;?>" target="_blank">
+            </a>
           <?php } ?>
         </div>
       </div>
 
-      <div class="column column_3 column_md-4 column_sm-4 not-small-handheld">
-        <?php /* ?>
-        <div class="column--caption">Подписка на акции</div>
-        <form class="footer--subscribe" action="/" method="post">
-          <input class="inp" type="email" placeholder="Введите ваш email" />
-          <input class="btn" type="submit" />
-        </form>
-        <div class="footer--subscribe-hint">
-          Не пропускайте скидки и специальные<br>
-          предложения. Подписывайтесь.
+      <div class="footer--column footer--column_middle not-mobile">
+        <div class="footer--address">
+          <?php echo ViewHelper::contact()->address;?>
         </div>
-        <?php */ ?>
-        <div class="footer--payment-row">
-          <div class="footer--group">
-            <div class="footer--payment-row-caption">к оплате принимаются</div>
-            <div class="footer--payment">
-              <img src="/i/pay-mir-white.png" alt="МИР" />
-              <img src="/i/pay-mastercard-white.png" alt="MasterCard" />
-              <img src="/i/pay-visa-white.png" alt="VISA" />
-              <img src="/i/pay-cash-white.png" alt="Наличные" />
-            </div>
-          </div>
-          <?php /* ?>
-          <div class="footer--group">
-            <div class="footer--payment-row-caption">наш рейтинг</div>
-            <div class="footer--rating">
-            </div>
-          </div>
-          <?php */ ?>
+        <div class="footer--worktime">
+          <?php if( $workTime = ViewHelper::contact()->work_time ) {?>
+            Режим работы:<br>
+            <?php echo $workTime;?>
+          <?php }?>
         </div>
+      </div>
+
+      <div class="footer--column footer--column_menu">
+        <div class="footer--menu">
+          <ul>
+            <li><a href="">Каталог обоев</a></li>
+            <li><a href="">Оплата и доставка</a></li>
+            <li><a href="">О компании</a></li>
+            <li><a href="">Контакты</a></li>
+            <li><a href="">Возврат товара</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer--column not-mobile">
+        <div class="footer--menu footer--menu_payment">
+          <ul>
+            <li><a href="">Способы оплаты</a></li>
+            <li><a href="">Банковские карты</a></li>
+            <li><a href="">Наличный расчет</a></li>
+            <li><a href="">Банковский перевод</a></li>
+          </ul>
+        </div>
+
+        <div class="footer--menu footer--menu_delivery">
+          <ul>
+            <li><a href="">Доставка</a></li>
+            <li><a href="">Самовывоз</a></li>
+            <li><a href="">Курьерская доставка по Москве</a></li>
+            <li><a href="">ТК ПЭК</a></li>
+            <li><a href="">СДЭК</a></li>
+            <li><a href="">ЖелДорЭкспедиция</a></li>
+            <li><a href="">ТК Энергия</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer--column footer--column_rating">
+        <a href="" target="_blank">
+          <img src="/i/yamarket.png" alt="" />
+        </a>
       </div>
     </div>
 
@@ -103,13 +96,11 @@
 
   <div class="footer--copyright">
     <div class="wrapper">
-      <div class="row">
-        <div class="column column_9">
-          <?php echo $this->getCopyright('copyright');?>
-        </div>
-        <div class="column column_3">
-          <?php echo $this->getCopyright('shogo');?>
-        </div>
+      <div class="footer--copyright-item">
+        <?php echo $this->getCopyright('copyright');?>
+      </div>
+      <div class="footer--copyright-item">
+        <?php echo $this->getCopyright('shogo');?>
       </div>
     </div>
   </div>

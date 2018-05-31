@@ -1,30 +1,33 @@
 
 /*   -=========== Spoilers ===========-   */
 
-.spoiler--header {
-  padding-bottom: 12px;
-  border-bottom: 1px solid $gray;
-  font-size: 1.9rem;
-  font-weight: bold;
-  font-variant: small-caps;
-  text-transform: lowercase;
-  letter-spacing: 1px;
-  padding-right: 20px;
-  position: relative;
+@media $mobile {
+  .mobile-spoiler-header {
+    padding-top: 12px;
+    padding-bottom: 15px;
+    border-top: 2px solid #d9dfe7;
+    border-bottom: 2px solid #d9dfe7;
+    position: relative;
+    text-align: left !important;
+    padding-left: 30px;
+    padding-right: 30px;
+    margin-bottom: 0 !important;
 
-  &.js-spoiler-anchor {
-    cursor: pointer;
-  }
+    .wrapper & {
+      margin-left: -10px;
+      margin-right: -10px;
+    }
 
-  .icon {
-    display: block;
-    width: 11px; height: 9px;
-    position: absolute;
-    right: 0; top: 50%;
-    transform: translateY(-60%);
-    transition: all .25s ease;
+    span {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
 
     &:before {
+      display: none !important;
+    }
+
+    &:after {
       content: '';
       display: block;
       width: 5px; height: @width;
@@ -32,60 +35,45 @@
       border-right: 2px solid $black;
       transform: rotate(-45deg) translate(-20%, -60%);
       position: absolute;
-      left: 50%; top: 50%;
-    }
+      right: 30px; top: 50%;
 
-    .spoiler.is-collapsed & {
-      transform: rotate(90deg) translate(-70%, 0);
-    }
-
-    @media $mobile {
-      .spoiler.is-collapsed-on-mobile & {
-        transform: rotate(90deg) translate(-70%, 0);
+      .mobile-spoiler.is-collapsed & {
+        transform: rotate(135deg) translate(-90%, 0);
+        margin-right: 10px;
       }
     }
   }
-}
 
-.spoiler--body {
-  overflow: hidden;
-  transition: all .25s ease;
+  .mobile-spoiler-body {
+    overflow: hidden;
+    transition: all .25s ease;
 
-  .spoiler:not(.is-collapsed):not(.is-collapsed-on-mobile) & {
-    padding-top: 30px;
-    max-height: 5000px;
-    opacity: 1;
+    &:not(.wrapper) {
+      padding-left: 30px;
+      padding-right: 30px;
 
-    @media $mobile {
-      padding-top: 15px;
-      margin-bottom: 35px;
+      .wrapper & {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
     }
-  }
 
-  @media $not-mobile {
-    .spoiler:not(.is-collapsed) & {
+    .mobile-spoiler:not(.is-collapsed) & {
       padding-top: 30px;
+      margin-bottom: 25px;
+      max-height: 5000px;
+      opacity: 1;
     }
 
-    .spoiler.spoiler_mobile & {
-      padding-top: 0;
-    }
-  }
-
-  .spoiler.is-collapsed & {
-    max-height: 0;
-    opacity: 0;
-
-    @media $mobile {
-      margin-bottom: 10px;
-    }
-  }
-
-  @media $mobile {
-    .spoiler.is-collapsed-on-mobile & {
+    .mobile-spoiler.is-collapsed & {
       max-height: 0;
       opacity: 0;
-      margin-bottom: 10px;
+    }
+  }
+
+  .mobile-spoiler.is-collapsed + .mobile-spoiler {
+    .mobile-spoiler-header {
+      border-top: none;
     }
   }
 }

@@ -19,9 +19,9 @@ $('.js-checkbox input').on('change initCheckboxes', function() {
   const $label = $inp.closest('.js-checkbox');
 
   if ($inp.prop('checked')) {
-    $label.addClass('checked');
+    $label.addClass('is-checked');
   } else {
-    $label.removeClass('checked');
+    $label.removeClass('is-checked');
   }
 }).trigger('initCheckboxes');
 
@@ -35,6 +35,20 @@ $('.js-radio input').on('change initRadio', function() {
   const $labels = $group.closest('.js-radio');
   const $selected_item = $labels.find('input').filter(':checked').closest('.js-radio');
 
-  $labels.removeClass('checked');
-  $selected_item.addClass('checked');
+  $labels.removeClass('is-checked');
+  $selected_item.addClass('is-checked');
 }).trigger('initRadio');
+
+
+// Textarea autosize
+// -----------------
+
+autosize($('textarea'));
+
+
+// Fileinputs
+// ----------
+
+$('.js-fileinput input').change(function() {
+  $(this).closest('.js-fileinput').parent().find('.js-fileinput-filename').text($(this).val());
+});

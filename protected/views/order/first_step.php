@@ -7,57 +7,57 @@
 
 <div class="order-page">
   <div class="wrapper">
-    <h1 class="order-page--caption">
-      <?php echo Yii::app()->meta->setHeader('Ваша корзина')?>
-    </h1>
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
 
-    <?php $this->widget('ReturnButtonWidget', array(
-      'text' => 'Продолжить покупки',
-      'htmlOptions' => array('class' => 'order-page--back-link')
-    ))?>
+  <h1 class="order-page--caption">
+    <span><?php echo Yii::app()->meta->setHeader('Корзина')?></span>
+  </h1>
 
-    <div class="order-page--container">
-      <section class="order-page--content">
-        <ul class="order-steps">
-          <li class="is-active">
-            <span>Выбор товара</span>
-          </li>
-          <li>
-            <a href="<?php echo $this->createUrl('order/secondStep')?>">
-              Оформление заказа
-            </a>
-          </li>
-          <li>
-            <span>Заказ оформлен</span>
-          </li>
-        </ul>
+  <div class="order-steps-container">
+    <div class="wrapper">
+      <ul class="order-steps">
+        <li class="item is-active">
+          <span>Шаг 1. Выбор товара</span>
+        </li>
+        <li class="item">
+          <a href="<?php echo $this->createUrl('order/secondStep')?>">
+            Шаг 2. Выбор способа оплаты и доставки
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 
-        <?php
-        $this->widget('FListView', [
-          'tagName' => null,
-          'itemView' => 'products/_product_block',
-          'template' => $this->renderPartial('products/_products', $_data_, true),
-          'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
-        ]);
-        ?>
+  <div class="wrapper">
+    <div class="order-page--content">
+      <?php
+      $this->widget('FListView', [
+        'tagName' => null,
+        'itemView' => 'products/_product_block',
+        'template' => $this->renderPartial('products/_products', $_data_, true),
+        'dataProvider'=> new FArrayDataProvider($this->basket->collection, array('pagination' => false)),
+      ]);
+      ?>
 
-        <div class="order-page--footer">
+      <div class="order-page--footer">
+        <?php $this->widget('ReturnButtonWidget', array(
+          'text' => 'Продолжить покупки',
+          'htmlOptions' => array('class' => 'order-page--back-link')
+        ))?>
 
-        </div>
-      </section>
-
-      <aside class="order-page--aside">
-        <div class="order-page--aside-caption">Ваш заказ</div>
-        <div class="order-page--aside-price order-page--aside-price_total">
-          <div class="order-page--aside-price-label">Итого:</div>
-          <div class="order-page--aside-price-value">
-            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
+        <div class="order-page--group text-right">
+          <div class="order-page--footer-price">
+            <div class="order-page--footer-price-label">Стоимость выбранных товаров:</div>
+            <div class="order-page--footer-price-value">
+              <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
+            </div>
           </div>
+          <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--footer-button">
+            Оформить заказ
+          </a>
         </div>
-        <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--aside-button">
-          Оформить заказ
-        </a>
-      </aside>
+      </div>
     </div>
   </div>
 </div>

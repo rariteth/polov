@@ -1,70 +1,44 @@
-import { $WINDOW, $BODY } from './globals';
+import { $DOCUMENT } from './globals';
+import { IS_SMALL_MOBILE_WIDTH } from './helpers';
 
-(() => {
-  const $catalogue_page = $('.catalogue-page');
+$('.js-toggle-mobile-description').click(function() {
+  $(this).prev().addClass('is-expanded');
+});
 
-  if ($catalogue_page.length < 1) return;
+(function() {
+  const STORAGE_KEY = 'SHOW_COLLECTIONS';
 
-  function setFilterHeight() {
+  $('.js-toggle-collections-list').click(function() {
+    const $collections = $(this).closest('.collections');
 
-    const $filter = $('.filter');
-    const $catalogue_pre = $('.js-catalogue-pre');
-    const $filter_scroll = $('.filter--scroll');
+    $collections.toggleClass('is-expanded');
 
-    const product_height = $catalogue_page.find('.vitrine .product').outerHeight();
+    if ( $collections.hasClass('is-expanded') ) {
+      localStorage.setItem(STORAGE_KEY, true);
+    } else {
+      localStorage.setItem(STORAGE_KEY, false);
+    }
+  });
 
-    let calculated_height = $catalogue_pre.height() + product_height * 3;
-    // let product_list_height = $('#product_list').height();
-    let product_list_height = $('.vitrine').height() + $catalogue_pre.height();
+  $('.collections').each(function() {
+    let showCollections = localStorage.getItem(STORAGE_KEY);
 
-    $filter.css({
-      maxHeight: calculated_height < product_list_height ? calculated_height : product_list_height,
-      marginBottom: calculated_height < product_list_height ? -product_height * 3 : -product_list_height,
-    });
-
-    $filter_scroll.css('height', $filter.height() - 30).perfectScrollbar('update'); // 30px margins
-  }
-
-
-  function initFilterCollapse() {
-    $('.js-filter-scroll').perfectScrollbar({
-      maxScrollbarLength: 300,
-      wheelPropagation: true,
-    });
-
-    /*$('.js-collapsible-filter-group-trigger').click(function() {
-      $(this).closest('.js-collapsible-filter-group').toggleClass('is-collapsed');
-    });*/
-
-    $('.js-toggle-short-filter').click(function() {
-      $(this).closest('.js-short-filter-body').toggleClass('is-expanded');
-    });
-  }
-
-  $WINDOW.on('resize initFilter yiiListViewUpdated', () => {
-    initFilterCollapse();
-    return setFilterHeight();
-  }).trigger('initFilter');
-
+    if (showCollections == 'true') {
+      $(this).addClass('is-expanded');
+    }
+  });
 })();
 
-$('.js-toggle-catalogue-menu').click(function() {
-
-  if( $('.js-catalog-menu-ajax-block').html() == '' )
-  {
-    $.post('catalog_menu/', {}, function(data) {
-      $('.js-catalog-menu-ajax-block').html($('<div>'+data+'</div>').find('.js-catalog-menu-ajax-block').html());
-    });
-  }
-  $(this).closest('.js-catalogue-menu-spoiler').toggleClass('is-expanded');
+$('.js-toggle-mobile-collections-sorting').click(function() {
+  $('#collections-sorting').stop(true, true).fadeToggle();
 });
 
-$BODY.on('click', '.js-show-mobile-filter', function() {
-  let $filter = $('.filter');
-  $filter.stop(true, true).fadeIn();
-});
+if (IS_SMALL_MOBILE_WIDTH()) {
+  $DOCUMENT.on('click', '.js-alphabet-filter-letter', function() {
+    $('#collections-sorting').stop(true, true).fadeOut();
+  });
 
-$BODY.on('click', '.js-hide-mobile-filter', function() {
-  let $filter = $('.filter');
-  $filter.stop(true, true).fadeOut();
-});
+  $DOCUMENT.on('change', '#collections-sorting select', function() {
+    $('#collections-sorting').stop(true, true).fadeOut();
+  });
+}

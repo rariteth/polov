@@ -18,11 +18,18 @@ textarea {
 .textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: .3125em;
+  padding: .33em 20px;
   line-height: 1.25em;
   color: lighten($text-color, 5);
-  border: 1px solid lighten($black, 5);
+  border: 1px solid #bdbdbd;
   transition: all .25s ease;
+  font-size: 2rem;
+
+  @media $small-handheld {
+    font-size: 1.4rem;
+    padding-top: .75em;
+    padding-bottom: .75em;
+  }
 
   &:focus {
     color: $text-color;
@@ -35,97 +42,32 @@ textarea {
   }
 }
 
-.spinner {
-  display: inline-block;
-  padding-left: 30px;
-  padding-right: 30px;
-  position: relative;
-
-  .spinner-down,
-  .spinner-up {
-    display: block;
-    width: 25px; height: 100%;
-    position: absolute;
-    top: 0;
-    font-size: 2.4rem;
-    background: transparent;
-  }
-
-  .spinner-down {
-    left: 0;
-    font-size: 0;
-
-    &:before {
-      content: '';
-      display: block;
-      width: 11px; height: 2px;
-      background: $black;
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-    }
-  }
-
-  .spinner-up {
-    right: 0;
-  }
-
-  .inp {
-    width: 67px; height: 40px;
-    box-sizing: border-box;
-    line-height: 36px;
-    border: 2px solid $black;
-    border-radius: 19px;
-    text-align: center;
-    font-size: 1.4rem;
-    font-weight: bold;
-  }
-}
-
+.checkbox,
 .radio {
-  padding-left: 40px;
-  padding-top: .1em;
+  padding-left: 33px;
   position: relative;
-  color: $gray;
+  font-size: 1.2rem;
+  padding-top: .15em;
 
-  &:not(.checked) {
+  &:not(:disabled) {
     cursor: pointer;
   }
 
   &:before {
     content: '';
     display: block;
-    width: 20px; height: 20px;
-    border-radius: 50%;
+    width: 18px; height: @width;
     box-sizing: border-box;
-    border: 2px solid $gray;
     position: absolute;
     left: 0; top: 0;
-    transition: border-color .25s ease;
-  }
-
-  &:after {
-    content: '';
-    display: block;
-    width: 10px; height: 10px;
-    background: $black;
+    border: 1px solid #c4c4c4;
+    background: $white;
     border-radius: 50%;
-    opacity: 0;
-    transition: opacity .25s ease;
-    position: absolute;
-    left: 5px; top: 5px;
   }
 
-  &.checked {
-    color: $black;
-
-    &:before {
-      border-color: $black;
-    }
-
-    &:after {
-      opacity: 1;
-    }
+  &.is-checked:before {
+    background: #000;
+    border-color: #000;
   }
 
   input {
@@ -133,16 +75,66 @@ textarea {
   }
 }
 
+.spinner {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 32px;
+  position: relative;
+
+  .inp {
+    vertical-align: middle;
+    border: none;
+    width: 40px;
+    padding: 0;
+    text-align: center;
+    font-size: 1.8rem;
+  }
+
+  .spinner-up,
+  .spinner-down {
+    @extend .btn;
+    box-sizing: border-box;
+    vertical-align: middle;
+    width: 30px; height: @width;
+    line-height: 17px;
+    text-align: center;
+    border: 2px solid #bdbdbd;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.8rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .spinner-down {
+    left: 0;
+  }
+
+  .spinner-up {
+    right: 0;
+  }
+
+  .spinner-unit {
+    position: absolute;
+    left: 50%; top: 100%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 1.4rem;
+  }
+}
+
+
 .form-row {
   clearfix();
 
   + .form-row {
     .one-column-form & {
-      margin-top: .5em;
+      margin-top: 2.25em;
     }
 
     .two-columns-form & {
-      margin-top: 1.25em;
+      margin-top: 1.5em;
     }
   }
 }
@@ -167,134 +159,215 @@ textarea {
   .errorMessage {
     display: none;
     font-size: 1.2rem;
-    line-height: 1em;
-    padding: 5px 0 3px 40px;
+    line-height: 1.1;
     color: $warning-color;
+    position: absolute
+    left: 0; top: 100%;
+    width: 100%;
 
-    .two-columns-form & {
-      position: absolute
-      left: 0; bottom: 0;
-      transform: translateY(100%);
-      width: 100%;
+    @media $not-small-mobile {
+      margin-top: 10px;
     }
   }
 
   &.error {
-    margin-bottom: .25em;
-
     .errorMessage {
       display: block;
     }
   }
 }
 
-.form-submit {
+.form-hint {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #000;
+
+  span.required {
+    font-size: 1.8rem;
+    color: #000;
+  }
+
+  .one-column-form & {
+    margin-top: 2em;
+  }
+
   .two-columns-form & {
-    float: right;
+    margin-top: 1.25em;
+  }
+}
+
+.form-submit {
+  .one-column-form & {
+    margin-top: 2em;
+    text-align: center;
+
+    @media $small-mobile {
+      margin-top: 1.5em;
+    }
+  }
+
+  .two-columns-form & {
+    margin-top: 1.25em;
   }
 
   .submit-button {
-    @extend .btn, .turq-btn, .black-btn_hover;
-    line-height: 54px;
-    padding: 0 55px;
-    border-radius: 24px;
-  }
-}
+    @extend .btn, .blue-btn, .h40btn, .rounded-btn;
+    padding: 0 50px 0 25px;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(#000, .25);
+    position: relative;
 
-.form-field .inp {
-  border: none;
-  background: $almost-white;
-  border-radius: 25px;
-  line-height: 54px;
-  padding: 0 40px;
-  font-size: 1.4rem;
-}
-
-.form-hint {
-  font-size: 1.2rem;
-  margin-top: 20px;
-
-  &, a {
-    color: $gray;
-  }
-}
-
-
-// Order form
-// ----------
-
-.order-form {
-  .fieldset + .fieldset {
-    margin-top: 50px;
-  }
-
-  .fieldset--caption {
-    font-size: 1.9rem;
-    font-weight: bold;
-    font-variant: small-caps;
-    text-transform: lowercase;
-    letter-spacing: 1px;
-    padding: 10px 0;
-    border-bottom: 1px solid $gray;
-    margin-bottom: 30px;
-  }
-
-  .fieldset:first-child .fieldset--caption {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .radio-input + .radio-input {
-    margin-top: 10px;
-  }
-
-  .form-row + .form-row {
-    margin-top: 25px;
-  }
-
-  .form-field {
-    max-width: 572px;
-  }
-}
-
-
-// Callback form
-// -------------
-
-.callback-form {
-  .form-row + .form-row {
-    margin-top: 27px;
-  }
-
-  .form-submit {
-    margin-top: 45px;
-
-    @media $mobile {
-      text-align: center;
+    &:after {
+      content: '';
+      display: block;
+      background: url(/i/right-arrow-icon.svg) no-repeat 50%;
+      width: width('i/right-arrow-icon.svg'); height: height('i/right-arrow-icon.svg');
+      position: absolute;
+      right: 23px; top: 50%;
+      transform: translateY(-50%);
     }
   }
 }
 
 
-// Fast order form
-// ---------------
+.callback-form {
+  max-width: 415px;
+}
 
-.fast-order-form {
-  width: 560px;
 
-  @media $portrait-tablet {
-    width: 320px;
+.order-form {
+  .form-row + .form-row,
+  .form-row + .fieldset--caption,
+  .fieldset--caption + .form-row {
+    margin-top: 2em;
+
+    @media $small-mobile {
+      margin-top: 1.25em;
+    }
   }
 
-  @media $mobile {
-    width: 280px;
+  .radio-input + .radio-input {
+    margin-top: 1em;
   }
 
-  .form-row + .form-row {
-    margin-top: 27px;
+  .fieldset--caption_radio-caption {
+    padding-left: 20px;
+  }
+
+  @media $small-handheld {
+    .fieldset--caption {
+      font-size: 1.6rem;
+    }
   }
 
   .form-submit {
-    margin-top: 45px;
+    @media $not-small-handheld {
+      text-align: right;
+    }
+
+    @media $small-handheld {
+      text-align: center;
+    }
+  }
+
+  .submit-button {
+    font-size: 2.2rem;
+    padding: 0 25px;
+    height: 49px;
+    line-height: 42px;
+
+    &:after {
+      display: none;
+    }
+  }
+
+  .radio {
+    padding-top: 0;
+    padding-left: 20px;
+    font-size: 1.6rem;
+
+    &:before {
+      width: 12px; height: @width;
+      background: #d9dfe7;
+      border: none;
+      top: 4px;
+    }
+
+    &.is-checked:before {
+      background: $blue;
+    }
+  }
+}
+
+.order-form--price {
+  margin-top: .5em;
+  font-size: 2.4rem;
+  white-space: nowrap;
+  color: #000;
+
+  @media $small-handheld {
+    display: block;
+    font-size: 1.8rem;
+    text-align: center;
+  }
+}
+
+.order-form--price-value {
+  font-size: 3.6rem;
+
+  @media $not-small-handheld {
+    margin-left: 10px;
+  }
+
+  @media $small-handheld {
+    display: block;
+    font-size: 2.4rem;
+    text-align: center;
+    margin-top: 5px;
+  }
+}
+
+
+.bookmarks-form {
+  flex-shrink: 0;
+
+  @media $not-small-mobile {
+    width: 385px;
+  }
+
+  @media $small-handheld {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .form-row + .form-row {
+    margin-top: 2em;
+  }
+
+  .submit-button {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 10px 15px 60px;
+    height: auto;
+    font-size: 2.2rem;
+    line-height: 1.1;
+
+    > span {
+      display: inline-block;
+      text-align: left;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 85px; height: 100%;
+      background: url(/i/check-big.svg) no-repeat 50%;
+      position: absolute;
+      lefT: 0; top: 0;
+    }
+
+    &:after {
+      display: none;
+    }
   }
 }

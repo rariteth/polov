@@ -25,50 +25,37 @@ bordered-btn($border, $color) {
 }
 
 .black-btn {
-  background: $black;
+  background-color: $black;
   color: $white;
-}
-
-.white-bordered-btn {
-  color: $white;
-  bordered-btn(1px, $white);
 
   &:hover {
+    color: $white;
+    background-color: lighten($black, 10);
+  }
+}
+
+.blue-btn {
+  background-color: $blue;
+  color: $white;
+
+  &:hover {
+    background-color: $dark-blue;
     color: $white;
   }
 }
 
-.white-btn {
-  background: $white;
-  color: $black;
-}
+.gray-bordered-btn {
+  color: #333146;
+  bordered-btn(2px, #bdbdbd);
 
-.turq-btn {
-  background: $turq;
-  color: $black;
-}
-
-.peach-btn {
-  background: $peach;
-  color: $black;
-}
-
-.black-btn_hover {
   &:hover {
-    background: $black;
-    color: $white;
-  }
-}
-
-.peach-btn_hover {
-  &:hover {
-    background: $peach;
-    color: $black;
+    color: #333146;
+    background-color: #bdbdbd;
   }
 }
 
 .rounded-btn {
-  border-radius: 19px;
+  border-radius: 30px;
 }
 
 
@@ -78,10 +65,21 @@ bordered-btn($border, $color) {
   width: 100%;
 }
 
-.h40btn {
-  line-height: 40px;
+.h35btn {
+  line-height: 32px;
+  height: 35px;
 }
 
-.r20btn {
-  border-radius: 20px;
+.h40btn {
+  line-height: 37px;
+  height: 40px;
+}
+
+.h44btn {
+  line-height: 40px;
+  height: 44px;
+}
+
+.ias-trigger-prev {
+
 }

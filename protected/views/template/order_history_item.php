@@ -1,0 +1,184 @@
+<div class="profile-page">
+  <div class="wrapper">
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
+
+  <div class="profile-page--caption">
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №0348 (от 30.01.2018)')?></h1>
+  </div>
+
+  <div class="profile-page--container profile-page--container_with-chat">
+    <div class="wrapper">
+      <div class="profile-page--content">
+        <div class="profile-page--order-header">
+          <div class="profile-page--order-header-group">
+            <dl class="item">
+              <dt>Статус заказа:</dt>
+              <dd>В работе</dd>
+            </dl>
+            <dl class="item">
+              <dt>Статус оплаты:</dt>
+              <dd>Ожидаем оплату с 30-31 января<br> ТК за счет ООО Обойма</dd>
+            </dl>
+          </div>
+          <div class="profile-page--order-header-group">
+            <dl class="item">
+              <dt>Адрес доставки:</dt>
+              <dd>Тульская обл., г. Тула</dd>
+            </dl>
+            <dl class="item">
+              <dt>Доп. инфо:</dt>
+              <dd>получатель - Иванов В.Е.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="order-history-item">
+          <div class="order-history-item--caption">Вариант 1</div>
+          <table class="order-history-table">
+            <tr>
+              <th>№</th>
+              <th>Наименование</th>
+              <th>Фото</th>
+              <th>Кол-во</th>
+              <th>Цена</th>
+              <th>Сумма</th>
+              <th>Скидка</th>
+              <th>Цена со скидкой</th>
+              <th>Сумма со скидкой</th>
+              <th>Детально по заказу</th>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>
+                <p>Артикул: 53132</p>
+                <p>Каталог: La Veneziana 2</p>
+                <p>Фабрика: MARBURG</p>
+              </td>
+              <td>
+                <img src="http://oboima.dev2.shogo.ru/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
+              </td>
+              <td>1</td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td>
+                <p>20%</p>
+                <p>774 <span class="currency">₽</span></p>
+              </td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td>Ожидается поступление</td>
+            </tr>
+            <tr class="order-history-table--total-row">
+              <td colspan="4"></td>
+              <td>Итого:</td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td colspan="2">
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td colspan="2">
+            </tr>
+          </table>
+        </div>
+
+        <div class="order-history-item">
+          <div class="order-history-item--caption">Вариант 2</div>
+          <table class="order-history-table">
+            <tr>
+              <th>№</th>
+              <th>Наименование</th>
+              <th>Фото</th>
+              <th>Кол-во</th>
+              <th>Цена</th>
+              <th>Сумма</th>
+              <th>Скидка</th>
+              <th>Цена со скидкой</th>
+              <th>Сумма со скидкой</th>
+              <th>Детально по заказу</th>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>
+                <p>Артикул: 53132</p>
+                <p>Каталог: La Veneziana 2</p>
+                <p>Фабрика: MARBURG</p>
+              </td>
+              <td>
+                <img src="http://oboima.dev2.shogo.ru/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
+              </td>
+              <td>1</td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td>
+                <p>20%</p>
+                <p>774 <span class="currency">₽</span></p>
+              </td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td>Ожидается поступление</td>
+            </tr>
+            <tr class="order-history-table--total-row">
+              <td colspan="4"></td>
+              <td>Итого:</td>
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td colspan="2">
+              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td colspan="2">
+            </tr>
+          </table>
+        </div>
+
+        <div class="order-history-actions">
+          <a class="item order-history-actions--pay" href="">Оплатить на сайте онлайн</a>
+          <a class="item order-history-actions--invoice" href="" download>Счет на оплату</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="profile-page--aside profile-page--aside_chat chat">
+      <div class="chat--caption"><span>Чат с менеджером</span></div>
+      <div class="chat--content">
+        <div class="chat--respondent">
+          <div class="chat--respondent-pic">
+            <img src="/f/images/chat-avatar.jpg" alt="" />
+          </div>
+          Директор, Сергей Грехов, доб. номер 222
+        </div>
+        <div class="chat--body js-chat-body">
+          <article class="item item_answer">Добрый день, сейчас выставлю счет<time class="item--time" datetime="11:15">11:15</time></article>
+          <article class="item item_user-message">Здравствуйте!
+завтра всё оплачу<time class="item--time" datetime="11:15">11:15</time></article>
+          <article class="item item_answer">Спасибо!<time class="item--time" datetime="11:15">11:15</time></article>
+        </div>
+        <form class="form chat--answer" action="/" method="post">
+          <div class="form-field">
+            <textarea class="chat--input" placeholder="Введите ваш ответ" rows="2"></textarea>
+          </div>
+          <div class="form-field form-field_hint-padding">
+            <select>
+              <option>Выберите готовый ответ</option>
+              <option>Lorem ipsum dolor sit amet, consectetur adipisicing elit</option>
+              <option>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo</option>
+            </select>
+            <span class="chat--hint"></span>
+          </div>
+          <div class="form-field form-field_hint-padding">
+            <select>
+              <option>Отправить логисту</option>
+              <option>Отправить директору</option>
+            </select>
+          </div>
+          <div class="form-field form-field_fileinput">
+            <label class="fileinput js-fileinput">
+              <input type="file" />
+              Выберите файл
+            </label>
+            <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
+          </div>
+          <div class="form-submit">
+            <input class="submit-button" type="submit" />
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+import { $DOCUMENT, $BODY } from './globals';
+
+$DOCUMENT.on('click', '.js-toggle-filter-group', function() {
+  $(this).closest('fieldset').toggleClass('is-expanded');
+});
+
+$DOCUMENT.on('click', '.js-toggle-filter-list', function(e) {
+  e.preventDefault();
+  $(this).closest('.js-filter-group-body').toggleClass('is-expanded');
+});
+
+$DOCUMENT.on('keyup paste', '.js-filter-search', function(e) {
+  const $this = $(this);
+  const pattern = $this.val().toLowerCase();
+  const $items = $this.closest('fieldset').find('.item');
+
+  let $filteredItems = $items.toArray().filter((item) => {
+    let $item = $(item).find('label').length ? $(item).find('label') : $(item).find('a');
+    return $item.text().toLowerCase().includes(pattern);
+  });
+
+  $items.addClass('is-hidden');
+  $filteredItems.forEach((item) => $(item).removeClass('is-hidden'));
+});
+
+$('.js-show-mobile-filter').click(function() {
+  let $filter = $('#filter-aside');
+
+  $filter.stop(true, true).fadeIn();
+});
+
+$('.js-show-mobile-filter').click(function() {
+  let $filter = $('#filter-aside');
+
+  $filter.stop(true, true).fadeIn();
+  $BODY.addClass('no-overflow');
+});
+
+$('.js-close-mobile-filter').click(function() {
+  let $filter = $('#filter-aside');
+
+  $filter.stop(true, true).fadeOut();
+  $BODY.removeClass('no-overflow');
+});

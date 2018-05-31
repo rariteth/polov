@@ -5,7 +5,7 @@
 ?>
 <div class="popup callback-popup" id="callback-popup">
   <button class="popup--close js-close-popup"></button>
-  <div class="callback-popup--caption">Обратный звонок</div>
+  <div class="popup--caption"><span>Обратный звонок</span></div>
 
   <?php echo $this->callbackForm?>
 </div>

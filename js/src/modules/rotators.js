@@ -1,5 +1,4 @@
 import {
-  NOTEBOOK_WIDTH,
   TABLET_WIDTH,
   PORTRAIT_TABLET_WIDTH,
   SMALL_MOBILE_WIDTH,
@@ -21,32 +20,25 @@ $('.js-slideshow').each(function() {
 
 $('.js-vitrine-slider').each(function() {
   const $this = $(this);
-  const $prev = $this.closest('.js-vitrine-wrapper').find('.js-vitrine-prev');
-  const $next = $this.closest('.js-vitrine-wrapper').find('.js-vitrine-next');
+  const $parent = $this.parent();
 
   $this.slick({
     slidesToShow: 5,
     slidesToScroll: 1,
     infinite: false,
-    prevArrow: $prev,
-    nextArrow: $next,
+    arrows: true,
+    appendArrows: $parent,
     responsive: [
       {
-        breakpoint: NOTEBOOK_WIDTH + 1,
+        breakpoint: TABLET_WIDTH + 1,
         settings: {
           slidesToShow: 4,
         },
       },
       {
-        breakpoint: TABLET_WIDTH + 1,
-        settings: {
-          slidesToShow: 3,
-        },
-      },
-      {
         breakpoint: PORTRAIT_TABLET_WIDTH + 1,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: 3,
         },
       },
       {
@@ -55,6 +47,28 @@ $('.js-vitrine-slider').each(function() {
           slidesToShow: 1,
         },
       },
-    ]
+    ],
   });
 });
+
+$('.js-gallery-slider').each(function() {
+  const $this = $(this);
+  const $parent = $this.parent();
+
+  $this.slick({
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    infinite: false,
+    arrows: true,
+    appendArrows: $parent,
+    responsive: [
+      {
+        breakpoint: SMALL_MOBILE_WIDTH + 1,
+        settings: {
+          slidesToShow: 4,
+        },
+      },
+    ],
+  });
+});
+

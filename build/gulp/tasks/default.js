@@ -19,6 +19,7 @@ gulp.task('default', function () {
     '',
     color('   ДОПОЛНИТЕЛЬНО:', 'WHITE'),
     '',
+    color('|  ', 'WHITE') + color('gulp imagemin', 'YELLOW') + color(' сжимает изображения в директории i/', 'WHITE'),
     color('|  ', 'WHITE') + color('gulp jshint', 'YELLOW') + color(' запускает jshint', 'WHITE'),
     color('|', 'WHITE'),
     color('|- с ключом ', 'WHITE') + color('--common', 'GREEN')

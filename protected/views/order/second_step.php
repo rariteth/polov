@@ -8,101 +8,117 @@
 ?>
 <div class="order-page">
   <div class="wrapper">
-    <h1 class="order-page--caption">
-      <?php echo Yii::app()->meta->setHeader('Ваша корзина')?>
-    </h1>
+    <?php $this->renderPartial('/_breadcrumbs');?>
+  </div>
 
-    <?php echo $form->renderBegin()?>
-    <div class="order-page--container">
-      <section class="order-page--content">
-        <ul class="order-steps">
-          <li>
-            <a href="<?php echo $this->createUrl('order/firstStep')?>">
-              Выбор товара
-            </a>
-          </li>
-          <li class="is-active">
-            <span>Оформление заказа</span>
-          </li>
-          <li>
-            <span>Заказ оформлен</span>
-          </li>
-        </ul>
+  <h1 class="order-page--caption">
+    <span><?php echo Yii::app()->meta->setHeader('Корзина')?></span>
+  </h1>
 
-        <section class="form--fields">
-          <fieldset class="fieldset">
-            <div class="fieldset--caption">Доставка</div>
-            <?php foreach(array('delivery_type_id', 'address') as $element) {?>
-              <?php echo $form->getDeliveryForm()->renderElement($element);?>
-            <?php }?>
+  <div class="order-steps-container">
+    <div class="wrapper">
+      <ul class="order-steps">
+        <li class="item is-active">
+          <a href="<?php echo $this->createUrl('order/firstStep')?>">
+            Шаг 1. Выбор товара
+          </a>
+        </li>
+        <li class="item is-active">
+          <span>Шаг 2. Выбор способа оплаты и доставки</span>
+        </li>
+      </ul>
+    </div>
+  </div>
 
-            <div class="order-page--delivery-info js-delivery-block" style="display: none;">
-              <div class="js-delivery-city-block">
-                Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
+  <div class="wrapper">
+    <div class="order-page--content">
+
+      <div class="order-page--container">
+        <div class="order-page--form-container">
+          <?php echo $form->renderBegin()?>
+
+            <section class="form--fields">
+              <?php foreach(array('name', 'phone', 'email') as $element) {?>
+                <?php echo $form->renderElement($element);?>
+              <?php }?>
+
+              <div class="fieldset--caption fieldset--caption_radio-caption">Выберите способ доставки</div>
+              <?php foreach(array('delivery_type_id', 'address') as $element) {?>
+                <?php echo $form->getDeliveryForm()->renderElement($element);?>
+              <?php }?>
+
+              <div class="form-row order-page--delivery-info js-delivery-block" style="display: none;">
+                <div class="js-delivery-city-block">
+                  Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
+                </div>
+                <div class="js-delivery-info">
+                  <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
+                </div>
               </div>
-              <div class="js-delivery-info">
-                <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
-              </div>
-            </div>
-          </fieldset>
 
-          <fieldset class="fieldset">
-            <div class="fieldset--caption">Способ оплаты</div>
-            <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
-            <?php /*
+              <?php /*
+              <div class="fieldset--caption">Выберите способ оплаты</div>
+              <?php echo $form->getPaymentForm()->renderElement('payment_type_id');?>
               <div id="js-platron-block">
                 <?php echo $form->getPaymentForm()->renderElement('system_payment_type_id');?>
               </div>
               */ ?>
-          </fieldset>
 
-          <fieldset class="fieldset">
-            <div class="fieldset--caption">Данные для связи</div>
-            <?php foreach(array('name', 'phone', 'email') as $element) {?>
-              <?php echo $form->renderElement($element);?>
-            <?php }?>
-          </fieldset>
+              <div class="form-row">
+                <div class="form-field">
+                  <textarea class="inp" placeholder="Адрес доставки" rows="3"></textarea>
+                </div>
+              </div>
 
-          <?php /*
-            <fieldset class="fieldset">
               <?php echo $form->renderElement('comment');?>
-            </fieldset>
-            */ ?>
-        </section>
-      </section>
+            </section>
 
-      <aside class="order-page--aside">
-        <div class="order-page--aside-caption">Ваш заказ</div>
-        <div class="order-page--aside-price">
-          <div class="order-page--aside-price-label">Стоимость товаров:</div>
-          <div class="order-page--aside-price-value">
-            <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
-          </div>
-        </div>
+            <div class="form-row">
+              <div class="order-form--price">
+                <span class="order-form--price-label">Стоимость вашей покупки:</span>
+                <span class="order-form--price-value">
+                  <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
+                </span>
+              </div>
 
+              <?php /*
+                <div class="order-page--footer-price js-delivery-block" style="display: none;">
+                  <div class="order-page--footer-price-label">Стоимость доставки:</div>
+                  <div class="order-page--footer-price-value">
+                    <span class="js-delivery-price">
+                      <?php if( $deliveryInformation->isValid() ) {?>
+                        <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> <span class="currency"><span>₽</span></span>
+                      <?php }?>
+                    </span>
+                  </div>
+                </div>
+              */ ?>
 
-          <div class="order-page--aside-price js-delivery-block" style="display: none;">
-            <div class="order-page--aside-price-label">Стоимость доставки:</div>
-            <div class="order-page--aside-price-value">
-              <span class="js-delivery-price">
-                <?php if( $deliveryInformation->isValid() ) {?>
-                  <?php echo PriceHelper::price($deliveryInformation->getDeliveryPrice());?> <span class="currency"><span>₽</span></span>
-                <?php }?>
-              </span>
+              <?php /*
+              <div class="order-page--footer-price order-page--footer-price_total">
+                <div class="order-page--footer-price-label">Итого:</div>
+                <div class="order-page--footer-price-value" >
+                  <span class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?></span>
+                </div>
+              </div>
+              */ ?>
             </div>
-          </div>
 
+            <div class="form-submit">
+              <?php echo $form->renderButtons()?>
+            </div>
 
-        <div class="order-page--aside-price order-page--aside-price_total">
-          <div class="order-page--aside-price-label">Итого:</div>
-          <div class="order-page--aside-price-value" >
-            <span class="js-total-price" data-price="<?php echo floatval($this->basket->getSumTotal());?>"><?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?></span>
+          <?php echo $form->renderEnd()?>
+
+          <div class="order-page--discount-block">
+            При отправке заказа<br>
+            мы сможем вам предложить<br>
+            дополнительные скидки
           </div>
         </div>
-        <?php echo $form->renderButtons()?>
-      </aside>
+      </div>
+
     </div>
-    <?php echo $form->renderEnd()?>
   </div>
 </div>
 

@@ -52,7 +52,6 @@
                   Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
                 </div>
                 <div class="js-delivery-info">
-                  <?php echo GitinvestHelper::renderDeliveryInfo($deliveryInformation)?>
                 </div>
               </div>
 

@@ -44,7 +44,7 @@ interface IOrderRepository
   /**
    * @param integer $orderId
    *
-   * @return IDelivery
+   * @return IOrderDelivery
    */
   //public function getDeliveryByOrderId($orderId);
 
@@ -70,11 +70,11 @@ interface IOrderRepository
   //public function createBuyer(IBuyer $buyer);
 
   /**
-   * @param IDelivery $delivery
+   * @param IOrderDelivery $delivery
    *
-   * @return IDelivery
+   * @return IOrderDelivery
    */
-  //public function createDelivery(IDelivery $delivery);
+  //public function createDelivery(IOrderDelivery $delivery);
 
   /**
    * @param IOrder $order
@@ -98,11 +98,11 @@ interface IOrderRepository
   //public function updateBuyer(IBuyer $buyer);
 
   /**
-   * @param IDelivery $delivery
+   * @param IOrderDelivery $delivery
    *
-   * @return IDelivery
+   * @return IOrderDelivery
    */
-  //public function updateDelivery(IDelivery $delivery);
+  //public function updateDelivery(IOrderDelivery $delivery);
 
 
 

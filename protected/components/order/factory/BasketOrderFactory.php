@@ -7,10 +7,11 @@
  */
 namespace argilla\order\factory;
 
+use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
 use \Yii;
 use argilla\order\domains\Order;
 use argilla\order\interfaces\IBuyer;
-use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrderDelivery;
 use argilla\order\interfaces\IOrder;
 
 use argilla\order\domains\Product;
@@ -27,10 +28,11 @@ class BasketOrderFactory
    * @param \OrderDelivery|null $orderDelivery
    * @param \OrderPayment|null $orderPayment
    * @param  FBasket $basket
+   * @param IOrderDeliveryCalculator|null $deliveryCalculator
    *
    * @return Order
    */
-  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket)
+  public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket, IOrderDeliveryCalculator $deliveryCalculator = null)
   {
     $order = new Order();
     $order->setType(Order::TYPE_FULL);
@@ -48,7 +50,7 @@ class BasketOrderFactory
 
     // берем сумму со скидкой из корзины
     $order->setSum($basket->getSumTotal());
-    $this->calcDelivery($order);
+    $this->calcDelivery($order, $deliveryCalculator);
 
     return $order;
   }
@@ -109,13 +111,13 @@ class BasketOrderFactory
       $buyer->setIp(ip2long(Yii::app()->request->userHostAddress));
   }
 
-  public function setDelivery(IDelivery $delivery, \OrderDelivery $model)
+  public function setDelivery(IOrderDelivery $delivery, \OrderDelivery $model)
   {
     if( isset($model->deliveryType) )
     {
       $delivery->setTypeId($model->delivery_type_id);
       $delivery->setAddress($model->address);
-      $delivery->setSum($model->deliveryType->price);
+      $delivery->setPrice($model->deliveryType->price);
       $delivery->setDistance($model->distance);
     }
   }
@@ -166,9 +168,11 @@ class BasketOrderFactory
     }
   }
 
-  private function calcDelivery(IOrder $order)
+  private function calcDelivery(IOrder $order, IOrderDeliveryCalculator $deliveryCalculator = null)
   {
-    $deliveryCalculator = new OrderDeliveryCalculator;
+    if( is_null($deliveryCalculator) )
+      $deliveryCalculator = new OrderDeliveryCalculator();
+
     $deliveryCalculator->calculateDelivery($order);
   }
 

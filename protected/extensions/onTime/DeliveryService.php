@@ -10,78 +10,99 @@ namespace argilla\ext\onTime;
 use argilla\ext\onTime\api\Delivery;
 use argilla\ext\onTime\api\OnTimeApi;
 
+use argilla\ext\onTime\api\Repository;
+use Exception;
+
 class DeliveryService
 {
-  const TARIFF_WAREHOUSE_TO_WAREHOUSE = 136; // склад - склад
-
   const TARIFF_MOSCOW = 1; // Не срочно
+
+  const MOSCOW_FIAS = '0c5b2444-70a0-4932-980c-b4dc0d3f02b5';
+
+  const DELIVERY_TYPE_COURIER = 'courier';
+
+  const DELIVERY_TYPE_TO_PICK_POINT = 'to_pick_point';
+
   /**
    * @var OnTimeApi
    */
   private $api;
 
+  private $pickPointList;
+
   public function __construct()
   {
-    $config = new OnTimeConfig('login', 'token');
+    $config = OnTimeConfig::loadFromFile();
     $this->api = new OnTimeApi($config);
   }
 
-  /**
-   * @param string $fiasCode
-   * @param array $parcels
-   *
-   * @return DeliveryInformation
-   */
-  public function getDeliveryInformation(string $fiasCode, array $parcels)
+  public function isA107($fiasCode)
   {
-    $deliveryInformation = new DeliveryInformation();
+    if( $fiasCode == self::MOSCOW_FIAS )
+      return true;
 
-    try
-    {
-      $delivery = $this->getDelivery($fiasCode, $parcels);
-      $deliveryInformation->setDeliveryPrice($delivery->getTotalCost());
-      $deliveryInformation->setDeliveryMinPeriod($delivery->getDeliveryPeriodMin());
-      $deliveryInformation->setDeliveryMaxPeriod($delivery->getDeliveryPeriodMax());
-      $deliveryInformation->setValid(true);
-    }
-    catch(\Exception $exception)
-    {
-      $deliveryInformation->setValid(false);
-    }
+    //todo: Может сократиь запрос, указав реаллные данные из заказа (за счет кэша)?
+    $parcel = new Parcel();
+    $parcel->setHeight(10);
+    $parcel->setLength(10);
+    $parcel->setWidth(10);
+    $parcel->setWeight(1);
+    $parcel->setDeclaredPrice(200);
+    $parcel->setCashOnDelivery(0);
 
-    return $deliveryInformation;
+    if( !($deliveryAll = $this->createDeliveryList($fiasCode, [$parcel])->getAll()) )
+      return null;
+
+     return reset($deliveryAll)->getDeliveryType()->isToA107();
   }
 
   /**
    * @param string $fiasCode
    * @param Parcel[] $parcels
+   * @param $deliveryType
    *
    * @return Delivery;
    * @throws ParcelsNotValidException
-   * @throws \CException
-   * @throws \Exception
+   * @throws Exception
    */
-  private function getDelivery(string $fiasCode, array $parcels)
+  public function getDelivery(string $fiasCode, array $parcels, $deliveryType)
   {
-    $this->validateParcels($parcels);
+    $this->checkDeliveryType($deliveryType);
+    $deliveryList = $this->createDeliveryList($fiasCode, $parcels);
 
-    $commonParcel = $this->mergeParcels($parcels);
-    $deliveryList = $this->api->getDeliveryList($fiasCode, $commonParcel);
+    if( $deliveryType == self::DELIVERY_TYPE_COURIER )
+    {
+      $cheapestDelivery = $deliveryList->getCheapestFromTariffList($deliveryList->getAllCourier());
+    }
+    else if( $deliveryType == self::DELIVERY_TYPE_TO_PICK_POINT )
+    {
+      $cheapestDelivery = $deliveryList->getCheapestFromTariffList($deliveryList->getAllToPickPoint());
+    }
 
-    if( $cheapestDelivery = $deliveryList->getCheapestTariff() )
+    if( $cheapestDelivery )
     {
       $this->setMoscowDeliveryPeriod($cheapestDelivery);
       return $cheapestDelivery;
     }
 
-    throw new \Exception('Не удалсь определить доставку');
-    /*if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_WAREHOUSE_TO_WAREHOUSE)) )
+    throw new Exception('Не удалсь определить доставку');
+  }
+
+  public function getPickPointList($fias)
+  {
+    if( !isset($this->pickPointList[$fias]) )
     {
-      if( !($list = $deliveryList->getAllWithTariffId(self::TARIFF_MOSCOW)) )
-        throw new \Exception();
+      $repository = new Repository();
+      if( !($city = $repository->getCityByFias($fias)) )
+        return [];
+
+      if( !($pickPoints = $repository->getAllPickPointByCityCode($city['city_code'])) )
+        return [];
+
+      $this->pickPointList[$fias] = \Arr::indexBy($pickPoints, 'code');
     }
 
-    return reset($list);*/
+    return $this->pickPointList[$fias];
   }
 
   protected function setMoscowDeliveryPeriod(Delivery $delivery)
@@ -153,5 +174,26 @@ class DeliveryService
     }
 
     return $commonParcel;
+  }
+
+  /**
+   * @param $deliveryType
+   *
+   * @throws Exception
+   */
+  private function checkDeliveryType($deliveryType)
+  {
+    if( !in_array($deliveryType, [self::DELIVERY_TYPE_COURIER, self::DELIVERY_TYPE_TO_PICK_POINT]) )
+      throw new Exception('Не известный тип доставки');
+  }
+
+  private function createDeliveryList(string $fiasCode, array $parcels)
+  {
+    $this->validateParcels($parcels);
+
+    $commonParcel = $this->mergeParcels($parcels);
+    $deliveryList = $this->api->getDeliveryList($fiasCode, $commonParcel);
+
+    return $deliveryList;
   }
 }

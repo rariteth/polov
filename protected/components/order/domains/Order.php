@@ -45,7 +45,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
 
   public function getTotalSum()
   {
-    return $this->getSum() + $this->getDelivery()->getSum();
+    return $this->getSum() + $this->getDelivery()->getPrice();
   }
 
   public function setExternal($type, $id)

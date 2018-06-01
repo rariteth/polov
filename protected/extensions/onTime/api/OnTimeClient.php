@@ -8,18 +8,19 @@
 namespace argilla\ext\onTime\api;
 
 use argilla\ext\onTime\OnTimeConfig;
-use SoapClient, CException , stdClass;
+use SoapClient, CException, stdClass;
 
 /**
  * Class OnTimeClient
  * @package argilla\ext\onTime\api
  * @method stdClass DC(array $parameters);
+ * @method stdClass GetAllCities(array $parameters);
+ * @method stdClass CDEK_GetPVZ(array $parameters);
+ * http://cloudwms.redirectme.net:33332/deliverycalc.asmx?op=DC
  */
 class OnTimeClient extends SoapClient
 {
   const WSDL_DELIVERY_CALC = 'http://cloudwms.redirectme.net:33332/DeliveryCalc.asmx?WSDL&op=DC';
-
-  const URL = 'http://cloudwms.redirectme.net:33332/deliverycalc.asmx?op=DC';
 
   /**
    * @var OnTimeConfig
@@ -63,6 +64,38 @@ class OnTimeClient extends SoapClient
     ];
 
     $result = $this->DC($params);
+
+    if( !empty($result->Error) )
+    {
+      throw new CException($result->Error);
+    }
+
+    return $result;
+  }
+
+  /**
+   * @return stdClass
+   * @throws CException
+   */
+  public function getCityList()
+  {
+    $result = $this->GetAllCities([]);
+
+    if( !empty($result->Error) )
+    {
+      throw new CException($result->Error);
+    }
+
+    return $result;
+  }
+
+  /**
+   * @return stdClass
+   * @throws CException
+   */
+  public function getPickPointList()
+  {
+    $result = $this->CDEK_GetPVZ([]);
 
     if( !empty($result->Error) )
     {

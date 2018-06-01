@@ -8,9 +8,9 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrderDelivery;
 
-class Delivery implements IDelivery
+class Delivery implements IOrderDelivery
 {
   use ConfigurationTrait;
 
@@ -25,7 +25,7 @@ class Delivery implements IDelivery
   protected $address;
 
   /** @var string */
-  protected $sum;
+  protected $price;
 
   /** @var boolean */
   protected $free;
@@ -35,6 +35,10 @@ class Delivery implements IDelivery
 
   /** @var integer */
   protected $distance;
+
+  protected $minPeriod;
+
+  protected $maxPeriod;
 
   /**
    * @return string
@@ -79,19 +83,19 @@ class Delivery implements IDelivery
   /**
    * @return string
    */
-  public function getSum()
+  public function getPrice()
   {
-    return $this->sum;
+    return $this->price;
   }
 
   /**
-   * @param string $sum
+   * @param string $price
    *
    * @return Delivery
    */
-  public function setSum($sum)
+  public function setPrice($price)
   {
-    $this->sum = (float)$sum;
+    $this->price = (float)$price;
 
     return $this;
   }
@@ -144,5 +148,52 @@ class Delivery implements IDelivery
   public function setDistance($distance)
   {
     $this->distance = intval($distance);
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMinPeriod()
+  {
+    return $this->minPeriod;
+  }
+
+  /**
+   * @param int $days
+   */
+  public function setMinPeriod($days)
+  {
+    $this->minPeriod = $days;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMaxPeriod()
+  {
+    return $this->maxPeriod;
+  }
+
+  /**
+   * @param int $days
+   */
+  public function setMaxPeriod($days)
+  {
+    $this->maxPeriod = $days;
+  }
+
+  public function isValid()
+  {
+    return $this->valid;
+  }
+
+  public function noValid()
+  {
+    $this->valid = false;
+  }
+
+  public function valid()
+  {
+    $this->valid = true;
   }
 }

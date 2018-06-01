@@ -2,57 +2,33 @@
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2016 Shogo
+ * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
-
 namespace argilla\order\interfaces;
 
 
 interface IDelivery
 {
-  /**
-   * @return mixed
-   */
   public function getTypeId();
-
-  /**
-   * @return mixed
-   */
-  public function getAddress();
-
-  /**
-   * @return mixed
-   */
-  public function getSum();
-
-  public function setAddress($address);
-
-  public function setSum($sum);
 
   public function setTypeId($typeId);
 
-  public function isFree();
+  public function getPrice();
 
-  /**
-   * @param boolean $free
-   */
-  public function setFree($free);
+  public function setPrice($price);
 
-  /**
-   * @param $name
-   */
-  public function setName($name);
+  public function getMinPeriod();
 
-  /**
-   * @return string
-   */
-  public function getName();
+  public function setMinPeriod($days);
 
-  public function isEmpty();
+  public function getMaxPeriod();
 
-  public function getDistance();
+  public function setMaxPeriod($days);
 
-  public function setDistance($distance);
+  public function isValid();
+
+  public function noValid();
+
+  public function valid();
 }

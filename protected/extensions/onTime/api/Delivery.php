@@ -11,7 +11,11 @@ use stdClass;
 
 class Delivery
 {
-  private $deliveryTypeId;
+  /**
+   * @var DeliveryType
+   */
+  private $deliveryType;
+
   private $tariffId;
   private $TariffName;
   private $TotalCost;
@@ -26,7 +30,7 @@ class Delivery
     $instance = new static();
 
     if( isset($std->DeliveryType_id) )
-      $instance->setDeliveryTypeId($std->DeliveryType_id);
+      $instance->setDeliveryType($std->DeliveryType_id);
 
     if( isset($std->TariffID) )
       $instance->setTariffId($std->TariffID);
@@ -56,19 +60,19 @@ class Delivery
   }
 
   /**
-   * @return mixed
+   * @return DeliveryType
    */
-  public function getDeliveryTypeId()
+  public function getDeliveryType()
   {
-    return $this->deliveryTypeId;
+    return $this->deliveryType;
   }
 
   /**
    * @param mixed $deliveryTypeId
    */
-  public function setDeliveryTypeId($deliveryTypeId)
+  public function setDeliveryType($deliveryTypeId)
   {
-    $this->deliveryTypeId = $deliveryTypeId;
+    $this->deliveryType = new DeliveryType($deliveryTypeId);
   }
 
   /**

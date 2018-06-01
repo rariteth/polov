@@ -58,7 +58,9 @@ class PriceAndRemainderWriterForProduct extends AbstractWriter
       return;
 
     if( !empty($itemData['warehouses']) )
+    {
       $this->remainderWriter->setWarehouses($itemData['warehouses']);
+    }
 
     $this->remainderWriter->refreshRemainders($itemData['remainders']);
   }

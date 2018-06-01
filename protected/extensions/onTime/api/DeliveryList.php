@@ -69,21 +69,73 @@ class DeliveryList
     return $filteredList;
   }
 
+  /**
+   * @return Delivery
+   */
   public function getCheapestTariff()
   {
-    if( empty($this->list) )
+    return $this->getCheapestFromTariffList($this->list);
+  }
+
+  /**
+   * @param  Delivery[] $list
+   *
+   * @return Delivery
+   */
+  public function getCheapestFromTariffList($list)
+  {
+    if( empty($list) )
       return null;
 
-    $list = [];
-    foreach($this->list as $key => $item)
+    $sortedList = [];
+    foreach($list as $key => $item)
     {
-      $list[$key] = $item->getTotalCost();
+      $sortedList[$key] = $item->getTotalCost();
     }
 
-    asort($list);
-    reset($list);
-    $cheapestKey = key($list);
+    asort($sortedList);
+    reset($sortedList);
+    $cheapestKey = key($sortedList);
 
-    return $this->list[$cheapestKey];
+    return $list[$cheapestKey];
+  }
+
+  /**
+   * @return Delivery[]
+   */
+  public function getAllCourier()
+  {
+    return $this->filterByName($this->getAll(), ['склад-дверь', 'Не срочно']);
+  }
+
+  /**
+   * @return Delivery[]
+   */
+  public function getAllToPickPoint()
+  {
+    return $this->filterByName($this->getAll(), ['склад-склад', 'ПВЗ']);
+  }
+
+  /**
+   * @param Delivery[] $list
+   * @param $name
+   *
+   * @return Delivery[]
+   */
+  private function filterByName($list, $name)
+  {
+    $nameList = is_array($name) ? $name : [$name];
+
+    $filteredList = [];
+    foreach($list as $item)
+    {
+      foreach($nameList as $name)
+      {
+        if( strpos(mb_strtolower($item->getTariffName()), mb_strtolower($name)) !== false )
+          $filteredList[] = $item;
+      }
+    }
+
+    return $filteredList;
   }
 }

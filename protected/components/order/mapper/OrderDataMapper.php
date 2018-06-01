@@ -4,7 +4,7 @@
  */
 namespace argilla\order\mapper;
 
-use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrderDelivery;
 use argilla\order\interfaces\IOrder;
 use argilla\order\interfaces\IPayment;
 use argilla\order\interfaces\IProduct;
@@ -45,11 +45,11 @@ class OrderDataMapper
     return $values;
   }
 
-  public function getDeliveryValues(IDelivery $delivery)
+  public function getDeliveryValues(IOrderDelivery $delivery)
   {
     return [
       'delivery_type_id' => $delivery->getTypeId(),
-      'delivery_price' => $delivery->getSum(),
+      'delivery_price' => $delivery->getPrice(),
       'address' => $delivery->getAddress(),
       'free_delivery' => $delivery->isFree(),
       'distance' => $delivery->getDistance()

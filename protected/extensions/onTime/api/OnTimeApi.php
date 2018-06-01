@@ -17,11 +17,15 @@ class OnTimeApi
    */
   private $client;
 
+  private $repository;
+
+  private $deliverListCache;
 
   public function __construct(OnTimeConfig $config)
   {
     $this->client = new OnTimeClient();
     $this->client->setConfig($config);
+    $this->repository = new Repository();
   }
 
   /**
@@ -33,16 +37,39 @@ class OnTimeApi
    */
   public function getDeliveryList(string $fiasCode, Parcel $parcel)
   {
-    $result = $this->client->calcDeliveryByFias(
-      $fiasCode,
-      $parcel->getWeight(),
-      $parcel->getWidth(),
-      $parcel->getHeight(),
-      $parcel->getLength(),
-      $parcel->getDeclaredPrice(),
-      $parcel->getCashOnDelivery()
-    );
+    $key = md5(serialize($parcel).$fiasCode);
 
-    return DeliveryList::createFromStd($result);
+    if( !isset($this->deliverListCache[$key]) )
+    {
+      $result = $this->client->calcDeliveryByFias(
+        $fiasCode,
+        $parcel->getWeight(),
+        $parcel->getWidth(),
+        $parcel->getHeight(),
+        $parcel->getLength(),
+        $parcel->getDeclaredPrice(),
+        $parcel->getCashOnDelivery()
+      );
+
+      $this->deliverListCache[$key] = DeliveryList::createFromStd($result);
+    }
+
+    return $this->deliverListCache[$key];
+  }
+
+  /**
+   * @throws \Exception
+   */
+  public function refreshCityList()
+  {
+    $this->repository->updateCityList($this->client->getCityList());
+  }
+
+  /**
+   * @throws \Exception
+   */
+  public function refreshPickPointList()
+  {
+    $this->repository->updatePickPointList($this->client->getPickPointList());
   }
 }

@@ -11,7 +11,19 @@ use argilla\order\interfaces\IOrder;
 
 interface IOrderDeliveryCalculator
 {
+  /**
+   * Расчет доставку для заказа
+   * @param IOrder $order
+   *
+   * @return mixed
+   */
   public function calculateDelivery(IOrder $order);
 
+  /**
+   * Расчет доставки для всех типов
+   * @param IOrder $order
+   *
+   * @return mixed
+   */
   public function getCalculatedDeliveryList(IOrder $order);
 }

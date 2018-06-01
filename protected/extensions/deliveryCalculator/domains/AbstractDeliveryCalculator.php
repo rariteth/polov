@@ -5,9 +5,10 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\deliveryCalculator\domains;
 
-use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrderDelivery;
 use \Arr;
 use \Yii;
 
@@ -77,16 +78,15 @@ class AbstractDeliveryCalculator
     }
 
 
-
     return $mainRule;
   }
 
   /**
-   * @param $delivery IDelivery
+   * @param $delivery IOrderDelivery
    * @param DeliveryRule|null $deliveryRule
    * @param string $sum
    */
-  protected function applyDeliveryRule(IDelivery $delivery, DeliveryRule $deliveryRule = null, $sum)
+  protected function applyDeliveryRule(IOrderDelivery $delivery, DeliveryRule $deliveryRule = null, $sum)
   {
     if( is_null($deliveryRule) )
     {
@@ -97,14 +97,14 @@ class AbstractDeliveryCalculator
     $this->calcDistancePrice($delivery, $deliveryRule);
   }
 
-  protected function calcDeliveryPrice(IDelivery $delivery, DeliveryRule $deliveryRule, $sum)
+  protected function calcDeliveryPrice(IOrderDelivery $delivery, DeliveryRule $deliveryRule, $sum)
   {
     $delivery->setName($deliveryRule->getTypeName());
 
     if( $deliveryRule->isFreeDelivery() )
     {
       $delivery->setFree(true);
-      $delivery->setSum(0);
+      $delivery->setPrice(0);
 
       return;
     }
@@ -112,16 +112,18 @@ class AbstractDeliveryCalculator
     if( !empty($deliveryRule->getFreeLimit()) && $deliveryRule->getFreeLimit() <= $sum )
     {
       $delivery->setFree(true);
-      $delivery->setSum(0);
+      $delivery->setPrice(0);
 
       return;
     }
 
-  $delivery->setFree(false);
-  $delivery->setSum($deliveryRule->getDeliveryPrice());
+    $delivery->setFree(false);
+    $delivery->setPrice($deliveryRule->getPrice());
+    $delivery->setMaxPeriod($deliveryRule->getMaxPeriod());
+    $delivery->setMinPeriod($deliveryRule->getMinPeriod());
   }
 
-  protected function calcDistancePrice(IDelivery $delivery, DeliveryRule $deliveryRule)
+  protected function calcDistancePrice(IOrderDelivery $delivery, DeliveryRule $deliveryRule)
   {
     if( empty($deliveryRule->getDistancePrice()) || empty($delivery->getDistance()) )
       return;
@@ -131,11 +133,11 @@ class AbstractDeliveryCalculator
     if( $delivery->isFree() )
     {
       $delivery->setFree(false);
-      $delivery->setSum($distanceSum);
+      $delivery->setPrice($distanceSum);
     }
     else
     {
-      $delivery->setSum($delivery->getSum() +  $distanceSum);
+      $delivery->setPrice($delivery->getPrice() + $distanceSum);
     }
   }
 
@@ -174,7 +176,7 @@ class AbstractDeliveryCalculator
 
   private function getDeliveryRuleByTypeIdAndProductId($typeId, $productId)
   {
-   /**
+    /**
      * @var DeliveryRule[] $deliveryTypeRules
      */
     if( !($deliveryTypeRules = Arr::get($this->deliveryTypeItemRules, $typeId)) )
@@ -185,7 +187,7 @@ class AbstractDeliveryCalculator
       if( !($productIdList = $rule->getProductIdList()) )
         continue;
 
-      if( isset($productIdList[$productId]))
+      if( isset($productIdList[$productId]) )
         return $rule;
     }
 
@@ -204,12 +206,14 @@ class AbstractDeliveryCalculator
       $deliveryRule->setName($data['name']);
       $deliveryRule->setTypeName($data['name']);
       $deliveryRule->setTypeId($data['id']);
-      $deliveryRule->setDeliveryPrice($data['price']);
+      $deliveryRule->setPrice($data['price']);
       $deliveryRule->setFreeLimit($data['free_delivery_price_limit']);
       $deliveryRule->setFreeDelivery($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum($data['minimal_price']);
       $deliveryRule->setPriority(0);
       $deliveryRule->setDistancePrice($data['distance_price']);
+      $deliveryRule->setMinPeriod($data['min_delivery_period']);
+      $deliveryRule->setMaxPeriod($data['max_delivery_period']);
 
       $this->deliveryTypeRules[$id] = $deliveryRule;
     }
@@ -230,17 +234,25 @@ class AbstractDeliveryCalculator
     $deliveryTypesItemsData = $daoOrder->getOrderDeliveryTypeItemsByAttributes([]);
     foreach($deliveryTypesItemsData as $data)
     {
+      if( !isset($this->deliveryTypeRules[$data['order_delivery_type_id']]) )
+      {
+        continue;
+      }
+
       $deliveryRule = new DeliveryRule();
       $deliveryRule->setName($data['name']);
       $deliveryRule->setTypeId($data['order_delivery_type_id']);
       $deliveryRule->setTypeName($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getName());
-      $deliveryRule->setDeliveryPrice($data['delivery_price']);
+      $deliveryRule->setPrice($data['delivery_price']);
       $deliveryRule->setFreeLimit($data['free_limit']);
       $deliveryRule->setFreeDelivery($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum(0);
       $deliveryRule->setPriority($data['priority'] + 1);
       $deliveryRule->setAssignmentId($data['assignment_id']);
-      $deliveryRule->setDistancePrice($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getDistancePrice());
+      //$deliveryRule->setDistancePrice($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getDistancePrice());
+      $deliveryRule->setDistancePrice($data['distance_price']);
+      $deliveryRule->setMinPeriod($data['min_delivery_period']);
+      $deliveryRule->setMaxPeriod($data['max_delivery_period']);
 
       if( isset($productIdList[$data['id']]) )
         $deliveryRule->setProductIdList($productIdList[$data['id']]);

@@ -50,7 +50,7 @@ class OrderController extends FController
     $form = $this->orderService->createForm();
     $isSubmitAndValid = $this->orderService->fillAndValidateForm($form);
     $order = $this->orderService->createOrder($form, $this->basket);
-    $this->orderService->configureForm($form, $order);
+    //$this->orderService->configureForm($form, $order);
 
     if( $isSubmitAndValid )
     {
@@ -73,7 +73,7 @@ class OrderController extends FController
         'form' => $form,
         'model' => $form->model,
         'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($order)),
-        'pickPointList' => json_encode($this->orderService->getPickPointList()),
+        //'pickPointList' => json_encode($this->orderService->getPickPointList()),
       ));
     }
   }

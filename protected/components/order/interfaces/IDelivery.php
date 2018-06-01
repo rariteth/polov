@@ -18,6 +18,10 @@ interface IDelivery
 
   public function setPrice($price);
 
+  public function isFree();
+
+  public function setFree($value);
+
   public function getMinPeriod();
 
   public function setMinPeriod($days);

@@ -54,7 +54,7 @@ class SBRFApi
   {
     $bundle = OrderBundle::createByOrder($order);
     if( $sumWithDeliveryPrice )
-      $bundle->addDeliveryItem($order->getDelivery()->getSum());
+      $bundle->addDeliveryItem($order->getDelivery()->getPrice());
     return $bundle;
   }
 }

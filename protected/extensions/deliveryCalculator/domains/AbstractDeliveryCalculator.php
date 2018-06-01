@@ -101,7 +101,7 @@ class AbstractDeliveryCalculator
   {
     $delivery->setName($deliveryRule->getTypeName());
 
-    if( $deliveryRule->isFreeDelivery() )
+    if( $deliveryRule->isFree() )
     {
       $delivery->setFree(true);
       $delivery->setPrice(0);
@@ -208,7 +208,7 @@ class AbstractDeliveryCalculator
       $deliveryRule->setTypeId($data['id']);
       $deliveryRule->setPrice($data['price']);
       $deliveryRule->setFreeLimit($data['free_delivery_price_limit']);
-      $deliveryRule->setFreeDelivery($data['always_free_delivery']);
+      $deliveryRule->setFree($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum($data['minimal_price']);
       $deliveryRule->setPriority(0);
       $deliveryRule->setDistancePrice($data['distance_price']);
@@ -245,7 +245,7 @@ class AbstractDeliveryCalculator
       $deliveryRule->setTypeName($this->deliveryTypeRules[$deliveryRule->getTypeId()]->getName());
       $deliveryRule->setPrice($data['delivery_price']);
       $deliveryRule->setFreeLimit($data['free_limit']);
-      $deliveryRule->setFreeDelivery($data['always_free_delivery']);
+      $deliveryRule->setFree($data['always_free_delivery']);
       $deliveryRule->setMinimalOrderSum(0);
       $deliveryRule->setPriority($data['priority'] + 1);
       $deliveryRule->setAssignmentId($data['assignment_id']);

@@ -21,7 +21,7 @@ class OrderService
   public function __construct()
   {
     $this->deliveryService = new \argilla\ext\onTime\DeliveryService();
-    $this->orderDeliveryCalculator = new MixDeliveryCalculator($this->deliveryService);
+    $this->orderDeliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator(); // new MixDeliveryCalculator($this->deliveryService);
   }
 
   /**
@@ -117,7 +117,6 @@ class OrderService
   public function configureForm(FOrderForm $form, argilla\order\interfaces\IOrder $order)
   {
     $this->fillPickPointList($form);
-    $this->configureDeliveryForSwings($form, $order);
   }
 
   private function fillPickPointList(FOrderForm $form)
@@ -129,19 +128,5 @@ class OrderService
     asort($pickPointList);
 
     $form->getDeliveryForm()->elements['pickpoint_id']->items = $pickPointList;
-  }
-
-  private function configureDeliveryForSwings(FOrderForm $form, argilla\order\interfaces\IOrder $order)
-  {
-    if( $this->deliveryService->isA107(Yii::app()->location->getCurrentLocation()->getId()) )
-    {
-      if( !GitinvestHelper::isHaveSwings() )
-        return;
-
-      if( $form->getDeliveryForm()->model->delivery_type_id == OrderDeliveryType::DELIVERY_TO_PICK_POINT )
-        $form->getDeliveryForm()->model->delivery_type_id = null;
-
-      unset($form->getDeliveryForm()->elements['delivery_type_id']->items[OrderDeliveryType::DELIVERY_TO_PICK_POINT]);
-    }
   }
 }

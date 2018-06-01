@@ -20,6 +20,10 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
   protected $parameters;
 
   /**
+   * @var argilla\deliveryCalculator\domains\ProductDeliveryCalculator
+   */
+  protected $deliveryCalculator;
+  /**
    * CreateOfferCommand constructor.
    */
   public function __construct($data, $assignments, $images, $offers, $remainders, $parameters)
@@ -30,6 +34,8 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
     $this->offers = $offers;
     $this->remainders = $remainders;
     $this->parameters = $parameters;
+
+    $this->deliveryCalculator = new argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
   }
 
   public static function createProduct($product, $storage)
@@ -145,14 +151,23 @@ class CreateYandexOfferCommand extends BaseCreateOfferCommand
    */
   public function getDeliveryOptions()
   {
-    $delivery = [
-      'cost' => 400,
+    $delivery = $this->deliveryCalculator->calculateDeliveryByData($this->data['id'], $this->data['price'], OrderDeliveryType::DELIVERY_COURIER);
+
+    $deliveryData = [
+      'cost' => 990,
       'days' => '2-4',
       'order-before' => 16,
     ];
-    $delivery['cost'] = 0; //SportivHelper::getDeliveryPrice($this->getId(), $this->assignments['partition_id'], $this->getPrice());
-    $delivery['days'] = $this->isStoredInMainStorage($this->remainders) ? '1' : '2-4';
-    return [['name' => 'option', 'value' => null, 'attributes' => $delivery]];
+
+    if( $delivery->isFree() )
+      $deliveryData['cost'] = 0;
+    else
+      $deliveryData['cost'] = $delivery->getPrice();
+
+    if( $days = ViewHelper::deliveryPeriodToText($delivery) )
+      $deliveryData['days'] = $days;
+
+    return [['name' => 'option', 'value' => null, 'attributes' => $deliveryData]];
   }
 
   public function getRecommend()

@@ -102,7 +102,7 @@
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
             <?php } else {?>
-              <?php GitinvestHelper::requestOrderButton($model)?>
+              <?php //OboimaHelper::requestOrderButton($model)?>
             <?php }?>
 
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>

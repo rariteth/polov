@@ -212,7 +212,7 @@ class ProductController extends FController
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
 
     $deliveryService = new \argilla\ext\onTime\DeliveryService();
-    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList([$productModel]));
+    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), OnTimeHelper::createParcelList([$productModel]));
 
     $data = array(
       'model' => $productModel,

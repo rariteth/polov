@@ -23,7 +23,7 @@ class DeliveryRule implements IDeliveryRule
 
   protected $price;
 
-  protected $freeDelivery;
+  protected $free;
 
   protected $minimalOrderSum;
 
@@ -191,17 +191,17 @@ class DeliveryRule implements IDeliveryRule
   /**
    * @return mixed
    */
-  public function isFreeDelivery()
+  public function isFree()
   {
-    return $this->freeDelivery;
+    return $this->free;
   }
 
   /**
-   * @param boolean $freeDelivery
+   * @param boolean $value
    */
-  public function setFreeDelivery($freeDelivery)
+  public function setFree($value)
   {
-    $this->freeDelivery = boolval(intval($freeDelivery));
+    $this->free = (boolean)$value;
   }
 
   /**
@@ -286,7 +286,7 @@ class DeliveryRule implements IDeliveryRule
       'minimalPrice' => $this->getMinimalOrderSum(),
       'freeDeliveryPrice' => $this->getPrice(),
       //'freeDeliveryPrice' => 0,
-      'freeDelivery' => $this->isFreeDelivery(),
+      'freeDelivery' => $this->isFree(),
       'distancePrice' => $this->getDistancePrice(),
       'customFields' => $this->customFields,
       'valid' => $this->valid

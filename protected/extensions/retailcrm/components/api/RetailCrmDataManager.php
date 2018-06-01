@@ -73,12 +73,23 @@ class RetailCrmDataManager
 
     if( !$order->getDelivery()->isEmpty() )
     {
-      $data['delivery']['code'] = $this->getDeliveryCode($order);
+      $code = $order->getCustomField('retailCrmDeliveryCode') ? $order->getCustomField('retailCrmDeliveryCode') : $this->getDeliveryCode($order);
+      $data['delivery']['code'] = $code;
       //$data['delivery']['address']['city'] = $order->getDelivery()->getAddress();
       $data['delivery']['address']['text'] = $order->getDelivery()->getAddress();
-      $data['delivery']['cost'] = $order->getDelivery()->getSum();
-      $data['paymentType'] = $this->getPaymentCode($order);
+      $data['delivery']['cost'] = $order->getDelivery()->getPrice();
+
+      if( $distanceFromMKAD = $order->getDelivery()->getDistance() )
+        $data['customFields']['distance_from_mkad'] = $distanceFromMKAD;
+
+      if( $deliveryPeriod = $order->getCustomField('deliveryPeriod') )
+        $data['customFields']['delivery_period'] = $deliveryPeriod;
+
+      if( $onTimeDeliveryPrice = $order->getCustomField('onTimeDeliveryPrice') )
+        $data['delivery']['netCost'] = $onTimeDeliveryPrice;
     }
+
+    $data['paymentType'] = $this->getPaymentCode($order);
 
     if( $roistatId = $order->getCustomField('roistat') )
       $data['customFields']['roistat'] = $roistatId;

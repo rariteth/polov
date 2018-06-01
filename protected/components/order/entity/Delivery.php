@@ -105,9 +105,9 @@ class Delivery implements IOrderDelivery
     return $this->free;
   }
 
-  public function setFree($free)
+  public function setFree($value)
   {
-    $this->free = $free;
+    $this->free = (boolean)$value;
   }
 
   /**

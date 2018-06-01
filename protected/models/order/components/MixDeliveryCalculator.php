@@ -28,7 +28,7 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
    */
   public function calculateDelivery(\argilla\order\interfaces\IOrder $order)
   {
-    $parcel = GitinvestHelper::createParcelListByOrder($order);
+    $parcel = OnTimeHelper::createParcelListByOrder($order);
     $deliveryCalculator = new argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
     $deliveryCalculator->calculateDelivery($order);
 
@@ -42,14 +42,14 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
    */
   public function getCalculatedDeliveryList(\argilla\order\interfaces\IOrder $order)
   {
-    $parcel = GitinvestHelper::createParcelListByOrder($order);
+    $parcel = OnTimeHelper::createParcelListByOrder($order);
     $deliveryCalculator = new argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
     $deliveryList = $deliveryCalculator->getCalculatedDeliveryList($order);
 
     foreach($deliveryList as $deliveryRule)
     {
       $this->applyOnTimeRules($deliveryRule, $this->getCurrentFias(), $parcel);
-      $deliveryRule->setCustomField('info', GitinvestHelper::createDeliveryInfo($deliveryRule));
+      $deliveryRule->setCustomField('info', OnTimeHelper::createDeliveryInfo($deliveryRule));
     }
 
     return $deliveryList;
@@ -67,7 +67,7 @@ class MixDeliveryCalculator implements IOrderDeliveryCalculator
   {
     $productDeliveryCalculator = new \argilla\deliveryCalculator\domains\ProductDeliveryCalculator();
     $delivery = $productDeliveryCalculator->calculateDelivery($product, $type);
-    $parcel = GitinvestHelper::createParcelList([$product]);
+    $parcel = OnTimeHelper::createParcelList([$product]);
 
     $this->applyOnTimeRules($delivery, $this->getCurrentFias(), $parcel);
 

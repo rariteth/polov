@@ -333,20 +333,33 @@ class FForm extends CForm
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $responseData = new ResponseData();
-      $responseData->setValidationErrors(json_encode($errors));
-
-      if( $this->scrollToInvalidField )
-      {
-        $responseData->scrollTo('#'.key($errors), $this->scrollTime, $this->scrollTopMargin);
-      }
-
-      Yii::app()->response->json($responseData);
+      $this->responseErrors($errors);
     }
     else
       $this->setErrorMessage($errors);
 
     return false;
+  }
+
+  public function responseErrors($errors = null)
+  {
+    if( is_null($errors) )
+    {
+      foreach($this->getModel()->getErrors() as $attribute => $errors)
+        $result[CHtml::activeId($this->getModel(), $attribute)] = $errors;
+
+      $errors = $result;
+    }
+
+    $responseData = new ResponseData();
+    $responseData->setValidationErrors(json_encode($errors));
+
+    if( $this->scrollToInvalidField )
+    {
+      $responseData->scrollTo('#'.key($errors), $this->scrollTime, $this->scrollTopMargin);
+    }
+
+    Yii::app()->response->json($responseData);
   }
 
   /**

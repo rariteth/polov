@@ -24,6 +24,11 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
     $this->applyDeliveryRule($delivery, $deliveryRule, $order->getSum());
   }
 
+  /**
+   * @param IOrder $order
+   *
+   * @return DeliveryRule[]
+   */
   public function getCalculatedDeliveryList(IOrder $order)
   {
     $list = [];
@@ -31,8 +36,8 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
     {
       $delivery = new Delivery();
       $this->applyDeliveryRule($delivery, $rule, $order->getSum());
-      $rule->setFreeDelivery($delivery->isFree());
-      $rule->setDeliveryPrice($delivery->getSum());
+      $rule->setFree($delivery->isFree());
+      $rule->setPrice($delivery->getPrice());
       $list[$id] = $rule;
     }
 

@@ -35,7 +35,7 @@ interface IOrder
   public function addProduct(IProduct $product);
 
   /**
-   * @return IDelivery
+   * @return IOrderDelivery
    */
   public function getDelivery();
 

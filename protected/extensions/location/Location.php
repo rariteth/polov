@@ -52,7 +52,6 @@ class Location extends CApplicationComponent
       $this->currentLocation = $this->getStorage()->loadLocation();
     }
 
-
     if( is_null($this->currentLocation) )
     {
       try

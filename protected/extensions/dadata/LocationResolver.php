@@ -10,6 +10,7 @@ namespace argilla\ext\dadata;
 
 use argilla\ext\location\interfaces\ResolverLocationInterface;
 use argilla\ext\location\LocationObject;
+use argilla\ext\location\SafeMode;
 
 class LocationResolver implements ResolverLocationInterface
 {
@@ -62,10 +63,18 @@ class LocationResolver implements ResolverLocationInterface
 
   private function createLocationObjectByData($data)
   {
-    $locationObject = new LocationObject();
-    $locationObject->setCity($data['city']);
-    $locationObject->setRegion($data['region_with_type']);
-    $locationObject->setId($data['city_fias_id']);
+    if( empty($data['city']) ) // Для деревни сохраним москву
+    {
+      $safeMode = new SafeMode();
+      $locationObject = $safeMode->getLocation();
+    }
+   else
+   {
+     $locationObject = new LocationObject();
+     $locationObject->setCity($data['city']);
+     $locationObject->setRegion($data['region_with_type']);
+     $locationObject->setId($data['city_fias_id']);
+   }
 
     return $locationObject;
   }

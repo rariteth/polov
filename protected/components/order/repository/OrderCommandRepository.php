@@ -4,7 +4,7 @@
  */
 namespace argilla\order\repository;
 
-use argilla\order\interfaces\IDelivery;
+use argilla\order\interfaces\IOrderDelivery;
 use argilla\order\interfaces\IOrder;
 use argilla\order\interfaces\IOrderRepository;
 use argilla\order\interfaces\IPayment;
@@ -51,7 +51,7 @@ class OrderCommandRepository implements IOrderRepository
     return $order;
   }
 
-  public function createDelivery(IDelivery $delivery, $orderId)
+  public function createDelivery(IOrderDelivery $delivery, $orderId)
   {
     $data = array_merge($this->mapper->getDeliveryValues($delivery), ['order_id' => $orderId]);
     return $this->create('{{order_delivery}}', $data);

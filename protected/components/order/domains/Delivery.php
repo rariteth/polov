@@ -13,10 +13,11 @@ class Delivery extends \argilla\order\entity\Delivery
   {
     $this->setTypeId(0);
     $this->setAddress('');
-    $this->setSum(0);
+    $this->setPrice(0);
     $this->setFree(false);
     $this->setName('');
     $this->setDistance(0);
+    $this->valid();
   }
 
   /**
@@ -28,7 +29,7 @@ class Delivery extends \argilla\order\entity\Delivery
     if( $this->isEmpty() )
       return false;
 
-    if( !$this->isFree() && empty($this->getSum()) )
+    if( !$this->isFree() && empty($this->getPrice()) )
       return false;
 
     return true;

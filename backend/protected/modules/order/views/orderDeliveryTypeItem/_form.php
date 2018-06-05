@@ -27,9 +27,15 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->textFieldRow($model, 'delivery_price'); ?>
 
+    <?php echo $form->textFieldRow($model, 'distance_price'); ?>
+
     <?php echo $form->textFieldRow($model, 'free_limit'); ?>
 
     <?php echo $form->checkBoxRow($model, 'always_free_delivery'); ?>
+
+    <?php echo $form->textFieldRow($model, 'min_delivery_period'); ?>
+
+    <?php echo $form->textFieldRow($model, 'max_delivery_period'); ?>
 
     <?php $this->widget('backend.modules.filter.components.BFilterGridWidget', ['model' => $model, 'destination' => 'BProduct'])?>
 

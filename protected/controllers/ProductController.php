@@ -211,14 +211,10 @@ class ProductController extends FController
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
 
-    $deliveryService = new \argilla\ext\onTime\DeliveryService();
-    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList([$productModel]));
-
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12),
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
-      'deliveryInformation' => $deliveryInformation
     );
 
     if( Yii::app()->request->isAjaxRequest )

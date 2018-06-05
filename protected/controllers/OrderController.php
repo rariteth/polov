@@ -12,13 +12,24 @@ class OrderController extends FController
 {
   const CLASS_WRAPPER = 'js-wrapper-basket';
 
+  /**
+   * @var OrderService
+   */
+  private $orderService;
+
+  public function init()
+  {
+    parent::init();
+    $this->orderService = new OrderService();
+  }
+
   public function actionFirstStep()
   {
     $this->breadcrumbs = array('Список позиций');
 
     if( Yii::app()->request->isAjaxRequest )
     {
-      $this->processSubmitForm();
+      //$this->processSubmitForm();
       $this->forward('basket/ajax', false);
       $this->basket->collection->refresh();
     }
@@ -36,19 +47,35 @@ class OrderController extends FController
     if( $this->basket->isEmpty() )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
-    $this->breadcrumbs = array('Ваши контакты');
+    $form = $this->orderService->createForm();
+    $isSubmitAndValid = $this->orderService->fillAndValidateForm($form);
+    $order = $this->orderService->createOrder($form, $this->basket);
+    //$this->orderService->configureForm($form, $order);
 
-    $orderForm = $this->processSubmitForm();
+    if( $isSubmitAndValid )
+    {
+      $this->orderService->saveOrder($order);
+      $this->basket->clear();
 
-    $deliveryService = new argilla\ext\onTime\DeliveryService();
-    $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), GitinvestHelper::createParcelList($this->basket->getCollection()));
+      Yii::app()->session['orderSuccess'] = true;
+      Yii::app()->session['orderId'] = $order->getId();
 
-    $this->render('second_step', array(
-      'form' => $orderForm,
-      'model' => $orderForm->model,
-      'deliveryInformation' => $deliveryInformation,
-      'deliveryJsonData' => $this->getDeliveryJsonData(),
-    ));
+      $responseData = new ResponseData();
+      $responseData->setRedirect($this->getSuccessUrl($order));
+      $responseData->addEvent('purchase', $order);
+      Yii::app()->response->json($responseData);
+    }
+    else
+    {
+      $this->breadcrumbs = array('Ваши контакты');
+
+      $this->render('second_step', array(
+        'form' => $form,
+        'model' => $form->model,
+        'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($order)),
+        //'pickPointList' => json_encode($this->orderService->getPickPointList()),
+      ));
+    }
   }
 
   public function actionThirdStep()
@@ -94,131 +121,6 @@ class OrderController extends FController
     }
 
     echo $output;
-  }
-
-  private function processSubmitForm()
-  {
-    $orderForm = new FOrderForm('OrderForm', new Order());
-    $orderForm->scrollToInvalidField = true;
-    $orderForm->ajaxValidation();
-
-    if( Yii::app()->user->isCallcenterOperator() )
-    {
-      $orderForm->loadFromSession = false;
-      $orderForm->autocomplete = false;
-    }
-
-    if( Yii::app()->request->getParam('Order') && $orderForm->process() )
-    {
-      $order = $this->createOrder($orderForm);
-
-      Yii::app()->session['orderSuccess'] = true;
-      Yii::app()->session['orderId'] = $order->getId();
-
-      $responseData = new ResponseData();
-      $responseData->setRedirect($this->getSuccessUrl($order));
-      $responseData->addEvent('purchase', $order);
-      Yii::app()->response->json($responseData);
-    }
-
-    return $orderForm;
-  }
-
-  private function getDeliveryJsonData()
-  {
-    $orderFactory = new \argilla\order\factory\BasketOrderFactory();
-    $order = $orderFactory->create(null, null, null, $this->basket);
-    $deliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator();
-
-    $deliveryService = new argilla\ext\onTime\DeliveryService();
-    $parcelList = GitinvestHelper::createParcelList($this->basket->getCollection());
-
-    $moscowDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
-    if( $moscowDeliveryInformation->isValid() )
-    {
-      $moscow = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW);
-      $moscow->setDeliveryPrice($moscowDeliveryInformation->getDeliveryPrice());
-      $moscow->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($moscowDeliveryInformation));
-    }
-
-    $currentDeliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
-    if( $currentDeliveryInformation->isValid() )
-    {
-      $moscowRegion = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_MOSCOW_REGION);
-      $moscowRegion->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
-      $moscowRegion->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($currentDeliveryInformation));
-
-      $region = $deliveryCalculator->getDeliveryById(OrderDeliveryType::DELIVERY_REGION);
-      $region->setDeliveryPrice($currentDeliveryInformation->getDeliveryPrice());
-      $region->setDeliveryInfo(GitinvestHelper::renderDeliveryInfo($currentDeliveryInformation));
-    }
-
-    return json_encode($deliveryCalculator->getCalculatedDeliveryList($order));
-  }
-
-  private function fixDelivery(\argilla\order\domains\Delivery $delivery)
-  {
-    if( empty($delivery->getTypeId()) || $delivery->getTypeId() == OrderDeliveryType::SELF_DELIVERY )
-      return;
-
-    $deliveryService = new argilla\ext\onTime\DeliveryService();
-    $parcelList = GitinvestHelper::createParcelList($this->basket->getCollection());
-
-    if( in_array($delivery->getTypeId(), [OrderDeliveryType::DELIVERY_REGION, OrderDeliveryType::DELIVERY_MOSCOW_REGION]) )
-    {
-      $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->getCurrentLocation()->getId(), $parcelList);
-    }
-    else if( $delivery->getTypeId() == OrderDeliveryType::DELIVERY_MOSCOW )
-    {
-      $deliveryInformation = $deliveryService->getDeliveryInformation(Yii::app()->location->defaultLocationId, $parcelList);
-    }
-
-    if( $deliveryInformation->isValid() )
-    {
-      $delivery->setSum($deliveryInformation->getDeliveryPrice());
-    }
-  }
-
-  private function createOrder(FOrderForm $orderForm)
-  {
-    $orderFactory = new argilla\order\factory\BasketOrderFactory();
-    $order = $orderFactory->create($orderForm->model, $orderForm->getDeliveryForm()->model, $orderForm->getPaymentForm()->model, $this->basket);
-
-    if( !empty(Yii::app()->user->getId()) )
-    {
-      $order->getBuyer()->setId(Yii::app()->user->getId());
-    }
-    else
-    {
-      $userManager = new UserManager();
-      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
-      $order->getBuyer()->setId($userId);
-    }
-
-    if( Yii::app()->user->isCallcenterOperator() )
-      $order->setOperatorId(Yii::app()->user->getId());
-
-    if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
-    {
-      $order->setCustomField('roistat', $roistatCookie->value);
-    }
-
-    $this->fixDelivery($order->getDelivery());
-
-    $repository = new \argilla\order\repository\OrderRepository();
-    $repository->createOrder($order);
-
-    $order = $repository->getOrderById($order->getId());
-
-    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_CREATE, $order);
-    Yii::app()->eventManager->triggerEndRequest(EventManager::ORDER_AFTER_RENDER, $order);
-
-    Yii::app()->notification->send('OrderBackend', ['order' => $order], null, 'backend');
-    Yii::app()->notification->send('Order', ['order' => $order], $order->getBuyer()->getEmail());
-
-    $this->basket->clear();
-
-    return $order;
   }
 
   private function getSuccessUrl(\argilla\order\domains\Order $order)

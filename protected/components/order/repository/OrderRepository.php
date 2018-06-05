@@ -99,7 +99,7 @@ class OrderRepository implements IOrderRepository
     {
       $delivery->setTypeId($deliveryData['delivery_type_id']);
       $delivery->setAddress($deliveryData['address']);
-      $delivery->setSum($deliveryData['delivery_price']);
+      $delivery->setPrice($deliveryData['delivery_price']);
       $delivery->setDistance($deliveryData['distance']);
 
       if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка

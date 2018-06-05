@@ -26,8 +26,6 @@ class ProductIterator extends ProductSqlIterator
    */
   protected $dbManager;
 
-
-
   public function current()
   {
     $offer = parent::current();

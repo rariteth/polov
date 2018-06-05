@@ -155,7 +155,7 @@ class DaoAssignment extends AbstractDao
     );
 
     array_walk($join, function(&$value, $key) {
-      $value = PHP_EOL.'LEFT OUTER JOIN `'.$value.'` AS '.$key.' ON '.$key.'.id = a.'.$key.'_id';
+      $value = PHP_EOL.'LEFT OUTER JOIN `'.$value.'` AS `'.$key.'` ON `'.$key.'`.id = a.'.$key.'_id';
     });
 
     $criteria->join = implode(" ", $join);

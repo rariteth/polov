@@ -22,26 +22,17 @@ class ProductDeliveryCalculator extends AbstractDeliveryCalculator implements IP
   {
     $associationId = $product->partition->id;
 
-    $rule = $this->getPriorityRule($deliveryTypeId, [$associationId], [$product->id]);
+    return $this->calculateDeliveryByData($product->id, $product->getPrice(), $deliveryTypeId, [$associationId]);
+  }
+
+  public function calculateDeliveryByData($productId, $productPrice, $deliveryTypeId, $associationIdList = [])
+  {
+    $rule = $this->getPriorityRule($deliveryTypeId, $associationIdList, [$productId]);
     $delivery = new Delivery();
-    $this->applyDeliveryRule($delivery, $rule, $product->getPrice());
+    $delivery->setTypeId($deliveryTypeId);
+    $this->applyDeliveryRule($delivery, $rule, $productPrice);
 
     return $delivery;
   }
 
-  /**
-   * @param $product ID продукта
-   * @param $partition ID раздела
-   * @param $price Цена товара
-   * @param int $type Тип доставки
-   *
-   * @return string
-   */
-  public function getDeliverySum($product, $partition, $price, $type = 2)
-  {
-    $rule = $this->getPriorityRule($type, [$partition], [$product]);
-    $delivery = new Delivery();
-    $this->applyDeliveryRule($delivery, $rule, $price);
-    return $delivery->getSum();
-  }
 }

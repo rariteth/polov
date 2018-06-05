@@ -27,7 +27,7 @@ class BOrderDeliveryType extends BActiveRecord
   {
     return array(
       array('name, price', 'required'),
-      array('position, visible, always_free_delivery', 'numerical', 'integerOnly' => true),
+      array('position, visible, always_free_delivery, min_delivery_period, max_delivery_period', 'numerical', 'integerOnly' => true),
       array('name', 'length', 'max' => 128),
       array('price, free_delivery_price_limit, minimal_price, distance_price', 'length', 'max' => 10),
       array('notice, short_text', 'safe'),
@@ -51,7 +51,9 @@ class BOrderDeliveryType extends BActiveRecord
       'short_text' => 'Примечание',
       'items' => 'Зависимые поля',
       'free_delivery_price_limit' => 'Лимит беспл. доставки',
-      'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)'
+      'distance_price' => 'Стоимость достваки за МКАД<br/>(за 1 км)',
+      'min_delivery_period' => 'Срок доставки от (дней)',
+      'max_delivery_period' => 'Срок доставки до (дней)',
     ));
   }
 

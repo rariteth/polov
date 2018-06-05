@@ -280,4 +280,25 @@ class ViewHelper
       'Y' => $dateTime->format('Y')
     ]);
   }
+
+  public static function deliveryPeriodToText(\argilla\order\interfaces\IDelivery $delivery)
+  {
+    $deliveryTime = [];
+
+    if( $delivery->getMinPeriod() )
+      $deliveryTime[] = $delivery->getMinPeriod();
+
+    if( $delivery->getMaxPeriod() && $delivery->getMaxPeriod() != $delivery->getMinPeriod() )
+      $deliveryTime[] = $delivery->getMaxPeriod();
+
+    if( !empty($deliveryTime) )
+    {
+      if( $delivery->getMinPeriod() == $delivery->getMaxPeriod() )
+        return $delivery->getMaxPeriod();
+
+      return implode('-', $deliveryTime);
+    }
+
+    return null;
+  }
 }

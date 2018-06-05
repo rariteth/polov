@@ -7,7 +7,9 @@
  */
 namespace argilla\deliveryCalculator\domains;
 
-class DeliveryRule implements \JsonSerializable
+use argilla\deliveryCalculator\interfaces\IDeliveryRule;
+
+class DeliveryRule implements IDeliveryRule
 {
   protected $typeId;
 
@@ -19,9 +21,9 @@ class DeliveryRule implements \JsonSerializable
 
   protected $freeLimit;
 
-  protected $deliveryPrice;
+  protected $price;
 
-  protected $freeDelivery;
+  protected $free;
 
   protected $minimalOrderSum;
 
@@ -31,22 +33,31 @@ class DeliveryRule implements \JsonSerializable
 
   protected $productIdList;
 
-  protected $deliveryInfo;
+  protected $minPeriod;
+
+  protected $maxPeriod;
+
+  protected $valid;
+
+  protected $customFields;
 
   /**
-   * @return mixed
+   * @param $field
+   * @param $value
    */
-  public function getDeliveryInfo()
+  public function setCustomField($field, $value)
   {
-    return $this->deliveryInfo;
+    $this->customFields[$field] = $value;
   }
 
   /**
-   * @param mixed $deliveryInfo
+   * @param $field
+   *
+   * @return mixed
    */
-  public function setDeliveryInfo($deliveryInfo)
+  public function getCustomField($field)
   {
-    $this->deliveryInfo = $deliveryInfo;
+    return $this->customFields[$field];
   }
 
   /**
@@ -164,25 +175,33 @@ class DeliveryRule implements \JsonSerializable
   /**
    * @return mixed
    */
-  public function getDeliveryPrice()
+  public function getPrice()
   {
-    return $this->deliveryPrice;
+    return $this->price;
+  }
+
+  /**
+   * @param mixed $deliveryPrice
+   */
+  public function setPrice($deliveryPrice)
+  {
+    $this->price = floatval($deliveryPrice);
   }
 
   /**
    * @return mixed
    */
-  public function isFreeDelivery()
+  public function isFree()
   {
-    return $this->freeDelivery;
+    return $this->free;
   }
 
   /**
-   * @param boolean $freeDelivery
+   * @param boolean $value
    */
-  public function setFreeDelivery($freeDelivery)
+  public function setFree($value)
   {
-    $this->freeDelivery = boolval(intval($freeDelivery));
+    $this->free = (boolean)$value;
   }
 
   /**
@@ -201,14 +220,6 @@ class DeliveryRule implements \JsonSerializable
     $this->minimalOrderSum = floatval($minimalOrderSum);
   }
 
-  /**
-   * @param mixed $deliveryPrice
-   */
-  public function setDeliveryPrice($deliveryPrice)
-  {
-    $this->deliveryPrice = floatval($deliveryPrice);
-  }
-
   public function setProductIdList($productIdList)
   {
     $this->productIdList = $productIdList;
@@ -219,16 +230,66 @@ class DeliveryRule implements \JsonSerializable
     return $this->productIdList;
   }
 
+  /**
+   * @return mixed
+   */
+  public function getMinPeriod()
+  {
+    return $this->minPeriod;
+  }
+
+  /**
+   * @param mixed $minPeriod
+   */
+  public function setMinPeriod($minPeriod)
+  {
+    $this->minPeriod = $minPeriod;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getMaxPeriod()
+  {
+    return $this->maxPeriod;
+  }
+
+  /**
+   * @param mixed $maxPeriod
+   */
+  public function setMaxPeriod($maxPeriod)
+  {
+    $this->maxPeriod = $maxPeriod;
+  }
+
+  public function isValid()
+  {
+    return $this->valid;
+  }
+
+  public function noValid()
+  {
+    $this->valid = false;
+  }
+
+  public function valid()
+  {
+    $this->valid = true;
+  }
+
+
+
   public function jsonSerialize()
   {
     return [
-      'price' => $this->getDeliveryPrice(),
+      'price' => $this->getPrice(),
       'minimalPrice' => $this->getMinimalOrderSum(),
-      //'freeDeliveryPrice' => $this->getDeliveryPrice(),
-      'freeDeliveryPrice' => 0,
-      'freeDelivery' => $this->isFreeDelivery(),
+      'freeDeliveryPrice' => $this->getPrice(),
+      //'freeDeliveryPrice' => 0,
+      'freeDelivery' => $this->isFree(),
       'distancePrice' => $this->getDistancePrice(),
-      'deliveryInfo' => $this->getDeliveryInfo()
+      'customFields' => $this->customFields,
+      'valid' => $this->valid
     ];
   }
 }

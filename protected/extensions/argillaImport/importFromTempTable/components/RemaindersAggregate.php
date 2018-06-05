@@ -14,6 +14,11 @@ class RemaindersAggregate extends AbstractAggregate
     $this->warehousesAttributeList = $configAttrList;
   }
 
+  /**
+   * @param array $data
+   *
+   * @return array
+   */
   public function prepareData(array $data)
   {
     $preparedData = array();
@@ -26,7 +31,15 @@ class RemaindersAggregate extends AbstractAggregate
       $preparedData = CMap::mergeArray($preparedData, $this->extractDataByAttributeList($this->configAttrList, $remainder));
     }
 
-    return $preparedData;
+    $validData = [];
+
+    foreach($preparedData as $index => $datum)
+    {
+      if( !empty($datum['warehouse_sync_id']) )
+        $validData[$index] = $datum;
+    }
+
+    return $validData;
   }
 
   public function prepareWarehouses(array $data)

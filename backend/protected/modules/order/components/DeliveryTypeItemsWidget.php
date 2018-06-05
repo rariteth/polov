@@ -88,9 +88,9 @@ class DeliveryTypeItemsWidget extends CWidget
       array(
         'class' => 'BButtonColumn',
         'updateButtonUrl' => 'Yii::app()->controller->createUrl("/order/orderDeliveryTypeItem/update", array("id" => $data->primaryKey, "popup" => true))',
-        'updateButtonOptions' => array('class' => 'update ' . $updateButtonClass),
-        'deleteButtonUrl' => 'Yii::app()->controller->createUrl("/order/orderDeliveryTypeItem/delete", array("id" => $data->primaryKey))'
-      ),
+        'updateButtonOptions' => array('class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil ' . $updateButtonClass),
+        'deleteButtonUrl' => 'Yii::app()->controller->createUrl("/order/orderDeliveryTypeItem/delete", array("id" => $data->primaryKey))',
+      )
     );
 
     $grid = $this->controller->widget('BGridView', array(

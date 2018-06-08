@@ -371,3 +371,36 @@ textarea {
     }
   }
 }
+
+
+.fast-order-form {
+  .form-submit {
+    @media $not-small-mobile {
+      text-align: left;
+    }
+
+    .submit-button {
+      height: 49px;
+      line-height: 45px;
+      padding: 0 25px 0 55px;
+      font-size: 2.2rem;
+
+      @media $small-mobile {
+        font-size: 1.7rem;
+      }
+
+      &:after {
+        display: none;
+      }
+
+      &:before {
+        content: ''
+        display: block;
+        width: 58px; height: 100%;
+        position: absolute;
+        left: 0; top: 0;
+        background: url(/i/cart-icon.svg) no-repeat 50%;
+      }
+    }
+  }
+}

@@ -260,3 +260,47 @@
   padding: 0 25px;
   box-shadow: 0 4px 20px rgba(#000, .25);
 }
+
+
+// Fast order
+
+.fast-order-popup {
+  max-width: 670px;
+}
+
+.fast-order-popup--content {
+  @media $not-small-mobile {
+    display: flex;
+  }
+}
+
+.fast-order-popup--description {
+  @media $not-small-mobile {
+    flex-basis: 200px;
+    flex-shrink: 0;
+  }
+
+  @media $small-mobile {
+    margin-bottom: 20px;
+  }
+}
+
+@media $not-small-mobile {
+  .fast-order-popup--form {
+    margin-left: 35px;
+  }
+}
+
+.fast-order-popup--image {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.fast-order-popup--article {
+  text-align: center;
+  font-size: 1.6rem;
+
+  a {
+    color: #000;
+  }
+}

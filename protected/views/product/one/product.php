@@ -100,7 +100,12 @@
 
           <div class="product-card--row product-card--row_buy-block">
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
-              <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+              <div class="product-card--buttons-group">
+                <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+                <div class="text-center">
+                  <a class="product-card--fast-order-link js-overlay" href="#fast-order-popup">Купить в 1 клик</a>
+                </div>
+              </div>
             <?php } else {?>
               <?php //OboimaHelper::requestOrderButton($model)?>
             <?php }?>
@@ -114,7 +119,13 @@
               </div>
             <?php }?>
 
-            <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
+            <div class="product-card--buttons-group">
+              <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
+              <div class="product-card--found-cheaper">
+                <p>Нашли дешевле? Снизим цену!</p>
+                <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
+              </div>
+            </div>
           </div>
 
           <div class="product-card--row product-card--row_delivery-and-payment">

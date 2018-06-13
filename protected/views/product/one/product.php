@@ -121,11 +121,12 @@
 
             <div class="product-card--buttons-group">
               <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
-              <div class="product-card--found-cheaper">
-                <p>Нашли дешевле? Снизим цену!</p>
-                <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
-              </div>
             </div>
+          </div>
+
+          <div class="product-card--found-cheaper">
+            Нашли дешевле? Снизим цену!
+            <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
 
           <div class="product-card--row product-card--row_delivery-and-payment">

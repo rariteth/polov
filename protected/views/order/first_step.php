@@ -53,9 +53,14 @@
               <?php echo PriceHelper::price($this->basket->getSumTotal(), ' <span class="currency"><span>₽</span></span>')?>
             </div>
           </div>
-          <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--footer-button">
-            Оформить заказ
-          </a>
+          <div class="order-page--footer-group">
+            <div class="order-page--discount-block">
+              Получив заказ, менеджер<br> предложит Вам доп. скидку!
+            </div>
+            <a href="<?php echo $this->createUrl('order/secondStep')?>" class="order-page--footer-button">
+              Оформить заказ
+            </a>
+          </div>
         </div>
       </div>
     </div>

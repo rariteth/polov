@@ -3,6 +3,12 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
+  <div class="attention-block">
+    <div class="attention-block--content">
+      Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
+    </div>
+  </div>
+
   <div class="catalogue-page--caption">
     <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Обои Architector Balmoral')?></h1>
   </div>

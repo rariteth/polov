@@ -265,7 +265,14 @@
 // Fast order
 
 .fast-order-popup {
-  max-width: 670px;
+  max-width: 620px;
+  padding-left: 27px;
+  padding-right: 27px;
+
+  .popup--caption {
+    margin-left: -27px;
+    margin-right: -27px;
+  }
 }
 
 .fast-order-popup--content {
@@ -294,6 +301,7 @@
 .fast-order-popup--image {
   display: block;
   margin-bottom: 10px;
+  text-align: center;
 }
 
 .fast-order-popup--article {
@@ -302,5 +310,106 @@
 
   a {
     color: #000;
+  }
+}
+
+
+// Found cheaper
+
+.found-cheaper-popup {
+  max-width: 385px;
+  padding-left: 27px;
+  padding-right: 27px;
+
+  .popup--caption {
+    margin-bottom: 10px;
+    margin-left: -27px;
+    margin-right: -27px;
+  }
+
+  .popup--text {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+}
+
+.found-cheaper-popup--footer {
+  font-size: 1.2rem;
+  color: #000;
+  margin-top: 30px;
+  text-align: center;
+}
+
+.found-cheaper-popup--footer-group {
+  margin-top: 3px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 2rem;
+  padding-right: 23px;
+  padding-left: 23px;
+
+  @media $mobile {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  a[href^="mailto:"] {
+    display: inline-block;
+    color: #828282;
+    text-decoration: none;
+    border-bottom: 1px solid #828282;
+  }
+}
+
+.found-cheaper-popup--terms {
+  margin-bottom: -30px;
+  margin-left: -27px;
+  margin-right: -27px;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.found-cheaper-popup--terms-caption {
+  display: block;
+  width: 100%;
+  background: #d9dfe7;
+  line-height: 35px;
+  text-align: center;
+
+  &:after {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-bottom: 2px solid #000;
+    border-left: 2px solid #000;
+    transform: rotate(-45deg);
+    margin-left: 10px;
+    position: relative;
+    top: -2px;
+  }
+}
+
+.found-cheaper-popup--terms-content {
+  overflow: hidden;
+  padding: 0 27px;
+  max-height: 0;
+  transition: all .25s ease;
+
+  p + p {
+    margin-top: .5em;
+  }
+}
+
+.found-cheaper-popup--terms.is-expanded {
+  .found-cheaper-popup--terms-content {
+    padding-top: 15px;
+    padding-bottom: 20px;
+    max-height: 2000px;
+  }
+
+  .found-cheaper-popup--terms-caption:after {
+    transform: rotate(135deg);
+    top: 3px;
   }
 }

@@ -61,7 +61,7 @@
         </div>
         <div class="form-row">
           <div class="form-field">
-            <input type="email" class="inp" placeholder="Email*" />
+            <input type="email" class="inp" placeholder="Email" />
           </div>
         </div>
         <div class="form-hint">

@@ -13,29 +13,34 @@
 
 .popup--close {
   @extend .btn;
-  width: 40px;
-  height: 40px;
+  width: 29px;
+  height: 29px;
+  background: #d9dfe7;
+  border-radius: 50%;
   position: absolute;
-  top: 10px; right: 15px;
-  cursor: pointer;
-  background: transparent;
+  top: 15px; right: 15px;
   transform: rotate(45deg);
+  cursor: pointer;
+
+  &:hover {
+    background: lighten($red, 10);
+  }
 
   &:before, &:after {
     content: '';
     display: block;
-    background: #000;
+    background: $white;
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
   }
 
   &:before {
-    width: 21px; height: 1px;
+    width: 15px; height: 1px;
   }
 
   &:after {
-    width: 1px; height: 21px;
+    width: 1px; height: 15px;
   }
 }
 

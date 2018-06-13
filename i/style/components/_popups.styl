@@ -208,20 +208,53 @@
 .basket-success-popup {
   box-sizing: border-box;
   padding: 35px 30px 30px;
-  width: 500px;
+  width: 520px;
+
+  @media $mobile {
+    width: auto;
+  }
 }
 
 .basket-success-popup--content {
   padding-left: 235px;
-  padding-top: 20px;
-  padding-bottom: 30px;
+  padding-top: 15px;
+  padding-bottom: 25px;
   background: url(/i/success-pic.svg) no-repeat 18px 0 / 156px auto;
   font-size: 1.8rem;
   color: #000;
-  margin-bottom: 20px;
+
+  @media $mobile {
+    padding-left: 0;
+    background: none;
+  }
 
   p + p {
-    margin-top: 1em;
+    margin-top: .5em;
+  }
+}
+
+.basket-success-popup--discount {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: #828282;
+  padding-left: 35px;
+  position: relative;
+  padding-top: .5em;
+  padding-bottom: .5em;
+
+  &:before {
+    content: '%';
+    display: block;
+    width: 29px; height: 29px;
+    line-height: 27px;
+    text-align: center;
+    background: #d9dfe7;
+    color: $white;
+    border-radius: 50%;
+    font-size: 2.4rem;
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
   }
 }
 
@@ -233,6 +266,10 @@
 .basket-success-popup--controls {
   display: flex;
   justify-content: space-between;
+
+  @media $mobile {
+    flex-direction: column;
+  }
 }
 
 .basket-success-popup--back-button {
@@ -259,6 +296,14 @@
   font-size: 2.2rem;
   padding: 0 25px;
   box-shadow: 0 4px 20px rgba(#000, .25);
+
+  @media $not-mobile {
+    margin-right: 15px;
+  }
+
+  @media $mobile {
+    margin-top: 10px;
+  }
 }
 
 

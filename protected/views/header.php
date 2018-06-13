@@ -127,7 +127,7 @@
               </ul>
             </li>
             <li class="dropdown--column">
-              <span class="dropdown--caption">Тип</span>
+              <span class="dropdown--caption">Вид</span>
               <ul>
                 <li><a href="">Обои под покраску</a></li>
                 <li><a href="">Флизелиновые обои</a></li>
@@ -147,7 +147,6 @@
                 <li><a href="">От 4 000 до 6 000</a></li>
                 <li><a href="">От 6 000 до 8 000</a></li>
                 <li><a href="">Свыше 8 000</a></li>
-                <li><a href="">Обои со скидкой</a></li>
               </ul>
             </li>
             <li class="dropdown--column dropdown--column_colors">
@@ -271,7 +270,6 @@
             <li><a href="">От 4 000 до 6 000</a></li>
             <li><a href="">От 6 000 до 8 000</a></li>
             <li><a href="">Свыше 8 000</a></li>
-            <li><a href="">Обои со скидкой</a></li>
           </ul>
         </li>
         <li class="has-dropdown mobile-menu--colors">

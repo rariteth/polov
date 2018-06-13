@@ -175,7 +175,7 @@
             <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
           </div>
           <div class="form-submit">
-            <input class="submit-button" type="submit" />
+            <button class="submit-button" type="submit">Отправить</button>
           </div>
         </form>
       </div>

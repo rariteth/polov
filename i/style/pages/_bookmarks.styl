@@ -4,7 +4,7 @@
 .bookmarks-page--caption {
   text-align: center;
   position: relative;
-  margin-bottom: 55px;
+  margin-bottom: 35px;
   color: #000;
 
   &:before {
@@ -35,14 +35,45 @@
   }
 }
 
-.bookmarks-page--clear {
-  margin-top: -50px;
-  margin-bottom: 35px;
+.bookmarks-page--controls {
+  /* margin-top: -50px; */
+  margin-bottom: 45px;
   text-align: right;
+  position: relative;
 
   @media $small-mobile {
-    margin-top: -40px;
+    /* margin-top: -40px; */
     text-align: center;
+  }
+}
+
+.bookmarkd-page--form-link {
+  @extend .btn, .blue-btn, .rounded-btn;
+  line-height: 40px;
+  height: 44px;
+  padding: 0 38px 0 20px;
+  font-size: 1.5rem;
+
+  @media $not-small-mobile {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  @media $small-mobile {
+    margin-bottom: 20px;
+  }
+
+  &:after {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-top: 2px solid $white;
+    border-right: 2px solid $white;
+    transform: rotate(45deg) translateX(-50%);
+    margin-top: -1px;
+    position: absolute;
+    top: 50%; right: 18px;
   }
 }
 

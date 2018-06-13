@@ -9,7 +9,8 @@
 
   <div class="bookmarks-page--content">
     <div class="wrapper">
-      <div class="bookmarks-page--clear">
+      <div class="bookmarks-page--controls">
+        <a class="bookmarkd-page--form-link js-scroll-to" data-offset="-10" href="#bookmarks-form-section">Отправить менеджеру</a>
         <a class="bookmarks-page--clear-button" href=""><i class="icon"></i>Удалить все закладки</a>
       </div>
       <div class="bookmarks-vitrine">
@@ -66,45 +67,47 @@
     </div>
   </div>
 
-  <div class="bookmarks-page--caption bookmarks-page--caption_two-lines">
-    <div class="h1">Сформировать<br> постоянный адрес закладок</div>
-  </div>
+  <div id="bookmarks-form-section">
+    <div class="bookmarks-page--caption bookmarks-page--caption_two-lines">
+      <div class="h1">Сформировать<br> постоянный адрес закладок</div>
+    </div>
 
-  <div class="wrapper">
-    <div class="bookmarks-page--form-container">
-      <form class="form one-column-form bookmarks-form" action="/" method="post">
-        <div class="form-row">
-          <div class="form-field">
-            <input class="inp" type="text" placeholder="Ваше имя*" />
+    <div class="wrapper">
+      <div class="bookmarks-page--form-container">
+        <form class="form one-column-form bookmarks-form" action="/" method="post">
+          <div class="form-row">
+            <div class="form-field">
+              <input class="inp" type="text" placeholder="Ваше имя*" />
+            </div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <input class="inp" type="tel" placeholder="Номер телефона*" />
+          <div class="form-row">
+            <div class="form-field">
+              <input class="inp" type="tel" placeholder="Номер телефона*" />
+            </div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <input class="inp" type="email" placeholder="Email" />
+          <div class="form-row">
+            <div class="form-field">
+              <input class="inp" type="email" placeholder="Email" />
+            </div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <input class="inp" type="text" placeholder="Город" />
+          <div class="form-row">
+            <div class="form-field">
+              <input class="inp" type="text" placeholder="Город" />
+            </div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-field">
-            <textarea class="textarea" rows="4" placeholder="Любая дополнительная информация, которую Вы готовы нам сообщить"></textarea>
+          <div class="form-row">
+            <div class="form-field">
+              <textarea class="textarea" rows="4" placeholder="Любая дополнительная информация, которую Вы готовы нам сообщить"></textarea>
+            </div>
           </div>
-        </div>
-        <div class="form-submit">
-          <button class="submit-button"><span><span>Запросить информацию<br><span>по отмеченным артикулам</span></span></button>
-        </div>
-      </form>
+          <div class="form-submit">
+            <button class="submit-button"><span>Запросить информацию<br><span>по отмеченным артикулам</span></span></button>
+          </div>
+        </form>
 
-      <div class="bookmarks-page--form-description">
-        Наши менеджеры оперативно сообщат о&nbsp;наличии, условия, сроки доставки в Ваш город и индивидуальное предложение, в зависимости от суммы заказа.
+        <div class="bookmarks-page--form-description">
+          Наши менеджеры оперативно сообщат о&nbsp;наличии, условия, сроки доставки в Ваш город и индивидуальное предложение, в зависимости от суммы заказа.
+        </div>
       </div>
     </div>
   </div>

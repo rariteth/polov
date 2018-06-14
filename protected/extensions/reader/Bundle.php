@@ -9,6 +9,9 @@ namespace argilla\ext\reader;
 
 class Bundle
 {
+  private $items;
+
+
   /**
    * @param mixed $item
    */

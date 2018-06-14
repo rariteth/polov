@@ -20,8 +20,8 @@ class ProductModule extends BModule
   public function getStructureDeclaration()
   {
     return [
-      'section' => 'partition',
-      'type' => 'section',
+      'category' => 'country',
+      'collection' => 'category'
     ];
   }
 
@@ -33,8 +33,8 @@ class ProductModule extends BModule
   {
     return [
       'partition' => 'Основной раздел',
-      'section' => 'Основной раздел',
-      'type' => 'Раздел',
+      //'section' => 'Основной раздел',
+      //'type' => 'Раздел',
     ];
   }
 

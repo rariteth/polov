@@ -50,10 +50,10 @@ class ImportCommand extends AbstractImportCommand
               $this->importNews();
               break;*/
 
-      /*      case 'catalog':
-              $this->importFrom1C();
-              //$this->importFromTempTables();
-              break;*/
+      case 'catalog':
+        $this->importFrom1C();
+        //$this->importFromTempTables();
+        break;
 
       case 'simple':
         $this->simpleImport();
@@ -83,7 +83,9 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importFrom1C()
   {
-    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+    $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
+    $catalogExchange->run();
+/*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
     try
     {
@@ -97,7 +99,7 @@ class ImportCommand extends AbstractImportCommand
     {
       $this->transaction->rollbackTransaction();
       $this->logger->error('Откат транзакции');
-    }
+    }*/
   }
 
   /*  protected function importFromTempTables()

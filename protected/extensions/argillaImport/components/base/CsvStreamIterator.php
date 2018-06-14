@@ -23,8 +23,10 @@ class CsvStreamIterator implements Iterator, Countable
 
   private $endOfFile;
 
-  public function __construct($file, $delimiter = ',')
+  public function __construct(CsvConfig $csvConfig)
   {
+    $this->csvConfig = $csvConfig;
+
     if( !($this->handle = @fopen($file, 'r')) )
       throw new WarningException('Не удальсь открыть файл '.$file);
 
@@ -37,6 +39,8 @@ class CsvStreamIterator implements Iterator, Countable
 
     $this->row = $this->readRow();
   }
+
+  private $csvConfig;
 
   public function __destruct()
   {

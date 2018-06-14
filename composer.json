@@ -21,7 +21,11 @@
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
             "argilla\\ext\\location\\": "protected/extensions/location/",
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
-            "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/"
+            "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/",
+            "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
+            "argilla\\ext\\csv\\":  "protected/extensions/csv/",
+            "argilla\\ext\\buffer\\":  "protected/extensions/buffer/",
+            "argilla\\ext\\reader\\":  "protected/extensions/reader/"
         }
     }
 }

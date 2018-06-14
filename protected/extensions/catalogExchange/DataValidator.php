@@ -1,0 +1,43 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\ext\catalogExchange;
+
+class DataValidator
+{
+  public function clear($value)
+  {
+    return trim($value);
+  }
+
+  public function sliceValues($value, $valueDelimiter)
+  {
+    if( is_array($value) )
+      return $value;
+
+    if( !empty($valueDelimiter) )
+    {
+      $values = explode($valueDelimiter, $this->clear($value));
+      foreach($values as $key => $valueItem)
+        $values[$key] = $this->clear($valueItem);
+
+      return $values;
+    }
+
+    return [$value];
+  }
+
+  public function price($value)
+  {
+    return floatval(str_replace(',', '.', preg_replace('/[^0-9,.]/', '', $value)));
+  }
+
+  public function int($value)
+  {
+    return (int) $this->clear($value);
+  }
+}

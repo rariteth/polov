@@ -6,12 +6,25 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
+Yii::import('frontend.share.components.ManyRecordInserter');
+
 /**
  * Class DaoProduct
  */
 class DaoProduct extends AbstractDao
 {
   const PRODUCT_TABLE = '{{product}}';
+
+  /**
+   * @param int $chunk
+   * @param string $mode
+   *
+   * @return ManyRecordInserter
+   */
+  public function createInsertor($chunk = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
+  {
+    return new ManyRecordInserter(self::PRODUCT_TABLE, $chunk, $mode);
+  }
 
   public function getProductByAttributes($attributes)
   {

@@ -288,6 +288,10 @@
                   <div class="product--size">0,7x10,05 м</div>
                   <div class="product--params">Бумажные, Канада</div>
                 </div>
+                <div class="product--icons">
+                  <i class="icon icon_leader"></i>
+                  <i class="icon icon_new"></i>
+                </div>
                 <a class="product--zoom-link js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"><span class="counter">20</span></a>
                 <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
                 <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>

@@ -760,3 +760,23 @@ Stack trace:
 REQUEST_URI=/oferta/
 HTTP_REFERER=http://oboima.dev2.shogo.ru/
 ---
+2018/06/14 13:27:32 [error] [exception.CHttpException.404] CHttpException: Невозможно обработать запрос "user/login". in /var/www/yii/framework/web/CUrlManager.php:376
+Stack trace:
+#0 /var/www/oboima/protected/components/url/FUrlManager.php(113): CUrlManager->parseUrl(Object(CHttpRequest))
+#1 /var/www/yii/framework/web/CWebApplication.php(140): FUrlManager->parseUrl(Object(CHttpRequest))
+#2 /var/www/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#3 /var/www/oboima/index.php(27): CApplication->run()
+#4 {main}
+REQUEST_URI=/user/login
+HTTP_REFERER=http://oboima.dev2.shogo.ru/templates/order_history_item/
+---
+2018/06/14 13:27:50 [error] [exception.CHttpException.404] CHttpException: Невозможно обработать запрос "user/login". in /var/www/yii/framework/web/CUrlManager.php:376
+Stack trace:
+#0 /var/www/oboima/protected/components/url/FUrlManager.php(113): CUrlManager->parseUrl(Object(CHttpRequest))
+#1 /var/www/yii/framework/web/CWebApplication.php(140): FUrlManager->parseUrl(Object(CHttpRequest))
+#2 /var/www/yii/framework/base/CApplication.php(185): CWebApplication->processRequest()
+#3 /var/www/oboima/index.php(27): CApplication->run()
+#4 {main}
+REQUEST_URI=/user/login
+HTTP_REFERER=http://oboima.dev2.shogo.ru/templates/order_history_item/
+---

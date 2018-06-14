@@ -1,0 +1,133 @@
+
+/*   -=========== Infopage ===========-   */
+
+.info-page--caption {
+  color: #000;
+  text-align: center;
+  position: relative;
+  margin-bottom: 35px;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 100%; height: 1px;
+    background: #828282;
+    position: absolute;
+    left: 0; top: 60%;
+    transform: translateY(-50%);
+  }
+
+  .h1 {
+    display: inline-block;
+    background: $white;
+    padding: 0 15px;
+    position: relative;
+  }
+}
+
+.two-halfs-section {
+  display: flex;
+  align-items: center;
+
+  @media $mobile {
+    flex-direction: column;
+  }
+
+  @media $not-mobile {
+    > * + * {
+      margin-left: 35px;
+    }
+  }
+}
+
+.two-halfs-section + .two-halfs-section {
+  @media $not-mobile {
+    margin-top: 50px;
+  }
+
+  @media $mobile {
+    margin-top: 20px;
+  }
+}
+
+.two-halfs-section--content,
+.two-halfs-section--pic {
+  flex: 1;
+}
+
+.two-halfs-section--pic {
+  @media $mobile {
+    .two-halfs-section_right & {
+      order: 2;
+    }
+  }
+}
+
+.two-halfs-section--pic_full {
+  position: relative;
+  min-height: 396px;
+
+  @media $mobile {
+    width: calc(100% + 20px);
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+
+  img {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: none;
+
+    .two-halfs-section_right & {
+      right: 0;
+    }
+
+    .two-halfs-section_left & {
+      left: 0;
+    }
+  }
+}
+
+.two-halfs-section--content {
+  font-size: 1.8rem;
+
+  @media $mobile {
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    .two-halfs-section_right & {
+      order: 1;
+    }
+  }
+
+  * + * {
+    margin-top: 1em;
+  }
+
+  li {
+    list-style: none;
+    padding-left: 28px;
+    background: url(/i/mark-icon-dark.svg) no-repeat 0 .2em;
+  }
+}
+
+.two-halfs-section--subcaption {
+  padding-bottom: 1.5em;
+  margin-bottom: 1.5em;
+  position: relative;
+
+  &:after {
+    content: '';
+    display: block;
+    width: 63px; height: 2px;
+    background: #bdbdbd;
+    position: absolute;
+    left: 0; top: 100%;
+  }
+}
+
+
+.info-page--form {
+  margin-top: 100px;
+}

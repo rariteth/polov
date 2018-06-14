@@ -869,6 +869,19 @@
   }
 }
 
+.designers-section_custom {
+  display: flex;
+  align-items: center;
+  min-height: 470px;
+  padding-top: 10px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+
+  p + p {
+    margin-top: 2em;
+  }
+}
+
 .designers-section--content {
   @media $desktop {
     padding: 50px 12vw 100px 2vw;
@@ -880,6 +893,10 @@
 
   @media $mobile {
     padding: 20px 40px 35px 50px;
+  }
+
+  .designers-section_custom & {
+    max-width: 520px;
   }
 }
 

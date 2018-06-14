@@ -54,6 +54,16 @@ bordered-btn($border, $color) {
   }
 }
 
+.white-bordered-btn {
+  color: $white;
+  bordered-btn(1px, $white);
+
+  &:hover {
+    background-color: $white;
+    color: $black;
+  }
+}
+
 .rounded-btn {
   border-radius: 30px;
 }

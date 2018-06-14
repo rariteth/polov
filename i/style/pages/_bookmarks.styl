@@ -316,6 +316,7 @@ top-bordered-product() {
 
 
 .bookmarks-page--form-container {
+  margin-top: 50px;
   margin-bottom: 75px;
 
   @media $not-small-handheld {
@@ -338,7 +339,15 @@ top-bordered-product() {
   font-size: 2.4rem;
   line-height: 1.35;
   padding-left: 165px;
-  background: url(/i/mail-pic.svg) no-repeat 0 50%;
+  background: url(/i/mail-pic.svg) no-repeat 0 0;
+  color: #828282;
+
+  span {
+    display: block;
+    color: #000;
+    margin-bottom: 1em;
+    padding-top: 1.2em;
+  }
 
   @media $small-handheld {
     margin-top: 50px;

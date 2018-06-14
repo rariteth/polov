@@ -15,7 +15,7 @@
     </p>
   </div>
   <div class="basket-success-popup--controls">
-    <a class="basket-success-popup--back-button js-close-popup">Продолжить покупки</a>
+    <a class="basket-success-popup--back-button js-close-popup">Продолжить выбор</a>
     <a class="basket-success-popup--order-button" href="<?php echo $this->createUrl('order/firstStep'); ?>">Оформить заказ</a>
   </div>
 </div>

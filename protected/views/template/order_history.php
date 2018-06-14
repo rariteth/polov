@@ -11,6 +11,8 @@
     <div class="wrapper">
       <div class="profile-page--content">
         <div class="profile-page--subcaption">Всего заказов – 1</div>
+
+        <?php /*
         <div class="profile-page--sorting">
           <div class="profile-page--sorting-group">
             <div class="profile-page--sorting-label">Сортировать:</div>
@@ -40,6 +42,7 @@
             </label>
           </div>
         </div>
+        */ ?>
 
         <table class="order-history-table">
           <tr>
@@ -70,6 +73,12 @@
             <td>Сергей Грехов</td>
           </tr>
         </table>
+
+        <div class="text-center">
+          <div class="profile-page--attention-block">
+            Для отображения детальной информации по заказу, нажмите на "Номер заказа"
+          </div>
+        </div>
 
         <div class="profile-page--parking-teaser">
           <p>

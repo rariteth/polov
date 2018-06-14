@@ -10,6 +10,8 @@
   <div class="profile-page--container profile-page--container_with-chat">
     <div class="wrapper">
       <div class="profile-page--content">
+        <a class="profile-page--back-link" href="">Все заказы (2)</a>
+
         <div class="profile-page--order-header">
           <div class="profile-page--order-header-group">
             <dl class="item">
@@ -35,7 +37,7 @@
 
         <div class="order-history-item">
           <div class="order-history-item--caption">Вариант 1</div>
-          <table class="order-history-table">
+          <table class="order-history-table order-history-table_lined">
             <tr>
               <th>№</th>
               <th>Наименование</th>
@@ -46,7 +48,7 @@
               <th>Скидка</th>
               <th>Цена со скидкой</th>
               <th>Сумма со скидкой</th>
-              <th>Детально по заказу</th>
+              <th>Комментарий</th>
             </tr>
             <tr>
               <td>1</td>
@@ -73,16 +75,16 @@
               <td colspan="4"></td>
               <td>Итого:</td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2">
+              <td class="order-history-table--left-border" colspan="2">1 500 <span class="currency">₽</span></td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2">
+              <td colspan="2"></td>
             </tr>
           </table>
         </div>
 
         <div class="order-history-item">
           <div class="order-history-item--caption">Вариант 2</div>
-          <table class="order-history-table">
+          <table class="order-history-table order-history-table_lined">
             <tr>
               <th>№</th>
               <th>Наименование</th>
@@ -93,7 +95,7 @@
               <th>Скидка</th>
               <th>Цена со скидкой</th>
               <th>Сумма со скидкой</th>
-              <th>Детально по заказу</th>
+              <th>Комментарий</th>
             </tr>
             <tr>
               <td>1</td>
@@ -120,9 +122,9 @@
               <td colspan="4"></td>
               <td>Итого:</td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2">
+              <td class="order-history-table--left-border" colspan="2">1 500 <span class="currency">₽</span></td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2">
+              <td colspan="2"></td>
             </tr>
           </table>
         </div>
@@ -161,12 +163,14 @@
             </select>
             <span class="chat--hint"></span>
           </div>
+          <?php /*
           <div class="form-field form-field_hint-padding">
             <select>
               <option>Отправить логисту</option>
               <option>Отправить директору</option>
             </select>
           </div>
+          */ ?>
           <div class="form-field form-field_fileinput">
             <label class="fileinput js-fileinput">
               <input type="file" />

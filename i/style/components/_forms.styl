@@ -423,3 +423,37 @@ textarea {
     }
   }
 }
+
+
+.settings-form {
+  .form-hint {
+    color: #828282;
+    font-size: 1.3rem;
+    margin-top: 1em;
+    margin-bottom: 2em;
+  }
+
+  .form-label {
+    margin-bottom: 1em;
+  }
+
+  .radio-item + .radio-item {
+    margin-top: .5em;
+  }
+
+  .radio {
+    font-size: 2rem;
+    padding-top: 0;
+
+    &:before {
+      width: 12px; height: @width;
+      border: none;
+      background: #d9dfe7;
+      margin-top: .45em;
+    }
+
+    &.is-checked:before {
+      background: $blue;
+    }
+  }
+}

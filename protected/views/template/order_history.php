@@ -102,7 +102,73 @@
         </p>
       </div>
       <div class="profile-page--aside-controls">
-        <a class="profile-page--settings-button" href="">Настройки</a>
+        <a class="profile-page--settings-button js-overlay" href="#settings-popup">Настройки</a>
+      </div>
+      <div class="popup settings-popup" id="settings-popup">
+        <button class="popup--close js-close-popup"></button>
+        <div class="popup--caption"><span>Настройки</span></div>
+        <form class="form one-column-form settings-form" action="/" method="post">
+          <div class="form-row">
+            <div class="form-field">
+              <input type="text" class="inp" placeholder="Имя*" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <input type="email" class="inp" placeholder="Email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <input type="phone" class="inp" placeholder="Телефон" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <input type="password" class="inp" placeholder="Пароль" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <input type="password" class="inp" placeholder="Еще раз пароль" />
+            </div>
+          </div>
+          <div class="form-hint">
+            Пароль создан. Оставьте поля пустыми, если не хотите его менять
+          </div>
+          <div class="form-row">
+            <label class="form-label">Я хочу получать уведомления<br> о зачислении денежных средств</label>
+            <div class="form-field">
+              <div class="radio-item">
+                <label class="radio js-radio">
+                  <input type="radio" name="settings-notifications" checked />
+                  по email и sms
+                </label>
+              </div>
+              <div class="radio-item">
+                <label class="radio js-radio">
+                  <input type="radio" name="settings-notifications" />
+                  по email
+                </label>
+              </div>
+              <div class="radio-item">
+                <label class="radio js-radio">
+                  <input type="radio" name="settings-notifications" />
+                  по sms
+                </label>
+              </div>
+              <div class="radio-item">
+                <label class="radio js-radio">
+                  <input type="radio" name="settings-notifications" />
+                  отказаться от всех видов уведомлений
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button class="submit-button">Сохранить</button>
+          </div>
+        </form>
       </div>
     </aside>
   </div>

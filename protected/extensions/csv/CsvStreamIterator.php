@@ -75,7 +75,8 @@ class CsvStreamIterator implements Iterator, Countable
 
   public function valid()
   {
-    return !$this->endOfFile;
+    return $this->rowIndex < $this->rowCount;
+    //return !$this->endOfFile;
   }
 
   protected function readRow()

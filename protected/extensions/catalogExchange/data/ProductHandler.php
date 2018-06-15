@@ -5,14 +5,12 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange;
+namespace argilla\ext\catalogExchange\data;
 
 use argilla\ext\reader\Bundle;
 
-class DataManager implements IDataManager
+class ProductHandler implements IHandler
 {
-  private $counter = 0;
-
   private $validator;
 
   public function __construct()
@@ -20,27 +18,8 @@ class DataManager implements IDataManager
     $this->validator = new DataValidator();
   }
 
-  public function prepareItems(Bundle $bundle)
+  public function handle($item)
   {
-    $preparedBundle = new Bundle();
-
-    foreach($bundle->getItems() as $item)
-    {
-      if($preparedItem = $this->prepareItem($item))
-        $preparedBundle->addItem($preparedItem);
-
-      $this->counter++;
-    }
-
-    return $preparedBundle;
-  }
-
-  private function prepareItem($item)
-  {
-    // пропускаем заголовок
-    if( $this->counter == 0 )
-      return null;
-
     $preparedItems = [
       'sync_id' => $this->validator->clear($item[7]),
       'name' => $this->validator->clear($item[3]),
@@ -48,6 +27,11 @@ class DataManager implements IDataManager
       'visible' => $this->validator->int($item[5])
     ];
 
-    return ['product' => $preparedItems];
+    $bundle = new Bundle();
+    $bundle->setProperty('product');
+    $bundle->setPropertyValue('pk', 'sync_id');
+    $bundle->addItem($preparedItems);
+
+    return $bundle;
   }
 }

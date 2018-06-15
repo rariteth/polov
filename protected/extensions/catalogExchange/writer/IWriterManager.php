@@ -7,10 +7,12 @@
  */
 
 
-namespace argilla\ext\catalogExchange;
+namespace argilla\ext\catalogExchange\writer;
 
 
-interface IWriter
+use argilla\ext\reader\Bundle;
+
+interface IWriterManager
 {
-  public function write($data);
+  public function write(Bundle $bundle);
 }

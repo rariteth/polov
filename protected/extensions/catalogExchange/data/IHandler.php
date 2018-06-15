@@ -5,11 +5,14 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange;
 
-use argilla\ext\reader\Bundle;
 
-interface IDataManager
+namespace argilla\ext\catalogExchange\data;
+
+
+interface IHandler
 {
-  public function prepareItems(Bundle $bundle);
+  public function handle($data);
+
+  public function handleList($data);
 }

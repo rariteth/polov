@@ -7,6 +7,8 @@ return array(
   'templateBonusEmail' => array('template/bonusEmail', 'pattern' => 'templates/bonus_email'),
   'template' => array('template/index', 'pattern' => 'templates/<url:\w+>'),
 
+  'error' => array('error/error', 'pattern' => '404'),
+
   // index
   'index' => array('index/index', 'pattern' => '/'),
 

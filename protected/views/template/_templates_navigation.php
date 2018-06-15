@@ -165,8 +165,8 @@
               <li><a href="/templates/order_history_item/" data-description="">Заказ</a></li>
               </ul>
             </li>
+            <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
             <?php /*
-              <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
               <li>
                 <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>" data-description="">Новости</a>
                 <ul>

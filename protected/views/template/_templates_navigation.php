@@ -199,7 +199,7 @@
         <li><a href="/templates/bookmarks/" data-description="">Закладки</a></li>
         <li><a href="/templates/designers/" data-description="">Дизайнерам и архитекторам</a></li>
         <li><a href="/templates/credit/" data-description="">Рассрочка</a></li>
-      <?php // <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li> ?>
+        <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
     </ul>
   </div>
   <div class="templates-navigation-header">Примечание:</div>

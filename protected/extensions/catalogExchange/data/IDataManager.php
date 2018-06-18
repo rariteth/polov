@@ -11,7 +11,7 @@ use argilla\ext\reader\Bundle;
 
 interface IDataManager
 {
-  public function prepareItems(Bundle $bundle);
+  public function createWriterActions(Bundle $bundle);
 
   public function addFilter(IFilter $filter);
 

@@ -10,9 +10,9 @@
 namespace argilla\ext\catalogExchange\data;
 
 
+use argilla\ext\reader\Bundle;
+
 interface IHandler
 {
-  public function handle($data);
-
-  public function handleList($data);
+  public function handleBundle(Bundle $bundle);
 }

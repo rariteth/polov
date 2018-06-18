@@ -23,6 +23,11 @@ class StructureHandler implements IHandler
     return $this->createAssignmentBundle($item);
   }
 
+  public function handleBundle(Bundle $bundle)
+  {
+    return [];
+  }
+
   private function createAssignmentBundle($item)
   {
     list($country, $brand, $collection) = $this->validator->sliceValues($item[0], '/');

@@ -10,9 +10,7 @@
 namespace argilla\ext\catalogExchange\writer;
 
 
-use argilla\ext\reader\Bundle;
-
 interface IWriterManager
 {
-  public function write(Bundle $bundle);
+  public function executeWriterActions(array $actions);
 }

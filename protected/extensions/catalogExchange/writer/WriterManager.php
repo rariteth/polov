@@ -7,12 +7,44 @@
  */
 namespace argilla\ext\catalogExchange\writer;
 
-use argilla\ext\reader\Bundle;
+use argilla\ext\catalogExchange\writer\action\IWriteAction;
+use argilla\ext\catalogExchange\writer\action\WriterAction;
 
 class WriterManager implements IWriterManager
 {
-  public function write(Bundle $bundle)
+  /**
+   * @var IWriter[]
+   */
+  private $writers;
+
+  public function __construct()
   {
-    $t = 4;
+    $this->writers = [];
+    $this->writers['product'] = new ProductWriter();
+  }
+
+  /**
+   * @param IWriteAction[] $actions
+   */
+  public function executeWriterActions(array $actions)
+  {
+    foreach($actions as $action)
+    {
+      $this->execute($action);
+    }
+  }
+
+  protected function execute(IWriteAction $action)
+  {
+    $writer = $this->writers['product'];
+
+    if( $action->getType() == WriterAction::TYPE_UPDATE )
+    {
+      $writer->update($action);
+    }
+    else if( $action->getType() == WriterAction::TYPE_INSERT )
+    {
+      $writer->insert($action);
+    }
   }
 }

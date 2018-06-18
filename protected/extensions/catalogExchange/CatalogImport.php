@@ -17,7 +17,6 @@ use argilla\ext\catalogExchange\writer\WriterManager;
 use argilla\ext\csv\CsvConfig;
 use argilla\ext\csv\CsvStreamIterator;
 use argilla\ext\reader\Bundle;
-use argilla\ext\reader\BundleList;
 use argilla\ext\reader\IReader;
 use argilla\ext\reader\CallableClass;
 use argilla\ext\reader\ReaderWithBuffer;
@@ -58,24 +57,15 @@ class CatalogImport
     $reader->run();
   }
 
-  protected function bind(IWriterManager $writer, IDataManager $dataManager, IReader $reader)
+  protected function bind(IWriterManager $writerManager, IDataManager $dataManager, IReader $reader)
   {
     //$writer = $this->createWriter();
 
-    $writerCallable = new CallableClass();
-    $writerCallable->setCallable(
-      function (Bundle $bundle) use ($writer) {
-        $writer->write($bundle);
-        //$writer->writeData($bundle->getItems());
-        //$writer->write($bundle->getItems());
-      }
-    );
-
     $readerCallable = new CallableClass();
     $readerCallable->setCallable(
-      function (Bundle $bundle) use ($dataManager, $writerCallable) {
-        $preparedBundle = $dataManager->prepareItems($bundle);
-        $writerCallable->call($preparedBundle);
+      function (Bundle $bundle) use ($dataManager, $writerManager) {
+        $actions = $dataManager->createWriterActions($bundle);
+        $writerManager->executeWriterActions($actions);
       }
     );
 

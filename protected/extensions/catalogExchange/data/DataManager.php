@@ -9,7 +9,6 @@
 namespace argilla\ext\catalogExchange\data;
 
 use argilla\ext\reader\Bundle;
-use argilla\ext\reader\BundleList;
 
 class DataManager implements IDataManager
 {
@@ -43,7 +42,7 @@ class DataManager implements IDataManager
     $this->handlers[] = $handler;
   }
 
-  public function prepareItems(Bundle $bundle)
+  public function createWriterActions(Bundle $bundle)
   {
     $preparedBundle = new Bundle();
 
@@ -53,22 +52,13 @@ class DataManager implements IDataManager
 
       if( $filteredItem = $this->applyFilters($item) )
       {
-        $result = $this->applyHandlers($filteredItem);
-        if( $result instanceof BundleList)
-        {
-          foreach($result->getAll() as $bundle)
-          {
-            $preparedBundle->addItem($bundle);
-          }
-        }
-        else
-        {
-          $preparedBundle->addItem($result);
-        }
+        $preparedBundle->addItem($filteredItem);
       }
     }
 
-    return $preparedBundle;
+    $actions = $this->applyHandlers($preparedBundle);
+
+    return $actions;
   }
 
   protected function applyFilters($item)
@@ -82,21 +72,16 @@ class DataManager implements IDataManager
     return $item;
   }
 
-  protected function applyHandlers($item)
+  protected function applyHandlers(Bundle $bundle)
   {
-    $bundleList = new BundleList();
+    $actions = [];
 
     foreach($this->handlers as $handler)
     {
-      if( $prepared = $handler->handle($item) )
-        $bundleList->addBundle($prepared);
+      $actions = array_merge($actions, $handler->handleBundle($bundle));
     }
 
-    if( $bundleList->count() == 0 )
-      return null;
-
-
-    return $bundleList;
+    return $actions;
   }
 
   protected function defaultClear($items)

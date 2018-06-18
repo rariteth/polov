@@ -38,32 +38,5 @@ class Product
   /** @var  string */
   public $content;
 
-  /** @var  string */
-  public $noticeBrand;
-
-  /** @var  Section */
-  public $section;
-
-  /** @var  Type */
-  public $type;
-
-  /** @var  Category */
-  public $category;
-
-  /** @var  Year */
-  public $year;
-
-  /** @var  Country */
-  public $country;
-
-  /** @var  Volume */
-  public $volume;
-
-  /** @var  null | ProductParameter[] */
-  public $parameters;
-
-  public function getVolumeEn()
-  {
-    return isset($this->volume, $this->volume->name) ? strtr($this->volume->name, ['л' => 'l', 'мл' => 'ml']) : null;
-  }
+  public $currencyId;
 }

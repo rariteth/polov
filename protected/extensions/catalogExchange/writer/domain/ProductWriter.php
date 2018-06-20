@@ -5,13 +5,16 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\writer;
+namespace argilla\ext\catalogExchange\writer\domain;
 
 use argilla\ext\catalogExchange\repository\ProductRepository;
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
+use argilla\ext\catalogExchange\writer\IWriter;
 
 class ProductWriter implements IWriter
 {
+  const DATA_TYPE = 'product';
+
   private $productRepository;
 
   public function __construct()

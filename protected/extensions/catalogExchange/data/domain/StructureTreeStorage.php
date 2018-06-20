@@ -5,7 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class IDataAction extends \argilla\ext\reader\BundleList
+namespace argilla\ext\catalogExchange\data\domain;
+
+class StructureTreeStorage
 {
 
 }

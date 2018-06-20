@@ -13,7 +13,7 @@ class HeaderFilter implements IFilter
 {
   public function filterItem($item)
   {
-    if( $item[0] == 'Категория' )
+    if( $item[0] == 'Категория' || $item[0] == '﻿"Категория"' )
       return null;
 
     return $item;

@@ -9,6 +9,9 @@ namespace argilla\ext\catalogExchange\writer;
 
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\domain\ProductWriter;
+use argilla\ext\catalogExchange\writer\domain\StructureTreeWriter;
+use argilla\ext\catalogExchange\writer\domain\StructureWriter;
 
 class WriterManager implements IWriterManager
 {
@@ -20,7 +23,9 @@ class WriterManager implements IWriterManager
   public function __construct()
   {
     $this->writers = [];
-    $this->writers['product'] = new ProductWriter();
+    $this->writers[ProductWriter::DATA_TYPE] = new ProductWriter();
+    $this->writers[StructureWriter::DATA_TYPE] = new StructureWriter();
+    $this->writers[StructureTreeWriter::DATA_TYPE] = new StructureTreeWriter();
   }
 
   /**
@@ -36,13 +41,16 @@ class WriterManager implements IWriterManager
 
   protected function execute(IWriteAction $action)
   {
-    $writer = $this->writers['product'];
+    if( !isset($this->writers[$action->getDataType()]) )
+      return;
 
-    if( $action->getType() == WriterAction::TYPE_UPDATE )
+    $writer = $this->writers[$action->getDataType()];
+
+    if( $action->getActionType() == WriterAction::TYPE_UPDATE )
     {
       $writer->update($action);
     }
-    else if( $action->getType() == WriterAction::TYPE_INSERT )
+    else if( $action->getActionType() == WriterAction::TYPE_INSERT )
     {
       $writer->insert($action);
     }

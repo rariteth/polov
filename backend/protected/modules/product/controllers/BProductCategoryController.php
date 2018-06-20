@@ -8,7 +8,7 @@
  */
 class BProductCategoryController extends BController
 {
-  public $position = 40;
+  public $position = 45;
 
   public $name = 'Производители';
 

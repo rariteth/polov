@@ -5,12 +5,15 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\data;
+namespace argilla\ext\catalogExchange\data\domain;
 
 use argilla\catalog\dto\Product;
+use argilla\ext\catalogExchange\data\DataValidator;
+use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\repository\ProductRepository;
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\domain\ProductWriter;
 use argilla\ext\reader\Bundle;
 
 class ProductHandler implements IHandler
@@ -69,7 +72,7 @@ class ProductHandler implements IHandler
    */
   protected function createUpdateAction($currentProducts, $newProducts)
   {
-    $updateAction = new WriterAction(WriterAction::TYPE_UPDATE);
+    $updateAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::DATA_TYPE);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};
@@ -89,7 +92,7 @@ class ProductHandler implements IHandler
 
   protected function createInsertAction($currentProducts, $newProducts)
   {
-    $insertAction = new WriterAction(WriterAction::TYPE_UPDATE);
+    $insertAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::DATA_TYPE);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};

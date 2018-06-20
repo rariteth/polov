@@ -10,8 +10,8 @@ namespace argilla\ext\catalogExchange;
 
 use argilla\ext\catalogExchange\data\DataManager;
 use argilla\ext\catalogExchange\data\IDataManager;
-use argilla\ext\catalogExchange\data\ProductHandler;
-use argilla\ext\catalogExchange\data\StructureHandler;
+use argilla\ext\catalogExchange\data\domain\ProductHandler;
+use argilla\ext\catalogExchange\data\domain\StructureHandler;
 use argilla\ext\catalogExchange\writer\IWriterManager;
 use argilla\ext\catalogExchange\writer\WriterManager;
 use argilla\ext\csv\CsvConfig;
@@ -26,6 +26,7 @@ class CatalogImport
   public function run()
   {
     $this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/simple.csv');
+    //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/category.csv');
   }
 
   /**
@@ -38,6 +39,7 @@ class CatalogImport
     $csvConfig = new CsvConfig();
     $csvConfig->setDelimiter(',');
     $csvConfig->setFilePath($filePath);
+    $csvConfig->setEnclosure('"');
 
     $iterator = $this->createIterator($csvConfig);
 
@@ -50,7 +52,7 @@ class CatalogImport
 
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
-    $dataManager->addHandler(new ProductHandler());
+    //$dataManager->addHandler(new ProductHandler());
     $dataManager->addHandler(new StructureHandler());
 
     $this->bind($writer, $dataManager, $reader);

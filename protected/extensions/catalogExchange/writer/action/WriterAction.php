@@ -23,10 +23,11 @@ class WriterAction implements IWriteAction
    */
   private $bundle;
 
-  public function __construct($type)
+  public function __construct($actionType, $dataType)
   {
-    $this->bundle =  new Bundle();;
-    $this->bundle->setPropertyValue('type', $type);
+    $this->bundle =  new Bundle();
+    $this->bundle->setPropertyValue('actionType', $actionType);
+    $this->bundle->setPropertyValue('dataType', $dataType);
   }
 
   public function addItem($item)
@@ -44,8 +45,13 @@ class WriterAction implements IWriteAction
     return $this->bundle->count() == 0;
   }
 
-  public function getType()
+  public function getActionType()
   {
-    return $this->bundle->getProperty('type');
+    return $this->bundle->getProperty('actionType');
+  }
+
+  public function getDataType()
+  {
+    return $this->bundle->getProperty('dataType');
   }
 }

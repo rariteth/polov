@@ -81,7 +81,7 @@ class CsvStreamIterator implements Iterator, Countable
 
   protected function readRow()
   {
-    $row = fgetcsv($this->handle, null, $this->config->getDelimiter());
+    $row = fgetcsv($this->handle, null, $this->config->getDelimiter(), $this->config->getEnclosure(), $this->config->getEscape());
 
     if( $row === false )
     {

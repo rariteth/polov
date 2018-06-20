@@ -32,12 +32,10 @@ class Reader implements IReader
 
   final function run()
   {
-    $this->start();
     foreach($this->iterator as $index => $item)
     {
       $this->read($index, $item);
     }
-    $this->end();
   }
 
   protected function read($index, $item)
@@ -46,15 +44,5 @@ class Reader implements IReader
     $bundle->addItem($item);
 
     $this->callable->call($bundle);
-  }
-
-  protected function start()
-  {
-
-  }
-
-  protected function end()
-  {
-
   }
 }

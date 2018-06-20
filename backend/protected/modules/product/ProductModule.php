@@ -29,10 +29,12 @@ class ProductModule extends BModule
    * 'структурный тип' => 'Название родительского раздела'
    * @return array
    */
-  public function getStructureLabels()
+  public function getStructureParentLabels()
   {
     return [
       'partition' => 'Основной раздел',
+      'category' => 'Станы',
+      'collection' => 'Производители',
       //'section' => 'Основной раздел',
       //'type' => 'Раздел',
     ];

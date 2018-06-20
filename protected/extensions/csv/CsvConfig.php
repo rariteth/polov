@@ -14,6 +14,42 @@ class CsvConfig
 
   private $filePath;
 
+  private $enclosure = '"';
+
+  private $escape = '\\';
+
+  /**
+   * @return mixed
+   */
+  public function getEnclosure()
+  {
+    return $this->enclosure;
+  }
+
+  /**
+   * @param mixed $enclosure
+   */
+  public function setEnclosure($enclosure)
+  {
+    $this->enclosure = $enclosure;
+  }
+
+  /**
+   * @return string
+   */
+  public function getEscape()
+  {
+    return $this->escape;
+  }
+
+  /**
+   * @param string $escape
+   */
+  public function setEscape($escape)
+  {
+    $this->escape = $escape;
+  }
+
   /**
    * @return mixed
    */

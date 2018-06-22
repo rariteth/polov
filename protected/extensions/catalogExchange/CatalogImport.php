@@ -25,6 +25,7 @@ class CatalogImport
 {
   public function run()
   {
+    //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/artikul.csv');
     $this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/simple.csv');
     //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/category.csv');
   }
@@ -44,7 +45,7 @@ class CatalogImport
     $iterator = $this->createIterator($csvConfig);
 
     //$reader = new Reader();
-    $reader = new ReaderWithBuffer(100);
+    $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
 
     $writer = new WriterManager();
@@ -52,7 +53,7 @@ class CatalogImport
 
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
-    //$dataManager->addHandler(new ProductHandler());
+    $dataManager->addHandler(new ProductHandler());
     $dataManager->addHandler(new StructureHandler());
 
     $this->bind($writer, $dataManager, $reader);

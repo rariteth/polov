@@ -39,4 +39,6 @@ class Product
   public $content;
 
   public $currencyId;
+
+  public $unit;
 }

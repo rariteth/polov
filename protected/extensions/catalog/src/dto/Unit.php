@@ -5,9 +5,11 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\data\domain;
+namespace argilla\catalog\dto;
 
-class StructureTreeStorage
+class Unit
 {
+  public $id;
 
+  public $name;
 }

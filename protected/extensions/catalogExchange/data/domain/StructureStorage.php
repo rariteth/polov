@@ -7,6 +7,8 @@
  */
 namespace argilla\ext\catalogExchange\data\domain;
 
+use argilla\catalog\dto\Structure;
+use argilla\ext\catalogExchange\data\UrlMap;
 use argilla\ext\catalogExchange\repository\StructureRepository;
 use argilla\ext\catalogExchange\repository\StructureTreeRepository;
 
@@ -18,20 +20,76 @@ class StructureStorage
 
   private $map;
 
+  private $mapTree;
+
+  /**
+   * @var UrlMap[]
+   */
+  private $urlMaps;
+
   public function __construct()
   {
     $this->map = [
+      'category',
+      'country',
+      'collection',
+      'partition',
+      'type',
+      'section'
+    ];
+
+    $this->mapTree = [
       'category' => 'country',
-      'collection' => 'category'
+      'collection' => 'category',
+      'section' => 'partition',
+      'type' => 'section'
     ];
 
     $this->fillStorage();
   }
 
+  /**
+   * @param $structureData
+   *
+   * @return Structure[]
+   */
+  public function getStructure($structureData)
+  {
+    $filteredStructureData = array_filter($structureData, function ($datum){
+      return !empty($datum);
+    });
+
+    $structure = [];
+
+    foreach($filteredStructureData as $structureIndex => $datum)
+    {
+      $elementIndex = $this->createElementIndexByArrayNames($structureIndex, $filteredStructureData);
+
+      if( !isset($this->storage[$structureIndex][$elementIndex]) )
+      {
+        $class = 'argilla\catalog\dto\\'.ucfirst($structureIndex);
+        $element = new $class;
+        $element->name = $datum;
+
+        $structure[$structureIndex] = $element;
+      }
+      else
+      {
+        $structure[$structureIndex] = $this->storage[$structureIndex][$elementIndex];
+      }
+    }
+
+    return $structure;
+  }
+
+  /**
+   * @param Structure[] $structure
+   *
+   * @return array
+   */
   public function getNewStructure(array $structure)
   {
     $onlyNew = [];
-    $newTree = [];
 
     foreach($structure as $element)
     {
@@ -41,6 +99,10 @@ class StructureStorage
       if( !isset($this->storage[$structureIndex][$elementIndex]) )
       {
         $this->storage[$structureIndex][$elementIndex] = $element;
+        if( empty($element->url) )
+        {
+          $element->url = $this->urlMaps[$structureIndex]->generateUrlByName($element->name);
+        }
         $onlyNew[] = $element;
       }
     }
@@ -48,11 +110,11 @@ class StructureStorage
     return $onlyNew;
   }
 
-  public function set()
-  {
-
-  }
-
+  /**
+   * @param Structure[] $structure
+   *
+   * @return array
+   */
   public function getNewStructureTree(array $structure)
   {
     $onlyNew = [];
@@ -62,7 +124,6 @@ class StructureStorage
       $structureIndex = $this->getClass($element);
       if( !($tree = $this->createTree($structureIndex, $structure)) )
         continue;
-
       $elementIndex = $this->createElementIndex($structureIndex, $structure);
       $treeIndex = $this->createTreeIndex($tree);
 
@@ -76,22 +137,30 @@ class StructureStorage
     return $onlyNew;
   }
 
+  private function createElementIndexByArrayNames($mapKey, $structureData)
+  {
+    if( !isset($this->mapTree[$mapKey]) )
+      return $structureData[$mapKey];
+
+    return $this->createElementIndexByArrayNames($this->mapTree[$mapKey], $structureData).'/'.$structureData[$mapKey];
+  }
+
   private function createElementIndex($mapKey, $structure)
   {
-    if( !isset($this->map[$mapKey]) )
+    if( !isset($this->mapTree[$mapKey]) )
       return $structure[$mapKey]->name;
 
-    return $this->createElementIndex($this->map[$mapKey], $structure).'/'.$structure[$mapKey]->name;
+    return $this->createElementIndex($this->mapTree[$mapKey], $structure).'/'.$structure[$mapKey]->name;
   }
 
   private function createTree($mapKey, $structure)
   {
-    if( !isset($this->map[$mapKey]) )
+    if( !isset($this->mapTree[$mapKey]) )
       return null;
 
     return [
-      'source' => &$structure[$mapKey],
-      'destination' => &$structure[$this->map[$mapKey]]
+      'source' => $structure[$mapKey],
+      'destination' => $structure[$this->mapTree[$mapKey]]
     ];
   }
 
@@ -111,26 +180,51 @@ class StructureStorage
     $structureRepository = new StructureRepository();
     $structureTreeRepository = new StructureTreeRepository();
 
-    $structureElements = [
-      'category',
-      'country',
-      'collection',
-      'partition'
-    ];
-
     $data = [];
-    foreach($structureElements as $element)
+    foreach($this->map as $element)
     {
       $data[$element] = $structureRepository->getStructureAll($element);
+      $this->urlMaps[$element] = new UrlMap();
+      $this->urlMaps[$element]->buildUrlMap($data[$element]);
     }
 
-    $treeData = $structureTreeRepository->getTreeData();
-
-    foreach($treeData as $treeDatum)
+    $tree = [];
+    foreach($structureTreeRepository->getTreeData() as $treeDatum)
     {
-      $treeDatum = [];
+      $source = $treeDatum['src'];
+      $sourceId = $treeDatum['src_id'];
+      $destination = $treeDatum['dst'];
+      $destinationId = $treeDatum['dst_id'];
+
+      $tree[$source][$sourceId] = [
+        'source' => $data[$source][$sourceId],
+        'destination' => $data[$destination][$destinationId]
+      ];
     }
 
-    $e = 4;
+    $structureList = [];
+    foreach($tree as $source => $sourceIdList)
+    {
+      foreach($sourceIdList as $sourceId => $node)
+      {
+        $structure = [];
+        $this->setStructure($structure, $tree, $node);
+        $structureList[] = $structure;
+        $this->getNewStructure($structure);
+        $this->getNewStructureTree($structure);
+      }
+    }
+  }
+
+  private function setStructure(&$structure, $tree, $node)
+  {
+    $structure[$this->getClass($node['source'])] = $node['source'];
+    $structure[$this->getClass($node['destination'])] = $node['destination'];
+
+    if( isset($tree[$this->getClass($node['destination'])][$node['destination']->id]) )
+    {
+      $newNode = $tree[$this->getClass($node['destination'])][$node['destination']->id];
+      $this->setStructure($structure, $tree, $newNode);
+    }
   }
 }

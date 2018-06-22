@@ -24,6 +24,8 @@ class StructureRepository
       'id' => 'id',
       'name' => 'name',
       'url' => 'url',
+      'syncId' => 'sync_id',
+      'visible' => 'visible'
     ]);
   }
 

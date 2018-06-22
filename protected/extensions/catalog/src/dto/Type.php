@@ -4,14 +4,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Type
+class Type extends Structure
 {
-  /** @var int  */
-  public $id;
 
-  /** @var  string */
-  public $name;
-
-  /** @var  string */
-  public $url;
 }

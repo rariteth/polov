@@ -45,9 +45,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id', 'type_id']); ?>
+  //<?php echo $form->dropDownListDefaultRow($model, 'unit', UNnit::listData()); ?>
 
-  <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
+  <?php echo $form->dropDownListDefaultRow($model, 'sync_id'); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
+
+  <?php echo $form->dependedInputsChainRow($model, ['country_id', 'category_id', 'collection_id']); ?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
@@ -105,11 +109,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->checkBoxRow($model, 'discount');?>
+  <?php // echo $form->checkBoxRow($model, 'discount');?>
 
-  <?php echo $form->checkBoxRow($model, 'quick_delivery');?>
+  <?php // echo $form->checkBoxRow($model, 'quick_delivery');?>
 
-  <?php echo $form->checkBoxRow($model, 'free_delivery');?>
+  <?php // echo $form->checkBoxRow($model, 'free_delivery');?>
 
   <?php //echo $form->checkBoxRow($model, 'xml');?>
 

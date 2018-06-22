@@ -24,7 +24,6 @@ class StructureWriter implements IWriter
 
   public function update(IWriteAction $action)
   {
-    // TODO: Implement update() method.
   }
 
   public function insert(IWriteAction $action)
@@ -34,7 +33,5 @@ class StructureWriter implements IWriter
 
   public function delete(IWriteAction $action)
   {
-    // TODO: Implement delete() method.
   }
-
 }

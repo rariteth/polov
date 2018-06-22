@@ -10,10 +10,11 @@ namespace argilla\ext\catalogExchange\repository;
 use argilla\catalog\dto\Product;
 use samdark\hydrator\Hydrator;
 
-use \Yii, \ManyRecordInserter, \DaoCommon;
+use \Yii, \ManyRecordInserter, \DaoCommon, \Arr;
 
 Yii::import('frontend.share.components.ManyRecordInserter');
 Yii::import('frontend.share.components.dao.DaoCommon');
+Yii::import('frontend.share.helpers.Arr');
 
 class ProductRepository
 {
@@ -43,7 +44,8 @@ class ProductRepository
       'content' => 'content',
       'visible' => 'visible',
       'dump' => 'dump',
-      'alt_name' => 'nameAlternative'
+      'alt_name' => 'nameAlternative',
+      'unit' => 'unit'
     ];
 
     $this->dao = new DaoCommon('{{product}}');
@@ -121,7 +123,10 @@ class ProductRepository
     $productData = [];
     foreach($products as $product)
     {
-      $productData[] = $this->extractDataByProduct($product);
+      $data = $this->extractDataByProduct($product);
+      if( !empty($data['unit']) )
+        $data['unit'] = $data['unit']->id;
+      $productData[] = $data;
     }
 
     return $productData;

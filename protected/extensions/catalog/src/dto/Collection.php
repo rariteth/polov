@@ -7,11 +7,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Collection
+class Collection extends Structure
 {
-  public $id;
 
-  public $name;
-
-  public $url;
 }

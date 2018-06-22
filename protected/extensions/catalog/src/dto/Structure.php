@@ -9,18 +9,13 @@ namespace argilla\catalog\dto;
 
 class Structure
 {
-  private $map;
+  public $id;
 
-  public function __construct($map)
-  {
-    $this->map = $map;
-  }
+  public $name;
 
-  public function set(array $structure)
-  {
-    foreach($structure as $item)
-    {
+  public $url;
 
-    }
-  }
+  public $sync_id;
+
+  public $visible;
 }

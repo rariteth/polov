@@ -9,9 +9,11 @@ namespace argilla\ext\catalogExchange\writer;
 
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\domain\AssignmentWriter;
 use argilla\ext\catalogExchange\writer\domain\ProductWriter;
 use argilla\ext\catalogExchange\writer\domain\StructureTreeWriter;
 use argilla\ext\catalogExchange\writer\domain\StructureWriter;
+use argilla\ext\catalogExchange\writer\domain\UnitWriter;
 
 class WriterManager implements IWriterManager
 {
@@ -26,6 +28,8 @@ class WriterManager implements IWriterManager
     $this->writers[ProductWriter::DATA_TYPE] = new ProductWriter();
     $this->writers[StructureWriter::DATA_TYPE] = new StructureWriter();
     $this->writers[StructureTreeWriter::DATA_TYPE] = new StructureTreeWriter();
+    $this->writers[AssignmentWriter::DATA_TYPE] = new AssignmentWriter();
+    $this->writers[UnitWriter::DATA_TYPE] = new UnitWriter();
   }
 
   /**

@@ -36,5 +36,4 @@ class StructureTreeWriter implements IWriter
   {
     // TODO: Implement delete() method.
   }
-
 }

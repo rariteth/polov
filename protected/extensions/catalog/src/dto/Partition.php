@@ -7,11 +7,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Partition
+class Partition extends Structure
 {
-  public $id;
 
-  public $url;
-
-  public $name;
 }

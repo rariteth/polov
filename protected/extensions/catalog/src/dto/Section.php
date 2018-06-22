@@ -4,14 +4,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Section
+class Section extends Structure
 {
-  /** @var  integer */
-  public $id;
 
-  /** @var  string */
-  public $name;
-
-  /** @var  string */
-  public $url;
 }

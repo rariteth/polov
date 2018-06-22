@@ -8,15 +8,12 @@
 
 namespace argilla\ext\catalogExchange\data\domain;
 
-use argilla\catalog\dto\Category;
-use argilla\catalog\dto\Collection;
-use argilla\catalog\dto\Country;
-use argilla\catalog\dto\Partition;
 use argilla\ext\catalogExchange\data\DataValidator;
 use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\repository\StructureRepository;
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\domain\AssignmentWriter;
 use argilla\ext\catalogExchange\writer\domain\StructureTreeWriter;
 use argilla\ext\catalogExchange\writer\domain\StructureWriter;
 use argilla\ext\reader\Bundle;
@@ -37,31 +34,6 @@ class StructureHandler implements IHandler
     $this->validator = new DataValidator();
     $this->repository = new StructureRepository();
     $this->storage = new StructureStorage();
-
-    //$structureMap = new Node();
-    //$structureMap->addChild(new Node(Country::class));
-
-    /*    $structureMap = new StructureMap();
-        $structureMap->createElement(Country::class)
-          ->createChild(Category::class)
-          ->createChild(Collection::class);
-
-        $structureMap->createElement(Partition::class)
-          ->createChild(Collection::class);*/
-
-    /*    $treeMap = [
-          ['category' => 'country'],
-          ['collection' => 'category'],
-          ['partition' => 'collection']
-        ];
-    */
-/*    $structureElements = [
-      'category',
-      'country',
-      'collection',
-      'partition'
-    ];*/
-
   }
 
   public function handleBundle(Bundle $bundle)
@@ -69,12 +41,18 @@ class StructureHandler implements IHandler
     $items = $bundle->getItems();
 
     $actions = [];
+
+    $insertAssignmentAction = new WriterAction(WriterAction::TYPE_INSERT, AssignmentWriter::DATA_TYPE);
     foreach($items as $item)
     {
       $structure = $this->createStructure($item);
+
       $this->setStructureWriterActions($actions, $structure);
       $this->setTreeWriterActions($actions, $structure);
+      $insertAssignmentAction->addItem($this->createAssignmentBungle($structure, $item));
     }
+    if( !$insertAssignmentAction->isEmpty() )
+      $actions[] = $insertAssignmentAction;
 
     $this->sortActions($actions);
 
@@ -83,10 +61,10 @@ class StructureHandler implements IHandler
 
   private function sortActions(&$actions)
   {
-    uasort($actions, function (IWriteAction $a, IWriteAction $b){
+    uasort($actions, function (IWriteAction $a, IWriteAction $b) {
       if( $a->getDataType() == StructureWriter::DATA_TYPE && $b->getDataType() == StructureTreeWriter::DATA_TYPE )
         return -1;
-      else if ($b->getDataType() == StructureWriter::DATA_TYPE && $a->getDataType() == StructureTreeWriter::DATA_TYPE )
+      else if( $b->getDataType() == StructureWriter::DATA_TYPE && $a->getDataType() == StructureTreeWriter::DATA_TYPE )
         return 1;
 
       return 0;
@@ -95,12 +73,6 @@ class StructureHandler implements IHandler
 
   private function setStructureWriterActions(&$actions, $structure)
   {
-    //createStructureActions
-    //createAssignmentsTreeAction
-    //createAssignmentsAction
-    // проверка данных в storage
-    // eсли нет добавить
-
     $onlyNewStructure = $this->storage->getNewStructure($structure);
     $insertStructureAction = new WriterAction(WriterAction::TYPE_INSERT, StructureWriter::DATA_TYPE);
     foreach($onlyNewStructure as $element)
@@ -126,33 +98,31 @@ class StructureHandler implements IHandler
       $actions[] = $insertTreeAction;
   }
 
+  private function createAssignmentBungle($structure, $item)
+  {
+    $syncId = $this->validator->clear($item[7]);
+
+    $bundle = new Bundle();
+    $bundle->setPropertyValue('syncId', $syncId);
+    $bundle->setItems($structure);
+
+    return $bundle;
+  }
+
   private function createStructure($item)
   {
     list($countryName, $categoryName, $collectionName) = $this->validator->sliceValues($item[0], '/');
 
-    //$productSyncId = $this->validator->clear($item[0]);
+    $structure = $this->storage->getStructure([
+      'country' => $this->validator->clear($countryName),
+      'category' => $this->validator->clear($categoryName),
+      'collection' => $this->validator->clear($collectionName)
+    ]);
 
-    $structure = [];
-
-    if( $countryName )
+    $structure['collection']->sync_id = $item[0];
+    foreach($structure as $element)
     {
-      $country = new Country();
-      $country->name = $this->validator->clear($countryName);
-      $structure['country'] = $country;
-    }
-
-    if( $categoryName )
-    {
-      $category = new Category();
-      $category->name = $this->validator->clear($categoryName);
-      $structure['category'] = $category;
-    }
-
-    if( $collectionName )
-    {
-      $collection = new Collection();
-      $collection->name = $this->validator->clear($collectionName);
-      $structure['collection'] = $collection;
+      $element->visible = 1;
     }
 
     return $structure;

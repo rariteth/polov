@@ -140,14 +140,14 @@ class BProduct extends BActiveRecord
 /*      'updateProductPrice' => array(
         'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
       ),*/
-      'commonAssociationBehavior' => array(
+/*      'commonAssociationBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'color'
-      ),
-      'commonAssociationYearBehavior' => array(
+      ),*/
+/*      'commonAssociationYearBehavior' => array(
         'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
         'associationGroup' => 'year'
-      ),
+      ),*/
     );
   }
 
@@ -158,11 +158,12 @@ class BProduct extends BActiveRecord
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="bproduct"'),
       'products' => array(self::HAS_MANY, 'BProduct', 'dst_id', 'on' => 'dst="product"', 'through' => 'associations'),
       'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
-      'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
+      //'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
+      'country' => array(self::HAS_ONE, 'BProductCountry', 'country_id', 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
-      //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
-      'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
-      'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
+      'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
+      //'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
+
     );
   }
 

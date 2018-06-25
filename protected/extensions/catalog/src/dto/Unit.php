@@ -7,9 +7,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Unit
+class Unit extends Dictionary
 {
-  public $id;
 
-  public $name;
 }

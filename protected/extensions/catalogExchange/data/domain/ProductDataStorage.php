@@ -15,16 +15,24 @@ class ProductDataStorage
   {
     foreach($itemsList as $item)
     {
-      $this->data[$this->getClass($item)][$item->name] = $item;
+      $this->data[$this->createIndexByClass($item)][$item->name] = $item;
     }
   }
 
-  public function findByProperty($dataType, $value)
+  /**
+   * @param string $class
+   * @param mixed $value
+   *
+   * @return null|mixed
+   */
+  public function findByClass($class, $value)
   {
-    if( !isset($this->data[$dataType]) )
+    $index = $this->createIndexByClass($class);
+
+    if( !isset($this->data[$index]) )
       return null;
 
-    foreach($this->data[$dataType] as $datum)
+    foreach($this->data[$index] as $datum)
     {
       if( $datum->name == $value )
         return $datum;
@@ -36,20 +44,22 @@ class ProductDataStorage
   public function getNewData()
   {
     $newData = [];
-    foreach($this->data as $dataType => $items)
+    foreach($this->data as $index => $items)
     {
       foreach($items as $item)
       {
         if( empty($item->id) )
-          $newData[$dataType][] = $item;
+          $newData[$index][] = $item;
       }
     }
     return $newData;
   }
 
-  private function getClass($class)
+  public function createIndexByClass($class)
   {
-    $class = explode('\\', get_class($class));
-    return strtolower(end($class));
+    $className = is_string($class) ? $class : get_class($class);
+
+    $className = explode('\\', $className);
+    return strtolower(end($className));
   }
 }

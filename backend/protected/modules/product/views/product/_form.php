@@ -45,8 +45,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  //<?php echo $form->dropDownListDefaultRow($model, 'unit', UNnit::listData()); ?>
-
   <?php echo $form->dropDownListDefaultRow($model, 'sync_id'); ?>
 
   <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
@@ -56,6 +54,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
+
+  <?php echo $form->dropDownListDefaultRow($model, 'unit', BUnit::listData(), array('class' => 'span2')); ?>
 
   <?php //*************************************************** ?>
 

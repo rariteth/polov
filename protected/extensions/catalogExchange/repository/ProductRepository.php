@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\catalogExchange\repository;
 
+use argilla\catalog\dto\Dictionary;
 use argilla\catalog\dto\Product;
 use samdark\hydrator\Hydrator;
 
@@ -45,7 +46,13 @@ class ProductRepository
       'visible' => 'visible',
       'dump' => 'dump',
       'alt_name' => 'nameAlternative',
-      'unit' => 'unit'
+      'unit' => 'unit',
+      'width' => 'width',
+      'width_unit' => 'widthUnit',
+      'rapport' => 'rapport',
+      'rapport_unit' => 'rapportUnit',
+      'length' => 'length',
+      'length_unit' => 'lengthUnit',
     ];
 
     $this->dao = new DaoCommon('{{product}}');
@@ -124,11 +131,21 @@ class ProductRepository
     foreach($products as $product)
     {
       $data = $this->extractDataByProduct($product);
-      if( !empty($data['unit']) )
-        $data['unit'] = $data['unit']->id;
+      $this->setDictionaryValues($data);
       $productData[] = $data;
     }
 
     return $productData;
+  }
+
+  private function setDictionaryValues(&$data)
+  {
+    foreach($data as $attribute => &$datum)
+    {
+      if( $datum instanceof Dictionary )
+      {
+        $datum = $datum->id;
+      }
+    }
   }
 }

@@ -38,7 +38,29 @@ class Product
   /** @var  string */
   public $content;
 
+  /** @var  int */
   public $currencyId;
 
+  /** @var  int */
   public $unit;
+
+  /** @var  float */
+  public $width;
+
+  /** @var  int */
+  public $widthUnit;
+
+  /** @var  float */
+  public $rapport;
+
+  /** @var  int */
+  public $rapportUnit;
+
+  /** @var  float */
+  public $length;
+
+  /**
+   * @var  int
+   */
+  public $lengthUnit;
 }

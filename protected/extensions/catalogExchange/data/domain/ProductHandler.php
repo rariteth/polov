@@ -5,19 +5,24 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\ext\catalogExchange\data\domain;
 
+use argilla\catalog\dto\Dictionary;
 use argilla\catalog\dto\Product;
+use argilla\catalog\dto\RapportUnit;
 use argilla\catalog\dto\Unit;
+use argilla\catalog\dto\SizeDictionary;
 use argilla\ext\catalogExchange\data\DataValidator;
 use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\data\UrlMap;
+use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
 use argilla\ext\catalogExchange\repository\ProductRepository;
 use argilla\ext\catalogExchange\repository\UnitRepository;
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
 use argilla\ext\catalogExchange\writer\domain\ProductWriter;
-use argilla\ext\catalogExchange\writer\domain\UnitWriter;
+use argilla\ext\catalogExchange\writer\domain\ProductDictionaryWriter;
 use argilla\ext\reader\Bundle;
 
 class ProductHandler implements IHandler
@@ -51,14 +56,16 @@ class ProductHandler implements IHandler
     $this->urlMap = new UrlMap();
     $this->urlMap->buildUrlMap($this->repository->getProducts($this->indexField, []));
 
-    $unitRepository = new UnitRepository();
+    $dictionaryRepository = new ProductDictionaryRepository();
     $this->productDataStorage = new ProductDataStorage();
-    $this->productDataStorage->setData($unitRepository ->getUnits());
+    $this->productDataStorage->setData($dictionaryRepository->getUnits());
+    $this->productDataStorage->setData($dictionaryRepository->getSizeDictionary());
   }
 
   public function handleBundle(Bundle $bundle)
   {
     $products = $this->createDTOList($bundle);
+
     return $this->createWriterActions($products);
   }
 
@@ -77,7 +84,7 @@ class ProductHandler implements IHandler
     $actions[] = $this->createUpdateAction($currentProducts, $products);
     $actions[] = $this->createInsertAction($currentProducts, $products);
 
-    return array_filter($actions, function (IWriteAction $action){
+    return array_filter($actions, function (IWriteAction $action) {
       return !$action->isEmpty();
     });
   }
@@ -129,13 +136,12 @@ class ProductHandler implements IHandler
 
     foreach($this->productDataStorage->getNewData() as $newDatum)
     {
-      $insertAction = new WriterAction(WriterAction::TYPE_INSERT, UnitWriter::DATA_TYPE);
-      foreach($newDatum as  $item)
+      $insertAction = new WriterAction(WriterAction::TYPE_INSERT, ProductDictionaryWriter::DATA_TYPE);
+      foreach($newDatum as $item)
       {
         $insertAction->addItem($item);
       }
       $actions[] = $insertAction;
-
     }
 
     return $actions;
@@ -166,19 +172,36 @@ class ProductHandler implements IHandler
     $product->price = $this->validator->price($item[4]);
     $product->visible = $this->validator->int($item[5]);
     $product->url = $this->urlMap->generateUrlByName($product->name);
+    $product->length = $this->validator->float($item[2]);
+    $product->width = $this->validator->float($item[8]);
+    $product->rapport = $this->validator->float($item[9]);
 
-    if( $unitName = $this->validator->clear($item[6]) )
-    {
-      if( !($product->unit = $this->productDataStorage->findByProperty('unit', $unitName)) )
-      {
-        $unit = new Unit();
-        $unit->name = $unitName;
-        $product->unit = $unit;
-        $this->productDataStorage->setData([$unit]);
-      }
-    }
+    $this->fillDictionary($product, 'unit', Unit::class, $this->validator->clear($item[6]));
+    $this->fillDictionary($product, 'widthUnit', SizeDictionary::class, $this->validator->clear($item[10]));
+    $this->fillDictionary($product, 'rapportUnit', SizeDictionary::class, $this->validator->clear($item[12]));
+    $this->fillDictionary($product, 'lengthUnit', SizeDictionary::class, $this->validator->clear($item[11]));
 
     return $product;
+  }
+
+  private function fillDictionary(Product $product, $attribute, $class, $value)
+  {
+    if( empty($value) )
+      return;
+
+    $valueFromStorage = $this->productDataStorage->findByClass($class, $value);
+
+    if( !$valueFromStorage )
+    {
+      $dictionary = new $class;
+      $dictionary->name = $value;
+      $product->{$attribute} = $dictionary;
+      $this->productDataStorage->setData([$dictionary]);
+    }
+    else
+    {
+      $product->{$attribute} = $valueFromStorage;
+    }
   }
 
   /**

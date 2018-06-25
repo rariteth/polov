@@ -33,11 +33,16 @@ class DataValidator
 
   public function price($value)
   {
-    return floatval(str_replace(',', '.', preg_replace('/[^0-9,.]/', '', $value)));
+    return $this->float($value);
   }
 
   public function int($value)
   {
     return (int) $this->clear($value);
+  }
+
+  public function float($value)
+  {
+    return floatval(str_replace(',', '.', preg_replace('/[^0-9,.]/', '', $value)));
   }
 }

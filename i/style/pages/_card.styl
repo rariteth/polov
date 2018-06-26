@@ -606,8 +606,41 @@
 
 @media $small-mobile {
   .product-card--row_delivery-and-payment {
-    .product-card--group + .product-card--group {
-      margin-top: 20px;
+    position: relative;
+    padding-top: 54px;
+  }
+
+  .product-card--delivery-caption,
+  .product-card--payment-caption {
+    box-sizing: border-box;
+    width: calc(50% + 1px);
+    bordered-btn(2px, #d9dfe7);
+    line-height: 41px;
+    font-size: 1.8rem;
+    color: #000;
+    border: none;
+    position: absolute;
+    top: 0;
+
+    .is-active & {
+      background: #d9dfe7;
+    }
+  }
+
+  .product-card--delivery-caption {
+    left: 0;
+  }
+
+  .product-card--payment-caption {
+    right: 0;
+  }
+
+  .product-card--delivery-content,
+  .product-card--payment-content {
+    display: none;
+
+    .is-active & {
+      display: block;
     }
   }
 }

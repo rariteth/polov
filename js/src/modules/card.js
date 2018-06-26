@@ -1,3 +1,5 @@
+import { IS_SMALL_MOBILE_WIDTH } from './helpers';
+
 (function() {
 
   const $popup = $('#companion-popup');
@@ -33,3 +35,12 @@
   });
 
 })();
+
+
+if (IS_SMALL_MOBILE_WIDTH()) {
+  let $triggers = $('.product-card--delivery-caption, .product-card--payment-caption');
+  $triggers.click(function() {
+    $triggers.parent().removeClass('is-active');
+    $(this).parent().addClass('is-active');
+  });
+}

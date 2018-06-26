@@ -8,7 +8,7 @@
 namespace argilla\ext\reader;
 
 use argilla\ext\buffer\Buffer;
-use Iterator;
+use Traversable;
 
 class ReaderWithBuffer implements IReader
 {
@@ -24,7 +24,7 @@ class ReaderWithBuffer implements IReader
     $this->reader = new Reader();
   }
 
-  final function setIterator(Iterator $iterator)
+  final function setIterator(Traversable $iterator)
   {
     $this->reader->setIterator($iterator);
   }

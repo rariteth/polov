@@ -27,7 +27,8 @@
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
             "argilla\\ext\\csv\\":  "protected/extensions/csv/",
             "argilla\\ext\\buffer\\":  "protected/extensions/buffer/",
-            "argilla\\ext\\reader\\":  "protected/extensions/reader/"
+            "argilla\\ext\\reader\\":  "protected/extensions/reader/",
+            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/"
         }
     }
 }

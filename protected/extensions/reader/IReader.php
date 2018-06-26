@@ -7,11 +7,11 @@
  */
 namespace argilla\ext\reader;
 
-use Iterator;
+use Traversable;
 
 interface IReader
 {
-  public function setIterator(Iterator $iterator);
+  public function setIterator(Traversable $iterator);
 
   public function setOnReadCallback(ICallable $callable);
 

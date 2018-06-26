@@ -7,7 +7,7 @@
  */
 namespace argilla\ext\reader;
 
-use Iterator;
+use Traversable;
 
 class Reader implements IReader
 {
@@ -20,7 +20,7 @@ class Reader implements IReader
    */
   protected $callable;
 
-  final function setIterator(Iterator $iterator)
+  final function setIterator(Traversable $iterator)
   {
     $this->iterator = $iterator;
   }

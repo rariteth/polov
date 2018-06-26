@@ -48,22 +48,18 @@ class CatalogImport
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
 
-    $writer = new WriterManager();
-    $this->createWriter();
-
+    $writerManger = new WriterManager();
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
     $dataManager->addHandler(new ProductHandler());
     $dataManager->addHandler(new StructureHandler());
 
-    $this->bind($writer, $dataManager, $reader);
+    $this->bind($writerManger, $dataManager, $reader);
     $reader->run();
   }
 
   protected function bind(IWriterManager $writerManager, IDataManager $dataManager, IReader $reader)
   {
-    //$writer = $this->createWriter();
-
     $readerCallable = new CallableClass();
     $readerCallable->setCallable(
       function (Bundle $bundle) use ($dataManager, $writerManager) {
@@ -86,25 +82,5 @@ class CatalogImport
       throw $e;
     }
     return $iterator;
-  }
-
-  protected function createWriter()
-  {
-    \Yii::import('frontend.extensions.argillaImport.components.writer.config.ProductWriterConfig');
-    $writerConfig = new \ProductWriterConfig();
-    $writerConfig->setAssignmentStructure(array(
-      'category_id' => 'category_id',
-      'collection_id' => 'category_id',
-    ));
-
-    $writerConfig->setUniqueAttribute('sync_id');
-    //$writerConfig->addAllowedUpdateAttribute('notice');
-
-    $logManager = new \FileLogManager('import.log');
-    $w = new \Writer($logManager);
-    $w->setConfig($writerConfig);
-    $w->init();
-
-    return $w;
   }
 }

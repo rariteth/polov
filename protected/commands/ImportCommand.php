@@ -55,6 +55,11 @@ class ImportCommand extends AbstractImportCommand
         //$this->importFromTempTables();
         break;
 
+      case 'params':
+        $this->importParameters();
+        //$this->importFromTempTables();
+        break;
+
       case 'simple':
         $this->simpleImport();
         break;
@@ -100,6 +105,12 @@ class ImportCommand extends AbstractImportCommand
       $this->transaction->rollbackTransaction();
       $this->logger->error('Откат транзакции');
     }*/
+  }
+
+  protected function importParameters()
+  {
+    $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
+    $parameterExchange->run();
   }
 
   /*  protected function importFromTempTables()

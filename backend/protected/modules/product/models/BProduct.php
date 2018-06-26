@@ -226,7 +226,14 @@ class BProduct extends BActiveRecord
       'videos' => 'Видео',
       'recommendable' => 'Рекомендуем',
       'alt_name' => 'Алт. заголовок',
-      'unit' => 'Единица товара'
+      'unit' => 'Единица товара',
+      'width' => 'Ширина',
+      'width_unit' => 'Единица ширина',
+      'length' => 'Длинна',
+      'length_unit' => 'Единица длинны',
+      'rapport' => 'Раппорт',
+      'rapport_unit' => 'Единица раппорта',
+      'currency_id' => 'Валюта'
     ));
   }
 

@@ -25,8 +25,8 @@ class CatalogImport
 {
   public function run()
   {
-    //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/artikul.csv');
-    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/simple.csv');
+    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/artikul.csv');
+    //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/simple.csv');
     //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/category.csv');
   }
 

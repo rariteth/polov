@@ -8,6 +8,7 @@
 
 namespace argilla\ext\catalogExchange\data\domain;
 
+use argilla\catalog\dto\Currency;
 use argilla\catalog\dto\Dictionary;
 use argilla\catalog\dto\Product;
 use argilla\catalog\dto\RapportUnit;
@@ -16,6 +17,7 @@ use argilla\catalog\dto\SizeDictionary;
 use argilla\ext\catalogExchange\data\DataValidator;
 use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\data\UrlMap;
+use argilla\ext\catalogExchange\repository\CurrencyRepository;
 use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
 use argilla\ext\catalogExchange\repository\ProductRepository;
 use argilla\ext\catalogExchange\repository\UnitRepository;
@@ -60,12 +62,13 @@ class ProductHandler implements IHandler
     $this->productDataStorage = new ProductDataStorage();
     $this->productDataStorage->setData($dictionaryRepository->getUnits());
     $this->productDataStorage->setData($dictionaryRepository->getSizeDictionary());
+    $currencyRepository = new CurrencyRepository();
+    $this->productDataStorage->setData($currencyRepository->getCurrency());
   }
 
   public function handleBundle(Bundle $bundle)
   {
     $products = $this->createDTOList($bundle);
-
     return $this->createWriterActions($products);
   }
 
@@ -79,6 +82,7 @@ class ProductHandler implements IHandler
     $indexList = $this->getIndexList($products);
     $currentProducts = $this->repository->getProducts($this->indexField, $indexList);
 
+    //Данные в справочники записываем раньше продуктов, что бы до записи продуктов получить id
     $actions = $this->createRelatedDataInsertAction();
 
     $actions[] = $this->createUpdateAction($currentProducts, $products);
@@ -134,7 +138,7 @@ class ProductHandler implements IHandler
   {
     $actions = [];
 
-    foreach($this->productDataStorage->getNewData() as $newDatum)
+    foreach($this->productDataStorage->getNewData() as $dataType => $newDatum)
     {
       $insertAction = new WriterAction(WriterAction::TYPE_INSERT, ProductDictionaryWriter::DATA_TYPE);
       foreach($newDatum as $item)
@@ -180,6 +184,11 @@ class ProductHandler implements IHandler
     $this->fillDictionary($product, 'widthUnit', SizeDictionary::class, $this->validator->clear($item[10]));
     $this->fillDictionary($product, 'rapportUnit', SizeDictionary::class, $this->validator->clear($item[12]));
     $this->fillDictionary($product, 'lengthUnit', SizeDictionary::class, $this->validator->clear($item[11]));
+
+    $currency = $this->validator->clear($item[1]);
+    if( empty($currency) )
+      $currency = 'Руб';
+    $this->fillDictionary($product, 'currencyId', Currency::class, $currency);
 
     return $product;
   }

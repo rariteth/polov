@@ -36,5 +36,4 @@ class ProductDictionaryWriter implements IWriter
   {
     // TODO: Implement delete() method.
   }
-
 }

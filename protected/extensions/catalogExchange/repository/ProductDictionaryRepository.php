@@ -8,7 +8,6 @@
 namespace argilla\ext\catalogExchange\repository;
 
 use argilla\catalog\dto\Dictionary;
-use argilla\catalog\dto\RapportUnit;
 use argilla\catalog\dto\Unit;
 use argilla\catalog\dto\SizeDictionary;
 use samdark\hydrator\Hydrator;

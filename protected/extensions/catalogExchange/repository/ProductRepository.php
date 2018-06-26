@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\catalogExchange\repository;
 
+use argilla\catalog\dto\Currency;
 use argilla\catalog\dto\Dictionary;
 use argilla\catalog\dto\Product;
 use samdark\hydrator\Hydrator;
@@ -142,7 +143,7 @@ class ProductRepository
   {
     foreach($data as $attribute => &$datum)
     {
-      if( $datum instanceof Dictionary )
+      if( $datum instanceof Dictionary || $datum instanceof Currency )
       {
         $datum = $datum->id;
       }

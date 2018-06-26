@@ -665,6 +665,10 @@
 
   li + li {
     margin-left: 20px;
+
+    @media $small-mobile {
+      margin-left: 10px;
+    }
   }
 
   a {
@@ -686,6 +690,11 @@
     background-color: $blue;
     color: $white;
     box-shadow: 0 4px 20px rgba(#000, .25);
+
+    @media $small-mobile {
+      width: 37px; height: @width;
+      line-height: @height;
+    }
 
     &:hover {
       background-color: $dark-blue;

@@ -117,3 +117,48 @@
     display: none;
   }
 }
+
+
+// alertify
+
+.alertify {
+  border: 2px solid $black;
+  width: 250px;
+  margin-left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: $white;
+}
+
+.alertify-message {
+  margin-bottom: 15px;
+}
+
+.alertify-button {
+  display: inline-block;
+  margin-left: 0 !important;
+  line-height: 30px !important;
+  width: 40px;
+}
+
+.alertify-button-ok {
+  background: $black;
+  color: $white;
+  box-shadow: 0 0 0 2px $black;
+
+  &:hover {
+    background: $white;
+    color: $black;
+  }
+}
+
+.alertify-button-cancel {
+  background: $white;
+  box-shadow: 0 0 0 2px $black;
+  margin-left: 10px !important;
+
+  &:hover {
+    background: $black;
+    color: $white;
+  }
+}

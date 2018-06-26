@@ -346,8 +346,9 @@ textarea {
 
   .submit-button {
     box-sizing: border-box;
+    border-radius: 45px;
     width: 100%;
-    padding: 12px 10px 15px 60px;
+    padding: 12px 10px 15px 85px;
     height: auto;
     font-size: 2.2rem;
     line-height: 1.1;
@@ -422,4 +423,66 @@ textarea {
       display: none;
     }
   }
+}
+
+
+.settings-form {
+  .form-hint {
+    color: #828282;
+    font-size: 1.3rem;
+    margin-top: 1em;
+    margin-bottom: 2em;
+  }
+
+  .form-label {
+    margin-bottom: 1em;
+  }
+
+  .radio-item + .radio-item {
+    margin-top: .5em;
+  }
+
+  .radio {
+    font-size: 2rem;
+    padding-top: 0;
+
+    &:before {
+      width: 12px; height: @width;
+      border: none;
+      background: #d9dfe7;
+      margin-top: .45em;
+    }
+
+    &.is-checked:before {
+      background: $blue;
+    }
+  }
+}
+
+
+.auth-form {
+  max-width: 380px;
+
+  .form-row + .form-row,
+  .form-submit {
+    margin-top: 1.5em;
+  }
+
+  .errorSummary {
+    margin-bottom: 1.5em;
+    font-size: 1.2rem;
+  }
+}
+
+.auth-page--form-footer {
+  max-width: 380px;
+  text-align: center;
+  margin-top: 1.5em;
+  font-size: 1.6rem;
+}
+
+
+.feedback-form {
+  width: 320px;
+  max-width: 100%;
 }

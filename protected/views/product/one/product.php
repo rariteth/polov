@@ -22,6 +22,12 @@
   <div class="wrapper">
     <div class="product-card--article">Арт. <?php echo $model->getArticul(); ?></div>
 
+    <div class="attention-block">
+      <div class="attention-block--content">
+        Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
+      </div>
+    </div>
+
     <div class="product-card--content">
       <div class="product-card--gallery-column">
         <?php $this->renderPartial('one/_gallery', $_data_)?>

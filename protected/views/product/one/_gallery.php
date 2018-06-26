@@ -19,26 +19,37 @@
     <div class="product-card--companions-caption">Компаньоны (6 шт)</div>
     <div class="product-card--companions-slider-container">
       <div class="product-card--companions-slider js-gallery-slider">
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-1.jpg" data-article="OP21101" data-price="21560">
           <img src="/f/images/companion-1.jpg" alt="" />
         </a>
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-2.jpg" data-article="OP21102" data-price="21560">
           <img src="/f/images/companion-2.jpg" alt="" />
         </a>
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-3.jpg" data-article="OP21103" data-price="21560">
           <img src="/f/images/companion-3.jpg" alt="" />
         </a>
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-4.jpg" data-article="OP21104" data-price="21560">
           <img src="/f/images/companion-4.jpg" alt="" />
         </a>
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-5.jpg" data-article="OP21105" data-price="21560">
           <img src="/f/images/companion-5.jpg" alt="" />
         </a>
-        <a class="item" href="">
+        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-2.jpg" data-article="OP21106" data-price="21560">
           <img src="/f/images/companion-2.jpg" alt="" />
         </a>
       </div>
     </div>
+  </div>
+
+  <div class="companion-popup" id="companion-popup">
+    <button class="companion-popup--close js-close-companion"></button>
+    <div class="companion-popup--image js-companion-image"></div>
+    <div class="companion-popup--buy-block">
+      <div class="companion-popup--article">Арт. <span class="js-companion-article"></span></div>
+      <div class="companion-popup--price"><span class="js-companion-price"></span> <span class="currency">₽</span></div>
+      <a class="companion-popup--buy-button js-companion-link" href="">Купить</a>
+    </div>
+    <a class="companion-popup--card-link">Перейти в карточку</a>
   </div>
 </div>
 

@@ -59,7 +59,7 @@
                 <td>21 560 <span class="currency">₽</span></td>
               </tr>
             </table>
-            <textarea class="textarea product--comment" rows="4" placeholder='Комментарий, например: "Для детской"'></textarea>
+            <textarea class="textarea product--comment" rows="4" placeholder='Комментарий, например: "Для детской"'>Распродажа, 12 рул.</textarea>
             <a class="product--buy-btn" href="">Купить</a>
           </div>
         <?php } ?>
@@ -68,8 +68,8 @@
   </div>
 
   <div id="bookmarks-form-section">
-    <div class="bookmarks-page--caption bookmarks-page--caption_two-lines">
-      <div class="h1">Сформировать<br> постоянный адрес закладок</div>
+    <div class="bookmarks-page--caption">
+      <div class="h1">Запрос менеджеру</div>
     </div>
 
     <div class="wrapper">
@@ -101,11 +101,15 @@
             </div>
           </div>
           <div class="form-submit">
-            <button class="submit-button"><span>Запросить информацию<br><span>по отмеченным артикулам</span></span></button>
+            <button class="submit-button"><span>Отправить запрос по&nbsp;отмеченным артикулам менеджеру</span></button>
           </div>
         </form>
 
         <div class="bookmarks-page--form-description">
+          <span>
+            Отправьте запрос<br>
+            и получите дополнительную скидку!
+          </span>
           Наши менеджеры оперативно сообщат о&nbsp;наличии, условия, сроки доставки в Ваш город и индивидуальное предложение, в зависимости от суммы заказа.
         </div>
       </div>

@@ -7,6 +7,8 @@ return array(
   'templateBonusEmail' => array('template/bonusEmail', 'pattern' => 'templates/bonus_email'),
   'template' => array('template/index', 'pattern' => 'templates/<url:\w+>'),
 
+  'error' => array('error/error', 'pattern' => '404'),
+
   // index
   'index' => array('index/index', 'pattern' => '/'),
 
@@ -48,13 +50,13 @@ return array(
   //'compareClearGroup' => array('compare/clearGroup', 'pattern' => '<url:compare\/clear_group>/<id:\d+>'),
 
   // user
-  //'userRegistration' => array('user/registration', 'pattern' => 'user/registration', 'shouldRemember' => false),
-  //'userLoginShortUrl' => array('user/loginShortUrl', 'pattern' => 'l', 'shouldRemember' => false),
-  //'userLogin' => array('user/login', 'pattern' => 'user/login', 'shouldRemember' => false),
-  //'userLogout' => array('user/logout', 'pattern' => 'user/logout', 'shouldRemember' => false),
-  //'userRestorePasswordByHash' => array('user/restorePasswordByHash', 'pattern' => 'user/restore/<hash:\w+>', 'shouldRemember' => false),
-  //'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
-  //'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
+  'userRegistration' => array('user/registration', 'pattern' => 'user/registration', 'shouldRemember' => false),
+  'userLoginShortUrl' => array('user/loginShortUrl', 'pattern' => 'l', 'shouldRemember' => false),
+  'userLogin' => array('user/login', 'pattern' => 'user/login', 'shouldRemember' => false),
+  'userLogout' => array('user/logout', 'pattern' => 'user/logout', 'shouldRemember' => false),
+  'userRestorePasswordByHash' => array('user/restorePasswordByHash', 'pattern' => 'user/restore/<hash:\w+>', 'shouldRemember' => false),
+  'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
+  // 'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
 
   // userProfile
   //'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),

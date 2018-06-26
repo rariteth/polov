@@ -4,7 +4,7 @@
 .profile-page--caption {
   text-align: center;
   position: relative;
-  margin-bottom: 55px;
+  margin-bottom: 65px;
   color: #000;
 
   &:before {
@@ -25,6 +25,37 @@
   }
 }
 
+.profile-page--back-link {
+  @extend .btn;
+  bordered-btn(1px, #bdbdbd);
+  position: relative;
+  padding-left: 35px;
+  padding-right: 25px;
+  cursor: pointer;
+  border-radius: 30px;
+  font-size: 1.6rem;
+  height: 40px;
+  line-height: 38px;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0; bottom: 100%;
+  margin-bottom: 20px;
+
+  &:before {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    width: 8px; height: 8px;
+    border-top: 2px solid #828282;
+    border-left: 2px solid #828282;
+    border-radius: 1px;
+    position: absolute;
+    left: 18px; top: 50%;
+    transform: rotate(-45deg) translateY(-50%);
+    margin-top: -1px;
+  }
+}
+
 .profile-page--container {
   position: relative;
   margin-bottom: 60px;
@@ -38,6 +69,7 @@
 $profile-aside-width = 380px;
 
 .profile-page--content {
+  position: relative;
   padding-right: 'calc(%s - (100vw - %s) / 2 + 40px)' % ($profile-aside-width $wrapper-width);
 }
 
@@ -186,6 +218,28 @@ $profile-aside-width = 380px;
   }
 }
 
+.order-history-table_lined {
+  th + th,
+  td + td {
+    border-left: 1px solid #e0e0e0;
+    padding-left: 15px;
+  }
+
+  td {
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .order-history-table--total-row {
+    td {
+      border: none;
+    }
+
+    .order-history-table--left-border {
+      border-left: 1px solid #e0e0e0;
+    }
+  }
+}
+
 .order-history-table--number {
   @extend .btn, .rounded-btn, .blue-btn;
   vertical-align: middle;
@@ -194,9 +248,34 @@ $profile-aside-width = 380px;
   box-shadow: 0 4px 20px rgba(#000, .25);
 }
 
+
+.profile-page--attention-block {
+  display: inline-block;
+  padding-left: 33px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 1.8rem;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  position: relative;
+
+  &:before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 23px; height: @width;
+    border-radius: 50%;
+    background: #d9dfe7 url(/i/attention-icon-black.svg) no-repeat 50%;
+  }
+}
+
+
 .profile-page--parking-teaser {
   box-sizing: border-box;
   max-width: 955px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;

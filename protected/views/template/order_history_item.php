@@ -39,7 +39,7 @@
           <div class="order-history-item--caption">Вариант 1</div>
           <table class="order-history-table order-history-table_lined">
             <tr>
-              <th>№</th>
+              <th class="not-mobile">№</th>
               <th>Наименование</th>
               <th>Фото</th>
               <th>Кол-во</th>
@@ -51,33 +51,34 @@
               <th>Комментарий</th>
             </tr>
             <tr>
-              <td>1</td>
-              <td>
+              <td class="not-mobile">1</td>
+              <td data-caption="Наименование">
                 <p>Артикул: 53132</p>
                 <p>Каталог: La Veneziana 2</p>
                 <p>Фабрика: MARBURG</p>
               </td>
-              <td>
+              <td class="pic-col">
                 <img src="http://oboima.dev2.shogo.ru/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
               </td>
-              <td>1</td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td>
+              <td data-caption="Кол-во">1</td>
+              <td data-caption="Цена" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Сумма" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Скидка">
                 <p>20%</p>
                 <p>774 <span class="currency">₽</span></p>
               </td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td>Ожидается поступление</td>
+              <td data-caption="Цена со скидкой" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Сумма со скидкой" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Комментарий">Ожидается поступление</td>
             </tr>
             <tr class="order-history-table--total-row">
-              <td colspan="4"></td>
+              <td class="not-mobile"></td>
+              <td colspan="3" class="not-mobile"></td>
               <td>Итого:</td>
+              <td class="nowrap not-mobile">211 560 <span class="currency">₽</span></td>
+              <td class="order-history-table--left-border not-mobile" colspan="2">1 500 <span class="currency">₽</span></td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="order-history-table--left-border" colspan="2">1 500 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2"></td>
+              <td colspan="2" class="not-mobile"></td>
             </tr>
           </table>
         </div>
@@ -86,7 +87,7 @@
           <div class="order-history-item--caption">Вариант 2</div>
           <table class="order-history-table order-history-table_lined">
             <tr>
-              <th>№</th>
+              <th class="not-mobile">№</th>
               <th>Наименование</th>
               <th>Фото</th>
               <th>Кол-во</th>
@@ -98,33 +99,34 @@
               <th>Комментарий</th>
             </tr>
             <tr>
-              <td>1</td>
-              <td>
+              <td class="not-mobile">1</td>
+              <td data-caption="Наименование">
                 <p>Артикул: 53132</p>
                 <p>Каталог: La Veneziana 2</p>
                 <p>Фабрика: MARBURG</p>
               </td>
-              <td>
+              <td class="pic-col">
                 <img src="http://oboima.dev2.shogo.ru/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
               </td>
-              <td>1</td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td>
+              <td data-caption="Кол-во">1</td>
+              <td data-caption="Цена" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Сумма" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Скидка">
                 <p>20%</p>
                 <p>774 <span class="currency">₽</span></p>
               </td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td>Ожидается поступление</td>
+              <td data-caption="Цена со скидкой" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Сумма со скидкой" class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td data-caption="Комментарий">Ожидается поступление</td>
             </tr>
             <tr class="order-history-table--total-row">
-              <td colspan="4"></td>
+              <td class="not-mobile"></td>
+              <td colspan="3" class="not-mobile"></td>
               <td>Итого:</td>
+              <td class="nowrap not-mobile">211 560 <span class="currency">₽</span></td>
+              <td class="order-history-table--left-border not-mobile" colspan="2">1 500 <span class="currency">₽</span></td>
               <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td class="order-history-table--left-border" colspan="2">1 500 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
-              <td colspan="2"></td>
+              <td colspan="2" class="not-mobile"></td>
             </tr>
           </table>
         </div>
@@ -137,7 +139,7 @@
     </div>
 
     <aside class="profile-page--aside profile-page--aside_chat chat">
-      <div class="chat--caption"><span>Чат с менеджером</span></div>
+      <div class="chat--caption"><span>Чат с менеджером<i class="chat--counter">2</i></span></div>
       <div class="chat--content">
         <div class="chat--respondent">
           <div class="chat--respondent-pic">

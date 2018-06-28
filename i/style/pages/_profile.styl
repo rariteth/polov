@@ -7,6 +7,14 @@
   margin-bottom: 65px;
   color: #000;
 
+  @media only screen and (max-width: 1100px) {
+    margin-bottom: 35px;
+  }
+
+  @media $small-mobile {
+    margin-bottom: 15px;
+  }
+
   &:before {
     content: '';
     display: block;
@@ -28,7 +36,6 @@
 .profile-page--back-link {
   @extend .btn;
   bordered-btn(1px, #bdbdbd);
-  position: relative;
   padding-left: 35px;
   padding-right: 25px;
   cursor: pointer;
@@ -40,6 +47,12 @@
   position: absolute;
   left: 0; bottom: 100%;
   margin-bottom: 20px;
+  white-space: nowrap;
+
+  @media $mobile {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 
   &:before {
     content: '';
@@ -58,30 +71,58 @@
 
 .profile-page--container {
   position: relative;
-  margin-bottom: 60px;
-  min-height: 380px;
+
+  @media $not-small-mobile {
+    margin-bottom: 60px;
+    min-height: 380px;
+  }
+
+  @media $small-mobile {
+    margin-bottom: 30px;
+  }
 }
 
 .profile-page--container_with-chat {
   min-height: 720px;
+
+  @media $mobile {
+    margin-bottom: 0;
+  }
 }
 
 $profile-aside-width = 380px;
 
 .profile-page--content {
   position: relative;
-  padding-right: 'calc(%s - (100vw - %s) / 2 + 40px)' % ($profile-aside-width $wrapper-width);
+
+  @media only screen and (min-width: 1101px) {
+    padding-right: 'calc(%s - (100vw - %s) / 2 + 40px)' % ($profile-aside-width $wrapper-width);
+  }
 }
 
 .profile-page--aside {
   box-sizing: border-box;
-  width: $profile-aside-width;
   padding: 30px 40px 40px;
   box-shadow: 0 4px 20px rgba(#000, .1);
-  position: absolute;
-  right: 0; top: 0;
   font-size: 1.6rem;
   line-height: 1.5;
+
+  @media only screen and (min-width: 1101px) {
+    width: $profile-aside-width;
+    position: absolute;
+    right: 0; top: 0;
+  }
+
+  @media only screen and (max-width: 1100px) {
+    margin-bottom: 25px;
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  @media $small-mobile {
+    padding: 20px 25px 25px;
+    font-size: 1.4rem;
+  }
 
   p + p {
     margin-top: .25em;
@@ -98,10 +139,18 @@ $profile-aside-width = 380px;
 
 .profile-page--aside-group + .profile-page--aside-group {
   margin-top: 2em;
+
+  @media $small-mobile {
+    margin-top: 1.5em;
+  }
 }
 
 .profile-page--aside-controls {
   margin-top: 25px;
+
+  @media $small-mobile {
+    text-align: center;
+  }
 }
 
 .profile-page--settings-button {
@@ -118,6 +167,10 @@ $profile-aside-width = 380px;
   font-size: 1.6rem;
   line-height: 1.5;
 
+  @media $small-mobile {
+    font-size: 1.4rem;
+  }
+
   &:before {
     width: 12px; height: @width;
     background: #d9dfe7;
@@ -133,6 +186,12 @@ $profile-aside-width = 380px;
 .profile-page--subcaption {
   font-size: 2.4rem;
   margin-bottom: 20px;
+
+  @media $mobile {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 0;
+  }
 }
 
 .profile-page--sorting {
@@ -201,6 +260,15 @@ $profile-aside-width = 380px;
 
 .order-history-table {
   margin-bottom: 30px;
+  margin-left: 10px;
+  margin-right: 10px;
+  width: calc(100% - 20px);
+
+  .order-history-item & {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
 
   th {
     font-weight: normal;
@@ -209,33 +277,109 @@ $profile-aside-width = 380px;
     text-align: left;
     padding-bottom: 7px;
     border-bottom: 2px solid #e0e0e0;
+
+    @media $mobile {
+      display: none;
+    }
   }
 
   td {
     padding: 22px 20px 17px 0;
     font-size: 1.6rem;
     color: #000;
+
+    @media $less-than-wrapper {
+      padding-right: 10px;
+    }
+
+    @media $mobile {
+      display: block;
+      padding-left: 50%;
+      padding-top: 7px;
+      padding-bottom: 7px;
+      padding-right: 0;
+      position: relative;
+
+      &:before {
+        content: attr(data-caption);
+        font-size: 1.3rem;
+        color: #828282;
+        position: absolute;
+        left: 0; top: 10px;
+      }
+    }
+  }
+
+  @media $mobile {
+    tr {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+
+      td:first-child {
+        order: 2;
+
+        + td {
+          order: 1;
+          padding-left: 0;
+          padding-bottom: 10px;
+          text-align: center;
+
+          ~ td {
+            order: 3;
+          }
+        }
+      }
+    }
+
+    tr + tr {
+      margin-top: 30px;
+    }
+
+    .order-history-item & {
+      tr:first-child + tr {
+        margin-top: 0;
+      }
+
+      tr td:first-child + td {
+        padding-left: 50%;
+        text-align: left;
+        min-height: 60px;
+      }
+    }
+
+    .pic-col {
+      position: absolute;
+      left: 0; top: 25px;
+      padding-left: 0;
+
+      img {
+        max-height: 46px;
+      }
+    }
   }
 }
 
-.order-history-table_lined {
-  th + th,
-  td + td {
-    border-left: 1px solid #e0e0e0;
-    padding-left: 15px;
-  }
-
-  td {
-    border-top: 1px solid #e0e0e0;
-  }
-
-  .order-history-table--total-row {
-    td {
-      border: none;
+@media $not-mobile {
+  .order-history-table_lined {
+    th + th,
+    td + td {
+      border-left: 1px solid #e0e0e0;
+      padding-left: 15px;
     }
 
-    .order-history-table--left-border {
-      border-left: 1px solid #e0e0e0;
+    td {
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .order-history-table--total-row {
+      td {
+        border: none;
+      }
+
+      .order-history-table--left-border {
+        border-left: 1px solid #e0e0e0;
+      }
     }
   }
 }
@@ -259,6 +403,10 @@ $profile-aside-width = 380px;
   margin-bottom: 15px;
   position: relative;
 
+  @media $small-mobile {
+    font-size: 1.4rem;
+  }
+
   &:before {
     content: '';
     position: absolute;
@@ -276,32 +424,70 @@ $profile-aside-width = 380px;
   max-width: 955px;
   margin-left: auto;
   margin-right: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 5% 0 100px;
-  line-height: 84px;
   background: #d9dfe7 url(/i/parking-icon.svg) no-repeat 25px 50%;
-  font-size: 1.8rem;
+
+  @media $not-small-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.8rem;
+    line-height: 84px;
+    padding: 0 5% 0 100px;
+  }
+
+  @media $small-mobile {
+    font-size: 1.4rem;
+    padding: 15px 10px 15px 65px;
+    background-position: 18px 23px;
+    background-size: 35px auto;
+  }
 
   p {
-    line-height: 1.2;
+    @media $not-small-mobile {
+      line-height: 1.2;
+    }
+
+    @media $small-mobile {
+      line-height: 1.35;
+    }
   }
 }
 
 .profile-page--parking-teaser-phone {
-  font-size: 2.4rem;
   white-space: nowrap;
-  margin-left: 30px;
+
+  @media $not-small-mobile {
+    font-size: 2.4rem;
+    margin-left: 30px;
+  }
+
+  @media $small-mobile {
+    display: inline-block;
+    font-size: 2rem;
+    margin-top: 15px;
+  }
 }
 
 
 .profile-page--order-header {
   display: flex;
-  padding: 25px 30px;
-  box-shadow: 0 4px 20px rgba(#000, .1);
   font-size: 1.6rem;
   margin-bottom: 35px;
+
+  @media $not-mobile {
+    padding: 25px 30px;
+    box-shadow: 0 4px 20px rgba(#000, .1);
+  }
+
+  @media $tablet {
+    margin-top: 70px;
+  }
+
+  @media $mobile {
+    margin-top: 80px;
+    margin-bottom: 45px;
+    flex-direction: column;
+  }
 
   .item + .item {
     margin-top: 20px;
@@ -314,6 +500,10 @@ $profile-aside-width = 380px;
     dt {
       width: 125px;
       color: #828282;
+
+      @media $mobile {
+        flex-shrink: 0;
+      }
     }
 
     dd {
@@ -324,6 +514,12 @@ $profile-aside-width = 380px;
 
 .profile-page--order-header-group {
   flex: 1;
+
+  @media $mobile {
+    & + & {
+      margin-top: 20px;
+    }
+  }
 }
 
 .order-history-item + .order-history-item{
@@ -355,13 +551,43 @@ $profile-aside-width = 380px;
     padding-top: 12px;
     padding-bottom: 12px;
   }
+
+  @media $mobile {
+    margin-top: 10px !important;
+    margin-left: -10px;
+    margin-right: -10px;
+    flex-direction: row !important;
+
+    td {
+      box-sizing: border-box;
+      width: 50%;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .order-history-table--left-border + td {
+      padding-left: 0;
+    }
+  }
 }
 
 .order-history-actions {
-  margin-top: 40px;
+  @media $not-mobile {
+    margin-top: 40px;
+  }
+
+  @media $mobile {
+    margin-top: 25px;
+  }
 
   .item + .item {
-    margin-left: 60px;
+    @media $not-mobile {
+      margin-left: 60px;
+    }
+
+    @media $mobile {
+      margin-top: 25px;
+    }
   }
 }
 
@@ -373,6 +599,12 @@ $profile-aside-width = 380px;
   font-size: 1.6rem;
   box-shadow: 0 4px 20px rgba(#000, .25);
   position: relative;
+
+  @media $mobile {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+  }
 }
 
 .order-history-actions--pay {
@@ -406,12 +638,43 @@ $profile-aside-width = 380px;
   background: #edeff1;
   padding: 10px 0 30px;
 
+  @media $handheld {
+    margin-top: 50px;
+  }
+
+  @media $mobile {
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    padding: 0;
+  }
+
   .chat--caption {
     position: relative;
     font-size: 2.4rem;
     text-align: center;
     color: #000;
     margin-bottom: 20px;
+
+    @media $mobile {
+      margin-bottom: 0;
+      padding-top: 15px;
+      padding-bottom: 15px;
+      font-size: 1.8rem;
+      text-align: left;
+
+      &:after {
+        content: '';
+        display: block;
+        width: 8px; height: @width;
+        box-sizing: border-box;
+        border-bottom: 2px solid #000;
+        border-left: 2px solid #000;
+        position: absolute;
+        right: 20px; top: 50%;
+        transform: rotate(-45deg) translate(50%, -50%);
+      }
+    }
 
     &:before {
       content: '';
@@ -421,6 +684,10 @@ $profile-aside-width = 380px;
       position: absolute;
       left: 0; top: 60%;
       transform: translateY(-50%);
+
+      @media $mobile {
+        display: none;
+      }
     }
 
     span {
@@ -431,12 +698,59 @@ $profile-aside-width = 380px;
     }
   }
 
+  .chat--counter {
+    width: 18px; height: @width;
+    line-height: @height;
+    text-align: center;
+    border-radius: 50%;
+    background: $blue;
+    color: $white;
+    font-size: 1.4rem;
+    font-style: normal;
+    position: absolute;
+    right: -4px; top: -6px;
+
+    @media $not-mobile {
+      display: none;
+    }
+  }
+
   .chat--content {
     padding-left: 15px;
     padding-right: 15px;
-    max-height: 620px;
     display: flex;
     flex-direction: column;
+
+    @media $not-mobile {
+      max-height: 620px;
+    }
+
+    @media $mobile {
+      overflow: hidden;
+      transition: all .25s ease;
+    }
+  }
+
+  @media $mobile {
+    &:not(.is-expanded) {
+      .chat--content {
+        max-height: 0;
+        opacity: 0;
+      }
+    }
+
+    &.is-expanded {
+      .chat--content {
+        padding-bottom: 30px;
+      }
+
+      .chat--caption:after {
+        border: 2px solid #000;
+        border-bottom: none;
+        border-left: none;
+        margin-top: 2px;
+      }
+    }
   }
 
   .chat--body {
@@ -449,6 +763,10 @@ $profile-aside-width = 380px;
     font-size: 1.3rem;
     color: #828282;
     margin-bottom: 7px;
+
+    @media $mobile {
+      font-size: 1.2rem;
+    }
   }
 
   .chat--respondent-pic {
@@ -495,8 +813,11 @@ $profile-aside-width = 380px;
   }
 
   .form-field {
-    margin-left: 20%;
     position: relative;
+
+    @media $not-mobile {
+      margin-left: 20%;
+    }
   }
 
   .form-field + .form-field {

@@ -179,6 +179,7 @@ class ProductHandler implements IHandler
     $product->length = $this->validator->float($item[2]);
     $product->width = $this->validator->float($item[8]);
     $product->rapport = $this->validator->float($item[9]);
+    $product->articul = $product->name;
 
     $this->fillDictionary($product, 'unit', Unit::class, $this->validator->clear($item[6]));
     $this->fillDictionary($product, 'widthUnit', SizeDictionary::class, $this->validator->clear($item[10]));

@@ -2,6 +2,7 @@
 /**
  * @var GlobalConfig $globalConfig
  */
+
 require_once __DIR__.'/protected/config/global_config.php';
 
 $production = $globalConfig->frontendConfigPath.'/production.php';

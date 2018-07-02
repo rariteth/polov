@@ -8,6 +8,7 @@
 namespace argilla\ext\parameterExchange;
 
 use argilla\ext\catalogExchange\data\IDataManager;
+use argilla\ext\parameterExchange\data\ParameterHandler;
 use argilla\ext\reader\Bundle;
 use argilla\ext\reader\CallableClass;
 use argilla\ext\reader\IReader;

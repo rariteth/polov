@@ -14,30 +14,41 @@ class ProductIdManager
 {
   private $repository;
 
-  private $syncIdList;
+  private $idList;
 
   /**
    * @var Product
    */
   private $products;
 
+  private $indexField;
+
   public function __construct()
   {
     $this->repository = new ProductRepository();
+    $this->setIndexField('syncId');
   }
 
-  public function addSyncId($syncId)
+  /**
+   * @param $indexField поле таблицы product по которому будем искать id
+   */
+  public function setIndexField($indexField)
   {
-    $this->syncIdList[$syncId] = $syncId;
+    $this->indexField = $indexField;
   }
 
-  public function getIdBySyncId($syncId)
+  public function add($indexValue)
+  {
+    $this->idList[$indexValue] = $indexValue;
+  }
+
+  public function getIdByFieldIndex($indexValue)
   {
     if( is_null($this->products) )
     {
-      $this->products = $this->repository->getProducts('syncId', $this->syncIdList);
+      $this->products = $this->repository->getProducts($this->indexField, $this->idList);
     }
 
-    return $this->products[$syncId]->id;
+    return $this->products[$indexValue]->id;
   }
 }

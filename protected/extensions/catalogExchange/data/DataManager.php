@@ -20,12 +20,12 @@ class DataManager implements IDataManager
   /**
    * @var IFilter[]
    */
-  private $filers;
+  private $filers = [];
 
   /**
    * @var IHandler[]
    */
-  private $handlers;
+  private $handlers = [];
 
   public function __construct()
   {
@@ -86,7 +86,10 @@ class DataManager implements IDataManager
 
   protected function defaultClear($items)
   {
-   return array_map(function($item) {
+    if( !is_array($items) )
+      return $items;
+
+    return array_map(function ($item) {
       return is_array($item) ? $item : $this->validator->clear($item);
     }, $items);
   }

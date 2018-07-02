@@ -9,12 +9,18 @@ class ProductParameter
   /** @var  integer */
   public $id;
 
-  /** @var  string */
-  public $type;
-
-  /** @var  string */
-  public $name;
+  public $productId;
 
   /** @var  string | array */
   public $value;
+
+  /**
+   * @var ProductParameterVariant
+   */
+  public $variant;
+
+  /**
+   * @var ProductParameterName
+   */
+  public $parameterName;
 }

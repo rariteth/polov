@@ -38,6 +38,9 @@ abstract class AbstractBuffer implements InterfaceBuffer
 
   public final function raiseEventOnFull()
   {
+    if( empty($this->data) )
+      return;
+
     $parameters = array_merge(array('data' => $this->data), $this->callbackParameters);
     call_user_func_array($this->callback, $parameters);
     $this->clear();

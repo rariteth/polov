@@ -40,13 +40,13 @@ class AssignmentWriter implements IWriter
     $productIdManager = new ProductIdManager();
     foreach($items as $item)
     {
-      $productIdManager->addSyncId($item->getProperty('syncId'));
+      $productIdManager->add($item->getProperty('syncId'));
     }
 
     $partData = [];
     foreach($items as $item)
     {
-      $productId = $productIdManager->getIdBySyncId($item->getProperty('syncId'));
+      $productId = $productIdManager->getIdByFieldIndex($item->getProperty('syncId'));
       $partData[$productId][] = $item->getItems();
     }
 

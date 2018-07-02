@@ -17,7 +17,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       <div class="container">
         <?php $this->renderPartial('/_breadcrumbs');?>
         <div class="catalogue-page--caption-line">
-          <h1 class="catalogue-page--caption"><?php echo Yii::app()->meta->setHeader('Избранное')?></h1>
+          <div class="catalogue-page--caption"><h1 class="h1"><?php echo Yii::app()->meta->setHeader('Закладки')?></h1></div>
         </div>
       </div>
     </div>
@@ -39,7 +39,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       ?>
     <?php } else {?>
       <div class="text-center m35">
-        В избранном нет товаров
+        Вы пока не добавляли товаров в закладки
       </div>
     <?php }?>
   </div>

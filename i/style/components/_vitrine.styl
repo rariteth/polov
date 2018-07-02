@@ -101,6 +101,13 @@
     }
   }
 
+  .product--icons {
+    @extend .product-icons-prototype;
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+  }
+
   .product--params-container {
     box-sizing: border-box;
     width: 100%;
@@ -162,13 +169,14 @@
     box-shadow: 0 4px 20px rgba(#000, .25);
     font-size: 1.5rem;
     padding: 0 20px 0 40px;
+    white-space: nowrap;
     background-image: url(/i/cart-icon.svg);
     background-repeat: no-repeat;
     background-position: 15px 50%;
     background-size: 20px auto;
     position: absolute;
     bottom: 10px; left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
     z-index: 5;
     transition: all .25s ease;
 

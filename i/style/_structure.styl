@@ -164,7 +164,7 @@ body {
 }
 
 .header--right {
-  @media $not-mobile {
+  @media $not-landscape-mobile {
     @media $desktop {
       width: calc(50% - 75px - 5vw);
     }
@@ -205,6 +205,12 @@ body {
 
   @media $mobile {
     width: 45px; height: 44px;
+  }
+
+  @media $landscape-mobile {
+    @media $not-mobile {
+      margin-left: -30px;
+    }
   }
 }
 
@@ -280,6 +286,10 @@ body {
     &:before {
       display: none;
     }
+  }
+
+  @media $landscape-mobile {
+    display: none;
   }
 }
 
@@ -470,6 +480,13 @@ a.header--logout-link {
     border-radius: 50%;
     font-size: 0;
     padding: 0;
+  }
+
+  @media $landscape-mobile {
+    @media $not-mobile {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
   }
 
   @media $small-mobile {

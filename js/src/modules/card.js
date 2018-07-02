@@ -1,0 +1,46 @@
+import { IS_SMALL_MOBILE_WIDTH } from './helpers';
+
+(function() {
+
+  const $popup = $('#companion-popup');
+  const $items = $('.js-toggle-companion');
+
+  $items.click(function(e) {
+    e.preventDefault();
+
+    const $this = $(this);
+    let link = $this.attr('href');
+    let src = $this.data('image');
+    let article = $this.data('article');
+    let price = $this.data('price');
+
+    $('.js-companion-link').attr('href', link);
+    $('.js-companion-image').css('background-image', `url(${src})`);
+    $('.js-companion-article').text(article);
+    $('.js-companion-price').text(price.toLocaleString());
+
+    if ($this.hasClass('is-active')) {
+      $popup.stop(true, true).fadeOut();
+      $this.removeClass('is-active');
+    } else {
+      $popup.stop(true, true).fadeIn();
+      $items.removeClass('is-active');
+      $this.addClass('is-active');
+    }
+  });
+
+  $('.js-close-companion').click(function() {
+    $popup.stop(true, true).fadeOut();
+    $items.removeClass('is-active');
+  });
+
+})();
+
+
+if (IS_SMALL_MOBILE_WIDTH()) {
+  let $triggers = $('.product-card--delivery-caption, .product-card--payment-caption');
+  $triggers.click(function() {
+    $triggers.parent().removeClass('is-active');
+    $(this).parent().addClass('is-active');
+  });
+}

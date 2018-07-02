@@ -11,6 +11,7 @@ import './modules/filters';
 import './modules/catalogue';
 import './modules/alphabet-filter';
 import './modules/back-button';
+import './modules/card';
 import './modules/spoilers';
 import './modules/chat';
 import ClosableTeaser from './modules/widgets/closable-teaser';

@@ -41,7 +41,8 @@ class ErrorController extends FController
     }
 
     if( YII_DEBUG )
-      $this->render('errorDebug', $this->error);
+      $this->render('error404', $this->error);
+      // $this->render('errorDebug', $this->error);
     else
     {
       $methodName = 'error'.$this->errorCode;

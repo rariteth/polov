@@ -157,14 +157,16 @@
             <li><a href="/templates/basket_step_1/" data-description="">Корзина (шаг 1)</a></li>
             <li><a href="/templates/basket_step_2/" data-description="">Корзина (шаг 2)</a></li>
             <li><a href="/templates/basket_step_3/" data-description="">Корзина (шаг 3)</a></li>
+            <li><a href="<?php echo $this->createUrl('user/login');?>" data-description="">Вход в личный кабинет</a></li>
+            <li><a href="<?php echo $this->createUrl('user/registration');?>" data-description="">Регистрация</a></li>
             <li>
               <a href="/templates/order_history/" data-description="">История заказов</a>
               <ul>
               <li><a href="/templates/order_history_item/" data-description="">Заказ</a></li>
               </ul>
             </li>
+            <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
             <?php /*
-              <li><a href="<?php echo $this->createUrl('contact/index');?>" data-description="">Контакты</a></li>
               <li>
                 <a href="<?php echo $this->createUrl('news/section', array('section' => 'news'));?>" data-description="">Новости</a>
                 <ul>
@@ -195,7 +197,9 @@
           */ ?>
         </li>
         <li><a href="/templates/bookmarks/" data-description="">Закладки</a></li>
-      <?php // <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li> ?>
+        <li><a href="/templates/designers/" data-description="">Дизайнерам и архитекторам</a></li>
+        <li><a href="/templates/credit/" data-description="">Рассрочка</a></li>
+        <li><a href="/templates/email/" data-description="">Почтовое уведомление</a></li>
     </ul>
   </div>
   <div class="templates-navigation-header">Примечание:</div>

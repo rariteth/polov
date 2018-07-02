@@ -10,7 +10,7 @@
 
   <div class="popup--text">
     <p>Не проблема, договоримся!</p>
-    <p>Оставьте заявку, и мы предложим Вам скидку
+    <p>Оставьте заявку, и мы предложим Вам скидку</p>
   </div>
 
   <form class="form one-column-form found-cheaper-form" action="/" method="post">

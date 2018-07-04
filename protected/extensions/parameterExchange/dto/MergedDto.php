@@ -46,12 +46,10 @@ class MergedDto
    */
   public $color;
 
-
   /**
    * @var array
    */
   public $old_color;
-
 
   public $brand;
 
@@ -60,4 +58,6 @@ class MergedDto
   public $basis;
 
   public $coating;
+
+  public $type_wall;
 }

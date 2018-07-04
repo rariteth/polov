@@ -101,7 +101,7 @@ class ProductHandler implements IHandler
    */
   protected function createUpdateAction($currentProducts, $newProducts)
   {
-    $updateAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::DATA_TYPE);
+    $updateAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::class);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};
@@ -121,7 +121,7 @@ class ProductHandler implements IHandler
 
   protected function createInsertAction($currentProducts, $newProducts)
   {
-    $insertAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::DATA_TYPE);
+    $insertAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::class);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};
@@ -140,7 +140,7 @@ class ProductHandler implements IHandler
 
     foreach($this->productDataStorage->getNewData() as $dataType => $newDatum)
     {
-      $insertAction = new WriterAction(WriterAction::TYPE_INSERT, ProductDictionaryWriter::DATA_TYPE);
+      $insertAction = new WriterAction(WriterAction::TYPE_INSERT, ProductDictionaryWriter::class);
       foreach($newDatum as $item)
       {
         $insertAction->addItem($item);

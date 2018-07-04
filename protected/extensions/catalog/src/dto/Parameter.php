@@ -4,23 +4,27 @@
  */
 namespace argilla\catalog\dto;
 
-class ProductParameter
+class Parameter
 {
   /** @var  integer */
   public $id;
 
   public $productId;
 
+  public $parameterId;
+
+  public $variantId;
+
   /** @var  string | array */
   public $value;
 
   /**
-   * @var ProductParameterVariant
+   * @var ParameterVariant
    */
   public $variant;
 
   /**
-   * @var ProductParameterName
+   * @var ParameterName
    */
   public $parameterName;
 }

@@ -9,7 +9,7 @@ namespace argilla\ext\catalogExchange\writer\action;
 
 interface IWriteAction
 {
-  public function  __construct($actionType, $dataType);
+  public function  __construct($actionType, $writerClass);
 
   public function addItem($item);
 
@@ -19,5 +19,5 @@ interface IWriteAction
 
   public function getActionType();
 
-  public function getDataType();
+  public function getWriterClass();
 }

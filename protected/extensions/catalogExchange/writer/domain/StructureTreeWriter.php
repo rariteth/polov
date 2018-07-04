@@ -13,8 +13,6 @@ use argilla\ext\catalogExchange\writer\IWriter;
 
 class StructureTreeWriter implements IWriter
 {
-  const DATA_TYPE = 'structureTree';
-
   private $structureTreeRepository;
 
   public function __construct()

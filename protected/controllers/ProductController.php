@@ -227,7 +227,6 @@ class ProductController extends FController
     }
   }
 
-
   public function isFirstPage()
   {
     return (int)Yii::app()->request->getParam('page', 1) === 1;

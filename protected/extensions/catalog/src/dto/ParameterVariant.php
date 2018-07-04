@@ -7,26 +7,16 @@
  */
 namespace argilla\catalog\dto;
 
-class ProductParameterName
+class ParameterVariant
 {
-  CONST TYPE = 'text';
-
-  CONST CHECKBOX = 'text';
-
   public $id;
 
-  public $syncId;
-
-  public $parent;
-
-  public $visible;
+  public $parameterId;
 
   public $name;
 
-  public $type;
-
   /**
-   * @var ProductParameterVariant[]
+   * @var ParameterName
    */
-  public $variants = [];
+  public $parameterName;
 }

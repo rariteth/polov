@@ -15,8 +15,6 @@ use argilla\ext\reader\Bundle;
 
 class AssignmentWriter implements IWriter
 {
-  const DATA_TYPE = 'assignment';
-
   /**
    * @var AssignmentRepository
    */

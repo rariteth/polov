@@ -9,11 +9,6 @@ namespace argilla\ext\catalogExchange\writer;
 
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
-use argilla\ext\catalogExchange\writer\domain\AssignmentWriter;
-use argilla\ext\catalogExchange\writer\domain\ProductWriter;
-use argilla\ext\catalogExchange\writer\domain\StructureTreeWriter;
-use argilla\ext\catalogExchange\writer\domain\StructureWriter;
-use argilla\ext\catalogExchange\writer\domain\ProductDictionaryWriter;
 
 class WriterManager implements IWriterManager
 {
@@ -25,11 +20,6 @@ class WriterManager implements IWriterManager
   public function __construct()
   {
     $this->writers = [];
-    $this->writers[ProductWriter::DATA_TYPE] = new ProductWriter();
-    $this->writers[StructureWriter::DATA_TYPE] = new StructureWriter();
-    $this->writers[StructureTreeWriter::DATA_TYPE] = new StructureTreeWriter();
-    $this->writers[AssignmentWriter::DATA_TYPE] = new AssignmentWriter();
-    $this->writers[ProductDictionaryWriter::DATA_TYPE] = new ProductDictionaryWriter();
   }
 
   /**
@@ -45,10 +35,8 @@ class WriterManager implements IWriterManager
 
   protected function execute(IWriteAction $action)
   {
-    if( !isset($this->writers[$action->getDataType()]) )
+    if( !($writer = $this->getWriter($action->getWriterClass())) )
       return;
-
-    $writer = $this->writers[$action->getDataType()];
 
     if( $action->getActionType() == WriterAction::TYPE_UPDATE )
     {
@@ -58,5 +46,32 @@ class WriterManager implements IWriterManager
     {
       $writer->insert($action);
     }
+    else if( $action->getActionType() == WriterAction::TYPE_DELETE )
+    {
+      $writer->delete($action);
+    }
+  }
+
+  /**
+   * @param $writerClass
+   *
+   * @return IWriter|null
+   */
+  private function getWriter($writerClass)
+  {
+    if( !isset($this->writers[$writerClass]) )
+    {
+      try
+      {
+        $writer = new $writerClass;
+        $this->writers[$writerClass] = $writer;
+      }
+      catch(\Exception $exception)
+      {
+
+      }
+    }
+
+    return $this->writers[$writerClass];
   }
 }

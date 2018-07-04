@@ -42,7 +42,7 @@ class StructureHandler implements IHandler
 
     $actions = [];
 
-    $insertAssignmentAction = new WriterAction(WriterAction::TYPE_INSERT, AssignmentWriter::DATA_TYPE);
+    $insertAssignmentAction = new WriterAction(WriterAction::TYPE_INSERT, AssignmentWriter::class);
     foreach($items as $item)
     {
       $structure = $this->createStructure($item);
@@ -62,9 +62,9 @@ class StructureHandler implements IHandler
   private function sortActions(&$actions)
   {
     uasort($actions, function (IWriteAction $a, IWriteAction $b) {
-      if( $a->getDataType() == StructureWriter::DATA_TYPE && $b->getDataType() == StructureTreeWriter::DATA_TYPE )
+      if( $a->getWriterClass() == StructureWriter::class && $b->getWriterClass() == StructureTreeWriter::class )
         return -1;
-      else if( $b->getDataType() == StructureWriter::DATA_TYPE && $a->getDataType() == StructureTreeWriter::DATA_TYPE )
+      else if( $b->getWriterClass() == StructureWriter::class && $a->getWriterClass() == StructureTreeWriter::class )
         return 1;
 
       return 0;
@@ -74,7 +74,7 @@ class StructureHandler implements IHandler
   private function setStructureWriterActions(&$actions, $structure)
   {
     $onlyNewStructure = $this->storage->getNewStructure($structure);
-    $insertStructureAction = new WriterAction(WriterAction::TYPE_INSERT, StructureWriter::DATA_TYPE);
+    $insertStructureAction = new WriterAction(WriterAction::TYPE_INSERT, StructureWriter::class);
     foreach($onlyNewStructure as $element)
     {
       $insertStructureAction->addItem($element);
@@ -88,7 +88,7 @@ class StructureHandler implements IHandler
   {
     $newTree = $this->storage->getNewStructureTree($structure);
 
-    $insertTreeAction = new WriterAction(WriterAction::TYPE_INSERT, StructureTreeWriter::DATA_TYPE);
+    $insertTreeAction = new WriterAction(WriterAction::TYPE_INSERT, StructureTreeWriter::class);
     foreach($newTree as $element)
     {
       $insertTreeAction->addItem($element);

@@ -5,13 +5,11 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\catalog\dto;
+namespace argilla\ext\parameterExchange\exception;
 
-class ProductParameterVariant
+use \Exception;
+
+class ChangeParameterNameTypeException extends Exception
 {
-  public $id;
 
-  public $parameterId;
-
-  public $name;
 }

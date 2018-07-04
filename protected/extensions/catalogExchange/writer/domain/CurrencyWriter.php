@@ -14,8 +14,6 @@ use argilla\ext\catalogExchange\writer\IWriter;
 
 class CurrencyWriter implements IWriter
 {
-  const DATA_TYPE = 'currency';
-
   private $repository;
 
   public function __construct()

@@ -13,8 +13,6 @@ use argilla\ext\catalogExchange\repository\StructureRepository;
 
 class StructureWriter implements IWriter
 {
-  const DATA_TYPE = 'structure';
-
   private $structureRepository;
 
   public function __construct()

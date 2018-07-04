@@ -13,8 +13,6 @@ use argilla\ext\catalogExchange\writer\IWriter;
 
 class ProductDictionaryWriter implements IWriter
 {
-  const DATA_TYPE = 'productDictionary';
-
   private $repository;
 
   public function __construct()

@@ -238,4 +238,15 @@ class DaoParameter extends AbstractDao
   {
     return $this->insertData(static::PARAMETER_ASSIGNMENT_TABLE, $data);
   }
+
+  /**
+   * @param int $chunk
+   * @param string $mode
+   *
+   * @return ManyRecordInserter
+   */
+  public function createParameterInsertor($chunk = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
+  {
+    return new ManyRecordInserter(self::PARAMETER_TABLE, $chunk, $mode);
+  }
 }

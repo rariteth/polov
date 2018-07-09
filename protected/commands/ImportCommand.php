@@ -88,6 +88,37 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importFrom1C()
   {
+    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
+    {
+      $clearTable = new ClearTable($this->logger);
+      $clearTable->clear = true;
+      $clearTable->clearTables = array(
+        '{{product}}',
+        '{{product_assignment}}',
+        '{{product_param}}',
+        '{{product_param_variant}}',
+        '{{product_tree_assignment}}',
+        '{{product_year}}',
+        '{{product_region}}',
+        '{{product_district}}',
+        '{{product_type}}',
+        '{{product_country}}',
+        '{{product_category}}',
+        '{{product_collection}}',
+        '{{product_partition}}',
+        '{{product_section}}',
+        '{{product_param_name}}',
+        //'{{product_offer_param}}',
+        //'{{product_offer}}',
+        '{{association}}',
+        '{{product_common_association}}',
+        //'{{product_img}}',
+        '{{product_size_dictionary}}',
+        '{{product_unit}}',
+      );
+      $clearTable->clear();
+    }
+
     $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
     $catalogExchange->run();
 /*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
@@ -132,13 +163,14 @@ class ImportCommand extends AbstractImportCommand
         '{{product_param_variant}}',
         '{{product_tree_assignment}}',
         '{{product_year}}',
-        '{{product_country}}',
         '{{product_region}}',
         '{{product_district}}',
         '{{product_type}}',
+        '{{product_country}}',
         '{{product_category}}',
+        '{{product_collection}}',
         '{{product_section}}',
-        //'{{product_collection}}',
+
         '{{product_param_name}}',
         //'{{product_offer_param}}',
         //'{{product_offer}}',

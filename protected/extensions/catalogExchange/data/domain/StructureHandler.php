@@ -100,7 +100,7 @@ class StructureHandler implements IHandler
 
   private function createAssignmentBungle($structure, $item)
   {
-    $syncId = $this->validator->clear($item[7]);
+    $syncId = $this->validator->clear($item[8]);
 
     $bundle = new Bundle();
     $bundle->setPropertyValue('syncId', $syncId);
@@ -116,7 +116,8 @@ class StructureHandler implements IHandler
     $structure = $this->storage->getStructure([
       'country' => $this->validator->clear($countryName),
       'category' => $this->validator->clear($categoryName),
-      'collection' => $this->validator->clear($collectionName)
+      'collection' => $this->validator->clear($collectionName),
+      'partition' => !empty($item[1]) ? $this->validator->clear($item[1]) : 'Обои'
     ]);
 
     $structure['collection']->sync_id = $item[0];

@@ -9,7 +9,6 @@
 namespace argilla\ext\catalogExchange\data\domain;
 
 use argilla\catalog\dto\Currency;
-use argilla\catalog\dto\Dictionary;
 use argilla\catalog\dto\Product;
 use argilla\catalog\dto\RapportUnit;
 use argilla\catalog\dto\Unit;
@@ -20,7 +19,6 @@ use argilla\ext\catalogExchange\data\UrlMap;
 use argilla\ext\catalogExchange\repository\CurrencyRepository;
 use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
 use argilla\ext\catalogExchange\repository\ProductRepository;
-use argilla\ext\catalogExchange\repository\UnitRepository;
 use argilla\ext\catalogExchange\writer\action\IWriteAction;
 use argilla\ext\catalogExchange\writer\action\WriterAction;
 use argilla\ext\catalogExchange\writer\domain\ProductWriter;
@@ -171,22 +169,22 @@ class ProductHandler implements IHandler
   private function createDTO($item)
   {
     $product = new Product();
-    $product->syncId = $this->validator->clear($item[7]);
-    $product->name = $this->validator->clear($item[3]);
-    $product->price = $this->validator->price($item[4]);
-    $product->visible = $this->validator->int($item[5]);
+    $product->syncId = $this->validator->clear($item[8]);
+    $product->name = $this->validator->clear($item[4]);
+    $product->price = $this->validator->price($item[5]);
+    $product->visible = $this->validator->int($item[6]);
     $product->url = $this->urlMap->generateUrlByName($product->name);
-    $product->length = $this->validator->float($item[2]);
-    $product->width = $this->validator->float($item[8]);
-    $product->rapport = $this->validator->float($item[9]);
+    $product->length = $this->validator->float($item[3]);
+    $product->width = $this->validator->float($item[9]);
+    $product->rapport = $this->validator->float($item[10]);
     $product->articul = $product->name;
 
-    $this->fillDictionary($product, 'unit', Unit::class, $this->validator->clear($item[6]));
-    $this->fillDictionary($product, 'widthUnit', SizeDictionary::class, $this->validator->clear($item[10]));
-    $this->fillDictionary($product, 'rapportUnit', SizeDictionary::class, $this->validator->clear($item[12]));
-    $this->fillDictionary($product, 'lengthUnit', SizeDictionary::class, $this->validator->clear($item[11]));
+    $this->fillDictionary($product, 'unit', Unit::class, $this->validator->clear($item[7]));
+    $this->fillDictionary($product, 'widthUnit', SizeDictionary::class, $this->validator->clear($item[11]));
+    $this->fillDictionary($product, 'rapportUnit', SizeDictionary::class, $this->validator->clear($item[13]));
+    $this->fillDictionary($product, 'lengthUnit', SizeDictionary::class, $this->validator->clear($item[12]));
 
-    $currency = $this->validator->clear($item[1]);
+    $currency = $this->validator->clear($item[2]);
     if( empty($currency) )
       $currency = 'Руб';
     $this->fillDictionary($product, 'currencyId', Currency::class, $currency);

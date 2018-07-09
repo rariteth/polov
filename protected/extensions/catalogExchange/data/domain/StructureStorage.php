@@ -34,15 +34,11 @@ class StructureStorage
       'country',
       'collection',
       'partition',
-      'type',
-      'section'
     ];
 
     $this->mapTree = [
       'category' => 'country',
       'collection' => 'category',
-      'section' => 'partition',
-      'type' => 'section'
     ];
 
     $this->fillStorage();
@@ -186,6 +182,17 @@ class StructureStorage
       $data[$element] = $structureRepository->getStructureAll($element);
       $this->urlMaps[$element] = new UrlMap();
       $this->urlMaps[$element]->buildUrlMap($data[$element]);
+    }
+
+    foreach($this->map as $element)
+    {
+      if( isset($this->mapTree[$element]) )
+        continue;
+
+      foreach($data[$element] as $structure)
+      {
+        $this->getNewStructure([$element => $structure]);
+      }
     }
 
     $tree = [];

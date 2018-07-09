@@ -23,6 +23,11 @@ class ParameterWriterActionFactory
    */
   private $storage;
 
+  /**
+   * @var ParameterName[]
+   */
+  private $usedParameterNameList = [];
+
   public function __construct(ParameterStorage $storage)
   {
     $this->storage = $storage;
@@ -37,11 +42,18 @@ class ParameterWriterActionFactory
   public function createParameterWriterActions($item)
   {
     $productId = $item->merged->oboima_id;
-
     $currentParameter = $this->getCurrentParameterData($productId);
     $newParameterData = $this->createNewParameterData($item, $productId);
 
     return $this->createActions($currentParameter, $newParameterData);
+  }
+
+  /**
+   * @return ParameterName[]
+   */
+  public function getUsedParameterNameList()
+  {
+    return $this->usedParameterNameList;
   }
 
   /**
@@ -52,89 +64,6 @@ class ParameterWriterActionFactory
    * @throws ChangeParameterNameTypeException
    */
   private function createNewParameterData($item, $productId)
-  {
-    return $this->getParameterList($item, $productId);
-  }
-
-  private function getCurrentParameterData($productId)
-  {
-    return $this->storage->getParametersByProductId($productId);
-  }
-
-  /**
-   * @param $currentParameter
-   * @param $newParameterData
-   *
-   * @return IWriteAction[]
-   */
-  private function createActions($currentParameter, $newParameterData)
-  {
-    $actions = [];
-
-    if( empty($currentParameter) ) // Только новые парметры
-    {
-      $actions[] = $this->createInsertWriterAction($newParameterData);
-    }
-    else if( !$this->compareParameters($currentParameter, $newParameterData) ) // Если что-то изменилось
-    {
-      $actions[] = $this->createDeleteWriterAction($currentParameter);
-      $actions[] = $this->createInsertWriterAction($newParameterData);
-    }
-
-    return $actions;
-  }
-
-  /**
-   * @param $newParameterData
-   *
-   * @return IWriteAction
-   */
-  private function createInsertWriterAction($newParameterData)
-  {
-    $writerAction = new WriterAction(WriterAction::TYPE_INSERT, ParameterWriter::class);
-    foreach($newParameterData as $parameter)
-    {
-      $writerAction->addItem($parameter);
-    }
-
-    return $writerAction;
-  }
-
-  /**
-   * @param $newParameterData
-   *
-   * @return IWriteAction
-   */
-  private function createDeleteWriterAction($newParameterData)
-  {
-    $writerAction = new WriterAction(WriterAction::TYPE_DELETE, ParameterWriter::class);
-    foreach($newParameterData as $parameter)
-    {
-      $writerAction->addItem($parameter);
-    }
-
-    return $writerAction;
-  }
-
-  private function compareParameters($currentParameter, $newParameterData)
-  {
-    $currentParameterList = new ParameterList();
-    $currentParameterList->setList($currentParameter);
-
-    $newParameterList = new ParameterList();
-    $newParameterList->setList($newParameterData);
-
-    return $currentParameterList->createHash() == $newParameterList->createHash();
-  }
-
-  /**
-   * @param JsonDto $item
-   * @param $productId
-   *
-   * @return array
-   * @throws ChangeParameterNameTypeException
-   */
-  private function getParameterList($item, $productId)
   {
     $parameterList = [];
 
@@ -155,29 +84,84 @@ class ParameterWriterActionFactory
       $this->createParameter($value, $syncId, $productId, $parameterList);
     }
 
-/*
-    if( isset($item->merged->room) )
-      $this->createParameter($item->merged->room, 'room', $productId, $parameterList);
-
-    if( isset($item->merged->picture) )
-      $this->createParameter($item->merged->picture, 'picture', $productId, $parameterList);
-
-    if( isset($item->merged->vid) )
-      $this->createParameter($item->merged->vid, 'vid', $productId, $parameterList);
-
-    if( isset($item->merged->color) )
-      $this->createParameter($item->merged->color, 'color', $productId, $parameterList);
-
-    if( isset($item->merged->old_color) )
-      $this->createParameter($item->merged->old_color, 'old_color', $productId, $parameterList);
-
-    if( isset($item->merged->basis) )
-      $this->createParameter($item->merged->basis, 'basis', $productId, $parameterList);
-
-    if( isset($item->merged->coating) )
-      $this->createParameter($item->merged->coating, 'coating', $productId, $parameterList);*/
-
     return $parameterList;
+  }
+
+  private function getCurrentParameterData($productId)
+  {
+    return $this->storage->getParametersByProductId($productId);
+  }
+
+  /**
+   * @param Parameter[] $currentParameters
+   * @param Parameter[] $newParameters
+   *
+   * @return IWriteAction[]
+   */
+  private function createActions($currentParameters, $newParameters)
+  {
+    $actions = [];
+
+    if( empty($currentParameters) ) // Только новые парметры
+    {
+      $actions[] = $this->createInsertWriterAction($newParameters);
+    }
+    else if( !$this->compareParameters($currentParameters, $newParameters) ) // Если что-то изменилось
+    {
+      $actions[] = $this->createDeleteWriterAction($currentParameters);
+      $actions[] = $this->createInsertWriterAction($newParameters);
+    }
+
+    return $actions;
+  }
+
+  /**
+   * @param Parameter[] $parameters
+   *
+   * @return IWriteAction
+   */
+  private function createInsertWriterAction($parameters)
+  {
+    $writerAction = new WriterAction(WriterAction::TYPE_INSERT, ParameterWriter::class);
+    foreach($parameters as $parameter)
+    {
+      $writerAction->addItem($parameter);
+      $this->setUsedParameter($parameter);
+    }
+
+    return $writerAction;
+  }
+
+  private function setUsedParameter(Parameter $parameter)
+  {
+    $this->usedParameterNameList[$parameter->parameterName->syncId] = $parameter->parameterName;
+  }
+
+  /**
+   * @param Parameter[] $parameters
+   *
+   * @return IWriteAction
+   */
+  private function createDeleteWriterAction($parameters)
+  {
+    $writerAction = new WriterAction(WriterAction::TYPE_DELETE, ParameterWriter::class);
+    foreach($parameters as $parameter)
+    {
+      $writerAction->addItem($parameter);
+    }
+
+    return $writerAction;
+  }
+
+  private function compareParameters($currentParameter, $newParameterData)
+  {
+    $currentParameterList = new ParameterList();
+    $currentParameterList->setList($currentParameter);
+
+    $newParameterList = new ParameterList();
+    $newParameterList->setList($newParameterData);
+
+    return $currentParameterList->createHash() == $newParameterList->createHash();
   }
 
   /**

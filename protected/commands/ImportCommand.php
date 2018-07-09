@@ -28,7 +28,7 @@ Yii::import('frontend.share.components.dao.*');
 
 class ImportCommand extends AbstractImportCommand
 {
-  public $loggingEnvironmentsByError = true;
+  public $loggingEnvironmentsByError = false;
 
   public function actionIndex($t)
   {

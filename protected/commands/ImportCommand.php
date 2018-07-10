@@ -185,7 +185,6 @@ class ImportCommand extends AbstractImportCommand
     $import->run();
   }
 
-
   protected function importCommonAssociation()
   {
     Yii::import('frontend.extensions.argillaImport.importCommonAssociation.*');

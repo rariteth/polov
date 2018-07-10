@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
+Yii::import('frontend.share.components.ManyRecordInserter');
 /**
  * Class DaoParameter
  */
@@ -237,5 +238,16 @@ class DaoParameter extends AbstractDao
   public function insertParameterAssignment($data)
   {
     return $this->insertData(static::PARAMETER_ASSIGNMENT_TABLE, $data);
+  }
+
+  /**
+   * @param int $chunk
+   * @param string $mode
+   *
+   * @return ManyRecordInserter
+   */
+  public function createParameterInsertor($chunk = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
+  {
+    return new ManyRecordInserter(self::PARAMETER_TABLE, $chunk, $mode);
   }
 }

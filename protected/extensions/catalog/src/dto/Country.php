@@ -4,14 +4,7 @@
  */
 namespace argilla\catalog\dto;
 
-class Country
+class Country extends Structure
 {
-  /** @var  int */
-  public $id;
 
-  /** @var  string */
-  public $name;
-
-  /** @var  string */
-  public $url;
 }

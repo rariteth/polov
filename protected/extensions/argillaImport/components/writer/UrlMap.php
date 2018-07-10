@@ -11,9 +11,12 @@ class UrlMap
 
   public function buildUrlMap($data)
   {
-    foreach($data as $product)
+    foreach($data as $datum)
     {
-      $this->addUrl($product['url']);
+      if( is_array($datum) )
+        $this->addUrl($datum['url']);
+      else
+        $this->addUrl($datum->url);
     }
   }
 

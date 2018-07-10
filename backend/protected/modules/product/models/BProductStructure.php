@@ -79,7 +79,7 @@ abstract class BProductStructure extends BActiveRecord
   {
     $labels = parent::attributeLabels();
 
-    $structureLabels = $this->getProductModule()->getStructureLabels();
+    $structureLabels = $this->getProductModule()->getStructureParentLabels();
     $labels['parentId'] = Arr::get($structureLabels, self::getRelationName(get_class($this)), '[Не определено]');
 
     return $labels;

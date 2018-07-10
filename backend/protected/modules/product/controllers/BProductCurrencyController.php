@@ -14,5 +14,5 @@ class BProductCurrencyController extends BController
 
   public $modelClass = 'BProductCurrency';
 
-  public $enabled = false;
+  public $enabled = true;
 }

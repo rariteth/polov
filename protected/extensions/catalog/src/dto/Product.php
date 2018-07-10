@@ -38,32 +38,29 @@ class Product
   /** @var  string */
   public $content;
 
-  /** @var  string */
-  public $noticeBrand;
+  /** @var  int */
+  public $currencyId;
 
-  /** @var  Section */
-  public $section;
+  /** @var  int */
+  public $unit;
 
-  /** @var  Type */
-  public $type;
+  /** @var  float */
+  public $width;
 
-  /** @var  Category */
-  public $category;
+  /** @var  int */
+  public $widthUnit;
 
-  /** @var  Year */
-  public $year;
+  /** @var  float */
+  public $rapport;
 
-  /** @var  Country */
-  public $country;
+  /** @var  int */
+  public $rapportUnit;
 
-  /** @var  Volume */
-  public $volume;
+  /** @var  float */
+  public $length;
 
-  /** @var  null | ProductParameter[] */
-  public $parameters;
-
-  public function getVolumeEn()
-  {
-    return isset($this->volume, $this->volume->name) ? strtr($this->volume->name, ['л' => 'l', 'мл' => 'ml']) : null;
-  }
+  /**
+   * @var  int
+   */
+  public $lengthUnit;
 }

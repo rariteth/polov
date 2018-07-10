@@ -28,7 +28,7 @@ Yii::import('frontend.share.components.dao.*');
 
 class ImportCommand extends AbstractImportCommand
 {
-  public $loggingEnvironmentsByError = true;
+  public $loggingEnvironmentsByError = false;
 
   public function actionIndex($t)
   {
@@ -50,10 +50,15 @@ class ImportCommand extends AbstractImportCommand
               $this->importNews();
               break;*/
 
-      /*      case 'catalog':
-              $this->importFrom1C();
-              //$this->importFromTempTables();
-              break;*/
+      case 'catalog':
+        $this->importFrom1C();
+        //$this->importFromTempTables();
+        break;
+
+      case 'params':
+        $this->importParameters();
+        //$this->importFromTempTables();
+        break;
 
       case 'simple':
         $this->simpleImport();
@@ -83,7 +88,40 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importFrom1C()
   {
-    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+    if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
+    {
+      $clearTable = new ClearTable($this->logger);
+      $clearTable->clear = true;
+      $clearTable->clearTables = array(
+        '{{product}}',
+        '{{product_assignment}}',
+        '{{product_param}}',
+        '{{product_param_variant}}',
+        '{{product_tree_assignment}}',
+        '{{product_year}}',
+        '{{product_region}}',
+        '{{product_district}}',
+        '{{product_type}}',
+        '{{product_country}}',
+        '{{product_category}}',
+        '{{product_collection}}',
+        '{{product_partition}}',
+        '{{product_section}}',
+        '{{product_param_name}}',
+        //'{{product_offer_param}}',
+        //'{{product_offer}}',
+        '{{association}}',
+        '{{product_common_association}}',
+        //'{{product_img}}',
+        '{{product_size_dictionary}}',
+        '{{product_unit}}',
+      );
+      $clearTable->clear();
+    }
+
+    $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
+    $catalogExchange->run();
+/*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
     try
     {
@@ -97,7 +135,13 @@ class ImportCommand extends AbstractImportCommand
     {
       $this->transaction->rollbackTransaction();
       $this->logger->error('Откат транзакции');
-    }
+    }*/
+  }
+
+  protected function importParameters()
+  {
+    $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
+    $parameterExchange->run();
   }
 
   /*  protected function importFromTempTables()
@@ -119,13 +163,14 @@ class ImportCommand extends AbstractImportCommand
         '{{product_param_variant}}',
         '{{product_tree_assignment}}',
         '{{product_year}}',
-        '{{product_country}}',
         '{{product_region}}',
         '{{product_district}}',
         '{{product_type}}',
+        '{{product_country}}',
         '{{product_category}}',
+        '{{product_collection}}',
         '{{product_section}}',
-        //'{{product_collection}}',
+
         '{{product_param_name}}',
         //'{{product_offer_param}}',
         //'{{product_offer}}',
@@ -139,7 +184,6 @@ class ImportCommand extends AbstractImportCommand
     $import = new ImportManager(new ImportFromCsv($this->logger));
     $import->run();
   }
-
 
   protected function importCommonAssociation()
   {

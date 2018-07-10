@@ -4,7 +4,9 @@
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",
         "codemix/YiiElasticSearch": "^1.0",
-        "wsdltophp/wssecurity": "^1.0"
+        "wsdltophp/wssecurity": "^1.0",
+        "samdark/hydrator": "^1.0",
+        "nicmart/tree": "^0.2.7"
     },
     "autoload": {
         "psr-4": {
@@ -21,7 +23,15 @@
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
             "argilla\\ext\\location\\": "protected/extensions/location/",
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
-            "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/"
+            "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/",
+            "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
+            "argilla\\ext\\csv\\":  "protected/extensions/csv/",
+            "argilla\\ext\\buffer\\":  "protected/extensions/buffer/",
+            "argilla\\ext\\reader\\":  "protected/extensions/reader/",
+            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^6"
     }
 }

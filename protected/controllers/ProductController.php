@@ -43,6 +43,9 @@ class ProductController extends FController
     ));
   }
 
+  /**
+   * @throws CException
+   */
   public function actionCategories()
   {
     $this->breadcrumbs = array('Бренды');
@@ -61,11 +64,15 @@ class ProductController extends FController
     ));
   }
 
+  /**
+   * @param $category
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
   public function actionCategory($category)
   {
-    /**
-     * @var ProductCategory $modelCategory
-     */
+    /** @var ProductCategory $modelCategory */
     $modelCategory = ProductCategory::model()->findByUrl($category);
 
     $this->breadcrumbs = array(
@@ -79,6 +86,12 @@ class ProductController extends FController
     $this->renderPage([$modelCategory], $criteria, [], $filter);
   }
 
+  /**
+   * @param $partition
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
   public function actionPartition($partition)
   {
     /**
@@ -94,89 +107,18 @@ class ProductController extends FController
       array('product/partition', 'partition' => $partitionModel->url),
     );
 
-    $productList = ProductListFactory::getInstance()->createPartitionDataProvider(11, $partitionModel->id);
-
-    $banners = Banner::model()->getByCurrentUrlAll('partition_rotator');
-
-    $this->render('partition', [
-      'banners' => $banners,
-      'partition' => $partitionModel,
-      'dataProvider' => $productList->getDataProvider()
-    ]);
-  }
-
-  public function actionSection($section)
-  {
-    /**
-     * @var ProductSection $sectionModel
-     */
-    $sectionModel = ProductSection::model()->findByUrl($section);
-
-    $this->breadcrumbs = [
-      $sectionModel->partition->name =>  ['product/partition', 'partition' => $sectionModel->partition->url],
-      $sectionModel->name
-    ];
-
-    $this->activeUrl = array(
-      array('product/section', 'section' => $sectionModel->url),
-    );
 
     $criteria = new CDbCriteria();
-    $criteria->compare('a.section_id', $sectionModel->id);
-    $this->renderPage([$sectionModel], $criteria);
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $this->renderPage([$partitionModel], $criteria);
   }
 
-  public function actionType($type)
-  {
-    /**
-     * @var ProductType $typeModel
-     */
-    $typeModel = ProductType::model()->findByUrl($type);
-
-    $this->breadcrumbs = array(
-      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
-      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
-      $typeModel->name
-    );
-
-    $this->activeUrl = array(
-      array('product/type', 'type' => $typeModel->url),
-    );
-
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.type_id', $typeModel->id);
-
-    $this->renderPage(array($typeModel, $typeModel->section), $criteria);
-  }
-
-  public function actionTypeCategory($type, $category)
-  {
-    /**
-     * @var ProductType $typeModel
-     * @var ProductCategory $categoryModel
-     */
-    $typeModel = ProductType::model()->findByUrl($type);
-    $categoryModel = ProductCategory::model()->findByUrl($category);
-
-    $this->breadcrumbs = array(
-      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
-      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
-      $typeModel->name => array('product/type', 'type' => $typeModel->url),
-      $categoryModel->name,
-    );
-
-    $this->activeUrl = array(
-      array('product/type', 'type' => $typeModel->url),
-    );
-
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.type_id', $typeModel->id);
-    $criteria->compare('a.category_id', $categoryModel->id);
-
-    $filter = Yii::app()->filter->createByGroups(['category']);
-    $this->renderPage(array($typeModel, $typeModel->section, $categoryModel), $criteria, [], $filter);
-  }
-
+  /**
+   * @param $url
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
   public function actionTag($url)
   {
     Yii::import('backend.modules.tag.models.Tag');
@@ -196,6 +138,12 @@ class ProductController extends FController
     $this->renderPage([$model], $criteria, [], $filter);
   }
 
+  /**
+   * @param $url
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
   public function actionOne($url)
   {
     /**
@@ -244,9 +192,7 @@ class ProductController extends FController
 
   public function getShowCase($sectionId)
   {
-    /**
-     * @var ProductGroup[] $groups
-     */
+    // /** @var ProductGroup[] $groups */
     $groups = ProductGroup::model()->getGroupsByPartitionSection($sectionId);
     $showcase = new Showcase(new CDbCriteria(array('limit' => 10)));
 

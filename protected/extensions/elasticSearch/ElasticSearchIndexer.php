@@ -10,13 +10,13 @@ namespace argilla\elasticSearch;
 use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
+use argilla\ext\buffer\Buffer;
 use Yii, Exception, CDbCriteria;
-use Arr, ProcessManager, Buffer, DaoFacet, Utils;
+use Arr, ProcessManager,  DaoFacet, Utils;
 
 Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
 Yii::import('frontend.share.components.ProcessManager');
-Yii::import('frontend.extensions.argillaImport.components.base.buffer.Buffer');
 
 class ElasticSearchIndexer
 {
@@ -30,8 +30,6 @@ class ElasticSearchIndexer
   protected $type = 'products';
 
   private $chunkSize;
-
-  private $indexPrefix = 'facet_';
 
   /*
    * @var ProcessManager
@@ -70,19 +68,19 @@ class ElasticSearchIndexer
 
   protected function reindex()
   {
-    $this->pm = new ProcessManager('ESIndexer'.Utils::toCamelCase($this->alias));
+    $this->pm = new ProcessManager('ESIndexer'.Utils::toCamelCase($this->getAlias()));
 
     try
     {
-      $newIndex = $this->indexPrefix.time();
+      $newIndex = $this->getIndexPrefix().time();
 
-      if( $this->client->mappingExists($this->alias) )
+      if( $this->client->mappingExists($this->getAlias()) )
       {
-        $data = $this->client->getIndexByAlias($this->alias);
+        $data = $this->client->getIndexByAlias($this->getAlias());
         $oldIndex = key($data);
         $this->createMapping($newIndex);
         $this->index([], $newIndex);
-        $this->checkoutAlias($oldIndex, $newIndex, $this->alias);
+        $this->checkoutAlias($oldIndex, $newIndex, $this->getAlias());
         $this->deleteIndex($oldIndex);
       }
       else
@@ -105,7 +103,7 @@ class ElasticSearchIndexer
   {
     $this->createMapping($index);
     $this->index([], $index);
-    $this->setAlias($index, $this->alias);
+    $this->setAlias($index, $this->getAlias());
   }
 
   protected function createMapping($index)
@@ -192,5 +190,17 @@ class ElasticSearchIndexer
       ['remove' => ['index' => $indexOld, 'alias' => $alias]],
       ['add' => ['index' => $indexNew, 'alias' => $alias]],
     ]);
+  }
+
+  protected function getAlias()
+  {
+    return $this->getIndexPrefix().$this->alias;
+  }
+
+  protected function getIndexPrefix()
+  {
+    $projectName = \GlobalConfig::instance()->getProjectName();
+
+    return $projectName.'_';
   }
 }

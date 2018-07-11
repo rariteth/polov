@@ -16,14 +16,12 @@ Yii::import('frontend.share.helper.Utils');
 
 class ElasticSearchSimilarProduct
 {
-  public $index = 'similar';
-
   private $usedFields;
 
   public function getSimilarForProduct(Product $product, $similarId)
   {
     $elastic = new ElasticSearchProduct();
-    $elastic->index = $this->index;
+    $elastic->index = 'similar';
 
     $query = [];
     $query['bool']['must_not'][] = ['term' => ['_id' => $product->id]];

@@ -70,12 +70,7 @@ $config['commandMap'] = [
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
-  'burnOffScore' => ['class' => 'frontend.modules.score.commands.BurnScoreCommand'],
-  'mailTemplate' => ['class' => 'frontend.extensions.mailTemplateGenerator.commands.GenerateTemplateCommand'],
   'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand'],
-  'refreshSetInfo' => ['class' => 'argilla\\ext\\set\\RefreshSetInfoCommand'],
-  'checkEurowineProduct' => ['class' => 'frontend.extensions.eurowine.CheckEurowineProduct'],
-  'updateBottleCount' => ['class' => 'frontend.extensions.eurowine.UpdateBottleCountInBoxCommand']
 ];
 
 return $config;

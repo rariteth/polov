@@ -30,7 +30,7 @@
 
   <?php
   $this->widget('ProcessWidget', [
-    'processName' => 'ESIndexerFacet',
+    'processName' => 'ESIndexer'.ucfirst(GlobalConfig::instance()->getProjectName()).'Facet',
     'dependedBlockCssClass' => 'button-block',
     'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
   ]);

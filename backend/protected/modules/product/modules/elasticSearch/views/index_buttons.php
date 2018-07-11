@@ -29,7 +29,7 @@
 
   <?php
   $this->widget('ProcessWidget', [
-    'processName' => 'ESIndexerSearch',
+    'processName' => 'ESIndexer'.ucfirst(GlobalConfig::instance()->getProjectName()).'Search',
     'dependedBlockCssClass' => 'button-block',
     'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
   ]);

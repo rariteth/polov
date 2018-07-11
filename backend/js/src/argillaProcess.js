@@ -84,7 +84,9 @@
           if( !data.hasOwnProperty(process) )
             continue;
 
-          self._changeValue($('[data-process='+ process + ']'), data[process])
+          var selector = '[data-process='+ process.replace(/\./g, '\\.') + ']';
+
+          self._changeValue($(selector), data[process])
         }
       }, 'json');
     },

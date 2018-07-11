@@ -202,8 +202,8 @@ return array_merge_recursive(array(
 
     'filter' => [
       'class' => 'argilla\\filter\\FilterComponent',
-      'counterType' => 'facet',
-      'type' => 'session'
+      'counterType' => 'elastic',
+      'type' => 'url'
     ]
   ),
 

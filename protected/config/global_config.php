@@ -109,6 +109,12 @@ class GlobalConfig
     return self::$instance = new self;
   }
 
+  public function getProjectName()
+  {
+    $frontend = require($this->frontendConfigPath.'/frontend.php');
+    return strtolower(Arr::get($frontend, 'name'));
+  }
+
   protected function setPsrAutoloader()
   {
     if(!file_exists($this->rootPath . '/vendor/autoload.php'))

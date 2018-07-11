@@ -18,7 +18,7 @@ use DaoFacet, Arr, CDbCriteria, CHtml;
 
 class ElasticSearchProduct
 {
-  public $index = 'facet';
+  private $index = 'facet';
 
   private $type = 'products';
 
@@ -50,7 +50,7 @@ class ElasticSearchProduct
     $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
     $this->termBuilder->setFilterTypeList($filterTypeList);
 
-    $search = new Search($this->index, $this->type);
+    $search = new Search($this->getIndex(), $this->type);
     $search->size = $size;
     $search->from = $offset;
     $search->stored_fields = [];
@@ -70,7 +70,7 @@ class ElasticSearchProduct
 
   public function getSimilar($query)
   {
-    $search = new Search($this->index, $this->type);
+    $search = new Search($this->getIndex(), $this->type);
     $search->size = 30;
     $search->stored_fields = [];
     $search->query = $query;
@@ -126,9 +126,14 @@ class ElasticSearchProduct
     return $this->doSearch($searchQuery, $offset, $size);
   }
 
+  public function setIndex($index)
+  {
+    $this->index = $index;
+  }
+  
   protected function doSearch($searchQuery, $offset = 0, $size = 100)
   {
-    $search = new Search($this->index, $this->type);
+    $search = new Search($this->getIndex(), $this->type);
     $search->size = $size;
     $search->from = $offset;
     //$search->stored_fields = [];
@@ -139,7 +144,6 @@ class ElasticSearchProduct
 
     return $productIdList;
   }
-
 
   protected function setQuery($search, $criteria)
   {
@@ -343,5 +347,15 @@ class ElasticSearchProduct
       $sort[][trim($key)] = strtolower(trim($value));
     }
     $search->sort = $sort;
+  }
+
+  protected function getIndex()
+  {
+    return $this->getIndexPrefix().$this->index;
+  }
+
+  protected function getIndexPrefix()
+  {
+    return Yii::app()->name.'_';
   }
 }

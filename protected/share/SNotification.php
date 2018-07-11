@@ -242,8 +242,6 @@ class SNotification extends CActiveRecord
     if( !empty(Yii::app()->params['project']) )
       return Yii::app()->params['project'];
 
-    $frontend = require(GlobalConfig::instance()->frontendConfigPath.'/frontend.php');
-
-    return strtolower(Arr::get($frontend, 'name'));
+    return GlobalConfig::instance()->getProjectName();
   }
 }

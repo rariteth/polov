@@ -16,6 +16,12 @@ class MenuElement implements ArrayAccess
 
   private $itemsList;
 
+  protected $visible = true;
+
+  protected $active = false;
+
+  private $_label;
+
   public function __construct(IMenuItem $item)
   {
     $this->item = $item;
@@ -24,22 +30,28 @@ class MenuElement implements ArrayAccess
 
   public function offsetExists($offset)
   {
-    return true;
+    if( property_exists($this, $offset) )
+      return true;
+    else if( method_exists($this, 'get'.ucfirst($offset)) )
+      return true;
+
+    return false;
   }
 
   public function offsetGet($offset)
   {
-    switch($offset)
+    if( property_exists($this, $offset) )
+      return $this->{$offset};
+    else if( method_exists($this, 'get'.ucfirst($offset)) )
+      return $this->{'get'.ucfirst($offset)}();
+    else
     {
-      case 'label';
-        return $this->getLabel();
-      break;
-      case 'url':
-        return $this->getUrl(false);
-      break;
-      case 'items':
-        return $this->items()->getList();
-      break;
+      switch($offset)
+      {
+        case 'items':
+          return $this->items()->getList();
+          break;
+      }
     }
 
     throw new RuntimeException('Не допустимый индекс '.$offset);
@@ -47,12 +59,17 @@ class MenuElement implements ArrayAccess
 
   public function offsetSet($offset, $value)
   {
-    throw new RuntimeException('Объект закрыт для редактирования');
+    if( property_exists($this, $offset) )
+      return $this->{$offset} = $value;
+    else if( method_exists($this, 'set'.ucfirst($offset)) )
+      return $this->{'set'.ucfirst($offset)}($value);
+
+    throw new RuntimeException('Объект '.$offset.' закрыт для редактирования');
   }
 
   public function offsetUnset($offset)
   {
-    throw new RuntimeException('Объект закрыт для редактирования');
+    throw new RuntimeException('Объект '.$offset.' закрыт для удаления');
   }
 
   /**
@@ -65,10 +82,19 @@ class MenuElement implements ArrayAccess
 
   public function getLabel()
   {
-    return $this->item->getName();
+    if( is_null($this->_label) )
+      return $this->item->getName();
+
+    return $this->_label;
   }
 
-  public function getUrl($normalize = true)
+
+  public function setLabel($label)
+  {
+    return $this->_label = $label;
+  }
+
+  public function getUrl($normalize = false)
   {
     $url = $this->item->getMenuUrl();
 

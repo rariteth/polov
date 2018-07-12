@@ -153,7 +153,7 @@ class ProductController extends FController
 
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
-      $productModel->section->name => ['product/section', 'section' => $productModel->section->url],
+      //$productModel->section->name => ['product/section', 'section' => $productModel->section->url],
     ];
 
     if( isset($productModel->type) )

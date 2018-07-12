@@ -40,7 +40,7 @@ class ProductParametersBehavior extends CModelBehavior
       if( !is_null($groupCriteria) )
         $productParamNames->setGroupCriteria($groupCriteria);
 
-      if( empty($this->owner->parent) )
+      if( empty($this->owner->parent) && !empty($this->owner->section) )
         $productParamNames->addAssignmentCondition(array('section_id' => $this->owner->section->id));
 
       if( $criteria === null )

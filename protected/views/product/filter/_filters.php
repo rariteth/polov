@@ -7,17 +7,11 @@
 ?>
 <?php if( isset($filter) ) { ?>
 
-  <?php /*
-  <button class="mobile-filters-link js-show-mobile-filter"></button>
-  */ ?>
-
-  <aside class="filter">
-    <button class="mobile-filters-close js-hide-mobile-filter"></button>
-    <div class="filter--scroll js-filter-scroll">
+  <aside class="left-aside left-aside_filter-aside" id="filter-aside">
+    <button class="filter-aside-close not-desktop js-close-mobile-filter"></button>
       <?php $form = $filter->ui()->form()?>
 
-      <?php echo $form->begin() ?>
-      <?php $form->submitThroughHistory()?>
+      <?php echo $form->begin(null, null, null, 'product_list',  ['class' => 'filter']) ?>
 
       <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
 
@@ -35,7 +29,6 @@
 
       <?php echo $form->end()?>
 
-    </div>
   </aside>
 
 <?php }?>

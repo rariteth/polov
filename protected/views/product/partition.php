@@ -45,7 +45,7 @@
       'id' => 'product_list',
       'template' => $this->renderPartial('/product/_partition_list_template', $_data_, true),
       'htmlOptions' => ['class' => 'vitrine'],
-      'containerTag' => null,
+      'pagerContainerTag' => null,
       'itemsTagName' => null,
       'emptyText' => '',
       'dataProvider' => $dataProvider,

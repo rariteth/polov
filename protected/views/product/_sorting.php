@@ -4,28 +4,30 @@
  * @var FActiveRecord $model
  */
 ?>
-<div class="item">
-  <div class="item--label">Выводить</div>
-  <?php $this->widget('FListViewPageSize', array(
-    'template' => '{input}',
-  )); ?>
+
+<div class="catalogue-page--sorting">
+  <button class="mobile-filter-link not-desktop js-show-mobile-filter"></button>
+  <span class="select-container">
+      <?php $this->widget('FListViewPageSize', array(
+        'template' => '{input}',
+      )); ?>
+    </span>
+  <span class="select-container">
+    <?php $this->widget('FListViewSorting', array(
+      'containerClass' => null,
+      'dropDownContainerClass' => null,
+      'listOfDropDowns' => [[
+        'template' => '{input}',
+        'items' => [
+          'default' => 'Порядок. Не важно',
+          'price_up' => Yii::t('app', 'Сначала дешевые'),
+          'price_down' => Yii::t('app', 'Сначала дорогие'),
+        ],
+      ]]
+    )); ?>
+    </span>
 </div>
 
-<div class="item">
-  <?php $this->widget('FListViewSorting', array(
-    'containerClass' => null,
-    'dropDownContainerClass' => null,
-    'listOfDropDowns' => [[
-      'template' => '{input}',
-      'items' => [
-        'default' => 'Порядок. Не важно',
-        'popular_up' => Yii::t('app', 'Сначала популярные'),
-        'price_up' => Yii::t('app', 'Сначала дешевые'),
-        'price_down' => Yii::t('app', 'Сначала дорогие'),
-      ],
-    ]]
-  )); ?>
-</div>
 
 <?php /*
 <div class="catalogue-sorting--item">

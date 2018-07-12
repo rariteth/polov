@@ -13,7 +13,7 @@ use CHtml, Arr, Yii;
 
 class FilterElementUi
 {
-  private $tag = 'div';
+  private $tag = 'fieldset';
 
   private $element;
 

@@ -356,6 +356,6 @@ class ElasticSearchProduct
 
   protected function getIndexPrefix()
   {
-    return Yii::app()->name.'_';
+    return \Yii::app()->name.'_';
   }
 }

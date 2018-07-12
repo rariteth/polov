@@ -5,23 +5,26 @@
  * @var integer $counter
  */
 ?>
-<?php echo $element->ui()->begin('filter--group', $counter > 1 ? 1 : 0);?>
 
-  <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
-    <div class="filter--group-name"><?php echo $element->label?></div>
-    <i class="filter--group-arrow"></i>
+<?php echo $element->ui()->begin('filter--group', $counter > 1 ? 1 : 0);?>
+    <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
+    <?php echo $element->label?>
+    <div class="filter--group-toggler"></div>
   </div>
   <div class="filter--group-body">
-    <?php foreach($element->getItems() as $item) { ?>
-      <div class="filter--checkbox">
-        <?php
-        if( $item->isSelected() )
-          $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox checked'], '');
-        else
-          $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox'], '');
-        ?>
-      </div>
-    <?php } ?>
+    <div class="filter--links-group">
+      <?php foreach($element->getItems() as $item) { ?>
+        <div class="item">
+         <div class="filter--checkbox">
+          <?php
+          if( $item->isSelected() )
+            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox checked'], '');
+          else
+            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox'], '');
+          ?>
+        </div>
+      <?php } ?>
+    </div>
   </div>
 
 <?php echo $element->ui()->end();?>

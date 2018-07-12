@@ -204,7 +204,9 @@ return array_merge_recursive(array(
       'class' => 'argilla\\filter\\FilterComponent',
       'counterType' => 'elastic',
       'type' => 'url'
-    ]
+    ],
+
+    'request' => ['class' => 'frontend.components.filter.FilterHttpRequest'],
   ),
 
   'controllerMap' => array(

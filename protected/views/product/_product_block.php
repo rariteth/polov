@@ -7,6 +7,48 @@
 
 <div class="product">
   <div class="product--name">
+    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>
+  </div>
+  <div class="product--image js-gallery">
+    <?php if( $image = $data->getImage() ) { ?>
+      <a href="<?php echo $data->getUrl()?>">
+        <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getName());?>">
+      </a>
+    <?php }?>
+    <div class="product--params-container">
+      <div class="product--size">0,7x10,05 м</div>
+      <div class="product--params">Бумажные, Канада</div>
+    </div>
+    <div class="product--icons">
+      <i class="icon icon_leader"></i>
+      <i class="icon icon_new"></i>
+    </div>
+    <a class="product--zoom-link js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"><span class="counter">20</span></a>
+    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
+    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
+    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
+    <a data-id="5" data-type="product" data-price="17000" data-btn-index="product-5" class="product--buy-btn to-basket" data-do-not-add="0" data-go-collection="1" data-not-added-text="Купить" data-added-text="В корзину" href="#">Купить</a>
+  </div>
+
+  <div class="product--footer">
+    <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+      <div class="product--discount">28%</div>
+    <?php } ?>
+    <div class="product--price-group">
+      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+        <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), '')?></div>
+      <?php }?>
+      <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
+    </div>
+
+    <?php  echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
+  </div>
+</div>
+
+<?php /*
+
+<div class="product">
+  <div class="product--name">
     <a href="<?php echo $data->getUrl()?>">
       <?php echo $data->getName();?>
     </a>
@@ -65,7 +107,7 @@
     <?php } ?>
   </div>
   */ ?>
-
+<?php /*
   <div class="product--footer">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
       <div class="product--discount">28%</div>
@@ -80,3 +122,4 @@
     <?php  echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
   </div>
 </div>
+*/?>

@@ -109,7 +109,11 @@
               <div class="product-card--buttons-group">
                 <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
                 <div class="text-center">
-                  <a class="product-card--fast-order-link js-overlay" href="#fast-order-popup">Купить в 1 клик</a>
+                  <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', ['class' => 'product-card--fast-order-link'], [
+                      'name' => $model->getName(),
+                      'url' => $model->getUrl(),
+                      'img' => $model->image->pre
+                  ])?>
                 </div>
               </div>
             <?php } else {?>

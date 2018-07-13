@@ -5,71 +5,65 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\core\property\IProperty;
+
 Yii::import('frontend.models.menu.facade.MenuElementList');
 
-class MenuElement implements ArrayAccess
+class MenuElement extends AbstractMenuElement implements IMenuElement,  IProperty
 {
-  /**
-   * @var MenuItem
-   */
-  protected $item;
-
-  private $itemsList;
-
   protected $visible = true;
 
   protected $active = false;
 
-  private $_label;
+  protected $url;
 
-  public function __construct(IMenuItem $item)
+  protected $label;
+
+  protected $position;
+
+  protected $items = [];
+
+  /**
+   * @var MenuElementList
+   */
+  protected $itemsList;
+
+  /**
+   * @param IMenuItem $item
+   */
+  public static function createByMenuItem(IMenuItem $item)
   {
-    $this->item = $item;
-    $this->itemsList = new MenuElementList($item);
+    $instance = new static();
+
+    $instance->setLabel($item->getName());
+    $instance->setUrl($item->getMenuUrl());
+    $instance->createItemsList($item);
+    $instance->setPropertyValue('sysname', $item->getSysname());
+
+    if( method_exists($item, 'getCssClass'))
+      $instance->setPropertyValue('css', $item->getCssClass());
+
+    return $instance;
   }
 
-  public function offsetExists($offset)
+  /**
+   * @param $array
+   *
+   * @return MenuElement
+   */
+  public static function createFromArray($array)
   {
-    if( property_exists($this, $offset) )
-      return true;
-    else if( method_exists($this, 'get'.ucfirst($offset)) )
-      return true;
+    $instance = new static();
+    $instance->setLabel($array['label']);
 
-    return false;
-  }
+    if( isset($array['url']) )
+      $instance->setUrl($array['url']);
 
-  public function offsetGet($offset)
-  {
-    if( property_exists($this, $offset) )
-      return $this->{$offset};
-    else if( method_exists($this, 'get'.ucfirst($offset)) )
-      return $this->{'get'.ucfirst($offset)}();
-    else
-    {
-      switch($offset)
-      {
-        case 'items':
-          return $this->items()->getList();
-          break;
-      }
-    }
+    if( isset($array['position']) )
+      $instance->setPosition($array['position']);
 
-    throw new RuntimeException('Не допустимый индекс '.$offset);
-  }
-
-  public function offsetSet($offset, $value)
-  {
-    if( property_exists($this, $offset) )
-      return $this->{$offset} = $value;
-    else if( method_exists($this, 'set'.ucfirst($offset)) )
-      return $this->{'set'.ucfirst($offset)}($value);
-
-    throw new RuntimeException('Объект '.$offset.' закрыт для редактирования');
-  }
-
-  public function offsetUnset($offset)
-  {
-    throw new RuntimeException('Объект '.$offset.' закрыт для удаления');
+    return $instance;
   }
 
   /**
@@ -82,35 +76,77 @@ class MenuElement implements ArrayAccess
 
   public function getLabel()
   {
-    if( is_null($this->_label) )
-      return $this->item->getName();
 
-    return $this->_label;
+    return $this->label;
   }
-
 
   public function setLabel($label)
   {
-    return $this->_label = $label;
+    return $this->label = $label;
   }
 
-  public function getUrl($normalize = false)
+  public function getUrl()
   {
-    $url = $this->item->getMenuUrl();
+    return $this->url;
+  }
 
-    return $normalize ? CHtml::normalizeUrl($url) : $url;
+  public function getNormalUrl()
+  {
+    return CHtml::normalizeUrl($this->getUrl());
+  }
+
+  public function setUrl($url)
+  {
+    $this->url = $url;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getPosition()
+  {
+    return $this->position;
+  }
+
+  /**
+   * @param mixed $position
+   */
+  public function setPosition($position)
+  {
+    $this->position = $position;
+  }
+
+  /**
+   * @return array
+   */
+  public function getItems()
+  {
+    if( !is_null($this->itemsList) )
+      return $this->itemsList->getList();
+
+    return $this->items;
+  }
+
+  /**
+   * @param array $items
+   */
+  public function setItems($items)
+  {
+    $this->items = $items;
+  }
+
+  public function createItemsList($item)
+  {
+    $this->itemsList = new MenuElementList($item);
   }
 
   public function getCssClass()
   {
-    if( $this->item instanceof MenuItem)
-      return $this->item->getCssClass();
-
-    return '';
+    return $this->getProperty('css');
   }
 
   public function getSysname()
   {
-    return $this->item->getSysname();
+    return $this->getProperty('sysname');
   }
 }

@@ -34,7 +34,7 @@ class ProductUpdater extends AbstractLogClass
    */
   protected $assignmentWriter;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     parent::__construct($logger);
     $this->init();

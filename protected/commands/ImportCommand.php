@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
-Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
+Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
 
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
@@ -251,9 +251,9 @@ class ImportCommand extends AbstractImportCommand
   protected function importOrders()
   {
     Yii::import('frontend.extensions.importFrom1C.OrderImport');
-    Yii::import('frontend.share.components.FileLogManager');
+    Yii::import('frontend.share.components.LogService');
     $import = new OrderImport();
-    $import->logger = new FileLogManager('import_orders_log.log');
+    $import->logger = new LogService('import_orders_log.log');
     $import->run();
   }
 

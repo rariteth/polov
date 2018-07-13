@@ -32,6 +32,4 @@ interface IMenuItem
    * @return string
    */
   public function getSysname();
-
-  //public function getPosition();
 }

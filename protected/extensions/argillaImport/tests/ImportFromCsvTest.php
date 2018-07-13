@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
-Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
+Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
 
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
@@ -67,7 +67,7 @@ class ImportFromCsvTest extends CDbTestCase
   protected $structureRelation;
 
   /**
-   * @var DummyConsoleFileLogger
+   * @var DummyConsoleLogger
    */
   protected $logger;
 
@@ -85,7 +85,7 @@ class ImportFromCsvTest extends CDbTestCase
     $this->daoParameter = new DaoParameter();
     $this->daoAssignment = new DaoAssignment();
 
-    $this->logger = new DummyConsoleFileLogger('test.log');
+    $this->logger = new DummyConsoleLogger('test.log');
 
     $this->importConfig = new TestCsvImportConfig($this->logger);
 

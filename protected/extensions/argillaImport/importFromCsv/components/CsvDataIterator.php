@@ -10,7 +10,7 @@ Yii::import('frontend.extensions.argillaImport.components.base.CsvStreamIterator
 class CsvDataIterator extends CsvStreamIterator
 {
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 

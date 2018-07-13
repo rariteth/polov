@@ -36,7 +36,7 @@ class UrlMenu extends SActiveRecord
 
     foreach($this->items as $item)
     {
-      $menu[] = new MenuElement($item);
+      $menu[] = MenuElement::createByMenuItem($item);
     }
 
     return $menu;

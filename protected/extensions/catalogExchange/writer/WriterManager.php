@@ -17,9 +17,17 @@ class WriterManager implements IWriterManager
    */
   private $writers;
 
+  /**
+   * @var \LogService
+   */
+  private $logger;
+
   public function __construct()
   {
     $this->writers = [];
+
+    \Yii::import('frontend.components.LogService');
+    $this->logger = new \LogService('writer.log');
   }
 
   /**
@@ -29,7 +37,14 @@ class WriterManager implements IWriterManager
   {
     foreach($actions as $action)
     {
-      $this->execute($action);
+      try
+      {
+        $this->execute($action);
+      }
+      catch(\Exception $exception)
+      {
+        $this->logger->error($exception->getMessage());
+      }
     }
   }
 

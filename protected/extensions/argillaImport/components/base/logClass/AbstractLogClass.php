@@ -11,7 +11,7 @@ class AbstractLogClass implements InterfaceLogClass
 {
   protected $logger;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     $this->logger = $logger;
   }

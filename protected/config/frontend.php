@@ -38,6 +38,7 @@ return array_merge_recursive(array(
     'frontend.models.news.*',
     'frontend.models.contact.*',
     'frontend.models.menu.*',
+    'frontend.models.menu.facade.*',
     'frontend.models.product.*',
     'frontend.models.product.*',
     'frontend.models.product.behaviors.*',

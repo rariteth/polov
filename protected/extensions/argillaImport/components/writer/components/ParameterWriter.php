@@ -19,7 +19,7 @@ class ParameterWriter extends AbstractLogClass
    */
   protected $assignment;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     parent::__construct($logger);
 

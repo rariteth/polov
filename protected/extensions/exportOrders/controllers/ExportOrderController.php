@@ -13,7 +13,7 @@
  */
 Yii::import('frontend.extensions.exportOrders.ExportOrderManager');
 Yii::import('frontend.extensions.exportOrders.components.*');
-Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.share.components.LogService');
 Yii::import('frontend.extensions.importFrom1C.OrderImport');
 Yii::import('frontend.share.components.*');
 /**
@@ -22,7 +22,7 @@ Yii::import('frontend.share.components.*');
 class ExportOrderController extends FController
 {
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -39,7 +39,7 @@ class ExportOrderController extends FController
 
   public function actionIndex()
   {
-    $this->logger = new FileLogManager('export_orders.log', true, false);
+    $this->logger = new LogService('export_orders.log', true, false);
     $this->logger->showLog = false;
 
     try

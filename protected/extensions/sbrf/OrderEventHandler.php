@@ -10,8 +10,8 @@ namespace argilla\ext\sbrf;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
 
-use Yii, FileLogManager, EventManager;
-Yii::import('frontend.share.components.FileLogManager');
+use Yii, LogService, EventManager;
+Yii::import('frontend.share.components.LogService');
 
 class OrderEventHandler extends AbstractListener
 {

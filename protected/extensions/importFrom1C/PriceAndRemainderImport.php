@@ -16,7 +16,7 @@ Yii::import('frontend.extensions.argillaImport.importFromFromTempTable.config.*'
 class PriceAndRemainderImport extends CComponent
 {
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   public $logger;
 

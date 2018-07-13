@@ -17,7 +17,7 @@ class AssignmentWriter extends AbstractLogClass
    */
   protected $assignmentTreeWriter;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     parent::__construct($logger);
     $this->init();

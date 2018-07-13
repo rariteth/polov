@@ -42,7 +42,7 @@ class TempTableDataIterator extends AbstractSqlIterator
   protected $warehouses;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -61,7 +61,7 @@ class TempTableDataIterator extends AbstractSqlIterator
     return $dataContainer;
   }
 
-  public function setLogger(FileLogManager $logger)
+  public function setLogger(LogService $logger)
   {
     $this->logger = $logger;
   }

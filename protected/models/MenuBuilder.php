@@ -13,7 +13,9 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getPartitionSectionTypeMenu();
+    //$menu = $this->getPartitionSectionTypeMenu();
+
+    $menu = [];
 
     foreach($menu as $key => $item)
     {
@@ -48,9 +50,9 @@ class MenuBuilder extends BaseMenuBuilder
   }
 
   /**
-   * @return array
+   * @return IMenuElement[]
    */
-  public function getPartitionSectionTypeMenu()
+  public function getPartitionMenu()
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
@@ -64,16 +66,6 @@ class MenuBuilder extends BaseMenuBuilder
       if( !empty($item['partition_id']) && !isset($menu[$item['partition_id']]) )
       {
         $menu[$item['partition_id']] = $this->buildPartitionItem($item);
-      }
-
-      if( !empty($item['section_id']) && !isset($menu[$item['partition_id']]['items'][$item['section_id']]) )
-      {
-        $menu[$item['partition_id']]['items'][$item['section_id']] = $this->buildSectionItem($item);
-      }
-
-      if( !empty($item['type_id']) && !isset($menu[$item['partition_id']]['items'][$item['section_id']]['items'][$item['type_id']]) )
-      {
-        $menu[$item['partition_id']]['items'][$item['section_id']]['items'][$item['type_id']] = $this->buildTypeItem($item);
       }
     }
 
@@ -155,14 +147,18 @@ class MenuBuilder extends BaseMenuBuilder
     return $menu;
   }
 
+  /**
+   * @param $item
+   *
+   * @return IMenuElement
+   */
   private function buildPartitionItem($item)
   {
-    return array(
+    return MenuElement::createFromArray([
       'label' => $item['partition_name'],
       'position' => $item['partition_position'],
-      'url' => array('product/partition', 'partition' => $item['partition_url']),
-      'items' => array(),
-    );
+      'url' => ['product/partition', 'partition' => $item['partition_url']]
+    ]);
   }
 
   private function buildSectionItem($item)

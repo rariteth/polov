@@ -36,7 +36,9 @@ class MenuElementList
   {
     if( is_null($this->itemsList) )
     {
-      $this->itemsList = $this->item->getChildren();
+      $this->itemsList = array_map($this->item->getChildren(), function (IMenuItem $item) {
+        return MenuElement::createByMenuItem($item);
+      });
     }
 
     return $this->itemsList;

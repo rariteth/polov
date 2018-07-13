@@ -133,9 +133,10 @@ class Menu extends FActiveRecord implements IMenuItem
     return $this->sysname;
   }
 
+
   protected function buildItem(MenuItem $item)
   {
-    return new MenuElement($item);
+    return MenuElement::createByMenuItem($item);
   }
 
   protected function loadModels()

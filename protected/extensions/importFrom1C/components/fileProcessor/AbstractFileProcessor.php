@@ -18,7 +18,7 @@ abstract class AbstractFileProcessor
   protected $reader;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -30,7 +30,7 @@ abstract class AbstractFileProcessor
   /**
    * AbstractFileProcessor constructor.
    *
-   * @param FileLogManager $logger
+   * @param LogService $logger
    */
   public function __construct($logger)
   {

@@ -10,7 +10,7 @@ interface FileProcessCreatorInterface
   /**
    * FileProcessCreatorInterface constructor.
    *
-   * @param FileLogManager $logger
+   * @param LogService $logger
    */
   public function __construct($logger);
 

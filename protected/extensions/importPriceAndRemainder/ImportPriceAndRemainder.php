@@ -16,7 +16,7 @@ class ImportPriceAndRemainder
   public $updateOnlyChanged = true;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -25,7 +25,7 @@ class ImportPriceAndRemainder
    */
   protected $daoProduct;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     $this->logger = $logger;
 

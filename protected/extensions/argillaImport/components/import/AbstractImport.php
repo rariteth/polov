@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.extensions.argillaImport.components.import.ImportInterface');
 Yii::import('frontend.extensions.argillaImport.components.base.logClass.InterfaceLogClass');
-Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.share.components.LogService');
 
 abstract class AbstractImport implements ImportInterface, InterfaceLogClass
 {
@@ -27,7 +27,7 @@ abstract class AbstractImport implements ImportInterface, InterfaceLogClass
   protected $reader;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -36,7 +36,7 @@ abstract class AbstractImport implements ImportInterface, InterfaceLogClass
    */
   protected $config;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     $this->logger = $logger;
   }

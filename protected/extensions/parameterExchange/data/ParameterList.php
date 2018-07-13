@@ -12,9 +12,9 @@ use argilla\catalog\dto\Parameter;
 
 class ParameterList
 {
-  private $parameterList;
+  private $parameterList = [];
 
-  private $parameterListByProduct;
+  private $parameterListByProduct = [];
 
   public function add(Parameter $parameter)
   {

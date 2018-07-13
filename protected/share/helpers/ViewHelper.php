@@ -62,9 +62,10 @@ class ViewHelper
    * @param array $attributeOptions атрибуты для построения эламента массива из объектов
    * @param array $menuOptions опции виджета FMenu
    *
-   * @return array
+   * @return void Пример использования:
    * Пример использования:
    * ViewHelper::menu($part, array('label' => 'name', 'url' => 'url'), array('itemTemplate' => '{menu} ({linkCount})'))
+   * @throws Exception
    */
   public static function menu($elements, $attributeOptions = array(), $menuOptions = array())
   {

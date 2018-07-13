@@ -26,7 +26,7 @@ abstract class AbstractImportConfig extends AbstractLogClass implements Interfac
   }
 
   /**
-   * @return FileLogManager
+   * @return LogService
    */
   public final function getLogger()
   {

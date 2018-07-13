@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.extensions.argillaImport.ImportManager');
-Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
+Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
 
 Yii::import('frontend.extensions.argillaImport.importFromCsv.*');
 Yii::import('frontend.extensions.argillaImport.importFromCsv.config.*');
@@ -39,7 +39,7 @@ class ImportImageFromCsvTest extends CDbTestCase
   );
 
   /**
-   * @var DummyConsoleFileLogger
+   * @var DummyConsoleLogger
    */
   protected $logger;
 
@@ -77,7 +77,7 @@ class ImportImageFromCsvTest extends CDbTestCase
     CFileHelper::createDirectory($this->testOutDir);
     CFileHelper::copyDirectory($currentDir.'/files/images', $this->testSourceDir);
 
-    $this->logger = new DummyConsoleFileLogger('test.log');
+    $this->logger = new DummyConsoleLogger('test.log');
 
     $this->daoImage = new DaoProductImage();
 

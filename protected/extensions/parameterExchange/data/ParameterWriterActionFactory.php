@@ -57,7 +57,7 @@ class ParameterWriterActionFactory
   }
 
   /**
-   * @param $item
+   * @param JsonDto $item
    * @param $productId
    *
    * @return array

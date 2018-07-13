@@ -13,7 +13,7 @@ class WriterReport extends AbstractLogClass
 
   protected $deleteRecords = 0;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     parent::__construct($logger);
   }

@@ -7,7 +7,7 @@
  */
 Yii::import('frontend.extensions.argillaImport.ImportManager');
 Yii::import('frontend.extensions.importFrom1C.components.TemporaryDbManager');
-Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleFileLogger');
+Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
 
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.*');
 Yii::import('frontend.extensions.argillaImport.importFromTempTable.config.*');
@@ -78,7 +78,7 @@ class ImportFromTempTableTest extends CDbTestCase
   protected $structureRelation;
 
   /**
-   * @var DummyConsoleFileLogger
+   * @var DummyConsoleLogger
    */
   protected $logger;
 
@@ -100,7 +100,7 @@ class ImportFromTempTableTest extends CDbTestCase
     $this->daoParameter = new DaoParameter();
     $this->daoAssignment = new DaoAssignment();
 
-    $this->logger = new DummyConsoleFileLogger('test.log');
+    $this->logger = new DummyConsoleLogger('test.log');
 
     $importConfig = new TempTableImportConfig($this->logger);
     $mock = $this->getMock('ImportFromTempTable', ['createConfig'], [$this->logger]);

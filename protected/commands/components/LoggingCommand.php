@@ -9,7 +9,7 @@
 error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
 
 Yii::import('frontend.share.helpers.Utils');
-Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.share.components.LogService');
 
 class LoggingCommand extends AbstractConsoleCommand
 {
@@ -20,7 +20,7 @@ class LoggingCommand extends AbstractConsoleCommand
   public $loggingEnvironmentsByError = false;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -33,7 +33,7 @@ class LoggingCommand extends AbstractConsoleCommand
 
     if( !Yii::app()->params['mainConsoleLogger'] )
     {
-      Yii::app()->params->add('mainConsoleLogger', new FileLogManager($this->logFileName, true, $this->loggingEnvironmentsByError));
+      Yii::app()->params->add('mainConsoleLogger', new LogService($this->logFileName, true, $this->loggingEnvironmentsByError));
       Yii::app()->params['mainConsoleLogger']->log("pid = ".getmypid());
 
       if( $this->useDummyLogSystemLog )

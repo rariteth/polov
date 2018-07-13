@@ -12,7 +12,7 @@ abstract class AbstractCackleExport
   protected $delayInSeconds;
 
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 
@@ -23,7 +23,7 @@ abstract class AbstractCackleExport
    */
   protected $api;
 
-  public function __construct(FileLogManager $logger, $delayInSeconds = 6)
+  public function __construct(LogService $logger, $delayInSeconds = 6)
   {
     $this->api = new CackleApi3();
     $this->logger = $logger;

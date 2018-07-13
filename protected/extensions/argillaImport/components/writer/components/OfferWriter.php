@@ -22,7 +22,7 @@ class OfferWriter extends AbstractLogClass
    */
   protected $config;
 
-  public function __construct(FileLogManager $logger)
+  public function __construct(LogService $logger)
   {
     parent::__construct($logger);
     $this->init();

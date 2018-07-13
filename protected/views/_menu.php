@@ -5,6 +5,7 @@
 ?>
 <nav class="main-menu only-desktop js-menu">
   <div class="wrapper">
+    <?php ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
     <ul>
       <li class="has-dropdown">
         <a href="">Каталог обоев</a>
@@ -117,9 +118,3 @@
     </ul>
   </div>
 </nav>
-
-<div class="header--line header--line_2">
-  <nav class="header--menu js-menu js-header-menu">
-    <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], ['submenuHtmlOptions' => ['class' => 'dropdown dropdown_first-level']])?>
-  </nav>
-</div>

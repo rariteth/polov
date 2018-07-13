@@ -13,7 +13,7 @@ Yii::import('frontend.extensions.argillaImport.ImportManager');
 class CatalogImport
 {
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   public $logger;
 

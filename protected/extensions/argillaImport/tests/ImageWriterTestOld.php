@@ -30,7 +30,7 @@ class ImageWriterTest extends CDbTestCase
 
   public function setUp()
   {
-    $imageWriter = new ImageWriter(new DummyConsoleFileLogger('test'), 'f/product/testSrc', 'f/product/testOutput');
+    $imageWriter = new ImageWriter(new DummyConsoleLogger('test'), 'f/product/testSrc', 'f/product/testOutput');
     $imageWriter->previews = array(
       'origin' => array(4500, 4500),
       'big' => array(600, 460),

@@ -16,7 +16,7 @@
       </div>
       <div class="r-main">
         <div class="m15 bb">Каталог</div>
-        <?php $this->widget('FMenu', array('items' => $this->getMenuBuilder()->getPartitionSectionTypeMenu()))?>
+        <?php //$this->widget('FMenu', array('items' => $this->getMenuBuilder()->getPartitionSectionTypeMenu()))?>
       </div>
     </div>
 

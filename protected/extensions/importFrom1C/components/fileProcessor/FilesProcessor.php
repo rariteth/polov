@@ -27,7 +27,7 @@ class FilesProcessor extends CComponent
   public $backupPath;
 
   /**
-   * @var FileLogManager $logger
+   * @var LogService $logger
    */
   protected $logger;
 
@@ -39,7 +39,7 @@ class FilesProcessor extends CComponent
   /**
    * FilesProcessor constructor.
    *
-   * @param FileLogManager $logger
+   * @param LogService $logger
    *
    * @throws RequiredPropertiesException
    */

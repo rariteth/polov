@@ -13,7 +13,7 @@ Yii::import('frontend.share.helpers.Arr');
 class OrderDataReader extends AbstractDataReader
 {
   /**
-   * @var FileLogManager
+   * @var LogService
    */
   protected $logger;
 

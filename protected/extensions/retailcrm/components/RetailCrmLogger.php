@@ -7,11 +7,11 @@
  */
 namespace argilla\ext\retailCrm\components;
 
-use Yii, FileLogManager;
+use Yii, LogService;
 
-Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.share.components.LogService');
 
-class RetailCrmLogger extends FileLogManager
+class RetailCrmLogger extends LogService
 {
   public $debug = false;
 

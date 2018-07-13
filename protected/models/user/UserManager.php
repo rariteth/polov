@@ -7,7 +7,7 @@
  */
 use argilla\order\interfaces\IBuyer;
 
-Yii::import('frontend.share.components.FileLogManager');
+Yii::import('frontend.share.components.LogService');
 Yii::import('frontend.models.user.User');
 Yii::import('frontend.models.user.PasswordManager');
 Yii::import('frontend.models.user.NotificationManager');
@@ -39,7 +39,7 @@ class UserManager
    */
   public function getUserIdForBuyer(IBuyer $buyer)
   {
-    $logger = new FileLogManager('autoregistration.log');
+    $logger = new LogService('autoregistration.log');
     $logger->showLog = false;
 
     try

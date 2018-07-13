@@ -12,7 +12,7 @@ class FileProcessCreator implements FileProcessCreatorInterface
   /**
    * FileProcessCreator constructor.
    *
-   * @param FileLogManager $logger
+   * @param LogService $logger
    */
   public function __construct($logger)
   {

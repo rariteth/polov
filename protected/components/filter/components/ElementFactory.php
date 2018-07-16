@@ -182,6 +182,7 @@ class ElementFactory
         $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
         break;
 
+      case 'checkbox':
       case 'radio':
         if( $elementData['field_type'] == 'parameter' )
           $element = new FilterElementUrlParameter();

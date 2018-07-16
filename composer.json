@@ -28,7 +28,8 @@
             "argilla\\ext\\csv\\":  "protected/extensions/csv/",
             "argilla\\ext\\buffer\\":  "protected/extensions/buffer/",
             "argilla\\ext\\reader\\":  "protected/extensions/reader/",
-            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/"
+            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
+            "argilla\\core\\":  "protected/components/core"
         }
     },
     "require-dev": {

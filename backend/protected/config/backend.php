@@ -4,11 +4,9 @@
  */
 $globalConfig = GlobalConfig::instance();
 
-defined('YII_DEBUG') or define('YII_DEBUG', true);
-defined('YII_TRACE_LEVEL') or define('YII_TRACE_LEVEL', 3);
-defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', true);
+$share  = require __DIR__ . '/../../../protected/config/share.php';
 
-return array_merge_recursive(array(
+$config = [
   'name' => 'backend',
   'basePath' => $globalConfig->backendPath,
   'controllerPath' => $globalConfig->backendPath.'/controllers',
@@ -16,14 +14,14 @@ return array_merge_recursive(array(
   'runtimePath' => $globalConfig->backendPath.'/runtime',
   'defaultController' => 'base',
 
-  'aliases' => array(
+  'aliases' => [
     'backend' => $globalConfig->backendPath,
     'frontend' => $globalConfig->frontendPath,
     'upload' => 'frontend.extensions.upload',
     'bootstrap' => 'frontend.extensions.bootstrap',
-  ),
+  ],
 
-  'import' => array(
+  'import' => [
     'backend.models.*',
     'backend.models.behaviors.*',
     'backend.components.*',
@@ -49,61 +47,61 @@ return array_merge_recursive(array(
     'ext.upload.grid.*',
     'ext.upload.*',
     'ext.onflyedit.*',
-  ),
+  ],
 
-  'modules' => array(
-    'gii' => array(
-      'generatorPaths' => array('bootstrap.gii', 'backend.gii.generators'),
+  'modules' => [
+    'gii' => [
+      'generatorPaths' => ['bootstrap.gii', 'backend.gii.generators'],
       'class' => 'system.gii.GiiModule',
       'password' => '123',
-      'ipFilters' => array('192.168.*', '127.0.0.1', '::1'),
-    ),
-  ),
+      'ipFilters' => ['192.168.*', '127.0.0.1', '::1'],
+    ],
+  ],
 
-  'components' => array(
+  'components' => [
 
-    'user' => array(
+    'user' => [
       'allowAutoLogin' => true,
-      'loginUrl' => array('/'),
-    ),
+      'loginUrl' => ['/'],
+    ],
 
-    'authManager' => array(
+    'authManager' => [
       'class' => 'CDbAuthManager',
       'connectionID' => 'db',
       'itemTable' => '{{auth_item}}',
       'itemChildTable' => '{{auth_item_child}}',
       'assignmentTable' => '{{auth_assignment}}',
-      'defaultRoles' => array(
+      'defaultRoles' => [
         'base',
         'help:help'
-      )
-    ),
+      ]
+    ],
 
-    'clientScript' => array(
+    'clientScript' => [
       'class' => 'ext.mainscript.components.SClientScript',
       'coreScriptPosition' => 0,
-      'packages' => array(
-        'jquery' => array(
+      'packages' => [
+        'jquery' => [
           'baseUrl' => 'js/adminlte/',
-          'js' => array('jquery.min.js'),
-        ),
-      ),
-    ),
+          'js' => ['jquery.min.js'],
+        ],
+      ],
+    ],
 
-    'assetManager' => array(
+    'assetManager' => [
       'class' => 'ext.mainscript.components.SAssetManager',
-    ),
+    ],
 
-    'mainscript' => array(
+    'mainscript' => [
       'class' => 'ext.mainscript.ScriptsFactory',
       'debug' => YII_DEBUG,
       'mode'  => 'backend',
-    ),
+    ],
 
-    'urlManager' => array(
+    'urlManager' => [
       'urlFormat' => 'path',
       'showScriptName' => false,
-      'rules' => array(
+      'rules' => [
         '<module:\w+>/<submodule:\w+>/<controller:\w+>/<action:\w+>/<id:\d+>' => '<module>/<submodule>/<controller>/<action>',
         '<module:\w+>/<controller:\w+>/<action:\w+>/<id:\d+>' => '<module>/<controller>/<action>',
         '<controller:\w+>/<action:\w+>/<id:\d+>' => '<controller>/<action>',
@@ -111,59 +109,52 @@ return array_merge_recursive(array(
         '<module:\w+>/<submodule:\w+>/<controller:\w+>/<action:\w+>' => '<module>/<submodule>/<controller>/<action>',
         '<module:\w+>/<controller:\w+>/<action:\w+>' => '<module>/<controller>/<action>',
         '<controller:\w+>/<action:\w+>' => '<controller>/<action>',
-      ),
-    ),
+      ],
+    ],
 
-    'db' => array_replace_recursive(
-      require($globalConfig->frontendConfigPath.'/db.php'),
-      array(
-        'enableProfiling'    => YII_DEBUG,
-        'enableParamLogging' => YII_DEBUG,
-      )
-    ),
 
-    'bootstrap' => array(
+
+    'bootstrap' => [
       'class' => 'ext.bootstrap.components.Bootstrap',
-    ),
+    ],
 
-    'menu' => array(
+    'menu' => [
       'class' => 'BMenu'
-    ),
+    ],
 
-    'breadcrumbs' => array(
+    'breadcrumbs' => [
       'class' => 'BBreadcrumbsManager',
-    ),
+    ],
 
-    'errorHandler' => array(
+    'errorHandler' => YII_DEBUG ? null : [
       'errorAction' => 'base/error',
-    ),
+    ],
 
-    'log' => array(
+    'log' => [
       'class' => 'CLogRouter',
       'enabled' => true,
-      'routes' => array(
-        array(
+      'routes' => [
+        [
           'class' => 'CFileLogRoute',
           'levels' => 'error, warning',
-        ),
-        array(
+        ],
+        [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
-          'ipFilters' => array('192.168.*'),
+          'ipFilters' => ['192.168.*'],
           'enabled'   => YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
-        ),
-      ),
-    ),
-  ),
+        ],
+      ],
+    ],
+  ],
 
-  'params' => array(
+  'params' => [
     'adminEmail' => 'glagolev@shogo.ru',
     // Уникальная соль, формируемая при разворачивании приложения
     'salt' => 'backup',
     // backend|console|test
     'mode' => 'backend',
-  ),
+  ],
 
-  'sourceLanguage' => 'ru_ru',
-  'language' => 'ru',
-), require($globalConfig->frontendConfigPath.'/share.php'));
-?>
+];
+
+return \CMap::mergeArray($share, $config);

@@ -1,16 +1,24 @@
 <?php
-return array(
-  'aliases' => array(
+/** @var GlobalConfig $globalConfig */
+$globalConfig = GlobalConfig::instance();
+
+return [
+  'basePath' => $globalConfig->frontendPath,
+  'aliases' => [
+    'backend' => $globalConfig->backendPath,
+    'frontend' => $globalConfig->frontendPath,
+
     'share' => 'frontend.share',
     'ext' => 'frontend.extensions',
     'nestedset' => 'frontend.extensions.nested-set-behavior',
-  ),
 
-  'preload' => array(
+  ],
+
+  'preload' => [
     'log',
-  ),
+  ],
 
-  'import' => array(
+  'import' => [
     'share.*',
     'share.exception.*',
     'share.behaviors.*',
@@ -19,33 +27,54 @@ return array(
     'share.helpers.*',
     'share.validators.*',
     'share.currency.*',
-    'share.components.SActiveRecord'
-  ),
+    'share.components.SActiveRecord',
+  ],
 
-  'components' => array(
-    'format' => array(
+  'components' => [
+
+    'db' => [
+      'connectionString' => 'mysql:host=' . env('DB_HOST', 'argilla') . ';dbname=' . env('DB_NAME', 'argilla'),
+      'tablePrefix' => env('DB_PREFIX', 'argilla_'),
+      'username' => env('DB_USER', 'prog'),
+      'password' => env('DB_PASS', '123'),
+      'charset' => 'utf8',
+      'schemaCachingDuration' => YII_DEBUG ? null : 3600,
+      'enableProfiling' => YII_DEBUG,
+      'enableParamLogging' => YII_DEBUG,
+    ],
+
+    'dbGeoIp' => [
+      'class' => 'system.db.CDbConnection',
+      'connectionString' => 'sqlite:/usr/local/share/geoip/sng.sqlite3',
+      'charset' => 'utf8',
+    ],
+
+    'esConnection' => [
+      'class' => \argilla\elasticSearch\components\yiiElasticSearchExtended\Connection::class,
+      'baseUrl' => env('ES_DSN', 'http://localhost:9200/'),
+    ],
+
+    'format' => [
       'class' => 'frontend.share.formatters.SFormatter',
       'datetimeFormat' => 'd.m.Y H:i:s',
-      'dateFormat'     => 'd.m.Y',
-      'timeFormat'     => 'H:i:s',
-      'numberFormat'   => array(
-        'decimals'          => 0,
-        'decimalSeparator'  => ',',
+      'dateFormat' => 'd.m.Y',
+      'timeFormat' => 'H:i:s',
+      'numberFormat' => [
+        'decimals' => 0,
+        'decimalSeparator' => ',',
         'thousandSeparator' => ' '
-      )
-    ),
+      ],
+    ],
 
-    'phpThumb' => array(
+    'phpThumb' => [
       'class' => 'ext.phpthumb.EPhpThumb',
-      'options' => array(
+      'options' => [
         'jpegQuality' => '85',
-      ),
-    ),
+      ],
+    ],
 
-    'notification' => array(
+    'notification' => [
       'class' => 'frontend.share.SNotification',
-    ),
-
-    'dbGeoIp' => require($globalConfig->frontendConfigPath.'/db_geo_ip.php')
-  ),
-);
+    ],
+  ],
+];

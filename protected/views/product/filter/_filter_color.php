@@ -3,6 +3,7 @@
  * @var ProductController $this
  * @var argilla\filter\components\elements\FilterElementParameterColor $element
  * @var $counter
+ * * @var \argilla\filter\components\elements\items\url\FilterElementItemUrlColor $item
  */
 ?>
 <?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > 1 ? 1 : 0);?>
@@ -16,10 +17,12 @@
     <div class="filter--colors-group">
     <?php foreach($element->items as $item) { ?>
       <div class="item">
-        <label class="filter--colorbox js-checkbox <?php echo $item->isSelected() ? ' checked' : ''?>" style="background-color: <?php echo $item->notice?>">
-          <?php $item->render()?>
-          <?php //echo CHtml::checkBox($item->name, $item->isSelected(), array('id' => $item->cssId, 'value' => $item->id, 'class' => 'hidden'));?>
-        </label>
+        <?php
+        if( $item->isSelected() )
+          $item->renderRemoveButton('{beginLabel}{input}{endLabel}', [], ['class' => 'color-box js-checkbox is-checked', 'style' => 'background-color: '.$item->getColor()], '');
+        else
+          $item->render('{beginLabel}{input}{endLabel}', [], ['class' => 'color-box js-checkbox', 'style' => 'background-color: '.$item->getColor()], '');
+        ?>
       </div>
     <?php } ?>
     </div>

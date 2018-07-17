@@ -12,6 +12,8 @@ use ProductParameterVariant;
 
 class FilterElementUrlParameter extends FilterElementUrl
 {
+  public $itemClass = 'argilla\\filter\\components\\elements\\items\\url\\FilterElementItemUrlParameter';
+
   /**
    * @var ProductParameterVariant[]
    */
@@ -40,7 +42,7 @@ class FilterElementUrlParameter extends FilterElementUrl
    */
   protected function createItem($itemId, $amount = 0)
   {
-    $item = new FilterElementItemUrlParameter;
+    $item = new $this->itemClass;
     $item->id = $itemId;
     $item->setParent($this);
     $item->setAmount($amount);

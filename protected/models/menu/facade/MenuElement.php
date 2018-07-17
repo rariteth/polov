@@ -149,4 +149,17 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
   {
     return $this->getProperty('sysname');
   }
+
+  /**
+   * @return bool
+   */
+  public function isActive()
+  {
+    foreach(Yii::app()->controller->activeUrl as $activeUrl)
+    {
+      return $activeUrl == $this->getUrl();
+    }
+
+    return false;
+  }
 }

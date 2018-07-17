@@ -7,6 +7,7 @@
  */
 namespace argilla\filter\components\elements;
 
+use argilla\filter\components\elements\url\FilterElementUrl;
 use argilla\filter\components\elements\url\FilterElementUrlColor;
 use argilla\filter\components\FilterState;
 use argilla\filter\components\Filter;

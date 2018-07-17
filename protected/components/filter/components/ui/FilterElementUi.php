@@ -32,7 +32,7 @@ class FilterElementUi
   {
     $options = ['class' => $class];
 
-    if( !$collapsedDefault )
+    if( !$collapsedDefault || $this->element->isSelected() )
     {
       $options = Arr::mergeElement($options, ['class' => $this->cssClassNotCollapsed], ' ');
     }

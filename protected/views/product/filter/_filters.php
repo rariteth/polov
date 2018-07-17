@@ -13,39 +13,26 @@
 
       <?php echo $form->begin(null, null, null, 'product_list',  ['class' => 'filter']) ?>
 
-    <fieldset class="filter--group filter--group_static">
-      <div class="filter--group-caption">Где будем искать</div>
-      <div class="filter--group-body">
+        <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
 
-        <div class="filter--radio-group">
-          <div class="item">
-            <label class="radio js-radio">
-              <input type="radio" name="radio-group-1">
-              Везде
-            </label>
-          </div>
-          <div class="item">
-            <label class="radio js-radio">
-              <input type="radio" name="radio-group-1">
-              В распродаже, со скидкой
-            </label>
-          </div>
-        </div>
+        <fieldset class="filter--group filter--group_static">
+          <div class="filter--group-caption">Где будем искать</div>
+          <div class="filter--group-body">
 
-        <?php if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>
-          <div class="filter--links-group">
-            <?php foreach($menu as $item) {?>
-              <div class="item">
-                <a href="<?php echo $item->getNormalUrl();?>"><?php echo $item->getLabel();?></a>
+            <?php if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>
+              <div class="filter--links-group">
+                <?php foreach($menu as $item) {?>
+                  <div class="item">
+                    <label class="radio js-radio <?php echo $item->isActive() ? ' is-checked' : '';?>">
+                      <a href="<?php echo $item->getNormalUrl();?>"><?php echo $item->getLabel();?></a>
+                    </label>
+                  </div>
+                <?php }?>
               </div>
             <?php }?>
+
           </div>
-        <?php }?>
-
-      </div>
-    </fieldset>
-
-      <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
+        </fieldset>
 
       <?php $counter = 1;?>
       <?php foreach($filter->elements()->filter()->onlyMultipleItems()->getAll() as $element) { ?>

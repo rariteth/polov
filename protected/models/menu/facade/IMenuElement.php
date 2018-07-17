@@ -24,4 +24,6 @@ interface IMenuElement
   public function setItems($items);
 
   public function getItems();
+
+  public function isActive();
 }

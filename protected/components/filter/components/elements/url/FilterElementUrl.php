@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\filter\components\elements\items\url\FilterElementItemUrl;
+
 /**
  * Class FilterElementUrl
  * @method FilterElementItemUrl[] getItems()

@@ -22,7 +22,7 @@ class FilterElementItemUrl extends FilterElementItem
     $this->renderUrl($template, $this->getUrlByParams($this->getParamList()), $hintTemplate, $labelOptions);
   }
 
-  public function renderRemoveButton($template = '{labelTitle}', $labelOptions = array())
+  public function renderRemoveButton($template = '{labelTitle}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
     if( $this instanceof FilterElementItemSelected )
       return;
@@ -33,7 +33,7 @@ class FilterElementItemUrl extends FilterElementItem
     $paramList = $this->getParamList();
     unset($paramList[$this->parent->id]);
 
-    $this->renderUrl($template, $this->getUrlByParams($paramList), [], $labelOptions);
+    $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
   protected function renderUrl($template, $url,$hintTemplate, $labelOptions)

@@ -3,6 +3,7 @@
  * @var ProductController $this
  * @var argilla\filter\components\elements\FilterElement $element
  * @var integer $counter
+ * @var \argilla\filter\components\elements\items\url\FilterElementItemUrl $item
  */
 ?>
 
@@ -15,13 +16,14 @@
 
   <div class="filter--group-body js-filter-group-body">
     <div class="filter--links-group">
+
       <?php foreach($element->getItems() as $item) { ?>
         <div class="item">
           <?php
           if( $item->isSelected() )
-            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox checked'], '');
+            $item->renderRemoveButton('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'radio js-radio is-checked'], '');
           else
-            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox'], '');
+            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'radio js-radio'], '');
           ?>
         </div>
       <?php } ?>

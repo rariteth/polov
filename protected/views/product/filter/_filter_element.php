@@ -6,16 +6,17 @@
  */
 ?>
 
-<?php echo $element->ui()->begin('filter--group', $counter > 1 ? 1 : 0);?>
-    <div class="filter--group-header <?php echo $element->ui()->collapseTogglerClass()?>">
+<?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > 1 ? 1 : 0);?>
+
+  <div class="filter--group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
     <?php echo $element->label?>
     <div class="filter--group-toggler"></div>
   </div>
-  <div class="filter--group-body">
+
+  <div class="filter--group-body js-filter-group-body">
     <div class="filter--links-group">
       <?php foreach($element->getItems() as $item) { ?>
         <div class="item">
-         <div class="filter--checkbox">
           <?php
           if( $item->isSelected() )
             $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'js-checkbox checked'], '');

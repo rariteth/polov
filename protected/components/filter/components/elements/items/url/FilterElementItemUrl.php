@@ -7,7 +7,6 @@
  */
 namespace argilla\filter\components\elements\items\url;
 
-
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
 use Arr;

@@ -68,7 +68,7 @@ argilla.createCallbackDeferred = function() {
 argilla.call = function(data) {
   for(var i in data)
   {
-    if( argilla.calbackList && argilla.calbackList.i !== undefined )
+    if( argilla.calbackList && argilla.calbackList[i] !== undefined )
     {
       argilla.calbackList[i](data[i]);
     }

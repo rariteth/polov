@@ -19,9 +19,9 @@ class FilterElementUi
 
   private $localStorageKey = 'filter';
 
-  private $cssClassCollapsed = 'is-collapsed';
+  private $cssClassNotCollapsed = 'is-expanded';
 
-  private $cssClassCollapseButton = 'js-toggle-filters-group';
+  private $cssClassCollapseButton = 'js-toggle-filter-group';
 
   public function __construct(FilterElement $element)
   {
@@ -32,14 +32,14 @@ class FilterElementUi
   {
     $options = ['class' => $class];
 
-    if( $collapsedDefault )
+    if( !$collapsedDefault )
     {
-      $options = Arr::mergeElement($options, ['class' => $this->cssClassCollapsed], ' ');
+      $options = Arr::mergeElement($options, ['class' => $this->cssClassNotCollapsed], ' ');
     }
 
     $collapseOptions = [
       'data-index' => $this->element->id,
-      'data-default-show' => !intval($collapsedDefault),
+      'data-default-show' => intval($collapsedDefault),
       'data-storage-key' => $this->localStorageKey
     ];
 

@@ -5,27 +5,28 @@
  */
 ?>
 <?php if( $items = $filter->getSelectedItems() ) { ?>
-  <div class="filter--group">
-    <div class="filter--group-header">
-      <div class="filter--group-name">Ваш выбор</div>
-    </div>
+<fieldset class="filter--group filter--group_static">
+  <div class="filter--group-caption">Ваш выбор</div>
+  <div class="filter--group-body">
+    <div class="filter--radio-group">
+      <div class="item">
+        <?php foreach($items as $item) { ?>
+          <?php if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected ) { ?>
+            <div class="selected-item">
+              <?php echo $item->label?>
+            </div>
+          <?php } else {?>
+            <div class="selected-item">
+              <?php echo $item->getParent()->label.': '.$item->label ?>
+              <?php $item->renderRemoveButton('', ['class' => 'selected-item--remove'])?>
+            </div>
+          <?php }?>
+        <?php } ?>
 
-    <div class="filter--group-body">
-      <?php foreach($items as $item) { ?>
-        <?php if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected ) { ?>
-          <div class="selected-item">
-            <?php echo $item->label?>
-          </div>
-        <?php } else {?>
-          <div class="selected-item">
-            <?php echo $item->getParent()->label.': '.$item->label ?>
-            <?php $item->renderRemoveButton('', ['class' => 'selected-item--remove'])?>
-          </div>
-        <?php }?>
-      <?php } ?>
-
-      <?php echo $filter->ui()->form()->renderClearFilterButton('Сбросить все фильтры', ['class' => 'filter--reset-button', 'rel' => 'nofollow'], true, '<div class="text-right">{link}</div>');?>
-
+        <?php echo $filter->ui()->form()->renderClearFilterButton('Сбросить все фильтры', ['class' => 'filter--reset-button', 'rel' => 'nofollow'], true, '<div class="text-right">{link}</div>');?>
+      </div>
     </div>
   </div>
+</fieldset>
 <?php }?>
+

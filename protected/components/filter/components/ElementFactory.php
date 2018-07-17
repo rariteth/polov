@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
@@ -15,6 +16,7 @@ use argilla\filter\components\elements\FilterElementParameterColor;
 use argilla\filter\components\elements\FilterElementRadio;
 use argilla\filter\components\elements\FilterElementRange;
 use argilla\filter\components\elements\url\FilterElementUrl;
+use argilla\filter\components\elements\url\FilterElementUrlColor;
 use argilla\filter\components\elements\url\FilterElementUrlParameter;
 use argilla\filter\components\elements\url\FilterElementUrlRange;
 use argilla\filter\components\storage\InterfaceStateStorage;
@@ -30,6 +32,7 @@ use argilla\filter\components\elements\FilterElementSlider;
 
 use argilla\filter\FilterComponent;
 use Yii, CDbCriteria, RuntimeException, CHtml, Arr;
+
 //use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
 //use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
 use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper;
@@ -188,7 +191,10 @@ class ElementFactory
           $element = new FilterElementUrlParameter();
         else
           $element = new FilterElementUrl();
+        break;
 
+      case 'color':
+        $element = new FilterElementUrlColor();
         break;
     }
 
@@ -210,7 +216,7 @@ class ElementFactory
     $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
 
-    if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter  )
+    if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter )
     {
       $element->setVariants($elementData['items']);
     }

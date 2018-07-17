@@ -7,6 +7,7 @@
  */
 namespace argilla\filter\components\elements;
 
+use argilla\filter\components\elements\url\FilterElementUrlColor;
 use argilla\filter\components\FilterState;
 use argilla\filter\components\Filter;
 use argilla\filter\components\elements\items\FilterElementItem;
@@ -299,7 +300,7 @@ abstract class FilterElement extends CComponent
 
   public function isColor()
   {
-    return $this instanceof FilterElementParameterColor;
+    return $this instanceof FilterElementParameterColor || $this instanceof FilterElementUrlColor;
   }
 
   public function isSlider()

@@ -17,7 +17,6 @@ class FilterComponent extends CApplicationComponent
 
   public $type = 'url';
 
-
   public function createCommon()
   {
     return $this->createFilter(null);

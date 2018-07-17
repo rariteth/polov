@@ -5,6 +5,8 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+use argilla\ext\buffer\Buffer;
+
 abstract class AbstractAggregatorConfig implements InterfaceAggregatorConfig
 {
   protected $bufferSize = 1000;

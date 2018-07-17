@@ -8,8 +8,8 @@
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
-
 Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
+
 class CsvImageImportConfig extends AbstractImportConfig
 {
   public function createAggregatorConfig()
@@ -17,7 +17,7 @@ class CsvImageImportConfig extends AbstractImportConfig
     $aggregatorConfig = new CsvImageAggregatorConfig();
     $aggregatorConfig->setBufferSize(100);
     $aggregatorConfig->setGroutIndex(0);
-    $aggregatorConfig->setUniqueAttribute('id');
+    $aggregatorConfig->setUniqueAttribute('sync_id');
     $aggregatorConfig->setFileListDelimiter(',');
 
     return $aggregatorConfig;
@@ -26,9 +26,9 @@ class CsvImageImportConfig extends AbstractImportConfig
   public function createWriterConfig()
   {
     $writerConfig = new CsvImageWriterConfig();
-    $writerConfig->setUniqueAttribute('id');
+    $writerConfig->setUniqueAttribute('sync_id');
     $writerConfig->setUploadPath('f/product');
-    $writerConfig->setSourcePath('f/src2');
+    $writerConfig->setSourcePath('f/src');
     $writerConfig->setDefaultJpegQuality(97);
     $writerConfig->addPreview('origin', 4500, 4500);
     $writerConfig->addPreview('big', 466, 1012);

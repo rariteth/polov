@@ -1,32 +1,21 @@
 <?php
-/**
- * @var GlobalConfig $globalConfig
- */
-$globalConfig = GlobalConfig::instance();
 
-defined('YII_DEBUG') or define('YII_DEBUG', true);
-defined('YII_TRACE_LEVEL') or define('YII_TRACE_LEVEL', 3);
-defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', true);
+// Уселичиваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
+if( YII_DEBUG && ((int)ini_get('max_execution_time') < 60))
+  ini_set('max_execution_time', 60);
 
-if( YII_DEBUG )
-{
-  // Уселичиваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
-  if( intval(ini_get('max_execution_time')) < 60 )
-    ini_set('max_execution_time', 60);
-}
+$share = require __DIR__ . '/share.php';
 
-return array_merge_recursive(array(
-  'basePath' => $globalConfig->frontendPath,
-  'name' => 'oboima.ru',
+$config = [
+  'name' => env('APP_NAME', 'argilla'),
   'defaultController' => 'index',
-  'preload' => array('requestRedirect', 'eventManager'),
 
-  'aliases' => array(
-    'backend' => $globalConfig->backendPath,
-    'frontend' => $globalConfig->frontendPath,
-  ),
+  'preload' => [
+    'requestRedirect',
+    'eventManager'
+  ],
 
-  'import' => array(
+  'import' => [
     'frontend.models.*',
     'frontend.models.behaviors.*',
 
@@ -85,54 +74,52 @@ return array_merge_recursive(array(
     'frontend.widgets.basket.*',
     'frontend.forms.FormLayouts',
     'frontend.components.banner.*',
-  ),
+  ],
 
-  'modules' => array(
+  'modules' => [
     'score',
-  ),
+  ],
 
-  'components' => array(
-    'db' => array_replace_recursive(require($globalConfig->frontendConfigPath.'/db.php'),
-      array(
-        'enableProfiling' => YII_DEBUG,
-        'enableParamLogging' => YII_DEBUG,
-      )
-    ),
+  'components' => [
 
-    'clientScript' => array(
+    'errorHandler' => YII_DEBUG ? null : [
+      'errorAction' => 'error/error',
+    ],
+
+    'clientScript' => [
       'class' => 'ext.mainscript.components.SClientScript',
-    ),
+    ],
 
-    'assetManager' => array(
+    'assetManager' => [
       'class' => 'ext.mainscript.components.SAssetManager',
-    ),
+    ],
 
-    'mainscript' => array(
+    'mainscript' => [
       'class' => 'ext.mainscript.ScriptsFactory',
       'debug' => YII_DEBUG,
       'useGulp' => true
-    ),
+    ],
 
-    'user' => array(
+    'user' => [
       'class' => 'FWebUser',
       'allowAutoLogin' => true,
       'loginUrl' => '/user/login'
-    ),
+    ],
 
-    'urlManager' => array(
+    'urlManager' => [
       'class' => 'FUrlManager',
       'urlFormat' => 'path',
       'useStrictParsing' => true,
       'showScriptName' => false,
-    ),
+    ],
 
-    'requestRedirect' => array(
+    'requestRedirect' => [
       'class' => 'RequestRedirectComponent',
-    ),
+    ],
 
-    'meta' => array(
+    'meta' => [
       'class' => 'frontend.components.metatag.Meta',
-    ),
+    ],
 
     'eventManager' => [
       'class' => 'frontend.components.event.EventManager',
@@ -145,57 +132,73 @@ return array_merge_recursive(array(
       ]
     ],
 
-    'log' => array(
+    'log' => [
       'class' => 'CLogRouter',
       'enabled' => true,
-      'routes' => array(
-        array(
+      'routes' => [
+        [
           'class' => 'CFileLogRoute',
           'levels' => 'error, warning',
-        ),
-        array(
+        ],
+        [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
-          'ipFilters' => array('192.168.*'),
+          'ipFilters' => ['192.168.*'],
           'enabled' => YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
-        ),
-      ),
-    ),
+        ],
+      ],
+    ],
 
-    'cache' => array(
-      'class' => 'system.caching.CDummyCache',
-    ),
+    'cache' => [
+      'class' => YII_DEBUG ? 'system.caching.CDummyCache' : 'system.caching.CFileCache',
+      'keyPrefix' => crc32(__DIR__ . '/.env').filemtime(__DIR__ . '/.env'),
+    ],
 
-    'location' => array(
+    'location' => [
       'class' => 'argilla\\ext\\location\\Location',
       'resolverClass' => 'argilla\\ext\\dadata\\LocationResolver',
       'defaultLocationId' => '0c5b2444-70a0-4932-980c-b4dc0d3f02b5'
-    ),
+    ],
 
-    'promo' => array(
+    'promo' => [
       'class' => 'frontend.extensions.promoCode.PromoManager'
-    ),
+    ],
 
-    'eauth' => array(
+    'eauth' => [
       'class' => 'ext.eauth.EAuth',
       'popup' => true, // Use the popup window instead of redirecting.
       'cache' => false, // Cache component name or false to disable cache. Defaults to 'cache'.
       'cacheExpire' => 0, // Cache lifetime. Defaults to 0 - means unlimited.
-      'services' => require(__DIR__.'/oauth.php'),
-    ),
+      'services' => [
+        'facebook' => [
+          // register your app here: https://developers.facebook.com/apps/
+          'class' => 'FacebookOAuthService',
+          'client_id' => env('EAUTH_FB_CLIENT_ID'),
+          'client_secret' => env('EAUTH_FB_CLIENT_SECRET'),
+          'scope' => 'email,user_birthday'
+        ],
+        'vkontakte' => [
+          // register your app here: https://vk.com/editapp?act=create&site=1
+          'class' => 'VKontakteOAuthService',
+          'client_id' => env('EAUTH_VK_CLIENT_ID'),
+          'client_secret' => env('EAUTH_VK_CLIENT_SECRET'),
+          'scope' => 'email'
+        ]
+      ],
+    ],
 
-    'cackle' => array(
+    'cackle' => [
       'class' => 'ext.cackle.Cackle',
-    ),
+    ],
 
-    'credit' => array(
+    'credit' => [
       'class' => 'frontend.extensions.creditSystem.CreditSystem',
-    ),
+    ],
 
-    'tagmanager' => array(
+    'tagmanager' => [
       'class' => 'argilla\\ext\\tagmanager\\GoogleTagManager',
       'uid' => 'GTM-MJ649SX',
       'disabled' => true,
-    ),
+    ],
 
     'response' => [
       'class' => 'Response'
@@ -207,23 +210,24 @@ return array_merge_recursive(array(
       'type' => 'url'
     ],
 
-    'request' => ['class' => 'frontend.components.filter.FilterHttpRequest'],
-  ),
+    'request' => [
+      'class' => 'frontend.components.filter.FilterHttpRequest'
+    ],
+  ],
 
-  'controllerMap' => array(
+  'controllerMap' => [
     'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
     'location' => 'argilla\\ext\\location\\LocationController'
     //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
     //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
-  ),
+  ],
 
-  'params' => array(
+  'params' => [
     'mode' => 'frontend',
     'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
     'yandexSearchId' => '2193125'
-  ),
+  ],
+];
 
-  'sourceLanguage' => 'ru_ru',
-  'language' => 'ru',
-), require($globalConfig->frontendConfigPath.'/share.php'));
+return \CMap::mergeArray($share, $config);

@@ -1,48 +1,30 @@
 <?php
-/**
- * @var GlobalConfig $globalConfig
- */
-$globalConfig = GlobalConfig::instance();
 
-$config = array(
-  'basePath' => $globalConfig->frontendPath,
+$share = require __DIR__ . '/share.php';
+
+$config = [
+
   'name' => 'Console Application',
-  'preload' => array('log', 'eventManager'),
+  'preload' => ['log', 'eventManager'],
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru',
 
-  'aliases' => array(
-    'backend' => $globalConfig->backendPath,
-    'frontend' => $globalConfig->frontendPath,
-  ),
-
-  'import' => array(
+  'import' => [
     'frontend.components.cli.*',
     'frontend.commands.components.*'
-  ),
+  ],
 
-  'components' => array(
-    'db' => require($globalConfig->frontendConfigPath.'/db.php'),
+  'components' => [
 
-    'log' => array(
+    'log' => [
       'class' => 'CLogRouter',
-      'routes' => array(
-        array(
+      'routes' => [
+        [
           'class' => 'CFileLogRoute',
           'levels' => 'error, warning',
-        ),
-      ),
-    ),
-
-    'format' => array(
-      'class' => 'frontend.share.formatters.SFormatter',
-      'datetimeFormat' => 'd.m.Y H:i:s',
-      'dateFormat' => 'd.m.Y',
-      'timeFormat' => 'H:i:s',
-      'numberFormat' => array(
-        'decimals' => 0,
-        'decimalSeparator' => ',',
-        'thousandSeparator' => ' '
-      )
-    ),
+        ],
+      ],
+    ],
 
     'eventManager' => [
       'class' => 'frontend.components.event.EventManager',
@@ -51,15 +33,14 @@ $config = array(
     'notification' => [
       'class' => 'frontend.share.SNotification',
     ],
-  ),
+  ],
 
   'params' => [
     'mode' => 'console',
   ],
+];
 
-  'sourceLanguage' => 'ru_ru',
-  'language' => 'ru'
-);
+$config = \CMap::mergeArray($share, $config);
 
 $config['commandMap'] = [
   'migrate' => array(
@@ -74,3 +55,4 @@ $config['commandMap'] = [
 ];
 
 return $config;
+

@@ -23,17 +23,22 @@
       <i class="icon icon_leader"></i>
       <i class="icon icon_new"></i>
     </div>
-    <a class="product--zoom-link js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"><span class="counter">20</span></a>
-    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
-    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
-    <a class="product--gallery-image js-gallery-item" href="/f/product/c5d9b0f92de764bc9849a60a9ae0c247.jpg"></a>
+
+    <?php if( $gallery = $data->getImages('gallery') ) {?>
+      <?php $first = array_pop($gallery) ?>
+      <a class="product--zoom-link js-gallery-item" href="<?php echo $first;?>"><span class="counter"><?php echo (count($gallery) + 1);?></span></a>
+
+      <?php foreach($gallery as $item) {?>
+        <a class="product--gallery-image js-gallery-item" href="<?php echo $item;?>"></a>
+      <?php }?>
+    <?php }?>
 
     <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], array('class' => 'product--buy-btn'), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
   </div>
 
   <div class="product--footer">
     <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-      <div class="product--discount">28%</div>
+      <div class="product--discount"><?php echo PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice());?>%</div>
     <?php } ?>
     <div class="product--price-group">
       <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>

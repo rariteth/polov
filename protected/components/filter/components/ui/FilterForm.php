@@ -109,10 +109,21 @@ class FilterForm
     if( $isAllowedShow && !$this->parent->showClearButton() )
       return;
 
-    $htmlOptions['id'] = $this->clearFilterButtonId;
+    $isFilterUrlType = Yii::app()->request instanceof \FilterHttpRequest;
+    if( $isFilterUrlType )
+    {
+      $url = Yii::app()->request->getFilterUrl([]);
+    }
+    else
+    {
+      $htmlOptions['id'] = $this->clearFilterButtonId;
+      $url = null;
+    }
+
     $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
+
     $out = \ViewHelper::replace($template, [
-      'link' => CHtml::link($text, null, $htmlOptions)
+      'link' => CHtml::link($text, $url, $htmlOptions)
     ]);
 
     echo $out;

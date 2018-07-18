@@ -28,11 +28,12 @@ class CsvImageImportConfig extends AbstractImportConfig
     $writerConfig = new CsvImageWriterConfig();
     $writerConfig->setUniqueAttribute('sync_id');
     $writerConfig->setUploadPath('f/product');
-    $writerConfig->setSourcePath('f/src');
+    $writerConfig->setSourcePath('f/src/images');
     $writerConfig->setDefaultJpegQuality(97);
     $writerConfig->addPreview('origin', 4500, 4500);
-    $writerConfig->addPreview('big', 466, 1012);
-    $writerConfig->addPreview('pre', 218, 600);
+    $writerConfig->addPreview('big', 505, 1024);
+    $writerConfig->addPreview('pre', 294, 640);
+
 
     $writerConfig->setActionWithSameFiles(CsvImageWriterConfig::FILE_ACTION_RENAME_NEW_FILE);
     $writerConfig->setActionWithExistingRecord(CsvImageWriterConfig::DB_ACTION_EXISTING_RECORD_SKIP_WITH_WARNING);

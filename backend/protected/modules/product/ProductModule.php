@@ -45,8 +45,8 @@ class ProductModule extends BModule
     return array(
       'product' => array(
         'origin' => array(4500, 4500),
-        'big' => array(466, 1012),
-        'pre' => array(218, 600),
+        'big' => array(505, 1024),
+        'pre' => array(294, 640),
       )
     );
   }

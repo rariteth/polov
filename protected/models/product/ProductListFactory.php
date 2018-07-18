@@ -78,7 +78,7 @@ class ProductListFactory
     //$list = Arr::get($event->params, 'list');
     $dataProvider = $event->sender;
 
-    $this->initRelatedProductData($dataProvider);
+    //$this->initRelatedProductData($dataProvider);
   }
 
   /**

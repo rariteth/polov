@@ -187,13 +187,13 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   {
     $items = [];
 
-    $parameters = $this->getParametersByKeys(['weight', 'length', 'width', 'height']);
+/*    $parameters = $this->getParametersByKeys(['weight', 'length', 'width', 'height']);
 
     foreach($parameters as $parameter)
     {
       $param = new FCollectionCustomParameter($parameter->name, $parameter->value, $parameter->key, $parameter->variant->id);
       $items[] = $param;
-    }
+    }*/
 
     return $items;
   }
@@ -211,7 +211,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   /**
    * @return RelatedProductData
    */
-  public function getRelatedData()
+/*  public function getRelatedData()
   {
     if( is_null($this->relatedData) )
     {
@@ -219,36 +219,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
-  }
-
-  /**
-   * @return argilla\ext\onTime\Parcel
-   */
-  public function createParcel()
-  {
-    $parcel = new argilla\ext\onTime\Parcel();
-
-    $multiplier = 1;
-    //$multiplier = !empty($this->collectionAmount) ? $this->collectionAmount :  1;
-
-    if( $weight = $this->getParameterByKey('weight') )
-      $parcel->setWeight(PriceHelper::clear($weight->value) * $multiplier);
-
-    if( $width = $this->getParameterByKey('width') )
-      $parcel->setWidth(PriceHelper::clear($width->value) * $multiplier);
-
-    if( $height = $this->getParameterByKey('height') )
-      $parcel->setHeight(PriceHelper::clear($height->value) * $multiplier);
-
-    if( $length = $this->getParameterByKey('length') )
-      $parcel->setLength(PriceHelper::clear($length->value) * $multiplier);
-
-    $parcel->setDeclaredPrice($this->getPrice() * $multiplier);
-
-    $parcel->setCashOnDelivery(0);
-
-    return $parcel;
-  }
+  }*/
 
   /**
    * @return array

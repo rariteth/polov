@@ -7,5 +7,5 @@
  */
 class OboimaHelper
 {
-
+  const PICTURE_PARAM_ID = 9;
 }

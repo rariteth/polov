@@ -16,7 +16,7 @@
         <?php $this->renderPartial('filter/_selected_elements', $_data_);?>
 
         <fieldset class="filter--group filter--group_static">
-          <div class="filter--group-caption">Где будем искать</div>
+          <div class="filter--group-caption">Основной раздел</div>
           <div class="filter--group-body">
 
             <?php if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>

@@ -64,20 +64,18 @@ class RelatedProductsBehavior extends AssociationBehavior
     $criteria->order = implode(', ', $orderList);
     $criteria->limit = $limit;
 
-    if( isset($this->owner->section) )
-      $criteria->compare('a.section_id', $this->owner->section->id);
-
-    if( isset($this->owner->type) )
+    if( isset($this->owner->partition) )
+      $criteria->compare('a.partition_id', $this->owner->partition->id);
+/*    if( isset($this->owner->type) )
       $criteria->compare('a.type_id', $this->owner->type->id);
 
     if( isset($this->owner->category) )
-      $criteria->compare('a.category_id', $this->owner->category->id);
-
-/*    if( $sugarParameter = $this->owner->getParameterByKey(WineHelper::SUGAR_PARAMETER_KEY) )
+      $criteria->compare('a.category_id', $this->owner->category->id);*/
+    if( $parameterName = $this->owner->getParameterById(OboimaHelper::PICTURE_PARAM_ID) )
     {
-      $criteria->join = 'LEFT OUTER JOIN '.ProductParameter::table().' AS param ON param.product_id = t.id AND param.param_id = '.$sugarParameter->id;
-      $criteria->compare('param.variant_id', $sugarParameter->variant->id);
-    }*/
+      $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = '.OboimaHelper::PICTURE_PARAM_ID;
+      $criteria->compare('param.variant_id', $parameterName->variant->id);
+    }
 
     return $this->getProductList($criteria)->getDataProvider();
   }

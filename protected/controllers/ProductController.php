@@ -162,7 +162,7 @@ class ProductController extends FController
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12),
-      'relatedDataProvider' => $productModel->getRelatedProducts(12),
+      //'relatedDataProvider' => $productModel->getRelatedProducts(12),
     );
 
     if( Yii::app()->request->isAjaxRequest )

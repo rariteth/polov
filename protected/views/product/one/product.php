@@ -244,67 +244,30 @@
 </div>
 */ ?>
 
-<?php /* if( $similarDataProvider->totalItemCount > 0 ) { ?>
-<div class="spoiler spoiler_mobile js-mobile-spoiler is-collapsed-on-mobile">
-  <div class="wrapper only-mobile">
-    <div class="spoiler--header js-mobile-spoiler-anchor">
-      Аналоги
-      <i class="icon"></i>
+<?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
+  <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
+    <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
+      <span>Похожие обои по рисунку</span>
     </div>
-  </div>
-  <div class="spoiler--body js-mobile-spoiler-body">
-    <section class="additional-vitrine js-vitrine-wrapper">
-      <?php $this->widget('FListView', array(
-          'htmlOptions' => array('class' => 'vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider'),
-          'itemsTagName' => null,
-          'dataProvider' => $similarDataProvider,
-          'itemView' => '/product/_product_block',
-        )); ?>
-      <header class="additional-vitrine--header additional-vitrine--header_with-bg">
-        <div class="additional-vitrine--header-content">
-          <?php echo $this->textBlockRegister('Текст аналоги в карточке', '<div class="additional-vitrine--caption">аналоги</div>
-          <div class="additional-vitrine--description">
-            <p>Рекомендуем также обратить внимание на эти товары</p>
-            <p>Они вам пригодятся.</p>
-          </div>', null);?>
-          <div class="additional-vitrine--controls">
-            <button class="additional-vitrine--arrow additional-vitrine--arrow_prev js-vitrine-prev"></button>
-            <button class="additional-vitrine--arrow additional-vitrine--arrow_next js-vitrine-next"></button>
-          </div>
-        </div>
-      </header>
-    </section>
-  </div>
-</div>
-<?php  } */ ?>
+    <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
+      <div class="other-section--tags">
+        <a href="">Винтаж</a>,
+        <a href="">Восточный рисунок</a>,
+        <a href="">Вензель</a>,
+        <a href="">Дамаск</a>
+      </div>
 
-<section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
-  <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-    <span>Похожие обои по рисунку</span>
-  </div>
-  <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-    <div class="other-section--tags">
-      <a href="">Винтаж</a>,
-      <a href="">Восточный рисунок</a>,
-      <a href="">Вензель</a>,
-      <a href="">Дамаск</a>
-    </div>
-    <div class="vitrine-slider-container">
-      <div class="vitrine-slider js-vitrine-slider">
-        <?php for ($i = 1; $i <= 7; $i++) { ?>
-          <a class="product" href="">
-            <div class="product--image">
-              <img src="/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
-            </div>
-            <div class="product--name">
-              Арт. OP22208
-            </div>
-          </a>
-        <?php } ?>
+      <div class="vitrine-slider-container">
+      <?php $this->widget('FListView', array(
+        'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
+        'itemsTagName' => null,
+        'dataProvider' => $similarDataProvider,
+        'itemView' => '/product/_simple_product_block',
+      )); ?>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+<?php }?>
 
 <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
   <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">

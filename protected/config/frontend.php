@@ -186,10 +186,6 @@ $config = [
       ],
     ],
 
-    'cackle' => [
-      'class' => 'ext.cackle.Cackle',
-    ],
-
     'credit' => [
       'class' => 'frontend.extensions.creditSystem.CreditSystem',
     ],

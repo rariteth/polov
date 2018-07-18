@@ -54,6 +54,12 @@ return [
       'baseUrl' => env('ES_DSN', 'http://localhost:9200/'),
     ],
 
+    'cackle' => [
+      'class' => 'ext.cackle.Cackle',
+      'siteId' => env('CACKLE_SITE_ID'),
+      'siteApiKey' => env('CACKLE_SITE_API_KEY'),
+    ],
+
     'format' => [
       'class' => 'frontend.share.formatters.SFormatter',
       'datetimeFormat' => 'd.m.Y H:i:s',

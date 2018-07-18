@@ -11,16 +11,8 @@
 
 /protected/tests/report/*
 
-/protected/config/db.php
-/protected/config/production.php
-/protected/config/platron.php
-/protected/config/retail_crm.php
-/protected/config/boccredit.php
-/protected/config/rscredit.php
-/protected/config/dcredit.php
-/protected/config/services.php
-/protected/config/db_geo_ip.php
-/protected/config/db_mssql.php
+/protected/config/.env
+
 
 /sitemap*.xml
 

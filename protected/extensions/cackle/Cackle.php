@@ -13,31 +13,11 @@ Yii::import('frontend.extensions.cackle.components.data.*');
 
 class Cackle extends CApplicationComponent
 {
-  protected $siteId;
+  public $siteId;
 
-  protected $siteApiKey;
+  public $siteApiKey;
 
-  protected $singleSignOn = false;
-
-  public function init()
-  {
-    parent::init();
-
-    $configPath = Yii::getPathOfAlias('frontend.config.cackle').'.php';
-    if( file_exists($configPath) )
-    {
-      $config = require($configPath);
-      $this->siteId = $config['siteId'];
-      $this->siteApiKey = $config['siteApiKey'];
-
-      if( isset($config['singleSignOn']) )
-        $this->singleSignOn = $config['singleSignOn'];
-    }
-    else
-    {
-      throw new CHttpException('500', 'Не найден кофигурационный файл cackle.php в папке config');
-    }
-  }
+  public $singleSignOn = false;
 
   /**
    * @param CActiveRecord|string $channel

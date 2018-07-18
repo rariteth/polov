@@ -8,7 +8,7 @@
         "samdark/hydrator": "^1.0",
         "nicmart/tree": "^0.2.7",
         "yiisoft/yii": "^1.1",
-        "symfony/dotenv": "^4.1"
+        "symfony/dotenv": "^3.3"
     },
     "autoload": {
         "files": [

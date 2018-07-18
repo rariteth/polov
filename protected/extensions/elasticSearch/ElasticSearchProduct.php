@@ -14,7 +14,7 @@ use argilla\elasticSearch\components\terms\TermBuilder;
 use argilla\filter\components\FilterState;
 use YiiElasticSearch\Search;
 
-use DaoFacet, Arr, CDbCriteria, CHtml;
+use Yii, DaoFacet, Arr, CDbCriteria, CHtml;
 
 class ElasticSearchProduct
 {
@@ -39,7 +39,7 @@ class ElasticSearchProduct
 
   public function __construct()
   {
-    $this->client = new Connection();
+    $this->client = Yii::app()->esConnection ?? new Connection();
     $this->daoFacet = new DaoFacet();
     $this->termBuilder = new TermBuilder();
   }

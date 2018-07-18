@@ -1,7 +1,32 @@
 <?php
-/**
- * @var GlobalConfig $globalConfig
- */
+
+require __DIR__ . '/protected/config/bootstrap.php';
+
+if (YII_DEBUG) {
+  error_reporting(E_ALL);
+  ini_set('display_errors', 1);
+} else {
+  error_reporting(0);
+  ini_set('display_errors', 0);
+}
+
+
+require  __DIR__ . '/protected/components/FApplication.php';
+$config = require __DIR__ . '/protected/config/frontend.php';
+(new FApplication($config))->run();
+
+
+
+
+
+
+/*
+
+
+
+
+
+
 
 require_once __DIR__.'/protected/config/global_config.php';
 
@@ -26,3 +51,4 @@ require_once($globalConfig->frontendPath.'/components/FApplication.php');
 
 $app = new FApplication($config);
 $app->run();
+*/

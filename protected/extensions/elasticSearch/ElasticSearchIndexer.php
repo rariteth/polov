@@ -41,7 +41,7 @@ class ElasticSearchIndexer
   public function __construct($chunkSize = 1000)
   {
     $this->chunkSize = $chunkSize;
-    $this->client = new Connection();
+    $this->client = Yii::app()->esConnection ?? new Connection();
   }
 
   public function reindexFilter()

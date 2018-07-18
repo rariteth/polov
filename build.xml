@@ -30,9 +30,9 @@
 
   <target name="clearCache" description="Clean assets and runtime cache directories">
     <if>
-      <available property="production" file="protected/config/production.php" type="file"/>
+      <available property="production" file="protected/config/.env" type="file"/>
       <then>
-        <php expression="touch('protected/config/production.php');" returnProperty="success"/>
+        <php expression="touch('protected/config/.env');" returnProperty="success"/>
         <if>
           <equals arg1="${success}" arg2="true"/>
           <then>

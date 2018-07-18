@@ -1,14 +1,19 @@
 {
-    "name": "shogo/gitinvest",
+    "name": "shogo/oboima",
     "require": {
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",
         "codemix/YiiElasticSearch": "^1.0",
         "wsdltophp/wssecurity": "^1.0",
         "samdark/hydrator": "^1.0",
-        "nicmart/tree": "^0.2.7"
+        "nicmart/tree": "^0.2.7",
+        "yiisoft/yii": "^1.1",
+        "symfony/dotenv": "^4.1"
     },
     "autoload": {
+        "files": [
+            "protected/helpers.php"
+        ],
         "psr-4": {
             "argilla\\order\\": "protected/components/order/",
             "argilla\\filter\\": "protected/components/filter/",

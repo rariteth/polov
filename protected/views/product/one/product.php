@@ -244,29 +244,32 @@
 </div>
 */ ?>
 
-<?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
-  <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
-    <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-      <span>Похожие обои по рисунку</span>
-    </div>
-    <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-      <div class="other-section--tags">
-        <a href="">Винтаж</a>,
-        <a href="">Восточный рисунок</a>,
-        <a href="">Вензель</a>,
-        <a href="">Дамаск</a>
-      </div>
+<?php if( $pictureParameter = $model->getParameterById(OboimaHelper::PICTURE_PARAM_ID) ) {?>
 
-      <div class="vitrine-slider-container">
-      <?php $this->widget('FListView', array(
-        'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
-        'itemsTagName' => null,
-        'dataProvider' => $similarDataProvider,
-        'itemView' => '/product/_simple_product_block',
-      )); ?>
+  <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
+    <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
+      <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
+        <span>Похожие обои по рисунку</span>
       </div>
-    </div>
-  </section>
+      <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
+        <div class="other-section--tags">
+          <?php foreach($pictureParameter->values as $value) {?>
+            <a href=""><?php echo $value->name?></a><?php if( end($pictureParameter->values)->id != $value->id ) echo ','?>
+          <?php }?>
+        </div>
+
+        <div class="vitrine-slider-container">
+        <?php $this->widget('FListView', array(
+          'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
+          'itemsTagName' => null,
+          'dataProvider' => $similarDataProvider,
+          'itemView' => '/product/_simple_product_block',
+        )); ?>
+        </div>
+      </div>
+    </section>
+  <?php }?>
+
 <?php }?>
 
 <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">

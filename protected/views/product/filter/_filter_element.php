@@ -27,6 +27,10 @@
           ?>
         </div>
       <?php } ?>
+
+      <?php if( count($element->getItems()) > 10) {?>
+        <button class="filter--toggle-list-btn js-toggle-filter-list"><span class="collapsed-text">Смотреть все</span><span class="expanded-text">Свернуть</span></button>
+      <?php }?>
     </div>
   </div>
 

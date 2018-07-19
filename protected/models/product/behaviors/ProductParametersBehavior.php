@@ -85,7 +85,8 @@ class ProductParametersBehavior extends CModelBehavior
    * @param $id
    * @param bool $notEmptyOnly
    *
-   * @return null|ProductParameterName
+   * @return array
+   * @throws CHttpException
    */
   public function getParameterById($id, $notEmptyOnly = true)
   {
@@ -97,6 +98,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param bool|true $notEmptyOnly
    *
    * @return null|ProductParameterName[]
+   * @throws CHttpException
    */
   public function getParametersByIdList(array $idList, $notEmptyOnly = true)
   {
@@ -107,7 +109,8 @@ class ProductParametersBehavior extends CModelBehavior
    * @param string|array $key
    * @param bool $notEmptyOnly
    *
-   * @return null|ProductParameterName
+   * @return array
+   * @throws CHttpException
    */
   public function getParameterByKey($key, $notEmptyOnly = true )
   {
@@ -119,6 +122,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param bool $notEmptyOnly
    *
    * @return null|ProductParameterName[]
+   * @throws CHttpException
    */
   public function getParametersByKeys(array $keys, $notEmptyOnly = true)
   {
@@ -127,14 +131,40 @@ class ProductParametersBehavior extends CModelBehavior
 
   /**
    * @return ProductParameterName[]
+   * @throws CHttpException
    */
   public function getParametersCard()
   {
-    return $this->getParametersByAttributes(array('product' => 1), false, true, array('rating'));
+    $productParameters = $this->getParametersByAttributes(array('product' => 1), false, true, []);
+
+    $parameters = [];
+    if( !empty($this->owner->articul) )
+      $parameters[] = $this->createFakeParameter('Артикул', $this->owner->articul);
+
+    if( !empty($this->owner->collection) )
+      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->collection->name);
+
+    if( !empty($this->owner->category) )
+      $parameters[] = $this->createFakeParameter('Бренд', $this->owner->category->name);
+
+    if( $length = $this->owner->size()->getLengthText() )
+      $parameters[] = $this->createFakeParameter('Длинна', $length);
+
+    if( $width = $this->owner->size()->getWidthText() )
+      $parameters[] = $this->createFakeParameter('Ширина', $width);
+
+    if( $rapport = $this->owner->size()->getRapportText() )
+      $parameters[] = $this->createFakeParameter('Раппорт', $rapport);
+
+    $parameters = array_merge($parameters, $productParameters);
+
+
+    return $parameters;
   }
 
   /**
    * @return ProductParameterName[]
+   * @throws CHttpException
    */
   public function getParametersLine()
   {
@@ -143,6 +173,7 @@ class ProductParametersBehavior extends CModelBehavior
 
   /**
    * @return ProductParameterName[]
+   * @throws CHttpException
    */
   public function getParametersTablet()
   {

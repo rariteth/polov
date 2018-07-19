@@ -14,6 +14,7 @@
  * @property string $img
  * @property string $img_popular
  * @property string $notice
+ * @property string $brag
  * @property integer $main
  * @property integer $popular
  * @property integer $warranty
@@ -33,10 +34,10 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('notice', 'safe'),
+      array('notice, brag', 'safe'),
     );
   }
 
@@ -57,6 +58,7 @@ class BProductCategory extends BProductStructure
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
       'popular' => 'Выводить в популярных',
+      'brag' => 'Преимущества',
     ));
   }
 }

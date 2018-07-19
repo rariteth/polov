@@ -82,8 +82,8 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
 
-    $filter = Yii::app()->filter->createByGroups(['category']);
-    $this->renderPage([$modelCategory], $criteria, [], $filter);
+    //$filter = Yii::app()->filter->createByGroups(['category']);
+    $this->renderPage([$modelCategory], $criteria);
   }
 
   /**

@@ -37,6 +37,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->ckeditorRow($model, 'content');?>
 
+    <?php echo $form->ckeditorRow($model, 'brag');?>
+
     <?php echo $form->checkBoxRow($model, 'main');?>
 
     <?php echo $form->checkBoxRow($model, 'popular');?>

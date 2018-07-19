@@ -24,7 +24,9 @@
 
     <div class="attention-block">
       <div class="attention-block--content">
-        Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
+        <?php if (isset($model->category->brag) && !empty($model->category->brag)) { echo $model->category->brag; } else {?>
+          Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
+        <?php } ?>
       </div>
     </div>
 

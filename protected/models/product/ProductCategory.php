@@ -12,6 +12,7 @@
  * @property string  $img
  * @property string  $img_popular
  * @property string  $notice
+ * @property string  $brag
  * @property integer $main
  * @property integer $popular
  * @property integer $visible

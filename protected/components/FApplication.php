@@ -40,8 +40,10 @@ class FApplication extends CWebApplication
    */
   public function beforeControllerAction($controller, $action)
   {
-    $this->getComponent('meta');
-    $this->onBeforeControllerAction(new CEvent($this));
+    if($controller instanceof FController) {
+      $this->getComponent('meta');
+      $this->onBeforeControllerAction(new CEvent($this));
+    }
 
     return parent::beforeControllerAction($controller, $action);
   }

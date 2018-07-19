@@ -4,6 +4,14 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
+ *
+ * Для меню каталога в бэкенде можно создать меню с такими системными именами, тогда будет тянуться оттуда:
+ * - catalog_room - для блока Помещения
+ * - catalog_color - для блока Цвета
+ * - catalog_picture - для блока Рисунки
+ * - catalog_price - для блока Цена
+ * - catalog_vid - для блока Вид
+ * - catalog_brands - для блока Популярные бренды
  */
 class MenuBuilder extends BaseMenuBuilder
 {

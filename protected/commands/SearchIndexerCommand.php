@@ -20,7 +20,6 @@ Yii::import('frontend.share.validators.*');
 
 Yii::import('backend.modules.product.components.facet.FacetIndexer');
 Yii::import('frontend.commands.components.*');
-Yii::import('frontend.share.helpers.WineHelper');
 Yii::import('frontend.share.components.dao.DaoParameter');
 
 /**
@@ -81,12 +80,12 @@ class SearchIndexerCommand extends LoggingCommand
      * REPAIR TABLE <TableName> QUICK;
      */
 
-    $selectAttributeString = 'p.name, p.articul, p.sync_id, p.id, t.name, c.name';
-    $sql = "INSERT INTO ".self::FULLTEXT_SEARCH_TABLE." SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', ".$selectAttributeString.")) AS CHAR) AS name  FROM {{product}} AS p
+    $selectAttributeString = 'p.name, p.articul, c.name, l.name';
+    $sql = "INSERT INTO ".self::FULLTEXT_SEARCH_TABLE." SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', ".$selectAttributeString.")) AS CHAR) AS name  
+    FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
-        LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
         LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
-        LEFT OUTER JOIN {{product_type}} AS t ON a.type_id = t.id
+        LEFT OUTER JOIN {{product_collection}} AS l ON a.collection_id = l.id
         ";
     $command = $this->builder->createSqlCommand($sql);
     $command->execute();

@@ -31,26 +31,24 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $dump
  * @property integer $archive
  * @property integer $xml
- * @property integer $status_call
  * @property integer $hit
  * @property integer $action
  * @property integer $sale
  * @property integer $rating
  * @property integer $recommendable
- * @property integer $profit
  * @property string $sync_id
- * @property string $score_percent
  * @property integer $index_notice
- * @property integer $set
- * @property integer $bottles_box
+ * @property integer $unit
+ * @property integer $width
+ * @property integer $width_unit
+ * @property integer $length
+ * @property integer $length_unit
+ * @property integer $rapport
+ * @property integer $rapport_unit
  * @property ProductPartition $partition
- * @property ProductSection $section
- * @property ProductType $type
+ * @property ProductCollection $collection
  * @property ProductCategory $category
- * @property ProductYear $year
  * @property ProductCountry $country
- * @property ProductRegion $region
- * @property ProductDistrict $district
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
  * @property News[] $reviews
@@ -81,6 +79,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   private $colors;
 
+  private $size;
+
   public function __get($name)
   {
     if( in_array($name, array('price', 'price_old')) )
@@ -109,9 +109,11 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     return array(
       'assignment' => array(self::HAS_ONE, 'ProductAssignment', 'product_id', 'alias' => 'a'),
       'partition' => array(self::HAS_ONE, 'ProductPartition', array('partition_id' => 'id'), 'through' => 'assignment'),
-      'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
-      'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
+      //'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
+      //'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
+      'country' => array(self::HAS_ONE, 'ProductCountry', array('country_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
+      'collection' => array(self::HAS_ONE, 'ProductCollection', array('collection_id' => 'id'), 'through' => 'assignment'),
       //'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
     );
@@ -211,7 +213,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   /**
    * @return RelatedProductData
    */
-/*  public function getRelatedData()
+  /*  public function getRelatedData()
   {
     if( is_null($this->relatedData) )
     {
@@ -252,5 +254,21 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->colors;
+  }
+
+  /**
+   * @return ProductSize
+   */
+  public function size()
+  {
+    //to-do: Для разводных установить в productList
+    if( empty($this->size) )
+    {
+      $this->size = new ProductSize();
+   }
+
+   $this->size->setProduct($this);
+
+    return $this->size;
   }
 }

@@ -32,6 +32,11 @@ class ProductReadRepository
     $this->assignmentReadRepository = $assignmentReadRepository;
   }
 
+  /**
+   * @param null $conditions
+   * @param array $params
+   * @return Product[] | iterable
+   */
   public function getProducts($conditions = null, $params = []): iterable
   {
     return $this->fetchProducts($conditions, $params);

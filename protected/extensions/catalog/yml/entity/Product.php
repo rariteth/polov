@@ -53,4 +53,9 @@ class Product
   /** @var Assignments */
   public $assignments;
 
+
+  public function isAvailable()
+  {
+    return $this->visible === true && $this->dump === 1;
+  }
 }

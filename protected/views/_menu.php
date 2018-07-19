@@ -5,7 +5,7 @@
 ?>
 <nav class="main-menu only-desktop js-menu">
   <div class="wrapper">
-    <?php ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
+    <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
     <ul>
       <li class="has-dropdown">
         <a href="">Каталог обоев</a>
@@ -13,6 +13,7 @@
           <ul class="wrapper">
             <li class="dropdown--column">
               <span class="dropdown--caption">Помещение</span>
+              <?php /*
               <ul>
                 <li><a href="">Детская</a></li>
                 <li><a href="">Кухня</a></li>
@@ -24,9 +25,12 @@
                 <li><a href="">Офис</a></li>
                 <li><a href="">Кабинет</a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogRoomMenu()) ?>
             </li>
             <li class="dropdown--column">
               <span class="dropdown--caption">Вид</span>
+              <?php /*
               <ul>
                 <li><a href="">Обои под покраску</a></li>
                 <li><a href="">Флизелиновые обои</a></li>
@@ -37,9 +41,12 @@
                 <li><a href="">Флоковые обои</a></li>
                 <li><a href="">Натуральные обои</a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogVidMenu()) ?>
             </li>
             <li class="dropdown--column">
               <span class="dropdown--caption">Цена</span>
+              <?php /*
               <ul>
                 <li><a href="">До 2 000</a></li>
                 <li><a href="">От 2 000 до 4 000</a></li>
@@ -47,9 +54,12 @@
                 <li><a href="">От 6 000 до 8 000</a></li>
                 <li><a href="">Свыше 8 000</a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu()) ?>
             </li>
             <li class="dropdown--column dropdown--column_colors">
               <span class="dropdown--caption">Цвет</span>
+              <?php /*
               <ul>
                 <li class="item"><a href="" style="background-color: #eb5757"></a></li>
                 <li class="item"><a href="" style="background-color: #f2c94c"></a></li>
@@ -67,12 +77,15 @@
                 <li class="item"><a href="" style="background-color: #97cdfa"></a></li>
                 <li class="item"><a href="" style="background-color: #828282"></a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogColorMenu()) ?>
             </li>
             <li class="dropdown--column">
               <span class="dropdown--caption">
                 Популярные рисунки
                 <a href="" class="dropdown--more-link">Все рисунки</a>
               </span>
+              <?php /*
               <ul>
                 <li><a href="">Детский для мальчиков</a></li>
                 <li><a href="">Детский для девочек</a></li>
@@ -84,12 +97,15 @@
                 <li><a href="">Восточный</a></li>
                 <li><a href="">Цветы</a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu()) ?>
             </li>
             <li class="dropdown--column dropdown--column_multicolumn">
               <span class="dropdown--caption">
                 Популярные бренды
-                <a href="" class="dropdown--more-link">Все бренды</a>
+                <a href="<?php echo $this->createUrl('product/categories') ?>" class="dropdown--more-link">Все бренды</a>
               </span>
+              <?php /*
               <ul>
                 <li><a href="">A Street Prints</a></li>
                 <li><a href="">Alev Designs</a></li>
@@ -104,6 +120,8 @@
                 <li><a href="">ARCHITECTS PAPER</a></li>
                 <li><a href="">Arthouse</a></li>
               </ul>
+              */?>
+              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu()) ?>
               <div class="dropdown--catalogue-link">
                 <a href="">Показать все обои (около 50 000 артикулов)</a>
               </div>

@@ -198,4 +198,175 @@ class MenuBuilder extends BaseMenuBuilder
       'url' => array('product/typeCategory', 'type' => $item['type_url'], 'category' => $item['category_url'])
     );
   }
+
+  public function getCatalogRoomMenu()
+  {
+    $menu = $this->getMenu('catalog_room');
+    if (!empty($menu))
+      return $menu;
+
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',], function ($item)
+    {
+      return '#';
+    });
+
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
+  public function getCatalogColorMenu()
+  {
+    $menu = $this->getMenu('catalog_color');
+    if (!empty($menu))
+      return $menu;
+
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = [];
+
+    $criteria = (new CDbCriteria());
+    $criteria->with = array(
+      'parameterName' => array(
+        'select' => false,
+        'alias' => 'pn',
+      ),
+    );
+    $criteria->compare('pn.key', 'color');
+
+    $rows = ProductParameterVariant::model()->findAll($criteria);
+    foreach ($rows as $item)
+    {
+      /**
+       * @var ProductParameterVariant $item
+       */
+      $menu[$item->id] = [
+        'label' => '',
+        'position' => $item->position,
+        'url' => '#', //array('product/type', 'type' => $item['type_url']),
+        'itemOptions' => ['class' => 'item',],
+        'linkOptions' => ['style' => 'background-color:' . $item->notice . ';', 'title' => CHtml::encode($item->name),],
+      ];
+    }
+
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
+  public function getCatalogPriceMenu()
+  {
+    return $this->getMenu('catalog_price');
+  }
+
+  public function getCatalogPictureMenu()
+  {
+    $menu = $this->getMenu('catalog_picture');
+    if (!empty($menu))
+      return $menu;
+
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = $this->getParameterMenu('picture', ['limit' => 10,], function ($item)
+    {
+      return '#';
+    });
+
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
+  public function getCatalogVidMenu()
+  {
+    $menu = $this->getMenu('catalog_vid');
+    if (!empty($menu))
+      return $menu;
+
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC'], function ($item)
+    {
+      return '#';
+    });
+
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
+  public function getCatalogBrandsMenu()
+  {
+    $menu = $this->getMenu('catalog_brands');
+    if (!empty($menu))
+      return $menu;
+
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if( $this->cacheExists($cacheKey) )
+      return $this->getCache($cacheKey);
+
+    $menu = [];
+
+    $rows = ProductCategory::model()->popular()->findAll();
+    foreach ($rows as $item)
+    {
+      /**
+       * @var ProductCategory $item
+       */
+      $menu[$item->id] = [
+        'label' => $item->name,
+        'position' => $item->position,
+        'url' => array('product/category', 'category' => $item->url),
+      ];
+    }
+
+    $this->setCache($cacheKey, $menu);
+
+    return $menu;
+  }
+
+  /**
+   * @param string $key
+   * @param CDbCriteria|array|null $criteria
+   * @param callable|null $urlCallback
+   * @return array
+   */
+  private function getParameterMenu($key, $criteria = null, callable $urlCallback = null)
+  {
+    $menu = [];
+
+    $criteria = $criteria instanceof CDbCriteria ? $criteria : (is_array($criteria) ? new CDbCriteria($criteria) : new CDbCriteria());
+    $criteria->with = array(
+      'parameterName' => array(
+        'select' => false,
+        'alias' => 'pn',
+      ),
+    );
+    $criteria->compare('pn.key', $key);
+
+    $rows = ProductParameterVariant::model()->findAll($criteria);
+    foreach ($rows as $item)
+    {
+      /**
+       * @var ProductParameterVariant $item
+       */
+      $menu[$item->id] = [
+        'label' => $item->name,
+        'position' => $item->position,
+        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '#',
+      ];
+    }
+
+    return $menu;
+  }
 }

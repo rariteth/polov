@@ -482,3 +482,36 @@
     width: 1px; height: 21px;
   }
 }
+
+
+.list-view_loading {
+  position: relative;
+
+  &:before {
+    content: '';
+    display: block;
+    width: 100%; height: 100%;
+    background: rgba($white, .85);
+    position: absolute;
+    left: 0; top: 0;
+    z-index: 100;
+  }
+
+  &:after {
+    content: '';
+    display: block;
+    width: 110px; height: 110px;
+    background: url(/i/ajax/oboima-loader.gif) no-repeat 50%;
+    position: absolute;
+    left: 50%; top: 150px;
+    transform: translateX(-50%);
+    z-index: 100;
+  }
+}
+
+.list-view_loading-bottom {
+  &:after {
+    top: auto;
+    bottom: 150px;
+  }
+}

@@ -256,9 +256,16 @@
       </div>
       <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
         <div class="other-section--tags">
-          <?php foreach($pictureParameter->values as $value) {?>
-            <a href=""><?php echo $value->name?></a><?php if( end($pictureParameter->values)->id != $value->id ) echo ','?>
-          <?php }?>
+          <?php
+          $request = Yii::app()->request;
+          echo implode(', ', array_map(function ($value) use ($model, $request)
+          {
+            /**
+             * @var ProductParameterVariant $value;
+             */
+            $url = $request->getFilterUrl([$value->param_id => $value->id], $model->partition->getUrl());
+            return '<a href="' . $url . '">' . $value->name . '</a>';
+          }, $pictureParameter->values)); ?>
         </div>
 
         <div class="vitrine-slider-container">

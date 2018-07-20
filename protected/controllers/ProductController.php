@@ -192,7 +192,7 @@ class ProductController extends FController
 
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->getSimilarProducts(12),
+      'similarDataProvider' => $productModel->getSimilarProducts(30),
       //'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'visitedDataProvider' => new FArrayDataProvider([]),
     );

@@ -19,12 +19,10 @@ class OnTimeConfig
     $this->token = $this->createToken($password);
   }
 
-  static public function loadFromFile($path = '/protected/config/ontime.php')
+  static public function loadFromEnv()
   {
-    $fullPath = \GlobalConfig::instance()->rootPath.$path;
-    $config = require $fullPath;
-    $login = $config['user'];
-    $password = $config['password'];
+    $login = env('ONTIME_USER');
+    $password = env('ONTIME_PASSWORD');
 
     return new static($login, $password);
   }

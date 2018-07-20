@@ -32,7 +32,7 @@ class DeliveryService
 
   public function __construct()
   {
-    $config = OnTimeConfig::loadFromFile();
+    $config = OnTimeConfig::loadFromEnv();
     $this->api = new OnTimeApi($config);
   }
 

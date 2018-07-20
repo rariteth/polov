@@ -18,7 +18,7 @@ class OnTimeCommand extends LoggingCommand
   {
     Utils::longLife(10);
 
-    $config = OnTimeConfig::loadFromFile();
+    $config = OnTimeConfig::loadFromEnv();
     $api = new OnTimeApi($config);
     try
     {

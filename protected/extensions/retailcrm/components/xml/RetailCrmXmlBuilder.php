@@ -20,8 +20,6 @@ use \AbstractXmlBuilder, \XmlHelper, \Arr;
  */
 class RetailCrmXmlBuilder extends AbstractXmlBuilder
 {
-  public $dataProvider;
-
   public $debugLimit = null;
 
   private $offerCounter = 0;

@@ -54,11 +54,6 @@ class CommerceMLOrderDocument implements IXmlDocument
       $product = new CommerceMLOrderProduct($product, $this->order->getContractor());
       $product->writeXml($writer);
     }
-    foreach($this->order->gifts as $product)
-    {
-      $product = new CommerceMLOrderProduct($product, $this->order->getContractor());
-      $product->writeXml($writer);
-    }
     $writer->endElement();
   }
 

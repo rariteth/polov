@@ -8,11 +8,12 @@
 Yii::import('frontend.share.exception.*');
 Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.share.components.xml.XMLWriterComponent');
+Yii::import('frontend.share.components.xml.IXmlBuilder');
 
 /**
  * Class AbstractXmlBuilder
  */
-abstract class AbstractXmlBuilder extends CComponent
+abstract class AbstractXmlBuilder implements IXmlBuilder
 {
   const CP1251 = 'windows-1251';
 
@@ -77,6 +78,7 @@ abstract class AbstractXmlBuilder extends CComponent
     if( $this->isCacheValid() )
     {
       $this->outCashedXml = true;
+
       return;
     }
 
@@ -101,6 +103,15 @@ abstract class AbstractXmlBuilder extends CComponent
     }
   }
 
+  public function setDataProvider($dataProvider)
+  {
+    $this->dataProvider = $dataProvider;
+  }
+
+  /**
+   * @throws CException
+   * @throws RequiredPropertiesException
+   */
   protected function checkConfiguration()
   {
     $this->processManager->watchProcess = $this->watchProcess;
@@ -111,7 +122,7 @@ abstract class AbstractXmlBuilder extends CComponent
     if( is_null($this->shortFilePath) )
       throw new RequiredPropertiesException(__CLASS__, 'filePath');
 
-    if( $this->dataProvider->hasEvent('onInitIterator') )
+    if( $this->dataProvider instanceof CDataProviderIterator && $this->dataProvider->hasEvent('onInitIterator') )
     {
       $this->dataProvider->attachEventHandler('onInitIterator', function(CEvent $event) {
 

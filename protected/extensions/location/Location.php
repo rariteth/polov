@@ -4,6 +4,14 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
+ *
+ * Подключение в frontend.php
+ * 'location' => [
+ *   'class' => 'argilla\\ext\\location\\Location',
+ *   'resolverClass' => 'argilla\\ext\\dadata\\LocationResolver',
+ *   'defaultLocationId' => '0c5b2444-70a0-4932-980c-b4dc0d3f02b5'
+ *  ],
+ *
  */
 namespace argilla\ext\location;
 

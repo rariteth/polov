@@ -19,7 +19,7 @@ class CommerceMLOrder extends AbstractXmlBuilder
   /**
    * @var OrdersDataProvider
    */
-  public $dataProvider;
+  protected $dataProvider;
 
   public function buildXml()
   {

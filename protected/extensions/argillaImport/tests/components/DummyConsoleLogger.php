@@ -44,5 +44,8 @@ class DummyConsoleLogger extends LogService
     $this->testLog['error'][] = $message;
   }
 
+  public function __destruct()
+  {
 
+  }
 }

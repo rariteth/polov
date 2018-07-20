@@ -123,6 +123,8 @@ return array(
   'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
   'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
 
+  'exportOrders' => ['exportOrder/index', 'pattern' => 'orders_export'],
+
   // blog
   //'blogSubscribe' => ['blog/subscribe', 'pattern' => 'blog/subscribe'],
   //'blogConfirm' => ['blog/confirm', 'pattern' => 'blog/confirm'],

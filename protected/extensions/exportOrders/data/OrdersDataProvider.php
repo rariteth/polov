@@ -13,7 +13,7 @@ use argilla\order\domains\Status;
 /**
  * Class OrdersDataProvider
  */
-class OrdersDataProvider extends CComponent
+class OrdersDataProvider
 {
   protected $daoOrder;
 

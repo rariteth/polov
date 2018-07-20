@@ -149,7 +149,20 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public function getHeader()
   {
-    return !empty($this->name_site) ? $this->name_site : $this->name;
+    if( !empty($this->name_site) )
+      return $this->name_site;
+
+    $name = [];
+    if( !empty($this->partition) )
+      $name[] = $this->partition->name;
+    if( !empty($this->category) )
+      $name[] = $this->category->name;
+    if( !empty($this->collection) )
+      $name[] = $this->collection->name;
+
+    $name[] = $this->articul;
+
+    return implode(' ', $name);
   }
 
   /**

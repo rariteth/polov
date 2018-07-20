@@ -91,18 +91,24 @@
               <div class="product-card--terms">Срок поставки: 3-4 дня</div>
 
               <table class="product-card--short-params">
-                <tr>
-                  <td>Длина рулона (м):</td>
-                  <td>10</td>
-                </tr>
-                <tr>
-                  <td>Ширина рулона (м):</td>
-                  <td>0,53</td>
-                </tr>
-                <tr>
-                  <td>Подгон в рулоне (м):</td>
-                  <td>0,5</td>
-                </tr>
+                <?php if( $length = $model->size()->getLengthMeter() ) {?>
+                  <tr>
+                    <td>Длина рулона (м):</td>
+                    <td><?php echo $length?></td>
+                  </tr>
+                <?php }?>
+                <?php if( $width = $model->size()->getWidthMeter() ) {?>
+                  <tr>
+                    <td>Ширина рулона (м):</td>
+                    <td><?php echo $width?></td>
+                  </tr>
+                <?php }?>
+                <?php if( $rapport = $model->size()->getRapportMeter() ) {?>
+                  <tr>
+                    <td>Подгон в рулоне (м):</td>
+                    <td><?php echo $rapport;?></td>
+                  </tr>
+                <?php }?>
               </table>
             </div>
           </div>
@@ -191,6 +197,7 @@
               <a href=""><img src="/f/images/producer-1.png" alt="" /></a>
             </div>
           </div>
+
           <div class="product-card--collection">
             <div class="product-card--collection-caption">Коллекция</div>
             <div class="product-card--collection-image">

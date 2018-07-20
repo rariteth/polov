@@ -182,7 +182,6 @@ class ProductController extends FController
 
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
-      //$productModel->section->name => ['product/section', 'section' => $productModel->section->url],
       $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
       $productModel->collection->name => ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url],
     ];
@@ -207,7 +206,6 @@ class ProductController extends FController
 
       $visitedCriteria = new CDbCriteria();
       $visitedCriteria->compare('t.id', '<>' . $productModel->id);
-
       $visitedList = $visitedCollection->getList('ProductList', $visitedCriteria);
       $data['visitedDataProvider'] = $visitedList->getDataProvider();
     }

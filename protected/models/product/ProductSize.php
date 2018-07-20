@@ -12,9 +12,11 @@ class ProductSize
    */
   private $product;
 
-  private $unitDictionary;
+  //private $unitDictionary;
 
   private $sizeDictionary;
+
+  private $metreMultiplierList;
 
   public function __construct()
   {
@@ -65,6 +67,30 @@ class ProductSize
     return implode(' ', $text);
   }
 
+  public function getLengthMeter()
+  {
+    if( empty($this->product->length) )
+      return null;
+
+    return $this->format($this->product->length) * Arr::get($this->metreMultiplierList, $this->product->length_unit, 0);
+  }
+
+  public function getWidthMeter()
+  {
+    if( empty($this->product->width) )
+      return null;
+
+    return $this->format($this->product->width) * Arr::get($this->metreMultiplierList, $this->product->width_unit, 0);
+  }
+
+  public function getRapportMeter()
+  {
+    if( empty($this->product->rapport) )
+      return null;
+
+    return $this->format($this->product->rapport) * Arr::get($this->metreMultiplierList, $this->product->rapport_unit, 0);
+  }
+
   private function fillDictionaries()
   {
     /*    $unitDao = new DaoCommon('{{product_unit}}');
@@ -76,11 +102,12 @@ class ProductSize
     $sizeData = $sizeDao->getAll();
     array_walk($sizeData, function($element) {
       $this->sizeDictionary[$element['id']] = $element['name'];
+      $this->metreMultiplierList[$element['id']] = $element['metre_multiplier'];
     });
   }
 
   protected function format($string)
   {
-    return $string;
+    return floatval($string);
   }
 }

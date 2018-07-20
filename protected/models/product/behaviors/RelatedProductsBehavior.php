@@ -79,6 +79,10 @@ class RelatedProductsBehavior extends AssociationBehavior
       $ids = Arr::getColumn($parameterName->values, 'id');
       $criteria->compare('param.variant_id', $ids);
     }
+    else
+    {
+      $criteria->compare('t.id', 0);
+    }
 
     return $this->getProductList($criteria)->getDataProvider();
   }

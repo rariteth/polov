@@ -6,8 +6,6 @@
  */
 ?>
 
-<?php $gallery = array_merge($model->getImages(), $model->getImages('gallery')); ?>
-
 <div class="product-card--main-image js-gallery">
   <?php if( $image = $model->getImage() ) { ?>
     <a href="<?php echo $image?>" class="js-gallery-item">
@@ -52,8 +50,8 @@
     <a class="companion-popup--card-link">Перейти в карточку</a>
   </div>
 </div>
-
 <?php if( $model->getImages('gallery') ) { ?>
+  <?php $gallery = array_merge($model->getImages(), $model->getImages('gallery')); ?>
   <div class="product-card--gallery">
     <div class="product-card--gallery-caption">
       Фото в интерьере

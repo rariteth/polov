@@ -27,6 +27,7 @@
           <span>Шаг 2. Выбор способа оплаты и доставки</span>
         </li>
       </ul>
+      </ul>
     </div>
   </div>
 
@@ -47,13 +48,6 @@
                 <?php echo $form->getDeliveryForm()->renderElement($element);?>
               <?php }?>
 
-              <div class="form-row order-page--delivery-info js-delivery-block" style="display: none;">
-                <div class="js-delivery-city-block">
-                  Город доставки: <a class="product-card--delivery-city js-change-delivery-city" style="cursor: pointer">г. <span class="js-city"><?php echo Yii::app()->location->getCurrentLocation()->getCity();?></span></a>
-                </div>
-                <div class="js-delivery-info">
-                </div>
-              </div>
 
               <?php /*
               <div class="fieldset--caption">Выберите способ оплаты</div>
@@ -124,8 +118,8 @@
   document.addEventListener('DOMContentLoaded', function() {
 
     var deliveryData = <?php echo $deliveryJsonData;?>;
-    var city = '<?php echo Yii::app()->location->getCurrentLocation()->getCity()?>';
-    var cityAddress = city + ', ';
+    var city = '';
+    var cityAddress = '';//city + ', ';
     var formSelector = '#<?php echo $form->getActiveFormWidget()->id?>';
     var form = $(formSelector);
     var currencySuffix = ' <span class="currency"><span>₽</span></span>';

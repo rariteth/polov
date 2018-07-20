@@ -66,14 +66,16 @@ class ProductTextBehavior extends SBehavior
    */
   public function getModelText(FActiveRecord $model, $attribute = 'notice', $location = self::UPPER)
   {
-    if( $text = $this->getText($location) )
+    if ($text = $this->getText($location))
     {
       return $text;
     }
-    else if( $model->canGetProperty($attribute) )
+
+    try
     {
       return $model->$attribute;
     }
+    catch (Exception $e) {}
 
     return '';
   }

@@ -71,10 +71,13 @@ class RelatedProductsBehavior extends AssociationBehavior
 
     if( isset($this->owner->category) )
       $criteria->compare('a.category_id', $this->owner->category->id);*/
-    if( $parameterName = $this->owner->getParameterById(OboimaHelper::PICTURE_PARAM_ID) )
+
+    $parameterName = $this->owner->getParameterById(OboimaHelper::PICTURE_PARAM_ID);
+    if ($parameterName && !empty($parameterName->values))
     {
       $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = '.OboimaHelper::PICTURE_PARAM_ID;
-      $criteria->compare('param.variant_id', $parameterName->variant->id);
+      $ids = Arr::getColumn($parameterName->values, 'id');
+      $criteria->compare('param.variant_id', $ids);
     }
 
     return $this->getProductList($criteria)->getDataProvider();

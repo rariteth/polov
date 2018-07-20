@@ -36,4 +36,17 @@ class ProductPartition extends FActiveRecord
 
     return ProductSection::model()->findAllByPk($sectionIdList);
   }
+
+  /**
+   * @param bool $absolute
+   *
+   * @return string
+   */
+  public function getUrl($absolute = false)
+  {
+    $route = 'product/partition';
+    $data = array('partition' => $this->url);
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
+  }
 }

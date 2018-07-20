@@ -25,6 +25,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
+  <?php // echo $form->ckeditorRow($model, 'content');?>
+
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
 </tbody>

@@ -19,6 +19,10 @@ class CackleApi3
 
   public function __construct()
   {
+    $this->siteId = env('CACKLE_SITE_ID');
+    $this->accountApiKey = env('CACKLE_SITE_API_KEY');
+    $this->siteApiKey = env('CACKLE_SITE_API_KEY');
+
     $configPath = Yii::getPathOfAlias('frontend.config.cackle').'.php';
     if( file_exists($configPath) )
     {

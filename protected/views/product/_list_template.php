@@ -3,18 +3,20 @@
  * @var ProductController $this
  * @var FActiveRecord|ProductSection $model
  * @var array $_data_
- * @var Banner[] $banners
+ * @var string $vitrineTextTop
+ * @var string $vitrineTextBottom
  */
 ?>
 
-  <div class="catalogue-page--text text-container">
-    <p>
-      Бумажные обои Balmoral выполняются в выдержанных песочных оттенках. Полотна сочетают в себе классические узоры, растительные орнаменты, дамаски и полосы, которые являются ярким акцентом в коллекции. Обои выполняются из прочных акриловых материалов, отличаются высокой влагостойкостью и долговечностью. Идеально подойдут для кабинета, гостиной, спальни и прихожей.
-    </p>
-  </div>
-  <div class="catalogue-page--text-toggle only-small-mobile js-toggle-mobile-description">
-    Подробнее
-  </div>
+
+  <?php if (!empty($vitrineTextTop)) {?>
+    <div class="catalogue-page--text catalogue-page--text-top text-container">
+      <?php echo $vitrineTextTop ?>
+    </div>
+    <div class="catalogue-page--text-toggle only-small-mobile js-toggle-mobile-description">
+      Подробнее
+    </div>
+  <?php } ?>
 
   {sorter}
 
@@ -23,6 +25,15 @@
   <div class="catalogue-page--pager">
     {pager}
   </div>
+
+  <?php if (!empty($vitrineTextBottom)) {?>
+    <div class="catalogue-page--text catalogue-page--text-bottom text-container">
+      <?php echo $vitrineTextBottom ?>
+    </div>
+    <div class="catalogue-page--text-toggle only-small-mobile js-toggle-mobile-description">
+      Подробнее
+    </div>
+  <?php } ?>
 
 <?php /*
   <div class="catalogue-page--group">

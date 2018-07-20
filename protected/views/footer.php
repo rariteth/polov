@@ -47,6 +47,7 @@
 
       <div class="footer--column footer--column_menu">
         <div class="footer--menu">
+          <?php /*
           <ul>
             <li><a href="">Каталог обоев</a></li>
             <li><a href="">Оплата и доставка</a></li>
@@ -54,6 +55,8 @@
             <li><a href="">Контакты</a></li>
             <li><a href="">Возврат товара</a></li>
           </ul>
+          */ ?>
+          <?php echo ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom2')) ?>
         </div>
       </div>
 

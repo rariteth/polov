@@ -18,6 +18,7 @@ class BannerModule extends BModule
     'all' => 'Не важно', // Для доступа по url без привязки к локации
     'main_banner' => 'Банеры на главной',
     'catalog' => 'Каталог верх',
+    'vitrine_filter_banner' => 'Каталог под фильтром',
     'partition_rotator' => 'Ротатор в основных разделах',
   );
 

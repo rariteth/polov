@@ -14,6 +14,7 @@
  * @property string $img
  * @property string $img_popular
  * @property string $notice
+ * @property string $content
  * @property string $brag
  * @property integer $main
  * @property integer $popular
@@ -37,7 +38,7 @@ class BProductCategory extends BProductStructure
       array('visible, main, popular', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('notice, brag', 'safe'),
+      array('notice, content, brag', 'safe'),
     );
   }
 

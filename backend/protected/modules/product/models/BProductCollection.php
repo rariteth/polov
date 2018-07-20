@@ -16,6 +16,7 @@
  * @property string $img
  * @property string $notice
  * @property integer $visible
+ * @property integer $is_export_yandex
  *
  * @mixin BTreeAssignmentBehavior
  */
@@ -36,7 +37,7 @@ class BProductCollection extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('position, visible', 'numerical', 'integerOnly' => true),
+      array('position, visible, is_export_yandex', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('name, notice', 'safe'),
     );
@@ -45,8 +46,16 @@ class BProductCollection extends BProductStructure
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('t.visible', $this->visible);
+    $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
     $criteria->compare('t.name', $this->name, true);
 
     return $criteria;
+  }
+
+  public function attributeLabels()
+  {
+    return CMap::mergeArray(parent::attributeLabels(), array(
+      'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
+    ));
   }
 }

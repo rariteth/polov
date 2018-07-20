@@ -18,6 +18,7 @@ $this->widget('BGridView', array(
     //['name' => 'seoHeader', 'class' => 'OnFlyEditField', 'header' => 'h1', 'htmlOptions' => ['class' => 'span4'], 'filter' => false],
     array('class' => 'JToggleColumn', 'name' => 'main'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
+    array('class' => 'JToggleColumn', 'name' => 'is_export_yandex'),
     array('class' => 'BButtonColumn'),
   ),
 ));

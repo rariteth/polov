@@ -18,6 +18,7 @@
  * @property integer $popular
  * @property integer $warranty
  * @property integer $visible
+ * @property integer $is_export_yandex
  *
  * @property integer $position
  */
@@ -33,7 +34,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, is_export_yandex', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice', 'safe'),
@@ -43,6 +44,7 @@ class BProductCategory extends BProductStructure
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
     $criteria->compare('t.visible', $this->visible);
+    $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
     $criteria->compare('t.main', $this->main);
     $criteria->compare('t.name', $this->name, true);
     $criteria->compare('t.popular', $this->popular);
@@ -57,6 +59,7 @@ class BProductCategory extends BProductStructure
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
       'popular' => 'Выводить в популярных',
+      'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
     ));
   }
 }

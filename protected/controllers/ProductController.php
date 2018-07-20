@@ -87,6 +87,35 @@ class ProductController extends FController
   }
 
   /**
+   * @param $category
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
+  public function actionCollectionCategory($category, $collection)
+  {
+    /** @var ProductCategory $modelCategory */
+    $modelCategory = ProductCategory::model()->findByUrl($category);
+    /** @var ProductCollection $modelCategory */
+    $modelCollection = ProductCollection::model()->findByUrl($collection);
+
+    if (!$modelCategory || !$modelCollection)
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->breadcrumbs = array(
+      'Бренды' => $this->createUrl('product/categories'),
+      $modelCategory->name => ['product/category', 'category' => $modelCategory->url],
+    );
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.category_id', $modelCategory->id);
+    $criteria->compare('a.collection_id', $modelCollection->id);
+
+    //$filter = Yii::app()->filter->createByGroups(['category']);
+    $this->renderPage([$modelCollection, $modelCategory], $criteria);
+  }
+
+  /**
    * @param $partition
    *
    * @throws CException
@@ -154,6 +183,8 @@ class ProductController extends FController
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
       //$productModel->section->name => ['product/section', 'section' => $productModel->section->url],
+      $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
+      $productModel->collection->name => ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url],
     ];
 
     if( isset($productModel->type) )
@@ -283,13 +314,18 @@ class ProductController extends FController
     $headerManager->setModels($models);
     $headerManager->setFilter($filter);
 
+    $model = Arr::reset($models);
+
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
-      'model' => Arr::reset($models),
+      'model' => $model,
       'models' => $models,
       'dataProvider' => $dataProvider,
       'filter' => $filter,
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
+      'vitrineTextTop' => $this->getVitrineTextTop($model),
+      'vitrineTextBottom' => $this->getVitrineTextBottom($model),
+      'vitrineBannerFilter' => $this->getVitrineBannerFilter($model),
     ]);
 
     if( Yii::app()->request->isAjaxRequest )
@@ -300,5 +336,49 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
+  }
+
+  /**
+   * Проверяет, разрешено ли использовать на витрине текст из модели
+   *
+   * @param FActiveRecord $model
+   * @return bool
+   */
+  protected function checkVitrineTextModel($model)
+  {
+    return (
+      $model instanceof ProductCategory
+      || $model instanceof ProductCountry
+      || $model instanceof ProductCollection
+    );
+  }
+
+  protected function getVitrineTextTop($model)
+  {
+    if (!$this->isFirstPage())
+      return null;
+
+    $ret = $this->checkVitrineTextModel($model)
+      ? $this->getModelText($model, 'notice', ProductTextBehavior::UPPER)
+      : $this->getText(ProductTextBehavior::UPPER);
+
+    return $ret;
+  }
+
+  protected function getVitrineTextBottom($model)
+  {
+    if (!$this->isFirstPage())
+      return null;
+
+    $ret = $this->checkVitrineTextModel($model)
+      ? $this->getModelText($model, 'content', ProductTextBehavior::MAIN)
+      : $this->getText(ProductTextBehavior::MAIN);
+
+    return $ret;
+  }
+
+  protected function getVitrineBannerFilter($model)
+  {
+    return Banner::model()->getByCurrentUrl('vitrine_filter_banner');
   }
 }

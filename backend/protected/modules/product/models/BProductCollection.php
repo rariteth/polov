@@ -15,6 +15,7 @@
  * @property string $url
  * @property string $img
  * @property string $notice
+ * @property string $content
  * @property integer $visible
  *
  * @mixin BTreeAssignmentBehavior
@@ -38,7 +39,7 @@ class BProductCollection extends BProductStructure
       array('url', 'unique'),
       array('position, visible', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('name, notice', 'safe'),
+      array('name, notice, content', 'safe'),
     );
   }
 

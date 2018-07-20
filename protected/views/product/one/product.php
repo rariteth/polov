@@ -473,7 +473,3 @@
     });
   }());
 </script>
-
-<pre>
-  <?php echo var_export($_SESSION[$this->getVisited()->getCollection()->keyCollection]) ?>
-</pre>

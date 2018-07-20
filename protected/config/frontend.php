@@ -76,9 +76,6 @@ $config = [
     'frontend.components.banner.*',
   ],
 
-  'modules' => [
-    'score',
-  ],
 
   'components' => [
 
@@ -153,12 +150,6 @@ $config = [
       'keyPrefix' => crc32(__DIR__ . '/.env').filemtime(__DIR__ . '/.env'),
     ],
 
-    'location' => [
-      'class' => 'argilla\\ext\\location\\Location',
-      'resolverClass' => 'argilla\\ext\\dadata\\LocationResolver',
-      'defaultLocationId' => '0c5b2444-70a0-4932-980c-b4dc0d3f02b5'
-    ],
-
     'promo' => [
       'class' => 'frontend.extensions.promoCode.PromoManager'
     ],
@@ -190,12 +181,6 @@ $config = [
       'class' => 'frontend.extensions.creditSystem.CreditSystem',
     ],
 
-    'tagmanager' => [
-      'class' => 'argilla\\ext\\tagmanager\\GoogleTagManager',
-      'uid' => 'GTM-MJ649SX',
-      'disabled' => true,
-    ],
-
     'response' => [
       'class' => 'Response'
     ],
@@ -213,16 +198,15 @@ $config = [
 
   'controllerMap' => [
     'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
-    'location' => 'argilla\\ext\\location\\LocationController'
+    'location' => 'argilla\\ext\\location\\LocationController',
+    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
-    //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
   ],
 
   'params' => [
     'mode' => 'frontend',
     'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
-    'yandexSearchId' => '2193125'
   ],
 ];
 

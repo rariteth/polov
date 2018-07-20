@@ -179,7 +179,7 @@ class OrderContainer
     $this->comment = $data['order_comment'];
 
     $this->sum = $data['sum'];
-    $this->fastOrder = $data['type'] == Order::TYPE_FAST;
+    $this->fastOrder = $data['type'] == \argilla\order\domains\Order::TYPE_FAST;
     $this->changeStatusDate = $date->format('d.m.Y H:i:s');
   }
 }

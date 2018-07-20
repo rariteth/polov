@@ -49,7 +49,7 @@ class RetailCrmXml
       $dataProvider->setShop(new ShopXmlElement('pro-uyut.ru', 'pro-uyut', 'http://pro-uyut.ru'));
 
       $this->builder = new RetailCrmXmlBuilder();
-      $this->builder->dataProvider = $dataProvider;
+      $this->builder->setDataProvider($dataProvider);
     }
 
     return $this->builder;

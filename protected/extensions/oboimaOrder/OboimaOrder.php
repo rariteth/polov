@@ -1,0 +1,45 @@
+<?php
+Yii::import('frontend.share.components.xml.AbstractXmlBuilder');
+Yii::import('frontend.share.helpers.*');
+
+class OboimaOrder extends AbstractXmlBuilder
+{
+  public $charset = self::CP1251;
+
+  public $alwaysForce = true;
+
+  /**
+   * @var OrdersDataProvider
+   */
+  protected $dataProvider;
+
+  public function buildXml()
+  {
+    $this->xmlWriter->startDocument('1.0', $this->charset);
+
+    $this->createOrderSection();
+
+    foreach($this->dataProvider->orderData() as $orderContainer)
+    {
+      $documentData = new CommerceMLOrderDocument($orderContainer);
+      $documentData->writeXml($this->xmlWriter);
+    }
+
+    $this->end();
+  }
+
+  protected function createOrderSection()
+  {
+    $this->xmlWriter->writeElement('order', null, array(
+      'xmlns' => 'urn:1C.ru:commerceml_2',
+      'ВерсияСхемы' => $this->version,
+      'ДатаФормирования' => date("Y-m-d\TH:i:s")
+    ), false);
+  }
+
+
+  protected function end()
+  {
+    $this->xmlWriter->endElement();
+  }
+}

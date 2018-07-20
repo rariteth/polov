@@ -9,6 +9,7 @@
 Yii::import('frontend.components.commerceML.order.*');
 Yii::import('frontend.extensions.exportOrders.commerceML.*');
 Yii::import('frontend.extensions.exportOrders.data.*');
+Yii::import('frontend.extensions.exportOrders.interface.IOrderXmlBuilder');
 
 /**
  * Class ExportOrderManager
@@ -16,42 +17,55 @@ Yii::import('frontend.extensions.exportOrders.data.*');
 class ExportOrderManager
 {
   /**
-   * @var CommerceMLOrder
+   * @var AbstractXmlBuilder
    */
-  protected $order;
+  protected $orderXmlBuilder;
+
+  /**
+   * @var OrdersDataProvider
+   */
+  protected $orderDataProvider;
+
+  protected $fileName;
 
   public function __construct()
   {
-    $this->order = new CommerceMLOrder();
-    $this->order->watchProcess = false;
-    $this->order->shortFilePath = 'f/export_to_1c/order/orders_'.date("Y_m_d_H_i_s").'.xml';
-    $this->order->charset = CommerceMLOrder::CP1251;
+    $this->orderDataProvider = new OrdersDataProvider();
+  }
 
-    $this->order->dataProvider = new OrdersDataProvider();
+  public function setOrderXmlBuilder(AbstractXmlBuilder $orderXmlBuilder)
+  {
+    $this->fileName = 'orders_'.date("Y_m_d_H_i_s").'.xml';
+
+    $this->orderXmlBuilder = $orderXmlBuilder;
+    $this->orderXmlBuilder->watchProcess = false;
+    $this->orderXmlBuilder->setFilePath('f/exchange_1c/export/orders/'.$this->fileName);
+    $this->orderXmlBuilder->charset = CommerceMLOrder::CP1251;
+    $this->orderXmlBuilder->setDataProvider($this->orderDataProvider);
   }
 
   public function prepareExport()
   {
-    $this->order->dataProvider->setStatusProcessing();
+    $this->orderDataProvider->setStatusProcessing();
   }
 
   public function export()
   {
-    $this->order->build();
+    $this->orderXmlBuilder->build();
   }
 
   public function render()
   {
-    $this->order->render();
+    $this->orderXmlBuilder->render();
   }
 
   public function finishExport()
   {
-    $this->order->dataProvider->setStatusExported();
+    $this->orderDataProvider->setStatusExported();
   }
 
   public function getFileName()
   {
-    return $this->order->shortFilePath;
+    return $this->fileName;
   }
 }

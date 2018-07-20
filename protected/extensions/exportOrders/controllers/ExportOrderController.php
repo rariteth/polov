@@ -16,6 +16,7 @@ Yii::import('frontend.extensions.exportOrders.components.*');
 Yii::import('frontend.share.components.LogService');
 Yii::import('frontend.extensions.importFrom1C.OrderImport');
 Yii::import('frontend.share.components.*');
+
 /**
  * Class ExportOrderController
  */
@@ -37,6 +38,9 @@ class ExportOrderController extends FController
   // Схема работы с zip пока не рабочая
   protected $willProcessZip = false;
 
+  /**
+   * @throws CException
+   */
   public function actionIndex()
   {
     $this->logger = new LogService('export_orders.log', true, false);
@@ -44,7 +48,9 @@ class ExportOrderController extends FController
 
     try
     {
-      $this->process();
+      $exportOrderManager = new ExportOrderManager();
+      $exportOrderManager->setOrderXmlBuilder(new CommerceMLOrder());
+      $this->process($exportOrderManager);
     }
     catch(ExchangeErrorException $e)
     {
@@ -53,7 +59,13 @@ class ExportOrderController extends FController
     }
   }
 
-  protected function process()
+  /**
+   * @param $exportOrderManager
+   *
+   * @throws ExchangeErrorException
+   * @throws CException
+   */
+  protected function process($exportOrderManager)
   {
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
@@ -71,11 +83,11 @@ class ExportOrderController extends FController
         break;
 
       case 'query':
-        $this->export();
+        $this->export($exportOrderManager);
         break;
 
       case 'success':
-        $this->success();
+        $this->success($exportOrderManager);
       break;
 
       case 'file':
@@ -95,7 +107,7 @@ class ExportOrderController extends FController
 
   protected function auth()
   {
-    Yii::app()->session['sessid'] = md5('1234412341234');
+    Yii::app()->session['sessid'] = md5('1234233hg431234gs123441hs2341234');
     //Yii::app()->session['sessid'] = md5(microtime().'1234412341234');
 
     $response = "success\n";
@@ -106,6 +118,9 @@ class ExportOrderController extends FController
     $this->response('Авторизация', $response);
   }
 
+  /**
+   * @throws ExchangeErrorException
+   */
   protected function configure()
   {
     $this->checkAuth();
@@ -118,11 +133,15 @@ class ExportOrderController extends FController
     $this->response('Инициализация обмена', $response);
   }
 
-  protected function export()
+  /**
+   * @param $exportOrderManager
+   *
+   * @throws ExchangeErrorException
+   */
+  protected function export($exportOrderManager)
   {
     $this->logger->log('Начало выгрузки', true);
     $this->checkAuth();
-    $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
     $exportOrderManager->render();
@@ -134,15 +153,24 @@ class ExportOrderController extends FController
     $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }
 
-  protected function success()
+  /**
+   * @param $exportOrderManager
+   *
+   * @throws ExchangeErrorException
+   */
+  protected function success($exportOrderManager)
   {
     $this->checkAuth();
-    $exportOrderManager = new ExportOrderManager();
     $exportOrderManager->finishExport();
     $response = "success\n";
     $this->response('Говорим об успешной выгрузке', $response);
   }
 
+  /**
+   * @param $filename
+   *
+   * @throws ExchangeErrorException
+   */
   protected function readFile($filename)
   {
     $this->checkAuth();
@@ -159,6 +187,12 @@ class ExportOrderController extends FController
     $this->response('Получение файла '.$filename, $response);
   }
 
+  /**
+   * @param $filename
+   *
+   * @throws CException
+   * @throws ExchangeErrorException
+   */
   protected function importFile($filename)
   {
     $this->checkAuth();
@@ -196,6 +230,9 @@ class ExportOrderController extends FController
     Yii::app()->end();
   }
 
+  /**
+   * @throws ExchangeErrorException
+   */
   protected function checkAuth()
   {
     $sessionId = Yii::app()->session->get('sessid');
@@ -217,6 +254,9 @@ class ExportOrderController extends FController
     return $headers;
   }
 
+  /**
+   * @throws ExchangeErrorException
+   */
   protected function fix1CLoop()
   {
     if( Yii::app()->request->getParam('debug') )

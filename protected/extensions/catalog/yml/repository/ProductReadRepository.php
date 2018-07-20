@@ -6,6 +6,7 @@
 namespace argilla\catalog\yml\repository;
 
 
+use argilla\catalog\yml\entity\Price;
 use argilla\catalog\yml\entity\Product;
 use CDataProviderIterator;
 use CDbConnection;
@@ -19,29 +20,43 @@ class ProductReadRepository
   /** @var int */
   private $iterationSize;
 
-  /** @var ProductAssignmentReadRepository $assignmentReadRepository */
+  /** @var ProductAssignmentReadRepository */
   private $assignmentReadRepository;
+
+  /** @var ProductImageReadRepository */
+  private $imageReadRepository;
 
   public function __construct(
     CDbConnection $dbConnection,
     ProductAssignmentReadRepository $assignmentReadRepository,
+    ProductImageReadRepository $imageReadRepository,
     int $iterationSize = 500
   ) {
     $this->init($dbConnection);
     $this->iterationSize = $iterationSize;
     $this->assignmentReadRepository = $assignmentReadRepository;
+    $this->imageReadRepository = $imageReadRepository;
   }
 
   /**
    * @param null $conditions
    * @param array $params
    * @return Product[] | iterable
+   * @throws \CException
+   * @throws \ReflectionException
    */
   public function getProducts($conditions = null, $params = []): iterable
   {
     return $this->fetchProducts($conditions, $params);
   }
 
+  /**
+   * @param null $conditions
+   * @param array $params
+   * @return iterable
+   * @throws \CException
+   * @throws \ReflectionException
+   */
   private function fetchProducts($conditions = null, $params = []): iterable
   {
     $find = $this->command()
@@ -72,6 +87,8 @@ class ProductReadRepository
         $keys = $iterator->dataProvider->getKeys(true);
 
         $assignments = $this->assignmentReadRepository->getAssignments(['in', 'assignment.product_id', $keys]);
+        $images = $this->imageReadRepository->getImages(['in', 'img.parent', $keys]);
+
 
       }
 
@@ -89,8 +106,17 @@ class ProductReadRepository
         'position' => $row['position'],
         'visible' => (bool) $row['visible'],
         'dump' => (int) $row['dump'],
+        'price' => $this->hydrate(Price::class, [
+          'amount' => $row['price'],
+          //'currency' => $currencies[$row['currency_id']],
+        ]),
+        'priceOld' => $this->hydrate(Price::class, [
+          'amount' => $row['price_old'],
+          //'currency' => $currencies[$row['currency_id']],
+        ]),
 
         'assignments' => $assignments[$id] ?? null,
+        'images' => $images[$id] ?? null,
       ]);
       yield $entity;
     }

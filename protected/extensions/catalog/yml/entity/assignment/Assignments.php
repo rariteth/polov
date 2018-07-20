@@ -19,4 +19,9 @@ class Assignments
 
   /** @var Collection */
   public $collection;
+
+  public function getYmlCategoryId()
+  {
+    return sprintf("1%'.04d%'.04d%'.04d", $this->partition->id,null, null);
+  }
 }

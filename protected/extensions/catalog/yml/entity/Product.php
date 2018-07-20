@@ -47,15 +47,39 @@ class Product
   /** @var Price */
   public $price;
 
-  /** @var Currency */
+  /** @var Price */
   public $priceOld;
 
   /** @var Assignments */
   public $assignments;
 
+  /** @var ProductImage[] */
+  public $images;
 
   public function isAvailable()
   {
     return $this->visible === true && $this->dump === 1;
+  }
+
+  /**
+   * @param string $type
+   * @return ProductImage | null
+   */
+  public function getImage($type = 'main')
+  {
+    if (!is_array($this->images) || empty($this->images)) {
+      return null;
+    }
+    $filtered = array_filter($this->images, function (ProductImage $image) use ($type) {
+      return $type === $image->type;
+    });
+
+    return empty($filtered) ? null : array_shift($filtered);
+  }
+
+  public function getYmlCategoryId()
+  {
+    return $this->assignments->getYmlCategoryId();
+
   }
 }

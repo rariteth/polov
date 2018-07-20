@@ -43,7 +43,7 @@ class YandexXmlBuilder extends CComponent
     $categoriesTemporaryFile = new SplFileObject(dirname($file->getRealPath()) . '/categories.' . $file->getBasename(), 'w+');
 
     $this->writeOffers($offersTemporaryFile);
-    //$this->writeCategories();
+    $this->writeCategories($categoriesTemporaryFile);
 
     $xml = new XMLWriter();
     $xml->openMemory();
@@ -74,7 +74,7 @@ class YandexXmlBuilder extends CComponent
     $xml->writeAttribute('order-before', 16);
     $xml->endElement();
     $xml->endElement();
-      //$xml->writeRaw($categoriesTemporaryFile->fread($categoriesTemporaryFile->getSize()));
+      $xml->writeRaw($categoriesTemporaryFile->fread($categoriesTemporaryFile->getSize()));
       $xml->writeRaw($offersTemporaryFile->fread($offersTemporaryFile->getSize()));
     $xml->endElement();
     $xml->endElement();
@@ -90,19 +90,61 @@ class YandexXmlBuilder extends CComponent
     $xml->startElement('offers');
 
     foreach ($this->productRepository->getProducts($this->criteria->condition, $this->criteria->params) as $model) {
-      if ($model->assignments->partition === null) {
+      if ($model->assignments->partition === null && $model->getImage() === null) {
         continue;
       }
+
+      $this->insertCategory($model);
 
       $this->yml($xml, $model)
         ->begin()
         ->url()
+        ->price()
+        ->oldPrice()
+        ->currencyId()
+        ->categoryId()
+        ->picture()
+        ->name()
+        ->vendor()
+        ->vendorCode()
+        ->description()
         ->end();
     }
     $xml->endElement();
 
     $offersTemporaryFile->fwrite($xml->outputMemory(true));
     $offersTemporaryFile->rewind();
+  }
+
+  private function writeCategories(SplFileObject $categoriesTemporaryFile)
+  {
+    $xml = new \XMLWriter();
+    $xml->openMemory();
+    $xml->setIndent(true);
+    $xml->startElement('categories');
+
+    foreach ($this->categoriesTree as $partition) {
+      $xml->startElement('category');
+      $xml->writeAttribute('id', $partition['id']);
+      $xml->writeRaw($partition['name']);
+      $xml->endElement();
+    }
+
+    $xml->endElement();
+
+    $categoriesTemporaryFile->fwrite($xml->outputMemory(true));
+    $categoriesTemporaryFile->rewind();
+  }
+
+  private function insertCategory(Product $product)
+  {
+    if (!isset($this->categoriesTree[$product->getYmlCategoryId()])) {
+      $this->categoriesTree[$product->getYmlCategoryId()] = [
+        'id' => $product->getYmlCategoryId(),
+        'name' => $product->assignments->partition->name,
+        'items' => [],
+      ];
+    }
   }
 
   private function yml(XMLWriter $xml, Product $product)

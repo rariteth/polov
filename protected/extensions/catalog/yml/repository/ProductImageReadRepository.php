@@ -12,6 +12,13 @@ class ProductImageReadRepository
 {
   use Repository;
 
+  /**
+   * @param null $conditions
+   * @param array $params
+   * @return iterable
+   * @throws \CException
+   * @throws \ReflectionException
+   */
   public function getImages($conditions = null, $params = []): iterable
   {
     $images = [];
@@ -24,6 +31,13 @@ class ProductImageReadRepository
     return $images;
   }
 
+  /**
+   * @param null $conditions
+   * @param array $params
+   * @return iterable
+   * @throws \CException
+   * @throws \ReflectionException
+   */
   private function fetchImages($conditions = null, $params = []): iterable
   {
     foreach ($this->find('{{product_img}} img', $conditions, $params)->query() as $row) {

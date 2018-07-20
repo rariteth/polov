@@ -4,6 +4,7 @@
  * @var Product $model
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
+ * @var FActiveDataProvider $visitedDataProvider
  * @var array $_data_
  * @var Product $product
  * @var argilla\ext\onTime\DeliveryInformation $deliveryInformation
@@ -274,14 +275,22 @@
 
 <?php }?>
 
+<?php if ($visitedDataProvider->totalItemCount > 0) {?>
 <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
   <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
     <span>Вы смотрели</span>
   </div>
   <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
     <div class="vitrine-slider-container">
-      <div class="vitrine-slider js-vitrine-slider">
-        <?php for ($i = 1; $i <= 7; $i++) { ?>
+
+          <?php $this->widget('FListView', array(
+            'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
+            'itemsTagName' => null,
+            'dataProvider' => $visitedDataProvider,
+            'itemView' => '/product/one/_visited_product_block',
+          )); ?>
+
+        <?php /* for ($i = 1; $i <= 7; $i++) { ?>
           <a class="product" href="">
             <div class="product--image">
               <img src="/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />
@@ -291,11 +300,11 @@
               Арт. OP22208
             </div>
           </a>
-        <?php } ?>
-      </div>
+        <?php } */ ?>
     </div>
   </div>
 </section>
+<?php } ?>
 
 <section class="questions-section">
   <div class="wrapper">
@@ -464,3 +473,7 @@
     });
   }());
 </script>
+
+<pre>
+  <?php echo var_export($_SESSION[$this->getVisited()->getCollection()->keyCollection]) ?>
+</pre>

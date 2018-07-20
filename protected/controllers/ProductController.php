@@ -163,7 +163,23 @@ class ProductController extends FController
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(12),
       //'relatedDataProvider' => $productModel->getRelatedProducts(12),
+      'visitedDataProvider' => new FArrayDataProvider([]),
     );
+
+    if (!Yii::app()->request->isAjaxRequest )
+    {
+      /**
+       * @var \argilla\collection\components\FVisitedCollection $visitedCollection
+       */
+      $visitedCollection = $this->getVisited()->getCollection();
+      $visitedCollection->add($productModel);
+
+      $visitedCriteria = new CDbCriteria();
+      $visitedCriteria->compare('t.id', '<>' . $productModel->id);
+
+      $visitedList = $visitedCollection->getList('ProductList', $visitedCriteria);
+      $data['visitedDataProvider'] = $visitedList->getDataProvider();
+    }
 
     if( Yii::app()->request->isAjaxRequest )
     {
@@ -173,6 +189,23 @@ class ProductController extends FController
     {
       $this->render('one/product', $data);
     }
+  }
+
+  protected function getVisitedList(Product $model)
+  {
+    $visitedCollection = $this->getVisited()->getCollection();
+
+    $ret = array();
+    foreach ($visitedCollection as $k => $v)
+    {
+      $ret[$k] = $v;
+    }
+
+    return $ret;
+
+    $visitedCriteria = new CDbCriteria();
+    $visitedCriteria->compare('t.id', '<>' . $productModel->id);
+    $visitedList = $visitedCollection->getList('ProductList', $visitedCriteria);
   }
 
   public function isFirstPage()

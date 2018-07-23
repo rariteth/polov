@@ -8,9 +8,7 @@
 Yii::import('frontend.models.product.components.RelatedProductManager');
 class RelatedProductData
 {
-  protected $years;
-
-  protected $volumes;
+  protected $companions;
 
   protected $product;
 
@@ -22,35 +20,22 @@ class RelatedProductData
   }
 
   /**
-   * @return array
+   * @return \argilla\order\domains\Product[]
    */
-  public function getYears()
+  public function getCompanions()
   {
-    if( is_null($this->years) )
+    if( is_null($this->companions) )
     {
-      $this->years = $this->getRelatedProductManager()->getYears($this->product);
+      $this->companions = [];
+      $this->getRelatedProductManager()->setCompanionsByProducts([$this->product]);
     }
 
-    return $this->years;
+    return $this->companions;
   }
 
-  /**
-   * @return array
-   */
-  public function getVolumes()
+  public function setCompanions($companions)
   {
-    if( is_null($this->volumes) )
-    {
-      $this->volumes = [];
-      $this->getRelatedProductManager()->setVolumesByProducts([$this->product]);
-    }
-
-    return $this->volumes;
-  }
-
-  public function setVolumes($volumes)
-  {
-    $this->volumes = $volumes;
+    $this->companions = $companions;
   }
 
   /**

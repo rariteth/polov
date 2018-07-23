@@ -67,6 +67,19 @@ class ProductSize
     return implode(' ', $text);
   }
 
+  public function getLengthWidthMeter()
+  {
+    $sizes = [];
+
+    if( $length = $this->getLengthMeter() )
+      $sizes[] = $this->getLengthMeter();
+
+    if( $width = $this->getWidthMeter() )
+      $sizes[] = $this->getWidthMeter();
+
+    return implode('x', $sizes);
+  }
+
   public function getLengthMeter()
   {
     if( empty($this->product->length) )

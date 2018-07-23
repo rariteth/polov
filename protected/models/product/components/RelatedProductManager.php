@@ -14,96 +14,64 @@ class RelatedProductManager
    */
   private $dao;
 
-  private $daoAssignment;
+  private $daoProductImage;
 
-  private $volumes;
+  private $daoAssignment;
 
   public function __construct()
   {
     $this->dao = new DaoProduct();
     $this->daoAssignment = new DaoAssignment();
-    $this->volumes = ProductVolume::listData();
+    $this->daoProductImage = new DaoProductImage();
   }
 
   /**
    * @param Product[] $products
    */
-  public function setVolumesByProducts($products)
+  public function setCompanionsByProducts($products)
+  {
+    $this->setRelated($products, 'companion', function (Product $product, $relatedData){
+      $product->relatedData()->setCompanions($relatedData);
+    });
+  }
+
+  private function setRelated($products, $associatioGroup, $callback)
   {
     $productIdList = $this->createProductIdList($products);
 
     $tagList = [];
-    foreach($this->getCommonAssociationByProductIdList($productIdList, 'volume_association') as $commonAssociation)
+    foreach($this->getCommonAssociationByProductIdList($productIdList, $associatioGroup) as $commonAssociation)
     {
       $tagList[$commonAssociation->pk] = $commonAssociation->tag;
     }
 
     $groupedTagList = [];
     $relatedProductIdList = [];
-    foreach($this->getCommonAssociationByTagList($tagList, 'volume_association') as $commonAssociation)
+    foreach($this->getCommonAssociationByTagList($tagList, $associatioGroup) as $commonAssociation)
     {
       $groupedTagList[$commonAssociation->tag][$commonAssociation->pk] = $commonAssociation->pk;
       $relatedProductIdList[$commonAssociation->pk] = $commonAssociation->pk;
     }
 
-    $relatedData = $this->getVolumesByProductIdList($relatedProductIdList);
+    $fullRelatedDataList = $this->getListByProductIdList($relatedProductIdList);
 
     foreach($products as $product)
     {
-      $volumes = [];
+      $relatedData = [];
       if( $tag = Arr::get($tagList, $product->id) )
       {
         foreach($groupedTagList[$tag] as $productId)
         {
-          $volumes[$productId] = $relatedData[$productId];
+          // Исключаем из списка текущий товар
+          if( $product->id == $productId )
+            continue;
+
+          $relatedData[$productId] = $fullRelatedDataList[$productId];
         }
       }
 
-      $product->getRelatedData()->setVolumes($volumes);
+      call_user_func_array($callback, [$product, $relatedData]);
     }
-  }
-
-  /**
-   * @param Product $product
-   *
-   * @return array
-   */
-  public function getYears(Product $product)
-  {
-    $productData = [];
-    $yearKeys = $product->getCommonAssociation('year_association', true)->getKeys();
-
-    $criteria = new CDbCriteria();
-    $criteria->select = 'product_id, year_id';
-    $criteria->distinct = true;
-    $criteria->addInCondition('product_id', $yearKeys);
-
-    $yearIdList = [];
-    $productYear = [];
-    foreach($this->daoAssignment->getAssignmentsRaw($criteria) as $data)
-    {
-      $yearIdList[] = $data['year_id'];
-      $productYear[$data['product_id']] = $data['year_id'];
-    }
-
-    $years = [];
-    foreach($this->daoAssignment->getStructureElements('{{product_year}}', ['id' => $yearIdList]) as $year)
-    {
-      $years[$year['id']] = $year['name'];
-    }
-
-    foreach($this->dao->getProductsByAttributes(['id' => $yearKeys]) as $data)
-    {
-      $productData[$data['id']] = [
-        'id' => $data['id'],
-        'label' => Arr::get($years, $productYear[$data['id']]),
-        'price' => $data['price'],
-        'dump' => $data['dump'],
-        'url' => Yii::app()->createUrl('product/one', ['url' => $data['url']])
-      ];
-    }
-
-    return $productData;
   }
 
   /**
@@ -111,19 +79,27 @@ class RelatedProductManager
    *
    * @return array
    */
-  private function getVolumesByProductIdList($relatedProductIdList)
+  private function getListByProductIdList($relatedProductIdList)
   {
     $productData = [];
 
+    $images = $this->daoProductImage->getImagesByAttributes(['parent' => $relatedProductIdList, 'type' => 'main'], false, 'parent');
+
     foreach($this->dao->getProductsByAttributes(['id' => $relatedProductIdList]) as $data)
     {
-      $productData[$data['id']] = [
-        'id' => $data['id'],
-        'label' => $this->volumes[$data['volume_id']],
-        'price' => $data['price'],
-        'dump' => $data['dump'],
-        'url' => Yii::app()->createUrl('product/one', ['url' => $data['url']])
-      ];
+      $product = new \argilla\order\domains\Product();
+
+      $product->setId($data['id']);
+      $product->setName($data['name']);
+      $product->setUrl(Yii::app()->createUrl('product/one', ['url' => $data['url']]));
+      $product->setPrice($data['price']);
+
+      if( $image = Arr::get($images, $data['id'], ['name' => ''])['name'] )
+        $product->setImage('f/product/big_'.$image);
+
+      $product->setArticul($data['articul']);
+
+      $productData[$product->getId()] = $product;
     }
 
     return $productData;

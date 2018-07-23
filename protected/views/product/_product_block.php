@@ -15,13 +15,28 @@
         <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getName());?>">
       </a>
     <?php }?>
+
     <div class="product--params-container">
-      <div class="product--size">0,7x10,05 м</div>
-      <div class="product--params">Бумажные, Канада</div>
+      <?php if( $size = $data->size()->getLengthWidthMeter() ) {?>
+        <div class="product--size"><?php echo $size;?> м</div>
+      <?php }?>
+
+      <?php if( $parameters = $data->getParametersTablet() ) {?>
+        <div class="product--params">
+          <?php foreach($parameters as $parameter) {?>
+            <?php echo $parameter->value;?><?php if( end($parameters)->id != $parameter->id ) echo ',' ?>
+          <?php }?>
+        </div>
+      <?php }?>
     </div>
+
     <div class="product--icons">
-      <i class="icon icon_leader"></i>
-      <i class="icon icon_new"></i>
+      <?php if( $data->spec ) {?>
+        <i class="icon icon_leader"></i>
+      <?php }?>
+      <?php if( $data->novelty ) {?>
+        <i class="icon icon_new"></i>
+      <?php }?>
     </div>
 
     <?php if( $gallery = $data->getImages('gallery') ) {?>
@@ -37,8 +52,8 @@
   </div>
 
   <div class="product--footer">
-    <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-      <div class="product--discount"><?php echo PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice());?>%</div>
+    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
+      <div class="product--discount"><?php echo $economy;?>%</div>
     <?php } ?>
     <div class="product--price-group">
       <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>

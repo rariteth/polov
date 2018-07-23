@@ -226,7 +226,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   /**
    * @return RelatedProductData
    */
-  /*  public function getRelatedData()
+  public function relatedData()
   {
     if( is_null($this->relatedData) )
     {
@@ -234,7 +234,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
-  }*/
+  }
 
   /**
    * @return array
@@ -259,7 +259,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
               'label' => $parameter->value,
               'url' => $product->getUrl(),
               'color' => $parameter->variant->notice,
-              'active' => $product->id == $this->id
+              'active' => $product->id == $this->id,
+              'image' => $product->image
             ];
           }
         }
@@ -277,11 +278,16 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     //to-do: Для разводных установить в productList
     if( empty($this->size) )
     {
-      $this->size = new ProductSize();
+      $this->setProductSize(new ProductSize());
    }
 
    $this->size->setProduct($this);
 
     return $this->size;
+  }
+
+  public function setProductSize(ProductSize $productSize)
+  {
+    $this->size = $productSize;
   }
 }

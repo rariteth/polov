@@ -187,7 +187,7 @@
           <?php }?>
         </div>
 
-        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard()))?>
+        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard(), 'model' => $model))?>
       </div>
     </div>
   </div>

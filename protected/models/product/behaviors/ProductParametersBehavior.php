@@ -142,10 +142,10 @@ class ProductParametersBehavior extends CModelBehavior
       $parameters[] = $this->createFakeParameter('Артикул', $this->owner->articul);
 
     if( !empty($this->owner->collection) )
-      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->collection->name);
+      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->collection->name, 'url');
 
     if( !empty($this->owner->category) )
-      $parameters[] = $this->createFakeParameter('Бренд', $this->owner->category->name);
+      $parameters[] = $this->createFakeParameter('Бренд', $this->owner->category->name, 'url');
 
     if( $length = $this->owner->size()->getLengthText() )
       $parameters[] = $this->createFakeParameter('Длинна', $length);

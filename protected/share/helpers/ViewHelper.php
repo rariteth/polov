@@ -314,7 +314,7 @@ class ViewHelper
     if( $param instanceof ProductParameterName )
       throw new RuntimeException('Для ProductParameterName нужно использовать ViewHelper::createFilterParamUrl');
 
-    return Yii::app()->request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $product->partition->getUrl());
+    return CHtml::link($param->value, Yii::app()->request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $product->partition->getUrl()));
   }
 
   /**

@@ -93,7 +93,7 @@ class ProductSize
 
   private function fillDictionaries()
   {
-    /*    $unitDao = new DaoCommon('{{product_unit}}');
+    /*$unitDao = new DaoCommon('{{product_unit}}');
     $unitData = $unitDao->getAll();
     array_walk($unitData, function($element) {
       $this->unitDictionary[$element['id']] = $element['name'];

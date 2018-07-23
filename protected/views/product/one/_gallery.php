@@ -36,7 +36,7 @@
       <div class="companion-popup--price"><span class="js-companion-price"></span> <span class="currency">₽</span></div>
       <a class="companion-popup--buy-button js-companion-link" href="">Купить</a>
     </div>
-    <a class="companion-popup--card-link">Перейти в карточку</a>
+    <a class="companion-popup--card-link js-companion-link">Перейти в карточку</a>
   </div>
 </div>
 <?php if( $model->getImages('gallery') ) { ?>

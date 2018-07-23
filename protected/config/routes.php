@@ -20,7 +20,7 @@ return array(
   'searchPredictive' => array('search/predictive', 'pattern' => 'fast_search'),
 
   // xml
-  'xmlExport' => array('xmlExport/index', 'pattern' => '<id:\w+>_xml', 'shouldRemember' => false),
+  'xmlExport' => array('xml/<action>', 'pattern' => '<action:\w+>_xml', 'shouldRemember' => false),
   'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
 
   'retailCrmRefreshOrder' => array('retailCrm/refreshOrder', 'pattern' => 'retail_crm/refresh_order',),

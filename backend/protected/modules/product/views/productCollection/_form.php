@@ -29,6 +29,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'visible');?>
 
+  <?php echo $form->checkBoxRow($model, 'is_export_yandex');?>
+
 </tbody>
 </table>
 

@@ -8,7 +8,8 @@
         "samdark/hydrator": "^1.0",
         "nicmart/tree": "^0.2.7",
         "yiisoft/yii": "^1.1",
-        "symfony/dotenv": "^3.3"
+        "symfony/dotenv": "^3.3",
+        "elisdn/php-hydrator": "^1.0"
     },
     "autoload": {
         "files": [
@@ -24,6 +25,7 @@
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",
             "argilla\\modules\\": "protected/modules/",
             "argilla\\catalog\\": "protected/extensions/catalog/src/",
+            "argilla\\catalog\\yml\\": "protected/extensions/catalog/yml/",
             "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
             "argilla\\ext\\location\\": "protected/extensions/location/",

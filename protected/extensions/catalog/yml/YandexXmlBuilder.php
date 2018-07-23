@@ -9,7 +9,6 @@ use argilla\catalog\yml\entity\Product;
 use argilla\catalog\yml\repository\ProductReadRepository;
 use CComponent;
 use CDbCriteria;
-use SplFileObject;
 use XMLWriter;
 use Yii;
 
@@ -38,12 +37,14 @@ class YandexXmlBuilder extends CComponent
 
   public function exec(string $filePath)
   {
-    $file = new SplFileObject($filePath, 'w+');
-    $offersTemporaryFile = new SplFileObject(dirname($file->getRealPath()) . '/offers.' . $file->getBasename(), 'w+');
-    $categoriesTemporaryFile = new SplFileObject(dirname($file->getRealPath()) . '/categories.' . $file->getBasename(), 'w+');
+    $i = pathinfo($filePath);
+    $offersTemporaryFilePath = $i['dirname'] . '/' . $i['filename'] . '.offers.xml';
+    $categoriesTemporaryFilePath = $i['dirname'] . '/' . $i['filename'] . '.categories.xml';
 
-    $this->writeOffers($offersTemporaryFile);
-    $this->writeCategories($categoriesTemporaryFile);
+    $this->writeOffers($offersTemporaryFilePath);
+    $this->writeCategories($categoriesTemporaryFilePath);
+
+    $file = fopen($filePath, 'w+');
 
     $xml = new XMLWriter();
     $xml->openMemory();
@@ -74,16 +75,22 @@ class YandexXmlBuilder extends CComponent
     $xml->writeAttribute('order-before', 16);
     $xml->endElement();
     $xml->endElement();
-      $xml->writeRaw($categoriesTemporaryFile->fread($categoriesTemporaryFile->getSize()));
-      $xml->writeRaw($offersTemporaryFile->fread($offersTemporaryFile->getSize()));
+    fwrite($file, $xml->outputMemory(true));
+
+      stream_copy_to_stream(fopen($categoriesTemporaryFilePath, 'r'), $file);
+      stream_copy_to_stream(fopen($offersTemporaryFilePath, 'r'), $file);
+
     $xml->endElement();
     $xml->endElement();
-    $file->fwrite($xml->outputMemory(true));
+    fwrite($file, $xml->outputMemory(true));
+    fclose($file);
   }
 
 
-  private function writeOffers(SplFileObject $offersTemporaryFile)
+  private function writeOffers(string $filePath)
   {
+    $handle = fopen($filePath, 'w+');
+
     $xml = new XMLWriter();
     $xml->openMemory();
     $xml->setIndent(true);
@@ -112,12 +119,14 @@ class YandexXmlBuilder extends CComponent
     }
     $xml->endElement();
 
-    $offersTemporaryFile->fwrite($xml->outputMemory(true));
-    $offersTemporaryFile->rewind();
+    fwrite($handle, $xml->outputMemory(true));
+    fclose($handle);
   }
 
-  private function writeCategories(SplFileObject $categoriesTemporaryFile)
+  private function writeCategories(string $filePath)
   {
+    $handle = fopen($filePath, 'w+');
+
     $xml = new \XMLWriter();
     $xml->openMemory();
     $xml->setIndent(true);
@@ -132,8 +141,8 @@ class YandexXmlBuilder extends CComponent
 
     $xml->endElement();
 
-    $categoriesTemporaryFile->fwrite($xml->outputMemory(true));
-    $categoriesTemporaryFile->rewind();
+    fwrite($handle, $xml->outputMemory(true));
+    fclose($handle);
   }
 
   private function insertCategory(Product $product)

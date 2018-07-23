@@ -8,33 +8,44 @@ class XmlController extends CController
 
   public function actionYandex()
   {
+    /** @var \argilla\catalog\yml\YandexXmlProvider $provider */
+    $provider = Yii::createComponent([
+      'class' => \argilla\catalog\yml\YandexXmlProvider::class,
+      'fileName' => __DIR__ . '/../../f/xml/yandex.xml',
+      'force' => Yii::app()->request->getParam('force') === 'force',
+      'builder' => function (\argilla\catalog\yml\YandexXmlProvider $provider) {
+        $db = Yii::app()->db;
 
+        //строим criteria
+        $criteria = new CDbCriteria([
+          'condition' => 'product.visible = 1 and product.dump = 1 and product.price > 0 '
+            . ' and partition.is_export_yandex = 1 and category.is_export_yandex = 1 and collection.is_export_yandex',
+        ]);
 
+        $hasImg = $db->createCommand()
+          ->select('img.parent')
+          ->from('{{product_img}} as img')
+          ->where('img.type = :type', [':type' => 'main'])
+          ->queryColumn();
 
-    $db = Yii::app()->db;
-    $assignmentRepository = new \argilla\catalog\yml\repository\ProductAssignmentReadRepository($db);
-    $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository);
+        $withoutImages = $db->createCommand()
+          ->select('product.id')
+          ->from('{{product}} as product')
+          ->where(['NOT IN', 'product.id', $hasImg])
+          ->queryColumn();
 
-    $criteria = new CDbCriteria([
-      'condition' => 'product.visible = 1 and product.dump = 1 and collection.id = 10'
+        $criteria->addNotInCondition('product.id', $withoutImages);
+
+        $assignmentRepository = new \argilla\catalog\yml\repository\ProductAssignmentReadRepository($db);
+        $imageRepository = new \argilla\catalog\yml\repository\ProductImageReadRepository($db);
+        $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository, $imageRepository);
+
+        $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository);
+        $xmlBuilder->exec($provider->fileName);
+      },
     ]);
-
-    $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository);
-
-
-    header('Content-Type: application/xml; charset=utf-8');
-
-
-    $file = __DIR__ . '/../../f/xml/yandex.xml';
-
-    $xmlBuilder->exec($file);
-    readfile($file);
-
-
-
-
-
-
+    $provider->init();
+    echo $provider->render();
   }
 
   public function actionGoogle()

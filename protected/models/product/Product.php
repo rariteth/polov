@@ -277,11 +277,16 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     //to-do: Для разводных установить в productList
     if( empty($this->size) )
     {
-      $this->size = new ProductSize();
+      $this->setProductSize(new ProductSize());
    }
 
    $this->size->setProduct($this);
 
     return $this->size;
+  }
+
+  public function setProductSize(ProductSize $productSize)
+  {
+    $this->size = $productSize;
   }
 }

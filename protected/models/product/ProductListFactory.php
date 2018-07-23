@@ -35,7 +35,7 @@ class ProductListFactory
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
     ];
-    $productList->assignmentFields = ['section', 'type', 'category', 'partition'];
+    $productList->assignmentFields = ['partition', 'country', 'category', 'collection'];
     $productList->relations = [];
 
     if( $isTable )
@@ -78,6 +78,7 @@ class ProductListFactory
     //$list = Arr::get($event->params, 'list');
     $dataProvider = $event->sender;
 
+    $this->setSizes($dataProvider);
     //$this->initRelatedProductData($dataProvider);
   }
 
@@ -93,6 +94,19 @@ class ProductListFactory
 
     $productList = new ProductList($criteria, false, false);
     return $productList;
+  }
+
+  protected function setSizes(CActiveDataProvider $dataProvider)
+  {
+    $productSize = new ProductSize();
+
+    /**
+     * @var Product $product
+     */
+    foreach($dataProvider->getData() as $product)
+    {
+      $product->setProductSize($productSize);
+    }
   }
 
   protected function initRelatedProductData(CActiveDataProvider $dataProvider)

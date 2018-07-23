@@ -177,7 +177,16 @@ class ProductParametersBehavior extends CModelBehavior
    */
   public function getParametersTablet()
   {
-    return $this->getParametersByAttributes(array('section' => 1));
+    $productParameters = $this->getParametersByAttributes(array('section' => 1));
+
+    $parameters = [];
+
+    if( !empty($this->owner->country) )
+      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->country->name);
+
+    $parameters = array_merge($productParameters, $parameters);
+
+    return $parameters;
   }
 
   /**

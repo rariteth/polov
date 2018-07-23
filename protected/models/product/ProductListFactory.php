@@ -55,16 +55,6 @@ class ProductListFactory
     return $productList;
   }
 
-  public function createPartitionDataProvider($limit, $partitionId)
-  {
-    $criteria = new CDbCriteria();
-    $criteria->compare('a.partition_id', $partitionId);
-    $criteria->compare('t.dump', ProductDump::AVAILABLE);
-    $criteria->compare('t.hit', 1);
-    $criteria->limit = $limit;
-
-    return $this->createProductListForProductController($criteria, false, false, true, false);
-  }
 
   /**
    * @param CEvent $event

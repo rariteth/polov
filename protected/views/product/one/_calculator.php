@@ -3,7 +3,6 @@
  * @var ProductController $this
  * @var Product $model
  * @var array $_data_
- * @var Product $product
  */
 ?>
 <div class="popup calculator-popup"

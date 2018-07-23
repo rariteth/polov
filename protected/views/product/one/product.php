@@ -6,7 +6,6 @@
  * @var FActiveDataProvider $relatedDataProvider
  * @var FActiveDataProvider $visitedDataProvider
  * @var array $_data_
- * @var Product $product
  * @var argilla\ext\onTime\DeliveryInformation $deliveryInformation
  */
 ?>
@@ -191,23 +190,38 @@
         </div>
 
         <div class="product-card--collection-group">
-          <div class="product-card--producer">
-            <div class="product-card--producer-caption">Фабрика</div>
-            <div class="product-card--producer-logo">
-              <a href=""><img src="/f/images/producer-1.png" alt="" /></a>
-            </div>
-          </div>
 
-          <div class="product-card--collection">
-            <div class="product-card--collection-caption">Коллекция</div>
-            <div class="product-card--collection-image">
-              <a href=""><img src="/f/product/pre_rectangle.jpg" alt="" /></a>
+          <?php if( !empty($model->category) && $model->category->image ) {?>
+            <div class="product-card--producer">
+              <div class="product-card--producer-caption">Фабрика</div>
+              <div class="product-card--producer-logo">
+                <a href="<?php echo $model->category->getUrl();?>">
+                  <?php if( $image = $model->category->image ) {?>
+                    <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->category->name);?>" />
+                  <?php }?>
+                </a>
+              </div>
             </div>
-            <div class="product-card--collection-name">
-              <a href="">ANTIVANDAL</a>
+          <?php }?>
+
+          <?php if( !empty($model->collection) ) {?>
+            <div class="product-card--collection">
+              <div class="product-card--collection-caption">Коллекция</div>
+              <div class="product-card--collection-image">
+                <a href="<?php echo $model->collection->getUrl();?>">
+                  <?php if( $image = $model->collection->image ) {?>
+                    <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->collection->name);?>" />
+                  <?php }?>
+                </a>
+              </div>
+              <div class="product-card--collection-name">
+                <a href="<?php echo $model->collection->getUrl();?>"><?php echo $model->collection->name;?></a>
+              </div>
+              <?php /*
+              <div class="product-card--collection-amount">27 артикулов</div>
+              */?>
             </div>
-            <div class="product-card--collection-amount">27 артикулов</div>
-          </div>
+          <?php }?>
         </div>
 
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard()))?>
@@ -290,23 +304,23 @@
 <?php }?>
 
 <?php if ($visitedDataProvider->totalItemCount > 0) {?>
-<section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
-  <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-    <span>Вы смотрели</span>
-  </div>
-  <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-    <div class="vitrine-slider-container">
-
-          <?php $this->widget('FListView', array(
-            'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
-            'itemsTagName' => null,
-            'dataProvider' => $visitedDataProvider,
-            'itemView' => '/product/one/_visited_product_block',
-          )); ?>
-
+  <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
+    <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
+      <span>Вы смотрели</span>
     </div>
-  </div>
-</section>
+    <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
+      <div class="vitrine-slider-container">
+
+            <?php $this->widget('FListView', array(
+              'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
+              'itemsTagName' => null,
+              'dataProvider' => $visitedDataProvider,
+              'itemView' => '/product/one/_visited_product_block',
+            )); ?>
+
+      </div>
+    </div>
+  </section>
 <?php } ?>
 
 <section class="questions-section">

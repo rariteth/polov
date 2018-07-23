@@ -20,6 +20,13 @@
  */
 class ProductCollection extends FActiveRecord
 {
+  public function behaviors()
+  {
+    return array(
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+    );
+  }
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -36,5 +43,18 @@ class ProductCollection extends FActiveRecord
       'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="collection"'),
       'type' => array(self::HAS_ONE, 'ProductType', 'dst_id', 'condition' => 'dst="type"', 'through' => 'assignment'),
     );
+  }
+
+  /**
+   * @param bool $absolute
+   *
+   * @return string
+   */
+  public function getUrl($absolute = false)
+  {
+    $route = 'product/collection';
+    $data = ['collection' => $this->url];
+
+    return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
   }
 }

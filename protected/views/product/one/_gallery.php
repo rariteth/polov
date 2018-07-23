@@ -13,31 +13,20 @@
     </a>
   <?php } ?>
 
-  <div class="product-card--companions">
-    <div class="product-card--companions-caption">Компаньоны (6 шт)</div>
-    <div class="product-card--companions-slider-container">
-      <div class="product-card--companions-slider js-gallery-slider">
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-1.jpg" data-article="OP21101" data-price="21560">
-          <img src="/f/images/companion-1.jpg" alt="" />
-        </a>
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-2.jpg" data-article="OP21102" data-price="21560">
-          <img src="/f/images/companion-2.jpg" alt="" />
-        </a>
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-3.jpg" data-article="OP21103" data-price="21560">
-          <img src="/f/images/companion-3.jpg" alt="" />
-        </a>
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-4.jpg" data-article="OP21104" data-price="21560">
-          <img src="/f/images/companion-4.jpg" alt="" />
-        </a>
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-5.jpg" data-article="OP21105" data-price="21560">
-          <img src="/f/images/companion-5.jpg" alt="" />
-        </a>
-        <a class="item js-toggle-companion" href="" data-image="/f/images/companion-2.jpg" data-article="OP21106" data-price="21560">
-          <img src="/f/images/companion-2.jpg" alt="" />
-        </a>
+  <?php if( $companions = $model->relatedData()->getCompanions() ) {?>
+    <div class="product-card--companions">
+      <div class="product-card--companions-caption">Компаньоны (<?php echo count($companions)?> шт)</div>
+      <div class="product-card--companions-slider-container">
+        <div class="product-card--companions-slider js-gallery-slider">
+          <?php foreach($companions as $companion) {?>
+            <a class="item js-toggle-companion" href="<?php echo $companion->getUrl();?>" data-image="<?php echo $companion->getImage();?>" data-article="<?php echo $companion->getArticul();?>" data-price="<?php echo $companion->getPrice();?>">
+              <img src="<?php echo $companion->getImage();?>" alt="" />
+            </a>
+          <?php }?>
+        </div>
       </div>
     </div>
-  </div>
+  <?php }?>
 
   <div class="companion-popup" id="companion-popup">
     <button class="companion-popup--close js-close-companion"></button>
@@ -68,18 +57,19 @@
   </div>
 <?php } ?>
 
-<div class="product-card--gallery">
-  <div class="product-card--gallery-caption">
-    В другом цвете
-  </div>
-  <div class="product-card--gallery-slider-container">
-    <div class="product-card--gallery-slider js-gallery-slider">
-      <a class="item" href="">
-        <img src="/f/images/companion-2.jpg" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/companion-3.jpg" alt="" />
-      </a>
+<?php if( $colors = $model->getColors() ) {?>
+  <div class="product-card--gallery">
+    <div class="product-card--gallery-caption">
+      В другом цвете
+    </div>
+    <div class="product-card--gallery-slider-container">
+      <div class="product-card--gallery-slider js-gallery-slider">
+        <?php foreach($colors as $color) {?>
+          <a class="item" href="<?php echo $color['url'];?>">
+            <img src="<?php echo $color['image'];?>" alt="" />
+          </a>
+        <?php }?>
+      </div>
     </div>
   </div>
-</div>
+<?php }?>

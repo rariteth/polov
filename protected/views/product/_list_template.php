@@ -8,7 +8,6 @@
  */
 ?>
 
-
   <?php if (!empty($vitrineTextTop)) {?>
     <div class="catalogue-page--text catalogue-page--text-top text-container">
       <?php echo $vitrineTextTop ?>

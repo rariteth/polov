@@ -85,7 +85,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param $id
    * @param bool $notEmptyOnly
    *
-   * @return array
+   * @return ProductParameterName
    * @throws CHttpException
    */
   public function getParameterById($id, $notEmptyOnly = true)

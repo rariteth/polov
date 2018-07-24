@@ -40,6 +40,7 @@ class ProductRepository
       'url' => 'url',
       'name' => 'name',
       'price' => 'price',
+      'price_raw' => 'priceRaw',
       'currency_id' => 'currencyId',
       'articul' => 'articul',
       'notice' => 'notice',

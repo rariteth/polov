@@ -323,7 +323,7 @@ class ProductController extends FController
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
       'vitrineTextTop' => $this->getVitrineTextTop($model),
       'vitrineTextBottom' => $this->getVitrineTextBottom($model),
-      'vitrineBannerFilter' => $this->getVitrineBannerFilter($model),
+      'vitrineBannerFilter' => Banner::model()->getByCurrentUrl('vitrine_filter_banner'),
     ]);
 
     if( Yii::app()->request->isAjaxRequest )
@@ -334,49 +334,5 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
-  }
-
-  /**
-   * Проверяет, разрешено ли использовать на витрине текст из модели
-   *
-   * @param FActiveRecord $model
-   * @return bool
-   */
-  protected function checkVitrineTextModel($model)
-  {
-    return (
-      $model instanceof ProductCategory
-      || $model instanceof ProductCountry
-      || $model instanceof ProductCollection
-    );
-  }
-
-  protected function getVitrineTextTop($model)
-  {
-    if (!$this->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'notice', ProductTextBehavior::UPPER)
-      : $this->getText(ProductTextBehavior::UPPER);
-
-    return $ret;
-  }
-
-  protected function getVitrineTextBottom($model)
-  {
-    if (!$this->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'content', ProductTextBehavior::MAIN)
-      : $this->getText(ProductTextBehavior::MAIN);
-
-    return $ret;
-  }
-
-  protected function getVitrineBannerFilter($model)
-  {
-    return Banner::model()->getByCurrentUrl('vitrine_filter_banner');
   }
 }

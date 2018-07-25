@@ -128,6 +128,9 @@ class ProductController extends FController
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
 
+    if (!$partitionModel)
+      throw new CHttpException(404, 'Страница не найдена');
+
     $this->breadcrumbs = array(
       $partitionModel->name
     );
@@ -140,6 +143,37 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
     $this->renderPage([$partitionModel], $criteria);
+  }
+
+  /**
+   * @param $partition
+   * @param $country
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
+  public function actionPartitionCountry($partition, $country)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     * @var ProductCountry $countryModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $countryModel = ProductCountry::model()->findByUrl($country);
+
+    if (!$partitionModel || ! $countryModel)
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->breadcrumbs = [
+      $partitionModel->name => ['product/partition', 'partition' => $partitionModel->url],
+      $countryModel->name,
+    ];
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.country_id', $countryModel->id);
+
+    $this->renderPage([$countryModel, $partitionModel], $criteria);
   }
 
   /**
@@ -182,8 +216,10 @@ class ProductController extends FController
 
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
+      $productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
       $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
       $productModel->collection->name => ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url],
+      $productModel->getHeader(),
     ];
 
     if( isset($productModel->type) )

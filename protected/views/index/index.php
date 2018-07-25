@@ -12,6 +12,7 @@
 
 <section class="about-company">
   <div class="about-company--content">
+    <?php echo $this->textBlockRegister('Текст О компании на главной', '
     <div class="about-company--caption">
       Oboi-ma &mdash; лучший шоурум обоев Москвы, открыт 7 дней в неделю
     </div>
@@ -23,13 +24,14 @@
       <li class="item">Парковка для клиентов на&nbsp;авто, поднимем шлагбаум по&nbsp;звонку</li>
       <li class="item">Подберём то, что&nbsp;нужно именно Вам!</li>
     </ul>
-    <?php // echo $this->textBlockRegister('Текст после ротатора на главной')?>
+    ')?>
   </div>
 </section>
 
 <section class="company-features">
   <div class="company-features--caption"><span>Наши преимущества</span></div>
   <div class="wrapper">
+    <?php echo $this->textBlockRegister('Наши преимущества на главной', '
     <ul class="company-features--list">
       <li class="item">
         <div class="item--pic">
@@ -72,14 +74,16 @@
         </div>
       </li>
     </ul>
-    <?php // echo $this->textBlockRegister('Наши преимущества')?>
+    ')?>
   </div>
 </section>
 
 <section class="popular-categories">
-  <div class="popular-categories--caption"><span>Популярные категории</span></div>
 
+
+  <div class="popular-categories--caption"><span>Популярные категории</span></div>
   <div class="wrapper">
+  <?php echo $this->textBlockRegister('Популярные категории на главной', '
     <div class="popular-categories--list js-categories-layout">
       <a class="item item_1 item_big" href="">
         <img class="item--image" src="/i/cat-1.jpg" alt="" />
@@ -118,6 +122,7 @@
         </div>
       </a>
     </div>
+    ')?>
   </div>
 </section>
 
@@ -125,46 +130,35 @@
   <?php $this->renderPartial('_showcase', array('showcase' => $this->getShowCase())); ?>
 <?php $this->endCache(); } ?>
 
+<?php if (!empty($popularCategories)) {?>
 <section class="brands-section">
   <div class="brands-section--caption"><span>Популярные фабрики</span></div>
   <div class="wrapper">
     <div class="brands-list">
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
+      <?php foreach($popularCategories as $category) {?>
+      <a class="item" href="<?php echo $category->getUrl() ?>">
+        <img src="<?php echo $category->image ?>" alt="<?php echo CHtml::encode($category->name) ?>" />
       </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
-      <a class="item" href="">
-        <img src="/f/images/brand-1.png" alt="" />
-      </a>
+      <?php } ?>
     </div>
 
     <div class="text-center">
-      <a class="brands-section--more-link" href="">Все бренды</a>
+      <a class="brands-section--more-link" href="<?php echo $this->createUrl('product/categories') ?>">Все бренды</a>
     </div>
   </div>
 </section>
+<?php } ?>
 
-<?php $this->renderPartial('/_designers')?>
+<section class="designers-section">
+  <div class="designers-section--content">
+    <?php echo $this->textBlockRegister('Архитекторы и дизайнеры выбирают Oboi-ma', '
+      <div class="designers-section--caption">Архитекторы и дизайнеры выбирают Oboi-ma</div>
+      <ul class="designers-section--features">
+        <li>В шоурум собраны все востребованные коллекции обоев и самые популярные новинки года</li>
+        <li>Каталоги обоев можно взять на примерку домой или на объект</li>
+        <li>Отдельное помещение для возможности общения дизайнера с клиентом</li>
+        <li>Предлагаем партнерскую программу для дизайнеров и архитекторов</li>
+      </ul>
+    ')?>
+  </div>
+</section>

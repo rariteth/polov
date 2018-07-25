@@ -173,7 +173,12 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   public function getUrl($absolute = false)
   {
     $route = 'product/one';
-    $data = array('url' => $this->url);
+    $data = array(
+      'url' => $this->url,
+      'partition' => $this->partition->url,
+      'category' => $this->category->url,
+      'collection' => $this->collection->url,
+    );
 
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
   }

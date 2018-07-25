@@ -105,6 +105,7 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       'Бренды' => $this->createUrl('product/categories'),
       $modelCategory->name => ['product/category', 'category' => $modelCategory->url],
+      $modelCollection->name,
     );
 
     $criteria = new CDbCriteria();
@@ -207,12 +208,21 @@ class ProductController extends FController
    * @throws CException
    * @throws CHttpException
    */
-  public function actionOne($url)
+  public function actionOne($partition, $category, $collection, $url)
   {
     /**
      * @var Product $productModel
      */
     $productModel = Product::model()->visible()->findByUrl($url);
+
+    if (
+      !$productModel
+      || $productModel->partition->url != $partition
+      || $productModel->category->url != $category
+      || $productModel->collection->url != $collection
+    ) {
+      throw new CHttpException(404, 'Страница не найдена');
+    }
 
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],

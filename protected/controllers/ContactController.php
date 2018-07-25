@@ -22,6 +22,8 @@ class ContactController extends FController
 
     if ($this->contactsForm->save())
     {
+      $this->contactsForm->sendNotificationBackend();
+
       $formMessage = $this->textBlockRegister(
         'Форма Напишите нам - Заявка принята',
         '<div class="m7">Ваша заявка принята.</div>',

@@ -30,6 +30,7 @@ return array(
 
   // contacts
   'contact' => array('contact/index', 'pattern' => 'contacts'),
+  'contactsForm' => array('contact/form', 'pattern' => 'contacts/form'),
   //'shop' => array('contact/shop', 'pattern' => 'shop/<url:\w+>'),
 
   // sitemap

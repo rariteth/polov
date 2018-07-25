@@ -15,4 +15,20 @@ class ContactController extends FController
 
     $this->render('index', ['model' => $model]);
   }
+
+  public function actionForm()
+  {
+    $this->contactsForm->ajaxValidation();
+
+    if ($this->contactsForm->save())
+    {
+      $formMessage = $this->textBlockRegister(
+        'Форма Напишите нам - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div>',
+        null
+      );
+
+      $this->contactsForm->responseSuccess($formMessage);
+    }
+  }
 }

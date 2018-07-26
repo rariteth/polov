@@ -16,7 +16,8 @@
  * @property string  $notice
  * @property integer $visible
  * @property string $delivery_time
- * 
+ * @property string $warehouse_use
+ *
  * @property ProductType $type
  */
 class ProductCollection extends FActiveRecord

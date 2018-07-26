@@ -57,7 +57,11 @@ class ImportCommand extends AbstractImportCommand
 
       case 'params':
         $this->importParameters();
-        //$this->importFromTempTables();
+        break;
+
+
+      case 'collections':
+        $this->importCollections();
         break;
 
       case 'simple':
@@ -82,7 +86,7 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
@@ -142,6 +146,15 @@ class ImportCommand extends AbstractImportCommand
   {
     $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
     $parameterExchange->run();
+  }
+
+  /**
+   * @throws Exception
+   */
+  protected function importCollections()
+  {
+    $import = new \argilla\ext\catalogExchange\CollectionImport();
+    $import->run();
   }
 
   /*  protected function importFromTempTables()

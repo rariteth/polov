@@ -26,7 +26,7 @@ class WriterManager implements IWriterManager
   {
     $this->writers = [];
 
-    \Yii::import('frontend.components.LogService');
+    \Yii::import('frontend.share.components.LogService');
     $this->logger = new \LogService('writer.log');
   }
 

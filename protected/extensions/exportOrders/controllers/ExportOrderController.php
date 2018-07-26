@@ -27,9 +27,9 @@ class ExportOrderController extends FController
    */
   protected $logger;
 
-  protected $importBufferPath = 'f/exchange_1c/orders_buffer/';
+  protected $importBufferPath = 'f/exchange_1c/orders/import_buffer/';
 
-  protected $importPath = 'f/exchange_1c/import/orders/';
+  protected $importPath = 'f/exchange_1c/orders/import/';
 
   protected $fileLimit = '204800';
 

@@ -7,6 +7,7 @@
  */
 namespace argilla\ext\catalogExchange\repository;
 
+use argilla\catalog\dto\Collection;
 use samdark\hydrator\Hydrator;
 use Yii;
 
@@ -17,31 +18,45 @@ class StructureRepository
 
   private $hydrator;
 
+  private $collectionHidrator;
+
   public function __construct()
   {
     $this->dao = new \DaoAssignment();
-    $this->hydrator = new Hydrator([
+
+    $map = [
       'id' => 'id',
       'name' => 'name',
       'url' => 'url',
-      'syncId' => 'sync_id',
+      'sync_id' => 'syncId',
       'visible' => 'visible'
-    ]);
+    ];
+
+    $this->hydrator = new Hydrator($map);
+    $this->collectionHidrator = new Hydrator(array_merge($map, [
+      'delivery_time' => 'deliveryTime',
+      'warehouse_use' => 'warehouseUse'
+    ]));
   }
 
-  public function getStructureAll($element)
+  public function getStructureAllByAttributes($element, $attributes = [])
   {
     $table = \AssignmentHelper::fieldToTableName($element);
-    $items = $this->dao->getStructureElements($table, []);
+    $items = $this->dao->getStructureElements($table, $attributes);
 
     $dtoList = [];
     $class = 'argilla\catalog\dto\\'.ucfirst($element);
     foreach($items as $item)
     {
-      $dtoList[$item['id']] = $this->hydrator->hydrate($item, $class);
+      $dtoList[$item['id']] = $this->getHidratorByElement($element)->hydrate($item, $class);
     }
 
     return $dtoList;
+  }
+
+  public function getStructureAll($element)
+  {
+    return $this->getStructureAllByAttributes($element, []);
   }
 
   public function insertPart($structure)
@@ -49,10 +64,34 @@ class StructureRepository
     foreach($structure as $element)
     {
       $table = $this->getTableByClass($element);
-      $data = $this->hydrator->extract($element);
+      $data = $this->getHidratorByElement($element)->extract($element);
 
       $element->id = $this->dao->insertStructureElement($table, $data);
     }
+  }
+
+  public function updatePart($structure)
+  {
+    foreach($structure as $element)
+    {
+      $table = $this->getTableByClass($element);
+      $data = $this->getHidratorByElement($element)->extract($element);
+
+      $this->dao->updateStructureElement($table, $data, ['id' => $data['id']]);
+    }
+  }
+
+  /**
+   * @param $element
+   *
+   * @return Hydrator
+   */
+  private function getHidratorByElement($element)
+  {
+    if( $element == 'collection' || $element instanceof Collection )
+      return $this->collectionHidrator;
+
+    return $this->hydrator;
   }
 
   private function getTableByClass($class)

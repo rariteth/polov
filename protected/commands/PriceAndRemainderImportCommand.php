@@ -85,8 +85,9 @@ class PriceAndRemainderImportCommand extends AbstractImportCommand
     $facetIndexer = new FacetIndexer(10000);
     $facetIndexer->reindexByAttributes(null, ['price', 'dump']);
 
-    $path = Yii::getPathOfAlias('frontend.config.production').'.php';
-    if( file_exists($path) )
-      touch($path);
+    if( Yii::app()->hasComponent('cache'))
+      Yii::app()->getCache()->flush();
+    else
+      @touch(dirname(__DIR__).'/config/.env' );
   }
 }

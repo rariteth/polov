@@ -20,22 +20,9 @@ class SMigrateCommand extends MigrateCommand
 
   public function flushCache()
   {
-    $production = GlobalConfig::instance()->frontendConfigPath.'/production.php';
-
-    if( !file_exists($production) )
-      return;
-
-    $config = require_once $production;
-    if( !isset($config['components']['cache']) )
-      return;
-
-    /**
-     * @var $cache CCache
-     */
-    if( $cache = Yii::createComponent($config['components']['cache']) )
-    {
-      $cache->init();
-      $cache->flush();
-    }
+    if( Yii::app()->hasComponent('cache'))
+      Yii::app()->getCache()->flush();
+    else
+      @touch(dirname(dirname(__DIR__)) . '/config/.env' );
   }
 }

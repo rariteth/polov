@@ -145,11 +145,6 @@ $config = [
       ],
     ],
 
-    'cache' => [
-      'class' => YII_DEBUG ? 'system.caching.CDummyCache' : 'system.caching.CFileCache',
-      'keyPrefix' => crc32(__DIR__ . '/.env').filemtime(__DIR__ . '/.env'),
-    ],
-
     'promo' => [
       'class' => 'frontend.extensions.promoCode.PromoManager'
     ],

@@ -86,9 +86,10 @@ class IndexerCommand extends LoggingCommand
 
   private function updateProduction()
   {
-    $path = Yii::getPathOfAlias('frontend.config.production').'.php';
-    if( file_exists($path) )
-      touch($path);
+    if( Yii::app()->hasComponent('cache'))
+      Yii::app()->getCache()->flush();
+    else
+      @touch(dirname(__DIR__).'/config/.env' );
   }
 
   private function showSummary()

@@ -315,14 +315,18 @@ class MenuBuilder extends BaseMenuBuilder
   {
     $menu = [];
 
+    // TODO: Долгий запрос, хотя и кэшируется, эластик бы сюда...
+    $sql = "
+    SELECT DISTINCT p2v.`variant_id`
+	FROM " . ProductParameter::table() . " p2v
+        LEFT JOIN " . ProductParameterName::table() . " pn ON pn.id = p2v.param_id
+        RIGHT JOIN " . ProductAssignment::table() . " a ON a.product_id = p2v.product_id
+        WHERE pn.`key` = :key AND a.partition_id = :partition_id";
+    $ids = Yii::app()->db->createCommand($sql)->queryColumn([':key' => $key, ':partition_id' => ProductPartition::OBOI_ID]);
+
     $criteria = $criteria instanceof CDbCriteria ? $criteria : (is_array($criteria) ? new CDbCriteria($criteria) : new CDbCriteria());
-    $criteria->with = array(
-      'parameterName' => array(
-        'select' => false,
-        'alias' => 'pn',
-      ),
-    );
-    $criteria->compare('pn.key', $key);
+    //$criteria->compare('pn.key', $key);
+    $criteria->compare('id', $ids);
 
     $rows = ProductParameterVariant::model()->findAll($criteria);
     foreach ($rows as $item)

@@ -99,4 +99,4 @@
 
 <?php $this->renderPartial('/_menu', $_data_);?>
 
-<?php $this->renderPartial('/_mobile-menu');?>
+<?php $this->renderPartial('/_mobile-menu', $_data_);?>

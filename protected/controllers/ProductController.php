@@ -177,6 +177,22 @@ class ProductController extends FController
     $this->renderPage([$countryModel, $partitionModel], $criteria);
   }
 
+  public function actionSale()
+  {
+    //$partitionModel = ProductPartition::model()->findByUrl('oboi');
+
+    $criteria = new CDbCriteria();
+    /*
+    $criteria->compare('t.sale', 1, false, 'OR');
+    $criteria->compare('t.spec', 1, false, 'OR');
+    $criteria->compare('t.novelty', 1, false, 'OR');
+    $criteria->compare('t.discount', 1, false, 'OR');
+    */
+    $criteria->limit = 2;
+
+    $this->renderPage([], $criteria);
+  }
+
   /**
    * @param $url
    *

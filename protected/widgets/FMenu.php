@@ -17,6 +17,8 @@ class FMenu extends CMenu
 
   public $itemWrapperTag;
 
+  public $menuWrapperTag = 'ul';
+
   private $depth = 0;
 
   public function init()
@@ -134,5 +136,19 @@ class FMenu extends CMenu
     }
 
     $this->depth--;
+  }
+
+  /**
+   * Renders the menu items.
+   * @param array $items menu items.
+   */
+  protected function renderMenu($items)
+  {
+    if(count($items))
+    {
+      if ($this->menuWrapperTag) echo CHtml::openTag($this->menuWrapperTag, $this->htmlOptions)."\n";
+      $this->renderMenuRecursive($items);
+      if ($this->menuWrapperTag) echo CHtml::closeTag($this->menuWrapperTag);
+    }
   }
 }

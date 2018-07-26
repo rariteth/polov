@@ -4,7 +4,14 @@ class m180723_114934_added_delivery_text_block extends CDbMigration
 {
 	public function up()
 	{
-    $this->execute('INSERT INTO `{{text_block}}` (`id`, `location`, `name`, `position`, `url`, `visible`, `content`, `img`, `auto_created`) VALUES (NULL, \'delivery_and_payment_in_card\', \'Текст доставки и оплаты в карточке\', \'0\', \'\', \'1\', \'          <div class="product-card--row product-card--row_delivery-and-payment">
+	  $this->insert('{{text_block}}', [
+      'location' => 'delivery_and_payment_in_card',
+      'name' => 'Текст доставки и оплаты в карточке',
+      'url' => '',
+      'img' => '',
+      'auto_created' => 0,
+      'visible' => 1,
+      'content' => '<div class="product-card--row product-card--row_delivery-and-payment">
             <div class="product-card--group">
               <div class="product-card--delivery">
                 <div class="product-card--delivery-caption">
@@ -43,8 +50,9 @@ class m180723_114934_added_delivery_text_block extends CDbMigration
                 </div>
               </div>
             </div>
-          </div>
-        \', \'\', \'\')');
+          </div>',
+
+    ]);
 	}
 
 	public function down()

@@ -8,13 +8,8 @@ require __DIR__ . '/config/bootstrap.php';
 
 $config = __DIR__ . '/config/console.php';
 
-if(isset($config))
-{
-  $app=Yii::createConsoleApplication($config);
-  $app->commandRunner->addCommands(YII_PATH.'/cli/commands');
-}
-else
-  $app=Yii::createConsoleApplication(array('basePath'=>dirname(__FILE__).'/cli'));
+$app = Yii::createConsoleApplication($config);
+$app->commandRunner->addCommands(YII_PATH.'/cli/commands');
 
 $env=@getenv('YII_CONSOLE_COMMANDS');
 if(!empty($env))

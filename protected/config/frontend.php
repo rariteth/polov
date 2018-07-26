@@ -145,11 +145,6 @@ $config = [
       ],
     ],
 
-    'cache' => [
-      'class' => YII_DEBUG ? 'system.caching.CDummyCache' : 'system.caching.CFileCache',
-      'keyPrefix' => crc32(__DIR__ . '/.env').filemtime(__DIR__ . '/.env'),
-    ],
-
     'promo' => [
       'class' => 'frontend.extensions.promoCode.PromoManager'
     ],
@@ -208,6 +203,9 @@ $config = [
     'mode' => 'frontend',
     'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
   ],
+
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru',
 ];
 
 return \CMap::mergeArray($share, $config);

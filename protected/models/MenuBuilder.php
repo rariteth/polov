@@ -21,36 +21,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    //$menu = $this->getPartitionSectionTypeMenu();
-
-    $menu = [];
-
-    foreach($menu as $key => $item)
-    {
-      if( empty($item['items']) )
-        continue;
-
-      $menu[$key]['itemOptions']['class']= 'has-dropdown';
-
-      foreach($item['items'] as $keySubmenu => $itemSubmenu)
-      {
-        if( empty($itemSubmenu['items']) )
-          continue;
-
-        $menu[$key]['items'][$keySubmenu]['itemOptions']['class']= 'has-dropdown js-first-level-anchor';
-        $menu[$key]['items'][$keySubmenu]['submenuOptions']['class'] = 'dropdown dropdown_second-level';
-      }
-    }
-
-    /*$menu[] = [
-      'label' => 'Скидки',
-      'url' => '#'
-    ];*/
-
-    $menu[] = [
-      'label' => 'Бренды',
-      'url' => ['product/categories']
-    ];
+    $menu = $this->getMenu('top');
 
     $this->setCache($cacheKey, $menu);
 
@@ -217,10 +188,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',]);
 
     $this->setCache($cacheKey, $menu);
 
@@ -257,7 +225,7 @@ class MenuBuilder extends BaseMenuBuilder
       $menu[$item->id] = [
         'label' => '',
         'position' => $item->position,
-        'url' => '#', //array('product/type', 'type' => $item['type_url']),
+        'url' => '/oboi/f/color-' . $item->id . '/',
         'itemOptions' => ['class' => 'item',],
         'linkOptions' => ['style' => 'background-color:' . $item->notice . ';', 'title' => CHtml::encode($item->name),],
       ];
@@ -283,10 +251,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('picture', ['limit' => 10,], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('picture', ['limit' => 10,]);
 
     $this->setCache($cacheKey, $menu);
 
@@ -303,10 +268,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC'], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC']);
 
     $this->setCache($cacheKey, $menu);
 
@@ -353,14 +315,18 @@ class MenuBuilder extends BaseMenuBuilder
   {
     $menu = [];
 
+    // TODO: Долгий запрос, хотя и кэшируется, эластик бы сюда...
+    $sql = "
+    SELECT DISTINCT p2v.`variant_id`
+	FROM " . ProductParameter::table() . " p2v
+        LEFT JOIN " . ProductParameterName::table() . " pn ON pn.id = p2v.param_id
+        RIGHT JOIN " . ProductAssignment::table() . " a ON a.product_id = p2v.product_id
+        WHERE pn.`key` = :key AND a.partition_id = :partition_id";
+    $ids = Yii::app()->db->createCommand($sql)->queryColumn([':key' => $key, ':partition_id' => ProductPartition::OBOI_ID]);
+
     $criteria = $criteria instanceof CDbCriteria ? $criteria : (is_array($criteria) ? new CDbCriteria($criteria) : new CDbCriteria());
-    $criteria->with = array(
-      'parameterName' => array(
-        'select' => false,
-        'alias' => 'pn',
-      ),
-    );
-    $criteria->compare('pn.key', $key);
+    //$criteria->compare('pn.key', $key);
+    $criteria->compare('id', $ids);
 
     $rows = ProductParameterVariant::model()->findAll($criteria);
     foreach ($rows as $item)
@@ -371,7 +337,7 @@ class MenuBuilder extends BaseMenuBuilder
       $menu[$item->id] = [
         'label' => $item->name,
         'position' => $item->position,
-        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '#',
+        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '/oboi/f/' . $key . '-' . $item->id . '/',
       ];
     }
 

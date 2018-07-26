@@ -31,6 +31,9 @@
     </div>
 
     <div class="product--icons">
+      <?php if( $data->action ) {?>
+        <i class="icon icon_action"></i>
+      <?php }?>
       <?php if( $data->spec ) {?>
         <i class="icon icon_leader"></i>
       <?php }?>

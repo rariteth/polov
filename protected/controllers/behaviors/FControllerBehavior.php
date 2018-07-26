@@ -27,6 +27,11 @@ class FControllerBehavior extends SBehavior
   /**
    * @var FForm
    */
+  private $contactsForm;
+
+  /**
+   * @var FForm
+   */
   private $fastOrderForm;
 
   /**
@@ -165,6 +170,20 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->callbackForm;
+  }
+
+  /**
+   * @return FForm
+   */
+  public function getContactsForm()
+  {
+    if( !isset($this->contactsForm) )
+    {
+      $this->contactsForm = new FForm('ContactsForm', new Contacts());
+      $this->contactsForm->action = Yii::app()->createUrl('contact/form');
+    }
+
+    return $this->contactsForm;
   }
 
   /**

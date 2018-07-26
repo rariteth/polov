@@ -33,7 +33,7 @@ return [
   'components' => [
 
     'db' => [
-      'connectionString' => 'mysql:host=' . env('DB_HOST', 'argilla') . ';dbname=' . env('DB_NAME', 'argilla'),
+      'connectionString' => 'mysql:host='.env('DB_HOST', 'argilla').';dbname='.env('DB_NAME', 'argilla'),
       'tablePrefix' => env('DB_PREFIX', 'argilla_'),
       'username' => env('DB_USER', 'prog'),
       'password' => env('DB_PASS', '123'),
@@ -52,6 +52,11 @@ return [
     'esConnection' => [
       'class' => \argilla\elasticSearch\components\yiiElasticSearchExtended\Connection::class,
       'baseUrl' => env('ES_DSN', 'http://localhost:9200/'),
+    ],
+
+    'cache' => [
+      'class' => YII_DEBUG ? 'system.caching.CDummyCache' : 'system.caching.CFileCache',
+      'keyPrefix' => crc32(__DIR__.'/.env').filemtime(__DIR__.'/.env'),
     ],
 
     'cackle' => [

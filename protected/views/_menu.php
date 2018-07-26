@@ -132,7 +132,7 @@
       <li><a href="">Коллекции</a></li>
       <li><a href="">Распродажа</a></li>
       <li><a href="">Доставка и оплата</a></li>
-      <li><a href="">Контакты</a></li>
+      <li><a href="/contacts/">Контакты</a></li>
     </ul>
   </div>
 </nav>

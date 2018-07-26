@@ -208,6 +208,9 @@ $config = [
     'mode' => 'frontend',
     'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
   ],
+
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru',
 ];
 
 return \CMap::mergeArray($share, $config);

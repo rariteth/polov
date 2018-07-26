@@ -87,7 +87,9 @@
             </div>
 
             <div class="product-card--group product-card--group_params-group">
-              <div class="product-card--terms">Срок поставки: 3-4 дня</div>
+              <?php if( !empty($model->collection) && !empty($model->collection->delivery_time) ) {?>
+                <div class="product-card--terms">Срок поставки: <?php echo $model->collection->delivery_time;?></div>
+              <?php }?>
 
               <table class="product-card--short-params">
                 <?php if( $length = $model->size()->getLengthMeter() ) {?>
@@ -133,7 +135,7 @@
                 <button class="spinner-down js-spinner-down">–</button>
                 <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp', 'id' => 'number_of_rolls']);?>
                 <button class="spinner-up js-spinner-up">+</button>
-                <div class="spinner-unit">рулонов</div>
+                <div class="spinner-unit"><?php echo $model->size()->getUnit();?></div>
               </div>
             <?php }?>
 
@@ -147,7 +149,7 @@
             <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
 
-          <?php echo $this->textBlockRegister('delivery_and_payment', '', null);?>
+          <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>
 
         <div class="product-card--collection-group">
@@ -185,49 +187,11 @@
           <?php }?>
         </div>
 
-        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard()))?>
+        <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard(), 'model' => $model))?>
       </div>
     </div>
   </div>
 </div>
-
-<?php /*
-<div class="product-card--additional">
-  <?php  if( $relatedDataProvider->totalItemCount > 0 ) { ?>
-  <div class="spoiler spoiler_mobile js-mobile-spoiler is-collapsed-on-mobile">
-    <div class="wrapper only-mobile">
-      <div class="spoiler--header js-mobile-spoiler-anchor">
-        Сопутствующие товары
-        <i class="icon"></i>
-      </div>
-    </div>
-    <div class="spoiler--body js-mobile-spoiler-body">
-      <section class="additional-vitrine js-vitrine-wrapper">
-        <header class="additional-vitrine--header">
-          <div class="additional-vitrine--header-content">
-            <?php echo $this->textBlockRegister('Текст сопутствующие товары в карточке', '<div class="additional-vitrine--caption">сопутствующие товары</div>
-            <div class="additional-vitrine--description">
-              <p>Рекомендуем также обратить внимание на эти товары</p>
-              <p>Они вам пригодятся.</p>
-            </div>', null);?>
-            <div class="additional-vitrine--controls">
-              <button class="additional-vitrine--arrow additional-vitrine--arrow_prev js-vitrine-prev"></button>
-              <button class="additional-vitrine--arrow additional-vitrine--arrow_next js-vitrine-next"></button>
-            </div>
-          </div>
-        </header>
-        <?php $this->widget('FListView', array(
-            'htmlOptions' => array('class' => 'vitrine vitrine_slider vitrine_no-top-border js-vitrine-slider'),
-            'dataProvider' => $relatedDataProvider,
-            'itemsTagName' => null,
-            'itemView' => '/product/_product_block',
-          )); ?>
-      </section>
-    </div>
-  </div>
-  <?php } ?>
-</div>
-*/ ?>
 
 <?php if( $pictureParameter = $model->getParameterById(OboimaHelper::PICTURE_PARAM_ID) ) {?>
 
@@ -238,16 +202,7 @@
       </div>
       <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
         <div class="other-section--tags">
-          <?php
-          $request = Yii::app()->request;
-          echo implode(', ', array_map(function ($value) use ($model, $request)
-          {
-            /**
-             * @var ProductParameterVariant $value;
-             */
-            $url = $request->getFilterUrl([$value->param_id => $value->id], $model->partition->getUrl());
-            return '<a href="' . $url . '">' . $value->name . '</a>';
-          }, $pictureParameter->values)); ?>
+          <?php echo ViewHelper::createFilterParamUrl($model, $pictureParameter);?>
         </div>
 
         <div class="vitrine-slider-container">

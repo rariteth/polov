@@ -302,4 +302,37 @@ class ViewHelper
 
     return null;
   }
+
+  /**
+   * @param Product $product
+   * @param ProductParameterName $param
+   *
+   * @return string
+   */
+  public static function createFilterUrl(Product $product, $param)
+  {
+    if( $param instanceof ProductParameterName )
+      throw new RuntimeException('Для ProductParameterName нужно использовать ViewHelper::createFilterParamUrl');
+
+    return CHtml::link($param->value, Yii::app()->request->getFilterUrl([AssignmentHelper::modelToField(get_class($param)) => $param->id], $product->partition->getUrl()));
+  }
+
+  /**
+   * @param Product $product
+   * @param ProductParameterName $param
+   * @param string $valueDelimiter
+   *
+   * @return string
+   */
+  public static function createFilterParamUrl(Product $product, ProductParameterName $param, $valueDelimiter = ', ')
+  {
+    if( !($param instanceof ProductParameterName) )
+      throw new RuntimeException('ViewHelper::createFilterParamUrl используется только для ProductParameterName');
+
+    return implode($valueDelimiter, array_map(function(ProductParameterVariant $variant) use($product, $param) {
+
+      return CHtml::link($variant->name, Yii::app()->request->getFilterUrl([$param->id => $variant->id], $product->partition->getUrl()));
+
+    }, $param->getValues()));
+  }
 }

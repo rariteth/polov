@@ -17,6 +17,7 @@
  * @property string $notice
  * @property string $content
  * @property integer $visible
+ * @property string $delivery_time
  * @property integer $is_export_yandex
  *
  * @mixin BTreeAssignmentBehavior
@@ -39,7 +40,7 @@ class BProductCollection extends BProductStructure
       array('url, name', 'required'),
       array('url', 'unique'),
       array('position, visible, is_export_yandex', 'numerical', 'integerOnly' => true),
-      array('url', 'length', 'max' => 255),
+      array('url, delivery_time', 'length', 'max' => 255),
       array('name, notice, content', 'safe'),
     );
   }
@@ -57,6 +58,7 @@ class BProductCollection extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
+      'delivery_time' => 'Срок поставки'
     ));
   }
 }

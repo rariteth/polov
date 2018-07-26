@@ -21,6 +21,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'name'); ?>
 
+  <?php echo $form->textFieldRow($model, 'delivery_time', ['class' => 'auto-change']); ?>
+
   <?php echo $form->urlRow($model, 'url'); ?>
 
   <?php echo $form->ckeditorRow($model, 'notice');?>

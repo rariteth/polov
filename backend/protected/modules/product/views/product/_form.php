@@ -51,6 +51,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->dropDownListDefaultRow($model, 'currency_id', BProductCurrency::listData(), array('class' => 'span2')); ?>
 
+  <?php echo $form->textFieldRow($model, 'price_raw', array('class' => 'span2 auto-change')); ?>
+
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>

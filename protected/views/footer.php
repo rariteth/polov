@@ -62,15 +62,19 @@
 
       <div class="footer--column not-mobile">
         <div class="footer--menu footer--menu_payment">
+          <?php /*
           <ul>
             <li><a href="">Способы оплаты</a></li>
             <li><a href="">Банковские карты</a></li>
             <li><a href="">Наличный расчет</a></li>
             <li><a href="">Банковский перевод</a></li>
           </ul>
+          */ ?>
+          <?php echo ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom_payment')) ?>
         </div>
 
         <div class="footer--menu footer--menu_delivery">
+          <?php /*
           <ul>
             <li><a href="">Доставка</a></li>
             <li><a href="">Самовывоз</a></li>
@@ -80,6 +84,8 @@
             <li><a href="">ЖелДорЭкспедиция</a></li>
             <li><a href="">ТК Энергия</a></li>
           </ul>
+          */ ?>
+          <?php echo ViewHelper::menu($this->getMenuBuilder()->getMenu('bottom_delivery')) ?>
         </div>
       </div>
 

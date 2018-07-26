@@ -18,6 +18,7 @@
  * @property argilla\collection\FCompare $compare
  * @property FForm $fastOrderForm
  * @property FForm $callbackForm
+ * @property FForm $contactsForm
  * @property FForm $loginPopupForm
  * @mixin SeoBehavior
  * @mixin FControllerBehavior

@@ -14,6 +14,8 @@ class Product
 
   public $price;
 
+  public $priceRaw;
+
   /** @var  int */
   public $position;
 

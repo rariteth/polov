@@ -171,7 +171,7 @@ class ProductHandler implements IHandler
     $product = new Product();
     $product->syncId = $this->validator->clear($item[8]);
     $product->name = $this->validator->clear($item[4]);
-    $product->price = $this->validator->price($item[5]);
+    $product->priceRaw = $this->validator->price($item[5]);
     $product->visible = $this->validator->int($item[6]);
     $product->url = $this->urlMap->generateUrlByName($product->name);
     $product->length = $this->validator->float($item[3]);

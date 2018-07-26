@@ -21,36 +21,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    //$menu = $this->getPartitionSectionTypeMenu();
-
-    $menu = [];
-
-    foreach($menu as $key => $item)
-    {
-      if( empty($item['items']) )
-        continue;
-
-      $menu[$key]['itemOptions']['class']= 'has-dropdown';
-
-      foreach($item['items'] as $keySubmenu => $itemSubmenu)
-      {
-        if( empty($itemSubmenu['items']) )
-          continue;
-
-        $menu[$key]['items'][$keySubmenu]['itemOptions']['class']= 'has-dropdown js-first-level-anchor';
-        $menu[$key]['items'][$keySubmenu]['submenuOptions']['class'] = 'dropdown dropdown_second-level';
-      }
-    }
-
-    /*$menu[] = [
-      'label' => 'Скидки',
-      'url' => '#'
-    ];*/
-
-    $menu[] = [
-      'label' => 'Бренды',
-      'url' => ['product/categories']
-    ];
+    $menu = $this->getMenu('top');
 
     $this->setCache($cacheKey, $menu);
 
@@ -217,10 +188,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',]);
 
     $this->setCache($cacheKey, $menu);
 
@@ -257,7 +225,7 @@ class MenuBuilder extends BaseMenuBuilder
       $menu[$item->id] = [
         'label' => '',
         'position' => $item->position,
-        'url' => '#', //array('product/type', 'type' => $item['type_url']),
+        'url' => '/oboi/f/color-' . $item->id . '/',
         'itemOptions' => ['class' => 'item',],
         'linkOptions' => ['style' => 'background-color:' . $item->notice . ';', 'title' => CHtml::encode($item->name),],
       ];
@@ -283,10 +251,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('picture', ['limit' => 10,], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('picture', ['limit' => 10,]);
 
     $this->setCache($cacheKey, $menu);
 
@@ -303,10 +268,7 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC'], function ($item)
-    {
-      return '#';
-    });
+    $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC']);
 
     $this->setCache($cacheKey, $menu);
 
@@ -371,7 +333,7 @@ class MenuBuilder extends BaseMenuBuilder
       $menu[$item->id] = [
         'label' => $item->name,
         'position' => $item->position,
-        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '#',
+        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '/oboi/f/' . $key . '-' . $item->id . '/',
       ];
     }
 

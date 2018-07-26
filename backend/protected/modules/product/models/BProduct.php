@@ -101,10 +101,9 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, unit', 'numerical'),
+      array('price, price_old, price_raw, unit', 'numerical'),
 
-      array('price_old', 'filter', 'filter' => function ($value)
-      {
+      array('price_old', 'filter', 'filter' => function ($value) {
         if( PriceHelper::isEmpty($value) )
           return null;
 
@@ -137,17 +136,20 @@ class BProduct extends BActiveRecord
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),
-/*      'updateProductPrice' => array(
-        'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-      ),*/
-/*      'commonAssociationBehavior' => array(
-        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
-        'associationGroup' => 'color'
-      ),*/
-/*      'commonAssociationYearBehavior' => array(
-        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
-        'associationGroup' => 'year'
-      ),*/
+      'currencyBehavior' => [
+        'class' => 'BProductCurrencyBehavior'
+      ],
+      /*      'updateProductPrice' => array(
+              'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
+            ),*/
+      /*      'commonAssociationBehavior' => array(
+              'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+              'associationGroup' => 'color'
+            ),*/
+      /*      'commonAssociationYearBehavior' => array(
+              'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+              'associationGroup' => 'year'
+            ),*/
     );
   }
 
@@ -233,7 +235,10 @@ class BProduct extends BActiveRecord
       'length_unit' => 'Единица длинны',
       'rapport' => 'Раппорт',
       'rapport_unit' => 'Единица раппорта',
-      'currency_id' => 'Валюта'
+      'currency_id' => 'Валюта',
+      'price_raw' => 'Цена в валюте',
+      'price' => 'Цена &#8381;',
+      'price_old' => 'Старая цена &#8381;'
     ));
   }
 

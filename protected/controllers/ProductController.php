@@ -105,6 +105,7 @@ class ProductController extends FController
     $this->breadcrumbs = array(
       'Бренды' => $this->createUrl('product/categories'),
       $modelCategory->name => ['product/category', 'category' => $modelCategory->url],
+      $modelCollection->name,
     );
 
     $criteria = new CDbCriteria();
@@ -128,6 +129,9 @@ class ProductController extends FController
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
 
+    if (!$partitionModel)
+      throw new CHttpException(404, 'Страница не найдена');
+
     $this->breadcrumbs = array(
       $partitionModel->name
     );
@@ -140,6 +144,53 @@ class ProductController extends FController
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
     $this->renderPage([$partitionModel], $criteria);
+  }
+
+  /**
+   * @param $partition
+   * @param $country
+   *
+   * @throws CException
+   * @throws CHttpException
+   */
+  public function actionPartitionCountry($partition, $country)
+  {
+    /**
+     * @var ProductPartition $partitionModel
+     * @var ProductCountry $countryModel
+     */
+    $partitionModel = ProductPartition::model()->findByUrl($partition);
+    $countryModel = ProductCountry::model()->findByUrl($country);
+
+    if (!$partitionModel || ! $countryModel)
+      throw new CHttpException(404, 'Страница не найдена');
+
+    $this->breadcrumbs = [
+      $partitionModel->name => ['product/partition', 'partition' => $partitionModel->url],
+      $countryModel->name,
+    ];
+
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', $partitionModel->id);
+    $criteria->compare('a.country_id', $countryModel->id);
+
+    $this->renderPage([$countryModel, $partitionModel], $criteria);
+  }
+
+  public function actionSale()
+  {
+    //$partitionModel = ProductPartition::model()->findByUrl('oboi');
+
+    $criteria = new CDbCriteria();
+    /*
+    $criteria->compare('t.sale', 1, false, 'OR');
+    $criteria->compare('t.spec', 1, false, 'OR');
+    $criteria->compare('t.novelty', 1, false, 'OR');
+    $criteria->compare('t.discount', 1, false, 'OR');
+    */
+    $criteria->limit = 2;
+
+    $this->renderPage([], $criteria);
   }
 
   /**
@@ -173,17 +224,28 @@ class ProductController extends FController
    * @throws CException
    * @throws CHttpException
    */
-  public function actionOne($url)
+  public function actionOne($partition, $category, $collection, $url)
   {
     /**
      * @var Product $productModel
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
+    if (
+      !$productModel
+      || $productModel->partition->url != $partition
+      || $productModel->category->url != $category
+      || $productModel->collection->url != $collection
+    ) {
+      throw new CHttpException(404, 'Страница не найдена');
+    }
+
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
+      $productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
       $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
       $productModel->collection->name => ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url],
+      $productModel->getHeader(),
     ];
 
     if( isset($productModel->type) )
@@ -323,7 +385,7 @@ class ProductController extends FController
       'banners' => Banner::model()->active()->getByCurrentUrlAll('catalog'),
       'vitrineTextTop' => $this->getVitrineTextTop($model),
       'vitrineTextBottom' => $this->getVitrineTextBottom($model),
-      'vitrineBannerFilter' => $this->getVitrineBannerFilter($model),
+      'vitrineBannerFilter' => Banner::model()->getByCurrentUrl('vitrine_filter_banner'),
     ]);
 
     if( Yii::app()->request->isAjaxRequest )
@@ -334,49 +396,5 @@ class ProductController extends FController
     {
       $this->render('content', $data);
     }
-  }
-
-  /**
-   * Проверяет, разрешено ли использовать на витрине текст из модели
-   *
-   * @param FActiveRecord $model
-   * @return bool
-   */
-  protected function checkVitrineTextModel($model)
-  {
-    return (
-      $model instanceof ProductCategory
-      || $model instanceof ProductCountry
-      || $model instanceof ProductCollection
-    );
-  }
-
-  protected function getVitrineTextTop($model)
-  {
-    if (!$this->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'notice', ProductTextBehavior::UPPER)
-      : $this->getText(ProductTextBehavior::UPPER);
-
-    return $ret;
-  }
-
-  protected function getVitrineTextBottom($model)
-  {
-    if (!$this->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'content', ProductTextBehavior::MAIN)
-      : $this->getText(ProductTextBehavior::MAIN);
-
-    return $ret;
-  }
-
-  protected function getVitrineBannerFilter($model)
-  {
-    return Banner::model()->getByCurrentUrl('vitrine_filter_banner');
   }
 }

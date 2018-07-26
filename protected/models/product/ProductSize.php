@@ -12,7 +12,7 @@ class ProductSize
    */
   private $product;
 
-  //private $unitDictionary;
+  private $unitDictionary;
 
   private $sizeDictionary;
 
@@ -104,13 +104,19 @@ class ProductSize
     return $this->format($this->product->rapport) * Arr::get($this->metreMultiplierList, $this->product->rapport_unit, 0);
   }
 
+  public function getUnit()
+  {
+    return Arr::get($this->unitDictionary, $this->product->unit, '');
+  }
+
   private function fillDictionaries()
   {
-    /*$unitDao = new DaoCommon('{{product_unit}}');
+    $unitDao = new DaoCommon('{{product_unit}}');
     $unitData = $unitDao->getAll();
     array_walk($unitData, function($element) {
       $this->unitDictionary[$element['id']] = $element['name'];
-    });*/
+    });
+
     $sizeDao = new DaoCommon('{{product_size_dictionary}}');
     $sizeData = $sizeDao->getAll();
     array_walk($sizeData, function($element) {

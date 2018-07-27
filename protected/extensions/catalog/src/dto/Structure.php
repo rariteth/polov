@@ -15,7 +15,7 @@ class Structure
 
   public $url;
 
-  public $sync_id;
+  public $syncId;
 
   public $visible;
 }

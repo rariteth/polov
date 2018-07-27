@@ -95,11 +95,11 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
   {
     if( file_exists($this->xmlWriter->getFilePath()) )
     {
-      ob_clean();
+      //ob_clean();
       header('Content-Type: application/xml; charset='.$this->charset);
       header('Content-Length: '.filesize($this->xmlWriter->getFilePath()));
       readfile($this->xmlWriter->getFilePath());
-      exit;
+      Yii::app()->end();
     }
   }
 

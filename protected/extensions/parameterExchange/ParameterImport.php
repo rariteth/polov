@@ -34,7 +34,7 @@ class ParameterImport
 
   private function extractFiles()
   {
-    return ImportHelper::getFiles('f/import/parameters/temp', ['json']);
+    return ImportHelper::getFiles('f/exchange_1c/catalog/import_parameters/temp', ['json']);
   }
 
   private function importFile($file)

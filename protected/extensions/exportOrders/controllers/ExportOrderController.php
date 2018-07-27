@@ -27,9 +27,9 @@ class ExportOrderController extends FController
    */
   protected $logger;
 
-  protected $importBufferPath = 'f/import_from_1c/order_input_buffer/';
+  protected $importBufferPath = 'f/exchange_1c/orders/import_buffer/';
 
-  protected $importPath = 'f/import_from_1c/order/';
+  protected $importPath = 'f/exchange_1c/orders/import/';
 
   protected $fileLimit = '204800';
 
@@ -43,24 +43,30 @@ class ExportOrderController extends FController
    */
   public function actionIndex()
   {
-    $this->logger = new LogService('export_orders.log', true, false);
+    $this->logger = new LogService('export_orders.log', false, false);
     $this->logger->showLog = false;
+
+    $this->logger->log(Yii::app()->request->getRequestUri());
+    $this->logger->log(Yii::app()->request->getRawBody());
 
     try
     {
+      Yii::import('frontend.extensions.oboimaOrder.OboimaOrder');
       $exportOrderManager = new ExportOrderManager();
-      $exportOrderManager->setOrderXmlBuilder(new CommerceMLOrder());
+      $exportOrderManager->setOrderXmlBuilder(new OboimaOrder());
       $this->process($exportOrderManager);
     }
-    catch(ExchangeErrorException $e)
+    catch(Exception $exception)
     {
-      $this->logger->error($e->getMessage());
-      echo $e->getMessage();
+      $logErrorMessage = method_exists($exception, 'getDetailsMessage') ? $exception->getDetailsMessage() : $exception->getMessage();
+      $this->logger->error($logErrorMessage);
+
+      echo $exception->getMessage();
     }
   }
 
   /**
-   * @param $exportOrderManager
+   * @param ExportOrderManager $exportOrderManager
    *
    * @throws ExchangeErrorException
    * @throws CException
@@ -69,7 +75,7 @@ class ExportOrderController extends FController
   {
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
-      throw new ExchangeErrorException("Allow only type = sale");
+      $this->testConnection();
     }
 
     switch(Yii::app()->request->getQuery('mode'))
@@ -105,6 +111,12 @@ class ExportOrderController extends FController
     throw new ExchangeErrorException("Bad request");
   }
 
+  protected function testConnection()
+  {
+    if( Yii::app()->request->getQuery('type') != 'catalog' )
+      throw new ExchangeErrorException("Not allow type this");
+  }
+
   protected function auth()
   {
     Yii::app()->session['sessid'] = md5('1234233hg431234gs123441hs2341234');
@@ -134,7 +146,7 @@ class ExportOrderController extends FController
   }
 
   /**
-   * @param $exportOrderManager
+   * @param ExportOrderManager $exportOrderManager
    *
    * @throws ExchangeErrorException
    */
@@ -148,13 +160,13 @@ class ExportOrderController extends FController
     //$this->success();
 
     //Костыль который убирает зацикливание 1С
-    $this->fix1CLoop();
+    $this->fix1CLoop($exportOrderManager);
 
     $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }
 
   /**
-   * @param $exportOrderManager
+   * @param ExportOrderManager $exportOrderManager
    *
    * @throws ExchangeErrorException
    */
@@ -236,8 +248,8 @@ class ExportOrderController extends FController
   protected function checkAuth()
   {
     $sessionId = Yii::app()->session->get('sessid');
-    if( empty($sessionId) || $sessionId != Yii::app()->request->getQuery('sessid') )
-      throw new ExchangeErrorException("Authorization error");
+    /*if( empty($sessionId) || $sessionId != Yii::app()->request->getQuery('sessid') )
+      throw new ExchangeErrorException("Authorization error");*/
   }
 
   protected function getHeaders()
@@ -257,7 +269,7 @@ class ExportOrderController extends FController
   /**
    * @throws ExchangeErrorException
    */
-  protected function fix1CLoop()
+  protected function fix1CLoop($exportOrderManager)
   {
     if( Yii::app()->request->getParam('debug') )
       return;
@@ -267,7 +279,7 @@ class ExportOrderController extends FController
     {
       Yii::app()->session['attemptCounter'] = 0;
       $this->logger->log("Прервана цикличность запросов на ".$step."-м обращение");
-      $this->success();
+      $this->success($exportOrderManager);
     }
 
     Yii::app()->session['attemptCounter'] = Yii::app()->session['attemptCounter'] + 1;

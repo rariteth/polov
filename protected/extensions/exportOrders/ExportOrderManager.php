@@ -39,7 +39,7 @@ class ExportOrderManager
 
     $this->orderXmlBuilder = $orderXmlBuilder;
     $this->orderXmlBuilder->watchProcess = false;
-    $this->orderXmlBuilder->setFilePath('f/exchange_1c/export/orders/'.$this->fileName);
+    $this->orderXmlBuilder->setFilePath('f/exchange_1c/orders/export/'.$this->fileName);
     $this->orderXmlBuilder->charset = CommerceMLOrder::CP1251;
     $this->orderXmlBuilder->setDataProvider($this->orderDataProvider);
   }

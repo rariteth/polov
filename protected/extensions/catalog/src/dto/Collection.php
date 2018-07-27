@@ -9,5 +9,7 @@ namespace argilla\catalog\dto;
 
 class Collection extends Structure
 {
+  public $deliveryTime;
 
+  public $warehouseUse;
 }

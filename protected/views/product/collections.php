@@ -16,8 +16,6 @@
     <h1 class="h1 uppercase"><?php echo Yii::app()->meta->setHeader('Все коллекции обоев')?></h1>
   </div>
 
-  <div>$filter = <pre><?php echo var_export($service->getFilter()) ?></pre></div>
-
   <div class="catalogue-page--content">
     <div class="wrapper">
       <button class="only-small-mobile show-mobile-collections-sorting js-toggle-mobile-collections-sorting"></button>

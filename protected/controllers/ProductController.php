@@ -7,6 +7,7 @@
  * @package frontend.controllers
  */
 Yii::import('frontend.models.product.components.HeaderManager');
+Yii::import('frontend.models.product.components.CollectionsService');
 /**
  * Class ProductController
  *
@@ -216,6 +217,20 @@ class ProductController extends FController
     $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : null;
 
     $this->renderPage([$model], $criteria, [], $filter);
+  }
+
+  public function actionCollections()
+  {
+    if (!CollectionsService::getInstance()->checkFilter())
+    {
+      throw new CHttpException(404, 'Страница не найдена');
+    }
+
+    $data = array(
+      'service' => CollectionsService::getInstance(),
+    );
+
+    $this->render('collections', $data);
   }
 
   /**

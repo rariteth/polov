@@ -10,7 +10,7 @@
  *
  * @property $name
  * @property $phone
- * @property $time
+ * @property $email
  * @property $content
  */
 class BPromoCodeRequest extends BActiveRecord

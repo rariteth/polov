@@ -10,7 +10,7 @@
  *
  * @property $name
  * @property $phone
- * @property $time
+ * @property $articul
  * @property $content
  */
 class BBuyCheaperRequest extends BActiveRecord

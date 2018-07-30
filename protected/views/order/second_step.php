@@ -57,11 +57,13 @@
               </div>
               */ ?>
 
+              <?php /*
               <div class="form-row">
                 <div class="form-field">
                   <textarea class="inp" placeholder="Адрес доставки" rows="3"></textarea>
                 </div>
               </div>
+              */ ?>
 
               <?php echo $form->renderElement('comment');?>
             </section>

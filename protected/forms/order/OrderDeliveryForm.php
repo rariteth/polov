@@ -22,7 +22,7 @@ return array(
     ),
 
     'address' => array(
-      'type' => 'text',
+      'type' => 'textarea',
       'required' => true,
       'placeholder' => 'Адрес доставки'
     ),

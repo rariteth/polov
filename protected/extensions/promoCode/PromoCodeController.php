@@ -33,4 +33,8 @@ class PromoCodeController extends FController
       'error' => $errorMessage
     ));
   }
+
+  // TODO: Если этот контроллер будет подключен, то перенести сюда ProductController::actionRequestPromocode()
+
+
 }

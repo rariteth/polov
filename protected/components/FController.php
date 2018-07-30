@@ -20,6 +20,7 @@
  * @property FForm $callbackForm
  * @property FForm $contactsForm
  * @property FForm $loginPopupForm
+ * @property FForm $promoCodeRequestForm
  * @mixin SeoBehavior
  * @mixin FControllerBehavior
  * @mixin TextBlockBehavior

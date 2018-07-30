@@ -40,6 +40,11 @@ class FControllerBehavior extends SBehavior
   private $requestForm;
 
   /**
+   * @var FForm
+   */
+  private $promoCodeRequestForm;
+
+  /**
    * @var argilla\collection\FBasket
    */
   private $basket;
@@ -213,5 +218,17 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->requestForm;
+  }
+
+  public function getPromoCodeRequestForm()
+  {
+    if( !isset($this->promoCodeRequestForm) )
+    {
+      $this->promoCodeRequestForm = new FForm('frontend.forms.PromoCodeRequestForm', new PromoCodeRequest());
+      $this->promoCodeRequestForm->action = Yii::app()->createUrl('product/requestPromoCode');
+    }
+
+    return $this->promoCodeRequestForm;
+
   }
 }

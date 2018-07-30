@@ -412,4 +412,21 @@ class ProductController extends FController
       $this->render('content', $data);
     }
   }
+
+  public function actionRequestPromoCode()
+  {
+    $this->promoCodeRequestForm->ajaxValidation();
+
+    if( $this->promoCodeRequestForm->save() )
+    {
+      $this->promoCodeRequestForm->sendNotificationBackend();
+
+      $formMessage = $this->textBlockRegister(
+        'Заказать промокод - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
+      );
+      $this->promoCodeRequestForm->responseSuccess($formMessage);
+    }
+  }
 }

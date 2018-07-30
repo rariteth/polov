@@ -80,6 +80,7 @@ return array(
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
 
   //'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
+  'promoCodeRequest' => array('product/requestPromoCode', 'pattern' => 'request_code'),
 
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),

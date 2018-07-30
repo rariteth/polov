@@ -17,6 +17,8 @@
 
   <div class="popup--flex-group">
     <div class="popup--group">
+      <?php echo $this->promoCodeRequestForm?>
+      <?php /*
       <form class="form one-column-form promocode-form" action="/" method="post">
         <div class="form-row">
           <div class="form-field">
@@ -42,6 +44,7 @@
           <button class="submit-button">Выслать промокод</button>
         </div>
       </form>
+      */ ?>
       <ul class="promocode-popup--features">
         <li>Более 2000 коллекций обоев, кофе, чай, шоколад, Wi-Fi</li>
         <li>Просторный шоурум</li>

@@ -13,6 +13,9 @@
     <p>Оставьте заявку, и мы предложим Вам скидку</p>
   </div>
 
+  <?php echo $this->buyCheaperRequestForm ?>
+
+  <?php /*
   <form class="form one-column-form found-cheaper-form" action="/" method="post">
     <div class="form-row">
       <div class="form-field">
@@ -28,6 +31,7 @@
       <button class="submit-button">Получить скидку</button>
     </div>
   </form>
+ */ ?>
 
   <div class="found-cheaper-popup--footer">
     Вы также можете позвонить нам или отправить заявку на Email

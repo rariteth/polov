@@ -45,6 +45,11 @@ class FControllerBehavior extends SBehavior
   private $promoCodeRequestForm;
 
   /**
+   * @var FForm
+   */
+  private $buyCheaperRequestForm;
+
+  /**
    * @var argilla\collection\FBasket
    */
   private $basket;
@@ -229,6 +234,16 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->promoCodeRequestForm;
+  }
 
+  public function getBuyCheaperRequestForm()
+  {
+    if( !isset($this->buyCheaperRequestForm) )
+    {
+      $this->buyCheaperRequestForm = new FForm('frontend.forms.BuyCheaperRequestForm', new BuyCheaperRequest());
+      $this->buyCheaperRequestForm->action = Yii::app()->createUrl('product/requestBuyCheaper');
+    }
+
+    return $this->buyCheaperRequestForm;
   }
 }

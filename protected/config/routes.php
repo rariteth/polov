@@ -81,6 +81,7 @@ return array(
 
   //'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
   'promoCodeRequest' => array('product/requestPromoCode', 'pattern' => 'request_code'),
+  'buyCheaperRequest' => array('product/requestBuyCheaper', 'pattern' => 'request_buy_cheaper'),
 
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),

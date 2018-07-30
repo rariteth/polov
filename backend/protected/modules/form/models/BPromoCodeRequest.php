@@ -6,13 +6,12 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.form.models
  *
- * @method static BCallback model(string $class = __CLASS__)
+ * @method static BPromoCodeRequest model(string $class = __CLASS__)
  *
  * @property $name
  * @property $phone
  * @property $time
  * @property $content
- * @property $date_create
  */
 class BPromoCodeRequest extends BActiveRecord
 {

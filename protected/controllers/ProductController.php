@@ -273,6 +273,11 @@ class ProductController extends FController
       'visitedDataProvider' => new FArrayDataProvider([]),
     );
 
+    $this->buyCheaperRequestForm->elements->add('articul', [
+      'type' => 'hidden',
+      'value' => $productModel->getHeader(),
+    ]);
+
     if (!Yii::app()->request->isAjaxRequest )
     {
       /**
@@ -427,6 +432,23 @@ class ProductController extends FController
         null
       );
       $this->promoCodeRequestForm->responseSuccess($formMessage);
+    }
+  }
+
+  public function actionRequestBuyCheaper()
+  {
+    $this->buyCheaperRequestForm->ajaxValidation();
+
+    if( $this->buyCheaperRequestForm->save() )
+    {
+      $this->buyCheaperRequestForm->sendNotificationBackend();
+
+      $formMessage = $this->textBlockRegister(
+        'Нашли дешевле - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
+      );
+      $this->buyCheaperRequestForm->responseSuccess($formMessage);
     }
   }
 }

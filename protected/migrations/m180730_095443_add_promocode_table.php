@@ -20,7 +20,7 @@ class m180730_095443_add_promocode_table extends CDbMigration
       'name' => 'Запрос промокода',
       'email' => '',
       'subject' => 'Запрос промокода на сайте {projectName}',
-      'view' => 'promoCodeRequest',
+      'view' => 'promoCodeRequestBackend',
       'message' => '',
       'visible' => 0,
     ]);

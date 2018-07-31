@@ -40,17 +40,13 @@
       <a href="mailto:info@oboi-ma.ru">info@oboi-ma.ru</a>
     </div>
   </div>
-  <div class="found-cheaper-popup--terms js-popup-spoiler">
-    <button class="found-cheaper-popup--terms-caption js-popup-spoiler-trigger">Полные условия акции</button>
-    <div class="found-cheaper-popup--terms-content">
-      <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-        quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-        consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-        cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-        proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      </p>
+  <?php $terms = trim($this->textBlockRegister('Нашли дешевле - Полные условия акции', ''))?>
+  <?php if (!empty($terms)) {?>
+    <div class="found-cheaper-popup--terms js-popup-spoiler">
+      <button class="found-cheaper-popup--terms-caption js-popup-spoiler-trigger">Полные условия акции</button>
+      <div class="found-cheaper-popup--terms-content">
+        <?php echo $terms ?>
+      </div>
     </div>
-  </div>
+  <?php } ?>
 </div>

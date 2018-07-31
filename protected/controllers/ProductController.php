@@ -226,6 +226,10 @@ class ProductController extends FController
       throw new CHttpException(404, 'Страница не найдена');
     }
 
+    $this->breadcrumbs = [
+      'Все коллекции обоев',
+    ];
+
     $data = array(
       'service' => CollectionsService::getInstance(),
     );

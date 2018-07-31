@@ -148,8 +148,8 @@ class CollectionsService implements Iterator
    */
   public function getFilterDumpList()
   {
-    $dump = $this->getFilter()['dump'];
-    $country = $this->getFilter()['country'];
+    $dump = Arr::get($this->getFilter(), 'dump', '');
+    $country = Arr::get($this->getFilter(), 'country', '');
 
     $ret = array(
       'all' => array(
@@ -261,7 +261,7 @@ class CollectionsService implements Iterator
       ProductCountry::model()->tableAlias = $countryAliasOld;
     }
 
-    $country = $this->getFilter()['country'];
+    $country = Arr::get($this->getFilter(), 'country', '');
     $ret = array(
       array(
         'label' => 'Страна',
@@ -288,7 +288,8 @@ class CollectionsService implements Iterator
   {
     if (is_null($this->structure))
     {
-      $filter = $this->filter;
+      $dump = Arr::get($this->getFilter(), 'dump', '');
+      $country = Arr::get($this->getFilter(), 'country', '');
 
       $sql = "
       SELECT DISTINCT 
@@ -304,10 +305,10 @@ class CollectionsService implements Iterator
         AND category.`visible` = 1
         AND collection.`visible` = 1
         AND country.`visible` = 1
-        " . ('stock' == $filter['dump'] ? "AND collection.`warehouse_use` = 1" : '') . "
-        " . (isset($filter['country']) ? "AND country.`url` = :country " : '') . "
+        " . ('stock' == $dump ? "AND collection.`warehouse_use` = 1" : '') . "
+        " . (!empty($country) ? "AND country.`url` = :country " : '') . "
       ";
-      $reader = Yii::app()->db->createCommand($sql)->query([':country' => $filter['country']]);
+      $reader = Yii::app()->db->createCommand($sql)->query([':country' => $country]);
       while ($row = $reader->read())
       {
         $categoryId = $row['category_id'];
@@ -431,7 +432,7 @@ class CollectionsService implements Iterator
   protected function keyOfPos()
   {
     $this->initStructure();
-    return $this->keys[$this->position];
+    return Arr::get($this->keys, $this->position, null);
   }
 
   public function current()
@@ -453,13 +454,16 @@ class CollectionsService implements Iterator
     );
 
     $collectionIds = array_intersect(array_keys($this->collections), $structure['items']);
+    /**
+     * @var SingleImageBehavior $beh
+     */
     $beh = ProductCollection::model()->asa('imageBehavior');
     foreach ($collectionIds as $id)
     {
       $ret['items'][$id] = array(
         'name' => $this->collections[$id]['name'],
         'url' => $controller->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
-        'image' => new FSingleImage($this->collections[$id]['img'], $beh->path),
+        'image' => new FSingleImage($this->collections[$id]['img'], $beh->path, $beh->types, $beh->defaultImage),
         'count' => $this->getProductsCount($id),
       );
     }

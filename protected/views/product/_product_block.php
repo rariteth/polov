@@ -23,9 +23,10 @@
 
       <?php if( $parameters = $data->getParametersTablet() ) {?>
         <div class="product--params">
-          <?php foreach($parameters as $parameter) {?>
+          <?php echo implode(', ', Arr::getColumn($parameters, 'value')) ?>
+          <?php /* foreach($parameters as $parameter) {?>
             <?php echo $parameter->value;?><?php if( end($parameters)->id != $parameter->id ) echo ',' ?>
-          <?php }?>
+          <?php } */?>
         </div>
       <?php }?>
     </div>

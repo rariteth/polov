@@ -180,9 +180,7 @@
               <div class="product-card--collection-name">
                 <a href="<?php echo $model->collection->getUrl();?>"><?php echo $model->collection->name;?></a>
               </div>
-              <?php /*
-              <div class="product-card--collection-amount">27 артикулов</div>
-              */?>
+              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', CollectionsService::getInstance()->getProductsCount($model->collection->id)) ?></div>
             </div>
           <?php }?>
         </div>

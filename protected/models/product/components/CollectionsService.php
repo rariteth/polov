@@ -11,6 +11,8 @@ class CollectionsService implements Iterator
 
   protected $productsCount;
   protected $filter;
+
+  // Генератор
   protected $structure;
   protected $collectionIds;
   protected $categoryIds;
@@ -19,8 +21,19 @@ class CollectionsService implements Iterator
   protected $collections;
   protected $countries;
 
+  // Итератор
+  protected $items;
   protected $keys;
   protected $position;
+
+  // Кэширование
+  private $cachePrefix = 'CollectionsService';
+  private $cacheExpire = 950;
+
+  // Слежение за собой
+  public $timeStart = 0;
+  public $timeEnd = 0;
+  public $isFromCache = false;
 
   /**
    * @return CollectionsService
@@ -37,7 +50,7 @@ class CollectionsService implements Iterator
   protected function __construct()
   {
     // не публичный конструктор
-    // использовать строго CollectionsService::instance()
+    // использовать строго CollectionsService::getInstance()
 
     $this->initFilter();
   }
@@ -51,19 +64,29 @@ class CollectionsService implements Iterator
   {
     if (is_null($this->productsCount))
     {
-      $this->productsCount = array();
+      $cacheKey = $this->getKey(__METHOD__);
+      if ($this->cacheExists($cacheKey))
+      {
+        $this->productsCount = $this->getCache($cacheKey);
+      }
+      else
+      {
+        $this->productsCount = array();
 
-      $sql = "
+        $sql = "
       SELECT /*SQL_NO_CACHE*/ a.`collection_id`, COUNT(a.`product_id`) as 'count'
       FROM " . ProductAssignment::table() . " a
         RIGHT JOIN " . Product::table() . " p ON p.id = a.product_id
       WHERE a.visible = 1 AND p.visible = 1 AND a.collection_id > 0
       GROUP BY a.`collection_id`";
 
-      $reader = Yii::app()->db->createCommand($sql)->query();
-      while ($row = $reader->read())
-      {
-        $this->productsCount[$row['collection_id']] = (int) $row['count'];
+        $reader = Yii::app()->db->createCommand($sql)->query();
+        while ($row = $reader->read())
+        {
+          $this->productsCount[$row['collection_id']] = (int) $row['count'];
+        }
+
+        $this->setCache($cacheKey, $this->productsCount);
       }
     }
 
@@ -184,15 +207,22 @@ class CollectionsService implements Iterator
     if (is_null($filter['country']) || is_null($filter['dump']))
       return false;
 
-    $collectionAliasOld = ProductCollection::model()->tableAlias;
-    $collectionAlias = (ProductCollection::model()->tableAlias = 'collection');
-    $collectionScope = ProductCollection::model()->defaultScope();
+    $cacheKey = $this->getKey(__METHOD__, func_get_args());
+    if ($this->cacheExists($cacheKey))
+    {
+      $res = $this->getCache($cacheKey);
+    }
+    else
+    {
+      $collectionAliasOld = ProductCollection::model()->tableAlias;
+      $collectionAlias = (ProductCollection::model()->tableAlias = 'collection');
+      $collectionScope = ProductCollection::model()->defaultScope();
 
-    $countryAliasOld = ProductCountry::model()->tableAlias;
-    $countryAlias = (ProductCountry::model()->tableAlias = 'country');
-    $countryScope = ProductCountry::model()->defaultScope();
+      $countryAliasOld = ProductCountry::model()->tableAlias;
+      $countryAlias = (ProductCountry::model()->tableAlias = 'country');
+      $countryScope = ProductCountry::model()->defaultScope();
 
-    $sql = "SELECT 1 as 'exists'
+      $sql = "SELECT 1 as 'exists'
         FROM " .ProductAssignment::table() . " a
           INNER JOIN " . ProductCollection::table() . " AS {$collectionAlias} ON a.`collection_id` = {$collectionAlias}.`id`
           INNER JOIN " . ProductCountry::table() . " AS {$countryAlias} ON a.`country_id` = {$countryAlias}.`id`
@@ -202,10 +232,13 @@ class CollectionsService implements Iterator
           " . (!empty($countryScope['condition']) ? 'AND ' . $countryScope['condition'] : '') . "
         LIMIT 1
        ";
-    $res = Yii::app()->db->createCommand($sql)->queryRow(true, [':country' => $filter['country']]);
+      $res = Yii::app()->db->createCommand($sql)->queryRow(true, [':country' => $filter['country']]);
 
-    ProductCountry::model()->tableAlias = $countryAliasOld;
-    ProductCollection::model()->tableAlias = $collectionAliasOld;
+      ProductCountry::model()->tableAlias = $countryAliasOld;
+      ProductCollection::model()->tableAlias = $collectionAliasOld;
+
+      $this->setCache($cacheKey, $res);
+    }
 
     return (bool) $res['exists'];
   }
@@ -281,6 +314,84 @@ class CollectionsService implements Iterator
     return $ret;
   }
 
+  public function initItems()
+  {
+    if (is_null($this->items))
+    {
+      $this->timeStart = microtime(true);
+
+      $this->items = array();
+
+      $cacheArgs = [
+        'filter' => $this->getFilter(),
+      ];
+      $cacheKey = $this->getKey(__METHOD__, $cacheArgs);
+
+      if ($this->cacheExists($cacheKey))
+      {
+        /**
+         * Загрузка полностью собранных данных для страницы из кэша
+         */
+        $this->initFromCache($cacheKey);
+      }
+      else
+      {
+        /**
+         * Подготовка данных для страницы и помещение в кэш
+         */
+        $this->initStructure();
+        $this->initCategories();
+        $this->initCollections();
+        $this->initCountries();
+
+        $this->items = array();
+        foreach ($this->categories as $key => $category)
+        {
+          $structure = $this->structure[$key];
+          $country = $this->countries[$structure['country_id']];
+
+          $controller = Yii::app()->controller;
+
+          $ret = array(
+            'name' => $category['name'],
+            'url' => $controller->createUrl('product/category', ['category' => $category['url']]),
+            'country' => array(
+              'name' => $country['name'],
+            ),
+            'items' => array(),
+          );
+
+          $collectionIds = array_intersect(array_keys($this->collections), $structure['items']);
+          /**
+           * @var SingleImageBehavior $beh
+           */
+          $beh = ProductCollection::model()->asa('imageBehavior');
+          foreach ($collectionIds as $id)
+          {
+            $imageObject = new FSingleImage($this->collections[$id]['img'], $beh->path, $beh->types, $beh->defaultImage);
+
+            $ret['items'][$id] = array(
+              'name' => $this->collections[$id]['name'],
+              'url' => $controller->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
+              'image' => (string) $imageObject,
+              'count' => $this->getProductsCount($id),
+            );
+          }
+
+          $this->items[$key] = $ret;
+        }
+        $this->saveToCache($cacheKey);
+      }
+
+      /**
+       * Инициализация итератора в real-time
+       */
+      $this->initIterator();
+
+      $this->timeEnd = microtime(true);
+    }
+  }
+
   /**
    * Вытаскивает из БД связи Бренд-Коллекция-Страна и минимально необходимые данные сущностей
    */
@@ -339,11 +450,70 @@ class CollectionsService implements Iterator
       {
         return !empty($element['items']);
       });
-
-      $this->initCategories();
-      $this->initCollections();
-      $this->initCountries();
     }
+  }
+
+  /**
+   * Получить идентификаторы полей, которые хранятся в кэше
+   *
+   * @return string[]
+   */
+  protected function getCacheDataKeys()
+  {
+    return [
+      'items',
+    ];
+
+    /*
+    return [
+      'structure',
+      'countries',
+      'countryIds',
+      'categories',
+      'categoryIds',
+      'collections',
+      'collectionIds',
+    ];
+    */
+  }
+
+  /**
+   * Инициализировать из кэша
+   *
+   * @param string $cacheKey
+   * @return bool
+   */
+  protected function initFromCache($cacheKey)
+  {
+    if ($this->cacheExists($cacheKey))
+    {
+      $cache = $this->getCache($cacheKey);
+      foreach ($this->getCacheDataKeys() as $k)
+      {
+        $this->$k = Arr::get($cache, $k, []);
+      }
+      $this->timeEnd = microtime(true);
+      $this->isFromCache = true;
+
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Сохранить в кэш
+   *
+   * @param string $cacheKey
+   */
+  protected function saveToCache($cacheKey)
+  {
+    $cache = array();
+    foreach ($this->getCacheDataKeys() as $k)
+    {
+      $cache[$k] = $this->$k;
+    }
+    $this->setCache($cacheKey, $cache);
   }
 
   /**
@@ -356,11 +526,13 @@ class CollectionsService implements Iterator
       $this->categories = array();
       if (!empty($this->categoryIds))
       {
+        sort($this->categoryIds, \SORT_NUMERIC);
+
         $defScope = ProductCategory::model()->defaultScope();
         $sql = "SELECT `id`, `name`, `url` 
           FROM " . ProductCategory::table() . " AS " . ProductCategory::model()->tableAlias . "
           WHERE id IN (" . implode(',', $this->categoryIds) . ")
-          " . (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') .  "
+          " .  (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') .  "
           LIMIT " . count($this->categoryIds);
         $reader = Yii::app()->db->createCommand($sql)->query();
         while ($row = $reader->read())
@@ -369,9 +541,6 @@ class CollectionsService implements Iterator
         }
       }
     }
-
-    $this->keys = array_keys($this->categories);
-    $this->position = 0;
   }
 
   /**
@@ -384,6 +553,8 @@ class CollectionsService implements Iterator
       $this->collections = array();
       if (!empty($this->collectionIds))
       {
+        sort($this->collectionIds, \SORT_NUMERIC);
+
         $defScope = ProductCollection::model()
           ->defaultScope();
         $imgBehParams = ProductCollection::model()
@@ -391,7 +562,7 @@ class CollectionsService implements Iterator
         $sql = "SELECT `id`, `name`, `url`, `img`
           FROM " . ProductCollection::table() . " AS " . ProductCollection::model()->tableAlias . "
           WHERE id IN (" . implode(',', $this->collectionIds) . ")
-          " . (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') . "
+          " . (!empty($defScope['order']) ? ' ORDER BY ' . $defScope['order'] : '') . "
           LIMIT " . count($this->collectionIds);
         $reader = Yii::app()->db->createCommand($sql)
           ->query();
@@ -414,6 +585,8 @@ class CollectionsService implements Iterator
       $this->countries = array();
       if (!empty($this->countryIds))
       {
+        sort($this->countryIds, \SORT_NUMERIC);
+
         $defScope = ProductCountry::model()->defaultScope();
         $sql = "SELECT `id`, `name`, `url` 
         FROM " . ProductCountry::table() . " AS " . ProductCountry::model()->tableAlias . "
@@ -429,46 +602,29 @@ class CollectionsService implements Iterator
     }
   }
 
+  /**
+   * Первичная настройка итератора
+   */
+  protected function initIterator()
+  {
+    $this->keys = array_keys($this->items);
+    $this->position = 0;
+  }
+
   protected function keyOfPos()
   {
-    $this->initStructure();
+    $this->initItems();
     return Arr::get($this->keys, $this->position, null);
   }
 
+  /**
+   * Собирает в единую структуру инфу по конкретному Бренду из всех источников
+   *
+   * @return array
+   */
   public function current()
   {
-    $key = $this->keyOfPos();
-    $category = $this->categories[$key];
-    $structure = $this->structure[$key];
-    $country = $this->countries[$structure['country_id']];
-
-    $controller = Yii::app()->controller;
-
-    $ret = array(
-      'name' => $category['name'],
-      'url' => $controller->createUrl('product/category', ['category' => $category['url']]),
-      'country' => array(
-        'name' => $country['name'],
-      ),
-      'items' => array(),
-    );
-
-    $collectionIds = array_intersect(array_keys($this->collections), $structure['items']);
-    /**
-     * @var SingleImageBehavior $beh
-     */
-    $beh = ProductCollection::model()->asa('imageBehavior');
-    foreach ($collectionIds as $id)
-    {
-      $ret['items'][$id] = array(
-        'name' => $this->collections[$id]['name'],
-        'url' => $controller->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
-        'image' => new FSingleImage($this->collections[$id]['img'], $beh->path, $beh->types, $beh->defaultImage),
-        'count' => $this->getProductsCount($id),
-      );
-    }
-
-    return $ret;
+    return $this->items[$this->keyOfPos()];
   }
 
   public function next()
@@ -483,7 +639,7 @@ class CollectionsService implements Iterator
 
   public function valid()
   {
-    return isset($this->categories[$this->keyOfPos()]);
+    return isset($this->items[$this->keyOfPos()]);
   }
 
   public function rewind()
@@ -491,5 +647,45 @@ class CollectionsService implements Iterator
     $this->position = 0;
   }
 
+  /**
+   * Генерирует ключ для кэширования
+   *
+   * @param string $method
+   * @param array $args = []
+   * @return string
+   */
+  protected function getKey($method, $args = [])
+  {
+    return $method.crc32(serialize($args));
+  }
+
+  /**
+   * @param string $key
+   *
+   * @return bool
+   */
+  protected function cacheExists($key)
+  {
+    return Yii::app()->cache->offsetExists($this->cachePrefix.$key);
+  }
+
+  /**
+   * @param $key
+   *
+   * @return mixed
+   */
+  protected function getCache($key)
+  {
+    return Yii::app()->cache->offsetGet($this->cachePrefix.$key);
+  }
+
+  /**
+   * @param string $key
+   * @param mixed $data
+   */
+  protected function setCache($key, $data)
+  {
+    Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
+  }
 
 }

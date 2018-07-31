@@ -6,6 +6,8 @@
  */
 ?>
 
+<?php $timeStart = microtime(true); ?>
+
 <div class="catalogue-page">
 
   <div class="wrapper">
@@ -77,5 +79,9 @@
       <?php } ?>
 
     </div>
+    <div>Сборка шаблона: <?php echo microtime(true) - $timeStart; ?></div>
+    <div>Инициализация сервиса: <?php echo $service->timeEnd - $service->timeStart ?>, из кэша <?php echo $service->isFromCache ? 'да' : 'нет' ?></div>
   </div>
+
+
 </div>

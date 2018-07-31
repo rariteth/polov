@@ -180,13 +180,17 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getCatalogRoomMenu()
   {
-    $menu = $this->getMenu('catalog_room');
-    if (!empty($menu))
-      return $menu;
-
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
+
+    $menu = $this->getMenu('catalog_room');
+    if (!empty($menu))
+    {
+      $this->setCache($cacheKey, $menu);
+
+      return $menu;
+    }
 
     $menu = $this->getParameterMenu('room', ['limit' => 10, 'order' => 't.name',]);
 
@@ -197,17 +201,21 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getCatalogColorMenu()
   {
-    $menu = $this->getMenu('catalog_color');
-    if (!empty($menu))
-      return $menu;
-
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
+    $menu = $this->getMenu('catalog_color');
+    if (!empty($menu))
+    {
+      $this->setCache($cacheKey, $menu);
+
+      return $menu;
+    }
+
     $menu = [];
 
-    $criteria = (new CDbCriteria());
+    $criteria = new CDbCriteria();
     $criteria->with = array(
       'parameterName' => array(
         'select' => false,
@@ -243,13 +251,17 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getCatalogPictureMenu()
   {
-    $menu = $this->getMenu('catalog_picture');
-    if (!empty($menu))
-      return $menu;
-
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
+
+    $menu = $this->getMenu('catalog_picture');
+    if (!empty($menu))
+    {
+      $this->setCache($cacheKey, $menu);
+
+      return $menu;
+    }
 
     $menu = $this->getParameterMenu('picture', ['limit' => 10,]);
 
@@ -260,13 +272,17 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getCatalogVidMenu()
   {
-    $menu = $this->getMenu('catalog_vid');
-    if (!empty($menu))
-      return $menu;
-
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
+
+    $menu = $this->getMenu('catalog_vid');
+    if (!empty($menu))
+    {
+      $this->setCache($cacheKey, $menu);
+
+      return $menu;
+    }
 
     $menu = $this->getParameterMenu('vid', ['order' => 't.name ASC']);
 
@@ -277,13 +293,17 @@ class MenuBuilder extends BaseMenuBuilder
 
   public function getCatalogBrandsMenu()
   {
-    $menu = $this->getMenu('catalog_brands');
-    if (!empty($menu))
-      return $menu;
-
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
+
+    $menu = $this->getMenu('catalog_brands');
+    if (!empty($menu))
+    {
+      $this->setCache($cacheKey, $menu);
+
+      return $menu;
+    }
 
     $menu = [];
 
@@ -323,6 +343,7 @@ class MenuBuilder extends BaseMenuBuilder
         RIGHT JOIN " . ProductAssignment::table() . " a ON a.product_id = p2v.product_id
         WHERE pn.`key` = :key AND a.partition_id = :partition_id";
     $ids = Yii::app()->db->createCommand($sql)->queryColumn([':key' => $key, ':partition_id' => ProductPartition::OBOI_ID]);
+    sort($ids, \SORT_NUMERIC);
 
     $criteria = $criteria instanceof CDbCriteria ? $criteria : (is_array($criteria) ? new CDbCriteria($criteria) : new CDbCriteria());
     //$criteria->compare('pn.key', $key);

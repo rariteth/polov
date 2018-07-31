@@ -191,7 +191,7 @@
   </div>
 </div>
 
-<?php if( $pictureParameter = $model->getParameterById(OboimaHelper::PICTURE_PARAM_ID) ) {?>
+<?php if( $pictureParameter = $model->getParameterByKey(OboimaHelper::PICTURE_PARAM_KEY) ) {?>
 
   <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
     <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">

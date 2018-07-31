@@ -47,13 +47,10 @@ class FilterElementUrlParameter extends FilterElementUrl
     $item->setParent($this);
     $item->setAmount($amount);
 
-    $variant = \Arr::get($this->variants, $itemId, []);
-    if (!empty($variant))
-    {
-      $item->setPopularPosition($variant['position']);
-      $item->notice = $variant['notice'];
-      $item->setHint($variant['hint']);
-    }
+    $variant = $this->variants[$itemId];
+    $item->setPopularPosition($variant['position']);
+    $item->notice = $variant['notice'];
+    $item->setHint($variant['hint']);
 
     return $item;
   }

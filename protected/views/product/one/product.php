@@ -139,9 +139,11 @@
               </div>
             <?php }?>
 
+            <?php if ($model->size()->exists()) {?>
             <div class="product-card--buttons-group">
               <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
             </div>
+            <?php } ?>
           </div>
 
           <div class="product-card--found-cheaper">
@@ -262,4 +264,4 @@
   </div>
 </section>
 
-<?php $this->renderPartial('one/_calculator', $_data_);?>
+<?php if ($model->size()->exists()) $this->renderPartial('one/_calculator', $_data_);?>

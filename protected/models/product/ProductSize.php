@@ -28,6 +28,11 @@ class ProductSize
     $this->product = $product;
   }
 
+  public function exists()
+  {
+    return !(empty($this->product->length) || empty($this->product->width));
+  }
+
   public function getLengthText()
   {
     if( empty($this->product->length) )

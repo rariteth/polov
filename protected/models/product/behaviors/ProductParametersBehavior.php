@@ -184,10 +184,6 @@ class ProductParametersBehavior extends CModelBehavior
     if( !empty($this->owner->country) )
       $parameters[] = $this->createFakeParameter('Страна', $this->owner->country->name);
 
-    $size = $this->owner->size()->getLengthWidthMeter();
-    if ($size)
-      $parameters[] = $this->createFakeParameter('Размеры', $size . ' м');
-
     $parameters = array_merge($productParameters, $parameters);
 
     return $parameters;

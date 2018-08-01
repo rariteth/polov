@@ -146,10 +146,12 @@
             <?php } ?>
           </div>
 
+          <?php if ($model->category->show_cheaper) {?>
           <div class="product-card--found-cheaper">
             Нашли дешевле? Снизим цену!
             <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
+          <?php } ?>
 
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>

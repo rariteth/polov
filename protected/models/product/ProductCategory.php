@@ -22,6 +22,7 @@
  * @property integer $position_equipment
  * @property integer $position_repair_parts
  * @property integer $position_accessories
+ * @property integer Sshow_cheaper
  *
  * @property FActiveImage $image
  * @property FActiveImage $imagePopular

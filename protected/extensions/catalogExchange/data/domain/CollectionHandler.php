@@ -11,8 +11,8 @@ use argilla\catalog\dto\Collection;
 use argilla\ext\catalogExchange\data\DataValidator;
 use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\catalogExchange\writer\action\WriterAction;
-use argilla\ext\catalogExchange\writer\domain\StructureWriter;
+use argilla\ext\catalogExchange\writer\actionScope\ActionScope;
+use argilla\ext\catalogExchange\writer\domain\StructureWriterAction;
 use argilla\ext\reader\Bundle;
 
 class CollectionHandler implements IHandler
@@ -57,7 +57,7 @@ class CollectionHandler implements IHandler
 
   protected function createUpdateAction(Bundle $bundle)
   {
-    $action = new WriterAction(WriterAction::TYPE_UPDATE, StructureWriter::class);
+    $action = new ActionScope(ActionScope::TYPE_UPDATE, StructureWriterAction::class);
 
     foreach($bundle->getItems() as $item)
     {

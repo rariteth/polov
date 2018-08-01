@@ -65,7 +65,7 @@ class ProductRepository
    * @param $indexField
    * @param $values
    *
-   * @return array
+   * @return Product[]
    */
   public function getProducts($indexField, $values)
   {
@@ -117,6 +117,11 @@ class ProductRepository
     return $data;
   }
 
+  /**
+   * @param $data
+   *
+   * @return Product
+   */
   public function createProductByData($data)
   {
     return $this->hydrator->hydrate($data, Product::class);

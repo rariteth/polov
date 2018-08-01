@@ -8,10 +8,10 @@
 namespace argilla\ext\catalogExchange\writer\domain;
 
 use argilla\ext\catalogExchange\repository\StructureTreeRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 
-class StructureTreeWriter implements IWriter
+class StructureTreeWriterAction implements IWriterAction
 {
   private $structureTreeRepository;
 
@@ -20,17 +20,17 @@ class StructureTreeWriter implements IWriter
     $this->structureTreeRepository = new StructureTreeRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
     // TODO: Implement update() method.
   }
 
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     $this->structureTreeRepository->insertPart($action->getItems());
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
     // TODO: Implement delete() method.
   }

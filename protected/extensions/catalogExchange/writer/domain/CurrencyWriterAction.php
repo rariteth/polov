@@ -9,10 +9,10 @@ namespace argilla\catalog\dto;
 
 use argilla\ext\catalogExchange\repository\CurrencyRepository;
 use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 
-class CurrencyWriter implements IWriter
+class CurrencyWriterAction implements IWriterAction
 {
   private $repository;
 
@@ -21,17 +21,17 @@ class CurrencyWriter implements IWriter
     $this->repository = new CurrencyRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
     // TODO: Implement update() method.
   }
 
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     $this->repository->insertCurrencies($action->getItems());
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
     // TODO: Implement delete() method.
   }

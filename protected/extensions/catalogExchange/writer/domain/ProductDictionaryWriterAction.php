@@ -8,10 +8,10 @@
 namespace argilla\ext\catalogExchange\writer\domain;
 
 use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 
-class ProductDictionaryWriter implements IWriter
+class ProductDictionaryWriterAction implements IWriterAction
 {
   private $repository;
 
@@ -20,17 +20,17 @@ class ProductDictionaryWriter implements IWriter
     $this->repository = new ProductDictionaryRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
     // TODO: Implement update() method.
   }
 
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     $this->repository->insertByClass($action->getItems());
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
     // TODO: Implement delete() method.
   }

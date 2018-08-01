@@ -10,13 +10,13 @@
 namespace argilla\ext\catalogExchange\writer;
 
 
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
 
-interface IWriter
+interface IWriterAction
 {
-  public function update(IWriteAction $action);
+  public function update(IActionScope $action);
 
-  public function insert(IWriteAction $action);
+  public function insert(IActionScope $action);
 
-  public function delete(IWriteAction $action);
+  public function delete(IActionScope $action);
 }

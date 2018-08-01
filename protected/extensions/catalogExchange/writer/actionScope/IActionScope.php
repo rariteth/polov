@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\writer\action;
+namespace argilla\ext\catalogExchange\writer\actionScope;
 
-interface IWriteAction
+interface IActionScope
 {
-  public function  __construct($actionType, $writerClass);
+  public function  __construct($actionType, $actionClass);
 
   public function addItem($item);
 
@@ -19,5 +19,5 @@ interface IWriteAction
 
   public function getActionType();
 
-  public function getWriterClass();
+  public function getActionClass();
 }

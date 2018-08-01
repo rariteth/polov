@@ -44,8 +44,8 @@ class FMultiFileUpload extends CMultiFileUpload
 
     $this->options = CMap::mergeArray(array('max' => $this->model->maxFiles), $this->options);
 
-    if( !isset($this->htmlOptions['size']) )
-      $this->htmlOptions['size'] = 1;
+    if( !isset($this->htmlOptions['Resize']) )
+      $this->htmlOptions['Resize'] = 1;
   }
 
 

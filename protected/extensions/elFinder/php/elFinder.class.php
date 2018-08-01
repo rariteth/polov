@@ -54,7 +54,7 @@ class elFinder {
 		'parents'   => array('target' => true),
 		'tmb'       => array('targets' => true),
 		'file'      => array('target' => true, 'download' => false),
-		'size'      => array('targets' => true),
+		'Resize' => array('targets' => true),
 		'mkdir'     => array('target' => true, 'name' => true),
 		'mkfile'    => array('target' => true, 'name' => true, 'mimes' => false),
 		'rm'        => array('targets' => true),
@@ -754,7 +754,7 @@ class elFinder {
 				'Content-Disposition: '.$disp.'; '.$filename,
 				'Content-Location: '.$file['name'],
 				'Content-Transfer-Encoding: binary',
-				'Content-Length: '.$file['size'],
+				'Content-Length: '.$file['Resize'],
 				'Connection: close'
 			)
 		);
@@ -780,7 +780,7 @@ class elFinder {
 			
 			$size += $volume->size($target);
 		}
-		return array('size' => $size);
+		return array('Resize' => $size);
 	}
 	
 	/**

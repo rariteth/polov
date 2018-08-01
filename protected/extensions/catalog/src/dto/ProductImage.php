@@ -5,12 +5,19 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\catalog\dto;
 
-
-namespace argilla\ext\catalogExchange\writer;
-
-
-interface IWriterManager
+class ProductImage
 {
-  public function executeWriterActions(array $actions);
+  public $id;
+
+  public $parent;
+
+  public $name;
+
+  public $notice;
+
+  public $position;
+
+  public $type;
 }

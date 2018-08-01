@@ -7,11 +7,11 @@
  */
 namespace argilla\ext\catalogExchange\writer\domain;
 
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 use argilla\ext\catalogExchange\repository\StructureRepository;
 
-class StructureWriter implements IWriter
+class StructureWriterAction implements IWriterAction
 {
   private $structureRepository;
 
@@ -20,17 +20,17 @@ class StructureWriter implements IWriter
     $this->structureRepository = new StructureRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
     $this->structureRepository->updatePart($action->getItems());
   }
 
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     $this->structureRepository->insertPart($action->getItems());
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
   }
 }

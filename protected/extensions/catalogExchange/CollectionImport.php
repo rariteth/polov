@@ -12,8 +12,8 @@ use argilla\ext\catalogExchange\data\domain\CollectionHandler;
 use argilla\ext\catalogExchange\data\IDataManager;
 use argilla\ext\catalogExchange\data\domain\ProductHandler;
 use argilla\ext\catalogExchange\data\domain\StructureHandler;
-use argilla\ext\catalogExchange\writer\IWriterManager;
-use argilla\ext\catalogExchange\writer\WriterManager;
+use argilla\ext\catalogExchange\writer\IActionManager;
+use argilla\ext\catalogExchange\writer\ActionManager;
 use argilla\ext\csv\CsvConfig;
 use argilla\ext\csv\CsvStreamIterator;
 use argilla\ext\reader\Bundle;
@@ -48,7 +48,7 @@ class CollectionImport
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
 
-    $writerManger = new WriterManager();
+    $writerManger = new ActionManager();
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
     $dataManager->addHandler(new CollectionHandler());
@@ -57,13 +57,13 @@ class CollectionImport
     $reader->run();
   }
 
-  protected function bind(IWriterManager $writerManager, IDataManager $dataManager, IReader $reader)
+  protected function bind(IActionManager $writerManager, IDataManager $dataManager, IReader $reader)
   {
     $readerCallable = new CallableClass();
     $readerCallable->setCallable(
       function (Bundle $bundle) use ($dataManager, $writerManager) {
         $actions = $dataManager->createWriterActions($bundle);
-        $writerManager->executeWriterActions($actions);
+        $writerManager->executeActions($actions);
       }
     );
 

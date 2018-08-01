@@ -11,10 +11,10 @@ namespace argilla\ext\parameterExchange\data;
 use argilla\catalog\dto\Parameter;
 use argilla\catalog\dto\ParameterName;
 use argilla\ext\catalogExchange\data\IHandler;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\actionScope\ActionScope;
 use argilla\ext\parameterExchange\dto\JsonDto;
-use argilla\ext\parameterExchange\writer\ParameterWriter;
+use argilla\ext\parameterExchange\writer\ParameterWriterAction;
 use argilla\ext\reader\Bundle;
 
 class ParameterHandler implements IHandler
@@ -32,7 +32,7 @@ class ParameterHandler implements IHandler
   /**
    * @param Bundle $bundle
    *
-   * @return IWriteAction[]
+   * @return IActionScope[]
    * @throws \argilla\ext\parameterExchange\exception\ChangeParameterNameTypeException
    */
   public function handleBundle(Bundle $bundle)
@@ -53,7 +53,7 @@ class ParameterHandler implements IHandler
 
     $actions = array_merge($this->createWriterActionsParameterNameAndValue($factory->getUsedParameterNameList()), $actions);
 
-    return array_filter($actions, function (IWriteAction $action) {
+    return array_filter($actions, function (IActionScope $action) {
       return !$action->isEmpty();
     });
   }
@@ -77,7 +77,7 @@ class ParameterHandler implements IHandler
   /**
    * @param Parameter[] $parameterNameList
    *
-   * @return IWriteAction[]
+   * @return IActionScope[]
    */
   private function createWriterActionsParameterNameAndValue(array $parameterNameList)
   {
@@ -104,7 +104,7 @@ class ParameterHandler implements IHandler
       }
     }
 
-    $parameterWriter = new WriterAction(WriterAction::TYPE_INSERT, ParameterWriter::class);
+    $parameterWriter = new ActionScope(ActionScope::TYPE_INSERT, ParameterWriterAction::class);
     foreach($newParameterNameList as $newParamName)
     {
       $parameterWriter->addItem($newParamName);
@@ -112,7 +112,7 @@ class ParameterHandler implements IHandler
 
     $actions[] = $parameterWriter;
 
-    $parameterWriter = new WriterAction(WriterAction::TYPE_INSERT, ParameterWriter::class);
+    $parameterWriter = new ActionScope(ActionScope::TYPE_INSERT, ParameterWriterAction::class);
     foreach($newParameterVariantList as $newVariant)
     {
       $parameterWriter->addItem($newVariant);

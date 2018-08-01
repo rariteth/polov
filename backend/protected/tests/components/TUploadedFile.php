@@ -9,7 +9,7 @@ class TUploadedFile
     'name' => 'img.jpg',
     'tmp_name' => '/var/tmp/tmpimg.jpg',
     'type' => 'image/jpg',
-    'size' => 100,
+    'Resize' => 100,
     'error' => 0
   );
 
@@ -23,7 +23,7 @@ class TUploadedFile
         self::$testFile['name'],
         self::$testFile['tmp_name'],
         self::$testFile['type'],
-        self::$testFile['size'],
+        self::$testFile['Resize'],
         self::$testFile['error']
       )
     );
@@ -52,7 +52,7 @@ class TUploadedFile
       self::$testFile['type'] = $type;
 
     if( $size )
-      self::$testFile['size'] = $size;
+      self::$testFile['Resize'] = $size;
 
     if( $error )
       self::$testFile['error'] = $error;

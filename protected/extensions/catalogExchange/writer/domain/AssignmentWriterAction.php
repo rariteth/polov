@@ -9,11 +9,11 @@ namespace argilla\ext\catalogExchange\writer\domain;
 
 use argilla\ext\catalogExchange\data\domain\ProductIdManager;
 use argilla\ext\catalogExchange\repository\AssignmentRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 use argilla\ext\reader\Bundle;
 
-class AssignmentWriter implements IWriter
+class AssignmentWriterAction implements IWriterAction
 {
   /**
    * @var AssignmentRepository
@@ -25,11 +25,11 @@ class AssignmentWriter implements IWriter
     $this->assignmentRepository = new AssignmentRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
   }
 
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     /**
      * @var Bundle $item
@@ -51,7 +51,7 @@ class AssignmentWriter implements IWriter
     $this->assignmentRepository->replacePart($partData);
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
   }
 

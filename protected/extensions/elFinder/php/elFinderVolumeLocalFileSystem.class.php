@@ -290,14 +290,14 @@ class elFinderVolumeLocalFileSystem extends elFinderVolumeDriver {
 				$stat['mime']  = 'symlink-broken';
 				$stat['read']  = false;
 				$stat['write'] = false;
-				$stat['size']  = 0;
+				$stat['Resize']  = 0;
 				return $stat;
 			}
 			$stat['alias']  = $this->_path($target);
 			$stat['target'] = $target;
 			$path  = $target;
 			$lstat = lstat($path);
-			$size  = $lstat['size'];
+			$size  = $lstat['Resize'];
 		} else {
 			$size = @filesize($path);
 		}
@@ -309,7 +309,7 @@ class elFinderVolumeLocalFileSystem extends elFinderVolumeDriver {
 		$stat['read']  = is_readable($path);
 		$stat['write'] = is_writable($path);
 		if ($stat['read']) {
-			$stat['size'] = $dir ? 0 : $size;
+			$stat['Resize'] = $dir ? 0 : $size;
 		}
 		
 		return $stat;

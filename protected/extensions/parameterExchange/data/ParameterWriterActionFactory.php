@@ -10,11 +10,11 @@ namespace argilla\ext\parameterExchange\data;
 
 use argilla\catalog\dto\ParameterName;
 use argilla\catalog\dto\Parameter;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\action\WriterAction;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\actionScope\ActionScope;
 use argilla\ext\parameterExchange\dto\JsonDto;
 use argilla\ext\parameterExchange\exception\ChangeParameterNameTypeException;
-use argilla\ext\parameterExchange\writer\ParameterWriter;
+use argilla\ext\parameterExchange\writer\ParameterWriterAction;
 
 class ParameterWriterActionFactory
 {
@@ -36,7 +36,7 @@ class ParameterWriterActionFactory
   /**
    * @param JsonDto $item
    *
-   * @return IWriteAction[]
+   * @return IActionScope[]
    * @throws ChangeParameterNameTypeException
    */
   public function createParameterWriterActions($item)
@@ -96,7 +96,7 @@ class ParameterWriterActionFactory
    * @param Parameter[] $currentParameters
    * @param Parameter[] $newParameters
    *
-   * @return IWriteAction[]
+   * @return IActionScope[]
    */
   private function createActions($currentParameters, $newParameters)
   {
@@ -118,11 +118,11 @@ class ParameterWriterActionFactory
   /**
    * @param Parameter[] $parameters
    *
-   * @return IWriteAction
+   * @return IActionScope
    */
   private function createInsertWriterAction($parameters)
   {
-    $writerAction = new WriterAction(WriterAction::TYPE_INSERT, ParameterWriter::class);
+    $writerAction = new ActionScope(ActionScope::TYPE_INSERT, ParameterWriterAction::class);
     foreach($parameters as $parameter)
     {
       $writerAction->addItem($parameter);
@@ -140,11 +140,11 @@ class ParameterWriterActionFactory
   /**
    * @param Parameter[] $parameters
    *
-   * @return IWriteAction
+   * @return IActionScope
    */
   private function createDeleteWriterAction($parameters)
   {
-    $writerAction = new WriterAction(WriterAction::TYPE_DELETE, ParameterWriter::class);
+    $writerAction = new ActionScope(ActionScope::TYPE_DELETE, ParameterWriterAction::class);
     foreach($parameters as $parameter)
     {
       $writerAction->addItem($parameter);

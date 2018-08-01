@@ -19,10 +19,10 @@ use argilla\ext\catalogExchange\data\UrlMap;
 use argilla\ext\catalogExchange\repository\CurrencyRepository;
 use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
 use argilla\ext\catalogExchange\repository\ProductRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\action\WriterAction;
-use argilla\ext\catalogExchange\writer\domain\ProductWriter;
-use argilla\ext\catalogExchange\writer\domain\ProductDictionaryWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\actionScope\ActionScope;
+use argilla\ext\catalogExchange\writer\domain\ProductWriterAction;
+use argilla\ext\catalogExchange\writer\domain\ProductDictionaryWriterAction;
 use argilla\ext\reader\Bundle;
 
 class ProductHandler implements IHandler
@@ -73,7 +73,7 @@ class ProductHandler implements IHandler
   /**
    * @param $products
    *
-   * @return IWriteAction[]
+   * @return IActionScope[]
    */
   private function createWriterActions($products)
   {
@@ -86,7 +86,7 @@ class ProductHandler implements IHandler
     $actions[] = $this->createUpdateAction($currentProducts, $products);
     $actions[] = $this->createInsertAction($currentProducts, $products);
 
-    return array_filter($actions, function (IWriteAction $action) {
+    return array_filter($actions, function (IActionScope $action) {
       return !$action->isEmpty();
     });
   }
@@ -95,11 +95,11 @@ class ProductHandler implements IHandler
    * @param Product[] $currentProducts
    * @param Product[] $newProducts
    *
-   * @return IWriteAction
+   * @return IActionScope
    */
   protected function createUpdateAction($currentProducts, $newProducts)
   {
-    $updateAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::class);
+    $updateAction = new ActionScope(ActionScope::TYPE_UPDATE, ProductWriterAction::class);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};
@@ -119,7 +119,7 @@ class ProductHandler implements IHandler
 
   protected function createInsertAction($currentProducts, $newProducts)
   {
-    $insertAction = new WriterAction(WriterAction::TYPE_UPDATE, ProductWriter::class);
+    $insertAction = new ActionScope(ActionScope::TYPE_UPDATE, ProductWriterAction::class);
     foreach($newProducts as $product)
     {
       $index = $product->{$this->indexField};
@@ -138,7 +138,7 @@ class ProductHandler implements IHandler
 
     foreach($this->productDataStorage->getNewData() as $dataType => $newDatum)
     {
-      $insertAction = new WriterAction(WriterAction::TYPE_INSERT, ProductDictionaryWriter::class);
+      $insertAction = new ActionScope(ActionScope::TYPE_INSERT, ProductDictionaryWriterAction::class);
       foreach($newDatum as $item)
       {
         $insertAction->addItem($item);

@@ -10,11 +10,11 @@ namespace  argilla\ext\parameterExchange\writer;
 use argilla\catalog\dto\Parameter;
 use argilla\catalog\dto\ParameterName;
 use argilla\catalog\dto\ParameterVariant;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\IWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\IWriterAction;
 use argilla\ext\parameterExchange\repository\ProductParameterRepository;
 
-class ParameterWriter implements IWriter
+class ParameterWriterAction implements IWriterAction
 {
   /**
    * @var ProductParameterRepository
@@ -26,16 +26,16 @@ class ParameterWriter implements IWriter
     $this->repository = new ProductParameterRepository();
   }
 
-  public function update(IWriteAction $action)
+  public function update(IActionScope $action)
   {
   }
 
   /**
-   * @param IWriteAction $action
+   * @param IActionScope $action
    *
    * @throws \CDbException
    */
-  public function insert(IWriteAction $action)
+  public function insert(IActionScope $action)
   {
     $items = $action->getItems();
     $item = reset($items);
@@ -56,7 +56,7 @@ class ParameterWriter implements IWriter
     }
   }
 
-  public function delete(IWriteAction $action)
+  public function delete(IActionScope $action)
   {
     $items = $action->getItems();
     $item = reset($items);

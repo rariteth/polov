@@ -8,8 +8,8 @@
 namespace argilla\ext\parameterExchange;
 
 use argilla\ext\catalogExchange\data\IDataManager;
-use argilla\ext\catalogExchange\writer\IWriterManager;
-use argilla\ext\catalogExchange\writer\WriterManager;
+use argilla\ext\catalogExchange\writer\IActionManager;
+use argilla\ext\catalogExchange\writer\ActionManager;
 use argilla\ext\parameterExchange\data\ParameterHandler;
 use argilla\ext\parameterExchange\dto\JsonDto;
 use argilla\ext\reader\Bundle;
@@ -46,14 +46,14 @@ class ParameterImport
     $dataManager = new \argilla\ext\catalogExchange\data\DataManager();
     $dataManager->addHandler(new ParameterHandler());
 
-    $writerManger = new WriterManager();
+    $writerManger = new ActionManager();
 
     $this->bind($writerManger, $reader, $dataManager);
 
     $reader->run();
   }
 
-  private function bind(IWriterManager $writerManager, IReader $reader, IDataManager $dataManager)
+  private function bind(IActionManager $writerManager, IReader $reader, IDataManager $dataManager)
   {
     $callable = new CallableClass();
     $callable->setCallable(function(Bundle $bundle) use ($dataManager, $writerManager) {
@@ -61,7 +61,7 @@ class ParameterImport
       $this->replaceRealProductIdByArticul($bundle);
 
       $writerActions = $dataManager->createWriterActions($bundle);
-      $writerManager->executeWriterActions($writerActions);
+      $writerManager->executeActions($writerActions);
     });
     $reader->setOnReadCallback($callable);
   }

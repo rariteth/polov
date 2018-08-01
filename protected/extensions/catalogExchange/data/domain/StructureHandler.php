@@ -11,11 +11,11 @@ namespace argilla\ext\catalogExchange\data\domain;
 use argilla\ext\catalogExchange\data\DataValidator;
 use argilla\ext\catalogExchange\data\IHandler;
 use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\catalogExchange\writer\action\IWriteAction;
-use argilla\ext\catalogExchange\writer\action\WriterAction;
-use argilla\ext\catalogExchange\writer\domain\AssignmentWriter;
-use argilla\ext\catalogExchange\writer\domain\StructureTreeWriter;
-use argilla\ext\catalogExchange\writer\domain\StructureWriter;
+use argilla\ext\catalogExchange\writer\actionScope\IActionScope;
+use argilla\ext\catalogExchange\writer\actionScope\ActionScope;
+use argilla\ext\catalogExchange\writer\domain\AssignmentWriterAction;
+use argilla\ext\catalogExchange\writer\domain\StructureTreeWriterAction;
+use argilla\ext\catalogExchange\writer\domain\StructureWriterAction;
 use argilla\ext\reader\Bundle;
 
 class StructureHandler implements IHandler
@@ -42,7 +42,7 @@ class StructureHandler implements IHandler
 
     $actions = [];
 
-    $insertAssignmentAction = new WriterAction(WriterAction::TYPE_INSERT, AssignmentWriter::class);
+    $insertAssignmentAction = new ActionScope(ActionScope::TYPE_INSERT, AssignmentWriterAction::class);
     foreach($items as $item)
     {
       $structure = $this->createStructure($item);
@@ -61,10 +61,10 @@ class StructureHandler implements IHandler
 
   private function sortActions(&$actions)
   {
-    uasort($actions, function (IWriteAction $a, IWriteAction $b) {
-      if( $a->getWriterClass() == StructureWriter::class && $b->getWriterClass() == StructureTreeWriter::class )
+    uasort($actions, function (IActionScope $a, IActionScope $b) {
+      if( $a->getActionClass() == StructureWriterAction::class && $b->getActionClass() == StructureTreeWriterAction::class )
         return -1;
-      else if( $b->getWriterClass() == StructureWriter::class && $a->getWriterClass() == StructureTreeWriter::class )
+      else if( $b->getActionClass() == StructureWriterAction::class && $a->getActionClass() == StructureTreeWriterAction::class )
         return 1;
 
       return 0;
@@ -74,7 +74,7 @@ class StructureHandler implements IHandler
   private function setStructureWriterActions(&$actions, $structure)
   {
     $onlyNewStructure = $this->storage->getNewStructure($structure);
-    $insertStructureAction = new WriterAction(WriterAction::TYPE_INSERT, StructureWriter::class);
+    $insertStructureAction = new ActionScope(ActionScope::TYPE_INSERT, StructureWriterAction::class);
     foreach($onlyNewStructure as $element)
     {
       $insertStructureAction->addItem($element);
@@ -88,7 +88,7 @@ class StructureHandler implements IHandler
   {
     $newTree = $this->storage->getNewStructureTree($structure);
 
-    $insertTreeAction = new WriterAction(WriterAction::TYPE_INSERT, StructureTreeWriter::class);
+    $insertTreeAction = new ActionScope(ActionScope::TYPE_INSERT, StructureTreeWriterAction::class);
     foreach($newTree as $element)
     {
       $insertTreeAction->addItem($element);

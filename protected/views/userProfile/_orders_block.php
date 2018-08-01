@@ -1,9 +1,21 @@
 <?php
 /**
- * @var Order $data
+ * @var OrderHistory $data
  */
 ?>
 
+<tr>
+  <td data-caption="Статус заказа"><?php echo $data->status->name ?></td>
+  <td><a class="order-history-table--number" href="<?php echo $data->historyUrl ?>">№<?php echo $data->id ?></a></td>
+  <td data-caption="Дата"><?php echo date("d.m.Y", strtotime($data->date_create))?></td>
+  <td data-caption="ФИО клиента"><?php echo $data->name ?></td>
+  <td data-caption="Сумма" class="nowrap"><?php echo PriceHelper::price($data->sum, ' <span class="currency">₽</span>');?> </td>
+  <td data-caption="Статус оплаты"><div style="color:red">ИНФЫ НЕТ</div></td>
+  <td data-caption="Менеджер по заказу"><div style="color:red">ИНФЫ НЕТ</div></td>
+</tr>
+
+
+<?php /*
 <tr class="spacer"><td colspan="4"></td></tr>
 <tr class="order--separator"><td colspan="4"></td></tr>
 <tr class="spacer"><td colspan="4"></td></tr>
@@ -57,11 +69,9 @@
           <td class="basket-product--sum">
             <div class="relative">
               <?php echo PriceHelper::price($product->sum, '')?>
-              <?php /*
               <div class="basket-product--bonuses">
                 +660 бонусов <a href="#bonuses--hint" data-ajax-url="popup/_bonuses" class="product-card--hint js-ajax-overlay"></a>
               </div>
-              */?>
             </div>
           </td>
         </tr>
@@ -69,3 +79,4 @@
     </table>
   </td>
 </tr>
+*/?>

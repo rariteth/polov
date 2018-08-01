@@ -13,7 +13,6 @@ class XmlCommand extends CConsoleCommand
    */
   public function actionSitemap()
   {
-
     Yii::import('frontend.components.ar.*');
     Yii::import('frontend.components.url.*');
     Yii::import('frontend.components.redirect.*');
@@ -53,10 +52,14 @@ class XmlCommand extends CConsoleCommand
     Yii::import('frontend.share.components.dao.*');
     Yii::import('frontend.commands.components.*');
 
+    $xmlPath = __DIR__ . '/../../f/xml/yandex.xml';
+    if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
+      CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
+
     /** @var \argilla\catalog\yml\YandexXmlProvider $provider */
     $provider = Yii::createComponent([
       'class' => \argilla\catalog\yml\YandexXmlProvider::class,
-      'fileName' => __DIR__ . '/../../f/xml/yandex.xml',
+      'fileName' => $xmlPath,
       'force' => true,
       'builder' => function (\argilla\catalog\yml\YandexXmlProvider $provider) {
         $db = Yii::app()->db;

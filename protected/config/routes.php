@@ -61,9 +61,10 @@ return array(
 
   // userProfile
   //'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),
-  //'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
+  'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   //'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
-  //'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
+  'userProfileHistoryOne' => array('userProfile/historyOne', 'pattern' => 'user/orders/history/<id:\d+>', 'shouldRemember' => false),
+  'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
   //'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   //'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
   //'userUnsubscribe' => array('userProfile/unsubscribe', 'pattern' => 'user/unsubscribe/<hash:(.*)>'),

@@ -39,6 +39,11 @@ class UserProfileController extends FController
 
   public function actionData()
   {
+    if (!Yii::app()->request->isAjaxRequest)
+    {
+      throw new Http404Exception();
+    }
+
     $this->breadcrumbs = array(
       'Личный кабинет',
       'Личные данные',
@@ -64,15 +69,19 @@ class UserProfileController extends FController
     // $userForm['profile']->elements['birthday']->form = $userForm['profile'];
     $userForm->ajaxValidation();
 
-    if( Yii::app()->request->isAjaxRequest && $userForm->save() )
+    if( /*Yii::app()->request->isAjaxRequest &&*/ $userForm->save() )
     {
       $userForm->responseSuccess(Yii::app()->controller->textBlockRegister(
         'Успешное изменение пользовательских данных',
         'Изменения сохранены'
       ));
     }
+    else
+    {
+      $userForm->responseErrors();
+    }
 
-    $this->render('data', array('form' => $userForm));
+    //$this->render('data', array('form' => $userForm));
   }
 
   public function actionChangePassword()
@@ -107,24 +116,52 @@ class UserProfileController extends FController
     );
 
     $orderDataProvider = new FActiveDataProvider('OrderHistory');
-    $orderDataProvider->attachEventHandler('onAfterFetchData', function (CEvent $event) use (&$scoreList)
+
+    if( empty(Yii::app()->user->data->login) )
     {
-      /**
-       * @var FActiveDataProvider $dataProvider
-       */
-      $dataProvider = $event->sender;
-      $scoreApi = new \argilla\modules\score\components\ScoreApi();
-      $scoreApi->setUserId(Yii::app()->user->getId());
-      $scoreList = $scoreApi->getScoreList($dataProvider->getKeys());
-
-      foreach($dataProvider->getData() as $item)
+      Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;
+      if( !empty(Yii::app()->user->data->socials) )
       {
-        if( $score = Arr::get($scoreList, $item->id) )
-          $item->scoreSpent = $score * -1;
-      }
-    });
+        if( empty(Yii::app()->user->data->email) )
+          Yii::app()->user->data->email = Yii::app()->user->getEmail();
 
-    $this->render('history_orders', array('orderDataProvider' => $orderDataProvider, 'scoreList' => $scoreList));
+        if( empty(Yii::app()->user->profile->name) )
+          Yii::app()->user->profile->name = Yii::app()->user->getName();
+      }
+    }
+    else
+      Yii::app()->user->data->scenario = User::SCENARIO_CHANGE_EMAIL;
+
+    $userForm = new FForm('UserData', Yii::app()->user->data);
+    $userForm['profile']->model = Yii::app()->user->profile;
+    $userForm->action = ['userProfile/data'];
+
+    $data = array(
+      'orderDataProvider' => $orderDataProvider,
+      'userForm' => $userForm,
+    );
+
+    $this->render('history_orders', $data);
+  }
+
+  public function actionHistoryOne($id)
+  {
+    $model = OrderHistory::model()->findByPk($id);
+    if (!$model)
+      throw new Http404Exception();
+
+    $this->breadcrumbs = array(
+      'Личный кабинет',
+      'История заказов' => ['userProfile/historyOrders'],
+      'Заказ №' . $model->id,
+    );
+
+    $data = array(
+      'model' => $model,
+      'count' => OrderHistory::model()->count(),
+    );
+
+    $this->render('history_one', $data);
   }
 
   public function actionSocial()

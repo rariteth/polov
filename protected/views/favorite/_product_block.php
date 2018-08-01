@@ -12,10 +12,7 @@
         <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader())?>" />
       <?php } ?>
     </a>
-    <?php
-    // Здесь выводится не <button>, а <a> - надо поменять вёрстку!!!
-    //echo $this->favorite->ui->buttonRemove($data, '', ['class' => 'product--remove']);?>
-    <button class="product--remove"></button>
+    <?php echo $this->favorite->ui->buttonRemove($data, '', ['class' => 'product--remove']);?>
   </div>
   <div class="product--controls">
     <label class="product--check js-checkbox">

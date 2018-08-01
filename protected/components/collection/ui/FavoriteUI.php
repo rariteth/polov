@@ -76,6 +76,21 @@ class FavoriteUI extends CollectionUI
     return CHtml::checkBox('check', $value, $htmlOptions);
   }
 
+  public function buttonRemove($data, $text = '', $htmlOptions = array(), $confirm = true)
+  {
+    $preparedData = $this->prepareInputData($data);
+
+    $this->appendHtmlOption($htmlOptions, $this->classRemove);
+
+    if( $confirm !== false)
+      $htmlOptions['data-confirm'] = ($confirm === true ? 'true' : \CJavaScript::quote($confirm));
+
+    $htmlOptions['name'] = 'remove';
+
+    return CHtml::tag('button', \CMap::mergeArray($preparedData, $htmlOptions), '');
+    //return CHtml::button($text, \CMap::mergeArray($preparedData, $htmlOptions));
+  }
+
   protected function registerScriptButtonMergeWithBasket()
   {
     $url = Yii::app()->controller->createUrl('favorite/mergeWithBasket');

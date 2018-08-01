@@ -77,6 +77,7 @@
                 </div>
               <?php } ?>
               <div class="product-card--price">
+
                 <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
                 <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
                   <div class="product-card--discount">
@@ -117,7 +118,10 @@
           <div class="product-card--row product-card--row_buy-block">
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div class="product-card--buttons-group">
+
                 <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+                <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE) ?>
+
                 <div class="text-center">
                   <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', ['class' => 'product-card--fast-order-link'], [
                       'name' => $model->getName(),
@@ -127,7 +131,7 @@
                 </div>
               </div>
             <?php } else {?>
-              <?php //OboimaHelper::requestOrderButton($model)?>
+              <?php #OboimaHelper::requestOrderButton($model)?>
             <?php }?>
 
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>

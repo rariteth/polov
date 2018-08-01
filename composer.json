@@ -38,6 +38,7 @@
             "argilla\\ext\\reader\\":  "protected/extensions/reader/",
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
             "argilla\\core\\":  "protected/components/core",
+            "argilla\\ext\\oboimaOrder\\":  "protected/extensions/oboimaOrder/src"
             "argilla\\sitemap\\": "protected/extensions/sitemap/"
         }
     },

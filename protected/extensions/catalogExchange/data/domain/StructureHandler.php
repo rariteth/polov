@@ -120,7 +120,7 @@ class StructureHandler implements IHandler
       'partition' => !empty($item[1]) ? $this->validator->clear($item[1]) : 'Обои'
     ]);
 
-    $structure['collection']->sync_id = $item[0];
+    $structure['collection']->syncId = $item[0];
     foreach($structure as $element)
     {
       $element->visible = 1;

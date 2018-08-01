@@ -23,9 +23,12 @@ use argilla\ext\reader\ReaderWithBuffer;
 
 class CatalogImport
 {
+  /**
+   * @throws \Exception
+   */
   public function run()
   {
-    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/artikul.csv');
+    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_products/artikul.csv');
     //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/simple.csv');
     //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/import/category.csv');
   }

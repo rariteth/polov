@@ -21,6 +21,7 @@
  * @property integer $warranty
  * @property integer $visible
  * @property integer $is_export_yandex
+ * @property integer Sshow_cheaper
  *
  * @property integer $position
  */
@@ -36,7 +37,7 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, is_export_yandex', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, is_export_yandex, show_cheaper', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
       array('notice, content, brag', 'safe'),
@@ -63,6 +64,7 @@ class BProductCategory extends BProductStructure
       'popular' => 'Выводить в популярных',
       'brag' => 'Преимущества',
       'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
+      'show_cheaper' => 'Показать форму "Купить дешевле"',
     ));
   }
 }

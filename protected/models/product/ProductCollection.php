@@ -16,7 +16,8 @@
  * @property string  $notice
  * @property integer $visible
  * @property string $delivery_time
- * 
+ * @property string $warehouse_use
+ *
  * @property ProductType $type
  */
 class ProductCollection extends FActiveRecord
@@ -24,7 +25,7 @@ class ProductCollection extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'useDefaultImage' => true,),
     );
   }
 

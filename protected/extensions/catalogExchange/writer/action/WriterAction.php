@@ -8,6 +8,7 @@
 
 namespace argilla\ext\catalogExchange\writer\action;
 
+use argilla\ext\catalogExchange\writer\IWriter;
 use argilla\ext\reader\Bundle;
 
 class WriterAction implements IWriteAction
@@ -23,10 +24,23 @@ class WriterAction implements IWriteAction
    */
   private $bundle;
 
+  /**
+   * WriterAction constructor.
+   *
+   * @param $actionType
+   * @param $writerClass
+   *
+   * @throws \Exception
+   */
   public function __construct($actionType, $writerClass)
   {
-    $this->bundle =  new Bundle();
+    $this->bundle = new Bundle();
     $this->bundle->setPropertyValue('actionType', $actionType);
+
+    $writer = new $writerClass;
+    if( !($writer instanceof IWriter) )
+      throw new \Exception('Класс '.$writerClass.' должен реализовывать интерфейс IWriter');
+
     $this->bundle->setPropertyValue('writerClass', $writerClass);
   }
 

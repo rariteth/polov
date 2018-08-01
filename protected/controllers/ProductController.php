@@ -7,6 +7,7 @@
  * @package frontend.controllers
  */
 Yii::import('frontend.models.product.components.HeaderManager');
+Yii::import('frontend.models.product.components.CollectionsService');
 /**
  * Class ProductController
  *
@@ -33,8 +34,8 @@ class ProductController extends FController
       ),
       'paginationBehavior' => array(
         'class' => 'PaginationBehavior',
-        'pageSizeRange' => [21, 33, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
-        'defaultIndex' => 1
+        'pageSizeRange' => [50, 75, 100, /*PaginationBehavior::IAS => ['label' => 'Все', 'size' => 45]*/],
+        'defaultIndex' => 0,
       ),
       'tableListToggleBehavior' => array('class' => 'TableListToggleBehavior'),
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
@@ -218,6 +219,24 @@ class ProductController extends FController
     $this->renderPage([$model], $criteria, [], $filter);
   }
 
+  public function actionCollections()
+  {
+    if (!CollectionsService::getInstance()->checkFilter())
+    {
+      throw new CHttpException(404, 'Страница не найдена');
+    }
+
+    $this->breadcrumbs = [
+      'Все коллекции обоев',
+    ];
+
+    $data = array(
+      'service' => CollectionsService::getInstance(),
+    );
+
+    $this->render('collections', $data);
+  }
+
   /**
    * @param $url
    *
@@ -257,6 +276,11 @@ class ProductController extends FController
       //'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'visitedDataProvider' => new FArrayDataProvider([]),
     );
+
+    $this->buyCheaperRequestForm->elements->add('articul', [
+      'type' => 'hidden',
+      'value' => $productModel->getHeader(),
+    ]);
 
     if (!Yii::app()->request->isAjaxRequest )
     {
@@ -395,6 +419,40 @@ class ProductController extends FController
     else
     {
       $this->render('content', $data);
+    }
+  }
+
+  public function actionRequestPromoCode()
+  {
+    $this->promoCodeRequestForm->ajaxValidation();
+
+    if( $this->promoCodeRequestForm->save() )
+    {
+      $this->promoCodeRequestForm->sendNotificationBackend();
+
+      $formMessage = $this->textBlockRegister(
+        'Заказать промокод - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
+      );
+      $this->promoCodeRequestForm->responseSuccess($formMessage);
+    }
+  }
+
+  public function actionRequestBuyCheaper()
+  {
+    $this->buyCheaperRequestForm->ajaxValidation();
+
+    if( $this->buyCheaperRequestForm->save() )
+    {
+      $this->buyCheaperRequestForm->sendNotificationBackend();
+
+      $formMessage = $this->textBlockRegister(
+        'Нашли дешевле - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
+      );
+      $this->buyCheaperRequestForm->responseSuccess($formMessage);
     }
   }
 }

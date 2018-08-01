@@ -68,6 +68,12 @@ class DaoAssignment extends AbstractDao
     return $this->insertData($table, $data);
   }
 
+  public function updateStructureElement($table, $data, $attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    return $this->updateData($table, $data, $criteria);
+  }
+
   /**
    * @param $attributes
    * @param bool $useCache

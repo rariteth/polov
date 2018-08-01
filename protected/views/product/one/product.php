@@ -139,15 +139,19 @@
               </div>
             <?php }?>
 
+            <?php if ($model->size()->exists()) {?>
             <div class="product-card--buttons-group">
               <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
             </div>
+            <?php } ?>
           </div>
 
+          <?php if ($model->category->show_cheaper) {?>
           <div class="product-card--found-cheaper">
             Нашли дешевле? Снизим цену!
             <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
+          <?php } ?>
 
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>
@@ -180,9 +184,7 @@
               <div class="product-card--collection-name">
                 <a href="<?php echo $model->collection->getUrl();?>"><?php echo $model->collection->name;?></a>
               </div>
-              <?php /*
-              <div class="product-card--collection-amount">27 артикулов</div>
-              */?>
+              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', CollectionsService::getInstance()->getProductsCount($model->collection->id)) ?></div>
             </div>
           <?php }?>
         </div>
@@ -193,7 +195,7 @@
   </div>
 </div>
 
-<?php if( $pictureParameter = $model->getParameterById(OboimaHelper::PICTURE_PARAM_ID) ) {?>
+<?php if( $pictureParameter = $model->getParameterByKey(OboimaHelper::PICTURE_PARAM_KEY) ) {?>
 
   <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
     <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
@@ -264,4 +266,4 @@
   </div>
 </section>
 
-<?php $this->renderPartial('one/_calculator', $_data_);?>
+<?php if ($model->size()->exists()) $this->renderPartial('one/_calculator', $_data_);?>

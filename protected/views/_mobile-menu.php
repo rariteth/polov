@@ -83,7 +83,7 @@
   <?php */ ?>
 
   <ul class="info-menu">
-    <li><a href="<?php echo $this->createUrl('info/index', ['url' => 'payment_and_delivery'])?>">Доставка и оплата</a></li>
+    <li><a href="<?php echo $this->createUrl('info/index', ['url' => 'delivery'])?>">Доставка и оплата</a></li>
     <li class="has-dropdown">
       <a>Покупателям</a>
       <ul class="dropdown">

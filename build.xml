@@ -55,11 +55,13 @@
       </fileset>
     </delete>
     <echo message="Cleaning runtime cache directories"/>
-    <delete includeemptydirs="false">
-      <fileset dir="protected/runtime/cache/">
-        <include name="**"/>
-      </fileset>
-    </delete>
+    <exec command="protected/yiic cache clear"/>
+
+    <!--    <delete includeemptydirs="false">
+          <fileset dir="protected/runtime/cache/">
+            <include name="**"/>
+          </fileset>
+        </delete>-->
   </target>
 
   <target name="clearLogs" description="Clean Jenkins' logs and runtime directory">

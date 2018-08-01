@@ -80,6 +80,8 @@ return array(
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
 
   //'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
+  'promoCodeRequest' => array('product/requestPromoCode', 'pattern' => 'request_code'),
+  'buyCheaperRequest' => array('product/requestBuyCheaper', 'pattern' => 'request_buy_cheaper'),
 
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
@@ -123,6 +125,7 @@ return array(
   //'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => 'catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('type' => 'ProductType', 'year' => 'ProductYear')),
   //'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:[\w\-]+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   //'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
+  'productCollections' => array('product/collections', 'pattern' => 'collections/'),
   'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 

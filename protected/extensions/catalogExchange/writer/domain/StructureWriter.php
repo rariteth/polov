@@ -22,6 +22,7 @@ class StructureWriter implements IWriter
 
   public function update(IWriteAction $action)
   {
+    $this->structureRepository->updatePart($action->getItems());
   }
 
   public function insert(IWriteAction $action)

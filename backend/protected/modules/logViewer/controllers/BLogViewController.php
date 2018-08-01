@@ -31,11 +31,11 @@ class BLogViewController extends BController
       'file' => 'price_and_remainder_import.log',
       'limit' => 300
     ],
-/*    [
-      'name' => 'Прогрев кэша',
-      'path' => 'protected/runtime',
-      'file' => 'heat_up_cache.log',
-    ],*/
+    /*    [
+          'name' => 'Прогрев кэша',
+          'path' => 'protected/runtime',
+          'file' => 'heat_up_cache.log',
+        ],*/
     [
       'name' => 'Индексатор фильтра',
       'path' => 'protected/runtime',
@@ -51,11 +51,17 @@ class BLogViewController extends BController
       'path' => 'protected/runtime',
       'file' => 'sbrf.log',
     ],
-/*    [
-      'name' => 'Авторегистрация',
+    [
+      'name' => 'Обмен заказами',
       'path' => 'protected/runtime',
-      'file' => 'autoregistration.log',
-    ],*/
+      'file' => 'export_orders.log',
+    ]
+
+    /*    [
+          'name' => 'Авторегистрация',
+          'path' => 'protected/runtime',
+          'file' => 'autoregistration.log',
+        ],*/
   ];
 
   public function actionIndex($index = 0)
@@ -106,6 +112,7 @@ class BLogViewController extends BController
   protected function createLogger($index)
   {
     $settings = Arr::get($this->settings, $index);
+
     return new BLogViewer($settings);
   }
 }

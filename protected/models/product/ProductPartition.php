@@ -19,6 +19,8 @@
  */
 class ProductPartition extends FActiveRecord
 {
+  const OBOI_ID = 1;
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);

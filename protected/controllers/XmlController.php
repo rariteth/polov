@@ -48,6 +48,38 @@ class XmlController extends CController
     echo $provider->render();
   }
 
+  public function actionSitemap()
+  {
+
+    Yii::import('frontend.components.url.*');
+
+    /** @var FUrlManager $urlManager */
+    $urlManager = Yii::createComponent([
+      'class' => 'FUrlManager',
+      'urlFormat' => 'path',
+      'useStrictParsing' => true,
+      'showScriptName' => false,
+      'baseUrl' => 'http://oboima.ru/',
+    ]);
+    $urlManager->init();
+
+
+
+    $sitemap = dirname(__DIR__) . '/../f/sitemap/sitemap.xml';
+    $index = dirname(__DIR__) . '/../f/sitemap/sitemap-index.xml';
+
+    if(!file_exists(pathinfo($sitemap, PATHINFO_DIRNAME)))
+    {
+      CFileHelper::createDirectory(pathinfo($sitemap, PATHINFO_DIRNAME), 0766, true);
+    }
+
+    $builder = new \argilla\sitemap\Builder($urlManager, $sitemap, $index);
+    $builder->exec();
+
+
+
+  }
+
   public function actionGoogle()
   {
     echo __METHOD__;

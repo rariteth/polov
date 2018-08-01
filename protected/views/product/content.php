@@ -13,13 +13,13 @@
     <?php $this->renderPartial('/_breadcrumbs');?>
   </div>
 
+  <?php if (isset($model->brag) && !empty($model->brag)) { ?>
   <div class="attention-block">
     <div class="attention-block--content">
-      <?php if (isset($model->brag) && !empty($model->brag)) { echo $model->brag; } else {?>
-        Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
-      <?php } ?>
+      <?php echo $model->brag; ?>
     </div>
   </div>
+  <?php } ?>
 
   <div class="catalogue-page--caption">
     <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Обои Architector Balmoral')?></h1>

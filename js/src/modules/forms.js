@@ -1,4 +1,5 @@
 import { $DOCUMENT } from './globals';
+import { $BODY } from './globals';
 
 // Selectric
 // ---------
@@ -14,30 +15,32 @@ $DOCUMENT.on('initSelectric yiiListViewUpdated', () => {
 // Checkboxes
 // ----------
 
-$('.js-checkbox input').on('change initCheckboxes', function() {
-  const $inp = $(this);
-  const $label = $inp.closest('.js-checkbox');
+$BODY.on('change initCheckboxes', '.js-checkbox input', function(event) {
+  var $inp = $(event.target);
+  var $label = $inp.closest('.js-checkbox');
 
   if ($inp.prop('checked')) {
     $label.addClass('is-checked');
   } else {
     $label.removeClass('is-checked');
   }
-}).trigger('initCheckboxes');
+});
+$('.js-checkbox input').trigger('initCheckboxes');
 
 
 // Radio buttons
 // -------------
 
-$('.js-radio input').on('change initRadio', function() {
-  const $inp = $(this);
+$BODY.on('change initRadio', '.js-radio input', function(event) {
+  const $inp = $(event.target);
   const $group = $('[name="' + $inp.attr('name') + '"]');
   const $labels = $group.closest('.js-radio');
   const $selected_item = $labels.find('input').filter(':checked').closest('.js-radio');
 
   $labels.removeClass('is-checked');
   $selected_item.addClass('is-checked');
-}).trigger('initRadio');
+});
+$('.js-radio input').trigger('initRadio');
 
 
 // Textarea autosize
@@ -49,6 +52,7 @@ autosize($('textarea'));
 // Fileinputs
 // ----------
 
-$('.js-fileinput input').change(function() {
-  $(this).closest('.js-fileinput').parent().find('.js-fileinput-filename').text($(this).val());
+$BODY.on('change', '.js-fileinput input', function(event) {
+    console.log(event);
+  $(event.target).closest('.js-fileinput').parent().find('.js-fileinput-filename').text($(this).val());
 });

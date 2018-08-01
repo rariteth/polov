@@ -6,12 +6,19 @@
 class XmlController extends CController
 {
 
+  /**
+   * @throws CException
+   */
   public function actionYandex()
   {
+    $xmlPath = __DIR__ . '/../../f/xml/yandex.xml';
+    if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
+      CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
+
     /** @var \argilla\catalog\yml\YandexXmlProvider $provider */
     $provider = Yii::createComponent([
       'class' => \argilla\catalog\yml\YandexXmlProvider::class,
-      'fileName' => __DIR__ . '/../../f/xml/yandex.xml',
+      'fileName' => $xmlPath,
       'force' => Yii::app()->request->getParam('force') === 'force',
       'builder' => function (\argilla\catalog\yml\YandexXmlProvider $provider) {
         $db = Yii::app()->db;
@@ -46,6 +53,36 @@ class XmlController extends CController
     ]);
     $provider->init();
     echo $provider->render();
+  }
+
+  /**
+   * @throws CException
+   */
+  public function actionSitemap()
+  {
+
+    Yii::import('frontend.components.url.*');
+
+    /** @var FUrlManager $urlManager */
+    $urlManager = Yii::createComponent([
+      'class' => 'FUrlManager',
+      'urlFormat' => 'path',
+      'useStrictParsing' => true,
+      'showScriptName' => false,
+      'baseUrl' => 'http://oboima.ru',
+    ]);
+    $urlManager->init();
+
+    $dataProvider = new \argilla\sitemap\DataProvider($urlManager);
+
+    $sitemap = dirname(__DIR__) . '/../f/sitemap/sitemap.xml';
+    $index = dirname(__DIR__) . '/../f/sitemap/sitemap-index.xml';
+
+    if(!file_exists(pathinfo($sitemap, PATHINFO_DIRNAME)))
+      CFileHelper::createDirectory(pathinfo($sitemap, PATHINFO_DIRNAME), 0775, true);
+
+    $builder = new \argilla\sitemap\Builder($dataProvider, $urlManager->baseUrl, $sitemap, $index);
+    $builder->exec();
   }
 
   public function actionGoogle()

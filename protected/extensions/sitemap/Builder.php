@@ -39,7 +39,7 @@ class Builder
 
     $sitemap->write();
 
-    $sitemapFiles = $sitemap->getSitemapUrls($this->baseUrl);
+    $sitemapFiles = $sitemap->getSitemapUrls(rtrim($this->baseUrl, '/') . '/');
     foreach($sitemapFiles as $sitemapFile)
       $index->addSitemap($sitemapFile);
 

@@ -9,7 +9,7 @@ $dateAdd = Yii::app()->controller->getVisited()->getCollection()->getDateAdd($da
 <a class="product" href="<?php echo $data->getUrl();?>">
   <?php if( $image = $data->getImage() ) {?>
     <div class="product--image">
-      <img src="<?php echo $data->getImage();?>" alt="" />
+      <img src="<?php echo $data->getImage();?>" alt="<?php echo CHtml::encode($data->getHeader()) ?>" />
     </div>
   <?php }?>
   <div class="product--date-seen"><?php echo date('d.m.Y', $dateAdd) ?></div>

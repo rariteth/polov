@@ -6,6 +6,12 @@
  * @var OrderHistory $model
  * @var integer $count
  */
+
+$variants = array();
+foreach ($model->products as $orderProduct)
+{
+  $variants[$orderProduct->groupId][$orderProduct->id] = $orderProduct;
+}
 ?>
 
 <div class="profile-page">
@@ -48,6 +54,7 @@
         </div>
 
         <?php $ctrVariant = 0 ?>
+        <?php foreach ($variants as $variantProducts) {?>
         <div class="order-history-item">
           <div class="order-history-item--caption">Вариант <?php echo ++$ctrVariant ?></div>
           <table class="order-history-table order-history-table_lined">
@@ -64,17 +71,23 @@
               <th>Комментарий</th>
             </tr>
 
-            <?php $ctrProduct = 0 ?>
-            <?php $sumReal = 0 ?>
-            <?php foreach ($model->products as $orderProduct) { ?>
-              <?php $history = $orderProduct->history ?>
-              <?php $product = $history->product ?>
+            <?php
+            $ctrProduct = 0;
+            $sumAllWithDiscount = 0;
+            $sumAllWithoutDiscount = 0;
+            foreach ($variantProducts as $orderProduct)
+            {
+              $history = $orderProduct->history;
+              $product = $history->product;
+              $sumAllWithDiscount += $orderProduct->sumWithDiscount;
+              $sumAllWithoutDiscount += $orderProduct->sumWithoutDiscount;
+              ?>
               <tr>
                 <td class="not-mobile"><?php echo ++$ctrProduct ?></td>
                 <td data-caption="Наименование">
                   <p>Артикул: <?php echo $history->articul ?></p>
-                  <p>Каталог: <?php echo $product->collection->name ?></p>
-                  <p>Фабрика: <?php echo $product->category->name ?></p>
+                  <p>Каталог: <?php if ($product) echo $product->collection->name ?></p>
+                  <p>Фабрика: <?php if ($product) echo $product->category->name ?></p>
 
                   <!--
                   <p>Артикул: 53132</p>
@@ -87,31 +100,31 @@
                   <img src="<?php echo $history->img?>" />
                 </td>
                 <td data-caption="Кол-во"><?php echo $orderProduct->count ?></td>
-                <td data-caption="Цена" class="nowrap" style="color:red;"><?php echo PriceHelper::price($product->getPrice(), ' <span class="currency">₽</span>') ?></td>
-                  <?php $sumReal += $product->getPrice() ?>
-                <td data-caption="Сумма" class="nowrap" style="color:red;"><?php echo PriceHelper::price($product->getPrice() * $orderProduct->count, ' <span class="currency">₽</span>') ?></td>
+                <td data-caption="Цена" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
+                <td data-caption="Сумма" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
                 <td data-caption="Скидка">
-                  <?php if ($orderProduct->price + $orderProduct->discount > 0) { ?>
-                    <p><?php echo PriceHelper::findPercent($orderProduct->discount, $orderProduct->price) ?></p>
+                  <?php if ($orderProduct->discountPercent > 0) { ?>
+                    <p><?php echo $orderProduct->discountPercent ?></p>
                   <?php } ?>
                   <?php echo PriceHelper::price($orderProduct->discount, ' <span class="currency">₽</span>', '') ?>
                 </td>
-                <td data-caption="Цена со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->price, ' <span class="currency">₽</span>') ?></td>
-                <td data-caption="Сумма со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->sum, ' <span class="currency">₽</span>') ?></td>
-                <td data-caption="Комментарий" style="color:red;">Ожидается поступление</td>
+                <td data-caption="Цена со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithDiscount, ' <span class="currency">₽</span>') ?></td>
+                <td data-caption="Сумма со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithDiscount, ' <span class="currency">₽</span>') ?></td>
+                <td data-caption="Комментарий"><?php echo $orderProduct->comment ?></td>
               </tr>
             <?php } ?>
             <tr class="order-history-table--total-row">
               <td class="not-mobile"></td>
               <td colspan="3" class="not-mobile"></td>
               <td>Итого:</td>
-              <td class="nowrap not-mobile" style="color:red"><?php echo PriceHelper::price($sumReal, ' <span class="currency">₽</span>') ?></td>
+              <td class="nowrap not-mobile"><?php echo PriceHelper::price($sumAllWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
               <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($model->products, 'discount')), ' <span class="currency">₽</span>', '') ?></td>
-              <td class="nowrap"><?php echo PriceHelper::price($model->sum, ' <span class="currency">₽</span>') ?></td>
+              <td class="nowrap"><?php echo PriceHelper::price($sumAllWithDiscount, ' <span class="currency">₽</span>') ?></td>
               <td colspan="2" class="not-mobile"></td>
             </tr>
           </table>
         </div>
+        <?php } ?>
 
 
         <div class="order-history-item">

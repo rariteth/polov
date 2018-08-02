@@ -71,10 +71,13 @@ class UserProfileController extends FController
 
     if( /*Yii::app()->request->isAjaxRequest &&*/ $userForm->save() )
     {
-      $userForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+      $responseData = new ResponseData();
+      $responseData->setFormMessage(Yii::app()->controller->textBlockRegister(
         'Успешное изменение пользовательских данных',
         'Изменения сохранены'
       ));
+      $responseData->setReload(true);
+      $userForm->responseSuccess($responseData);
     }
     else
     {

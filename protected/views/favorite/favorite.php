@@ -67,6 +67,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
    * Форма
    */
   ?>
+  <?php if( $dataProvider->totalItemCount > 0 ) {?>
   <div id="bookmarks-form-section">
     <div class="bookmarks-page--caption">
       <div class="h1">Запрос менеджеру</div>
@@ -115,6 +116,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       </div>
     </div>
   </div>
+  <?php } ?>
 </div>
 
 

@@ -20,7 +20,9 @@
   <div class="profile-page--container profile-page--container_with-chat">
     <div class="wrapper">
       <div class="profile-page--content">
-        <a class="profile-page--back-link" href="<?php echo $this->createUrl('userProfile/historyOrders') ?>">Все заказы (<?php echo $count ?>)</a>
+        <?php if ($count > 1) { ?>
+          <a class="profile-page--back-link" href="<?php echo $this->createUrl('userProfile/historyOrders') ?>">Все заказы (<?php echo $count ?>)</a>
+        <?php } ?>
 
         <div class="profile-page--order-header">
           <div class="profile-page--order-header-group">

@@ -117,6 +117,14 @@ class UserProfileController extends FController
 
     $orderDataProvider = new FActiveDataProvider('OrderHistory');
 
+    if ($orderDataProvider->totalItemCount == 1)
+    {
+      foreach ($orderDataProvider->getData() as $item)
+      {
+        $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
+      }
+    }
+
     if( empty(Yii::app()->user->data->login) )
     {
       Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;

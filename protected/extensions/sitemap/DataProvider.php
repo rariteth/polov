@@ -60,13 +60,14 @@ class DataProvider
   }
 
   /**
-   * @return iterable | Url[]
+   * @return iterable|Url[]
+   * @throws \CException
    */
   private function fetchCatalog(): iterable
   {
-    yield $this->url(['product/sale']);
-    yield $this->url(['product/categories']);
-    yield $this->url(['product/collections']);
+    yield $this->url(['product/sale'], null, Url::WEEKLY, 0.9);
+    yield $this->url(['product/categories'], null, Url::WEEKLY, 0.9);
+    yield $this->url(['product/collections'], null, Url::WEEKLY, 0.9);
 
     $assignmentsIterator = $this->getAssignmentsIterator();
     $categories = $collections = $products = [];
@@ -76,30 +77,43 @@ class DataProvider
       if(!\in_array($row['category_url'], $categories, true))
       {
         $categories[] = $row['category_url'];
-        yield $this->url(['product/category', 'category' => $row['category_url']]);
+        $route = [
+          'product/category',
+          'category' => $row['category_url'],
+        ];
+        yield $this->url($route, null, Url::WEEKLY, 0.9);
       }
 
       if(!\in_array($row['collection_url'], $collections, true))
       {
         $collections[] = $row['collection_url'];
-        yield $this->url(['product/collectionCategory', 'category' => $row['category_url'], 'collection' => $row['collection_url']]);
+        $route = [
+          'product/collectionCategory',
+          'category' => $row['category_url'],
+          'collection' => $row['collection_url']
+        ];
+        yield $this->url($route, null, Url::WEEKLY, 0.9);
       }
 
       if(!\in_array($row['product_url'], $products, true))
       {
         $products[] = $row['product_url'];
-        yield $this->url([
+        $route = [
           'product/one',
           'category' => $row['category_url'],
           'collection' => $row['collection_url'],
           'partition' => $row['partition_url'],
           'url' => $row['product_url'],
-        ]);
+        ];
+        yield $this->url($route,null,Url::WEEKLY,0.9);
       }
     }
   }
 
-
+  /**
+   * @return iterable
+   * @throws \CException
+   */
   private function getAssignmentsIterator(): iterable
   {
     static $iterator;
@@ -147,8 +161,8 @@ class DataProvider
   private function url(
     array $route,
     ?DateTime $lastModified = null,
-    $changeFrequency = Url::WEEKLY,
-    $priority = 0.9
+    $changeFrequency = Url::MONTHLY,
+    $priority = 0.7
   ): Url
   {
     $location = $this->urlManager->createUrl(array_shift($route), $route);

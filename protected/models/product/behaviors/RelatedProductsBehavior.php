@@ -57,10 +57,14 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( $this->owner->isNewRecord )
       return false;
 
-    $orderList = ['ABS(price - '.$this->owner->getPrice().')'];
-    $orderList[] = $order;
-
     $criteria = new CDbCriteria();
+    $criteria->compare('t.id', '<>'.$this->owner->id);
+
+    $orderList = [
+      'IF(dump > ' . ProductDump::NOT_AVAILABLE . ', 0, 1)',
+      'ABS(price - '.$this->owner->getPrice().')',
+    ];
+    $orderList[] = $order;
     $criteria->order = implode(', ', $orderList);
     $criteria->limit = $limit;
 
@@ -84,7 +88,9 @@ class RelatedProductsBehavior extends AssociationBehavior
       $criteria->compare('t.id', 0);
     }
 
-    return $this->getProductList($criteria)->getDataProvider();
+    $list = new ProductList($criteria, null, false);
+
+    return $list->getDataProvider();
   }
 
   public function getElasticSimilarTabs()

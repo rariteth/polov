@@ -65,6 +65,7 @@
             </tr>
 
             <?php $ctrProduct = 0 ?>
+            <?php $sumReal = 0 ?>
             <?php foreach ($model->products as $orderProduct) { ?>
               <?php $history = $orderProduct->history ?>
               <?php $product = $history->product ?>
@@ -86,26 +87,27 @@
                   <img src="<?php echo $history->img?>" />
                 </td>
                 <td data-caption="Кол-во"><?php echo $orderProduct->count ?></td>
-                <td data-caption="Цена" class="nowrap"><?php echo PriceHelper::price($product->getPrice(), ' <span class="currency">₽</span>') ?></td>
+                <td data-caption="Цена" class="nowrap" style="color:red;"><?php echo PriceHelper::price($product->getPrice(), ' <span class="currency">₽</span>') ?></td>
+                  <?php $sumReal += $product->getPrice() ?>
                 <td data-caption="Сумма" class="nowrap" style="color:red;"><?php echo PriceHelper::price($product->getPrice() * $orderProduct->count, ' <span class="currency">₽</span>') ?></td>
                 <td data-caption="Скидка">
                   <?php if ($orderProduct->price + $orderProduct->discount > 0) { ?>
                     <p><?php echo PriceHelper::findPercent($orderProduct->discount, $orderProduct->price) ?></p>
                   <?php } ?>
-                  <?php echo PriceHelper::price($orderProduct->discount, ' <span class="currency">₽</span>') ?>
+                  <?php echo PriceHelper::price($orderProduct->discount, ' <span class="currency">₽</span>', '') ?>
                 </td>
                 <td data-caption="Цена со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->price, ' <span class="currency">₽</span>') ?></td>
                 <td data-caption="Сумма со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->sum, ' <span class="currency">₽</span>') ?></td>
-                <td data-caption="Комментарий">Ожидается поступление</td>
+                <td data-caption="Комментарий" style="color:red;">Ожидается поступление</td>
               </tr>
             <?php } ?>
             <tr class="order-history-table--total-row">
               <td class="not-mobile"></td>
               <td colspan="3" class="not-mobile"></td>
               <td>Итого:</td>
-              <td class="nowrap not-mobile">211 560 <span class="currency">₽</span></td>
-              <td class="order-history-table--left-border not-mobile" colspan="2">1 500 <span class="currency">₽</span></td>
-              <td class="nowrap">211 560 <span class="currency">₽</span></td>
+              <td class="nowrap not-mobile" style="color:red"><?php echo PriceHelper::price($sumReal, ' <span class="currency">₽</span>') ?></td>
+              <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($model->products, 'discount')), ' <span class="currency">₽</span>', '') ?></td>
+              <td class="nowrap"><?php echo PriceHelper::price($model->sum, ' <span class="currency">₽</span>') ?></td>
               <td colspan="2" class="not-mobile"></td>
             </tr>
           </table>

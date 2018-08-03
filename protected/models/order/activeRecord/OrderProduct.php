@@ -93,12 +93,12 @@ class OrderProduct extends FActiveRecord
 
   public function getPriceWithoutDiscount()
   {
-    return $this->price;
+    return $this->price + $this->discount;
   }
 
   public function getPriceWithDiscount()
   {
-    return $this->price - $this->discount;
+    return $this->price;
   }
 
   public function getSumWithDiscount()
@@ -113,8 +113,8 @@ class OrderProduct extends FActiveRecord
 
   public function getDiscountPercent()
   {
-    if ($this->price > 0 && $this->discount > 0)
-      return PriceHelper::findPercent($this->price, $this->discount);
+    if ($this->priceWithoutDiscount > 0)
+      return PriceHelper::findPercent($this->priceWithoutDiscount, $this->discount);
 
     return 0;
   }

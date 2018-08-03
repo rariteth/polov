@@ -77,13 +77,13 @@
                 </div>
               <?php } ?>
               <div class="product-card--price">
-
                 <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
                 <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
                   <div class="product-card--discount">
                     <?php echo $economy;?>%
                   </div>
                 <?php } ?>
+                <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn-inline'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
               </div>
             </div>
 
@@ -117,8 +117,6 @@
 
           <div class="product-card--row product-card--row_buy-block">
               <div class="product-card--buttons-group">
-
-                <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
 
                 <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
                   <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>

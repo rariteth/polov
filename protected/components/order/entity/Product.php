@@ -346,4 +346,15 @@ class Product implements IProduct, \JsonSerializable
       'quantity' => $this->getCount()
     ];
   }
+
+  public function getGroupId()
+  {
+    // TODO: Implement getGroupId() method.
+    return 0;
+  }
+
+  public function setGroupId($groupId)
+  {
+    // TODO: Implement setGroupId() method.
+  }
 }

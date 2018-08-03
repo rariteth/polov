@@ -126,10 +126,12 @@ foreach ($model->products as $orderProduct)
           </div>
         <?php } ?>
 
+        <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $model->status->id) { ?>
         <div class="order-history-actions">
-          <a class="item order-history-actions--pay" href="">Оплатить на сайте онлайн</a>
+          <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('order/paymentProcess', ['id' => $model->id]) ?>">Оплатить на сайте онлайн</a>
           <a class="item order-history-actions--invoice" href="" download>Счет на оплату</a>
         </div>
+        <?php } ?>
       </div>
     </div>
 

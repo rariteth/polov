@@ -76,7 +76,8 @@ class UserProfileController extends FController
         'Успешное изменение пользовательских данных',
         'Изменения сохранены'
       ));
-      $responseData->setReload(true);
+      //$responseData->
+
       $userForm->responseSuccess($responseData);
     }
     else

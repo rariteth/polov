@@ -109,4 +109,8 @@ interface IProduct
   public function setPartitionId($partitionId);
 
   public function getPartitionId();
+
+  public function setGroupId($groupId);
+
+  public function getGroupId();
 }

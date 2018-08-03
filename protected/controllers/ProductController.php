@@ -387,6 +387,9 @@ class ProductController extends FController
     if( is_null($filter) )
       $filter = Yii::app()->filter->createCommon();
 
+    if( Yii::app()->request instanceof FilterHttpRequest )
+      $this->getCanonicalUrlManager()->setUrl(Yii::app()->request->getCurrentFilterUrl(true));
+
     $this->setCurrentSection($models);
 
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());

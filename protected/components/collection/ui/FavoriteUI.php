@@ -56,7 +56,10 @@ class FavoriteUI extends CollectionUI
     if( empty($htmlOptions['data-index']) )
       $htmlOptions['data-index'] = $element->collectionIndex;
 
-    $value = (isset($htmlOptions['value']) ? $htmlOptions['value'] : (string) $element->getCollectionItems('comment'));
+    $param = $element->getCollectionItems('comment');
+    $paramValue = ($param instanceof \FCollectionCustomParameter ? $param->getOrderItemValue() : null);
+
+    $value = (isset($htmlOptions['value']) ? $htmlOptions['value'] : (string) $paramValue);
 
     return CHtml::textArea('comment', $value, $htmlOptions);
   }
@@ -71,7 +74,10 @@ class FavoriteUI extends CollectionUI
     if( empty($htmlOptions['data-index']) )
       $htmlOptions['data-index'] = $element->collectionIndex;
 
-    $value = (bool) (isset($htmlOptions['checked']) ? $htmlOptions['checked'] : $element->getCollectionItems('check'));
+    $param = $element->getCollectionItems('check');
+    $paramValue = ($param instanceof \FCollectionCustomParameter ? $param->getOrderItemValue() : null);
+
+    $value = (bool) (isset($htmlOptions['checked']) ? $htmlOptions['checked'] : $paramValue);
 
     return CHtml::checkBox('check', $value, $htmlOptions);
   }

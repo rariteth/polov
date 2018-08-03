@@ -113,8 +113,8 @@ class OrderProduct extends FActiveRecord
 
   public function getDiscountPercent()
   {
-    if ($this->priceWithoutDiscount > 0)
-      return PriceHelper::findPercent($this->priceWithoutDiscount, $this->discount);
+    if ($this->discount > 0 && $this->priceWithoutDiscount > 0)
+      return PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount);
 
     return 0;
   }
@@ -126,7 +126,13 @@ class OrderProduct extends FActiveRecord
 
   public function getComment()
   {
-    return 'Комментарий - Заглушка';
+    foreach ($this->items as $item)
+    {
+      if ('комментарий' == mb_strtolower($item->name))
+        return $item->value;
+    }
+
+    return '';
   }
 
 }

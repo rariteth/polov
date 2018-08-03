@@ -87,6 +87,7 @@ return array(
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
   'basketFastOrder' => array('basket/fastOrder', 'pattern' => 'basket/fastorder'),
+  'basketFavoritesOrder' => array('basket/favoritesOrder', 'pattern' => 'basket/favoritesorder'),
   'basketRequest' => array('basket/request', 'pattern' => 'basket/request'),
   'basketRepeatOrder' => array('basket/repeatOrder', 'pattern' => 'basket/repeat'),
 

@@ -17,6 +17,7 @@
  * @property argilla\collection\FFavorite $favorite
  * @property argilla\collection\FCompare $compare
  * @property FForm $fastOrderForm
+ * @property FForm $favoritesOrderForm
  * @property FForm $callbackForm
  * @property FForm $contactsForm
  * @property FForm $loginPopupForm

@@ -37,6 +37,11 @@ class FControllerBehavior extends SBehavior
   /**
    * @var FForm
    */
+  private $favoritesOrderForm;
+
+  /**
+   * @var FForm
+   */
   private $requestForm;
 
   /**
@@ -209,6 +214,21 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->fastOrderForm;
+  }
+
+  /**
+   * @return FForm
+   */
+  public function getFavoritesOrderForm()
+  {
+    if( !isset($this->favoritesOrderForm) )
+    {
+      $this->favoritesOrderForm = new FForm('frontend.forms.order.FavoritesOrder', new Order('favoritesOrder'));
+      $this->favoritesOrderForm->action = Yii::app()->createUrl('basket/favoritesOrder');
+      $this->favoritesOrderForm->formName = 'FavoritesOrder';
+    }
+
+    return $this->favoritesOrderForm;
   }
 
   /**

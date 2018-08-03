@@ -34,13 +34,15 @@
 class BOrder extends BActiveRecord
 {
   const TYPE_FAST = 'fast';
+  const TYPE_FAVORITES = 'favorites';
   const TYPE_BASKET = 'basket';
   const TYPE_REQUEST = 'request';
 
   public $typeLabel = array(
     self::TYPE_FAST => 'Быстрый',
     self::TYPE_BASKET => 'Корзина',
-    self::TYPE_REQUEST => 'Заявка'
+    self::TYPE_REQUEST => 'Заявка',
+    self::TYPE_FAVORITES => 'Избранное',
   );
 
   public $date_create_from;

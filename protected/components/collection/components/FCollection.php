@@ -212,7 +212,7 @@ class FCollection extends AbstractCollection
 
   public function toArray()
   {
-    return json_decode(json_encode($this->jsonSerialize()), true);
+    return json_decode(json_encode($this), true);
   }
 
   /**

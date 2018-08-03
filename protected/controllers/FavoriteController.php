@@ -108,7 +108,7 @@ class FavoriteController extends FController
 
         case 'add':
           $data['items'] = [
-            'check' => true,
+            'check' => new FCollectionCustomParameter('Отметка', true),
           ];
           $collection->add($data);
           break;
@@ -132,10 +132,16 @@ class FavoriteController extends FController
           switch ($action)
           {
             case 'addComment':
-              $newItems = ['comment' => Arr::get($data, 'value', '')];
+              $newItems = [
+                //'comment' => Arr::get($data, 'value', ''),
+                'comment' => new FCollectionCustomParameter('Комментарий', Arr::get($data, 'value', '')),
+              ];
               break;
             case 'toggleCheck':
-              $newItems = ['check' => Arr::get($data, 'value', '')];
+              $newItems = [
+                //'check' => Arr::get($data, 'value', '')
+                'check' => new FCollectionCustomParameter('Отметка', Arr::get($data, 'value', '')),
+              ];
               break;
             default:
               $newItems = [];

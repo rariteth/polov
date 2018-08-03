@@ -78,6 +78,34 @@ class BasketOrderFactory
     return $order;
   }
 
+  public function createFavoritesOrder(\Order $orderModel = null, FBasket $basket)
+  {
+    $order = new Order();
+    $order->setType(Order::TYPE_FAVORITES);
+    $this->fixTypeForNotAvailable($order, $basket);
+
+    if( isset($orderModel) )
+      $this->setOrderData($order, $orderModel);
+
+    $this->setProducts($order, $basket);
+
+    // берем сумму со скидкой из корзины
+    $order->setSum($basket->getSumTotal());
+
+    if( !empty(Yii::app()->user->getId()) )
+    {
+      $order->getBuyer()->setId(Yii::app()->user->getId());
+    }
+    else
+    {
+      $userManager = new \UserManager();
+      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
+      $order->getBuyer()->setId($userId);
+    }
+
+    return $order;
+  }
+
   public function createRequestProduct(\Order $orderModel = null, FBasket $basket)
   {
     $order = new Order();
@@ -212,30 +240,39 @@ class BasketOrderFactory
     if( empty($item) )
       return;
 
-    if( !($item->asa('collectionElement') instanceof \FCollectionElementBehavior) )
-      return;
+    if ($item instanceof \CComponent && $item->asa('collectionElement') instanceof \FCollectionElementBehavior)
+    {
+      $productItem = new ProductItem();
 
-    $productItem = new ProductItem();
+      if( $item->getOrderItemType() )
+        $productItem->setType($item->getOrderItemType());
 
-    if( $item->getOrderItemType() )
-      $productItem->setType($item->getOrderItemType());
+      if( $item->getPrimaryKey() )
+        $productItem->setPk($item->getPrimaryKey());
 
-    if( $item->getPrimaryKey() )
-      $productItem->setPk($item->getPrimaryKey());
+      if( $item->getOrderItemName() )
+        $productItem->setName($item->getOrderItemName());
 
-    if( $item->getOrderItemName() )
-      $productItem->setName($item->getOrderItemName());
+      if( $item->getOrderItemValue() )
+        $productItem->setValue($item->getOrderItemValue());
 
-    if( $item->getOrderItemValue() )
-      $productItem->setValue($item->getOrderItemValue());
+      if( $item->getOrderItemAmount() )
+        $productItem->setAmount($item->getOrderItemAmount());
 
-    if( $item->getOrderItemAmount() )
-      $productItem->setAmount($item->getOrderItemAmount());
+      if( $item->getOrderItemPrice() )
+        $productItem->setPrice($item->getOrderItemPrice());
 
-    if( $item->getOrderItemPrice() )
-      $productItem->setPrice($item->getOrderItemPrice());
-
-    $product->items()->addItem($productItem);
+      $product->items()->addItem($productItem);
+    }
+    elseif ($item instanceof ProductItem)
+    {
+      $product->items()->addItem($item);
+    }
+    else
+    {
+      $productItem = new ProductItem();
+      $product->items()->addItem($productItem);
+    }
   }
 
   protected function fixTypeForNotAvailable(Order $order, FBasket $basket)

@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\parameterExchange\command;
+namespace argilla\import\parameter\command;
 
-use argilla\ext\parameterExchange\repository\ProductParameterRepository;
+use argilla\import\parameter\repository\ProductParameterRepository;
 use Iterator;
 
 class ParameterCommandFactory

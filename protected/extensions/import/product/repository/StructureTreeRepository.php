@@ -5,7 +5,8 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\repository;
+namespace argilla\import\product\repository;
+use argilla\import\component\IRepository;
 use Iterator;
 use DaoAssignment;
 

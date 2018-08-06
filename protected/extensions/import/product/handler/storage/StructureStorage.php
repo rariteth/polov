@@ -5,12 +5,12 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\handler\storage;
+namespace argilla\import\product\handler\storage;
 
 use argilla\catalog\dto\Structure;
-use argilla\ext\catalogExchange\data\UrlMap;
-use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\catalogExchange\repository\StructureTreeRepository;
+use argilla\import\component\UrlMap;
+use argilla\import\product\repository\StructureRepository;
+use argilla\import\product\repository\StructureTreeRepository;
 
 class StructureStorage
 {

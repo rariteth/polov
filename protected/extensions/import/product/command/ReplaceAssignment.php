@@ -5,12 +5,12 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace  argilla\ext\catalogExchange\command;
-use argilla\ext\catalogExchange\handler\ProductIdManager;
-use argilla\ext\catalogExchange\repository\AssignmentRepository;
-use argilla\ext\command\ICommand;
-use argilla\ext\command\AbstractCommand;
-use argilla\ext\reader\Bundle;
+namespace  argilla\import\product\command;
+use argilla\import\product\handler\ProductIdManager;
+use argilla\import\product\repository\AssignmentRepository;
+use argilla\core\command\ICommand;
+use argilla\core\command\AbstractCommand;
+use argilla\core\reader\Bundle;
 use Iterator;
 
 class ReplaceAssignment extends AbstractCommand implements ICommand

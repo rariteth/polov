@@ -6,14 +6,14 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\catalogExchange\handler;
+namespace argilla\import\product\handler;
 
-use argilla\ext\catalogExchange\command\StructureFactory;
-use argilla\ext\catalogExchange\data\DataValidator;
-use argilla\ext\catalogExchange\data\IHandler;
-use argilla\ext\catalogExchange\handler\storage\StructureStorage;
-use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\reader\Bundle;
+use argilla\import\product\command\StructureFactory;
+use argilla\import\component\data\DataValidator;
+use argilla\import\component\IHandler;
+use argilla\import\product\handler\storage\StructureStorage;
+use argilla\import\product\repository\StructureRepository;
+use argilla\core\reader\Bundle;
 use ArrayIterator;
 
 class StructureHandler implements IHandler
@@ -68,7 +68,7 @@ class StructureHandler implements IHandler
   /**
    * @param $structure
    *
-   * @return \argilla\ext\command\ICommand
+   * @return \argilla\core\command\ICommand
    */
   private function createInsertStructureCommand($structure)
   {
@@ -78,7 +78,7 @@ class StructureHandler implements IHandler
   /**
    * @param $structure
    *
-   * @return \argilla\ext\command\ICommand
+   * @return \argilla\core\command\ICommand
    */
   private function createInsertStructureTreeCommand( $structure)
   {

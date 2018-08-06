@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\parameterExchange\dto;
+namespace argilla\import\parameter\dto;
 use stdClass;
 
 class MergedDto extends stdClass

@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\parameterExchange\exception;
+namespace argilla\import\parameter\exception;
 
 use \Exception;
 

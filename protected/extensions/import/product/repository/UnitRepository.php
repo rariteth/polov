@@ -1,5 +1,5 @@
 <?php
-namespace argilla\ext\catalogExchange\repository;
+namespace argilla\import\product\repository;
 
 use argilla\catalog\dto\Unit;
 use samdark\hydrator\Hydrator;

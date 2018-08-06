@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange;
+namespace argilla\import\product;
 
-use argilla\ext\catalogExchange\data\IFilter;
+use argilla\import\component\IFilter;
 
 class HeaderFilter implements IFilter
 {

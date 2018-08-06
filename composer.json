@@ -32,15 +32,12 @@
             "argilla\\ext\\location\\": "protected/extensions/location/",
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
             "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/",
-            "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
-            "argilla\\ext\\csv\\":  "protected/extensions/csv/",
-            "argilla\\ext\\buffer\\":  "protected/extensions/buffer/",
-            "argilla\\ext\\reader\\":  "protected/extensions/reader/",
-            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
             "argilla\\core\\":  "protected/components/core",
+            "argilla\\import\\":  "protected/extensions/import",
+            "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
+            "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
             "argilla\\ext\\oboimaOrder\\":  "protected/extensions/oboimaOrder/src",
-            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
-            "argilla\\ext\\command\\":  "protected/extensions/command"
+            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src"
         }
     },
     "require-dev": {

@@ -5,10 +5,10 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\handler;
+namespace argilla\import\product\handler;
 
 use argilla\catalog\dto\Product;
-use argilla\ext\catalogExchange\repository\ProductRepository;
+use argilla\import\product\repository\ProductRepository;
 
 class ProductIdManager
 {

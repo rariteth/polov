@@ -5,14 +5,14 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\handler;
+namespace argilla\import\product\handler;
 
 use argilla\catalog\dto\Collection;
-use argilla\ext\catalogExchange\command\UpdateStructure;
-use argilla\ext\catalogExchange\data\DataValidator;
-use argilla\ext\catalogExchange\data\IHandler;
-use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\reader\Bundle;
+use argilla\import\product\command\UpdateStructure;
+use argilla\import\component\data\DataValidator;
+use argilla\import\component\IHandler;
+use argilla\import\product\repository\StructureRepository;
+use argilla\core\reader\Bundle;
 
 class CollectionHandler implements IHandler
 {

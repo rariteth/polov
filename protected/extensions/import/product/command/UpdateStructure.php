@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\command;
+namespace argilla\import\product\command;
 
-use argilla\ext\catalogExchange\repository\StructureRepository;
-use argilla\ext\command\ICommand;
-use argilla\ext\command\AbstractCommand;
+use argilla\import\product\repository\StructureRepository;
+use argilla\core\command\ICommand;
+use argilla\core\command\AbstractCommand;
 use Iterator;
 
 class UpdateStructure extends AbstractCommand implements ICommand

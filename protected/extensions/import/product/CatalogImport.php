@@ -6,19 +6,19 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\catalogExchange;
+namespace argilla\import\product;
 
-use argilla\ext\catalogExchange\data\DataManager;
-use argilla\ext\catalogExchange\data\IDataManager;
-use argilla\ext\catalogExchange\handler\ProductHandler;
-use argilla\ext\catalogExchange\handler\StructureHandler;
-use argilla\ext\command\CommandManager;
-use argilla\ext\csv\CsvConfig;
-use argilla\ext\csv\CsvStreamIterator;
-use argilla\ext\reader\Bundle;
-use argilla\ext\reader\IReader;
-use argilla\ext\reader\CallableClass;
-use argilla\ext\reader\ReaderWithBuffer;
+use argilla\import\product\data\DataManager;
+use argilla\import\product\data\IDataManager;
+use argilla\import\product\handler\ProductHandler;
+use argilla\import\product\handler\StructureHandler;
+use argilla\core\command\CommandManager;
+use argilla\core\csv\CsvConfig;
+use argilla\core\csv\CsvStreamIterator;
+use argilla\core\reader\Bundle;
+use argilla\core\reader\IReader;
+use argilla\core\reader\CallableClass;
+use argilla\core\reader\ReaderWithBuffer;
 
 class CatalogImport
 {

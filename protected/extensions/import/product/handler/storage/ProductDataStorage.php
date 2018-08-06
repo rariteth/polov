@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\handler\storage;
+namespace argilla\import\product\handler\storage;
 
 class ProductDataStorage
 {

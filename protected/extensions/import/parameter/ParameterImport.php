@@ -5,16 +5,16 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\parameterExchange;
+namespace argilla\import\parameter;
 
-use argilla\ext\catalogExchange\data\IDataManager;
-use argilla\ext\command\CommandManager;
-use argilla\ext\parameterExchange\data\ParameterHandler;
-use argilla\ext\parameterExchange\dto\JsonDto;
-use argilla\ext\reader\Bundle;
-use argilla\ext\reader\CallableClass;
-use argilla\ext\reader\IReader;
-use argilla\ext\reader\ReaderWithBuffer;
+use argilla\import\product\data\IDataManager;
+use argilla\core\command\CommandManager;
+use argilla\import\parameter\handler\ParameterHandler;
+use argilla\import\parameter\dto\JsonDto;
+use argilla\core\reader\Bundle;
+use argilla\core\reader\CallableClass;
+use argilla\core\reader\IReader;
+use argilla\core\reader\ReaderWithBuffer;
 use Yii, ImportHelper;
 
 Yii::import('frontend.share.helpers.ImportHelper');
@@ -42,7 +42,7 @@ class ParameterImport
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($jsonIterator->createIterator($file));
 
-    $dataManager = new \argilla\ext\catalogExchange\data\DataManager();
+    $dataManager = new \argilla\import\product\data\DataManager();
     $dataManager->addHandler(new ParameterHandler());
     $this->bind($reader, $dataManager);
 

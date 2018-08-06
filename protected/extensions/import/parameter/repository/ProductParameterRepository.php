@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\parameterExchange\repository;
+namespace argilla\import\parameter\repository;
 
 use argilla\catalog\dto\Parameter;
 use argilla\catalog\dto\ParameterName;

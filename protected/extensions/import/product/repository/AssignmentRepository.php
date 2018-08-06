@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\catalogExchange\repository;
+namespace argilla\import\product\repository;
 
 use argilla\catalog\dto\Structure;
 

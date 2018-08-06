@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use argilla\ext\buffer\Buffer;
+use argilla\core\buffer\Buffer;
 
 abstract class AbstractAggregatorConfig implements InterfaceAggregatorConfig
 {

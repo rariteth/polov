@@ -6,22 +6,22 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\catalogExchange\handler;
+namespace argilla\import\product\handler;
 
 use argilla\catalog\dto\Currency;
 use argilla\catalog\dto\Product;
 use argilla\catalog\dto\Unit;
 use argilla\catalog\dto\SizeDictionary;
-use argilla\ext\catalogExchange\command\ProductCommandFactory;
-use argilla\ext\catalogExchange\data\DataValidator;
-use argilla\ext\catalogExchange\data\IHandler;
-use argilla\ext\catalogExchange\data\UrlMap;
-use argilla\ext\catalogExchange\handler\storage\ProductDataStorage;
-use argilla\ext\catalogExchange\repository\CurrencyRepository;
-use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
-use argilla\ext\catalogExchange\repository\ProductRepository;
-use argilla\ext\reader\Bundle;
-use argilla\ext\command\ICommand;
+use argilla\import\product\command\ProductCommandFactory;
+use argilla\import\component\data\DataValidator;
+use argilla\import\component\IHandler;
+use argilla\import\component\UrlMap;
+use argilla\import\product\handler\storage\ProductDataStorage;
+use argilla\import\product\repository\CurrencyRepository;
+use argilla\import\product\repository\ProductDictionaryRepository;
+use argilla\import\product\repository\ProductRepository;
+use argilla\core\reader\Bundle;
+use argilla\core\command\ICommand;
 
 class ProductHandler implements IHandler
 {

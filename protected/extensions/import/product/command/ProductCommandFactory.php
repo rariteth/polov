@@ -5,10 +5,10 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\command;
-use argilla\ext\catalogExchange\repository\ProductDictionaryRepository;
-use argilla\ext\catalogExchange\repository\ProductRepository;
-use argilla\ext\command\ICommand;
+namespace argilla\import\product\command;
+use argilla\import\product\repository\ProductDictionaryRepository;
+use argilla\import\product\repository\ProductRepository;
+use argilla\core\command\ICommand;
 use Iterator;
 
 class ProductCommandFactory

@@ -1,7 +1,8 @@
 <?php
-namespace argilla\ext\catalogExchange\repository;
+namespace argilla\import\product\repository;
 
 use argilla\catalog\dto\Currency;
+use argilla\import\component\IRepository;
 use samdark\hydrator\Hydrator;
 use Iterator;
 use Yii, DaoCommon;

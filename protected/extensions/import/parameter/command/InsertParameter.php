@@ -5,11 +5,11 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\parameterExchange\command;
+namespace argilla\import\parameter\command;
 
-use argilla\ext\command\AbstractCommand;
-use argilla\ext\command\ICommand;
-use argilla\ext\parameterExchange\repository\ProductParameterRepository;
+use argilla\core\command\AbstractCommand;
+use argilla\core\command\ICommand;
+use argilla\import\parameter\repository\ProductParameterRepository;
 use argilla\catalog\dto\Parameter;
 use Iterator;
 

@@ -5,10 +5,10 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange\command;
-use argilla\ext\catalogExchange\repository\IRepository;
-use argilla\ext\catalogExchange\repository\StructureTreeRepository;
-use argilla\ext\command\ICommand;
+namespace argilla\import\product\command;
+use argilla\import\component\IRepository;
+use argilla\import\product\repository\StructureTreeRepository;
+use argilla\core\command\ICommand;
 use Iterator;
 
 class StructureFactory

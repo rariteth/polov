@@ -5,18 +5,18 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\catalogExchange;
+namespace argilla\import\product;
 
-use argilla\ext\catalogExchange\data\DataManager;
-use argilla\ext\catalogExchange\handler\CollectionHandler;
-use argilla\ext\catalogExchange\data\IDataManager;
-use argilla\ext\command\CommandManager;
-use argilla\ext\csv\CsvConfig;
-use argilla\ext\csv\CsvStreamIterator;
-use argilla\ext\reader\Bundle;
-use argilla\ext\reader\IReader;
-use argilla\ext\reader\CallableClass;
-use argilla\ext\reader\ReaderWithBuffer;
+use argilla\import\product\data\DataManager;
+use argilla\import\product\handler\CollectionHandler;
+use argilla\import\product\data\IDataManager;
+use argilla\core\command\CommandManager;
+use argilla\core\csv\CsvConfig;
+use argilla\core\csv\CsvStreamIterator;
+use argilla\core\reader\Bundle;
+use argilla\core\reader\IReader;
+use argilla\core\reader\CallableClass;
+use argilla\core\reader\ReaderWithBuffer;
 
 class CollectionImport
 {
@@ -40,7 +40,7 @@ class CollectionImport
     $csvConfig->setFilePath($filePath);
     $csvConfig->setEnclosure('"');
 
-    $iterator = $this->createIterator($csvConfig);
+    $iterator = new CsvStreamIterator($csvConfig);
 
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
@@ -66,18 +66,4 @@ class CollectionImport
 
     $reader->setOnReadCallback($readerCallable);
   }
-
-  protected function createIterator($csvConfig)
-  {
-    try
-    {
-      $iterator = new CsvStreamIterator($csvConfig);
-    }
-    catch(\Exception $e)
-    {
-      throw $e;
-    }
-    return $iterator;
-  }
-
 }

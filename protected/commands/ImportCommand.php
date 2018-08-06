@@ -126,7 +126,7 @@ class ImportCommand extends AbstractImportCommand
       $clearTable->clear();
     }
 
-    $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
+    $catalogExchange = new \argilla\import\product\CatalogImport();
     $catalogExchange->run();
 /*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
@@ -147,7 +147,7 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importParameters()
   {
-    $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
+    $parameterExchange = new \argilla\import\parameter\ParameterImport();
     $parameterExchange->run();
   }
 
@@ -156,7 +156,7 @@ class ImportCommand extends AbstractImportCommand
    */
   protected function importCollections()
   {
-    $import = new \argilla\ext\catalogExchange\CollectionImport();
+    $import = new \argilla\import\product\CollectionImport();
     $import->run();
   }
 

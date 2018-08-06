@@ -215,11 +215,6 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       $items[] = $param;
     }*/
 
-    foreach ($this->getCollectionItems() as $item)
-    {
-      $param = $item;
-    }
-
     return $items;
   }
 

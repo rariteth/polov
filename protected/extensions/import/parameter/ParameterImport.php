@@ -7,7 +7,7 @@
  */
 namespace argilla\import\parameter;
 
-use argilla\import\product\data\IDataManager;
+use argilla\import\component\data\IDataManager;
 use argilla\core\command\CommandManager;
 use argilla\import\parameter\handler\ParameterHandler;
 use argilla\import\parameter\dto\JsonDto;
@@ -42,7 +42,7 @@ class ParameterImport
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($jsonIterator->createIterator($file));
 
-    $dataManager = new \argilla\import\product\data\DataManager();
+    $dataManager = new \argilla\import\component\data\DataManager();
     $dataManager->addHandler(new ParameterHandler());
     $this->bind($reader, $dataManager);
 

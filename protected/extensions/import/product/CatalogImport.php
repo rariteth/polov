@@ -8,8 +8,9 @@
 
 namespace argilla\import\product;
 
-use argilla\import\product\data\DataManager;
-use argilla\import\product\data\IDataManager;
+use argilla\import\component\data\DataManager;
+use argilla\import\component\data\IDataManager;
+use argilla\import\HeaderFilter;
 use argilla\import\product\handler\ProductHandler;
 use argilla\import\product\handler\StructureHandler;
 use argilla\core\command\CommandManager;

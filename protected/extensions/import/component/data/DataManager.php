@@ -8,7 +8,10 @@
 
 namespace argilla\import\component\data;
 
+use argilla\core\command\ICommand;
 use argilla\core\reader\Bundle;
+use argilla\import\component\IHandler;
+use argilla\import\component\IFilter;
 
 class DataManager implements IDataManager
 {

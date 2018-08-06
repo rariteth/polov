@@ -7,8 +7,8 @@
  */
 namespace argilla\import\image;
 
-use argilla\import\product\data\DataManager;
-use argilla\import\product\data\IDataManager;
+use argilla\import\component\data\DataManager;
+use argilla\import\component\data\IDataManager;
 use argilla\import\product\HeaderFilter;
 use argilla\core\command\CommandManager;
 use argilla\core\csv\CsvConfig;

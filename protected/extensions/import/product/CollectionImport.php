@@ -7,9 +7,9 @@
  */
 namespace argilla\import\product;
 
-use argilla\import\product\data\DataManager;
+use argilla\import\component\data\DataManager;
 use argilla\import\product\handler\CollectionHandler;
-use argilla\import\product\data\IDataManager;
+use argilla\import\component\data\IDataManager;
 use argilla\core\command\CommandManager;
 use argilla\core\csv\CsvConfig;
 use argilla\core\csv\CsvStreamIterator;

@@ -40,7 +40,7 @@
             "argilla\\core\\":  "protected/components/core",
             "argilla\\ext\\oboimaOrder\\":  "protected/extensions/oboimaOrder/src",
             "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
-            "argilla\\ext\\import\\actions\\":  "protected/extensions/importActions"
+            "argilla\\ext\\command\\":  "protected/extensions/command"
         }
     },
     "require-dev": {

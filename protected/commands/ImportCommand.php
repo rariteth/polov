@@ -86,10 +86,13 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
+  /**
+   * @throws Exception
+   */
   protected function importFrom1C()
   {
     if( $this->confirm('Вы желаете предварительно очистить базу?', false) )

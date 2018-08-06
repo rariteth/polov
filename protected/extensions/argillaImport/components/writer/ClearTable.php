@@ -5,15 +5,25 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-Yii::import('frontend.extensions.argillaImport.components.base.logClass.AbstractLogClass');
 Yii::import('frontend.share.helpers.SqlHelper');
 
-class ClearTable extends AbstractLogClass
+class ClearTable
 {
   public $clear = false;
 
   public $clearTables = array();
 
+  protected $logger;
+
+  public function __construct(LogService $logger)
+  {
+    $this->logger = $logger;
+  }
+
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function clear()
   {
     if( $this->clear && !empty($this->clearTables) )
@@ -24,6 +34,10 @@ class ClearTable extends AbstractLogClass
     }
   }
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   protected function clearTables()
   {
     foreach($this->clearTables as $table)
@@ -50,6 +64,9 @@ class ClearTable extends AbstractLogClass
     }
   }
 
+  /**
+   * @throws CDbException
+   */
   protected function clearParameterNames()
   {
     $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());

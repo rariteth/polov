@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\product\handler;
+namespace argilla\import\collection\handler;
 
 use argilla\catalog\dto\Collection;
 use argilla\import\product\command\UpdateStructure;

@@ -5,10 +5,10 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\product;
+namespace argilla\import\collection;
 
 use argilla\import\component\data\DataManager;
-use argilla\import\product\handler\CollectionHandler;
+use argilla\import\collection\handler\CollectionHandler;
 use argilla\import\component\data\IDataManager;
 use argilla\core\command\CommandManager;
 use argilla\core\csv\CsvConfig;

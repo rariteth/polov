@@ -60,7 +60,7 @@ class CollectionImportTest extends TestCase
       '0'
     ]);
 
-    $collectionHandler = new argilla\import\product\handler\CollectionHandler();
+    $collectionHandler = new argilla\import\collection\handler\CollectionHandler();
     $commands = $collectionHandler->createCommandList($bundle);
 
     $commandManager = new \argilla\core\command\CommandManager();

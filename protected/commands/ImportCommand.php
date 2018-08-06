@@ -126,7 +126,7 @@ class ImportCommand extends AbstractImportCommand
       $clearTable->clear();
     }
 
-    $catalogExchange = new \argilla\import\product\CatalogImport();
+    $catalogExchange = new \argilla\import\product\ProductImport();
     $catalogExchange->run();
 /*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 

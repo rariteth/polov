@@ -21,7 +21,7 @@ use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
 
-class CatalogImport
+class ProductImport
 {
   /**
    * @throws \Exception

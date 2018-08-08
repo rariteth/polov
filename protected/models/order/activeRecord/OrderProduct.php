@@ -12,9 +12,16 @@
  * @property int    $order_id
  * @property string $name
  * @property float  $price
+ * @property float  $priceWithDiscount
+ * @property float  $priceWithoutDiscount
  * @property int    $count
  * @property float  $discount
+ * @property float  $discountPercent
  * @property float  $sum
+ * @property float  $sumWithDiscount
+ * @property float  $sumWithoutDiscount
+ * @property int    $groupId
+ * @property string $comment
  *
  * @property OrderProductHistory $history
  * @property OrderProductItem[] $items
@@ -82,6 +89,50 @@ class OrderProduct extends FActiveRecord
       }
     }
     return null;
+  }
+
+  public function getPriceWithoutDiscount()
+  {
+    return $this->price + $this->discount;
+  }
+
+  public function getPriceWithDiscount()
+  {
+    return $this->price;
+  }
+
+  public function getSumWithDiscount()
+  {
+    return $this->sum;
+  }
+
+  public function getSumWithoutDiscount()
+  {
+    return $this->priceWithoutDiscount * $this->count;
+  }
+
+  public function getDiscountPercent()
+  {
+    if ($this->discount > 0 && $this->priceWithoutDiscount > 0)
+      return PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount);
+
+    return 0;
+  }
+
+  public function getGroupId()
+  {
+    return 0;
+  }
+
+  public function getComment()
+  {
+    foreach ($this->items as $item)
+    {
+      if ('комментарий' == mb_strtolower($item->name))
+        return $item->value;
+    }
+
+    return '';
   }
 
 }

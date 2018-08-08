@@ -71,10 +71,14 @@ class UserProfileController extends FController
 
     if( /*Yii::app()->request->isAjaxRequest &&*/ $userForm->save() )
     {
-      $userForm->responseSuccess(Yii::app()->controller->textBlockRegister(
+      $responseData = new ResponseData();
+      $responseData->setFormMessage(Yii::app()->controller->textBlockRegister(
         'Успешное изменение пользовательских данных',
         'Изменения сохранены'
       ));
+      //$responseData->
+
+      $userForm->responseSuccess($responseData);
     }
     else
     {
@@ -116,6 +120,14 @@ class UserProfileController extends FController
     );
 
     $orderDataProvider = new FActiveDataProvider('OrderHistory');
+
+    if ($orderDataProvider->totalItemCount == 1)
+    {
+      foreach ($orderDataProvider->getData() as $item)
+      {
+        $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
+      }
+    }
 
     if( empty(Yii::app()->user->data->login) )
     {

@@ -64,11 +64,11 @@
       <div class="header--right-top only-desktop">
         <a class="header--address-link" href="">Адрес шоу-рума</a>
 
-        <?php if (true) { ?>
-          <a class="header--profile-link" href="">Александр Петров</a>
-          <a class="header--logout-link" href="">Выход</a>
+        <?php if (Yii::app()->user->isGuest) { ?>
+          <a class="header--profile-link" href="<?php echo $this->createUrl('user/login') ?>">Вход с паролем</a>
         <?php } else { ?>
-          <a class="header--profile-link" href="">Вход с паролем</a>
+          <a class="header--profile-link" href="<?php echo $this->createUrl('userProfile/historyOrders') ?>"><?php echo Yii::app()->user->name ?></a>
+          <a class="header--logout-link" href="<?php echo $this->createUrl('user/logout') ?>">Выход</a>
         <?php } ?>
       </div>
 

@@ -246,15 +246,18 @@ $user = Yii::app()->user;
 
 
 
-          <?php echo $this->textBlockRegister('Профиль пользователя - Список заказов - Парковка', "
+          <?php
+          $replace = [
+            '{phone_link}' => ViewHelper::phone()->renderPhone(['class' => 'profile-page--parking-teaser-phone'], true)
+          ];
+          echo $this->textBlockRegister('Профиль пользователя - Список заказов - Парковка', "
             <div class=\"profile-page--parking-teaser\">
               <p>
                 Для посетителей Московского шоурума есть свободная парковка. Позвоните - мы Вас встретим!
               </p>
-              <a href=\"tel:88005556434\" class=\"profile-page--parking-teaser-phone\">8-800-555-64-34</a>
+              {phone_link}
             </div>
-          ");?>
-
+          ", null, $replace);?>
         </div>
       </div>
     </div>

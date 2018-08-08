@@ -67,6 +67,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
    * Форма
    */
   ?>
+  <?php if( $dataProvider->totalItemCount > 0 ) {?>
   <div id="bookmarks-form-section">
     <div class="bookmarks-page--caption">
       <div class="h1">Запрос менеджеру</div>
@@ -74,6 +75,8 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
 
     <div class="wrapper">
       <div class="bookmarks-page--form-container">
+        <?php echo $this->favoritesOrderForm ?>
+        <?php /*
         <form class="form one-column-form bookmarks-form" action="/" method="post">
           <div class="form-row">
             <div class="form-field">
@@ -104,6 +107,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
             <button class="submit-button"><span>Отправить запрос по&nbsp;отмеченным артикулам менеджеру</span></button>
           </div>
         </form>
+        */ ?>
 
         <div class="bookmarks-page--form-description">
           <span>
@@ -115,6 +119,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
       </div>
     </div>
   </div>
+  <?php } ?>
 </div>
 
 

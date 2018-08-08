@@ -79,6 +79,8 @@ return array(
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
   'orderSecondStep' => array('order/secondStep', 'pattern' => 'order_second_step'),
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
+  'orderPaymentProcess' => array('order/paymentProcess', 'pattern' => 'order_payment_process/<id:\d+>'),
+  'orderPaymentResult' => array('order/paymentResult', 'pattern' => 'order_payment_result'),
 
   //'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
   'promoCodeRequest' => array('product/requestPromoCode', 'pattern' => 'request_code'),
@@ -87,6 +89,7 @@ return array(
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
   'basketFastOrder' => array('basket/fastOrder', 'pattern' => 'basket/fastorder'),
+  'basketFavoritesOrder' => array('basket/favoritesOrder', 'pattern' => 'basket/favoritesorder'),
   'basketRequest' => array('basket/request', 'pattern' => 'basket/request'),
   'basketRepeatOrder' => array('basket/repeatOrder', 'pattern' => 'basket/repeat'),
 

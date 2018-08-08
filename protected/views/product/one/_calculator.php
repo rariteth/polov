@@ -69,12 +69,14 @@ $sizeObj = $model->size();
         <div class="text-center">
           <input type="text" id="calc-result" class="inp calculator-popup--result" v-model="numberOfRolls" readonly>
         </div>
+        <?php if ($model->dump > ProductDump::NOT_AVAILABLE) { ?>
         <div class="text-center">
           <button type="button" class="calculator-popup--submit-btn"
                   v-on="click: calcPrice">
             Посчитать цену
           </button>
         </div>
+        <?php } ?>
         <div class="text-center">
           <p class="s12 m10">
             Результаты расчета носят рекомендательный характер. <br>

@@ -26,8 +26,7 @@
     <div class="only-small-mobile product--mobile-label">
       Цена, <span class="currency">₽</span>
     </div>
-    <?php echo PriceHelper::price($data->getPrice())?>
-    <span class="currency"><span>₽</span></span>
+    <?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
   </td>
   <td class="product--amount">
     <div class="only-small-mobile product--mobile-label">
@@ -44,8 +43,7 @@
     <div class="only-small-mobile product--mobile-label">
       Стоимость, <span class="currency">₽</span>
     </div>
-    <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount)?>
-    <span class="currency"><span>₽</span></span>
+    <?php echo PriceHelper::price($data->getPrice() * $data->collectionAmount, ' <span class="currency"><span>₽</span></span>')?>
   </td>
   <td class="product--controls">
     <?php echo $this->basket->ui->buttonRemove($data, 'Удалить', array('class' => 'product--remove-button'))?>

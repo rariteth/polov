@@ -37,7 +37,7 @@ class XmlCommand extends CConsoleCommand
           'urlFormat' => 'path',
           'useStrictParsing' => true,
           'showScriptName' => false,
-          'baseUrl' => 'http://oboima.ru',
+          'baseUrl' => env('APP_BASE_URL', 'http://oboi-ma.ru/'),
         ]);
         $urlManager->init();
 

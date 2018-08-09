@@ -56,12 +56,12 @@ class elFinderVolumeFTPIIS extends elFinderVolumeFTP {
 		$stat['read'] = true;
 		if ($info[2] == '<DIR>')
 		{
-			$stat['size'] = 0;
+			$stat['Resize'] = 0;
 			$stat['mime'] = 'directory';
 		}
 		else
 		{
-			$stat['size'] = $info[2];
+			$stat['Resize'] = $info[2];
 			$stat['mime'] = $this->mimetype($stat['name']);
 		}
 

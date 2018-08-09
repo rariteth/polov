@@ -266,7 +266,7 @@ class elFinderVolumeFTP extends elFinderVolumeDriver {
 				$stat['name']  = $name;
 				if ($this->_inpath($target, $this->root) 
 				&& ($tstat = $this->stat($target))) {
-					$stat['size']  = $tstat['mime'] == 'directory' ? 0 : $info[4];
+					$stat['Resize']  = $tstat['mime'] == 'directory' ? 0 : $info[4];
 					$stat['alias'] = $this->_relpath($target);
 					$stat['thash'] = $tstat['hash'];
 					$stat['mime']  = $tstat['mime'];
@@ -277,7 +277,7 @@ class elFinderVolumeFTP extends elFinderVolumeDriver {
 					$stat['mime']  = 'symlink-broken';
 					$stat['read']  = false;
 					$stat['write'] = false;
-					$stat['size']  = 0;
+					$stat['Resize']  = 0;
 					
 				}
 				return $stat;
@@ -286,7 +286,7 @@ class elFinderVolumeFTP extends elFinderVolumeDriver {
 			$perm = $this->parsePermissions($info[0]);
 			$stat['name']  = $name;
 			$stat['mime']  = substr(strtolower($info[0]), 0, 1) == 'd' ? 'directory' : $this->mimetype($stat['name']);
-			$stat['size']  = $stat['mime'] == 'directory' ? 0 : $info[4];
+			$stat['Resize']  = $stat['mime'] == 'directory' ? 0 : $info[4];
 			$stat['read']  = $perm['read'];
 			$stat['write'] = $perm['write'];
 			$stat['perm']  = substr($info[0], 1);
@@ -534,8 +534,8 @@ class elFinderVolumeFTP extends elFinderVolumeDriver {
 						$stat['mime'] = strpos($val, 'dir') !== false ? 'directory' : $this->mimetype($path);
 						break;
 
-					case 'size':
-						$stat['size'] = $val;
+					case 'Resize':
+						$stat['Resize'] = $val;
 						break;
 
 					case 'modify':
@@ -562,7 +562,7 @@ class elFinderVolumeFTP extends elFinderVolumeDriver {
 				return array();
 			}
 			if ($stat['mime'] == 'directory') {
-				$stat['size'] = 0;
+				$stat['Resize'] = 0;
 			}
 			
 			if (isset($stat['chmod'])) {

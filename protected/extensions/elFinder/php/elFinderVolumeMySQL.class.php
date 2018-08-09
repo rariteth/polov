@@ -801,7 +801,7 @@ class elFinderVolumeMySQL extends elFinderVolumeDriver {
 	protected function _setContent($path, $fp) {
 		rewind($fp);
 		$fstat = fstat($fp);
-		$size = $fstat['size'];
+		$size = $fstat['Resize'];
 		
 		
 	}
@@ -827,7 +827,7 @@ class elFinderVolumeMySQL extends elFinderVolumeDriver {
 		$id = $this->_joinPath($dir, $name);
 		rewind($fp);
 		$stat = fstat($fp);
-		$size = $stat['size'];
+		$size = $stat['Resize'];
 		
 		if (($tmpfile = tempnam($this->tmpPath, $this->id))) {
 			if (($trgfp = fopen($tmpfile, 'wb')) == false) {

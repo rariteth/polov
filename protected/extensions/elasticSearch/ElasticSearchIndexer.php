@@ -10,7 +10,7 @@ namespace argilla\elasticSearch;
 use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
-use argilla\ext\buffer\Buffer;
+use argilla\core\buffer\Buffer;
 use Yii, Exception, CDbCriteria;
 use Arr, ProcessManager,  DaoFacet, Utils;
 

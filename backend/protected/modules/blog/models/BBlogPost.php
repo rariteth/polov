@@ -125,7 +125,7 @@ class BBlogPost extends BActiveRecord
       'blog_img' => 'Изображения',
       'author_id' => 'Автор',
       'time_read' => 'Время прочтения',
-      'size' => 'Размер превью',
+      'Resize' => 'Размер превью',
       'meta_title' => 'Заголовок шаринга',
       'meta_description' => 'Описание для шаринга',
     ]);

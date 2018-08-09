@@ -1,0 +1,67 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+use PHPUnit\Framework\TestCase;
+
+class OboimaApiTest extends TestCase
+{
+  public function testGetOrder()
+  {
+    $xml = '<?xml version="1.0" encoding="windows-1251"?>
+<order guid="6f678fd1-275d-11e8-899f-005056be36ef" date="2018.03.14" number="1282" customer_notification="0" customer_guid="8dc3316d-9c41-11e7-bf4a-005056be36ef" main_manager_guid="475349b8-c304-11e2-b6c6-005056af0002" second_manager_guid="00000000-0000-0000-0000-000000000000" designer_guid="00000000-0000-0000-0000-000000000000" designer_bonus="1260" referal_guid="00000000-0000-0000-0000-000000000000" referal_bonus="" referal_bonus_provider="" customer_region="Киров" SendToCabinetWithoutDiscount="0" delivery_method="ТК за счет клиента" delivery_adress="610000, Кировская обл, Киров г" delivery_info="получатель груза Тетерина Екатерина Евгеньевна  
+паспорт 8708 30 58 01." prepaid_summ="4389" shipped="" debt="" invoice_availability="1" order_status="В работе" payment_status="Оплачен полностью, 4 389 руб.">
+	<items>
+		<item sku="HT000031394" name="69144000 - Pretty Lili - CASELIO - ОБОИ" quantity="3 рул." variants="0" price="1540" discount_percent="5" summ_without_discount="4620" summ_with_discount="4389" Expected="3" ReservedStock="" Shipped="" availability="Ожидается поступление: 3 рул.&lt;br&gt;&lt;br&gt;" comment_for_customer="в наличии"/>
+	</items>
+</order>';
+
+    $_POST['xml'] = $xml;
+    $api = new \oboima\api\OrderApi();
+    $order = $api->importOrder();
+  }
+
+/*  public function testConnection()
+  {
+    $sendOrder = new \oboima\SendOrderTo1C();
+    //$sendOrder->send($this->getOrder());
+
+    $this->assertTrue(true);
+  }*/
+
+  private function getOrder()
+  {
+    $order = new \argilla\order\domains\Order();
+    $order->setId(1);
+
+    $buyer = new \argilla\order\domains\Buyer();
+    $buyer->setName('Василий');
+    $buyer->setPhone('+792023443223');
+    $buyer->setEmail('test@test.ru');
+    $buyer->setIp(Yii::app()->request->userHostAddress);
+    $order->setBuyer($buyer);
+
+    $product = new \argilla\order\domains\Product();
+    $product->setName('SD3801 - Splendour - GRANDECO - ОБОИ test');
+    $product->setPrice(1000);
+    $product->setCount(2);
+    $product->setPartitionId(1);
+    $product->setGuid('HT000012409');
+
+    $productItem = new \argilla\order\domains\ProductItem();
+    $productItem->setType('comment');
+    $productItem->setName('Комментарий');
+    $productItem->setValue('test 1');
+
+    $product->items()->addItem($productItem);
+    $products = [$product];
+
+    $order->setProducts($products);
+    $order->calcSum();
+
+    return $order;
+  }
+}

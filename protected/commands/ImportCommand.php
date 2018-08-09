@@ -86,10 +86,13 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
+  /**
+   * @throws Exception
+   */
   protected function importFrom1C()
   {
     if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
@@ -123,7 +126,7 @@ class ImportCommand extends AbstractImportCommand
       $clearTable->clear();
     }
 
-    $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
+    $catalogExchange = new \argilla\import\product\ProductImport();
     $catalogExchange->run();
 /*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
@@ -144,7 +147,7 @@ class ImportCommand extends AbstractImportCommand
 
   protected function importParameters()
   {
-    $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
+    $parameterExchange = new \argilla\import\parameter\ParameterImport();
     $parameterExchange->run();
   }
 
@@ -153,7 +156,7 @@ class ImportCommand extends AbstractImportCommand
    */
   protected function importCollections()
   {
-    $import = new \argilla\ext\catalogExchange\CollectionImport();
+    $import = new \argilla\import\product\CollectionImport();
     $import->run();
   }
 

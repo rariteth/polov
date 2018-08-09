@@ -1422,7 +1422,7 @@ abstract class elFinderVolumeDriver {
 			'mime'   => $mime,
 			'width'  => 0,
 			'height' => 0,
-			'size'   => filesize($tmpname));
+			'Resize' => filesize($tmpname));
 
 		// $w = $h = 0;
 		if (strpos($mime, 'image') === 0 && ($s = getimagesize($tmpname))) {
@@ -2076,8 +2076,8 @@ abstract class elFinderVolumeDriver {
 		// 	? $this->formatDate($stat['ts'])
 		// 	: 'unknown';
 
-		if (!isset($stat['size'])) {
-			$stat['size'] = 'unknown';
+		if (!isset($stat['Resize'])) {
+			$stat['Resize'] = 'unknown';
 		}
 
 		$stat['read']  = intval($this->attr($path, 'read', isset($stat['read']) ? !!$stat['read'] : null));
@@ -2240,7 +2240,7 @@ abstract class elFinderVolumeDriver {
 		}
 
 		if ($stat['mime'] != 'directory') {
-			return $stat['size'];
+			return $stat['Resize'];
 		}
 
 		$subdirs = $this->options['checkSubfolders'];
@@ -2249,7 +2249,7 @@ abstract class elFinderVolumeDriver {
 		foreach ($this->getScandir($path) as $stat) {
 			$size = $stat['mime'] == 'directory' && $stat['read']
 				? $this->countSize($this->_joinPath($path, $stat['name']))
-				: (isset($stat['size']) ? intval($stat['size']) : 0);
+				: (isset($stat['Resize']) ? intval($stat['Resize']) : 0);
 			if ($size > 0) {
 				$result += $size;
 			}

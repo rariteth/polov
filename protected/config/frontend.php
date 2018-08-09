@@ -140,7 +140,7 @@ $config = [
         [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
           'ipFilters' => ['192.168.*'],
-          'enabled' => YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
+          'enabled' => true//YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
         ],
       ],
     ],
@@ -194,7 +194,8 @@ $config = [
   'controllerMap' => [
     'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
     'location' => 'argilla\\ext\\location\\LocationController',
-    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
+    'oboimaApi' => 'oboima\\controllers\\OboimaApiController'
+    //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
     //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
   ],

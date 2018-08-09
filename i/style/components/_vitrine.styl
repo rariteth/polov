@@ -231,7 +231,7 @@
   .product--fav-btn {
     @extend .btn;
     width: 28px; height: @width;
-    background: url(/i/heart-icon.svg) no-repeat 50% / 18px auto;
+    background: url(/i/heart-icon-contour.svg) no-repeat 50% / 18px auto;
     font-size: 0;
     position: absolute;
     right: 10px; top: 50%;
@@ -240,6 +240,10 @@
 
     html:not(.is-touch-device) & {
       opacity: 0;
+    }
+
+    &.active {
+      background-image: url(/i/heart-icon.svg);
     }
   }
 

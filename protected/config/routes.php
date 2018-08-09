@@ -154,7 +154,13 @@ return array(
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
 
-  'oboimaApi' => ['oboimaApi/order', 'pattern' => 'api/order']
+  'oboimaApiOrder' => ['oboimaApi/order', 'pattern' => 'api/order'],
+  'oboimaApiInvoice' => ['oboimaApi/invoice', 'pattern' => 'api/invoice'],
+  'oboimaApiMessage' => ['oboimaApi/message', 'pattern' => 'api/message'],
+  'oboimaApiManagers' => ['oboimaApi/managers', 'pattern' => 'api/managers'],
+  'oboimaApiToken' => ['oboimaApi/token', 'pattern' => 'api/token'],
+  'oboimaApiUserCreate' => ['oboimaApi/userCreate', 'pattern' => 'api/user/create'],
+  'oboimaApiUserUpdate' => ['oboimaApi/userUpdate', 'pattern' => 'api/user/update'],
 
   //'popup' => array('popup/popup', 'pattern' => 'popup/<popup:\w+>'),
 

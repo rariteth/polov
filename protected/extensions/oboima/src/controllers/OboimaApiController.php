@@ -9,6 +9,7 @@ namespace oboima\controllers;
 
 use FController;
 use oboima\api\OrderApi;
+use oboima\api\Response;
 use Yii;
 
 class OboimaApiController extends FController
@@ -18,5 +19,43 @@ class OboimaApiController extends FController
     $api = new OrderApi();
     $api->importOrder();
     Yii::app()->end();
+  }
+
+  public function actionInvoice()
+  {
+    $this->fakeResponse();
+  }
+
+  public function actionMessage()
+  {
+    $this->fakeResponse();
+  }
+
+  public function actionManagers()
+  {
+    $this->fakeResponse();
+  }
+
+  public function actionUserCreate()
+  {
+    $this->fakeResponse();
+  }
+
+
+  public function actionUserUpdate()
+  {
+    $this->fakeResponse();
+  }
+
+  public function actionToken()
+  {
+    $this->fakeResponse();
+  }
+
+  protected function fakeResponse()
+  {
+    $response = new Response();
+    $response->success('OK');
+    $response->render();
   }
 }

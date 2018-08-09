@@ -49,11 +49,12 @@ $WINDOW.on('resize.promocodePin promocodePinInit', function() {
 function pinPromocodeLink() {
   const $promocodeLink = $('.promocode-popup-link');
   const $footer = $('.footer');
-  const footerPosition = $footer.offset().top;
 
   $WINDOW.off('scroll.promocodePin').on('scroll.promocodePin', function() {
     const scrollTop = $WINDOW.scrollTop();
-    const delta = (scrollTop + WINDOW_HEIGHT - 100) - footerPosition;
+    const windowHeight = $WINDOW.height();
+    const footerPosition = $footer.offset().top;
+    const delta = (scrollTop + windowHeight + 40) - footerPosition;
 
     if (delta > 0) {
       $promocodeLink.css('marginBottom', delta);

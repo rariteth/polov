@@ -182,7 +182,7 @@ class ProductParametersBehavior extends CModelBehavior
     $parameters = [];
 
     if( !empty($this->owner->country) )
-      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->country->name);
+      $parameters[] = $this->createFakeParameter('Страна', $this->owner->country->name);
 
     $parameters = array_merge($productParameters, $parameters);
 

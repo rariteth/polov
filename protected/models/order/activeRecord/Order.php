@@ -38,6 +38,8 @@ class Order extends FActiveRecord
 {
   const TYPE_FAST = 'fast';
 
+  const TYPE_FAVORITES = 'favorites';
+
   const TYPE_BASKET = 'basket';
 
   public $agreementConfirmed;
@@ -47,8 +49,8 @@ class Order extends FActiveRecord
   public function rules()
   {
     return array(
-      array('phone', 'required', 'except' => 'fastOrder, market'),
-      array('phone', 'required', 'on' => 'fastOrder'),
+      array('phone', 'required', 'except' => 'fastOrder, market, favoritesOrder'),
+      array('phone', 'required', 'on' => 'fastOrder, favoritesOrder'),
       array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('email', 'email'),
       array('name, phone, address, comment', 'length', 'min' => 3, 'max' => 255),

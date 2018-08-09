@@ -106,7 +106,10 @@ class AbstractCollection extends CComponent implements IteratorAggregate, ArrayA
     $st = 0;
     foreach($this->collectionTree as $item)
     {
-      $data[$item->key ? $item->key : $st++] = $item;
+      $key = ($item->key ? $item->key : $st++);
+      $value = (is_object($item) && method_exists($item, 'toArray') ? $item = $item->toArray() : $item);
+
+      $data[$key] = $value;
     }
 
     return $data;

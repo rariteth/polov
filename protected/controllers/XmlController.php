@@ -6,46 +6,59 @@
 class XmlController extends CController
 {
 
+  /**
+   * @throws CException
+   */
   public function actionYandex()
   {
-    /** @var \argilla\catalog\yml\YandexXmlProvider $provider */
+
+
+    echo 123;
+
+    die();
+  }
+
+  /**
+   * @throws CException
+   */
+  public function actionSitemap()
+  {
+
+    Yii::import('frontend.components.url.*');
+
+
+    $sitemap = dirname(__DIR__) . '/../f/sitemap/sitemap.xml';
+    $index = dirname(__DIR__) . '/../f/sitemap/sitemap-index.xml';
+
+    if(!file_exists(pathinfo($sitemap, PATHINFO_DIRNAME)))
+      CFileHelper::createDirectory(pathinfo($sitemap, PATHINFO_DIRNAME), 0775, true);
+
+    /** @var \argilla\sitemap\SitemapProvider $provider */
     $provider = Yii::createComponent([
-      'class' => \argilla\catalog\yml\YandexXmlProvider::class,
-      'fileName' => __DIR__ . '/../../f/xml/yandex.xml',
+      'class' => \argilla\sitemap\SitemapProvider::class,
+      'fileName' => $index,
       'force' => Yii::app()->request->getParam('force') === 'force',
-      'builder' => function (\argilla\catalog\yml\YandexXmlProvider $provider) {
-        $db = Yii::app()->db;
+      'builder' => function(\argilla\sitemap\SitemapProvider $provider) use ($sitemap, $index) {
 
-        //строим criteria
-        $criteria = new CDbCriteria([
-          'condition' => 'product.visible = 1 and product.dump = 1 and product.price > 0 '
-            . ' and partition.is_export_yandex = 1 and category.is_export_yandex = 1 and collection.is_export_yandex',
+        /** @var FUrlManager $urlManager */
+        $urlManager = Yii::createComponent([
+          'class' => 'FUrlManager',
+          'urlFormat' => 'path',
+          'useStrictParsing' => true,
+          'showScriptName' => false,
+          'baseUrl' => 'http://oboima.ru',
         ]);
+        $urlManager->init();
 
-        $hasImg = $db->createCommand()
-          ->select('img.parent')
-          ->from('{{product_img}} as img')
-          ->where('img.type = :type', [':type' => 'main'])
-          ->queryColumn();
+        $dataProvider = new \argilla\sitemap\DataProvider($urlManager);
 
-        $withoutImages = $db->createCommand()
-          ->select('product.id')
-          ->from('{{product}} as product')
-          ->where(['NOT IN', 'product.id', $hasImg])
-          ->queryColumn();
-
-        $criteria->addNotInCondition('product.id', $withoutImages);
-
-        $assignmentRepository = new \argilla\catalog\yml\repository\ProductAssignmentReadRepository($db);
-        $imageRepository = new \argilla\catalog\yml\repository\ProductImageReadRepository($db);
-        $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository, $imageRepository);
-
-        $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository);
-        $xmlBuilder->exec($provider->fileName);
-      },
+        $builder = new \argilla\sitemap\Builder($dataProvider, rtrim($urlManager->baseUrl, '/') . '/f/sitemap/', $sitemap, $index);
+        $builder->exec();
+      }
     ]);
+
     $provider->init();
-    echo $provider->render();
+    $provider->render();
   }
 
   public function actionGoogle()

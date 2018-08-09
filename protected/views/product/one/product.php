@@ -22,13 +22,13 @@
   <div class="wrapper">
     <div class="product-card--article">Арт. <?php echo $model->getArticul(); ?></div>
 
+    <?php if (isset($model->category->brag) && !empty($model->category->brag)) { ?>
     <div class="attention-block">
       <div class="attention-block--content">
-        <?php if (isset($model->category->brag) && !empty($model->category->brag)) { echo $model->category->brag; } else {?>
-          Компания Обойма – официальный партнер Marburg. Лучшие условия поставки, склад в Москве.
-        <?php } ?>
+        <?php echo $model->category->brag ?>
       </div>
     </div>
+    <?php }?>
 
     <div class="product-card--content">
       <div class="product-card--gallery-column">
@@ -83,6 +83,7 @@
                     <?php echo $economy;?>%
                   </div>
                 <?php } ?>
+                <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn-inline'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
               </div>
             </div>
 
@@ -115,20 +116,22 @@
           </div>
 
           <div class="product-card--row product-card--row_buy-block">
-            <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div class="product-card--buttons-group">
-                <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
-                <div class="text-center">
-                  <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', ['class' => 'product-card--fast-order-link'], [
-                      'name' => $model->getName(),
-                      'url' => $model->getUrl(),
-                      'img' => $model->image->pre
-                  ])?>
-                </div>
+
+                <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
+                  <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+                  <div class="text-center">
+                    <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', ['class' => 'product-card--fast-order-link'], [
+                        'name' => $model->getName(),
+                        'url' => $model->getUrl(),
+                        'img' => $model->image->pre
+                    ])?>
+                  </div>
+                <?php } ?>
               </div>
-            <?php } else {?>
-              <?php //OboimaHelper::requestOrderButton($model)?>
-            <?php }?>
+            <?php /*} else {?>
+              <?php #OboimaHelper::requestOrderButton($model)?>
+            <?php }*/?>
 
             <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
               <div class="product-card--spinner spinner js-spinner">
@@ -139,15 +142,19 @@
               </div>
             <?php }?>
 
+            <?php if ($model->size()->exists()) {?>
             <div class="product-card--buttons-group">
               <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
             </div>
+            <?php } ?>
           </div>
 
+          <?php if ($model->category->show_cheaper) {?>
           <div class="product-card--found-cheaper">
             Нашли дешевле? Снизим цену!
             <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
+          <?php } ?>
 
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>
@@ -180,9 +187,7 @@
               <div class="product-card--collection-name">
                 <a href="<?php echo $model->collection->getUrl();?>"><?php echo $model->collection->name;?></a>
               </div>
-              <?php /*
-              <div class="product-card--collection-amount">27 артикулов</div>
-              */?>
+              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', CollectionsService::getInstance()->getProductsCount($model->collection->id)) ?></div>
             </div>
           <?php }?>
         </div>
@@ -193,7 +198,7 @@
   </div>
 </div>
 
-<?php if( $pictureParameter = $model->getParameterById(OboimaHelper::PICTURE_PARAM_ID) ) {?>
+<?php if( $pictureParameter = $model->getParameterByKey(OboimaHelper::PICTURE_PARAM_KEY) ) {?>
 
   <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
     <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
@@ -264,4 +269,4 @@
   </div>
 </section>
 
-<?php $this->renderPartial('one/_calculator', $_data_);?>
+<?php if ($model->size()->exists()) $this->renderPartial('one/_calculator', $_data_);?>

@@ -155,6 +155,9 @@ $config = [
     'mode' => 'backend',
   ],
 
+  'sourceLanguage' => 'ru_ru',
+  'language' => 'ru',
+
 ];
 
 return \CMap::mergeArray($share, $config);

@@ -7,12 +7,12 @@
 
 <div class="product">
   <div class="product--name">
-    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getName();?></a>
+    <a href="<?php echo $data->getUrl()?>"><?php echo $data->getHeader();?></a>
   </div>
   <div class="product--image js-gallery">
     <?php if( $image = $data->getImage() ) { ?>
       <a href="<?php echo $data->getUrl()?>">
-        <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getName());?>">
+        <img src="<?php echo $image->pre?>" alt="<?php echo CHtml::encode($data->getHeader());?>">
       </a>
     <?php }?>
 
@@ -23,9 +23,10 @@
 
       <?php if( $parameters = $data->getParametersTablet() ) {?>
         <div class="product--params">
-          <?php foreach($parameters as $parameter) {?>
+          <?php echo implode(', ', Arr::getColumn($parameters, 'value')) ?>
+          <?php /* foreach($parameters as $parameter) {?>
             <?php echo $parameter->value;?><?php if( end($parameters)->id != $parameter->id ) echo ',' ?>
-          <?php }?>
+          <?php } */?>
         </div>
       <?php }?>
     </div>
@@ -65,6 +66,6 @@
       <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
     </div>
 
-    <?php  echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product--fav-btn'), \argilla\collection\ui\BasketUI::BT_TOGGLE)?>
+    <?php echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>
 </div>

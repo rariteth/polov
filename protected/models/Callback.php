@@ -18,6 +18,7 @@ class Callback extends FActiveRecord
   {
     return array(
       array('phone', 'required'),
+      array('phone', 'match', 'pattern' => '/^[+\d()\-\s]+$/'),
       array('name', 'length', 'max' => 255),
       array('time, content', 'safe'),
     );

@@ -1,11 +1,11 @@
 
 <div class="mobile-menu js-menu" id="mobile-menu">
   <div class="mobile-menu--auth">
-    <?php if (true) { ?>
-      <a class="mobile-menu--profile-link" href="">Александр Петров</a>
-      <a class="mobile-menu--logout-link" href="">Выход</a>
+    <?php if (Yii::app()->user->isGuest) { ?>
+      <a class="mobile-menu--profile-link" href="<?php echo $this->createUrl('user/login') ?>">Вход с паролем</a>
     <?php } else { ?>
-      <a class="mobile-menu--profile-link" href="">Вход с паролем</a>
+      <a class="mobile-menu--profile-link" href="<?php echo $this->createUrl('userProfile/historyOrders') ?>"><?php echo Yii::app()->user->name ?></a>
+      <a class="mobile-menu--logout-link" href="<?php echo $this->createUrl('user/logout') ?>">Выход</a>
     <?php } ?>
   </div>
   <ul>
@@ -55,20 +55,14 @@
       <ul>
         <li class="has-dropdown">
           <a>Покупателям</a>
-          <ul class="dropdown">
-            <li><a href="">Как купить?</a></li>
-            <li><a href="">Доставка</a></li>
-            <li><a href="">Рассрочка</a></li>
-            <li><a href="">Возврат</a></li>
-          </ul>
-        </li>
+          <?php echo ViewHelper::menu($this->getMenuBuilder()->getMenu('for_byers'), [], ['htmlOptions' => ['class' => 'dropdown']])?>
       </ul>
     </div>
   </div>
 </div>
 
 
-
+<?php if (false) {?>
 <div class="mobile-menu" id="mobile-menu">
 
   <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], [
@@ -83,7 +77,7 @@
   <?php */ ?>
 
   <ul class="info-menu">
-    <li><a href="<?php echo $this->createUrl('info/index', ['url' => 'payment_and_delivery'])?>">Доставка и оплата</a></li>
+    <li><a href="<?php echo $this->createUrl('info/index', ['url' => 'delivery'])?>">Доставка и оплата</a></li>
     <li class="has-dropdown">
       <a>Покупателям</a>
       <ul class="dropdown">
@@ -116,3 +110,4 @@
     <?php }?>
   </footer>
 </div>
+<?php } ?>

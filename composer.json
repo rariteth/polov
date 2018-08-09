@@ -10,7 +10,8 @@
         "yiisoft/yii": "^1.1",
         "symfony/dotenv": "^3.3",
         "elisdn/php-hydrator": "^1.0",
-        "intervention/image": "^2.4"
+        "intervention/image": "^2.4",
+        "samdark/sitemap": "^2.2"
     },
     "autoload": {
         "files": [
@@ -37,7 +38,8 @@
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
             "oboima\\":  "protected/extensions/oboima/src",
-            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src"
+            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
+            "argilla\\sitemap\\": "protected/extensions/sitemap/"
         }
     },
     "require-dev": {

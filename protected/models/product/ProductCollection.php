@@ -19,13 +19,14 @@
  * @property string $warehouse_use
  *
  * @property ProductType $type
+ * @property ProductCategory $category
  */
 class ProductCollection extends FActiveRecord
 {
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'useDefaultImage' => true,),
     );
   }
 
@@ -44,6 +45,7 @@ class ProductCollection extends FActiveRecord
     return array(
       'assignment' => array(self::HAS_ONE, 'ProductTreeAssignment', 'src_id', 'condition' => 'src="collection"'),
       'type' => array(self::HAS_ONE, 'ProductType', 'dst_id', 'condition' => 'dst="type"', 'through' => 'assignment'),
+      'category' => array(self::HAS_ONE, 'ProductCategory', 'dst_id', 'condition' => 'dst="category"', 'through' => 'assignment',),
     );
   }
 
@@ -54,8 +56,8 @@ class ProductCollection extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
-    $route = 'product/collection';
-    $data = ['collection' => $this->url];
+    $route = 'product/collectionCategory';
+    $data = ['collection' => $this->url, 'category' => $this->category->url];
 
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
   }

@@ -57,10 +57,14 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( $this->owner->isNewRecord )
       return false;
 
-    $orderList = ['ABS(price - '.$this->owner->getPrice().')'];
-    $orderList[] = $order;
-
     $criteria = new CDbCriteria();
+    $criteria->compare('t.id', '<>'.$this->owner->id);
+
+    $orderList = [
+      'IF(dump > ' . ProductDump::NOT_AVAILABLE . ', 0, 1)',
+      'ABS(price - '.$this->owner->getPrice().')',
+    ];
+    $orderList[] = $order;
     $criteria->order = implode(', ', $orderList);
     $criteria->limit = $limit;
 
@@ -72,10 +76,10 @@ class RelatedProductsBehavior extends AssociationBehavior
     if( isset($this->owner->category) )
       $criteria->compare('a.category_id', $this->owner->category->id);*/
 
-    $parameterName = $this->owner->getParameterById(OboimaHelper::PICTURE_PARAM_ID);
+    $parameterName = $this->owner->getParameterByKey(OboimaHelper::PICTURE_PARAM_KEY);
     if ($parameterName && !empty($parameterName->values))
     {
-      $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = '.OboimaHelper::PICTURE_PARAM_ID;
+      $criteria->join = 'JOIN '.ProductParameter::table().' AS param ON t.id = param.product_id AND param.param_id = ' . $parameterName['id'];
       $ids = Arr::getColumn($parameterName->values, 'id');
       $criteria->compare('param.variant_id', $ids);
     }
@@ -84,7 +88,9 @@ class RelatedProductsBehavior extends AssociationBehavior
       $criteria->compare('t.id', 0);
     }
 
-    return $this->getProductList($criteria)->getDataProvider();
+    $list = new ProductList($criteria, null, false);
+
+    return $list->getDataProvider();
   }
 
   public function getElasticSimilarTabs()

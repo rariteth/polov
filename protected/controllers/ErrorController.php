@@ -99,6 +99,7 @@ class ErrorController extends FController
       Yii::app()->request->redirect($returnUrl);
     }
 
+    /*
     if( $this->error['type'] == 'ErrorFilterException' )
     {
       if( Yii::app()->request instanceof FilterHttpRequest )
@@ -108,5 +109,6 @@ class ErrorController extends FController
       Yii::app()->session[\argilla\filter\components\storage\SessionStateStorage::COMMON_SESSION_KEY] = null;
       Yii::app()->request->redirect($returnUrl);
     }
+    */
   }
 }

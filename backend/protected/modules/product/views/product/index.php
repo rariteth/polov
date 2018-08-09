@@ -34,7 +34,7 @@ $this->widget('BCustomColumnsGridView', array(
     [
       'name' => 'companion',
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
-      'header' => 'Компанионы',
+      'header' => 'Компаньоны',
       'class' => 'BPopupColumn',
     ],
   ],

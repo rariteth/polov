@@ -20,7 +20,7 @@
         <div class="product-card--companions-slider js-gallery-slider">
           <?php foreach($companions as $companion) {?>
             <a class="item js-toggle-companion" href="<?php echo $companion->getUrl();?>" data-image="<?php echo $companion->getImage();?>" data-article="<?php echo $companion->getArticul();?>" data-price="<?php echo $companion->getPrice();?>">
-              <img src="<?php echo $companion->getImage();?>" alt="" />
+              <img src="<?php echo $companion->getImage();?>" alt="<?php echo CHtml::encode($model->getHeader()) ?>" />
             </a>
           <?php }?>
         </div>
@@ -49,7 +49,7 @@
       <div class="product-card--gallery-slider js-gallery-slider js-gallery">
         <?php foreach($gallery as $image) { ?>
           <a class="item js-gallery-item" href="<?php echo $image?>">
-            <img src="<?php echo $image->pre?>" alt="Фото товара <?php echo $model->getHeader()?>" title="Фото товара <?php echo $model->getHeader()?>" />
+            <img src="<?php echo $image->pre?>" alt="Фото товара <?php echo CHtml::encode($model->getHeader()) ?>" title="Фото товара <?php echo CHtml::encode($model->getHeader()) ?>" />
           </a>
         <?php } ?>
       </div>

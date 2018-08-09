@@ -17,8 +17,15 @@ class InfoController extends FController
 
     $this->breadcrumbs = $model->getBreadCrumbs();
 
-    $this->render($model->getTemplate(), array(
+    $data = array(
       'model' => $model,
-    ));
+    );
+
+    if ('credit' == $url)
+    {
+      $data['contact'] = Contact::model()->findByAttributes(['sysname' => 'contacts']);
+    }
+
+    $this->render($model->getTemplate(), $data);
   }
 }

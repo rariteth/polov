@@ -90,7 +90,7 @@
       </div>
 
       <div class="footer--column footer--column_rating">
-        <a href="" target="_blank">
+        <a href="https://market.yandex.ru/shop/433293/reviews" target="_blank">
           <img src="/i/yamarket.png" alt="" />
         </a>
       </div>

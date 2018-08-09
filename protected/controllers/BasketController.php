@@ -52,6 +52,47 @@ class BasketController extends FController
     }
   }
 
+  public function actionFavoritesOrder()
+  {
+    $form = $this->favoritesOrderForm;
+    $form->ajaxValidation();
+
+    $fastOrderBasket = new argilla\collection\FBasket('favoritesOrderBasket', array(), false);
+    //$fastOrderBasket->collection = clone $this->favorite->collection;
+
+    foreach ($this->favorite->collection->toArray() as $collectionElement)
+    {
+      if ($collectionElement['items']['check']['itemValue'])
+      {
+        unset($collectionElement['items']['check']);
+        $fastOrderBasket->collection->add($collectionElement);
+      }
+    }
+
+    if( !$fastOrderBasket->isEmpty() && $form->process() )
+    {
+      $orderFactory = new \argilla\order\factory\BasketOrderFactory();
+      $order = $orderFactory->createFavoritesOrder($form->model, $fastOrderBasket);
+      $this->extendOrderData($order);
+
+      $repository = new \argilla\order\repository\OrderRepository();
+      $repository->createOrder($order);
+      $order = $repository->getOrderById($order->getId());
+
+      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
+
+      Yii::app()->notification->send('FavoritesOrderBackend', ['order' => $order], null, 'backend');
+      Yii::app()->notification->send('FavoritesOrder', ['model' => $order], $order->getBuyer()->getEmail());
+
+      $formMessage = $this->textBlockRegister(
+        'Избранное - Заявка принята',
+        '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
+        null
+      );
+      $form->responseSuccess($formMessage);
+    }
+  }
+
   public function actionRequest()
   {
     $form = $this->getRequestForm();

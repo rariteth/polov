@@ -92,6 +92,11 @@
   @media $small-mobile {
     text-align: center;
     margin-top: 10px;
+
+    .product-card--primary-info-group{
+      margin-left: auto;
+      margin-right: auto;
+    }
   }
 }
 
@@ -538,6 +543,49 @@
   white-space: nowrap;
   text-decoration: none;
   border-bottom: 1px solid rgba(#828282, .5);
+}
+
+.product-card--fav-btn-inline {
+  @extend .btn;
+  width: 47px;
+  height: 47px;
+  line-height: 47px;
+  margin-top: 8px;
+  margin-left: 4px;
+  background: url(/i/heart-icon-contour.svg) no-repeat 50% / 32px auto;
+  font-size: 0;
+  position: absolute;
+  transition: opacity .25s ease;
+
+  @media only screen and (max-width: 1024px) and (min-width: 768px) {
+    margin-top: 0;
+  }
+  @media only screen and (max-width: 480px){
+    position: relative;
+    top: -15px;
+  }
+}
+
+.product-card--fav-btn {
+  @extend .btn;
+  width: 32px; height: 32px;
+  background: url(/i/heart-icon-contour.svg) no-repeat 50% / 32px auto;
+  font-size: 0;
+  position: absolute;
+  top: -50px;
+  right: -15px;
+  transform: translateY(-50%);
+  transition: opacity .25s ease;
+
+  @media only screen and (max-width: 480px){
+    top: 28%;
+    right: -44px;
+  }
+}
+
+.product-card--fav-btn.active,
+.product-card--fav-btn-inline.active {
+  background: url(/i/heart-icon.svg) no-repeat 50% / 32px auto;
 }
 
 .product-card--spinner {

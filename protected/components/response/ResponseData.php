@@ -25,6 +25,8 @@ class ResponseData
 
   protected $callbacks;
 
+  protected $reload = false;
+
   public function addEvent($eventName, $data)
   {
     $this->events[] = [
@@ -87,6 +89,11 @@ class ResponseData
     return $this;
   }
 
+  public function setReload($value)
+  {
+    $this->reload = (bool) $value;
+  }
+
   public function setFormMessage($formMessage)
   {
     $this->formMessage = $formMessage;
@@ -119,6 +126,9 @@ class ResponseData
 
     if( $this->events )
       $data['events'] = $this->events;
+
+    if ($this->reload)
+      $data['reload'] = $this->reload;
 
     return json_encode($data);
   }

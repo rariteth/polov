@@ -4,50 +4,48 @@
  */
 ?>
 <nav class="main-menu only-desktop js-menu">
-  <div class="wrapper">
-    <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
-    <ul>
-      <li class="has-dropdown">
-        <a href="">Каталог обоев</a>
-        <div class="dropdown">
-          <ul class="wrapper">
-            <li class="dropdown--column">
-              <span class="dropdown--caption">Помещение</span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogRoomMenu()) ?>
-            </li>
-            <li class="dropdown--column">
-              <span class="dropdown--caption">Вид</span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogVidMenu()) ?>
-            </li>
-            <li class="dropdown--column">
-              <span class="dropdown--caption">Цена</span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu()) ?>
-            </li>
-            <li class="dropdown--column dropdown--column_colors">
-              <span class="dropdown--caption">Цвет</span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogColorMenu()) ?>
-            </li>
-            <li class="dropdown--column">
-              <span class="dropdown--caption">
-                Популярные рисунки
-                <a href="" class="dropdown--more-link">Все рисунки</a>
-              </span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu()) ?>
-            </li>
-            <li class="dropdown--column dropdown--column_multicolumn">
-              <span class="dropdown--caption">
-                Популярные бренды
-                <a href="<?php echo $this->createUrl('product/categories') ?>" class="dropdown--more-link">Все бренды</a>
-              </span>
-              <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu()) ?>
-              <div class="dropdown--catalogue-link">
-                <a href="<?php echo $this->createUrl('product/partition', ['partition' => 'oboi']) ?>">Показать все обои (около 50 000 артикулов)</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </li>
-      <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], ['menuWrapperTag' => false]) ?>
-    </ul>
-  </div>
+  <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
+  <ul>
+    <li class="has-dropdown">
+      <a href="">Каталог обоев</a>
+      <div class="dropdown">
+        <ul class="wrapper">
+          <li class="dropdown--column">
+            <span class="dropdown--caption">Помещение</span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogRoomMenu()) ?>
+          </li>
+          <li class="dropdown--column">
+            <span class="dropdown--caption">Вид</span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogVidMenu()) ?>
+          </li>
+          <li class="dropdown--column">
+            <span class="dropdown--caption">Цена</span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu()) ?>
+          </li>
+          <li class="dropdown--column dropdown--column_colors">
+            <span class="dropdown--caption">Цвет</span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogColorMenu()) ?>
+          </li>
+          <li class="dropdown--column">
+            <span class="dropdown--caption">
+              Популярные рисунки
+              <a href="" class="dropdown--more-link">Все рисунки</a>
+            </span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu()) ?>
+          </li>
+          <li class="dropdown--column dropdown--column_multicolumn">
+            <span class="dropdown--caption">
+              Популярные бренды
+              <a href="<?php echo $this->createUrl('product/categories') ?>" class="dropdown--more-link">Все бренды</a>
+            </span>
+            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu()) ?>
+            <div class="dropdown--catalogue-link">
+              <a href="<?php echo $this->createUrl('product/partition', ['partition' => 'oboi']) ?>">Показать все обои (около 50 000 артикулов)</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], ['menuWrapperTag' => false]) ?>
+  </ul>
 </nav>

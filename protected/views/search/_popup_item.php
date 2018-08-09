@@ -12,14 +12,16 @@
       <img src="<?php echo $image;?>"/>
     </div>
   <?php } ?>
-  <div class="autocomplete-item--name">
-    <?php echo $name;?>
-    <?php /*<div class="autocomplete-item--article"><?php echo $articul;?></div>*/ ?>
-  </div>
-  <?php if( PriceHelper::isNotEmpty($price)  ) {?>
-    <div class="autocomplete-item--price">
-      <div class="autocomplete-price"><?php echo PriceHelper::price($price, ' руб.');?></div>
+  <div class="autocomplete-item--content">
+    <div class="autocomplete-item--name">
+      <?php echo $name;?>
+      <?php /*<div class="autocomplete-item--article"><?php echo $articul;?></div>*/ ?>
     </div>
-  <?php }?>
+    <?php if( PriceHelper::isNotEmpty($price)  ) {?>
+      <div class="autocomplete-item--price">
+        <div class="autocomplete-price"><?php echo PriceHelper::price($price, ' руб.');?></div>
+      </div>
+    <?php }?>
+    </div>
   </div>
 </div>

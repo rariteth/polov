@@ -194,7 +194,8 @@ $config = [
   'controllerMap' => [
     'retailCrm' => 'ext.retailcrm.controllers.RetailCrmController',
     'location' => 'argilla\\ext\\location\\LocationController',
-    'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
+    'oboimaApi' => 'oboima\\controllers\\OboimaApiController'
+    //'exportOrder' => 'frontend.extensions.exportOrders.controllers.ExportOrderController',
     //'promoCode' => 'frontend.extensions.promoCode.PromoCodeController',
     //'creditSystem' => 'frontend.extensions.creditSystem.controllers.CreditController'
   ],

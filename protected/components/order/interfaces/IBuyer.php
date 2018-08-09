@@ -43,4 +43,8 @@ interface IBuyer
   public function setPhone($phone);
 
   public function setIp($ip);
+
+  public function getGuid();
+
+  public function setGuid($guid);
 }

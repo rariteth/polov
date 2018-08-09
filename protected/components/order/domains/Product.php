@@ -14,7 +14,7 @@ class Product extends \argilla\order\entity\Product
     $this->setId(null);
     $this->setOrderId(null);
     $this->setOwnerId(null);
-    $this->setType('ProductOffer');
+    $this->setType('Product');
     $this->setSum(0);
     $this->setName('');
     $this->setPrice(0);

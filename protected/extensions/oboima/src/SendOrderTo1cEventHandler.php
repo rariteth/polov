@@ -6,8 +6,9 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\ext\oboimaOrder;
+namespace oboima;
 
+use argilla\order\repository\OrderRepository;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
 
@@ -19,8 +20,12 @@ class SendOrderTo1cEventHandler extends AbstractListener
    */
   public function handle(EventInterface $event, $param = null)
   {
-    //$sendOrder = new SendOrderTo1C();
-    //$sendOrder->send($param);
+    $sendOrder = new SendOrderTo1C();
+    $guid = $sendOrder->send($param);
+    $param->setExternal($param->getType(), $guid);
+
+    $repository = new OrderRepository();
+    $repository->updateOrder($param);
   }
 }
 

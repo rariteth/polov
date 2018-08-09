@@ -51,7 +51,7 @@ class ExportOrderController extends FController
 
     try
     {
-      Yii::import('frontend.extensions.oboimaOrder.OboimaOrder');
+      Yii::import('frontend.extensions.oboimaOrder.src.OboimaOrder');
       $exportOrderManager = new ExportOrderManager();
       $exportOrderManager->setOrderXmlBuilder(new OboimaOrder());
       $this->process($exportOrderManager);
@@ -73,6 +73,8 @@ class ExportOrderController extends FController
    */
   protected function process($exportOrderManager)
   {
+    $this->logger->log('rawBody: '.Yii::app()->request->getRawBody().PHP_EOL, true);
+
     if( Yii::app()->request->getQuery('type') != 'sale' )
     {
       $this->testConnection();
@@ -157,10 +159,10 @@ class ExportOrderController extends FController
     $exportOrderManager->prepareExport();
     $exportOrderManager->export();
     $exportOrderManager->render();
-    //$this->success();
+    $this->success($exportOrderManager);
 
     //Костыль который убирает зацикливание 1С
-    $this->fix1CLoop($exportOrderManager);
+    //$this->fix1CLoop($exportOrderManager);
 
     $this->response('Выгрузка завершена', 'Отдан файл: <a href="'.Yii::app()->request->hostInfo.$exportOrderManager->getFileName().'">'.$exportOrderManager->getFileName().'</a>', false);
   }

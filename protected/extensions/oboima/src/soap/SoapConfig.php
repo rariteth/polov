@@ -5,15 +5,15 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\oboimaOrder\soap;
+namespace oboima\soap;
 
-class Soap1CConfig
+class SoapConfig
 {
-  private $soupUrl = 'http://194.190.8.221:15875/UT_NEW/ws/Orders?wsdl';
+  private $soupUrl = 'http://194.190.8.221:15875/UT_NEW_BAD/ws/Orders?wsdl';
 
   private $login = 'WS';
 
-  private $password = 'test';
+  private $password = '1';
 
   /**
    * @return string

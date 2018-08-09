@@ -5,11 +5,17 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\ext\oboimaOrder\soap;
+namespace oboima\api;
 
-use SoapClient;
-
-class SoapClient1C extends SoapClient
+class OboimaAPI
 {
+  public function createOrderIn1C()
+  {
 
+  }
+
+  public function updateOrderFrom1C()
+  {
+
+  }
 }

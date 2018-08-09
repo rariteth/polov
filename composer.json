@@ -36,7 +36,7 @@
             "argilla\\import\\":  "protected/extensions/import",
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
-            "argilla\\ext\\oboimaOrder\\":  "protected/extensions/oboimaOrder/src",
+            "oboima\\":  "protected/extensions/oboima/src",
             "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src"
         }
     },

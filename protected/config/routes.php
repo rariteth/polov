@@ -126,7 +126,6 @@ return array(
   'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 
-
   'exportOrders' => ['exportOrder/index', 'pattern' => 'orders_export'],
 
   // blog
@@ -154,6 +153,8 @@ return array(
   // captcha
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
+
+  'oboimaApi' => ['oboimaApi/order', 'pattern' => 'api/order']
 
   //'popup' => array('popup/popup', 'pattern' => 'popup/<popup:\w+>'),
 

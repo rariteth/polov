@@ -12,7 +12,6 @@ use argilla\catalog\dto\ProductImage;
 use argilla\import\component\data\DataValidator;
 use argilla\import\component\IHandler;
 use argilla\import\product\repository\ProductRepository;
-use argilla\core\command\CommandManager;
 use argilla\core\command\ICommand;
 use argilla\import\image\command\ImageCommandFactory;
 use argilla\import\image\repository\ProductImageRepository;
@@ -61,10 +60,6 @@ class ProductImageHandler implements IHandler
 
   private $imageCommandFactory;
 
-  /**
-   * @var CommandManager
-   */
-  private $commandManager;
 
   public function __construct()
   {

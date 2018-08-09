@@ -444,14 +444,18 @@
 
 .mobile-menu {
   display: none;
-  position: absolute;
+  position: fixed;
   left: 0;
-  z-index: 100;
+  z-index: 101;
   background: #d9dfe7;
   padding: 25px 25px 35px 30px;
   max-width: 320px;
   box-sizing: border-box;
   @extend .menu;
+
+  @media $small-mobile {
+    max-width: 100%;
+  }
 
   @media $tablet {
     top: $tablet-header-height;

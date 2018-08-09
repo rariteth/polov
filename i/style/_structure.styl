@@ -65,6 +65,12 @@ body {
 .pre-header {
   display: none;
   background: url(/i/pre-header-bg.jpg) 50%;
+
+  @media $small-mobile {
+    .menu-is-opened & {
+      display: none !important;
+    }
+  }
 }
 
 .pre-header--flex-container {
@@ -596,6 +602,7 @@ a.header--logout-link {
   .bars {
     top: 50%;
     margin-top: -1px;
+    pointer-events: none;
 
     &, &:before, &:after {
       display: block;
@@ -647,6 +654,7 @@ a.header--logout-link {
         transform: rotate(-45deg) translateX(-50%);
         transform-origin: left bottom;
         bottom: 50%;
+        margin-bottom: -1px;
       }
 
       &:after {

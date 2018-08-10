@@ -1,6 +1,6 @@
 
 <div class="mobile-menu js-menu" id="mobile-menu">
-  <span id="js-wrapper-favorite-mobile">
+  <span id="js-wrapper-favorite-mobile" class="only-small-mobile">
     <?php if( $this->favorite->isEmpty() ) {?>
       <a class="header--favorites" href="<?php echo $this->createUrl('favorite/index')?>"></a>
     <?php } else {?>

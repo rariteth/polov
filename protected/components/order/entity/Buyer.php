@@ -29,6 +29,9 @@ class Buyer implements IBuyer
   /** @var  string */
   protected $ip;
 
+  /** @var string */
+  protected $guid;
+
   /**
    * @return int
    */
@@ -128,4 +131,21 @@ class Buyer implements IBuyer
 
     return $this;
   }
+
+  /**
+   * @return string
+   */
+  public function getGuid()
+  {
+    return $this->guid;
+  }
+
+  /**
+   * @param string $guid
+   */
+  public function setGuid($guid)
+  {
+    $this->guid = $guid;
+  }
+
 }

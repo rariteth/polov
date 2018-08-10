@@ -21,10 +21,11 @@
         <div class="item">
           <?php
           if( $item->isSelected() )
-            $item->renderRemoveButton('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'radio js-radio is-checked'], '');
+            $item->renderRemoveButton('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-radio is-checked'], '');
           else
-            $item->render('{beginLabel}{labelTitle} ({amount}{input}){endLabel}', [], ['class' => 'radio js-radio'], '');
+            $item->render('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-radio'], '');
           ?>
+          <div class="item--amount">(<?php echo $item->amount; ?>)</div>
         </div>
       <?php } ?>
 

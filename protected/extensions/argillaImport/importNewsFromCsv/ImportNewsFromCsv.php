@@ -16,11 +16,8 @@ class ImportNewsFromCsv extends AbstractImport
 
   protected function createWriter()
   {
-    $clear = new ClearTable($this->logger);
-    $clear->clear = true;
-    $clear->clearTables = array(
-      '{{news}}'
-    );
+    $clear = new \argilla\core\db\ClearTable($this->logger);
+    $clear->setTablesList(['{{news}}']);
     $clear->clear();
 
     return new CsvNewsWriter($this->logger);

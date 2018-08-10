@@ -27,7 +27,6 @@ class ConsoleFileLogger extends CFileLogRoute
     $this->logger->attachEventHandler('onFlush', array($this, 'onFlush'));
 
     $this->setLogFile($fileName);
-    $this->init();
   }
 
   public function init()

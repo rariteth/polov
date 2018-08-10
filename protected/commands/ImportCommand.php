@@ -86,17 +86,19 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
+  /**
+   * @throws Exception
+   */
   protected function importFrom1C()
   {
     if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
     {
-      $clearTable = new ClearTable($this->logger);
-      $clearTable->clear = true;
-      $clearTable->clearTables = array(
+      $clearTable = new \argilla\core\db\ClearTable($this->logger);
+      $clearTable->setTablesList([
         '{{product}}',
         '{{product_assignment}}',
         '{{product_param}}',
@@ -119,32 +121,32 @@ class ImportCommand extends AbstractImportCommand
         //'{{product_img}}',
         '{{product_size_dictionary}}',
         '{{product_unit}}',
-      );
+      ]);
       $clearTable->clear();
     }
 
-    $catalogExchange = new \argilla\ext\catalogExchange\CatalogImport();
+    $catalogExchange = new \argilla\import\product\ProductImport();
     $catalogExchange->run();
-/*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
+    /*    Yii::import('frontend.extensions.importFrom1C.CatalogImport');
 
-    try
-    {
-      $this->transaction->beginTransaction();
-      $import = new CatalogImport();
-      $import->logger = $this->logger;
-      $import->run();
-      $this->transaction->commitTransaction();
-    }
-    catch(Exception $e)
-    {
-      $this->transaction->rollbackTransaction();
-      $this->logger->error('Откат транзакции');
-    }*/
+        try
+        {
+          $this->transaction->beginTransaction();
+          $import = new CatalogImport();
+          $import->logger = $this->logger;
+          $import->run();
+          $this->transaction->commitTransaction();
+        }
+        catch(Exception $e)
+        {
+          $this->transaction->rollbackTransaction();
+          $this->logger->error('Откат транзакции');
+        }*/
   }
 
   protected function importParameters()
   {
-    $parameterExchange = new \argilla\ext\parameterExchange\ParameterImport();
+    $parameterExchange = new \argilla\import\parameter\ParameterImport();
     $parameterExchange->run();
   }
 
@@ -153,7 +155,7 @@ class ImportCommand extends AbstractImportCommand
    */
   protected function importCollections()
   {
-    $import = new \argilla\ext\catalogExchange\CollectionImport();
+    $import = new \argilla\import\product\CollectionImport();
     $import->run();
   }
 
@@ -167,9 +169,8 @@ class ImportCommand extends AbstractImportCommand
   {
     if( $this->confirm('Вы желаете предварительно очистить базу?', false) )
     {
-      $clearTable = new ClearTable($this->logger);
-      $clearTable->clear = true;
-      $clearTable->clearTables = array(
+      $clearTable = new \argilla\core\db\ClearTable($this->logger);
+      $clearTable->setTablesList([
         '{{product}}',
         '{{product_assignment}}',
         '{{product_param}}',
@@ -190,7 +191,7 @@ class ImportCommand extends AbstractImportCommand
         '{{association}}',
         '{{product_common_association}}',
         //'{{product_img}}',
-      );
+      ]);
       $clearTable->clear();
     }
 
@@ -209,16 +210,19 @@ class ImportCommand extends AbstractImportCommand
     $import->run();
   }
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   protected function importOffersFromCsv()
   {
     if( $this->confirm('Вы желаете предварительно очистить таблицы product_offer_param и product_offer?', false) )
     {
-      $clearTable = new ClearTable($this->logger);
-      $clearTable->clear = true;
-      $clearTable->clearTables = array(
+      $clearTable = new \argilla\core\db\ClearTable($this->logger);
+      $clearTable->setTablesList([
         '{{product_offer_param}}',
         '{{product_offer}}',
-      );
+      ]);
       $clearTable->clear();
     }
 
@@ -285,7 +289,7 @@ class ImportCommand extends AbstractImportCommand
     Yii::import('frontend.extensions.argillaImport.importTags.components.*');
     Yii::import('frontend.extensions.argillaImport.components.writer.*');
 
-    $import =  new ImportManager(new ImportTags($this->logger));
+    $import = new ImportManager(new ImportTags($this->logger));
     $import->run();
   }
 }

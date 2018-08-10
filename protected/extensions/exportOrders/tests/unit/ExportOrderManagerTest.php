@@ -53,16 +53,16 @@ class ExportOrderManagerTest extends TestCase
     $this->assertTrue(true);
   }
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function tearDown()
   {
     parent::tearDown();
 
-    Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
-    Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
-
-    $clearTable = new ClearTable(new DummyConsoleLogger('test'));
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
+    $clearTable = new \argilla\core\db\ClearTable();
+    $clearTable->setTablesList([
       '{{order}}',
       '{{order_delivery}}',
       '{{order_payment}}',
@@ -71,8 +71,7 @@ class ExportOrderManagerTest extends TestCase
       '{{order_history}}',
       '{{order_status_history}}',
       '{{order_product_history}}',
-
-    );
+    ]);
     $clearTable->clear();
   }
 }

@@ -13,7 +13,7 @@ return [
 
   EventManager::ORDER_AFTER_RENDER => [
     //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler(),
-    //new argilla\ext\sbrf\OrderEventHandler()
+    new argilla\ext\sbrf\OrderEventHandler()
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [
@@ -29,7 +29,7 @@ return [
   ],
 
   EventManager::ORDER_AFTER_CREATE => [
-    //new argilla\ext\oboimaOrder\SendOrderTo1cEventHandler()
+    new oboima\SendOrderEventHandler()
     //new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
     //new PromoCodeEventHandler(),
     //new OperatorOrderListener(),

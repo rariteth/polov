@@ -24,7 +24,7 @@
 <div class="row">
   <?php echo $form->labelEx($model,'className'); ?>
 
-  <?php echo $form->textField($model, 'className', array('size'=>65)); ?>
+  <?php echo $form->textField($model, 'className', array('size' =>65)); ?>
 
   <div class="tooltip">
     Класс формы в единственном числе, должен содержать только буквы. (Пример Service)
@@ -37,7 +37,7 @@
 <div class="row">
   <?php echo $form->labelEx($model,'label'); ?>
 
-  <?php echo $form->textField($model, 'label', array('size'=>65)); ?>
+  <?php echo $form->textField($model, 'label', array('size' =>65)); ?>
 
   <div class="tooltip">
     Название формы
@@ -75,7 +75,7 @@
     ),
     'htmlOptions'=>array(
       'id'=>CHtml::activeId($model,'tableName'),
-      'size'=>'65',
+      'size' =>'65',
       'data-tooltip'=>'#tableName-tooltip'
     ),
   )); ?>

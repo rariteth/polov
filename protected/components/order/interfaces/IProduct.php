@@ -91,6 +91,8 @@ interface IProduct
    */
   public function getArticul();
 
+  public function setArticul($articul);
+
   /**
    * @return string
    */

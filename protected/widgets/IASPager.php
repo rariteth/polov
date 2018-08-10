@@ -84,7 +84,7 @@ class IASPager extends FLinkPager
         pagingOptions: {$pagingOptions},
         historyOptions: {$historyOptions},
         productDummySelector: '{$this->productDummySelector}',
-        loadingClass : 'list-view-loading',
+        loadingClass : 'list-view_loading',
         bottomLoadingClass : 'list-view_loading list-view_loading-bottom',
         listViewClass: 'list-view',
         iasIndex: '".PaginationBehavior::IAS."',

@@ -8,22 +8,24 @@
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.aggregator.config.*');
-Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 
 class TempTableImportConfig extends AbstractImportConfig
 {
   public $clearAll = false;
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function init()
   {
     parent::init();
 
     if( $this->clearAll )
     {
-      $clearTable = new ClearTable($this->logger);
-      $clearTable->clear = true;
-      $clearTable->clearTables = array(
+      $clearTable = new \argilla\core\db\ClearTable($this->logger);
+      $clearTable->setTablesList([
         '{{product}}',
         '{{product_assignment}}',
         '{{product_param}}',
@@ -40,7 +42,7 @@ class TempTableImportConfig extends AbstractImportConfig
         '{{product_offer}}',
         '{{warehouse}}',
         '{{remainder}}',
-      );
+      ]);
       $clearTable->clear();
     }
   }

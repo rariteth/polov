@@ -133,7 +133,6 @@ return array(
   'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 
-
   'exportOrders' => ['exportOrder/index', 'pattern' => 'orders_export'],
 
   // blog
@@ -161,6 +160,14 @@ return array(
   // captcha
   'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
   'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
+
+  'oboimaApiOrder' => ['oboimaApi/order', 'pattern' => 'api/order'],
+  'oboimaApiInvoice' => ['oboimaApi/invoice', 'pattern' => 'api/invoice'],
+  'oboimaApiMessage' => ['oboimaApi/message', 'pattern' => 'api/message'],
+  'oboimaApiManagers' => ['oboimaApi/managers', 'pattern' => 'api/managers'],
+  'oboimaApiToken' => ['oboimaApi/token', 'pattern' => 'api/token'],
+  'oboimaApiUserCreate' => ['oboimaApi/userCreate', 'pattern' => 'api/user/create'],
+  'oboimaApiUserUpdate' => ['oboimaApi/userUpdate', 'pattern' => 'api/user/update'],
 
   //'popup' => array('popup/popup', 'pattern' => 'popup/<popup:\w+>'),
 

@@ -17,8 +17,8 @@ import './modules/chat';
 import ClosableTeaser from './modules/widgets/closable-teaser';
 
 
-// Init closable teaser
-// --------------------
+// Init closable teasers
+// ---------------------
 
 const $preHeader = $('.js-pre-header');
 if ($preHeader.length) {
@@ -30,3 +30,18 @@ if ($preHeader.length) {
     daysToHide: 7,
   });
 }
+
+const $promocodeLink = $('.js-promocode-popup-link');
+if ($promocodeLink.length) {
+  const storageKey = 'PROMOCODE_TEASER_HIDE_DATE';
+  const teaser = new ClosableTeaser({
+    selector: '.js-promocode-popup-link',
+    closeSelector: '.js-close-promocode-teaser, .promocode-popup .js-close-popup',
+    storageKey,
+    daysToHide: 7,
+  });
+}
+$('.js-close-promocode-teaser').click(function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+});

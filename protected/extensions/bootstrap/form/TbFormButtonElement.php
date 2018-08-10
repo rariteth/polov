@@ -93,7 +93,7 @@ class TbFormButtonElement extends CFormButtonElement {
         $this->getParent()->getOwner()->widget('bootstrap.widgets.TbButton', array(
             'buttonType'=>isset($this->buttonType) ? $this->buttonType : null,
             'type'=>isset($this->type) ? $this->type : null,
-            'size'=>isset($this->size) ? $this->size : null,
+            'size' =>isset($this->size) ? $this->size : null,
             'icon'=>$this->icon,
             'label'=>$this->label,
             'url'=>$this->url,

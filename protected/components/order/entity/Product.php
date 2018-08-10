@@ -110,7 +110,6 @@ class Product implements IProduct, \JsonSerializable
     return $this->sum;
   }
 
-
   /**
    * @return mixed
    */

@@ -29,21 +29,19 @@
       Обойма
     </a>
 
-    <div class="header--left">
+    <div class="header--content">
       <?php if( ViewHelper::contact() ) {?>
-        <div class="text-center">
-          <div class="header--phones">
-            <?php foreach(ViewHelper::phones() as $phone) {?>
-              <div class="item">
-                <a href="tel:<?php echo $phone->getClearPhone();?>">
-                  <?php echo $phone->value.' '.$phone->description;?>
-                </a>
-              </div>
-            <?php }?>
-          </div>
+        <div class="header--phones">
+          <?php foreach(ViewHelper::phones() as $phone) {?>
+            <div class="item">
+              <a href="tel:<?php echo $phone->getClearPhone();?>">
+                <?php echo $phone->value.' '.$phone->description;?>
+              </a>
+            </div>
+          <?php }?>
         </div>
 
-        <div class="header--left-bottom">
+        <div class="header--group">
           <div class="header--worktime only-desktop">
             <?php if( $workTime = ViewHelper::contact()->notice ) {?>
               <?php echo $workTime;?>
@@ -51,49 +49,49 @@
           </div>
 
           <a class="header--callback-link js-overlay not-mobile" href="#callback-popup">Обратный звонок</a>
+        </div>
 
-          <div class="header--link-with-dropdown only-desktop">
+        <div class="header--group only-desktop">
+          <a class="header--address-link" href="<?php echo $this->createUrl('contact/index')?>">Адрес шоу-рума</a>
+
+          <div class="header--link-with-dropdown">
             <a class="header--info-link">Покупателям</a>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getMenu('for_byers'), [], ['htmlOptions' => ['class' => 'dropdown']])?>
           </div>
         </div>
       <?php }?>
-    </div>
 
-    <div class="header--right">
-      <div class="header--right-top only-desktop">
-        <a class="header--address-link" href="">Адрес шоу-рума</a>
-
+      <div class="header--group only-desktop">
         <?php if (Yii::app()->user->isGuest) { ?>
-          <a class="header--profile-link" href="<?php echo $this->createUrl('user/login') ?>">Вход с паролем</a>
+          <a class="header--profile-link" href="<?php echo $this->createUrl('user/login') ?>">Вход</a>
         <?php } else { ?>
           <a class="header--profile-link" href="<?php echo $this->createUrl('userProfile/historyOrders') ?>"><?php echo Yii::app()->user->name ?></a>
           <a class="header--logout-link" href="<?php echo $this->createUrl('user/logout') ?>">Выход</a>
         <?php } ?>
       </div>
 
-      <div class="header--right-bottom">
-        <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="header--search not-mobile">
-          <?php
-            $this->widget('SearchWidget', array(
-              'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',
-              'inputOptions' => array(
-                'class' => 'inp',
-                'placeholder' => 'Поиск по сайту',
-              )
-            ));
-          ?>
-          <input class="btn" type="submit" value="Найти">
-        </form>
+      <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="header--search not-mobile">
+        <?php
+          $this->widget('SearchWidget', array(
+            'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',
+            'inputOptions' => array(
+              'class' => 'inp',
+              'placeholder' => 'Поиск по сайту',
+            )
+          ));
+        ?>
+        <input class="btn" type="submit" value="Найти">
+      </form>
+    </div>
 
-        <?php $this->renderPartial('/_basket_header');?>
+    <?php $this->renderPartial('/_menu', $_data_);?>
 
-        <?php $this->renderPartial('/_favorite_header', $_data_);?>
-      </div>
+    <div class="header--basket-block">
+      <?php $this->renderPartial('/_basket_header');?>
+
+      <?php $this->renderPartial('/_favorite_header', $_data_);?>
     </div>
   </div>
 </header>
-
-<?php $this->renderPartial('/_menu', $_data_);?>
 
 <?php $this->renderPartial('/_mobile-menu', $_data_);?>

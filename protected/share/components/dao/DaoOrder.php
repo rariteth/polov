@@ -100,6 +100,17 @@ class DaoOrder extends AbstractDao
     return $this->indexData($this->getAllRecords(self::ORDER_STATUS_TABLE, $criteria, $useCache), $indexBy);
   }
 
+  /**
+   * @param $data
+   *
+   * @return mixed
+   * @throws CDbException
+   */
+  public function insertOrderStatus($data)
+  {
+    return $this->insertData(self::ORDER_STATUS_TABLE, $data);
+  }
+
   public function updateOrdersByCriteria($data, CDbCriteria $criteria)
   {
     $this->updateData(self::ORDER_TABLE, $data, $criteria);
@@ -119,6 +130,12 @@ class DaoOrder extends AbstractDao
     return $this->getAllRecords(self::ORDER_TABLE, $criteria, $useCache);
   }
 
+  /**
+   * @param $data
+   *
+   * @return mixed
+   * @throws CDbException
+   */
   public function insertOrder($data)
   {
     return $this->insertData(self::ORDER_TABLE, $data);

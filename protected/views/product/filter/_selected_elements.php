@@ -23,7 +23,7 @@
           <?php }?>
         <?php } ?>
 
-        <?php echo $filter->ui()->form()->renderClearFilterButton('Сбросить все фильтры', ['class' => 'filter--reset-button', 'rel' => 'nofollow'], true, '<div class="text-right">{link}</div>');?>
+        <?php echo $filter->ui()->form()->renderClearFilterButton('Сбросить фильтры', ['class' => 'filter--reset-button', 'rel' => 'nofollow'], true, '<div class="text-center">{link}</div>');?>
       </div>
     </div>
   </div>

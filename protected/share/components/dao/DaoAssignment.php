@@ -119,6 +119,13 @@ class DaoAssignment extends AbstractDao
     return $this->assignments[$key];
   }
 
+  public function getAssignmentsRawByAttributes($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+
+    return $this->getAssignmentsRaw($criteria);
+  }
+
   public function getAssignmentsRaw(CDbCriteria $criteria, $alias = 't')
   {
     $command = Yii::app()->db->commandBuilder->createFindCommand(self::PRODUCT_ASSIGNMENT_TABLE, $criteria, $alias);

@@ -145,7 +145,7 @@ class Order implements IOrder
   }
 
   /**
-   * @return IProduct[]
+   * @return Product[]
    */
   public function getProducts()
   {
@@ -165,7 +165,7 @@ class Order implements IOrder
   }
 
   /**
-   * @param IProduct $product
+   * @param Product $product
    *
    * @return $this
    */

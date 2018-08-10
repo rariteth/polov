@@ -319,8 +319,8 @@ body {
 
 .header--worktime {
   padding-left: 32px;
-  padding-top: 2px;
-  background: url(/i/time-icon-blue.svg) no-repeat 3px 50% / 19px auto;
+  /* padding-top: 2px; */
+  background: url(/i/time-icon-blue.svg) no-repeat 4px 50% / 19px auto;
 }
 
 .header--callback-link {
@@ -410,7 +410,7 @@ body {
 }
 
 .header--info-link {
-  padding-left: 28px;
+  padding-left: 30px;
   padding-right: 22px;
   background: url(/i/info-icon-blue.svg) no-repeat 2px 50% / 19px auto;
   position: relative;
@@ -449,18 +449,18 @@ body {
 }
 
 .header--address-link {
-  margin-left: 28px;
+  margin-left: 30px;
   position: relative;
 
   &:before {
     content: '';
     display: block;
     /* width: width('i/address-icon.svg'); height: height('i/address-icon.svg'); */
-    width: 23px; height: 23px;
-    background: url(/i/address-icon-blue.svg) no-repeat 0 50% / contain;
+    width: 23px; height: 22px;
+    background: url(/i/pin-icon.svg) no-repeat 0 50% / contain;
     position: absolute;
     left: -@margin-left; top: 50%;
-    margin-left: 2px;
+    margin-left: 4px;
     transform: translateY(-50%);
     margin-top: 2px;
   }
@@ -641,6 +641,10 @@ a.header--logout-link {
   @extend .header-counter-prototype;
   top: -10px; right: -20px;
   z-index: 2;
+
+  @media $small-mobile {
+    top: 3px; right: -12px;
+  }
 }
 
 .mobile-menu-link {

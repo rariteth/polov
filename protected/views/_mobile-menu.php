@@ -1,5 +1,12 @@
 
 <div class="mobile-menu js-menu" id="mobile-menu">
+  <span id="js-wrapper-favorite-mobile">
+    <?php if( $this->favorite->isEmpty() ) {?>
+      <a class="header--favorites" href="<?php echo $this->createUrl('favorite/index')?>"></a>
+    <?php } else {?>
+      <a class="header--favorites is-filled" href="<?php echo $this->createUrl('favorite/index')?>"><span class="header--favorites-counter"><?php echo $this->favorite->countAmount()?></span></a>
+    <?php }?>
+  </span>
   <div class="mobile-menu--auth">
     <?php if (Yii::app()->user->isGuest) { ?>
       <a class="mobile-menu--profile-link" href="<?php echo $this->createUrl('user/login') ?>">Вход с паролем</a>

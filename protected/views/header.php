@@ -52,7 +52,7 @@
         </div>
 
         <div class="header--group only-desktop">
-          <a class="header--address-link" href="">Адрес шоу-рума</a>
+          <a class="header--address-link" href="<?php echo $this->createUrl('contact/index')?>">Адрес шоу-рума</a>
 
           <div class="header--link-with-dropdown">
             <a class="header--info-link">Покупателям</a>

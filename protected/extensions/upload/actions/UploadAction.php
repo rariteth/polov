@@ -179,7 +179,7 @@ class UploadAction extends CAction
 
       $file = array(
         'name' => $model->name,
-        'Resize' => $model->size,
+        'size' => $model->size,
       );
 
       if( $model->validate() )

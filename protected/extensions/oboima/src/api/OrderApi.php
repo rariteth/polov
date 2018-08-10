@@ -13,6 +13,8 @@ use argilla\order\domains\Order;
 use argilla\order\domains\Product;
 use argilla\order\entity\Buyer;
 use argilla\order\entity\ProductItem;
+use argilla\order\services\FillProductHistory;
+use argilla\order\service\MergeOrder;
 use XMLReader, Exception;
 
 class OrderApi extends AbstractXmlApi
@@ -23,7 +25,11 @@ class OrderApi extends AbstractXmlApi
     try
     {
       $reader = $this->createXmlReader();
+
       $order = $this->createOrder($reader);
+
+/*      $mergeOrder = new MergeOrder();
+      $mergeOrder->mergeWithAllReplace($order);*/
 
       $message = 1 ? 'Обновлен' : 'Добавлен';
       $response->success($message);
@@ -37,6 +43,7 @@ class OrderApi extends AbstractXmlApi
       $response->render();
     }
   }
+
 
   /**
    * @param \FilterXmlReader $reader
@@ -130,7 +137,14 @@ class OrderApi extends AbstractXmlApi
         $order->addProduct($product);
       }),
     ]);
+    $this->fillProductHistory($order);
 
     return $order;
+  }
+
+  private function fillProductHistory(Order $order)
+  {
+    $fillProduct = new FillProductHistory();
+    $fillProduct->fillProductHistoryBySyncId($order);
   }
 }

@@ -46,10 +46,10 @@ class UploadBehavior extends CActiveRecordBehavior
   {
     $this->init();
 
-    if( isset($file['Resize']) && preg_match("/\d+/", $file['Resize']) )
+    if( isset($file['size']) && preg_match("/\d+/", $file['size']) )
     {
       $formatter = new CFormatter();
-      $file['Resize'] = $formatter->formatSize($file['Resize']);
+      $file['size'] = $formatter->formatSize($file['size']);
     }
 
     return $this->uploader->saveFile($file);

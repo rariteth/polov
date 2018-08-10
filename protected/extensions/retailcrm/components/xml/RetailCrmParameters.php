@@ -18,7 +18,7 @@ class RetailCrmParameters
 
   public function setSize(array &$parameters, $value)
   {
-    $this->setParameter($parameters, $value, 'Размер', 'Resize');
+    $this->setParameter($parameters, $value, 'Размер', 'size');
   }
 
   public function setColor(array &$parameters, $value)

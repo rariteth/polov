@@ -9,7 +9,7 @@ class ActivizmVariant
 
   const TYPE_COLOR = 'color';
 
-  const TYPE_SIZE = 'Resize';
+  const TYPE_SIZE = 'size';
 
   private static $units;
 

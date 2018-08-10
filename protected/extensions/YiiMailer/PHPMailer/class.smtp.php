@@ -777,7 +777,7 @@ class SMTP
                 } else {
                     $name = array_shift($fields);
                     switch ($name) {
-                        case 'Resize':
+                        case 'SIZE':
                             $fields = ($fields ? $fields[0] : 0);
                             break;
                         case 'AUTH':

@@ -228,7 +228,7 @@ class ElasticSearchProduct
       default:
         $aggregations[$field]['aggs'][$field]['terms'] = [
           'field' => $field,
-          'Resize' => 10000
+          'size' => 10000
         ];
     }
   }

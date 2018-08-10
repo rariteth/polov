@@ -111,7 +111,7 @@ class CreateActivizmOfferCommand extends BaseCreateOfferCommand
       $values[] = XmlElement::create('color', $variant->getColor());
 
     if(!empty($variant->getSize()))
-      $values[] = XmlElement::create('Resize', $variant->getSize(), ['category' => $variant->getCategory(), 'system' => $variant->getSystem()]);
+      $values[] = XmlElement::create('size', $variant->getSize(), ['category' => $variant->getCategory(), 'system' => $variant->getSystem()]);
 
     $values[] = new XmlElement('offerId', $variant->getId());
 

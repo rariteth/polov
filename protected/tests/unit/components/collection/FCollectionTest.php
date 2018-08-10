@@ -73,7 +73,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           'id' => 3,
           'type' => 'product'
@@ -89,7 +89,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -116,7 +116,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         )
       )
     );

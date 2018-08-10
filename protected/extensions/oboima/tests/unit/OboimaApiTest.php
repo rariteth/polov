@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class OboimaApiTest extends TestCase
 {
+
   public function testGetOrder()
   {
     $xml = '<?xml version="1.0" encoding="windows-1251"?>
@@ -21,6 +22,8 @@ class OboimaApiTest extends TestCase
 
     $_POST['xml'] = $xml;
     $api = new \oboima\api\OrderApi();
+
+
     $order = $api->importOrder();
   }
 

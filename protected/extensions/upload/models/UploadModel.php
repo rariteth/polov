@@ -41,7 +41,7 @@ class UploadModel extends CModel
 
   public function attributeNames()
   {
-    return array('Resize', 'type', 'notice', 'position');
+    return array('size', 'type', 'notice', 'position');
   }
 
   public function findByPk($id)

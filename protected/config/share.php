@@ -7,7 +7,6 @@ return [
   'aliases' => [
     'backend' => $globalConfig->backendPath,
     'frontend' => $globalConfig->frontendPath,
-
     'share' => 'frontend.share',
     'ext' => 'frontend.extensions',
     'nestedset' => 'frontend.extensions.nested-set-behavior',

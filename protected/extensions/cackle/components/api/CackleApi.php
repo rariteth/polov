@@ -84,7 +84,7 @@ class CackleApi
 
     if( $modified ) $params['modified'] = $modified;
     if( $page ) $params['page'] = $page;
-    if( $size ) $params['Resize'] = $size;
+    if( $size ) $params['size'] = $size;
 
     return $params;
   }

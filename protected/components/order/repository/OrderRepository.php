@@ -61,74 +61,17 @@ class OrderRepository implements IOrderRepository
    */
   public function getOrderById($orderId)
   {
-    if( !$orderData = $this->daoOrder->getOrderByAttribute(['id' => $orderId], true) )
-      return null;
+    return $this->getOrderByAttributes(['id' => $orderId]);
+  }
 
-    $order = new Order();
-    $order->setId($orderData['id']);
-    $order->setOperatorId($orderData['operator_id']);
-    $order->setExternalId($orderData['external_id']);
-    $order->setType($orderData['type']);
-    $order->setSum($orderData['sum']);
-    $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $orderData['date_create']));
-    $order->setManagerComment($orderData['order_comment']);
-    $order->setComment($orderData['comment']);
-    $order->setCustomFields(json_decode($orderData['custom_fields'], true));
-
-    $statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'id');
-    $status = new Status();
-    $status->setId($orderData['status_id']);
-    $status->setName($statuses[$orderData['status_id']]['name']);
-    $status->setSysname($statuses[$orderData['status_id']]['sysname']);
-    $status->setStatusExport($orderData['status_export']);
-    $status->setStatusForUser($orderData['status_for_user']);
-    $status->setDeleted($orderData['deleted']);
-    $status->setVisible($statuses[$orderData['status_id']]['visible']);
-    $order->setStatus($status);
-
-    $buyer = new Buyer();
-    $buyer->setName($orderData['name']);
-    $buyer->setEmail($orderData['email']);
-    $buyer->setId($orderData['user_id']);
-    $buyer->setPhone($orderData['phone']);
-    $buyer->setIp($orderData['ip']);
-    $order->setBuyer($buyer);
-
-    $delivery = new Delivery();
-    if( $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]) )
-    {
-      $delivery->setTypeId($deliveryData['delivery_type_id']);
-      $delivery->setAddress($deliveryData['address']);
-      $delivery->setPrice($deliveryData['delivery_price']);
-      $delivery->setDistance($deliveryData['distance']);
-
-      if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка
-      {
-        $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
-        $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
-      }
-    }
-    $order->setDelivery($delivery);
-
-    $payment = new Payment();
-    if( $paymentData = $this->daoOrder->getOrderPaymentByAttributes(['order_id' => $orderData['id']]) )
-    {
-      if( !empty($paymentData['payment_type_id']) )
-      {
-        $payment->setTypeId($paymentData['payment_type_id']);
-        $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
-        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
-      }
-    }
-
-    $order->setPayment($payment);
-
-    foreach($this->getProducts($orderId) as $product)
-    {
-      $order->addProduct($product);
-    }
-
-    return $order;
+  /**
+   * @param $guid
+   *
+   * @return Order
+   */
+  public function getOrderByExternalId($guid)
+  {
+    return $this->getOrderByAttributes(['external_id' => $guid]);
   }
 
   public function createOrder(IOrder $order)
@@ -295,5 +238,77 @@ class OrderRepository implements IOrderRepository
   private function getProductItems($productIdList)
   {
     return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
+  }
+
+  private function getOrderByAttributes($attributes)
+  {
+    if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, true) )
+      return null;
+
+    $order = new Order();
+    $order->setId($orderData['id']);
+    $order->setOperatorId($orderData['operator_id']);
+    $order->setExternalId($orderData['external_id']);
+    $order->setType($orderData['type']);
+    $order->setSum($orderData['sum']);
+    $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $orderData['date_create']));
+    $order->setManagerComment($orderData['order_comment']);
+    $order->setComment($orderData['comment']);
+    $order->setCustomFields(json_decode($orderData['custom_fields'], true));
+
+    $statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'id');
+    $status = new Status();
+    $status->setId($orderData['status_id']);
+    $status->setName($statuses[$orderData['status_id']]['name']);
+    $status->setSysname($statuses[$orderData['status_id']]['sysname']);
+    $status->setStatusExport($orderData['status_export']);
+    $status->setStatusForUser($orderData['status_for_user']);
+    $status->setDeleted($orderData['deleted']);
+    $status->setVisible($statuses[$orderData['status_id']]['visible']);
+    $order->setStatus($status);
+
+    $buyer = new Buyer();
+    $buyer->setName($orderData['name']);
+    $buyer->setEmail($orderData['email']);
+    $buyer->setId($orderData['user_id']);
+    $buyer->setPhone($orderData['phone']);
+    $buyer->setIp($orderData['ip']);
+    $order->setBuyer($buyer);
+
+    $delivery = new Delivery();
+    if( $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]) )
+    {
+      $delivery->setTypeId($deliveryData['delivery_type_id']);
+      $delivery->setAddress($deliveryData['address']);
+      $delivery->setPrice($deliveryData['delivery_price']);
+      $delivery->setDistance($deliveryData['distance']);
+
+      if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка
+      {
+        $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
+        $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
+      }
+    }
+    $order->setDelivery($delivery);
+
+    $payment = new Payment();
+    if( $paymentData = $this->daoOrder->getOrderPaymentByAttributes(['order_id' => $orderData['id']]) )
+    {
+      if( !empty($paymentData['payment_type_id']) )
+      {
+        $payment->setTypeId($paymentData['payment_type_id']);
+        $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
+        $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
+      }
+    }
+
+    $order->setPayment($payment);
+
+    foreach($this->getProducts($orderId) as $product)
+    {
+      $order->addProduct($product);
+    }
+
+    return $order;
   }
 }

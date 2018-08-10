@@ -15,7 +15,6 @@ Yii::import('frontend.extensions.argillaImport.importPriceAndRemainder.config.*'
 Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.components.config.AbstractImportConfig');
 Yii::import('frontend.extensions.argillaImport.components.aggregator.config.*');
-Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
 Yii::import('frontend.extensions.argillaImport.components.writer.config.*');
 
 class PriceAndRemainderImportConfig extends AbstractImportConfig
@@ -23,13 +22,6 @@ class PriceAndRemainderImportConfig extends AbstractImportConfig
   public function init()
   {
     parent::init();
-
-/*    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
-      '{{remainder}}',
-    );
-    $clearTable->clear();*/
   }
 
   public function createWriterConfig()

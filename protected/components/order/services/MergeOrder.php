@@ -5,12 +5,12 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\order\service;
+namespace argilla\order\services;
 
 use argilla\order\repository\OrderRepository;
 use argilla\order\domains\Order;
-use argilla\order\domains\Product;
-use Yii, DaoOrder;
+use Yii;
+use EventManager, CEvent;
 
 Yii::import('frontend.extensions.exportOrders.data.OrderContainer');
 Yii::import('frontend.share.components.dao.*');
@@ -18,117 +18,47 @@ Yii::import('frontend.share.components.dao.*');
 class MergeOrder
 {
   /**
-   * @var DaoOrder
+   * OrderRepository
    */
-  protected $daoOrder;
-
-  protected $statuses;
+  private $repository;
 
   public function __construct()
   {
-    $this->daoOrder = new DaoOrder();
-    $this->statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'sysname');
+    $this->repository = new OrderRepository();
+  }
+
+  public function tryCreateNewOrder(Order $order)
+  {
+    if( $currentOrder = $this->getCurrentOrder($order->getExternalId()) )
+      return null;
+
+     $createdOrder = $this->repository->createOrder($order);
+     return $createdOrder->getId();
   }
 
   public function mergeWithAllReplace(Order $order)
   {
+    if( !($currentOrder = $this->getCurrentOrder($order->getExternalId())) )
+      return null;
 
-  }
+    $order->setId($currentOrder->getId());
+    $currentStatus = $currentOrder->getStatus();
+    $order->setStatus($currentStatus);
 
-  public function writeData(array $data)
-  {
-    $orderId = $this->getSiteOrderId($data);
-    $repository = new OrderRepository();
+    $order->calcSum();
 
-    if( !($order = $repository->getOrderById(($orderId))) )
-      throw new WarningException('Не удалось найти заказ с id = '.$data['id']);
-
-    $this->refreshOrderStatus($order, $data);
-    $this->refreshOrderItems($order, $data['elements']);
-    $order->setSum($data['sum']);
-
-    $oldOrder = $repository->getOrderById($orderId);
-    $repository->updateOrder($order);
-    $newOrder = $repository->getOrderById($orderId);
-    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $oldOrder]));
-  }
-
-  protected function getSiteOrderId($data)
-  {
-    if( !preg_match('/'.OrderContainer::ORDER_PREFIX.'(\d+)_(\d+)/', $data['id'], $matches) )
-      throw new WarningException('Не изветный id = '.$data['id']);
-
-    return $matches[1];
-  }
-
-  protected function refreshOrderItems(Order $order, $items)
-  {
-    $products = [];
-    foreach($items as $item)
-    {
-      if( !$order->isCanceled() && !empty($item['canceled']) )
-        continue;
-
-      $product = new Product();
-      $product->setName($item['name']);
-      $product->setPrice($item['price']);
-      $product->setCount($item['amount']);
-      $product->setSum($item['sum']);
-      $product->setGuid($item['id']);
-
-      $products[$item['id']] = $product;
-    }
-
-    $this->updateProducts($order, $products);
+    $this->repository->updateOrder($order);
+    $newOrder = $this->repository->getOrderById($order->getId());
+    Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $currentOrder]));
   }
 
   /**
-   * @param Order $order
-   * @param Product[] $products
+   * @param $externalId
+   *
+   * @return Order
    */
-  protected function updateProducts(Order $order, $products)
+  private function getCurrentOrder($externalId)
   {
-    $newProduct = [];
-
-    foreach($order->getProducts() as $product)
-    {
-      if( isset($products[$product->getGuid()]) )
-      {
-        $product->setName($products[$product->getGuid()]->getName());
-        $product->setPrice($products[$product->getGuid()]->getPrice());
-        $product->setCount($products[$product->getGuid()]->getCount());
-        $product->setSum($products[$product->getGuid()]->getSum());
-
-        $newProduct[] = $product;
-
-        unset($products[$product->getGuid()]);
-      }
-    }
-
-    if( !empty($products) )
-    {
-      foreach($products as $product)
-      {
-        $newProduct[] = $product;
-      }
-    }
-
-    $order->setProducts($newProduct);
-  }
-
-  protected function refreshOrderStatus(Order $order, $data)
-  {
-    if( Arr::get($data, 'status_for_user', '') == 'Отменен' )
-      $order->cancel();
-    else
-      $order->getStatus()->setId($this->statuses[$data['status_id']]['id']);
-
-    if( $data['delete'] == 'true' )
-    {
-      $order->delete();
-      $order->cancel();
-    }
-
-    $order->getStatus()->setStatusForUser(Arr::get($data, 'status_for_user', ''));
+    return $this->repository->getOrderByExternalId($externalId);
   }
 }

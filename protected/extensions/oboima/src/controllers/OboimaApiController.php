@@ -17,7 +17,9 @@ class OboimaApiController extends FController
   public function actionOrder()
   {
     $api = new OrderApi();
-    $api->importOrder();
+    $response = $api->importOrder();
+
+    $response->render();
     Yii::app()->end();
   }
 

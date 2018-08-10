@@ -66,22 +66,22 @@ class ParameterStorageTest extends TestCase
   }
 
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function tearDown()
   {
     parent::tearDown();
 
-    Yii::import('frontend.extensions.argillaImport.components.writer.ClearTable');
-    Yii::import('frontend.extensions.argillaImport.tests.components.DummyConsoleLogger');
-
-    $clearTable = new ClearTable(new DummyConsoleLogger(''));
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
+    $clearTable = new \argilla\core\db\ClearTable();
+    $clearTable->setTablesList([
       '{{product}}',
       '{{product_param}}',
       '{{product_param_name}}',
       '{{product_param_variant}}',
       '{{product_param_assignment}}'
-    );
+    ]);
     $clearTable->clear();
   }
 }

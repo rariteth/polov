@@ -14,36 +14,43 @@ use argilla\order\domains\Product;
 use argilla\order\entity\Buyer;
 use argilla\order\entity\ProductItem;
 use argilla\order\services\FillProductHistory;
-use argilla\order\service\MergeOrder;
+use argilla\order\services\MergeOrder;
 use XMLReader, Exception;
 
 class OrderApi extends AbstractXmlApi
 {
+  /**
+   * @return Response
+   */
   public function importOrder()
   {
     $response = new Response();
     try
     {
       $reader = $this->createXmlReader();
-
       $order = $this->createOrder($reader);
 
-/*      $mergeOrder = new MergeOrder();
-      $mergeOrder->mergeWithAllReplace($order);*/
+      $mergeOrder = new MergeOrder();
 
-      $message = 1 ? 'Обновлен' : 'Добавлен';
+      if( $orderId = $mergeOrder->tryCreateNewOrder($order) )
+      {
+        $message = 'Обновлен';
+      }
+      else
+      {
+        $mergeOrder->mergeWithAllReplace($order);
+        $message = 'Добавлен';
+      }
+
       $response->success($message);
     }
     catch(Exception $exception)
     {
       $response->error($exception->getMessage());
     }
-    finally
-    {
-      $response->render();
-    }
-  }
 
+    return $response;
+  }
 
   /**
    * @param \FilterXmlReader $reader

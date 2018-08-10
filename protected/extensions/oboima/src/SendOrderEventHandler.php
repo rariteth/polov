@@ -13,7 +13,7 @@ use League\Event\AbstractListener;
 use League\Event\EventInterface;
 use oboima\api\OboimaApi;
 
-class SendOrderTo1cEventHandler extends AbstractListener
+class SendOrderEventHandler extends AbstractListener
 {
   /**
    * @param EventInterface $event

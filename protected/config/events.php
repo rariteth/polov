@@ -12,16 +12,16 @@ return [
   ],
 
   EventManager::ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler(),
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler(),
     new argilla\ext\sbrf\OrderEventHandler()
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
   ],
 
   EventManager::FAST_ORDER_AFTER_RENDER => [
-    new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
+    //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],
 
   EventManager::REQUEST_ORDER_AFTER_RENDER => [
@@ -29,7 +29,7 @@ return [
   ],
 
   EventManager::ORDER_AFTER_CREATE => [
-    //new oboima\SendOrderTo1cEventHandler()
+    new oboima\SendOrderEventHandler()
     //new argilla\modules\score\handlers\ScoreCreateOrderEventHandler()
     //new PromoCodeEventHandler(),
     //new OperatorOrderListener(),

@@ -1,8 +1,8 @@
 <?php
 /**
- * @var BasketController $this
+ * @var OrderController $this
  * @var integer $orderId
- * @var string|null $paymentResultMessage
+ * @var \argilla\order\domains\Order $order
  */
 ?>
 
@@ -43,7 +43,7 @@
         <?php }?>
         <?php echo $this->textBlockRegister('Заказ принят', $defaultText, null, array(
           '{projectName}' => Yii::app()->params->project,
-          '{orderId}' => $orderId,
+          '{orderId}' => empty($order->getExternalId()) ? $orderId : $order->getExternalId(),
           '{mainUrl}' => $this->createUrl('index/index'),
           '{phones}' => count($phonesText) > 0 ? '<p class="order-success--phones">Вы можете задать вопрос по '.Utils::plural(count($phonesText), 'телефону|телефонам').':'.implode('', $phonesText) : ''.'</p>',
         ))?>

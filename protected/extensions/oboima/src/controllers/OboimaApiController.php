@@ -8,9 +8,10 @@
 namespace oboima\controllers;
 
 use FController;
+use oboima\api\OboimaApi;
 use oboima\api\OboimaApiLogger;
-use oboima\api\ImportOrder;
-use oboima\api\Response;
+use oboima\api\import\ImportOrder;
+use oboima\api\import\Response;
 use Yii;
 
 class OboimaApiController extends FController
@@ -21,17 +22,22 @@ class OboimaApiController extends FController
   private $logger;
 
   /**
+   * @var OboimaApi
+   */
+  private $api;
+
+  /**
    * @throws \CException
    */
   public function init()
   {
     $this->logger = new OboimaApiLogger();
+    $this->api = new OboimaApi();
   }
 
   public function actionOrder()
   {
-
-
+    $response = $this->api->importOrderFrom1C();
     $response->render();
   }
 

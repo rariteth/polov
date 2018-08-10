@@ -5,11 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-
 namespace oboima\api\export\soap;
 
 use oboima\api\export\dto\DTOFactory;
-
 use oboima\api\export\dto\response\CreateOrderResponse;
 use argilla\order\domains\Order;
 use SoapClient;

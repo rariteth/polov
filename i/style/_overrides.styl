@@ -8,6 +8,9 @@
   background: $white;
   list-style: none;
   word-wrap: break-word;
+  border: 2px solid $blue;
+  border-top-width: 1px;
+  box-sizing: border-box;
 
   .ps-scrollbar-y-rail {
     z-index: 100;
@@ -20,6 +23,7 @@
   }
 }
 .ui-menu {
+
   .ui-menu-item {
     padding: 0;
     > a {
@@ -36,11 +40,13 @@
 }
 .autocomplete-item {
   display: flex;
+  align-items: center;
   padding: 5px;
   background: white;
-  border: 1px solid $gray;
+  /* border: 1px solid transparent; */
   &:hover {
-    border-color: $black;
+    /* border-color: $black; */
+    background: $light-gray;
     z-index: 10;
   }
   span {
@@ -49,8 +55,8 @@
   }
 }
 .autocomplete-item--pic {
-  width: 75px;
-  height: 75px;
+  width: 30px;
+  height: 30px;
   text-align: center;
   flex-shrink: 0;
   > img {

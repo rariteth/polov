@@ -6,6 +6,11 @@
   padding: 10px 20px 40px 0;
   position: relative;
 
+  .checkbox,
+  .radio {
+    font-size: 1.4rem;
+  }
+
   @media $handheld {
     padding-left: 20px;
   }
@@ -99,6 +104,18 @@
 }
 
 .filter--links-group {
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .item--amount {
+    padding-top: .15em;
+    color: #828282;
+    margin-left: 10px;
+  }
+
   .item + .item {
     margin-top: .75em;
   }

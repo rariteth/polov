@@ -54,9 +54,9 @@ class YandexXmlBuilder extends CComponent
     $xml->startElement('yml_catalog');
     $xml->writeAttribute('date', date('Y-m-d H:i'));
     $xml->startElement('shop');
-    $xml->writeElement('name', Yii::app()->name);
-    $xml->writeElement('company', Yii::app()->name);
-    $xml->writeElement('url', Yii::app()->homeUrl);
+    $xml->writeElement('name', env('APP_NAME'));
+    $xml->writeElement('company', env('APP_NAME'));
+    $xml->writeElement('url', env('APP_BASE_URL'));
     $xml->startElement('currencies');
     $xml->startElement('currency');
     $xml->writeAttribute('id', 'RUR');

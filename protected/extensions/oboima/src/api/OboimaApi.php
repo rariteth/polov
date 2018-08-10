@@ -7,7 +7,7 @@
  */
 namespace oboima\api;
 
-class OboimaAPI
+class OboimaApi
 {
   public function createOrderIn1C()
   {

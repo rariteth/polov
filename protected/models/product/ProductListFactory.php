@@ -55,7 +55,6 @@ class ProductListFactory
     return $productList;
   }
 
-
   /**
    * @param CEvent $event
    */

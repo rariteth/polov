@@ -8,19 +8,32 @@
 namespace oboima\controllers;
 
 use FController;
+use oboima\api\OboimaApiLogger;
 use oboima\api\OrderApi;
 use oboima\api\Response;
 use Yii;
 
 class OboimaApiController extends FController
 {
+  /**
+   * @var OboimaApiLogger
+   */
+  private $logger;
+
+  /**
+   * @throws \CException
+   */
+  public function init()
+  {
+    $this->logger = new OboimaApiLogger();
+  }
+
   public function actionOrder()
   {
     $api = new OrderApi();
     $response = $api->importOrder();
 
     $response->render();
-    Yii::app()->end();
   }
 
   public function actionInvoice()
@@ -43,7 +56,6 @@ class OboimaApiController extends FController
     $this->fakeResponse();
   }
 
-
   public function actionUserUpdate()
   {
     $this->fakeResponse();
@@ -59,5 +71,20 @@ class OboimaApiController extends FController
     $response = new Response();
     $response->success('OK');
     $response->render();
+  }
+
+
+  protected function beforeAction($action)
+  {
+    $this->logger->logInput();
+    ob_start();
+    return parent::beforeAction($action);
+  }
+
+  protected function afterAction($action)
+  {
+    parent::afterAction($action);
+    $output = ob_get_flush();
+    $this->logger->logOutput($output);
   }
 }

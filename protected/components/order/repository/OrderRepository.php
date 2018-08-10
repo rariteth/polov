@@ -304,7 +304,7 @@ class OrderRepository implements IOrderRepository
 
     $order->setPayment($payment);
 
-    foreach($this->getProducts($orderId) as $product)
+    foreach($this->getProducts($order->getId()) as $product)
     {
       $order->addProduct($product);
     }

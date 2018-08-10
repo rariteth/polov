@@ -34,12 +34,12 @@ class OrderApi extends AbstractXmlApi
 
       if( $orderId = $mergeOrder->tryCreateNewOrder($order) )
       {
-        $message = 'Обновлен';
+        $message = 'Добавлен';
       }
       else
       {
         $mergeOrder->mergeWithAllReplace($order);
-        $message = 'Добавлен';
+        $message = 'Обновлен';
       }
 
       $response->success($message);

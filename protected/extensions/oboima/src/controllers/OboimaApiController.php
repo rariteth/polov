@@ -9,7 +9,7 @@ namespace oboima\controllers;
 
 use FController;
 use oboima\api\OboimaApiLogger;
-use oboima\api\OrderApi;
+use oboima\api\ImportOrder;
 use oboima\api\Response;
 use Yii;
 
@@ -30,8 +30,7 @@ class OboimaApiController extends FController
 
   public function actionOrder()
   {
-    $api = new OrderApi();
-    $response = $api->importOrder();
+
 
     $response->render();
   }

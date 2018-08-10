@@ -11,7 +11,7 @@ class ResponseTest extends TestCase
 {
   public function testCreateSuccessResponse()
   {
-    $response = new \oboima\api\Response();
+    $response = new \oboima\api\import\Response();
     $response->success('Успех');
     $response->addAttribute('newAttribute', 'test');
     $xml = $response->buildXML();
@@ -21,7 +21,7 @@ class ResponseTest extends TestCase
 
   public function testErrorSuccessResponse()
   {
-    $response = new \oboima\api\Response();
+    $response = new \oboima\api\import\Response();
     $response->error('Ошибка!');
     $response->addAttribute('newAttribute', 'test');
     $response->addAttribute('newAttribute2', 'test2');

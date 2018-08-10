@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace oboima\api;
+namespace oboima\api\import;
 
 use argilla\order\domains\Delivery;
 use argilla\order\domains\Order;
@@ -17,7 +17,7 @@ use argilla\order\services\FillProductHistory;
 use argilla\order\services\MergeOrder;
 use XMLReader, Exception;
 
-class OrderApi extends AbstractXmlApi
+class ImportOrder extends AbstractImportXml
 {
   /**
    * @return Response

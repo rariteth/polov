@@ -7,15 +7,46 @@
  */
 namespace oboima\api;
 
+use oboima\api\export\soap\OboimaClient;
+use oboima\api\export\soap\SoapConfig;
+use argilla\order\domains\Order;
+use oboima\api\import\ImportOrder;
+
 class OboimaApi
 {
-  public function createOrderIn1C()
-  {
+  /**
+   * @var SoapConfig
+   */
+  private $soapConfig;
 
+  private $client;
+
+  public function __construct()
+  {
+    $this->soapConfig = new SoapConfig();
+    $this->client = new OboimaClient($this->soapConfig);
   }
 
-  public function updateOrderFrom1C()
+  /**
+   * @param Order $order
+   *
+   * @return string
+   */
+  public function exportOrderTo1C(Order $order)
   {
+    $guid = $this->client->exportOrder($order);
 
+    return $guid;
+  }
+
+  /**
+   * @return \oboima\api\import\Response
+   */
+  public function importOrderFrom1C()
+  {
+    $api = new ImportOrder();
+    $response = $api->importOrder();
+
+    return $response;
   }
 }

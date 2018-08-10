@@ -6,11 +6,11 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace oboima\soap;
+namespace oboima\api\export\soap;
 
-use oboima\dto\DTOFactory;
+use oboima\api\export\dto\DTOFactory;
 
-use oboima\dto\response\CreateOrderResponse;
+use oboima\api\export\dto\response\CreateOrderResponse;
 use argilla\order\domains\Order;
 use SoapClient;
 use SoapVar;
@@ -49,13 +49,12 @@ class OboimaClient extends SoapClient
    *
    * @return string orderId
    */
-  public function createOrder(Order $order)
+  public function exportOrder(Order $order)
   {
     $soapOrder = new SoapVar($this->factory->createOrder($order), SOAP_ENC_OBJECT, "Order", "http://www.order-package.org");
     /** @var CreateOrderResponse $response */
     $response = $this->soapClient->CreateOrder(["Order" => $soapOrder]);
-    //$response = new CreateOrderResponse();
-
+    
     return $response->return;
   }
 

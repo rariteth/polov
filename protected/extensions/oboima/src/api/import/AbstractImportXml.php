@@ -5,14 +5,14 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace oboima\api;
+namespace oboima\api\import;
 
 use Yii, RuntimeException, FilterXmlReader;
 
 Yii::import('frontend.extensions.importFrom1C.components.xml.FilterXmlReader');
 Yii::import('frontend.extensions.importFrom1C.components.xml.XmlFilter');
 
-abstract class AbstractXmlApi
+abstract class AbstractImportXml
 {
   /**
    * @return FilterXmlReader

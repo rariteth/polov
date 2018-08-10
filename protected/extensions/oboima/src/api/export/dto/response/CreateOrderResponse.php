@@ -5,15 +5,12 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace oboima\dto;
+namespace oboima\api\export\dto\response;
 
-class Item
+class CreateOrderResponse
 {
-  public $sku;
-  public $count;
-  public $price;
-  public $cost;
-  public $comment;
-  public $provider_guid;
-  public $discount;
+  /**
+   * @var string номер заказа в 1С
+   */
+  public $return;
 }

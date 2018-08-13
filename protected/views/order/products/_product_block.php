@@ -17,7 +17,7 @@
   <td class="product--description">
     <div class="product--name">
       <a href="<?php echo $data->getUrl()?>">
-        <?php echo $data->name?>
+        <?php echo $data->getHeader()?>
       </a>
     </div>
     <?php $this->renderPartial('products/_product_parameters', $_data_);?>

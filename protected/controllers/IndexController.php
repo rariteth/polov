@@ -17,7 +17,6 @@ class IndexController extends FController
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
 
     $popularCriteria = new CDbCriteria();
-    //$popularCriteria->compare('t.popular', 1);
     $popularCriteria->compare('t.main', 1);
     $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
 

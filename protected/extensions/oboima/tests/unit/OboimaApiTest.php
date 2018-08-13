@@ -70,6 +70,14 @@ class OboimaApiTest extends TestCase
     //$this->assertEmpty($guid);
   }
 
+  public function testTest()
+  {
+    $config = new \oboima\api\export\soap\SoapConfig();
+    $client = new \oboima\api\export\soap\OboimaClient($config);
+    $pdfData = $client->getInvoicePrintForm('f2d84ab8-2a87-11e8-8430-005056be36ef');
+    file_put_contents(GlobalConfig::instance()->rootPath.'/test.pdf', $pdfData);
+  }
+
   /**
    * @throws CDbException
    * @throws WarningException

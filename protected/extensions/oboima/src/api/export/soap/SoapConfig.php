@@ -9,11 +9,18 @@ namespace oboima\api\export\soap;
 
 class SoapConfig
 {
-  private $soupUrl = 'http://194.190.8.221:15875/UT_NEW_BAD/ws/Orders?wsdl';
+  private $soupUrl;
 
-  private $login = 'WS';
+  private $login;
 
-  private $password = '1';
+  private $password;
+
+  public function __construct()
+  {
+    $this->soupUrl = env('SOAP_1C_URL', 'http://194.190.8.221:15875/UT_NEW_BAD/ws/Orders?wsdl');
+    $this->login = env('SOAP_1C_LOGIN', 'WS');
+    $this->password = env('SOAP_1C_PASSWORD', '1');
+  }
 
   /**
    * @return string

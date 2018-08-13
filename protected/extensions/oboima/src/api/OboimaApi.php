@@ -49,4 +49,17 @@ class OboimaApi
 
     return $response;
   }
+
+  /**
+   * @param $orderGuid
+   * @param $invoicePdfFullPath
+   *
+   * @return bool|int
+   */
+  public function importInvoice($orderGuid, $invoicePdfFullPath)
+  {
+    $pdfData = $this->client->getInvoicePrintForm($orderGuid);
+
+    return file_put_contents($invoicePdfFullPath, $pdfData);
+  }
 }

@@ -56,6 +56,18 @@ class Product
   /** @var ProductImage[] */
   public $images;
 
+  public function getFullName()
+  {
+    $name = sprintf('%s %s %s %s',
+      $this->assignments->partition->name ?? null,
+      $this->assignments->category->name ?? null,
+      $this->assignments->collection->name ?? null,
+      $this->articul
+    );
+
+    return preg_replace('/(\s){2,}/', ' ', $name);
+  }
+
   public function isAvailable()
   {
     return $this->visible === true && $this->dump === 1;
@@ -67,9 +79,9 @@ class Product
    */
   public function getImage($type = 'main')
   {
-    if (!is_array($this->images) || empty($this->images)) {
+    if( !is_array($this->images) || empty($this->images) )
       return null;
-    }
+
     $filtered = array_filter($this->images, function (ProductImage $image) use ($type) {
       return $type === $image->type;
     });
@@ -80,6 +92,5 @@ class Product
   public function getYmlCategoryId()
   {
     return $this->assignments->getYmlCategoryId();
-
   }
 }

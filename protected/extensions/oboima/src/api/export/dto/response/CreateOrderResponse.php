@@ -7,7 +7,7 @@
  */
 namespace oboima\api\export\dto\response;
 
-class CreateOrderResponse
+class CreateOrderResponse extends \stdClass
 {
   /**
    * @var string номер заказа в 1С

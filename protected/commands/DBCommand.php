@@ -134,4 +134,43 @@ class DBCommand extends AbstractConsoleCommand
   {
     Yii::app()->db->schema->commandBuilder->createSqlCommand("ALTER TABLE `{{".$table."}}` AUTO_INCREMENT = ".intval($value))->execute();
   }
+
+
+  /**
+   * @param null $host адрес сервера mysql. По умолчанию берётся из .env
+   * @param null $port порт сервера mysql. По умолчанию равен 3306
+   * @param null $user пользователь. По умолчанию берётся из .env
+   * @param null $password пароль. По умолчанию берётся из .env
+   * @param null $database имя базы данных. По умолчанию берётся из .env
+   * @param null $resultFile Абсолютныйпуть куда должен быть сохранен дамп. По умолчанию равен APP_DIR/.sql/${database}.sql
+   */
+  public function actionDump($host = null, $port = null, $user = null, $password = null, $database = null, $resultFile = null)
+  {
+    $host = $host ?? env('DB_HOST');
+    $port = $port ?? 3306;
+    $user = $user ?? env('DB_USER');
+    $password = $password ?? env('DB_PASS');
+    $database = $database ?? env('DB_NAME');
+    $resultFile = $resultFile ?? __DIR__ . '/../../.sql/'.$database.'.sql';
+
+    $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s --result-file=%s %s';
+    $command = sprintf($command, $host, $port, $user, $password, $resultFile, $database);
+
+    echo exec($command);
+  }
+
+  public function actionRestore($host = null, $port = null, $user = null, $password = null, $database = null, $dump = null)
+  {
+    $host = $host ?? env('DB_HOST');
+    $port = $port ?? 3306;
+    $user = $user ?? env('DB_USER');
+    $password = $password ?? env('DB_PASS');
+    $database = $database ?? env('DB_NAME');
+    $dump = $dump ?? __DIR__ . '/../../.sql/'.$database.'.sql';
+
+    $command = 'mysql --host=%s --port=%s --user=%s --password=%s %s < %s';
+    $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
+
+    echo exec($command);
+  }
 }

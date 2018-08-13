@@ -100,7 +100,7 @@ class YmlOfferBuilder
 
   public function name()
   {
-    $this->xml->writeElement('name', $this->model->name);
+    $this->xml->writeElement('name', $this->model->getFullName());
     return $this;
   }
 

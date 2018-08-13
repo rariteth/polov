@@ -8,7 +8,7 @@
 ?>
 
 
-<?php $this->renderPartial('_rotator', ['banners' => $bannerList])?>
+<?php $this->renderPartial('_rotator', ['bannerList' => $bannerList])?>
 
 <section class="about-company">
   <div class="about-company--content">

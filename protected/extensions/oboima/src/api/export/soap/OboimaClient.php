@@ -10,6 +10,7 @@ namespace oboima\api\export\soap;
 use oboima\api\export\dto\DTOFactory;
 use oboima\api\export\dto\response\CreateOrderResponse;
 use argilla\order\domains\Order;
+use oboima\api\export\dto\response\ReturnInvoicePrintFormResponse;
 use SoapClient;
 use SoapVar;
 
@@ -56,16 +57,22 @@ class OboimaClient extends SoapClient
     return $response->return;
   }
 
-  public function getPrintForm()
+  /**
+   * @param $orderGuid
+   *
+   * @return mixed
+   */
+  public function getInvoicePrintForm($orderGuid)
   {
     try
     {
-      $response = $this->soapClient->ReturnContractPrintForm(['order_guid' => 'HT000000014']);
+      /** @var ReturnInvoicePrintFormResponse $response */
+      $response = $this->soapClient->ReturnInvoicePrintForm(['order_guid' => $orderGuid]);
     }
     catch(\Exception $e)
     {
-      $debugInfo = SoapClient::__getLastRequest();
+      //$debugInfo = SoapClient::__getLastRequest();
     }
-    $e = 2;
+    return $response->return;
   }
 }

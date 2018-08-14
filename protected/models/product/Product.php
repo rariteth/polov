@@ -243,6 +243,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   /**
    * @return array
+   * @throws CHttpException
    */
   public function getColors()
   {

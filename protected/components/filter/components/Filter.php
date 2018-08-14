@@ -150,6 +150,12 @@ class Filter
    */
   public function apply(CDbCriteria $actionCriteria, $pagination = null)
   {
+    if( !is_null($pagination) )
+    {
+      $this->filterCounter->setSize($pagination->getPageSize());
+      $this->filterCounter->setOffset($pagination->getOffset());
+    }
+
     // Проверяем допустимость параметров для фильтра по ссылкам
     $this->checkStateParameters();
 
@@ -176,9 +182,13 @@ class Filter
           $this->elements()->getAll(),
           $amountTotal
         ],
-        0,
-        CacheDependency::getInstance()->getFilterDependency()
+        500
       );
+    }
+
+    if( !is_null($pagination) )
+    {
+      $pagination->setItemCount($amountTotal);
     }
 
     $this->sendAmountResponse($amountTotal);

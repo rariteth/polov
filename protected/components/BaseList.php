@@ -255,7 +255,12 @@ class BaseList extends CComponent
       $config['pagination'] = $this->pagination;
 
     $this->dataProvider = new FActiveDataProvider($this->getModelName(), $config);
+    $this->fetchContent();
+    return $this->dataProvider;
+  }
 
+  protected function fetchContent()
+  {
     if( $this->fetchContent )
     {
       $this->dataProvider->relations = $this->relations;
@@ -267,8 +272,6 @@ class BaseList extends CComponent
         $this->raiseEvent('onAfterFetchData', $event);
       });
     }
-
-    return $this->dataProvider;
   }
 
   protected function afterFetchData($event)

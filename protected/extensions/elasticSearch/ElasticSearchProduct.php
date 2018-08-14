@@ -7,14 +7,13 @@
  */
 namespace argilla\elasticSearch;
 
+use argilla\elasticSearch\components\ElasticSearchBuilder;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\ResultSet;
-use argilla\elasticSearch\components\terms\MustCondition;
 use argilla\elasticSearch\components\terms\TermBuilder;
 use argilla\filter\components\FilterState;
-use YiiElasticSearch\Search;
 
-use Yii, DaoFacet, Arr, CDbCriteria, CHtml;
+use Yii, DaoFacet, Arr, CHtml;
 
 class ElasticSearchProduct
 {
@@ -32,36 +31,29 @@ class ElasticSearchProduct
    */
   private $daoFacet;
 
-  /**
-   * @var
-   */
-  protected $termBuilder;
-
   public function __construct()
   {
     $this->client = Yii::app()->esConnection ?? new Connection();
     $this->daoFacet = new DaoFacet();
-    $this->termBuilder = new TermBuilder();
   }
 
   public function getAmounts($criteria, FilterState $state, $offset = 0, $size = 100000)
   {
     $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
     $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
-    $this->termBuilder->setFilterTypeList($filterTypeList);
-
-    $search = new Search($this->getIndex(), $this->type);
-    $search->size = $size;
-    $search->from = $offset;
-    $search->stored_fields = [];
+    
+    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder->buildSize($size);
+    $searchBuilder->buildOffset($offset);
+    $searchBuilder->buildQueryFromDbCriteria($criteria);
+    $searchBuilder->buildSortingFromDbCriteria($criteria);
 
     $stateArray = $state->toArray();
-    $this->setQuery($search, $criteria);
-    $this->setPostFilter($search, $stateArray);
-    $this->setAggregations($search, $stateArray, $facetList);
-    //$this->setSort($search, $criteria);
+    $searchBuilder->setTermBuilder(new TermBuilder($filterTypeList));
+    $searchBuilder->buildPostFilter($stateArray);
+    $searchBuilder->buildAggregations($stateArray, $facetList);
 
-    $result = $this->client->search($search);
+    $result = $this->client->search($searchBuilder->build());
     $amounts = $this->extractAmounts($result, $filterTypeList);
     $productIdList = $this->extractProductIdList($result);
 
@@ -70,12 +62,11 @@ class ElasticSearchProduct
 
   public function getSimilar($query)
   {
-    $search = new Search($this->getIndex(), $this->type);
-    $search->size = 30;
-    $search->stored_fields = [];
-    $search->query = $query;
+    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder->buildSize(30);
+    $searchBuilder->buildQuery($query);
 
-    $result = $this->client->search($search);
+    $result = $this->client->search($searchBuilder->build());
     $productIdList = $this->extractProductIdList($result);
 
     return $productIdList;
@@ -133,104 +124,15 @@ class ElasticSearchProduct
   
   protected function doSearch($searchQuery, $offset = 0, $size = 100)
   {
-    $search = new Search($this->getIndex(), $this->type);
-    $search->size = $size;
-    $search->from = $offset;
-    //$search->stored_fields = [];
-    $search->query = $searchQuery;
+    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder->buildSize($size);
+    $searchBuilder->buildOffset($offset);
+    $searchBuilder->buildQuery($searchQuery);
 
-    $result = $this->client->search($search);
+    $result = $this->client->search($searchBuilder->build());
     $productIdList = $this->extractProductIdList($result);
 
     return $productIdList;
-  }
-
-  protected function setQuery($search, $criteria)
-  {
-    $condition = new MustCondition();
-    $this->setConditionByCriteria($criteria, $condition);
-    $search->query = $condition;
-  }
-
-  protected function setPostFilter($search, $stateArray)
-  {
-    if( !empty($stateArray) )
-    {
-      $search->post_filter = $this->termBuilder->buildMustConditionFromArray($stateArray);
-    }
-  }
-
-  protected function setAggregations($search, $stateArray, $facetList)
-  {
-    $aggregations = [];
-    foreach($facetList as $facet)
-    {
-      $filterStateArray = $stateArray;
-      $field = $facet['parameter'];
-      unset($filterStateArray[$field]);
-
-      $this->setAggregationForField($aggregations, $facet);
-      if( isset($aggregations[$field]) )
-        $aggregations[$field]['filter'] = $this->termBuilder->buildMustConditionFromArray($filterStateArray);
-    }
-
-    $search->aggs = $aggregations;
-  }
-
-  protected function setAggregationForField(&$aggregations, $facet)
-  {
-    $field = $facet['parameter'];
-    $filterType = $facet['filter_type'];
-
-    switch($filterType)
-    {
-      case "range":
-        $rangeData = json_decode($facet['filter_data'], true);
-
-        if( empty($rangeData) )
-          return;
-
-        $ranges = [];
-        foreach($rangeData as $item)
-        {
-          $item['to'] = intval($item['to']);
-          $item['from'] = intval($item['from']);
-          if( empty($item['from']) )
-          {
-            $item['key'] = $item['from'].'-'.($item['to'] - 1);
-            unset($item['from']);
-          }
-          else if( empty($item['to']) )
-          {
-            $item['key'] = $item['from'].'-9999999';
-            unset($item['to']);
-          }
-          else
-          {
-            $item['key'] = $item['from'].'-'.($item['to'] - 1);
-          }
-          $ranges[] = $item;
-        }
-
-        $aggregations[$field]['aggs'][$field]['range'] = [
-          'field' => $field,
-          'keyed' => true,
-          'ranges' => $ranges
-        ];
-        break;
-
-      case "slider":
-        $aggregations[$field]['aggs'][$field]['stats'] = [
-          'field' => $field,
-        ];
-        break;
-
-      default:
-        $aggregations[$field]['aggs'][$field]['terms'] = [
-          'field' => $field,
-          'size' => 10000
-        ];
-    }
   }
 
   protected function extractAmounts(ResultSet $result, $filterTypeList)
@@ -275,78 +177,6 @@ class ElasticSearchProduct
     }
 
     return $idList;
-  }
-
-  protected function setConditionByCriteria(CDbCriteria $criteria, MustCondition $condition)
-  {
-    preg_match('/\(\(\((.+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $criteria->condition, $matches);
-
-    $sql = strtr($matches[1], array("\n" => ' ', "\r" => '', '  ' => ' '));
-    $sql = trim(preg_replace('/\s+2/', '', $sql));
-
-    if( $data = preg_split('/(\sAND\s)|(\sOR\s)/i', $sql, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE) )
-    {
-      foreach($data as $item)
-      {
-        $item = strtr($item, [' ' => '']);
-        if( preg_match('/^\((.*)\)$/', $item, $innerMatches) )
-        {
-          $item = $innerMatches[1];
-        }
-
-        if( preg_match('/(t.id)IN\((.+)\)/i', $item, $matches) )
-        {
-          $valueList = [];
-          $paramList = explode(',', $matches[2]);
-          foreach($paramList as $key)
-          {
-            $valueList[] = Arr::get($criteria->params, $key);
-          }
-
-          $condition->addTerms('_id', $valueList);
-        }
-        else if( preg_match('/([^\=\<\>\!]+)(\=|\>|\<|\<\=|\>\=|\<\>|\!\=)([^\=]+)/i', $item, $matches) )
-        {
-          list($all, $filed, $equalSign, $value) = $matches;
-
-          $preparedField = strtr($filed, ['a.' => 'assignment.', 't.' => '']);
-
-          if( $preparedField == 'id' )
-            $preparedField = '_id';
-          $condition->addByEqualSing($preparedField, intval(Arr::get($criteria->params, $value, $value)), $equalSign);
-        }
-      }
-    }
-  }
-
-  protected function setSort($search, CDbCriteria $criteria)
-  {
-    if( empty($criteria->order) )
-      return;
-
-    $string = strtr($criteria->order, array("\n" => ' ', "\r" => '', '  ' => ' '));
-    $string = trim(preg_replace('/\s+2/', '', $string));
-    //$data = preg_split('/IF\([^\)]+\),|,/i', $string, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-    $replace = [];
-    preg_match_all('/IF\([^\)]+\)/i', $string, $matches);
-    foreach($matches[0] as $key => $value)
-    {
-      $replace[$value] = ':par'.$key;
-    }
-    $string = strtr($string, $replace);
-    $orderList = explode(',', $string);
-    $sort = [];
-    foreach($orderList as $order)
-    {
-      $order = trim($order);
-      if( strpos($order, ':par') !== false )
-      {
-        continue;
-      }
-      list($key, $value) = explode(' ', trim($order));
-      $sort[][trim($key)] = strtolower(trim($value));
-    }
-    $search->sort = $sort;
   }
 
   protected function getIndex()

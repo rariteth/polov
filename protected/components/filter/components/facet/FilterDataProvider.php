@@ -9,11 +9,9 @@
 namespace argilla\filter\components\facet;
 
 use argilla\filter\components\FilterState;
-use argilla\filter\components\facet\FilterProcessor;
 
 use Yii, CDbCriteria, SqlHelper;
 
-Yii::import('frontend.components.CacheDependency');
 
 class FilterDataProvider
 {

@@ -26,7 +26,7 @@ class ProductListFactory
    */
   public function createProductListForProductController(CDbCriteria $criteria, $sorting, $filter, $isTable, $pagination = true)
   {
-    $productList = new ProductList($criteria, $sorting, $pagination, $filter);
+    $productList = new ElasticProductList($criteria, $sorting, $pagination, $filter);
     $productList->sortingRange = [
       'default' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
       'popular_up' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',

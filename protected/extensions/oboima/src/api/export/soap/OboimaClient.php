@@ -75,4 +75,6 @@ class OboimaClient extends SoapClient
     }
     return $response->return;
   }
+
+  //public function
 }

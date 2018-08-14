@@ -41,6 +41,27 @@ class SActiveDataProvider extends CActiveDataProvider
     $this->raiseEvent('onAfterFetchData', $event);
   }
 
+
+  /**
+   * @param string $fk
+   * @param CActiveRecord $className
+   * @param array $keys
+   * @param CDbCriteria $criteria
+   *
+   * @return CActiveRecord[]
+   */
+  public function findRecords($fk, $className, array $keys = null, CDbCriteria $criteria = null)
+  {
+    if( !isset($criteria) )
+    {
+      $criteria = new CDbCriteria();
+    }
+
+    $criteria->addInCondition($fk, isset($keys) ? $keys : $this->getKeys(true));
+
+    return $className::model()->findAll($criteria);
+  }
+
   protected function setAssignments()
   {
     $criteria = new CDbCriteria();
@@ -107,26 +128,6 @@ class SActiveDataProvider extends CActiveDataProvider
     }
 
     $this->setRecords($relationName, $models);
-  }
-
-  /**
-   * @param string $fk
-   * @param CActiveRecord $className
-   * @param array $keys
-   * @param CDbCriteria $criteria
-   *
-   * @return CActiveRecord[]
-   */
-  public function findRecords($fk, $className, array $keys = null, CDbCriteria $criteria = null)
-  {
-    if( !isset($criteria) )
-    {
-      $criteria = new CDbCriteria();
-    }
-
-    $criteria->addInCondition($fk, isset($keys) ? $keys : $this->getKeys(true));
-
-    return $className::model()->findAll($criteria);
   }
 
   /**

@@ -13,10 +13,11 @@ class TermBuilder
 {
   private $filterTypeList;
 
-  public function setFilterTypeList($facetTypeList)
+  public function __construct(array $filterTypeList)
   {
-    $this->filterTypeList = $facetTypeList;
+    $this->filterTypeList = $filterTypeList;
   }
+
 
   public function buildMustConditionFromArray($array)
   {

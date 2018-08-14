@@ -11,6 +11,7 @@ $DOCUMENT.on('click', '.js-toggle-filter-list', function(e) {
 
 $DOCUMENT.on('keyup paste', '.js-filter-search', function(e) {
   const $this = $(this);
+  const $parent = $this.closest('.js-filter-group-body');
   const pattern = $this.val().toLowerCase();
   const $items = $this.closest('fieldset').find('.item');
 
@@ -21,6 +22,12 @@ $DOCUMENT.on('keyup paste', '.js-filter-search', function(e) {
 
   $items.addClass('is-hidden');
   $filteredItems.forEach((item) => $(item).removeClass('is-hidden'));
+
+  if (pattern.length > 0) {
+    $parent.addClass('is-filtered');
+  } else {
+    $parent.removeClass('is-filtered');
+  }
 });
 
 $('.js-show-mobile-filter').click(function() {

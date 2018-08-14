@@ -26,7 +26,9 @@ class ProductListFactory
    */
   public function createProductListForProductController(CDbCriteria $criteria, $sorting, $filter, $isTable, $pagination = true)
   {
+    //$productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList = new ElasticProductList($criteria, $sorting, $pagination, $filter);
+
     $productList->sortingRange = [
       'default' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
       'popular_up' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
@@ -35,6 +37,42 @@ class ProductListFactory
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
     ];
+
+    $this->fillSchemaRelatedData($productList, $isTable);
+
+    if( Yii::app()->request instanceof FilterHttpRequest )
+    {
+      $productList->pagination = new FilterPagination();
+    }
+
+    return $productList;
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @param $sorting
+   * @param $filter
+   * @param $isTable
+   * @param bool $pagination
+   *
+   * @return ProductList
+   * @throws CException
+   */
+  public function createProductListLite(CDbCriteria $criteria, $sorting, $filter, $isTable, $pagination = true)
+  {
+    $productList = new ProductList($criteria, $sorting, $pagination, $filter);
+    $this->fillSchemaRelatedData($productList, $isTable);
+    return $productList;
+  }
+
+  /**
+   * @param BaseList $productList
+   * @param $isTable
+   *
+   * @throws CException
+   */
+  protected function fillSchemaRelatedData(ProductList $productList, $isTable)
+  {
     $productList->assignmentFields = ['partition', 'section', 'type', 'country', 'category', 'collection'];
     $productList->relations = [];
 
@@ -46,13 +84,6 @@ class ProductListFactory
     $productList->parametersCriteria->addColumnCondition($paramCondition, 'OR', 'OR');
 
     $productList->attachEventHandler('onAfterFetchData', [$this, 'setRelatedProductData']);
-
-    if( Yii::app()->request instanceof FilterHttpRequest )
-    {
-      $productList->pagination = new FilterPagination();
-    }
-
-    return $productList;
   }
 
   /**

@@ -55,11 +55,13 @@ class Showcase extends CComponent implements IteratorAggregate, Countable, Array
    * @param CDbCriteria $criteria
    * @param array $parameters
    * @param bool $randomSort
+   *
+   * @throws CException
    */
   public function createTabByCriteria($name, CDbCriteria $criteria, $parameters = [], $randomSort = true)
   {
     $criteria->mergeWith($this->criteria);
-    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, null, true, false);
+    $productList = ProductListFactory::getInstance()->createProductListLite($criteria, null, null, true, false);
 
     if( $randomSort )
       $dataProvider = $productList->getRandomDataProvider();

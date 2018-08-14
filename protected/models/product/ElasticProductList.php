@@ -70,6 +70,9 @@ class ElasticProductList extends ProductList
    */
   protected function createElasticPagination()
   {
+    if($this->pagination == false)
+      return $this->pagination;
+
     /**
      *  @var \ProductController $controller
      */
@@ -78,6 +81,9 @@ class ElasticProductList extends ProductList
     $pagination = new FPagination();
     $pagination->validateCurrentPage = false;
     $pagination->setPageSize($pageSize);
+
+
+
 
     return $pagination;
   }

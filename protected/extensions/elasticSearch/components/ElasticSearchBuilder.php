@@ -42,14 +42,14 @@ class ElasticSearchBuilder
 
   public function buildSize($size)
   {
-    $this->size = $size;
+    $this->search->size = $size;
 
     return $this;
   }
 
   public function buildOffset($offset)
   {
-    $this->from = $offset;
+    $this->search->from = $offset;
 
     return $this;
   }

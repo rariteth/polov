@@ -243,6 +243,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   /**
    * @return array
+   * @throws CHttpException
    */
   public function getColors()
   {
@@ -284,9 +285,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     if( empty($this->size) )
     {
       $this->setProductSize(new ProductSize());
-   }
+    }
 
-   $this->size->setProduct($this);
+    $this->size->setProduct($this);
 
     return $this->size;
   }

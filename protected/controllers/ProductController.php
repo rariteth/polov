@@ -306,23 +306,6 @@ class ProductController extends FController
     }
   }
 
-  protected function getVisitedList(Product $model)
-  {
-    $visitedCollection = $this->getVisited()->getCollection();
-
-    $ret = array();
-    foreach ($visitedCollection as $k => $v)
-    {
-      $ret[$k] = $v;
-    }
-
-    return $ret;
-
-    $visitedCriteria = new CDbCriteria();
-    $visitedCriteria->compare('t.id', '<>' . $productModel->id);
-    $visitedList = $visitedCollection->getList('ProductList', $visitedCriteria);
-  }
-
   public function isFirstPage()
   {
     return (int)Yii::app()->request->getParam('page', 1) === 1;

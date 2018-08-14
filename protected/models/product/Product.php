@@ -175,9 +175,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     $route = 'product/one';
     $data = array(
       'url' => $this->url,
-      'partition' => $this->partition->url,
-      'category' => $this->category->url,
-      'collection' => $this->collection->url,
+      'partition' => Arr::get($this->partition, 'url'),
+      'category' => Arr::get($this->category, 'url'),
+      'collection' => Arr::get($this->collection, 'url'),
     );
 
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
@@ -250,25 +250,16 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     {
       $this->colors = [];
 
-      $colors = $this->getCommonAssociation('color', true)->getModels();
-      if( $colors )
+      /**
+       * @var Product $product
+       */
+      foreach($this->getCommonAssociation('color', true)->getModels() as $product)
       {
-        /**
-         * @var Product $product
-         */
-        foreach($colors as $product)
-        {
-          if( $parameter = $product->getParameterByKey('color') )
-          {
-            $this->colors[] = [
-              'label' => $parameter->value,
-              'url' => $product->getUrl(),
-              'color' => $parameter->variant->notice,
-              'active' => $product->id == $this->id,
-              'image' => $product->image
-            ];
-          }
-        }
+        $this->colors[] = [
+          'url' => $product->getUrl(),
+          'active' => $product->id == $this->id,
+          'image' => $product->image
+        ];
       }
     }
 
@@ -284,9 +275,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     if( empty($this->size) )
     {
       $this->setProductSize(new ProductSize());
-   }
+    }
 
-   $this->size->setProduct($this);
+    $this->size->setProduct($this);
 
     return $this->size;
   }

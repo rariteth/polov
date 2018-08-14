@@ -9,6 +9,7 @@ use argilla\catalog\yml\entity\Product;
 use argilla\catalog\yml\repository\ProductReadRepository;
 use CComponent;
 use CDbCriteria;
+use CUrlManager;
 use XMLWriter;
 use Yii;
 
@@ -23,15 +24,20 @@ class YandexXmlBuilder extends CComponent
   /** @var array */
   private $categoriesTree;
 
+  /** @var CUrlManager */
+  private $urlManager;
+
   /**
    * YandexXmlBuilder constructor.
    * @param CDbCriteria $criteria
    * @param ProductReadRepository $productRepository
+   * @param CUrlManager $urlManager
    */
-  public function __construct(CDbCriteria $criteria, ProductReadRepository $productRepository)
+  public function __construct(CDbCriteria $criteria, ProductReadRepository $productRepository, CUrlManager $urlManager)
   {
     $this->criteria = $criteria;
     $this->productRepository = $productRepository;
+    $this->urlManager = $urlManager;
   }
 
 
@@ -58,22 +64,17 @@ class YandexXmlBuilder extends CComponent
     $xml->writeElement('company', env('APP_NAME'));
     $xml->writeElement('url', env('APP_BASE_URL'));
     $xml->startElement('currencies');
-    $xml->startElement('currency');
-    $xml->writeAttribute('id', 'RUR');
-    $xml->writeAttribute('rate', '1');
-    $xml->endElement();
+      $xml->startElement('currency');
+        $xml->writeAttribute('id', 'RUR');
+        $xml->writeAttribute('rate', '1');
+      $xml->endElement();
     $xml->endElement();
     $xml->startElement('delivery-options');
-    $xml->startElement('option');
-    $xml->writeAttribute('cost', 0);
-    $xml->writeAttribute('days', 1);
-    $xml->writeAttribute('order-before', 16);
-    $xml->endElement();
-    $xml->startElement('option');
-    $xml->writeAttribute('cost', 400);
-    $xml->writeAttribute('days', 1);
-    $xml->writeAttribute('order-before', 16);
-    $xml->endElement();
+      $xml->startElement('option');
+        $xml->writeAttribute('cost', 500);
+        $xml->writeAttribute('days', 32);
+        $xml->writeAttribute('order-before', 16);
+      $xml->endElement();
     $xml->endElement();
     fwrite($file, $xml->outputMemory(true));
 
@@ -103,18 +104,24 @@ class YandexXmlBuilder extends CComponent
 
       $this->insertCategory($model);
 
-      $this->yml($xml, $model)
+      $this->yml($xml, $model, $this->urlManager)
         ->begin()
-        ->url()
+        ->url(true)
         ->price()
         ->oldPrice()
         ->currencyId()
         ->categoryId()
+        ->marketCategory()
         ->picture()
         ->name()
         ->vendor()
         ->vendorCode()
         ->description()
+        ->delivery()
+        ->pickup()
+        ->store()
+        ->deliveryOptions()
+        ->salesNotes()
         ->end();
     }
     $xml->endElement();
@@ -156,8 +163,8 @@ class YandexXmlBuilder extends CComponent
     }
   }
 
-  private function yml(XMLWriter $xml, Product $product)
+  private function yml(XMLWriter $xml, Product $product, CUrlManager $urlManager)
   {
-    return new YmlOfferBuilder($xml, $product);
+    return new YmlOfferBuilder($xml, $product, $urlManager);
   }
 }

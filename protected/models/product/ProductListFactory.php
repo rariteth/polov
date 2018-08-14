@@ -35,7 +35,7 @@ class ProductListFactory
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
     ];
-    $productList->assignmentFields = ['partition', 'country', 'category', 'collection'];
+    $productList->assignmentFields = ['partition', 'section', 'type', 'country', 'category', 'collection'];
     $productList->relations = [];
 
     if( $isTable )

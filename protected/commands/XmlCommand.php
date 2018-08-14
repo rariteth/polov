@@ -31,15 +31,7 @@ class XmlCommand extends CConsoleCommand
       'force' => true,
       'builder' => function(\argilla\sitemap\SitemapProvider $provider) use ($sitemap, $index) {
 
-        /** @var FUrlManager $urlManager */
-        $urlManager = Yii::createComponent([
-          'class' => 'FUrlManager',
-          'urlFormat' => 'path',
-          'useStrictParsing' => true,
-          'showScriptName' => false,
-          'baseUrl' => env('APP_BASE_URL', 'http://oboi-ma.ru/'),
-        ]);
-        $urlManager->init();
+        $urlManager = $this->getUrlManager();
 
         $dataProvider = new \argilla\sitemap\DataProvider($urlManager);
 
@@ -63,6 +55,11 @@ class XmlCommand extends CConsoleCommand
     Yii::import('frontend.share.components.dao.*');
     Yii::import('frontend.commands.components.*');
 
+    Yii::import('frontend.components.ar.*');
+    Yii::import('frontend.components.url.*');
+    Yii::import('frontend.components.redirect.*');
+    Yii::import('frontend.models.seo.*');
+
     $xmlPath = __DIR__ . '/../../f/xml/yandex.xml';
     if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
       CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
@@ -77,7 +74,7 @@ class XmlCommand extends CConsoleCommand
 
         //строим criteria
         $criteria = new CDbCriteria([
-          'condition' => 'product.visible = 1 and product.dump = 1 and product.price > 0 '
+          'condition' => 'product.visible = 1 and product.price > 0'
             . ' and partition.is_export_yandex = 1 and category.is_export_yandex = 1 and collection.is_export_yandex',
         ]);
 
@@ -99,10 +96,24 @@ class XmlCommand extends CConsoleCommand
         $imageRepository = new \argilla\catalog\yml\repository\ProductImageReadRepository($db);
         $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository, $imageRepository);
 
-        $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository);
+        $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository, $this->getUrlManager());
         $xmlBuilder->exec($provider->fileName);
       },
     ]);
     $provider->init();
+  }
+
+  private function getUrlManager()
+  {
+    /** @var FUrlManager $urlManager */
+    $urlManager = Yii::createComponent([
+      'class' => 'FUrlManager',
+      'urlFormat' => 'path',
+      'useStrictParsing' => true,
+      'showScriptName' => false,
+      'baseUrl' => env('APP_BASE_URL', 'http://oboi-ma.ru/'),
+    ]);
+    $urlManager->init();
+    return $urlManager;
   }
 }

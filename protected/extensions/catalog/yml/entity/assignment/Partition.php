@@ -17,6 +17,9 @@ class Partition
   /** @var string */
   public $name;
 
+  /** @var string */
+  public $marketCategory;
+
   /** @var integer */
   public $position;
 

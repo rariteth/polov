@@ -8,6 +8,7 @@ namespace argilla\catalog\yml;
 
 use argilla\catalog\yml\entity\Product;
 use XMLWriter;
+use CUrlManager;
 
 class YmlOfferBuilder
 {
@@ -17,15 +18,20 @@ class YmlOfferBuilder
   /** @var Product */
   private $model;
 
+  /** @var \CUrlManager */
+  private $urlManager;
+
   /**
    * YmlOfferBuilder constructor.
    * @param XMLWriter $xml
    * @param Product $model
+   * @param CUrlManager $urlManager
    */
-  public function __construct(XMLWriter $xml, Product $model)
+  public function __construct(XMLWriter $xml, Product $model, CUrlManager $urlManager)
   {
     $this->xml = $xml;
     $this->model = $model;
+    $this->urlManager = $urlManager;
   }
 
   public function begin()
@@ -36,9 +42,27 @@ class YmlOfferBuilder
     return $this;
   }
 
-  public function url()
+  public function url($generateUtm = false)
   {
-    $this->xml->writeElement('url', $this->model->url);
+    $params = [
+      'category' => $this->model->assignments->category->url,
+      'collection' => $this->model->assignments->collection->url,
+      'partition' => $this->model->assignments->partition->url,
+      'url' => $this->model->url,
+    ];
+
+    if ($generateUtm) {
+      $params = array_merge($params, [
+        'utm_source' => 'market',
+        'utm_medium' => 'cpc',
+        'utm_campaign' => $this->model->url,
+        'utm_term' => $this->model->id,
+      ]);
+    }
+
+    $url = $this->urlManager->createUrl('product/one', $params);
+
+    $this->xml->writeElement('url', $url);
     return $this;
   }
 
@@ -72,29 +96,60 @@ class YmlOfferBuilder
 
   public function marketCategory()
   {
+    if ($category = $this->model->getMarketCategory()) {
+      $this->xml->writeElement('market_category', $category);
+    }
     return $this;
   }
 
   public function picture()
   {
     if ($image = $this->model->getImage()) {
-      $this->xml->writeElement('picture', $image->name);
+
+      $imgUrl = $this->urlManager->createUrl('/f/product/' . $image->name);
+      $this->xml->writeElement('picture', $imgUrl);
     }
     return $this;
   }
 
-  public function store()
+  public function delivery()
   {
+    $this->xml->writeElement('delivery', 'true');
     return $this;
   }
 
   public function pickup()
   {
+    $this->xml->writeElement('pickup', 'false');
     return $this;
   }
 
-  public function getDeliveryOptions()
+  public function store()
   {
+    $this->xml->writeElement('store', 'false');
+    return $this;
+  }
+
+  public function deliveryOptions()
+  {
+    $option = new class()
+    {
+      public $cost = 500;
+      public $days = 32;
+      public $orderBefore = 16;
+    };
+
+    if ($this->model->price->amount >= 15000) {
+      $option->cost = 0;
+    }
+
+    $this->xml->startElement('delivery-options');
+      $this->xml->startElement('option');
+        $this->xml->writeAttribute('cost', $option->cost);
+        $this->xml->writeAttribute('days', $option->days);
+        $this->xml->writeAttribute('order-before', $option->orderBefore);
+      $this->xml->endElement();
+    $this->xml->endElement();
     return $this;
   }
 
@@ -123,6 +178,7 @@ class YmlOfferBuilder
 
   public function salesNotes()
   {
+    $this->xml->writeElement('sales_notes', 'Предоплата 100%. Наличные, б/н, картой без комиссии.');
     return $this;
   }
 

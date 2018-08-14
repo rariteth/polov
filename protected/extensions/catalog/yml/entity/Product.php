@@ -93,4 +93,10 @@ class Product
   {
     return $this->assignments->getYmlCategoryId();
   }
+
+  public function getMarketCategory()
+  {
+    $category = $this->assignments->partition->marketCategory ?? null;
+    return empty($category) ? null : $category;
+  }
 }

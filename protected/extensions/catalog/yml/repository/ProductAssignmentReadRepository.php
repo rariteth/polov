@@ -45,6 +45,7 @@ class ProductAssignmentReadRepository
         'partition.position as partition_position',
         'partition.url as partition_url',
         'partition.name as partition_name',
+        'partition.market_category as partition_market_category',
         'partition.visible as partition_visible',
 
         'category.id as category_id',
@@ -66,8 +67,9 @@ class ProductAssignmentReadRepository
 
       $partition = empty($row['partition_id']) ? null : $this->hydrate(Partition::class, [
         'id' => (int) $row['partition_id'],
-        'name' => $row['partition_name'],
         'url' => $row['partition_url'],
+        'name' => $row['partition_name'],
+        'marketCategory' => $row['partition_market_category'],
         'position' => (int) $row['partition_position'],
         'visible' => (bool) $row['partition_visible'],
       ]);

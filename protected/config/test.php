@@ -31,6 +31,9 @@ $config = array_replace_recursive(
         'allowAutoLogin' => true,
         'loginUrl' => '/user/login'
       ),
+      'cache' => [
+        'class' => 'system.caching.CDummyCache',
+      ],
     ),
     'params' => array(
       'mode' => 'test'

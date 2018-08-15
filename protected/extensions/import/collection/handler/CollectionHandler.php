@@ -62,8 +62,9 @@ class CollectionHandler implements IHandler
       $collection->warehouseUse = $this->validator->int($item[3]); // 3 Поддержка по складу
       $collection->deliveryTime = $this->validator->clear($item[4]); // 4 Срок поставки
       $collection->visible = $this->validator->int($item[5]); // 5 Опубликовано
-      // 7 Снято с производства
-      // 8 Не отображать цены на сайте
+      $collection->withoutProducts = $this->validator->int($item[6]); // nevhodit
+      $collection->discontinued = $this->validator->int($item[7]); // 7 Снято с производства
+      $collection->hidePrices = $this->validator->int($item[8]); // 8 Не отображать цены на сайте
 
       yield $collection;
     }

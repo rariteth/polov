@@ -38,7 +38,11 @@ class StructureRepository implements IRepository
     $this->hydrator = new Hydrator($map);
     $this->collectionHidrator = new Hydrator(array_merge($map, [
       'delivery_time' => 'deliveryTime',
-      'warehouse_use' => 'warehouseUse'
+      'warehouse_use' => 'warehouseUse',
+      'dump' => 'dump',
+      'discontinued' => 'discontinued',
+      'without_products' => 'withoutProducts',
+      'hide_prices' => 'hidePrices'
     ]));
   }
 

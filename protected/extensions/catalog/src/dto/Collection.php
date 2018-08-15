@@ -12,4 +12,12 @@ class Collection extends Structure
   public $deliveryTime;
 
   public $warehouseUse;
+
+  public $dump;
+
+  public $discontinued;
+
+  public $withoutProducts;
+
+  public $hidePrices;
 }

@@ -112,7 +112,6 @@ class OboimaApiController extends FController
     $response->render();
   }
 
-
   protected function beforeAction($action)
   {
     $this->logger->logInput();

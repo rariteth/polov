@@ -193,13 +193,17 @@
 }
 
 .filter--group-body:not(.is-expanded) {
-  .item:nth-child(10) ~ .item {
+  .item:not(.is-hidden):nth-of-type(10) ~ .item {
     display: none;
   }
 }
 
 .item:not(.is-hidden):nth-child(11) ~ .filter--toggle-list-btn {
   display: inline-block;
+}
+
+.is-filtered .item ~ .filter--toggle-list-btn {
+  display: none !important;
 }
 
 .filter--group-body .item.is-hidden {

@@ -65,7 +65,7 @@
     <div class="product-card--gallery-slider-container">
       <div class="product-card--gallery-slider js-gallery-slider">
         <?php foreach($colors as $color) {?>
-          <a class="item" href="<?php echo $color['url'];?>">
+          <a class="item<?php echo $color['active'] ? ' active' : ''?>" href="<?php echo $color['url'];?>">
             <img src="<?php echo $color['image'];?>" alt="" />
           </a>
         <?php }?>

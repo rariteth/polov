@@ -10,10 +10,15 @@ Yii::import('backend.modules.menu.modules.urlMenu.models.UrlMenu');
 
 class BaseMenuBuilder
 {
+  protected $structure = [
+    'section',
+    'category'
+  ];
+
   /**
-   * @var ProductAssignment
+   * @var DaoAssignment
    */
-  private $assignment;
+  private $daoAassignment;
 
   /**
    * @var string
@@ -29,7 +34,7 @@ class BaseMenuBuilder
 
   public function __construct()
   {
-    $this->assignment = ProductAssignment::model();
+    $this->daoAassignment = new DaoAssignment();
   }
 
   /**
@@ -149,10 +154,8 @@ class BaseMenuBuilder
     Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
   }
 
-  protected function getAssignments(CDbCriteria $criteria = null)
+  protected function getAssignments()
   {
-    $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
-
-    return $this->assignment->getAssignments($criteria);
+    return $this->daoAassignment->getAssignmentByStructure($this->structure);
   }
 }

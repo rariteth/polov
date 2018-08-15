@@ -26,6 +26,58 @@ class DaoAssignment extends AbstractDao
 
   protected $assignments;
 
+  /**
+   * @param array $structure ['partition', 'section', 'type', 'category']
+   *
+   * @return mixed
+   * @throws Exception
+   */
+  public function getAssignmentByStructure(array $structure)
+  {
+    $key = serialize($structure);
+    if( isset($this->assignments[$key]) )
+    {
+      return $this->assignments[$key];
+    }
+
+    $structureData = [];
+    $tableList = array_combine($structure, array_map(function ($value){ return "{{product_{$value}}}";}, $structure));
+    foreach($tableList as $structureItem => $table)
+    {
+      $structureData[$structureItem] = Arr::indexBy($this->getStructureElements($table, ['visible' => 1]), 'id');
+    }
+
+    $criteria = new CDbCriteria();
+    $criteria->addCondition('visible = 1');
+    $criteria->distinct = true;
+    $filedList = array_combine($structure, array_map(function ($value){ return "`{$value}_id` AS `{$value}`"; }, $structure));
+    $criteria->select = implode(', ', $filedList);
+    $assignments = $this->getAssignmentsRaw($criteria);
+
+    $this->assignments[$key] = [];
+    foreach($assignments as $assignmentItem)
+    {
+      $data = [];
+
+      foreach($assignmentItem as $element => $id)
+      {
+        //$data[$element.'_id'] = $id;
+        if( isset($structureData[$element][$id]) )
+        {
+          foreach($structureData[$element][$id] as $field => $value)
+          {
+            $data[$element.'_'.$field] = $value;
+          }
+        }
+      }
+
+      $this->assignments[$key][] = $data;
+    }
+
+
+    return $this->assignments[$key];
+  }
+
   public function getStructureElementsByCriteria($table, $criteria, $useCache = false)
   {
     return $this->getAllRecords($table, $criteria, $useCache);
@@ -62,6 +114,7 @@ class DaoAssignment extends AbstractDao
    * @param $data
    *
    * @return mixed
+   * @throws CDbException
    */
   public function insertStructureElement($table, $data)
   {

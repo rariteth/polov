@@ -15,6 +15,13 @@
  */
 class MenuBuilder extends BaseMenuBuilder
 {
+  protected $structure = [
+    'partition',
+    'country',
+    'collection',
+    'category'
+  ];
+
   public function getTopMenu()
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
@@ -37,7 +44,6 @@ class MenuBuilder extends BaseMenuBuilder
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = array();
     $assignments = $this->getAssignments();
 
     foreach($assignments as $item)

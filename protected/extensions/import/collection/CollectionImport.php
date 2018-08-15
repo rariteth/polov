@@ -17,6 +17,7 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
+use argilla\import\HeaderFilter;
 
 class CollectionImport
 {

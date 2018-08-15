@@ -164,6 +164,7 @@ return array(
   'oboimaApiOrder' => ['oboimaApi/order', 'pattern' => 'api/order'],
   'oboimaApiInvoice' => ['oboimaApi/invoice', 'pattern' => 'api/invoice'],
   'oboimaApiMessage' => ['oboimaApi/message', 'pattern' => 'api/message'],
+  'oboimaApiMoreMessages' => ['oboimaApi/moreMessages', 'pattern' => 'api/more_messages'],
   'oboimaApiManagers' => ['oboimaApi/managers', 'pattern' => 'api/managers'],
   'oboimaApiToken' => ['oboimaApi/token', 'pattern' => 'api/token'],
   'oboimaApiUserCreate' => ['oboimaApi/userCreate', 'pattern' => 'api/user/create'],

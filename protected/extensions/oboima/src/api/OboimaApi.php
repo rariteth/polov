@@ -40,7 +40,7 @@ class OboimaApi
   }
 
   /**
-   * @return \oboima\api\import\Response
+   * @return \oboima\api\response\XmlResponse
    */
   public function importOrderFrom1C()
   {

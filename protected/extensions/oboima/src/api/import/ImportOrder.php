@@ -15,16 +15,17 @@ use argilla\order\entity\Buyer;
 use argilla\order\entity\ProductItem;
 use argilla\order\services\FillProductHistory;
 use argilla\order\services\MergeOrder;
+use oboima\api\response\XmlResponse;
 use XMLReader, Exception;
 
 class ImportOrder extends AbstractImportXml
 {
   /**
-   * @return Response
+   * @return XmlResponse
    */
   public function importOrder()
   {
-    $response = new Response();
+    $response = new XmlResponse();
     try
     {
       $reader = $this->createXmlReader();

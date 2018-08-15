@@ -5,42 +5,15 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace oboima\api\import;
+namespace oboima\api\response;
 
 use XMLWriter;
 
-class Response
+class XmlResponse extends AbstractResponse implements IResponse
 {
   const UTF8 = 'utf-8';
 
-  const STATUS_ERROR = 'error';
-
-  const STATUS_SUCCESS = 'success';
-
-  private $status = 'error';
-
-  private $message = '';
-
-  private $attributes = [];
-
-  public function success($message = '')
-  {
-    $this->message = $message;
-    $this->status = self::STATUS_SUCCESS;
-  }
-
-  public function error($message = '')
-  {
-    $this->message = $message;
-    $this->status = self::STATUS_ERROR;
-  }
-
-  public function addAttribute($name, $value)
-  {
-    $this->attributes[$name] = $value;
-  }
-
-  public function buildXML()
+  public function build()
   {
     $xmlWriter = new XMLWriter();
     $xmlWriter->openMemory();
@@ -56,7 +29,7 @@ class Response
 
   public function render()
   {
-    $xml = $this->buildXML();
+    $xml = $this->build();
 
     header('Content-Type: application/xml; charset='.self::UTF8);
     header('Content-Length: ' . strlen($xml));

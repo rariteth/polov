@@ -45,6 +45,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property integer $length_unit
  * @property integer $rapport
  * @property integer $rapport_unit
+ * @property integer $hide_price
  * @property ProductPartition $partition
  * @property ProductCollection $collection
  * @property ProductCategory $category

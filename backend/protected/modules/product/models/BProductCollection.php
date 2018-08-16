@@ -5,6 +5,10 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.models
+ */
+
+/**
+ * Class BProductCollection
  *
  * @method static BProductCollection model(string $class = __CLASS__)
  *
@@ -18,6 +22,10 @@
  * @property string $content
  * @property integer $visible
  * @property string $delivery_time
+ * @property string $dump
+ * @property string $discontinued
+ * @property string $without_products
+ * @property string $hide_prices
  * @property integer $is_export_yandex
  *
  * @mixin BTreeAssignmentBehavior
@@ -29,8 +37,9 @@ class BProductCollection extends BProductStructure
     return [
       'uploadBehavior' => [
         'class' => 'UploadBehavior',
-        'validAttributes' => 'product_collection_img'
+        'validAttributes' => 'img'
       ],
+      'collectionCommandBehavior' => oboima\behavior\CollectionBehavior::class
     ];
   }
 
@@ -42,6 +51,7 @@ class BProductCollection extends BProductStructure
       array('position, visible, is_export_yandex', 'numerical', 'integerOnly' => true),
       array('url, delivery_time', 'length', 'max' => 255),
       array('name, notice, content', 'safe'),
+      array('dump, discontinued, without_products, hide_prices', 'numerical', 'integerOnly' => true),
     );
   }
 
@@ -58,7 +68,11 @@ class BProductCollection extends BProductStructure
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
-      'delivery_time' => 'Срок поставки'
+      'delivery_time' => 'Срок поставки',
+      'dump' => 'Наличие',
+      'discontinued' => 'Снято с производства',
+      'without_products' => 'Скрыть ссылку на продукты ',
+      'hide_prices' => 'Не отображать цены'
     ));
   }
 }

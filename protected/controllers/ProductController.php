@@ -97,10 +97,10 @@ class ProductController extends FController
   {
     /** @var ProductCategory $modelCategory */
     $modelCategory = ProductCategory::model()->findByUrl($category);
-    /** @var ProductCollection $modelCategory */
+    /** @var ProductCollection $modelCollection */
     $modelCollection = ProductCollection::model()->findByUrl($collection);
 
-    if (!$modelCategory || !$modelCollection)
+    if (!$modelCategory || !$modelCollection || !$modelCollection->isShowUrl() )
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array(
@@ -263,9 +263,12 @@ class ProductController extends FController
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
       $productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
       $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
-      $productModel->collection->name => ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url],
-      $productModel->getHeader(),
     ];
+
+    if( $productModel->collection && $productModel->collection->isShowUrl() )
+      $this->breadcrumbs[$productModel->collection->name] = ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url];
+
+    $this->breadcrumbs[] = $productModel->getHeader();
 
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];

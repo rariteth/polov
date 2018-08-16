@@ -30,7 +30,7 @@ class CollectionImportTest extends TestCase
     $collection->name = 'Deauville';
     $collection->visible = 1;
     $collection->url = 'deauville';
-    $collection->warehouseUse = 0;
+    $collection->dump = 0;
     $collection->discontinued = 1;
     $collection->hidePrices = 1;
     $collection->withoutProducts = 1;
@@ -49,7 +49,7 @@ class CollectionImportTest extends TestCase
     $collections = $this->repository->getStructureAllByAttributes('collection', ['id' => 1]);
     $this->assertEmpty($collections[1]->deliveryTime);
     $this->assertEquals($collections[1]->visible, 1);
-    $this->assertEquals($collections[1]->warehouseUse, 0);
+    $this->assertEquals($collections[1]->dump, 0);
     $this->assertEquals($collections[1]->discontinued, 1);
     $this->assertEquals($collections[1]->hidePrices, 1);
     $this->assertEquals($collections[1]->withoutProducts, 1);
@@ -78,10 +78,19 @@ class CollectionImportTest extends TestCase
     $collections = $this->repository->getStructureAllByAttributes('collection', ['id' => 1]);
     $this->assertEquals($collections[1]->deliveryTime, 'от 4 недель');
     $this->assertEquals($collections[1]->visible, 0);
-    $this->assertEquals($collections[1]->warehouseUse, 1);
+    $this->assertEquals($collections[1]->dump, 1);
     $this->assertEquals($collections[1]->discontinued, 0);
     $this->assertEquals($collections[1]->hidePrices, 0);
     $this->assertEquals($collections[1]->withoutProducts, 0);
+  }
+
+  /**
+   * @throws CDbException
+   */
+  public function testAfterImportCommand()
+  {
+    $command = new oboima\command\CollectionCommand();
+    $command->refreshAssignmentVisible();
   }
 
   public function tearDown()

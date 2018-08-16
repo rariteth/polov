@@ -155,8 +155,13 @@ class ImportCommand extends AbstractImportCommand
    */
   protected function importCollections()
   {
-    $import = new \argilla\import\product\CollectionImport();
+    $import = new \argilla\import\collection\CollectionImport();
     $import->run();
+
+    $command = new oboima\command\CollectionCommand();
+    $command->updateProductDump();
+    $command->updateProductHidePrice();
+    $command->refreshAssignmentVisible();
   }
 
   /*  protected function importFromTempTables()

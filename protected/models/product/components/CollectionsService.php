@@ -227,7 +227,7 @@ class CollectionsService implements Iterator
           INNER JOIN " . ProductCollection::table() . " AS {$collectionAlias} ON a.`collection_id` = {$collectionAlias}.`id`
           INNER JOIN " . ProductCountry::table() . " AS {$countryAlias} ON a.`country_id` = {$countryAlias}.`id`
         WHERE
-          a.`visible` = 1 AND {$collectionAlias}.`warehouse_use` " . ('stock' == $filter['dump'] ? '=' : '<>') . " 1 AND {$countryAlias}.`url` = :country
+          a.`visible` = 1 AND {$collectionAlias}.`dump` " . ('stock' == $filter['dump'] ? '=' : '<>') . " 1 AND {$countryAlias}.`url` = :country
           " . (!empty($collectionScope['condition']) ? 'AND ' . $collectionScope['condition'] : '') . "
           " . (!empty($countryScope['condition']) ? 'AND ' . $countryScope['condition'] : '') . "
         LIMIT 1
@@ -272,7 +272,7 @@ class CollectionsService implements Iterator
         $sql = "SELECT DISTINCT a.`country_id`
           FROM " . ProductCollection::table() . " AS {$collectionAlias}
             INNER JOIN " . ProductAssignment::table() . " a ON a.`collection_id` = {$collectionAlias}.`id`
-          WHERE {$collectionAlias}.`warehouse_use` = 1
+          WHERE {$collectionAlias}.`dump` = 1
           " . (!empty($stockScope['condition']) ? 'AND ' . $stockScope['condition'] : '') . "
           ";
         $where[] = "{$countryAlias}.`id` IN (" . $sql . ")";
@@ -416,7 +416,7 @@ class CollectionsService implements Iterator
         AND category.`visible` = 1
         AND collection.`visible` = 1
         AND country.`visible` = 1
-        " . ('stock' == $dump ? "AND collection.`warehouse_use` = 1" : '') . "
+        " . ('stock' == $dump ? "AND collection.`dump` = 1" : '') . "
         " . (!empty($country) ? "AND country.`url` = :country " : '') . "
       ";
       $reader = Yii::app()->db->createCommand($sql)->query([':country' => $country]);
@@ -561,7 +561,7 @@ class CollectionsService implements Iterator
           ->behaviors()['imageBehavior'];
         $sql = "SELECT `id`, `name`, `url`, `img`
           FROM " . ProductCollection::table() . " AS " . ProductCollection::model()->tableAlias . "
-          WHERE id IN (" . implode(',', $this->collectionIds) . ")
+          WHERE id IN (" . implode(',', $this->collectionIds) . ") AND discontinued = 0 
           " . (!empty($defScope['order']) ? ' ORDER BY ' . $defScope['order'] : '') . "
           LIMIT " . count($this->collectionIds);
         $reader = Yii::app()->db->createCommand($sql)

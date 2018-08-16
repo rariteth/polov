@@ -53,15 +53,18 @@
   </div>
 
   <div class="product--footer">
-    <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
-      <div class="product--discount"><?php echo $economy;?>%</div>
-    <?php } ?>
-    <div class="product--price-group">
-      <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
-        <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), '')?></div>
-      <?php }?>
-      <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
-    </div>
+
+    <?php if( !$data->hide_price ) {?>
+      <?php if( $economy = PriceHelper::getEconomyPercent($data->getPriceOld(), $data->getPrice()) ) { ?>
+        <div class="product--discount"><?php echo $economy;?>%</div>
+      <?php } ?>
+      <div class="product--price-group">
+        <?php if( PriceHelper::isNotEmpty($data->getPriceOld()) ) { ?>
+          <div class="product--old-price"><?php echo PriceHelper::price($data->getPriceOld(), '')?></div>
+        <?php }?>
+        <div class="product--price"><?php echo PriceHelper::price($data->getPrice(), ' <span class="currency"><span>₽</span></span>')?></div>
+      </div>
+    <?php }?>
 
     <?php echo $this->favorite->ui->buttonAdd($data, 'избранное', array('class' => 'product--fav-btn'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE)?>
   </div>

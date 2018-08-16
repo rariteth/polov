@@ -274,7 +274,13 @@ class ElementFactory
     $assignmentData = [];
     foreach($assignments as $assignment)
     {
-      $assignmentData[$assignment] = $daoAssignment->getStructureElements(AssignmentHelper::fieldToTableName($assignment), ['visible' => 1]);
+      $attributes = ['visible' => 1];
+
+      // to-do: Жесткое связывание
+      if( $assignment == 'collection_id' )
+        $attributes['discontinued'] = 0;
+
+      $assignmentData[$assignment] = $daoAssignment->getStructureElements(AssignmentHelper::fieldToTableName($assignment), $attributes);
     }
 
     foreach($elementList as $index => $element)

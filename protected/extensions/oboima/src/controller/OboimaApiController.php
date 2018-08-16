@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace oboima\controllers;
+namespace oboima\controller;
 
 use FController;
 use oboima\api\OboimaApi;

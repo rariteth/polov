@@ -71,17 +71,21 @@
                 <div class="product-card--avail">В наличии на складе</div>
               <?php }?>
 
+            <?php if( !$model->hide_price ) {?>
               <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
                 <div class="product-card--old-price">
                   <?php echo PriceHelper::price($model->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?>
                 </div>
               <?php } ?>
+            <?php } ?>
               <div class="product-card--price">
-                <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
-                <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-                  <div class="product-card--discount">
-                    <?php echo $economy;?>%
-                  </div>
+                <?php if( !$model->hide_price ) {?>
+                  <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
+                  <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
+                    <div class="product-card--discount">
+                      <?php echo $economy;?>%
+                    </div>
+                  <?php } ?>
                 <?php } ?>
                 <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn-inline'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
               </div>
@@ -174,7 +178,7 @@
             </div>
           <?php }?>
 
-          <?php if( !empty($model->collection) ) {?>
+          <?php if( !empty($model->collection) && $model->collection->isShowUrl() ) {?>
             <div class="product-card--collection">
               <div class="product-card--collection-caption">Коллекция</div>
               <div class="product-card--collection-image">

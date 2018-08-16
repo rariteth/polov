@@ -59,7 +59,7 @@ class CollectionHandler implements IHandler
         continue;
 
       $collection = $this->collections[$syncId];
-      $collection->warehouseUse = $this->validator->int($item[3]); // 3 Поддержка по складу
+      $collection->dump = $this->validator->int($item[3]); // 3 Поддержка по складу (Наличие)
       $collection->deliveryTime = $this->validator->clear($item[4]); // 4 Срок поставки
       $collection->visible = $this->validator->int($item[5]); // 5 Опубликовано
       $collection->withoutProducts = $this->validator->int($item[6]); // nevhodit

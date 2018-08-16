@@ -9,6 +9,7 @@ namespace argilla\import\component\data;
 
 use argilla\core\reader\Bundle;
 use argilla\import\component\IHandler;
+use argilla\import\component\IFilter;
 
 interface IDataManager
 {

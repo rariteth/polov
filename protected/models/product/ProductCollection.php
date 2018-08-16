@@ -16,7 +16,10 @@
  * @property string  $notice
  * @property integer $visible
  * @property string $delivery_time
- * @property string $warehouse_use
+ * @property integer $dump
+ * @property integer $discontinued
+ * @property integer $without_products
+ * @property integer $hide_prices
  *
  * @property ProductType $type
  * @property ProductCategory $category
@@ -60,5 +63,15 @@ class ProductCollection extends FActiveRecord
     $data = ['collection' => $this->url, 'category' => $this->category->url];
 
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
+  }
+
+  public function isShowUrl()
+  {
+    return !$this->without_products && $this->isAvailable();
+  }
+
+  public function isAvailable()
+  {
+    return !$this->discontinued;
   }
 }

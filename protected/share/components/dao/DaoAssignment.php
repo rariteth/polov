@@ -7,6 +7,8 @@
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
 Yii::import('frontend.share.helpers.SqlHelper');
+Yii::import('frontend.share.helpers.Arr');
+Yii::import('share.components.CurrentTransaction');
 
 class DaoAssignment extends AbstractDao
 {
@@ -25,6 +27,62 @@ class DaoAssignment extends AbstractDao
   const PRODUCT_COLLECTION_TABLE = '{{product_collection}}';
 
   protected $assignments;
+
+  /**
+   * @throws CDbException
+   */
+  public function refreshAssignmentVisible()
+  {
+    $structureTables = $this->getStructureTables();
+
+    $invisibleIdList = array_map(function ($table) {
+      $criteria = new CDbCriteria();
+      $criteria->select = 'id';
+      $criteria->compare('visible', 0);
+      $invisibleIdList = array_keys(Arr::indexBy($this->getStructureElementsByCriteria($table, $criteria), 'id'));
+      return $invisibleIdList;
+    } ,$structureTables);
+    $commands = [];
+
+    // Включаем видимость у всех
+    $commands[] = $this->builder->createUpdateCommand(self::PRODUCT_ASSIGNMENT_TABLE, ['visible' => 1], new CDbCriteria());
+
+    // Выключаем видимость у кого тербуется
+    foreach($invisibleIdList as $element => $idList)
+    {
+      if( empty($idList) )
+        continue;
+
+      $criteria = new CDbCriteria();
+      $criteria->condition = SqlHelper::createFastInCondition($element.'_id', $idList, SqlHelper::INT_TYPE);
+      $commands[] = $this->builder->createUpdateCommand(self::PRODUCT_ASSIGNMENT_TABLE, ['visible' => 0], $criteria);
+    }
+
+    $currentTransaction = new CurrentTransaction();
+    $currentTransaction->beginTransaction();
+    array_map(function (CDbCommand $command){
+      $command->execute();
+    }, $commands);
+    $currentTransaction->commitTransaction();
+  }
+
+  private function getStructureTables()
+  {
+    $table = $this->builder->getSchema()->getTable(self::PRODUCT_ASSIGNMENT_TABLE);
+    $columns = $table->columns;
+    unset($columns['id'], $columns['product_id'],$columns['visible']);
+
+    array_keys($table->columns);
+    $structureTables = array_map(function ($value){
+      return '{{product_'.str_replace('_id', '', $value).'}}';
+    }, array_keys($columns));
+
+    $structure = array_map(function ($value){
+      return str_replace('_id', '', $value);
+    }, array_keys($columns));
+
+    return array_combine($structure, $structureTables);
+  }
 
   /**
    * @param array $structure ['partition', 'section', 'type', 'category']

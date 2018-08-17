@@ -7,28 +7,51 @@
  */
 namespace argilla\import\image\command;
 
+use argilla\core\command\AbstractDependedCommand;
 use argilla\core\command\ICommand;
-use argilla\import\image\action\Image;
-use argilla\core\command\AbstractCommand;
+use argilla\import\image\imageMaker\IImageMaker;
 use Iterator;
 
-class CreateImage extends AbstractCommand implements ICommand
+class CreateImage extends AbstractDependedCommand implements ICommand
 {
-  private $image;
+  /**
+   * @var Iterator
+   */
+  private $rules;
+
+  /**
+   * @var IImageMaker
+   */
+  private $imageMaker;
 
   /**
    * CreateImage constructor.
    *
-   * @param Image $image
+   * @param IImageMaker $imageMaker
    * @param Iterator $rules
    */
-  public function __construct(Image $image, Iterator $rules)
+  public function __construct(IImageMaker $imageMaker, Iterator $rules)
   {
-    $this->image = $image;
+    $this->rules = $rules;
+    $this->imageMaker = $imageMaker;
   }
 
   public function execute()
   {
-    $this->image->createImage();
+    foreach($this->rules as $rule)
+    {
+      $this->imageMaker->make($rule);
+    }
+    //$this->image->createImage();
+  }
+
+  public function getPosition()
+  {
+    // TODO: Implement getPosition() method.
+  }
+
+  public function setPosition($position)
+  {
+    // TODO: Implement setPosition() method.
   }
 }

@@ -16,6 +16,9 @@ use argilla\core\command\ICommand;
 use argilla\import\image\command\ImageCommandFactory;
 use argilla\import\image\repository\ProductImageRepository;
 use argilla\core\reader\Bundle;
+use Yii, UploadHelper;
+
+Yii::import('share.helpers.UploadHelper');
 
 class ProductImageHandler implements IHandler
 {
@@ -58,8 +61,10 @@ class ProductImageHandler implements IHandler
    */
   private $config;
 
+  /**
+   * @var ImageCommandFactory
+   */
   private $imageCommandFactory;
-
 
   public function __construct()
   {
@@ -72,6 +77,7 @@ class ProductImageHandler implements IHandler
   public function setImageHandlerConfig(ImageHandlerConfig $config)
   {
     $this->config = $config;
+    $this->imageCommandFactory->setImageMaker($this->config->getImageMaker());
   }
 
   /**
@@ -94,7 +100,7 @@ class ProductImageHandler implements IHandler
       }
       else
       {
-        // $actions[] = $this->createActionUpdate($productId, $images);
+        $this->createUpdateCommands($images, $commandList);
       }
     }
 
@@ -160,11 +166,15 @@ class ProductImageHandler implements IHandler
    */
   private function createAddCommands($images, &$commandList)
   {
-    $createImage = $this->imageCommandFactory->createImage($this->imageMakerRuleGenerator($images));
-    $insertRecords = $this->imageCommandFactory->createProductImageRecord($images);
+    $command = $this->imageCommandFactory->createImage($this->imageMakerRuleGenerator($images));
+    $command->addDependedCommand($this->imageCommandFactory->createProductImageRecord(new \ArrayIterator($images)));
+    $commandList[] = $command;
+  }
 
-    $commandList[] = $createImage;
-    $commandList[] = $insertRecords;
+  private function createUpdateCommands($images, &$commandList)
+  {
+    //$commandList[] = $this->imageCommandFactory->($this->imageMakerRuleGenerator($images));
+    //$commandList[] = $this->imageCommandFactory->createProductImageRecord(new \ArrayIterator($images));
   }
 
   protected function imageMakerRuleGenerator($images)
@@ -174,17 +184,18 @@ class ProductImageHandler implements IHandler
       foreach($this->config->getImageMakerRules() as $imageMakerRule)
       {
         $newRule = clone $imageMakerRule;
-        $newRule->setImageFile($this->getFullFilePath($image->name));
+        $newRule->setSourceFilePath($this->getFullFilePath($image->name));
         $newRule->setOutputDir($this->config->getOutImagePath());
+
+/*        if( $this->checkFileExists() )
+        {
+          UploadHelper::doUniqueFilename($newRule->get)
+        }*/
+        //$newRule->setFileName()
 
         yield $newRule;
       }
     }
-  }
-
-  private function createActionUpdate($productId, $images)
-  {
-
   }
 
   /**

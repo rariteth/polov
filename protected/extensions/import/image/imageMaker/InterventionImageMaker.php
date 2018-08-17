@@ -7,6 +7,7 @@
  */
 namespace argilla\import\image\imageMaker;
 
+use argilla\import\image\imageMaker\actions\Fit;
 use argilla\import\image\imageMaker\actions\Resize;
 use Intervention\Image\ImageManager;
 
@@ -20,7 +21,7 @@ class InterventionImageMaker implements IImageMaker
   public function __construct()
   {
     $this->imageManager = new ImageManager();
-    if( !extension_loaded('imagick') )
+    if( extension_loaded('imagick') )
     {
       $this->imageManager->configure(['driver' => 'imagick']);
     }
@@ -44,11 +45,23 @@ class InterventionImageMaker implements IImageMaker
     {
       $this->resize($action, $rule);
     }
+    else if( $action instanceof Fit)
+    {
+      $this->fit($action, $rule);
+    }
   }
 
   private function resize(Resize $resize, IImageMakerRule $rule)
   {
-    $image = $this->imageManager->make($rule->getImageFile())->resize($resize->w, $resize->h);
-    $image->save($rule->getOutputDir(), $rule->getQuality());
+    $image = $this->imageManager->make($rule->getSourceFilePath())->resize($resize->w, $resize->h, function ($constraint) {
+      $constraint->aspectRatio();
+    });
+    $image->save($rule->getOutputDir().DIRECTORY_SEPARATOR.$rule->getFileName(), $rule->getQuality());
+  }
+
+  private function fit(Fit $fit, IImageMakerRule $rule)
+  {
+    $image = $this->imageManager->make($rule->getSourceFilePath())->fit($fit->w, $fit->h);
+    $image->save($rule->getOutputDir().DIRECTORY_SEPARATOR.$rule->getFileName(), $rule->getQuality());
   }
 }

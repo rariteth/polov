@@ -8,12 +8,11 @@
 
 namespace argilla\import\image\imageMaker;
 
+use argilla\import\image\imageMaker\actions\Fit;
 use argilla\import\image\imageMaker\actions\Resize;
 
 class ImageMakerRule implements IImageMakerRule
 {
-  const ACTION_RESIZE = 'resize';
-
   private $quality = 90;
 
   private $prefix = '';
@@ -24,7 +23,7 @@ class ImageMakerRule implements IImageMakerRule
 
   private $outputDir = '';
 
-  public function setImageFile($imageFile)
+  public function setSourceFilePath($imageFile)
   {
     $this->imageFile = $imageFile;
   }
@@ -44,12 +43,26 @@ class ImageMakerRule implements IImageMakerRule
     $this->actions[] = new Resize($w, $h);
   }
 
+  public function fit($w, $h)
+  {
+    $this->actions[] = new Fit($w, $h);
+  }
+
+  public function getFileName()
+  {
+    $fileName = basename($this->getSourceFilePath());
+    $fileNameArray = explode('.', $fileName);
+    $indexNameWithoutExtension = count($fileNameArray) - 2;
+    $fileNameArray[$indexNameWithoutExtension] = $this->prefix.$fileNameArray[$indexNameWithoutExtension];
+    return implode('.', $fileNameArray);
+  }
+
   public function setPrefix($prefix)
   {
     $this->prefix = $prefix;
   }
 
-  public function getImageFile()
+  public function getSourceFilePath()
   {
     return $this->imageFile;
   }

@@ -9,7 +9,7 @@ namespace argilla\core\command;
 
 class CommandManager implements IInvoker
 {
-  private $commands;
+  protected $commands = [];
 
   public function setCommandList(array $commandList)
   {
@@ -24,9 +24,15 @@ class CommandManager implements IInvoker
     $this->commands[] = $command;
   }
 
-  private function sortByPosition()
+  public function run()
   {
-    uasort($this->commands, function (ICommand $a, ICommand $b){
+    $this->sortByPosition($this->commands);
+    $this->runCommands($this->commands);
+  }
+
+  protected function sortByPosition(&$list)
+  {
+    uasort($list, function (ICommand $a, ICommand $b){
       if( $a->getPosition() > $b->getPosition() )
         return 1;
       else if( $a->getPosition() < $b->getPosition() )
@@ -36,12 +42,10 @@ class CommandManager implements IInvoker
     });
   }
 
-  public function run()
+  protected function runCommands(&$commands)
   {
-    $this->sortByPosition();
-
     array_map(function (ICommand $command){
       $command->execute();
-    }, $this->commands);
+    }, $commands);
   }
 }

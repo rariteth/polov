@@ -6,6 +6,8 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
+Yii::import('share.components.dao.ManyRecordInserter');
+
 /**
  * Class DaoProductImage
  */
@@ -106,5 +108,15 @@ class DaoProductImage extends AbstractDao
     }
 
     return $this->deleteByAttributes($attributes);
+  }
+
+  /**
+   * @param int $chunkSize
+   *
+   * @return ManyRecordInserter
+   */
+  public function createInsertor($chunkSize = 1000)
+  {
+    return new ManyRecordInserter(self::PRODUCT_IMAGE_TABLE, $chunkSize);
   }
 }

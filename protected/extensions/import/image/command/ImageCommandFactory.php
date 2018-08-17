@@ -7,34 +7,43 @@
  */
 namespace argilla\import\image\command;
 
-use argilla\import\image\action\Image;
+use argilla\import\image\imageMaker\IImageMaker;
+use Iterator;
 
 class ImageCommandFactory
 {
-  private $image;
+  /**
+   * @var IImageMaker
+   */
+  private $imageMaker;
 
-  public function __construct()
+  public function setImageMaker(IImageMaker $imageMaker)
   {
-    $this->image = new Image();
+    $this->imageMaker = $imageMaker;
   }
 
   /**
-   * @param \Iterator $imageRuleIterator
+   * @param Iterator $imageRuleIterator
    *
    * @return CreateImage
    */
-  public function createImage(\Iterator $imageRuleIterator)
+  public function createImage(Iterator $imageRuleIterator)
   {
-    return new CreateImage($this->image, $imageRuleIterator);
+    return new CreateImage($this->imageMaker, $imageRuleIterator);
   }
 
   /**
-   * @param $productItemsList
+   * @param $iterator
    *
    * @return ProductImageInsert
    */
-  public function createProductImageRecord($productItemsList)
+  public function createProductImageRecord(Iterator $iterator)
   {
-    return new ProductImageInsert($productItemsList);
+    return new ProductImageInsert($iterator);
+  }
+
+  public function deleteImage(Iterator $imageRuleIterator)
+  {
+    return new CreateImage($this->imageMaker, $imageRuleIterator);
   }
 }

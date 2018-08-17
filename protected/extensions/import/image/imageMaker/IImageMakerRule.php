@@ -17,9 +17,13 @@ interface IImageMakerRule
 
   public function setPrefix($prefix);
 
-  public function setImageFile($imageFile);
+  public function setSourceFilePath($imageFile);
 
-  public function getImageFile();
+  public function getSourceFilePath();
+
+  public function getFileName();
+
+  //public function setFileName($fileName);
 
   public function setOutputDir($outputDir);
 

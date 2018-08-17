@@ -5,12 +5,17 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\action;
+namespace argilla\import\image\imageMaker\actions;
 
-class Image
+class Fit
 {
-  public function createImage()
-  {
+  public $w;
 
+  public $h;
+
+  public function __construct($w, $h)
+  {
+    $this->w = $w;
+    $this->h = $h;
   }
 }

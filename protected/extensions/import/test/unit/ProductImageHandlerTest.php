@@ -6,14 +6,11 @@
  * @license http://argilla.ru/LICENSE
  */
 
-use argilla\import\image\action\Image;
 use PHPUnit\Framework\TestCase;
 
 use argilla\import\image\handler\ProductImageHandler;
 use argilla\import\image\imageMaker\InterventionImageMaker;
 use argilla\import\image\imageMaker\ImageMakerRule;
-use argilla\catalog\dto\ProductImage;
-use argilla\import\image\imageMaker\actions\Resize;
 
 class ProductImageHandlerTest extends TestCase
 {
@@ -58,60 +55,43 @@ class ProductImageHandlerTest extends TestCase
     $this->tempDir = __DIR__.'/../resources/tmp';
 
     mkdir($this->tempDir, 0777);
+    chmod($this->tempDir, 0777);
   }
 
   /**
    * @throws Exception
    */
-  public function testHandleBundle()
+  public function testProductImageHandler()
   {
-    $actions = $this->createCommandList();
+    $this->assertFileNotExists($this->tempDir.'/test1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 1]);
+    $this->assertEmpty($image);
 
-    $this->assertEquals($actions[0]->getActionClass(), Image::class);
-    $this->assertEquals($actions[0]->getActionType(), ActionScope::TYPE_INSERT);
-    /** @var ImageMakerRule $maker */
-    $maker = $actions[0]->getItems()[0];
+    $commands = $this->createCommandList();
 
-    $this->assertEquals(realpath(__DIR__.'/../resources/original/test1.jpg'), $maker->getImageFile());
-    $this->assertInstanceOf(Resize::class, $maker->getActions()[0]);
+    $commandManager = new argilla\core\command\DependedCommandManager();
+    $commandManager->setCommandList($commands);
+    $commandManager->run();
 
-    $this->assertEquals($actions[1]->getActionClass(), ImageWriter::class);
-    $this->assertEquals($actions[1]->getActionType(), ActionScope::TYPE_INSERT);
-
-    /** @var ProductImage $productImage */
-    $productImage = $actions[1]->getItems()[0];
-    $this->assertEquals($productImage->id, null);
-    $this->assertEquals($productImage->name, 'test1.jpg');
-    $this->assertEquals($productImage->parent, 1);
-    $this->assertEquals($productImage->type, 'main');
-
-    $this->assertFileExists($this->tempDir.'/');
-  }
-
-
-  /**
-   * @throws Exception
-   */
-  public function testResize()
-  {
-    $actions = $this->createCommandList();
-
-    /** @var ImageMakerRule $maker */
-    $maker = $actions[0]->getItems()[0];
-
-
-    //\Intervention\Image\Facades\Image::
-
-    //$this->
+    $this->assertFileExists($this->tempDir.'/pre_test1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 1]);
+    $this->assertEquals($image['name'], 'test1.jpg');
+    $this->assertEquals($image['type'], 'main');
   }
 
   public function tearDown()
   {
     parent::tearDown();
 
-    $this->daoProduct->deleteProductsByAttributes(['id' => [1, 2]]);
-    $this->daoProductImage->deleteByAttributes(['parent' => [1, 2]]);
 
+    $clearTable = new \argilla\core\db\ClearTable();
+    $clearTable->setTablesList([
+      'product',
+      'product_img'
+    ]);
+    $clearTable->clear();
+
+    array_map( "unlink", glob( $this->tempDir.'/*' ) );
     rmdir($this->tempDir);
 
     //$dao = new DaoCommon('{{product_collection}}');
@@ -134,10 +114,25 @@ class ProductImageHandlerTest extends TestCase
 
     $imageMakerRule = new ImageMakerRule();
     $imageMakerRule->setQuality(95);
-    $imageMakerRule->setPrefix('pre');
+    $imageMakerRule->setPrefix('pre_');
     $imageMakerRule->resize(100, 300);
-
     $config->addImageMakerRules($imageMakerRule);
+
+    $imageMakerRule = new ImageMakerRule();
+    $imageMakerRule->setQuality(95);
+    $imageMakerRule->setPrefix('prefit_');
+    $imageMakerRule->fit(100, 300);
+    $config->addImageMakerRules($imageMakerRule);
+
+    $imageMakerRule = new ImageMakerRule();
+    $imageMakerRule->setQuality(95);
+    $imageMakerRule->setPrefix('big_');
+    $imageMakerRule->resize(500, 500);
+    $config->addImageMakerRules($imageMakerRule);
+/*
+    $imageMakerRule = new ImageMakerRule();
+    $imageMakerRule->resize(null, null);
+    $config->addImageMakerRules($imageMakerRule);*/
 
     $handler = new ProductImageHandler();
     $handler->setImageHandlerConfig($config);

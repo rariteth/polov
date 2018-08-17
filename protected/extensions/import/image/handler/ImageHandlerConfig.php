@@ -94,6 +94,14 @@ class ImageHandlerConfig
     $this->imageMaker = $imageMaker;
   }
 
+  /**
+   * @return IImageMaker
+   */
+  public function getImageMaker()
+  {
+    return $this->imageMaker;
+  }
+
   private function getImagePath($imagePath)
   {
     $path = rtrim($imagePath, '\\/');

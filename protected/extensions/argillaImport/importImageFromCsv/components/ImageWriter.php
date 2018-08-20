@@ -193,7 +193,7 @@ class ImageWriter extends AbstractLogClass
    */
   protected function createUniqueFileName($fileName)
   {
-    return UploadHelper::prepareFileName(ImportHelper::wrapInSlashEnd($this->outputPath, DIRECTORY_SEPARATOR, false), $fileName);
+    return UploadHelper::createUniqueFileNameRandom(ImportHelper::wrapInSlashEnd($this->outputPath, DIRECTORY_SEPARATOR, false), $fileName);
   }
 
   protected function createImages($file, $newFileName)

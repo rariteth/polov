@@ -184,7 +184,7 @@ class UploadAction extends CAction
 
       if( $model->validate() )
       {
-        $model->name = UploadHelper::prepareFileName($this->path, $model->name);
+        $model->name = UploadHelper::createUniqueFileNameRandom($this->path, $model->name);
         $this->saveFile($model);
 
         $file = CMap::mergeArray($file, array(

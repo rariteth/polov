@@ -8,12 +8,15 @@
 namespace argilla\import\image\command;
 
 use argilla\core\command\ICommand;
-use argilla\import\image\repository\ProductImageRepository;
+use argilla\import\component\IRepository;
 use argilla\core\command\AbstractDependedCommand;
 use Iterator;
 
 class ProductImageInsert extends AbstractDependedCommand implements ICommand
 {
+  /**
+   * @var IRepository
+   */
   private $repository;
 
   /**
@@ -21,9 +24,9 @@ class ProductImageInsert extends AbstractDependedCommand implements ICommand
    */
   private $productImageList;
 
-  public function __construct(Iterator $productImageList)
+  public function __construct(IRepository $repository, Iterator $productImageList)
   {
-    $this->repository = new ProductImageRepository();
+    $this->repository = $repository;
     $this->productImageList = $productImageList;
   }
 

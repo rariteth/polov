@@ -7,8 +7,7 @@
  */
 namespace argilla\import\image\handler;
 
-use argilla\import\image\imageMaker\IImageMaker;
-use argilla\import\image\imageMaker\IImageMakerRule;
+use argilla\core\command\ICommand;
 
 class ImageHandlerConfig
 {
@@ -17,11 +16,9 @@ class ImageHandlerConfig
   private $outImagePath;
 
   /**
-   * @var IImageMakerRule[]
+   * @var ICommand[]
    */
-  private $imageMakerRules = [];
-
-  private $imageMaker;
+  private $templateCommandList = [];
 
   /**
    * @return mixed
@@ -74,32 +71,19 @@ class ImageHandlerConfig
   }
 
   /**
-   * @param IImageMakerRule $imageMakerRule
+   * @param ICommand $command
    */
-  public function addImageMakerRules(IImageMakerRule $imageMakerRule)
+  public function addTemplateCommand(ICommand $command)
   {
-    $this->imageMakerRules[] = $imageMakerRule;
+    $this->templateCommandList[] = $command;
   }
 
   /**
-   * @return IImageMakerRule[]
+   * @return ICommand[]
    */
-  public function getImageMakerRules()
+  public function getTemplateCommandList()
   {
-    return $this->imageMakerRules;
-  }
-
-  public function setImageMaker(IImageMaker $imageMaker)
-  {
-    $this->imageMaker = $imageMaker;
-  }
-
-  /**
-   * @return IImageMaker
-   */
-  public function getImageMaker()
-  {
-    return $this->imageMaker;
+    return $this->templateCommandList;
   }
 
   private function getImagePath($imagePath)

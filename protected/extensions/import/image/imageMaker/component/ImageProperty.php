@@ -5,17 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\imageMaker\actions;
+namespace argilla\import\image\imageMaker\component;
 
-class Fit
+class ImageProperty implements IImageProperty
 {
-  public $w;
-
-  public $h;
-
-  public function __construct($w, $h)
-  {
-    $this->w = $w;
-    $this->h = $h;
-  }
+  use ImagePropertyTrait;
 }

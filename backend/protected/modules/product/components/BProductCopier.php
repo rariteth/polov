@@ -106,7 +106,7 @@ class BProductCopier extends BAbstractModelCopier
 
     while( 1 )
     {
-      $newFileName = UploadHelper::doUniqueFilename($fileName);
+      $newFileName = UploadHelper::generateRandomFileName($fileName);
       if( !file_exists($path.$newFileName) )
       {
         foreach($imageThumbsPrefixList as $prefix)

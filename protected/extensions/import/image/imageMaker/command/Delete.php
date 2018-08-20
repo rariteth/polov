@@ -5,16 +5,22 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\command;
+namespace argilla\import\image\imageMaker\command;
 
 use argilla\core\command\ICommand;
 use argilla\core\command\AbstractCommand;
 
-class DeleteImage extends AbstractCommand implements ICommand
+class Delete extends AbstractCommand implements ICommand
 {
-  public function execute()
+  private $filePath;
+
+  public function __construct($filePath)
   {
-    // TODO: Implement execute() method.
+    $this->filePath = $filePath;
   }
 
+  public function execute()
+  {
+    unlink($this->filePath);
+  }
 }

@@ -30,7 +30,7 @@ class FormFilesSaver
 
   protected function saveFiles(FActiveFileRecord $model, CUploadedFile $file, $attribute)
   {
-    $name = UploadHelper::prepareFileName($model->uploadPath, $file->name);
+    $name = UploadHelper::createUniqueFileNameRandom($model->uploadPath, $file->name);
     $path = $model->uploadPath.$name;
 
     if( $file->saveAs($path) )

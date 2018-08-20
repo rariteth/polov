@@ -5,13 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\import\image\imageMaker\component;
 
-namespace argilla\import\image\imageMaker;
-
-use argilla\import\image\imageMaker\actions\Fit;
-use argilla\import\image\imageMaker\actions\Resize;
-
-class ImageMakerRule implements IImageMakerRule
+trait ImagePropertyTrait
 {
   private $quality = 90;
 
@@ -19,13 +15,20 @@ class ImageMakerRule implements IImageMakerRule
 
   private $imageFile;
 
-  private $actions = [];
-
   private $outputDir = '';
+
+  private $w;
+
+  private $h;
 
   public function setSourceFilePath($imageFile)
   {
     $this->imageFile = $imageFile;
+  }
+
+  public function getSourceFilePath()
+  {
+    return $this->imageFile;
   }
 
   public function setQuality($quality)
@@ -36,16 +39,6 @@ class ImageMakerRule implements IImageMakerRule
   public function getQuality()
   {
     return $this->quality;
-  }
-
-  public function resize($w, $h)
-  {
-    $this->actions[] = new Resize($w, $h);
-  }
-
-  public function fit($w, $h)
-  {
-    $this->actions[] = new Fit($w, $h);
   }
 
   public function getFileName()
@@ -62,23 +55,33 @@ class ImageMakerRule implements IImageMakerRule
     $this->prefix = $prefix;
   }
 
-  public function getSourceFilePath()
-  {
-    return $this->imageFile;
-  }
-
-  public function getActions()
-  {
-    return $this->actions;
-  }
-
   public function setOutputDir($outputDir)
   {
     $this->outputDir = $outputDir;
   }
 
-  public function getOutputDir()
+  public function getOutputFilePath()
   {
-    return $this->outputDir;
+    return $this->outputDir.DIRECTORY_SEPARATOR.$this->getFileName();
+  }
+
+  public function setWidth($w)
+  {
+    $this->w = $w;
+  }
+
+  public function setHeight($h)
+  {
+    $this->h = $h;
+  }
+
+  public function getWidth()
+  {
+    return $this->w;
+  }
+
+  public function getHeight()
+  {
+    return $this->h;
   }
 }

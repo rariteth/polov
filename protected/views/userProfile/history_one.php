@@ -14,6 +14,10 @@ foreach ($model->products as $orderProduct)
 }
 ?>
 
+<script>
+  document.order_guid = '35a74c7f-8ad1-11e5-970a-005056af0002';
+</script>
+
 <div class="profile-page">
   <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
@@ -138,19 +142,23 @@ foreach ($model->products as $orderProduct)
     <aside class="profile-page--aside profile-page--aside_chat chat">
       <div class="chat--caption"><span>Чат с менеджером<i class="chat--counter">2</i></span></div>
       <div class="chat--content">
+        <?php /*
         <div class="chat--respondent">
           <div class="chat--respondent-pic">
             <img src="/f/images/chat-avatar.jpg" alt="" />
           </div>
           Директор, Сергей Грехов, доб. номер 222
         </div>
+        */ ?>
         <div class="chat--body js-chat-body">
+          <?php /*
           <article class="item item_answer">Добрый день, сейчас выставлю счет<time class="item--time" datetime="11:15">11:15</time></article>
           <article class="item item_user-message">Здравствуйте!
             завтра всё оплачу<time class="item--time" datetime="11:15">11:15</time></article>
           <article class="item item_answer">Спасибо!<time class="item--time" datetime="11:15">11:15</time></article>
+          */ ?>
         </div>
-        <form class="form chat--answer" action="/" method="post">
+        <form class="form chat--answer js-chat-form" action="/" method="post">
           <div class="form-field">
             <textarea class="chat--input" placeholder="Введите ваш ответ" rows="2"></textarea>
           </div>

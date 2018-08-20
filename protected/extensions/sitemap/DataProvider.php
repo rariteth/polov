@@ -177,6 +177,10 @@ class DataProvider
 
   private function getDefaultLastModified(): DateTime
   {
-    return (new DateTime())->setTime(12, 0, 0);
+    $date = (new DateTime())->setTime(12, 0, 0);
+    if ($date > new DateTime()) {
+      $date->modify('-1 day');
+    }
+    return $date;
   }
 }

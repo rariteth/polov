@@ -29,6 +29,7 @@ class ProductListFactory
     //$productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList = new ElasticProductList($criteria, $sorting, $pagination, $filter);
 
+    /*
     $productList->sortingRange = [
       'default' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
       'popular_up' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
@@ -36,6 +37,13 @@ class ProductListFactory
       'price_down' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price DESC',
       'name_up' => 'name ASC',
       'name_down' => 'name DESC',
+    ];*/
+
+    // Сортировка для эластика
+    $productList->sortingRange = [
+      'default' => 'position ASC, dump DESC, price ASC',
+      'price_up' => 'dump DESC, price ASC',
+      'price_down' => 'dump DESC, price DESC',
     ];
 
     $this->fillSchemaRelatedData($productList, $isTable);
@@ -62,6 +70,7 @@ class ProductListFactory
   {
     $productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $this->fillSchemaRelatedData($productList, $isTable);
+
     return $productList;
   }
 
@@ -113,6 +122,7 @@ class ProductListFactory
     $criteria->addInCondition('t.id', $idList);
 
     $productList = new ProductList($criteria, false, false);
+
     return $productList;
   }
 

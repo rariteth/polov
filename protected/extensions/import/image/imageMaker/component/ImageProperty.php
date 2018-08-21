@@ -5,12 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\action;
+namespace argilla\import\image\imageMaker\component;
 
-class Image
+class ImageProperty implements IImageProperty
 {
-  public function createImage()
-  {
-
-  }
+  use ImagePropertyTrait;
 }

@@ -6,14 +6,11 @@
  * @license http://argilla.ru/LICENSE
  */
 
-use argilla\import\image\action\Image;
+use argilla\import\image\imageMaker\command\Fit;
+use argilla\import\image\imageMaker\command\Resize;
 use PHPUnit\Framework\TestCase;
 
 use argilla\import\image\handler\ProductImageHandler;
-use argilla\import\image\imageMaker\InterventionImageMaker;
-use argilla\import\image\imageMaker\ImageMakerRule;
-use argilla\catalog\dto\ProductImage;
-use argilla\import\image\imageMaker\actions\Resize;
 
 class ProductImageHandlerTest extends TestCase
 {
@@ -51,98 +48,146 @@ class ProductImageHandlerTest extends TestCase
     $this->daoProductImage->insertImage([
       'id' => 1,
       'parent' => 2,
-      'name' => 'test_current1.jpg',
+      'name' => 'test2.jpg',
       'type' => 'main'
     ]);
 
     $this->tempDir = __DIR__.'/../resources/tmp';
 
     mkdir($this->tempDir, 0777);
+    chmod($this->tempDir, 0777);
   }
 
   /**
    * @throws Exception
    */
-  public function testHandleBundle()
+  public function testProductImageHandlerCreateNew()
   {
-    $actions = $this->createCommandList();
+    $this->assertFileNotExists($this->tempDir.'/test1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/pre_test1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/big_test1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/fit_test1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 1]);
+    $this->assertEmpty($image);
 
-    $this->assertEquals($actions[0]->getActionClass(), Image::class);
-    $this->assertEquals($actions[0]->getActionType(), ActionScope::TYPE_INSERT);
-    /** @var ImageMakerRule $maker */
-    $maker = $actions[0]->getItems()[0];
-
-    $this->assertEquals(realpath(__DIR__.'/../resources/original/test1.jpg'), $maker->getImageFile());
-    $this->assertInstanceOf(Resize::class, $maker->getActions()[0]);
-
-    $this->assertEquals($actions[1]->getActionClass(), ImageWriter::class);
-    $this->assertEquals($actions[1]->getActionType(), ActionScope::TYPE_INSERT);
-
-    /** @var ProductImage $productImage */
-    $productImage = $actions[1]->getItems()[0];
-    $this->assertEquals($productImage->id, null);
-    $this->assertEquals($productImage->name, 'test1.jpg');
-    $this->assertEquals($productImage->parent, 1);
-    $this->assertEquals($productImage->type, 'main');
-
-    $this->assertFileExists($this->tempDir.'/');
-  }
-
-
-  /**
-   * @throws Exception
-   */
-  public function testResize()
-  {
-    $actions = $this->createCommandList();
-
-    /** @var ImageMakerRule $maker */
-    $maker = $actions[0]->getItems()[0];
-
-
-    //\Intervention\Image\Facades\Image::
-
-    //$this->
-  }
-
-  public function tearDown()
-  {
-    parent::tearDown();
-
-    $this->daoProduct->deleteProductsByAttributes(['id' => [1, 2]]);
-    $this->daoProductImage->deleteByAttributes(['parent' => [1, 2]]);
-
-    rmdir($this->tempDir);
-
-    //$dao = new DaoCommon('{{product_collection}}');
-    //$dao->delete([]);
-  }
-
-  /**
-   * @throws Exception
-   */
-  protected function createCommandList()
-  {
     $bundle = new argilla\core\reader\Bundle();
     $bundle->addItem(['НТ000005529',	'productImage_small,productImage_big', 'test1.jpg',	'TRUE']);
     $bundle->addItem(['НТ000006431',	'productImage_small,productImage_big', 'test2.jpg',	'TRUE']);
 
+    $handler = new ProductImageHandler();
+    $handler->setImageHandlerConfig($this->createConfig());
+    $commandList = $handler->createCommandList($bundle);
+
+    $commandManager = new argilla\core\command\DependedCommandManager();
+    $commandManager->setCommandList($commandList);
+    $commandManager->run();
+
+    $this->assertFileExists($this->tempDir.'/test1.jpg');
+    $this->assertFileExists($this->tempDir.'/pre_test1.jpg');
+    $this->assertFileExists($this->tempDir.'/big_test1.jpg');
+    $this->assertFileExists($this->tempDir.'/fit_test1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 1]);
+    $this->assertEquals($image['name'], 'test1.jpg');
+    $this->assertEquals($image['type'], 'main');
+
+    $this->assertFileExists($this->tempDir.'/test1.jpg');
+  }
+
+  /**
+   * @throws Exception
+   */
+  public function testProductImageHandlerUpdate()
+  {
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/pre_test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/big_test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/fit_test2.jpg');
+
+    $this->assertFileExists($this->tempDir.'/test2.jpg');
+    $this->assertFileExists($this->tempDir.'/pre_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/big_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/fit_test2.jpg');
+    $this->assertFileNotExists($this->tempDir.'/test2_1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/pre_test2_1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/big_test2_1.jpg');
+    $this->assertFileNotExists($this->tempDir.'/fit_test2_1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 2]);
+    $this->assertEquals($image['name'], 'test2.jpg');
+
+    $bundle = new argilla\core\reader\Bundle();
+    $bundle->addItem(['НТ000006431',	'productImage_small,productImage_big', 'test2.jpg',	'TRUE']);
+
+    $handler = new ProductImageHandler();
+    $handler->setImageHandlerConfig($this->createConfig());
+    $commandList = $handler->createCommandList($bundle);
+
+    $commandManager = new argilla\core\command\DependedCommandManager();
+    $commandManager->setCommandList($commandList);
+    $commandManager->run();
+
+    $this->assertFileExists($this->tempDir.'/test2_1.jpg');
+    $this->assertFileExists($this->tempDir.'/pre_test2_1.jpg');
+    $this->assertFileExists($this->tempDir.'/big_test2_1.jpg');
+    $this->assertFileExists($this->tempDir.'/fit_test2_1.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 2]);
+    $this->assertEquals($image['name'], 'test2_1.jpg');
+    $this->assertEquals($image['type'], 'main');
+  }
+
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
+  public function tearDown()
+  {
+    parent::tearDown();
+
+    $clearTable = new \argilla\core\db\ClearTable();
+    $clearTable->setTablesList([
+      'product',
+      'product_img'
+    ]);
+    $clearTable->clear();
+
+    array_map( "unlink", glob( $this->tempDir.'/*' ) );
+    rmdir($this->tempDir);
+  }
+
+  /**
+   * @return \argilla\import\image\handler\ImageHandlerConfig
+   */
+  protected function createConfig()
+  {
     $config = new \argilla\import\image\handler\ImageHandlerConfig();
     $config->setSrcImagePath(__DIR__.'/../resources/original/');
     $config->setOutImagePath(__DIR__.'/../resources/tmp');
-    $config->setImageMaker(new InterventionImageMaker());
 
-    $imageMakerRule = new ImageMakerRule();
-    $imageMakerRule->setQuality(95);
-    $imageMakerRule->setPrefix('pre');
-    $imageMakerRule->resize(100, 300);
+    $imageManager = \argilla\import\image\imageMaker\ImageManagerFactory::createImageManager();
 
-    $config->addImageMakerRules($imageMakerRule);
+    $copyTemplate = new \argilla\import\image\imageMaker\command\Copy('', '');
+    $config->addTemplateCommand($copyTemplate);
 
-    $handler = new ProductImageHandler();
-    $handler->setImageHandlerConfig($config);
-    $commandList = $handler->createCommandList($bundle);
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setHeight(300);
+    $resizeTemplate->setWidth(100);
+    $config->addTemplateCommand($resizeTemplate);
 
-    return $commandList;
+    $resizeTemplate = new Fit($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('fit_');
+    $resizeTemplate->setHeight(100);
+    $resizeTemplate->setWidth(100);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('big_');
+    $resizeTemplate->setHeight(500);
+    $resizeTemplate->setWidth(500);
+    $config->addTemplateCommand($resizeTemplate);
+
+    return $config;
   }
 }

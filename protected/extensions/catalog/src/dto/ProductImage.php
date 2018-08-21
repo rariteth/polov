@@ -15,9 +15,9 @@ class ProductImage
 
   public $name;
 
-  public $notice;
+  public $notice = '';
 
-  public $position;
+  public $position = '';
 
   public $type;
 }

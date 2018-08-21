@@ -10,7 +10,6 @@ namespace argilla\import\image;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
 use argilla\import\HeaderFilter;
-use argilla\core\command\CommandManager;
 use argilla\core\csv\CsvConfig;
 use argilla\core\csv\CsvStreamIterator;
 use argilla\import\image\handler\ImageHandlerConfig;
@@ -19,6 +18,7 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
+use DependedCommandManager;
 
 class ImageImport
 {
@@ -66,7 +66,7 @@ class ImageImport
     $readerCallable = new CallableClass();
     $readerCallable->setCallable(
       function (Bundle $bundle) use ($dataManager) {
-        $commandManager = new CommandManager();
+        $commandManager = new DependedCommandManager();
         $commandList = $dataManager->createCommandList($bundle);
         $commandManager->setCommandList($commandList);
         $commandManager->run();

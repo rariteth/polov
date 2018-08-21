@@ -55,6 +55,11 @@ class BLogViewController extends BController
       'name' => 'Обмен заказами',
       'path' => 'protected/runtime',
       'file' => 'export_orders.log',
+    ],
+    [
+      'name' => 'Api',
+      'path' => 'protected/runtime/api',
+      'file' => 'api.log',
     ]
 
     /*    [

@@ -14,14 +14,14 @@ class UploadHelperTest extends CTestCase
 
   public function testDoCustomFilename()
   {
-    $result = UploadHelper::doUniqueFilename($this->getTestFileName());
+    $result = UploadHelper::generateRandomFileName($this->getTestFileName());
     $this->assertNotEquals($result, $this->getTestFileName());
   }
 
   public function testPrepareFileName()
   {
-    $this->assertEquals("testovyjfajl_.jpg", UploadHelper::prepareFileName('f/test/', 'тестовыйФайл"\\.JPG'));
-    $this->assertNotEquals("test_upload_helper.jpg", UploadHelper::prepareFileName(realpath(GlobalConfig::instance()->rootPath.'/f/product').'/', 'test_upload_helper.jpg'));
+    $this->assertEquals("testovyjfajl_.jpg", UploadHelper::createUniqueFileNameRandom('f/test/', 'тестовыйФайл"\\.JPG'));
+    $this->assertNotEquals("test_upload_helper.jpg", UploadHelper::createUniqueFileNameRandom(realpath(GlobalConfig::instance()->rootPath.'/f/product').'/', 'test_upload_helper.jpg'));
   }
 
   public function tearDown()

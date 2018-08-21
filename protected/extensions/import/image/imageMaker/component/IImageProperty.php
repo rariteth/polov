@@ -5,25 +5,29 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\imageMaker;
+namespace argilla\import\image\imageMaker\component;
 
-interface IImageMakerRule
+interface IImageProperty
 {
   public function setQuality($quality);
 
   public function getQuality();
 
-  public function resize($w, $h);
-
   public function setPrefix($prefix);
 
-  public function setImageFile($imageFile);
+  public function setSourceFilePath($imageFile);
 
-  public function getImageFile();
+  public function getSourceFilePath();
 
   public function setOutputDir($outputDir);
 
-  public function getOutputDir();
+  public function setWidth($w);
 
-  public function getActions();
+  public function setHeight($h);
+
+  public function getWidth();
+
+  public function getHeight();
+
+  public function getOutputFilePath();
 }

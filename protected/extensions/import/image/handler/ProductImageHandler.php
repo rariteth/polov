@@ -11,11 +11,19 @@ namespace argilla\import\image\handler;
 use argilla\catalog\dto\ProductImage;
 use argilla\import\component\data\DataValidator;
 use argilla\import\component\IHandler;
+use argilla\import\image\command\CommandList;
+use argilla\import\image\command\ProductImageInsert;
+use argilla\import\image\command\ProductImageUpdate;
+use argilla\import\image\imageMaker\command\Copy;
+use argilla\import\image\imageMaker\command\Delete;
+use argilla\import\image\imageMaker\component\ImagePropertyTrait;
 use argilla\import\product\repository\ProductRepository;
 use argilla\core\command\ICommand;
-use argilla\import\image\command\ImageCommandFactory;
 use argilla\import\image\repository\ProductImageRepository;
 use argilla\core\reader\Bundle;
+use Yii, UploadHelper;
+
+Yii::import('share.helpers.UploadHelper');
 
 class ProductImageHandler implements IHandler
 {
@@ -58,15 +66,11 @@ class ProductImageHandler implements IHandler
    */
   private $config;
 
-  private $imageCommandFactory;
-
-
   public function __construct()
   {
     $this->productRepository = new ProductRepository();
     $this->productImageRepository = new ProductImageRepository();
     $this->validator = new DataValidator();
-    $this->imageCommandFactory = new ImageCommandFactory();
   }
 
   public function setImageHandlerConfig(ImageHandlerConfig $config)
@@ -92,9 +96,9 @@ class ProductImageHandler implements IHandler
       {
         $this->createAddCommands($images, $commandList);
       }
-      else
+      else // Замена работает только для основных фото, по требованиям задачи
       {
-        // $actions[] = $this->createActionUpdate($productId, $images);
+        $this->createUpdateCommands([$this->productImageList[$productId][self::MAIN]], $images, $commandList);
       }
     }
 
@@ -160,31 +164,96 @@ class ProductImageHandler implements IHandler
    */
   private function createAddCommands($images, &$commandList)
   {
-    $createImage = $this->imageCommandFactory->createImage($this->imageMakerRuleGenerator($images));
-    $insertRecords = $this->imageCommandFactory->createProductImageRecord($images);
-
-    $commandList[] = $createImage;
-    $commandList[] = $insertRecords;
+    $command = new CommandList($this->createImageCommandList($images));
+    $command->addDependedCommand(new ProductImageInsert($this->productImageRepository, new \ArrayIterator($images)));
+    $commandList[] = $command;
   }
 
-  protected function imageMakerRuleGenerator($images)
+  private function createUpdateCommands($oldImages, $images, &$commandList)
   {
-    foreach($images as $image)
+    try
     {
-      foreach($this->config->getImageMakerRules() as $imageMakerRule)
-      {
-        $newRule = clone $imageMakerRule;
-        $newRule->setImageFile($this->getFullFilePath($image->name));
-        $newRule->setOutputDir($this->config->getOutImagePath());
+      $command = new CommandList($this->deleteImageCommandList($oldImages));
+      $command->addDependedCommand(new CommandList($this->createImageCommandList($images)));
+      $command->addDependedCommand(new ProductImageUpdate($this->productImageRepository, new \ArrayIterator($images)));
+      $commandList[] = $command;
+    }
+    catch(\Exception $e)
+    {
 
-        yield $newRule;
-      }
     }
   }
 
-  private function createActionUpdate($productId, $images)
+  /**
+   * @param ProductImage[] $images
+   *
+   * @return ICommand[]
+   */
+  protected function createImageCommandList($images)
   {
+    $commandList = [];
+    foreach($images as $image)
+    {
+      $sourceFilePath = $this->config->getSrcImagePath().DIRECTORY_SEPARATOR.$image->name;
+      if( !file_exists($sourceFilePath) )
+        throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
 
+      $image->name = UploadHelper::createUniqueFileNameIncrement($this->config->getOutImagePath(), $image->name);
+      $outputFile = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
+
+      foreach($this->config->getTemplateCommandList() as $imageCommand)
+      {
+        if( $imageCommand instanceof Copy )
+        {
+          $command = new Copy($sourceFilePath, $outputFile);
+        }
+        else
+        {
+          /** @var ImagePropertyTrait $command */
+          $command = clone $imageCommand;
+          $command->setSourceFilePath($outputFile);
+          $command->setOutputDir($this->config->getOutImagePath());
+        }
+
+        $commandList[] = $command;
+      }
+    }
+    return $commandList;
+  }
+
+  protected function deleteImageCommandList($images)
+  {
+    $commandList = [];
+    foreach($images as $image)
+    {
+      $sourceFilePath = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
+
+      if( !file_exists($sourceFilePath) )
+        throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
+
+      foreach($this->config->getTemplateCommandList() as $imageCommand)
+      {
+        if( $imageCommand instanceof Copy )
+        {
+          $command = new Delete($sourceFilePath);
+        }
+        else
+        {
+          /** @var ImagePropertyTrait $tmpCommand */
+          $tmpCommand = clone $imageCommand;
+          $tmpCommand->setOutputDir($this->config->getOutImagePath());
+          $tmpCommand->setSourceFilePath($sourceFilePath);
+
+          if( !file_exists($tmpCommand->getOutputFilePath()) )
+            continue;
+
+          $command = new Delete($tmpCommand->getOutputFilePath());
+        }
+
+        $commandList[] = $command;
+      }
+    }
+    return $commandList;
   }
 
   /**

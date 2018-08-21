@@ -59,7 +59,7 @@ class BFileUploaderController extends BController
     $uploadPath = GlobalConfig::instance()->rootPath.self::UPLOAD_PATH.'/';
     $file = CUploadedFile::getInstanceByName('upload');
 
-    $fileName = UploadHelper::prepareFileName($uploadPath, $file->getName());
+    $fileName = UploadHelper::createUniqueFileNameRandom($uploadPath, $file->getName());
     $uploadNum = intval(Yii::app()->request->getParam('CKEditorFuncNum'));
 
     $uploadFile = '';

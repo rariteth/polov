@@ -8,9 +8,11 @@
 namespace argilla\import\image\repository;
 
 use argilla\catalog\dto\ProductImage;
+use argilla\import\component\IRepository;
 use samdark\hydrator\Hydrator;
+use Iterator;
 
-class ProductImageRepository
+class ProductImageRepository implements IRepository
 {
   private $dao;
 
@@ -49,8 +51,35 @@ class ProductImageRepository
     return $productImages;
   }
 
-  public function insert(ProductImage $productImage)
+  public function insertPart(Iterator $iterator)
   {
+    $insertor = $this->dao->createInsertor(100);
 
+    /**
+     * @var ProductImage $item
+     */
+    foreach($iterator as $item)
+    {
+      $insertor->addAttributes($this->hydrator->extract($item));
+    }
+
+    $insertor->save(true);
+  }
+
+  /**
+   * @param Iterator $iterator
+   *
+   * @throws \CDbException
+   */
+  public function updatePart(Iterator $iterator)
+  {
+    /**
+     * @var ProductImage $item
+     */
+    foreach($iterator as $item)
+    {
+      $data = $this->hydrator->extract($item);
+      $this->dao->updateImage($data, $item->id);
+    }
   }
 }

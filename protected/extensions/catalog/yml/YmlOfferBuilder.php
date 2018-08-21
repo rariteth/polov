@@ -7,6 +7,7 @@ namespace argilla\catalog\yml;
 
 
 use argilla\catalog\yml\entity\Product;
+use argilla\catalog\yml\entity\Recommend;
 use XMLWriter;
 use CUrlManager;
 
@@ -189,6 +190,13 @@ class YmlOfferBuilder
 
   public function rec()
   {
+    if (!empty($this->model->recommends)) {
+      $rec = implode(', ', array_map(function (Recommend $recommended) {
+        return $recommended->id;
+      }, $this->model->recommends));
+      $this->xml->writeElement('rec', $rec);
+    }
+
     return $this;
   }
 

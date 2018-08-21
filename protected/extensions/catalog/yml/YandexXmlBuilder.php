@@ -98,7 +98,7 @@ class YandexXmlBuilder extends CComponent
     $xml->startElement('offers');
 
     foreach ($this->productRepository->getProducts($this->criteria->condition, $this->criteria->params) as $model) {
-      if ($model->assignments->partition === null && $model->getImage() === null) {
+      if ($model->assignments->partition === null) {
         continue;
       }
 
@@ -122,6 +122,7 @@ class YandexXmlBuilder extends CComponent
         ->store()
         ->deliveryOptions()
         ->salesNotes()
+        ->rec()
         ->end();
     }
     $xml->endElement();

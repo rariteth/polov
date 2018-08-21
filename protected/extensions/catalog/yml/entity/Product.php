@@ -56,6 +56,9 @@ class Product
   /** @var ProductImage[] */
   public $images;
 
+  /** @var Recommend[] */
+  public $recommends = [];
+
   public function getFullName()
   {
     $name = sprintf('%s %s %s %s',

@@ -6,18 +6,27 @@
  * Time: 16:37
  */
 
+Yii::import('frontend.components.ar.*');
+Yii::import('frontend.components.url.*');
+Yii::import('frontend.components.redirect.*');
+Yii::import('frontend.models.seo.*');
+
+Yii::import('frontend.models.xml.*');
+Yii::import('frontend.share.helpers.*');
+Yii::import('frontend.share.behaviors.*');
+Yii::import('frontend.share.components.*');
+Yii::import('frontend.share.components.dao.*');
+Yii::import('frontend.commands.components.*');
+
+
 class XmlCommand extends CConsoleCommand
 {
+
   /**
    * @throws CException
    */
   public function actionSitemap()
   {
-    Yii::import('frontend.components.ar.*');
-    Yii::import('frontend.components.url.*');
-    Yii::import('frontend.components.redirect.*');
-    Yii::import('frontend.models.seo.*');
-
     $sitemap = dirname(__DIR__) . '/../f/sitemap/sitemap.xml';
     $index = dirname(__DIR__) . '/../f/sitemap/sitemap-index.xml';
 
@@ -48,18 +57,6 @@ class XmlCommand extends CConsoleCommand
    */
   public function actionYandex()
   {
-    Yii::import('frontend.models.xml.*');
-    Yii::import('frontend.share.helpers.*');
-    Yii::import('frontend.share.behaviors.*');
-    Yii::import('frontend.share.components.*');
-    Yii::import('frontend.share.components.dao.*');
-    Yii::import('frontend.commands.components.*');
-
-    Yii::import('frontend.components.ar.*');
-    Yii::import('frontend.components.url.*');
-    Yii::import('frontend.components.redirect.*');
-    Yii::import('frontend.models.seo.*');
-
     $xmlPath = __DIR__ . '/../../f/xml/yandex.xml';
     if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
       CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
@@ -92,15 +89,50 @@ class XmlCommand extends CConsoleCommand
 
         $criteria->addNotInCondition('product.id', $withoutImages);
 
-        $assignmentRepository = new \argilla\catalog\yml\repository\ProductAssignmentReadRepository($db);
-        $imageRepository = new \argilla\catalog\yml\repository\ProductImageReadRepository($db);
-        $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository, $imageRepository);
+        $productRepository = $this->getProductRepository($db);
 
         $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository, $this->getUrlManager());
         $xmlBuilder->exec($provider->fileName);
       },
     ]);
     $provider->init();
+  }
+
+  public function actionYandexSnippet()
+  {
+    $xmlPath = __DIR__ . '/../../f/xml/yandex-snippet.xml';
+    if(!file_exists(pathinfo($xmlPath, PATHINFO_DIRNAME)))
+      CFileHelper::createDirectory(pathinfo($xmlPath, PATHINFO_DIRNAME), 0775, true);
+
+    /** @var \argilla\catalog\yml\YandexXmlProvider $provider */
+    $provider = Yii::createComponent([
+      'class' => \argilla\catalog\yml\YandexXmlProvider::class,
+      'fileName' => $xmlPath,
+      'force' => true,
+      'builder' => function (\argilla\catalog\yml\YandexXmlProvider $provider) {
+        $db = Yii::app()->db;
+
+        //строим criteria
+        $criteria = new CDbCriteria([
+          'condition' => 'product.visible = 1 and partition.id is not null and collection.id is not null',
+        ]);
+
+        $productRepository = $this->getProductRepository($db);
+
+        $xmlBuilder = new \argilla\catalog\yml\YandexXmlBuilder($criteria, $productRepository, $this->getUrlManager());
+        $xmlBuilder->exec($provider->fileName);
+      },
+    ]);
+    $provider->init();
+  }
+
+  private function getProductRepository(CDbConnection $db): \argilla\catalog\yml\repository\ProductReadRepository
+  {
+    $assignmentRepository = new \argilla\catalog\yml\repository\ProductAssignmentReadRepository($db);
+    $imageRepository = new \argilla\catalog\yml\repository\ProductImageReadRepository($db);
+    $recommendRepository = new \argilla\catalog\yml\repository\ProductRecommendReadRepository($db);
+    $productRepository = new \argilla\catalog\yml\repository\ProductReadRepository($db, $assignmentRepository, $imageRepository, $recommendRepository);
+    return $productRepository;
   }
 
   private function getUrlManager()

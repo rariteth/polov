@@ -26,16 +26,21 @@ class ProductReadRepository
   /** @var ProductImageReadRepository */
   private $imageReadRepository;
 
+  /** @var ProductRecommendReadRepository */
+  private $recomendRepository;
+
   public function __construct(
     CDbConnection $dbConnection,
     ProductAssignmentReadRepository $assignmentReadRepository,
     ProductImageReadRepository $imageReadRepository,
+    ProductRecommendReadRepository $recommendReadRepository,
     int $iterationSize = 500
   ) {
     $this->init($dbConnection);
     $this->iterationSize = $iterationSize;
     $this->assignmentReadRepository = $assignmentReadRepository;
     $this->imageReadRepository = $imageReadRepository;
+    $this->recomendRepository = $recommendReadRepository;
   }
 
   /**
@@ -88,8 +93,7 @@ class ProductReadRepository
 
         $assignments = $this->assignmentReadRepository->getAssignments(['in', 'assignment.product_id', $keys]);
         $images = $this->imageReadRepository->getImages(['in', 'img.parent', $keys]);
-
-
+        $recommends = $this->recomendRepository->getRecommendByProductIdArray($keys);
       }
 
       $id = (int) $row['id'];
@@ -117,6 +121,7 @@ class ProductReadRepository
 
         'assignments' => $assignments[$id] ?? null,
         'images' => $images[$id] ?? null,
+        'recommends' => $recommends[$id] ?? [],
       ]);
       yield $entity;
     }

@@ -94,25 +94,7 @@ class ProductHandler implements IHandler
    */
   protected function createUpdateCommand($currentProducts, $newProducts)
   {
-    function productIterator($newProducts, $currentProducts, $indexField)
-    {
-      foreach($newProducts as $product)
-      {
-        $index = $product->{$indexField};
-
-        if( isset($currentProducts[$index]) )
-        {
-          $newProductData = $this->repository->extractDataByProduct($product);
-          $currentProductData = $this->repository->extractDataByProduct($currentProducts[$index]);
-          $productData = array_merge($currentProductData, $newProductData);
-          $newProduct = $this->repository->createProductByData($productData);
-
-          yield $newProduct;
-        }
-      }
-    }
-
-    return $this->commandFactory->createInsertProductCommand($this->repository, productIterator($newProducts, $currentProducts, $this->indexField));
+    return $this->commandFactory->createInsertProductCommand($this->repository, $this->updateProductGenerator($newProducts, $currentProducts, $this->indexField));
   }
 
   /**
@@ -123,35 +105,16 @@ class ProductHandler implements IHandler
    */
   protected function createInsertCommand($currentProducts, $newProducts)
   {
-     function newProductIterator($newProducts, $currentProducts, $indexField){
-      foreach($newProducts as $product)
-      {
-        $index = $product->{$indexField};
-        if( isset($currentProducts[$index]) )
-          continue;
-
-        yield $product;
-      }
-    };
-
-    return $this->commandFactory->createInsertProductCommand($this->repository, newProductIterator($newProducts, $currentProducts, $this->indexField));
+    return $this->commandFactory->createInsertProductCommand($this->repository, $this->insertProductGenerator($newProducts, $currentProducts, $this->indexField));
   }
 
   protected function createRelatedDataInsertCommands()
   {
     $commands = [];
 
-    function relatedDataIterator($newDatum)
-    {
-      foreach($newDatum as $item)
-      {
-        yield $item;
-      }
-    }
-
     foreach($this->productDataStorage->getNewData() as $dataType => $newDatum)
     {
-      $commands[] = $this->commandFactory->createInsertProductDictionaryCommand($this->productDictionaryRepository, relatedDataIterator($newDatum));
+      $commands[] = $this->commandFactory->createInsertProductDictionaryCommand($this->productDictionaryRepository, new \ArrayIterator($newDatum));
     }
 
     return $commands;
@@ -177,6 +140,10 @@ class ProductHandler implements IHandler
   private function createDTO($item)
   {
     $product = new Product();
+
+    if( isset($item[15]) )
+      $product->id = $this->validator->int($item[15]);
+
     $product->syncId = $this->validator->clear($item[8]);
     $product->name = $this->validator->clear($item[4]);
     $product->priceRaw = $this->validator->price($item[5]);
@@ -239,5 +206,35 @@ class ProductHandler implements IHandler
     }
 
     return $indexList;
+  }
+
+  protected function updateProductGenerator($newProducts, $currentProducts, $indexField)
+  {
+    foreach($newProducts as $product)
+    {
+      $index = $product->{$indexField};
+
+      if( isset($currentProducts[$index]) )
+      {
+        $newProductData = $this->repository->extractDataByProduct($product);
+        $currentProductData = $this->repository->extractDataByProduct($currentProducts[$index]);
+        $productData = array_merge($currentProductData, $newProductData);
+        $newProduct = $this->repository->createProductByData($productData);
+
+        yield $newProduct;
+      }
+    }
+  }
+
+  protected function insertProductGenerator($newProducts, $currentProducts, $indexField)
+  {
+    foreach($newProducts as $product)
+    {
+      $index = $product->{$indexField};
+      if( isset($currentProducts[$index]) )
+        continue;
+
+      yield $product;
+    }
   }
 }

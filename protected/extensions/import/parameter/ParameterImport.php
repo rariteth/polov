@@ -54,7 +54,7 @@ class ParameterImport
     $callable = new CallableClass();
     $callable->setCallable(function(Bundle $bundle) use ($dataManager) {
       // Всременное решение поку не колучим актуальные данные по импорту
-      $this->replaceRealProductIdByArticul($bundle);
+      //$this->replaceRealProductIdByArticul($bundle);
       $commandManager = new CommandManager();
       $commandList = $dataManager->createCommandList($bundle);
       $commandManager->setCommandList($commandList);

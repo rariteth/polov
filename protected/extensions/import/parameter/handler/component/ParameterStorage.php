@@ -74,6 +74,7 @@ class ParameterStorage
 
     $parameterName = new ParameterName();
     $parameterName->syncId = $syncId;
+    $parameterName->visible = 1;
 
     $this->parameterNameList['new'.count($this->parameterNameList)] = $parameterName;
 

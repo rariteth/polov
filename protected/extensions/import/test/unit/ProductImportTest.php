@@ -71,7 +71,7 @@ class ProductImportTest extends TestCase
     $this->assertEmpty($sizes);
 
     $bundle = new \argilla\core\reader\Bundle();
-    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'Руб',	'10.05',	'1602-101-05',	'6600',	'1',	'рул.',	'HT000056413',	'0.52',	'53',	'м.',	'м.',	'см.']);
+    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'Руб',	'10.05',	'1602-101-05',	'6600',	'1',	'рул.',	'HT000056413',	'0.52',	'53',	'м.',	'м.',	'см.', '', 3]);
 
     $product = new ProductHandler();
     $commandList = $product->createCommandList($bundle);
@@ -80,8 +80,10 @@ class ProductImportTest extends TestCase
     $commandManager->setCommandList($commandList);
     $commandManager->run();
 
-    $product = $this->daoProduct->getProductsByAttributes(['sync_id' => 'HT000056413']);
+    $product = $this->daoProduct->getProductByAttributes(['sync_id' => 'HT000056413']);
     $this->assertNotEmpty($product);
+
+    $this->assertEquals($product['id'], 3);
 
     $sizes = $this->daoSize->getAll();
     $this->assertEquals($sizes[0]['name'], 'м.');

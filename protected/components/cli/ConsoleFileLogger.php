@@ -20,6 +20,8 @@ class ConsoleFileLogger extends CFileLogRoute
    */
   private $logger;
 
+  private $onceFixedPermission = false;
+
   public function __construct($fileName)
   {
     $this->logger = new CLogger();
@@ -27,16 +29,13 @@ class ConsoleFileLogger extends CFileLogRoute
     $this->logger->attachEventHandler('onFlush', array($this, 'onFlush'));
 
     $this->setLogFile($fileName);
+
+    parent::init();
   }
 
   public function init()
   {
-    parent::init();
 
-    $logFile = $this->getLogPath().DIRECTORY_SEPARATOR.$this->getLogFile();
-    if( !file_exists($logFile) )
-      file_put_contents($logFile, '');
-    @chmod($logFile, $this->logPermission);
   }
 
   /**
@@ -114,6 +113,7 @@ class ConsoleFileLogger extends CFileLogRoute
    */
   public function onFlush()
   {
+    $this->fixPermission();
     $this->collectLogs($this->logger, true);
   }
 
@@ -150,5 +150,19 @@ class ConsoleFileLogger extends CFileLogRoute
     $message .= $this->formatTime($time);
 
     return $message;
+  }
+
+  protected function fixPermission()
+  {
+    if( $this->onceFixedPermission === true )
+      return;
+
+    $logFile = $this->getLogPath().DIRECTORY_SEPARATOR.$this->getLogFile();
+    if( !file_exists($logFile) )
+      file_put_contents($logFile, '');
+
+    @chmod($logFile, $this->logPermission);
+
+    $this->onceFixedPermission = false;
   }
 }

@@ -22,7 +22,7 @@ class YandexXmlBuilder extends CComponent
   private $productRepository;
 
   /** @var array */
-  private $categoriesTree;
+  private $categoriesTree = [];
 
   /** @var CUrlManager */
   private $urlManager;

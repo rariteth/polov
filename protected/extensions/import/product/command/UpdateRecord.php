@@ -29,6 +29,6 @@ class UpdateRecord extends AbstractCommand implements ICommand
 
   public function execute()
   {
-    $this->repository->insertPart($this->iterator);
+    $this->repository->updatePart($this->iterator);
   }
 }

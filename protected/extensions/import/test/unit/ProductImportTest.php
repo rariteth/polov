@@ -59,7 +59,7 @@ class ProductImportTest extends TestCase
   /**
    * @throws Exception
    */
-  public function testProductHandler()
+  public function testProductHandlerInsert()
   {
     $product = $this->daoProduct->getProductsByAttributes(['sync_id' => 'HT000056413']);
     $this->assertEmpty($product);
@@ -96,7 +96,7 @@ class ProductImportTest extends TestCase
     $this->assertCount(1, $units);
   }
 
-  public function testStructureHandler()
+  public function testStructureHandlerInsert()
   {
     $this->daoProduct->insertProduct(['id' => 1, 'sync_id' => 'HT000056413', 'name' => 'test', 'visible' => 1]);
 
@@ -132,6 +132,53 @@ class ProductImportTest extends TestCase
     $this->assertNotEmpty($assignments);
     $assignmentsTree = $this->daoStructure->getAssignmentsTree([]);
     $this->assertNotEmpty($assignmentsTree);
+  }
+
+  /**
+   * @throws Exception
+   */
+  public function testProductHandlerUpdate()
+  {
+    $this->daoProduct->insertProduct([
+      'id' => 3,
+      'sync_id' => 'test_sync_id',
+      'name' => 'Тестовый продукт'
+    ]);
+
+    $product = $this->daoProduct->getProductsByAttributes(['sync_id' => 'test_sync_id']);
+    $this->assertNotEmpty($product);
+
+    $units = $this->daoUnit->getAll();
+    $this->assertEmpty($units);
+
+    $sizes = $this->daoSize->getAll();
+    $this->assertEmpty($sizes);
+
+    $bundle = new \argilla\core\reader\Bundle();
+    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'Руб',	'10.05',	'1602-101-05',	'6600.73',	'1',	'рул.',	'test_sync_id',	'0.52',	'53',	'м.',	'м.',	'см.', '']);
+
+    $product = new ProductHandler();
+    $commandList = $product->createCommandList($bundle);
+
+    $commandManager = new \argilla\core\command\CommandManager();
+    $commandManager->setCommandList($commandList);
+    $commandManager->run();
+
+    $product = $this->daoProduct->getProductByAttributes(['sync_id' => 'test_sync_id']);
+    $this->assertNotEmpty($product);
+
+    $this->assertEquals($product['id'], 3);
+    $this->assertEquals($product['price_raw'], '6600.73');
+    $this->assertEquals($product['name'], '1602-101-05');
+
+    $sizes = $this->daoSize->getAll();
+    $this->assertEquals($sizes[0]['name'], 'м.');
+    $this->assertEquals($sizes[1]['name'], 'см.');
+    $this->assertCount(2, $sizes);
+
+    $units = $this->daoUnit->getAll();
+    $this->assertEquals($units[0]['name'], 'рул.');
+    $this->assertCount(1, $units);
   }
 
   public function dataGenerator()

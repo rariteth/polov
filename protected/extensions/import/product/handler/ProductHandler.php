@@ -94,7 +94,7 @@ class ProductHandler implements IHandler
    */
   protected function createUpdateCommand($currentProducts, $newProducts)
   {
-    return $this->commandFactory->createInsertProductCommand($this->repository, $this->updateProductGenerator($newProducts, $currentProducts, $this->indexField));
+    return $this->commandFactory->createUpdateProductCommand($this->repository, $this->updateProductGenerator($newProducts, $currentProducts, $this->indexField));
   }
 
   /**

@@ -20,6 +20,7 @@ class FTestApplication extends FApplication
     $_SERVER['SCRIPT_FILENAME'] = realpath(__DIR__.'/../../..'.$_SERVER['SCRIPT_NAME']);
     parent::init();
     Yii::setPathOfAlias('webroot', GlobalConfig::instance()->rootPath);
+    Yii::import('frontend.tests.PHP_Invoker', true);
   }
 
   /**

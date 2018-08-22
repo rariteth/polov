@@ -168,7 +168,10 @@ class ProductHandler implements IHandler
   private function fillDictionary(Product $product, $attribute, $class, $value)
   {
     if( empty($value) )
+    {
+      $product->{$attribute} = 0;
       return;
+    }
 
     $valueFromStorage = $this->productDataStorage->findByClass($class, $value);
 

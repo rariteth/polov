@@ -2,6 +2,8 @@
 /**
  * @var FController $this
  */
+
+$ui = $this->basket->ui;
 ?>
 
 <div class="popup basket-success-popup" id="basket-success-popup">
@@ -19,3 +21,15 @@
     <a class="basket-success-popup--order-button" href="<?php echo $this->createUrl('order/firstStep'); ?>">Оформить заказ</a>
   </div>
 </div>
+
+<?php $ui->addAfterAjaxScript(new \CJavaScriptExpression(<<<EOT
+if ('add' == action)
+{
+    $.overlayLoader(true, {
+        node: $('#basket-success-popup'),
+        hideSelector: '.js-close-popup',
+        fixedElements: '.js-fixed-element'
+    });
+}
+EOT
+)) ?>

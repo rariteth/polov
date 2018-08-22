@@ -7,6 +7,7 @@
  */
 namespace argilla\import\image;
 
+use argilla\core\command\DependedCommandManager;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
 use argilla\import\HeaderFilter;
@@ -18,7 +19,6 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
-use DependedCommandManager;
 
 class ImageImport
 {

@@ -160,8 +160,6 @@ class ProductHandler implements IHandler
     $this->fillDictionary($product, 'lengthUnit', SizeDictionary::class, $this->validator->clear($item[12]));
 
     $currency = $this->validator->clear($item[2]);
-    if( empty($currency) )
-      $currency = 'Руб';
     $this->fillDictionary($product, 'currencyId', Currency::class, $currency);
 
     return $product;

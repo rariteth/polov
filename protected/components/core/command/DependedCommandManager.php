@@ -1,7 +1,6 @@
 <?php
 namespace argilla\core\command;
 
-
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/

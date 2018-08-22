@@ -43,6 +43,6 @@ class DataValidator
 
   public function float($value)
   {
-    return floatval(str_replace(',', '.', preg_replace('/[^0-9,.]/', '', $value)));
+    return floatval(preg_replace('/[^0-9.]/', '', str_replace(',', '.', $value)));
   }
 }

@@ -147,10 +147,11 @@ class ProductImportTest extends TestCase
   public function testProductHandlerUpdate()
   {
     $this->daoProduct->insertProduct([
-      'id' => 3,
+      'id' => 1,
       'sync_id' => 'test_sync_id',
       'name' => 'Тестовый продукт',
-      'currency_id' => 1
+      'currency_id' => 1,
+      'price_raw' => '10'
     ]);
 
     $this->daoCurrency->insert([
@@ -168,7 +169,7 @@ class ProductImportTest extends TestCase
     $this->assertEmpty($sizes);
 
     $bundle = new \argilla\core\reader\Bundle();
-    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'',	'10.05',	'1602-101-05',	'6600.73',	'1',	'рул.',	'test_sync_id',	'0.52',	'53',	'м.',	'м.',	'см.', '']);
+    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'',	'10.05',	'1602-101-05',	'20.98',	'1',	'рул.',	'test_sync_id',	'0.52',	'53',	'м.',	'м.',	'см.', '']);
 
     $product = new ProductHandler();
     $commandList = $product->createCommandList($bundle);
@@ -180,8 +181,8 @@ class ProductImportTest extends TestCase
     $product = $this->daoProduct->getProductByAttributes(['sync_id' => 'test_sync_id']);
     $this->assertNotEmpty($product);
 
-    $this->assertEquals($product['id'], 3);
-    $this->assertEquals($product['price_raw'], '6600.73');
+    $this->assertEquals($product['id'], 1);
+    $this->assertEquals($product['price_raw'], '20.98');
     $this->assertEquals($product['name'], '1602-101-05');
     $this->assertEquals($product['currency_id'], 0);
 

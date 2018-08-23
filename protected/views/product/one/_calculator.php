@@ -127,6 +127,11 @@ $sizeObj = $model->size();
             var s2 = w * h;
             var s3 = this.ROLL_W * this.ROLL_L;
 
+            console.log(l, w, h, s1, s2, s3);
+
+            if (s3 <= 0)
+                return 0;
+
             if (this.isRoomCalc) {
               return Math.ceil(s1 / s3);
             }

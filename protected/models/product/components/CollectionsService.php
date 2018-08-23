@@ -227,7 +227,9 @@ class CollectionsService implements Iterator
           INNER JOIN " . ProductCollection::table() . " AS {$collectionAlias} ON a.`collection_id` = {$collectionAlias}.`id`
           INNER JOIN " . ProductCountry::table() . " AS {$countryAlias} ON a.`country_id` = {$countryAlias}.`id`
         WHERE
-          a.`visible` = 1 AND {$collectionAlias}.`dump` " . ('stock' == $filter['dump'] ? '=' : '<>') . " 1 AND {$countryAlias}.`url` = :country
+          a.`visible` = 1 "
+          . ('stock' == $filter['dump'] ? " AND {$collectionAlias}.`dump` = 1" : '')
+          . " AND {$countryAlias}.`url` = :country
           " . (!empty($collectionScope['condition']) ? 'AND ' . $collectionScope['condition'] : '') . "
           " . (!empty($countryScope['condition']) ? 'AND ' . $countryScope['condition'] : '') . "
         LIMIT 1
@@ -253,6 +255,8 @@ class CollectionsService implements Iterator
     static $countries;
     if (is_null($countries))
     {
+      $countries = array();
+
       $filter = $this->getFilter();
       $where = array();
 
@@ -281,8 +285,9 @@ class CollectionsService implements Iterator
       }
 
 
-      $sql = "SELECT {$countryAlias}.`id`, {$countryAlias}.`name`, {$countryAlias}.`url` 
+      $sql = "SELECT {$countryAlias}.`id`, {$countryAlias}.`name`, {$countryAlias}.`url`, fvt.`alias`
         FROM " . ProductCountry::table() . " AS {$countryAlias}
+            LEFT JOIN " . DaoFacet::FACETED_VARIANT_TABLE . " fvt ON fvt.parameter = 'country_id' AND fvt.variant = {$countryAlias}.id
         " . (!empty($where) ? 'WHERE ' . implode(' AND ', $where) : '') . "
         " . (!empty($countryScope['order']) ? 'ORDER BY ' . $countryScope['order'] : '') . "
         ";
@@ -304,9 +309,11 @@ class CollectionsService implements Iterator
     );
     foreach ($countries as $row)
     {
+      //$alias = Arr::get($row, 'alias', $row['id'], true);
+        $alias = $row['url'];
       $ret[] = array(
         'label' => $row['name'],
-        'value' => $this->getFilterUrl(['country' => $row['url']]),
+        'value' => $this->getFilterUrl(['country' => $alias]),
         'selected' => ($country == $row['url']),
       );
     }
@@ -399,6 +406,7 @@ class CollectionsService implements Iterator
   {
     if (is_null($this->structure))
     {
+      $this->structure = array();
       $dump = Arr::get($this->getFilter(), 'dump', '');
       $country = Arr::get($this->getFilter(), 'country', '');
 
@@ -446,10 +454,13 @@ class CollectionsService implements Iterator
         $this->structure[$categoryId]['items'][] = $collectionId;
       }
 
-      array_filter($this->structure, function ($element)
+      if (!empty($this->structure))
       {
-        return !empty($element['items']);
-      });
+          array_filter($this->structure, function ($element)
+          {
+              return !empty($element['items']);
+          });
+      }
     }
   }
 

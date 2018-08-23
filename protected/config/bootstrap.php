@@ -3,12 +3,11 @@
  * Created by ostashev@shogo.ru (16.07.2018 16:05)
  */
 
-
 mb_internal_encoding("UTF-8");
 mb_http_output("UTF-8" );
 setlocale(LC_ALL, 'ru_RU');
+setlocale(LC_NUMERIC, 'en_EN'); // чтобы floatval не использовал запятую вместо точки
 date_default_timezone_set('Europe/Moscow');
-
 
 //Подключаем загрузчик composer
 $composerAutoload = __DIR__ . '/../../vendor/autoload.php';

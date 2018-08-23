@@ -44,7 +44,8 @@ class FilterFacet
 
   public function getAliasByVariant($parameter, $variant)
   {
-    return !empty($this->getAliasesVariants()[$parameter][$variant]) ? $this->getAliasesVariants()[$parameter][$variant]['alias'] : $variant;
+      $ret = Arr::getValue($this->getAliasesVariants(), [$parameter, $variant, 'alias'], null);
+      return (empty($ret) ? $variant : $ret);
   }
 
   public function getVariantByAlias($parameter, $alias)

@@ -49,7 +49,18 @@
       <?php }?>
     <?php }?>
 
-    <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], array('class' => 'product--buy-btn'), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+    <?php
+    echo $this->basket->ui->buttonAdd(
+            $data,
+            ['Купить', 'В корзину'],
+            array(
+                'class' => 'product--buy-btn',
+                'data-articul' => CHtml::encode($data->articul),
+                'data-amount' => 1,
+            ),
+            \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+    );
+    ?>
   </div>
 
   <div class="product--footer">

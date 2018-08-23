@@ -127,6 +127,9 @@ $sizeObj = $model->size();
             var s2 = w * h;
             var s3 = this.ROLL_W * this.ROLL_L;
 
+            if (s3 <= 0)
+                return 0;
+
             if (this.isRoomCalc) {
               return Math.ceil(s1 / s3);
             }
@@ -143,7 +146,9 @@ $sizeObj = $model->size();
           },
 
           calcPrice: function() {
-            $('#number_of_rolls').val(this.numberOfRolls).change();
+            $('#number_of_rolls')
+                .val(this.numberOfRolls)
+                .change();
             $.overlayLoader(false, $('#callback-popup'));
           }
         }

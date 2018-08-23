@@ -49,18 +49,20 @@
       <?php }?>
     <?php }?>
 
-    <?php
-    echo $this->basket->ui->buttonAdd(
-            $data,
-            ['Купить', 'В корзину'],
-            array(
-                'class' => 'product--buy-btn',
-                'data-articul' => CHtml::encode($data->articul),
-                'data-amount' => 1,
-            ),
-            \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
-    );
-    ?>
+      <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
+        <?php
+        echo $this->basket->ui->buttonAdd(
+                $data,
+                ['Купить', 'В корзину'],
+                array(
+                    'class' => 'product--buy-btn',
+                    'data-articul' => CHtml::encode($data->articul),
+                    'data-amount' => 1,
+                ),
+                \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+        );
+        ?>
+      <?php }?>
   </div>
 
   <div class="product--footer">

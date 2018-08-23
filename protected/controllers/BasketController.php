@@ -225,8 +225,25 @@ class BasketController extends FController
 
   protected function renderAjax()
   {
-    $this->renderPartial('/_basket_header');
-    $this->renderPanel();
+      $this->renderPartial('/_basket_header');
+      $this->renderPanel();
+
+      $request = Yii::app()->request;
+      switch ($request->getPost('action'))
+      {
+          case 'add':
+              $collection = $this->basket->collection;
+              $data = $request->getPost($collection->keyCollection);
+              $data['index'] = $collection->getIndex($data);
+              /** @var Product $object */
+              /** @var \argilla\collection\base\FCollectionElement $element */
+              $object = $collection[$data['index']];
+              $element = $object->getCollectionElement();
+              $this->renderPartial('/popups/_basket_success', ['articul' => $object->articul, 'amount' => $element->amount]);
+              break;
+      }
+
+
   }
 
   private function renderPanel()

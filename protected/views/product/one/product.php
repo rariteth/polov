@@ -123,7 +123,16 @@
               <div class="product-card--buttons-group">
 
                 <?php if( $model->dump != ProductDump::NOT_AVAILABLE ) {?>
-                  <?php echo $this->basket->ui->buttonAdd($model, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
+                  <?php
+                    echo $this->basket->ui->buttonAdd($model,
+                        array('Купить', 'В корзину'),
+                        array(
+                            'class' => 'product-card--buy-btn',
+                            'href' => $this->createUrl('order/firstStep'),
+                        ),
+                        \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+                    );
+                    ?>
                   <div class="text-center">
                     <?php echo $this->basket->ui->getFastOrderUI()->button($model, 'Купить в 1 клик', ['class' => 'product-card--fast-order-link'], [
                         'name' => $model->getName(),

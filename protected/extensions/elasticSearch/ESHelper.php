@@ -11,6 +11,6 @@ class ESHelper
 {
   static public function getIndexPrefix()
   {
-    return env('INDEX_PREFIX', env('APP_ID', 'undefined')).'_';
+    return env('ES_INDEX_PREFIX', env('APP_ID', 'undefined')).'_';
   }
 }

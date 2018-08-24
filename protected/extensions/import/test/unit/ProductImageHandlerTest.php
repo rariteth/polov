@@ -170,22 +170,22 @@ class ProductImageHandlerTest extends TestCase
     $resizeTemplate = new Resize($imageManager);
     $resizeTemplate->setQuality(97);
     $resizeTemplate->setPrefix('pre_');
-    $resizeTemplate->setHeight(300);
-    $resizeTemplate->setWidth(100);
+    $resizeTemplate->setWidth(294);
+    $resizeTemplate->setHeight(365);
     $config->addTemplateCommand($resizeTemplate);
 
     $resizeTemplate = new Fit($imageManager);
     $resizeTemplate->setQuality(97);
     $resizeTemplate->setPrefix('fit_');
-    $resizeTemplate->setHeight(100);
-    $resizeTemplate->setWidth(100);
+    $resizeTemplate->setWidth(294);
+    $resizeTemplate->setHeight(365);
     $config->addTemplateCommand($resizeTemplate);
 
     $resizeTemplate = new Resize($imageManager);
     $resizeTemplate->setQuality(97);
     $resizeTemplate->setPrefix('big_');
-    $resizeTemplate->setHeight(500);
-    $resizeTemplate->setWidth(500);
+    $resizeTemplate->setWidth(505);
+    $resizeTemplate->setHeight(600);
     $config->addTemplateCommand($resizeTemplate);
 
     return $config;

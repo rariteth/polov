@@ -11,9 +11,17 @@ use argilla\import\component\IFilter;
 
 class HeaderFilter implements IFilter
 {
+  private $counter = 0;
+
+  /**
+   * Пропускаем данные заголовка
+   * @param $item
+   *
+   * @return null
+   */
   public function filterItem($item)
   {
-    if( $item[0] == 'Категория' || $item[0] == '﻿"Категория"' )
+    if( !$this->counter++ )
       return null;
 
     return $item;

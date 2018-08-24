@@ -12,7 +12,7 @@ $composerAutoload = __DIR__ . '/../../vendor/autoload.php';
 if (!file_exists($composerAutoload)) {
   throw new DomainException('Загрузчик /vendor/autoload.php не найден. Установите зависимости выполнив composer install.');
 }
-require  $composerAutoload;
+require $composerAutoload;
 
 //Подключаем конфигурацию переменных окружения
 $dotEnvConf = __DIR__ . '/.env';
@@ -27,6 +27,6 @@ defined('YII_TRACE_LEVEL') or define('YII_TRACE_LEVEL', YII_DEBUG ? 3 : 0);
 defined('YII_ENABLE_ERROR_HANDLER') or define('YII_ENABLE_ERROR_HANDLER', YII_DEBUG);
 
 if( localeconv()['decimal_point'] !== '.')
-  die('Необходимо проверить настоики локали! decimal_point должен быть \'.\'');
+  die('Необходимо проверить настройки локали! decimal_point должен быть \'.\'');
 
 require __DIR__ . '/../../vendor/yiisoft/yii/framework/' . (YII_DEBUG ? 'yii.php' : 'yiilite.php');

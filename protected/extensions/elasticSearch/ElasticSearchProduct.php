@@ -181,11 +181,6 @@ class ElasticSearchProduct
 
   protected function getIndex()
   {
-    return $this->getIndexPrefix().$this->index;
-  }
-
-  protected function getIndexPrefix()
-  {
-    return \Yii::app()->name.'_';
+    return ESHelper::getIndexPrefix().$this->index;
   }
 }

@@ -29,7 +29,7 @@
 
   <?php
   $this->widget('ProcessWidget', [
-    'processName' => 'ESIndexer'.ucfirst(GlobalConfig::instance()->getProjectName()).'Similar',
+    'processName' => 'ESIndexer'.ucfirst(\argilla\elasticSearch\ESHelper::getIndexPrefix()).'Similar',
     'dependedBlockCssClass' => 'button-block',
     'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
   ]);

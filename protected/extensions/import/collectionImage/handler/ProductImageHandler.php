@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 
-namespace argilla\import\image\handler;
+namespace argilla\import\collectionImage\handler;
 
 use argilla\catalog\dto\ProductImage;
 use argilla\import\component\data\DataValidator;

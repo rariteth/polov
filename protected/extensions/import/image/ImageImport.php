@@ -19,6 +19,10 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
+use argilla\import\image\imageMaker\command\Copy;
+use argilla\import\image\imageMaker\command\Fit;
+use argilla\import\image\imageMaker\command\Resize;
+use argilla\import\image\imageMaker\ImageManagerFactory;
 
 class ImageImport
 {
@@ -27,7 +31,7 @@ class ImageImport
    */
   public function run()
   {
-    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/image.csv');
+    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/images_test.csv');
   }
 
   /**
@@ -49,16 +53,52 @@ class ImageImport
 
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
-
-    $config = new ImageHandlerConfig();
-    $config->setSrcImagePath();
+    $imageHandlerConfig = $this->createImageHandlerConfig();
 
     $handler = new ProductImageHandler();
-    $handler->setImageHandlerConfig($config);
+    $handler->setImageHandlerConfig($imageHandlerConfig);
 
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader);
     $reader->run();
+  }
+
+  /**
+   * @return ImageHandlerConfig
+   */
+  protected function createImageHandlerConfig()
+  {
+    $config = new ImageHandlerConfig();
+    $config->setSrcImagePath(__DIR__.'/../../../../f/src/images');
+    $config->setOutImagePath(__DIR__.'/../../../../f/product');
+
+    $imageManager = ImageManagerFactory::createImageManager();
+
+    $copyTemplate = new Copy('', '');
+    $config->addTemplateCommand($copyTemplate);
+
+/*    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setWidth(294);
+    $resizeTemplate->setHeight(640);
+    $config->addTemplateCommand($resizeTemplate);*/
+
+    $resizeTemplate = new Fit($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setWidth(294);
+    $resizeTemplate->setHeight(365);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('big_');
+    $resizeTemplate->setWidth(505);
+    $resizeTemplate->setHeight(600);
+    $config->addTemplateCommand($resizeTemplate);
+
+    return $config;
   }
 
   protected function bind(IDataManager $dataManager, IReader $reader)

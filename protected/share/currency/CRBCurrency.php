@@ -11,7 +11,7 @@ class CRBCurrency
 
   const USD = 'USD';
 
-  private static $xml;
+  protected static $xml;
 
   public static $url = 'http://www.cbr.ru/scripts/XML_daily.asp';
 
@@ -29,6 +29,10 @@ class CRBCurrency
     return null;
   }
 
+  /**
+   * @return mixed
+   * @throws CHttpException
+   */
   private static function getXml()
   {
     if( is_null(self::$xml) )

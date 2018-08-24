@@ -72,7 +72,7 @@ class ElasticSearchIndexer
 
     try
     {
-      $newIndex = $this->getIndexPrefix().time();
+      $newIndex = ESHelper::getIndexPrefix().time();
 
       if( $this->client->mappingExists($this->getAlias()) )
       {
@@ -194,13 +194,6 @@ class ElasticSearchIndexer
 
   protected function getAlias()
   {
-    return $this->getIndexPrefix().$this->alias;
-  }
-
-  protected function getIndexPrefix()
-  {
-    $projectName = \GlobalConfig::instance()->getProjectName();
-
-    return $projectName.'_';
+    return ESHelper::getIndexPrefix().$this->alias;
   }
 }

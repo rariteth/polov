@@ -244,7 +244,10 @@ class ImportCommand extends AbstractImportCommand
     );
     $clearTable->clear();*/
 
-    $import = new ImportManager(new ImportImageFromCsv($this->logger));
+    //$import = new ImportManager(new ImportImageFromCsv($this->logger));
+    //$import->run();
+
+    $import = new \argilla\import\image\ImageImport();
     $import->run();
   }
 

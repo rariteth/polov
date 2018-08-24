@@ -41,6 +41,10 @@ class BProductCurrency extends BActiveRecord
     ));
   }
 
+  /**
+   * @return float|null
+   * @throws CHttpException
+   */
   public function getAutoRate()
   {
     $currencyManager = new CurrencyManager();
@@ -56,10 +60,9 @@ class BProductCurrency extends BActiveRecord
     if( !empty($this->autorate_id) )
     {
       $this->rate = $this->getAutoRate();
-      return $this->save();
     }
 
-    return false;
+    return $this->save();
   }
 
   public function getHints()

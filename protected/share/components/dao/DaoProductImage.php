@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.components.dao.AbstractDao');
-Yii::import('share.components.dao.ManyRecordInserter');
+Yii::import('share.components.ManyRecordInserter');
 
 /**
  * Class DaoProductImage

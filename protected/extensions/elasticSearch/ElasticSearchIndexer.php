@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\elasticSearch;
 
 use argilla\elasticSearch\components\ProductDocumentIterator;
@@ -12,7 +13,7 @@ use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use argilla\core\buffer\Buffer;
 use Yii, Exception, CDbCriteria;
-use Arr, ProcessManager,  DaoFacet, Utils;
+use Arr, ProcessManager, DaoFacet, Utils;
 
 Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
@@ -44,14 +45,18 @@ class ElasticSearchIndexer
     $this->client = Yii::app()->esConnection ?? new Connection();
   }
 
+  /**
+   * @throws Exception
+   */
   public function reindexFilter()
   {
-    $daoFacet = new DaoFacet();
-    $attributes = $daoFacet->getParametersByAttributes(['visible' => 1]);
-    $this->setIndexAttributes($attributes);
+    $this->setIndexAttributes($this->getAttributesForIndexation());
     $this->reindex();
   }
 
+  /**
+   * @throws Exception
+   */
   public function reindexSimilar()
   {
     $this->alias = 'similar';
@@ -142,7 +147,7 @@ class ElasticSearchIndexer
 
     $buffer = new Buffer($this->chunkSize);
     $buffer->setOnFullEventHandler(function ($document) {
-     $response = $this->client->multiIndex($document);
+      $response = $this->client->multiIndex($document);
     });
 
     /**
@@ -195,5 +200,40 @@ class ElasticSearchIndexer
   protected function getAlias()
   {
     return ESHelper::getIndexPrefix().$this->alias;
+  }
+
+  protected function getAttributesForIndexation()
+  {
+    $daoFacet = new DaoFacet();
+    $attributes = $daoFacet->getParametersByAttributes(['visible' => 1]);
+
+    $attributes[] = [
+      'id' => 'productVisible',
+      'position' => 0,
+      'parent' => 0,
+      'name' => 'Видимость продукта для фильтрации на разводных',
+      'parameter' => 'visible',
+      'alias' => '',
+      'field_type' => 'product',
+      'data_type' => 'integer',
+      'filter_type' => 'checkbox',
+      'filter_data' => '',
+      'show_popular' => 0,
+      'hidden' => 0,
+      'visible' => 1,
+      'eval_code' => '',
+      'use_custom_items' => 0,
+      'default_value' => '',
+      'show_one' => 0,
+      'notice' => '',
+      'slider_step' => 1,
+      'slider_border_range' => 0,
+      'empty_missing' => 0,
+      'sorting_type' => 0,
+      'groups_json' => ''
+    ];
+
+
+    return $attributes;
   }
 }

@@ -18,12 +18,12 @@ class ElasticProductList extends ProductList
   {
     if( $this->filteredCriteria == null )
     {
-      //$this->init();
       $this->setOrder();
 
       $this->elasticPagination = $this->createElasticPagination();
 
       $filteredCriteria = clone $this->criteria;
+      $filteredCriteria->condition .= ' AND t.visible = 1 AND a.visible = 1';
 
       if( $this->filters )
       {

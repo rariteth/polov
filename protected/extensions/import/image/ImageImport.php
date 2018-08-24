@@ -31,7 +31,7 @@ class ImageImport
    */
   public function run()
   {
-    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/images_test.csv');
+    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/images_products.csv');
   }
 
   /**

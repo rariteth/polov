@@ -72,7 +72,6 @@ class ProductImageHandlerTest extends TestCase
 
     $bundle = new argilla\core\reader\Bundle();
     $bundle->addItem(['НТ000005529',	'productImage_small,productImage_big', 'test1.jpg',	'TRUE']);
-    $bundle->addItem(['НТ000006431',	'productImage_small,productImage_big', 'test2.jpg',	'TRUE']);
 
     $handler = new ProductImageHandler();
     $handler->setImageHandlerConfig($this->createConfig());
@@ -130,6 +129,7 @@ class ProductImageHandlerTest extends TestCase
     $this->assertFileExists($this->tempDir.'/big_test2_1.jpg');
     $this->assertFileExists($this->tempDir.'/fit_test2_1.jpg');
     $image = $this->daoProductImage->getImageByAttributes(['parent' => 2]);
+    $this->assertEquals($image['id'], '1');
     $this->assertEquals($image['name'], 'test2_1.jpg');
     $this->assertEquals($image['type'], 'main');
   }

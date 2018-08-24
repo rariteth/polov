@@ -20,6 +20,8 @@ class UrlFilterCoder
 
   public $findDelimiterOnRight = false;
 
+  public $pageVars = ['page'];
+
   public function encode($uri, $filterKey, $params)
   {
     if( empty($params) )
@@ -28,12 +30,18 @@ class UrlFilterCoder
     list($uri, $get) = $this->cutGetParams($uri);
 
     $url = $uri.$filterKey.$this->filerSuffix;
-    $page = Arr::cut($params, 'page');
+
+    $cutedPages = [];
+    foreach ($this->pageVars as $pageVar)
+    {
+        $cutedPages[$pageVar] = Arr::cut($params, $pageVar);
+    }
+    $cutedPages = array_filter($cutedPages);
 
     ksort($params);
 
     $counter = 0;
-    foreach($params as $key => $value)
+    foreach ($params as $key => $value)
     {
       if( is_array($value) )
         $value = reset($value);
@@ -47,7 +55,7 @@ class UrlFilterCoder
 
     $url .= '/';
 
-    if( !empty($page) )
+    foreach ($cutedPages as $pageVar => $page)
       $url .= $page.'/';
 
     return $this->concatGetParams($url, $get);
@@ -111,5 +119,27 @@ class UrlFilterCoder
     $value = substr($param, $delimiterPosition + 1);
 
     return [$key, $value];
+  }
+
+  public function addPageVar($pageVar)
+  {
+      if (!is_array($this->pageVars))
+          $this->pageVars = [];
+
+      if (!is_array($pageVar))
+          $pageVar = [$pageVar];
+
+      $this->pageVars = array_merge($this->pageVars, $pageVar);
+  }
+
+  public function removePageVar($pageVar)
+  {
+      if (!is_array($this->pageVars))
+          $this->pageVars = [];
+
+      if (!is_array($pageVar))
+          $pageVar = [$pageVar];
+
+      $this->pageVars = array_diff($this->pageVars, $pageVar);
   }
 }

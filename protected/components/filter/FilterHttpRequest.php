@@ -66,6 +66,34 @@ class FilterHttpRequest extends CHttpRequest
     return $this->urlCoder->encode($route, $this->filterKey, $params);
   }
 
+  public function getPaginationFilterUrl($params, $pageVar, $page, $alternativeRoute = null)
+  {
+      if ($alternativeRoute)
+        return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $params);
+
+      $controller = Yii::app()->controller;
+
+      $currentRoute = $controller->getCurrentRoute();
+      $actionParams = $controller->getActionParams();
+
+      $pageVars = $this->urlCoder->pageVars;
+
+      foreach ($pageVars as $pageVarUnset)
+          unset($actionParams[$pageVarUnset]);
+
+      $actionParams[$pageVar] = $page;
+
+      $route = $controller->createUrl($currentRoute, $actionParams);
+      $url = $this->urlCoder->encode($route, $this->filterKey, $params);
+
+      return $url;
+  }
+
+  public function getCurrentPaginationFilterUrl($pageVar, $page, $alternativeRoute = null)
+  {
+      return $this->getPaginationFilterUrl($this->getUrlParams(), $pageVar, $page, $alternativeRoute);
+  }
+
   public function getUrlParams()
   {
     return $this->urlParams;
@@ -109,5 +137,15 @@ class FilterHttpRequest extends CHttpRequest
     $this->rawRequestUri = $this->_requestUri;
     $this->_requestUri = $uri;
     $this->urlParams = $filterParams;
+  }
+
+  public function addPageVar($pageVar)
+  {
+      $this->urlCoder->addPageVar($pageVar);
+  }
+
+  public function removePageVar($pageVar)
+  {
+      $this->urlCoder->removePageVar($pageVar);
   }
 }

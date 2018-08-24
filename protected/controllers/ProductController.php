@@ -16,6 +16,7 @@ Yii::import('frontend.models.product.components.CollectionsService');
  * @mixin TableListToggleBehavior
  * @mixin PaginationBehavior
  * @mixin AssignmentContentBehavior
+ * @mixin SpecialFilterBehavior
  */
 class ProductController extends FController
 {
@@ -41,6 +42,7 @@ class ProductController extends FController
       'productGroupBehavior' => array('class' => 'backend.modules.product.modules.group.frontend.ProductGroupBehavior'),
       'assignmentContentBehavior' => array('class' => 'backend.modules.product.modules.assignmentContent.frontend.AssignmentContentBehavior'),
       //'assignmentContent' => 'ProductAssignmentContentBehavior',
+      'specialFilterBehavior' => array('class' => 'SpecialFilterBehavior'),
     ));
   }
 
@@ -400,6 +402,8 @@ class ProductController extends FController
       'vitrineTextBottom' => $this->getVitrineTextBottom($model),
       'vitrineBannerFilter' => Banner::model()->getByCurrentUrl('vitrine_filter_banner'),
     ]);
+
+    $data = $this->buildRenderDataForFilterElements($data, $filter);
 
     if( Yii::app()->request->isAjaxRequest )
     {

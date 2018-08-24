@@ -41,6 +41,8 @@
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
         <?php } else if( $element->isSlider() ) {?>
           <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+        <?php } else if ('collection_id' === $element->key) {?>
+          <?php /* Этот элемент выводится особым образом, не здесь, @see ProductController::renderPage() */?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
         <?php } ?>

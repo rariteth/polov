@@ -70,6 +70,8 @@ abstract class FilterElement extends CComponent
    */
   protected $parent;
 
+  public $parentElementId;
+
   /**
    * @var bool В фильтре показываем только популярные значения, остальные скрываем под кат
    */
@@ -408,4 +410,9 @@ abstract class FilterElement extends CComponent
    * @return string
    */
   abstract protected function getMergeType();
+
+  public function getAllChildrenDeep()
+  {
+      return $this->parent->elements()->getAllChildrenDeep($this->id);
+  }
 }

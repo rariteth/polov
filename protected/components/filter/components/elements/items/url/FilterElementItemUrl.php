@@ -9,6 +9,7 @@ namespace argilla\filter\components\elements\items\url;
 
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
+use argilla\filter\components\elements\url\FilterElementUrl;
 use Arr;
 use CHtml;
 use FilterHttpRequest;
@@ -32,6 +33,12 @@ class FilterElementItemUrl extends FilterElementItem
 
     $paramList = $this->getParamList();
     unset($paramList[$this->parent->id]);
+
+
+    foreach ($this->parent->getAllChildrenDeep() as $elementId)
+    {
+        unset($paramList[$elementId]);
+    }
 
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }

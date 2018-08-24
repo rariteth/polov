@@ -215,6 +215,7 @@ class ElementFactory
     $element->position = $elementData['position'];
     $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
+    $element->parent = $elementData['parent'];
 
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter )
     {

@@ -175,7 +175,13 @@ class ProductImageHandler implements IHandler
     {
       $command = new CommandList($this->deleteImageCommandList($oldImages));
       $command->addDependedCommand(new CommandList($this->createImageCommandList($images)));
-      $command->addDependedCommand(new ProductImageUpdate($this->productImageRepository, new \ArrayIterator($images)));
+
+      $mainOldImage = $this->filterTypeMain($oldImages);
+      $mainNewImage = $this->filterTypeMain($images);
+
+      $mainOldImage->name = $mainNewImage->name;
+
+      $command->addDependedCommand(new ProductImageUpdate($this->productImageRepository, new \ArrayIterator([$mainOldImage])));
       $commandList[] = $command;
     }
     catch(\Exception $e)
@@ -218,6 +224,7 @@ class ProductImageHandler implements IHandler
         $commandList[] = $command;
       }
     }
+
     return $commandList;
   }
 
@@ -228,13 +235,16 @@ class ProductImageHandler implements IHandler
     {
       $sourceFilePath = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
 
-      if( !file_exists($sourceFilePath) )
-        throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
+/*      if( !file_exists($sourceFilePath) )
+        throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);*/
 
       foreach($this->config->getTemplateCommandList() as $imageCommand)
       {
         if( $imageCommand instanceof Copy )
         {
+          if( !file_exists($sourceFilePath) )
+            continue;
+
           $command = new Delete($sourceFilePath);
         }
         else
@@ -253,6 +263,7 @@ class ProductImageHandler implements IHandler
         $commandList[] = $command;
       }
     }
+
     return $commandList;
   }
 
@@ -324,5 +335,22 @@ class ProductImageHandler implements IHandler
   private function productNotHasImage($productId, $imageType)
   {
     return empty($this->productImageList[$productId][$imageType]);
+  }
+
+  /**
+   * @param ProductImage[] $images
+   *
+   * @return ProductImage
+   */
+  private function filterTypeMain($images)
+  {
+    $main = array_filter($images, function (ProductImage $image) {
+      return $image->type == self::MAIN;
+    });
+
+    if( empty($main) )
+      throw new \RuntimeException('Ошибка не удалось найти запись с типом main');
+
+    return reset($main);
   }
 }

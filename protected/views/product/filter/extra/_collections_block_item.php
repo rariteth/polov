@@ -12,7 +12,7 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
 ?>
 
 <?php if ($data->url instanceof FilterElementItemUrl) {?>
-    <div class="item">
+    <div class="item" <?php if($data->url->isSelected()) {?>style="background-color: red"<?php } ?>>
         <?php ob_start() ?>
             <img src="<?php echo $data->image ?>" alt="<?php echo CHtml::encode($data->name) ?>" />
         <?php $data->url->render(ob_get_clean(), [], ['class' => 'item--image']) ?>

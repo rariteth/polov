@@ -32,13 +32,10 @@ class UpdateCurrencyCommand extends CConsoleCommand
 
   private function updateCurrencies()
   {
-    $criteria = new CDbCriteria();
-    $criteria->compare('autorate_id', '<>""');
-
     /**
      * @var BProductCurrency $currency
      */
-    foreach(BProductCurrency::model()->findAll($criteria) as $currency)
+    foreach(BProductCurrency::model()->findAll() as $currency)
     {
       $currency->updateAutoRate();
     }

@@ -13,6 +13,7 @@
  * @property string  $name
  * @property string  $url
  * @property string  $img
+ * @property FSingleImage $image
  * @property string  $notice
  * @property integer $visible
  * @property string $delivery_time

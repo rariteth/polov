@@ -10,9 +10,18 @@ class FPagination extends CPagination
 {
   public $defaultPage = 1;
 
+  public $excludeFilterParams = [];
+
   private $_currentPage;
 
-  /**
+  public function __construct($itemCount = 0)
+  {
+      parent::__construct($itemCount);
+
+      $this->setPageVar($this->pageVar);
+  }
+
+    /**
    * @param bool $recalculate
    *
    * @return int
@@ -57,12 +66,58 @@ class FPagination extends CPagination
     $_GET[$this->pageVar] = $value + 1;
   }
 
+  public function getPageVar()
+  {
+      return $this->pageVar;
+  }
+
+  public function setPageVar($pageVar)
+  {
+      $request = Yii::app()->request;
+
+      if ($pageVar != $this->pageVar)
+      {
+          if ($request instanceof FilterHttpRequest)
+              $request->removePageVar($this->pageVar);
+
+          $this->pageVar = $pageVar;
+      }
+
+      if ($request instanceof FilterHttpRequest)
+          $request->addPageVar($this->pageVar);
+  }
+
+    public function createPageUrl($controller, $page)
+    {
+        $request = Yii::app()->request;
+
+        if ($request instanceof FilterHttpRequest)
+        {
+            if (empty($this->excludeFilterParams))
+                $filterUrl = $request->getCurrentPaginationFilterUrl($this->pageVar, $page+1);
+            else
+            {
+                $params = [];
+                foreach ($request->getUrlParams() as $param => $value)
+                {
+                    if (!in_array($param, $this->excludeFilterParams))
+                        $params[$param] = $value;
+                }
+                $filterUrl = $request->getPaginationFilterUrl($params, $this->pageVar, $page+1);
+            }
+
+            return $filterUrl;
+        }
+
+        return parent::createPageUrl($controller, $page);
+    }
+
   /**
    * @param $currentPage
    */
   public function checkDefaultPagination($currentPage)
   {
-    $defaultPage = Arr::get(Yii::app()->urlManager->rule->defaultParams, 'page');
+    $defaultPage = Arr::get(Yii::app()->urlManager->rule->defaultParams, $this->pageVar);
     if( Yii::app()->urlManager->rule->createWithDefault && isset($defaultPage) )
       return;
 

@@ -4,6 +4,8 @@
  * @var FActiveRecord $model
  * @var array $_data_
  * @var FArrayDataProvider $dataProvider
+ * @var FArrayDataProvider $filterElementCollectionsDataProvider
+ * @var string $filterElementCollectionsCategoryName
  * @var HeaderManager $headerManager
  * @var $bottom_banner Banner
  */
@@ -31,23 +33,28 @@
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
       <section class="main-section">
-        <?php $this->widget('FListView', [
-          'id' => 'product_list',
-          'pagerContainerTag' => null,
-          'itemsCssClass' => 'vitrine vitrine_catalogue '.($this->isTable() ? ' tile-view' : ' line-view'),
-          'dataProvider' => $dataProvider,
-          'template' => $this->renderPartial('_list_template', $_data_, true),
-          'sorterTemplate' => '_sorting',
-          'itemView' => $this->getViewTemplate(),
-          'ajaxUpdate' => true,
-          'enableHistory' => true,
-          'ajaxType' => 'POST',
-          'pager' => [
-            'class' => 'IASPager',
-            'maxButtonCount' => 5,
-          ]
-        ]);
-        ?>
+
+        <?php if (!empty($collectionsListData)) $this->renderPartial('filter/extra/collections_block', $collectionsListData); ?>
+
+        <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
+          <?php $this->widget('FListView', [
+            'id' => 'product_list',
+            'pagerContainerTag' => null,
+            'itemsCssClass' => 'vitrine vitrine_catalogue '.($this->isTable() ? ' tile-view' : ' line-view'),
+            'dataProvider' => $dataProvider,
+            'template' => $this->renderPartial('_list_template', $_data_, true),
+            'sorterTemplate' => '_sorting',
+            'itemView' => $this->getViewTemplate(),
+            'ajaxUpdate' => true,
+            'enableHistory' => true,
+            'ajaxType' => 'POST',
+            'pager' => [
+              'class' => 'IASPager',
+              'maxButtonCount' => 5,
+            ]
+          ]);
+          ?>
+        <?php } ?>
       </section>
     </main>
   </div>

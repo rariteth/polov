@@ -247,14 +247,8 @@ class ImportCommand extends AbstractImportCommand
     //$import = new ImportManager(new ImportImageFromCsv($this->logger));
     //$import->run();
 
-    $logger = new LogService('import_product_image.log');
-    $logger->setMaxLogFiles(10);
-    $logger->setMaxFileSize(50000);
-    //$logger->showLog = false;
-    $logger->setLogPath('import');
 
     $import = new \argilla\import\image\ImageImport();
-    $import->setLogger($logger);
     $import->run();
   }
 

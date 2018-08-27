@@ -135,6 +135,44 @@ class ProductImageHandlerTest extends TestCase
   }
 
   /**
+   * @throws Exception
+   */
+  public function testProductImageHandlerEmptyImage()
+  {
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/pre_test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/big_test2.jpg');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/fit_test2.jpg');
+
+    $this->assertFileExists($this->tempDir.'/test2.jpg');
+    $this->assertFileExists($this->tempDir.'/pre_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/big_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/fit_test2.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 2]);
+    $this->assertEquals($image['name'], 'test2.jpg');
+
+    $bundle = new argilla\core\reader\Bundle();
+    $bundle->addItem(['НТ000006431',	'productImage_small,productImage_big', '',	'TRUE']);
+
+    $handler = new ProductImageHandler();
+    $handler->setImageHandlerConfig($this->createConfig());
+    $commandList = $handler->createCommandList($bundle);
+
+    $commandManager = new argilla\core\command\DependedCommandManager();
+    $commandManager->setCommandList($commandList);
+    $commandManager->run();
+
+    $this->assertFileExists($this->tempDir.'/test2.jpg');
+    $this->assertFileExists($this->tempDir.'/pre_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/big_test2.jpg');
+    $this->assertFileExists($this->tempDir.'/fit_test2.jpg');
+    $image = $this->daoProductImage->getImageByAttributes(['parent' => 2]);
+    $this->assertEquals($image['id'], '1');
+    $this->assertEquals($image['name'], 'test2.jpg');
+    $this->assertEquals($image['type'], 'main');
+  }
+
+  /**
    * @throws CDbException
    * @throws WarningException
    */

@@ -56,12 +56,7 @@ class SpecialFilterBehavior extends SBehavior
                 $pagination = $dataProvider->pagination;
                 $pagination->pageSize = ($this->collectionsListPageSize > 0 ? $this->collectionsListPageSize : 5);
                 $pagination->pageVar = (!empty($this->collectionsListPageVar) ? $this->collectionsListPageVar : 'collection-page');
-                $pagination->excludeFilterParams[] = $this->collectionsFilterParam;// Чтобы можно было переключать страницы при выбранном фильтре по параметру...
-
-                // Если это AJAX-запрос для подгрузки новой страницы в список коллекций, не надо рендерить тяжеленный список товаров!
-                // Определить это мым можем до автоматической инициализации $pagination т.к. оно пишет в $_GET
-                if ($request->isAjaxRequest && $request->getParam($pagination->pageVar, null))
-                    $ret['noProductList'] = true;
+                //$pagination->excludeFilterParams[] = $this->collectionsFilterParam;// Чтобы можно было переключать страницы при выбранном фильтре по параметру...
 
                 // Половина проверок при генерации URL'ов идёт через Yii::app()->urlManager...
                 $manager = Yii::app()->urlManager;
@@ -85,9 +80,15 @@ class SpecialFilterBehavior extends SBehavior
                     is_array($defParams) ? $defParams : []
                 );
 
+                // Если это AJAX-запрос для подгрузки новой страницы в список коллекций, не надо рендерить тяжеленный список товаров!
+                // Определить это мым можем до автоматической инициализации $pagination т.к. оно пишет в $_GET
+                $selectedPage = (int) $request->getParam($pagination->pageVar, 0);
+                if ($selectedPage > 0 && $request->isAjaxRequest)
+                    $ret['noProductList'] = true;
+
                 // Если выбрана какая-нибудь коллекция, покажем сразу ту страницу, на которой она находится
                 $selected = $collectionsElement->getSelectedItems();
-                if (!empty($selected))
+                if ($selectedPage <= 0 && !empty($selected))
                 {
                     $arr = array_values($collectionsElement->items);
                     $key = array_search(reset($selected), $arr);

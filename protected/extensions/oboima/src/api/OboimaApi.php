@@ -11,6 +11,7 @@ use oboima\api\export\soap\OboimaClient;
 use oboima\api\export\soap\SoapConfig;
 use argilla\order\domains\Order;
 use oboima\api\import\ImportOrder;
+use \Exception;
 
 class OboimaApi
 {
@@ -21,10 +22,18 @@ class OboimaApi
 
   private $client;
 
+  private $errors;
+
   public function __construct()
   {
     $this->soapConfig = new SoapConfig();
     $this->client = new OboimaClient($this->soapConfig);
+    $this->errors = [];
+  }
+
+  public function getErrors()
+  {
+      return $this->errors;
   }
 
   /**
@@ -61,5 +70,28 @@ class OboimaApi
     $pdfData = $this->client->getInvoicePrintForm($orderGuid);
 
     return file_put_contents($invoicePdfFullPath, $pdfData);
+  }
+
+    /**
+     * @param $orderGuid
+     * @param bool $silent
+     * @return null|export\dto\response\ReturnInvoicePrintFormResponse
+     * @throws Exception
+     */
+  public function getInvoicePrintForm($orderGuid, $silent = false)
+  {
+      try
+      {
+          return $this->client->getInvoicePrintForm($orderGuid);
+      }
+      catch (Exception $e)
+      {
+          if ($silent)
+              $this->errors[] = $e;
+          else
+              throw $e;
+      }
+
+      return null;
   }
 }

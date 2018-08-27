@@ -176,6 +176,40 @@ class UserProfileController extends FController
     $this->render('history_one', $data);
   }
 
+    public function actionHistoryInvoicePdf($id)
+    {
+        $model = OrderHistory::model()->findByPk($id);
+        if (!$model)
+            //throw new CHttpException(404, 'Страница не найдена');
+            throw new CHttpException(404, 'Модель [OrderHistory] не найдена в БД сайта по ID = ' . $id . ' или заказ не принадлежит текущему пользователю');
+
+        $orderRepository = new argilla\order\repository\OrderRepository();
+        $order = $orderRepository->getOrderById($model->id);
+
+        if (!$order)
+            //throw new CHttpException(404, 'Страница не найдена');
+            throw new CHttpException(404, 'Заказ [OrderRepository] не найден в БД сайта по ID = ' . $model->id);
+
+        $guid = $order->getExternalId();
+        if (empty($guid))
+            //throw new CHttpException(404, 'Страница не найдена');
+            throw new CHttpException(404, 'У заказа ID = ' . $order->getId() . ' пустой GUID');
+
+        $api = new \oboima\api\OboimaApi();
+        $filecontent = $api->getInvoicePrintForm($guid, false);
+
+        if (!empty($filecontent))
+        {
+            $filename = "invoice_for_order_" . $order->getId() . '.pdf';
+            header('Content-Type:application/pdf');
+            header('Content-Disposition: attachment; filename="' . $filename . '"');
+            die($filecontent);
+        }
+
+        //throw new CHttpException(404, 'Страница не найдена');
+        throw new CHttpException(404, 'Неизвестная ошибка');
+    }
+
   public function actionSocial()
   {
     $this->breadcrumbs = array(

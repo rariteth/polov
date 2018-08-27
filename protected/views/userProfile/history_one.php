@@ -133,7 +133,7 @@ foreach ($model->products as $orderProduct)
         <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $model->status->id) { ?>
         <div class="order-history-actions">
           <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('order/paymentProcess', ['id' => $model->id]) ?>">Оплатить на сайте онлайн</a>
-          <a class="item order-history-actions--invoice" href="" download>Счет на оплату</a>
+          <a class="item order-history-actions--invoice" href="<?php echo $this->createUrl('userProfile/historyInvoicePdf', ['id' => $model->id]) ?>">Счет на оплату</a>
         </div>
         <?php } ?>
       </div>

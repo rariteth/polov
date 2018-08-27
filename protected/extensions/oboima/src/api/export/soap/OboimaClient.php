@@ -60,20 +60,14 @@ class OboimaClient extends SoapClient
   /**
    * @param $orderGuid
    *
-   * @return mixed
+   * @return ReturnInvoicePrintFormResponse|null
    */
   public function getInvoicePrintForm($orderGuid)
   {
-    try
-    {
       /** @var ReturnInvoicePrintFormResponse $response */
       $response = $this->soapClient->ReturnInvoicePrintForm(['order_guid' => $orderGuid]);
-    }
-    catch(\Exception $e)
-    {
-      //$debugInfo = SoapClient::__getLastRequest();
-    }
-    return $response->return;
+
+      return $response->return ?? null;
   }
 
   //public function

@@ -8,6 +8,8 @@
 namespace argilla\import\image\handler;
 
 use argilla\core\command\ICommand;
+use argilla\core\logger\DummyLogger;
+use argilla\core\logger\ILogger;
 
 class ImageHandlerConfig
 {
@@ -19,6 +21,16 @@ class ImageHandlerConfig
    * @var ICommand[]
    */
   private $templateCommandList = [];
+
+  /**
+   * @var ILogger
+   */
+  private $logger;
+
+  public function __construct()
+  {
+    $this->logger = new DummyLogger();
+  }
 
   /**
    * @return mixed
@@ -84,6 +96,19 @@ class ImageHandlerConfig
   public function getTemplateCommandList()
   {
     return $this->templateCommandList;
+  }
+
+  public function setLogger(ILogger $logger)
+  {
+    $this->logger = $logger;
+  }
+
+  /**
+   * @return ILogger
+   */
+  public function getLogger()
+  {
+    return $this->logger;
   }
 
   private function getImagePath($imagePath)

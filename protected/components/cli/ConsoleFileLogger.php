@@ -22,6 +22,13 @@ class ConsoleFileLogger extends CFileLogRoute
 
   private $onceFixedPermission = false;
 
+  /**
+   * ConsoleFileLogger constructor.
+   *
+   * @param $fileName
+   *
+   * @throws CException
+   */
   public function __construct($fileName)
   {
     $this->logger = new CLogger();

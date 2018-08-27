@@ -71,6 +71,7 @@ class FilterHttpRequest extends CHttpRequest
       if ($alternativeRoute)
         return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $params);
 
+      /** @var FController $controller */
       $controller = Yii::app()->controller;
 
       $currentRoute = $controller->getCurrentRoute();
@@ -83,8 +84,21 @@ class FilterHttpRequest extends CHttpRequest
 
       $actionParams[$pageVar] = $page;
 
+      $rule = Arr::get(Yii::app()->urlManager->rules, Yii::app()->urlManager->ruleIndex);
+      foreach(Arr::get($rule, 'defaultParams', array()) as $key => $value)
+      {
+          if ($actionParams[$key] == $value)
+              unset($actionParams[$key]);
+      }
+
       $route = $controller->createUrl($currentRoute, $actionParams);
       $url = $this->urlCoder->encode($route, $this->filterKey, $params);
+
+      // Для правил пагинации основного товарного FListView, чтобы номер страницы всегда был после фильтра
+      if ('page' == $pageVar && preg_match("~^(?P<base>.+/)(?P<page>{$page}/)(?P<filter>{$this->filterKey}/.+)(?P<query>\?.+$)*~is", $url, $matches))
+      {
+          $url = $matches['base'] . $matches['filter'] . $matches['page'] . $matches['query'];
+      }
 
       return $url;
   }

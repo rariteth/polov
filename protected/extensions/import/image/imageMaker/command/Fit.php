@@ -19,7 +19,6 @@ class Fit extends AbstractCommand implements ICommand, IImageProperty
 
   private $imageManager;
 
-
   public function __construct(ImageManager $imageManager)
   {
     $this->imageManager = $imageManager;

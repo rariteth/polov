@@ -247,6 +247,7 @@ class ImportCommand extends AbstractImportCommand
     //$import = new ImportManager(new ImportImageFromCsv($this->logger));
     //$import->run();
 
+
     $import = new \argilla\import\image\ImageImport();
     $import->run();
   }

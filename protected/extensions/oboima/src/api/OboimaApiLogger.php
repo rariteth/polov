@@ -7,12 +7,14 @@
  */
 namespace oboima\api;
 
-use Yii, LogService;
-
-Yii::import('share.components.LogService');
+use argilla\core\logger\Logger;
+use Yii;
 
 class OboimaApiLogger
 {
+  /**
+   * @var Logger
+   */
   private $logger;
 
   /**
@@ -21,15 +23,8 @@ class OboimaApiLogger
    */
   public function __construct()
   {
-    $logPath = Yii::app()->getRuntimePath().'/api/';
-    if( !file_exists($logPath) )
-      \CFileHelper::createDirectory($logPath, intval('777', 8));
-
-    $this->logger = new LogService('api.log');
-    $this->logger->setMaxLogFiles(10);
-    $this->logger->setMaxFileSize(50000);
-    $this->logger->showLog = false;
-    $this->logger->setLogPath($logPath);
+    $this->logger = new Logger('api.log', 10, 5);
+    $this->logger->setDir('api');
   }
 
   public function logInput()
@@ -42,7 +37,8 @@ class OboimaApiLogger
       "\n"
     ];
 
-    $this->logger->log(implode("\n", $message), true);
+    $this->logger->log(implode("\n", $message));
+    $this->logger->flush();
   }
 
   public function logOutput($output)
@@ -53,6 +49,7 @@ class OboimaApiLogger
       "\n"
     ];
 
-    $this->logger->log(implode("\n", $message), true);
+    $this->logger->log(implode("\n", $message));
+    $this->logger->flush();
   }
 }

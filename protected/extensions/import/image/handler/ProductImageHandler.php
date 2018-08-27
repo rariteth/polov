@@ -164,9 +164,16 @@ class ProductImageHandler implements IHandler
    */
   private function createAddCommands($images, &$commandList)
   {
-    $command = new CommandList($this->createImageCommandList($images));
-    $command->addDependedCommand(new ProductImageInsert($this->productImageRepository, new \ArrayIterator($images)));
-    $commandList[] = $command;
+    try
+    {
+      $command = new CommandList($this->createImageCommandList($images));
+      $command->addDependedCommand(new ProductImageInsert($this->productImageRepository, new \ArrayIterator($images)));
+      $commandList[] = $command;
+    }
+    catch(\Exception $e)
+    {
+      $this->config->getLogger()->error($e->getMessage());
+    }
   }
 
   private function createUpdateCommands($oldImages, $images, &$commandList)
@@ -186,7 +193,7 @@ class ProductImageHandler implements IHandler
     }
     catch(\Exception $e)
     {
-
+      $this->config->getLogger()->error($e->getMessage());
     }
   }
 
@@ -201,7 +208,7 @@ class ProductImageHandler implements IHandler
     foreach($images as $image)
     {
       $sourceFilePath = $this->config->getSrcImagePath().DIRECTORY_SEPARATOR.$image->name;
-      if( !file_exists($sourceFilePath) )
+      if( empty($image->name) || !file_exists($sourceFilePath) )
         throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
 
       $image->name = UploadHelper::createUniqueFileNameIncrement($this->config->getOutImagePath(), $image->name);
@@ -235,8 +242,8 @@ class ProductImageHandler implements IHandler
     {
       $sourceFilePath = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
 
-/*      if( !file_exists($sourceFilePath) )
-        throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);*/
+      /*      if( !file_exists($sourceFilePath) )
+              throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);*/
 
       foreach($this->config->getTemplateCommandList() as $imageCommand)
       {

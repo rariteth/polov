@@ -8,6 +8,7 @@
 namespace argilla\import\image;
 
 use argilla\core\command\DependedCommandManager;
+use argilla\core\logger\Logger;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
 use argilla\import\HeaderFilter;
@@ -26,6 +27,7 @@ use argilla\import\image\imageMaker\ImageManagerFactory;
 
 class ImageImport
 {
+
   /**
    * @throws \Exception
    */
@@ -65,6 +67,8 @@ class ImageImport
 
   /**
    * @return ImageHandlerConfig
+   * @throws \CException
+   * @throws \CException
    */
   protected function createImageHandlerConfig()
   {
@@ -97,6 +101,11 @@ class ImageImport
     $resizeTemplate->setWidth(505);
     $resizeTemplate->setHeight(600);
     $config->addTemplateCommand($resizeTemplate);
+
+    $logger = new Logger('import_product_image.log');
+    $logger->setDir('import');
+    $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
+    $config->setLogger($logger);
 
     return $config;
   }

@@ -119,7 +119,7 @@ class ImportCommand extends AbstractImportCommand
         '{{association}}',
         '{{product_common_association}}',
         //'{{product_img}}',
-        '{{product_size_dictionary}}',
+        //'{{product_size_dictionary}}',
         '{{product_unit}}',
       ]);
       $clearTable->clear();

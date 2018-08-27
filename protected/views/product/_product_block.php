@@ -49,7 +49,7 @@
       <?php }?>
     <?php }?>
 
-      <?php if( $data->dump != ProductDump::NOT_AVAILABLE ) {?>
+      <?php if( $data->dump != ProductDump::NOT_AVAILABLE && $data->getPrice() > 0 ) {?>
         <?php
         echo $this->basket->ui->buttonAdd(
                 $data,

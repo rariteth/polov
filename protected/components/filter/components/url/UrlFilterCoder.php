@@ -129,7 +129,7 @@ class UrlFilterCoder
       if (!is_array($pageVar))
           $pageVar = [$pageVar];
 
-      $this->pageVars = array_merge($this->pageVars, $pageVar);
+      $this->pageVars = array_unique(array_merge($this->pageVars, $pageVar));
   }
 
   public function removePageVar($pageVar)

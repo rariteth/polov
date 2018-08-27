@@ -12,6 +12,10 @@ class SpecialFilterBehavior extends SBehavior
 
     public $collectionsListPageVar = 'collection-page';
 
+    public $collectionsFilterParam = 'collection_id';
+
+    public $categoryFilterParam = 'category_id';
+
     /**
      * @param array $renderData
      * @param \argilla\filter\components\Filter $filter
@@ -25,7 +29,7 @@ class SpecialFilterBehavior extends SBehavior
         /*
          * Спец. блок Коллекций, работающий как фильтр, но выглядящий как ListView
          */
-        $collectionsElement = $filter->elements()->get('collection_id');
+        $collectionsElement = $filter->elements()->get($this->collectionsFilterParam);
 
         if ($collectionsElement && count($collectionsElement->items) >= 2)
         {
@@ -52,7 +56,12 @@ class SpecialFilterBehavior extends SBehavior
                 $pagination = $dataProvider->pagination;
                 $pagination->pageSize = ($this->collectionsListPageSize > 0 ? $this->collectionsListPageSize : 5);
                 $pagination->pageVar = (!empty($this->collectionsListPageVar) ? $this->collectionsListPageVar : 'collection-page');
-                $pagination->excludeFilterParams[] = 'collection_id';// Чтобы можно было переключать страницы при выбранном фильтре по параметру...
+                $pagination->excludeFilterParams[] = $this->collectionsFilterParam;// Чтобы можно было переключать страницы при выбранном фильтре по параметру...
+
+                // Если это AJAX-запрос для подгрузки новой страницы в список коллекций, не надо рендерить тяжеленный список товаров!
+                // Определить это мым можем до автоматической инициализации $pagination т.к. оно пишет в $_GET
+                if ($request->isAjaxRequest && $request->getParam($pagination->pageVar, null))
+                    $ret['noProductList'] = true;
 
                 // Половина проверок при генерации URL'ов идёт через Yii::app()->urlManager...
                 $manager = Yii::app()->urlManager;
@@ -90,7 +99,7 @@ class SpecialFilterBehavior extends SBehavior
 
                 // Название выбранного бренда для вывода в шаблон
                 $categoryElement = $filter->elements()
-                    ->get('category_id');
+                    ->get($this->categoryFilterParam);
                 $labels = ($categoryElement ? Arr::getColumn($categoryElement->getSelectedItems(), 'label', '') : []);
 
                 // Показать список коллекций сразу в развёрнутом виде?
@@ -104,10 +113,6 @@ class SpecialFilterBehavior extends SBehavior
                     'categoryName' => implode(', ', $labels),
                     'expanded' => $expanded,
                 ];
-
-                // Если это AJAX-запрос для подгрузки новой страницы в список коллекций, не надо рендерить тяжеленный список товаров!
-                if (Yii::app()->request->isAjaxRequest)
-                    $ret['noProductList'] = true;
             }
         }
 

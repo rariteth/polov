@@ -14,11 +14,25 @@ class FPagination extends CPagination
 
   private $_currentPage;
 
+    /**
+     * @var self[]
+     */
+  protected static $instances = [];
+
   public function __construct($itemCount = 0)
   {
       parent::__construct($itemCount);
+      self::$instances[] = $this;
+  }
 
-      $this->setPageVar($this->pageVar);
+  public static function populatePageVar()
+  {
+      $request = Yii::app()->request;
+      if ($request instanceof FilterHttpRequest)
+      {
+          foreach (self::$instances as $instance)
+              $request->addPageVar($instance->pageVar);
+      }
   }
 
     /**
@@ -29,6 +43,8 @@ class FPagination extends CPagination
    */
   public function getCurrentPage($recalculate = true)
   {
+    self::populatePageVar();
+
     if( $this->_currentPage === null || $recalculate )
     {
       if( isset($_GET[$this->pageVar]) )
@@ -66,29 +82,10 @@ class FPagination extends CPagination
     $_GET[$this->pageVar] = $value + 1;
   }
 
-  public function getPageVar()
-  {
-      return $this->pageVar;
-  }
-
-  public function setPageVar($pageVar)
-  {
-      $request = Yii::app()->request;
-
-      if ($pageVar != $this->pageVar)
-      {
-          if ($request instanceof FilterHttpRequest)
-              $request->removePageVar($this->pageVar);
-
-          $this->pageVar = $pageVar;
-      }
-
-      if ($request instanceof FilterHttpRequest)
-          $request->addPageVar($this->pageVar);
-  }
-
     public function createPageUrl($controller, $page)
     {
+        self::populatePageVar();
+
         $request = Yii::app()->request;
 
         if ($request instanceof FilterHttpRequest)
@@ -117,6 +114,8 @@ class FPagination extends CPagination
    */
   public function checkDefaultPagination($currentPage)
   {
+    self::populatePageVar();
+
     $defaultPage = Arr::get(Yii::app()->urlManager->rule->defaultParams, $this->pageVar);
     if( Yii::app()->urlManager->rule->createWithDefault && isset($defaultPage) )
       return;

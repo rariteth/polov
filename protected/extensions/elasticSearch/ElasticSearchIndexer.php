@@ -52,6 +52,7 @@ class ElasticSearchIndexer
   {
     $this->setIndexAttributes($this->getAttributesForIndexation());
     $this->reindex();
+    Yii::app()->cache->flush();
   }
 
   /**

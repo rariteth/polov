@@ -2,13 +2,13 @@ import { $DOCUMENT } from '../globals';
 
 export default class Chat {
   constructor() {
-    this.MORE_MESSAGES_AJAX_URL = '/api/more_messages/';
-    this.READ_MESSAGE_AJAX_URL = '/api/?';
-    this.SEND_MESSAGE_AJAX_URL = '/api/?';
-    this.AJAX_TIMEOUT = 20000;
-
     this.$chatBody = $('.js-chat-body');
     this.$chatForm = $('.js-chat-form');
+
+    this.MORE_MESSAGES_AJAX_URL = this.$chatBody.data('moreMessagesUrl');
+    this.READ_MESSAGE_AJAX_URL = this.$chatBody.data('readMessageUrl');
+    this.SEND_MESSAGE_AJAX_URL = this.$chatBody.data('sendMessageUrl');
+    this.AJAX_TIMEOUT = 20000;
 
     this.pingTimer = null;
 

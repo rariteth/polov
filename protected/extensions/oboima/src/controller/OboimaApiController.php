@@ -71,12 +71,13 @@ class OboimaApiController extends FController
     $this->fakeResponse();
   }
 
-  public function actionMoreMessages()
+  public function actionMoreMessages($orderGuid)
   {
     $response = new JsonResponse();
     $messages = [];
 
-    $data = ['guid' => 'a03646d7-8c6a-11e5-9dbf-005056af0002',
+    $data = [
+      'guid' => 'a03646d7-8c6a-11e5-9dbf-005056af0002',
       'date' => '2015-11-16 17:21:00',
       'order_guid' => '35a74c7f-8ad1-11e5-970a-005056af0002',
       'customer_guid' => '35a74c79-8ad1-11e5-970a-005056af0002',

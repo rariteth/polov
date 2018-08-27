@@ -6,6 +6,9 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+
+use \oboima\model\ChatMessage;
+
 class UserProfileController extends FController
 {
   public $pageSize = 10;
@@ -168,47 +171,26 @@ class UserProfileController extends FController
       'Заказ №' . $model->id,
     );
 
+    $chatMessages = [];
+    $model->external_id = 'ffdaacd5-ead2-11e6-a731-005056be36ef';
+    if (!empty($model->external_id))
+    {
+        $criteria = new CDbCriteria();
+        $criteria->compare('order_guid', $model->external_id);
+        $chatMessages = ChatMessage::modelReadOnly()->findAll($criteria);
+    }
+
     $data = array(
       'model' => $model,
       'count' => OrderHistory::model()->count(),
+      'chatMessages' => $chatMessages,
+      'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
+      'receiversList' => ChatMessage::getReceiversList(),
     );
 
     $this->render('history_one', $data);
   }
 
-    public function actionHistoryInvoicePdf($id)
-    {
-        $model = OrderHistory::model()->findByPk($id);
-        if (!$model)
-            //throw new CHttpException(404, 'Страница не найдена');
-            throw new CHttpException(404, 'Модель [OrderHistory] не найдена в БД сайта по ID = ' . $id . ' или заказ не принадлежит текущему пользователю');
-
-        $orderRepository = new argilla\order\repository\OrderRepository();
-        $order = $orderRepository->getOrderById($model->id);
-
-        if (!$order)
-            //throw new CHttpException(404, 'Страница не найдена');
-            throw new CHttpException(404, 'Заказ [OrderRepository] не найден в БД сайта по ID = ' . $model->id);
-
-        $guid = $order->getExternalId();
-        if (empty($guid))
-            //throw new CHttpException(404, 'Страница не найдена');
-            throw new CHttpException(404, 'У заказа ID = ' . $order->getId() . ' пустой GUID');
-
-        $api = new \oboima\api\OboimaApi();
-        $filecontent = $api->getInvoicePrintForm($guid, false);
-
-        if (!empty($filecontent))
-        {
-            $filename = "invoice_for_order_" . $order->getId() . '.pdf';
-            header('Content-Type:application/pdf');
-            header('Content-Disposition: attachment; filename="' . $filename . '"');
-            die($filecontent);
-        }
-
-        //throw new CHttpException(404, 'Страница не найдена');
-        throw new CHttpException(404, 'Неизвестная ошибка');
-    }
 
   public function actionSocial()
   {
@@ -321,4 +303,74 @@ class UserProfileController extends FController
 
     $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
   }
+
+
+
+    public function actionHistoryInvoicePdf($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+
+        if ($order->getStatus()->getId() != \OrderStatus::STATUS_WAIT_PAYMENT)
+            //throw new CHttpException(404, 'Страница не найдена');
+            throw new CHttpException(404, 'Заказ ID = ' . $id . ' не находится в статусе "Ожидает оплаты"');
+
+        $api = new \oboima\api\OboimaApi();
+        $filecontent = $api->getInvoicePrintForm($order->getExternalId(), false);
+
+        if (!empty($filecontent))
+        {
+            $filename = "invoice_for_order_" . $order->getId() . '.pdf';
+            header('Content-Type:application/pdf');
+            header('Content-Disposition: attachment; filename="' . $filename . '"');
+            die($filecontent);
+        }
+
+        //throw new CHttpException(404, 'Страница не найдена');
+        throw new CHttpException(404, 'Неизвестная ошибка');
+    }
+
+    public function actionHistoryMoreMessages($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+
+        $this->forward(
+            $this->createUrl('oboimaApi/moreMessages', ['orderGuid' => $order->getExternalId()])
+        );
+    }
+
+    /**
+     * @param $id - идентификатор заказа на сайте
+     * @return \argilla\order\domains\Order|null
+     * @throws CHttpException
+     */
+    protected function findOrderForExchange1c($id, $silent = false)
+    {
+        try
+        {
+            $model = OrderHistory::model()->findByPk($id);
+            if (!$model)
+                //throw new CHttpException(404, 'Страница не найдена');
+                throw new CHttpException(404, 'Модель [OrderHistory] не найдена в БД сайта по ID = ' . $id . ' или заказ не принадлежит текущему пользователю');
+
+            $orderRepository = new argilla\order\repository\OrderRepository();
+            $order = $orderRepository->getOrderById($model->id);
+
+            if (!$order)
+                //throw new CHttpException(404, 'Страница не найдена');
+                throw new CHttpException(404, 'Заказ [OrderRepository] не найден в БД сайта по ID = ' . $model->id);
+
+            $guid = $order->getExternalId();
+            if (empty($guid))
+                //throw new CHttpException(404, 'Страница не найдена');
+                throw new CHttpException(404, 'У заказа ID = ' . $order->getId() . ' пустой GUID');
+
+            return $order;
+        }
+        catch (\Exception $e)
+        {
+            if (!$silent) throw $e;
+        }
+
+        return null;
+    }
 }

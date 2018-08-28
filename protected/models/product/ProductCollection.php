@@ -30,7 +30,7 @@ class ProductCollection extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'useDefaultImage' => true,),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'collection', 'useDefaultImage' => true, 'types' => ['pre', 'fit']),
     );
   }
 

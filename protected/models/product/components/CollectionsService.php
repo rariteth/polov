@@ -380,7 +380,7 @@ class CollectionsService implements Iterator
             $ret['items'][$id] = array(
               'name' => $this->collections[$id]['name'],
               'url' => $controller->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
-              'image' => (string) $imageObject,
+              'image' => $imageObject,
               'count' => $this->getProductsCount($id),
             );
           }

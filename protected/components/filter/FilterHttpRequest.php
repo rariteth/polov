@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 use argilla\filter\components\url\UrlFilterCoder;
 use argilla\filter\components\url\UrlFilterCoderWithAlias;
 
@@ -68,47 +69,47 @@ class FilterHttpRequest extends CHttpRequest
 
   public function getPaginationFilterUrl($params, $pageVar, $page, $alternativeRoute = null)
   {
-      if ($alternativeRoute)
-        return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $params);
+    if( $alternativeRoute )
+      return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $params);
 
-      /** @var FController $controller */
-      $controller = Yii::app()->controller;
+    /** @var FController $controller */
+    $controller = Yii::app()->controller;
 
-      $currentRoute = $controller->getCurrentRoute();
-      $actionParams = $controller->getActionParams();
+    $currentRoute = $controller->getCurrentRoute();
+    $actionParams = $controller->getActionParams();
 
-      $pageVars = $this->urlCoder->pageVars;
+    $pageVars = $this->urlCoder->pageVars;
 
-      foreach ($pageVars as $pageVarUnset)
-          unset($actionParams[$pageVarUnset]);
+    foreach($pageVars as $pageVarUnset)
+      unset($actionParams[$pageVarUnset]);
 
-      $actionParams[$pageVar] = $page;
+    $actionParams[$pageVar] = $page;
 
-      $rule = Arr::get(Yii::app()->urlManager->rules, Yii::app()->urlManager->ruleIndex);
-      foreach(Arr::get($rule, 'defaultParams', array()) as $key => $value)
-      {
-          if (Arr::get($actionParams, $key, null, true) == $value)
-              unset($actionParams[$key]);
-      }
+    $rule = Arr::get(Yii::app()->urlManager->rules, Yii::app()->urlManager->ruleIndex);
+    foreach(Arr::get($rule, 'defaultParams', array()) as $key => $value)
+    {
+      if (Arr::get($actionParams, $key, null, true) == $value)
+        unset($actionParams[$key]);
+    }
 
-      $route = $controller->createUrl($currentRoute, $actionParams);
-      $url = $this->urlCoder->encode($route, $this->filterKey, $params);
+    $route = $controller->createUrl($currentRoute, $actionParams);
+    $url = $this->urlCoder->encode($route, $this->filterKey, $params);
 
-      // Для правил пагинации основного товарного FListView, чтобы номер страницы всегда был после фильтра
-      if ('page' == $pageVar && preg_match("~^(?P<base>.+/)(?P<page>{$page}/)(?P<filter>{$this->filterKey}/.+)(?P<query>\?.+$)*~is", $url, $matches))
-      {
-          $url = Arr::get($matches, 'base', '', true)
-              . Arr::get($matches, 'filter', '', true)
-              . Arr::get($matches, 'page', '', true)
-              . Arr::get($matches, 'query', '', true);
-      }
+    // Для правил пагинации основного товарного FListView, чтобы номер страницы всегда был после фильтра
+    if ('page' == $pageVar && preg_match("~^(?P<base>.+/)(?P<page>{$page}/)(?P<filter>{$this->filterKey}/.+)(?P<query>\?.+$)*~is", $url, $matches))
+    {
+      $url = Arr::get($matches, 'base', '', true)
+        . Arr::get($matches, 'filter', '', true)
+        . Arr::get($matches, 'page', '', true)
+        . Arr::get($matches, 'query', '', true);
+    }
 
-      return $url;
+    return $url;
   }
 
   public function getCurrentPaginationFilterUrl($pageVar, $page, $alternativeRoute = null)
   {
-      return $this->getPaginationFilterUrl($this->getUrlParams(), $pageVar, $page, $alternativeRoute);
+    return $this->getPaginationFilterUrl($this->getUrlParams(), $pageVar, $page, $alternativeRoute);
   }
 
   public function getUrlParams()
@@ -126,14 +127,14 @@ class FilterHttpRequest extends CHttpRequest
     if( !$this->autoRedirectToAlias )
       return;
 
-    Yii::app()->attachEventHandler('onBeforeControllerAction', function(CEvent $applicationEvent) {
+    Yii::app()->attachEventHandler('onBeforeControllerAction', function (CEvent $applicationEvent) {
 
-      if( Yii::app()->controller->id !== "product")
+      if( Yii::app()->controller->id !== "product" )
       {
         return;
       }
 
-      Yii::app()->controller->attachEventHandler('onBeforeRender', function(CEvent $controllerEvent) {
+      Yii::app()->controller->attachEventHandler('onBeforeRender', function (CEvent $controllerEvent) {
         $filterUrl = $this->getCurrentFilterUrl();
         $page = Arr::get(Yii::app()->controller->getActionParams(false), 'page');
         $rawUrlWithoutPagination = preg_replace('/(.*)\/'.$page.'\/$/', '$1/', $this->getRawRequestUri());
@@ -143,7 +144,6 @@ class FilterHttpRequest extends CHttpRequest
           $this->redirect($filterUrl, true, 301);
         }
       });
-
     });
   }
 
@@ -158,11 +158,11 @@ class FilterHttpRequest extends CHttpRequest
 
   public function addPageVar($pageVar)
   {
-      $this->urlCoder->addPageVar($pageVar);
+    $this->urlCoder->addPageVar($pageVar);
   }
 
   public function removePageVar($pageVar)
   {
-      $this->urlCoder->removePageVar($pageVar);
+    $this->urlCoder->removePageVar($pageVar);
   }
 }

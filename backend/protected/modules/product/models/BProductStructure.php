@@ -10,6 +10,9 @@
  *
  * @property integer $id
  * @property integer $visible
+ *
+ * @mixin FacetAliasBehavior
+ * @mixin HeaderBehavior
  */
 abstract class BProductStructure extends BActiveRecord
 {

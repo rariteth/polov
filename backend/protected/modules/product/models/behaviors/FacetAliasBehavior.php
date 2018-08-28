@@ -105,6 +105,26 @@ class FacetAliasBehavior extends SBehavior
     }
   }
 
+  public function getSearchCriteria(CDbCriteria $criteria)
+  {
+      if (!($criteria instanceof CDbCriteria))
+          $criteria = new CDbCriteria();
+
+      if ($this->owner instanceof BProductStructure)
+      {
+          if (!empty($this->facetAlias))
+          {
+              $alias = $this->owner->getTableAlias();
+              $variantTable = DaoFacet::FACETED_VARIANT_TABLE;
+              $criteria->join .= " LEFT JOIN {$variantTable} as fvt ON fvt.`variant` = {$alias}.id" ;
+              $criteria->compare('fvt.parameter', $this->getParameter());
+              $criteria->compare('fvt.alias', $this->facetAlias, true);
+          }
+      }
+
+      return $criteria;
+  }
+
   protected function getFacetAlias()
   {
     if( $this->owner->isNewRecord )
@@ -158,7 +178,7 @@ class FacetAliasBehavior extends SBehavior
       return BProductStructure::getRowName(get_class($this->owner));
 
     if( empty($this->parameter) )
-      throw new RuntimeException('Не зазано своиство parameter поведения FacetAliasBehavior в классе '.get_class($this->owner));
+      throw new RuntimeException('Не задано своиство parameter поведения FacetAliasBehavior в классе '.get_class($this->owner));
 
     return $this->parameter;
   }

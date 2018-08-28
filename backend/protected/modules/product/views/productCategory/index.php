@@ -13,7 +13,7 @@ $this->widget('BGridView', array(
     array('name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false),
     array('name' => 'name'),
     array('name' => 'url'),
-    array('name' => 'facetAlias', 'class' => 'OnFlyEditField', 'filter' => false, 'header' => 'Алиас фильтра'),
+    array('name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра'),
     ['class' => 'BParentSelector'],
     //['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     //['name' => 'facetPosition', 'class' => 'OnFlyEditField', 'header' => 'Позиция фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
@@ -22,7 +22,7 @@ $this->widget('BGridView', array(
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'JToggleColumn', 'name' => 'popular', 'headerHtmlOptions' => []),
     array('class' => 'JToggleColumn', 'name' => 'is_export_yandex', 'headerHtmlOptions' => []),
-    array('class' => 'JToggleColumn', 'name' => 'show_cheaper', 'filter' => false, 'headerHtmlOptions' => []),
+    array('class' => 'JToggleColumn', 'name' => 'show_cheaper', 'headerHtmlOptions' => []),
     array('class' => 'BButtonColumn'),
   ),
 ));

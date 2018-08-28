@@ -49,8 +49,16 @@ class BProductCategory extends BProductStructure
     $criteria->compare('t.visible', $this->visible);
     $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
     $criteria->compare('t.main', $this->main);
+    $criteria->compare('t.show_cheaper', $this->show_cheaper);
     $criteria->compare('t.name', $this->name, true);
+    $criteria->compare('t.url', $this->url, true);
     $criteria->compare('t.popular', $this->popular);
+
+    if ($b = $this->asa('facetAliasBehavior'))
+    {
+        /** @var FacetAliasBehavior $b */
+        $b->getSearchCriteria($criteria);
+    }
 
     return $criteria;
   }

@@ -187,7 +187,7 @@ class CollectionImageHandler implements IHandler
     foreach($images as $image)
     {
       $sourceFilePath = $this->config->getSrcImagePath().DIRECTORY_SEPARATOR.$image->name;
-      if( !file_exists($sourceFilePath) )
+      if( empty($image->name) ||  !file_exists($sourceFilePath) )
         throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
 
       $image->name = UploadHelper::createUniqueFileNameIncrement($this->config->getOutImagePath(), $image->name);

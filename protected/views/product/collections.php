@@ -65,7 +65,7 @@
             <?php foreach ($category['items'] as $collectionId => $collection) {?>
               <div class="item">
                 <a class="item--image" href="<?php echo $collection['url'] ?>">
-                  <img src="<?php echo $collection['image'] ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
+                  <img src="<?php echo $collection['image']->fit ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
                 <div class="item--amount"><?php echo $collection['count'] ?> <?php echo Yii::t('app', 'артикул|артикула|артикулов', $collection['count']) ?></div>

@@ -5,11 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\command;
-
-use argilla\core\command\AbstractDependedCommand;
-use argilla\core\command\CommandManager;
-use argilla\core\command\ICommand;
+namespace argilla\core\command;
 
 class CommandList extends AbstractDependedCommand implements ICommand
 {

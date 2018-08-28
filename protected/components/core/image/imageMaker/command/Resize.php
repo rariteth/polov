@@ -5,15 +5,15 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\imageMaker\command;
+namespace argilla\core\image\imageMaker\command;
 
 use argilla\core\command\ICommand;
 use argilla\core\command\AbstractCommand;
-use argilla\import\image\imageMaker\component\IImageProperty;
-use argilla\import\image\imageMaker\component\ImagePropertyTrait;
+use argilla\core\image\imageMaker\component\IImageProperty;
+use argilla\core\image\imageMaker\component\ImagePropertyTrait;
 use Intervention\Image\ImageManager;
 
-class Fit extends AbstractCommand implements ICommand, IImageProperty
+class Resize extends AbstractCommand implements ICommand, IImageProperty
 {
   use ImagePropertyTrait;
 
@@ -26,7 +26,9 @@ class Fit extends AbstractCommand implements ICommand, IImageProperty
 
   public function execute()
   {
-    $image = $this->imageManager->make($this->getSourceFilePath())->fit($this->getWidth(), $this->getHeight());
+    $image = $this->imageManager->make($this->getSourceFilePath())->resize($this->getWidth(), $this->getHeight(), function ($constraint) {
+      $constraint->aspectRatio();
+    });
     $image->save($this->getOutputFilePath(), $this->getQuality());
   }
 }

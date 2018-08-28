@@ -6,8 +6,8 @@
  * @license http://argilla.ru/LICENSE
  */
 
-use argilla\import\image\imageMaker\command\Fit;
-use argilla\import\image\imageMaker\command\Resize;
+use argilla\core\image\imageMaker\command\Fit;
+use argilla\core\image\imageMaker\command\Resize;
 use PHPUnit\Framework\TestCase;
 
 use argilla\import\image\handler\ProductImageHandler;
@@ -200,9 +200,9 @@ class ProductImageHandlerTest extends TestCase
     $config->setSrcImagePath(__DIR__.'/../resources/original/');
     $config->setOutImagePath(__DIR__.'/../resources/tmp');
 
-    $imageManager = \argilla\import\image\imageMaker\ImageManagerFactory::createImageManager();
+    $imageManager = \argilla\core\image\imageMaker\ImageManagerFactory::createImageManager();
 
-    $copyTemplate = new \argilla\import\image\imageMaker\command\Copy('', '');
+    $copyTemplate = new \argilla\core\image\imageMaker\command\Copy('', '');
     $config->addTemplateCommand($copyTemplate);
 
     $resizeTemplate = new Resize($imageManager);

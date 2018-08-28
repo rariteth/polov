@@ -5,12 +5,9 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use PHPUnit\Framework\TestCase;
+namespace argilla\catalog\dto;
 
-class CollectionImageImportTest extends TestCase
+class Image
 {
-  public function testHandler()
-  {
-
-  }
+  public $name;
 }

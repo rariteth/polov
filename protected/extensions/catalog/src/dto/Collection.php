@@ -18,4 +18,6 @@ class Collection extends Structure
   public $withoutProducts;
 
   public $hidePrices;
+
+  public $image;
 }

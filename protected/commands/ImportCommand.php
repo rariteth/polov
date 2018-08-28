@@ -30,6 +30,12 @@ class ImportCommand extends AbstractImportCommand
 {
   public $loggingEnvironmentsByError = false;
 
+  /**
+   * @param $t
+   *
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function actionIndex($t)
   {
     switch(mb_strtolower($t))
@@ -64,6 +70,10 @@ class ImportCommand extends AbstractImportCommand
         $this->importCollections();
         break;
 
+      case 'collectionimages':
+        $this->importCollectionImages();
+        break;
+
       case 'simple':
         $this->simpleImport();
         break;
@@ -86,7 +96,7 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, collectionimages, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
@@ -162,6 +172,15 @@ class ImportCommand extends AbstractImportCommand
     $command->updateProductDump();
     $command->updateProductHidePrice();
     $command->refreshAssignmentVisible();
+  }
+
+  /**
+   * @throws Exception
+   */
+  protected function importCollectionImages()
+  {
+    $import = new \argilla\import\collectionImage\ImageImport();
+    $import->run();
   }
 
   /*  protected function importFromTempTables()

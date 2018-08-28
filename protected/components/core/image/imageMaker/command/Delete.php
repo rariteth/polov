@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\import\image\imageMaker\command;
+namespace argilla\core\image\imageMaker\command;
 
 use argilla\core\command\ICommand;
 use argilla\core\command\AbstractCommand;

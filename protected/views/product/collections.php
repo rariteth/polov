@@ -66,7 +66,7 @@
             <?php foreach ($category['items'] as $collectionId => $collection) {?>
               <div class="item">
                 <a class="item--image" href="<?php echo $collection['url'] ?>">
-                  <img src="<?php echo $collection['image']->fit ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
+                  <img src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
                 <?php foreach ($service->getProductsCount($collectionId, false) as $partitionId => $value) { ?>

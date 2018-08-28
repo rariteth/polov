@@ -20,10 +20,10 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
-use argilla\import\image\imageMaker\command\Copy;
-use argilla\import\image\imageMaker\command\Fit;
-use argilla\import\image\imageMaker\command\Resize;
-use argilla\import\image\imageMaker\ImageManagerFactory;
+use argilla\core\image\imageMaker\command\Copy;
+use argilla\core\image\imageMaker\command\Fit;
+use argilla\core\image\imageMaker\command\Resize;
+use argilla\core\image\imageMaker\ImageManagerFactory;
 
 class ImageImport
 {

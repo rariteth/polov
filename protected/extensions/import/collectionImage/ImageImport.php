@@ -8,17 +8,22 @@
 namespace argilla\import\collectionImage;
 
 use argilla\core\command\DependedCommandManager;
+use argilla\core\logger\Logger;
+use argilla\import\collectionImage\handler\CollectionImageHandler;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
 use argilla\import\HeaderFilter;
 use argilla\core\csv\CsvConfig;
 use argilla\core\csv\CsvStreamIterator;
 use argilla\import\image\handler\ImageHandlerConfig;
-use argilla\import\image\handler\ProductImageHandler;
 use argilla\core\reader\Bundle;
 use argilla\core\reader\IReader;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\ReaderWithBuffer;
+use argilla\import\image\imageMaker\command\Copy;
+use argilla\import\image\imageMaker\command\Fit;
+use argilla\import\image\imageMaker\command\Resize;
+use argilla\import\image\imageMaker\ImageManagerFactory;
 
 class ImageImport
 {
@@ -27,7 +32,7 @@ class ImageImport
    */
   public function run()
   {
-    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/image.csv');
+    $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_collection_images/images_collections.csv');
   }
 
   /**
@@ -49,16 +54,52 @@ class ImageImport
 
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
+    $imageHandlerConfig = $this->createImageHandlerConfig();
 
-    $config = new ImageHandlerConfig();
-    $config->setSrcImagePath();
-
-    $handler = new ProductImageHandler();
-    $handler->setImageHandlerConfig($config);
+    $handler = new CollectionImageHandler();
+    $handler->setImageHandlerConfig($imageHandlerConfig);
 
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader);
     $reader->run();
+  }
+
+  /**
+   * @return ImageHandlerConfig
+   * @throws \CException
+   * @throws \CException
+   */
+  protected function createImageHandlerConfig()
+  {
+    $config = new ImageHandlerConfig();
+    $config->setSrcImagePath(__DIR__.'/../../../../f/src/collection/images');
+    $config->setOutImagePath(__DIR__.'/../../../../f/collection');
+
+    $imageManager = ImageManagerFactory::createImageManager();
+
+    $copyTemplate = new Copy('', '');
+    $config->addTemplateCommand($copyTemplate);
+
+    $resizeTemplate = new Fit($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setWidth(292);
+    $resizeTemplate->setHeight(277);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('fit_');
+    $resizeTemplate->setWidth(292);
+    $resizeTemplate->setHeight(277);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $logger = new Logger('import_collection_image.log');
+    $logger->setDir('import');
+    $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
+    $config->setLogger($logger);
+
+    return $config;
   }
 
   protected function bind(IDataManager $dataManager, IReader $reader)

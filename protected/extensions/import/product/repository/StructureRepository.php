@@ -41,7 +41,8 @@ class StructureRepository implements IRepository
       'dump' => 'dump',
       'discontinued' => 'discontinued',
       'without_products' => 'withoutProducts',
-      'hide_prices' => 'hidePrices'
+      'hide_prices' => 'hidePrices',
+      'img' => 'image'
     ]));
   }
 

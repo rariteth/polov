@@ -8,38 +8,32 @@
 
 namespace argilla\import\collectionImage\handler;
 
+use argilla\catalog\dto\Collection;
+use argilla\catalog\dto\Image;
 use argilla\catalog\dto\ProductImage;
+use argilla\import\collectionImage\command\CollectionImageUpdate;
 use argilla\import\component\data\DataValidator;
 use argilla\import\component\IHandler;
 use argilla\import\image\command\CommandList;
 use argilla\import\image\command\ProductImageInsert;
 use argilla\import\image\command\ProductImageUpdate;
+use argilla\import\image\handler\ImageHandlerConfig;
 use argilla\import\image\imageMaker\command\Copy;
 use argilla\import\image\imageMaker\command\Delete;
 use argilla\import\image\imageMaker\component\ImagePropertyTrait;
-use argilla\import\product\repository\ProductRepository;
 use argilla\core\command\ICommand;
-use argilla\import\image\repository\ProductImageRepository;
 use argilla\core\reader\Bundle;
+use argilla\import\product\repository\StructureRepository;
 use Yii, UploadHelper;
 
 Yii::import('share.helpers.UploadHelper');
 
-class ProductImageHandler implements IHandler
+class CollectionImageHandler implements IHandler
 {
-  const MAIN = 'main';
-
-  const OTHER = 'gallery';
-
   /**
-   * @var ProductRepository
+   * @var StructureRepository
    */
-  private $productRepository;
-
-  /**
-   * @var ProductImageRepository
-   */
-  private $productImageRepository;
+  private $collectionRepository;
 
   /**
    * @var DataValidator
@@ -47,9 +41,9 @@ class ProductImageHandler implements IHandler
   private $validator;
 
   /**
-   * @var [syncId => productId]
+   * @var [syncId => id]
    */
-  private $productIdList;
+  private $collectionIdList;
 
   /**
    * @var [productId => ProductImage[]]
@@ -57,9 +51,9 @@ class ProductImageHandler implements IHandler
   private $newImagesList;
 
   /**
-   * @var [productId => [type => ProductImage[]]]
+   * @var Collection[]
    */
-  private $productImageList;
+  private $collectionList;
 
   /**
    * @var ImageHandlerConfig
@@ -68,8 +62,7 @@ class ProductImageHandler implements IHandler
 
   public function __construct()
   {
-    $this->productRepository = new ProductRepository();
-    $this->productImageRepository = new ProductImageRepository();
+    $this->collectionRepository = new StructureRepository();
     $this->validator = new DataValidator();
   }
 
@@ -90,38 +83,77 @@ class ProductImageHandler implements IHandler
 
     $commandList = [];
 
-    foreach($this->newImagesList as $productId => $images)
+    foreach($this->newImagesList as $collectionId => $images)
     {
-      if( $this->productNotHasImage($productId, self::MAIN) )
+      if( !($collection = $this->collectionList[$collectionId]) )
       {
-        $this->createAddCommands($images, $commandList);
+        //to-do warning не удалось найти полекцию
+        continue;
       }
-      else // Замена работает только для основных фото, по требованиям задачи
+
+      if( empty($collection->image) )
       {
-        $this->createUpdateCommands([$this->productImageList[$productId][self::MAIN]], $images, $commandList);
+        $this->createAddCommands($collection, $images, $commandList);
+      }
+      else
+      {
+        $this->createUpdateCommands($collection, $images, $commandList);
       }
     }
 
     return $commandList;
   }
 
-  private function fillCurrentData(Bundle $bundle)
+  /**
+   * @param Collection $collection
+   * @param Image[] $images
+   * @param $commandList
+   *
+   * @return void
+   */
+  private function createAddCommands(Collection $collection, $images, &$commandList)
   {
-/*    $syncIdList = $this->getSyncIdList($bundle);
+    $command = new CommandList($this->createImageCommandList($images));
+    $image = reset($images);
+    $collection->image = $image->name;
 
-    $this->fillProductIdList($syncIdList);
-    $this->fillProductImageList();
-    $this->fillNewImageList($bundle);*/
+    $command->addDependedCommand(new CollectionImageUpdate($this->collectionRepository, new \ArrayIterator([$collection])));
+    $commandList[] = $command;
   }
 
-  private function fillProductIdList($syncIdList)
+  private function createUpdateCommands(Collection $collection, $images, &$commandList)
   {
-    $this->productIdList = [];
-    $products = $this->productRepository->getProducts('syncId', $syncIdList);
-    foreach($products as $product)
+    try
     {
-      $this->productIdList[$product->syncId] = $product->id;
+      $oldImage = new Image();
+      $oldImage->name = $collection->image;
+      $command = new CommandList($this->deleteImageCommandList([$oldImage]));
+      $command->addDependedCommand(new CommandList($this->createImageCommandList($images)));
+      $image = reset($images);
+      $collection->image = $image->name;
+      $command->addDependedCommand(new CollectionImageUpdate($this->collectionRepository, new \ArrayIterator([$collection])));
+      $commandList[] = $command;
     }
+    catch(\Exception $e)
+    {
+
+    }
+  }
+
+  private function fillCurrentData(Bundle $bundle)
+  {
+    $syncIdList = $this->getSyncIdList($bundle);
+    $this->collectionIdList = [];
+    $this->newImagesList = [];
+    $this->collectionList = [];
+    $collections = $this->collectionRepository->getStructureAllByAttributes('collection', ['sync_id' => $syncIdList]);
+    foreach($collections as $collection)
+    {
+      $this->collectionIdList[$collection->syncId] = $collection->id;
+      $this->collectionList[$collection->id] = $collection;
+    }
+
+    $this->fillNewImageList($bundle);
   }
 
   private function fillNewImageList(Bundle $bundle)
@@ -132,60 +164,20 @@ class ProductImageHandler implements IHandler
     {
       $syncId = $this->validator->clear($item[0]);
 
-      if( !$productId = $this->getProductId($syncId) )
+      if( !$collectionId = $this->getCollectionId($syncId) )
       {
-        //to-do: Warning продукт с $syncId не найден
+        //to-do: Warning коллекция с $syncId не найдена
 
         continue;
       }
 
-      $images = $this->extractImages($this->validator->clear($item[2]), $productId);
-      $this->newImagesList[$productId] = $images;
-    }
-  }
-
-  private function fillProductImageList()
-  {
-    $images = $this->productImageRepository->getProductImageAll(['parent' => $this->productIdList]);
-
-    $this->productImageList = [];
-
-    foreach($images as $image)
-    {
-      $this->productImageList[$image->parent][$image->type] = $image;
+      $images = $this->extractImages($this->validator->clear($item[2]));
+      $this->newImagesList[$collectionId] = $images;
     }
   }
 
   /**
-   * @param ProductImage[] $images
-   * @param $commandList
-   *
-   * @return void
-   */
-  private function createAddCommands($images, &$commandList)
-  {
-    $command = new CommandList($this->createImageCommandList($images));
-    $command->addDependedCommand(new ProductImageInsert($this->productImageRepository, new \ArrayIterator($images)));
-    $commandList[] = $command;
-  }
-
-  private function createUpdateCommands($oldImages, $images, &$commandList)
-  {
-    try
-    {
-      $command = new CommandList($this->deleteImageCommandList($oldImages));
-      $command->addDependedCommand(new CommandList($this->createImageCommandList($images)));
-      $command->addDependedCommand(new ProductImageUpdate($this->productImageRepository, new \ArrayIterator($images)));
-      $commandList[] = $command;
-    }
-    catch(\Exception $e)
-    {
-
-    }
-  }
-
-  /**
-   * @param ProductImage[] $images
+   * @param Image[] $images
    *
    * @return ICommand[]
    */
@@ -221,6 +213,11 @@ class ProductImageHandler implements IHandler
     return $commandList;
   }
 
+  /**
+   * @param Image[] $images
+   *
+   * @return ICommand[]
+   */
   protected function deleteImageCommandList($images)
   {
     $commandList = [];
@@ -258,11 +255,10 @@ class ProductImageHandler implements IHandler
 
   /**
    * @param $stringData
-   * @param $productId
    *
-   * @return ProductImage[]
+   * @return Image[]
    */
-  private function extractImages($stringData, $productId)
+  private function extractImages($stringData)
   {
     $images = [];
 
@@ -272,12 +268,9 @@ class ProductImageHandler implements IHandler
 
       if( $this->checkFileExists($file) )
       {
-        $productImage = new ProductImage();
-        $productImage->name = $file;
-        $productImage->parent = $productId;
-        $productImage->type = $index == 0 ? self::MAIN : self::OTHER;
-
-        $images[] = $productImage;
+        $imageObject = new Image();
+        $imageObject->name = $file;
+        $images[] = $imageObject;
       }
       else
       {
@@ -288,9 +281,9 @@ class ProductImageHandler implements IHandler
     return $images;
   }
 
-  private function getProductId($syncId)
+  private function getCollectionId($syncId)
   {
-    return isset($this->productIdList[$syncId]) ? $this->productIdList[$syncId] : null;
+    return isset($this->collectionIdList[$syncId]) ? $this->collectionIdList[$syncId] : null;
   }
 
   private function checkFileExists($file)
@@ -319,10 +312,5 @@ class ProductImageHandler implements IHandler
     }
 
     return $syncIdList;
-  }
-
-  private function productNotHasImage($productId, $imageType)
-  {
-    return empty($this->productImageList[$productId][$imageType]);
   }
 }

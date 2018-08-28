@@ -30,6 +30,12 @@ class ImportCommand extends AbstractImportCommand
 {
   public $loggingEnvironmentsByError = false;
 
+  /**
+   * @param $t
+   *
+   * @throws CDbException
+   * @throws WarningException
+   */
   public function actionIndex($t)
   {
     switch(mb_strtolower($t))
@@ -162,6 +168,15 @@ class ImportCommand extends AbstractImportCommand
     $command->updateProductDump();
     $command->updateProductHidePrice();
     $command->refreshAssignmentVisible();
+  }
+
+  /**
+   * @throws Exception
+   */
+  protected function importCollectionsImage()
+  {
+    $import = new \argilla\import\collectionImage\ImageImport();
+    $import->run();
   }
 
   /*  protected function importFromTempTables()

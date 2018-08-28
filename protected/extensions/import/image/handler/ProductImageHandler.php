@@ -92,7 +92,7 @@ class ProductImageHandler implements IHandler
 
     foreach($this->newImagesList as $productId => $images)
     {
-      if( $this->productNotHasImage($productId, self::MAIN) )
+      if( $this->productHasNotImage($productId, self::MAIN) )
       {
         $this->createAddCommands($images, $commandList);
       }
@@ -339,7 +339,7 @@ class ProductImageHandler implements IHandler
     return $syncIdList;
   }
 
-  private function productNotHasImage($productId, $imageType)
+  private function productHasNotImage($productId, $imageType)
   {
     return empty($this->productImageList[$productId][$imageType]);
   }

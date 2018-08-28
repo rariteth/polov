@@ -113,12 +113,19 @@ class CollectionImageHandler implements IHandler
    */
   private function createAddCommands(Collection $collection, $images, &$commandList)
   {
-    $command = new CommandList($this->createImageCommandList($images));
-    $image = reset($images);
-    $collection->image = $image->name;
+    try
+    {
+      $command = new CommandList($this->createImageCommandList($images));
+      $image = reset($images);
+      $collection->image = $image->name;
 
-    $command->addDependedCommand(new CollectionImageUpdate($this->collectionRepository, new \ArrayIterator([$collection])));
-    $commandList[] = $command;
+      $command->addDependedCommand(new CollectionImageUpdate($this->collectionRepository, new \ArrayIterator([$collection])));
+      $commandList[] = $command;
+    }
+    catch(\Exception $e)
+    {
+
+    }
   }
 
   private function createUpdateCommands(Collection $collection, $images, &$commandList)

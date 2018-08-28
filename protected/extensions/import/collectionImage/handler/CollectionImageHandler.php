@@ -229,7 +229,7 @@ class CollectionImageHandler implements IHandler
     {
       $sourceFilePath = $this->config->getOutImagePath().DIRECTORY_SEPARATOR.$image->name;
 
-      if( !file_exists($sourceFilePath) )
+      if( empty($image->name) && !file_exists($sourceFilePath) )
         throw new \RuntimeException('Не удалсь найти файл '.$sourceFilePath);
 
       foreach($this->config->getTemplateCommandList() as $imageCommand)

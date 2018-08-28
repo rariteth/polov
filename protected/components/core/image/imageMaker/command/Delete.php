@@ -21,6 +21,8 @@ class Delete extends AbstractCommand implements ICommand
 
   public function execute()
   {
+    if( !file_exists($this->filePath) )
+      throw  new \RuntimeException('Ошибка удаления файла '.$this->filePath.', файл не сеществует');
     unlink($this->filePath);
   }
 }

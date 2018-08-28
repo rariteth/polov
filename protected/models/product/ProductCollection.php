@@ -24,6 +24,8 @@
  *
  * @property ProductType $type
  * @property ProductCategory $category
+ *
+ * @mixin FacetAliasBehavior
  */
 class ProductCollection extends FActiveRecord
 {
@@ -31,6 +33,7 @@ class ProductCollection extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'collection', 'useDefaultImage' => true, 'types' => ['pre', 'fit']),
+      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'variantAttribute' => 'id',]
     );
   }
 
@@ -60,10 +63,31 @@ class ProductCollection extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
+      $route = 'product/partition';
+      $actionParams = ['partition' => 'oboi'];
+
+      $filterParams = [
+          $this->category->getParameter() => $this->category->getFacetAlias(),
+          $this->getParameter() => $this->getFacetAlias(),
+      ];
+
+      $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);
+
+      $request = Yii::app()->request;
+      if ($request instanceof FilterHttpRequest)
+      {
+          /** @var FilterHttpRequest $request */
+          $url = $request->getFilterUrl($filterParams, $url);
+      }
+
+      return $url;
+
+    /*
     $route = 'product/collectionCategory';
     $data = ['collection' => $this->url, 'category' => $this->category->url];
 
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
+    */
   }
 
   public function isShowUrl()

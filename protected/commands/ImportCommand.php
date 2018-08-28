@@ -70,6 +70,10 @@ class ImportCommand extends AbstractImportCommand
         $this->importCollections();
         break;
 
+      case 'collectionimages':
+        $this->importCollectionImages();
+        break;
+
       case 'simple':
         $this->simpleImport();
         break;
@@ -92,7 +96,7 @@ class ImportCommand extends AbstractImportCommand
 
       default:
         echo 'Не правильный тип импорта '.$t.PHP_EOL;
-        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, orders, tags, commonassociation, params, collections'.PHP_EOL;
+        echo 'Допустимые значения: simple, association, productscsv, catalog, offerscsv, images, collectionimages, orders, tags, commonassociation, params, collections'.PHP_EOL;
     }
   }
 
@@ -173,7 +177,7 @@ class ImportCommand extends AbstractImportCommand
   /**
    * @throws Exception
    */
-  protected function importCollectionsImage()
+  protected function importCollectionImages()
   {
     $import = new \argilla\import\collectionImage\ImageImport();
     $import->run();

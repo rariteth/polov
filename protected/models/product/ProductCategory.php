@@ -39,7 +39,7 @@ class ProductCategory extends FActiveRecord
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'useDefaultImage' => true),
       'imagePopularBehavior' => ['class' => 'SingleImageBehavior', 'path' => 'product', 'imageNameProperty' => 'img_popular', 'imagePathProperty' => 'imagePopular'],
     );
   }

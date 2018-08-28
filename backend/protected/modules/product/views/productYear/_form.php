@@ -23,7 +23,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'seoHeader', ['label' => 'h1']); ?>
 
-  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?>
+  <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алиас фильтра']); ?>
 
   <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetPosition', ['label' => 'Позиция фильтра', 'class' => 'span2']); ?>
 

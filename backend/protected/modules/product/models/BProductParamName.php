@@ -200,7 +200,7 @@ class BProductParamName extends BActiveRecord
         ];
     }
 
-    $config['facetAlias'] = ['class' => 'span1', 'label' => 'Alias'];
+    $config['facetAlias'] = ['class' => 'span1', 'label' => 'Алиас фильтра'];
     $config['seoHeader'] = ['class' => 'span2', 'label' => 'H1'];
 
     if( $this->selection )

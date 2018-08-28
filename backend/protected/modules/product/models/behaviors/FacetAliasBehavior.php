@@ -12,21 +12,21 @@
  *  'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'parameter' => 'type_id', 'variantAttribute' => 'id'], для других классов
  *
  * Подключение в шаблоне form
- * <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?> с транслитом на javaScript
+ * <?php if( !$model->isNewRecord ) echo $form->urlRow($model, 'facetAlias', ['label' => 'Алиас фильтра']); ?> с транслитом на javaScript
  * или
- * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алис фильтра']); ?>
+ * <?php if( !$model->isNewRecord ) echo $form->textFieldRow($model, 'facetAlias', ['label' => 'Алиас фильтра']); ?>
  *
  * Подключение в grid
- * ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
+ * ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
  *
  * для relatedItems в BProductParamName или для $form->relatedItemsRow
- * 'facetAlias' => ['class' => 'span2', 'label' => 'Алис фильтра'],
+ * 'facetAlias' => ['class' => 'span2', 'label' => 'Алиас фильтра'],
  *
  *
  * view index для paramName
  *  [
  *   'name' => 'paramAlias',
- *   'header' => 'Алис фильтра',
+ *   'header' => 'Алиас фильтра',
  *   'htmlOptions' => ['class' => 'span2'],
  *   'class' => 'BConditionDataColumn',
  *   'filter' => false,
@@ -35,7 +35,7 @@
  *  ],
  *
  * view form для paramName
- * <?php if( !$model->isNewRecord && $model->selection ) echo $form->textFieldRow($model, 'paramAlias', ['label' => 'Алис фильтра']); ?>
+ * <?php if( !$model->isNewRecord && $model->selection ) echo $form->textFieldRow($model, 'paramAlias', ['label' => 'Алиас фильтра']); ?>
  */
 Yii::import('frontend.share.components.dao.DaoFacet');
 /**

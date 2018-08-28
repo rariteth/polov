@@ -61,6 +61,11 @@ class BProductCollection extends BProductStructure
     $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
     $criteria->compare('t.name', $this->name, true);
 
+    if ((int) $this->dump)
+        $criteria->compare('t.dump', $this->dump);
+    elseif ('0' === (string) $this->dump)
+        $criteria->addCondition('(t.dump = 0 OR t.dump IS NULL)');
+
     return $criteria;
   }
 

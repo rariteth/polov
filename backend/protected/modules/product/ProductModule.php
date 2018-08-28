@@ -33,7 +33,7 @@ class ProductModule extends BModule
   {
     return [
       'partition' => 'Основной раздел',
-      'category' => 'Станы',
+      'category' => 'Страны',
       'collection' => 'Производители',
       //'section' => 'Основной раздел',
       //'type' => 'Раздел',

@@ -16,7 +16,7 @@ $this->widget('BGridView', [
     ['name' => 'position', 'class' => 'OnFlyEditField', 'filter' => false],
     ['class' => 'BParentSelector'],
     ['name' => 'name'],
-    ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алис фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
+    ['name' => 'facetAlias', 'class' => 'OnFlyEditField', 'header' => 'Алиас фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     ['name' => 'facetPosition', 'class' => 'OnFlyEditField', 'header' => 'Позиция фильтра', 'htmlOptions' => ['class' => 'span2'], 'filter' => false],
     ['class' => 'JToggleColumn', 'name' => 'visible'],
     ['class' => 'BButtonColumn'],

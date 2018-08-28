@@ -127,12 +127,17 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getFacetAlias()
   {
-    if( $this->owner->isNewRecord )
-      return '';
+      if (is_null($this->facetAlias))
+      {
+          if ($this->owner->isNewRecord)
+            return '';
 
-    $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
+          $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
-    return Arr::get($variantData, 'alias');
+          $this->facetAlias = Arr::get($variantData, 'alias', '', true);
+      }
+
+      return $this->facetAlias;
   }
 
   protected function setFacetAlias($facetAlias)
@@ -142,12 +147,17 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getParamAlias()
   {
-    if( $this->owner->isNewRecord )
-      return '';
+      if (is_null($this->paramAlias))
+      {
+          if ($this->owner->isNewRecord)
+              return '';
 
-    $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
+          $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
 
-    return Arr::get($parameterData, 'alias');
+          $this->paramAlias = Arr::get($parameterData, 'alias', '', true);
+      }
+
+      return $this->paramAlias;
   }
 
   protected function setParamAlias($paramAlias)
@@ -157,12 +167,17 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getFacetPosition()
   {
-    if( $this->owner->isNewRecord )
-      return '0';
+      if (is_null($this->facetPosition))
+      {
+          if ($this->owner->isNewRecord)
+              return '0';
 
-    $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
+          $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
-    return Arr::get($variantData, 'position');
+          $this->facetPosition = Arr::get($variantData, 'position', 0, true);
+      }
+
+      return $this->facetPosition;
   }
 
   protected function setFacetPosition($facetPosition)

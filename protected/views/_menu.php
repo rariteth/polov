@@ -36,7 +36,7 @@
           <li class="dropdown--column dropdown--column_multicolumn">
             <span class="dropdown--caption">
               Популярные бренды
-              <a href="<?php echo $this->createUrl('product/categories') ?>" class="dropdown--more-link">Все бренды</a>
+              <a href="<?php echo $this->createUrl('product/collections') ?>" class="dropdown--more-link">Все бренды</a>
             </span>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu()) ?>
             <div class="dropdown--catalogue-link">

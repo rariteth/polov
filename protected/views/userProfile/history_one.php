@@ -57,10 +57,12 @@ foreach ($model->products as $orderProduct)
               <dt>Доп. инфо:</dt>
               <dd><?php echo $model->comment ?></dd>
             </dl>
+            <?php /*
             <dl class="item">
               <dt>GUID:</dt>
               <dd><?php echo $model->external_id ?></dd>
             </dl>
+            */ ?>
           </div>
         </div>
 

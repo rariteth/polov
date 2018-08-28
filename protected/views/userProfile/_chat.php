@@ -42,10 +42,25 @@
                     $showManager = ($managerLastGuid != $message->manager_guid);
                     $managerLastGuid = $message->manager_guid;
                     ?>
+                    <?php if ($showManager) {?>
+                      <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
+                      <div class="chat--respondent">
+                        <div class="chat--respondent-pic">
+                          <img src="<?php echo $message->manager_photo ?>" alt="" />
+                        </div>
+                        <?php
+                        echo implode(', ', [
+                          $message->manager_position,
+                            $message->manager_name,
+                            $message->manager_phone,
+                          ]);
+                        ?>
+                      </div>
+                    <?php } ?>
+
                     <article class="item item_answer <?php if (!$message->hasUserRead()) {?>notread<?php } ?>">
 
-                        <?php if ($showManager) {?>
-                            <?php /* надо сделать логику вывода этого блока, похожую на то, что было */ ?>
+                        <?php if (false && $showManager) {?>
                             <div class="item_answer--manager_block">
                                 <img src="<?php echo $message->manager_photo?>" />
                                 <div>Имя: <?php echo $message->manager_name ?></div>
@@ -73,7 +88,6 @@
             </div>
             <?php if (!empty($predefinedMessagesList)) {?>
                 <div class="form-field form-field_hint-padding">
-                    <div style="color: red;">Это чекбоксы!</div>
                     <select>
                         <option>Выберите готовый ответ</option>
                         <?php foreach ($predefinedMessagesList as $pdm) {?>
@@ -86,7 +100,6 @@
 
             <div class="form-field form-field_hint-padding">
                 <div>Сообщение менеджеру(ам) по заказу</div>
-                <div style="color: red;">Нужны данные о заказе из 1С</div>
                 <div><?php echo $model->main_manager['name']?> <?php echo $model->main_manager['phone']?></div>
 
                 <?php if (!empty($model->second_manager)) {?>
@@ -94,15 +107,16 @@
                 <?php } ?>
             </div>
 
+            <?php /*
             <div class="form-field form-field_hint-padding">
                 <div>Отправить также</div>
-                <div style="color: red;">Это чекбоксы!</div>
                 <select>
                     <?php foreach ($receiversList as $item) {?>
                         <option><?php echo $item ?></option>
                     <?php } ?>
                 </select>
             </div>
+            */?>
             <div class="form-field form-field_fileinput">
                 <label class="fileinput js-fileinput">
                     <input type="file" />

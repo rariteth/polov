@@ -232,8 +232,12 @@ class ProductController extends FController
       'Все коллекции обоев',
     ];
 
+    $partitionsCriteria = new CDbCriteria();
+    $partitionsCriteria->index = 'id';
+
     $data = array(
       'service' => CollectionsService::getInstance(),
+      'partitions' => ProductPartition::model()->findAll($partitionsCriteria),
     );
 
     $this->render('collections', $data);

@@ -58,9 +58,9 @@ class CollectionsService implements Iterator
   /**
    * Рассчитать кол-во активных артикулов в коллекциях
    *
-   * @return array
+   * @return array|int
    */
-  public function getProductsCount($collectionId = null)
+  public function getProductsCount($collectionId = null, $partitionId = null)
   {
     if (is_null($this->productsCount))
     {
@@ -74,26 +74,62 @@ class CollectionsService implements Iterator
         $this->productsCount = array();
 
         $sql = "
-      SELECT /*SQL_NO_CACHE*/ a.`collection_id`, COUNT(a.`product_id`) as 'count'
+      SELECT /*SQL_NO_CACHE*/ a.`partition_id`, a.`collection_id`, COUNT(a.`product_id`) as 'count'
       FROM " . ProductAssignment::table() . " a
         RIGHT JOIN " . Product::table() . " p ON p.id = a.product_id
       WHERE a.visible = 1 AND p.visible = 1 AND a.collection_id > 0
-      GROUP BY a.`collection_id`";
+      GROUP BY a.`partition_id`, a.`collection_id`";
 
         $reader = Yii::app()->db->createCommand($sql)->query();
         while ($row = $reader->read())
         {
-          $this->productsCount[$row['collection_id']] = (int) $row['count'];
+          $this->productsCount[$row['collection_id']][$row['partition_id']] = (int) $row['count'];
         }
 
         $this->setCache($cacheKey, $this->productsCount);
       }
     }
 
+    // Задана коллекция
     if (!is_null($collectionId))
-      return (isset($this->productsCount[$collectionId]) ? $this->productsCount[$collectionId] : 0);
+    {
+        if (!isset($this->productsCount[$collectionId]))
+            return 0;
 
-    return $this->productsCount;
+        // Задана коллекция, а операции с базовым разделом не требуются
+        if (false == $partitionId)
+            return $this->productsCount[$collectionId];
+
+        // Задана коллекция и задан базовый раздел
+        if (!is_null($partitionId))
+        {
+            if (isset($this->productsCount[$collectionId][$partitionId]))
+                return $this->productsCount[$collectionId][$partitionId];
+            else
+                return 0;
+        }
+
+        // Задана коллекция, но не задан базовый раздел
+        return array_sum($this->productsCount[$collectionId]);
+    }
+
+    // Коллекция не задана и операции с базовым разделом не требуются
+    if (false == $partitionId)
+    {
+        return $this->productsCount;
+    }
+
+    // Коллекция не задана, но задан базовый раздел
+    if (!is_null($partitionId))
+    {
+        $ret = array_filter(array_map(function ($collection) use ($partitionId)
+        {
+            return (int)Arr::getValue($collection, $partitionId, 0);
+        }, $this->productsCount));
+    }
+
+    // Коллекция не задана и не задан базовый раздел
+    return array_map('array_sum', $this->productsCount) ;
   }
 
   protected function initFilter()
@@ -351,17 +387,29 @@ class CollectionsService implements Iterator
         $this->initCollections();
         $this->initCountries();
 
+        $request = (Yii::app()->request instanceof FilterHttpRequest ? Yii::app()->request : null);
+
+        $categoryParameter = ProductCategory::model()->getParameter();
+        $collectionParameter = ProductCollection::model()->getParameter();
+
         $this->items = array();
         foreach ($this->categories as $key => $category)
         {
           $structure = $this->structure[$key];
           $country = $this->countries[$structure['country_id']];
 
-          $controller = Yii::app()->controller;
+          $route = 'product/partition';
+          $actionParams = ['partition' => 'oboi'];
+          $routeUrl = Yii::app()->createUrl($route, $actionParams);
+
+          $filterParams = [
+              $categoryParameter  => $category['alias'],
+          ];
 
           $ret = array(
             'name' => $category['name'],
-            'url' => $controller->createUrl('product/category', ['category' => $category['url']]),
+            //'url' => $controller->createUrl('product/category', ['category' => $category['url']]),
+            'url' => ($request ? $request->getFilterUrl($filterParams, $routeUrl) : ''),
             'country' => array(
               'name' => $country['name'],
             ),
@@ -370,18 +418,23 @@ class CollectionsService implements Iterator
 
           $collectionIds = array_intersect(array_keys($this->collections), $structure['items']);
           /**
-           * @var SingleImageBehavior $beh
+           * @var SingleImageBehavior $imageBehavior
            */
-          $beh = ProductCollection::model()->asa('imageBehavior');
+          $imageBehavior = ProductCollection::model()->asa('imageBehavior');
           foreach ($collectionIds as $id)
           {
-            $imageObject = new FSingleImage($this->collections[$id]['img'], $beh->path, $beh->types, $beh->defaultImage);
+            $imageObject = new FSingleImage($this->collections[$id]['img'], $imageBehavior->path, $imageBehavior->types, $imageBehavior->defaultImage);
+
+            $filterParams = [
+              $categoryParameter => $category['alias'],
+              $collectionParameter => $this->collections[$id]['alias'],
+            ];
 
             $ret['items'][$id] = array(
               'name' => $this->collections[$id]['name'],
-              'url' => $controller->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
+              //'url' => Yii::app()->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
+              'url' => ($request ? $request->getFilterUrl($filterParams, $routeUrl) : ''),
               'image' => $imageObject,
-              'count' => $this->getProductsCount($id),
             );
           }
 
@@ -539,15 +592,29 @@ class CollectionsService implements Iterator
       {
         sort($this->categoryIds, \SORT_NUMERIC);
 
+        $aliases = [];
+        $variantTable = DaoFacet::FACETED_VARIANT_TABLE;
+        $parameter = ProductCategory::model()->getParameter();
+        $sql = "SELECT `variant`, `alias` FROM {$variantTable}
+          WHERE `parameter` = '$parameter'
+            AND `variant` IN (" . implode(',', $this->categoryIds) . ")
+          LIMIT " . count($this->categoryIds);
+        $reader = Yii::app()->db->createCommand($sql)->query();
+        while ($row = $reader->read())
+        {
+            $aliases[$row['variant']] = $row['alias'];
+        }
+
         $defScope = ProductCategory::model()->defaultScope();
         $sql = "SELECT `id`, `name`, `url` 
           FROM " . ProductCategory::table() . " AS " . ProductCategory::model()->tableAlias . "
-          WHERE id IN (" . implode(',', $this->categoryIds) . ")
+          WHERE `id` IN (" . implode(',', $this->categoryIds) . ")
           " .  (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') .  "
           LIMIT " . count($this->categoryIds);
         $reader = Yii::app()->db->createCommand($sql)->query();
         while ($row = $reader->read())
         {
+          $row['alias'] = isset($aliases[$row['id']]) ? $aliases[$row['id']] : $row['id'];
           $this->categories[$row['id']] = $row;
         }
       }
@@ -566,6 +633,19 @@ class CollectionsService implements Iterator
       {
         sort($this->collectionIds, \SORT_NUMERIC);
 
+          $aliases = [];
+          $variantTable = DaoFacet::FACETED_VARIANT_TABLE;
+          $parameter = ProductCollection::model()->getParameter();
+          $sql = "SELECT `variant`, `alias` FROM {$variantTable}
+          WHERE `parameter` = '$parameter'
+            AND `variant` IN (" . implode(',', $this->categoryIds) . ")
+          LIMIT " . count($this->categoryIds);
+          $reader = Yii::app()->db->createCommand($sql)->query();
+          while ($row = $reader->read())
+          {
+              $aliases[$row['variant']] = $row['alias'];
+          }
+
         $defScope = ProductCollection::model()
           ->defaultScope();
         $imgBehParams = ProductCollection::model()
@@ -580,6 +660,7 @@ class CollectionsService implements Iterator
         while ($row = $reader->read())
         {
           $row['image'] = new FSingleImage($row['img'], $imgBehParams['path']);
+          $row['alias'] = isset($aliases[$row['id']]) ? $aliases[$row['id']] : $row['id'];
           $this->collections[$row['id']] = $row;
         }
       }

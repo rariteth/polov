@@ -166,7 +166,7 @@ class CollectionImageHandler implements IHandler
 
     foreach($bundle->getItems() as $item)
     {
-      $syncId = $this->validator->clear($item[0]);
+      $syncId = mb_strtolower($this->validator->clear($item[0]));
 
       if( !$collectionId = $this->getCollectionId($syncId) )
       {

@@ -15,7 +15,7 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
     <?php $method = ($selected ? 'renderRemoveButton' : 'render')?>
     <div class="item" <?php if($selected) {?>style="background-color: red"<?php } ?>>
         <?php ob_start() ?>
-            <img src="<?php echo $data->image ?>" alt="<?php echo CHtml::encode($data->name) ?>" />
+            <img src="<?php echo $data->image->pre ?>" alt="<?php echo CHtml::encode($data->name) ?>" />
         <?php $data->url->$method(ob_get_clean(), [], ['class' => 'item--image']) ?>
 
         <?php $data->url->$method($data->name, [], ['class' => 'item--name']) ?>

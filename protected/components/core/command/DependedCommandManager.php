@@ -12,15 +12,22 @@ class DependedCommandManager extends CommandManager
   protected function runCommands(&$commands)
   {
     array_map(function (ICommand $command){
-      $command->execute();
-      if( $command instanceof AbstractDependedCommand )
+      try
       {
-        if( $dependedCommands = $command->getDependedCommands() )
+        $command->execute();
+        if( $command instanceof AbstractDependedCommand )
         {
-          $commandManager = new DependedCommandManager();
-          $commandManager->setCommandList($command->getDependedCommands());
-          $commandManager->run();
+          if( $dependedCommands = $command->getDependedCommands() )
+          {
+            $commandManager = new DependedCommandManager();
+            $commandManager->setCommandList($command->getDependedCommands());
+            $commandManager->run();
+          }
         }
+      }
+      catch(\Exception $exception)
+      {
+
       }
     }, $commands);
   }

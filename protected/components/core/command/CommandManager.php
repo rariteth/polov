@@ -45,7 +45,14 @@ class CommandManager implements IInvoker
   protected function runCommands(&$commands)
   {
     array_map(function (ICommand $command){
-      $command->execute();
+      try
+      {
+        $command->execute();
+      }
+      catch(\Exception $exception)
+      {
+
+      }
     }, $commands);
   }
 }

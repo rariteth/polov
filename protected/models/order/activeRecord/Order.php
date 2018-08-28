@@ -10,6 +10,7 @@
  * Class Order
  * @method static Order model(string $className = __CLASS__)
  * @property integer $id
+ * @property string $external_id
  * @property integer $market_id
  * @property integer $user_id
  * @property string $name
@@ -32,6 +33,12 @@
  * @property OrderDelivery $delivery
  * @property OrderProduct[] $products
  * @property OrderStatus $status
+ *
+ * @property string $main_manager_guid
+ * @property string[] $main_manager
+ * @property string $second_manager_guid
+ * @property string[] $second_manager
+ *
  * @mixin PlatronPaymentBehavior
  */
 class Order extends FActiveRecord
@@ -45,6 +52,8 @@ class Order extends FActiveRecord
   public $agreementConfirmed;
 
   protected $fastOrderBasket;
+
+  protected $customFieldsDecoded;
 
   public function rules()
   {
@@ -107,5 +116,40 @@ class Order extends FActiveRecord
       return $this->fastOrderBasket;
 
     return Yii::app()->controller->basket;
+  }
+
+  public function getCustomField($field)
+  {
+      if (!is_array($this->customFieldsDecoded))
+      {
+          $this->customFieldsDecoded = empty($this->custom_fields) ? [] : json_decode($this->custom_fields);
+      }
+
+      if (isset($this->customFieldsDecoded[$field]))
+          return $this->customFieldsDecoded[$field];
+
+      if ('main_manager' == $field)
+        return ['name' => '', 'phone' => ''];
+
+      if ('second_manager' == $field)
+        return ['name' => '', 'phone' => ''];
+
+      return null;
+  }
+
+  public function __get($name)
+  {
+      try
+      {
+          return parent::__get($name);
+      }
+      catch (\Exception $e)
+      {
+          $ret = $this->getCustomField($name);
+          if (null !== $ret)
+              return $ret;
+
+          throw $e;
+      }
   }
 }

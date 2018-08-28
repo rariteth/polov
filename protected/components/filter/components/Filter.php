@@ -162,7 +162,7 @@ class Filter
     // Проверяем допустимость параметров для фильтра по ссылкам
     $this->checkStateParameters();
 
-    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, true), $this->elements()->getAll())));
+    $cacheId = sha1(serialize(array($this->state->toArray(), SqlHelper::getCacheKeyByCriteria($actionCriteria, false), $this->elements()->getAll())));
 
     if( $cachedData = Yii::app()->cache->get($cacheId) )
     {

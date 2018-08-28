@@ -5,6 +5,9 @@
  *
  * @var OrderHistory $model
  * @var integer $count
+ * @var \oboima\model\ChatMessage[] $chatMessages
+ * @var string[] $predefinedMessagesList
+ * @var string[] $receiversList
  */
 
 $variants = array();
@@ -54,6 +57,12 @@ foreach ($model->products as $orderProduct)
               <dt>Доп. инфо:</dt>
               <dd><?php echo $model->comment ?></dd>
             </dl>
+            <?php /*
+            <dl class="item">
+              <dt>GUID:</dt>
+              <dd><?php echo $model->external_id ?></dd>
+            </dl>
+            */ ?>
           </div>
         </div>
 
@@ -139,58 +148,7 @@ foreach ($model->products as $orderProduct)
       </div>
     </div>
 
-    <aside class="profile-page--aside profile-page--aside_chat chat">
-      <div class="chat--caption"><span>Чат с менеджером<i class="chat--counter">2</i></span></div>
-      <div class="chat--content">
-        <?php /*
-        <div class="chat--respondent">
-          <div class="chat--respondent-pic">
-            <img src="/f/images/chat-avatar.jpg" alt="" />
-          </div>
-          Директор, Сергей Грехов, доб. номер 222
-        </div>
-        */ ?>
-        <div class="chat--body js-chat-body">
-          <?php /*
-          <article class="item item_answer">Добрый день, сейчас выставлю счет<time class="item--time" datetime="11:15">11:15</time></article>
-          <article class="item item_user-message">Здравствуйте!
-            завтра всё оплачу<time class="item--time" datetime="11:15">11:15</time></article>
-          <article class="item item_answer">Спасибо!<time class="item--time" datetime="11:15">11:15</time></article>
-          */ ?>
-        </div>
-        <form class="form chat--answer js-chat-form" action="/" method="post">
-          <div class="form-field">
-            <textarea class="chat--input" placeholder="Введите ваш ответ" rows="2"></textarea>
-          </div>
-          <div class="form-field form-field_hint-padding">
-            <select>
-              <option>Выберите готовый ответ</option>
-              <option>Lorem ipsum dolor sit amet, consectetur adipisicing elit</option>
-              <option>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo</option>
-            </select>
-            <span class="chat--hint"></span>
-          </div>
-          <?php /*
-          <div class="form-field form-field_hint-padding">
-            <select>
-              <option>Отправить логисту</option>
-              <option>Отправить директору</option>
-            </select>
-          </div>
-          */ ?>
-          <div class="form-field form-field_fileinput">
-            <label class="fileinput js-fileinput">
-              <input type="file" />
-              Выберите файл
-            </label>
-            <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
-          </div>
-          <div class="form-submit">
-            <button class="submit-button" type="submit">Отправить</button>
-          </div>
-        </form>
-      </div>
-    </aside>
+    <?php if (!empty($model->external_id)) $this->renderPartial('_chat', $_data_) ?>
   </div>
 </div>
 

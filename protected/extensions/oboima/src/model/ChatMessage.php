@@ -1,0 +1,241 @@
+<?php
+/**
+ * @author Gennady Miroshnichenko <miroshnichenko@shogo.ru>
+ * @date 27.08.2018 11:21
+ * @project oboima-gm
+ */
+
+namespace oboima\model;
+
+/**
+ * Class ChatMessage
+ *
+ * @property string $guid - PrimaryKey!
+ * @property string $date
+ * @property string $order_guid
+ * @property string $customer_guid
+ * @property string $manager_guid
+ * @property string $detail
+ * @property string $status
+ * @property int $reciever
+ * @property int $read
+ * @property int $userread
+ * @property int $in1c
+ * @property int $type
+ * @property string $manager_photo
+ * @property string $manager_name
+ * @property string $manager_phone
+ * @property string $manager_position
+ * @property int $reload
+ * @property int $predeffined_message
+ *
+ * @method default():self
+ */
+class ChatMessage extends \FActiveRecord
+{
+    const SCENARIO_READONLY = 'readonly';
+
+    const SCENARIO_FROM_USER = 'from_user';
+
+    const SCENARIO_FROM_1C = 'from_1c';
+
+    const SCENARIO_BACKEND_FORM = 'backend';
+
+    const TYPE_FROM_USER = 0; // Сообщение создал пользователь сайта
+
+    const TYPE_FROM_1C = 1; // Сообщение пришло из 1С от менеджера
+
+    public static $dateFormatDefault = 'd.m.Y H:i';
+
+    public function tableName()
+    {
+        return 'jos_ishop_messages_1c';
+    }
+
+    public static function getTypesList()
+    {
+        return [
+            self::TYPE_FROM_USER => 'От пользователя',
+            self::TYPE_FROM_1C => 'От менеджера',
+        ];
+    }
+
+    public static function getPredefinedMessagesList()
+    {
+        return [
+            1 => 'Планирую оплатить',
+            3 => 'Оплачу при получении',
+            5 => 'Планирую посетить шоурум',
+            7 => 'Надо подумать, еще не решил/а',
+            9 => 'Выберу другие артикулы',
+        ];
+    }
+
+    public static function getReceiversList()
+    {
+        return [
+            3 => 'Отправить логисту',
+            5 => 'Отправить директору',
+        ];
+    }
+
+    /**
+     * @param string $className
+     * @return self
+     */
+    public static function model($className = __CLASS__)
+    {
+        $model = parent::model();
+        $model->scenario = static::SCENARIO_READONLY;
+
+        return $model;
+    }
+
+    /**
+     * @return self
+     */
+    public static function modelReadOnly()
+    {
+        return static::model();
+    }
+
+    /**
+     * @return self
+     */
+    public static function modelFromUser()
+    {
+        $model = static::model();
+        $model->scenario = static::SCENARIO_FROM_USER;
+
+        return $model;
+    }
+
+    /**
+     * @return self
+     */
+    public static function modelFrom1c()
+    {
+        $model = static::model();
+        $model->scenario = static::SCENARIO_FROM_1C;
+
+        return $model;
+    }
+
+    /**
+     * @return self
+     */
+    public static function modelBackend()
+    {
+        $model = static::model();
+        $model->scenario = static::SCENARIO_BACKEND_FORM;
+
+        return $model;
+    }
+
+    public function attributeLabels()
+    {
+        return array(
+            'guid' => 'GUID сообщения (Primary Key!)',
+            'date' => 'Дата',
+            'order_guid' => 'GUID заказа',
+            'customer_guid' => 'GUID контрагента',
+            'manager_guid' => 'GUID менеджера',
+            'detail' => 'Детальный текст',
+            'status' => 'Статус',
+            'reciever' => 'Получатель(?)',
+            'userread' => 'Прочитано пользователем (?)',
+            'read' => 'Прочитано менеджером (?)',
+            'in1c' => 'in1c (?)',
+            'type' => 'Тип (?)',
+            'manager_photo' => 'Фото менеджера',
+            'manager_name' => 'Имя менеджера',
+            'manager_phone' => 'Телефон менеджера',
+            'manager_position' => 'Должность менеджера',
+            'reload' => 'Обновить заказ при получении такого сообщения (?)',
+            'predeffined_message' => 'Предустановленное собщение',
+        );
+    }
+
+    public function rules()
+    {
+        switch ($this->scenario)
+        {
+            case self::SCENARIO_FROM_USER:
+                return [
+                    [['date', 'order_guid', 'customer_guid', 'detail', 'status', 'type', 'predeffined_message'], 'safe'],
+                ];
+
+            case self::SCENARIO_FROM_1C:
+            case self::SCENARIO_BACKEND_FORM:
+                return [
+                    [$this->attributeNames(), 'safe'],
+                ];
+        }
+
+        // SCENARIO_READONLY
+        return [];
+    }
+
+    public function relations()
+    {
+        return [
+            'order' => [self::HAS_ONE, \OrderHistory::class, ['external_id' => 'order_guid'], 'alias' => 'order'],
+        ];
+    }
+
+    public function scopes()
+    {
+        return [];
+    }
+
+    public function defaultScope()
+    {
+        return [
+            'order' => "UNIX_TIMESTAMP(date) ASC",
+        ];
+    }
+
+    /**
+     * @param $orderId
+     * @return self
+     */
+    public function whereOrderId($orderId)
+    {
+        $this->getDbCriteria()->mergeWith([
+            'condition' => [
+                'order.id' => $orderId,
+            ],
+            'with' => [
+                'order' => [
+                    'select' => false,
+                ],
+            ],
+        ]);
+
+        return $this;
+    }
+
+    public function hasUserRead()
+    {
+        return ($this->userread > 0);
+    }
+
+    public function isUserMessage()
+    {
+        return (self::TYPE_FROM_USER == $this->type);
+    }
+
+    public function isManagerMessage()
+    {
+        return (self::TYPE_FROM_1C == $this->type);
+    }
+
+    public function formatDate($format = false)
+    {
+        if (empty($format))
+            $format = self::$dateFormatDefault;
+
+        $date = new \DateTime($this->date);
+        return $date->format($format);
+    }
+}

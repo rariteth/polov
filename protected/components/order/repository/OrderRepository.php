@@ -242,7 +242,7 @@ class OrderRepository implements IOrderRepository
 
   private function getOrderByAttributes($attributes)
   {
-    if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, true) )
+    if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, false) )
       return null;
 
     $order = new Order();

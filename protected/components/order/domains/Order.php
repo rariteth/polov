@@ -34,12 +34,12 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
 
   public function calcSum()
   {
-    $sum = array_reduce($this->getProducts(), function ($sum, $product)
-    {
+    $sum = array_reduce($this->getProducts(), function ($sum, $product) {
       $sum += ($product->getPrice() - $product->getDiscount()) * $product->getCount();
 
       return $sum;
     }, 0);
+
     $this->setSum($sum);
   }
 

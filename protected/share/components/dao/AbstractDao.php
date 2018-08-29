@@ -15,7 +15,7 @@ class AbstractDao
    */
   protected $builder;
 
-  private $cache;
+  protected $cache;
 
   public function __construct()
   {

@@ -101,15 +101,20 @@ class ImportOrder extends AbstractImportXml
         $product->setGuid($reader->getAttribute('sku'));
 
         $quantity = preg_replace('/[^0-9]/', '', $reader->getAttribute('quantity'));
+        $sumWithDiscount = (float) $reader->getAttribute('summ_with_discount');
+        $sumWithoutDiscount = (float) $reader->getAttribute('summ_without_discount');
+        $priceWithoutDiscount = (float) $reader->getAttribute('price');
+
+        $priceDiscount = 0;
+        if( $sumWithoutDiscount > $sumWithDiscount )
+        {
+          $priceDiscount = ($sumWithoutDiscount - $sumWithDiscount) / $quantity;
+        }
 
         $product->setCount($quantity);
-        $priceWithoutDiscount = (float) $reader->getAttribute('price');
-        $sumDiscount = $product->getSum() - ($priceWithoutDiscount * $product->getCount());
-
-        $product->setPrice($reader->getAttribute('price') - $sumDiscount);
-        $product->setSum($reader->getAttribute('summ_with_discount'));
-
-        $product->setDiscount($sumDiscount);
+        $product->setSum($sumWithDiscount);
+        $product->setPrice($priceWithoutDiscount - $priceDiscount);
+        $product->setDiscount($priceDiscount);
 
         $itemComment = new ProductItem();
         $itemComment->setType('customParameter');
@@ -143,8 +148,10 @@ class ImportOrder extends AbstractImportXml
         $product->items()->addItem($itemVariants);
 
         $order->addProduct($product);
+        $reader->nextAndFixPath();
       }),
     ]);
+
     $this->fillProductHistory($order);
 
     return $order;

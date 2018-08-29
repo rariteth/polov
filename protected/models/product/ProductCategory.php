@@ -110,7 +110,7 @@ class ProductCategory extends FActiveRecord
           if ((int) $partitionId <= 0)
               $partitionId = ProductPartition::OBOI_ID;
 
-          $actionParams = ['partition' => $partitionId->url];
+          $actionParams = ['partition' => ProductPartition::findUrlById($partitionId)];
       }
 
       $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);

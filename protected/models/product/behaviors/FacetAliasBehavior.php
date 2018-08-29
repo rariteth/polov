@@ -35,7 +35,7 @@ class FacetAliasBehavior extends SActiveRecordBehavior
 
             $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
-            $this->facetAlias = Arr::get($variantData, 'alias', '', true);
+            $this->facetAlias = Arr::get($variantData, 'alias', $this->owner->id, true);
         }
 
         return $this->facetAlias;

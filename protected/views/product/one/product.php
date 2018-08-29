@@ -7,6 +7,7 @@
  * @var FActiveDataProvider $visitedDataProvider
  * @var array $_data_
  * @var argilla\ext\onTime\DeliveryInformation $deliveryInformation
+ * @var StatisticService $statistic
  */
 ?>
 
@@ -178,7 +179,7 @@
             <div class="product-card--producer">
               <div class="product-card--producer-caption">Фабрика</div>
               <div class="product-card--producer-logo">
-                <a href="<?php echo $model->category->getUrl();?>">
+                <a href="<?php echo $model->category->getUrl(false, $model->partition);?>">
                   <?php if( $image = $model->category->image ) {?>
                     <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->category->name);?>" />
                   <?php }?>
@@ -191,16 +192,16 @@
             <div class="product-card--collection">
               <div class="product-card--collection-caption">Коллекция</div>
               <div class="product-card--collection-image">
-                <a href="<?php echo $model->collection->getUrl();?>">
+                <a href="<?php echo $model->collection->getUrl(false, $model->partition);?>">
                   <?php if( $image = $model->collection->image ) {?>
                     <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->collection->name);?>" />
                   <?php }?>
                 </a>
               </div>
               <div class="product-card--collection-name">
-                <a href="<?php echo $model->collection->getUrl();?>"><?php echo $model->collection->name;?></a>
+                <a href="<?php echo $model->collection->getUrl(false, $model->partition);?>"><?php echo $model->collection->name;?></a>
               </div>
-              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', CollectionsService::getInstance()->getProductsCount($model->collection->id)) ?></div>
+              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', $statistic->getCollectionProductsCount($model->collection->id)) ?></div>
             </div>
           <?php }?>
         </div>

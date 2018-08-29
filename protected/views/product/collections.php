@@ -2,8 +2,9 @@
 /**
  * @var FController $this
  * @var array $_data_
+ * @var int $partitionId
  * @var CollectionsService $service
- * @var ProductPartition[] $partitions
+ * @var StatisticService $statistic
  */
 ?>
 
@@ -69,9 +70,8 @@
                   <img src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
-                <?php foreach ($service->getProductsCount($collectionId, false) as $partitionId => $value) { ?>
-                  <div class="item--amount" <?php if ($partitionId != 1){?>style="color:red;"<?php }?> ><?php echo $partitions[$partitionId]->name ?>: <?php echo $value ?> <?php echo Yii::t('app', 'артикул|артикула|артикулов', $value) ?></div>
-                <?php } ?>
+                <?php $amount = $statistic->getCollectionProductsCount($collectionId, $partitionId) ?>
+                <div class="item--amount" <?php if ($partitionId != 1){?>style="color:red;"<?php }?> ><?php echo $amount ?> <?php echo Yii::t('app', 'артикул|артикула|артикулов', $amount) ?></div>
               </div>
             <?php } ?>
           </div>

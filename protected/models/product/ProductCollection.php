@@ -58,20 +58,35 @@ class ProductCollection extends FActiveRecord
 
   /**
    * @param bool $absolute
+   * @param int|ProductPartition $partitionId
    *
    * @return string
    */
-  public function getUrl($absolute = false)
+  public function getUrl($absolute = false, $partitionId = 'auto')
   {
       $route = 'product/partition';
-      $actionParams = ['partition' => 'oboi'];
+
+      if ($partitionId instanceof ProductPartition)
+      {
+          $actionParams = ['partition' => $partitionId->url];
+      }
+      else
+      {
+          if ('auto' === $partitionId)
+              $partitionId = (int)StatisticService::getInstance()->getCollectionMainPartition($this->id);
+
+          if ((int)$partitionId <= 0)
+              $partitionId = ProductPartition::OBOI_ID;
+
+          $actionParams = ['partition' => ProductPartition::findUrlById($partitionId)];
+      }
+
+      $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);
 
       $filterParams = [
           $this->category->getParameter() => $this->category->getFacetAlias(),
           $this->getParameter() => $this->getFacetAlias(),
       ];
-
-      $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);
 
       $request = Yii::app()->request;
       if ($request instanceof FilterHttpRequest)

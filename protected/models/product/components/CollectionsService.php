@@ -1,15 +1,15 @@
 <?php
+Yii::import('frontend.models.product.components.AbstractCachedService');
 
 /**
  * Class CollectionsService
  *
  * Максимально "жадный" загрузчик данных о всех коллекциях без ORM
  */
-class CollectionsService implements Iterator
+class CollectionsService extends AbstractCachedService implements Iterator
 {
   static protected $instance;
 
-  protected $productsCount;
   protected $filter;
 
   // Генератор
@@ -26,110 +26,19 @@ class CollectionsService implements Iterator
   protected $keys;
   protected $position;
 
-  // Кэширование
-  private $cachePrefix = 'CollectionsService';
-  private $cacheExpire = 950;
-
   // Слежение за собой
   public $timeStart = 0;
   public $timeEnd = 0;
   public $isFromCache = false;
-
-  /**
-   * @return CollectionsService
-   */
-  public static function getInstance()
-  {
-    if (!(self::$instance instanceof self))
-    {
-      self::$instance = new self();
-    }
-    return self::$instance;
-  }
 
   protected function __construct()
   {
     // не публичный конструктор
     // использовать строго CollectionsService::getInstance()
 
+    parent::__construct();
+
     $this->initFilter();
-  }
-
-  /**
-   * Рассчитать кол-во активных артикулов в коллекциях
-   *
-   * @return array|int
-   */
-  public function getProductsCount($collectionId = null, $partitionId = null)
-  {
-    if (is_null($this->productsCount))
-    {
-      $cacheKey = $this->getKey(__METHOD__);
-      if ($this->cacheExists($cacheKey))
-      {
-        $this->productsCount = $this->getCache($cacheKey);
-      }
-      else
-      {
-        $this->productsCount = array();
-
-        $sql = "
-      SELECT /*SQL_NO_CACHE*/ a.`partition_id`, a.`collection_id`, COUNT(a.`product_id`) as 'count'
-      FROM " . ProductAssignment::table() . " a
-        RIGHT JOIN " . Product::table() . " p ON p.id = a.product_id
-      WHERE a.visible = 1 AND p.visible = 1 AND a.collection_id > 0
-      GROUP BY a.`partition_id`, a.`collection_id`";
-
-        $reader = Yii::app()->db->createCommand($sql)->query();
-        while ($row = $reader->read())
-        {
-          $this->productsCount[$row['collection_id']][$row['partition_id']] = (int) $row['count'];
-        }
-
-        $this->setCache($cacheKey, $this->productsCount);
-      }
-    }
-
-    // Задана коллекция
-    if (!is_null($collectionId))
-    {
-        if (!isset($this->productsCount[$collectionId]))
-            return 0;
-
-        // Задана коллекция, а операции с базовым разделом не требуются
-        if (false == $partitionId)
-            return $this->productsCount[$collectionId];
-
-        // Задана коллекция и задан базовый раздел
-        if (!is_null($partitionId))
-        {
-            if (isset($this->productsCount[$collectionId][$partitionId]))
-                return $this->productsCount[$collectionId][$partitionId];
-            else
-                return 0;
-        }
-
-        // Задана коллекция, но не задан базовый раздел
-        return array_sum($this->productsCount[$collectionId]);
-    }
-
-    // Коллекция не задана и операции с базовым разделом не требуются
-    if (false == $partitionId)
-    {
-        return $this->productsCount;
-    }
-
-    // Коллекция не задана, но задан базовый раздел
-    if (!is_null($partitionId))
-    {
-        $ret = array_filter(array_map(function ($collection) use ($partitionId)
-        {
-            return (int)Arr::getValue($collection, $partitionId, 0);
-        }, $this->productsCount));
-    }
-
-    // Коллекция не задана и не задан базовый раздел
-    return array_map('array_sum', $this->productsCount) ;
   }
 
   protected function initFilter()
@@ -738,46 +647,4 @@ class CollectionsService implements Iterator
   {
     $this->position = 0;
   }
-
-  /**
-   * Генерирует ключ для кэширования
-   *
-   * @param string $method
-   * @param array $args = []
-   * @return string
-   */
-  protected function getKey($method, $args = [])
-  {
-    return $method.crc32(serialize($args));
-  }
-
-  /**
-   * @param string $key
-   *
-   * @return bool
-   */
-  protected function cacheExists($key)
-  {
-    return Yii::app()->cache->offsetExists($this->cachePrefix.$key);
-  }
-
-  /**
-   * @param $key
-   *
-   * @return mixed
-   */
-  protected function getCache($key)
-  {
-    return Yii::app()->cache->offsetGet($this->cachePrefix.$key);
-  }
-
-  /**
-   * @param string $key
-   * @param mixed $data
-   */
-  protected function setCache($key, $data)
-  {
-    Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
-  }
-
 }

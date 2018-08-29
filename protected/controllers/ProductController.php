@@ -8,6 +8,7 @@
  */
 Yii::import('frontend.models.product.components.HeaderManager');
 Yii::import('frontend.models.product.components.CollectionsService');
+Yii::import('frontend.models.product.components.StatisticService');
 /**
  * Class ProductController
  *
@@ -237,6 +238,7 @@ class ProductController extends FController
 
     $data = array(
       'service' => CollectionsService::getInstance(),
+      'statistic' => StatisticService::getInstance(),
       'partitions' => ProductPartition::model()->findAll($partitionsCriteria),
     );
 

@@ -1,0 +1,74 @@
+<?php
+/**
+ * @author Gennady Miroshnichenko <miroshnichenko@shogo.ru>
+ * @date 29.08.2018 7:29
+ * @project oboima-gm
+ */
+
+abstract class AbstractCachedService
+{
+    // Кэширование
+    protected $cachePrefix = 'AbstractCachedService';
+    protected $cacheExpire = 950;
+
+    protected static $instances = [];
+
+    /**
+     * @return CollectionsService
+     */
+    public static function getInstance()
+    {
+        if (!isset(self::$instances[static::class]))
+        {
+            self::$instances[static::class] = new static;
+        }
+
+        return self::$instances[static::class];
+    }
+
+    protected function __construct()
+    {
+        $this->cachePrefix = static::class;
+    }
+
+    /**
+     * Генерирует ключ для кэширования
+     *
+     * @param string $method
+     * @param array $args = []
+     * @return string
+     */
+    protected function getKey($method, $args = [])
+    {
+        return $method.crc32(serialize($args));
+    }
+
+    /**
+     * @param string $key
+     *
+     * @return bool
+     */
+    protected function cacheExists($key)
+    {
+        return Yii::app()->cache->offsetExists($this->cachePrefix.$key);
+    }
+
+    /**
+     * @param $key
+     *
+     * @return mixed
+     */
+    protected function getCache($key)
+    {
+        return Yii::app()->cache->offsetGet($this->cachePrefix.$key);
+    }
+
+    /**
+     * @param string $key
+     * @param mixed $data
+     */
+    protected function setCache($key, $data)
+    {
+        Yii::app()->cache->set($this->cachePrefix.$key, $data, $this->cacheExpire, Utils::getDependency());
+    }
+}

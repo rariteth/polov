@@ -1,4 +1,6 @@
 <?php
+Yii::import('frontend.models.product.components.StatisticService');
+
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -103,12 +105,12 @@ class ProductCategory extends FActiveRecord
       else
       {
           if ('auto' === $partitionId)
-              $partitionId = (int) StatisticService::getInstance()->getCollectionMainPartition($this->id);
+              $partitionId = (int) StatisticService::getInstance()->getCategoryMainPartition($this->id);
 
           if ((int) $partitionId <= 0)
               $partitionId = ProductPartition::OBOI_ID;
 
-          $actionParams = ['partition' => $partitionId->url];
+          $actionParams = ['partition' => ProductPartition::findUrlById($partitionId)];
       }
 
       $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);

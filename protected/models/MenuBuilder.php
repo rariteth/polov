@@ -322,7 +322,7 @@ class MenuBuilder extends BaseMenuBuilder
       $menu[$item->id] = [
         'label' => $item->name,
         'position' => $item->position,
-        'url' => array('product/category', 'category' => $item->url),
+        'url' => $item->getUrl(),
       ];
     }
 

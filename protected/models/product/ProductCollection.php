@@ -1,4 +1,7 @@
 <?php
+Yii::import('frontend.models.product.components.StatisticService');
+Yii::import('frontend.models.product.components.CollectionService');
+
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/

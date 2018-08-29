@@ -47,8 +47,28 @@ class ProductModule extends BModule
         'origin' => array(4500, 4500),
         'big' => array(505, 1024),
         'pre' => array(294, 640),
-      )
+      ),
+      'productCollection' => [
+        'origin' => [4500, 4500],
+        'pre' => [292, 277]
+      ]
     );
+  }
+
+  public function getUploadPath()
+  {
+    if( Yii::app()->controller->id == 'productCollection' )
+      return Yii::app()->getFrontendRoot().$this->defaultUploadDir.'collection/';
+
+    return parent::getUploadPath();
+  }
+
+  public function getUploadUrl()
+  {
+    if( Yii::app()->controller->id == 'productCollection' )
+      return Yii::app()->getFrontendUrl().$this->defaultUploadDir.'collection/';
+
+    return parent::getUploadUrl();
   }
 
   /**

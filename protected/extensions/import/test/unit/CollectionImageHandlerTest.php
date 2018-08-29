@@ -27,14 +27,14 @@ class CollectionImageHandlerTest extends TestCase
     $this->dao = new DaoAssignment();
     $this->dao->insertStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, [
       'id' => 1,
-      'sync_id' => 'Бельгия/ARTE/Bohemian',
+      'sync_id' => 'бельгия/arte/bohemian',
       'name' => 'test',
       'visible' => 1
     ]);
 
     $this->dao->insertStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, [
       'id' => 2,
-      'sync_id' => 'США/Atlas Wallcoverings',
+      'sync_id' => 'сша/atlas wallcoverings',
       'name' => 'test2',
       'img' => 'test2.jpg',
       'visible' => 1
@@ -54,7 +54,7 @@ class CollectionImageHandlerTest extends TestCase
     $this->assertFileNotExists($this->tempDir.'/test1.jpg');
     $this->assertFileNotExists($this->tempDir.'/pre_test1.jpg');
     $this->assertFileNotExists($this->tempDir.'/fit_test1.jpg');
-    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'Бельгия/ARTE/Bohemian']);
+    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'бельгия/arte/bohemian']);
     $this->assertNotEmpty($collection);
     $this->assertEmpty($collection['img']);
 
@@ -72,7 +72,7 @@ class CollectionImageHandlerTest extends TestCase
     $this->assertFileExists($this->tempDir.'/test1.jpg');
     $this->assertFileExists($this->tempDir.'/pre_test1.jpg');
     $this->assertFileExists($this->tempDir.'/fit_test1.jpg');
-    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'Бельгия/ARTE/Bohemian']);
+    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'бельгия/arte/bohemian']);
     $this->assertEquals($collection['img'], 'test1.jpg');
   }
 
@@ -91,7 +91,7 @@ class CollectionImageHandlerTest extends TestCase
     $this->assertFileNotExists($this->tempDir.'/test2_1.jpg');
     $this->assertFileNotExists($this->tempDir.'/pre_test2_1.jpg');
     $this->assertFileNotExists($this->tempDir.'/fit_test2_1.jpg');
-    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'США/Atlas Wallcoverings']);
+    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'сша/atlas wallcoverings']);
     $this->assertEquals($collection['name'], 'test2');
     $this->assertEquals($collection['img'], 'test2.jpg');
 
@@ -112,7 +112,7 @@ class CollectionImageHandlerTest extends TestCase
     $this->assertFileNotExists($this->tempDir.'/test2.jpg');
     $this->assertFileNotExists($this->tempDir.'/pre_test2.jpg');
     $this->assertFileNotExists($this->tempDir.'/fit_test2.jpg');
-    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'США/Atlas Wallcoverings']);
+    $collection = $this->dao->getStructureElement(DaoAssignment::PRODUCT_COLLECTION_TABLE, ['sync_id' => 'сша/atlas wallcoverings']);
     $this->assertEquals($collection['name'], 'test2');
     $this->assertEquals($collection['img'], 'test2_1.jpg');
   }

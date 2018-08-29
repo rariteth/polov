@@ -1,4 +1,6 @@
 <?php
+Yii::import('frontend.models.product.components.StatisticService');
+
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/

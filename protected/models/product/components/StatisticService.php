@@ -3,10 +3,11 @@ Yii::import('frontend.models.product.components.AbstractCachedService');
 
 /**
  * @author Gennady Miroshnichenko <miroshnichenko@shogo.ru>
- * @date 29.08.2018 7:19
+ * @date 29.08.2018 8:19
  * @project oboima-gm
+ *
+ * @method static StatisticService getInstance()
  */
-
 class StatisticService extends AbstractCachedService
 {
     protected $productsCount;

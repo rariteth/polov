@@ -115,8 +115,8 @@ return array(
   // products
   //'productFastOrder' => array('product/fastOrder', 'pattern' => 'fastorder/<id:\d+>'),
   //'productAddThroughPopup' => array('product/addThroughPopup', 'pattern' => 'product_offer'),
-  'productCategories' => array('product/categories', 'pattern' => 'brands'),
-  'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  //'productCategories' => array('product/categories', 'pattern' => 'brands'),
+  //'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productAction' => array('product/action', 'pattern' => 'catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
@@ -134,8 +134,8 @@ return array(
   //'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:[\w\-]+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   //'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
   'productCollections' => array('product/collections', 'pattern' => 'collections/'),
-  'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
-  'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
+  //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
+  //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 
   'exportOrders' => ['exportOrder/index', 'pattern' => 'orders_export'],
 

@@ -10,20 +10,24 @@ abstract class AbstractCachedService
     // Кэширование
     protected $cachePrefix = 'AbstractCachedService';
     protected $cacheExpire = 950;
+    protected $instanceKey;
 
     protected static $instances = [];
 
     /**
-     * @return CollectionsService
+     * @return static
      */
-    public static function getInstance()
+    public static function getInstance(...$params)
     {
-        if (!isset(self::$instances[static::class]))
+        $key = static::class . (empty($params) ? '' : crc32(serialize($params)));
+
+        if (!isset(self::$instances[$key]))
         {
-            self::$instances[static::class] = new static;
+            self::$instances[$key] = new static(...$params);
+            self::$instances[$key]->instanceKey = $key;
         }
 
-        return self::$instances[static::class];
+        return self::$instances[$key];
     }
 
     protected function __construct()
@@ -40,7 +44,7 @@ abstract class AbstractCachedService
      */
     protected function getKey($method, $args = [])
     {
-        return $method.crc32(serialize($args));
+        return $this->instanceKey.$method.(empty($args) ? '' : crc32(serialize($args)));
     }
 
     /**

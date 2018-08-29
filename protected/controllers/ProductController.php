@@ -224,7 +224,10 @@ class ProductController extends FController
 
   public function actionCollections()
   {
-    if (!CollectionsService::getInstance()->checkFilter())
+    $partitionId = ProductPartition::OBOI_ID;
+
+    $service = CollectionsService::getInstance($partitionId);
+    if (!$service->checkFilter())
     {
       throw new CHttpException(404, 'Страница не найдена');
     }
@@ -233,13 +236,13 @@ class ProductController extends FController
       'Все коллекции обоев',
     ];
 
-    $partitionsCriteria = new CDbCriteria();
-    $partitionsCriteria->index = 'id';
+    //$partitionsCriteria = new CDbCriteria();
+    //$partitionsCriteria->index = 'id';
 
     $data = array(
-      'service' => CollectionsService::getInstance(),
+      'service' => $service,
       'statistic' => StatisticService::getInstance(),
-      'partitions' => ProductPartition::model()->findAll($partitionsCriteria),
+      'partitionId' => $partitionId,
     );
 
     $this->render('collections', $data);
@@ -270,11 +273,11 @@ class ProductController extends FController
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
       $productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
-      $productModel->category->name => ['product/category', 'category' => $productModel->category->url],
+      $productModel->category->name => $productModel->category->getUrl(false, $productModel->partition),
     ];
 
     if( $productModel->collection && $productModel->collection->isShowUrl() )
-      $this->breadcrumbs[$productModel->collection->name] = ['product/collectionCategory', 'category' => $productModel->category->url, 'collection' => $productModel->collection->url];
+      $this->breadcrumbs[$productModel->collection->name] = $productModel->collection->getUrl(false, $productModel->partition);
 
     $this->breadcrumbs[] = $productModel->getHeader();
 
@@ -286,6 +289,7 @@ class ProductController extends FController
       'similarDataProvider' => $productModel->getSimilarProducts(30),
       //'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'visitedDataProvider' => new FArrayDataProvider([]),
+      'statistic' => StatisticService::getInstance(),
     );
 
     $this->buyCheaperRequestForm->elements->add('articul', [

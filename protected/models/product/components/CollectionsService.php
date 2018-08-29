@@ -5,11 +5,11 @@ Yii::import('frontend.models.product.components.AbstractCachedService');
  * Class CollectionsService
  *
  * Максимально "жадный" загрузчик данных о всех коллекциях без ORM
+ *
+ * @method static CollectionsService getInstance($partitionId = null)
  */
 class CollectionsService extends AbstractCachedService implements Iterator
 {
-  static protected $instance;
-
   protected $filter;
 
   // Генератор
@@ -20,6 +20,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
   protected $categories;
   protected $collections;
   protected $countries;
+  protected $selectedPartition;
 
   // Итератор
   protected $items;
@@ -31,12 +32,14 @@ class CollectionsService extends AbstractCachedService implements Iterator
   public $timeEnd = 0;
   public $isFromCache = false;
 
-  protected function __construct()
+  protected function __construct($partitionId = null)
   {
     // не публичный конструктор
     // использовать строго CollectionsService::getInstance()
 
     parent::__construct();
+
+    $this->selectedPartition = $partitionId;
 
     $this->initFilter();
   }
@@ -317,7 +320,6 @@ class CollectionsService extends AbstractCachedService implements Iterator
 
           $ret = array(
             'name' => $category['name'],
-            //'url' => $controller->createUrl('product/category', ['category' => $category['url']]),
             'url' => ($request ? $request->getFilterUrl($filterParams, $routeUrl) : ''),
             'country' => array(
               'name' => $country['name'],
@@ -341,7 +343,6 @@ class CollectionsService extends AbstractCachedService implements Iterator
 
             $ret['items'][$id] = array(
               'name' => $this->collections[$id]['name'],
-              //'url' => Yii::app()->createUrl('product/collectionCategory', ['category' => $category['url'], 'collection' => $this->collections[$id]['url']]),
               'url' => ($request ? $request->getFilterUrl($filterParams, $routeUrl) : ''),
               'image' => $imageObject,
             );
@@ -388,6 +389,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
         AND country.`visible` = 1
         " . ('stock' == $dump ? "AND collection.`dump` = 1" : '') . "
         " . (!empty($country) ? "AND country.`url` = :country " : '') . "
+        " . ($this->selectedPartition > 0 ? "AND a.`partition_id` = '{$this->selectedPartition}'" : '') . "
       ";
       $reader = Yii::app()->db->createCommand($sql)->query([':country' => $country]);
       while ($row = $reader->read())

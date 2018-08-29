@@ -105,7 +105,7 @@ class ProductCategory extends FActiveRecord
       else
       {
           if ('auto' === $partitionId)
-              $partitionId = (int) StatisticService::getInstance()->getCollectionMainPartition($this->id);
+              $partitionId = (int) StatisticService::getInstance()->getCategoryMainPartition($this->id);
 
           if ((int) $partitionId <= 0)
               $partitionId = ProductPartition::OBOI_ID;

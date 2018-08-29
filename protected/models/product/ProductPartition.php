@@ -52,6 +52,14 @@ class ProductPartition extends FActiveRecord
     return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
   }
 
+    /**
+     * Ищет Url раздела по id
+     * Нужно для построителей url'ов разелов, коллекций и т.д. через urlFilter, которые идут на rout раздела
+     * Быстрый запрос с кешированием в пределах хита
+     *
+     * @param $id
+     * @return string
+     */
   public static function findUrlById($id)
   {
       $id = (int) $id;

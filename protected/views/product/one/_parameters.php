@@ -2,6 +2,7 @@
 /**
  * @var Product $model
  * @var ProductParameterName[] $parameters
+ * @var array $parametersNeedLink
  */
  ?>
 <?php if( $parameters ) { ?>

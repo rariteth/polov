@@ -18,7 +18,6 @@ class IndexController extends FController
 
     $popularCriteria = new CDbCriteria();
     $popularCriteria->compare('t.main', 1);
-    $popularCriteria->compare('partiton_id', 1);
     $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
 
     $this->render('index', array(

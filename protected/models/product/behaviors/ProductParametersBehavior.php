@@ -135,17 +135,38 @@ class ProductParametersBehavior extends CModelBehavior
    */
   public function getParametersCard()
   {
+    /** @var ProductParameterName[] $productParameters */
     $productParameters = $this->getParametersByAttributes(array('product' => 1), false, true, []);
 
+    $partition = $this->owner->partition;
+    $category = $this->owner->category;
+    $collection = $this->owner->collection;
+
     $parameters = [];
-    if( !empty($this->owner->articul) )
+    if (!empty($this->owner->articul))
       $parameters[] = $this->createFakeParameter('Артикул', $this->owner->articul);
 
-    if( !empty($this->owner->collection) )
-      $parameters[] = $this->createFakeParameter('Коллекция', $this->owner->collection->name, 'url');
+    if ($collection)
+    {
+        $fake = $this->createFakeParameter('Коллекция', $collection->name, 'collection_id');
+        if ($partition)
+        {
+            $url = $collection->getUrl(false, $partition);
+            $fake->value = CHtml::link($collection->name, $url, []);
+        }
+        $parameters[] = $fake;
+    }
 
-    if( !empty($this->owner->category) )
-      $parameters[] = $this->createFakeParameter('Бренд', $this->owner->category->name, 'url');
+    if ($category)
+    {
+        $fake = $this->createFakeParameter('Бренд', $category->name, 'category_id');
+        if ($partition)
+        {
+            $url = $category->getUrl(false, $partition);
+            $fake->value = CHtml::link($category->name, $url, []);
+        }
+        $parameters[] = $fake;
+    }
 
     if( $length = $this->owner->size()->getLengthText() )
       $parameters[] = $this->createFakeParameter('Длинна', $length);
@@ -156,8 +177,52 @@ class ProductParametersBehavior extends CModelBehavior
     if( $rapport = $this->owner->size()->getRapportText() )
       $parameters[] = $this->createFakeParameter('Раппорт', $rapport);
 
-    $parameters = array_merge($parameters, $productParameters);
+    $daoFacet = new DaoFacet();
+    $filterFacets =  $daoFacet->getParametersByAttributes(['visible' => 1], false, 'parameter');
 
+    $request = Yii::app()->request;
+    if ($partition && ($request instanceof FilterHttpRequest))
+    {
+        $route = 'product/partition';
+        $actionParams = ['partition' => $partition->url];
+        $routeUrl = Yii::app()->createUrl($route, $actionParams);
+
+        foreach ($productParameters as $parameter)
+        {
+            $filterFacet = Arr::get($filterFacets, $parameter->id, null, true);
+            if ($filterFacet)
+            {
+                $variants = $parameter->getValues();
+                if (empty($variants))
+                    continue;
+
+                $variantsFacet = $daoFacet->getVariantsByAttributes(['parameter' => $parameter->id, 'variant' => Arr::getColumn($variants, 'id')], false, 'variant');
+                $parameterAlias = Arr::get($filterFacet, 'alias', $parameter->id, true);
+
+                $links = [];
+                foreach ($variants as $k => $variant)
+                {
+                    $variantFacet = Arr::get($variantsFacet, $variant->id, [], true);
+                    $variantAlias = Arr::get($variantFacet, 'alias', $variant->id, true);
+
+                    $filterParams = [
+                        $parameterAlias => $variantAlias,
+                    ];
+                    $url = $request->getFilterUrl($filterParams, $routeUrl);
+                    $links[$k] = CHtml::link($variant->name, $url, []);
+                }
+
+                $fake = $this->createFakeParameter($parameter->name, implode(', ', $links), $parameter->key, $parameter->id);
+                $parameters[] = $fake;
+            }
+            else
+            {
+                $parameters[] = $parameter;
+            }
+        }
+    }
+
+    //$parameters = array_merge($parameters, $productParameters);
 
     return $parameters;
   }
@@ -233,13 +298,13 @@ class ProductParametersBehavior extends CModelBehavior
    *
    * @return ProductParameter|stdClass
    */
-  private function createFakeParameter($name, $value, $key = 'fake')
+  private function createFakeParameter($name, $value, $key = 'fake', $id = null)
   {
     $parameter = new stdClass();
     $parameter->name = $name;
     $parameter->value = $value;
     $parameter->key = $key;
-    $parameter->id = null;
+    $parameter->id = $id;
 
     return $parameter;
   }

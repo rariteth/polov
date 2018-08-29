@@ -64,6 +64,13 @@ class ParamCommand extends LoggingCommand
     $this->paramManager->removeVariantsWithoutAssignment();
   }
 
+  public function actionClearEmptyCheckBox()
+  {
+    $count = $this->paramManager->removeEmptyCheckBox();
+
+    echo 'Удалено не корректных параметров: '.$count.PHP_EOL;
+  }
+
   public function actionChangeType($paramNameId, $newType)
   {
     $this->paramManager->changeType($paramNameId, $newType);

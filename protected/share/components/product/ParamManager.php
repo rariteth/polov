@@ -71,6 +71,22 @@ class ParamManager
     $this->transaction->commitTransaction();
   }
 
+  public function removeEmptyCheckBox()
+  {
+    $idList = Yii::app()->db->createCommand()
+      ->select('id')
+      ->from(DaoParameter::PARAMETER_TABLE)
+      ->where('variant_id IS NULL AND `value` IS NULL 
+                  AND param_id IN ( SELECT id FROM  `'.DaoParameter::PARAMETER_NAME_TABLE.'` WHERE  `type` =  "checkbox")')->queryColumn();
+
+    if( !empty($idList) )
+    {
+      $this->dao->deleteParameters(['id' => $idList]);
+    }
+
+    return count($idList);
+  }
+
   protected function changeToText($paramNameId)
   {
     $variants = $this->getParamVariants($paramNameId);

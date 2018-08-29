@@ -63,7 +63,6 @@ class OboimaApiTest extends TestCase
     $api = new \oboima\api\import\ImportOrder();
     $response = $api->importOrder();
 
-
     $this->assertAttributeEquals('success', 'status', $response);
     $this->assertAttributeEquals('Обновлен', 'message', $response);
     $order = $this->repository->getOrderByExternalId('83cd69b2-9ac8-11e8-84ce-005056be36ef');

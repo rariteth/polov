@@ -79,7 +79,7 @@ class CollectionImageHandlerTest extends TestCase
   /**
    * @throws Exception
    */
-  public function testProductImageHandlerUpdate()
+  public function testUpdateImage()
   {
     copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/test2.jpg');
     copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/pre_test2.jpg');

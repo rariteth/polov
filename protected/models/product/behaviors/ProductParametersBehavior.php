@@ -181,7 +181,7 @@ class ProductParametersBehavior extends CModelBehavior
     $filterFacets =  $daoFacet->getParametersByAttributes(['visible' => 1], false, 'parameter');
 
     $request = Yii::app()->request;
-    if ($partition && $request instanceof FilterHttpRequest)
+    if ($partition && ($request instanceof FilterHttpRequest))
     {
         $route = 'product/partition';
         $actionParams = ['partition' => $partition->url];
@@ -204,7 +204,7 @@ class ProductParametersBehavior extends CModelBehavior
                 {
                     $variantFacet = Arr::get($variantsFacet, $variant->id, [], true);
                     $variantAlias = Arr::get($variantFacet, 'alias', $variant->id, true);
-                    
+
                     $filterParams = [
                         $parameterAlias => $variantAlias,
                     ];
@@ -220,6 +220,7 @@ class ProductParametersBehavior extends CModelBehavior
                 $parameters[] = $parameter;
             }
         }
+        $a = 'b';
     }
 
     //$parameters = array_merge($parameters, $productParameters);

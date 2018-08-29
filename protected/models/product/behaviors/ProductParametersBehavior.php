@@ -220,7 +220,6 @@ class ProductParametersBehavior extends CModelBehavior
                 $parameters[] = $parameter;
             }
         }
-        $a = 'b';
     }
 
     //$parameters = array_merge($parameters, $productParameters);

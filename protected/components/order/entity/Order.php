@@ -87,7 +87,7 @@ class Order
    *
    * @return Order
    */
-  public function setId($id)
+  public function setId(int $id)
   {
     $this->id = $id;
 

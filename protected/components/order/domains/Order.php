@@ -14,10 +14,10 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
 {
   public function __construct()
   {
-    $this->setId(null);
+    $this->id = null;
     $this->setExternalId('');
     $this->setSource(static::SOURCE_DEFAULT);
-    $this->setGuid(null);
+    $this->guid = null;
     $this->setType(static::TYPE_BASKET);
     $this->setSum(0);
     $this->setCreatedAt(new \DateTime());

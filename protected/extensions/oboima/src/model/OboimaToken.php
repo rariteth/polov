@@ -1,0 +1,124 @@
+<?php
+/**
+ * @author Gennady Miroshnichenko <miroshnichenko@shogo.ru>
+ * @date 30.08.2018 10:41
+ * @project oboima-gm
+ */
+
+namespace oboima\model;
+
+/**
+ * Class OboimaToken
+ *
+ * @property string $guid
+ * @property string $date
+ * @property string $customer_guid
+ * @property string $order_guid
+ * @property integer $status
+ * @property string $date_used
+ *
+ * @method static OboimaToken model($class = __CLASS__)
+ *
+ */
+class OboimaToken extends \SActiveRecord
+{
+    public function tableName()
+    {
+        return 'jos_ishop_tokens_1c';
+    }
+
+    public function rules()
+    {
+        return [
+            ['guid', 'unique'],
+            ['guid', 'length', 'max' => 9],
+            ['customer_guid, order_guid', 'length', 'max' => 255],
+            ['status', 'default', 'value' => 1],
+            ['status', 'numeric', 'integerOnly' => true],
+            ['date, date_used', 'safe'],
+        ];
+    }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereToken($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.guid", $guid);
+
+        return $this;
+    }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereOrder($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.order_guid", $guid);
+
+        return $this;
+    }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereCustomer($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.customer_guid", $guid);
+
+        return $this;
+    }
+
+    /**
+     * @param $status
+     * @return $this
+     */
+    public function whereIsActive()
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.status", 1);
+
+        return $this;
+    }
+
+    /**
+     * @param $status
+     * @return $this
+     */
+    public function whereIsNotActive()
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.status", '<>1');
+
+        return $this;
+    }
+
+    public function indexBy($field)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+
+        if (false === mb_strpos($field, $alias))
+            $criteria->index = $alias . '.' . $field;
+        else
+            $criteria->index = $field;
+
+        return $this;
+    }
+
+    public function indexByCustomerGuid()
+    {
+        return $this->indexBy('customer_guid');
+    }
+}

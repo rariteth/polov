@@ -9,7 +9,7 @@ namespace argilla\order\domains;
 
 use argilla\order\entity\ProductItemCollection;
 
-class Product extends \argilla\order\entity\Product
+class Product extends \argilla\order\entity\Product implements \JsonSerializable
 {
   public function __construct()
   {
@@ -32,5 +32,15 @@ class Product extends \argilla\order\entity\Product
   {
     $sum = $this->getPrice() * $this->getCount();
     $this->setSum($sum);
+  }
+
+  public function jsonSerialize()
+  {
+    return [
+      'id' => $this->getOwnerId(),
+      'name' => $this->getName(),
+      'price' => $this->getPrice(),
+      'quantity' => $this->getCount()
+    ];
   }
 }

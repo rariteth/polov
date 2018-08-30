@@ -33,7 +33,7 @@ class BasketOrderFactory
   public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket, IOrderDeliveryCalculator $deliveryCalculator = null)
   {
     $order = new Order();
-    $order->setType(Order::TYPE_FULL);
+    $order->setType(Order::TYPE_BASKET);
 
     if( isset($orderModel) )
       $this->setOrderData($order, $orderModel);

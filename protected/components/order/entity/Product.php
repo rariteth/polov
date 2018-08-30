@@ -9,7 +9,7 @@ namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
 
-class Product implements  \JsonSerializable
+class Product
 {
   use ConfigurationTrait;
 
@@ -331,15 +331,5 @@ class Product implements  \JsonSerializable
   public function getPartitionId()
   {
     return $this->partitionId;
-  }
-
-  public function jsonSerialize()
-  {
-    return [
-      'id' => $this->getOwnerId(),
-      'name' => $this->getName(),
-      'price' => $this->getPrice(),
-      'quantity' => $this->getCount()
-    ];
   }
 }

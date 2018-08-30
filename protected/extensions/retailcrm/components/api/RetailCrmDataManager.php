@@ -216,7 +216,7 @@ class RetailCrmDataManager
   private function getOrderMethod(Order $order)
   {
     $orderMethods = [
-      Order::TYPE_FULL => 'shopping-cart',
+      Order::TYPE_BASKET => 'shopping-cart',
       Order::TYPE_FAST => 'one-click',
     ];
 

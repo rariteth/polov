@@ -55,7 +55,7 @@ class OrderRepository implements IOrderRepository
   /**
    * @param $orderId
    *
-   * @return Order|null
+   * @return \argilla\order\domains\Order|Order
    */
   public function getOrderById($orderId)
   {
@@ -65,7 +65,7 @@ class OrderRepository implements IOrderRepository
   /**
    * @param $guid
    *
-   * @return Order
+   * @return \argilla\order\domains\Order|Order
    */
   public function getOrderByExternalId($guid)
   {
@@ -244,12 +244,17 @@ class OrderRepository implements IOrderRepository
     return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
   }
 
+  /**
+   * @param $attributes
+   *
+   * @return Order
+   */
   private function getOrderByAttributes($attributes)
   {
     if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, false) )
       return null;
 
-    $order = new Order();
+    $order = new \argilla\order\domains\Order();
     $order->setId($orderData['id']);
     $order->setOperatorId($orderData['operator_id']);
     $order->setExternalId($orderData['external_id']);

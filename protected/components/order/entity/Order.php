@@ -123,9 +123,9 @@ class Order
   }
 
   /**
-   * @return string
+   * @return string|null
    */
-  public function getGuid(): string
+  public function getGuid()
   {
     return $this->guid;
   }

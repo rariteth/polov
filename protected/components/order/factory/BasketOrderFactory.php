@@ -229,7 +229,7 @@ class BasketOrderFactory
 
   /**
    * @param Product $product
-   * @param \FActiveRecord $item
+   * @param \FActiveRecord|\FCollectionElementBehavior $item
    *
    * @internal param $orderProduct
    */

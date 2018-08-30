@@ -12,6 +12,7 @@ use oboima\api\export\soap\SoapConfig;
 use argilla\order\domains\Order;
 use oboima\api\import\ImportOrder;
 use \Exception;
+use oboima\api\import\ImportUser;
 
 class OboimaApi
 {
@@ -60,6 +61,24 @@ class OboimaApi
   }
 
   /**
+   * @return \oboima\api\response\XmlResponse
+   */
+  public function importUserFrom1c()
+  {
+      $importer = new ImportUser();
+      return $importer->run();
+  }
+
+    /**
+     * @return \oboima\api\response\XmlResponse
+     */
+    public function importTokenFrom1c()
+    {
+        $importer = new ImportToken();
+        return $importer->run();
+    }
+
+  /**
    * @param $orderGuid
    * @param $invoicePdfFullPath
    *
@@ -67,9 +86,15 @@ class OboimaApi
    */
   public function importInvoice($orderGuid, $invoicePdfFullPath)
   {
+    // TODO: к Юре - уточнить как должен работать импорт инвойсов!
+
+    return null;
+
+      /*
     $pdfData = $this->client->getInvoicePrintForm($orderGuid);
 
     return file_put_contents($invoicePdfFullPath, $pdfData);
+      */
   }
 
     /**

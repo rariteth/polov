@@ -7,6 +7,8 @@
  */
 namespace argilla\order\domains;
 
+use argilla\order\entity\ProductItemCollection;
+
 class Product extends \argilla\order\entity\Product
 {
   public function __construct()

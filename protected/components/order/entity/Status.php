@@ -9,9 +9,8 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IStatus;
 
-class Status implements IStatus
+class Status
 {
   use ConfigurationTrait;
 

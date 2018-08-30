@@ -9,11 +9,10 @@ namespace argilla\order\domains;
 
 /**
  * Class Order
- * @package argilla\order\domains
- * @method Delivery getDelivery()
 */
 class Order extends \argilla\order\entity\Order implements \JsonSerializable
 {
+
   public function __construct()
   {
     $this->setId(null);

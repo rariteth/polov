@@ -40,6 +40,11 @@ class FillProductHistory
     }, $order->getProducts()));
   }
 
+  /**
+   * @param $productSyncIdList
+   *
+   * @throws \Exception
+   */
   private function findOrderHistoryData($productSyncIdList)
   {
     $dao = new DaoProduct();

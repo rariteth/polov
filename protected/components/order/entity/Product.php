@@ -8,10 +8,8 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IProduct;
-use argilla\order\interfaces\IProductItemCollection;
 
-class Product implements IProduct, \JsonSerializable
+class Product implements  \JsonSerializable
 {
   use ConfigurationTrait;
 
@@ -55,7 +53,7 @@ class Product implements IProduct, \JsonSerializable
   protected $guid;
 
   /**
-   * @var IProductItemCollection
+   * @var ProductItemCollection
    */
   protected $itemCollection;
 
@@ -153,7 +151,6 @@ class Product implements IProduct, \JsonSerializable
 
     return $this;
   }
-
 
   /**
    * @param mixed $name
@@ -319,7 +316,7 @@ class Product implements IProduct, \JsonSerializable
   }
 
   /**
-   * @return IProductItemCollection
+   * @return ProductItemCollection
    */
   public function items()
   {
@@ -344,16 +341,5 @@ class Product implements IProduct, \JsonSerializable
       'price' => $this->getPrice(),
       'quantity' => $this->getCount()
     ];
-  }
-
-  public function getGroupId()
-  {
-    // TODO: Implement getGroupId() method.
-    return 0;
-  }
-
-  public function setGroupId($groupId)
-  {
-    // TODO: Implement setGroupId() method.
   }
 }

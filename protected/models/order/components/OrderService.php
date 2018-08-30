@@ -80,7 +80,7 @@ class OrderService
     return $order;
   }
 
-  public function saveOrder(argilla\order\interfaces\IOrder $order)
+  public function saveOrder(argilla\order\domains\Order $order)
   {
     $repository = new argilla\order\repository\OrderRepository();
     $repository->createOrder($order);
@@ -96,7 +96,7 @@ class OrderService
     return $order;
   }
 
-  public function getDeliveryList(\argilla\order\interfaces\IOrder $order)
+  public function getDeliveryList(\argilla\order\domains\Order $order)
   {
     return $this->orderDeliveryCalculator->getCalculatedDeliveryList($order);
   }
@@ -114,7 +114,7 @@ class OrderService
     return $this->pickPointList;
   }
 
-  public function configureForm(FOrderForm $form, argilla\order\interfaces\IOrder $order)
+  public function configureForm(FOrderForm $form, argilla\order\domains\Order $order)
   {
     $this->fillPickPointList($form);
   }

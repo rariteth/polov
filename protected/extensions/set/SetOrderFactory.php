@@ -10,7 +10,7 @@ namespace argilla\ext\set;
 use argilla\order\factory\BasketOrderFactory;
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
-use argilla\order\interfaces\IOrder;
+use argilla\order\domains\Order;
 use argilla\collection\FBasket;
 
 use Yii, ProductListFactory, PriceHelper;
@@ -27,7 +27,7 @@ class SetOrderFactory extends BasketOrderFactory
     $this->setManager = new SetManager();
   }
 
-  public function setProducts(IOrder $order, FBasket $basket)
+  public function setProducts(Order $order, FBasket $basket)
   {
     /**
      * @var \Product $element

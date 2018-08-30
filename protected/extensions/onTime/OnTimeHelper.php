@@ -31,12 +31,12 @@ class OnTimeHelper
   }
 
   /**
-   * @param argilla\order\interfaces\IOrder $order
+   * @param argilla\order\domains\Order $order
    *
    * @return argilla\ext\onTime\Parcel
    * @internal param $products
    */
-  public static function createParcelListByOrder(\argilla\order\interfaces\IOrder $order)
+  public static function createParcelListByOrder(\argilla\order\domains\Order $order)
   {
     $parcelList = [];
     foreach($order->getProducts() as $product)
@@ -53,7 +53,7 @@ class OnTimeHelper
     return $parcelList;    
   }
   
-  public static function createParcelByOrderProduct(\argilla\order\interfaces\IProduct $product)
+  public static function createParcelByOrderProduct(\argilla\order\domains\Product $product)
   {
     $parcel = new argilla\ext\onTime\Parcel();
 
@@ -77,7 +77,7 @@ class OnTimeHelper
   }
   
   /**
-   * @param \argilla\order\interfaces\IDelivery $delivery
+   * @param \argilla\order\domains\Delivery $delivery
    *
    * @return string
    */

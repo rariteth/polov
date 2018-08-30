@@ -5,7 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use argilla\order\interfaces\IBuyer;
+use argilla\order\domains\Buyer;
 
 Yii::import('frontend.share.components.LogService');
 Yii::import('frontend.models.user.User');
@@ -33,11 +33,11 @@ class UserManager
   }
 
   /**
-   * @param IBuyer $buyer
+   * @param Buyer $buyer
    *
    * @return User
    */
-  public function getUserIdForBuyer(IBuyer $buyer)
+  public function getUserIdForBuyer(Buyer $buyer)
   {
     $logger = new LogService('autoregistration.log');
     $logger->showLog = false;
@@ -62,7 +62,7 @@ class UserManager
     return $userId;
   }
 
-  public function findUserIdForBuyer(IBuyer $buyer)
+  public function findUserIdForBuyer(Buyer $buyer)
   {
     if( $email = $buyer->getEmail() )
     {
@@ -85,7 +85,7 @@ class UserManager
     return null;
   }
 
-  public function createUserForBuyer(IBuyer $buyer)
+  public function createUserForBuyer(Buyer $buyer)
   {
     $user = new User();
     $userProfile = new UserProfile();

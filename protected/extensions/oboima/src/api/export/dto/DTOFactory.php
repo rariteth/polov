@@ -41,7 +41,7 @@ class DTOFactory
   }
 
   /**
-   * @param \argilla\order\interfaces\IProduct[] $products
+   * @param \argilla\order\domains\Product[] $products
    *
    * @return Item[]
    */
@@ -57,11 +57,11 @@ class DTOFactory
   }
 
   /**
-   * @param \argilla\order\interfaces\IProduct $product
+   * @param \argilla\order\domains\Product $product
    *
    * @return Item
    */
-  private function createOrderItem(\argilla\order\interfaces\IProduct $product)
+  private function createOrderItem(\argilla\order\domains\Product $product)
   {
     $orderItem = new Item();
     $orderItem->sku = $product->getGuid();

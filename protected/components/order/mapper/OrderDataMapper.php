@@ -5,17 +5,13 @@
 namespace argilla\order\mapper;
 
 use argilla\order\interfaces\IOrderDelivery;
-use argilla\order\interfaces\IOrder;
-use argilla\order\interfaces\IPayment;
-use argilla\order\interfaces\IProduct;
-
-use argilla\order\domains\Delivery;
-use argilla\order\domains\Buyer;
-use argilla\order\domains\Status;
-use argilla\order\domains\Product;
-
-use argilla\order\domains\Order;
-use argilla\order\interfaces\IProductItem;
+use argilla\order\entity\Order;
+use argilla\order\entity\Payment;
+use argilla\order\entity\Product;
+use argilla\order\entity\Delivery;
+use argilla\order\entity\Buyer;
+use argilla\order\entity\Status;
+use argilla\order\entity\ProductItem;
 
 class OrderDataMapper
 {
@@ -56,7 +52,7 @@ class OrderDataMapper
     ];
   }
 
-  public function getProductValues(IProduct $product)
+  public function getProductValues(Product $product)
   {
     return [
       'name' => $product->getName(),
@@ -67,7 +63,7 @@ class OrderDataMapper
     ];
   }
 
-  public function getProductHistoryValues(IProduct $product)
+  public function getProductHistoryValues(Product $product)
   {
     return [
       'order_product_id' => $product->getId(),
@@ -81,7 +77,7 @@ class OrderDataMapper
     ];
   }
 
-  public function getPaymentValues(IPayment $payment)
+  public function getPaymentValues(Payment $payment)
   {
     return [
       'payment_type_id' => $payment->getTypeId(),
@@ -136,7 +132,7 @@ class OrderDataMapper
     return $product;
   }
 
-  public function getProductItemValue(IProductItem $productItem)
+  public function getProductItemValue(ProductItem $productItem)
   {
     return [
       'type' => $productItem->getType(),

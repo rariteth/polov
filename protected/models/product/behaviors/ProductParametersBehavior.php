@@ -169,7 +169,7 @@ class ProductParametersBehavior extends CModelBehavior
     }
 
     if( $length = $this->owner->size()->getLengthText() )
-      $parameters[] = $this->createFakeParameter('Длинна', $length);
+      $parameters[] = $this->createFakeParameter('Длина', $length);
 
     if( $width = $this->owner->size()->getWidthText() )
       $parameters[] = $this->createFakeParameter('Ширина', $width);

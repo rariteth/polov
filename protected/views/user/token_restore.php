@@ -38,7 +38,7 @@
     </div>
 
     <div class="auth-page--form">
-      <h1 class="h1 auth-page--form-caption">Получить короткую ссылку</h1>
+      <h1 class="h2 auth-page--form-caption">Получить короткую ссылку</h1>
       <?php echo $form->render() ?>
       <div class="auth-page--form-footer">
         <?php /*<a href="<?php echo $this->createUrl('user/registration');?>">Регистрация</a>*/ ?>

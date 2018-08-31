@@ -44,7 +44,6 @@ class MergeOrder
     $order->setId($currentOrder->getId());
     $currentStatus = $currentOrder->getStatus();
     $order->setStatus($currentStatus);
-
     $order->calcSum();
 
     $this->repository->updateOrder($order);

@@ -13,6 +13,7 @@
  * @method static BProductCollection model(string $class = __CLASS__)
  *
  * @property integer $id
+ * @property string $sync_id
  * @property integer $position
  * @property string $name
  * @property string $price
@@ -49,7 +50,7 @@ class BProductCollection extends BProductStructure
       array('url, name', 'required'),
       array('url', 'unique'),
       array('position, visible, is_export_yandex', 'numerical', 'integerOnly' => true),
-      array('url, delivery_time', 'length', 'max' => 255),
+      array('url, delivery_time, sync_id', 'length', 'max' => 255),
       array('name, notice, content', 'safe'),
       array('dump, discontinued, without_products, hide_prices', 'numerical', 'integerOnly' => true),
     );
@@ -57,19 +58,22 @@ class BProductCollection extends BProductStructure
 
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
-    $criteria->compare('t.name', $this->name, true);
-    $criteria->compare('t.url', $this->url, true);
-    $criteria->compare('t.delivery_time', $this->delivery_time, true);
-    $criteria->compare('t.visible', $this->visible);
-    $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
-    $criteria->compare('t.discontinued', $this->discontinued);
-    $criteria->compare('t.without_products', $this->discontinued);
-    $criteria->compare('t.hide_prices', $this->hide_prices);
+    $t = $this->tableAlias;
 
-    if ((int) $this->dump)
-        $criteria->compare('t.dump', $this->dump);
-    elseif ('0' === (string) $this->dump)
-        $criteria->addCondition('(t.dump = 0 OR t.dump IS NULL)');
+    $criteria->compare($t.'.name', $this->name, true);
+    $criteria->compare($t.'.url', $this->url, true);
+    $criteria->compare($t.'.delivery_time', $this->delivery_time, true);
+    $criteria->compare($t.'.sync_id', $this->sync_id, true);
+
+    $boolFields = ['visible', 'is_export_yandex', 'dump', 'discontinued', 'without_products', 'hide_prices'];
+
+    foreach ($boolFields as $field)
+    {
+        if ((int) $this->$field)
+            $criteria->compare("{$t}.{$field}", $this->$field);
+        elseif ('0' === (string) $this->$field)
+            $criteria->addCondition("({$t}.{$field} = 0 OR {$t}.{$field} IS NULL)");
+    }
 
     if ($b = $this->asa('facetAliasBehavior'))
     {

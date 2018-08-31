@@ -230,16 +230,27 @@ class MenuBuilder extends BaseMenuBuilder
     );
     $criteria->compare('pn.key', 'color');
 
+    /** @var FilterHttpRequest $request */
+    $routeUrl = Yii::app()->createUrl('product/partition', ['partition' => ProductPartition::findUrlById(ProductPartition::OBOI_ID)]);
+    $request = Yii::app()->request;
+
     $rows = ProductParameterVariant::model()->findAll($criteria);
     foreach ($rows as $item)
     {
+        if (!isset($ppnAllias))
+        {
+            $df = new DaoFacet();
+            $data = $df->getParameterByAttributes(['parameter' => $item->param_id]);
+            $ppnAllias = Arr::get($data, 'alias', 'color', true);
+        }
+
       /**
        * @var ProductParameterVariant $item
        */
       $menu[$item->id] = [
         'label' => '',
         'position' => $item->position,
-        'url' => '/oboi/f/color-' . $item->id . '/',
+        'url' => $request->getFilterUrl([$ppnAllias => $item->facetAlias], $routeUrl), // '/oboi/f/' . $ppnAllias . '-' . $item->facetAlias . '/',
         'itemOptions' => ['class' => 'item',],
         'linkOptions' => ['style' => 'background-color:' . $item->notice . ';', 'title' => CHtml::encode($item->name),],
       ];
@@ -355,16 +366,27 @@ class MenuBuilder extends BaseMenuBuilder
     //$criteria->compare('pn.key', $key);
     $criteria->compare('id', $ids);
 
+    /** @var FilterHttpRequest $request */
+    $routeUrl = Yii::app()->createUrl('product/partition', ['partition' => ProductPartition::findUrlById(ProductPartition::OBOI_ID)]);
+    $request = Yii::app()->request;
+
     $rows = ProductParameterVariant::model()->findAll($criteria);
     foreach ($rows as $item)
     {
+      if (!isset($ppnAllias))
+      {
+          $df = new DaoFacet();
+          $data = $df->getParameterByAttributes(['parameter' => $item->param_id]);
+          $ppnAllias = Arr::get($data, 'alias', $key, true);
+      }
+
       /**
        * @var ProductParameterVariant $item
        */
       $menu[$item->id] = [
         'label' => $item->name,
         'position' => $item->position,
-        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '/oboi/f/' . $key . '-' . $item->id . '/',
+        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : $request->getFilterUrl([$ppnAllias => $item->facetAlias], $routeUrl), // '/oboi/f/' . $ppnAllias . '-' . $item->facetAlias . '/',
       ];
     }
 

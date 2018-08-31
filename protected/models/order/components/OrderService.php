@@ -33,12 +33,6 @@ class OrderService
     $orderForm->scrollToInvalidField = true;
     $orderForm->ajaxValidation();
 
-    if( Yii::app()->user->isCallcenterOperator() )
-    {
-      $orderForm->loadFromSession = false;
-      $orderForm->autocomplete = false;
-    }
-
     return $orderForm;
   }
 
@@ -68,9 +62,6 @@ class OrderService
       $userId = $userManager->getUserIdForBuyer($order->getBuyer());
       $order->getBuyer()->setId($userId);
     }
-
-    if( Yii::app()->user->isCallcenterOperator() )
-      $order->setOperatorId(Yii::app()->user->getId());
 
     if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
     {

@@ -58,17 +58,26 @@ class OboimaApiController extends FController
 
   public function actionUserCreate()
   {
-    $this->fakeResponse();
+      //$this->fakeResponse();
+
+      $response = $this->api->importUserFrom1c();
+      $response->render();
   }
 
   public function actionUserUpdate()
   {
-    $this->fakeResponse();
+      //$this->fakeResponse();
+
+      $response = $this->api->importUserFrom1c();
+      $response->render();
   }
 
   public function actionToken()
   {
-    $this->fakeResponse();
+      //$this->fakeResponse();
+
+      $response = $this->api->importTokenFrom1c();
+      $response->render();
   }
 
   public function actionMoreMessages($orderGuid)

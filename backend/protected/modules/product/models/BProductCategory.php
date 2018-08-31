@@ -46,13 +46,20 @@ class BProductCategory extends BProductStructure
 
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
-    $criteria->compare('t.visible', $this->visible);
-    $criteria->compare('t.is_export_yandex', $this->is_export_yandex);
-    $criteria->compare('t.main', $this->main);
-    $criteria->compare('t.show_cheaper', $this->show_cheaper);
+    $t = $this->tableAlias;
+
     $criteria->compare('t.name', $this->name, true);
     $criteria->compare('t.url', $this->url, true);
-    $criteria->compare('t.popular', $this->popular);
+
+    $boolFields = ['visible', 'main', 'popular', 'is_export_yandex', 'show_cheaper'];
+
+    foreach ($boolFields as $field)
+    {
+      if ((int) $this->$field)
+        $criteria->compare("{$t}.{$field}", $this->$field);
+      elseif ('0' === (string) $this->$field)
+        $criteria->addCondition("({$t}.{$field} = 0 OR {$t}.{$field} IS NULL)");
+    }
 
     if ($b = $this->asa('facetAliasBehavior'))
     {

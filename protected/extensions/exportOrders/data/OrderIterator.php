@@ -68,7 +68,6 @@ class OrderIterator extends AbstractSqlIterator
     $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypesByAttributes([], true, 'id');
     $this->daoOrderPromoCode = new DaoOrderPromoCode();
     $this->daoUser = new DaoUser();
-    $this->callcenterOperators = $this->daoUser->getUsersByAttributes(['callcenter_operator' => 1], false, 'id');
     $this->daoOffers = new DaoOffer();
   }
 
@@ -83,12 +82,6 @@ class OrderIterator extends AbstractSqlIterator
 
     if( isset($this->promoCodesData[$orderContainer->id]) )
       $orderContainer->setPromoCode(Arr::get($this->promoCodesData[$orderContainer->id], 'promo_code'));
-
-    if( $callcenterOperator = Arr::get($this->callcenterOperators, $orderContainer->getContractor()->getOperatorId()) )
-    {
-      if( $operatorCode =  Arr::get($callcenterOperator, 'callcenter_operator_id') )
-        $orderContainer->setOperatorCode($operatorCode);
-    }
 
     return $orderContainer;
   }

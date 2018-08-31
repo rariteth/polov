@@ -177,11 +177,6 @@ class BOrder extends BActiveRecord
 
   public function getOperatorCode()
   {
-    if( isset($this->operator) )
-    {
-      return $this->operator->callcenter_operator_id;
-    }
-
     return '';
   }
 

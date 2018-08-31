@@ -41,6 +41,30 @@ class UserController extends FController
     $this->render('login', array('loginForm' => $loginForm));
   }
 
+  public function actionLogout()
+  {
+    $returnUrl = Yii::app()->user->returnUrl;
+    Yii::app()->user->logout(false);
+    $this->redirect($returnUrl);
+    Yii::app()->end();
+  }
+
+  public function actionTokenLogin($token)
+  {
+      $returnUrl = Yii::app()->user->returnUrl;
+
+      $identity = new TokenUserIdentity($token);
+      if ($identity->authenticate() && Yii::app()->user->login($identity))
+      {
+          if (mb_strlen($returnUrl) > 1)
+            $this->redirect($returnUrl);
+
+          $this->redirect(['userProfile/historyOrders']);
+      }
+
+      throw new CHttpException(404, 'Токен не валидный');
+  }
+
   /**
    * Редирект на обычную авторизацию
    */
@@ -50,18 +74,13 @@ class UserController extends FController
     $this->redirect($this->createUrl('user/login'));
   }
 
-  public function actionLogout()
-  {
-    $returnUrl = Yii::app()->user->returnUrl;
-    Yii::app()->user->logout(false);
-    $this->redirect($returnUrl);
-    Yii::app()->end();
-  }
-
   public function actionRegistration()
   {
     if( Yii::app()->user->isGuest )
     {
+      // Регистрация запрещена
+      $this->redirect($this->createUrl('user/login'));
+
       $this->breadcrumbs = array('Регистрация');
 
       $registrationForm = new FForm('UserRegistration', new User());

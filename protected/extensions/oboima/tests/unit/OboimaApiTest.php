@@ -70,6 +70,16 @@ class OboimaApiTest extends TestCase
     $this->assertEquals($order->getTotalSum(), 23280);
   }
 
+/*  '<?xml+version="1.0"+encoding="windows-1251"?>
+<order+guid="229a1f34-ab90-11e8-9667-005056be36ef"+date="2018.08.29"+number="0022"+customer_notification="0"+customer_guid="ef521ef1-6a99-11e6-833c-005056be36ef"+main_manager_guid="8eed6fb0-8e29-11e8-885a-005056be36ef"+second_manager_guid="00000000-0000-0000-0000-000000000000"+designer_guid="00000000-0000-0000-0000-000000000000"+designer_bonus=""+referal_guid="00000000-0000-0000-0000-000000000000"+referal_bonus=""+referal_bonus_provider=""+customer_region="Рязань"+SendToCabinetWithoutDiscount="0"+delivery_method=""+delivery_adress=""+delivery_info=""+prepaid_summ=""+shipped=""+debt="4346"+invoice_availability="0"+order_status="Принят"+payment_status="Не+оплачен">
+	<items>
+		<item+sku="НТ000133700"+name="SD1006+-+Splendour+-+GRANDECO+-+ОБОИ"+quantity="3+рул."+variants="0"+price="903"+discount_percent=""+summ_without_discount="2709"+summ_with_discount="2709"+Expected=""+ReservedStock=""+Shipped=""+availability=""+comment_for_customer=""/>
+		<item+sku="НТ000070135"+name="WED301+-+Winifred++-+Winifred+-+ОБОИ"+quantity="1+рул."+variants="0"+price="400"+discount_percent=""+summ_without_discount="400"+summ_with_discount="400"+Expected=""+ReservedStock=""+Shipped=""+availability=""+comment_for_customer=""/>
+		<item+sku="НТ000070163"+name="WED330+-+Winifred++-+Winifred+-+ОБОИ"+quantity="1+рул."+variants="0"+price="400"+discount_percent=""+summ_without_discount="400"+summ_with_discount="400"+Expected=""+ReservedStock=""+Shipped=""+availability=""+comment_for_customer=""/>
+		<item+sku="HT000012310"+name="56511+-+Farbenspiel+-+MARBURG+-+ОБОИ"+quantity="1+рул."+variants="0"+price="837"+discount_percent=""+summ_without_discount="837"+summ_with_discount="837"+Expected=""+ReservedStock=""+Shipped=""+availability=""+comment_for_customer=""/>
+	</items>
+</order>';*/
+
 /*  public function testExportOrder()
   {
     $config = new \oboima\api\export\soap\SoapConfig();

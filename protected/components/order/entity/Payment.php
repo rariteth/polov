@@ -5,9 +5,8 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IPayment;
 
-class Payment implements IPayment
+class Payment
 {
   use ConfigurationTrait;
 

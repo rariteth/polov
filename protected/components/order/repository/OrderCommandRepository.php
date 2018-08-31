@@ -5,10 +5,10 @@
 namespace argilla\order\repository;
 
 use argilla\order\interfaces\IOrderDelivery;
-use argilla\order\interfaces\IOrder;
+use argilla\order\entity\Order;
 use argilla\order\interfaces\IOrderRepository;
-use argilla\order\interfaces\IPayment;
-use argilla\order\interfaces\IProduct;
+use argilla\order\entity\Payment;
+use argilla\order\entity\Product;
 use argilla\order\mapper\OrderDataMapper;
 
 class OrderCommandRepository implements IOrderRepository
@@ -21,7 +21,13 @@ class OrderCommandRepository implements IOrderRepository
     $this->mapper = $mapper;
   }
 
-  public function createOrder(IOrder $order)
+  /**
+   * @param Order $order
+   *
+   * @return Order
+   * @throws \CDbException
+   */
+  public function createOrder(Order $order)
   {
     $id = $this->create('{{order}}', $this->mapper->getOrderValues($order));
     $order->setId($id);
@@ -41,7 +47,13 @@ class OrderCommandRepository implements IOrderRepository
     return $order;
   }
 
-  public function updateOrder(IOrder $order)
+  /**
+   * @param Order $order
+   *
+   * @return Order
+   * @throws \CDbException
+   */
+  public function updateOrder(Order $order)
   {
     $oldOrder = $this->getOrderById($order->getId());
     $this->update('{{order}}', $this->mapper->getOrderValues($order), 'id = :id', [':id' => $order->getId()]);
@@ -57,37 +69,37 @@ class OrderCommandRepository implements IOrderRepository
     return $this->create('{{order_delivery}}', $data);
   }
 
-  public function createPayment(IPayment $payment, $orderId)
+  public function createPayment(Payment $payment, $orderId)
   {
     $data = array_merge($this->mapper->getPaymentValues($payment), ['order_id' => $orderId]);
     return $this->create('{{order_payment}}', $data);
   }
 
-  public function updatePayment(IPayment $payment)
+  public function updatePayment(Payment $payment)
   {
     $data = $this->mapper->getPaymentValues($payment);
     $this->update('{{order_payment}}', $data, 'id = :id', [':id' => $payment->getId()]);
   }
 
-  public function createProduct(IProduct $product, $orderId)
+  public function createProduct(Product $product, $orderId)
   {
     $data = array_merge($this->mapper->getProductValues($product), ['order_id' => $orderId]);
     return $this->create('{{order_product}}', $data);
   }
 
-  public function updateProduct(IProduct $product)
+  public function updateProduct(Product $product)
   {
     $data = $this->mapper->getProductValues($product);
     return $this->update('{{order_product}}', $data, 'id = :id', [':id' => $product->getId()]);
   }
 
-  public function createProductHistory(IProduct $product, $productId)
+  public function createProductHistory(Product $product, $productId)
   {
     $data = array_merge($this->mapper->getProductHistoryValues($product), ['order_product_id' => $productId]);
     return $this->create('{{order_product_history}}', $data);
   }
 
-  public function updateProductHistory(IProduct $product)
+  public function updateProductHistory(Product $product)
   {
     $data = $this->mapper->getProductHistoryValues($product);
     return $this->update('{{order_product_history', $data, "order_product_id = :id", [':id' => $product->getId()]);

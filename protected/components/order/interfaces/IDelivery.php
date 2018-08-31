@@ -7,7 +7,6 @@
  */
 namespace argilla\order\interfaces;
 
-
 interface IDelivery
 {
   public function getTypeId();

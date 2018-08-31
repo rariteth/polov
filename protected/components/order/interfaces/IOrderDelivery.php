@@ -7,7 +7,6 @@
  */
 namespace argilla\order\interfaces;
 
-
 interface IOrderDelivery extends IDelivery
 {
   /**

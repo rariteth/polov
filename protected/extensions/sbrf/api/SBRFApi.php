@@ -8,7 +8,6 @@
 namespace argilla\ext\sbrf\api;
 
 use argilla\ext\sbrf\Config;
-use argilla\order\interfaces\IProduct;
 use argilla\order\domains\Order;
 class SBRFApi
 {

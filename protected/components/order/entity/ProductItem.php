@@ -8,14 +8,13 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IProductItem;
 
 /**
  * Class ProductItem
  * @package argilla\order\entity
  * @mixin ConfigurationTrait
  */
-class ProductItem implements IProductItem
+class ProductItem
 {
   use ConfigurationTrait;
 

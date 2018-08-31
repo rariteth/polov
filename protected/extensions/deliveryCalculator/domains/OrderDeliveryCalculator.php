@@ -8,12 +8,12 @@
 namespace argilla\deliveryCalculator\domains;
 
 use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
-use argilla\order\interfaces\IOrder;
+use argilla\order\domains\Order;
 use argilla\order\domains\Delivery;
 
 class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrderDeliveryCalculator
 {
-  public function calculateDelivery(IOrder $order)
+  public function calculateDelivery(Order $order)
   {
     /**
      * @var Delivery $delivery
@@ -25,11 +25,11 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
   }
 
   /**
-   * @param IOrder $order
+   * @param Order $order
    *
    * @return DeliveryRule[]
    */
-  public function getCalculatedDeliveryList(IOrder $order)
+  public function getCalculatedDeliveryList(Order $order)
   {
     $list = [];
     foreach($this->getActualDeliveryRuleList($this->getAssociationIdList($order), $this->getProductIdList($order)) as $id => $rule)
@@ -55,11 +55,11 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
   }
 
   /**
-   * @param IOrder $order
+   * @param Order $order
    *
    * @return array
    */
-  protected function getAssociationIdList(IOrder $order)
+  protected function getAssociationIdList(Order $order)
   {
     $associationIdList = [];
     foreach($order->getProducts() as $product)
@@ -71,11 +71,11 @@ class OrderDeliveryCalculator extends AbstractDeliveryCalculator implements IOrd
   }
 
   /**
-   * @param IOrder $order
+   * @param Order $order
    *
    * @return array
    */
-  protected function getProductIdList(IOrder $order)
+  protected function getProductIdList(Order $order)
   {
     $productIdList = [];
     foreach($order->getProducts() as $product)

@@ -7,16 +7,14 @@
  */
 namespace argilla\order\repository;
 
+use argilla\order\entity\Order;
 use argilla\order\domains\Buyer;
 use argilla\order\domains\Delivery;
-use argilla\order\domains\Order;
-use argilla\order\domains\Payment;
+use argilla\order\entity\Payment;
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
 use argilla\order\domains\Status;
-use argilla\order\interfaces\IOrder;
 use argilla\order\interfaces\IOrderRepository;
-use argilla\order\interfaces\IProduct;
 use argilla\order\mapper\OrderDataMapper;
 
 use Yii, EventManager;
@@ -57,7 +55,7 @@ class OrderRepository implements IOrderRepository
   /**
    * @param $orderId
    *
-   * @return Order|null
+   * @return \argilla\order\domains\Order|Order
    */
   public function getOrderById($orderId)
   {
@@ -67,14 +65,20 @@ class OrderRepository implements IOrderRepository
   /**
    * @param $guid
    *
-   * @return Order
+   * @return \argilla\order\domains\Order|Order
    */
   public function getOrderByExternalId($guid)
   {
     return $this->getOrderByAttributes(['external_id' => $guid]);
   }
 
-  public function createOrder(IOrder $order)
+  /**
+   * @param Order $order
+   *
+   * @return \argilla\order\domains\Order|Order
+   * @throws \CDbException
+   */
+  public function createOrder(Order $order)
   {
     $this->transaction->beginTransaction();
 
@@ -92,7 +96,7 @@ class OrderRepository implements IOrderRepository
     return $order;
   }
 
-  public function updateOrder(IOrder $order)
+  public function updateOrder(Order $order)
   {
     $this->transaction->beginTransaction();
 
@@ -105,7 +109,7 @@ class OrderRepository implements IOrderRepository
     $this->transaction->commitTransaction();
   }
 
-  protected function createDelivery(IOrder $order)
+  protected function createDelivery(Order $order)
   {
     if( $order->getDelivery()->isEmpty() )
       return;
@@ -115,7 +119,7 @@ class OrderRepository implements IOrderRepository
     $this->daoOrder->insertDelivery($deliveryData);
   }
 
-  protected function createPayment(IOrder $order)
+  protected function createPayment(Order $order)
   {
     if( $order->getPayment()->isEmpty() )
       return;
@@ -125,7 +129,7 @@ class OrderRepository implements IOrderRepository
     $this->daoOrder->insertPayment($paymentData);
   }
 
-  protected function createProducts(IOrder $order)
+  protected function createProducts(Order $order)
   {
     foreach($order->getProducts() as $product)
     {
@@ -140,7 +144,7 @@ class OrderRepository implements IOrderRepository
     }
   }
 
-  protected function createProductItems(IProduct $product)
+  protected function createProductItems(Product $product)
   {
     if( $items = $product->items()->getItems(true) )
     {
@@ -155,7 +159,7 @@ class OrderRepository implements IOrderRepository
     }
   }
 
-  protected function updateDelivery(IOrder $order)
+  protected function updateDelivery(Order $order)
   {
     if( $delivery = $order->getDelivery() )
     {
@@ -163,7 +167,7 @@ class OrderRepository implements IOrderRepository
     }
   }
 
-  protected function updateProducts(IOrder $order, IOrder $oldOrder)
+  protected function updateProducts(Order $order, Order $oldOrder)
   {
     $doNotDeleteProductIdList = [];
     foreach($order->getProducts() as $product)
@@ -240,12 +244,17 @@ class OrderRepository implements IOrderRepository
     return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
   }
 
+  /**
+   * @param $attributes
+   *
+   * @return Order
+   */
   private function getOrderByAttributes($attributes)
   {
     if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, false) )
       return null;
 
-    $order = new Order();
+    $order = new \argilla\order\domains\Order();
     $order->setId($orderData['id']);
     $order->setOperatorId($orderData['operator_id']);
     $order->setExternalId($orderData['external_id']);

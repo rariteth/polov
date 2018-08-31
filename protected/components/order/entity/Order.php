@@ -7,18 +7,12 @@
  */
 namespace argilla\order\entity;
 
-use argilla\order\domains\Payment;
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IBuyer;
 use argilla\order\interfaces\IOrderDelivery;
-use argilla\order\interfaces\IOrder;
-use argilla\order\interfaces\IPayment;
-use argilla\order\interfaces\IProduct;
-use argilla\order\interfaces\IStatus;
 
 use Arr;
 
-class Order implements IOrder
+class Order
 {
   use ConfigurationTrait;
 
@@ -28,19 +22,9 @@ class Order implements IOrder
 
   const TYPE_REQUEST = 'request';
 
-  const TYPE_FULL = 'basket';
+  const TYPE_BASKET = 'basket';
 
-  const TYPE_YANDEX = 'market';
-
-  const TYPE_WIKIMART = 'wikimart';
-
-  const TYPE_ACTIVIZM = 'activizm';
-
-  const TYPE_ADMITAD = 'admitad';
-
-  const TYPE_ACTIONPAY = 'actionpay';
-
-  const TYPE_ADVERTISE = 'advertise';
+  const SOURCE_DEFAULT = 'site';
 
   /** @var integer */
   protected $id;
@@ -50,6 +34,12 @@ class Order implements IOrder
 
   /** @var string */
   protected $externalId;
+
+  /** @var string */
+  protected $guid;
+
+  /** @var string */
+  protected $source;
 
   /** @var string */
   protected $type;
@@ -66,19 +56,19 @@ class Order implements IOrder
   /** @var string */
   protected $managerComment;
 
-  /** @var IProduct[] */
+  /** @var \argilla\order\domains\Product[] */
   protected $products;
 
-  /** @var IBuyer */
+  /** @var Buyer */
   protected $buyer;
 
   /** @var IOrderDelivery */
   protected $delivery;
 
-  /** @var IPayment */
+  /** @var Payment */
   protected $payment;
 
-  /** @var IStatus */
+  /** @var Status */
   protected $status;
 
   /** @var array $customFields - набор произвольныех полей по которым не требуется выборка */
@@ -97,7 +87,7 @@ class Order implements IOrder
    *
    * @return Order
    */
-  public function setId($id)
+  public function setId(int $id)
   {
     $this->id = $id;
 
@@ -133,6 +123,46 @@ class Order implements IOrder
   }
 
   /**
+   * @return string|null
+   */
+  public function getGuid()
+  {
+    return $this->guid;
+  }
+
+  /**
+   * @param string $guid
+   *
+   * @return Order
+   */
+  public function setGuid(string $guid): Order
+  {
+    $this->guid = $guid;
+
+    return $this;
+  }
+
+  /**
+   * @return string
+   */
+  public function getSource(): string
+  {
+    return $this->source;
+  }
+
+  /**
+   * @param string $source
+   *
+   * @return Order
+   */
+  public function setSource(string $source): Order
+  {
+    $this->source = $source;
+
+    return $this;
+  }
+
+  /**
    * @param string $externalId
    *
    * @return Order
@@ -145,7 +175,7 @@ class Order implements IOrder
   }
 
   /**
-   * @return Product[]
+   * @return \argilla\order\domains\Product[]
    */
   public function getProducts()
   {
@@ -153,7 +183,7 @@ class Order implements IOrder
   }
 
   /**
-   * @param IProduct[] $products
+   * @param Product[] $products
    *
    * @return $this
    */
@@ -169,7 +199,7 @@ class Order implements IOrder
    *
    * @return $this
    */
-  public function addProduct(IProduct $product)
+  public function addProduct(Product $product)
   {
     $this->products[] = $product;
 
@@ -177,7 +207,7 @@ class Order implements IOrder
   }
 
   /**
-   * @return IStatus
+   * @return Status
    */
   public function getStatus()
   {
@@ -185,7 +215,7 @@ class Order implements IOrder
   }
 
   /**
-   * @param IStatus $status
+   * @param Status $status
    */
   public function setStatus($status)
   {
@@ -233,7 +263,7 @@ class Order implements IOrder
   }
 
   /**
-   * @return IBuyer
+   * @return Buyer
    */
   public function getBuyer()
   {
@@ -241,11 +271,11 @@ class Order implements IOrder
   }
 
   /**
-   * @param IBuyer $buyer
+   * @param Buyer $buyer
    *
    * @return $this
    */
-  public function setBuyer(IBuyer $buyer)
+  public function setBuyer(Buyer $buyer)
   {
     $this->buyer = $buyer;
 
@@ -281,9 +311,9 @@ class Order implements IOrder
   }
 
   /**
-   * @param IPayment $payment
+   * @param Payment $payment
    */
-  public function setPayment(IPayment $payment)
+  public function setPayment(Payment $payment)
   {
     $this->payment = $payment;
   }

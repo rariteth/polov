@@ -8,7 +8,6 @@
 namespace argilla\ext\sbrf\api;
 
 use argilla\order\domains\Product;
-use argilla\order\interfaces\IProduct;
 use DateTime;
 
 class OrderBundle
@@ -51,7 +50,7 @@ class OrderBundle
     return $instance;
   }
 
-  public function addCartItems(IProduct $product)
+  public function addCartItems(Product $product)
   {
     $this->cartItems[] = [
       'positionId' => $product->getId(),

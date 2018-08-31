@@ -34,6 +34,7 @@ class ImageImport
   public function run()
   {
     $this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/images.csv');
+    //$this->readFile(\GlobalConfig::instance()->rootPath.'/f/exchange_1c/catalog/import_images/images_products.csv');
   }
 
   /**
@@ -89,14 +90,14 @@ class ImageImport
     $config->addTemplateCommand($resizeTemplate);*/
 
     $resizeTemplate = new Fit($imageManager);
-    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setQuality(85);
     $resizeTemplate->setPrefix('pre_');
     $resizeTemplate->setWidth(294);
     $resizeTemplate->setHeight(365);
     $config->addTemplateCommand($resizeTemplate);
 
     $resizeTemplate = new Resize($imageManager);
-    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setQuality(95);
     $resizeTemplate->setPrefix('big_');
     $resizeTemplate->setWidth(505);
     $resizeTemplate->setHeight(600);

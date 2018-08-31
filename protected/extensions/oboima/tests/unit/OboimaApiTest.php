@@ -55,7 +55,7 @@ class OboimaApiTest extends TestCase
 
   public function testUpdateOrder()
   {
-    $order = $this->repository->getOrderByExternalId('83cd69b2-9ac8-11e8-84ce-005056be36ef');
+    $order = $this->repository->getOrderByExternalId('4017');
     $this->assertEquals($order->getTotalSum(), 2000);
 
     $xml = '<?xml version="1.0" encoding="windows-1251"?><order guid="83cd69b2-9ac8-11e8-84ce-005056be36ef" date="2018.08.08" number="4017" customer_notification="0" customer_guid="f51fac26-9ad4-11e8-84ce-005056be36ef" main_manager_guid="cb90aaf0-b40b-11df-aa5e-90e6ba9d21e5" second_manager_guid="00000000-0000-0000-0000-000000000000" designer_guid="00000000-0000-0000-0000-000000000000" designer_bonus="" referal_guid="00000000-0000-0000-0000-000000000000" referal_bonus="" referal_bonus_provider="" customer_region="Калуга" SendToCabinetWithoutDiscount="0" delivery_method="Курьер" delivery_adress="" delivery_info="Калиниченко Давид Сергеевич 79807110008 Паспорт 86 03 635922 выдан 18.01.2004 ОВД г.Костомукши Республики Карелия" prepaid_summ="23280" shipped="23280" debt="" invoice_availability="1" order_status="Полностью отгружен" payment_status="Оплачен полностью, 23 280 руб.">    <items>        <item sku="НТ000071041" name="G56009 - Just 4 Kids - AURA - ОБОИ" quantity="4 рул." variants="0" price="3490" discount_percent="" summ_without_discount="13960" summ_with_discount="13960" Expected="" ReservedStock="" Shipped="4 рул." availability="&lt;br&gt;&lt;br&gt;Отгружено: 4 рул." comment_for_customer=""/>        <item sku="HT000015158" name="580-2 - Treboli - AURA - ОБОИ" quantity="4 рул." variants="0" price="2330" discount_percent="" summ_without_discount="9320" summ_with_discount="9320" Expected="" ReservedStock="" Shipped="4 рул." availability="&lt;br&gt;&lt;br&gt;Отгружено: 4 рул." comment_for_customer=""/>    </items></order>';
@@ -121,7 +121,7 @@ class OboimaApiTest extends TestCase
   {
     $order = new \argilla\order\domains\Order();
     $order->setId(1);
-    $order->setExternalId('83cd69b2-9ac8-11e8-84ce-005056be36ef');
+    $order->setExternalId('4017');
 
     $buyer = new \argilla\order\domains\Buyer();
     $buyer->setName('Василий');

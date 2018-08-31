@@ -27,9 +27,15 @@ class MergeOrder
     $this->repository = new OrderRepository();
   }
 
+  /**
+   * @param Order $order
+   *
+   * @return int|null
+   * @throws \CDbException
+   */
   public function tryCreateNewOrder(Order $order)
   {
-    if( $currentOrder = $this->getCurrentOrder($order->getExternalId()) )
+    if( $currentOrder = $this->findOrder($order) )
       return null;
 
      $createdOrder = $this->repository->createOrder($order);
@@ -38,13 +44,7 @@ class MergeOrder
 
   public function mergeWithAllReplace(Order $order)
   {
-    //Получаеи заказ по GUID
-    if( !($currentOrder = $this->getCurrentOrder($order->getExternalId())) )
-    {
-      //Получаеи заказ по number
-      if( !($currentOrder = $this->getCurrentOrder($order->getCustomField('number'))) )
-        return null;
-    }
+    $currentOrder = $this->findOrder($order);
 
     $order->setId($currentOrder->getId());
     $currentStatus = $currentOrder->getStatus();
@@ -55,6 +55,25 @@ class MergeOrder
     $newOrder = $this->repository->getOrderById($order->getId());
     Yii::app()->eventManager->trigger(EventManager::ORDER_AFTER_UPDATE, new CEvent(null, ['order' => $newOrder, 'oldOrder' => $currentOrder]));
   }
+
+  /**
+   * @param Order $order
+   *
+   * @return Order|null
+   */
+  private function findOrder(Order $order)
+  {
+    //Получаеи заказ по GUID
+    if( !($currentOrder = $this->getCurrentOrder($order->getExternalId())) )
+    {
+      //Получаеи заказ по number
+      if( !($currentOrder = $this->getCurrentOrder($order->getCustomField('number'))) )
+        return null;
+    }
+
+    return $currentOrder;
+  }
+
 
   /**
    * @param $externalId

@@ -38,8 +38,13 @@ class MergeOrder
 
   public function mergeWithAllReplace(Order $order)
   {
+    //Получаеи заказ по GUID
     if( !($currentOrder = $this->getCurrentOrder($order->getExternalId())) )
-      return null;
+    {
+      //Получаеи заказ по number
+      if( !($currentOrder = $this->getCurrentOrder($order->getCustomField('number'))) )
+        return null;
+    }
 
     $order->setId($currentOrder->getId());
     $currentStatus = $currentOrder->getStatus();

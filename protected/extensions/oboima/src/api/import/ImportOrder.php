@@ -63,9 +63,8 @@ class ImportOrder extends AbstractImportXml
     $order = new Order();
     $reader->setFilters([
       new \XmlFilter('order', function (XMLReader $reader) use($order) {
-        $order->setGuid($reader->getAttribute('guid'));
         $order->setCreatedAt(\DateTime::createFromFormat('Y.m.d H:i:s', $reader->getAttribute('date').' 00:00:00'));
-        $order->setExternal(Order::SOURCE_1C, $reader->getAttribute('number'));
+        $order->setExternalId($reader->getAttribute('guid'));
 
         $delivery = new Delivery();
         $delivery->setName($reader->getAttribute('delivery_method'));
@@ -76,6 +75,7 @@ class ImportOrder extends AbstractImportXml
         $buyer->setGuid($reader->getAttribute('customer_guid'));
         $order->setBuyer($buyer);
 
+        $order->setCustomField('number', $reader->getAttribute('number'));
         $order->setCustomField('customer_notification', $reader->getAttribute('customer_notification'));
         $order->setCustomField('customer_guid', $reader->getAttribute('customer_guid'));
         $order->setCustomField('main_manager_guid', $reader->getAttribute('main_manager_guid'));

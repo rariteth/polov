@@ -16,8 +16,6 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
   {
     $this->id = null;
     $this->setExternalId('');
-    $this->setSource(static::SOURCE_DEFAULT);
-    $this->guid = null;
     $this->setType(static::TYPE_BASKET);
     $this->setSum(0);
     $this->setCreatedAt(new \DateTime());
@@ -48,14 +46,14 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
     return $this->getSum() + $this->getDelivery()->getPrice();
   }
 
-  public function setExternal($source, $id)
+  public function setExternal($type, $id)
   {
-    return $this->setSource($source)->setExternalId($id);
+    return $this->setType($type)->setExternalId($id);
   }
 
   public function isExternalOrder()
   {
-    return in_array($this->getSource(), [static::SOURCE_DEFAULT]);
+    return !empty($this->getExternalId());
   }
 
   public function isDelivery()

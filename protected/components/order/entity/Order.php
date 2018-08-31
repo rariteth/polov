@@ -24,8 +24,6 @@ class Order
 
   const TYPE_BASKET = 'basket';
 
-  const SOURCE_DEFAULT = 'site';
-
   /** @var integer */
   protected $id;
 
@@ -34,12 +32,6 @@ class Order
 
   /** @var string */
   protected $externalId;
-
-  /** @var string */
-  protected $guid;
-
-  /** @var string */
-  protected $source;
 
   /** @var string */
   protected $type;
@@ -120,46 +112,6 @@ class Order
   public function getExternalId()
   {
     return $this->externalId;
-  }
-
-  /**
-   * @return string|null
-   */
-  public function getGuid()
-  {
-    return $this->guid;
-  }
-
-  /**
-   * @param string $guid
-   *
-   * @return Order
-   */
-  public function setGuid(string $guid): Order
-  {
-    $this->guid = $guid;
-
-    return $this;
-  }
-
-  /**
-   * @return string
-   */
-  public function getSource(): string
-  {
-    return $this->source;
-  }
-
-  /**
-   * @param string $source
-   *
-   * @return Order
-   */
-  public function setSource(string $source): Order
-  {
-    $this->source = $source;
-
-    return $this;
   }
 
   /**

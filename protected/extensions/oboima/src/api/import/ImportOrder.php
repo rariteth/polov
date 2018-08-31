@@ -62,10 +62,10 @@ class ImportOrder extends AbstractImportXml
   {
     $order = new Order();
     $reader->setFilters([
-      new \XmlFilter('order', function (XMLReader $reader) use($order)  {
-        $order->setExternalId($reader->getAttribute('guid'));
+      new \XmlFilter('order', function (XMLReader $reader) use($order) {
+        $order->setGuid($reader->getAttribute('guid'));
         $order->setCreatedAt(\DateTime::createFromFormat('Y.m.d H:i:s', $reader->getAttribute('date').' 00:00:00'));
-        //$order->setId($reader->getAttribute('number'));
+        $order->setExternal(Order::SOURCE_1C, $reader->getAttribute('number'));
 
         $delivery = new Delivery();
         $delivery->setName($reader->getAttribute('delivery_method'));

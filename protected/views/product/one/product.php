@@ -175,7 +175,7 @@
 
         <div class="product-card--collection-group">
 
-          <?php if( !empty($model->category) && $model->category->image ) {?>
+          <?php if( !empty($model->category) && $model->category->image && $model->category->image->isNotEmpty() ) {?>
             <div class="product-card--producer">
               <div class="product-card--producer-caption">Фабрика</div>
               <div class="product-card--producer-logo">
@@ -193,8 +193,8 @@
               <div class="product-card--collection-caption">Коллекция</div>
               <div class="product-card--collection-image">
                 <a href="<?php echo $model->collection->getUrl(false, $model->partition);?>">
-                  <?php if( $image = $model->collection->image ) {?>
-                    <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->collection->name);?>" />
+                  <?php if( $model->collection->image && $model->collection->image->isNotEmpty()) {?>
+                    <img src="<?php echo $model->collection->image?>" alt="<?php echo CHtml::encode($model->collection->name);?>" />
                   <?php }?>
                 </a>
               </div>

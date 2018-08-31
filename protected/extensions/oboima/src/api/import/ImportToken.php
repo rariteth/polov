@@ -19,17 +19,16 @@ class ImportToken extends AbstractImportXml
         try
         {
             $reader = $this->createXmlReader();
-            /** @var OboimaToken $model */
-            $model = null;
 
             $reader->setFilters([
-                new \XmlFilter('token', function (\XMLReader $reader) use ($model)
+                new \XmlFilter('token', function (\XMLReader $reader) use ($response)
                 {
                     $guid = $reader->getAttribute('guid');
 
                     if (empty($guid))
                         throw new \Exception('GUID не указан');
 
+                    /** @var OboimaToken $model */
                     $model = OboimaToken::model()->findByPk($guid);
                     if (!$model)
                         $model = new OboimaToken();
@@ -40,16 +39,16 @@ class ImportToken extends AbstractImportXml
                         if (!is_null($value))
                             $model->$attributeName = $value;
                     }
+
+                    if (!$model)
+                        throw new \Exception('Неизвестная ошибка');// Здесь модель должна по-любому быть!
+
+                    if ($model->save())
+                        $response->success('Токен сохранен');
+                    else
+                        throw new \Exception(implode(', ', $model->getErrors()));
                 }),
             ]);
-
-            if (!$model)
-                throw new \Exception('Неизвестная ошибка');// Здесь модель должна по-любому быть!
-
-            if ($model->save())
-                $response->success('Токен сохранен');
-            else
-                throw new \Exception(implode(', ', $model->getErrors()));
         }
         catch (\Exception $e)
         {

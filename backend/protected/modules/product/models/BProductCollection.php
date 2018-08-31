@@ -65,7 +65,7 @@ class BProductCollection extends BProductStructure
     $criteria->compare($t.'.delivery_time', $this->delivery_time, true);
     $criteria->compare($t.'.sync_id', $this->sync_id, true);
 
-    $boolFields = ['visible', 'is_export_yandex', 'discontinued', 'without_products', 'hide_prices'];
+    $boolFields = ['visible', 'is_export_yandex', 'dump', 'discontinued', 'without_products', 'hide_prices'];
 
     foreach ($boolFields as $field)
     {

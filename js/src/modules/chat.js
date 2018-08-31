@@ -20,4 +20,8 @@ $(function() {
       $(this).closest('.chat').toggleClass('is-expanded');
     });
   }
+
+  $('.js-ready-answer').change(function() {
+    $('.chat--input').text($(this).val());
+  });
 });

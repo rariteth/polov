@@ -72,6 +72,11 @@ class OrderRepository implements IOrderRepository
     return $this->getOrderByAttributes(['external_id' => $guid]);
   }
 
+  public function getOrderByGuid($guid)
+  {
+    return $this->getOrderByAttributes(['guid' => $guid]);
+  }
+
   /**
    * @param Order $order
    *
@@ -257,7 +262,11 @@ class OrderRepository implements IOrderRepository
     $order = new \argilla\order\domains\Order();
     $order->setId($orderData['id']);
     $order->setOperatorId($orderData['operator_id']);
+    $order->setSource($orderData['source']);
     $order->setExternalId($orderData['external_id']);
+    if( !empty($orderData['guid']) )
+      $order->setGuid($orderData['guid']);
+
     $order->setType($orderData['type']);
     $order->setSum($orderData['sum']);
     $order->setCreatedAt(\DateTime::createFromFormat('Y-m-d H:i:s', $orderData['date_create']));

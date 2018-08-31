@@ -33,7 +33,7 @@ class OboimaApiLogger
       'Request',
       'url: '.Yii::app()->request->requestUri,
       'ip: '.Yii::app()->request->userHostAddress,
-      'rawBody: '.Yii::app()->request->getRawBody(),
+      'rawBody: '.Yii::app()->request->getPost('xml', ''),
       "\n"
     ];
 

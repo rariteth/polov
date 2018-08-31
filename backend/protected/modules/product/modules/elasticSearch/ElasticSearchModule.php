@@ -13,5 +13,5 @@ class ElasticSearchModule extends ProductModule
 
   public $position = 300;
 
-  public $enabled = false;
+  public $enabled = true;
 }

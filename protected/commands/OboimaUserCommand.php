@@ -135,7 +135,7 @@ class OboimaUserCommand extends LoggingCommand
             $userId = $links[$token->customer_guid];
             /** @var BFrontendUser $user */
             $user = $users[$userId];
-            echo "[{$user->id} {$user->external_id}] {$user->profile->name} {$user->profile->la} token = '{$token->guid}'", PHP_EOL;
+            echo "[{$user->id} {$user->external_id}] {$user->profile->name} {$user->profile->last_name} token = '{$token->guid}' http://oboima-gm.dev2.shogo.ru/profile/{$token->guid}", PHP_EOL;
         }
     }
 }

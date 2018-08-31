@@ -148,7 +148,7 @@ foreach ($model->products as $orderProduct)
       </div>
     </div>
 
-    <?php if (!empty($model->external_id)) $this->renderPartial('_chat', $_data_) ?>
+    <?php //if (!empty($model->external_id)) $this->renderPartial('_chat', $_data_) ?>
   </div>
 </div>
 

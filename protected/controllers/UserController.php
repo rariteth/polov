@@ -65,6 +65,56 @@ class UserController extends FController
       throw new CHttpException(404, 'Токен не валидный');
   }
 
+  public function actionTokenRestore()
+  {
+      $tokenUrl = '';
+
+      $form = new FForm('TokenRestoreForm', new TokenRestore());
+      $form->action = Yii::app()->controller->createUrl('user/tokenRestore');
+      $form->ajaxSubmit = false;
+      $form->validateOnChange = false;
+      $form->validateOnSubmit = false;
+      $form->autocomplete = false;
+
+      if ($form->process())
+      {
+          $email = $form->model->email;
+
+          if (!empty($email))
+          {
+              $user = User::model()->findByAttributes(['email' => $email]);
+              $guid = Arr::get($user, 'external_id', null, true);
+              if ($guid)
+              {
+                  $token = \oboima\model\OboimaToken::model()
+                      ->whereCustomer($guid)
+                      ->whereIsActive()
+                      ->find();
+                  if ($token)
+                      $tokenUrl = $token->getUrl(true);
+                  else
+                      $form->model->addError('email', 'Токен не найден в базе');
+              }
+              else
+              {
+                  $form->model->addError('email', 'По указанному E-mail токен не найден в базе');
+              }
+
+              if (!$form->model->hasErrors())
+              {
+                  // Здесь можно отправить уведомление
+              }
+          }
+      }
+
+      $data = [
+          'form' => $form,
+          'tokenUrl' => $tokenUrl,
+      ];
+
+      $this->render('token_restore', $data);
+  }
+
   /**
    * Редирект на обычную авторизацию
    */

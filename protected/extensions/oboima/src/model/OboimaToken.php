@@ -39,6 +39,14 @@ class OboimaToken extends \SActiveRecord
         ];
     }
 
+    public function getUrl($absolute = false)
+    {
+        $route = 'user/tokenLogin';
+        $actionParams = ['token' => $this->guid];
+
+        return $absolute ? \Yii::app()->createAbsoluteUrl($route, $actionParams) : \Yii::app()->createUrl($route, $actionParams);
+    }
+
     /**
      * @param $guid
      * @return $this

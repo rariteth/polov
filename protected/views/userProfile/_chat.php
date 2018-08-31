@@ -88,8 +88,8 @@
             </div>
             <?php if (!empty($predefinedMessagesList)) {?>
                 <div class="form-field form-field_hint-padding">
-                    <select>
-                        <option>Выберите готовый ответ</option>
+                    <select class="js-ready-answer">
+                        <option disabled selected>Выберите готовый ответ</option>
                         <?php foreach ($predefinedMessagesList as $pdm) {?>
                             <option><?php echo $pdm ?></option>
                         <?php } ?>

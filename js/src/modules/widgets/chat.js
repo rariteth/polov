@@ -62,7 +62,7 @@ export default class Chat {
           this.webSocketFallbackStop();
         }
       },
-      error: function(xhr) {
+      error: (xhr) => {
         // фатальная ошибка, прекращаем получение сообщений
         this.webSocketFallbackStop();
       }
@@ -188,6 +188,7 @@ export default class Chat {
       }
     }
 
+    console.log(1);
     this.$chatBody[0].scrollTop = this.$chatBody[0].scrollHeight;
   }
 

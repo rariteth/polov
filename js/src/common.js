@@ -13,6 +13,7 @@ import './modules/alphabet-filter';
 import './modules/back-button';
 import './modules/card';
 import './modules/spoilers';
+import './modules/profile';
 import './modules/chat';
 import ClosableTeaser from './modules/widgets/closable-teaser';
 

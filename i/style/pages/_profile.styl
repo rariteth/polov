@@ -390,6 +390,7 @@ $profile-aside-width = 380px;
   line-height: 43px;
   padding: 0 25px;
   box-shadow: 0 4px 20px rgba(#000, .25);
+  font-size: 1.6rem;
 }
 
 
@@ -791,7 +792,7 @@ $profile-aside-width = 380px;
     font-size: 1.6rem;
   }
 
-  .item-wrapper + .item-wrapper {
+  .item + .item {
     margin-top: 18px;
   }
 
@@ -922,5 +923,53 @@ $profile-aside-width = 380px;
     transform: translateY(-50%);
     background: url(/i/info-icon-gray.svg) no-repeat 50%;
     cursor: pointer;
+  }
+}
+
+
+// Help
+
+.order-history-help {
+  display: none;
+  width: 100%; height: 100%;
+  background: rgba($white, .85);
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 9999;
+
+  .order-history-table--number:after {
+    content: '';
+    display: block;
+    width: 55px; height: 81px;
+    background: url(/i/help-arrow.svg) no-repeat 50% / contain;
+    position: absolute;
+    left: 100%; top: 5px;
+    margin-left: 5px;
+  }
+}
+
+.order-history-help--text {
+  font-size: 1.8rem;
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+
+  @media $handheld {
+    font-size: 1.6rem;
+  }
+}
+
+.order-history-help--close {
+  @extend .btn;
+  bordered-btn(3px, $blue);
+  background: transparent;
+  line-height: 43px;
+  border-radius: 30px;
+  padding: 0 25px;
+  font-size: 1.6rem;
+  margin-top: 10px;
+
+  &:hover {
+    background: $white;
   }
 }

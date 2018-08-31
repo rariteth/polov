@@ -13,7 +13,7 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
 <?php if ($data->url instanceof FilterElementItemUrl) {?>
     <?php $selected = $data->url->isSelected() ?>
     <?php $method = ($selected ? 'renderRemoveButton' : 'render')?>
-    <div class="item" <?php if($selected) {?>style="background-color: red"<?php } ?>>
+    <div class="item<?php if($selected) {?> is-active<?php } ?>">
         <?php ob_start() ?>
             <img src="<?php echo $data->image->pre ?>" alt="<?php echo CHtml::encode($data->name) ?>" />
         <?php $data->url->$method(ob_get_clean(), [], ['class' => 'item--image']) ?>

@@ -10,8 +10,7 @@ namespace argilla\ext\set;
 use argilla\order\domains\Order;
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
-use argilla\order\interfaces\IProduct;
-use Yii, DaoProduct, DaoAssociation, Arr, CDbCriteria, PriceHelper, WineHelper;
+use Yii, DaoProduct, DaoAssociation, Arr, CDbCriteria, PriceHelper;
 
 Yii::import('frontend.share.components.dao.DaoProduct');
 Yii::import('frontend.share.components.dao.DaoAssociation');

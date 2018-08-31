@@ -31,7 +31,6 @@ class Delivery extends \argilla\order\entity\Delivery
 
     if( !$this->isFree() && empty($this->getPrice()) )
       return false;
-
     return true;
   }
 }

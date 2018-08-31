@@ -10,13 +10,11 @@ namespace argilla\order\factory;
 use argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator;
 use \Yii;
 use argilla\order\domains\Order;
-use argilla\order\interfaces\IBuyer;
+use argilla\order\domains\Buyer;
 use argilla\order\interfaces\IOrderDelivery;
-use argilla\order\interfaces\IOrder;
-
 use argilla\order\domains\Product;
 use argilla\order\domains\ProductItem;
-use argilla\order\interfaces\IPayment;
+use argilla\order\domains\Payment;
 use argilla\deliveryCalculator\domains\OrderDeliveryCalculator;
 use argilla\collection\FBasket;
 use argilla\collection\components\FCollection;
@@ -35,7 +33,7 @@ class BasketOrderFactory
   public function create(\Order $orderModel = null, \OrderDelivery $orderDelivery = null, \OrderPayment $orderPayment = null, FBasket $basket, IOrderDeliveryCalculator $deliveryCalculator = null)
   {
     $order = new Order();
-    $order->setType(Order::TYPE_FULL);
+    $order->setType(Order::TYPE_BASKET);
 
     if( isset($orderModel) )
       $this->setOrderData($order, $orderModel);
@@ -123,13 +121,13 @@ class BasketOrderFactory
     return $order;
   }
 
-  public function setOrderData(IOrder $order, \Order $model)
+  public function setOrderData(Order $order, \Order $model)
   {
     $order->setComment($model->comment);
     $this->setBayer($order->getBuyer(), $model);
   }
 
-  public function setBayer(IBuyer $buyer, \Order $model)
+  public function setBayer(Buyer $buyer, \Order $model)
   {
     $buyer->setName($model->name);
     $buyer->setPhone($model->phone);
@@ -150,7 +148,7 @@ class BasketOrderFactory
     }
   }
 
-  public function setPayment(IPayment $payment, \OrderPayment $model)
+  public function setPayment(Payment $payment, \OrderPayment $model)
   {
     if( isset($model->paymentType) )
     {
@@ -159,7 +157,7 @@ class BasketOrderFactory
     }
   }
 
-  public function setProducts(IOrder $order, FBasket $basket)
+  public function setProducts(Order $order, FBasket $basket)
   {
     /**
      * @var \Product $element
@@ -196,7 +194,7 @@ class BasketOrderFactory
     }
   }
 
-  private function calcDelivery(IOrder $order, IOrderDeliveryCalculator $deliveryCalculator = null)
+  private function calcDelivery(Order $order, IOrderDeliveryCalculator $deliveryCalculator = null)
   {
     if( is_null($deliveryCalculator) )
       $deliveryCalculator = new OrderDeliveryCalculator();
@@ -231,7 +229,7 @@ class BasketOrderFactory
 
   /**
    * @param Product $product
-   * @param \FActiveRecord $item
+   * @param \FActiveRecord|\FCollectionElementBehavior $item
    *
    * @internal param $orderProduct
    */

@@ -7,23 +7,23 @@
  */
 namespace argilla\deliveryCalculator\interfaces;
 
-use argilla\order\interfaces\IOrder;
+use argilla\order\domains\Order;
 
 interface IOrderDeliveryCalculator
 {
   /**
    * Расчет доставку для заказа
-   * @param IOrder $order
+   * @param Order $order
    *
    * @return mixed
    */
-  public function calculateDelivery(IOrder $order);
+  public function calculateDelivery(Order $order);
 
   /**
    * Расчет доставки для всех типов
-   * @param IOrder $order
+   * @param Order $order
    *
    * @return mixed
    */
-  public function getCalculatedDeliveryList(IOrder $order);
+  public function getCalculatedDeliveryList(Order $order);
 }

@@ -9,16 +9,16 @@ namespace argilla\order\domains;
 
 /**
  * Class Order
- * @package argilla\order\domains
- * @method Delivery getDelivery()
 */
 class Order extends \argilla\order\entity\Order implements \JsonSerializable
 {
   public function __construct()
   {
-    $this->setId(null);
+    $this->id = null;
     $this->setExternalId('');
-    $this->setType(static::TYPE_FULL);
+    $this->setSource(static::SOURCE_DEFAULT);
+    $this->guid = null;
+    $this->setType(static::TYPE_BASKET);
     $this->setSum(0);
     $this->setCreatedAt(new \DateTime());
     $this->setComment('');
@@ -34,7 +34,7 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
 
   public function calcSum()
   {
-    $sum = array_reduce($this->getProducts(), function ($sum, $product) {
+    $sum = array_reduce($this->getProducts(), function ($sum, Product $product) {
       $sum += ($product->getPrice() - $product->getDiscount()) * $product->getCount();
 
       return $sum;
@@ -48,14 +48,14 @@ class Order extends \argilla\order\entity\Order implements \JsonSerializable
     return $this->getSum() + $this->getDelivery()->getPrice();
   }
 
-  public function setExternal($type, $id)
+  public function setExternal($source, $id)
   {
-    return $this->setType($type)->setExternalId($id);
+    return $this->setSource($source)->setExternalId($id);
   }
 
   public function isExternalOrder()
   {
-    return in_array($this->getType(), [static::TYPE_YANDEX, static::TYPE_WIKIMART, static::TYPE_ACTIVIZM]);
+    return in_array($this->getSource(), [static::SOURCE_DEFAULT]);
   }
 
   public function isDelivery()

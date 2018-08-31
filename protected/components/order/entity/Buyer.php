@@ -8,9 +8,8 @@
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
-use argilla\order\interfaces\IBuyer;
 
-class Buyer implements IBuyer
+class Buyer
 {
   use ConfigurationTrait;
 
@@ -147,5 +146,4 @@ class Buyer implements IBuyer
   {
     $this->guid = $guid;
   }
-
 }

@@ -12,6 +12,7 @@ use oboima\api\export\soap\SoapConfig;
 use argilla\order\domains\Order;
 use oboima\api\import\ImportOrder;
 use \Exception;
+use oboima\api\import\ImportToken;
 use oboima\api\import\ImportUser;
 
 class OboimaApi

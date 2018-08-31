@@ -7,8 +7,16 @@
 
 namespace oboima\api\import;
 
+use Yii;
 use oboima\api\response\XmlResponse;
 use oboima\model\OboimaUser;
+
+Yii::import('backend.components.*');
+Yii::import('backend.components.db.*');
+Yii::import('backend.components.interfaces.*');
+Yii::import('backend.modules.user.components.*');
+Yii::import('backend.modules.user.models.*');
+Yii::import('backend.models.behaviors.*');
 
 /*
 <?xml version="1.0" encoding="windows-1251" ?>
@@ -93,6 +101,35 @@ class ImportUser extends AbstractImportXml
 
                     if (!$userOld->save())
                         throw new \Exception(implode(', ', $userOld->getErrors()));
+
+                    $user = \BFrontendUser::model()->findByAttributes(['external_id' => $guid]) ?? new \BFrontendUser();
+                    $profile = \Arr::getValue($user, 'profile', null) ?? new \BUserProfile();
+
+                    $user->manager = $userOld->manager;
+                    $user->visible = !$userOld->block;
+                    $user->login = $userOld->guid;
+                    $user->password = $userOld->password;
+                    $user->external_id = $userOld->guid;
+                    $user->email = $userOld->email;
+
+                    if ($user->save())
+                    {
+                        $message .= ', пользователь сайта сохранён';
+
+                        $profile->user_id = $user->id;
+                        list($profile->last_name, $profile->name) = explode(' ', $userOld->name);
+                        $profile->address = $userOld->city;
+                        $profile->phone = $userOld->phone;
+
+                        if ($profile->save())
+                            $message .= ', профиль сохранён';
+                        else
+                            $message .= ', не получилось сохранить профиль';
+                    }
+                    else
+                    {
+                        $message .= ', не получилось сохранить пользователя сайта';
+                    }
                 }),
             ]);
 

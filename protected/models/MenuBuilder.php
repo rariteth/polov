@@ -358,13 +358,20 @@ class MenuBuilder extends BaseMenuBuilder
     $rows = ProductParameterVariant::model()->findAll($criteria);
     foreach ($rows as $item)
     {
+      if (!isset($ppnAllias))
+      {
+          $df = new DaoFacet();
+          $row = $df->getParameterByAttributes(['parameter' => $item->param_id]);
+          $ppnAllias = Arr::get($row, 'alias', $key, true);
+      }
+
       /**
        * @var ProductParameterVariant $item
        */
       $menu[$item->id] = [
         'label' => $item->name,
         'position' => $item->position,
-        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '/oboi/f/' . $key . '-' . $item->id . '/',
+        'url' => (is_callable($urlCallback)) ? $urlCallback($item) : '/oboi/f/' . $ppnAllias . '-' . $item->facetAlias . '/',
       ];
     }
 

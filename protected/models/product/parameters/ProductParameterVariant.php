@@ -13,6 +13,7 @@
  * @property string $position
  * @property string $url
  * @property string $notice
+ * @property string $facetAlias
  *
  * @property ProductParameterName $parameterName
  *
@@ -21,6 +22,8 @@
 class ProductParameterVariant extends FActiveRecord
 {
   const BASE_UPLOAD_PATH = 'f/upload/images/color/';
+
+  protected $facetAlias;
 
   public function relations()
   {
@@ -68,5 +71,21 @@ class ProductParameterVariant extends FActiveRecord
     {
       $parameterName->setVariants($variants);
     }
+  }
+
+  public function getFacetAlias()
+  {
+      if (null === $this->facetAlias)
+      {
+          $df = new DaoFacet();
+          $row = $df->getVariantByAttributes([
+              'parameter' => $this->param_id,
+              'variant' => $this->id,
+          ], true);
+
+          $this->facetAlias = Arr::get($row, 'alias', $this->id, true);
+      }
+
+      return $this->facetAlias;
   }
 }

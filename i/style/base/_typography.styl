@@ -70,6 +70,7 @@ body {
 
 .h3 {
   font-size: 1.8rem;
+  font-weight: bold;
 }
 
 .h4 {
@@ -255,8 +256,14 @@ for $i in (10..40) {
       content: '●';
       font-size: .75em;
       display: inline-block;
-      margin-right: .5em;
+      position: absolute;
+      left: 0; top: .2em;
     }
+  }
+
+  li {
+    padding-left: 1em;
+    position: relative;
   }
 
   li {

@@ -52,6 +52,7 @@ class OboimaUser extends \SActiveRecord
         return 'jos_users';
     }
 
+    /*
     public function save($runValidation = true, $attributes = null)
     {
         throw new \CDbException('Нельзя сохранять данные в старой таблице '. $this->tableName());
@@ -71,12 +72,27 @@ class OboimaUser extends \SActiveRecord
     {
         throw new \CDbException('Нельзя сохранять данные в старой таблице '. $this->tableName());
     }
+    */
 
     public function rules()
     {
         return [
             [$this->attributeNames(), 'safe'],
         ];
+    }
+
+    public function createWebUserProfile(\BFrontendUser $user, \BUserProfile $profile)
+    {
+        if (null === $user)
+            $user = new \BFrontendUser();
+        if (null === $profile)
+            $profile = new \BUserProfile();
+
+        $user->visible = 1;
+        $user->manager = $this->manager;
+        $user->login = $this->username;
+        $user->external_id = $this->guid;
+        $user->email = $this->email;
     }
 
     /**

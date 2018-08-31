@@ -75,7 +75,7 @@ abstract class BProductStructure extends BActiveRecord
   public function updateVisibility()
   {
     $pk = $this->getPrimaryKey();
-    !empty($this->visible) ? $this->setVisible($pk) : $this->unsetVisible($pk);
+    !empty($this->visible) ? $this->setVisibility($pk) : $this->unsetVisibility($pk);
   }
 
   public function attributeLabels()
@@ -159,7 +159,7 @@ abstract class BProductStructure extends BActiveRecord
   /**
    * @param integer $pk
    */
-  private function setVisible($pk)
+  private function setVisibility($pk)
   {
     $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $command = $builder->createFindCommand($this->assignmentTable, $this->buildVisibleCriteria($pk));
@@ -187,7 +187,7 @@ abstract class BProductStructure extends BActiveRecord
   /**
    * @param integer $pk
    */
-  private function unsetVisible($pk)
+  private function unsetVisibility($pk)
   {
     $criteria = new CDbCriteria();
     $criteria->compare(static::getRowName(get_called_class()), $pk);

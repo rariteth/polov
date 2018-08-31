@@ -67,7 +67,7 @@
             <?php foreach ($category['items'] as $collectionId => $collection) {?>
               <div class="item">
                 <a class="item--image" href="<?php echo $collection['url'] ?>">
-                  <img src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
+                  <img src="/i/no_photo.png" data-src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
                 <?php $amount = $statistic->getCollectionProductsCount($collectionId, $partitionId) ?>
@@ -81,5 +81,5 @@
 
     </div>
   </div>
-  
+
 </div>

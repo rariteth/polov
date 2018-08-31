@@ -66,3 +66,7 @@ if (IS_SMALL_MOBILE_WIDTH()) {
     $('#collections-sorting').stop(true, true).fadeOut();
   });
 }
+
+$(function() {
+  $('img').unveil(200);
+});

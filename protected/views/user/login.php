@@ -40,6 +40,7 @@
       <h1 class="h1 auth-page--form-caption">Вход в личный кабинет</h1>
       <?php echo $loginForm->render();?>
       <div class="auth-page--form-footer">
+        <a href="<?php echo $this->createUrl('user/tokenRestore');?>">Получить ссылку</a>
         <?php /*<a href="<?php echo $this->createUrl('user/registration');?>">Регистрация</a>*/ ?>
       </div>
     </div>

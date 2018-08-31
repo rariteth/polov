@@ -123,6 +123,7 @@ class OboimaUserCommand extends LoggingCommand
         $guids = Arr::map($users, 'id', 'external_id');
         $guids = array_filter($guids);
 
+        /** @var \oboima\model\OboimaToken[] $tokens */
         $tokens = \oboima\model\OboimaToken::model()
             ->whereCustomer($guids)
             ->indexByCustomerGuid()

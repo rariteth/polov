@@ -4,8 +4,7 @@ class m180831_143231_delete_order_fields extends CDbMigration
 {
 	public function up()
 	{
-    $this->execute('TABLE `{{order}}` DROP `source`');
-    $this->execute('TABLE `{{order}}` DROP `guid`');
+    $this->execute('ALTER TABLE `{{order}}` DROP `source`,  DROP `guid`');
 	}
 
 	public function down()

@@ -121,7 +121,7 @@ class SearchController extends FController
     $ids = $elastic->search($this->query, 0, $limit);
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'amount_main DESC, amount_other DESC';
+    $criteria->order = 'dump DESC';
     $criteria->limit = $limit;
 
     if( !empty($ids) )

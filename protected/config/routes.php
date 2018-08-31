@@ -59,7 +59,7 @@ return array(
   //'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   // 'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
   'userTokenRestore' => array('user/tokenRestore', 'pattern' => 'profile/getnewtoken'),
-  'userTokenLogin' => array('user/tokenLogin', 'pattern' => 'profile/<token:\w+>'),
+  'userTokenLogin' => array('user/tokenLogin', 'pattern' => 'profile/<token:\w+>'),// должно быть последним, т.к. ловит все на этот паттерн
 
 
   // userProfile
@@ -185,4 +185,7 @@ return array(
     'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),*/
 
   //'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
+
+
+    'xmlUserCreate' => ['oboimaXmlTest/<action>', 'pattern' => 'xt/<action:.+>'],
 );

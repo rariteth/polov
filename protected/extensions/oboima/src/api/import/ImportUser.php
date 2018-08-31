@@ -44,9 +44,13 @@ class ImportUser extends AbstractImportXml
             $reader = $this->createXmlReader();
 
             $reader->setFilters([
-                new \XmlFilter('user', function (\XMLReader $reader) use ($message)
+                new \XmlFilter('user', function (\XMLReader $reader) use ($response)
                 {
                     $guid = $reader->getAttribute('customer_guid');
+
+                    if (empty($guid))
+                        $guid = $reader->getAttribute('guid');
+
                     if (empty($guid))
                         throw new \Exception('GUID не указан');
 
@@ -77,7 +81,8 @@ class ImportUser extends AbstractImportXml
                     // Игнорировать эти поля, если пришло пустое значение
                     $exceptEmpty = ['password'];
 
-                    foreach ($userOld->attributeNames() as $attributeName)
+                    $attributeNames = $userOld->attributeNames();
+                    foreach ($attributeNames as $attributeName)
                     {
                         $value = $reader->getAttribute($attributeName);
 
@@ -89,9 +94,11 @@ class ImportUser extends AbstractImportXml
                     }
 
                     // Жосткий алгоритм со старого сайта
-                    $notification = $reader->getAttribute('notification');
-                    $userOld->confirm_sms = (in_array($notification, [2,4]));
-                    $userOld->confirm_email = (in_array($notification, [1,4]));
+                    if ($notification = $reader->getAttribute('notification'))
+                    {
+                        $userOld->confirm_sms = (in_array($notification, [2,4]));
+                        $userOld->confirm_email = (in_array($notification, [1,4]));
+                    }
 
                     if ('confirm' === $scenario)
                     {
@@ -106,9 +113,10 @@ class ImportUser extends AbstractImportXml
                     $profile = \Arr::getValue($user, 'profile', null) ?? new \BUserProfile();
 
                     $user->manager = $userOld->manager;
-                    $user->visible = !$userOld->block;
+                    $user->visible = (int) !$userOld->block;
                     $user->login = $userOld->guid;
                     $user->password = $userOld->password;
+                    $user->confirmPassword = $userOld->password;
                     $user->external_id = $userOld->guid;
                     $user->email = $userOld->email;
 
@@ -124,16 +132,16 @@ class ImportUser extends AbstractImportXml
                         if ($profile->save())
                             $message .= ', профиль сохранён';
                         else
-                            $message .= ', не получилось сохранить профиль';
+                            $message .= ', не получилось сохранить профиль:' . implode(', ', $profile->getErrors());
                     }
                     else
                     {
-                        $message .= ', не получилось сохранить пользователя сайта';
+                        $message .= ', не получилось сохранить пользователя сайта: ' . implode(', ', $user->getErrors());
                     }
+
+                    $response->success($message);
                 }),
             ]);
-
-            $response->success($message);
         }
         catch (\Exception $e)
         {

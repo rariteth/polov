@@ -187,7 +187,7 @@ $config = [
     ],
 
     'request' => [
-      'class' => 'frontend.components.filter.FilterHttpRequest'
+      'class' => 'frontend.components.filter.FilterHttpRequest',
     ],
   ],
 

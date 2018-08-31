@@ -26,8 +26,8 @@ Yii::import('frontend.models.product.components.StatisticService');
  * @property integer $position_accessories
  * @property integer Sshow_cheaper
  *
- * @property FActiveImage $image
- * @property FActiveImage $imagePopular
+ * @property FSingleImage $image
+ * @property FSingleImage $imagePopular
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)

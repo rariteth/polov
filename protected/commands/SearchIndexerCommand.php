@@ -67,7 +67,7 @@ class SearchIndexerCommand extends LoggingCommand
 
   protected function delete()
   {
-    $this->builder->createSqlCommand("DELETE FROM {{fulltext_search}} WHERE 1")->execute();
+    $this->builder->createSqlCommand("DELETE FROM " . self::FULLTEXT_SEARCH_TABLE . " WHERE 1")->execute();
   }
 
   protected function insert()
@@ -80,12 +80,13 @@ class SearchIndexerCommand extends LoggingCommand
      * REPAIR TABLE <TableName> QUICK;
      */
 
-    $selectAttributeString = 'p.name, p.articul, c.name, l.name';
+    $selectAttributeString = 'r.name, c.name, l.name, p.articul';
     $sql = "INSERT INTO ".self::FULLTEXT_SEARCH_TABLE." SELECT DISTINCT a.id, p.id, CAST(LOWER(CONCAT_WS(' ', ".$selectAttributeString.")) AS CHAR) AS name  
     FROM {{product}} AS p
         JOIN {{product_assignment}} AS a ON p.id = a.product_id
         LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
         LEFT OUTER JOIN {{product_collection}} AS l ON a.collection_id = l.id
+        LEFT OUTER JOIN {{product_partition}} AS r ON a.partition_id = r.id
         ";
     $command = $this->builder->createSqlCommand($sql);
     $command->execute();

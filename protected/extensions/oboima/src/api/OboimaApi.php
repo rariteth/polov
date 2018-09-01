@@ -33,6 +33,7 @@ class OboimaApi
     $this->errors = [];
   }
 
+  //to-do: Не выностьи реализацию из класса!!!
   public function getErrors()
   {
       return $this->errors;
@@ -45,9 +46,11 @@ class OboimaApi
    */
   public function exportOrderTo1C(Order $order)
   {
-    $guid = $this->client->exportOrder($order);
+    $number = $this->client->exportOrder($order);
+    if( preg_match('/(\d\d\d\d)$/', $number, $matches))
+      return $matches[1];
 
-    return $guid;
+    return $number;
   }
 
   /**

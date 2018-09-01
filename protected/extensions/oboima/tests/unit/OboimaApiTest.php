@@ -70,6 +70,15 @@ class OboimaApiTest extends TestCase
     $this->assertEquals($order->getTotalSum(), 23280);
   }
 
+  /*  public function testExportOrder()
+    {
+      $config = new \oboima\api\export\soap\SoapConfig();
+      $client = new \oboima\api\export\soap\OboimaClient($config);
+      //$guid = $client->exportOrder($this->getOrder());
+      //$this->assertEmpty($guid);
+    }*/
+
+
 /*  '<?xml+version="1.0"+encoding="windows-1251"?>
 <order+guid="229a1f34-ab90-11e8-9667-005056be36ef"+date="2018.08.29"+number="0022"+customer_notification="0"+customer_guid="ef521ef1-6a99-11e6-833c-005056be36ef"+main_manager_guid="8eed6fb0-8e29-11e8-885a-005056be36ef"+second_manager_guid="00000000-0000-0000-0000-000000000000"+designer_guid="00000000-0000-0000-0000-000000000000"+designer_bonus=""+referal_guid="00000000-0000-0000-0000-000000000000"+referal_bonus=""+referal_bonus_provider=""+customer_region="Рязань"+SendToCabinetWithoutDiscount="0"+delivery_method=""+delivery_adress=""+delivery_info=""+prepaid_summ=""+shipped=""+debt="4346"+invoice_availability="0"+order_status="Принят"+payment_status="Не+оплачен">
 	<items>

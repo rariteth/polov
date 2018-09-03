@@ -13,7 +13,7 @@
   </div>
   <ul>
     <li class="has-dropdown">
-      <a href="#">Каталог обоев <span class="toggler js-toggle-menu-item"></span></a>
+      <a href="<?php echo ViewHelper::getCatalogUrl() ?>">Каталог обоев <span class="toggler js-toggle-menu-item"></span></a>
       <ul class="dropdown">
         <li class="has-dropdown">
           <a class="dropdown--caption">Помещение</a>

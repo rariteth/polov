@@ -7,7 +7,7 @@
   <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
   <ul>
     <li class="has-dropdown">
-      <a href="">Каталог обоев</a>
+      <a href="<?php echo ViewHelper::getCatalogUrl() ?>">Каталог обоев</a>
       <div class="dropdown">
         <ul class="wrapper">
           <li class="dropdown--column">

@@ -56,7 +56,8 @@ class DaoParameter extends AbstractDao
    */
   public function getVariantsByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = null)
   {
-    return $this->indexData($this->getAllRecords(self::VARIANT_TABLE, $criteria, $useCache), $indexBy);
+    $records = $this->getAllRecords(self::VARIANT_TABLE, $criteria, $useCache);
+    return $this->indexData($records, $indexBy);
   }
 
   /**
@@ -87,9 +88,9 @@ class DaoParameter extends AbstractDao
    *
    * @return array
    */
-  public function getParameterNameByAttributes(array $attributes, $useCache = false)
+  public function getParameterNameByAttributes(array $attributes, $useCache = false, $alias = 't')
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+    $criteria = $this->createCriteriaByAttributes($attributes, $alias);
     return $this->getOneRecord(self::PARAMETER_NAME_TABLE, $criteria, $useCache);
   }
 

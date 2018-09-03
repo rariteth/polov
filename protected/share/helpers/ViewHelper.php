@@ -335,4 +335,9 @@ class ViewHelper
 
     }, $param->getValues()));
   }
+
+  public static function getCatalogUrl()
+  {
+      return Yii::app()->createUrl('product/partition', ['partition' => ProductPartition::findUrlById(ProductPartition::OBOI_ID)]);
+  }
 }

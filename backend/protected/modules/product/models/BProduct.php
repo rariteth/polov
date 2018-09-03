@@ -317,4 +317,39 @@ class BProduct extends BActiveRecord
 
     return BGridSettings::model()->visible()->filter()->findAll();
   }
+
+    public function getUrl($absolute = false)
+    {
+        static $pattern;
+
+        $template = 'product/one';
+        $data = array(
+            'url' => $this->url,
+            'partition' => Arr::get($this->partition, 'url'),
+            'category' => Arr::get($this->category, 'url'),
+            'collection' => Arr::get($this->collection, 'url'),
+        );
+
+        if (null === $pattern)
+        {
+            $pattern = '';
+            $routes = require_once(Yii::app()->basePath . '/../../protected/config/routes.php');
+            foreach ($routes as $route)
+            {
+                if ($template == $route[0])
+                    $pattern = $route['pattern'];
+            }
+        }
+
+        if (!empty($pattern))
+        {
+            $url = $pattern;
+            foreach ($data as $key => $value)
+                $url = preg_replace('~<' . $key . '[^>]*?>~is', $value, $url);
+
+            return '/' . $url;
+        }
+
+        return $absolute ? Yii::app()->createAbsoluteUrl($template, $data) : Yii::app()->createUrl($template, $data);
+    }
 }

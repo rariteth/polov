@@ -150,6 +150,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public function getHeader()
   {
+    // Поменял это? Поменяй SearchIndexerCommand::insert()
+
     if( !empty($this->name_site) )
       return $this->name_site;
 
@@ -173,6 +175,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public function getUrl($absolute = false)
   {
+    // Поменял это? Поменяй BProduct::getUrl() и CollectionsService::initItems()
+
     $route = 'product/one';
     $data = array(
       'url' => $this->url,

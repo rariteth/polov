@@ -29,9 +29,10 @@ class ElementListFilter
    */
   public function onlyMultipleItems($allowWithPropertyShowOne = true, $allowSelected = true)
   {
-    $this->filterChain[] = function ($elements) use ($allowWithPropertyShowOne, $allowSelected) {
-
-      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($allowWithPropertyShowOne, $allowSelected) {
+    $this->filterChain[] = function ($elements) use ($allowWithPropertyShowOne, $allowSelected)
+    {
+      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($allowWithPropertyShowOne, $allowSelected)
+      {
         if( $allowWithPropertyShowOne )
         {
           $minimalAmount = $element->showOne ? 1 : 2;

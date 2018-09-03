@@ -274,6 +274,7 @@
   </div>
 </section>
 
+<?php /* // refs #51485
 <section class="responses-section mobile-spoiler js-mobile-spoiler is-collapsed">
   <div class="responses-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
     <span>Отзывы</span>
@@ -282,5 +283,6 @@
     <?php $this->renderPartial('one/_cackle', ['model' => $model])?>
   </div>
 </section>
+ */ ?>
 
 <?php if ($model->size()->exists()) $this->renderPartial('one/_calculator', $_data_);?>

@@ -39,10 +39,8 @@
     <a class="companion-popup--card-link js-companion-link">Перейти в карточку</a>
   </div>
 </div>
-<?php
-$gallery = $model->getImages('gallery');
-if (!empty($gallery)) { ?>
-  <?php  ?>
+<?php $gallery = $model->getImages('gallery') ?>
+<?php if (!empty($gallery)) { ?>
   <div class="product-card--gallery">
     <div class="product-card--gallery-caption">
       Фото в интерьере

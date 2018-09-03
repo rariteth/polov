@@ -109,7 +109,9 @@ class ImportUser extends AbstractImportXml
                     if (!$userOld->save())
                         throw new \Exception(implode(', ', $userOld->getErrors()));
 
-                    $user = \BFrontendUser::model()->findByAttributes(['external_id' => $guid]) ?? new \BFrontendUser();
+                    $user = \BFrontendUser::model()->findByAttributes(['external_id' => $userOld->guid])
+                        ?? \BFrontendUser::model()->findByAttributes(['email' => $userOld->email])
+                        ?? new \BFrontendUser();
                     $profile = \Arr::getValue($user, 'profile', null) ?? new \BUserProfile();
 
                     $user->manager = $userOld->manager;

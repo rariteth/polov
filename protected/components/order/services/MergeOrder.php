@@ -74,7 +74,6 @@ class MergeOrder
     return $currentOrder;
   }
 
-
   /**
    * @param $externalId
    *

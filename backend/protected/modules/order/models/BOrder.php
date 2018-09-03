@@ -96,7 +96,7 @@ class BOrder extends BActiveRecord
       'totalSum' => 'Итого (с доставкой)',
       'status_export' => 'Статус экспорта (1С)',
       'operatorCode' => 'Код оператора',
-      'chargeOffScore' => 'Списано баллов'
+      'clientNumber' => 'Номер заказа клиента'
     ));
   }
 
@@ -193,6 +193,12 @@ class BOrder extends BActiveRecord
     $data = json_decode($this->custom_fields, true);
 
     return Arr::get($data, $field);
+  }
+
+
+  public function getClientNumber()
+  {
+    return $this->getCustomField("number");
   }
 
   /**

@@ -8,6 +8,7 @@
 
 namespace oboima;
 
+use argilla\order\domains\Order;
 use argilla\order\repository\OrderRepository;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
@@ -17,16 +18,20 @@ class SendOrderEventHandler extends AbstractListener
 {
   /**
    * @param EventInterface $event
-   * @param \argilla\order\domains\Order $param
+   * @param Order $param
    */
   public function handle(EventInterface $event, $param = null)
   {
+    /** @var Order $order */
+    $order = $param;
+
     $api = new OboimaApi();
-    $guid = $api->exportOrderTo1C($param);
-    $param->setExternalId($guid);
+    $guid = $api->exportOrderTo1C($order);
+    $order->setExternalId($guid);
+    $order->setCustomField('number', $guid);
 
     $repository = new OrderRepository();
-    $repository->updateOrder($param);
+    $repository->updateOrder($order);
   }
 }
 

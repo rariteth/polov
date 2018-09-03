@@ -30,6 +30,8 @@
 
 <table class="detail-view table table-striped table-bordered">
   <tbody>
+    <?php echo $form->contentRow($model, 'clientNumber', $model->getClientNumber()); ?>
+
     <?php echo $form->textFieldRow($model, 'name'); ?>
 
     <?php echo $form->textFieldRow($model, 'email'); ?>

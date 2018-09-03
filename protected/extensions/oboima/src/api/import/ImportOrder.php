@@ -113,7 +113,7 @@ class ImportOrder extends AbstractImportXml
 
         $product->setCount($quantity);
         $product->setSum($sumWithDiscount);
-        $product->setPrice($priceWithoutDiscount - $priceDiscount);
+        $product->setPrice($priceWithoutDiscount);
         $product->setDiscount($priceDiscount);
 
         $itemComment = new ProductItem();

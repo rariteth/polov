@@ -13,6 +13,7 @@ $this->widget('BGridView', array(
   'dataProvider' => $dataProvider,
   'columns'      => array(
     array('name' => 'id', 'class' => 'BPkColumn'),
+    array('name' => 'clientNumber', 'filter' => false),
     array('name' => 'date_create', 'class' => 'BDatePickerColumn'),
 
     array(

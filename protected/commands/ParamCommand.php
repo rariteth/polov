@@ -73,10 +73,15 @@ class ParamCommand extends LoggingCommand
 
   public function actionChangeType($args)
   {
-    if (empty($args) || !isset($args[0], $args[1]) || empty($args[0]) || empty($args[1]))
-        throw new RuntimeException('id параметра и новый тип должны быть заданы');
+      if (empty($args) || count($args) < 2)
+          throw new RuntimeException('id параметра и новый тип должны быть заданы');
 
-    $this->paramManager->changeType($args[0], $args[1]);
+      $last = count($args) - 1;
+
+      for ($index = 0; $index < $last; $index++)
+      {
+          $this->paramManager->changeType($args[$index], $args[$last]);
+      }
   }
 
   public function getOptionHelp()
@@ -86,7 +91,7 @@ class ParamCommand extends LoggingCommand
       {
           if (false !== strpos($v, 'changeType'))
           {
-              $options[$k] = 'changeType [id или key параметра] [тип, в который надо конвертировать параметр]';
+              $options[$k] = 'changeType [id или key параметра [id2 [id3...]]] [тип, в который надо конвертировать параметры]';
           }
       }
 

@@ -96,7 +96,13 @@ class ParamManager
 
             while ($row = $reader->read())
             {
-                $value = $row['value'];
+                $value = trim($row['value']);
+                if (empty($value))
+                {
+                    $this->echo('Параметр [' . $paramId . '] пустое значение, пропускаю');
+                    continue;
+                }
+
                 $this->echo('Параметр [' . $paramId . '] значение "' . $value . '", пытаюсь добавить');
 
                 $columns = [

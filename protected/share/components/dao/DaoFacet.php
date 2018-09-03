@@ -55,9 +55,9 @@ class DaoFacet extends AbstractDao
     return $this->getAllRecords(self::FACETED_SEARCH_TABLE, $criteria, false);
   }
 
-  public function insertUpdateVariant($paramter, $variant, $data)
+  public function insertUpdateVariant($parameter, $variant, $data)
   {
-    return $this->insertUpdate(self::FACETED_VARIANT_TABLE, ['parameter' => $paramter, 'variant' => $variant], $data);
+    return $this->insertUpdate(self::FACETED_VARIANT_TABLE, ['parameter' => $parameter, 'variant' => $variant], $data);
   }
 
   public function updateParameter($data, $attributes)

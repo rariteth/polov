@@ -38,20 +38,27 @@ class AbstractDao
    *
    * @return CDbCriteria
    */
-  protected final function createCriteriaByAttributes(array $attributes)
+  protected final function createCriteriaByAttributes(array $attributes, $alias = 't')
   {
     $criteria = new CDbCriteria();
+    $criteria->alias = $alias;
 
     foreach($attributes as $name => $value)
     {
-      if( !is_array($value) )
-      {
-        $criteria->compare($name, $value);
-      }
-      else
-      {
-        $criteria->addInCondition($name, $value);
-      }
+        // Поля, названия которых совпадают со спецсловами MySql
+        if (0 !== strpos($name, $criteria->alias . '.'))
+        {
+            $name = $criteria->alias . '.' . $name;
+        }
+
+        if (!is_array($value))
+        {
+            $criteria->compare($name, $value);
+        }
+        else
+        {
+            $criteria->addInCondition($name, $value);
+        }
     }
 
     return $criteria;

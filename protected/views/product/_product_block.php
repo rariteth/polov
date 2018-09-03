@@ -48,7 +48,7 @@
           $galleryCount = count($gallery);
           $first = array_pop($gallery)
         ?>
-        <a class="product--zoom-link js-gallery-item" href="<?php echo $first;?>"><span class="counter"><?php echo (count($gallery));?></span></a>
+        <a class="product--zoom-link js-gallery-item" href="<?php echo $first;?>"><span class="counter"><?php echo $galleryCount;?></span></a>
 
       <?php foreach($gallery as $item) {?>
         <a class="product--gallery-image js-gallery-item" href="<?php echo $item;?>"></a>

@@ -87,10 +87,26 @@ class ParameterBuilder
       if( array_search($syncId, $exceptionList) !== false )
         continue;
 
+      if( in_array($syncId,  ['basis', 'coating']) )
+      {
+        $value = $this->convertTextToCheckbox($value);
+      }
+
       $this->createParameter($value, $syncId, $productId, $parameterList);
     }
 
     return $parameterList;
+  }
+
+  private function convertTextToCheckbox($value)
+  {
+    if( is_array($value) )
+      throw new \RuntimeException('Праметр уже имеет множественне значение');
+
+    if( empty($value) )
+      return null;
+
+    return [$value];
   }
 
   private function getCurrentParameterData($productId)

@@ -15,6 +15,7 @@ use argilla\core\reader\Bundle;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\IReader;
 use argilla\core\reader\ReaderWithBuffer;
+use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
 use Yii, ImportHelper;
 
 Yii::import('frontend.share.helpers.ImportHelper');
@@ -44,6 +45,7 @@ class ParameterImport
 
     $dataManager = new \argilla\import\component\data\DataManager();
     $dataManager->addHandler(new ParameterHandler());
+    $dataManager->addHandler(new TwoWayAssociationHandler());
     $this->bind($reader, $dataManager);
 
     $reader->run();
@@ -53,7 +55,7 @@ class ParameterImport
   {
     $callable = new CallableClass();
     $callable->setCallable(function(Bundle $bundle) use ($dataManager) {
-      // Всременное решение поку не колучим актуальные данные по импорту
+      // Временное решение, пока не получим актуальные данные по импорту
       //$this->replaceRealProductIdByArticul($bundle);
       $commandManager = new CommandManager();
       $commandList = $dataManager->createCommandList($bundle);

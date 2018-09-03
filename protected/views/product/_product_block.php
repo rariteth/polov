@@ -41,7 +41,7 @@
     </div>
 
     <?php if( $gallery = $data->getImages('gallery') ) {?>
-      <?php $first = array_pop($gallery) ?>
+      <?php $first = reset($gallery) ?>
       <a class="product--zoom-link js-gallery-item" href="<?php echo $first;?>"><span class="counter"><?php echo (count($gallery) + 1);?></span></a>
 
       <?php foreach($gallery as $item) {?>

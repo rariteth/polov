@@ -61,7 +61,12 @@ class TwoWayAssociationHandler implements IHandler
     return $commands;
   }
 
-  private function createCommands(JsonDto $item)
+  /**
+   * @param JsonDto|\stdClass $item
+   *
+   * @return array
+   */
+  private function createCommands(\stdClass $item)
   {
     $commands = [];
 

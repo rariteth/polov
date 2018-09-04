@@ -171,7 +171,7 @@ class ProductParameterRepository
   {
     $idList = array_map(function (Parameter $parameter) {
       return $parameter->id;
-    }, $parameters);
+    }, iterator_to_array($parameters));
 
     if( !empty($idList) )
       $this->dao->deleteParameters(['id' => $idList]);

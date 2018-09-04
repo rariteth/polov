@@ -2,7 +2,7 @@
 /**
  * @var UserController $this
  * @var FForm $form
- * @var string $tokenUrl
+ * @var bool $tokenSent
  */
 ?>
 <div class="wrapper">
@@ -42,7 +42,9 @@
       <?php echo $form->render() ?>
       <div class="auth-page--form-footer">
         <?php /*<a href="<?php echo $this->createUrl('user/registration');?>">Регистрация</a>*/ ?>
-        <?php if (!empty($tokenUrl)) echo $tokenUrl ?>
+        <?php if ($tokenSent) { ?>
+            Ссылка выслана на указанный E-mail
+        <?php } ?>
       </div>
     </div>
   </div>

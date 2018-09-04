@@ -67,7 +67,7 @@ class UserController extends FController
 
   public function actionTokenRestore()
   {
-      $tokenUrl = '';
+      $tokenSent = false;
 
       $form = new FForm('TokenRestoreForm', new TokenRestore());
       $form->action = Yii::app()->controller->createUrl('user/tokenRestore');
@@ -90,9 +90,7 @@ class UserController extends FController
                       ->whereCustomer($guid)
                       ->whereIsActive()
                       ->find();
-                  if ($token)
-                      $tokenUrl = $token->getUrl(true);
-                  else
+                  if (!$token)
                       $form->model->addError('email', 'Токен не найден в базе');
               }
               else
@@ -104,13 +102,14 @@ class UserController extends FController
               {
                   $form->sendNotification('miroshnichenko@shogo.ru', ['user' => $user, 'token' => $token]);
                   //$form->sendNotificationBackend(['user' => $user, 'token' => $token]);
+                  $tokenSent = true;
               }
           }
       }
 
       $data = [
           'form' => $form,
-          'tokenUrl' => $tokenUrl,
+          'tokenSent' => $tokenSent,
       ];
 
       $this->render('token_restore', $data);

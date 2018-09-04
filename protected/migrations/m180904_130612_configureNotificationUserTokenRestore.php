@@ -35,7 +35,7 @@ class m180904_130612_configureNotificationUserTokenRestore extends CDbMigration
 	public function safeDown()
 	{
 	    $this->delete(self::$tNotifications, "`index` = :index", ['index' => self::$index]);
-	    
+
         return true;
 	}
 

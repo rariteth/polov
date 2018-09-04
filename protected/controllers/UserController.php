@@ -56,8 +56,10 @@ class UserController extends FController
       $identity = new TokenUserIdentity($token);
       if ($identity->authenticate() && Yii::app()->user->login($identity))
       {
+          /*
           if (mb_strlen($returnUrl) > 1)
             $this->redirect($returnUrl);
+          */
 
           $this->redirect(['userProfile/historyOrders']);
       }

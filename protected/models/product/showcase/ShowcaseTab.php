@@ -98,6 +98,9 @@ class ShowcaseTab extends CComponent
    */
   public function getUrl()
   {
+    if (!empty($this->route))
+      return Yii::app()->createUrl($this->route);
+
     return Utils::buildUrl(array(
       'path' => Yii::app()->request->hostInfo.Yii::app()->request->requestUri, //используем сырой url потому что, getCurrentAbsoluteUrl работает некоррекно с get параметрами вида "?name"
       'fragment' => $this->getPrefix()
@@ -155,10 +158,5 @@ class ShowcaseTab extends CComponent
   {
     unset($this->dataProvider);
     return array_keys((array)$this);
-  }
-
-  public function getUrl()
-  {
-      return Yii::app()->createUrl($this->route);
   }
 }

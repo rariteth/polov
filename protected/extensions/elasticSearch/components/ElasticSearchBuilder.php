@@ -178,9 +178,14 @@ class ElasticSearchBuilder
 
   protected function filterDefaultCondition(&$condition)
   {
-    if( preg_match('/\(\(\((.+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/', $condition, $matches) )
+    //$pattern = '/\(\(\((.+)\) AND \(t.visible=.*\)\) AND \(t.parent IS NULL\)\) AND \(a.visible=.*\)/';
+    $pattern1 = '~\(t.visible=1 AND a.visible=1\) AND \((?P<cond>.+)\)~';
+    $pattern2 = '~\((?P<cond>.+)\) AND \(t.visible=1 AND a.visible=1\)~';
+
+    if (preg_match($pattern1, $condition, $matches) || preg_match($pattern2, $condition, $matches))
     {
-      return $matches[1];
+        if (isset($matches['cond']))
+            $condition = $matches['cond'];
     }
 
     return $condition;
@@ -267,6 +272,13 @@ class ElasticSearchBuilder
         continue;
       }
       list($key, $value) = explode(' ', trim($orderItem));
+
+      if (empty($value))
+          $value = 'ASC';
+
+      if (0 === strpos($key, 't.'))
+          $key = substr($key, 2);
+
       $sort[][trim($key)] = strtolower(trim($value));
     }
 

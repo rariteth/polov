@@ -125,7 +125,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     $alias = $this->getTableAlias(false, false);
 
     return array(
-      'order' => $alias.'.position',
+      'order' => $alias.'.position ASC',
     );
   }
 
@@ -136,7 +136,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     return array(
       'visible' => array(
         'condition' => $alias.'.visible=1 AND a.visible=1',
-        'order' => $alias.'.position',
+        'order' => $alias.'.position ASC',
         'with' => array('assignment')
       ),
       'main' => array(
@@ -291,5 +291,40 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
   public function setProductSize(ProductSize $productSize)
   {
     $this->size = $productSize;
+  }
+
+  protected static $saleIds;
+
+  public static function getSaleIds()
+  {
+      if (null === self::$saleIds)
+      {
+          $sql = "SELECT `id` FROM " . self::model()->tableName() . " WHERE `price_old` > `price`";
+          $rows = self::model()->getCommandBuilder()->createSqlCommand($sql)->queryAll(true);
+          $ids = Arr::getColumn($rows, 'id');
+          self::$saleIds = array_filter($ids);
+          sort(self::$saleIds);
+      }
+
+      return self::$saleIds;
+  }
+
+  public function whereIsSale()
+  {
+      $criteria = $this->getDbCriteria();
+
+      $ids = self::getSaleIds();
+      if (empty($ids))
+      {
+          $criteria->addCondition('1=0');
+      }
+      else
+      {
+          $alias = empty($criteria->alias) ? 't' : $criteria->alias;
+          $criteria->compare( "{$alias}.id", $ids);
+          //$criteria->addCondition("{$alias}.id IN (" . implode(', ', $ids) . ")");
+      }
+
+      return $this;
   }
 }

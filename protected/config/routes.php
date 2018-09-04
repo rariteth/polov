@@ -121,9 +121,10 @@ return array(
   //'productCategories' => array('product/categories', 'pattern' => 'brands'),
   //'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  //'productAction' => array('product/action', 'pattern' => 'catalog/actions/<action:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'productSale' => array('product/sale', 'pattern' => 'sale/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productNew' => array('product/new', 'pattern' => 'new/<page:\d+>', 'defaultParams' => array('page' => 1)),
+  'productHit' => array('product/hit', 'pattern' => 'hit/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
   'productOne' => array('product/one', 'pattern' => '<category:\w+>/<collection:\w+>/<partition:[\w\-]+>/<url:[\w\-]+>', 'models' => array('url' => 'Product','partition' => 'ProductPartition', 'category' => 'ProductCategory', 'collection' => 'ProductCollection', ), 'class' => 'DBRule'),

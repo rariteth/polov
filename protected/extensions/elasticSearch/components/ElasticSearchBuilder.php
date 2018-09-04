@@ -182,10 +182,12 @@ class ElasticSearchBuilder
     $pattern1 = '~\(t.visible=1 AND a.visible=1\) AND \((?P<cond>.+)\)~';
     $pattern2 = '~\((?P<cond>.+)\) AND \(t.visible=1 AND a.visible=1\)~';
 
-    if (preg_match($pattern1, $condition, $matches) || preg_match($pattern2, $condition, $matches))
+    while (preg_match($pattern1, $condition, $matches) || preg_match($pattern2, $condition, $matches))
     {
         if (isset($matches['cond']))
             $condition = $matches['cond'];
+        else
+            break;
     }
 
     return $condition;

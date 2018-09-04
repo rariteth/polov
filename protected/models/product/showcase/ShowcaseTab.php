@@ -50,6 +50,8 @@ class ShowcaseTab extends CComponent
    */
   private $customData;
 
+  private $route;
+
   /**
    * @param string $name
    * @param FActiveDataProvider $dataProvider
@@ -153,5 +155,10 @@ class ShowcaseTab extends CComponent
   {
     unset($this->dataProvider);
     return array_keys((array)$this);
+  }
+
+  public function getUrl()
+  {
+      return Yii::app()->createUrl($this->route);
   }
 }

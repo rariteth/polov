@@ -34,9 +34,10 @@ class IndexController extends FController
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
 
     $showcase = new Showcase($criteria);
-    $showcase->createTabByCondition('Скидки', 't.action', 1);
-    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
-    $showcase->createTabByCondition('Лидеры продаж', 't.spec', 1);
+    //$showcase->createTabByCondition('Скидки', 't.action', 1);
+    $showcase->createTabByCriteria('Скидки', Product::model()->whereIsSale()->getDbCriteria(), ['route' => 'product/sale']);
+    $showcase->createTabByCondition('Новинки', 't.novelty', 1, ['route' => 'product/new']);
+    $showcase->createTabByCondition('Лидеры продаж', 't.spec', 1, ['route' => 'product/hit']);
 
     return $showcase;
   }

@@ -114,7 +114,7 @@ class ImportUser extends AbstractImportXml
                         ?? new \BFrontendUser();
                     $profile = \Arr::getValue($user, 'profile', null) ?? new \BUserProfile();
 
-                    $user->manager = $userOld->manager;
+                    $user->manager = (int) $userOld->manager;
                     $user->visible = (int) !$userOld->block;
                     $user->login = $userOld->guid;
                     $user->password = $userOld->password;
@@ -127,7 +127,9 @@ class ImportUser extends AbstractImportXml
                         $message .= ', пользователь сайта сохранён';
 
                         $profile->user_id = $user->id;
-                        list($profile->last_name, $profile->name) = explode(' ', $userOld->name);
+                        //list($profile->last_name, $profile->name) = explode(' ', $userOld->name);
+                        $profile->name = $userOld->nameClean;
+                        $profile->last_name = '';
                         $profile->address = $userOld->city;
                         $profile->phone = $userOld->phone;
 

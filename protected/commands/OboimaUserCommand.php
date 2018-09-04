@@ -94,12 +94,14 @@ class OboimaUserCommand extends LoggingCommand
                 echo "- юзер сохранён [{$user->id}] ";
 
                 $profile->user_id = $user->id;
-                list($profile->last_name, $profile->name) = explode(' ', $oldManager->name);
+                //list($profile->last_name, $profile->name) = explode(' ', $oldManager->name);
+                $profile->name = $oldManager->nameClean;
+                $profile->last_name = '';
                 $profile->address = $oldManager->city;
                 $profile->phone = $oldManager->phone;
 
                 if ($profile->save())
-                    echo "- профиль сохранён";
+                    echo "- профиль сохранён '{$profile->name}'";
                 else
                     echo "- профиль не получилось сохранить";
             }
@@ -136,7 +138,7 @@ class OboimaUserCommand extends LoggingCommand
             $userId = $links[$token->customer_guid];
             /** @var BFrontendUser $user */
             $user = $users[$userId];
-            echo "[{$user->id} {$user->external_id}] {$user->profile->name} {$user->profile->last_name} token = '{$token->guid}' http://oboima-gm.dev2.shogo.ru/profile/{$token->guid}", PHP_EOL;
+            echo "[{$user->id} {$user->external_id}] '{$user->email}' {$user->profile->name} {$user->profile->last_name} token = '{$token->guid}' http://oboima-gm.dev2.shogo.ru/profile/{$token->guid}", PHP_EOL;
         }
     }
 }

@@ -13,6 +13,7 @@ namespace oboima\model;
  * @property integer $id
  * @property string $guid
  * @property string $name
+ * @property string $nameClean
  * @property string $username
  * @property string $email
  * @property string $password
@@ -177,6 +178,21 @@ class OboimaUser extends \SActiveRecord
         $criteria->compare("{$alias}.block", '<>1');
 
         return $this;
+    }
+
+    public function getNameClean()
+    {
+        $name = trim($this->name);
+        if (empty($name))
+            return '';
+
+        $pos = mb_stripos($name, ';');
+        if (false !== $pos)
+            $name = mb_substr($name, 0, $pos);
+
+        $name = trim($name);
+
+        return (empty($name) ? $this->name : $name);
     }
 
 }

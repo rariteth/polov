@@ -102,7 +102,8 @@ class UserController extends FController
 
               if (!$form->model->hasErrors())
               {
-                  // Здесь можно отправить уведомление
+                  $form->sendNotification('miroshnichenko@shogo.ru', ['user' => $user, 'token' => $token]);
+                  //$form->sendNotificationBackend(['user' => $user, 'token' => $token]);
               }
           }
       }

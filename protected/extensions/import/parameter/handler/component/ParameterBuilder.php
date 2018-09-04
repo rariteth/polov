@@ -87,7 +87,7 @@ class ParameterBuilder
       if( array_search($syncId, $exceptionList) !== false )
         continue;
 
-      if( in_array($syncId,  ['basis', 'coating']) )
+      if( in_array($syncId,  ['basis', 'coating', 'type_wall']) )
       {
         $value = $this->convertTextToCheckbox($value);
       }

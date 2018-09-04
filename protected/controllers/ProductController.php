@@ -445,23 +445,21 @@ class ProductController extends FController
 
     public function actionSale()
     {
-        $criteria = Product::model()->visible()->whereIsSale()->getDbCriteria();
+        $criteria = Product::getIsSaleCriteria();
 
         $this->renderPage([], $criteria);
     }
 
     public function actionNew()
     {
-        $criteria = new CDbCriteria();
-        $criteria->compare('novelty', 1);
+        $criteria = Product::getIsNewCriteria();
 
         $this->renderPage([], $criteria);
     }
 
     public function actionHit()
     {
-        $criteria = new CDbCriteria();
-        $criteria->compare('spec', 1);
+        $criteria = Product::getIsHitCriteria();
 
         $this->renderPage([], $criteria);
     }

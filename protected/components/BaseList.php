@@ -126,12 +126,14 @@ class BaseList extends CComponent
       $criteria->offset = -1;
     }
 
+    $criteria->select = ($criteria->alias ?? $this->getTablePrefix()) . '.id';
+
     ProductAssignment::model()->addAssignmentCondition($criteria);
 
     $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $command = $builder->createFindCommand($this->getModel()->tableName(), $criteria);
 
-    return CHtml::listData($command->queryAll(), 'id', 'id');
+    return Arr::getColumn($command->queryAll(), 'id');
   }
 
   public function getCacheKey()

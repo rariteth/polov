@@ -293,27 +293,50 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
     $this->size = $productSize;
   }
 
-  protected static $saleIds;
-
-  public static function getSaleIds()
+  protected static function getIds($condition)
   {
-      if (null === self::$saleIds)
+      static $ids = [];
+
+      $condition = trim($condition);
+      if (empty($condition))
+          return [];
+
+      $cacheKey = __METHOD__.crc32($condition);
+      if (Yii::app()->cache->offsetExists($cacheKey))
       {
-          $sql = "SELECT `id` FROM " . self::model()->tableName() . " WHERE `price_old` > `price`";
-          $rows = self::model()->getCommandBuilder()->createSqlCommand($sql)->queryAll(true);
-          $ids = Arr::getColumn($rows, 'id');
-          self::$saleIds = array_filter($ids);
-          sort(self::$saleIds);
+          $ids[$condition] = Yii::app()->cache->offsetGet($cacheKey);
       }
 
-      return self::$saleIds;
+      if (!isset($ids[$condition]))
+      {
+          $command = self::model()->getCommandBuilder()->createSqlCommand(null);
+          $command->select = 'id';
+          $command->from = self::model()->tableName();
+          $command->where = $condition;
+
+          $rows = $command->queryAll(true);
+          $found = Arr::getColumn($rows, 'id');
+          $found = array_filter($found);
+          sort($found);
+
+          $ids[$condition] = $found;
+
+          Yii::app()->cache->set($cacheKey, $ids[$condition], 950, Utils::getDependency());
+      }
+
+      return $ids[$condition];
   }
 
-  public function whereIsSale()
+  /**
+   * @param CDbCriteria|null $criteria
+   * @return CDbCriteria
+   */
+  protected static function getIdsCriteria($criteria, $condition)
   {
-      $criteria = $this->getDbCriteria();
+      if (!($criteria instanceof CDbCriteria))
+          $criteria = new CDbCriteria();
 
-      $ids = self::getSaleIds();
+      $ids = self::getIds($condition);
       if (empty($ids))
       {
           $criteria->addCondition('1=0');
@@ -322,9 +345,35 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       {
           $alias = empty($criteria->alias) ? 't' : $criteria->alias;
           $criteria->compare( "{$alias}.id", $ids);
-          //$criteria->addCondition("{$alias}.id IN (" . implode(', ', $ids) . ")");
       }
 
-      return $this;
+      return $criteria;
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @return CDbCriteria
+   */
+  public static function getIsSaleCriteria($criteria = null)
+  {
+      return self::getIdsCriteria($criteria, 'price_old > price');
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @return CDbCriteria
+   */
+  public static function getIsNewCriteria($criteria = null)
+  {
+      return self::getIdsCriteria($criteria, 'novelty = 1');
+  }
+
+  /**
+   * @param CDbCriteria $criteria
+   * @return CDbCriteria
+   */
+  public static function getIsHitCriteria($criteria = null)
+  {
+      return self::getIdsCriteria($criteria, 'spec = 1');
   }
 }

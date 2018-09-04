@@ -58,8 +58,14 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
   {
     $parameter = array_search($alias, $this->aliasesParameters);
 
-    if( $parameter === false )
-      return $alias;
+    if ($parameter === false && !empty($this->aliasesParameters[$alias]))
+    {
+        // Попытка доступа по id параметра, когда для него явно прописан alias
+        $this->addErrorParameter($alias, "Для параметра '{$alias}' нужно использовать псевдоним '{$this->aliasesParameters[$alias]}'");
+    }
+
+    if ($parameter === false)
+        return $alias;
 
     return $parameter;
   }
@@ -72,5 +78,15 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
   private function getVariantByAlias($parameter, $alias)
   {
     return FilterFacet::getInstance()->getVariantByAlias($parameter, $alias);
+  }
+
+  private function addErrorParameter($parameter, $error = true)
+  {
+      $this->errors['parameters'][$parameter] = $error;
+  }
+
+  private function addErrorVariant($variant, $error = true)
+  {
+      $this->errors['variants'][$variant] = $error;
   }
 }

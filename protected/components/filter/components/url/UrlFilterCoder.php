@@ -22,6 +22,8 @@ class UrlFilterCoder
 
   public $pageVars = ['page'];
 
+  protected $errors = [];
+
   public function encode($uri, $filterKey, $params)
   {
     if( empty($params) )
@@ -142,4 +144,12 @@ class UrlFilterCoder
 
       $this->pageVars = array_diff($this->pageVars, $pageVar);
   }
+
+    /**
+     * @return array|false
+     */
+    public function getErrors()
+    {
+        return empty($this->errors) ? false : $this->errors;
+    }
 }

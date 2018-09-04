@@ -29,7 +29,7 @@
           ));?>
 
           <div class="text-center">
-            <a class="homepage-vitrine-tabs--more-link" href="">Смотреть все</a>
+            <a class="homepage-vitrine-tabs--more-link" href="<?php echo $tab->getUrl() ?>">Смотреть все</a>
           </div>
         </div>
         <?php } ?>

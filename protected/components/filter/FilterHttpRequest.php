@@ -151,6 +151,24 @@ class FilterHttpRequest extends CHttpRequest
   {
     list($uri, $filterParams) = $this->urlCoder->decode($this->getRequestUri(), $this->filterKey);
 
+    if ($this->urlCoder->getErrors())
+    {
+        $request = $this;
+        Yii::app()->attachEventHandler('onBeginRequest', function ($event) use ($request)
+            {
+                // Мы не должны кидать исключения до инициализации обработчика исключений, поэтому через события
+                $message = 'Страница не существует';
+                if (true === YII_DEBUG)
+                {
+                    $errors = Arr::flatten($request->urlCoder->getErrors());
+                    $errors = array_filter($errors);
+                    $message = implode(', ', $errors);
+                }
+                throw new CHttpException(404, $message);
+            });
+    }
+
+
     $this->rawRequestUri = $this->_requestUri;
     $this->_requestUri = $uri;
     $this->urlParams = $filterParams;

@@ -142,6 +142,7 @@ class Meta extends CApplicationComponent
     $header = $this->clear($this->header);
 
     $this->registerClip('h1', $header);
+    $this->registerClip('H1', $header);
 
     return $header;
   }

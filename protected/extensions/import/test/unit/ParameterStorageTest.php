@@ -31,7 +31,6 @@ class ParameterStorageTest extends TestCase
     $parameterName = $this->dao->getParameterNameByAttributes(['sync_id' => 'basis']);
     $this->assertEmpty($parameterName);
 
-
     $merged = new \argilla\import\parameter\dto\MergedDto();
     $merged->basis = 'Бумага';
     $merged->vid = [
@@ -62,7 +61,8 @@ class ParameterStorageTest extends TestCase
     $this->assertNotEmpty($parameterName);
 
     $parameter = $this->dao->getParameterByAttributes(['param_id' => $parameterName['id']]);
-    $this->assertEquals($parameter['value'], 'Бумага');
+    $variant = $this->dao->getVariantByAttributes(['param_id' => $parameter['param_id'], 'id' => $parameter['variant_id']]);
+    $this->assertEquals($variant['name'], 'Бумага');
   }
 
 

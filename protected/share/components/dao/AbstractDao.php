@@ -35,18 +35,21 @@ class AbstractDao
 
   /**
    * @param array $attributes
+   * @param null $alias
    *
    * @return CDbCriteria
    */
-  protected final function createCriteriaByAttributes(array $attributes, $alias = 't')
+  protected final function createCriteriaByAttributes(array $attributes, $alias = null)
   {
     $criteria = new CDbCriteria();
-    $criteria->alias = $alias;
+
+    if( empty($alias) )
+      $criteria->alias = $alias;
 
     foreach($attributes as $name => $value)
     {
         // Поля, названия которых совпадают со спецсловами MySql
-        if (0 !== strpos($name, $criteria->alias . '.'))
+        if ( !empty($criteria->alias) && (0 !== strpos($name, $criteria->alias . '.')) )
         {
             $name = $criteria->alias . '.' . $name;
         }

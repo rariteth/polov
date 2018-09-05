@@ -34,7 +34,7 @@ class OboimaToken extends \SActiveRecord
             ['guid', 'length', 'max' => 9],
             ['customer_guid, order_guid', 'length', 'max' => 255],
             ['status', 'default', 'value' => 1],
-            ['status', 'numeric', 'integerOnly' => true],
+            ['status', 'numerical', 'integerOnly' => true],
             ['date, date_used', 'safe'],
         ];
     }

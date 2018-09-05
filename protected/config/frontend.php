@@ -4,6 +4,7 @@
 if( YII_DEBUG && ((int)ini_get('max_execution_time') < 60))
   ini_set('max_execution_time', 60);
 
+//asdfasd();
 $share = require __DIR__ . '/share.php';
 
 $config = [
@@ -140,7 +141,7 @@ $config = [
         [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
           'ipFilters' => ['192.168.*'],
-          'enabled' => true//YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
+          'enabled' => YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
         ],
       ],
     ],

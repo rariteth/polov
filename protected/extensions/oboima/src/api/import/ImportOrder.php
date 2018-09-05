@@ -53,6 +53,18 @@ class ImportOrder extends AbstractImportXml
     return $response;
   }
 
+  protected function bindOrderWithUser(Order $order)
+  {
+    if( !($userGuid = $order->getBuyer()->getGuid()) )
+      return;
+
+    $daoUser = new \DaoUser();
+    if( !($userData = $daoUser->getUserByAttributes(['external_id' => $userGuid])) )
+      return;
+
+    $order->getBuyer()->setId($userData['id']);
+  }
+
   /**
    * @param \FilterXmlReader $reader
    *
@@ -74,6 +86,8 @@ class ImportOrder extends AbstractImportXml
         $buyer = new Buyer();
         $buyer->setGuid($reader->getAttribute('customer_guid'));
         $order->setBuyer($buyer);
+
+        $this->bindOrderWithUser($order);
 
         $order->setCustomField('number', $reader->getAttribute('number'));
         $order->setCustomField('customer_notification', $reader->getAttribute('customer_notification'));

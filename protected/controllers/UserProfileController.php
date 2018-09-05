@@ -171,11 +171,11 @@ class UserProfileController extends FController
     $this->breadcrumbs = array(
       'Личный кабинет',
       'История заказов' => ['userProfile/historyOrders'],
-      'Заказ №' . ($model->nomer ?? $model->id),
+      'Заказ №' . ($order->getCustomField('number') ?? $order->getId()),
     );
 
     $chatMessages = [];
-    $guid = $order->externalId;
+    $guid = $order->getExternalId();
     if (!empty($guid))
     {
         $chatMessages = ChatMessage::modelReadOnly()->findAllByAttributes(['order_guid' => $guid]);

@@ -25,12 +25,11 @@ class ImportToken extends AbstractImportXml
                 {
                     $guid = $reader->getAttribute('guid');
 
-                    if (!empty($guid))
-                    {
-                        /** @var OboimaToken $model */
-                        $model = OboimaToken::model()->findByPk($guid);
-                    }
+                    if (empty($guid))
+                        throw new \Exception('GUID не указан');
 
+                    /** @var OboimaToken $model */
+                    $model = OboimaToken::model()->findByPk($guid);
                     if (!$model)
                         $model = new OboimaToken();
 

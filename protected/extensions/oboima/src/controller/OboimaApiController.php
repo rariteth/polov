@@ -48,7 +48,8 @@ class OboimaApiController extends FController
 
   public function actionMessage()
   {
-    $this->fakeResponse();
+      $response = $this->api->importMessageFrom1c();
+      $response->render();
   }
 
   public function actionManagers()

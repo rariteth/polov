@@ -13,6 +13,7 @@ use argilla\order\factory\ConfigurationTrait;
 class Status
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   /** @var  bool */
   protected $deleted;

@@ -1,17 +1,17 @@
 <?php
 /**
- * @var OrderHistory $data
+ * @var \argilla\order\domains\Order $data
  */
 ?>
 
 <tr>
   <td data-caption="Статус заказа"><?php echo $data->status->name ?></td>
-  <td><a class="order-history-table--number" href="<?php echo $data->historyUrl ?>">№<?php echo $data->id ?></a></td>
-  <td data-caption="Дата"><?php echo date("d.m.Y", strtotime($data->date_create))?></td>
-  <td data-caption="ФИО клиента"><?php echo $data->name ?></td>
+  <td><a class="order-history-table--number" href="<?php echo Yii::app()->createUrl('userProfile/historyOne', ['id' => $data->id]) ?>">№<?php echo $data->number ?? $data->id ?></a></td>
+  <td data-caption="Дата"><?php echo $data->createdAt->format("d.m.Y")?></td>
+  <td data-caption="ФИО клиента"><?php echo $data->buyer->name ?></td>
   <td data-caption="Сумма" class="nowrap"><?php echo PriceHelper::price($data->sum, ' <span class="currency">₽</span>');?> </td>
-  <td data-caption="Статус оплаты"><div style="color:red">ИНФЫ НЕТ</div></td>
-  <td data-caption="Менеджер по заказу"><div style="color:red">ИНФЫ НЕТ</div></td>
+  <td data-caption="Статус оплаты"><?php echo $data->status->name ?></td>
+  <td data-caption="Менеджер по заказу"><?php echo \Arr::getValue($data, ['manager', 'profile', 'name'], '') ?> <?php echo \Arr::getValue($data, ['manager', 'profile', 'last_name'], '') ?></td>
 </tr>
 
 

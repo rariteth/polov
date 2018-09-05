@@ -12,9 +12,16 @@ use argilla\order\interfaces\IOrderDelivery;
 
 use Arr;
 
+/**
+ * Class Order
+ *
+ * @property \User $manager
+ * @property \User $secondManager
+ */
 class Order
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   const TYPE_FAST = 'fast';
 
@@ -62,6 +69,12 @@ class Order
 
   /** @var Status */
   protected $status;
+
+  /** @var  \User */
+  protected $manager;
+
+  /** @var  \User */
+  protected $secondManager;
 
   /** @var array $customFields - набор произвольныех полей по которым не требуется выборка */
   protected $customFields;
@@ -172,6 +185,8 @@ class Order
   public function setStatus($status)
   {
     $this->status = $status;
+
+    return $this;
   }
 
   /**
@@ -268,6 +283,8 @@ class Order
   public function setPayment(Payment $payment)
   {
     $this->payment = $payment;
+
+    return $this;
   }
 
   /**
@@ -276,6 +293,8 @@ class Order
   public function setCreatedAt(\DateTime $dateTime)
   {
     $this->createdAt = $dateTime;
+
+    return $this;
   }
 
   /**
@@ -326,6 +345,30 @@ class Order
     return $this;
   }
 
+    public function setManager($manager)
+    {
+        $this->manager = $manager;
+
+        return $this;
+    }
+
+    public function getManager()
+    {
+        return $this->manager;
+    }
+
+    public function setSecondManager($manager)
+    {
+        $this->secondManager = $manager;
+
+        return $this;
+    }
+
+    public function getSecondManager()
+    {
+        return $this->secondManager;
+    }
+
   /**
    * Произвольное занчение
    *
@@ -335,6 +378,8 @@ class Order
   public function setCustomField($field, $value)
   {
     $this->customFields[$field] = $value;
+
+    return $this;
   }
 
   /**
@@ -363,5 +408,7 @@ class Order
   public function setCustomFields($customFields)
   {
     $this->customFields = $customFields;
+
+    return $this;
   }
 }

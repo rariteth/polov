@@ -13,6 +13,7 @@ use argilla\order\interfaces\IOrderDelivery;
 class Delivery implements IOrderDelivery
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   const TYPE_SELF = 1;
 

@@ -82,6 +82,17 @@ class OboimaApi
         return $importer->run();
     }
 
+    /**
+     * @return \oboima\api\response\XmlResponse
+     */
+    public function importMessageFrom1C()
+    {
+        $api = new ImportMessage();
+        $response = $api->run();
+
+        return $response;
+    }
+
   /**
    * @param $orderGuid
    * @param $invoicePdfFullPath
@@ -90,15 +101,9 @@ class OboimaApi
    */
   public function importInvoice($orderGuid, $invoicePdfFullPath)
   {
-    // TODO: к Юре - уточнить как должен работать импорт инвойсов!
+    // TODO: это счета для онлайн оплаты, по которым нужно прокидывать данные в банк
 
     return null;
-
-      /*
-    $pdfData = $this->client->getInvoicePrintForm($orderGuid);
-
-    return file_put_contents($invoicePdfFullPath, $pdfData);
-      */
   }
 
     /**

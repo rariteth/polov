@@ -64,8 +64,8 @@ class OrderIterator extends AbstractSqlIterator
     $this->init();
 
     $this->daoOrder = new DaoOrder();
-    $this->orderPaymentTypes = $this->daoOrder->getOrderPaymentTypesByAttributes([], true, 'id');
-    $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypesByAttributes([], true, 'id');
+    $this->orderPaymentTypes = $this->daoOrder->getOrderPaymentTypes([], true, 'id');
+    $this->orderDeliveryTypes = $this->daoOrder->getOrderDeliveryTypes([], true, 'id');
     $this->daoOrderPromoCode = new DaoOrderPromoCode();
     $this->daoUser = new DaoUser();
     $this->daoOffers = new DaoOffer();
@@ -98,14 +98,14 @@ class OrderIterator extends AbstractSqlIterator
 
   protected function afterFetchData()
   {
-    $orderProductData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $this->getKeys()], false, 'id');
+    $orderProductData = $this->daoOrder->getOrderProducts(['order_id' => $this->getKeys()], false, 'id');
     $this->orderProducts = Arr::indexBy($orderProductData, 'order_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
     $orderProductIdList = array_keys($orderProductData);
-    $this->orderProductHistories = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
-    $this->orderProductsItems = $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $orderProductIdList], false, 'order_product_id');
+    $this->orderProductHistories = $this->daoOrder->getOrderProductHistories(['order_product_id' => $orderProductIdList], false, 'order_product_id');
+    $this->orderProductsItems = $this->daoOrder->getOrderProductItems(['order_product_id' => $orderProductIdList], false, 'order_product_id');
 
-    $this->orderDeliveries = $this->daoOrder->getOrderDeliveriesByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
-    $this->orderPayments = $this->daoOrder->getOrderPaymentsByAttributes(['order_id' => $this->getKeys()], false, 'order_id');
+    $this->orderDeliveries = $this->daoOrder->getOrderDeliveries(['order_id' => $this->getKeys()], false, 'order_id');
+    $this->orderPayments = $this->daoOrder->getOrderPayments(['order_id' => $this->getKeys()], false, 'order_id');
     $this->promoCodesData = $this->daoOrderPromoCode->getOrderPromoCodes(['order_id' => $this->getKeys()], false, 'order_id');
   }
 

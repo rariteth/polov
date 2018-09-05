@@ -19,6 +19,9 @@
  * @property string $discount
  *
  * @property string $not_send_notification
+ *
+ * @property string $position
+ * @property string $img
  */
 class BUserProfile extends BActiveRecord
 {
@@ -37,7 +40,7 @@ class BUserProfile extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('last_name, patronymic, address, phone, birthday, coordinates, discount', 'safe'),
+      array('last_name, patronymic, address, phone, birthday, coordinates, discount, position', 'safe'),
       array('not_send_notification', 'safe'),
       array('not_send_notification', 'generateHash')
     );
@@ -49,7 +52,8 @@ class BUserProfile extends BActiveRecord
       'dateFilterBehavior' => array(
         'class' => 'DateFilterBehavior',
         'attribute' => 'birthday',
-      )
+      ),
+      'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
     );
   }
 
@@ -75,6 +79,7 @@ class BUserProfile extends BActiveRecord
       'patronymic'   => 'Отчество',
       'phone'        => 'Контактный телефон',
       'address'      => 'Адрес',
+      'position'     => 'Должность',
       'birthday'     => 'Дата рождения',
       'coordinates'  => 'Координаты',
       'discount' => 'Персональная скидка (%)',
@@ -88,5 +93,11 @@ class BUserProfile extends BActiveRecord
   public function getFullAddress()
   {
     return $this->address;
+  }
+
+  public function getId()
+  {
+      // Для нормальной работы UploadBehavior
+      return $this->user_id;
   }
 }

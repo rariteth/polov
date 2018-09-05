@@ -71,7 +71,7 @@ return array(
   'userProfileHistoryInvoicePdf' => array('userProfile/historyInvoicePdf', 'pattern' => 'profile/orders/invoice/<id:\d+>'),
   'userProfileHistoryMoreMessages' => array('userProfile/historyMoreMessages', 'pattern' => 'profile/orders/more_messages/<id:\d+>'),
   'userProfileHistoryReadMessage' => array('userProfile/historyReadMessages', 'pattern' => 'profile/orders/read_message/<id:\d+>'),
-  'userProfileHistorySendMessage' => array('userProfile/historySendMessages', 'pattern' => 'profile/orders/send_message/<id:\d+>'),
+  'userProfileHistorySendMessage' => array('userProfile/historySendMessage', 'pattern' => 'profile/orders/send_message/<id:\d+>'),
   //'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   //'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
   //'userUnsubscribe' => array('userProfile/unsubscribe', 'pattern' => 'user/unsubscribe/<hash:(.*)>'),

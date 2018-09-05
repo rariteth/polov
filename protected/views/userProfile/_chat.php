@@ -1,12 +1,14 @@
 <?php
 /**
- * @var UserProfileController $this
+ * @var \UserProfileController $this
  * @var array $_data_
  *
- * @var OrderHistory $model
+ * @var \argilla\order\domains\Order $model
  * @var \oboima\model\ChatMessage[] $chatMessages
  * @var string[] $predefinedMessagesList
  * @var string[] $receiversList
+ * @var \User|null $mainManager
+ * @var \User|null $secondManager
  */
 ?>
 
@@ -39,36 +41,27 @@
                 <?php } elseif ($message->isManagerMessage()) { ?>
 
                     <?php
-                    $showManager = ($managerLastGuid != $message->manager_guid);
-                    $managerLastGuid = $message->manager_guid;
+                    $managerGuid = Arr::getValue($message, ['manager', 'external_id', '']);
+                    $showManager = ($managerLastGuid != $managerGuid);
+                    $managerLastGuid = $managerGuid;
                     ?>
                     <?php if ($showManager) {?>
                       <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
                       <div class="chat--respondent">
                         <div class="chat--respondent-pic">
-                          <img src="<?php echo $message->manager_photo ?>" alt="" />
+                          <img src="<?php echo Arr::getValue($message, ['manager', 'profile', 'photo'], '') ?>" alt="" />
                         </div>
                         <?php
-                        echo implode(', ', [
-                          $message->manager_position,
-                            $message->manager_name,
-                            $message->manager_phone,
-                          ]);
+                        echo implode(', ', array_filter([
+                            Arr::getValue($message, ['manager', 'profile', 'position'], ''), // Должность
+                            Arr::getValue($message, ['manager', 'profile', 'name'], ''),
+                            Arr::getValue($message, ['manager', 'profile', 'phone'], ''),
+                          ]));
                         ?>
                       </div>
                     <?php } ?>
 
                     <article class="item item_answer <?php if (!$message->hasUserRead()) {?>notread<?php } ?>">
-
-                        <?php if (false && $showManager) {?>
-                            <div class="item_answer--manager_block">
-                                <img src="<?php echo $message->manager_photo?>" />
-                                <div>Имя: <?php echo $message->manager_name ?></div>
-                                <div>Телефон: <?php echo $message->manager_phone ?></div>
-                                <div>Должность: <?php echo $message->manager_position ?></div>
-                            </div>
-                        <?php } ?>
-
                         <?php echo nl2br($message->detail) ?>
                         <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate() ?></time>
                     </article>
@@ -84,7 +77,7 @@
         </div>
         <form class="form chat--answer js-chat-form" action="/" method="post">
             <div class="form-field">
-                <textarea class="chat--input" placeholder="Введите ваш ответ" rows="2"></textarea>
+                <textarea class="chat--input" name="detail" placeholder="Введите ваш ответ" rows="2"></textarea>
             </div>
             <?php if (!empty($predefinedMessagesList)) {?>
                 <div class="form-field form-field_hint-padding">
@@ -100,10 +93,12 @@
 
             <div class="form-field form-field_hint-padding">
                 <div>Сообщение менеджеру(ам) по заказу</div>
-                <div><?php echo $model->main_manager['name']?> <?php echo $model->main_manager['phone']?></div>
+                <?php if ($mainManager) {?>
+                  <div><?php echo Arr::getValue($mainManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($mainManager, ['profile', 'phone'], '')?></div>
+                <?php } ?>
 
-                <?php if (!empty($model->second_manager)) {?>
-                    <div><?php echo $model->second_manager['name']?> <?php echo $model->second_manager['phone']?></div>
+                <?php if ($secondManager) {?>
+                  <div><?php echo Arr::getValue($secondManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($secondManager, ['profile', 'phone'], '')?></div>
                 <?php } ?>
             </div>
 
@@ -119,7 +114,7 @@
             */?>
             <div class="form-field form-field_fileinput">
                 <label class="fileinput js-fileinput">
-                    <input type="file" />
+                    <input name="file" type="file" />
                     Выберите файл
                 </label>
                 <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>

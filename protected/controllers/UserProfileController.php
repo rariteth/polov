@@ -122,15 +122,20 @@ class UserProfileController extends FController
       'История заказов',
     );
 
-    $orderDataProvider = new FActiveDataProvider('OrderHistory');
+    $rep = new \argilla\order\repository\OrderRepository();
+    $criteria = new CDbCriteria();
+    $criteria->compare('user_id', Yii::app()->user->id);
+    $criteria->compare('external_id', '>0');
+    $criteria->order = 'date_create DESC';
 
-    if ($orderDataProvider->totalItemCount == 1)
+    $list = $rep->getOrderList($criteria);
+    if (count($list) == 1)
     {
-      foreach ($orderDataProvider->getData() as $item)
-      {
-        $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
-      }
+        foreach ($list as $item)
+            $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
     }
+
+    $orderDataProvider = new FArrayDataProvider($list);
 
     if( empty(Yii::app()->user->data->login) )
     {
@@ -161,31 +166,32 @@ class UserProfileController extends FController
 
   public function actionHistoryOne($id)
   {
-    $model = OrderHistory::model()->findByPk($id);
-    if (!$model)
-      throw new Http404Exception();
+    $order = $this->findOrderForExchange1c($id);
 
     $this->breadcrumbs = array(
       'Личный кабинет',
       'История заказов' => ['userProfile/historyOrders'],
-      'Заказ №' . $model->id,
+      'Заказ №' . ($model->nomer ?? $model->id),
     );
 
     $chatMessages = [];
-    $model->external_id = 'ffdaacd5-ead2-11e6-a731-005056be36ef';
-    if (!empty($model->external_id))
+    $guid = $order->externalId;
+    if (!empty($guid))
     {
-        $criteria = new CDbCriteria();
-        $criteria->compare('order_guid', $model->external_id);
-        $chatMessages = ChatMessage::modelReadOnly()->findAll($criteria);
+        $chatMessages = ChatMessage::modelReadOnly()->findAllByAttributes(['order_guid' => $guid]);
     }
 
+    $rep = new \argilla\order\repository\OrderRepository();
+    $count = $rep->getOrdersCount(['user_id' => Yii::app()->user->id, 'external_id' => '>0']);
+
     $data = array(
-      'model' => $model,
-      'count' => OrderHistory::model()->count(),
+      'order' => $order,
+      'count' => $count,
       'chatMessages' => $chatMessages,
       'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
       'receiversList' => ChatMessage::getReceiversList(),
+      'mainManager' => $order->manager,
+      'secondManager' => $order->secondManager,
     );
 
     $this->render('history_one', $data);
@@ -338,6 +344,15 @@ class UserProfileController extends FController
         );
     }
 
+    public function actionHistorySendMessage($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+        $user = Yii::app()->user;
+
+        $detail = Yii::app()->request->getParam('detail');
+        $file = CUploadedFile::getInstanceByName('file');
+    }
+
     /**
      * @param $id - идентификатор заказа на сайте
      * @return \argilla\order\domains\Order|null
@@ -347,22 +362,21 @@ class UserProfileController extends FController
     {
         try
         {
-            $model = OrderHistory::model()->findByPk($id);
-            if (!$model)
-                //throw new CHttpException(404, 'Страница не найдена');
-                throw new CHttpException(404, 'Модель [OrderHistory] не найдена в БД сайта по ID = ' . $id . ' или заказ не принадлежит текущему пользователю');
-
-            $orderRepository = new argilla\order\repository\OrderRepository();
-            $order = $orderRepository->getOrderById($model->id);
+            $rep = new \argilla\order\repository\OrderRepository();
+            $criteria = new CDbCriteria();
+            $criteria->compare('user_id', Yii::app()->user->id);
+            $criteria->compare('id', $id);
+            $order = $rep->getOrder($criteria);
 
             if (!$order)
-                //throw new CHttpException(404, 'Страница не найдена');
-                throw new CHttpException(404, 'Заказ [OrderRepository] не найден в БД сайта по ID = ' . $model->id);
+                throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'Заказ ' . get_class($rep) . ' не найден в БД сайта по ID = ' . $id));
+
+            if (55 == $order->id)
+                $order->setExternalId('ffdaacd5-ead2-11e6-a731-005056be36ef');
 
             $guid = $order->getExternalId();
             if (empty($guid))
-                //throw new CHttpException(404, 'Страница не найдена');
-                throw new CHttpException(404, 'У заказа ID = ' . $order->getId() . ' пустой GUID');
+                throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'У заказа ID = ' . $order->getId() . ' пустой GUID'));
 
             return $order;
         }

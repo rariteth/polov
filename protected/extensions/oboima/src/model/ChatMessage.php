@@ -29,6 +29,8 @@ namespace oboima\model;
  * @property int $reload
  * @property int $predeffined_message
  *
+ * @property \User $manager
+ *
  * @method default():self
  */
 class ChatMessage extends \FActiveRecord
@@ -46,6 +48,8 @@ class ChatMessage extends \FActiveRecord
     const TYPE_FROM_1C = 1; // Сообщение пришло из 1С от менеджера
 
     public static $dateFormatDefault = 'd.m.Y H:i';
+
+    protected $manager;
 
     public function tableName()
     {
@@ -237,5 +241,22 @@ class ChatMessage extends \FActiveRecord
 
         $date = new \DateTime($this->date);
         return $date->format($format);
+    }
+
+    /**
+     * @return \User
+     */
+    public function getManager()
+    {
+        if (empty($this->manager_guid))
+            return null;
+
+        if (null === $this->manager)
+        {
+            $user = \User::model()->findByAttributes(['external_id' => $this->manager_guid, 'manager' => 1]);
+            $this->manager = $user;
+        }
+
+        return $this->manager;
     }
 }

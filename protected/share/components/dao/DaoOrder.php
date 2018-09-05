@@ -30,74 +30,84 @@ class DaoOrder extends AbstractDao
 
   const ORDER_STATUS_TABLE = '{{order_status}}';
 
-  public function getOrderProductsByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderProducts($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderProductHistoriesByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderProductHistories($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderDeliveryByAttributes($attributes, $useCache = false)
+  public function getOrderDelivery($criteria, $useCache = false)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->getOneRecord(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache);
+      return $this->getOneRecord(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache);
   }
 
-  public function getOrderDeliveriesByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderDeliveries($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
     return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderPaymentByAttributes($attributes, $useCache = false)
+  public function getOrderPayment($criteria, $useCache = false)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->getOneRecord(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache);
+      return $this->getOneRecord(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache);
   }
 
-  public function getOrderPaymentsByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderPayments($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_PAYMENT_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderDeliveryTypesByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderDeliveryTypes($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderDeliveryTypeItemsByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderDeliveryTypeItems($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_ITEM_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_DELIVERY_TYPE_ITEM_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderPaymentTypesByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderPaymentTypes($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_PAYMENT_TYPE_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_PRODUCT_PAYMENT_TYPE_TABLE, $criteria, $useCache), $indexBy);
   }
 
-  public function getOrderStatusesByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderStatuses($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->indexData($this->getAllRecords(self::ORDER_STATUS_TABLE, $criteria, $useCache), $indexBy);
+      return $this->indexData($this->getAllRecords(self::ORDER_STATUS_TABLE, $criteria, $useCache), $indexBy);
   }
 
   /**
@@ -116,18 +126,28 @@ class DaoOrder extends AbstractDao
     $this->updateData(self::ORDER_TABLE, $data, $criteria);
   }
 
-  public function getOrderByAttribute($attributes, $useCache = false)
+  public function getOrder($criteria, $useCache = false)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->getOneRecord(self::ORDER_TABLE, $criteria, $useCache);
+      return $this->getOneRecord(self::ORDER_TABLE, $criteria, $useCache);
   }
 
-  public function getOrderListByAttribute($attributes, $useCache = false)
+  public function getOrderList($criteria, $useCache = false)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return $this->getAllRecords(self::ORDER_TABLE, $criteria, $useCache);
+      return $this->getAllRecords(self::ORDER_TABLE, $criteria, $useCache);
+  }
+
+  public function getOrdersCount($criteria)
+  {
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
+
+      return $this->count(self::ORDER_TABLE, $criteria);
   }
 
   /**
@@ -215,11 +235,12 @@ class DaoOrder extends AbstractDao
     return $this->insertData(self::ORDER_PRODUCT_PAYMENT_TABLE, $data);
   }
 
-  public function getOrderProductItemsByAttributes($attributes, $useCache = false, $indexBy = null)
+  public function getOrderProductItems($criteria, $useCache = false, $indexBy = null)
   {
-    $criteria = $this->createCriteriaByAttributes($attributes);
+      if (is_array($criteria))
+          $criteria = $this->createCriteriaByAttributes($criteria);
 
-    return Arr::indexBy($this->getAllRecords(self::ORDER_PRODUCT_ITEM_TABLE, $criteria, $useCache), $indexBy, Arr::ALWAYS_ARRAY_INDEX_TYPE);
+      return Arr::indexBy($this->getAllRecords(self::ORDER_PRODUCT_ITEM_TABLE, $criteria, $useCache), $indexBy, Arr::ALWAYS_ARRAY_INDEX_TYPE);
   }
 
   public function insertProductItem($data)

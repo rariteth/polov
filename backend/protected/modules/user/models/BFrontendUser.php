@@ -153,6 +153,7 @@ class BFrontendUser extends BActiveRecord
     $criteria->compare('visible', $this->visible);
     $criteria->compare('login', $this->login, true);
     $criteria->compare('email', $this->email, true);
+    $criteria->compare('manager', $this->manager);
 
     $criteria->compare('profile.phone', $this->userPhone, true);
 

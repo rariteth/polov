@@ -1,24 +1,26 @@
 <?php
 /**
- * @var UserProfileController $this
+ * @var \UserProfileController $this
  * @var array $_data_
  *
- * @var OrderHistory $model
+ * @var \argilla\order\domains\Order $order
  * @var integer $count
  * @var \oboima\model\ChatMessage[] $chatMessages
  * @var string[] $predefinedMessagesList
  * @var string[] $receiversList
+ * @var \User|null $mainManager
+ * @var \User|null $secondManager
  */
 
 $variants = array();
-foreach ($model->products as $orderProduct)
+foreach ($order->products as $orderProduct)
 {
   $variants[$orderProduct->groupId][$orderProduct->id] = $orderProduct;
 }
 ?>
 
 <script>
-  document.order_guid = '35a74c7f-8ad1-11e5-970a-005056af0002';
+  document.order_guid = '<?php echo $order->getExternalId()?>';
 </script>
 
 <div class="profile-page">
@@ -27,7 +29,7 @@ foreach ($model->products as $orderProduct)
   </div>
 
   <div class="profile-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $model->id . ' (от ' . date("d.m.Y", strtotime($model->date_create)) . ')')?></h1>
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $order->id . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
   </div>
 
   <div class="profile-page--container profile-page--container_with-chat">
@@ -41,7 +43,7 @@ foreach ($model->products as $orderProduct)
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Статус заказа:</dt>
-              <dd><?php echo $model->status->name ?></dd>
+              <dd><?php echo $order->status->name ?></dd>
             </dl>
             <dl class="item">
               <dt>Статус оплаты:</dt>
@@ -51,16 +53,16 @@ foreach ($model->products as $orderProduct)
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Адрес доставки:</dt>
-              <dd><?php echo $model->address ?></dd>
+              <dd><?php echo $order->address ?></dd>
             </dl>
             <dl class="item">
               <dt>Доп. инфо:</dt>
-              <dd><?php echo $model->comment ?></dd>
+              <dd><?php echo $order->comment ?></dd>
             </dl>
             <?php /*
             <dl class="item">
               <dt>GUID:</dt>
-              <dd><?php echo $model->external_id ?></dd>
+              <dd><?php echo $order->external_id ?></dd>
             </dl>
             */ ?>
           </div>
@@ -90,7 +92,8 @@ foreach ($model->products as $orderProduct)
               $sumAllWithoutDiscount = 0;
               foreach ($variantProducts as $orderProduct)
               {
-                $history = $orderProduct->history;
+                /** @var \argilla\order\domains\Product $orderProduct */
+                $history = $orderProduct-> history;
                 $product = $history->product;
                 $sumAllWithDiscount += $orderProduct->sumWithDiscount;
                 $sumAllWithoutDiscount += $orderProduct->sumWithoutDiscount;
@@ -98,9 +101,9 @@ foreach ($model->products as $orderProduct)
                 <tr>
                   <td class="not-mobile"><?php echo ++$ctrProduct ?></td>
                   <td data-caption="Наименование">
-                    <p>Артикул: <?php echo $history->articul ?></p>
-                    <p>Каталог: <?php if ($product) echo $product->collection->name ?></p>
-                    <p>Фабрика: <?php if ($product) echo $product->category->name ?></p>
+                    <p>Артикул: <?php echo $orderProduct->articul ?></p>
+                    <p>Каталог: <?php echo $orderProduct->collection ?></p>
+                    <p>Фабрика: <?php echo $orderProduct->category ?></p>
 
                     <!--
                     <p>Артикул: 53132</p>
@@ -110,7 +113,7 @@ foreach ($model->products as $orderProduct)
                   </td>
                   <td class="pic-col">
                     <!--<img src="http://oboima.dev2.shogo.ru/f/product/pre_882cb62a4470de9dacd596e3ec833792.jpg" alt="" />-->
-                    <img src="<?php echo $history->img?>" />
+                    <img src="<?php echo $orderProduct->image?>" />
                   </td>
                   <td data-caption="Кол-во"><?php echo $orderProduct->count ?></td>
                   <td data-caption="Цена" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
@@ -131,7 +134,7 @@ foreach ($model->products as $orderProduct)
                 <td colspan="3" class="not-mobile"></td>
                 <td>Итого:</td>
                 <td class="nowrap not-mobile"><?php echo PriceHelper::price($sumAllWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
-                <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($model->products, 'discount')), ' <span class="currency">₽</span>', '') ?></td>
+                <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($order->products, 'discount')), ' <span class="currency">₽</span>', '') ?></td>
                 <td class="nowrap"><?php echo PriceHelper::price($sumAllWithDiscount, ' <span class="currency">₽</span>') ?></td>
                 <td colspan="2" class="not-mobile"></td>
               </tr>
@@ -139,16 +142,16 @@ foreach ($model->products as $orderProduct)
           </div>
         <?php } ?>
 
-        <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $model->status->id) { ?>
+        <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $order->status->id) { ?>
         <div class="order-history-actions">
-          <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('order/paymentProcess', ['id' => $model->id]) ?>">Оплатить на сайте онлайн</a>
-          <a class="item order-history-actions--invoice" href="<?php echo $this->createUrl('userProfile/historyInvoicePdf', ['id' => $model->id]) ?>">Счет на оплату</a>
+          <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('order/paymentProcess', ['id' => $order->id]) ?>">Оплатить на сайте онлайн</a>
+          <a class="item order-history-actions--invoice" href="<?php echo $this->createUrl('userProfile/historyInvoicePdf', ['id' => $order->id]) ?>">Счет на оплату</a>
         </div>
         <?php } ?>
       </div>
     </div>
 
-    <?php //if (!empty($model->external_id)) $this->renderPartial('_chat', $_data_) ?>
+    <?php if (!empty($guid = $order->externalId)) $this->renderPartial('_chat', $_data_) ?>
   </div>
 </div>
 

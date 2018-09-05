@@ -9,9 +9,21 @@ namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
 
+/**
+ * Class Product
+ *
+ * @property float $price
+ * @property float $discount
+ * @property float $priceWithDiscount
+ * @property float $priceWithoutDiscount
+ * @property float $sumWithDiscount
+ * @property float $sumWithoutDiscount
+ * @property float $discountPercent
+ */
 class Product
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   /** @var integer */
   protected $id;
@@ -50,6 +62,12 @@ class Product
   protected $articul;
 
   /** @var string */
+  protected $collection;
+
+  /** @var string */
+  protected $category;
+
+  /** @var string */
   protected $guid;
 
   /**
@@ -59,6 +77,9 @@ class Product
 
   /** @var integer */
   protected $partitionId;
+
+  /** @var integer */
+  protected $groupId;
 
   /**
    * @return mixed
@@ -283,6 +304,46 @@ class Product
     return $this;
   }
 
+    /**
+     * @return string
+     */
+    public function getCollection()
+    {
+        return $this->collection;
+    }
+
+    /**
+     * @param string $collection
+     * @return Product
+     */
+    public function setCollection($collection)
+    {
+        $this->collection = $collection;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCategory()
+    {
+        return $this->category;
+    }
+
+    /**
+     * @param string $category
+     * @return Product
+     */
+    public function setCategory($category)
+    {
+        $this->category = $category;
+
+        return $this;
+    }
+
+
+
   /**
    * @return string
    */
@@ -326,10 +387,53 @@ class Product
   public function setPartitionId($partitionId)
   {
     $this->partitionId = $partitionId;
+
+    return $this;
   }
 
   public function getPartitionId()
   {
     return $this->partitionId;
   }
+
+  public function getGroupId()
+  {
+      return (int) $this->groupId;
+  }
+
+  public function setGroupId($groupId)
+  {
+    $this->groupId = $groupId;
+
+    return $this;
+  }
+
+  public function getPriceWithoutDiscount()
+  {
+      return $this->price;
+  }
+
+  public function getSumWithoutDiscount()
+  {
+      return $this->sum;
+  }
+
+  public function getPriceWithDiscount()
+  {
+      return $this->price - $this->discount;
+  }
+
+  public function getSumWithDiscount()
+  {
+      return $this->count * $this->priceWithDiscount;
+  }
+
+  public function getDiscountPercent()
+  {
+      if ($this->discount > 0 && $this->priceWithoutDiscount > 0)
+        return \PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount, true, 0);
+
+      return 0;
+  }
+
 }

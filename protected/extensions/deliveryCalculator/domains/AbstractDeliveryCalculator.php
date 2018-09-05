@@ -199,7 +199,7 @@ class AbstractDeliveryCalculator
     $daoOrder = new \DaoOrder();
 
     $this->deliveryTypeRules = [];
-    $deliveryTypeData = $daoOrder->getOrderDeliveryTypesByAttributes(['visible' => 1], false, 'id');
+    $deliveryTypeData = $daoOrder->getOrderDeliveryTypes(['visible' => 1], false, 'id');
     foreach($deliveryTypeData as $id => $data)
     {
       $deliveryRule = new DeliveryRule();
@@ -231,7 +231,7 @@ class AbstractDeliveryCalculator
     }
 
     $this->deliveryTypeItemRules = [];
-    $deliveryTypesItemsData = $daoOrder->getOrderDeliveryTypeItemsByAttributes([]);
+    $deliveryTypesItemsData = $daoOrder->getOrderDeliveryTypeItems([]);
     foreach($deliveryTypesItemsData as $data)
     {
       if( !isset($this->deliveryTypeRules[$data['order_delivery_type_id']]) )

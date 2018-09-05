@@ -37,7 +37,6 @@ class ImportUser extends AbstractImportXml
     public function run()
     {
         $response = new XmlResponse();
-        $message = '';
 
         try
         {
@@ -55,7 +54,7 @@ class ImportUser extends AbstractImportXml
                         throw new \Exception('GUID не указан');
 
                     $userOld = OboimaUser::model()->whereGuid($guid)->find();
-                    $message = 'Пользователь обновлен';
+                    $result = 'Пользователь обновлен';
                     $scenario = 'update';
 
                     if (!$userOld)
@@ -66,7 +65,7 @@ class ImportUser extends AbstractImportXml
                         {
                             // Пользователь прошел регистрацию на сайте, и теперь надо связать его с 1С посредством
                             // установки нужного GUID
-                            $message = 'Зарегистрированный ранее пользователь обновлен';
+                            $result = 'Зарегистрированный ранее пользователь обновлен';
                             $scenario = 'confirm';
                         }
                     }
@@ -74,7 +73,7 @@ class ImportUser extends AbstractImportXml
                     if (!$userOld)
                     {
                         $userOld = new OboimaUser(); // При попытке сохранить новую запись будет ошибка
-                        $message = 'Пользователь добавлен';
+                        $result = 'Пользователь добавлен';
                         $scenario = 'create';
                     }
 
@@ -124,7 +123,7 @@ class ImportUser extends AbstractImportXml
 
                     if ($user->save())
                     {
-                        $message .= ', пользователь сайта сохранён';
+                        $result .= ', пользователь сайта сохранён';
 
                         $profile->user_id = $user->id;
                         //list($profile->last_name, $profile->name) = explode(' ', $userOld->name);
@@ -134,16 +133,16 @@ class ImportUser extends AbstractImportXml
                         $profile->phone = $userOld->phone;
 
                         if ($profile->save())
-                            $message .= ', профиль сохранён';
+                            $result .= ', профиль сохранён';
                         else
-                            $message .= ', не получилось сохранить профиль:' . implode(', ', $profile->getErrors());
+                            $result .= ', не получилось сохранить профиль:' . implode(', ', $profile->getErrors());
                     }
                     else
                     {
-                        $message .= ', не получилось сохранить пользователя сайта: ' . implode(', ', $user->getErrors());
+                        $result .= ', не получилось сохранить пользователя сайта: ' . implode(', ', $user->getErrors());
                     }
 
-                    $response->success($message);
+                    $response->success($result);
                 }),
             ]);
         }

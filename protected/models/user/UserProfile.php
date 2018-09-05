@@ -22,6 +22,10 @@
  *
  * @property integer $payment_notification_type
  * @property integer $delivery_notification_type
+ *
+ * @property string $position
+ * @property string $img
+ * @property FSingleImage $image
  */
 class UserProfile extends FActiveRecord
 {
@@ -43,7 +47,13 @@ class UserProfile extends FActiveRecord
       'dateFormatBehavior' => array(
         'class' => 'DateFormatBehavior',
         'attribute' => 'birthday',
-      )
+      ),
+      'imageBehavior' => array(
+          'class' => 'SingleImageBehavior',
+          'path' => 'user',
+          'useDefaultImage' => false,
+          'defaultImage' => '',
+      ),
     );
   }
 
@@ -66,6 +76,7 @@ class UserProfile extends FActiveRecord
       'patronymic' => 'Отчество',
       'phone' => 'Контактный телефон',
       'address' => 'Адрес',
+      'position' => 'Должность',
       'bicycle' => 'Модель велосипеда',
       'birthday' => 'Дата рождения',
       'discount' => 'Персональная скидка',

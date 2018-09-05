@@ -17,6 +17,10 @@
 
 <body>
 
+<script type="text/javascript">
+    var yaParams = {/*Здесь параметры визита*/};
+</script>
+
 <div id="structure">
 
   <?php $this->renderOverride('header');?>

@@ -34,7 +34,7 @@ class RetailCrmOrderWriter
   public function __construct()
   {
     $this->daoOrder = new DaoOrder();
-    $this->statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'sysname');
+    $this->statuses = $this->daoOrder->getOrderStatuses([], false, 'sysname');
   }
 
   public function writeData(array $data)

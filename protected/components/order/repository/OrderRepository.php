@@ -27,6 +27,7 @@ class OrderRepository implements IOrderRepository
 {
   protected $mapper;
 
+  /** @var DaoOrder */
   private $daoOrder;
 
   /**
@@ -49,7 +50,7 @@ class OrderRepository implements IOrderRepository
 
   public function isSetOrder($orderId)
   {
-    return $this->daoOrder->getOrderByAttribute(['id' => $orderId], true) ? true : false;
+    return $this->daoOrder->getOrder(['id' => $orderId], true) ? true : false;
   }
 
   /**
@@ -59,7 +60,7 @@ class OrderRepository implements IOrderRepository
    */
   public function getOrderById($orderId)
   {
-    return $this->getOrderByAttributes(['id' => $orderId]);
+    return $this->getOrder(['id' => $orderId]);
   }
 
   /**
@@ -69,12 +70,12 @@ class OrderRepository implements IOrderRepository
    */
   public function getOrderByExternalId($guid)
   {
-    return $this->getOrderByAttributes(['external_id' => $guid]);
+    return $this->getOrder(['external_id' => $guid]);
   }
 
   public function getOrderByGuid($guid)
   {
-    return $this->getOrderByAttributes(['guid' => $guid]);
+    return $this->getOrder(['guid' => $guid]);
   }
 
   /**
@@ -205,8 +206,8 @@ class OrderRepository implements IOrderRepository
 
   private function getProducts($orderId)
   {
-    $productsData = $this->daoOrder->getOrderProductsByAttributes(['order_id' => $orderId], false, 'id');
-    $productsHistoryData = $this->daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => array_keys($productsData)], false, 'order_product_id');
+    $productsData = $this->daoOrder->getOrderProducts(['order_id' => $orderId], false, 'id');
+    $productsHistoryData = $this->daoOrder->getOrderProductHistories(['order_product_id' => array_keys($productsData)], false, 'order_product_id');
 
     /**
      * @var Product[] $products
@@ -246,18 +247,47 @@ class OrderRepository implements IOrderRepository
 
   private function getProductItems($productIdList)
   {
-    return $this->daoOrder->getOrderProductItemsByAttributes(['order_product_id' => $productIdList], false, 'order_product_id');
+    return $this->daoOrder->getOrderProductItems(['order_product_id' => $productIdList], false, 'order_product_id');
   }
 
   /**
-   * @param $attributes
-   *
-   * @return Order
+   * @param \CDbCriteria $criteria
+   * @return \argilla\order\domains\Order
    */
-  private function getOrderByAttributes($attributes)
+  public function getOrder($criteria)
   {
-    if( !$orderData = $this->daoOrder->getOrderByAttribute($attributes, false) )
-      return null;
+      $orderData = $this->daoOrder->getOrder($criteria, false);
+      return $this->buildOrder($orderData);
+  }
+
+  /**
+   * @param \CDbCriteria $criteria
+   * @return \argilla\order\domains\Order[]
+   */
+  public function getOrderList($criteria)
+  {
+      $ret = [];
+      foreach ($this->daoOrder->getOrderList($criteria, false) as $orderData)
+      {
+          $ret[] = $this->buildOrder($orderData);
+      }
+
+      return array_filter($ret);
+  }
+
+  public function getOrdersCount($criteria)
+  {
+      return $this->daoOrder->getOrdersCount($criteria);
+  }
+
+  /**
+   * @param $orderData
+   * @return \argilla\order\domains\Order
+   */
+  protected function buildOrder($orderData)
+  {
+    if (!$orderData)
+        return null;
 
     $order = new \argilla\order\domains\Order();
     $order->setId($orderData['id']);
@@ -271,7 +301,21 @@ class OrderRepository implements IOrderRepository
     $order->setComment($orderData['comment']);
     $order->setCustomFields(json_decode($orderData['custom_fields'], true));
 
-    $statuses = $this->daoOrder->getOrderStatusesByAttributes([], false, 'id');
+    $guid = $order->getCustomField('main_manager_guid');
+    if ($guid)
+    {
+        $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
+        $order->setManager($user);
+    }
+
+      $guid = $order->getCustomField('second_manager_guid');
+      if ($guid)
+      {
+          $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
+          $order->setSecondManager($user);
+      }
+
+    $statuses = $this->daoOrder->getOrderStatuses([], false, 'id');
     $status = new Status();
     $status->setId($orderData['status_id']);
     $status->setName($statuses[$orderData['status_id']]['name']);
@@ -291,7 +335,7 @@ class OrderRepository implements IOrderRepository
     $order->setBuyer($buyer);
 
     $delivery = new Delivery();
-    if( $deliveryData = $this->daoOrder->getOrderDeliveryByAttributes(['order_id' => $orderData['id']]) )
+    if( $deliveryData = $this->daoOrder->getOrderDelivery(['order_id' => $orderData['id']]) )
     {
       $delivery->setTypeId($deliveryData['delivery_type_id']);
       $delivery->setAddress($deliveryData['address']);
@@ -300,19 +344,19 @@ class OrderRepository implements IOrderRepository
 
       if( !empty($deliveryData['delivery_type_id']) ) // Если выбрана доставка
       {
-        $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypesByAttributes([], false, 'id');
+        $deliveryTypeData = $this->daoOrder->getOrderDeliveryTypes([], false, 'id');
         $delivery->setName($deliveryTypeData[$deliveryData['delivery_type_id']]['name']);
       }
     }
     $order->setDelivery($delivery);
 
     $payment = new Payment();
-    if( $paymentData = $this->daoOrder->getOrderPaymentByAttributes(['order_id' => $orderData['id']]) )
+    if( $paymentData = $this->daoOrder->getOrderPayment(['order_id' => $orderData['id']]) )
     {
       if( !empty($paymentData['payment_type_id']) )
       {
         $payment->setTypeId($paymentData['payment_type_id']);
-        $paymentTypesData = $this->daoOrder->getOrderPaymentTypesByAttributes([], false, 'id');
+        $paymentTypesData = $this->daoOrder->getOrderPaymentTypes([], false, 'id');
         $payment->setName($paymentTypesData[$paymentData['payment_type_id']]['name']);
       }
     }

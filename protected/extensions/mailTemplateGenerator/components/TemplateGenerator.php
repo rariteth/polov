@@ -25,9 +25,9 @@ class TemplateGenerator
   protected function getOrderProductsIdList($userId)
   {
     $daoOrder = new DaoOrder();
-    $orders = Arr::indexBy($daoOrder->getOrderListByAttribute(['user_id' => $userId]), 'id');
-    $orderProducts = $daoOrder->getOrderProductsByAttributes(['order_id' => array_keys($orders)], false, 'id');
-    $orderProductsHistory = $daoOrder->getOrderProductHistoriesByAttributes(['order_product_id' => array_keys($orderProducts), 'type' => 'Product']);
+    $orders = Arr::indexBy($daoOrder->getOrderList(['user_id' => $userId]), 'id');
+    $orderProducts = $daoOrder->getOrderProducts(['order_id' => array_keys($orders)], false, 'id');
+    $orderProductsHistory = $daoOrder->getOrderProductHistories(['order_product_id' => array_keys($orderProducts), 'type' => 'Product']);
     $productIdList = array_keys(Arr::indexBy($orderProductsHistory, 'id'));
 
     return $productIdList;

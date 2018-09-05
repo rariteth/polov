@@ -12,6 +12,7 @@ use argilla\order\factory\ConfigurationTrait;
 class Buyer
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   /** @var  integer */
   protected $id;

@@ -9,6 +9,7 @@ use argilla\order\factory\ConfigurationTrait;
 class Payment
 {
   use ConfigurationTrait;
+  use GetSetTrait;
 
   /** @var  integer */
   protected $id;

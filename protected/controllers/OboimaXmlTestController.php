@@ -92,7 +92,7 @@ EOT
 
         $_POST['xml'] = trim(<<<EOT
 <?xml version="1.0" encoding="windows-1251"?>
-<message guid="{$message['guid']}" date="{$message['date']}" number="{$message['number']}" order_guid="{$message['order_guid']}" manager_guid="{$message['manager_guid']}" customer_guid="{$message['customer_guid']}" detail="{$message['detail']}" type="{$message['type]}" status="{$message['status']}"/>
+<message guid="{$message['guid']}" date="{$message['date']}" number="{$message['number']}" order_guid="{$message['order_guid']}" manager_guid="{$message['manager_guid']}" customer_guid="{$message['customer_guid']}" detail="{$message['detail']}" type="{$message['type']}" status="{$message['status']}"/>
 EOT
         );
 

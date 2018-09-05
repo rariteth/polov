@@ -23,13 +23,10 @@ class ImportToken extends AbstractImportXml
             $reader->setFilters([
                 new \XmlFilter('token', function (\XMLReader $reader) use ($response)
                 {
-                    $guid = $reader->getAttribute('guid');
-
-                    if (empty($guid))
-                        throw new \Exception('GUID не указан');
+                    $guid = $reader->getAttribute('customer_guid');
 
                     /** @var OboimaToken $model */
-                    $model = OboimaToken::model()->findByPk($guid);
+                    $model = OboimaToken::model()->whereCustomer($guid)->find();
                     if (!$model)
                         $model = new OboimaToken();
 
@@ -40,8 +37,9 @@ class ImportToken extends AbstractImportXml
                             $model->$attributeName = $value;
                     }
 
-                    if (!$model)
-                        throw new \Exception('Неизвестная ошибка');// Здесь модель должна по-любому быть!
+                    $model->guid = OboimaToken::generate();
+                    $model->date = date('Y-m-d H:i:s');
+                    $model->status = 1;
 
                     if ($model->save())
                         $response->success('Токен сохранен');

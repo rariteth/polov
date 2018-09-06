@@ -225,10 +225,9 @@ class UserProfileController extends FController
         $user = Yii::app()->user;
 
         $form = $this->getChatMessageForm();
-
+        
         if ($form->process())
         {
-
         }
     }
 
@@ -240,46 +239,17 @@ class UserProfileController extends FController
         $form->validateOnSubmit = false;
         $form->autocomplete = false;
 
+        $form['predef']->items = ChatMessage::getPredefinedMessagesList();
+
         return $form;
     }
 
-  public function actionHistoryOne($id)
-  {
-    $order = $this->findOrderForExchange1c($id);
-
-    $orderId = $order->number ?? $order->getId();
-
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'История заказов' => ['userProfile/historyOrders'],
-      'Заказ №' . $orderId,
-    );
-
-    $chatMessages = [];
-    $guid = $order->getExternalId();
-    if (!empty($guid))
->>>>>>> ccb2e9d04210ecaab6de1522233751ac7e1d8bfe
-
-
-<<<<<<< HEAD
     public function actionSocial()
     {
         $this->breadcrumbs = array(
             'Мой профиль',
             'Мои социальные сети',
         );
-=======
-    $data = array(
-      'order' => $order,
-      'count' => $count,
-      'orderId' => $orderId,
-      'chatMessages' => $chatMessages,
-      'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
-      'receiversList' => ChatMessage::getReceiversList(),
-      'mainManager' => $order->manager,
-      'secondManager' => $order->secondManager,
-    );
->>>>>>> ccb2e9d04210ecaab6de1522233751ac7e1d8bfe
 
         $socialManager = new SocialManager();
 
@@ -431,7 +401,7 @@ class UserProfileController extends FController
 
     /**
      * @param $id - идентификатор заказа на сайте
-     * @return \argilla\order\domains\Order|null
+     * @return \argilla\order\domains\Order|\Exception
      * @throws CHttpException
      */
     protected function findOrderForExchange1c($id, $silent = false)
@@ -459,12 +429,10 @@ class UserProfileController extends FController
         }
         catch (\Exception $e)
         {
-            if (!$silent)
-            {
-                throw $e;
-            }
-        }
+            if ($silent)
+                return $e;
 
-        return null;
+            throw $e;
+        }
     }
 }

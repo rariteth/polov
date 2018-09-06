@@ -3,7 +3,7 @@
  * @var \UserProfileController $this
  * @var array $_data_
  *
- * @var \argilla\order\domains\Order $model
+ * @var \argilla\order\domains\Order $order
  * @var \oboima\model\ChatMessage[] $chatMessages
  * @var string[] $predefinedMessagesList
  * @var string[] $receiversList
@@ -30,9 +30,9 @@ $yesterday = date('Ymd', strtotime('yesterday'));
           </div>
           */ ?>
         <div class="chat--body js-chat-body"
-             data-more-messages-url="<?php echo $this->createUrl('userProfile/historyMoreMessages', ['id' => $model->id]) ?>"
-             data-read-message-url="<?php echo $this->createUrl('userProfile/historyReadMessage', ['id' => $model->id]) ?>"
-             data-send-message-url="<?php echo $this->createUrl('userProfile/historySendMessage', ['id' => $model->id]) ?>"
+             data-more-messages-url="<?php echo $this->createUrl('userProfile/historyMoreMessages', ['id' => $order->id]) ?>"
+             data-read-message-url="<?php echo $this->createUrl('userProfile/historyReadMessage', ['id' => $order->id]) ?>"
+             data-send-message-url="<?php echo $this->createUrl('userProfile/historySendMessage', ['id' => $order->id]) ?>"
         >
             <?php $lastManagerGuid = '' ?>
             <?php $lastDate = '' ?>
@@ -102,7 +102,8 @@ $yesterday = date('Ymd', strtotime('yesterday'));
         <?php echo $chatMessagesForm->renderBegin() ?>
 
           <?php echo $chatMessagesForm->renderElement('text') ?>
-          <?php if (!empty($predefinedMessagesList)) {?>
+          <?php echo $chatMessagesForm->renderElement('predef') ?>
+          <?php /*if (!empty($predefinedMessagesList)) {?>
             <div class="form-field form-field_hint-padding">
               <select class="js-ready-answer">
                 <option disabled selected>Выберите готовый ответ</option>
@@ -112,7 +113,7 @@ $yesterday = date('Ymd', strtotime('yesterday'));
               </select>
               <span class="chat--hint"></span>
             </div>
-          <?php } ?>
+          <?php }*/ ?>
 
           <div class="form-field form-field_hint-padding">
             <div>Сообщение менеджеру(ам) по заказу</div>

@@ -22,6 +22,7 @@ return array(
             'layout' => '<div class="form-field form-field_hint-padding">{input}</div>',
             'class' => 'js-ready-answer',
             'items' => [],
+            'prompt' => 'Выберите готовый ответ',
         ),
 
         'file' => array(

@@ -9,12 +9,13 @@ class ChatMessageForm extends CFormModel
 {
     public $text;
     public $file;
+    public $predef;
 
     public function rules()
     {
         return [
             ['text', 'required'],
-            ['file', 'safe'],
+            ['file, predef', 'safe'],
         ];
     }
 

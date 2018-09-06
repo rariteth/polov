@@ -44,21 +44,21 @@ foreach ($order->products as $orderProduct)
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Статус заказа:</dt>
-              <dd><?php echo $order->status->name ?></dd>
+              <dd><?php echo $order->statusForUser ?></dd>
             </dl>
             <dl class="item">
               <dt>Статус оплаты:</dt>
-              <dd><div style="color:red">ИНФЫ НЕТ</div></dd>
+              <dd><div style="color:red"><?php echo $order->paymentStatus;?></div></dd>
             </dl>
           </div>
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Адрес доставки:</dt>
-              <dd><?php echo $order->address ?></dd>
+              <dd><?php echo $order->delivery->getAddress() ?></dd>
             </dl>
             <dl class="item">
               <dt>Доп. инфо:</dt>
-              <dd><?php echo $order->comment ?></dd>
+              <dd><?php echo $order->deliveryInfo ?></dd>
             </dl>
             <?php /*
             <dl class="item">

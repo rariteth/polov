@@ -90,23 +90,22 @@ class ImportOrder extends AbstractImportXml
         $this->bindOrderWithUser($order);
 
         $order->setCustomField('number', $reader->getAttribute('number'));
-        $order->setCustomField('customer_notification', $reader->getAttribute('customer_notification'));
-        //$order->setCustomField('customerGuid', $reader->getAttribute('customer_guid'));
-        $order->setCustomField('main_manager_guid', $reader->getAttribute('main_manager_guid'));
-        $order->setCustomField('second_manager_guid', $reader->getAttribute('second_manager_guid'));
-        $order->setCustomField('designer_guid', $reader->getAttribute('designer_guid'));
-        $order->setCustomField('designer_bonus', $reader->getAttribute('designer_bonus'));
-        $order->setCustomField('referal_bonus_provider', $reader->getAttribute('referal_bonus_provider'));
-        $order->setCustomField('customer_region', $reader->getAttribute('customer_region'));
-        $order->setCustomField('SendToCabinetWithoutDiscount', $reader->getAttribute('SendToCabinetWithoutDiscount'));
-        $order->setCustomField('delivery_info', $reader->getAttribute('delivery_info'));
-        $order->setCustomField('prepaid_summ', $reader->getAttribute('prepaid_summ'));
+        $order->setCustomField('customerNotification', $reader->getAttribute('customer_notification'));
+        $order->setCustomField('mainManagerGuid', $reader->getAttribute('main_manager_guid'));
+        $order->setCustomField('secondManagerGuid', $reader->getAttribute('second_manager_guid'));
+        $order->setCustomField('designerGuid', $reader->getAttribute('designer_guid'));
+        $order->setCustomField('designerBonus', $reader->getAttribute('designer_bonus'));
+        $order->setCustomField('referalBonusProvider', $reader->getAttribute('referal_bonus_provider'));
+        $order->setCustomField('customerRegion', $reader->getAttribute('customer_region'));
+        $order->setCustomField('sendToCabinetWithoutDiscount', $reader->getAttribute('SendToCabinetWithoutDiscount'));
+        $order->setCustomField('deliveryInfo', $reader->getAttribute('delivery_info'));
+        $order->setCustomField('prepaidSumm', $reader->getAttribute('prepaid_summ'));
         $order->setCustomField('shipped', $reader->getAttribute('shipped'));
         $order->setCustomField('debt', $reader->getAttribute('debt'));
         $order->setCustomField('invoice_availability', $reader->getAttribute('invoice_availability'));
 
         $order->setCustomField('statusForUser', $reader->getAttribute('order_status'));
-        $order->setCustomField('payment_status', $reader->getAttribute('payment_status'));
+        $order->setCustomField('paymentStatus', $reader->getAttribute('payment_status'));
       }),
 
       new \XmlFilter('order.items.item', function (XMLReader $reader) use($order) {

@@ -13,7 +13,7 @@ use argilla\order\domains\Order;
 use argilla\order\domains\Product;
 use argilla\order\entity\Buyer;
 use argilla\order\entity\ProductItem;
-use argilla\order\services\FillProductHistory;
+use argilla\order\services\FillExtendedProductData;
 use argilla\order\services\MergeOrder;
 use oboima\api\response\XmlResponse;
 use XMLReader, Exception;
@@ -91,7 +91,7 @@ class ImportOrder extends AbstractImportXml
 
         $order->setCustomField('number', $reader->getAttribute('number'));
         $order->setCustomField('customer_notification', $reader->getAttribute('customer_notification'));
-        $order->setCustomField('customer_guid', $reader->getAttribute('customer_guid'));
+        //$order->setCustomField('customerGuid', $reader->getAttribute('customer_guid'));
         $order->setCustomField('main_manager_guid', $reader->getAttribute('main_manager_guid'));
         $order->setCustomField('second_manager_guid', $reader->getAttribute('second_manager_guid'));
         $order->setCustomField('designer_guid', $reader->getAttribute('designer_guid'));
@@ -105,7 +105,7 @@ class ImportOrder extends AbstractImportXml
         $order->setCustomField('debt', $reader->getAttribute('debt'));
         $order->setCustomField('invoice_availability', $reader->getAttribute('invoice_availability'));
 
-        $order->setCustomField('order_status', $reader->getAttribute('order_status'));
+        $order->setCustomField('statusForUser', $reader->getAttribute('order_status'));
         $order->setCustomField('payment_status', $reader->getAttribute('payment_status'));
       }),
 
@@ -166,14 +166,14 @@ class ImportOrder extends AbstractImportXml
       }),
     ]);
 
-    $this->fillProductHistory($order);
+    $this->fillExtendedProductData($order);
 
     return $order;
   }
 
-  private function fillProductHistory(Order $order)
+  private function fillExtendedProductData(Order $order)
   {
-    $fillProduct = new FillProductHistory();
-    $fillProduct->fillProductHistoryBySyncId($order);
+    $fillProduct = new FillExtendedProductData();
+    $fillProduct->fillProductDataBySyncId($order);
   }
 }

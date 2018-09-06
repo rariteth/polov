@@ -309,7 +309,10 @@ class Product
      */
     public function getCollection()
     {
-        return $this->items()->getItemByName('collection');
+        if( $item = $this->items()->getItemByType('collection') )
+            return $item->getValue();
+
+        return null;
     }
 
     /**
@@ -317,10 +320,11 @@ class Product
      */
     public function getCategory()
     {
-        return $this->items()->getItemByName('category');
+        if( $item = $this->items()->getItemByType('category') )
+            return $item->getValue();
+
+        return null;
     }
-
-
 
   /**
    * @return string

@@ -185,10 +185,12 @@ class UserProfileController extends FController
     {
         $order = $this->findOrderForExchange1c($id);
 
+        $orderNumber = $order->number ?? $order->getId();
+
         $this->breadcrumbs = array(
             'Личный кабинет',
             'История заказов' => ['userProfile/historyOrders'],
-            'Заказ №' . ($order->getCustomField('number') ?? $order->getId()),
+            'Заказ №' . ($orderNumber),
         );
 
         $chatMessages = [];
@@ -204,6 +206,7 @@ class UserProfileController extends FController
 
         $data = array(
             'order' => $order,
+            'orderNumber' => $orderNumber,
             'count' => $count,
             'chatMessages' => $chatMessages,
             'chatMessagesForm' => $this->getChatMessageForm(),
@@ -240,13 +243,43 @@ class UserProfileController extends FController
         return $form;
     }
 
+  public function actionHistoryOne($id)
+  {
+    $order = $this->findOrderForExchange1c($id);
 
+    $orderId = $order->number ?? $order->getId();
+
+    $this->breadcrumbs = array(
+      'Личный кабинет',
+      'История заказов' => ['userProfile/historyOrders'],
+      'Заказ №' . $orderId,
+    );
+
+    $chatMessages = [];
+    $guid = $order->getExternalId();
+    if (!empty($guid))
+>>>>>>> ccb2e9d04210ecaab6de1522233751ac7e1d8bfe
+
+
+<<<<<<< HEAD
     public function actionSocial()
     {
         $this->breadcrumbs = array(
             'Мой профиль',
             'Мои социальные сети',
         );
+=======
+    $data = array(
+      'order' => $order,
+      'count' => $count,
+      'orderId' => $orderId,
+      'chatMessages' => $chatMessages,
+      'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
+      'receiversList' => ChatMessage::getReceiversList(),
+      'mainManager' => $order->manager,
+      'secondManager' => $order->secondManager,
+    );
+>>>>>>> ccb2e9d04210ecaab6de1522233751ac7e1d8bfe
 
         $socialManager = new SocialManager();
 

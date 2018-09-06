@@ -176,8 +176,7 @@ class DaoOrder extends AbstractDao
     $criteria = $this->createCriteriaByAttributes(['order_product_id' => $idList]);
     $this->deleteData(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria);
 
-    $criteria = $this->createCriteriaByAttributes(['order_product_id' => $idList]);
-    $this->deleteData(self::ORDER_PRODUCT_ITEM_TABLE, $criteria);
+    $this->deleteProductItems(['order_product_id' => $idList]);
   }
 
   public function insertOrderProduct($data)
@@ -254,5 +253,11 @@ class DaoOrder extends AbstractDao
   public function createProductItemIterator()
   {
     return new ManyRecordInserter(self::ORDER_PRODUCT_ITEM_TABLE);
+  }
+
+  public function deleteProductItems($attributes)
+  {
+    $criteria = $this->createCriteriaByAttributes($attributes);
+    $this->deleteData(self::ORDER_PRODUCT_ITEM_TABLE, $criteria);
   }
 }

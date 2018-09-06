@@ -41,7 +41,7 @@
                 <?php } elseif ($message->isManagerMessage()) { ?>
 
                     <?php
-                    $managerGuid = Arr::getValue($message, ['manager', 'external_id', '']);
+                    $managerGuid = Arr::getValue($message, ['manager', 'external_id'], '');
                     $showManager = ($managerLastGuid != $managerGuid);
                     $managerLastGuid = $managerGuid;
                     ?>
@@ -49,7 +49,7 @@
                       <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
                       <div class="chat--respondent">
                         <div class="chat--respondent-pic">
-                          <img src="<?php echo Arr::getValue($message, ['manager', 'profile', 'photo'], '') ?>" alt="" />
+                          <img src="<?php echo Arr::getValue($message, ['manager', 'profile', 'image'], '') ?>" alt="" />
                         </div>
                         <?php
                         echo implode(', ', array_filter([

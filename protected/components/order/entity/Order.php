@@ -33,6 +33,8 @@ use Arr;
  *
  * @property string $number
  * @property string $statusForUser
+ * @property string $paymentStatus
+ * @property string $deliveryInfo
  */
 class Order
 {

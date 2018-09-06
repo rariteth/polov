@@ -5,13 +5,13 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\order\entity;
 
 use argilla\order\factory\ConfigurationTrait;
 
 /**
  * Class Product
- *
  * @property float $price
  * @property float $discount
  * @property float $priceWithDiscount
@@ -19,6 +19,7 @@ use argilla\order\factory\ConfigurationTrait;
  * @property float $sumWithDiscount
  * @property float $sumWithoutDiscount
  * @property float $discountPercent
+ * @property string $comment
  */
 class Product
 {
@@ -96,7 +97,7 @@ class Product
    */
   public function setId($id)
   {
-    $this->id = (int) $id;
+    $this->id = (int)$id;
 
     return $this;
   }
@@ -116,7 +117,7 @@ class Product
    */
   public function setOrderId($orderId)
   {
-    $this->orderId = (int) $orderId;
+    $this->orderId = (int)$orderId;
 
     return $this;
   }
@@ -168,7 +169,7 @@ class Product
    */
   public function setSum($sum)
   {
-    $this->sum = (float) $sum;
+    $this->sum = (float)$sum;
 
     return $this;
   }
@@ -192,7 +193,7 @@ class Product
    */
   public function setPrice($price)
   {
-    $this->price = (float) $price;
+    $this->price = (float)$price;
 
     return $this;
   }
@@ -204,7 +205,7 @@ class Product
    */
   public function setCount($count)
   {
-    $this->count = (int) $count;
+    $this->count = (int)$count;
 
     return $this;
   }
@@ -222,8 +223,9 @@ class Product
    */
   public function setDiscount($discount)
   {
-    $this->discount = (float) $discount;
+    $this->discount = (float)$discount;
   }
+
   /**
    * @return int
    */
@@ -239,7 +241,7 @@ class Product
    */
   public function setOwnerId($ownerId)
   {
-    $this->ownerId = (int) $ownerId;
+    $this->ownerId = (int)$ownerId;
 
     return $this;
   }
@@ -304,27 +306,27 @@ class Product
     return $this;
   }
 
-    /**
-     * @return string
-     */
-    public function getCollection()
-    {
-        if( $item = $this->items()->getItemByType('collection') )
-            return $item->getValue();
+  /**
+   * @return string
+   */
+  public function getCollection()
+  {
+    if( $item = $this->items()->getItemByType('collection') )
+      return $item->getValue();
 
-        return null;
-    }
+    return null;
+  }
 
-    /**
-     * @return string
-     */
-    public function getCategory()
-    {
-        if( $item = $this->items()->getItemByType('category') )
-            return $item->getValue();
+  /**
+   * @return string
+   */
+  public function getCategory()
+  {
+    if( $item = $this->items()->getItemByType('category') )
+      return $item->getValue();
 
-        return null;
-    }
+    return null;
+  }
 
   /**
    * @return string
@@ -337,7 +339,7 @@ class Product
   /**
    * @param string $guid
    *
-   *@return Product
+   * @return Product
    */
   public function setGuid($guid)
   {
@@ -380,42 +382,46 @@ class Product
 
   public function getGroupId()
   {
-      return (int) $this->groupId;
-  }
+    if( $item = $this->items()->getItemByType('variants') )
+      return (int) $item->getValue();
 
-  public function setGroupId($groupId)
-  {
-    $this->groupId = $groupId;
-
-    return $this;
+    return 0;
   }
 
   public function getPriceWithoutDiscount()
   {
-      return $this->price;
+    return $this->price;
   }
 
   public function getSumWithoutDiscount()
   {
-      return $this->sum;
+    return $this->price * $this->count;
   }
 
   public function getPriceWithDiscount()
   {
-      return $this->price - $this->discount;
+    return $this->price - $this->discount;
   }
 
   public function getSumWithDiscount()
   {
-      return $this->count * $this->priceWithDiscount;
+    return $this->count * $this->priceWithDiscount;
   }
 
   public function getDiscountPercent()
   {
-      if ($this->discount > 0 && $this->priceWithoutDiscount > 0)
-        return \PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount, true, 0);
+    if( $this->discount > 0 && $this->priceWithoutDiscount > 0 )
+      return \PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount, true, 0);
 
-      return 0;
+    return 0;
+  }
+
+  public function getComment()
+  {
+    if( $item = $this->items()->getItemByName('Комментарий') )
+      return $item->getValue();
+
+    return null;
   }
 
 }

@@ -58,7 +58,7 @@ class OboimaUser extends \SActiveRecord
     public static function model($className = __CLASS__)
     {
         $model = parent::model($className);
-        $model->resetScope();
+        $model->resetScope(false);
         return $model;
     }
 

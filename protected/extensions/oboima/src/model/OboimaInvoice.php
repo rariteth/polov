@@ -10,7 +10,29 @@ namespace oboima\model;
 /**
  * Class OboimaInvoice
  *
- *
+ * @property int $id
+ * @property string $guid
+ * @property string $order_guid
+ * @property string $customer_guid
+ * @property string $date
+ * @property string $paydate
+ * @property string $order_number
+ * @property string $order_description
+ * @property float $amount
+ * @property string $client_name
+ * @property string $client_phone
+ * @property string $client_email
+ * @property string $client_address
+ * @property string $client_ip
+ * @property string $ok_code
+ * @property string $failure_code
+ * @property string $ticket
+ * @property string $password
+ * @property int $status
+ * @property int $block
+ * @property float $bank_amount
+ * @property string $bank_date
+ * @property int $sended1C
  */
 class OboimaInvoice extends \SActiveRecord
 {
@@ -26,7 +48,14 @@ class OboimaInvoice extends \SActiveRecord
     public static function model($className = __CLASS__)
     {
         $model = parent::model($className);
-        $model->resetScope();
+        $model->resetScope(false);
         return $model;
+    }
+
+    public function rules()
+    {
+        return [
+            [$this->attributeNames(), 'safe'],
+        ];
     }
 }

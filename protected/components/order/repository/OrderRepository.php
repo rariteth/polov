@@ -110,9 +110,10 @@ class OrderRepository implements IOrderRepository
     /**
      * @param int|int[] $userId = null
      * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
+     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
      * @return \argilla\order\domains\Order[]
      */
-  public function getOrdersOfUser($userId = null, $emptyExternalId = false)
+  public function getOrdersOfUser($userId = null, $emptyExternalId = false, $criteria = null)
   {
       $user = Yii::app()->user;
       if (null === $userId && !$user->isGuest)
@@ -121,7 +122,12 @@ class OrderRepository implements IOrderRepository
       if (empty($userId))
           return [];
 
-      $criteria = new \CDbCriteria();
+      if (is_array($criteria))
+          $criteria = new \CDbCriteria($criteria);
+
+      if (!($criteria instanceof \CDbCriteria))
+        $criteria = new \CDbCriteria();
+
       $criteria->compare('user_id', $userId);
 
       if (!$emptyExternalId)
@@ -136,9 +142,10 @@ class OrderRepository implements IOrderRepository
     /**
      * @param int|int[] $userId = null
      * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
+     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
      * @return int
      */
-  public function getOrdersCountOfUser($userId = null, $emptyExternalId = false)
+  public function getOrdersCountOfUser($userId = null, $emptyExternalId = false, $criteria = null)
   {
       $user = Yii::app()->user;
       if (null === $userId && !$user->isGuest)
@@ -147,7 +154,12 @@ class OrderRepository implements IOrderRepository
       if (empty($userId))
           return 0;
 
-      $criteria = new \CDbCriteria();
+      if (is_array($criteria))
+          $criteria = new \CDbCriteria($criteria);
+
+      if (!($criteria instanceof \CDbCriteria))
+          $criteria = new \CDbCriteria();
+
       $criteria->compare('user_id', $userId);
 
       if (!$emptyExternalId)

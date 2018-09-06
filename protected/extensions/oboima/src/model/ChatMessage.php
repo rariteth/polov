@@ -108,6 +108,7 @@ class ChatMessage extends \FActiveRecord
     public static function model($className = __CLASS__)
     {
         $model = parent::model();
+        $model->resetScope();
         $model->scenario = static::SCENARIO_READONLY;
 
         return $model;

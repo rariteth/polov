@@ -17,14 +17,23 @@ namespace oboima\model;
  * @property integer $status
  * @property string $date_used
  *
- * @method static OboimaToken model($class = __CLASS__)
- *
  */
 class OboimaToken extends \SActiveRecord
 {
     public function tableName()
     {
         return 'jos_ishop_tokens_1c';
+    }
+
+    /**
+     * @param string $className
+     * @return self
+     */
+    public static function model($className = __CLASS__)
+    {
+        $model = parent::model($className);
+        $model->resetScope();
+        return $model;
     }
 
     public function rules()

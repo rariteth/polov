@@ -42,14 +42,14 @@ class BaseMenuBuilder
    *
    * @return MenuElement[]
    */
-  public function getMenu($sysname)
+  public function getMenu($sysname, $depth = null)
   {
     $key = __METHOD__.$sysname;
 
     if( $this->cacheExists($key) )
       return $this->getCache($key);
 
-    $menu = Menu::model()->getMenu($sysname);
+    $menu = Menu::model()->getMenu($sysname, $depth);
 
     $this->setCache($key, $menu);
 

@@ -124,9 +124,16 @@ class FMenu extends CMenu
 
       if( isset($item['items']) && count($item['items']) )
       {
+        ob_start();
         echo "\n".CHtml::openTag('ul', isset($item['submenuOptions']) ? $item['submenuOptions'] : $this->submenuHtmlOptions)."\n";
         $this->renderMenuRecursive($item['items']);
         echo CHtml::closeTag('ul')."\n";
+        $submenu = ob_get_clean();
+
+        if (isset($item['submenuTemplate']))
+            echo strtr($item['submenuTemplate'], array('{submenu}' => $submenu));
+        else
+            echo $submenu;
       }
 
       if( isset($this->itemWrapperTag) && $this->depth == 1 )

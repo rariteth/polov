@@ -225,10 +225,15 @@ class UserProfileController extends FController
         $user = Yii::app()->user;
 
         $form = $this->getChatMessageForm();
-        
+
         if ($form->process())
         {
+
         }
+
+        $form->responseErrors();
+
+        throw new CHttpException(404, '');
     }
 
     protected function getChatMessageForm()

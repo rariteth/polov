@@ -137,9 +137,11 @@ class OboimaToken extends \SActiveRecord
         $chars = array_merge(range(0,9), range('a','z'), range('A','Z'));
         do
         {
-            shuffle($chars);
-            $sketch = implode(array_slice($chars, 0, $length));
-            $sketch = $prefix . mb_substr($sketch, mb_strlen($prefix));
+            $sketch = $prefix;
+            for ($i = mb_strlen($sketch); $i <= $length; $i ++)
+            {
+                $sketch .= Arr::random($chars);
+            }
         }
         while (self::model()->findByAttributes(['guid' => $sketch]));
 

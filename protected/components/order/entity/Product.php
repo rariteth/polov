@@ -309,18 +309,7 @@ class Product
      */
     public function getCollection()
     {
-        return $this->collection;
-    }
-
-    /**
-     * @param string $collection
-     * @return Product
-     */
-    public function setCollection($collection)
-    {
-        $this->collection = $collection;
-
-        return $this;
+        return $this->items()->getItemByName('collection');
     }
 
     /**
@@ -328,18 +317,7 @@ class Product
      */
     public function getCategory()
     {
-        return $this->category;
-    }
-
-    /**
-     * @param string $category
-     * @return Product
-     */
-    public function setCategory($category)
-    {
-        $this->category = $category;
-
-        return $this;
+        return $this->items()->getItemByName('category');
     }
 
 

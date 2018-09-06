@@ -20,6 +20,7 @@ return array(
         'submit' => array(
             'type' => 'htmlSubmit',
             'class' => 'submit-button',
+            'layout' => '<div class="form-submit"></div>',
             'label' => 'Отправить'
         ),
     ),

@@ -11,314 +11,366 @@ use \oboima\model\ChatMessage;
 
 class UserProfileController extends FController
 {
-  public $pageSize = 10;
+    public $pageSize = 10;
 
-  public function filters()
-  {
-    return ['accessControl'];
-  }
-
-  public function accessRules()
-  {
-    return [
-      ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']],
-      ['deny', 'users' => ['?']]
-    ];
-  }
-
-  public function actionProfile()
-  {
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'Мой профиль',
-    );
-
-    $model = User::model()->findByPk(Yii::app()->user->getId());
-
-    $this->render('profile', array(
-      'model' => $model,
-    ));
-  }
-
-  public function actionData()
-  {
-    if (!Yii::app()->request->isAjaxRequest)
+    public function filters()
     {
-      throw new Http404Exception();
+        return ['accessControl'];
     }
 
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'Личные данные',
-    );
-
-    if( empty(Yii::app()->user->data->login) )
+    public function accessRules()
     {
-      Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;
-      if( !empty(Yii::app()->user->data->socials) )
-      {
-        if( empty(Yii::app()->user->data->email) )
-          Yii::app()->user->data->email = Yii::app()->user->getEmail();
-
-        if( empty(Yii::app()->user->profile->name) )
-          Yii::app()->user->profile->name = Yii::app()->user->getName();
-      }
-    }
-    else
-      Yii::app()->user->data->scenario = User::SCENARIO_CHANGE_EMAIL;
-
-    $userForm = new FForm('UserData', Yii::app()->user->data);
-    $userForm['profile']->model = Yii::app()->user->profile;
-    // $userForm['profile']->elements['birthday']->form = $userForm['profile'];
-    $userForm->ajaxValidation();
-
-    if( /*Yii::app()->request->isAjaxRequest &&*/ $userForm->save() )
-    {
-      $responseData = new ResponseData();
-      $responseData->setFormMessage(Yii::app()->controller->textBlockRegister(
-        'Успешное изменение пользовательских данных',
-        'Изменения сохранены'
-      ));
-      //$responseData->
-
-      $userForm->responseSuccess($responseData);
-    }
-    else
-    {
-      $userForm->responseErrors();
+        return [
+            ['allow', 'actions' => ['unsubscribe'], 'users' => ['*']],
+            ['deny', 'users' => ['?']]
+        ];
     }
 
-    //$this->render('data', array('form' => $userForm));
-  }
-
-  public function actionChangePassword()
-  {
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'Сменить пароль',
-    );
-    $model = User::model()->findByPk(Yii::app()->user->getId());
-    $model->scenario = User::SCENARIO_CHANGE_PASSWORD;
-
-    $form = new FForm('UserChangePassword', $model);
-    $form->ajaxValidation();
-
-    if( Yii::app()->request->isAjaxRequest && $form->save() )
+    public function actionProfile()
     {
-      Yii::app()->notification->send('UserChangePassword', array('model' => $form->model), $form->model->email);
-      $form->responseSuccess(Yii::app()->controller->textBlockRegister(
-        'Успешное изменение пароля',
-        'Изменения сохранены'
-      ));
+        $this->breadcrumbs = array(
+            'Личный кабинет',
+            'Мой профиль',
+        );
+
+        $model = User::model()
+            ->findByPk(Yii::app()->user->getId());
+
+        $this->render('profile', array(
+            'model' => $model,
+        ));
     }
 
-    $this->render('change_password', array('form' => $form));
-  }
-
-  public function actionHistoryOrders()
-  {
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'История заказов',
-    );
-
-    $rep = new \argilla\order\repository\OrderRepository();
-    $criteria = new CDbCriteria();
-    $criteria->compare('user_id', Yii::app()->user->id);
-    $criteria->compare('external_id', '>0');
-    $criteria->order = 'date_create DESC';
-
-    $list = $rep->getOrderList($criteria);
-    if (count($list) == 1)
+    public function actionData()
     {
-        foreach ($list as $item)
-            $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
-    }
-
-    $orderDataProvider = new FArrayDataProvider($list);
-
-    if( empty(Yii::app()->user->data->login) )
-    {
-      Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;
-      if( !empty(Yii::app()->user->data->socials) )
-      {
-        if( empty(Yii::app()->user->data->email) )
-          Yii::app()->user->data->email = Yii::app()->user->getEmail();
-
-        if( empty(Yii::app()->user->profile->name) )
-          Yii::app()->user->profile->name = Yii::app()->user->getName();
-      }
-    }
-    else
-      Yii::app()->user->data->scenario = User::SCENARIO_CHANGE_EMAIL;
-
-    $userForm = new FForm('UserData', Yii::app()->user->data);
-    $userForm['profile']->model = Yii::app()->user->profile;
-    $userForm->action = ['userProfile/data'];
-
-    $data = array(
-      'orderDataProvider' => $orderDataProvider,
-      'userForm' => $userForm,
-    );
-
-    $this->render('history_orders', $data);
-  }
-
-  public function actionHistoryOne($id)
-  {
-    $order = $this->findOrderForExchange1c($id);
-
-    $this->breadcrumbs = array(
-      'Личный кабинет',
-      'История заказов' => ['userProfile/historyOrders'],
-      'Заказ №' . ($order->getCustomField('number') ?? $order->getId()),
-    );
-
-    $chatMessages = [];
-    $guid = $order->getExternalId();
-    if (!empty($guid))
-    {
-        $chatMessages = ChatMessage::modelReadOnly()->findAllByAttributes(['order_guid' => $guid]);
-    }
-
-    $rep = new \argilla\order\repository\OrderRepository();
-    $count = $rep->getOrdersCountOfUser();
-
-    $data = array(
-      'order' => $order,
-      'count' => $count,
-      'chatMessages' => $chatMessages,
-      'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
-      'receiversList' => ChatMessage::getReceiversList(),
-      'mainManager' => $order->manager,
-      'secondManager' => $order->secondManager,
-    );
-
-    $this->render('history_one', $data);
-  }
-
-
-  public function actionSocial()
-  {
-    $this->breadcrumbs = array(
-      'Мой профиль',
-      'Мои социальные сети',
-    );
-
-    $socialManager = new SocialManager();
-
-    $this->render('social', array('socials' => $socialManager->getSocialList()));
-  }
-
-  public function actionBindSocial($service)
-  {
-    if( isset($service) )
-    {
-      /**
-       * @var $eauth EAuthServiceBase
-       */
-      $eauth = Yii::app()->eauth->getIdentity($service);
-      $eauth->redirectUrl = $this->createAbsoluteUrl('userProfile/social');
-      $eauth->cancelUrl = $this->createAbsoluteUrl('userProfile/social');
-
-      try
-      {
-        if( $eauth->authenticate() )
+        if (!Yii::app()->request->isAjaxRequest)
         {
-          if( $eauth->isAuthenticated )
-          {
-            $socialManager = new SocialManager();
-
-            if( $socialManager->isAllowedUnbind() && $socialManager->isBinded($eauth) )
-              $socialManager->unbindSocial($eauth);
-            else
-              $socialManager->bingSocial($eauth);
-          }
-          else
-          {
-            $eauth->cancel();
-          }
+            throw new Http404Exception();
         }
 
-        $this->redirect($this->createAbsoluteUrl('userProfile/social'));
-      }
-      catch(EAuthException $e)
-      {
-        Yii::app()->user->setFlash('error', 'EAuthException: '.$e->getMessage());
+        $this->breadcrumbs = array(
+            'Личный кабинет',
+            'Личные данные',
+        );
 
-        $eauth->redirect($eauth->getCancelUrl());
-      }
+        if (empty(Yii::app()->user->data->login))
+        {
+            Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;
+            if (!empty(Yii::app()->user->data->socials))
+            {
+                if (empty(Yii::app()->user->data->email))
+                {
+                    Yii::app()->user->data->email = Yii::app()->user->getEmail();
+                }
+
+                if (empty(Yii::app()->user->profile->name))
+                {
+                    Yii::app()->user->profile->name = Yii::app()->user->getName();
+                }
+            }
+        }
+        else
+        {
+            Yii::app()->user->data->scenario = User::SCENARIO_CHANGE_EMAIL;
+        }
+
+        $userForm = new FForm('UserData', Yii::app()->user->data);
+        $userForm['profile']->model = Yii::app()->user->profile;
+        // $userForm['profile']->elements['birthday']->form = $userForm['profile'];
+        $userForm->ajaxValidation();
+
+        if ( /*Yii::app()->request->isAjaxRequest &&*/
+        $userForm->save())
+        {
+            $responseData = new ResponseData();
+            $responseData->setFormMessage(Yii::app()->controller->textBlockRegister(
+                'Успешное изменение пользовательских данных',
+                'Изменения сохранены'
+            ));
+            //$responseData->
+
+            $userForm->responseSuccess($responseData);
+        }
+        else
+        {
+            $userForm->responseErrors();
+        }
+
+        //$this->render('data', array('form' => $userForm));
     }
-  }
 
-  public function getMenu()
-  {
-    $menu = array(
-      array(
-        'label' => 'Мои заказы',
-        'url' => array('userProfile/historyOrders'),
-        'itemOptions' => array('class' => 'profile-history-icon')
-      ),
-      /*array(
-        'label' => 'Просмотренные товары',
-        'url' => '',
-        'itemOptions' => array('class' => 'profile-seen-icon')
-      ),*/
-      /*array(
-        'label' => 'Избранное',
-        'url' => '',
-        'itemOptions' => array('class' => 'profile-fav-icon')
-      ),*/
-      array(
-        'label' => 'Мои бонусы',
-        'url' => array('score/score/index'),
-        'itemOptions' => array('class' => 'profile-data-icon')
-      ),
-      array(
-        'label' => 'Личные данные',
-        'url' => array('userProfile/data'),
-        'itemOptions' => array('class' => 'profile-data-icon')
-      ),
-      array(
-        'label' => 'Смена пароля',
-        'url' => array('userProfile/changePassword'),
-        'itemOptions' => array('class' => 'profile-data-icon')
-      ),
-      /*array(
-        'label' => 'Документы и счета',
-        'url' => '',
-        'itemOptions' => array('class' => 'profile-documents-icon')
-      ),*/
-      array(
-        'label' => 'Выход',
-        'url' => array('user/logout'),
-        'itemOptions' => array('class' => 'profile-data-icon')
-      ),
-    );
+    public function actionChangePassword()
+    {
+        $this->breadcrumbs = array(
+            'Личный кабинет',
+            'Сменить пароль',
+        );
+        $model = User::model()
+            ->findByPk(Yii::app()->user->getId());
+        $model->scenario = User::SCENARIO_CHANGE_PASSWORD;
 
-    return $menu;
-  }
+        $form = new FForm('UserChangePassword', $model);
+        $form->ajaxValidation();
 
-  public function actionUnsubscribe($hash)
-  {
-    if( !($userProfile = UserProfile::model()->findByAttributes(['unsubscribe_notification_hash' => $hash])) )
-      throw new Http404Exception();
+        if (Yii::app()->request->isAjaxRequest && $form->save())
+        {
+            Yii::app()->notification->send('UserChangePassword', array('model' => $form->model), $form->model->email);
+            $form->responseSuccess(Yii::app()->controller->textBlockRegister(
+                'Успешное изменение пароля',
+                'Изменения сохранены'
+            ));
+        }
 
-    $userProfile->not_send_notification = 1;
-    $userProfile->save();
+        $this->render('change_password', array('form' => $form));
+    }
 
-    $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
-  }
+    public function actionHistoryOrders()
+    {
+        $this->breadcrumbs = array(
+            'Личный кабинет',
+            'История заказов',
+        );
 
+        $rep = new \argilla\order\repository\OrderRepository();
+        $criteria = new CDbCriteria();
+        $criteria->compare('user_id', Yii::app()->user->id);
+        $criteria->compare('external_id', '>0');
+        $criteria->order = 'date_create DESC';
+
+        $list = $rep->getOrderList($criteria);
+        if (count($list) == 1)
+        {
+            foreach ($list as $item)
+            {
+                $this->redirect(['userProfile/historyOne', 'id' => $item->id]);
+            }
+        }
+
+        $orderDataProvider = new FArrayDataProvider($list);
+
+        if (empty(Yii::app()->user->data->login))
+        {
+            Yii::app()->user->data->scenario = User::SCENARIO_REGISTRATION;
+            if (!empty(Yii::app()->user->data->socials))
+            {
+                if (empty(Yii::app()->user->data->email))
+                {
+                    Yii::app()->user->data->email = Yii::app()->user->getEmail();
+                }
+
+                if (empty(Yii::app()->user->profile->name))
+                {
+                    Yii::app()->user->profile->name = Yii::app()->user->getName();
+                }
+            }
+        }
+        else
+        {
+            Yii::app()->user->data->scenario = User::SCENARIO_CHANGE_EMAIL;
+        }
+
+        $userForm = new FForm('UserData', Yii::app()->user->data);
+        $userForm['profile']->model = Yii::app()->user->profile;
+        $userForm->action = ['userProfile/data'];
+
+        $data = array(
+            'orderDataProvider' => $orderDataProvider,
+            'userForm' => $userForm,
+        );
+
+        $this->render('history_orders', $data);
+    }
+
+    public function actionHistoryOne($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+
+        $this->breadcrumbs = array(
+            'Личный кабинет',
+            'История заказов' => ['userProfile/historyOrders'],
+            'Заказ №' . ($order->getCustomField('number') ?? $order->getId()),
+        );
+
+        $chatMessages = [];
+        $guid = $order->getExternalId();
+        if (!empty($guid))
+        {
+            $chatMessages = ChatMessage::modelReadOnly()
+                ->findAllByAttributes(['order_guid' => $guid]);
+        }
+
+        $rep = new \argilla\order\repository\OrderRepository();
+        $count = $rep->getOrdersCountOfUser();
+
+        $data = array(
+            'order' => $order,
+            'count' => $count,
+            'chatMessages' => $chatMessages,
+            'chatMessagesForm' => $this->getChatMessageForm(),
+            'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
+            'receiversList' => ChatMessage::getReceiversList(),
+            'mainManager' => $order->manager,
+            'secondManager' => $order->secondManager,
+        );
+
+        $this->render('history_one', $data);
+    }
+
+    public function actionHistorySendMessage($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+        $user = Yii::app()->user;
+
+        $form = $this->getChatMessageForm();
+
+        if ($form->process())
+        {
+
+        }
+    }
+
+    protected function getChatMessageForm()
+    {
+        $form = new FForm('ChatMessageForm', new ChatMessageForm());
+        $form->ajaxSubmit = false;
+        $form->validateOnChange = false;
+        $form->validateOnSubmit = false;
+        $form->autocomplete = false;
+
+        return $form;
+    }
+
+
+    public function actionSocial()
+    {
+        $this->breadcrumbs = array(
+            'Мой профиль',
+            'Мои социальные сети',
+        );
+
+        $socialManager = new SocialManager();
+
+        $this->render('social', array('socials' => $socialManager->getSocialList()));
+    }
+
+    public function actionBindSocial($service)
+    {
+        if (isset($service))
+        {
+            /**
+             * @var $eauth EAuthServiceBase
+             */
+            $eauth = Yii::app()->eauth->getIdentity($service);
+            $eauth->redirectUrl = $this->createAbsoluteUrl('userProfile/social');
+            $eauth->cancelUrl = $this->createAbsoluteUrl('userProfile/social');
+
+            try
+            {
+                if ($eauth->authenticate())
+                {
+                    if ($eauth->isAuthenticated)
+                    {
+                        $socialManager = new SocialManager();
+
+                        if ($socialManager->isAllowedUnbind() && $socialManager->isBinded($eauth))
+                        {
+                            $socialManager->unbindSocial($eauth);
+                        }
+                        else
+                        {
+                            $socialManager->bingSocial($eauth);
+                        }
+                    }
+                    else
+                    {
+                        $eauth->cancel();
+                    }
+                }
+
+                $this->redirect($this->createAbsoluteUrl('userProfile/social'));
+            }
+            catch (EAuthException $e)
+            {
+                Yii::app()->user->setFlash('error', 'EAuthException: ' . $e->getMessage());
+
+                $eauth->redirect($eauth->getCancelUrl());
+            }
+        }
+    }
+
+    public function getMenu()
+    {
+        $menu = array(
+            array(
+                'label' => 'Мои заказы',
+                'url' => array('userProfile/historyOrders'),
+                'itemOptions' => array('class' => 'profile-history-icon')
+            ),
+            /*array(
+              'label' => 'Просмотренные товары',
+              'url' => '',
+              'itemOptions' => array('class' => 'profile-seen-icon')
+            ),*/
+            /*array(
+              'label' => 'Избранное',
+              'url' => '',
+              'itemOptions' => array('class' => 'profile-fav-icon')
+            ),*/
+            array(
+                'label' => 'Мои бонусы',
+                'url' => array('score/score/index'),
+                'itemOptions' => array('class' => 'profile-data-icon')
+            ),
+            array(
+                'label' => 'Личные данные',
+                'url' => array('userProfile/data'),
+                'itemOptions' => array('class' => 'profile-data-icon')
+            ),
+            array(
+                'label' => 'Смена пароля',
+                'url' => array('userProfile/changePassword'),
+                'itemOptions' => array('class' => 'profile-data-icon')
+            ),
+            /*array(
+              'label' => 'Документы и счета',
+              'url' => '',
+              'itemOptions' => array('class' => 'profile-documents-icon')
+            ),*/
+            array(
+                'label' => 'Выход',
+                'url' => array('user/logout'),
+                'itemOptions' => array('class' => 'profile-data-icon')
+            ),
+        );
+
+        return $menu;
+    }
+
+    public function actionUnsubscribe($hash)
+    {
+        if (!($userProfile = UserProfile::model()
+            ->findByAttributes(['unsubscribe_notification_hash' => $hash])))
+        {
+            throw new Http404Exception();
+        }
+
+        $userProfile->not_send_notification = 1;
+        $userProfile->save();
+
+        $this->render('unsubscribe', ['message' => 'Вы успешно отписались от рассылки уведомлений']);
+    }
 
 
     public function actionHistoryInvoicePdf($id)
     {
         $order = $this->findOrderForExchange1c($id);
 
-        if ($order->getStatus()->getId() != \OrderStatus::STATUS_WAIT_PAYMENT)
+        if ($order->getStatus()
+                ->getId() != \OrderStatus::STATUS_WAIT_PAYMENT)
             //throw new CHttpException(404, 'Страница не найдена');
+        {
             throw new CHttpException(404, 'Заказ ID = ' . $id . ' не находится в статусе "Ожидает оплаты"');
+        }
 
         $api = new \oboima\api\OboimaApi();
         $filecontent = $api->getInvoicePrintForm($order->getExternalId(), false);
@@ -344,15 +396,6 @@ class UserProfileController extends FController
         );
     }
 
-    public function actionHistorySendMessage($id)
-    {
-        $order = $this->findOrderForExchange1c($id);
-        $user = Yii::app()->user;
-
-        $detail = Yii::app()->request->getParam('detail');
-        $file = CUploadedFile::getInstanceByName('file');
-    }
-
     /**
      * @param $id - идентификатор заказа на сайте
      * @return \argilla\order\domains\Order|null
@@ -369,17 +412,24 @@ class UserProfileController extends FController
             $order = $rep->getOrder($criteria);
 
             if (!$order)
+            {
                 throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'Заказ ' . get_class($rep) . ' не найден в БД сайта по ID = ' . $id));
+            }
 
             $guid = $order->getExternalId();
             if (empty($guid))
+            {
                 throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'У заказа ID = ' . $order->getId() . ' пустой GUID'));
+            }
 
             return $order;
         }
         catch (\Exception $e)
         {
-            if (!$silent) throw $e;
+            if (!$silent)
+            {
+                throw $e;
+            }
         }
 
         return null;

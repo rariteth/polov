@@ -9,7 +9,12 @@
  * @var string[] $receiversList
  * @var \User|null $mainManager
  * @var \User|null $secondManager
+ * @var \FForm $chatMessagesForm
  */
+
+$today = date('Ymd');
+$yesterday = date('Ymd', strtotime('yesterday'));
+
 ?>
 
 
@@ -29,21 +34,39 @@
              data-read-message-url="<?php echo $this->createUrl('userProfile/historyReadMessage', ['id' => $model->id]) ?>"
              data-send-message-url="<?php echo $this->createUrl('userProfile/historySendMessage', ['id' => $model->id]) ?>"
         >
-            <?php $managerLastGuid = '' ?>
+            <?php $lastManagerGuid = '' ?>
+            <?php $lastDate = '' ?>
             <?php foreach ($chatMessages as $message) {?>
+                <?php
+                $messageDate = $message->formatDate('Ymd');
+                $showDate = ($lastDate != $messageDate);
+                $lastDate = $messageDate;
+                ?>
+                <?php if ($showDate) {?>
+                    <div class="some-date-block">
+                    <?php if ($messageDate == $yesterday) {?>
+                        Вчера
+                    <?php } elseif ($messageDate == $today) {?>
+                        Сегодня
+                    <?php } else { ?>
+                        <?php echo $message->formatDate('d.m.Y') ?>
+                    <?php } ?>
+                    </div>
+                <?php } ?>
+                
                 <?php if ($message->isUserMessage()) {?>
 
                     <article class="item item_user-message">
                         <?php echo nl2br($message->detail) ?>
-                        <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate() ?></time>
+                        <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate('H:i') ?></time>
                     </article>
 
                 <?php } elseif ($message->isManagerMessage()) { ?>
 
                     <?php
                     $managerGuid = Arr::getValue($message, ['manager', 'external_id'], '');
-                    $showManager = ($managerLastGuid != $managerGuid);
-                    $managerLastGuid = $managerGuid;
+                    $showManager = ($lastManagerGuid != $managerGuid);
+                    $lastManagerGuid = $managerGuid;
                     ?>
                     <?php if ($showManager) {?>
                       <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
@@ -63,7 +86,7 @@
 
                     <article class="item item_answer <?php if (!$message->hasUserRead()) {?>notread<?php } ?>">
                         <?php echo nl2br($message->detail) ?>
-                        <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate() ?></time>
+                        <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate('H:i') ?></time>
                     </article>
 
                 <?php } ?>
@@ -75,53 +98,55 @@
             <article class="item item_answer">Спасибо!<time class="item--time" datetime="11:15">11:15</time></article>
             */ ?>
         </div>
-        <form class="form chat--answer js-chat-form" action="/" method="post">
-            <div class="form-field">
-                <textarea class="chat--input" name="detail" placeholder="Введите ваш ответ" rows="2"></textarea>
-            </div>
-            <?php if (!empty($predefinedMessagesList)) {?>
-                <div class="form-field form-field_hint-padding">
-                    <select class="js-ready-answer">
-                        <option disabled selected>Выберите готовый ответ</option>
-                        <?php foreach ($predefinedMessagesList as $pdm) {?>
-                            <option><?php echo $pdm ?></option>
-                        <?php } ?>
-                    </select>
-                    <span class="chat--hint"></span>
-                </div>
-            <?php } ?>
 
+        <?php echo $chatMessagesForm->renderBegin() ?>
+
+          <?php echo $chatMessagesForm->renderElement('text') ?>
+          <?php if (!empty($predefinedMessagesList)) {?>
             <div class="form-field form-field_hint-padding">
-                <div>Сообщение менеджеру(ам) по заказу</div>
-                <?php if ($mainManager) {?>
-                  <div><?php echo Arr::getValue($mainManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($mainManager, ['profile', 'phone'], '')?></div>
-                <?php } ?>
+              <select class="js-ready-answer">
+                <option disabled selected>Выберите готовый ответ</option>
+                  <?php foreach ($predefinedMessagesList as $pdm) {?>
+                    <option><?php echo $pdm ?></option>
+                  <?php } ?>
+              </select>
+              <span class="chat--hint"></span>
+            </div>
+          <?php } ?>
 
-                <?php if ($secondManager) {?>
-                  <div><?php echo Arr::getValue($secondManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($secondManager, ['profile', 'phone'], '')?></div>
-                <?php } ?>
-            </div>
+          <div class="form-field form-field_hint-padding">
+            <div>Сообщение менеджеру(ам) по заказу</div>
+              <?php if ($mainManager) {?>
+                <div><?php echo Arr::getValue($mainManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($mainManager, ['profile', 'phone'], '')?></div>
+              <?php } ?>
 
-            <?php /*
-            <div class="form-field form-field_hint-padding">
-                <div>Отправить также</div>
-                <select>
-                    <?php foreach ($receiversList as $item) {?>
-                        <option><?php echo $item ?></option>
-                    <?php } ?>
-                </select>
-            </div>
-            */?>
-            <div class="form-field form-field_fileinput">
-                <label class="fileinput js-fileinput">
-                    <input name="file" type="file" />
-                    Выберите файл
-                </label>
-                <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
-            </div>
-            <div class="form-submit">
-                <button class="submit-button" type="submit">Отправить</button>
-            </div>
-        </form>
+              <?php if ($secondManager) {?>
+                <div><?php echo Arr::getValue($secondManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($secondManager, ['profile', 'phone'], '')?></div>
+              <?php } ?>
+          </div>
+
+          <?php /*
+          <div class="form-field form-field_hint-padding">
+              <div>Отправить также</div>
+              <select>
+                  <?php foreach ($receiversList as $item) {?>
+                      <option><?php echo $item ?></option>
+                  <?php } ?>
+              </select>
+          </div>
+          */?>
+
+          <div class="form-field form-field_fileinput">
+            <label class="fileinput js-fileinput">
+                <?php echo $chatMessagesForm->renderElement('file') ?>
+              Выберите файл
+            </label>
+            <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
+          </div>
+
+          <div class="form-submit">
+            <?php echo $chatMessagesForm->renderElement('submit') ?>
+          </div>
+        <?php echo $chatMessagesForm->renderEnd() ?>
     </div>
 </aside>

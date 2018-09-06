@@ -63,7 +63,7 @@ class ImportMessage extends AbstractImportXml
                     $attributeNames = $message->attributeNames();
                     foreach ($attributeNames as $name)
                     {
-                        $value = $reader->getAttribute($attributeName);
+                        $value = $reader->getAttribute($name);
                         if (null !== $value)
                             $message->$name = $value;
                     }

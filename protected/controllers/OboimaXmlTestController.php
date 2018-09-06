@@ -30,11 +30,9 @@ class OboimaXmlTestController extends FController
                 $user[$field] = $value;
         }
 
-        $_POST = [];
-        $_GET = [];
-        $_REQUEST = [];
+        self::clearGlobals();
 
-        $_POST['xml'] = trim(<<<EOT
+        self::setXml(<<<EOT
 <?xml version="1.0" encoding="windows-1251"?>
 <user guid="{$user['guid']}" name="{$user['name']}" password="{$user['password']}" partner_type="{$user['partner_type']}" notification="{$user['notification']}" position="{$user['position']}" email="{$user['email']}" phone="{$user['phone']}" manager="{$user['manager']}"/>
 EOT
@@ -45,8 +43,9 @@ EOT
 
     public function actionUserUpdate()
     {
+        self::clearGlobals();
 
-        $_POST['xml'] = trim(<<<EOT
+        self::setXml(<<<EOT
 
 EOT
     );
@@ -56,7 +55,9 @@ EOT
 
     public function actionToken()
     {
-        $_POST['xml'] = trim(<<<EOT
+        self::clearGlobals();
+
+        self::setXml(<<<EOT
 
 EOT
         );
@@ -66,11 +67,21 @@ EOT
 
     public function actionMessageCreate()
     {
+        $rep = new \argilla\order\repository\OrderRepository();
+        $orders = $rep->getOrdersOfUser();
+
+        if (!empty($orders))
+        {
+            $order = Arr::random($orders);
+            $orderGuid = $order->getExternalId();
+        }
+        else
+            $orderGuid = self::makePseudoGuid(false, false, 'ord');
+
         $message = [
-            'guid' => self::makePseudoGuid('mes'),
+            'guid' => self::makePseudoGuid(\oboima\model\ChatMessage::class, 'guid', 'mes'),
             'date' => date('Y.m.d\TH:i'),
-            'number' => '0033',
-            'order_guid' => self::makePseudoGuid('ord'),
+            'order_guid' => $orderGuid,
             'manager_guid' => self::getRandManagerGuid(),
             'customer_guid' => '',
             'detail' => 'привет',
@@ -86,11 +97,9 @@ EOT
                 $message[$field] = $value;
         }
 
-        $_POST = [];
-        $_GET = [];
-        $_REQUEST = [];
+        self::clearGlobals();
 
-        $_POST['xml'] = trim(<<<EOT
+        self::setXml(<<<EOT
 <?xml version="1.0" encoding="windows-1251"?>
 <message guid="{$message['guid']}" date="{$message['date']}" number="{$message['number']}" order_guid="{$message['order_guid']}" manager_guid="{$message['manager_guid']}" customer_guid="{$message['customer_guid']}" detail="{$message['detail']}" type="{$message['type']}" status="{$message['status']}"/>
 EOT
@@ -100,13 +109,19 @@ EOT
     }
 
 
-    protected static function makePseudoGuid($prefix = '')
+    protected static function makePseudoGuid($modelClass, $attribute, $prefix = '')
     {
         $length = 32;
         $chars = array_merge(range(0,9), range('a','z'), range('A','Z'));
-        shuffle($chars);
-        $sketch = implode(array_slice($chars, 0, $length));
-        $sketch = $prefix . mb_substr($sketch, mb_strlen($prefix));
+        do
+        {
+            $sketch = $prefix;
+            for ($i = mb_strlen($sketch); $i <= $length; $i ++)
+            {
+                $sketch .= Arr::random($chars);
+            }
+        }
+        while (!empty($modelClass) && !empty($attribute) && /** @var CActiveRecord $modelClass */ $modelClass::model()->findByAttributes([$attribute => $sketch]));
 
         // 8-4-4-4-12
         $parts = [
@@ -121,13 +136,30 @@ EOT
 
     protected static function getRandManagerGuid()
     {
-        $sql = "SELECT `external_id` FROM {{user}} WHERE `manager` = 1 AND `external_id` != '' AND `external_id` NOT IS NULL";
+        $sql = "SELECT `external_id` FROM {{user}} WHERE `manager` = 1 AND `external_id` != '' AND `external_id` IS NOT NULL";
         $list = Yii::app()->db->createCommand($sql)->queryAll();
+        $list = Arr::getColumn($list, 'external_id');
 
         if (empty($list))
-            return self::makePseudoGuid('usr');
+            return self::makePseudoGuid(\User::class, 'external_id', 'usr');
 
-        shuffle($list);
-        return reset($list);
+        return Arr::random($list);
+    }
+
+    protected static function clearGlobals()
+    {
+        $_POST = [];
+        $_GET = [];
+        $_REQUEST = [];
+    }
+
+    protected static function setXml($xml, $encoding = 'Windows-1251')
+    {
+        $xml = trim($xml);
+        /*
+        if (!empty($encoding))
+            $xml = mb_convert_encoding($xml, $encoding);
+        */
+        $_POST['xml'] = $xml;
     }
 }

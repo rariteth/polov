@@ -43,7 +43,7 @@ class AbstractDao
   {
     $criteria = new CDbCriteria();
 
-    if( empty($alias) )
+    if (!empty($alias))
       $criteria->alias = $alias;
 
     foreach($attributes as $name => $value)

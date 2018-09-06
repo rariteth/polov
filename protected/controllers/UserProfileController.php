@@ -184,7 +184,7 @@ class UserProfileController extends FController
     }
 
     $rep = new \argilla\order\repository\OrderRepository();
-    $count = $rep->getOrdersCount(['user_id' => Yii::app()->user->id, 'external_id' => '>0']);
+    $count = $rep->getOrdersCountOfUser();
 
     $data = array(
       'order' => $order,
@@ -373,9 +373,6 @@ class UserProfileController extends FController
 
             if (!$order)
                 throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'Заказ ' . get_class($rep) . ' не найден в БД сайта по ID = ' . $id));
-
-            if (55 == $order->id)
-                $order->setExternalId('ffdaacd5-ead2-11e6-a731-005056be36ef');
 
             $guid = $order->getExternalId();
             if (empty($guid))

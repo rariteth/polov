@@ -589,9 +589,9 @@ class Arr
    */
   public static function random(array $elements)
   {
-    shuffle($elements);
-
-    return current($elements);
+      $values = array_values($elements);
+      $k = rand(0, count($values) - 1);
+      return $values[$k];
   }
 
   /**

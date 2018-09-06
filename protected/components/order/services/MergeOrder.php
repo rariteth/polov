@@ -67,7 +67,7 @@ class MergeOrder
     if( !($currentOrder = $this->getCurrentOrder($order->getExternalId())) )
     {
       //Получаеи заказ по number
-      if( !($currentOrder = $this->getCurrentOrder($order->getCustomField('number'))) )
+      if( !($currentOrder = $this->getCurrentOrder($order->number)) )
         return null;
     }
 

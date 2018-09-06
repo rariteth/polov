@@ -21,7 +21,10 @@ $(function() {
     });
   }
 
-  $('.js-ready-answer').change(function() {
-    $('.chat--input').text($(this).val());
+  $('.js-ready-answer').change(function()
+  {
+    var it = $(this);
+    if (it.val())
+      $('.chat--input').text(it.find("option:selected").text());
   });
 });

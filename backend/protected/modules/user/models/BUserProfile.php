@@ -83,7 +83,8 @@ class BUserProfile extends BActiveRecord
       'birthday'     => 'Дата рождения',
       'coordinates'  => 'Координаты',
       'discount' => 'Персональная скидка (%)',
-      'not_send_notification' => 'Запретить отправку уведомлений'
+      'not_send_notification' => 'Запретить отправку уведомлений',
+      'img' => 'Изображение',
     );
   }
 

@@ -53,6 +53,40 @@ class OrderRepository implements IOrderRepository
     return $this->daoOrder->getOrder(['id' => $orderId], true) ? true : false;
   }
 
+    /**
+     * @param \CDbCriteria|array $criteria
+     * @return \argilla\order\domains\Order
+     */
+    public function getOrder($criteria)
+    {
+        $orderData = $this->daoOrder->getOrder($criteria, false);
+        return $this->buildOrder($orderData);
+    }
+
+    /**
+     * @param \CDbCriteria|array $criteria
+     * @return \argilla\order\domains\Order[]
+     */
+    public function getOrderList($criteria)
+    {
+        $ret = [];
+        foreach ($this->daoOrder->getOrderList($criteria, false) as $orderData)
+        {
+            $ret[] = $this->buildOrder($orderData);
+        }
+
+        return array_filter($ret);
+    }
+
+    /**
+     * @param \CDbCriteria|array $criteria
+     * @return int
+     */
+    public function getOrdersCount($criteria)
+    {
+        return $this->daoOrder->getOrdersCount($criteria);
+    }
+
   /**
    * @param $orderId
    *
@@ -73,9 +107,68 @@ class OrderRepository implements IOrderRepository
     return $this->getOrder(['external_id' => $guid]);
   }
 
-  public function getOrderByGuid($guid)
+    /**
+     * @param int|int[] $userId = null
+     * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
+     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
+     * @return \argilla\order\domains\Order[]
+     */
+  public function getOrdersOfUser($userId = null, $emptyExternalId = false, $criteria = null)
   {
-    return $this->getOrder(['guid' => $guid]);
+      $user = Yii::app()->user;
+      if (null === $userId && !$user->isGuest)
+          $userId = Yii::app()->user->id;
+
+      if (empty($userId))
+          return [];
+
+      if (is_array($criteria))
+          $criteria = new \CDbCriteria($criteria);
+
+      if (!($criteria instanceof \CDbCriteria))
+        $criteria = new \CDbCriteria();
+
+      $criteria->compare('user_id', $userId);
+
+      if (!$emptyExternalId)
+      {
+          $criteria->addNotInCondition('external_id', [null]);
+          $criteria->addNotInCondition('external_id', ['']);
+      }
+
+      return $this->getOrderList($criteria);
+  }
+
+    /**
+     * @param int|int[] $userId = null
+     * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
+     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
+     * @return int
+     */
+  public function getOrdersCountOfUser($userId = null, $emptyExternalId = false, $criteria = null)
+  {
+      $user = Yii::app()->user;
+      if (null === $userId && !$user->isGuest)
+          $userId = Yii::app()->user->id;
+
+      if (empty($userId))
+          return 0;
+
+      if (is_array($criteria))
+          $criteria = new \CDbCriteria($criteria);
+
+      if (!($criteria instanceof \CDbCriteria))
+          $criteria = new \CDbCriteria();
+
+      $criteria->compare('user_id', $userId);
+
+      if (!$emptyExternalId)
+      {
+          $criteria->addNotInCondition('external_id', [null]);
+          $criteria->addNotInCondition('external_id', ['']);
+      }
+
+      return $this->getOrdersCount($criteria);
   }
 
   /**
@@ -139,15 +232,20 @@ class OrderRepository implements IOrderRepository
   {
     foreach($order->getProducts() as $product)
     {
-      $productData = $this->mapper->getProductValues($product);
-      $productData['order_id'] = $order->getId();
-
-      $productId = $this->daoOrder->insertOrderProduct($productData);
-      $product->setId($productId);
-      $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
-
-      $this->createProductItems($product);
+      $this->createProduct($product);
     }
+  }
+
+  protected function createProduct(Order $order, Product $product)
+  {
+    $productData = $this->mapper->getProductValues($product);
+    $productData['order_id'] = $order->getId();
+
+    $productId = $this->daoOrder->insertOrderProduct($productData);
+    $product->setId($productId);
+    $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
+
+    $this->createProductItems($product);
   }
 
   protected function createProductItems(Product $product)
@@ -186,11 +284,7 @@ class OrderRepository implements IOrderRepository
       }
       else
       {
-        $productData = $this->mapper->getProductValues($product);
-        $productData['order_id'] = $order->getId();
-        $productId = $this->daoOrder->insertOrderProduct($productData);
-        $product->setId($productId);
-        $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
+        $this->createProduct($order, $product);
       }
     }
 
@@ -202,6 +296,12 @@ class OrderRepository implements IOrderRepository
       $this->daoOrder->deleteOrderProduct($product->getId());
       $this->daoOrder->deleteOrderProductHistory($product->getId());
     }
+  }
+
+  protected function updateProductItems(Product $product)
+  {
+   $this->daoOrder->deleteProductItems(['order_product_id' => $product->getId()]);
+   $this->createProductItems($product);
   }
 
   private function getProducts($orderId)
@@ -251,37 +351,7 @@ class OrderRepository implements IOrderRepository
   }
 
   /**
-   * @param \CDbCriteria $criteria
-   * @return \argilla\order\domains\Order
-   */
-  public function getOrder($criteria)
-  {
-      $orderData = $this->daoOrder->getOrder($criteria, false);
-      return $this->buildOrder($orderData);
-  }
-
-  /**
-   * @param \CDbCriteria $criteria
-   * @return \argilla\order\domains\Order[]
-   */
-  public function getOrderList($criteria)
-  {
-      $ret = [];
-      foreach ($this->daoOrder->getOrderList($criteria, false) as $orderData)
-      {
-          $ret[] = $this->buildOrder($orderData);
-      }
-
-      return array_filter($ret);
-  }
-
-  public function getOrdersCount($criteria)
-  {
-      return $this->daoOrder->getOrdersCount($criteria);
-  }
-
-  /**
-   * @param $orderData
+   * @param array $orderData
    * @return \argilla\order\domains\Order
    */
   protected function buildOrder($orderData)
@@ -308,12 +378,12 @@ class OrderRepository implements IOrderRepository
         $order->setManager($user);
     }
 
-      $guid = $order->getCustomField('second_manager_guid');
-      if ($guid)
-      {
-          $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
-          $order->setSecondManager($user);
-      }
+    $guid = $order->getCustomField('second_manager_guid');
+    if ($guid)
+    {
+        $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
+        $order->setSecondManager($user);
+    }
 
     $statuses = $this->daoOrder->getOrderStatuses([], false, 'id');
     $status = new Status();

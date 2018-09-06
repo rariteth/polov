@@ -22,13 +22,40 @@ class MenuBuilder extends BaseMenuBuilder
     'category'
   ];
 
-  public function getTopMenu()
+  public function getTopMenu($dropdown = [])
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
       return $this->getCache($cacheKey);
 
-    $menu = $this->getMenu('top');
+    $menu = $this->getMenu('top', 2);
+
+    if (!empty($dropdown))
+    {
+        array_walk_recursive($menu, function (&$element, $key) use ($dropdown)
+        {
+            if (count($element['items']) > 0)
+            {
+                // itemOptions
+                $options = Arr::get($element, 'itemOptions', [], true);
+                $class = Arr::get($options, 'class', '', true);
+
+                $options['class'] = $class . ' ' . Arr::get($dropdown, 'itemClass', '', true);
+                $element->itemOptions = $options;
+
+                // submenuOptions
+                $options = Arr::get($element, 'submenuOptions', [], true);
+                $class = Arr::get($options, 'class', '', true);
+
+                $options['class'] = $class . ' ' . Arr::get($dropdown, 'wrapperClass', '', true);
+                $element->submenuOptions = $options;
+
+                // submenuTemplate
+                $element->submenuTemplate = '<div class="dropdown">{submenu}</div>';
+            }
+
+        });
+    }
 
     $this->setCache($cacheKey, $menu);
 

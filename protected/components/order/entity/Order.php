@@ -15,8 +15,26 @@ use Arr;
 /**
  * Class Order
  *
+ * @property integer $id
+ * @property integer $operatorId
+ * @property string $externalId
+ * @property string $type
+ * @property float $sum
+ * @property \DateTime $createdAt
+ * @property string $comment
+ * @property string $managerComment
+ * @property \argilla\order\domains\Product[] $products
+ * @property Buyer $buyer
+ * @property IOrderDelivery $delivery
+ * @property Payment $payment
+ * @property Status $status
  * @property \User $manager
  * @property \User $secondManager
+ *
+ * @property string $number
+ * @property string $statusForUser
+ * @property string $paymentStatus
+ * @property string $deliveryInfo
  */
 class Order
 {

@@ -10,7 +10,7 @@
  * @var string[] $receiversList
  * @var \User|null $mainManager
  * @var \User|null $secondManager
- * @var string $orderId
+ * @var string $orderNumber
  */
 
 $variants = array();
@@ -30,7 +30,7 @@ foreach ($order->products as $orderProduct)
   </div>
 
   <div class="profile-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $orderId . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $orderNumber . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
   </div>
 
   <div class="profile-page--container profile-page--container_with-chat">
@@ -44,21 +44,21 @@ foreach ($order->products as $orderProduct)
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Статус заказа:</dt>
-              <dd><?php echo $order->status->name ?></dd>
+              <dd><?php echo $order->statusForUser ?></dd>
             </dl>
             <dl class="item">
               <dt>Статус оплаты:</dt>
-              <dd><div style="color:red">ИНФЫ НЕТ</div></dd>
+              <dd><div style="color:red"><?php echo $order->paymentStatus;?></div></dd>
             </dl>
           </div>
           <div class="profile-page--order-header-group">
             <dl class="item">
               <dt>Адрес доставки:</dt>
-              <dd><?php echo $order->address ?></dd>
+              <dd><?php echo $order->delivery->getAddress() ?></dd>
             </dl>
             <dl class="item">
               <dt>Доп. инфо:</dt>
-              <dd><?php echo $order->comment ?></dd>
+              <dd><?php echo $order->deliveryInfo ?></dd>
             </dl>
             <?php /*
             <dl class="item">
@@ -94,8 +94,6 @@ foreach ($order->products as $orderProduct)
               foreach ($variantProducts as $orderProduct)
               {
                 /** @var \argilla\order\domains\Product $orderProduct */
-                $history = $orderProduct->history;
-                $product = $history->product;
                 $sumAllWithDiscount += $orderProduct->sumWithDiscount;
                 $sumAllWithoutDiscount += $orderProduct->sumWithoutDiscount;
                 ?>
@@ -103,9 +101,12 @@ foreach ($order->products as $orderProduct)
                   <td class="not-mobile"><?php echo ++$ctrProduct ?></td>
                   <td data-caption="Наименование">
                     <p>Артикул: <?php echo $orderProduct->articul ?></p>
-                    <p>Каталог: <?php echo $orderProduct->collection ?></p>
-                    <p>Фабрика: <?php echo $orderProduct->category ?></p>
-
+                    <?php if( $collection = $orderProduct->collection ) {?>
+                      <p>Каталог: <?php echo $collection ?></p>
+                    <?php }?>
+                    <?php if( $category = $orderProduct->category ) {?>
+                      <p>Фабрика: <?php echo $category?></p>
+                    <?php }?>
                     <!--
                     <p>Артикул: 53132</p>
                     <p>Каталог: La Veneziana 2</p>

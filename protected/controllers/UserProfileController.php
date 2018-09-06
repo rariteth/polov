@@ -168,10 +168,12 @@ class UserProfileController extends FController
   {
     $order = $this->findOrderForExchange1c($id);
 
+    $orderId = $order->getCustomField('number') ?? $order->getId();
+
     $this->breadcrumbs = array(
       'Личный кабинет',
       'История заказов' => ['userProfile/historyOrders'],
-      'Заказ №' . ($order->getCustomField('number') ?? $order->getId()),
+      'Заказ №' . $orderId,
     );
 
     $chatMessages = [];
@@ -187,6 +189,7 @@ class UserProfileController extends FController
     $data = array(
       'order' => $order,
       'count' => $count,
+      'orderId' => $orderId,
       'chatMessages' => $chatMessages,
       'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
       'receiversList' => ChatMessage::getReceiversList(),

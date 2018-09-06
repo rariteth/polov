@@ -168,7 +168,7 @@ class UserProfileController extends FController
   {
     $order = $this->findOrderForExchange1c($id);
 
-    $orderId = $order->getCustomField('number') ?? $order->getId();
+    $orderId = $order->number ?? $order->getId();
 
     $this->breadcrumbs = array(
       'Личный кабинет',

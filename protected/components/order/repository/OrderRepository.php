@@ -232,15 +232,20 @@ class OrderRepository implements IOrderRepository
   {
     foreach($order->getProducts() as $product)
     {
-      $productData = $this->mapper->getProductValues($product);
-      $productData['order_id'] = $order->getId();
-
-      $productId = $this->daoOrder->insertOrderProduct($productData);
-      $product->setId($productId);
-      $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
-
-      $this->createProductItems($product);
+      $this->createProduct($product);
     }
+  }
+
+  protected function createProduct(Order $order, Product $product)
+  {
+    $productData = $this->mapper->getProductValues($product);
+    $productData['order_id'] = $order->getId();
+
+    $productId = $this->daoOrder->insertOrderProduct($productData);
+    $product->setId($productId);
+    $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
+
+    $this->createProductItems($product);
   }
 
   protected function createProductItems(Product $product)
@@ -279,11 +284,7 @@ class OrderRepository implements IOrderRepository
       }
       else
       {
-        $productData = $this->mapper->getProductValues($product);
-        $productData['order_id'] = $order->getId();
-        $productId = $this->daoOrder->insertOrderProduct($productData);
-        $product->setId($productId);
-        $this->daoOrder->insertOrderProductHistory($this->mapper->getProductHistoryValues($product));
+        $this->createProduct($order, $product);
       }
     }
 
@@ -295,6 +296,12 @@ class OrderRepository implements IOrderRepository
       $this->daoOrder->deleteOrderProduct($product->getId());
       $this->daoOrder->deleteOrderProductHistory($product->getId());
     }
+  }
+
+  protected function updateProductItems(Product $product)
+  {
+   $this->daoOrder->deleteProductItems(['order_product_id' => $product->getId()]);
+   $this->createProductItems($product);
   }
 
   private function getProducts($orderId)

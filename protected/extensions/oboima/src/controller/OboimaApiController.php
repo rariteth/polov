@@ -71,8 +71,6 @@ class OboimaApiController extends FController
 
   public function actionToken()
   {
-      //$this->fakeResponse();
-
       $response = $this->api->importTokenFrom1c();
       $response->render();
   }

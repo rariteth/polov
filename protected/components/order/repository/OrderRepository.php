@@ -73,11 +73,6 @@ class OrderRepository implements IOrderRepository
     return $this->getOrder(['external_id' => $guid]);
   }
 
-  public function getOrderByGuid($guid)
-  {
-    return $this->getOrder(['guid' => $guid]);
-  }
-
   /**
    * @param Order $order
    *
@@ -251,7 +246,7 @@ class OrderRepository implements IOrderRepository
   }
 
   /**
-   * @param \CDbCriteria $criteria
+   * @param \CDbCriteria|array $criteria
    * @return \argilla\order\domains\Order
    */
   public function getOrder($criteria)
@@ -261,7 +256,7 @@ class OrderRepository implements IOrderRepository
   }
 
   /**
-   * @param \CDbCriteria $criteria
+   * @param \CDbCriteria|array $criteria
    * @return \argilla\order\domains\Order[]
    */
   public function getOrderList($criteria)
@@ -275,13 +270,17 @@ class OrderRepository implements IOrderRepository
       return array_filter($ret);
   }
 
+    /**
+     * @param \CDbCriteria|array $criteria
+     * @return int
+     */
   public function getOrdersCount($criteria)
   {
       return $this->daoOrder->getOrdersCount($criteria);
   }
 
   /**
-   * @param $orderData
+   * @param array $orderData
    * @return \argilla\order\domains\Order
    */
   protected function buildOrder($orderData)

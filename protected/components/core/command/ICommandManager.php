@@ -10,7 +10,7 @@
 namespace argilla\core\command;
 
 
-interface IInvoker
+interface ICommandManager
 {
   public function setCommand(ICommand $command);
 

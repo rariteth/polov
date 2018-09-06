@@ -7,9 +7,21 @@
  */
 namespace argilla\core\command;
 
-class CommandManager implements IInvoker
+use argilla\core\logger\ILogger;
+
+class CommandManager implements ICommandManager
 {
   protected $commands = [];
+
+  /**
+   * @var ILogger
+   */
+  protected $logger;
+
+  /**
+   * @var \ProcessManager
+   */
+  protected $process;
 
   public function setCommandList(array $commandList)
   {
@@ -22,12 +34,25 @@ class CommandManager implements IInvoker
   public function setCommand(ICommand $command)
   {
     $this->commands[] = $command;
+
+    if($this->process)
+      $this->process->onStart(count($this->commands));
   }
 
   public function run()
   {
     $this->sortByPosition($this->commands);
     $this->runCommands($this->commands);
+  }
+
+  public function setLogger(ILogger $logger)
+  {
+    $this->logger = $logger;
+  }
+
+  public function setProcess(\ProcessManager $process)
+  {
+    $this->process = $process;
   }
 
   protected function sortByPosition(&$list)
@@ -44,15 +69,23 @@ class CommandManager implements IInvoker
 
   protected function runCommands(&$commands)
   {
-    array_map(function (ICommand $command){
+    array_map(function (ICommand $command) {
       try
       {
         $command->execute();
+
+        if($this->process)
+          $this->process->onUpdate();
       }
       catch(\Exception $exception)
       {
-
+        if( $this->logger )
+          $this->logger->error($exception->getMessage());
       }
     }, $commands);
+
+    $this->commands = [];
+    if( $this->process )
+      $this->process->onFinish();
   }
 }

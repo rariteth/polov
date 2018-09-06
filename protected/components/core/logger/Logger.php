@@ -68,7 +68,7 @@ class Logger implements ILogger
 
   public function error($message)
   {
-    $this->logger->warning($message, true);
+    $this->logger->error($message, true);
   }
 
   public function flush()

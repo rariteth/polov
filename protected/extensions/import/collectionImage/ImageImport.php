@@ -67,7 +67,6 @@ class ImageImport
   /**
    * @return ImageHandlerConfig
    * @throws \CException
-   * @throws \CException
    */
   protected function createImageHandlerConfig()
   {

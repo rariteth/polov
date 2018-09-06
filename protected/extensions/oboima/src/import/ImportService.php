@@ -1,0 +1,291 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace oboima\import;
+
+use argilla\core\command\CommandManager;
+use argilla\core\command\DependedCommandManager;
+use argilla\core\command\ICommandManager;
+use argilla\core\command\WatchProgressCommandManager;
+use argilla\core\csv\CsvConfig;
+use argilla\core\csv\CsvStreamIterator;
+use argilla\core\image\imageMaker\command\Copy;
+use argilla\core\image\imageMaker\command\Fit;
+use argilla\core\image\imageMaker\command\Resize;
+use argilla\core\image\imageMaker\ImageManagerFactory;
+use argilla\core\logger\Logger;
+use argilla\core\reader\Bundle;
+use argilla\core\reader\CallableClass;
+use argilla\core\reader\IReader;
+use argilla\core\reader\ReaderWithBuffer;
+use argilla\import\collection\handler\CollectionHandler;
+use argilla\import\component\data\DataManager;
+use argilla\import\component\data\IDataManager;
+use argilla\import\HeaderFilter;
+use argilla\import\image\handler\ImageHandlerConfig;
+use argilla\import\image\handler\ProductImageHandler;
+use argilla\import\parameter\handler\ParameterHandler;
+use argilla\import\parameter\JsonFileIterator;
+use argilla\import\product\handler\ProductHandler;
+use argilla\import\product\handler\StructureHandler;
+use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
+use ImportHelper;
+
+class ImportService
+{
+  protected $productCsvFilePath = '/f/exchange_1c/catalog/product/artikul.csv';
+
+  protected $productImageCsvFilePath = '/f/exchange_1c/catalog/product/images.csv';
+
+  protected $productParameterJsonPath = '/f/exchange_1c/catalog/product';
+
+  protected $collectionCsvFilePath = '/f/exchange_1c/catalog/collection/';
+
+  protected $collectionImageCsvFilePath = '/f/exchange_1c/catalog/collection/';
+
+  /**
+   * @throws \argilla\core\csv\OpenFileException
+   * @throws \CException
+   */
+  public function importProduct()
+  {
+    $process = new \argilla\core\process\Process('ImportProduct');
+
+    $process->start('Ипортируются данные продуктов');
+    $this->importProductFromFile($this->productCsvFilePath);
+
+    $process->setTextStatus('Ипортируются параметры с привязками');
+    $jsonFileList = ImportHelper::getFiles($this->productParameterJsonPath, ['json']);
+    foreach($jsonFileList as $file)
+    {
+      $this->importParameterWithAssociationFromFile($file);
+    }
+    /*
+    $process->setTextStatus('Ипортируются изображения');
+    $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());*/
+
+    $process->finish('Импорт завершен');
+  }
+
+  /**
+   * @throws \argilla\core\csv\OpenFileException
+   * @throws \CException
+   */
+  public function importCollection()
+  {
+    $this->importCollectionFromFile($this->collectionCsvFilePath);
+    $this->importCollectionImageFromFile($this->collectionImageCsvFilePath, $this->createCollectionImageHandlerConfig());
+  }
+
+  /**
+   * @param $file
+   *
+   * @throws \argilla\core\csv\OpenFileException
+   */
+  private function importProductFromFile($file )
+  {
+    $commandManager = new CommandManager();
+
+    $csvConfig = $this->createCsvConfig();
+    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $iterator = new CsvStreamIterator($csvConfig);
+    $reader = new ReaderWithBuffer(1000);
+    $reader->setIterator($iterator);
+    $dataManager = new DataManager();
+    $dataManager->addFilter(new HeaderFilter());
+    $dataManager->addHandler(new ProductHandler());
+    $dataManager->addHandler(new StructureHandler());
+    $this->bind($dataManager, $reader, $commandManager);
+    $reader->run();
+  }
+
+  /**
+   * @param $file
+   * @param ImageHandlerConfig $imageHandlerConfig
+   *
+   * @throws \argilla\core\csv\OpenFileException
+   */
+  private function importProductImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
+  {
+    $csvConfig = $this->createCsvConfig();
+    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $iterator = new CsvStreamIterator($csvConfig);
+    $reader = new ReaderWithBuffer(100);
+    $reader->setIterator($iterator);
+    $dataManager = new DataManager();
+    $dataManager->addFilter(new HeaderFilter());
+
+    $handler = new ProductImageHandler();
+    $handler->setImageHandlerConfig($imageHandlerConfig);
+    $dataManager->addHandler($handler);
+    $this->bind($dataManager, $reader, new DependedCommandManager());
+    $reader->run();
+  }
+
+  /**
+   * @return ImageHandlerConfig
+   * @throws \CException
+   * @throws \CException
+   */
+  private function createProductImageHandlerConfig()
+  {
+    $config = new ImageHandlerConfig();
+    $config->setSrcImagePath(__DIR__.'/../../../../f/src/images');
+    $config->setOutImagePath(__DIR__.'/../../../../f/product');
+
+    $imageManager = ImageManagerFactory::createImageManager();
+
+    $copyTemplate = new Copy('', '');
+    $config->addTemplateCommand($copyTemplate);
+
+    $resizeTemplate = new Fit($imageManager);
+    $resizeTemplate->setQuality(85);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setWidth(294);
+    $resizeTemplate->setHeight(365);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(95);
+    $resizeTemplate->setPrefix('big_');
+    $resizeTemplate->setWidth(505);
+    $resizeTemplate->setHeight(600);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $logger = new Logger('import_product_image.log');
+    $logger->setDir('import');
+    $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
+    $config->setLogger($logger);
+
+    return $config;
+  }
+
+  /**
+   * @param $file
+   */
+  private function importParameterWithAssociationFromFile($file, $process)
+  {
+    $commandManager = new CommandManager();
+    $commandManager->setProcess($process);
+
+    $jsonIterator = new JsonFileIterator();
+    $reader = new ReaderWithBuffer(200);
+    $reader->setIterator($jsonIterator->createIterator(\GlobalConfig::instance()->rootPath.$file));
+
+    $dataManager = new DataManager();
+    $dataManager->addFilter(new HeaderFilter());
+    $dataManager->addHandler(new ParameterHandler());
+    $dataManager->addHandler(new TwoWayAssociationHandler());
+    $this->bind($dataManager, $reader, $commandManager);
+    $reader->run();
+  }
+
+  /**
+   * @param $file
+   *
+   * @throws \argilla\core\csv\OpenFileException
+   */
+  private function importCollectionFromFile($file)
+  {
+    $csvConfig = $this->createCsvConfig();
+    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $iterator = new CsvStreamIterator($csvConfig);
+    $reader = new ReaderWithBuffer(500);
+    $reader->setIterator($iterator);
+    $dataManager = new DataManager();
+    $dataManager->addFilter(new HeaderFilter());
+    $dataManager->addHandler(new CollectionHandler());
+    $this->bind($dataManager, $reader, new CommandManager());
+    $reader->run();
+  }
+
+  /**
+   * @param $file
+   * @param $imageHandlerConfig
+   *
+   * @throws \argilla\core\csv\OpenFileException
+   */
+  private function importCollectionImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
+  {
+    $csvConfig = $this->createCsvConfig();
+    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $iterator = new CsvStreamIterator($csvConfig);
+    $reader = new ReaderWithBuffer(100);
+    $reader->setIterator($iterator);
+    $dataManager = new DataManager();
+    $dataManager->addFilter(new HeaderFilter());
+
+    $handler = new ProductImageHandler();
+    $handler->setImageHandlerConfig($imageHandlerConfig);
+    $dataManager->addHandler($handler);
+    $this->bind($dataManager, $reader, new DependedCommandManager());
+    $reader->run();
+  }
+
+  /**
+   * @return ImageHandlerConfig
+   * @throws \CException
+   */
+  protected function createCollectionImageHandlerConfig()
+  {
+    $config = new ImageHandlerConfig();
+    $config->setSrcImagePath(__DIR__.'/../../../../f/src/collection/images');
+    $config->setOutImagePath(__DIR__.'/../../../../f/collection');
+
+    $imageManager = ImageManagerFactory::createImageManager();
+
+    $copyTemplate = new Copy('', '');
+    $config->addTemplateCommand($copyTemplate);
+
+    $resizeTemplate = new Fit($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('pre_');
+    $resizeTemplate->setWidth(292);
+    $resizeTemplate->setHeight(277);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $resizeTemplate = new Resize($imageManager);
+    $resizeTemplate->setQuality(97);
+    $resizeTemplate->setPrefix('fit_');
+    $resizeTemplate->setWidth(292);
+    $resizeTemplate->setHeight(277);
+    $config->addTemplateCommand($resizeTemplate);
+
+    $logger = new Logger('import_collection_image.log');
+    $logger->setDir('import');
+    $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
+    $config->setLogger($logger);
+
+    return $config;
+  }
+
+  /**
+   * @return CsvConfig
+   */
+  private function createCsvConfig()
+  {
+    $csvConfig = new CsvConfig();
+    $csvConfig->setDelimiter(',');
+    $csvConfig->setEnclosure('"');
+
+    return $csvConfig;
+  }
+
+  protected function bind(IDataManager $dataManager, IReader $reader, ICommandManager $commandManager)
+  {
+    $readerCallable = new CallableClass();
+    $readerCallable->setCallable(
+      function (Bundle $bundle) use ($dataManager, $commandManager) {
+        $commandList = $dataManager->createCommandList($bundle);
+        $commandManager->setCommandList($commandList);
+        $commandManager->run();
+      }
+    );
+
+    $reader->setOnReadCallback($readerCallable);
+  }
+}

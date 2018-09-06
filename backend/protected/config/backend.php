@@ -58,6 +58,10 @@ $config = [
     ],
   ],
 
+  'controllerMap' => [
+    'import' => 'oboima\\import\ImportController'
+  ],
+
   'components' => [
 
     'user' => [
@@ -111,8 +115,6 @@ $config = [
         '<controller:\w+>/<action:\w+>' => '<controller>/<action>',
       ],
     ],
-
-
 
     'bootstrap' => [
       'class' => 'ext.bootstrap.components.Bootstrap',

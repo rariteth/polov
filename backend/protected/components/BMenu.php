@@ -75,6 +75,9 @@ class BMenu extends CComponent
     if( $this->currentModule && !empty($this->currentModule->group) )
       $this->currentGroup = $this->currentModule->group;
 
+    if( empty($this->currentGroup) && !empty($this->controller->currentGroup) )
+      $this->currentGroup = $this->controller->currentGroup;
+
     $this->buildStructure(Yii::app()->getModules());
     $this->sort();
   }

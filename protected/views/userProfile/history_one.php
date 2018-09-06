@@ -10,6 +10,7 @@
  * @var string[] $receiversList
  * @var \User|null $mainManager
  * @var \User|null $secondManager
+ * @var string $orderId
  */
 
 $variants = array();
@@ -29,7 +30,7 @@ foreach ($order->products as $orderProduct)
   </div>
 
   <div class="profile-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $order->id . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $orderId . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
   </div>
 
   <div class="profile-page--container profile-page--container_with-chat">
@@ -93,7 +94,7 @@ foreach ($order->products as $orderProduct)
               foreach ($variantProducts as $orderProduct)
               {
                 /** @var \argilla\order\domains\Product $orderProduct */
-                $history = $orderProduct-> history;
+                $history = $orderProduct->history;
                 $product = $history->product;
                 $sumAllWithDiscount += $orderProduct->sumWithDiscount;
                 $sumAllWithoutDiscount += $orderProduct->sumWithoutDiscount;

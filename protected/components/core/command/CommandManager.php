@@ -5,23 +5,13 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\core\command;
 
-use argilla\core\logger\ILogger;
+namespace argilla\core\command;
 
 class CommandManager implements ICommandManager
 {
   protected $commands = [];
 
-  /**
-   * @var ILogger
-   */
-  protected $logger;
-
-  /**
-   * @var \ProcessManager
-   */
-  protected $process;
 
   public function setCommandList(array $commandList)
   {
@@ -34,9 +24,6 @@ class CommandManager implements ICommandManager
   public function setCommand(ICommand $command)
   {
     $this->commands[] = $command;
-
-    if($this->process)
-      $this->process->onStart(count($this->commands));
   }
 
   public function run()
@@ -45,19 +32,9 @@ class CommandManager implements ICommandManager
     $this->runCommands($this->commands);
   }
 
-  public function setLogger(ILogger $logger)
-  {
-    $this->logger = $logger;
-  }
-
-  public function setProcess(\ProcessManager $process)
-  {
-    $this->process = $process;
-  }
-
   protected function sortByPosition(&$list)
   {
-    uasort($list, function (ICommand $a, ICommand $b){
+    uasort($list, function (ICommand $a, ICommand $b) {
       if( $a->getPosition() > $b->getPosition() )
         return 1;
       else if( $a->getPosition() < $b->getPosition() )
@@ -73,19 +50,13 @@ class CommandManager implements ICommandManager
       try
       {
         $command->execute();
-
-        if($this->process)
-          $this->process->onUpdate();
       }
       catch(\Exception $exception)
       {
-        if( $this->logger )
-          $this->logger->error($exception->getMessage());
+
       }
     }, $commands);
 
     $this->commands = [];
-    if( $this->process )
-      $this->process->onFinish();
   }
 }

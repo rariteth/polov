@@ -10,7 +10,6 @@ namespace oboima\import;
 use argilla\core\command\CommandManager;
 use argilla\core\command\DependedCommandManager;
 use argilla\core\command\ICommandManager;
-use argilla\core\command\WatchProgressCommandManager;
 use argilla\core\csv\CsvConfig;
 use argilla\core\csv\CsvStreamIterator;
 use argilla\core\image\imageMaker\command\Copy;
@@ -18,6 +17,7 @@ use argilla\core\image\imageMaker\command\Fit;
 use argilla\core\image\imageMaker\command\Resize;
 use argilla\core\image\imageMaker\ImageManagerFactory;
 use argilla\core\logger\Logger;
+use argilla\core\process\Process;
 use argilla\core\reader\Bundle;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\IReader;
@@ -50,23 +50,24 @@ class ImportService
   /**
    * @throws \argilla\core\csv\OpenFileException
    * @throws \CException
+   * @throws \ReflectionException
    */
   public function importProduct()
   {
-    $process = new \argilla\core\process\Process('ImportProduct');
+    $process = Process::getInstance('ImportProduct');
 
-    $process->start('Ипортируются данные продуктов');
+    $process->start('Импорт данных');
     $this->importProductFromFile($this->productCsvFilePath);
 
-    $process->setTextStatus('Ипортируются параметры с привязками');
     $jsonFileList = ImportHelper::getFiles($this->productParameterJsonPath, ['json']);
     foreach($jsonFileList as $file)
     {
+      $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
       $this->importParameterWithAssociationFromFile($file);
     }
-    /*
-    $process->setTextStatus('Ипортируются изображения');
-    $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());*/
+
+    $process->setTextStatus('Импорт изображений');
+    $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());
 
     $process->finish('Импорт завершен');
   }
@@ -74,11 +75,18 @@ class ImportService
   /**
    * @throws \argilla\core\csv\OpenFileException
    * @throws \CException
+   * @throws \ReflectionException
    */
   public function importCollection()
   {
+    $process = Process::getInstance('ImportCollection');
+    $process->start('Импорт данных');
     $this->importCollectionFromFile($this->collectionCsvFilePath);
+
+    $process->setTextStatus('Импорт изображений');
     $this->importCollectionImageFromFile($this->collectionImageCsvFilePath, $this->createCollectionImageHandlerConfig());
+
+    $process->finish('Импорт завершен');
   }
 
   /**
@@ -88,8 +96,6 @@ class ImportService
    */
   private function importProductFromFile($file )
   {
-    $commandManager = new CommandManager();
-
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
     $iterator = new CsvStreamIterator($csvConfig);
@@ -99,7 +105,7 @@ class ImportService
     $dataManager->addFilter(new HeaderFilter());
     $dataManager->addHandler(new ProductHandler());
     $dataManager->addHandler(new StructureHandler());
-    $this->bind($dataManager, $reader, $commandManager);
+    $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
   }
 
@@ -167,10 +173,8 @@ class ImportService
   /**
    * @param $file
    */
-  private function importParameterWithAssociationFromFile($file, $process)
+  private function importParameterWithAssociationFromFile($file)
   {
-    $commandManager = new CommandManager();
-    $commandManager->setProcess($process);
 
     $jsonIterator = new JsonFileIterator();
     $reader = new ReaderWithBuffer(200);
@@ -180,7 +184,7 @@ class ImportService
     $dataManager->addFilter(new HeaderFilter());
     $dataManager->addHandler(new ParameterHandler());
     $dataManager->addHandler(new TwoWayAssociationHandler());
-    $this->bind($dataManager, $reader, $commandManager);
+    $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
   }
 

@@ -4,92 +4,91 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
+ *
+ *  Пример использования:
+ *  $process = Process::getInstance('ImportCollection');
+ *  $process->start('Ипортируются данные коллекуии');
+ *  sleep(30);
+ *  $process->finish('Импорт завершен');
  */
 namespace argilla\core\process;
 
-use JsonSerializable;
+use argilla\core\process\component\IProcessStorage;
+use argilla\core\process\component\ProcessFileStorage;
+use argilla\core\process\component\ProcessStatus;
+use argilla\core\traits\SingletonByName;
 
-class Process implements JsonSerializable
+use RuntimeException;
+
+/**
+ * Class Process - Создавать процесс нужно как singleton Process::getInstance()
+ * @method Process static getInstance($name)
+ */
+class Process
 {
-  private const NOT_RUNNING = 'not running';
-
-  private const RUNNING = 'running';
-
-  private const FINISHED = 'finished';
-
-  private const BROKE = 'broke';
-
-  private $brokeTextStatus = 'Поцесс был прерван';
-
-  private $textStatus;
-
-  private $status;
-
-  private $singleCopy;
+  use SingletonByName;
 
   /**
    * @var IProcessStorage
    */
   private $storage;
 
-  public function __construct($name, $singleCopy = false)
+  private $processStatus;
+
+  private $name;
+
+  /**
+   * @var bool Использцется для уничтожения вторичных экзкмпляров процесса, без записи статуса в храниляше
+   */
+  private $silentDestroy = false;
+
+  public function __construct($name)
   {
-    $this->storage = new ProcessFileStorage();
-    $this->storage->setName($name);
-    $this->storage->setProcess($this);
-    $this->singleCopy = $singleCopy;
-    $this->setStatus(static::NOT_RUNNING);
+    $this->name = $name;
+
+    $this->storage = new ProcessFileStorage($this->name);
+    if( !($this->processStatus = $this->storage->extractProcessStatus()) )
+    {
+      $this->processStatus = new ProcessStatus($this->name);
+    }
+    $this->storage->setProcessStatus($this->processStatus);
   }
 
   public function start($textStatus = '')
   {
-    $this->setTextStatus($textStatus);
-    $this->setStatus(static::RUNNING);
+    if( $this->processStatus->isRunning() )
+    {
+      $this->silentDestroy = true;
+      throw new RuntimeException('Ошибка не возможно запустить новый экземпляр процесса '.$this->name.', процесс уже запущен.');
+    }
+
+    $this->processStatus->start($textStatus);
+    $this->storage->commit();
   }
 
   public function finish($textStatus = '')
   {
-    $this->setTextStatus($textStatus);
-    $this->setStatus(static::FINISHED);
+    $this->processStatus->finish($textStatus);
+    $this->storage->commit();
   }
 
   public function isRunning()
   {
-    return $this->status === static::RUNNING;
+    return $this->processStatus->isRunning();
   }
 
   public function setTextStatus($textStatus)
   {
-    if( !empty($textStatus) )
-    {
-      $this->textStatus = $textStatus;
-      $this->onChanged();
-    }
+    $this->processStatus->setTextStatus($textStatus);
+    $this->storage->commit();
   }
 
   public function __destruct()
   {
-    $this->setTextStatus($this->brokeTextStatus);
-    $this->setStatus(static::BROKE);
-  }
+    if( $this->silentDestroy )
+      return;
 
-  public function jsonSerialize()
-  {
-    return [
-      'status' => $this->status,
-      'textStatus' => $this->textStatus,
-      'timeChanged' => (new \DateTime())->getTimestamp()
-    ];
-  }
-
-  private function setStatus($status)
-  {
-    $this->status = $status;
-    $this->onChanged();
-  }
-
-  private function onChanged()
-  {
+    $this->processStatus->broke();
     $this->storage->commit();
   }
 }

@@ -29,10 +29,9 @@
         ?>
       </div>
       <?php
-      $this->widget('ProcessWidget', [
+      $this->widget('argilla\\core\\process\\ProcessWidget', [
         'processName' => 'ImportProduct',
         'dependedBlockCssClass' => 'button-import-product',
-        'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
       ]);?>
 
     </td>
@@ -57,10 +56,9 @@
         </div>
       </div>
       <?php
-      $this->widget('ProcessWidget', [
+      $this->widget('argilla\\core\\process\\ProcessWidget', [
         'processName' => 'ImportCollection',
         'dependedBlockCssClass' => 'button-import-collection',
-        'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
       ]);?>
     </td>
   </tr>

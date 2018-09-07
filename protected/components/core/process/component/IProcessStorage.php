@@ -5,25 +5,21 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
-namespace argilla\core\process;
+namespace argilla\core\process\component;
 
 interface IProcessStorage
 {
-  /**
-   * @param Process $process
-   *
-   * @return mixed
-   */
-  public function setProcess($process);
+  public function __construct($processName);
 
   /**
-   * @param string $name
-   *
-   * @return mixed
+   * @param ProcessStatus $processStatus
    */
-  public function setName($name);
+  public function setProcessStatus(ProcessStatus $processStatus);
 
-  public function getProcessData();
+  /**
+   * @return ProcessStatus|null
+   */
+  public function extractProcessStatus();
 
   public function commit();
 }

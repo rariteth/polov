@@ -43,32 +43,37 @@ class ImportController extends BController
     $this->render('ext.oboima.src.import.view', []);
   }
 
+  /**
+   * @throws \CException
+   */
   public function actionStartImportProduct()
   {
-/*    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Импрорт данных продуктов запущен и может продлится несколько минут');
-      //Utils::finishRequest();
+      Utils::finishRequest();
       Utils::longLife(15);
-      //Utils::useDummyLogger();
+      Utils::useDummyLogger();
 
       $this->importService->importProduct();
-    });*/
-    $this->importService->importProduct();
+    });
     $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
   }
 
+  /**
+   * @throws \CException
+   */
   public function actionStartImportCollection()
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Импрорт данных коллекий запущен и может продлится несколько минут');
-      //Utils::finishRequest();
+      Utils::finishRequest();
       Utils::longLife(15);
       Utils::useDummyLogger();
 
       $this->importService->importCollection();
     });
 
-    $this->redirect($this->createUrl('/'.$this->id));
+    $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
   }
 
   public function getModule()

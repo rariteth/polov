@@ -41,7 +41,8 @@ class Logger implements ILogger
   {
     $dir = trim($dir, '/\\');
 
-    $logPath = Yii::app()->getRuntimePath().DIRECTORY_SEPARATOR.$dir.DIRECTORY_SEPARATOR;
+    $logDir = realpath(__DIR__.'/../../../runtime');
+    $logPath = $logDir.DIRECTORY_SEPARATOR.$dir.DIRECTORY_SEPARATOR;
     if( !file_exists($logPath) )
       \CFileHelper::createDirectory($logPath, intval('777', 8));
 

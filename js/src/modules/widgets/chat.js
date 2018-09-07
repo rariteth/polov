@@ -86,7 +86,7 @@ export default class Chat {
       let date = moment(data.date);
       let $msgs = this.$chatBody.find('.item-wrapper[data-guid="' + data.guid + '"]');
       // let dateData = { 'date': date.dateFormat('d.m.Y') };
-      let dateData = { 'date': date.format('D.M.Y') };
+      let dateData = { 'date': date.format('DD.MM.Y') };
       // let now = new Date();
       let now = moment();
       moment.locale('ru');
@@ -113,24 +113,12 @@ export default class Chat {
         // $($msgs[0]).replaceWith(msgHtml);
       } else {
         // это новое сообщение, добавлю его
-        let $dateBlock = this.$chatBody.find('.chat-date-section--caption[data-date="' + data.date + '"]');
-
-        // Добавляем блок с ранее не встречающейся датой
-        if (!$dateBlock.length) {
-          let msgDateHtml = this.insertDateBlockTemplate({
-            date: data.date,
-            datestr: dateData.datestr,
-            message: msgHtml
-          });
-          this.$chatBody.append($(msgDateHtml));
-        }
-
         let inserted = false;
         let $_lastMsgElem = null;
         let $_lastlastMsgElem = null;
         let counter = 0;
 
-        $chatBody.find('.item-wrapper').each(function() {
+        this.$chatBody.find('.item-wrapper').each(function() {
           $_lastMsgElem = $(this);
           var _time = $_lastMsgElem.data('time');
           if (data.fulltime < _time) {
@@ -156,9 +144,21 @@ export default class Chat {
           if (data.manager_guid == $_lastMsgElem.data('manager')) { // последнее сообщение, скрываем фото менеджера
             $_lastMsgElem.find('.js-respondent').hide();
             data.hidemanagerphoto = 1;
-            msgHtml = this.insertMessageIntoTemplate(data);
           }
+          msgHtml = this.insertMessageIntoTemplate(data);
           $(msgHtml).insertAfter($_lastMsgElem);
+        }
+
+        let $dateBlock = this.$chatBody.find('.chat-date-section--caption[data-date="' + data.date + '"]');
+
+        // Добавляем блок с ранее не встречающейся датой
+        if (!$dateBlock.length) {
+          let msgDateHtml = this.insertDateBlockTemplate({
+            date: data.date,
+            datestr: dateData.datestr,
+            message: msgHtml
+          });
+          this.$chatBody.find('.item-wrapper:last').before($(msgDateHtml));
         }
       }
 

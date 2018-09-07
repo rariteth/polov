@@ -67,29 +67,19 @@ EOT
 
     public function actionMessageCreate()
     {
-        $rep = new \argilla\order\repository\OrderRepository();
-        $orders = $rep->getOrdersOfUser();
-
-        if (!empty($orders))
-        {
-            $order = Arr::random($orders);
-            $orderGuid = $order->getExternalId();
-        }
-        else
-            $orderGuid = self::makePseudoGuid(false, false, 'ord');
+        $request = Yii::app()->request;
 
         $message = [
             'guid' => self::makePseudoGuid(\oboima\model\ChatMessage::class, 'guid', 'mes'),
             'date' => date('Y.m.d\TH:i'),
-            'order_guid' => $orderGuid,
+            'order_guid' => self::getRandOrderGuidOfUser($request->getParam('user_id', null)),
             'manager_guid' => self::getRandManagerGuid(),
             'customer_guid' => '',
-            'detail' => 'привет',
+            'detail' => 'Некое тестовое сообщение',
             'type' => 1,
             'status' => '',
         ];
 
-        $request = Yii::app()->request;
         foreach ($message as $field => $value)
         {
             $value = $request->getParam($field, null);
@@ -106,6 +96,39 @@ EOT
         );
 
         $this->forward('oboimaApi/message');
+    }
+
+    public function actionInvoiceCreate()
+    {
+        $request = Yii::app()->request;
+
+        $data = [
+            'Guid' => self::makePseudoGuid(\oboima\model\OboimaInvoice::class, 'guid', 'inv'),
+            'order_guid' => self::getRandOrderGuidOfUser($request->getParam('user_id', null)),
+            'customer_guid' => '',
+            'Номер' => '',
+            'ДатаОплаты' => '',
+            'Сумма' => '100',
+            'Заблокирован' => 'Нет',
+        ];
+
+        foreach ($data as $field => $value)
+        {
+            $value = $request->getParam($field, null);
+            if (null !== $value)
+                $data[$field] = $value;
+        }
+
+        self::clearGlobals();
+
+        $guid = $data['guid'] ?? $data['GUID'] ?? $data['Guid'];
+        self::setXml(<<<EOT
+<?xml version="1.0" encoding="windows-1251"?>
+<invoice guid="{$guid}" Номер="{$data['Номер']}" ДатаОплаты="{$data['ДатаОплаты']}" Сумма="{$data['Сумма']}" Заблокирован="{$data['Заблокирован']}" order_guid="{$data['order_guid']}" customer_guid="{$data['customer_guid']}"/>
+EOT
+        );
+
+        $this->forward('oboimaApi/invoice');
     }
 
 
@@ -144,6 +167,20 @@ EOT
             return self::makePseudoGuid(\User::class, 'external_id', 'usr');
 
         return Arr::random($list);
+    }
+
+    protected static function getRandOrderGuidOfUser($userId = null)
+    {
+        $rep = new \argilla\order\repository\OrderRepository();
+        $orders = $rep->getOrdersOfUser($userId);
+
+        if (!empty($orders))
+        {
+            $order = Arr::random($orders);
+            return $order->getExternalId();
+        }
+
+        return self::makePseudoGuid(false, false, 'ord');
     }
 
     protected static function clearGlobals()

@@ -17,10 +17,10 @@ export default class Chat {
 
   initChat() {
     this.webSocketStart();
-    this.$chatForm.submit((e) => {
-      e.preventDefault();
-      this.sendMessage();
-    });
+    // this.$chatForm.submit((e) => {
+    //   e.preventDefault();
+    //   this.sendMessage();
+    // });
   }
 
   webSocketStart() {
@@ -86,7 +86,7 @@ export default class Chat {
       let date = moment(data.date);
       let $msgs = this.$chatBody.find('.item-wrapper[data-guid="' + data.guid + '"]');
       // let dateData = { 'date': date.dateFormat('d.m.Y') };
-      let dateData = { 'date': date.format('D.M.Y') };
+      let dateData = { 'date': date.format('DD.MM.Y') };
       // let now = new Date();
       let now = moment();
       moment.locale('ru');
@@ -107,76 +107,58 @@ export default class Chat {
         dateData.datestr = dateData.date;
       }
       data.hidemanager = 0;
-      let msgHtml = this.insertMessageIntotemplate(data);
+      let msgHtml = this.insertMessageIntoTemplate(data);
       if ($msgs.length) {
         // сообщение существует, пропускаю
         // $($msgs[0]).replaceWith(msgHtml);
       } else {
         // это новое сообщение, добавлю его
-        let $dateBlock = this.$chatBody.find('.chat-date-section[data-date="' + data.date + '"]');
+        let inserted = false;
+        let $_lastMsgElem = null;
+        let $_lastlastMsgElem = null;
+        let counter = 0;
 
-        if ($dateBlock.length) {
-          // Нашли блок сообщений с такой-же датой как у нового, добавляю сообщение в него
-          let inserted = false;
-          let $_lastMsgElem = null;
-          let $_lastlastMsgElem = null;
-          let counter = 0;
+        this.$chatBody.find('.item-wrapper').each(function() {
+          $_lastMsgElem = $(this);
+          var _time = $_lastMsgElem.data('time');
+          if (data.fulltime < _time) {
+            inserted = true;
 
-          $($dateBlock).find('.item-wrapper').each(function() {
-            $_lastMsgElem = $(this);
-            var _time = $_lastMsgElem.data('time');
-            if (data.fulltime < _time) {
-              inserted = true;
-
-              // если это входящее сообщение от того-же менеджера
-              if (data.manager_guid == $_lastMsgElem.data('manager') && data.type == '1') {
-                $_lastMsgElem.find('.js-respondent').hide();
-                data.hidemanager = 1;
-                if (counter != 0) { // первое сообщение, оставляем фото менеджера
-                  data.hidemanagerphoto = 1;
-                }
-                msgHtml = this.insertMessageIntotemplate(data);
-              }
-              $(msgHtml).insertBefore($_lastMsgElem);
-              return false;
-            }
-            counter++;
-            $_lastlastMsgElem = $_lastMsgElem;
-          });
-
-          if (inserted == false) {
-            if (data.manager_guid == $_lastMsgElem.data('manager')) { // последнее сообщение, скрываем фото менеджера
+            // если это входящее сообщение от того же менеджера
+            if (data.manager_guid == $_lastMsgElem.data('manager') && data.type == '1') {
               $_lastMsgElem.find('.js-respondent').hide();
-              data.hidemanagerphoto = 1;
-              msgHtml = this.insertMessageIntotemplate(data);
+              data.hidemanager = 1;
+              if (counter != 0) { // первое сообщение, оставляем фото менеджера
+                data.hidemanagerphoto = 1;
+              }
+              msgHtml = this.insertMessageIntoTemplate(data);
             }
-            $(msgHtml).insertAfter($_lastMsgElem);
+            $(msgHtml).insertBefore($_lastMsgElem);
+            return false;
           }
-        } else {
-          // нет блока с такой датой, создам новый блок и добавлю в него сообщение
-          let msgDateHtml = this.insertMessageIntoDateBlockTemplate({
+          counter++;
+          $_lastlastMsgElem = $_lastMsgElem;
+        });
+
+        if (inserted == false) {
+          if (data.manager_guid == $_lastMsgElem.data('manager')) { // последнее сообщение, скрываем фото менеджера
+            $_lastMsgElem.find('.js-respondent').hide();
+            data.hidemanagerphoto = 1;
+          }
+          msgHtml = this.insertMessageIntoTemplate(data);
+          $(msgHtml).insertAfter($_lastMsgElem);
+        }
+
+        let $dateBlock = this.$chatBody.find('.chat-date-section--caption[data-date="' + data.date + '"]');
+
+        // Добавляем блок с ранее не встречающейся датой
+        if (!$dateBlock.length) {
+          let msgDateHtml = this.insertDateBlockTemplate({
             date: data.date,
             datestr: dateData.datestr,
             message: msgHtml
           });
-          let inserted = false;
-          let $_lastDateElem = null;
-          this.$chatBody.find('.item-wrapper').each(function() {
-            $_lastDateElem = $(this);
-            let _date = $_lastDateElem.data('date');
-            if (data.date < _date) {
-              inserted = true;
-              $(msgDateHtml).insertBefore($_lastDateElem);
-              return false;
-            }
-          });
-          if (inserted == false) {
-            if ($_lastDateElem != null) {
-              $(msgDateHtml).insertAfter($_lastDateElem);
-            } else {
-              this.$chatBody.append($(msgDateHtml));
-            }
-          }
+          this.$chatBody.find('.item-wrapper:last').before($(msgDateHtml));
         }
       }
 
@@ -186,13 +168,12 @@ export default class Chat {
       } else {
         console.warn('readmessage with empty guid', data);
       }
-    }
 
-    console.log(1);
-    this.$chatBody[0].scrollTop = this.$chatBody[0].scrollHeight;
+      this.$chatBody[0].scrollTop = this.$chatBody[0].scrollHeight;
+    }
   }
 
-  insertMessageIntotemplate(data) {
+  insertMessageIntoTemplate(data) {
     return `
       <div class="item-wrapper"
         data-guid="${data.guid}"
@@ -205,7 +186,7 @@ export default class Chat {
           </div>
           ${data.manager_position}, ${data.manager_name}, доб. номер ${data.manager_phone}
         </div>
-        <article class="item item_answer">
+        <article class="item ${data.is_manager_message ? 'item_answer' :  'item_user-message'}">
           <div class="item--text">${data.detail}</div>
           <time class="item--time" datetime="${data.time}">${data.time}</time>
         </article>
@@ -213,18 +194,11 @@ export default class Chat {
     `;
   }
 
-  insertMessageIntoDateBlockTemplate(dataObj) {
-    return `
-      <section class="chat-date-section" data-date="${dataObj.date}">
-        <div class="chat-date-section--caption">${dataObj.datestr}</div>
-        ${dataObj.message}
-      </section>
-    `;
+  insertDateBlockTemplate(dataObj) {
+    return `<div class="chat-date-section--caption" data-date="${dataObj.date}">${dataObj.datestr}</div>`;
   }
 
   markMessageAsReaded(guid) {
-    return false; // УДАЛИТЬ ЭТО, КОГДА БУДЕТ ГОТОВ API ДЛЯ ПОМЕТКИ ПРОЧИТАННЫХ СООБЩЕНИЙ
-
     if (guid == '') return;
     $.ajax({
       url: this.READ_MESSAGE_AJAX_URL,
@@ -244,30 +218,30 @@ export default class Chat {
     });
   }
 
-  sendMessage() {
-    $.ajax({
-      url: this.SEND_MESSAGE_AJAX_URL,
-      data: {
-        // Форма готова, можно пилить
-        // В принципе это обычная FForm, она и сама может себя отлично отправлять ajax'ом
-        // Отправку файлов надо впилить!
-      },
-      dataType: 'json',
-      async: false, // отправляем синхронно, чтобы если запросов много не вываливать сразу все
-      success: function(data) {
-        if (data.status == 'success') {
+  // sendMessage() {
+  //   $.ajax({
+  //     url: this.SEND_MESSAGE_AJAX_URL,
+  //     data: {
+  //       // Форма готова, можно пилить
+  //       // В принципе это обычная FForm, она и сама может себя отлично отправлять ajax'ом
+  //       // Отправку файлов надо впилить!
+  //     },
+  //     dataType: 'json',
+  //     async: false, // отправляем синхронно, чтобы если запросов много не вываливать сразу все
+  //     success: function(data) {
+  //       if (data.status == 'success') {
 
-        } else {
+  //       } else {
 
-        }
+  //       }
 
-        this.getUnreadMessagesAjax();
-      },
-      error: function(xhr) {
+  //       this.getUnreadMessagesAjax();
+  //     },
+  //     error: function(xhr) {
 
-      }
-    });
-  }
+  //     }
+  //   });
+  // }
 }
 
 

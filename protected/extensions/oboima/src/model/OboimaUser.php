@@ -43,14 +43,23 @@ namespace oboima\model;
  * @property string $referal_guid
  * @property integer $designer_bonus
  * @property integer $referal_bonus
- *
- * @method static OboimaUser model($className = __CLASS__)
  */
 class OboimaUser extends \SActiveRecord
 {
     public function tableName()
     {
         return 'jos_users';
+    }
+
+    /**
+     * @param string $className
+     * @return self
+     */
+    public static function model($className = __CLASS__)
+    {
+        $model = parent::model($className);
+        $model->resetScope(false);
+        return $model;
     }
 
     /*

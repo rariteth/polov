@@ -784,6 +784,10 @@ $profile-aside-width = 380px;
     margin-bottom: .5em;
   }
 
+  .item-wrapper + .chat-date-section--caption {
+    margin-top: 1em;
+  }
+
   .item {
     padding: 10px 15px 35px;
     border-radius: 20px;
@@ -792,7 +796,7 @@ $profile-aside-width = 380px;
     font-size: 1.6rem;
   }
 
-  .item + .item {
+  .item-wrapper + .item-wrapper {
     margin-top: 18px;
   }
 
@@ -830,7 +834,7 @@ $profile-aside-width = 380px;
   }
 
   .form-field + .form-field {
-    margin-top: 15px;
+    margin-top: 10px;
   }
 
   .chat--input {
@@ -906,6 +910,10 @@ $profile-aside-width = 380px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  .form-field_hint {
+    font-size: 1.2rem;
   }
 
   .form-field_hint-padding {

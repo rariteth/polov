@@ -10,6 +10,7 @@ namespace oboima\api;
 use oboima\api\export\soap\OboimaClient;
 use oboima\api\export\soap\SoapConfig;
 use argilla\order\domains\Order;
+use oboima\api\import\ImportInvoice;
 use oboima\api\import\ImportMessage;
 use oboima\api\import\ImportOrder;
 use oboima\api\import\ImportToken;
@@ -27,17 +28,31 @@ class OboimaApi
 
   private $errors;
 
-  public function __construct()
+  protected function __construct()
   {
     $this->soapConfig = new SoapConfig();
     $this->client = new OboimaClient($this->soapConfig);
     $this->errors = [];
   }
 
+  protected static $instance;
+  public static function getInstance()
+  {
+      if (null == self::$instance)
+          self::$instance = new self();
+
+      return self::$instance;
+  }
+
   //to-do: Не выностьи реализацию из класса!!!
   public function getErrors()
   {
       return $this->errors;
+  }
+
+  public function hasErrors()
+  {
+      return !empty($this->errors);
   }
 
   /**
@@ -86,6 +101,15 @@ class OboimaApi
     /**
      * @return \oboima\api\response\XmlResponse
      */
+    public function importInvoiceFrom1c()
+    {
+        $importer = new ImportInvoice();
+        return $importer->run();
+    }
+
+    /**
+     * @return \oboima\api\response\XmlResponse
+     */
     public function importMessageFrom1C()
     {
         $api = new ImportMessage();
@@ -122,11 +146,34 @@ class OboimaApi
       catch (Exception $e)
       {
           if ($silent)
-              $this->errors[] = $e;
+              $this->errors[] = $e->getMessage();
           else
               throw $e;
       }
 
       return null;
+  }
+
+    /**
+     * @param $messageGuid
+     * @param bool $silent - бросать или нет Exception'ы
+     * @return bool
+     * @throws Exception
+     */
+  public function markMessageToCustomerAsReaded($messageGuid, $silent = false)
+  {
+      try
+      {
+          return $this->client->markMessageToCustomerAsReaded($messageGuid);
+      }
+      catch (Exception $e)
+      {
+          if ($silent)
+              $this->errors[] = $e->getMessage();
+          else
+              throw $e;
+      }
+
+      return false;
   }
 }

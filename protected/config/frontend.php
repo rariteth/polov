@@ -101,7 +101,7 @@ $config = [
     'user' => [
       'class' => 'FWebUser',
       'allowAutoLogin' => true,
-      'loginUrl' => '/user/login'
+      'loginUrl' => ['user/login'],
     ],
 
     'urlManager' => [

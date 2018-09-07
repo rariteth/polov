@@ -184,6 +184,7 @@ class UserProfileController extends FController
     public function actionHistoryOne($id)
     {
         $order = $this->findOrderForExchange1c($id);
+        $invoice = $this->findInvoiceForOrder($order, true);
 
         $orderNumber = $order->number ?? $order->getId();
 
@@ -207,6 +208,7 @@ class UserProfileController extends FController
         $data = array(
             'order' => $order,
             'orderNumber' => $orderNumber,
+            'invoice' => ($invoice instanceof \Exception ? null : $invoice),
             'count' => $count,
             'chatMessages' => $chatMessages,
             'chatMessagesForm' => $this->getChatMessageForm(),
@@ -247,6 +249,47 @@ class UserProfileController extends FController
         $form['predef']->items = ChatMessage::getPredefinedMessagesList();
 
         return $form;
+    }
+
+    public function actionHistoryPayOnline($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+        $invoice = $this->findInvoiceForOrder($order);
+        $user = Yii::app()->user;
+
+        $model = new PayOnlineForm();
+        $model->order_number = $invoice->order_number . ' от ' . $invoice->date;// Всегда
+
+        $form = new FForm('PayOnlineForm', $model);
+        $form->ajaxValidation();
+
+        if ($form->submitted())
+        {
+            // Форма пришла, нужно сохранить некоторые модели, отправить заказ в банк и туда же отправить юзера
+            if ($form->validate())
+            {
+                // Обновляем данные юзера в записи о счёте, вдруг поменял
+                $invoice->client_email = $model->client_email;
+                $invoice->client_phone = $model->client_phone;
+                $invoice->client_name = $model->client_name;
+                $invoice->save();
+            }
+        }
+        else
+        {
+            // Первый запуск
+            $model->amount = $invoice->amount;
+            $model->client_email = $invoice->client_email;
+            $model->client_name = $invoice->client_name;
+            $model->client_phone = $invoice->client_phone;
+        }
+
+        $data = [
+            'order' => $order,
+            'invoice' => $invoice,
+        ];
+
+        $this->render('history_payonline', $data);
     }
 
     public function actionSocial()
@@ -409,11 +452,16 @@ class UserProfileController extends FController
      * @return \argilla\order\domains\Order|\Exception
      * @throws CHttpException
      */
+    protected static $orderRepository;
     protected function findOrderForExchange1c($id, $silent = false)
     {
+        if (null == self::$orderRepository)
+            self::$orderRepository = new \argilla\order\repository\OrderRepository();
+
         try
         {
-            $rep = new \argilla\order\repository\OrderRepository();
+            $rep = self::$orderRepository;
+
             $criteria = new CDbCriteria();
             $criteria->compare('user_id', Yii::app()->user->id);
             $criteria->compare('id', $id);
@@ -431,6 +479,33 @@ class UserProfileController extends FController
             }
 
             return $order;
+        }
+        catch (\Exception $e)
+        {
+            if ($silent)
+                return $e;
+
+            throw $e;
+        }
+    }
+
+    /**
+     * @param \argilla\order\domains\Order $order
+     * @return \oboima\model\OboimaInvoice|\Exception
+     */
+    protected function findInvoiceForOrder($order, $silent = false)
+    {
+        try
+        {
+            $invoice = \oboima\model\OboimaInvoice::model()
+                ->whereGuid($order->externalId)
+                ->orderByDate('DESC')
+                ->find();
+
+            if (!$invoice)
+                throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'У заказа [' . $order->id . '] нет счетов на оплату'));
+
+            return $invoice;
         }
         catch (\Exception $e)
         {

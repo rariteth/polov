@@ -10,6 +10,7 @@ namespace oboima\api;
 use oboima\api\export\soap\OboimaClient;
 use oboima\api\export\soap\SoapConfig;
 use argilla\order\domains\Order;
+use oboima\api\import\ImportInvoice;
 use oboima\api\import\ImportMessage;
 use oboima\api\import\ImportOrder;
 use oboima\api\import\ImportToken;
@@ -80,6 +81,15 @@ class OboimaApi
     public function importTokenFrom1c()
     {
         $importer = new ImportToken();
+        return $importer->run();
+    }
+
+    /**
+     * @return \oboima\api\response\XmlResponse
+     */
+    public function importInvoiceFrom1c()
+    {
+        $importer = new ImportInvoice();
         return $importer->run();
     }
 

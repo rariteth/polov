@@ -4,6 +4,7 @@
  * @var array $_data_
  *
  * @var \argilla\order\domains\Order $order
+ * @var \oboima\model\OboimaInvoice|null $invoice
  * @var integer $count
  * @var \oboima\model\ChatMessage[] $chatMessages
  * @var string[] $predefinedMessagesList
@@ -148,7 +149,10 @@ foreach ($order->products as $orderProduct)
 
         <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $order->status->id) { ?>
         <div class="order-history-actions">
-          <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('order/paymentProcess', ['id' => $order->id]) ?>">Оплатить на сайте онлайн</a>
+          <?php if ($invoice) {?>
+            <?php // order/paymentProcess ?>
+            <a class="item order-history-actions--pay" href="<?php echo $this->createUrl('userProfile/historyPayOnline', ['id' => $order->id]) ?>">Оплатить на сайте онлайн</a>
+          <?php } ?>
           <a class="item order-history-actions--invoice" href="<?php echo $this->createUrl('userProfile/historyInvoicePdf', ['id' => $order->id]) ?>">Счет на оплату</a>
         </div>
         <?php } ?>

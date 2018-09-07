@@ -69,6 +69,7 @@ return array(
   'userProfileHistoryOne' => array('userProfile/historyOne', 'pattern' => 'profile/orders/history/<id:\d+>', 'shouldRemember' => false),
   'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'profile/orders/history', 'shouldRemember' => false),
   'userProfileHistoryInvoicePdf' => array('userProfile/historyInvoicePdf', 'pattern' => 'profile/orders/invoice/<id:\d+>'),
+  'userProfileHistoryPayOnline' => array('userProfile/historyPayOnline', 'pattern' => 'profile/orders/payonline/<id:\d+>'),
   'userProfileHistoryMoreMessages' => array('userProfile/historyMoreMessages', 'pattern' => 'profile/orders/more_messages/<id:\d+>'),
   'userProfileHistoryReadMessage' => array('userProfile/historyReadMessages', 'pattern' => 'profile/orders/read_message/<id:\d+>'),
   'userProfileHistorySendMessage' => array('userProfile/historySendMessage', 'pattern' => 'profile/orders/send_message/<id:\d+>'),

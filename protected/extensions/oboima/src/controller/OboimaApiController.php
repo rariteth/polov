@@ -43,7 +43,8 @@ class OboimaApiController extends FController
 
   public function actionInvoice()
   {
-    $this->fakeResponse();
+      $response = $this->api->importInvoiceFrom1c();
+      $response->render();
   }
 
   public function actionMessage()

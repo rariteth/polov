@@ -58,4 +58,49 @@ class OboimaInvoice extends \SActiveRecord
             [$this->attributeNames(), 'safe'],
         ];
     }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereGuid($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.guid", $guid);
+
+        return $this;
+    }
+
+    public function whereOrder($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.order_guid", $guid);
+
+        return $this;
+    }
+
+    public function whereCustomer($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.customer_guid", $guid);
+
+        return $this;
+    }
+
+    public function orderByDate($direction = 'DESC')
+    {
+        $direction = ('DESC' == mb_strtoupper($direction) ? 'DESC' : 'ASC');
+
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->order = implode(', ', array_filter([
+            $criteria->order,
+            $alias . '.date ' . $direction,
+        ]));
+
+        return $this;
+    }
 }

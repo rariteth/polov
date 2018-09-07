@@ -43,7 +43,8 @@ $yesterday = date('Ymd', strtotime('yesterday'));
                 $lastDate = $messageDate;
                 ?>
                 <?php if ($showDate) {?>
-                    <div class="some-date-block">
+
+                    <div class="chat-date-section--caption">
                     <?php if ($messageDate == $yesterday) {?>
                         Вчера
                     <?php } elseif ($messageDate == $today) {?>
@@ -53,13 +54,20 @@ $yesterday = date('Ymd', strtotime('yesterday'));
                     <?php } ?>
                     </div>
                 <?php } ?>
-                
+
+
                 <?php if ($message->isUserMessage()) {?>
+
+                  <div class="item-wrapper"
+                    data-guid=""
+                    data-date="<?php echo $message->date ?>">
 
                     <article class="item item_user-message">
                         <?php echo nl2br($message->detail) ?>
                         <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate('H:i') ?></time>
                     </article>
+
+                  </div>
 
                 <?php } elseif ($message->isManagerMessage()) { ?>
 
@@ -68,6 +76,12 @@ $yesterday = date('Ymd', strtotime('yesterday'));
                     $showManager = ($lastManagerGuid != $managerGuid);
                     $lastManagerGuid = $managerGuid;
                     ?>
+
+                  <div class="item-wrapper"
+                    data-guid=""
+                    data-date="<?php echo $message->date ?>"
+                    data-manager="<?php echo $managerGuid?>">
+
                     <?php if ($showManager) {?>
                       <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
                       <div class="chat--respondent">
@@ -88,6 +102,8 @@ $yesterday = date('Ymd', strtotime('yesterday'));
                         <?php echo nl2br($message->detail) ?>
                         <time class="item--time" datetime="<?php echo $message->formatDate() ?>"><?php echo $message->formatDate('H:i') ?></time>
                     </article>
+
+                  </div>
 
                 <?php } ?>
             <?php } ?>
@@ -115,7 +131,7 @@ $yesterday = date('Ymd', strtotime('yesterday'));
             </div>
           <?php }*/ ?>
 
-          <div class="form-field form-field_hint-padding">
+          <div class="form-field form-field_hint form-field_hint-padding">
             <div>Сообщение менеджеру(ам) по заказу</div>
               <?php if ($mainManager) {?>
                 <div><?php echo Arr::getValue($mainManager, ['profile', 'name'], '')?> <?php echo Arr::getValue($mainManager, ['profile', 'phone'], '')?></div>

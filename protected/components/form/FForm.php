@@ -219,11 +219,16 @@ class FForm extends CForm
     return parent::renderBegin();
   }
 
+  public function renderErrors()
+  {
+      return $this->getActiveFormWidget()->errorSummary($this->getModel());
+  }
+
   public function renderBody()
   {
     $output = array('{title}' => $this->renderTitle(),
       '{elements}' => $this->renderElements(),
-      '{errors}' => $this->getActiveFormWidget()->errorSummary($this->getModel()),
+      '{errors}' => $this->renderErrors(),
       '{description}' => $this->description,
       '{buttons}' => $this->renderButtons());
 

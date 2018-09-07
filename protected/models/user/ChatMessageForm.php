@@ -27,4 +27,15 @@ class ChatMessageForm extends CFormModel
 
         return true;
     }
+
+    public function setAttributes($values, $safeOnly = true)
+    {
+        parent::setAttributes($values, $safeOnly);
+
+        if (!empty($_FILES))
+        {
+            if (!($this->file instanceof CUploadedFile))
+                $this->file = CUploadedFile::getInstance($this, 'file');
+        }
+    }
 }

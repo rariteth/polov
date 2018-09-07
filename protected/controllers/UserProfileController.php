@@ -186,6 +186,21 @@ class UserProfileController extends FController
         $order = $this->findOrderForExchange1c($id);
         $invoice = $this->findInvoiceForOrder($order, true);
 
+        $form = $this->getChatMessageForm($order);
+        if ($form->submitted())
+        {
+            if ($form->process())
+            {
+                /** @var ChatMessageForm $model */
+                $model = $form->model;
+                $text = $model->text;
+                $file = $model->file;
+                $predef = $model->predef;
+
+                $form->successMessage = 'Ура!';
+            }
+        }
+
         $orderNumber = $order->number ?? $order->getId();
 
         $this->breadcrumbs = array(
@@ -211,7 +226,7 @@ class UserProfileController extends FController
             'invoice' => ($invoice instanceof \Exception ? null : $invoice),
             'count' => $count,
             'chatMessages' => $chatMessages,
-            'chatMessagesForm' => $this->getChatMessageForm($order),
+            'chatMessagesForm' => $form,
             'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
             'receiversList' => ChatMessage::getReceiversList(),
             'mainManager' => $order->manager,
@@ -219,26 +234,6 @@ class UserProfileController extends FController
         );
 
         $this->render('history_one', $data);
-    }
-
-    public function actionHistorySendMessage($id)
-    {
-        $order = $this->findOrderForExchange1c($id);
-        $user = Yii::app()->user;
-
-        $form = $this->getChatMessageForm($order);
-
-        if ($form->process())
-        {
-            /** @var ChatMessageForm $model */
-            $model = $form->model;
-            $text = $model->text;
-            $file = CUploadedFile::getInstanceByName('file');
-            $predef = $model->predef;
-
-        }
-
-        throw new CHttpException(404, 'Не готово');
     }
 
     /**
@@ -252,13 +247,8 @@ class UserProfileController extends FController
         $form->validateOnChange = true;
         $form->validateOnSubmit = false;
         $form->autocomplete = false;
-        $form->action = $this->createUrl('userProfile/historySendMessage', ['id' => $order->id]);
-        $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';
-
-        if ($order->manager)
-        {
-
-        }
+        $form->action = $this->createUrl('userProfile/historyOne', ['id' => $order->id]);
+        $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';// Потому что файл
 
         $form['predef']->items = ChatMessage::getPredefinedMessagesList();
 

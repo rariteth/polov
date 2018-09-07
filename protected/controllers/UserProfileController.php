@@ -461,6 +461,19 @@ class UserProfileController extends FController
         );
     }
 
+    public function actionHistoryReadMessage($id)
+    {
+        $order = $this->findOrderForExchange1c($id);
+
+        $responce = [
+            'status' => 'success',
+        ];
+
+        echo json_encode($responce);
+
+        Yii::app()->end();
+    }
+
     /**
      * @param $id - идентификатор заказа на сайте
      * @return \argilla\order\domains\Order|\Exception

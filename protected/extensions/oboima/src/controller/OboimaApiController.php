@@ -83,7 +83,7 @@ class OboimaApiController extends FController
 
     $data = [
       'guid' => 'a03646d7-8c6a-11e5-9dbf-005056af0002',
-      'date' => date('Y-md H:i:s'), //'2015-11-16 17:21:00',
+      'date' => date('Y-m-d H:i:s'), //'2015-11-16 17:21:00',
       'order_guid' => $orderGuid,
       'customer_guid' => '35a74c79-8ad1-11e5-970a-005056af0002',
       'manager_guid' => '09f2d5bc-98a2-11df-820a-90e6ba9d21e5',

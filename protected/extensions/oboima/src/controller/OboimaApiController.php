@@ -83,8 +83,8 @@ class OboimaApiController extends FController
 
     $data = [
       'guid' => 'a03646d7-8c6a-11e5-9dbf-005056af0002',
-      'date' => '2015-11-16 17:21:00',
-      'order_guid' => '35a74c7f-8ad1-11e5-970a-005056af0002',
+      'date' => date('Y-md H:i:s'), //'2015-11-16 17:21:00',
+      'order_guid' => $orderGuid,
       'customer_guid' => '35a74c79-8ad1-11e5-970a-005056af0002',
       'manager_guid' => '09f2d5bc-98a2-11df-820a-90e6ba9d21e5',
       'detail' => 'Тест',
@@ -94,7 +94,7 @@ class OboimaApiController extends FController
       'userread' => 0,
       'in1c' => 1,
       'type' => 1,
-      'manager_photo' => '/f/images/chat-avatar.jpg',
+      'manager_photo' => '/f/user/nastya.png',
       'manager_name' => 'Сергей Грехов',
       'manager_phone' => '222',
       'manager_position' => 'Директор',

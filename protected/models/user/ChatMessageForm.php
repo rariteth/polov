@@ -15,6 +15,7 @@ class ChatMessageForm extends CFormModel
     {
         return [
             ['text', 'required'],
+            ['text', 'length', 'min' => 3],
             ['file, predef', 'safe'],
         ];
     }

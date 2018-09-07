@@ -211,7 +211,7 @@ class UserProfileController extends FController
             'invoice' => ($invoice instanceof \Exception ? null : $invoice),
             'count' => $count,
             'chatMessages' => $chatMessages,
-            'chatMessagesForm' => $this->getChatMessageForm(),
+            'chatMessagesForm' => $this->getChatMessageForm($order),
             'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
             'receiversList' => ChatMessage::getReceiversList(),
             'mainManager' => $order->manager,
@@ -226,25 +226,39 @@ class UserProfileController extends FController
         $order = $this->findOrderForExchange1c($id);
         $user = Yii::app()->user;
 
-        $form = $this->getChatMessageForm();
+        $form = $this->getChatMessageForm($order);
 
         if ($form->process())
         {
+            /** @var ChatMessageForm $model */
+            $model = $form->model;
+            $text = $model->text;
+            $file = CUploadedFile::getInstanceByName('file');
+            $predef = $model->predef;
 
         }
 
-        $form->responseErrors();
-
-        throw new CHttpException(404, '');
+        throw new CHttpException(404, 'Не готово');
     }
 
-    protected function getChatMessageForm()
+    /**
+     * @param \argilla\order\domains\Order $order
+     * @return FForm
+     */
+    protected function getChatMessageForm($order)
     {
         $form = new FForm('ChatMessageForm', new ChatMessageForm());
         $form->ajaxSubmit = false;
-        $form->validateOnChange = false;
+        $form->validateOnChange = true;
         $form->validateOnSubmit = false;
         $form->autocomplete = false;
+        $form->action = $this->createUrl('userProfile/historySendMessage', ['id' => $order->id]);
+        $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';
+
+        if ($order->manager)
+        {
+
+        }
 
         $form['predef']->items = ChatMessage::getPredefinedMessagesList();
 

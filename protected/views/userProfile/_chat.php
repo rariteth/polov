@@ -85,10 +85,17 @@ $yesterday = date('Ymd', strtotime('yesterday'));
                     <?php if ($showManager) {?>
                       <?php /* В диалоге могут участвовать разные менеджеры, надо предусмотреть возможность, что у разных сообщений будут разные аватарки и имена */ ?>
                       <div class="chat--respondent">
-                        <div class="chat--respondent-pic">
-                          <img src="<?php echo Arr::getValue($message, ['manager', 'profile', 'image'], '') ?>" alt="" />
-                        </div>
                         <?php
+                        /** @var FSingleImage $image */
+                        $image = Arr::getValue($message, ['manager', 'profile', 'image'], null);
+                        if ($image && $image->isNotEmpty())
+                        {
+                          ?>
+                          <div class="chat--respondent-pic">
+                            <img src="<?php echo $image ?>" alt="" />
+                          </div>
+                          <?php
+                        }
                         echo implode(', ', array_filter([
                             Arr::getValue($message, ['manager', 'profile', 'position'], ''), // Должность
                             Arr::getValue($message, ['manager', 'profile', 'name'], ''),
@@ -130,6 +137,7 @@ $yesterday = date('Ymd', strtotime('yesterday'));
               <span class="chat--hint"></span>
             </div>
           <?php }*/ ?>
+          <input type="file" name="test" />
 
           <div class="form-field form-field_hint form-field_hint-padding">
             <div>Сообщение менеджеру(ам) по заказу</div>
@@ -153,13 +161,7 @@ $yesterday = date('Ymd', strtotime('yesterday'));
           </div>
           */?>
 
-          <div class="form-field form-field_fileinput">
-            <label class="fileinput js-fileinput">
-                <?php echo $chatMessagesForm->renderElement('file') ?>
-              Выберите файл
-            </label>
-            <div class="fileinput-filename js-fileinput-filename">Файл не выбран</div>
-          </div>
+        <?php echo $chatMessagesForm->renderElement('file') ?>
 
           <div class="form-submit">
             <?php echo $chatMessagesForm->renderElement('submit') ?>

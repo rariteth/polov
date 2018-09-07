@@ -259,7 +259,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       /**
        * @var Product $product
        */
-      foreach($this->getCommonAssociation('color', true)->getModels() as $product)
+      foreach($this->getCommonAssociation('color', false)->getModels() as $product)
       {
         $this->colors[] = [
           'url' => $product->getUrl(),

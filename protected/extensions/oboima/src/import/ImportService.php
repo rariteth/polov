@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace oboima\import;
 
 use argilla\core\command\CommandManager;
@@ -54,39 +55,61 @@ class ImportService
    */
   public function importProduct()
   {
-    $process = Process::getInstance('ImportProduct');
+    $logger = new Logger('import_product.log');
+    $logger->setDir('import');
+    $logger->log('Импорт начат');
 
-    $process->start('Импорт данных');
-    $this->importProductFromFile($this->productCsvFilePath);
-
-    $jsonFileList = ImportHelper::getFiles($this->productParameterJsonPath, ['json']);
-    foreach($jsonFileList as $file)
+    try
     {
-      $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
-      $this->importParameterWithAssociationFromFile($file);
+      $process = Process::getInstance('ImportProduct');
+
+      $process->start('Импорт данных');
+      $this->importProductFromFile($this->productCsvFilePath);
+
+      $jsonFileList = ImportHelper::getFiles($this->productParameterJsonPath, ['json']);
+      foreach($jsonFileList as $file)
+      {
+        $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
+        $this->importParameterWithAssociationFromFile($file);
+      }
+
+      $process->setTextStatus('Импорт изображений');
+      $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());
+
+      $process->finish('Импорт завершен');
+      $logger->log('Импорт завершен');
     }
-
-    $process->setTextStatus('Импорт изображений');
-    $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());
-
-    $process->finish('Импорт завершен');
+    catch(\Exception $exception)
+    {
+      $logger->error($exception->getMessage());
+    }
   }
 
   /**
-   * @throws \argilla\core\csv\OpenFileException
    * @throws \CException
-   * @throws \ReflectionException
    */
   public function importCollection()
   {
-    $process = Process::getInstance('ImportCollection');
-    $process->start('Импорт данных');
-    $this->importCollectionFromFile($this->collectionCsvFilePath);
+    $logger = new Logger('import_collection.log');
+    $logger->setDir('import');
+    $logger->log('Импорт начат');
 
-    $process->setTextStatus('Импорт изображений');
-    $this->importCollectionImageFromFile($this->collectionImageCsvFilePath, $this->createCollectionImageHandlerConfig());
+    try
+    {
+      $process = Process::getInstance('ImportCollection');
+      $process->start('Импорт данных');
+      $this->importCollectionFromFile($this->collectionCsvFilePath);
 
-    $process->finish('Импорт завершен');
+      $process->setTextStatus('Импорт изображений');
+      $this->importCollectionImageFromFile($this->collectionImageCsvFilePath, $this->createCollectionImageHandlerConfig());
+
+      $process->finish('Импорт завершен');
+      $logger->log('Импорт завершен');
+    }
+    catch(\Exception $exception)
+    {
+      $logger->error($exception->getMessage());
+    }
   }
 
   /**
@@ -94,7 +117,7 @@ class ImportService
    *
    * @throws \argilla\core\csv\OpenFileException
    */
-  private function importProductFromFile($file )
+  private function importProductFromFile($file)
   {
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);

@@ -75,7 +75,7 @@ EOT
             'order_guid' => self::getRandOrderGuidOfUser($request->getParam('user_id', null)),
             'manager_guid' => self::getRandManagerGuid(),
             'customer_guid' => '',
-            'detail' => 'привет',
+            'detail' => 'Некое тестовое сообщение',
             'type' => 1,
             'status' => '',
         ];

@@ -437,7 +437,7 @@ class UserProfileController extends FController
             throw new CHttpException(404, 'Заказ ID = ' . $id . ' не находится в статусе "Ожидает оплаты"');
         }
 
-        $api = new \oboima\api\OboimaApi();
+        $api = \oboima\api\OboimaApi::getInstance();
         $filecontent = $api->getInvoicePrintForm($order->getExternalId(), false);
 
         if (!empty($filecontent))
@@ -455,23 +455,78 @@ class UserProfileController extends FController
     public function actionHistoryMoreMessages($id)
     {
         $order = $this->findOrderForExchange1c($id);
+        $responce = new \oboima\api\response\JsonResponse();
 
-        $this->forward(
-            $this->createUrl('oboimaApi/moreMessages', ['orderGuid' => $order->getExternalId()])
-        );
+        $messages = ChatMessage::model()
+            ->whereOrderId($order->id)
+            ->whereUnread()
+            ->orderBy('date', 'ASC')
+            ->findAll()
+            ;
+
+        $messages = array_map(function(ChatMessage $message)
+        {
+            return [
+                'guid' => $message->guid,
+                'order_guid' => $message->order_guid,
+                'date' => date('Y-m-d', strtotime($message->date)),
+                'time' => date('H:i', strtotime($message->date)),
+                'manager_guid' => $message->manager_guid,
+                'is_manager_message' => (int) $message->isManagerMessage(),
+                'manager_photo' => (string) Arr::getValue($message, ['manager', 'profile', 'image'], $message->manager_photo),
+                'manager_position' => (string) Arr::getValue($message, ['manager', 'profile', 'position'], $message->manager_position),
+                'manager_phone' => (string) Arr::getValue($message, ['manager', 'profile', 'phone'], $message->manager_phone),
+                'manager_name' => (string) Arr::getValue($message, ['manager', 'profile', 'name'], $message->manager_name),
+                'detail' => $message->detail,
+            ];
+        }, $messages);
+
+        $responce->success();
+        $responce->addAttribute('messages', $messages);
+        $responce->render();
     }
 
     public function actionHistoryReadMessage($id)
     {
         $order = $this->findOrderForExchange1c($id);
 
-        $responce = [
-            'status' => 'success',
-        ];
+        $guid = trim(Yii::app()->request->getParam('guid', ''));// идентификатор сообщения
+        if (empty($guid))
+            throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : 'Не указан GUID сообщения'));
 
-        echo json_encode($responce);
 
-        Yii::app()->end();
+        $message = ChatMessage::model()
+            ->whereOrderId($order->id)
+            ->whereGuid($guid)
+            ->whereUnread()
+            ->find();
+        if (!$message)
+            throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : "Сообщение не найдено по GUID='{$guid}'"));
+
+        $responce = new \oboima\api\response\JsonResponse();
+
+        $message->userread = 1;
+        if ($message->save())
+        {
+            $responce->success('Сообщение обновлено');
+
+            $api = \oboima\api\OboimaApi::getInstance();
+            $ret = $api->markMessageToCustomerAsReaded($message->guid, true);
+
+            if ($api->hasErrors())
+                $responce->error($api->getErrors());
+            elseif (!$ret)
+                $responce->error('Неизвестная ошибка');
+        }
+        else
+        {
+            $errors = $message->getErrors();
+            $responce->error($errors);
+        }
+
+        $responce->render();
+
+        //throw new CHttpException(404, (true !== YII_DEBUG ? 'Страница не найдена' : implode(', ', $message->getErrors())));
     }
 
     /**

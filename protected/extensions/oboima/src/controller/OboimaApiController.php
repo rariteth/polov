@@ -32,7 +32,7 @@ class OboimaApiController extends FController
   public function init()
   {
     $this->logger = new OboimaApiLogger();
-    $this->api = new OboimaApi();
+    $this->api = OboimaApi::getInstance();
   }
 
   public function actionOrder()
@@ -109,6 +109,11 @@ class OboimaApiController extends FController
     $response->success($messages);
     $response->addAttribute('total', count($messages));
     $response->render();
+  }
+
+  public function actionMakeMessageRead()
+  {
+      //
   }
 
   protected function fakeResponse()

@@ -21,12 +21,18 @@ abstract class AbstractResponse implements IResponse
 
   public function success($message = '')
   {
+    if (is_array($message))
+      $message = implode(', ', $message);
+
     $this->message = $message;
     $this->status = self::STATUS_SUCCESS;
   }
 
   public function error($message = '')
   {
+    if (is_array($message))
+      $message = implode(', ', $message);
+
     $this->message = $message;
     $this->status = self::STATUS_ERROR;
   }

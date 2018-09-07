@@ -224,16 +224,55 @@ class ChatMessage extends \FActiveRecord
      */
     public function whereOrderId($orderId)
     {
-        $this->getDbCriteria()->mergeWith([
-            'condition' => [
-                'order.id' => $orderId,
+        $criteria = new \CDbCriteria();
+        $criteria->with = [
+            'order' => [
+                'select' => false,
             ],
-            'with' => [
-                'order' => [
-                    'select' => false,
-                ],
-            ],
-        ]);
+        ];
+        $criteria->compare('order.id', $orderId);
+
+        $this->getDbCriteria()->mergeWith($criteria);
+
+        return $this;
+    }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereGuid($guid)
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.guid", $guid);
+
+        return $this;
+    }
+
+    public function orderBy($attribute, $direction = 'ASC')
+    {
+        $direction = ('ASC' === mb_strtoupper($direction) ? 'ASC' : 'DESC');
+
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->order = implode(', ', array_filter([
+            $criteria->order,
+            "$alias.$attribute $direction",
+        ]));
+
+        return $this;
+    }
+
+    /**
+     * @param $guid
+     * @return $this
+     */
+    public function whereUnread()
+    {
+        $alias = $this->tableAlias;
+        $criteria = $this->getDbCriteria();
+        $criteria->compare("{$alias}.userread", '<>1');
 
         return $this;
     }

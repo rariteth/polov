@@ -70,5 +70,9 @@ class OboimaClient extends SoapClient
       return $response->return ?? null;
   }
 
-  //public function
+  public function markMessageToCustomerAsReaded($messageGuid)
+  {
+      // $response = callSOAPFunction('MarkMessageToCustomerAsReaded', array('message_guid'=>$guid, 'datetime'=>date('c')));
+      return (bool) $this->soapClient->markMessageToCustomerAsReaded(['message_guid' => $messageGuid, 'datetime' => date('c')]);
+  }
 }

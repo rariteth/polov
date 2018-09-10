@@ -187,17 +187,22 @@ class UserProfileController extends FController
         $invoice = $this->findInvoiceForOrder($order, true);
 
         $form = $this->getChatMessageForm($order);
+        $form->ajaxValidation();
+
         if ($form->submitted())
         {
             if ($form->process())
             {
                 /** @var ChatMessageForm $model */
-                $model = $form->model;
-                $text = $model->text;
-                $file = $model->file;
-                $predef = $model->predef;
+                $model = $form->model;;
+                if ($message = $model->createMessage())
+                {
+                    // TODO: здесь нужно прокинуть в 1с или сразу отправить в крон, чтобы прокинуло в 1с
+                    // html/components/com_ishop/views/profile/view.ajax.php:114
 
-                $form->successMessage = 'Ура!';
+                    if (!$message->save())
+                        $model->addErrors($message->getErrors());
+                }
             }
         }
 
@@ -242,10 +247,13 @@ class UserProfileController extends FController
      */
     protected function getChatMessageForm($order)
     {
-        $form = new FForm('ChatMessageForm', new ChatMessageForm());
+        $model = new ChatMessageForm();
+        $model->order = $order;
+
+        $form = new FForm('ChatMessageForm', $model);
         $form->ajaxSubmit = false;
         $form->validateOnChange = true;
-        $form->validateOnSubmit = false;
+        $form->validateOnSubmit = true;
         $form->autocomplete = false;
         $form->action = $this->createUrl('userProfile/historyOne', ['id' => $order->id]);
         $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';// Потому что файл

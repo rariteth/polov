@@ -124,7 +124,9 @@ $yesterday = date('Ymd', strtotime('yesterday'));
 
         <?php echo $chatMessagesForm->renderBegin() ?>
 
-          <?php echo $chatMessagesForm->renderErrors() ?>
+          <div class="form-errors form-field form-field_hint form-field_hint-padding">
+            <?php echo $chatMessagesForm->renderErrors() ?>
+          </div>
 
           <?php echo $chatMessagesForm->renderElement('text') ?>
           <?php echo $chatMessagesForm->renderElement('predef') ?>

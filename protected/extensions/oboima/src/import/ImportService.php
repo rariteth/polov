@@ -32,6 +32,7 @@ use argilla\import\image\handler\ImageHandlerConfig;
 use argilla\import\image\handler\ProductImageHandler;
 use argilla\import\parameter\handler\ParameterHandler;
 use argilla\import\parameter\JsonFileIterator;
+use argilla\import\PrepareImport;
 use argilla\import\product\handler\ProductHandler;
 use argilla\import\product\handler\StructureHandler;
 use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
@@ -45,7 +46,7 @@ class ImportService
 
   public $productParameterJsonPath = '/f/exchange_1c/catalog/product';
 
-  public $productImageSourcePath = '/f/exchange_1c/catalog/product/';
+  public $productImageSourcePath = '/f/exchange_1c/catalog/product';
 
   public $productImageTargetPath = '/f/product';
 
@@ -57,10 +58,32 @@ class ImportService
 
   public $collectionImageTargetPath = '/f/collection';
 
+  private $prepare;
+
+  public function __construct()
+  {
+    $this->prepare = new PrepareImport();
+  }
+
+  public function prepareImport()
+  {
+    $ditList = [
+      dirname($this->productCsvFilePath),
+      dirname($this->productImageCsvFilePath),
+      $this->productParameterJsonPath,
+      $this->productImageSourcePath,
+      $this->productImageTargetPath,
+      dirname($this->collectionCsvFilePath),
+      dirname($this->collectionImageCsvFilePath),
+      $this->collectionImageSourcePath,
+      $this->collectionImageTargetPath,
+    ];
+
+    $this->prepare->checkDirList($ditList);
+  }
+
   /**
-   * @throws \argilla\core\csv\OpenFileException
    * @throws \CException
-   * @throws \ReflectionException
    */
   public function importProduct()
   {

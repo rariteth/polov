@@ -55,6 +55,8 @@ class ImportServiceTest extends \PHPUnit\Framework\TestCase
 
     mkdir($this->tempDir, 0777);
     chmod($this->tempDir, 0777);
+
+    $this->importService->prepareImport();
   }
 
   /**

@@ -35,6 +35,8 @@ class ImportController extends BController
     $this->module->controllerMap['import'] = 'oboima\\import\ImportController';
 
     $this->importService = new ImportService();
+    $this->importService->prepareImport();
+
     parent::init();
   }
 

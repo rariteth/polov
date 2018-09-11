@@ -186,6 +186,26 @@ class UserProfileController extends FController
         $order = $this->findOrderForExchange1c($id);
         $invoice = $this->findInvoiceForOrder($order, true);
 
+        $form = $this->getChatMessageForm($order);
+        $form->ajaxValidation();
+
+        if ($form->submitted())
+        {
+            if ($form->process())
+            {
+                /** @var ChatMessageForm $model */
+                $model = $form->model;;
+                if ($message = $model->createMessage())
+                {
+                    // TODO: здесь нужно прокинуть в 1с или сразу отправить в крон, чтобы прокинуло в 1с
+                    // html/components/com_ishop/views/profile/view.ajax.php:114
+
+                    if (!$message->save())
+                        $model->addErrors($message->getErrors());
+                }
+            }
+        }
+
         $orderNumber = $order->number ?? $order->getId();
 
         $this->breadcrumbs = array(
@@ -211,7 +231,7 @@ class UserProfileController extends FController
             'invoice' => ($invoice instanceof \Exception ? null : $invoice),
             'count' => $count,
             'chatMessages' => $chatMessages,
-            'chatMessagesForm' => $this->getChatMessageForm($order),
+            'chatMessagesForm' => $form,
             'predefinedMessagesList' => ChatMessage::getPredefinedMessagesList(),
             'receiversList' => ChatMessage::getReceiversList(),
             'mainManager' => $order->manager,
@@ -221,44 +241,22 @@ class UserProfileController extends FController
         $this->render('history_one', $data);
     }
 
-    public function actionHistorySendMessage($id)
-    {
-        $order = $this->findOrderForExchange1c($id);
-        $user = Yii::app()->user;
-
-        $form = $this->getChatMessageForm($order);
-
-        if ($form->process())
-        {
-            /** @var ChatMessageForm $model */
-            $model = $form->model;
-            $text = $model->text;
-            $file = CUploadedFile::getInstanceByName('file');
-            $predef = $model->predef;
-
-        }
-
-        throw new CHttpException(404, 'Не готово');
-    }
-
     /**
      * @param \argilla\order\domains\Order $order
      * @return FForm
      */
     protected function getChatMessageForm($order)
     {
-        $form = new FForm('ChatMessageForm', new ChatMessageForm());
+        $model = new ChatMessageForm();
+        $model->order = $order;
+
+        $form = new FForm('ChatMessageForm', $model);
         $form->ajaxSubmit = false;
         $form->validateOnChange = true;
-        $form->validateOnSubmit = false;
+        $form->validateOnSubmit = true;
         $form->autocomplete = false;
-        $form->action = $this->createUrl('userProfile/historySendMessage', ['id' => $order->id]);
-        $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';
-
-        if ($order->manager)
-        {
-
-        }
+        $form->action = $this->createUrl('userProfile/historyOne', ['id' => $order->id]);
+        $form->activeForm['htmlOptions']['enctype'] = 'multipart/form-data';// Потому что файл
 
         $form['predef']->items = ChatMessage::getPredefinedMessagesList();
 

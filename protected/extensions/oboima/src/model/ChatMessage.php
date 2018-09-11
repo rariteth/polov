@@ -136,10 +136,30 @@ class ChatMessage extends \FActiveRecord
     /**
      * @return self
      */
+    public static function newFromUser()
+    {
+        $model = new static(static::SCENARIO_FROM_USER);
+
+        return $model;
+    }
+
+    /**
+     * @return self
+     */
     public static function modelFrom1c()
     {
         $model = static::model();
         $model->scenario = static::SCENARIO_FROM_1C;
+
+        return $model;
+    }
+
+    /**
+     * @return self
+     */
+    public static function newFrom1c()
+    {
+        $model = new static(static::SCENARIO_FROM_1C);
 
         return $model;
     }
@@ -185,12 +205,25 @@ class ChatMessage extends \FActiveRecord
         {
             case self::SCENARIO_FROM_USER:
                 return [
-                    [['date', 'order_guid', 'customer_guid', 'detail', 'status', 'type', 'predeffined_message'], 'safe'],
+                    ['guid', 'default', 'value' => uniqid('msg', true)],
+                    ['guid', 'required'],
+
+                    ['userread', 'default', 'value' => 1],
+                    ['in1c', 'default', 'value' => 0],
+                    ['type', 'default', 'value' => 0],
+                    ['date', 'default', 'value' => date('Y-m-d H:i:s')],
+
+                    [['order_guid', 'customer_guid', 'detail', 'status','predeffined_message'], 'safe'],
                 ];
 
             case self::SCENARIO_FROM_1C:
             case self::SCENARIO_BACKEND_FORM:
                 return [
+                    ['guid', 'required'],
+                    ['order_guid', 'required'],
+                    ['userread', 'default', 'value' => 0],
+                    ['in1c', 'default', 'value' => 1],
+                    ['type', 'default', 'value' => 1],
                     [$this->attributeNames(), 'safe'],
                 ];
         }

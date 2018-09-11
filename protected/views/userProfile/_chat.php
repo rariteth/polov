@@ -124,6 +124,10 @@ $yesterday = date('Ymd', strtotime('yesterday'));
 
         <?php echo $chatMessagesForm->renderBegin() ?>
 
+          <div class="form-errors form-field form-field_hint form-field_hint-padding">
+            <?php echo $chatMessagesForm->renderErrors() ?>
+          </div>
+
           <?php echo $chatMessagesForm->renderElement('text') ?>
           <?php echo $chatMessagesForm->renderElement('predef') ?>
           <?php /*if (!empty($predefinedMessagesList)) {?>
@@ -137,7 +141,6 @@ $yesterday = date('Ymd', strtotime('yesterday'));
               <span class="chat--hint"></span>
             </div>
           <?php }*/ ?>
-          <input type="file" name="test" />
 
           <div class="form-field form-field_hint form-field_hint-padding">
             <div>Сообщение менеджеру(ам) по заказу</div>

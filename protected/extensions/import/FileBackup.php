@@ -46,18 +46,6 @@ class FileBackup
     array_map( "unlink", $fileList);
   }
 
-/*  public function backupFiles($dir, $mask)
-  {
-    //for()
-  }
-
-  public function backupFile($filePath)
-  {
-    \ImportHelper::backupFile($filePath, $this->backupPath);
-  }
-*/
-
-
   public function createBackupFilePath($fileName)
   {
     if( $this->subFolderTemplate )

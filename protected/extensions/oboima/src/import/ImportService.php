@@ -117,7 +117,8 @@ class ImportService
 
       $this->reindexFilter();
 
-      $this->setTextStatus('Импорт завершен');
+      $this->process->finish('Импорт завершен');
+      $this->logger->log('Импорт завершен');
     }
     catch(\Exception $exception)
     {
@@ -146,16 +147,15 @@ class ImportService
 
       $command = new \oboima\command\CollectionCommand();
 
-      $this->process->setTextStatus('Обновление сататуса наличия');
+      $this->setTextStatus('Обновление сататуса наличия');
       $command->updateProductDump();
 
-      $this->process->setTextStatus('Обновление опции скрытия цен');
+      $this->setTextStatus('Обновление опции скрытия цен');
       $command->updateProductHidePrice();
 
-      $this->process->setTextStatus('Обновление опции видимости');
+      $this->setTextStatus('Обновление опции видимости');
       $command->refreshAssignmentVisible();
 
-      $this->process->setTextStatus('Переиндексация фильтра');
       $this->reindexFilter();
 
       $this->process->finish('Импорт завершен');

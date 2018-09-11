@@ -18,6 +18,8 @@ use argilla\core\image\imageMaker\command\Copy;
 use argilla\core\image\imageMaker\command\Fit;
 use argilla\core\image\imageMaker\command\Resize;
 use argilla\core\image\imageMaker\ImageManagerFactory;
+use argilla\core\logger\DummyLogger;
+use argilla\core\logger\ILogger;
 use argilla\core\logger\Logger;
 use argilla\core\process\Process;
 use argilla\core\reader\Bundle;
@@ -61,9 +63,20 @@ class ImportService
 
   private $prepare;
 
+  /**
+   * @var ILogger
+   */
+  private $logger;
+
+  /**
+   * @var Process
+   */
+  private $process;
+
   public function __construct()
   {
     $this->prepare = new PrepareImport();
+    $this->logger = new DummyLogger();
   }
 
   public function prepareImport()
@@ -88,55 +101,27 @@ class ImportService
    */
   public function importProduct()
   {
-    $logger = new Logger('import_product.log');
-    $logger->setDir('import');
-    $logger->log('Импорт начат');
-    $logger->flush();
+    $this->logger = new Logger('import_product.log');
+    $this->logger->setDir('import');
 
     try
     {
-      $process = Process::getInstance('ImportProduct');
+      $this->process = Process::getInstance('ImportProduct');
+      $this->setTextStatus('Импорт начат');
 
-      try
-      {
-        $process->start('Импорт данных');
-        $this->importProductFromFile($this->createAbsolutePath($this->productCsvFilePath));
-      }
-      catch(OpenFileException $exception)
-      {
-        $logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
-      }
+      $this->importProductData();
 
-      $jsonFileList = ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
-      foreach($jsonFileList as $file)
-      {
-        $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
-        $this->importParameterWithAssociationFromFile($file);
-      }
-      if( empty($jsonFileList) )
-      {
-        $logger->warning('Отстутствуют данные о параметрах и привязках');
-      }
+      $this->importParameterWithAssociation();
 
-      try
-      {
-        $process->setTextStatus('Импорт изображений');
-        $this->importProductImageFromFile($this->createAbsolutePath($this->productImageCsvFilePath), $this->createProductImageHandlerConfig());
-      }
-      catch(OpenFileException $exception)
-      {
-        $logger->warning('Отстутствуют данные о изображениях товаров, файл '.$exception->getFilePath());
-      }
+      $this->importProductImage();
 
-      $process->setTextStatus('Переиндексация фильтра');
       $this->reindexFilter();
 
-      $process->finish('Импорт завершен');
-      $logger->log('Импорт завершен');
+      $this->setTextStatus('Импорт завершен');
     }
     catch(\Exception $exception)
     {
-      $logger->error($exception->getMessage());
+      $this->logger->error($exception->getMessage());
       throw $exception;
     }
   }
@@ -146,54 +131,39 @@ class ImportService
    */
   public function importCollection()
   {
-    $logger = new Logger('import_collection.log');
-    $logger->setDir('import');
-    $logger->log('Импорт начат');
+    $this->logger = new Logger('import_collection.log');
+    $this->logger->setDir('import');
+    $this->logger->log('Импорт начат');
 
     try
     {
-      $process = Process::getInstance('ImportCollection');
+      $this->process = Process::getInstance('ImportCollection');
+      $this->process->start('Начат');
 
-      try
-      {
-        $process->start('Импорт данных');
-        $this->importCollectionFromFile($this->createAbsolutePath($this->collectionCsvFilePath));
-      }
-      catch(OpenFileException $exception)
-      {
-        $logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
-      }
+      $this->importCollectionData();
 
-      try
-      {
-        $process->setTextStatus('Импорт изображений');
-        $this->importCollectionImageFromFile($this->createAbsolutePath($this->collectionImageCsvFilePath), $this->createCollectionImageHandlerConfig());
-      }
-      catch(OpenFileException $exception)
-      {
-        $logger->warning('Отстутствуют данные о изображения коллекций, файл '.$exception->getFilePath());
-      }
+      $this->importCollectionImage();
 
       $command = new \oboima\command\CollectionCommand();
 
-      $process->setTextStatus('Обновление сататуса наличия');
+      $this->process->setTextStatus('Обновление сататуса наличия');
       $command->updateProductDump();
 
-      $process->setTextStatus('Обновление опции скрытия цен');
+      $this->process->setTextStatus('Обновление опции скрытия цен');
       $command->updateProductHidePrice();
 
-      $process->setTextStatus('Обновление опции видимости');
+      $this->process->setTextStatus('Обновление опции видимости');
       $command->refreshAssignmentVisible();
 
-      $process->setTextStatus('Переиндексация фильтра');
+      $this->process->setTextStatus('Переиндексация фильтра');
       $this->reindexFilter();
 
-      $process->finish('Импорт завершен');
-      $logger->log('Импорт завершен');
+      $this->process->finish('Импорт завершен');
+      $this->logger->log('Импорт завершен');
     }
     catch(\Exception $exception)
     {
-      $logger->error($exception->getMessage());
+      $this->logger->error($exception->getMessage());
       throw $exception;
     }
   }
@@ -203,20 +173,31 @@ class ImportService
    */
   private function reindexFilter()
   {
+    $this->process->setTextStatus('Переиндексация фильтра');
+    $this->logger->log('Переиндексация фильтра');
+
     $indexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
     $indexer->reindexFilter();
   }
 
-  /**
-   * @param $file
-   *
-   * @throws \argilla\core\csv\OpenFileException
-   */
-  private function importProductFromFile($file)
+  private function importProductData()
   {
+    $this->setTextStatus('Импорт данных');
+    $file = $this->createAbsolutePath($this->productCsvFilePath);
+
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    $iterator = new CsvStreamIterator($csvConfig);
+
+    try
+    {
+      $iterator = new CsvStreamIterator($csvConfig);
+    }
+    catch(OpenFileException $exception)
+    {
+      $this->logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
+      return;
+    }
+
     $reader = new ReaderWithBuffer(1000);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -227,17 +208,48 @@ class ImportService
     $reader->run();
   }
 
-  /**
-   * @param $file
-   * @param ImageHandlerConfig $imageHandlerConfig
-   *
-   * @throws \argilla\core\csv\OpenFileException
-   */
-  private function importProductImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
+  private function importParameterWithAssociation()
   {
+    $this->setTextStatus('Импорт параметров и привязок');
+
+    $jsonFileList = ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
+    if( empty($jsonFileList) )
+    {
+      $this->logger->warning('Отстутствуют данные о параметрах и привязках');
+    }
+    else
+    {
+      $this->process->setTextStatus('Импорт параметов и привязок');
+      foreach($jsonFileList as $file)
+      {
+        $this->importParameterWithAssociationFromFile($file);
+      }
+    }
+  }
+
+  /**
+   * @throws \CException
+   */
+  private function importProductImage()
+  {
+    $this->setTextStatus('Импорт изображений');
+
+    $file = $this->createAbsolutePath($this->productImageCsvFilePath);
+    $imageHandlerConfig = $this->createProductImageHandlerConfig();
+
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    $iterator = new CsvStreamIterator($csvConfig);
+
+    try
+    {
+      $iterator = new CsvStreamIterator($csvConfig);
+    }
+    catch(OpenFileException $exception)
+    {
+      $this->logger->warning('Отстутствуют данные о изображениях товаров, файл '.$exception->getFilePath());
+      return;
+    }
+
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -252,7 +264,6 @@ class ImportService
 
   /**
    * @return ImageHandlerConfig
-   * @throws \CException
    * @throws \CException
    */
   private function createProductImageHandlerConfig()
@@ -279,7 +290,6 @@ class ImportService
     $resizeTemplate->setWidth(505);
     $resizeTemplate->setHeight(600);
     $config->addTemplateCommand($resizeTemplate);
-
     $logger = new Logger('import_product_image.log');
     $logger->setDir('import');
     $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
@@ -304,16 +314,23 @@ class ImportService
     $reader->run();
   }
 
-  /**
-   * @param $file
-   *
-   * @throws \argilla\core\csv\OpenFileException
-   */
-  private function importCollectionFromFile($file)
+  private function importCollectionData()
   {
+    $this->setTextStatus('Импорт данных');
+    $file = $this->createAbsolutePath($this->collectionCsvFilePath);
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    $iterator = new CsvStreamIterator($csvConfig);
+
+    try
+    {
+      $iterator = new CsvStreamIterator($csvConfig);
+    }
+    catch(OpenFileException $exception)
+    {
+      $this->logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
+      return;
+    }
+
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -324,16 +341,27 @@ class ImportService
   }
 
   /**
-   * @param $file
-   * @param $imageHandlerConfig
-   *
-   * @throws \argilla\core\csv\OpenFileException
+   * @throws \CException
    */
-  private function importCollectionImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
+  private function importCollectionImage()
   {
+    $this->setTextStatus('Импорт изображений');
+    $file = $this->createAbsolutePath($this->collectionImageCsvFilePath);
+    $imageHandlerConfig = $this->createCollectionImageHandlerConfig();
+
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    $iterator = new CsvStreamIterator($csvConfig);
+
+    try
+    {
+      $iterator = new CsvStreamIterator($csvConfig);
+    }
+    catch(OpenFileException $exception)
+    {
+      $this->logger->warning('Отстутствуют данные о изображения коллекций, файл '.$exception->getFilePath());
+      return;
+    }
+
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -344,6 +372,13 @@ class ImportService
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader, new DependedCommandManager());
     $reader->run();
+  }
+
+  protected function setTextStatus($textStatus)
+  {
+    $this->process->setTextStatus($textStatus);
+    $this->logger->log($textStatus);
+    $this->logger->flush();
   }
 
   /**

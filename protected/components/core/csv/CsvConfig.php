@@ -100,7 +100,6 @@ class CsvConfig
       $amountLines = null;
     }
 
-
     return $amountLines;
   }
 

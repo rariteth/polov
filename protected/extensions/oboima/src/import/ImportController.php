@@ -36,6 +36,7 @@ class ImportController extends BController
 
     $this->importService = new ImportService();
     $this->importService->prepareImport();
+    $this->importService->removeFilesAfterImport = true;
 
     parent::init();
   }

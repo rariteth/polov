@@ -7,7 +7,7 @@
  *
  *  Пример использования:
  *  $process = Process::getInstance('ImportCollection');
- *  $process->start('Ипортируются данные коллекуии');
+ *  $process->start('Импортируются данные коллекции');
  *  sleep(30);
  *  $process->finish('Импорт завершен');
  */

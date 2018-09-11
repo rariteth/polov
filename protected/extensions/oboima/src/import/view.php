@@ -37,7 +37,7 @@
     </td>
   </tr>
   <tr>
-    <td><b>Импорт данных кллекций:</b></td>
+    <td><b>Импорт данных коллекций:</b></td>
     <td>
       <div class="button-import-collection">
         <div class="button-import-collection">

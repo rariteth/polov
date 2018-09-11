@@ -30,4 +30,9 @@ class PrepareImport
       $this->checkDir($path, $relativePath);
     }
   }
+
+  public function backup($dir, $mask)
+  {
+
+  }
 }

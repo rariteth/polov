@@ -7,7 +7,24 @@
  */
 namespace argilla\core\csv;
 
+use Throwable;
+
 class OpenFileException extends \Exception
 {
+  protected $filePath;
 
+  public function __construct(string $message = "", int $code = 0, Throwable $previous = null)
+  {
+    parent::__construct($message, $code, $previous);
+  }
+
+  public function setFileName($filePath)
+  {
+    $this->filePath = $filePath;
+  }
+
+  public function getFilePath()
+  {
+    return $this->filePath;
+  }
 }

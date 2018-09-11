@@ -13,6 +13,7 @@ use argilla\core\command\DependedCommandManager;
 use argilla\core\command\ICommandManager;
 use argilla\core\csv\CsvConfig;
 use argilla\core\csv\CsvStreamIterator;
+use argilla\core\csv\OpenFileException;
 use argilla\core\image\imageMaker\command\Copy;
 use argilla\core\image\imageMaker\command\Fit;
 use argilla\core\image\imageMaker\command\Resize;
@@ -96,8 +97,15 @@ class ImportService
     {
       $process = Process::getInstance('ImportProduct');
 
-      $process->start('Импорт данных');
-      $this->importProductFromFile($this->createAbsolutePath($this->productCsvFilePath));
+      try
+      {
+        $process->start('Импорт данных');
+        $this->importProductFromFile($this->createAbsolutePath($this->productCsvFilePath));
+      }
+      catch(OpenFileException $exception)
+      {
+        $logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
+      }
 
       $jsonFileList = ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
       foreach($jsonFileList as $file)
@@ -105,9 +113,20 @@ class ImportService
         $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
         $this->importParameterWithAssociationFromFile($file);
       }
+      if( empty($jsonFileList) )
+      {
+        $logger->warning('Отстутствуют данные о параметрах и привязках');
+      }
 
-      $process->setTextStatus('Импорт изображений');
-      $this->importProductImageFromFile($this->createAbsolutePath($this->productImageCsvFilePath), $this->createProductImageHandlerConfig());
+      try
+      {
+        $process->setTextStatus('Импорт изображений');
+        $this->importProductImageFromFile($this->createAbsolutePath($this->productImageCsvFilePath), $this->createProductImageHandlerConfig());
+      }
+      catch(OpenFileException $exception)
+      {
+        $logger->warning('Отстутствуют данные о изображениях товаров, файл '.$exception->getFilePath());
+      }
 
       $process->setTextStatus('Переиндексация фильтра');
       $this->reindexFilter();
@@ -134,11 +153,26 @@ class ImportService
     try
     {
       $process = Process::getInstance('ImportCollection');
-      $process->start('Импорт данных');
-      $this->importCollectionFromFile($this->createAbsolutePath($this->collectionCsvFilePath));
 
-      $process->setTextStatus('Импорт изображений');
-      $this->importCollectionImageFromFile($this->createAbsolutePath($this->collectionImageCsvFilePath), $this->createCollectionImageHandlerConfig());
+      try
+      {
+        $process->start('Импорт данных');
+        $this->importCollectionFromFile($this->createAbsolutePath($this->collectionCsvFilePath));
+      }
+      catch(OpenFileException $exception)
+      {
+        $logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
+      }
+
+      try
+      {
+        $process->setTextStatus('Импорт изображений');
+        $this->importCollectionImageFromFile($this->createAbsolutePath($this->collectionImageCsvFilePath), $this->createCollectionImageHandlerConfig());
+      }
+      catch(OpenFileException $exception)
+      {
+        $logger->warning('Отстутствуют данные о изображения коллекций, файл '.$exception->getFilePath());
+      }
 
       $command = new \oboima\command\CollectionCommand();
 

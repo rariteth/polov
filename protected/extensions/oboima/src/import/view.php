@@ -12,7 +12,7 @@
 
 <table class="table table-striped">
   <tr>
-    <td width="200dp"><b>Импорт данных продуктов:</b></td>
+    <td width="200dp"><b>Импорт данных товаров:</b></td>
     <td>
       <div class="button-import-product">
         <?php
@@ -68,6 +68,7 @@
   <div class="button-block">
   </div>
 
+<?php /*
 <h4>Отчет</h4>
 <table class="table">
   <thead>
@@ -99,6 +100,7 @@
   </tr>
   </tbody>
 </table>
+ */?>
 
 
 

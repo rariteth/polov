@@ -14,7 +14,7 @@ class Bundle implements IProperty
 {
   use PropertyTrait;
 
-  private $items;
+  private $items = [];
 
   /**
    * @param mixed $item

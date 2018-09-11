@@ -54,7 +54,7 @@ class CollectionHandler implements IHandler
   {
     foreach($bundle->getItems() as $item)
     {
-      $syncId = $this->validator->clear($item[0]);
+      $syncId = $this->validator->prepareCollectionSyncId($item[0]);
       if( !isset($this->collections[$syncId]))
         continue;
 
@@ -73,7 +73,7 @@ class CollectionHandler implements IHandler
   private function getCollectionSyncIdList(Bundle $bundle)
   {
     return array_map(function (array $row) {
-      return $this->validator->clear($row[0]);
+      return $this->validator->prepareCollectionSyncId($row[0]);
     }, $bundle->getItems());
   }
 

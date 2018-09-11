@@ -45,4 +45,9 @@ class DataValidator
   {
     return floatval(preg_replace('/[^0-9.]/', '', str_replace(',', '.', $value)));
   }
+
+  public function prepareCollectionSyncId($value)
+  {
+    return mb_strtolower($this->clear($value));
+  }
 }

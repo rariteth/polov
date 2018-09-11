@@ -36,7 +36,7 @@ class CsvStreamIterator implements Iterator, Countable
     $this->config = $config;
 
     if( !($this->handle = @fopen($config->getFilePath(), 'r')) )
-      throw new OpenFileException('Не удальсь открыть файл '.$config->getFileName());
+      throw new OpenFileException('Не удальсь открыть файл '.$config->getFilePath());
 
     $this->rowCount = $config->countLines();
   }

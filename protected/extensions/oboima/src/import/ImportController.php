@@ -64,14 +64,15 @@ class ImportController extends BController
    */
   public function actionStartImportCollection()
   {
-    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+/*    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Импрорт данных коллекий запущен и может продлится несколько минут');
       Utils::finishRequest();
       Utils::longLife(15);
       Utils::useDummyLogger();
 
       $this->importService->importCollection();
-    });
+    });*/
+    $this->importService->importCollection();
 
     $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
   }

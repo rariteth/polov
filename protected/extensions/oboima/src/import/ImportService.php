@@ -24,6 +24,7 @@ use argilla\core\reader\CallableClass;
 use argilla\core\reader\IReader;
 use argilla\core\reader\ReaderWithBuffer;
 use argilla\import\collection\handler\CollectionHandler;
+use argilla\import\collectionImage\handler\CollectionImageHandler;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
 use argilla\import\HeaderFilter;
@@ -38,15 +39,23 @@ use ImportHelper;
 
 class ImportService
 {
-  protected $productCsvFilePath = '/f/exchange_1c/catalog/product/artikul.csv';
+  public $productCsvFilePath = '/f/exchange_1c/catalog/product/artikul.csv';
 
-  protected $productImageCsvFilePath = '/f/exchange_1c/catalog/product/images.csv';
+  public $productImageCsvFilePath = '/f/exchange_1c/catalog/product/images.csv';
 
-  protected $productParameterJsonPath = '/f/exchange_1c/catalog/product';
+  public $productParameterJsonPath = '/f/exchange_1c/catalog/product';
 
-  protected $collectionCsvFilePath = '/f/exchange_1c/catalog/collection/';
+  public $productImageSourcePath = '/f/exchange_1c/catalog/product/';
 
-  protected $collectionImageCsvFilePath = '/f/exchange_1c/catalog/collection/';
+  public $productImageTargetPath = '/f/product';
+
+  public $collectionCsvFilePath = '/f/exchange_1c/catalog/collection/category.csv';
+
+  public $collectionImageCsvFilePath = '/f/exchange_1c/catalog/collection/images.csv';
+
+  public $collectionImageSourcePath = '/f/exchange_1c/catalog/collection';
+
+  public $collectionImageTargetPath = '/f/collection';
 
   /**
    * @throws \argilla\core\csv\OpenFileException
@@ -58,15 +67,16 @@ class ImportService
     $logger = new Logger('import_product.log');
     $logger->setDir('import');
     $logger->log('Импорт начат');
+    $logger->flush();
 
     try
     {
       $process = Process::getInstance('ImportProduct');
 
       $process->start('Импорт данных');
-      $this->importProductFromFile($this->productCsvFilePath);
+      $this->importProductFromFile($this->createAbsolutePath($this->productCsvFilePath));
 
-      $jsonFileList = ImportHelper::getFiles($this->productParameterJsonPath, ['json']);
+      $jsonFileList = ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
       foreach($jsonFileList as $file)
       {
         $process->setTextStatus('Импорт параметов и привязок из файла '.$file);
@@ -74,7 +84,10 @@ class ImportService
       }
 
       $process->setTextStatus('Импорт изображений');
-      $this->importProductImageFromFile($this->productImageCsvFilePath, $this->createProductImageHandlerConfig());
+      $this->importProductImageFromFile($this->createAbsolutePath($this->productImageCsvFilePath), $this->createProductImageHandlerConfig());
+
+      $process->setTextStatus('Переиндексация фильтра');
+      $this->reindexFilter();
 
       $process->finish('Импорт завершен');
       $logger->log('Импорт завершен');
@@ -82,6 +95,7 @@ class ImportService
     catch(\Exception $exception)
     {
       $logger->error($exception->getMessage());
+      throw $exception;
     }
   }
 
@@ -98,10 +112,24 @@ class ImportService
     {
       $process = Process::getInstance('ImportCollection');
       $process->start('Импорт данных');
-      $this->importCollectionFromFile($this->collectionCsvFilePath);
+      $this->importCollectionFromFile($this->createAbsolutePath($this->collectionCsvFilePath));
 
       $process->setTextStatus('Импорт изображений');
-      $this->importCollectionImageFromFile($this->collectionImageCsvFilePath, $this->createCollectionImageHandlerConfig());
+      $this->importCollectionImageFromFile($this->createAbsolutePath($this->collectionImageCsvFilePath), $this->createCollectionImageHandlerConfig());
+
+      $command = new \oboima\command\CollectionCommand();
+
+      $process->setTextStatus('Обновление сататуса наличия');
+      $command->updateProductDump();
+
+      $process->setTextStatus('Обновление опции скрытия цен');
+      $command->updateProductHidePrice();
+
+      $process->setTextStatus('Обновление опции видимости');
+      $command->refreshAssignmentVisible();
+
+      $process->setTextStatus('Переиндексация фильтра');
+      $this->reindexFilter();
 
       $process->finish('Импорт завершен');
       $logger->log('Импорт завершен');
@@ -109,7 +137,17 @@ class ImportService
     catch(\Exception $exception)
     {
       $logger->error($exception->getMessage());
+      throw $exception;
     }
+  }
+
+  /**
+   * @throws \Exception
+   */
+  private function reindexFilter()
+  {
+    $indexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
+    $indexer->reindexFilter();
   }
 
   /**
@@ -120,7 +158,7 @@ class ImportService
   private function importProductFromFile($file)
   {
     $csvConfig = $this->createCsvConfig();
-    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $csvConfig->setFilePath($file);
     $iterator = new CsvStreamIterator($csvConfig);
     $reader = new ReaderWithBuffer(1000);
     $reader->setIterator($iterator);
@@ -141,7 +179,7 @@ class ImportService
   private function importProductImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
   {
     $csvConfig = $this->createCsvConfig();
-    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $csvConfig->setFilePath($file);
     $iterator = new CsvStreamIterator($csvConfig);
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
@@ -163,8 +201,8 @@ class ImportService
   private function createProductImageHandlerConfig()
   {
     $config = new ImageHandlerConfig();
-    $config->setSrcImagePath(__DIR__.'/../../../../f/src/images');
-    $config->setOutImagePath(__DIR__.'/../../../../f/product');
+    $config->setSrcImagePath($this->createAbsolutePath($this->productImageSourcePath));
+    $config->setOutImagePath($this->createAbsolutePath($this->productImageTargetPath));
 
     $imageManager = ImageManagerFactory::createImageManager();
 
@@ -198,13 +236,11 @@ class ImportService
    */
   private function importParameterWithAssociationFromFile($file)
   {
-
     $jsonIterator = new JsonFileIterator();
     $reader = new ReaderWithBuffer(200);
-    $reader->setIterator($jsonIterator->createIterator(\GlobalConfig::instance()->rootPath.$file));
+    $reader->setIterator($jsonIterator->createIterator($file));
 
     $dataManager = new DataManager();
-    $dataManager->addFilter(new HeaderFilter());
     $dataManager->addHandler(new ParameterHandler());
     $dataManager->addHandler(new TwoWayAssociationHandler());
     $this->bind($dataManager, $reader, new CommandManager());
@@ -219,7 +255,7 @@ class ImportService
   private function importCollectionFromFile($file)
   {
     $csvConfig = $this->createCsvConfig();
-    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $csvConfig->setFilePath($file);
     $iterator = new CsvStreamIterator($csvConfig);
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
@@ -239,14 +275,14 @@ class ImportService
   private function importCollectionImageFromFile($file, ImageHandlerConfig $imageHandlerConfig)
   {
     $csvConfig = $this->createCsvConfig();
-    $csvConfig->setFilePath(\GlobalConfig::instance()->rootPath.$file);
+    $csvConfig->setFilePath($file);
     $iterator = new CsvStreamIterator($csvConfig);
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
 
-    $handler = new ProductImageHandler();
+    $handler = new CollectionImageHandler();
     $handler->setImageHandlerConfig($imageHandlerConfig);
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader, new DependedCommandManager());
@@ -260,8 +296,8 @@ class ImportService
   protected function createCollectionImageHandlerConfig()
   {
     $config = new ImageHandlerConfig();
-    $config->setSrcImagePath(__DIR__.'/../../../../f/src/collection/images');
-    $config->setOutImagePath(__DIR__.'/../../../../f/collection');
+    $config->setSrcImagePath($this->createAbsolutePath($this->collectionImageSourcePath));
+    $config->setOutImagePath($this->createAbsolutePath($this->collectionImageTargetPath));
 
     $imageManager = ImageManagerFactory::createImageManager();
 
@@ -314,5 +350,10 @@ class ImportService
     );
 
     $reader->setOnReadCallback($readerCallable);
+  }
+
+  protected function createAbsolutePath($path)
+  {
+    return \GlobalConfig::instance()->rootPath.DIRECTORY_SEPARATOR.trim($path, '\/');
   }
 }

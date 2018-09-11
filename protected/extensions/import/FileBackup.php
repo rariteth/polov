@@ -1,0 +1,92 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\import;
+
+use ZipArchive;
+
+class FileBackup
+{
+  private $backupPath;
+
+  private $subFolderTemplate;
+
+  public function setBackupPath($backupPath)
+  {
+    $this->backupPath = $backupPath;
+  }
+
+  public function setSubFolderTemplate($subFolderTemplate = 'Y-m')
+  {
+    $this->subFolderTemplate = $subFolderTemplate;
+  }
+
+  public function backupFileListToZip($backupFilePath, $files)
+  {
+    $zip = new ZipArchive;
+    if( $zip->open($backupFilePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true )
+    {
+      throw new \RuntimeException("Невозможно открыть $backupFilePath");
+    }
+
+    foreach($files as $file)
+    {
+      $zip->addFile($file, basename($file));
+    }
+
+    $zip->close();
+  }
+
+  public function removeFileList(array $fileList)
+  {
+    array_map( "unlink", $fileList);
+  }
+
+/*  public function backupFiles($dir, $mask)
+  {
+    //for()
+  }
+
+  public function backupFile($filePath)
+  {
+    \ImportHelper::backupFile($filePath, $this->backupPath);
+  }
+*/
+
+
+  public function createBackupFilePath($fileName)
+  {
+    if( $this->subFolderTemplate )
+      return \ImportHelper::createPath($this->createSubFolder(), $this->generateBackupName($fileName, '_d_H:i:s'));
+
+    return \ImportHelper::createPath($this->backupPath, $this->generateBackupName($fileName));
+  }
+
+
+  private function createSubFolder()
+  {
+    /*    if( !file_exists($this->backupPath) )
+          \CFileHelper::createDirectory($this->backupPath);*/
+
+    $backupPath = \ImportHelper::createPath($this->backupPath, date($this->subFolderTemplate));
+
+    if( !file_exists($backupPath) )
+      \CFileHelper::createDirectory($backupPath);
+
+    return $backupPath;
+  }
+
+  private function generateBackupName($fileName, $suffixTemplate = '_Y-m-d_His', $prefixTemplate = '')
+  {
+    $fileName = basename($fileName);
+    $fileNameArray = explode('.', $fileName);
+
+    $fileName = date($prefixTemplate).$fileNameArray[0].date($suffixTemplate).'.'.$fileNameArray[1];
+
+    return $fileName;
+  }
+}

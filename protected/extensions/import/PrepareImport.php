@@ -7,7 +7,9 @@
  */
 namespace argilla\import;
 
-use Yii, ImportHelper;
+use Yii;
+use ZipArchive;
+
 Yii::import('share.helpers.ImportHelper');
 
 class PrepareImport
@@ -15,7 +17,7 @@ class PrepareImport
   public function checkDir($path, $relativePath = true)
   {
     if( $relativePath )
-      $path = ImportHelper::createAbsolutePath($path);
+      $path = \ImportHelper::createAbsolutePath($path);
 
     if( !file_exists($path) )
     {
@@ -29,10 +31,5 @@ class PrepareImport
     {
       $this->checkDir($path, $relativePath);
     }
-  }
-
-  public function backup($dir, $mask)
-  {
-
   }
 }

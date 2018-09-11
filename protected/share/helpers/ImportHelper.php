@@ -56,13 +56,19 @@ class ImportHelper
     return $files;
   }
 
+  /**
+   * @param $form
+   * @param $to
+   *
+   * @return null
+   */
   public static function unzip($form, $to)
   {
     $zip = new ZipArchive;
 
     if( !file_exists($form) )
     {
-      throw new CException('Не найден файл '.$form);
+      throw new RuntimeException('Не найден файл '.$form);
     }
 
     if( $zip->open($form) === true )
@@ -76,6 +82,20 @@ class ImportHelper
     }
 
     return null;
+  }
+
+  public static function zip($fileName, $globPattern)
+  {
+    $zip = new ZipArchive;
+    if( $zip->open($fileName, ZipArchive::CREATE) !== true )
+    {
+      throw new RuntimeException("Невозможно открыть $fileName");
+    }
+
+    $result = $zip->addGlob($globPattern);
+    $zip->close();
+
+    return $result;
   }
 
   /**
@@ -184,7 +204,7 @@ class ImportHelper
       {
         $array[$key] = self::lettersToNumber($columnIndex);
       }
-      else if(is_array($columnIndex))
+      else if( is_array($columnIndex) )
       {
         $columnIndex[0] = self::lettersToNumber(Arr::get($columnIndex, 0));
         $array[$key] = $columnIndex;
@@ -196,7 +216,7 @@ class ImportHelper
     return $array;
   }
 
-  public static function createPath($arg1, $arg2= null, $arg3 = null)
+  public static function createPath($arg1, $arg2 = null, $arg3 = null)
   {
     $args = func_get_args();
     $path = [
@@ -211,7 +231,7 @@ class ImportHelper
     return implode($path, DIRECTORY_SEPARATOR);
   }
 
-  public static function createAbsolutePath($arg1, $arg2= null, $arg3 = null)
+  public static function createAbsolutePath($arg1, $arg2 = null, $arg3 = null)
   {
     $args = array_merge([GlobalConfig::instance()->rootPath], func_get_args());
 
@@ -245,19 +265,19 @@ class ImportHelper
 
     if( !$warmUpCache )
     {
-      if( $itemUrl = Arr::get(self::getUrls($table, $url), 0 ) )
+      if( $itemUrl = Arr::get(self::getUrls($table, $url), 0) )
         self::$urlCache[$table][$itemUrl] = $itemUrl;
     }
 
     $uniqueUrl = Utils::translite(trim($url));
     $suffix = 1;
-    while( isset(self::$urlCache[$table][$uniqueUrl]) )
+    while(isset(self::$urlCache[$table][$uniqueUrl]))
     {
       $uniqueUrl = $url.'_'.$suffix++;
 
       if( !$warmUpCache )
       {
-        if( $checkUrl = Arr::get(self::getUrls($table, $uniqueUrl), 0 ) )
+        if( $checkUrl = Arr::get(self::getUrls($table, $uniqueUrl), 0) )
           self::$urlCache[$table][$checkUrl] = $checkUrl;
       }
     }
@@ -269,7 +289,7 @@ class ImportHelper
   }
 
   /**
-   * @param $table|null "null" clears all
+   * @param $table |null "null" clears all
    */
   public static function clearUrlCache($table)
   {
@@ -304,12 +324,22 @@ class ImportHelper
     copy($file, $newFile);
   }
 
-  public static function backup($file, $backupPath, $deleteOriginal = true, $subDirTemplate = 'Y-m', $suffixTemplate = '.Y-m-d_\hH\mi\ss')
+  /**
+   * @param $file
+   * @param $backupPath
+   * @param bool $deleteOriginal
+   * @param string $subDirTemplate
+   * @param string $suffixTemplate
+   * @param string $prefix
+   *
+   * @throws RuntimeException
+   */
+  public static function backupFile($file, $backupPath, $deleteOriginal = false, $subDirTemplate = 'Y-m', $suffixTemplate = '.Y-m-d_\hH\mi\ss', $prefix = '')
   {
-    $fileName = basename($file);
+    $fileName = $prefix.basename($file);
     $fileName .= date($suffixTemplate);
 
-    if( !file_exists($backupPath))
+    if( !file_exists($backupPath) )
       CFileHelper::createDirectory($backupPath);
 
     if( $subDirTemplate )
@@ -326,7 +356,7 @@ class ImportHelper
       $result = copy($file, self::createPath($backupPath, $fileName));
 
     if( !$result )
-      throw new ErrorException('Не удалось создать резервную копию файла '.$file);
+      throw new RuntimeException('Не удалось создать резервную копию файла '.$file);
   }
 
   public static function concatFiles($path, $pregExpression = '/^(.*)\.(\d+)$/')

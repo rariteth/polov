@@ -30,6 +30,7 @@ use argilla\import\collection\handler\CollectionHandler;
 use argilla\import\collectionImage\handler\CollectionImageHandler;
 use argilla\import\component\data\DataManager;
 use argilla\import\component\data\IDataManager;
+use argilla\import\FileBackup;
 use argilla\import\HeaderFilter;
 use argilla\import\image\handler\ImageHandlerConfig;
 use argilla\import\image\handler\ProductImageHandler;
@@ -39,7 +40,7 @@ use argilla\import\PrepareImport;
 use argilla\import\product\handler\ProductHandler;
 use argilla\import\product\handler\StructureHandler;
 use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
-use ImportHelper;
+
 
 class ImportService
 {
@@ -61,6 +62,10 @@ class ImportService
 
   public $collectionImageTargetPath = '/f/collection';
 
+  public $backupDir = '/f/exchange_1c/backup';
+
+  public $removeFilesAfterImport = false;
+
   private $prepare;
 
   /**
@@ -73,10 +78,16 @@ class ImportService
    */
   private $process;
 
+  /**
+   * @var FileBackup
+   */
+  private $backup;
+
   public function __construct()
   {
     $this->prepare = new PrepareImport();
     $this->logger = new DummyLogger();
+    $this->backup = new FileBackup();
   }
 
   public function prepareImport()
@@ -91,9 +102,12 @@ class ImportService
       dirname($this->collectionImageCsvFilePath),
       $this->collectionImageSourcePath,
       $this->collectionImageTargetPath,
+      $this->backupDir
     ];
 
     $this->prepare->checkDirList($ditList);
+    $this->backup->setBackupPath($this->createAbsolutePath($this->backupDir));
+    $this->backup->setSubFolderTemplate();
   }
 
   /**
@@ -109,6 +123,13 @@ class ImportService
       $this->process = Process::getInstance('ImportProduct');
       $this->setTextStatus('Импорт начат');
 
+      $filesList = [
+        $this->createAbsolutePath($this->productCsvFilePath),
+        $this->createAbsolutePath($this->productImageCsvFilePath),
+      ];
+      $filesList = array_merge($filesList, glob($this->createAbsolutePath($this->productParameterJsonPath.DIRECTORY_SEPARATOR.'*.json')));
+      $this->backup->backupFileListToZip($this->backup->createBackupFilePath('product.zip'), $filesList);
+
       $this->importProductData();
 
       $this->importParameterWithAssociation();
@@ -116,6 +137,9 @@ class ImportService
       $this->importProductImage();
 
       $this->reindexFilter();
+
+      if( $this->removeFilesAfterImport )
+        $this->backup->removeFileList($filesList);
 
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');
@@ -141,6 +165,12 @@ class ImportService
       $this->process = Process::getInstance('ImportCollection');
       $this->process->start('Начат');
 
+      $filesList = [
+        $this->createAbsolutePath($this->collectionCsvFilePath),
+        $this->createAbsolutePath($this->collectionImageCsvFilePath),
+      ];
+      $this->backup->backupFileListToZip($this->backup->createBackupFilePath('collection.zip'), $filesList);
+
       $this->importCollectionData();
 
       $this->importCollectionImage();
@@ -157,6 +187,9 @@ class ImportService
       $command->refreshAssignmentVisible();
 
       $this->reindexFilter();
+
+      if( $this->removeFilesAfterImport )
+        $this->backup->removeFileList($filesList);
 
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');
@@ -212,7 +245,7 @@ class ImportService
   {
     $this->setTextStatus('Импорт параметров и привязок');
 
-    $jsonFileList = ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
+    $jsonFileList = \ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
     if( empty($jsonFileList) )
     {
       $this->logger->warning('Отстутствуют данные о параметрах и привязках');
@@ -446,6 +479,6 @@ class ImportService
 
   protected function createAbsolutePath($path)
   {
-    return \GlobalConfig::instance()->rootPath.DIRECTORY_SEPARATOR.trim($path, '\/');
+    return \ImportHelper::createAbsolutePath($path);
   }
 }

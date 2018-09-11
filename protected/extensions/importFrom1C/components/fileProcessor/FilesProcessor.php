@@ -102,7 +102,7 @@ class FilesProcessor extends CComponent
       }
 
       if( $this->backupPath )
-        ImportHelper::backup($file, $this->backupPath);
+        ImportHelper::backupFile($file, $this->backupPath, true);
       else
         ImportHelper::delete($file);
     }

@@ -95,7 +95,7 @@ class ImageWriter extends AbstractLogClass
 
   protected function writeItem(ImageContainer $imageContainer)
   {
-    $image = $this->config->getSourcePath().ImportHelper::wrapInSlashBegin($imageContainer->getImage());
+    $image = ImportHelper::createPath($this->config->getSourcePath(), $imageContainer->getImage());
     $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
     $this->process->onUpdate($imageContainer->getParentId());
   }
@@ -193,7 +193,7 @@ class ImageWriter extends AbstractLogClass
    */
   protected function createUniqueFileName($fileName)
   {
-    return UploadHelper::createUniqueFileNameRandom(ImportHelper::wrapInSlashEnd($this->outputPath, DIRECTORY_SEPARATOR, false), $fileName);
+    return UploadHelper::createUniqueFileNameRandom(ImportHelper::createPath($this->outputPath, $fileName));
   }
 
   protected function createImages($file, $newFileName)

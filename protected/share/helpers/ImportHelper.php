@@ -196,68 +196,17 @@ class ImportHelper
     return $array;
   }
 
-  /**
-   * Оборачивает путь в слеши, исключаея дублирование
-   *
-   * @param $path
-   * @param string $wrapper
-   *
-   * @return string
-   */
-  public static function wrapInSlash($path, $wrapper = DIRECTORY_SEPARATOR)
-  {
-    return self::wrapInSlashBegin(self::wrapInSlashEnd($path, $wrapper, false), $wrapper);
-  }
-
-  /**
-   * Оборачивает начало путь в слеш, исключаея дублирование
-   *
-   * @param $path
-   * @param string $wrapper
-   * @param bool $clearEnd
-   *
-   * @return string
-   */
-  public static function wrapInSlashBegin($path, $wrapper = DIRECTORY_SEPARATOR, $clearEnd = true)
-  {
-    $path = preg_replace("/(^\\{$wrapper})/", '', $path);
-
-    if( $clearEnd )
-      preg_replace("/(\\{$wrapper})$/", '', $path);
-
-    return $wrapper.$path;
-  }
-
-  /**
-   * Оборачивает конец путь в слеш, исключаея дублирование
-   * @param $path
-   * @param string $wrapper
-   * @param bool $clearBegin
-   *
-   * @return string
-   */
-  public static function wrapInSlashEnd($path, $wrapper = DIRECTORY_SEPARATOR, $clearBegin = true)
-  {
-    $path = preg_replace("/(\\{$wrapper}$)/", '', $path);
-
-    if( $clearBegin )
-      preg_replace("/(^\\{$wrapper})/", '', $path);
-
-    return $path.$wrapper;
-  }
-
   public static function createPath($arg1, $arg2= null, $arg3 = null)
   {
     $args = func_get_args();
-    $path = array(static::clearSlashEnd(Arr::cut($args, 0)));
-    $end = static::clearSlashBegin(Arr::cut($args, count($args)));
+    $path = [
+      rtrim(Arr::cut($args, 0), '\/')
+    ];
 
-    foreach($args as $arg)
+    foreach($args as $key => $arg)
     {
       $path[] = static::clearSlash($arg);
     }
-
-    $path[] = $end;
 
     return implode($path, DIRECTORY_SEPARATOR);
   }
@@ -271,20 +220,7 @@ class ImportHelper
 
   public static function clearSlash($path)
   {
-    $path = static::clearSlashBegin($path);
-    $path = static::clearSlashEnd($path);
-
-    return $path;
-  }
-
-  public static function clearSlashBegin($path)
-  {
-    return preg_replace("/(^\\".DIRECTORY_SEPARATOR.")/", '', $path);
-  }
-
-  public static function clearSlashEnd($path)
-  {
-    return preg_replace("/(\\".DIRECTORY_SEPARATOR."$)/", '', $path);
+    return trim($path, '\/');
   }
 
   /**

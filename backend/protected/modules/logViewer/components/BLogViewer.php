@@ -23,11 +23,11 @@ class BLogViewer
   public function getLog()
   {
     $dataLog = "Нет данных";
-    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDir).$this->logFileName;
+    $logPath = $this->getLogPath();
 
     if( file_exists($logPath) )
     {
-      $log = $this->formatLog(file($logPath));
+      $log = $this->formatLog(file($this->getLogPath()));
       $log = array_slice(array_reverse($log), 0, $this->limit);
 
       $dataLog = implode('', $log);
@@ -38,12 +38,17 @@ class BLogViewer
 
   public function removeLog()
   {
-    $logPath = $this->getBasePath().ImportHelper::wrapInSlash($this->logDir).$this->logFileName;
+    $logPath = $this->getLogPath();
 
     if( file_exists($logPath) )
     {
       unlink($logPath);
     }
+  }
+
+  protected function getLogPath()
+  {
+    return ImportHelper::createPath($this->getBasePath(), $this->logDir, $this->logFileName);
   }
 
   protected function formatLog($log)

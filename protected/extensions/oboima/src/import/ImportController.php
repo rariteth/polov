@@ -51,7 +51,7 @@ class ImportController extends BController
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Импрорт данных продуктов запущен и может продлится несколько минут');
       Utils::finishRequest();
-      Utils::longLife(15);
+      Utils::longLife(1440);
       Utils::useDummyLogger();
 
       $this->importService->importProduct();
@@ -64,15 +64,14 @@ class ImportController extends BController
    */
   public function actionStartImportCollection()
   {
-/*    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
+    Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Импрорт данных коллекий запущен и может продлится несколько минут');
       Utils::finishRequest();
-      Utils::longLife(15);
+      Utils::longLife(720);
       Utils::useDummyLogger();
 
       $this->importService->importCollection();
-    });*/
-    $this->importService->importCollection();
+    });
 
     $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
   }

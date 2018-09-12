@@ -23,7 +23,7 @@ class FileBackup
   {
     if( !class_exists('ZipArchive') )
     {
-      throw new \Exception('Ошибка zip модуль не установлен');
+      throw new \Exception('Ошибка, zip модуль не установлен');
     }
   }
 

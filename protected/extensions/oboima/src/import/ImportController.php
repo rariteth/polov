@@ -55,7 +55,7 @@ class ImportController extends BController
       ViewHelper::showFlash('Импрорт данных продуктов запущен и может продлится несколько минут');
       Utils::finishRequest();
       Utils::longLife(1440);
-      Utils::useDummyLogger();
+      //Utils::useDummyLogger();
 
       $this->importService->importProduct();
     });
@@ -71,7 +71,7 @@ class ImportController extends BController
       ViewHelper::showFlash('Импрорт данных коллекий запущен и может продлится несколько минут');
       Utils::finishRequest();
       Utils::longLife(720);
-      Utils::useDummyLogger();
+      //Utils::useDummyLogger();
 
       $this->importService->importCollection();
     });

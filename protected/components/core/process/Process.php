@@ -56,6 +56,8 @@ class Process
 
   public function start($textStatus = '')
   {
+    $this->silentDestroy = false;
+
     if( $this->processStatus->isRunning() )
     {
       $this->silentDestroy = true;
@@ -70,6 +72,8 @@ class Process
   {
     $this->processStatus->finish($textStatus);
     $this->storage->commit();
+
+    $this->silentDestroy = true;
   }
 
   public function isRunning()

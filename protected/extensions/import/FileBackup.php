@@ -43,7 +43,12 @@ class FileBackup
 
   public function removeFileList($fileList)
   {
-    array_map( "unlink", $fileList);
+    array_map(function ($file){
+      if( file_exists($file) && !is_dir($file) )
+      {
+        unlink($file);
+      }
+    } , $fileList);
   }
 
   public function createBackupFilePath($fileName)

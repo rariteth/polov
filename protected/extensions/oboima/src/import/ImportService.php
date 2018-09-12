@@ -130,13 +130,17 @@ class ImportService
       $filesList = array_merge($filesList, glob($this->createAbsolutePath($this->productParameterJsonPath.DIRECTORY_SEPARATOR.'*.json')));
       $this->backup->backupFileListToZip($this->backup->createBackupFilePath('product.zip'), $filesList);
 
-      $this->importProductData();
+      $needRefreshRelatedData = $this->importProductData();
 
-      $this->importParameterWithAssociation();
+      $needRefreshRelatedData |= $this->importParameterWithAssociation();
 
       $this->importProductImage();
 
-      $this->reindexFilter();
+      if( $needRefreshRelatedData )
+      {
+        $this->calculateCurrency();
+        $this->reindexFilter();
+      }
 
       if( $this->removeFilesAfterImport )
         $this->backup->removeFileList($filesList);
@@ -171,22 +175,25 @@ class ImportService
       ];
       $this->backup->backupFileListToZip($this->backup->createBackupFilePath('collection.zip'), $filesList);
 
-      $this->importCollectionData();
+      $needRefreshRelatedData = $this->importCollectionData();
 
       $this->importCollectionImage();
 
-      $command = new \oboima\command\CollectionCommand();
+      if( $needRefreshRelatedData )
+      {
+        $command = new \oboima\command\CollectionCommand();
 
-      $this->setTextStatus('Обновление сататуса наличия');
-      $command->updateProductDump();
+        $this->setTextStatus('Обновление сататуса наличия');
+        $command->updateProductDump();
 
-      $this->setTextStatus('Обновление опции скрытия цен');
-      $command->updateProductHidePrice();
+        $this->setTextStatus('Обновление опции скрытия цен');
+        $command->updateProductHidePrice();
 
-      $this->setTextStatus('Обновление опции видимости');
-      $command->refreshAssignmentVisible();
+        $this->setTextStatus('Обновление опции видимости');
+        $command->refreshAssignmentVisible();
 
-      $this->reindexFilter();
+        $this->reindexFilter();
+      }
 
       if( $this->removeFilesAfterImport )
         $this->backup->removeFileList($filesList);
@@ -213,6 +220,18 @@ class ImportService
     $indexer->reindexFilter();
   }
 
+  private function calculateCurrency()
+  {
+    \Yii::import('frontend.share.currency.CurrencyManager');
+
+    $message = 'Пересчет валюты в рубли';
+    $this->process->setTextStatus($message);
+    $this->logger->log($message);
+
+    $currencyManager = new \CurrencyManager();
+    $currencyManager->calculateProductsCurrency();
+  }
+
   private function importProductData()
   {
     $this->setTextStatus('Импорт данных');
@@ -228,7 +247,7 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
-      return;
+      return false;
     }
 
     $reader = new ReaderWithBuffer(1000);
@@ -239,6 +258,8 @@ class ImportService
     $dataManager->addHandler(new StructureHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
+
+    return true;
   }
 
   private function importParameterWithAssociation()
@@ -249,6 +270,7 @@ class ImportService
     if( empty($jsonFileList) )
     {
       $this->logger->warning('Отстутствуют данные о параметрах и привязках');
+      return false;
     }
     else
     {
@@ -258,6 +280,8 @@ class ImportService
         $this->importParameterWithAssociationFromFile($file);
       }
     }
+
+    return true;
   }
 
   /**
@@ -361,7 +385,7 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
-      return;
+      return false;
     }
 
     $reader = new ReaderWithBuffer(500);
@@ -371,6 +395,8 @@ class ImportService
     $dataManager->addHandler(new CollectionHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
+
+    return true;
   }
 
   /**
@@ -391,7 +417,7 @@ class ImportService
     }
     catch(OpenFileException $exception)
     {
-      $this->logger->warning('Отстутствуют данные о изображения коллекций, файл '.$exception->getFilePath());
+      $this->logger->warning('Отстутствуют данные о изображениях коллекций, файл '.$exception->getFilePath());
       return;
     }
 
@@ -407,7 +433,7 @@ class ImportService
     $reader->run();
   }
 
-  protected function setTextStatus($textStatus)
+  private function setTextStatus($textStatus)
   {
     $this->process->setTextStatus($textStatus);
     $this->logger->log($textStatus);
@@ -418,7 +444,7 @@ class ImportService
    * @return ImageHandlerConfig
    * @throws \CException
    */
-  protected function createCollectionImageHandlerConfig()
+  private function createCollectionImageHandlerConfig()
   {
     $config = new ImageHandlerConfig();
     $config->setSrcImagePath($this->createAbsolutePath($this->collectionImageSourcePath));
@@ -463,7 +489,7 @@ class ImportService
     return $csvConfig;
   }
 
-  protected function bind(IDataManager $dataManager, IReader $reader, ICommandManager $commandManager)
+  private function bind(IDataManager $dataManager, IReader $reader, ICommandManager $commandManager)
   {
     $readerCallable = new CallableClass();
     $readerCallable->setCallable(
@@ -477,7 +503,7 @@ class ImportService
     $reader->setOnReadCallback($readerCallable);
   }
 
-  protected function createAbsolutePath($path)
+  private function createAbsolutePath($path)
   {
     return \ImportHelper::createAbsolutePath($path);
   }

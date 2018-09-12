@@ -6,15 +6,8 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.commands
  */
-Yii::import('backend.components.*');
-Yii::import('backend.components.db.*');
-Yii::import('backend.components.interfaces.*');
-Yii::import('backend.modules.product.models.*');
-Yii::import('frontend.share.*');
-Yii::import('frontend.share.helpers.*');
-Yii::import('frontend.share.formatters.*');
-Yii::import('frontend.share.validators.*');
-Yii::import('ext.upload.components.*');
+
+Yii::import('frontend.share.currency.CurrencyManager');
 
 /**
  * Class UpdateCurrencyCommand
@@ -26,18 +19,10 @@ class UpdateCurrencyCommand extends CConsoleCommand
   public function actionIndex()
   {
     Yii::app()->db->beginTransaction();
-    $this->updateCurrencies();
-    Yii::app()->db->currentTransaction->commit();
-  }
 
-  private function updateCurrencies()
-  {
-    /**
-     * @var BProductCurrency $currency
-     */
-    foreach(BProductCurrency::model()->findAll() as $currency)
-    {
-      $currency->updateAutoRate();
-    }
+    $currencyManager = new CurrencyManager();
+    $currencyManager->calculateProductsCurrency();
+
+    Yii::app()->db->currentTransaction->commit();
   }
 }

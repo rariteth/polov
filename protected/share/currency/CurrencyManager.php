@@ -57,4 +57,26 @@ class CurrencyManager
   {
     return CRBCurrency::getCurrency($currencyKey);
   }
+
+  public function calculateProductsCurrency()
+  {
+    Yii::import('backend.components.*');
+    Yii::import('backend.components.db.*');
+    Yii::import('backend.components.interfaces.*');
+    Yii::import('backend.modules.product.models.*');
+    Yii::import('frontend.share.*');
+    Yii::import('frontend.share.helpers.*');
+    Yii::import('frontend.share.formatters.*');
+    Yii::import('frontend.share.validators.*');
+    Yii::import('ext.upload.components.*');
+
+    /**
+     * @var BProductCurrency $currency
+     */
+    foreach(BProductCurrency::model()->findAll() as $currency)
+    {
+      $currency->updateAutoRate();
+    }
+
+  }
 }

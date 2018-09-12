@@ -15,6 +15,18 @@ class FileBackup
 
   private $subFolderTemplate;
 
+  /**
+   * FileBackup constructor.
+   * @throws \Exception
+   */
+  public function __construct()
+  {
+    if( !class_exists('ZipArchive') )
+    {
+      throw new \Exception('Ошибка zip модуль не установлен');
+    }
+  }
+
   public function setBackupPath($backupPath)
   {
     $this->backupPath = $backupPath;

@@ -84,7 +84,7 @@ class CollectionImageHandler implements IHandler
     {
       if( !($collection = $this->collectionList[$collectionId]) )
       {
-        //to-do warning не удалось найти полекцию
+        //to-do warning не удалось найти коллекцию
         continue;
       }
 

@@ -28,7 +28,7 @@ class FileBackup
   public function backupFileListToZip($backupFilePath, $files)
   {
     $zip = new ZipArchive;
-    if( $zip->open($backupFilePath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true )
+    if( $zip->open($backupFilePath, ZipArchive::CREATE) !== true )
     {
       throw new \RuntimeException("Невозможно открыть $backupFilePath");
     }
@@ -41,7 +41,7 @@ class FileBackup
     $zip->close();
   }
 
-  public function removeFileList(array $fileList)
+  public function removeFileList($fileList)
   {
     array_map( "unlink", $fileList);
   }
@@ -49,7 +49,7 @@ class FileBackup
   public function createBackupFilePath($fileName)
   {
     if( $this->subFolderTemplate )
-      return \ImportHelper::createPath($this->createSubFolder(), $this->generateBackupName($fileName, '_d_H:i:s'));
+      return \ImportHelper::createPath($this->createSubFolder(), $this->generateBackupName($fileName, '_d_His'));
 
     return \ImportHelper::createPath($this->backupPath, $this->generateBackupName($fileName));
   }

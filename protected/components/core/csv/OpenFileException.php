@@ -21,6 +21,8 @@ class OpenFileException extends \Exception
   public function setFileName($filePath)
   {
     $this->filePath = $filePath;
+
+    return $this;
   }
 
   public function getFilePath()

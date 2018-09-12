@@ -245,7 +245,7 @@ class ImportService
   {
     $this->setTextStatus('Импорт параметров и привязок');
 
-    $jsonFileList = \ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json']);
+    $jsonFileList = \ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json'], 0);
     if( empty($jsonFileList) )
     {
       $this->logger->warning('Отстутствуют данные о параметрах и привязках');

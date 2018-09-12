@@ -118,6 +118,26 @@ class ImportServiceTest extends \PHPUnit\Framework\TestCase
   }
 
   /**
+   * @throws CException
+   */
+  public function testImportProductsNoData()
+  {
+    $path = 'protected/extensions/oboima/test';
+    $this->importService->productCsvFilePath = $path.DIRECTORY_SEPARATOR.'product.csv';
+    $this->importService->productImageCsvFilePath = $path.DIRECTORY_SEPARATOR.'product_images.csv';
+    $this->importService->productParameterJsonPath = $path;
+    $this->importService->productImageSourcePath = 'protected/extensions/import/test/resources/original';
+    $this->importService->productImageTargetPath = $path;
+
+    $this->importService->importProduct();
+
+    $processStorage = new \argilla\core\process\component\ProcessFileStorage('ImportProduct');
+    $status = $processStorage->extractProcessStatus();
+    $this->assertEquals($status->getTextStatus(), 'Импорт завершен');
+
+  }
+
+  /**
    * @throws CDbException
    * @throws WarningException
    */

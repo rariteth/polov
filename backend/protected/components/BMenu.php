@@ -9,7 +9,8 @@
  * Класс для работы с модулями бэкенда.
  * Методы используются для построения меню групп, для построения меню отдельных групп
  */
-Yii::import('backend.modules.brac.components.AccessHelper');
+
+Yii::import('backend.modules.rbac.components.AccessHelper');
 Yii::import('backend.modules.brac.models');
 
 class BMenu extends CComponent
@@ -35,12 +36,12 @@ class BMenu extends CComponent
   /**
    * @var BModule
    */
-  private $currentModule;
+  public $currentModule;
 
   /**
    * @var string
    */
-  private $currentGroup;
+  public $currentGroup;
 
   private $icons = [
     // content
@@ -67,6 +68,11 @@ class BMenu extends CComponent
     // seo - see SeoModule.php
   ];
 
+  public $tree;
+
+  /**
+   * @throws CException
+   */
   public function init()
   {
     $this->controller = Yii::app()->controller;
@@ -80,14 +86,6 @@ class BMenu extends CComponent
 
     $this->buildStructure(Yii::app()->getModules());
     $this->sort();
-  }
-
-  public function menuIsCollapsed()
-  {
-    $cookies = Yii::app()->request->getCookies();
-    $value = $cookies->contains('BACKEND_MENU_IS_COLLAPSED') ? $cookies['BACKEND_MENU_IS_COLLAPSED']->value : false;
-
-    return $value === 'true' ? true : false;
   }
 
   public function getGroups()
@@ -111,14 +109,9 @@ class BMenu extends CComponent
     return count($this->submodules) < 2 && $hideOneController ? array() : $this->submodules;
   }
 
-  public function getDefaultRout($default = '')
+  public function getTree()
   {
-    if( $groups = $this->getGroups() )
-    {
-      return Arr::reset($groups)['route'];
-    }
-
-    return $default;
+    return $this->tree;
   }
 
   /**
@@ -165,7 +158,6 @@ class BMenu extends CComponent
   private function buildStructure(array $modules, $parent = null)
   {
     $filteredModules = AccessHelper::filterModulesByAccess($modules);
-
     $allowedModules = $this->getAllowedModules($filteredModules, $parent);
 
     foreach($allowedModules as $moduleId => $module)
@@ -173,10 +165,10 @@ class BMenu extends CComponent
       if( !$this->allowedModule($module) )
         continue;
 
-      if( $this->isModuleActive($module) )
-      {
+      //if( $this->isModuleActive($module) )
+      //{
         $this->createSubmodulesMenu($module);
-      }
+      //}
 
       if( $this->needCreateModulesMenu($module) )
       {
@@ -250,14 +242,25 @@ class BMenu extends CComponent
       $controllerId = $module->getControllerId($controllerClass);
       $groupName = Arr::get($this->groupNames, $module->group, []);
 
-      $this->groups[$module->group] = array(
+       $item = array(
         'label' => $groupName['label'],
         'position' => $groupName['position'],
         'url' => $module->createUrl($controllerId),
         'route' => implode('/', array($module->getName(),  $controllerId)),
         'active' => $this->currentGroup == $module->group,
-        'itemOptions' => array('class' => 'group-'.$module->group)
+        'itemOptions' => array('class' => 'group-'.$module->group),
       );
+
+      $this->groups[$module->group] = $item;
+
+      if( !isset($this->tree[$module->group]) )
+      {
+        $this->tree[$module->group] = $item;
+      }
+      else
+      {
+        $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
+      }
     }
 
     return true;
@@ -276,7 +279,7 @@ class BMenu extends CComponent
 
     $controllerId = $module->getControllerId($controllerClass);
 
-    $this->modules[$module->group][$module->getName()] = array(
+      $item = array(
       'label' => $module->name,
       'url' => $module->createUrl($controllerId),
       'active' => $this->isModuleActive($module),
@@ -285,6 +288,17 @@ class BMenu extends CComponent
       'module' => $module,
       'icon' => isset($this->icons[$module->id]) ? $this->icons[$module->id] : 'fa-book',
     );
+
+    $this->modules[$module->group][$module->getName()] = $item;
+
+    if( !isset($this->tree[$module->group]['items'][$module->getName()]) )
+    {
+      $this->tree[$module->group]['items'][$module->getName()] = $item;
+    }
+    else
+    {
+      $this->tree[$module->group]['items'][$module->getName()] = array_merge($this->tree[$module->group]['items'][$module->getName()], $item);
+    }
   }
 
   /**
@@ -319,6 +333,14 @@ class BMenu extends CComponent
             }
 
             $this->modules[$module->group][$key]['menu'][$controllerId] = $controllerName;
+
+            if( !isset($this->tree[$module->group]['items'][$key]) )
+            {
+              $this->tree[$module->group]['items'][$key] = $menuItem;
+            }
+
+            $this->tree[$module->group]['items'][$key]['items'][$controllerName] = $this->modules[$module->group][$key];
+
           }
         }
       }
@@ -354,23 +376,33 @@ class BMenu extends CComponent
       // Убираем ненужные виртуальные контроллеры, которые уже отобразились в меню
       if( $fakeControllers = $module->getMenuControllers() )
       {
-        if( !(isset($controller->moduleMenu, $this->controller->moduleMenu) && in_array(BApplication::CLASS_PREFIX.ucfirst($controller->id), $fakeControllers[$this->controller->moduleMenu]['menu'])) )
+        if( !(isset($controller->moduleMenu, $this->controller->moduleMenu) && in_array(BApplication::CLASS_PREFIX.ucfirst($controller->id), $fakeControllers[]['menu'])) )
           continue;
       }
 
       if( !isset($controller->enabled) || $controller->enabled === true )
       {
-        $this->submodules[$id] = array(
+        $item = array(
           'label' => $controller->name,
           'url' => $module->createUrl($controller->id),
           'active' => $this->controller->id === $id || ucfirst($this->controller->id) === BApplication::CLASS_PREFIX.ucfirst($id),
           'position' => $controller->position,
           'itemOptions' => array('class' => $id),
         );
+        $this->submodules[$id] = $item;
+
+        $this->tree[$module->group]['items'][$module->getName()]['items'][$id] = $item;
       }
     }
   }
 
+  /**
+   * @param BModule $module
+   *
+   * @return null|string
+   * @throws CHttpException
+   * @throws ReflectionException
+   */
   private function getAllowedControllerClass(BModule $module)
   {
     $defaultController = $module->defaultController.'Controller';
@@ -378,7 +410,7 @@ class BMenu extends CComponent
     if( !class_exists($defaultController) )
       throw new CHttpException(500, 'Не удалось найти defaultController '.$defaultController);
 
-    // Проверяем фидимость в меню для основного раздела
+    // Проверяем видимость в меню для основного раздела
     $reflectionClass = new ReflectionClass($defaultController);
     if( !($showInMenu = Arr::get($reflectionClass->getDefaultProperties(), 'showInMenu')) )
       return null;
@@ -397,26 +429,33 @@ class BMenu extends CComponent
 
   private function sort()
   {
-    $this->sortGroups();
-    $this->sortModules();
-    $this->sortSubmodiles();
+    $this->sortByPosition($this->groups);
+    $this->sortModules($this->modules);
+    $this->sortByPosition($this->submodules);
+
+    foreach($this->tree as $firstIndex => $firstLevel)
+    {
+      if( empty($firstLevel['items']) )
+        continue;
+
+      foreach($firstLevel['items'] as $secondIndex => $secondLevel)
+      {
+        if( empty($secondLevel['items']) )
+          continue;
+
+        $this->sortByPosition($this->tree[$firstIndex]['items'][$secondIndex]['items']);
+      }
+    }
   }
 
-  private function sortGroups()
+  private function sortModules(&$modules)
   {
-    uasort($this->groups, function($a, $b) {
-      return $a['position'] > $b['position'];
-    });
-  }
-
-  private function sortModules()
-  {
-    if( empty($this->modules) )
+    if( empty($modules) )
       return;
 
-    foreach($this->modules as $key => $data)
+    foreach($modules as $key => $data)
     {
-      uasort($this->modules[$key], function($a, $b) {
+      uasort($modules[$key], function($a, $b) {
         if( !empty($a['position']) && !empty($b['position']) )
           return $a['position'] > $b['position'];
         else
@@ -425,9 +464,11 @@ class BMenu extends CComponent
     }
   }
 
-  private function sortSubmodiles()
+  private function sortByPosition(&$submodules)
   {
-    uasort($this->submodules, function($a, $b) {
+    uasort($submodules, function($a, $b) {
+      if( !isset($a['position'], $b['position']) )
+        return 0;
       return $a['position'] > $b['position'];
     });
   }

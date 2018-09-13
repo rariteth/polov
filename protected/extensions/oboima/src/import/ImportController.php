@@ -7,10 +7,11 @@
  */
 namespace oboima\import;
 
+use BackendMenuInterface;
 use Yii, BController;
 use ViewHelper, Utils;
 
-class ImportController extends BController
+class ImportController extends BController implements BackendMenuInterface
 {
   public $position = 45;
 
@@ -20,20 +21,33 @@ class ImportController extends BController
 
   public $currentGroup = 'content';
 
-  //public $moduleMenu = 'BProduct';
-
-  protected $module;
-
   /**
    * @var ImportService
    */
   private $importService;
 
+  public function initMenu()
+  {
+    Yii::app()->menu->getMenuBuilder()->addThirdLevelElement('content', 'product', [
+      'id' => 'import',
+      'label' => 'Импорт',
+      'url' => '/backend/import',
+      'active' => false,
+      'position' => 150
+    ]);
+  }
+
+  /**
+   * Привязываем внешний котроллер к модулю, если нужно (не обязательно)
+   * @return \CModule|\CWebModule
+   */
+  public function getModule()
+  {
+    return Yii::app()->getModule('product');
+  }
+
   public function init()
   {
-    $this->module = \Yii::app()->getModule('product');
-    $this->module->controllerMap['import'] = 'oboima\\import\ImportController';
-
     $this->importService = new ImportService();
     $this->importService->prepareImport();
     $this->importService->removeFilesAfterImport = true;
@@ -77,10 +91,5 @@ class ImportController extends BController
     });
 
     $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
-  }
-
-  public function getModule()
-  {
-    return $this->module;
   }
 }

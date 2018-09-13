@@ -1,0 +1,110 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+class BackendMenuBuilder
+{
+  /**
+   * @var BMenu
+   */
+  private $menu;
+
+  private $built;
+
+  public function __construct()
+  {
+    $this->menu = new BMenu();
+    $this->built = false;
+  }
+
+  /**
+   * @return array
+   * @throws CException
+   */
+  public function getFirstLevel()
+  {
+    $this->build();
+    return $this->menu->getGroups();
+  }
+
+  /**
+   * @return array|mixed
+   * @throws CException
+   */
+  public function getSecondLevel()
+  {
+    $this->build();
+    return $this->menu->getModules(false);
+  }
+
+  /**
+   * @param $moduleKey
+   *
+   * @return null
+   * @throws CException
+   */
+  public function getThirdLevel($moduleKey)
+  {
+    $this->build();
+
+    $tree = $this->menu->tree;
+
+    if( !isset($tree[$this->menu->currentGroup]['items'][$moduleKey]['items']) )
+      return null;
+
+    if( count($tree[$this->menu->currentGroup]['items'][$moduleKey]['items']) < 2 )
+      return null;
+
+   return $tree[$this->menu->currentGroup]['items'][$moduleKey]['items'];
+  }
+
+  public function addThirdLevelElement($firstLevelIndex, $secondLevelIndex, $elementData)
+  {
+    $this->menu->tree[$firstLevelIndex]['items'][$secondLevelIndex]['items'][$elementData['id']] = $elementData;
+  }
+
+  /**
+   * @throws CException
+   */
+  private function build()
+  {
+    if( !$this->built )
+    {
+      $this->menu->init();
+      $this->built = true;
+      $this->activeCustomThirdLevel();
+    }
+  }
+
+  private function activeCustomThirdLevel()
+  {
+    foreach($this->menu->tree as $firstIndex => $firstLevel)
+    {
+      if( empty($firstLevel['items']) )
+        continue;
+
+      foreach($firstLevel['items'] as $secondIndex => $secondLevel)
+      {
+        if( empty($secondLevel['items']) )
+          continue;
+
+        foreach($secondLevel['items'] as $thirdIndex => $thirdLevel)
+        {
+          if( isset($item['id']) )
+          {
+            if( $thirdLevel['id'] == Yii::app()->controller->id )
+              $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
+          }
+          else
+          {
+            if( trim($thirdLevel['url'], '/') == trim(Yii::app()->request->getRequestUri(), '/') )
+              $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
+          }
+        }
+      }
+    }
+  }
+}

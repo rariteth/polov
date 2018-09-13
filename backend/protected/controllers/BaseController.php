@@ -8,11 +8,14 @@
  */
 class BaseController extends BController
 {
+  /**
+   * @throws CException
+   */
   public function actionIndex()
   {
     if( !Yii::app()->user->isGuest )
     {
-      $defaultRoute = Yii::app()->menu->getDefaultRout('help/help/index');
+      $defaultRoute = Yii::app()->menu->getDefaultRout('/backend/help/help/index');
       Yii::app()->request->redirect(Yii::app()->createUrl($defaultRoute));
     }
     else

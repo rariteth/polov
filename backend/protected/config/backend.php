@@ -122,7 +122,7 @@ $config = [
     ],
 
     'menu' => [
-      'class' => 'BMenu'
+      'class' => 'BackendMenuComponent'
     ],
 
     'breadcrumbs' => [

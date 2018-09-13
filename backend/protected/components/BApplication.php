@@ -10,7 +10,7 @@
 /**
  * Class BApplication
  *
- * @property BMenu $menu
+ * @property BackendMenuComponent $menu
  * @property BBreadcrumbsManager $breadcrumbs
  */
 class BApplication extends CWebApplication
@@ -89,40 +89,21 @@ class BApplication extends CWebApplication
       }', CClientScript::POS_HEAD);
   }
 
+  /**
+   * @throws ReflectionException
+   */
   protected function init()
   {
-    $this->setModules($this->findModules(Yii::getPathOfAlias('backend')));
     $this->params->project = preg_replace("/^www./", '', Yii::app()->request->serverName);
 
     $clientScript = Yii::app()->getClientScript();
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/bootstrap.min.js', SClientScript::POS_HEAD);
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/adminlte.min.js', SClientScript::POS_HEAD);
 
+    $moduleManager = new ModuleManager();
+    $this->setModules($moduleManager->findModulesByPath(Yii::getPathOfAlias('backend')));
+    $moduleManager->initializationMenu();
+
     parent::init();
-  }
-
-  /**
-   * @param string $basePath
-   *
-   * @return array
-   */
-  protected function findModules($basePath)
-  {
-    $modulesPath = $basePath.DIRECTORY_SEPARATOR.'modules';
-    $modules = array();
-
-    foreach(glob($modulesPath.DIRECTORY_SEPARATOR.'*', GLOB_ONLYDIR) as $moduleDirectory)
-    {
-      if( preg_match("/\w+/", basename($moduleDirectory)) )
-      {
-        $moduleName = basename($moduleDirectory);
-        $modules[$moduleName] = array('autoloaded' => true);
-
-        if( $submodules = $this->findModules($moduleDirectory) )
-          $modules[$moduleName]['modules'] = $submodules;
-      }
-    }
-
-    return $modules;
   }
 }

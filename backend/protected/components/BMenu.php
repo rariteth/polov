@@ -5,7 +5,6 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.components
- *
  * Класс для работы с модулями бэкенда.
  * Методы используются для построения меню групп, для построения меню отдельных групп
  */
@@ -16,10 +15,10 @@ Yii::import('backend.modules.brac.models');
 class BMenu extends CComponent
 {
   public $groupNames = array(
-    'content'  => ['label' => '<i class="fa fa-edit"></i> Контент', 'position' => 10],
-    'seo'      => ['label' => '<i class="fa fa-space-shuttle"></i> SEO', 'position' => 20],
+    'content' => ['label' => '<i class="fa fa-edit"></i> Контент', 'position' => 10],
+    'seo' => ['label' => '<i class="fa fa-space-shuttle"></i> SEO', 'position' => 20],
     'settings' => ['label' => '<i class="fa fa-gears"></i> Настройки', 'position' => 30],
-    'help'     => ['label' => '<i class="fa fa-question"></i> Помощь', 'position' => 40],
+    'help' => ['label' => '<i class="fa fa-question"></i> Помощь', 'position' => 40],
   );
 
   private $groups = array();
@@ -96,6 +95,7 @@ class BMenu extends CComponent
   public function getModules($hideOneModule = true)
   {
     $modules = Arr::get($this->modules, $this->currentGroup, array());
+
     return count($modules) < 2 && $hideOneModule ? array() : $modules;
   }
 
@@ -152,7 +152,8 @@ class BMenu extends CComponent
 
   /**
    * @param array $modules
-   * @param BModule $parent|null
+   * @param BModule $parent |null
+   *
    * @throws CException
    */
   private function buildStructure(array $modules, $parent = null)
@@ -167,7 +168,7 @@ class BMenu extends CComponent
 
       //if( $this->isModuleActive($module) )
       //{
-        $this->createSubmodulesMenu($module);
+      $this->createSubmodulesMenu($module);
       //}
 
       if( $this->needCreateModulesMenu($module) )
@@ -211,7 +212,7 @@ class BMenu extends CComponent
         return true;
     }
 
-    if( array_intersect(array_keys($currentModuleParents), array_keys($parents)))
+    if( array_intersect(array_keys($currentModuleParents), array_keys($parents)) )
       return true;
 
     return false;
@@ -242,11 +243,11 @@ class BMenu extends CComponent
       $controllerId = $module->getControllerId($controllerClass);
       $groupName = Arr::get($this->groupNames, $module->group, []);
 
-       $item = array(
+      $item = array(
         'label' => $groupName['label'],
         'position' => $groupName['position'],
         'url' => $module->createUrl($controllerId),
-        'route' => implode('/', array($module->getName(),  $controllerId)),
+        'route' => implode('/', array($module->getName(), $controllerId)),
         'active' => $this->currentGroup == $module->group,
         'itemOptions' => array('class' => 'group-'.$module->group),
       );
@@ -279,7 +280,7 @@ class BMenu extends CComponent
 
     $controllerId = $module->getControllerId($controllerClass);
 
-      $item = array(
+    $item = array(
       'label' => $module->name,
       'url' => $module->createUrl($controllerId),
       'active' => $this->isModuleActive($module),
@@ -338,9 +339,6 @@ class BMenu extends CComponent
             {
               $this->tree[$module->group]['items'][$key] = $menuItem;
             }
-
-            $this->tree[$module->group]['items'][$key]['items'][$controllerName] = $this->modules[$module->group][$key];
-
           }
         }
       }
@@ -373,11 +371,13 @@ class BMenu extends CComponent
       if( !$controller->showInMenu )
         continue;
 
-      // Убираем ненужные виртуальные контроллеры, которые уже отобразились в меню
       if( $fakeControllers = $module->getMenuControllers() )
       {
-        if( !(isset($controller->moduleMenu, $this->controller->moduleMenu) && in_array(BApplication::CLASS_PREFIX.ucfirst($controller->id), $fakeControllers[]['menu'])) )
-          continue;
+        $moduleName = $controller->moduleMenu;
+      }
+      else
+      {
+        $moduleName = $module->getName();
       }
 
       if( !isset($controller->enabled) || $controller->enabled === true )
@@ -391,7 +391,7 @@ class BMenu extends CComponent
         );
         $this->submodules[$id] = $item;
 
-        $this->tree[$module->group]['items'][$module->getName()]['items'][$id] = $item;
+        $this->tree[$module->group]['items'][$moduleName]['items'][$id] = $item;
       }
     }
   }
@@ -455,7 +455,7 @@ class BMenu extends CComponent
 
     foreach($modules as $key => $data)
     {
-      uasort($modules[$key], function($a, $b) {
+      uasort($modules[$key], function ($a, $b) {
         if( !empty($a['position']) && !empty($b['position']) )
           return $a['position'] > $b['position'];
         else
@@ -466,9 +466,10 @@ class BMenu extends CComponent
 
   private function sortByPosition(&$submodules)
   {
-    uasort($submodules, function($a, $b) {
+    uasort($submodules, function ($a, $b) {
       if( !isset($a['position'], $b['position']) )
         return 0;
+
       return $a['position'] > $b['position'];
     });
   }

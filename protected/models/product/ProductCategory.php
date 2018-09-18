@@ -127,13 +127,6 @@ class ProductCategory extends FActiveRecord
       }
 
       return $url;
-
-      /*
-    $route = 'product/category';
-    $data = ['category' => $this->url];
-
-    return $absolute ? Yii::app()->createAbsoluteUrl($route, $data) : Yii::app()->createUrl($route, $data);
-      */
   }
 
   public function sortByLetters(array $categories)

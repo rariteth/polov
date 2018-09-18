@@ -8,18 +8,16 @@
          на случай, если пользователь скрыл блок с информацией,
          после чего на сайте вывесили новый блок
        */ ?>
+<?php if( $textBlock = $this->textBlock('header_warning') ) { ?>
 <div class="pre-header js-pre-header" data-storage-id="1">
   <div class="pre-header--flex-container">
     <div class="pre-header--content">
       <button class="pre-header--close js-close-pre-header"></button>
-      <?php echo $this->textBlockRegister('Социальная миссия проекта Обойма', '
-      <p>
-        Социальная миссия проекта Обойма – информировать вас о лучших предложениях и ценах на качественную  продукцию!
-      </p>
-      ')?>
+      <?php echo $textBlock?>
     </div>
   </div>
 </div>
+<?php } ?>
 
 <header class="header">
   <div class="wrapper">

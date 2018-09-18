@@ -232,7 +232,7 @@ class OrderRepository implements IOrderRepository
   {
     foreach($order->getProducts() as $product)
     {
-      $this->createProduct($product);
+      $this->createProduct($order, $product);
     }
   }
 

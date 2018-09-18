@@ -143,7 +143,9 @@ class ImportService
       }
 
       if( $this->removeFilesAfterImport )
-        $this->backup->removeFileList($filesList);
+      {
+        $this->backup->removeFileList(glob($this->createAbsolutePath($this->productImageSourcePath).'/*'));
+      }
 
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');
@@ -196,7 +198,9 @@ class ImportService
       }
 
       if( $this->removeFilesAfterImport )
-        $this->backup->removeFileList($filesList);
+      {
+        $this->backup->removeFileList(glob($this->createAbsolutePath($this->collectionImageSourcePath).'/*'));
+      }
 
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');

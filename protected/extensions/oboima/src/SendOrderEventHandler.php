@@ -25,7 +25,7 @@ class SendOrderEventHandler extends AbstractListener
     /** @var Order $order */
     $order = $param;
 
-    $api = new OboimaApi();
+    $api = OboimaApi::getInstance();
     $guid = $api->exportOrderTo1C($order);
     $order->setExternalId($guid);
     $order->setCustomField('number', $guid);

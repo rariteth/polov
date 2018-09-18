@@ -443,24 +443,33 @@ class ProductController extends FController
     }
   }
 
-    public function actionSale()
-    {
-        $criteria = Product::getIsSaleCriteria();
+  public function actionSale()
+  {
+    $criteria = Product::getIsSaleCriteria();
 
-        $this->renderPage([], $criteria);
-    }
+    $model = new stdClass();
+    $model->name = 'Распродажа';
 
-    public function actionNew()
-    {
-        $criteria = Product::getIsNewCriteria();
+    $this->renderPage([$model], $criteria);
+  }
 
-        $this->renderPage([], $criteria);
-    }
+  public function actionNew()
+  {
+    $criteria = Product::getIsNewCriteria();
 
-    public function actionHit()
-    {
-        $criteria = Product::getIsHitCriteria();
+    $model = new stdClass();
+    $model->name = 'Новинки';
 
-        $this->renderPage([], $criteria);
-    }
+    $this->renderPage([$model], $criteria);
+  }
+
+  public function actionHit()
+  {
+    $criteria = Product::getIsHitCriteria();
+
+    $model = new stdClass();
+    $model->name = 'Лидеры продаж';
+
+    $this->renderPage([$model], $criteria);
+  }
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * @var ProductController $this
+ * @var FController $this
  * @var array $_data_
  * @var int $partitionId
  * @var CollectionsService $service
@@ -59,7 +59,7 @@
       <?php foreach ($service as $categoryId => $category) {?>
       <div class="collections collections_static">
         <div class="collections--header">
-          <a class="collections--caption"><a href="<?php echo $category['url']?>"><?php echo $category['name'] ?></a></div>
+          <div class="collections--caption"><a href="<?php echo $category['url']?>"><?php echo $category['name'] ?></a></div>
           <div class="collections--country"><?php echo $category['country']['name'] ?></div>
         </div>
         <div class="collections--body">

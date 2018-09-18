@@ -24,7 +24,7 @@
   <?php } ?>
 
   <div class="catalogue-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader(isset($model->header) ? $model->header : $model->name)?></h1>
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader($headerManager->createHeader())?></h1>
   </div>
 
   <div class="catalogue-page--content">

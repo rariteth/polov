@@ -160,7 +160,7 @@ class HeaderManager
   {
     $header = $this->header;
 
-    if( $this->filter instanceof Filter )
+    if( $this->filter instanceof \argilla\Filter\components\Filter )
     {
       foreach($this->filter->getSelectedItems() as $item)
       {

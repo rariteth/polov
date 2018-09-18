@@ -29,7 +29,7 @@
           <li class="dropdown--column">
             <span class="dropdown--caption">
               Популярные рисунки
-              <a href="" class="dropdown--more-link">Все рисунки</a>
+              <?php /*?><a href="" class="dropdown--more-link">Все рисунки</a><?php */?>
             </span>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu()) ?>
           </li>

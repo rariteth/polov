@@ -123,7 +123,7 @@
           <div class="product-card--row product-card--row_buy-block">
               <div class="product-card--buttons-group">
 
-                <?php if( $model->dump != ProductDump::NOT_AVAILABLE && $model->getPrice() > 0 ) {?>
+                <?php //if( $model->dump != ProductDump::NOT_AVAILABLE && $model->getPrice() > 0 ) {?>
                   <?php
                     echo $this->basket->ui->buttonAdd($model,
                         array('Купить', 'В корзину'),
@@ -141,20 +141,20 @@
                         'img' => $model->image->pre
                     ])?>
                   </div>
-                <?php } ?>
+                <?php //} ?>
               </div>
             <?php /*} else {?>
               <?php #OboimaHelper::requestOrderButton($model)?>
             <?php }*/?>
 
-            <?php if( $model->dump != ProductDump::NOT_AVAILABLE && $model->getPrice() > 0 ) {?>
+            <?php //if( $model->dump != ProductDump::NOT_AVAILABLE && $model->getPrice() > 0 ) {?>
               <div class="product-card--spinner spinner js-spinner">
                 <button class="spinner-down js-spinner-down">–</button>
                 <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp', 'id' => 'number_of_rolls']);?>
                 <button class="spinner-up js-spinner-up">+</button>
                 <div class="spinner-unit"><?php echo $model->size()->getUnit();?></div>
               </div>
-            <?php }?>
+            <?php //}?>
 
             <?php if ($model->size()->exists()) {?>
             <div class="product-card--buttons-group">

@@ -55,20 +55,18 @@
       <?php }?>
     <?php }?>
 
-      <?php if( $data->dump != ProductDump::NOT_AVAILABLE && $data->getPrice() > 0 ) {?>
-        <?php
-        echo $this->basket->ui->buttonAdd(
-                $data,
-                ['Купить', 'В корзину'],
-                array(
-                    'class' => 'product--buy-btn',
-                    'data-articul' => CHtml::encode($data->articul),
-                    'data-amount' => 1,
-                ),
-                \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
-        );
-        ?>
-      <?php }?>
+      <?php //if( $data->dump != ProductDump::NOT_AVAILABLE && $data->getPrice() > 0 ) {?>
+        <?php echo $this->basket->ui->buttonAdd(
+          $data,
+          ['Купить', 'В корзину'],
+          array(
+            'class' => 'product--buy-btn',
+            'data-articul' => CHtml::encode($data->articul),
+            'data-amount' => 1,
+          ),
+          \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION
+        );?>
+      <?php //} ?>
   </div>
 
   <div class="product--footer">

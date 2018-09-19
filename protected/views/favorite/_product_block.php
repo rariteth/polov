@@ -63,10 +63,9 @@
   </table>
 
   <?php echo $this->favorite->ui->inputCommentElement($data, array('class' => 'textarea product--comment', 'placeholder' => 'Комментарий, например: "Для детской"', 'rows' => 4)) ?>
-  <!--<a class="product--buy-btn" href="">Купить</a>-->
-  <?php if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>
+  <?php //if ( $data->dump != ProductDump::NOT_AVAILABLE ) { ?>
     <?php echo $this->basket->ui->buttonAdd($data, ['Купить', 'В корзину'], ['class' => 'product--buy-btn'], \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION)?>
-  <?php }?>
+  <?php //}?>
 
 </div>
 

@@ -78,9 +78,10 @@
   font-size: 1.2rem;
 
   @media $small-handheld {
-    overflow: hidden;
-    height: 0;
-    margin-top: 0;
+    /* overflow: hidden; */
+    /* height: 0; */
+    /* margin-top: 0; */
+    margin-top: 20px;
     margin-bottom: 1em;
   }
 
@@ -88,10 +89,18 @@
     display: inline-block;
     vertical-align: middle;
     position: relative;
+
+    @media $mobile {
+      line-height: 2;
+    }
   }
 
   li + li {
     margin-left: 50px;
+
+    @media $mobile {
+      margin-left: 30px;
+    }
 
     &:before {
       content: '';
@@ -105,6 +114,10 @@
       right: 100%; top: 50%;
       transform: rotate(45deg) translateY(-50%);
       margin-right: 24px;
+
+      @media $mobile {
+        margin-right: 15px;
+      }
     }
   }
 
@@ -128,6 +141,10 @@
   margin-top: -9px;
   margin-bottom: -11px;
   cursor: pointer;
+
+  @media $mobile {
+    padding: 5px 20px 7px 30px;
+  }
 
   &:before {
     content: '';

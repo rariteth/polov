@@ -75,13 +75,17 @@
 
               <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
                 <div class="product-card--old-price">
-                  <?php echo PriceHelper::price($model->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?>
+                  <span class="js-price" data-price="<?php echo PriceHelper::price($model->getPriceOld(), '')?>">
+                    <?php echo PriceHelper::price($model->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?>
+                  </span>
                 </div>
               <?php } ?>
 
               <div class="product-card--price">
 
-                <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
+                <span class="js-price" data-price="<?php echo PriceHelper::price($model->getPrice(), '')?>">
+                  <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
+                </span>
                 <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
                   <div class="product-card--discount">
                     <?php echo $economy;?>%

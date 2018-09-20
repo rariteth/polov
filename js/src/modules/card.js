@@ -44,3 +44,20 @@ if (IS_SMALL_MOBILE_WIDTH()) {
     $(this).parent().addClass('is-active');
   });
 }
+
+
+$('.product-card--spinner .amount-basket').on('change keyup paste', function() {
+  const amount = $(this).val();
+
+  if (amount < 1) return;
+
+  $('.js-price').each(function() {
+    const $priceBlock = $(this);
+    const price = $priceBlock.data('price') * amount;
+    $priceBlock.html(getPriceString(price));
+  });
+});
+
+function getPriceString(price) {
+  return `${price} <span class="currency"><span>₽</span></span>`;
+}

@@ -53,7 +53,7 @@ class PriceHelper
    *
    * @return string
    */
-  public static function price($price, $priceSuffix = '', $alternativeText = '<span class="call">Звоните</span>')
+  public static function price($price, $priceSuffix = '', $alternativeText = '<span class="call">Спец. цена, звоните!</span>')
   {
     return self::isNotEmpty($price) ? self::number($price).$priceSuffix : $alternativeText;
   }

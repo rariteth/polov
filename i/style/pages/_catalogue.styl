@@ -78,8 +78,9 @@
   }
 
   @media $small-mobile {
-    position: absolute;
-    left: 0; top: 0;
+    /* position: absolute;
+    left: 0; top: 0; */
+    text-align: center;
 
     &:not(.catalogue-page--sorting_wide) .select-container {
       display: none;
@@ -112,16 +113,22 @@
 }
 
 .mobile-filter-link {
-  @extend .btn;
-  width: 47px; height: @width;
-  background: $blue url(/i/filter-icon.svg) no-repeat 50%;
-  border-radius: 50%;
+  @extend .btn, .h40btn, .rounded-btn;
+  bordered-btn(2px, $blue);
+  /* width: 47px; height: @width; */
+  background-image: url(/i/filter-icon-blue.svg);
+  background-repeat: no-repeat;
+  background-position: 15px 50%;
+  background-color: transparent;
+  padding: 0 15px 0 50px;
+  font-size: 1.5rem;
+  line-height: 35px;
 
-  @media $not-small-mobile {
+  /* @media $not-small-mobile {
     position: absolute;
     left: 0; top: 50%;
     transform: translateY(-50%);
-  }
+  } */
 }
 
 .filter-aside-close {
@@ -531,4 +538,25 @@
   @media $handheld {
     display: none;
   }
+}
+
+.mobile-collections-selector {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 2em;
+
+  .selectric {
+    height: 35px;
+    line-height: 35px;
+  }
+
+  .selectric .label {
+    font-size: 1.4rem;
+    height: 35px;
+    line-height: 35px;
+  }
+}
+
+.mobile-collections-selector--label {
+  margin-bottom: .5em;
 }

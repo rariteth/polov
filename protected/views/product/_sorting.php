@@ -6,7 +6,7 @@
 ?>
 
 <div class="catalogue-page--sorting">
-  <button class="mobile-filter-link not-desktop js-show-mobile-filter"></button>
+  <button class="mobile-filter-link not-desktop js-show-mobile-filter">Фильтры</button>
   <span class="select-container">
       <?php $this->widget('FListViewPageSize', array(
         'template' => '{input}',

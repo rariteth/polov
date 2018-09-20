@@ -33,6 +33,22 @@
 ?>
 
 <?php /*
+<div class="only-small-mobile">
+    <div class="wrapper mobile-collections-selector">
+        <div class="mobile-collections-selector--label">
+            Коллекции A.S.CREATION
+        </div>
+        <select class="js-collection-links-select">
+            <option value="/oboi/f/brand-ascreation/collection_id-antivandal/">Antivandal</option>
+            <option value="/oboi/f/brand-ascreation/collection_id-bohemian_burlesque/">Bohemian Burlesque</option>
+            <option value="/oboi/f/brand-ascreation/collection_id-antivandal/">Antivandal</option>
+            <option value="/oboi/f/brand-ascreation/collection_id-bohemian_burlesque/">Bohemian Burlesque</option>
+        </select>
+    </div>
+</div>
+*/ ?>
+
+<?php /*
 <div class="collections not-small-mobile">
     <div class="collections--header">
         <div class="collections--caption">Коллекции <?php echo $ategoryName ?></div>

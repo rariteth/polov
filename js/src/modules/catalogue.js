@@ -74,3 +74,8 @@ if (IS_SMALL_MOBILE_WIDTH()) {
 $(function() {
   $('img').unveil(200);
 });
+
+
+$DOCUMENT.on('change', '.js-collection-links-select', function() {
+  document.location = $(this).val();
+});

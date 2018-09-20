@@ -6,7 +6,7 @@
 <nav class="main-menu only-desktop js-menu">
   <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
   <ul>
-    <li class="has-dropdown">
+    <li class="has-dropdown catalogue-item">
       <a href="<?php echo ViewHelper::getCatalogUrl() ?>">Каталог обоев</a>
       <div class="dropdown">
         <ul class="wrapper">

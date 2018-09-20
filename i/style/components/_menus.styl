@@ -259,7 +259,6 @@
 
   .has-dropdown {
     > a {
-      font-weight: bold;
       padding-right: 26px;
       position: relative;
       color: $black;
@@ -277,6 +276,10 @@
         transition: all .25s ease;
       }
     }
+  }
+
+  .catalogue-item > a {
+    font-weight: bold;
   }
 
   .dropdown {
@@ -303,6 +306,36 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
+    }
+  }
+
+
+  .has-dropdown:not(.catalogue-item) {
+    position: relative;
+
+    .dropdown {
+      left: -20px;
+      width: auto;
+      white-space: nowrap;
+      padding-left: 20px;
+      padding-right: 20px;
+
+      li + li {
+        margin-top: .5em;
+      }
+
+      a {
+        transition: color .25s ease;
+      }
+
+      a:hover {
+        color: $gray;
+      }
+    }
+
+    &.is-hovered .dropdown {
+      padding-top: 10px;
+      padding-bottom: 15px;
     }
   }
 

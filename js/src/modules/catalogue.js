@@ -1,4 +1,4 @@
-import { $DOCUMENT } from './globals';
+import { $DOCUMENT, $WINDOW } from './globals';
 import { IS_SMALL_MOBILE_WIDTH } from './helpers';
 
 $('.js-toggle-mobile-description').click(function()
@@ -35,14 +35,18 @@ $('.js-toggle-mobile-description').click(function()
       });
   }
 
-  //$('.collections').each(function() {
-  $DOCUMENT.on('yiiListViewUpdated', function(event, id, data)
-  {
-      console.log(id);
+  $DOCUMENT.on('yiiListViewUpdated', (event, id, data) => {
+    if ('filter_extra_collections_block' == id) {
+      expandCollections();
+    }
 
-    if ('filter_extra_collections_block' == id)
-    {
-        expandCollections();
+    const $productList = $('#product_list');
+
+    if ($productList.length) {
+      $WINDOW.scrollTo($productList, {
+        duration: 200,
+        offset: -20,
+      });
     }
   });
 

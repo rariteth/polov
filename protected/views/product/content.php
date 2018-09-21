@@ -28,13 +28,12 @@
   </div>
 
   <div class="catalogue-page--content">
-    <main class="group">
+    <?php if (!empty($collectionsListData)) $this->renderPartial('filter/extra/collections_block', $collectionsListData); ?>
 
+    <main class="group">
       <?php $this->renderPartial('filter/_filters', $_data_);?>
 
       <section class="main-section">
-
-        <?php if (!empty($collectionsListData)) $this->renderPartial('filter/extra/collections_block', $collectionsListData); ?>
 
         <?php if (true !== Arr::getValue($_data_, 'noProductList', false)) {?>
           <?php $this->widget('FListView', [

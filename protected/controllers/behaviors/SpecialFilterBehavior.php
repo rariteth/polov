@@ -8,7 +8,7 @@
 class SpecialFilterBehavior extends SBehavior
 {
 
-    public $collectionsListPageSize = 5;
+    public $collectionsListPageSize = 1000;
 
     public $collectionsListPageVar = 'collection-page';
 

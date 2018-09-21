@@ -179,7 +179,7 @@ class YmlOfferBuilder
 
   public function salesNotes()
   {
-    $this->xml->writeElement('sales_notes', 'Предоплата 100%. Наличные, б/н, картой без комиссии.');
+    $this->xml->writeElement('sales_notes', 'Шоурум. Предоплата. Все виды оплат, в т.ч. online.');
     return $this;
   }
 

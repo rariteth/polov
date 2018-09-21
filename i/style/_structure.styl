@@ -193,6 +193,11 @@ body {
   justify-content: space-between;
   padding-top: 5px;
   padding-bottom: 3px;
+
+  @media $small-notebook {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 .header--basket-block {
@@ -498,6 +503,10 @@ a.header--logout-link {
   position: relative;
   align-self: flex-start;
   flex: 1;
+
+  @media $small-notebook {
+    padding-left: 10px;
+  }
 
   @media $desktop {
     max-width: 430px;

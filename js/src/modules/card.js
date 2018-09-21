@@ -53,11 +53,14 @@ $('.product-card--spinner .amount-basket').on('change keyup paste', function() {
 
   $('.js-price').each(function() {
     const $priceBlock = $(this);
-    const price = $priceBlock.data('price') * amount;
-    $priceBlock.html(getPriceString(price));
+    const oneItemPrice = $priceBlock.data('price') != '' ? $priceBlock.data('price').replace(/\s+/g, '') : false;
+    if (oneItemPrice) {
+      const price = oneItemPrice * amount;
+      $priceBlock.html(getPriceString(price));
+    }
   });
 });
 
 function getPriceString(price) {
-  return `${price} <span class="currency"><span>₽</span></span>`;
+  return `${price.toLocaleString()} <span class="currency"><span>₽</span></span>`;
 }

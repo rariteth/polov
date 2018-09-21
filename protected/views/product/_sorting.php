@@ -20,8 +20,8 @@
         'template' => '{input}',
         'items' => [
           'default' => 'Порядок. Не важно',
-          'price_up' => Yii::t('app', 'Сначала дешевые'),
-          'price_down' => Yii::t('app', 'Сначала дорогие'),
+          'price_up' => Yii::t('app', 'Сначала дешевле'),
+          'price_down' => Yii::t('app', 'Сначала дороже'),
         ],
       ]]
     )); ?>

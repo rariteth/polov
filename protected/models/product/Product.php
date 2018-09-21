@@ -365,7 +365,10 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public static function getIsNewCriteria($criteria = null)
   {
-      return self::getIdsCriteria($criteria, 'novelty = 1');
+    $criteria = isset($criteria) ? $criteria : new CDbCriteria();
+    $criteria->compare('novelty', 1);
+
+    return $criteria;
   }
 
   /**
@@ -374,6 +377,9 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
    */
   public static function getIsHitCriteria($criteria = null)
   {
-      return self::getIdsCriteria($criteria, 'spec = 1');
+    $criteria = isset($criteria) ? $criteria : new CDbCriteria();
+    $criteria->compare('spec', 1);
+
+    return $criteria;
   }
 }

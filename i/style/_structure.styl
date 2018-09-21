@@ -979,7 +979,7 @@ $footer-phones-height = 110px;
 
   .wrapper {
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
 
     @media $mobile {
       flex-direction: column;
@@ -1000,8 +1000,12 @@ $footer-phones-height = 110px;
   }
 }
 
-@media $mobile {
-  .footer--copyright-item + .footer--copyright-item {
+.footer--copyright-item + .footer--copyright-item {
+  @media $not-mobile {
+    margin-left: 30px;
+  }
+
+  @media $mobile {
     margin-top: 1em;
   }
 }

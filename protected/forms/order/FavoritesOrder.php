@@ -8,11 +8,11 @@ return array(
   'elements' => array(
     'name' => array(
       'type' => 'text',
-      'placeholder' => 'Имя получателя'
+      'placeholder' => 'Имя'
     ),
 
     'phone' => array(
-      'type' => 'tel',
+      'type' => 'text',
       'class' => 'inp js-autofocus-inp',
       'placeholder' => 'Телефон для связи*'
     ),

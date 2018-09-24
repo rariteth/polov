@@ -45,14 +45,7 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
           'dataProvider' => $dataProvider,
           'sorterTemplate' => '_sorting',
           'itemView' => '/favorite/_product_block',
-          /*
-          'skin' => ['showRemoveFavorite' => 1],
-          'pager' => [
-            'class' => 'FLinkPager',
-            'maxButtonCount' => 5,
-          ]*/
-          ]);
-        ?>
+        ]);?>
         <?php } else { ?>
         <div class="text-center m35">
           Вы пока не добавляли товаров в закладки
@@ -76,38 +69,6 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
     <div class="wrapper">
       <div class="bookmarks-page--form-container">
         <?php echo $this->favoritesOrderForm ?>
-        <?php /*
-        <form class="form one-column-form bookmarks-form" action="/" method="post">
-          <div class="form-row">
-            <div class="form-field">
-              <input class="inp" type="text" placeholder="Ваше имя*" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <input class="inp" type="tel" placeholder="Номер телефона*" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <input class="inp" type="email" placeholder="Email" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <input class="inp" type="text" placeholder="Город" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <textarea class="textarea" rows="4" placeholder="Любая дополнительная информация, которую Вы готовы нам сообщить"></textarea>
-            </div>
-          </div>
-          <div class="form-submit">
-            <button class="submit-button"><span>Отправить запрос по&nbsp;отмеченным артикулам менеджеру</span></button>
-          </div>
-        </form>
-        */ ?>
 
         <div class="bookmarks-page--form-description">
           <span>

@@ -193,6 +193,11 @@ body {
   justify-content: space-between;
   padding-top: 5px;
   padding-bottom: 3px;
+
+  @media $small-notebook {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 .header--basket-block {
@@ -498,6 +503,10 @@ a.header--logout-link {
   position: relative;
   align-self: flex-start;
   flex: 1;
+
+  @media $small-notebook {
+    padding-left: 10px;
+  }
 
   @media $desktop {
     max-width: 430px;
@@ -970,7 +979,7 @@ $footer-phones-height = 110px;
 
   .wrapper {
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
 
     @media $mobile {
       flex-direction: column;
@@ -991,8 +1000,12 @@ $footer-phones-height = 110px;
   }
 }
 
-@media $mobile {
-  .footer--copyright-item + .footer--copyright-item {
+.footer--copyright-item + .footer--copyright-item {
+  @media $not-mobile {
+    margin-left: 30px;
+  }
+
+  @media $mobile {
     margin-top: 1em;
   }
 }

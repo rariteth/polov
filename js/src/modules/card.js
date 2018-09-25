@@ -53,7 +53,7 @@ $('.product-card--spinner .amount-basket').on('change keyup paste', function() {
 
   $('.js-price').each(function() {
     const $priceBlock = $(this);
-    const oneItemPrice = $priceBlock.data('price') != '' ? $priceBlock.data('price').replace(/\s+/g, '') : false;
+    const oneItemPrice = $priceBlock.data('price') != '' ? $priceBlock.data('price') : false;
     if (oneItemPrice) {
       const price = oneItemPrice * amount;
       $priceBlock.html(getPriceString(price));

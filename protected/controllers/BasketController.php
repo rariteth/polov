@@ -239,7 +239,7 @@ class BasketController extends FController
               /** @var \argilla\collection\base\FCollectionElement $element */
               $object = $collection[$data['index']];
               $element = $object->getCollectionElement();
-              $this->renderPartial('/popups/_basket_success', ['articul' => $object->articul, 'amount' => $element->amount]);
+              $this->renderPartial('/popups/_basket_success', ['articul' => $object->articul, 'amount' => $element->amount, 'unit' => $object->size()->getUnit()]);
               break;
       }
 

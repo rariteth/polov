@@ -10,7 +10,7 @@ $ui = $this->basket->ui;
   <button class="popup--close js-close-popup"></button>
   <div class="basket-success-popup--content">
     <p>Артикул: <span class="basket-success-popup--highlighted-text"><?php echo Arr::get($_data_, 'articul', '')?></span></p>
-    <p>Количество: <span class="basket-success-popup--highlighted-text"><?php echo Yii::t('app', '{n} рулон|{n} рулона|{n} рулонов', Arr::get($_data_, 'amount', 1))?></span></p>
+    <p>Количество: <span class="basket-success-popup--highlighted-text"><?php echo Arr::get($_data_, 'amount', 1)?> <?php echo Arr::get($_data_, 'unit', '')?></span></p>
     <p><?php echo Yii::t('app', 'Добавлен|Добавлены', Arr::get($_data_, 'amount', 1))?> в корзину</p>
     <p class="basket-success-popup--discount">
       Отправьте запрос и получите дополнительную скидку!

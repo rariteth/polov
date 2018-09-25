@@ -65,7 +65,7 @@
           <div class="product-card--row">
             <div class="product-card--group product-card--group_avail-group">
               <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
-                <div class="product-card--avail">Нет в наличии</div>
+                <div class="product-card--avail">Под заказ</div>
               <?php } else if ( $model->dump == ProductDump::AVAILABLE_ORDER ) { ?>
                 <div class="product-card--avail">Под заказ</div>
               <?php } else { ?>

@@ -75,6 +75,6 @@
 
   <div class="promocode-popup--footer">
     <img src="/i/showroom.jpg" alt="" />
-    * Промокод не распространяется на товары фабрик Arte, Eijffinger, Hookedonwalls, Khroma, Architector, Aura, Epoca Wallcovering, Grandeco, KT Exclusive, Lincrusta, Limonta, NLXL, Sirpi, Tiffany, York, Wallquest, Zambaiti, Etro (Rasch), Marburg, BN International, Thibaut, Casamance, Prestigiuos, Casadeco, Rasch, A.S.CREATION, Lutece, Ugepa, Zoffany, SANDERSON, Designers Guild, Morris&amp;Co а также на товар со сниженной ценой
+    <?php echo $this->textBlock('promocode-popup-text')?>
   </div>
 </div>

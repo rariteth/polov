@@ -745,13 +745,6 @@
     font-size: 1.8rem;
     text-decoration: none;
     transition: all .25s ease;
-  }
-
-  li.active a {
-    color: #000;
-  }
-
-  li:not(.active) a {
     width: 47px; height: @width;
     line-height: @height;
     text-align: center;
@@ -764,21 +757,49 @@
       width: 37px; height: @width;
       line-height: @height;
     }
+  }
 
+  li.active a {
+    color: #000;
+  }
+
+  li:not(.active) a {
     &:hover {
       background-color: $dark-blue;
     }
   }
 
+  .previous a,
+  .next a {
+    width: auto; height: auto;
+    background: none !important;
+    color: $blue;
+    box-shadow: none;
+    border-radius: 0;
+    line-height: 1.2;
+    border-bottom: 1px solid transparent;
+    transition: all .25s ease;
+
+    &:hover {
+      border-bottom-color: $blue;
+    }
+  }
+
   .previous a {
-    background-image: url(/i/left-arrow-icon.svg);
+    /* background-image: url(/i/left-arrow-icon.svg);
     background-repeat: no-repeat;
-    background-position: 50%;
+    background-position: 50%; */
+    &:before {
+      content: 'Предыдущая';
+    }
   }
 
   .next a {
-    background-image: url(/i/right-arrow-icon.svg);
+    /* background-image: url(/i/right-arrow-icon.svg);
     background-repeat: no-repeat;
-    background-position: 50%;
+    background-position: 50%; */
+    &:before {
+      content: 'Следующая';
+    }
   }
 }

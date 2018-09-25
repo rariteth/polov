@@ -23,7 +23,7 @@
       <button class="spinner-down js-spinner-down">–</button>
       <?php echo $this->favorite->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <button class="spinner-up js-spinner-up">+</button>
-      <div class="spinner-unit"><?php echo Yii::t('app', 'рулон|рулона|рулонов', $data->collectionAmount) ?></div>
+      <div class="spinner-unit"><?php echo $data->collectionAmount?> <?php echo $data->size()->getUnit();?></div>
     </div>
   </div>
 

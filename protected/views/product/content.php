@@ -49,7 +49,7 @@
             'ajaxType' => 'POST',
             'pager' => [
               'class' => 'IASPager',
-              'maxButtonCount' => 5,
+              'maxButtonCount' => 11,
             ]
           ]);
           ?>

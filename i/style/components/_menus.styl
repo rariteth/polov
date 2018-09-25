@@ -738,6 +738,10 @@
     @media $small-mobile {
       margin-left: 10px;
     }
+
+    @media $handheld {
+      margin-bottom: 10px;
+    }
   }
 
   a {
@@ -782,6 +786,14 @@
 
     &:hover {
       border-bottom-color: $blue;
+    }
+  }
+
+  @media $small-mobile {
+    .previous,
+    .next {
+      width: 100%;
+      margin-bottom: 10px;
     }
   }
 

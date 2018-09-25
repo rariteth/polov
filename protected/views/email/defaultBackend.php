@@ -7,7 +7,7 @@
 ?>
 <?php
   $modelFields = isset($fields) ? $fields : array();
-  if( $model instanceof CModel )
+  if( isset($model) && $model instanceof CModel )
   {
     foreach($model->attributeLabels() as $attribute => $label)
     {

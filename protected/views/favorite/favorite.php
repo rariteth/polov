@@ -71,10 +71,6 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
         <?php echo $this->favoritesOrderForm ?>
 
         <div class="bookmarks-page--form-description">
-          <span>
-            Отправьте запрос<br>
-            и получите дополнительную скидку!
-          </span>
           Наши менеджеры оперативно сообщат о&nbsp;наличии, условия, сроки доставки в Ваш город и индивидуальное предложение, в зависимости от суммы заказа.
         </div>
       </div>
@@ -82,47 +78,3 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
   </div>
   <?php } ?>
 </div>
-
-
-
-<?php /*
-<div class="catalogue-page">
-
-  <div class="wrapper">
-    <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
-
-  <div class="catalogue-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('Закладки')?></h1>
-  </div>
-
-  <div class="catalogue-page--content">
-    <div class="wrapper">
-
-      <section id="<?php echo $jsListId?>-block" class="main-section">
-          <?php if( $dataProvider->totalItemCount > 0 ) {?>
-            <?php $this->widget('FListView', [
-              'id' => $jsListId,
-              'itemsCssClass' => 'vitrine tile-view',
-              'dataProvider' => $dataProvider,
-              'sorterTemplate' => '_sorting',
-              'itemView' => '/favorite/_product_block',
-              'skin' => ['showRemoveFavorite' => 1],
-              'pager' => [
-                'class' => 'FLinkPager',
-                'maxButtonCount' => 5,
-              ]]);
-            ?>
-          <?php } else {?>
-            <div class="text-center m35">
-              Вы пока не добавляли товаров в закладки
-            </div>
-          <?php }?>
-      </section>
-
-    </div>
-  </div>
-
-</div>
-*/ ?>
-

@@ -19,7 +19,7 @@
       <div class="product-card--companions-slider-container">
         <div class="product-card--companions-slider js-gallery-slider">
           <?php foreach($companions as $companion) {?>
-            <a class="item js-toggle-companion" href="<?php echo $companion->getUrl();?>" data-image="<?php echo $companion->getImage();?>" data-article="<?php echo $companion->getArticul();?>" data-price="<?php echo $companion->getPrice();?>">
+            <a class="item js-toggle-companion" href="<?php echo $this->createUrl('product/one', ['url' => $companion->getUrl()])?>" data-image="<?php echo $companion->getImage();?>" data-article="<?php echo $companion->getArticul();?>" data-price="<?php echo $companion->getPrice();?>">
               <img src="<?php echo $companion->getImage();?>" alt="<?php echo CHtml::encode($model->getHeader()) ?>" />
             </a>
           <?php }?>

@@ -46,7 +46,3 @@ $('.js-close-promocode-teaser').click(function(e) {
   e.preventDefault();
   e.stopPropagation();
 });
-
-$(function() {
-  console.log(1);
-});

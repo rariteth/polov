@@ -86,7 +86,6 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
         </td>
       </tr>
     <?php } */?>
-    <?php /* ?>
     <tr style="background: #d9dfe7;">
       <td></td>
       <td colspan="2" style="padding: 10px 0; font-size: 17px;">
@@ -94,6 +93,7 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
       </td>
       <td colspan="2" style="text-align: right; padding: 10px 20px 10px 0; font-size: 17px;">
         900
+        <?php /*
         <?php if( PriceHelper::isNotEmpty($order->deliveryPrice) || $order->getDelivery()->deliveryType->isFreeDelivery($order->getSum())) {?>
           <?php if( $order->getDelivery()->deliveryType->isFreeDelivery($order->getSum()) ) {?>
             Бесплатно
@@ -101,9 +101,9 @@ Yii::import('frontend.models.order.delivery.OrderDeliveryType');
             <?php echo PriceHelper::price($model->deliveryPrice, '')?>
           <?php }?>
         <?php } ?>
+        */ ?>
       </td>
     </tr>
-    <?php */ ?>
     <tr>
       <td></td>
       <td colspan="2" style="padding: 10px 0; font-size: 20px;">Стоимость выбранных товаров:</td>

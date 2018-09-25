@@ -81,7 +81,7 @@ class BasketController extends FController
 
       Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
 
-      Yii::app()->notification->send('FavoritesOrderBackend', ['model' => $order], null, 'backend');
+      Yii::app()->notification->send('FavoritesOrderBackend', ['model' => $order, 'order' => $order], null, 'backend');
       Yii::app()->notification->send('FavoritesOrder', ['model' => $order], $order->getBuyer()->getEmail());
 
       $formMessage = $this->textBlockRegister(

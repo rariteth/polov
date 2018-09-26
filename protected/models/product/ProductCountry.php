@@ -24,8 +24,10 @@ class ProductCountry extends FActiveRecord
   {
     return array(
       'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
+      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'variantAttribute' => 'id',]
     );
   }
+
   public function defaultScope()
   {
     $alias = $this->getTableAlias(false, false);
@@ -35,4 +37,45 @@ class ProductCountry extends FActiveRecord
       'order' => "IF($alias.position=0, 99999, $alias.position), $alias.name",
     );
   }
+
+    /**
+     * @param bool $absolute
+     * @param int|ProductPartition $partitionId
+     *
+     * @return string
+     */
+    public function getUrl($absolute = false, $partitionId = 'auto')
+    {
+        $route = 'product/partition';
+
+        if ($partitionId instanceof ProductPartition)
+        {
+            $actionParams = ['partition' => $partitionId->url];
+        }
+        else
+        {
+            if ('auto' === $partitionId)
+                $partitionId = (int) StatisticService::getInstance()->getCategoryMainPartition($this->id);
+
+            if ((int) $partitionId <= 0)
+                $partitionId = ProductPartition::OBOI_ID;
+
+            $actionParams = ['partition' => ProductPartition::findUrlById($partitionId)];
+        }
+
+        $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);
+
+        $filterParams = [
+            $this->getParameter() => $this->getFacetAlias(),
+        ];
+
+        $request = Yii::app()->request;
+        if ($request instanceof FilterHttpRequest)
+        {
+            /** @var FilterHttpRequest $request */
+            $url = $request->getFilterUrl($filterParams, $url);
+        }
+
+        return $url;
+    }
 }

@@ -256,7 +256,8 @@ class ProductController extends FController
 
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
-      $productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
+      //$productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
+      $productModel->country->name => $productModel->country->getUrl(false, $productModel->partition),
       $productModel->category->name => $productModel->category->getUrl(false, $productModel->partition),
     ];
 

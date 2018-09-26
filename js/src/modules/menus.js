@@ -70,3 +70,7 @@ $('.js-toggle-menu-item').click(function(e) {
 
   $(this).closest('.has-dropdown').toggleClass('is-hovered');
 });
+
+$('.js-mobile-search .btn').click(function() {
+  $(this).closest('form').submit();
+});

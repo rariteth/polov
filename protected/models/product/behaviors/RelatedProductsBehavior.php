@@ -49,16 +49,24 @@ class RelatedProductsBehavior extends AssociationBehavior
    *
    * @param int $limit
    * @param string $order
+   * @param int[] $exclude
    *
    * @return FActiveDataProvider
    */
-  public function getSimilarProducts($limit = 5, $order = 't.dump DESC')
+  public function getSimilarProducts($limit = 5, $order = 't.dump DESC', $exclude = [])
   {
     if( $this->owner->isNewRecord )
       return false;
 
     $criteria = new CDbCriteria();
     $criteria->compare('t.id', '<>'.$this->owner->id);
+
+    if (!empty($exclude))
+    {
+        if (!is_array($exclude))
+            $exclude = [$exclude];
+        $criteria->addNotInCondition('t.id', $exclude);
+    }
 
     $orderList = [
       'IF(dump > ' . ProductDump::NOT_AVAILABLE . ', 0, 1)',

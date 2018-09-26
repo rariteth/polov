@@ -264,6 +264,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
       foreach($this->getCommonAssociation('color', false)->getModels() as $product)
       {
         $this->colors[] = [
+          'id' => $product->id,
           'url' => $product->getUrl(),
           'active' => $product->id == $this->id,
           'image' => $product->image,
@@ -291,6 +292,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
         foreach($this->getCommonAssociation('companion', false)->getModels() as $product)
         {
             $this->companions[] = [
+                'id' => $product->id,
                 'url' => $product->getUrl(),
                 'active' => $product->id == $this->id,
                 'image' => $product->image,

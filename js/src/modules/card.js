@@ -9,10 +9,11 @@ import { IS_SMALL_MOBILE_WIDTH } from './helpers';
     e.preventDefault();
 
     const $this = $(this);
-    let link = $this.attr('href');
+    let link = $this.data('href');
     let src = $this.data('image');
     let article = $this.data('article');
     let price = $this.data('price');
+    let $btn = $this.find('.js-companion-buy-btn').clone();
 
     $('.js-companion-link').attr('href', link);
     $('.js-companion-image').css('background-image', `url(${src})`);
@@ -23,6 +24,7 @@ import { IS_SMALL_MOBILE_WIDTH } from './helpers';
     } else {
       $('.js-companion-price').next('.currency').show();
     }
+    $popup.find('.js-companion-buy-btn').replaceWith($btn);
 
     if ($this.hasClass('is-active')) {
       $popup.stop(true, true).fadeOut();

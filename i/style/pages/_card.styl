@@ -259,6 +259,10 @@
   .item {
     position: relative;
 
+    &:not(.is-active) {
+      cursor: pointer;
+    }
+
     &:before {
       content: '';
       display: block;

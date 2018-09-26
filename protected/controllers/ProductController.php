@@ -294,7 +294,12 @@ class ProductController extends FController
        * @var \argilla\collection\components\FVisitedCollection $visitedCollection
        */
       $visitedCollection = $this->getVisited()->getCollection();
+
+      if ($myIndex = $visitedCollection->getIndex($productModel))
+          $visitedCollection->remove($myIndex);
+
       $visitedCollection->add($productModel);
+      $visitedCollection->sort = 'DESC';
 
       $visitedCriteria = new CDbCriteria();
       $visitedCriteria->compare('t.id', '<>' . $productModel->id);

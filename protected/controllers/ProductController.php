@@ -268,12 +268,19 @@ class ProductController extends FController
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
 
+    $colors = $productModel->getColors();
+    $companions = $productModel->getCompanions();
+
+    $excludeSimilar = array_merge(Arr::getColumn($colors, 'id'), Arr::getColumn($companions, 'id'));
+
     $data = array(
       'model' => $productModel,
-      'similarDataProvider' => $productModel->getSimilarProducts(30),
+      'similarDataProvider' => $productModel->getSimilarProducts(30, 't.dump DESC', $excludeSimilar),
       //'relatedDataProvider' => $productModel->getRelatedProducts(12),
       'visitedDataProvider' => new FArrayDataProvider([]),
       'statistic' => StatisticService::getInstance(),
+      'colors' => $colors,
+      'companions' => $companions,
     );
 
     $this->buyCheaperRequestForm->elements->add('articul', [

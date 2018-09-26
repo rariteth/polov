@@ -80,6 +80,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
 
   private $colors;
 
+  private $companions;
+
   private $size;
 
   public function __get($name)
@@ -264,12 +266,42 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
         $this->colors[] = [
           'url' => $product->getUrl(),
           'active' => $product->id == $this->id,
-          'image' => $product->image
+          'image' => $product->image,
+          'header' => $product->getHeader(),
         ];
       }
     }
 
     return $this->colors;
+  }
+
+  /**
+   * @return array
+   * @throws CHttpException
+   */
+  public function getCompanions()
+  {
+    if( is_null($this->companions) )
+    {
+        $this->companions = [];
+
+        /**
+         * @var Product $product
+         */
+        foreach($this->getCommonAssociation('companion', false)->getModels() as $product)
+        {
+            $this->companions[] = [
+                'url' => $product->getUrl(),
+                'active' => $product->id == $this->id,
+                'image' => $product->image,
+                'price' => $product->getPrice(),
+                'articul' => $product->articul,
+                'header' => $product->getHeader(),
+            ];
+        }
+    }
+
+    return $this->companions;
   }
 
   /**

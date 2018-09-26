@@ -13,14 +13,14 @@
     </a>
   <?php } ?>
 
-  <?php if( $companions = $model->relatedData()->getCompanions() ) {?>
+  <?php if( $companions = $model->getCompanions() ) {?>
     <div class="product-card--companions">
       <div class="product-card--companions-caption">Компаньоны (<?php echo count($companions)?> шт)</div>
       <div class="product-card--companions-slider-container">
         <div class="product-card--companions-slider js-gallery-slider">
           <?php foreach($companions as $companion) {?>
-            <a class="item js-toggle-companion" href="<?php echo $this->createUrl('product/one', ['url' => $companion->getUrl()])?>" data-image="<?php echo $companion->getImage();?>" data-article="<?php echo $companion->getArticul();?>" data-price="<?php echo $companion->getPrice();?>">
-              <img src="<?php echo $companion->getImage();?>" alt="<?php echo CHtml::encode($model->getHeader()) ?>" />
+            <a class="item js-toggle-companion" href="<?php echo $companion['url']?>" data-image="<?php echo $companion['image']?>" data-article="<?php echo $companion['articul']?>" data-price="<?php echo $companion['price']?>">
+              <img src="<?php echo $companion['image']?>" alt="<?php echo CHtml::encode($companion['header']) ?>" title="<?php echo CHtml::encode($companion['header']) ?>" />
             </a>
           <?php }?>
         </div>
@@ -66,7 +66,7 @@
       <div class="product-card--gallery-slider js-gallery-slider">
         <?php foreach($colors as $color) {?>
           <a class="item<?php echo $color['active'] ? ' active' : ''?>" href="<?php echo $color['url'];?>">
-            <img src="<?php echo $color['image'];?>" alt="" />
+            <img src="<?php echo $color['image'];?>" alt="<?php echo CHtml::encode($color['header']) ?>" title="<?php echo CHtml::encode($color['header']) ?>" />
           </a>
         <?php }?>
       </div>

@@ -46,7 +46,7 @@
     </li>
     <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], ['menuWrapperTag' => false]) ?>
   </ul>
-  <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="mobile-menu--search only-mobile">
+  <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="mobile-menu--search js-mobile-search only-mobile">
     <?php
       $this->widget('SearchWidget', array(
         'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',

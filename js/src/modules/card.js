@@ -17,7 +17,12 @@ import { IS_SMALL_MOBILE_WIDTH } from './helpers';
     $('.js-companion-link').attr('href', link);
     $('.js-companion-image').css('background-image', `url(${src})`);
     $('.js-companion-article').text(article);
-    $('.js-companion-price').text(price.toLocaleString());
+    $('.js-companion-price').html((price > 0) ? price.toLocaleString() : '<span class="s11">Спец. цена, звоните!</span>');
+    if (price == 0) {
+      $('.js-companion-price').next('.currency').hide();
+    } else {
+      $('.js-companion-price').next('.currency').show();
+    }
 
     if ($this.hasClass('is-active')) {
       $popup.stop(true, true).fadeOut();

@@ -299,6 +299,8 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
                 'price' => $product->getPrice(),
                 'articul' => $product->articul,
                 'header' => $product->getHeader(),
+                'primaryKey' => $product->id,
+                'data-type' => get_class($product),
             ];
         }
     }

@@ -20,8 +20,9 @@
       <div class="product-card--companions-slider-container">
         <div class="product-card--companions-slider js-gallery-slider">
           <?php foreach ($companions as $companion) {?>
-            <a class="item js-toggle-companion" href="<?php echo $companion['url']?>" data-image="<?php echo $companion['image']?>" data-article="<?php echo $companion['articul']?>" data-price="<?php echo $companion['price']?>">
+            <a class="item js-toggle-companion" href="<?php echo $companion['url']?>" data-image="<?php echo $companion['image']?>" data-article="<?php echo $companion['articul']?>" data-price="<?php echo CHtml::encode(PriceHelper::price($companion['price'], ' <span class=\"currency\"><span>₽</span></span>', '<span class=\"call\">Спец. цена, звоните!</span>'))?>">
               <img src="<?php echo $companion['image']?>" alt="<?php echo CHtml::encode($companion['header']) ?>" title="<?php echo CHtml::encode($companion['header']) ?>" />
+              <?php //echo $this->basket->ui->buttonAdd($companion, array('Купить', 'В корзину'), array('class' => 'product-card--buy-btn', 'href' => $this->createUrl('order/firstStep')), \argilla\collection\ui\BasketUI::BT_GO_TO_COLLECTION);?>
             </a>
           <?php }?>
         </div>
@@ -34,7 +35,7 @@
     <div class="companion-popup--image js-companion-image"></div>
     <div class="companion-popup--buy-block">
       <div class="companion-popup--article">Арт. <span class="js-companion-article"></span></div>
-      <div class="companion-popup--price"><span class="js-companion-price"></span> <span class="currency">₽</span></div>
+      <div class="companion-popup--price"><span class="js-companion-price"></span></div>
       <a class="companion-popup--buy-button js-companion-link" href="">Купить</a>
     </div>
     <a class="companion-popup--card-link js-companion-link">Перейти в карточку</a>

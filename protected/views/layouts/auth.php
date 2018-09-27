@@ -15,6 +15,11 @@
 
 <body class="auth-page">
 
+<a class="mobile-menu-link not-desktop js-toggle-mobile-menu" href="#mobile-menu"><span class="bars"></span></a>
+
+<?php $this->renderPartial('/_mobile-menu', $_data_);?>
+
+
 <?php echo $content; ?>
 
 <?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>

@@ -36,6 +36,7 @@
     @media $small-handheld {
       padding-left: 0;
       padding-right: 0;
+      padding-bottom: 0;
     }
   }
 }
@@ -59,6 +60,8 @@
 
   @media $small-handheld {
     flex-direction: column;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 }
 
@@ -67,7 +70,7 @@
 
   @media $small-handheld {
     background: $blue;
-    padding: 20px;
+    padding: 50px 20px 20px;
   }
 }
 
@@ -133,12 +136,6 @@
   }
 }
 
-.auth-page--header {
-  @media $small-mobile {
-    display: none;
-  }
-}
-
 .auth-page--back-link {
   @extend .btn, .white-bordered-btn, .rounded-btn;
   line-height: 33px;
@@ -165,6 +162,11 @@
   &:hover:before {
     border-color: $white;
   }
+
+  @media $small-mobile {
+    position: absolute;
+    left: 50px; top: 10px;
+  }
 }
 
 .auth-page--header-content {
@@ -174,6 +176,10 @@
 
   @media $not-small-handheld {
     justify-content: space-between;
+  }
+
+  @media $small-mobile {
+    display: none;
   }
 }
 

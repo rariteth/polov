@@ -11,7 +11,7 @@
  * - catalog_picture - для блока Рисунки
  * - catalog_price - для блока Цена
  * - catalog_vid - для блока Вид
- * - catalog_brands - для блока Популярные бренды
+ * - catalog_brands - для блока Популярные бренды/фабрики
  */
 class MenuBuilder extends BaseMenuBuilder
 {

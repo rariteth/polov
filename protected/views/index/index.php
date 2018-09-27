@@ -95,7 +95,7 @@
     </div>
 
     <div class="text-center">
-      <a class="brands-section--more-link" href="<?php echo $this->createUrl('product/collections') ?>">Все бренды</a>
+      <a class="brands-section--more-link" href="<?php echo $this->createUrl('product/collections') ?>">Все фабрики</a>
     </div>
   </div>
 </section>

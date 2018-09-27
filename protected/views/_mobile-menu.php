@@ -36,7 +36,7 @@
           <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
         </li>
         <li class="has-dropdown dropdown--column_multicolumn">
-          <a class="dropdown--caption">Популярные бренды</a>
+          <a class="dropdown--caption">Популярные фабрики</a>
           <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
           <div class="dropdown--catalogue-link">
             <a href="<?php echo $this->createUrl('product/partition', ['partition' => 'oboi']) ?>"><span>Показать все обои<br> (около 50 000 артикулов)</span></a>

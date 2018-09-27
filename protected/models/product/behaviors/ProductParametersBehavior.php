@@ -159,7 +159,7 @@ class ProductParametersBehavior extends CModelBehavior
 
     if ($category)
     {
-        $fake = $this->createFakeParameter('Бренд', $category->name, 'category_id');
+        $fake = $this->createFakeParameter('Фабрика', $category->name, 'category_id');
         if ($partition)
         {
             $url = $category->getUrl(false, $partition);

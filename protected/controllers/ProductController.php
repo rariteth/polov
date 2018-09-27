@@ -52,7 +52,7 @@ class ProductController extends FController
    */
   public function actionCategories()
   {
-    $this->breadcrumbs = array('Бренды');
+    $this->breadcrumbs = array('Фабрики');
 
     $criteria = new CDbCriteria();
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
@@ -80,7 +80,7 @@ class ProductController extends FController
     $modelCategory = ProductCategory::model()->findByUrl($category);
 
     $this->breadcrumbs = array(
-      'Бренды' => $this->createUrl('product/categories'),
+      'Фабрики' => $this->createUrl('product/categories'),
     );
 
     $criteria = new CDbCriteria();
@@ -107,7 +107,7 @@ class ProductController extends FController
       throw new CHttpException(404, 'Страница не найдена');
 
     $this->breadcrumbs = array(
-      'Бренды' => $this->createUrl('product/categories'),
+      'Фабрики' => $this->createUrl('product/categories'),
       $modelCategory->name => ['product/category', 'category' => $modelCategory->url],
       $modelCollection->name,
     );

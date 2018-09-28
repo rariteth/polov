@@ -13,7 +13,7 @@
     <div class="filter--group-toggler"></div>
   </div>
 
-  <div class="filter--group-body js-filter-group-body">
+  <div class="filter--group-body is-expanded js-filter-group-body">
     <div class="filter--colors-group">
     <?php foreach($element->items as $item) { ?>
       <div class="item">

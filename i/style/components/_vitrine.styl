@@ -52,10 +52,6 @@
       flex-basis: calc(20% - 8px);
       padding-top: 20px;
       padding-bottom: 20px;
-
-      &:not(:nth-child(4n + 4)) {
-        margin-right: 10px;
-      }
     }
 
     @media $small-handheld {
@@ -278,6 +274,12 @@
         margin-right: 20px;
       }
     }
+
+    @media $landscape-tablet {
+      &:not(:nth-child(4n + 4)) {
+        margin-right: 10px;
+      }
+    }
   }
 }
 
@@ -295,6 +297,12 @@
       flex-basis: calc(25% - 8px);
 
       &:not(:nth-child(4n + 4)) {
+        margin-right: 10px;
+      }
+    }
+
+    @media $landscape-tablet {
+      &:not(:nth-child(5n + 5)) {
         margin-right: 10px;
       }
     }

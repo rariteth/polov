@@ -25,6 +25,8 @@ class OboimaApiLogger
   {
     $this->logger = new Logger('api.log', 10, 5);
     $this->logger->setDir('api');
+
+    $this->initCatchError();
   }
 
   public function logInput()
@@ -51,5 +53,21 @@ class OboimaApiLogger
 
     $this->logger->log(implode("\n", $message));
     $this->logger->flush();
+  }
+
+  /**
+   * @throws \CException
+   */
+  private function initCatchError()
+  {
+    Yii::app()->attachEventHandler('onException', function ($event) {
+      /** @var \CExceptionEvent $event */
+      $this->logger->error($event->exception->getMessage());
+    });
+
+    Yii::app()->attachEventHandler('onError', function ($event) {
+      /** @var \CErrorEvent $event */
+      $this->logger->error($event->exception->getMessage());
+    });
   }
 }

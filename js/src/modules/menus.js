@@ -6,14 +6,17 @@ if (IS_DESKTOP) {
   $menus.on('mouseenter.js-menu', 'li', function() {
     const $this = $(this);
 
-    clearTimeout($this.data('hoverTimeout'));
-    $this.addClass('is-hovered');
+    clearTimeout($this.data('unhoverTimeout'));
+
+    $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 1000));
   });
 
   $menus.on('mouseleave.js-menu', 'li', function() {
     const $this = $(this);
 
-    $this.data('hoverTimeout', setTimeout(() => { $this.removeClass('is-hovered'); }, 200));
+    clearTimeout($this.data('hoverTimeout'));
+
+    $this.data('unhoverTimeout', setTimeout(() => { $this.removeClass('is-hovered'); }, 200));
   });
 }
 

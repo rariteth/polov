@@ -56,12 +56,6 @@ class OrderService
     {
       $order->getBuyer()->setId(Yii::app()->user->getId());
     }
-    else
-    {
-      $userManager = new UserManager();
-      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
-      $order->getBuyer()->setId($userId);
-    }
 
     if( $roistatCookie = Yii::app()->request->cookies['roistat_visit'] )
     {
@@ -69,6 +63,16 @@ class OrderService
     }
 
     return $order;
+  }
+
+  public function autoCreateUser(\argilla\order\domains\Order $order)
+  {
+    if( empty(Yii::app()->user->getId()) )
+    {
+      $userManager = new UserManager();
+      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
+      $order->getBuyer()->setId($userId);
+    }
   }
 
   public function saveOrder(argilla\order\domains\Order $order)

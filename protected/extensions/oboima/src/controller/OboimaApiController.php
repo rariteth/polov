@@ -134,7 +134,7 @@ class OboimaApiController extends FController
   protected function afterAction($action)
   {
     parent::afterAction($action);
-    $output = ob_get_flush();
+    $output = ob_get_contents();
     $this->logger->logOutput($output);
   }
 }

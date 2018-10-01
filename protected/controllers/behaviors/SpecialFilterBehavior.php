@@ -50,53 +50,7 @@ class SpecialFilterBehavior extends SBehavior
                     $collection->url = $item;// Чтобы воспользоваться стандартным для фильтра алгоритмом генерации ссылок!
                 }
 
-                $dataProvider = new FArrayDataProvider($list);
-
-                /** @var FPagination $pagination */
-                $pagination = $dataProvider->pagination;
-                $pagination->pageSize = ($this->collectionsListPageSize > 0 ? $this->collectionsListPageSize : 5);
-                $pagination->pageVar = (!empty($this->collectionsListPageVar) ? $this->collectionsListPageVar : 'collection-page');
-                //$pagination->excludeFilterParams[] = $this->collectionsFilterParam;// Чтобы можно было переключать страницы при выбранном фильтре по параметру...
-
-                // Половина проверок при генерации URL'ов идёт через Yii::app()->urlManager...
-                $manager = Yii::app()->urlManager;
-                if ($manager instanceof FUrlManager)
-                {
-                    $addParams = [$pagination->pageVar => 1];
-                    $defParams = array_merge(
-                        $addParams,
-                        $manager->getDefaultParams()
-                    );
-                    $manager->setDefaultParams($defParams);
-                }
-
-                // ..но вторая половина проверок напрямую обращается к $manager->rules
-                // Особенно FController::getActionParams()
-                // Решил конртоллер не трогать, т.к. трудно сказать, на что это повлияет, слишком много времени на тестирование
-                $ruleIndex = $manager->ruleIndex;
-                $defParams = Arr::getValue($manager->rules, [$ruleIndex, 'defaultParams']);
-                $manager->rules[$ruleIndex]['defaultParams'] = array_merge(
-                    $addParams,
-                    is_array($defParams) ? $defParams : []
-                );
-
-                // Если это AJAX-запрос для подгрузки новой страницы в список коллекций, не надо рендерить тяжеленный список товаров!
-                // Определить это мым можем до автоматической инициализации $pagination т.к. оно пишет в $_GET
-                $selectedPage = (int) $request->getParam($pagination->pageVar, 0);
-                if ($selectedPage > 0 && $request->isAjaxRequest)
-                    $ret['noProductList'] = true;
-
-                // Если выбрана какая-нибудь коллекция, покажем сразу ту страницу, на которой она находится
-                $selected = $collectionsElement->getSelectedItems();
-                if ($selectedPage <= 0 && !empty($selected))
-                {
-                    $arr = array_values($collectionsElement->items);
-                    $key = array_search(reset($selected), $arr);
-                    $pagination->currentPage = floor($key / $pagination->pageSize);
-                }
-
-                // getData() инициализирует $pagination, иначе $pagination->getCurrentPage() будет выдавать ошибку
-                $dataProvider->getData(true);
+                $dataProvider = new FArrayDataProvider($list, ['pagination' => false]);
 
                 // Название выбранного бренда для вывода в шаблон
                 $categoryElement = $filter->elements()
@@ -106,7 +60,7 @@ class SpecialFilterBehavior extends SBehavior
                 // Показать список коллекций сразу в развёрнутом виде?
                 $expanded = Yii::app()->request->isAjaxRequest
                     || count($collectionsElement->getSelectedItems()) > 0
-                    || $pagination->getCurrentPage() > 1;
+                 ;
 
                 // Наконец-то добрались до формирования данных для шаблона
                 $ret['collectionsListData'] = [

@@ -67,16 +67,19 @@ class FilterHttpRequest extends CHttpRequest
     return $this->urlCoder->encode($route, $this->filterKey, $params);
   }
 
-  public function getPaginationFilterUrl($params, $pageVar, $page, $alternativeRoute = null)
+  public function getPaginationFilterUrl($filterParams, $pageVar, $page, $paginationParams = [], $alternativeRoute = null)
   {
     if( $alternativeRoute )
-      return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $params);
+      return $this->urlCoder->encode($alternativeRoute, $this->filterKey, $filterParams);
 
     /** @var FController $controller */
     $controller = Yii::app()->controller;
 
     $currentRoute = $controller->getCurrentRoute();
     $actionParams = $controller->getActionParams();
+
+    if (!empty($paginationParams))
+        $actionParams = array_merge($paginationParams, $actionParams);
 
     $pageVars = $this->urlCoder->pageVars;
 
@@ -93,10 +96,10 @@ class FilterHttpRequest extends CHttpRequest
     }
 
     $route = $controller->createUrl($currentRoute, $actionParams);
-    $url = $this->urlCoder->encode($route, $this->filterKey, $params);
+    $url = $this->urlCoder->encode($route, $this->filterKey, $filterParams);
 
     // Для правил пагинации основного товарного FListView, чтобы номер страницы всегда был после фильтра
-    if ('page' == $pageVar && preg_match("~^(?P<base>.+/)(?P<page>{$page}/)(?P<filter>{$this->filterKey}/.+)(?P<query>\?.+$)*~is", $url, $matches))
+    if ('page' == $pageVar && preg_match("~^(?P<base>.+/)(?P<page>{$page}/)(?P<filter>{$this->filterKey}/[^\?]+)(?P<query>\?.+$)*~is", $url, $matches))
     {
       $url = Arr::get($matches, 'base', '', true)
         . Arr::get($matches, 'filter', '', true)

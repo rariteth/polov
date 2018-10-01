@@ -90,18 +90,15 @@ class FPagination extends CPagination
 
         if ($request instanceof FilterHttpRequest)
         {
-            if (empty($this->excludeFilterParams))
-                $filterUrl = $request->getCurrentPaginationFilterUrl($this->pageVar, $page+1);
-            else
+            $paginationParams = ($this->params === null ? $_GET : $this->params);
+            $filterParams = [];
+
+            foreach ($request->getUrlParams() as $param => $value)
             {
-                $params = [];
-                foreach ($request->getUrlParams() as $param => $value)
-                {
-                    if (!in_array($param, $this->excludeFilterParams))
-                        $params[$param] = $value;
-                }
-                $filterUrl = $request->getPaginationFilterUrl($params, $this->pageVar, $page+1);
+                if (empty($this->excludeFilterParams) || !in_array($param, $this->excludeFilterParams))
+                    $filterParams[$param] = $value;
             }
+            $filterUrl = $request->getPaginationFilterUrl($filterParams, $this->pageVar, $page+1, $paginationParams);
 
             return $filterUrl;
         }

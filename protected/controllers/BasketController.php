@@ -39,6 +39,7 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
+      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_CREATE, $order);
       Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
 
       Yii::app()->notification->send('FastOrderBackend', ['order' => $order], null, 'backend');
@@ -79,6 +80,7 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
+      Yii::app()->eventManager->trigger(EventManager::FAST_ORDER_AFTER_CREATE, $order);
       Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
 
       Yii::app()->notification->send('FavoritesOrderBackend', ['model' => $order, 'order' => $order], null, 'backend');
@@ -111,7 +113,8 @@ class BasketController extends FController
       $repository->createOrder($order);
       $order = $repository->getOrderById($order->getId());
 
-      Yii::app()->eventManager->triggerEndRequest(EventManager::FAST_ORDER_AFTER_RENDER, $order);
+      Yii::app()->eventManager->trigger(EventManager::REQUEST_ORDER_AFTER_RENDER, $order);
+      Yii::app()->eventManager->triggerEndRequest(EventManager::REQUEST_ORDER_AFTER_RENDER, $order);
 
       Yii::app()->notification->send('RequestProductBackend', ['order' => $order], null, 'backend');
       Yii::app()->notification->send('RequestProductOrder', ['model' => $order], $order->getBuyer()->getEmail());

@@ -52,6 +52,7 @@ class OrderController extends FController
     $form = $this->orderService->createForm();
     $isSubmitAndValid = $this->orderService->fillAndValidateForm($form);
     $order = $this->orderService->createOrder($form, $this->basket);
+    //$this->orderService->autoCreateUser($order);
     //$this->orderService->configureForm($form, $order);
 
     if( $isSubmitAndValid )

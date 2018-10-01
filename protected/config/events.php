@@ -20,6 +20,11 @@ return [
     //new argilla\ext\retailCrm\handlers\RetailCrmCallbackEventHandler()
   ],
 
+  EventManager::FAST_ORDER_AFTER_CREATE => [
+    new oboima\SendOrderEventHandler()
+  ],
+
+
   EventManager::FAST_ORDER_AFTER_RENDER => [
     //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler()
   ],

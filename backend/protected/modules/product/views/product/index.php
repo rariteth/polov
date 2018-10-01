@@ -14,6 +14,10 @@ $this->widget('BCustomColumnsGridView', array(
   'buttonsTemplate' => 'buttons/_form_button_create',
   'columns' => [
     [
+      'name' => 'url',
+      'value' => function($model){return $model->getUrl().'/';},
+    ],
+    [
       'name' => 'BProduct',
       'header' => 'Пирвязанные товары',
       'class' => 'BPopupColumn',

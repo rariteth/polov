@@ -7,6 +7,10 @@
 
 namespace oboima\model;
 
+use Yii, Arr;
+
+Yii::import('share.helpers.Arr');
+
 /**
  * Class OboimaToken
  *
@@ -147,7 +151,7 @@ class OboimaToken extends \SActiveRecord
         do
         {
             $sketch = $prefix;
-            for ($i = mb_strlen($sketch); $i <= $length; $i ++)
+            for ($i = mb_strlen($sketch); $i < $length; $i ++)
             {
                 $sketch .= Arr::random($chars);
             }

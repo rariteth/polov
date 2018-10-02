@@ -30,20 +30,20 @@ $DOCUMENT.on('keyup paste', '.js-filter-search', function(e) {
   }
 });
 
-$('.js-show-mobile-filter').click(function() {
+$DOCUMENT.on('click', '.js-show-mobile-filter', function() {
   let $filter = $('#filter-aside');
 
   $filter.stop(true, true).fadeIn();
 });
 
-$('.js-show-mobile-filter').click(function() {
+$DOCUMENT.on('click', '.js-show-mobile-filter', function() {
   let $filter = $('#filter-aside');
 
   $filter.stop(true, true).fadeIn();
   $BODY.addClass('no-overflow');
 });
 
-$('.js-close-mobile-filter').click(function() {
+$DOCUMENT.on('click', '.js-close-mobile-filter', function() {
   let $filter = $('#filter-aside');
 
   $filter.stop(true, true).fadeOut();

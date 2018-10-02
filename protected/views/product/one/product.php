@@ -114,9 +114,9 @@
                     <td><?php echo $width?></td>
                   </tr>
                 <?php }?>
-                <?php if( $rapport = $model->size()->getRapportMeter() ) {?>
+                <?php if( $rapport = $model->size()->getRapportCentimeter()) {?>
                   <tr>
-                    <td>Подгон в рулоне (м):</td>
+                    <td>Подгон в рулоне (см):</td>
                     <td><?php echo $rapport;?></td>
                   </tr>
                 <?php }?>

@@ -101,12 +101,12 @@ class ProductSize
     return $this->format($this->product->width) * Arr::get($this->metreMultiplierList, $this->product->width_unit, 0);
   }
 
-  public function getRapportMeter()
+  public function getRapportCentimeter()
   {
     if( empty($this->product->rapport) )
       return null;
 
-    return $this->format($this->product->rapport) * Arr::get($this->metreMultiplierList, $this->product->rapport_unit, 0);
+    return $this->format($this->product->rapport) * Arr::get($this->metreMultiplierList, $this->product->rapport_unit, 0) * 100;
   }
 
   public function getUnit()

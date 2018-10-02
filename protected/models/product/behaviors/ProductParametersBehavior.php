@@ -168,14 +168,14 @@ class ProductParametersBehavior extends CModelBehavior
         $parameters[] = $fake;
     }
 
-    if( $length = $this->owner->size()->getLengthText() )
-      $parameters[] = $this->createFakeParameter('Длина', $length);
+    if( $length = $this->owner->size()->getLengthMeter() )
+      $parameters[] = $this->createFakeParameter('Длина', $length.' м.');
 
-    if( $width = $this->owner->size()->getWidthText() )
-      $parameters[] = $this->createFakeParameter('Ширина', $width);
+    if( $width = $this->owner->size()->getWidthMeter() )
+      $parameters[] = $this->createFakeParameter('Ширина', $width.' м.');
 
-    if( $rapport = $this->owner->size()->getRapportText() )
-      $parameters[] = $this->createFakeParameter('Раппорт', $rapport);
+    if( $rapport = $this->owner->size()->getRapportCentimeter() )
+      $parameters[] = $this->createFakeParameter('Раппорт', $rapport.' см.');
 
     $daoFacet = new DaoFacet();
     $filterFacets =  $daoFacet->getParametersByAttributes(['visible' => 1], false, 'parameter');

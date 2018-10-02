@@ -17,6 +17,7 @@ Yii::import('backend.components.interfaces.*');
 Yii::import('backend.modules.user.components.*');
 Yii::import('backend.modules.user.models.*');
 Yii::import('backend.models.behaviors.*');
+Yii::import('ext.upload.components.UploadBehavior');
 
 /*
 <?xml version="1.0" encoding="windows-1251" ?>

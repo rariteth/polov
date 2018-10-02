@@ -70,8 +70,8 @@ class TwoWayAssociationHandler implements IHandler
   {
     $commands = [];
 
-    if( !empty($item->merged->companion) )
-      $commands[] = new TwoWayAssociate($this->repository, $this->filterNotValidProductIdList(array_merge([$item->oboima->oboima_id], $item->merged->companion)), 'companion');
+    //if( !empty($item->merged->companion) )
+      //$commands[] = new TwoWayAssociate($this->repository, $this->filterNotValidProductIdList(array_merge([$item->oboima->oboima_id], $item->merged->companion)), 'companion');
 
     if( !empty($item->merged->other_color) )
       $commands[] = new TwoWayAssociate($this->repository, $this->filterNotValidProductIdList(array_merge([$item->oboima->oboima_id], $item->merged->other_color)), 'color');

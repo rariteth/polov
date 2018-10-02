@@ -132,7 +132,7 @@ class ImportService
 
       $needRefreshRelatedData = $this->importProductData();
 
-      $needRefreshRelatedData |= $this->importParameterWithAssociation();
+      //$needRefreshRelatedData |= $this->importParameterWithAssociation();
 
       $this->importProductImage();
 

@@ -19,7 +19,7 @@ $this->widget('BCustomColumnsGridView', array(
     ],
     [
       'name' => 'BProduct',
-      'header' => 'Пирвязанные товары',
+      'header' => 'Компаньоны',
       'class' => 'BPopupColumn',
       'iframeAction' => 'index',
     ],
@@ -33,12 +33,6 @@ $this->widget('BCustomColumnsGridView', array(
       'name' => 'color',
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
       'header' => 'Цвета',
-      'class' => 'BPopupColumn',
-    ],
-    [
-      'name' => 'companion',
-      'widget' => 'commonAssociation.components.BCommonAssociationButton',
-      'header' => 'Компаньоны',
       'class' => 'BPopupColumn',
     ],
   ],

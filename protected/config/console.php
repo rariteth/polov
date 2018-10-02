@@ -53,6 +53,7 @@ $config['commandMap'] = [
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
   'es' => ['class' => 'frontend.extensions.elasticSearch.commands.ElasticSearchCommand'],
+  'contentProcessing' => ['class' => 'oboima\\command\\ContentProcessingCommand']
 ];
 
 return $config;

@@ -289,7 +289,7 @@ class Product extends FActiveRecord implements argilla\basket\interfaces\Interfa
         /**
          * @var Product $product
          */
-        foreach($this->getCommonAssociation('companion', false)->getModels() as $product)
+        foreach($this->getAssociationForMe(Product::class)->getModels() as $product)
         {
             $this->companions[] = [
                 'id' => $product->id,

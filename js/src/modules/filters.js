@@ -1,4 +1,4 @@
-import { $DOCUMENT, $BODY } from './globals';
+import { $DOCUMENT, $BODY, $WINDOW } from './globals';
 
 $DOCUMENT.on('click', '.js-toggle-filter-group', function() {
   $(this).closest('fieldset').toggleClass('is-expanded');
@@ -6,7 +6,11 @@ $DOCUMENT.on('click', '.js-toggle-filter-group', function() {
 
 $DOCUMENT.on('click', '.js-toggle-filter-list', function(e) {
   e.preventDefault();
-  $(this).closest('.js-filter-group-body').toggleClass('is-expanded');
+  const $filterGroup = $(this).closest('.js-filter-group-body');
+  $filterGroup.toggleClass('is-expanded');
+  if (!$filterGroup.hasClass('is-expanded')) {
+    $WINDOW.scrollTo($filterGroup, 200);
+  }
 });
 
 $DOCUMENT.on('keyup paste', '.js-filter-search', function(e) {

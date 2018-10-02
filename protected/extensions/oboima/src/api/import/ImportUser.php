@@ -61,7 +61,7 @@ class ImportUser extends AbstractImportXml
                     {
                         $email = $reader->getAttribute('email');
                         $userOld = OboimaUser::model()->whereEmail($email)->find();
-                        if (!$userOld->in1c)
+                        if ($userOld && !$userOld->in1c)
                         {
                             // Пользователь прошел регистрацию на сайте, и теперь надо связать его с 1С посредством
                             // установки нужного GUID

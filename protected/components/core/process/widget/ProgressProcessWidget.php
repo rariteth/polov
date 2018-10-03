@@ -61,7 +61,9 @@ class ProgressProcessWidget extends CJuiProgressBar
       'data-hidden' => $this->hidden,
     ]);
     parent::run();
-    echo CHtml::tag('div', ['class' => 'process-info'],  $this->processStatus->getProgressValue().'/'.$this->processStatus->getProgressMaxValue());
+
+    $text = isset($this->processStatus) ? $this->processStatus->getProgressValue().'/'.$this->processStatus->getProgressMaxValue() : '';
+    echo CHtml::tag('div', ['class' => 'process-info'], $text);
     echo CHtml::closeTag($this->container);
 
     $this->registerScript();

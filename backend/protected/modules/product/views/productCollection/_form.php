@@ -43,7 +43,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'without_products');?>
 
-  <?php echo $form->checkBoxRow($model, 'hide_prices');?>
+  <?php //echo $form->checkBoxRow($model, 'hide_prices');?>
 
   <?php echo $form->checkBoxRow($model, 'is_export_yandex');?>
 

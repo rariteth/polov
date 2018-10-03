@@ -28,7 +28,7 @@ $this->widget('BGridView', array(
     array('class' => 'JToggleColumn', 'name' => 'is_export_yandex', 'headerHtmlOptions' => []),
     array('class' => 'JToggleColumn', 'name' => 'discontinued', 'headerHtmlOptions' => []),
     array('class' => 'JToggleColumn', 'name' => 'without_products', 'headerHtmlOptions' => []),
-    array('class' => 'JToggleColumn', 'name' => 'hide_prices', 'headerHtmlOptions' => []),
+    //array('class' => 'JToggleColumn', 'name' => 'hide_prices', 'headerHtmlOptions' => []),
     array('class' => 'BButtonColumn'),
   ),
 ));

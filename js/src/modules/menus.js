@@ -8,7 +8,7 @@ if (IS_DESKTOP) {
 
     clearTimeout($this.data('unhoverTimeout'));
 
-    $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 1000));
+    $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 500));
   });
 
   $menus.on('mouseleave.js-menu', 'li', function() {

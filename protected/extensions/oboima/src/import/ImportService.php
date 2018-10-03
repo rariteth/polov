@@ -193,6 +193,7 @@ class ImportService
 
         $this->setTextStatus('Обновление опции видимости');
         $command->refreshAssignmentVisible();
+        $command->updateProductVisible();
 
         $this->reindexFilter();
       }

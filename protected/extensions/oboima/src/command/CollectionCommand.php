@@ -72,4 +72,17 @@ class CollectionCommand
       $this->transaction->rollbackTransaction();
     }
   }
+
+  /**
+   * @throws CDbException
+   */
+  public function updateProductVisible()
+  {
+    $sql = 'UPDATE `'.DaoProduct::PRODUCT_TABLE.'` AS p
+     JOIN `'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE.'`  AS a ON a.product_id = p.id 
+     SET p.visible = :value WHERE a.collection_id IN (SELECT id FROM `'.DaoAssignment::PRODUCT_COLLECTION_TABLE.'` WHERE visible = :value)';
+
+    $this->commandBuilder->createSqlCommand($sql, [':value' => 0])->execute();
+    $this->commandBuilder->createSqlCommand($sql, [':value' => 1])->execute();
+  }
 }

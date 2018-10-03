@@ -37,6 +37,11 @@ class CollectionBehavior extends SActiveRecordBehavior
     parent::afterFind($event);
   }
 
+  /**
+   * @param \CEvent $event
+   *
+   * @throws \CDbException
+   */
   public function afterSave($event)
   {
     if( $this->oldAttributes['dump'] != $this->owner->attributes['dump'] )
@@ -44,6 +49,11 @@ class CollectionBehavior extends SActiveRecordBehavior
 
     if( $this->oldAttributes['hide_prices'] != $this->owner->attributes['hide_prices'] )
       $this->command->updateProductHidePrice();
+
+    if( (int) $this->oldAttributes['visible'] != (int) $this->owner->attributes['visible'] )
+      $this->command->updateProductVisible();
+
+    // Переиндексировать фильтр
 
     parent::afterSave($event);
   }

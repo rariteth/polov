@@ -21,13 +21,13 @@
  *   ?>
  * </div>
  * <?php
- *   $this->widget('argilla\\core\\process\\ProcessWidget', [
+ *   $this->widget(\argilla\core\process\widget\ProcessWidget::class, [
  *     'processName' => 'ImportProduct',
  *     'dependedBlockCssClass' => 'button-import-product',
  * ]);?>
  */
 
-namespace argilla\core\process;
+namespace argilla\core\process\widget;
 
 use Yii, CWidget, CHtml;
 use CException;

@@ -22,6 +22,7 @@ use argilla\core\logger\DummyLogger;
 use argilla\core\logger\ILogger;
 use argilla\core\logger\Logger;
 use argilla\core\process\Process;
+use argilla\core\process\ProcessRunningAlreadyException;
 use argilla\core\reader\Bundle;
 use argilla\core\reader\CallableClass;
 use argilla\core\reader\IReader;
@@ -40,7 +41,6 @@ use argilla\import\PrepareImport;
 use argilla\import\product\handler\ProductHandler;
 use argilla\import\product\handler\StructureHandler;
 use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
-
 
 class ImportService
 {
@@ -218,11 +218,17 @@ class ImportService
    */
   private function reindexFilter()
   {
-    $this->process->setTextStatus('Переиндексация фильтра');
-    $this->logger->log('Переиндексация фильтра');
+    $this->setTextStatus('Переиндексация фильтра');
 
     $indexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
-    $indexer->reindexFilter();
+    try
+    {
+      $indexer->reindexFilter();
+    }
+    catch(ProcessRunningAlreadyException $exception)
+    {
+      $this->logger->warning('В данный момент уже идет индека, индесация будет пропущена');
+    }
   }
 
   private function calculateCurrency()

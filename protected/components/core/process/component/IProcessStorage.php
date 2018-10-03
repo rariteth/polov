@@ -12,12 +12,12 @@ interface IProcessStorage
   public function __construct($processName);
 
   /**
-   * @param ProcessStatus $processStatus
+   * @param IProcessStatus $processStatus
    */
-  public function setProcessStatus(ProcessStatus $processStatus);
+  public function setProcessStatus(IProcessStatus $processStatus);
 
   /**
-   * @return ProcessStatus|null
+   * @return IProcessStatus|null
    */
   public function extractProcessStatus();
 

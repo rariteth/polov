@@ -21,13 +21,13 @@ trait SingletonByName
    */
   public static function getInstance($name)
   {
-    if( !isset(self::$instance[$name]) )
+    if( !isset(static::$instance[$name]) )
     {
-      $reflection = new ReflectionClass(__CLASS__);
-      self::$instance[$name] = $reflection->newInstanceArgs(func_get_args());
+      $reflection = new ReflectionClass(static::class);
+      static::$instance[$name] = $reflection->newInstanceArgs(func_get_args());
     }
 
-    return self::$instance[$name];
+    return static::$instance[$name];
   }
 
   final private function __clone()

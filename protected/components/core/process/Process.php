@@ -13,12 +13,10 @@
  */
 namespace argilla\core\process;
 
+use argilla\core\process\component\IProcessStatus;
 use argilla\core\process\component\IProcessStorage;
-use argilla\core\process\component\ProcessFileStorage;
 use argilla\core\process\component\ProcessStatus;
 use argilla\core\traits\SingletonByName;
-
-use RuntimeException;
 
 /**
  * Class Process - Создавать процесс нужно как singleton Process::getInstance()
@@ -28,14 +26,15 @@ class Process
 {
   use SingletonByName;
 
-  /**
-   * @var IProcessStorage
-   */
-  private $storage;
+  protected $processStatusClass = ProcessStatus::class;
 
-  private $processStatus;
+  /** @var IProcessStorage */
+  protected $storage;
 
-  private $name;
+  /** @var IProcessStatus */
+  protected $processStatus;
+
+  protected $name;
 
   /**
    * @var bool Использцется для уничтожения вторичных экзкмпляров процесса, без записи статуса в храниляше
@@ -45,13 +44,8 @@ class Process
   public function __construct($name)
   {
     $this->name = $name;
-
-    $this->storage = new ProcessFileStorage($this->name);
-    if( !($this->processStatus = $this->storage->extractProcessStatus()) )
-    {
-      $this->processStatus = new ProcessStatus($this->name);
-    }
-    $this->storage->setProcessStatus($this->processStatus);
+    $this->createStorage();
+    $this->createProcessStatus();
   }
 
   public function start($textStatus = '')
@@ -61,7 +55,7 @@ class Process
     if( $this->processStatus->isRunning() )
     {
       $this->silentDestroy = true;
-      throw new RuntimeException('Ошибка не возможно запустить новый экземпляр процесса '.$this->name.', процесс уже запущен.');
+      throw new ProcessRunningAlreadyException('Ошибка не возможно запустить новый экземпляр процесса '.$this->name.', процесс уже запущен.');
     }
 
     $this->processStatus->start($textStatus);
@@ -94,5 +88,19 @@ class Process
 
     $this->processStatus->broke();
     $this->storage->commit();
+  }
+
+  protected function createStorage()
+  {
+    $this->storage = new \argilla\core\process\component\ProcessFileStorage($this->name);
+  }
+
+  protected function createProcessStatus()
+  {
+    if( !($this->processStatus = $this->storage->extractProcessStatus()) )
+    {
+      $this->processStatus = new $this->processStatusClass($this->name);
+    }
+    $this->storage->setProcessStatus($this->processStatus);
   }
 }

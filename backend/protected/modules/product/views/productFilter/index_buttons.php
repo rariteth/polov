@@ -20,7 +20,7 @@
       ]);
     ?>
 
-    <?php $this->widget('BButton', array(
+    <?php $this->widget(BButton::class, array(
       'label' => 'Добавить',
       'url' => $this->createUrl('create', [get_class($model) => Yii::app()->request->getQuery(get_class($model), array())]),
       'type' => 'primary',
@@ -28,8 +28,16 @@
     )); ?>
   </div>
 
+  <?php /*
+  $this->widget(\argilla\core\process\widget\ProcessWidget::class, [
+    'processName' => 'ESIndexer'.Utils::toCamelCase(\argilla\elasticSearch\ESHelper::getIndexPrefix()).'Facet',
+    'dependedBlockCssClass' => 'button-block',
+    //'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
+  ]); */
+  ?>
+
   <?php
-  $this->widget('ProcessWidget', [
+  $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
     'processName' => 'ESIndexer'.Utils::toCamelCase(\argilla\elasticSearch\ESHelper::getIndexPrefix()).'Facet',
     'dependedBlockCssClass' => 'button-block',
     'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],

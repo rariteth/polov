@@ -15,7 +15,7 @@ class ProcessFileStorage implements IProcessStorage
   protected $processName;
 
   /**
-   * @var ProcessStatus
+   * @var IProcessStatus
    */
   protected $processStatus;
 
@@ -31,13 +31,17 @@ class ProcessFileStorage implements IProcessStorage
   {
     if( $json = @file_get_contents($this->getFilePath()) )
     {
-      return ProcessStatus::createFromJson($json);
+      $data = json_decode($json);
+
+      $className = $data->processStatusClass;
+
+      return $className::createFromJson($json);
     }
 
     return null;
   }
 
-  public function setProcessStatus(ProcessStatus $processStatus)
+  public function setProcessStatus(IProcessStatus $processStatus)
   {
     $this->processStatus = $processStatus;
   }

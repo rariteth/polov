@@ -100,7 +100,15 @@
       var processInfo = data[process];
       var dependedBlock = $('.' + element.data('depended') );
 
-      element.find('.process-info').text(this._getText(processInfo));
+      if( processInfo.progressValue !== null &&  element.children('div.ui-progressbar').length > 0 )
+      {
+        element.children('div.ui-progressbar').progressbar("option", "value", processInfo.progressValue);
+        element.find('.process-info').text(processInfo.progressValue + ' / ' + processInfo.progressMaxValue);
+      }
+      else
+      {
+        element.find('.process-info').text(processInfo.textStatus);
+      }
 
       if( processInfo.status === "running" )
       {
@@ -119,12 +127,6 @@
       }
 
       this.config.updateCallback(element, processInfo);
-    },
-
-    _getText: function(data) {
-      var text;
-      text = data.textStatus;
-      return text;
     },
 
     _debugMessage: function($message) {

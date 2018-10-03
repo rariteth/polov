@@ -9,7 +9,7 @@ namespace argilla\core\process\component;
 
 use JsonSerializable, DateTime;
 
-class ProcessStatus implements JsonSerializable
+class ProcessStatus implements IProcessStatus, JsonSerializable
 {
   const RUNNING = 'running';
 
@@ -111,7 +111,8 @@ class ProcessStatus implements JsonSerializable
       'status' => $this->status,
       'textStatus' => $this->textStatus,
       'timeChanged' => $this->timeChanged->getTimestamp(),
-      'timeSimple' => $this->createSimpleTime()
+      'timeSimple' => $this->createSimpleTime(),
+      'processStatusClass' => static::class,
     ];
   }
 

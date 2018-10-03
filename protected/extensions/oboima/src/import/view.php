@@ -29,7 +29,7 @@
         ?>
       </div>
       <?php
-      $this->widget('argilla\\core\\process\\ProcessWidget', [
+      $this->widget(\argilla\core\process\widget\ProcessWidget::class, [
         'processName' => 'ImportProduct',
         'dependedBlockCssClass' => 'button-import-product',
       ]);?>
@@ -56,7 +56,7 @@
         </div>
       </div>
       <?php
-      $this->widget('argilla\\core\\process\\ProcessWidget', [
+      $this->widget(\argilla\core\process\widget\ProcessWidget::class, [
         'processName' => 'ImportCollection',
         'dependedBlockCssClass' => 'button-import-collection',
       ]);?>

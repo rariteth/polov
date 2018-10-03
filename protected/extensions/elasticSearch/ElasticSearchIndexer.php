@@ -8,12 +8,13 @@
 
 namespace argilla\elasticSearch;
 
+use argilla\core\process\ProgressProcess;
 use argilla\elasticSearch\components\ProductDocumentIterator;
 use YiiElasticSearch\Document;
 use argilla\elasticSearch\components\yiiElasticSearchExtended\Connection;
 use argilla\core\buffer\Buffer;
 use Yii, Exception, CDbCriteria;
-use Arr, ProcessManager, DaoFacet, Utils;
+use Arr,  DaoFacet, Utils;
 
 Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
@@ -32,10 +33,8 @@ class ElasticSearchIndexer
 
   private $chunkSize;
 
-  /*
-   * @var ProcessManager
-   */
-  private $pm;
+  /** @var ProgressProcess */
+  protected $process;
 
   protected $indexAttributes;
 
@@ -72,9 +71,12 @@ class ElasticSearchIndexer
     $this->indexAttributes = $indexAttributes;
   }
 
+  /**
+   * @throws \ReflectionException
+   */
   protected function reindex()
   {
-    $this->pm = new ProcessManager('ESIndexer'.Utils::toCamelCase($this->getAlias()));
+    $this->process = ProgressProcess::getInstance('ESIndexer'.Utils::toCamelCase($this->getAlias()));
 
     try
     {
@@ -144,7 +146,8 @@ class ElasticSearchIndexer
   protected function index(array $productIdList = null, $index)
   {
     $docIterator = $this->getIterator($productIdList, $index);
-    $this->pm->onStart($docIterator->totalItemCount);
+    $this->process->start('Индексация данных');
+    $this->process->setProgressMaxValue($docIterator->totalItemCount);
 
     $buffer = new Buffer($this->chunkSize);
     $buffer->setOnFullEventHandler(function ($document) {
@@ -160,11 +163,11 @@ class ElasticSearchIndexer
       {
         $buffer->add($document);
       }
-      $this->pm->onUpdate($document->getId());
+      $this->process->increaseProgress();
     }
 
     $buffer->raiseEventOnFull();
-    $this->pm->onFinish();
+    $this->process->finish('Индексация завершена');
   }
 
   protected function getIterator(array $productIdList = null, $index)

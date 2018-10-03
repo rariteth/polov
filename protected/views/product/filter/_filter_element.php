@@ -3,11 +3,12 @@
  * @var ProductController $this
  * @var argilla\filter\components\elements\FilterElement $element
  * @var integer $counter
+ * @var integer $maxOpenedPosition
  * @var \argilla\filter\components\elements\items\url\FilterElementItemUrl $item
  */
 ?>
 
-<?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > 1 ? 1 : 0);?>
+<?php echo $element->ui()->begin('filter--group filter--group_collapsible', $counter > $maxOpenedPosition ? 1 : 0);?>
 
   <div class="filter--group-caption <?php echo $element->ui()->collapseTogglerClass()?>">
     <?php echo $element->label?>

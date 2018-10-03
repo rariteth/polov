@@ -36,15 +36,16 @@
         </fieldset>
 
       <?php $counter = 1;?>
+      <?php $maxOpenedPosition = 3;?>
       <?php foreach($filter->elements()->filter()->onlyMultipleItems()->getAll() as $element) { ?>
         <?php if( $element->isColor() ) { ?>
-          <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter) )?>
+          <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter, 'maxOpenedPosition' => $maxOpenedPosition) )?>
         <?php } else if( $element->isSlider() ) {?>
-          <?php $this->renderPartial('filter/_filter_price', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+          <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
         <?php } else if ('collection_id' === $element->key) {?>
           <?php /* Этот элемент выводится особым образом, не здесь, @see ProductController::renderPage() */?>
         <?php } else {?>
-          <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter))?>
+          <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
         <?php } ?>
         <?php $counter++;?>
       <?php } ?>

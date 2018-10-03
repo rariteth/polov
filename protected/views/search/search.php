@@ -19,7 +19,7 @@
     'itemsCssClass' => 'vitrine tile-view',
     'dataProvider' => new FArrayDataProvider($data, array(
       'pagination' => array(
-        'pageSize' => 64,
+        'pageSize' => 60,
       ))),
     'template' => '{items}<div class="catalogue-sorting bottom-sorting">{pager}</div>',
     'itemView' => '/product/_product_block',

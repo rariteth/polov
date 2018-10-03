@@ -8,7 +8,11 @@ if (IS_DESKTOP) {
 
     clearTimeout($this.data('unhoverTimeout'));
 
-    $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 500));
+    if ($this.hasClass('has-dropdown')) {
+      $this.data('hoverTimeout', setTimeout(() => { $this.addClass('is-hovered'); }, 500));
+    } else {
+      $this.addClass('is-hovered');
+    }
   });
 
   $menus.on('mouseleave.js-menu', 'li', function() {

@@ -22,7 +22,7 @@
   </div>
 
     <?php
-    $this->widget('ProcessWidget', [
+    $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
       'processName' => 'refreshBackendFilterList',
       'dependedBlockCssClass' => 'button-block',
       'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],

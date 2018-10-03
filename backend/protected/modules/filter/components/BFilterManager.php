@@ -8,7 +8,6 @@
 Yii::import('frontend.share.components.CurrentTransaction');
 Yii::import('backend.components.AssociationManager');
 Yii::import('backend.modules.filter.models.FilterModel');
-Yii::import('frontend.share.components.ProcessManager');
 
 /**
  * Class BFilterManager
@@ -63,6 +62,9 @@ class BFilterManager
     }
   }
 
+  /**
+   * @throws ReflectionException
+   */
   public function refreshFilterAssociation()
   {
     $criteria = new CDbCriteria();
@@ -77,18 +79,20 @@ class BFilterManager
      */
     $filters = FilterModel::model()->findAll($criteria);
 
-    $processManager = new ProcessManager('refreshBackendFilterList');
-    $processManager->updateByPart = 1;
+    /** @var \argilla\core\process\ProgressProcess $processManager */
+    $processManager = \argilla\core\process\ProgressProcess::getInstance('refreshBackendFilterList');
+    $processManager->setProgressMaxValue(count($filters));
+    $processManager->start();
 
-    $processManager->onStart(count($filters));
     $this->transaction->beginTransaction();
     foreach($filters as $filter)
     {
       $this->doAssociationBySource($filter->source, $filter->source_id, $filter->destination);
-      $processManager->onUpdate($filter->id);
+      $processManager->setTextStatus('Обрабатывается '.$filter->id);
+      $processManager->increaseProgress();
     }
     $this->transaction->commitTransaction();
-    $processManager->onFinish();
+    $processManager->finish();
   }
 
   public function refreshFilterTags()

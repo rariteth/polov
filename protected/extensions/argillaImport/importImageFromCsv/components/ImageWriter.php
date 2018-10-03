@@ -8,7 +8,6 @@
 
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.share.exception.*');
-Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.extensions.argillaImport.components.exceptions.*');
 Yii::import('frontend.extensions.argillaImport.components.abstracts.AbstractImportWriter');
 
@@ -42,10 +41,6 @@ class ImageWriter extends AbstractLogClass
    */
   protected $config;
 
-  /**
-   * @var ProcessManager
-   */
-  protected $process;
 
   public function setConfig(CsvImageWriterConfig $config)
   {
@@ -88,16 +83,12 @@ class ImageWriter extends AbstractLogClass
     ));
 
     $this->phpThumb->init();
-
-    $this->process = new ProcessManager('writeImage');
-    $this->process->onStart();
   }
 
   protected function writeItem(ImageContainer $imageContainer)
   {
     $image = ImportHelper::createPath($this->config->getSourcePath(), $imageContainer->getImage());
     $this->write($image, $imageContainer->getNormalizeName(), $imageContainer->getParentId(), $imageContainer->getType());
-    $this->process->onUpdate($imageContainer->getParentId());
   }
 
   protected function write($file, $fileName, $productId, $type)

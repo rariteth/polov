@@ -18,7 +18,6 @@ use Arr,  DaoFacet, Utils;
 
 Yii::import('frontend.helpers.Utils');
 Yii::import('frontend.share.components.dao.*');
-Yii::import('frontend.share.components.ProcessManager');
 
 class ElasticSearchIndexer
 {

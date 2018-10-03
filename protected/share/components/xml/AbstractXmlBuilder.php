@@ -6,7 +6,6 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.exception.*');
-Yii::import('frontend.share.components.ProcessManager');
 Yii::import('frontend.share.components.xml.XMLWriterComponent');
 Yii::import('frontend.share.components.xml.IXmlBuilder');
 
@@ -49,7 +48,7 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
   protected $outCashedXml = false;
 
   /**
-   * @var ProcessManager
+   * @var argilla\core\process\ProgressProcess
    */
   protected $processManager;
 
@@ -59,9 +58,13 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
 
   abstract public function buildXml();
 
+  /**
+   * AbstractXmlBuilder constructor.
+   * @throws ReflectionException
+   */
   public function __construct()
   {
-    $this->processManager = new ProcessManager(get_called_class());
+    $this->processManager = argilla\core\process\ProgressProcess::getInstance(get_called_class());
   }
 
   public function setFilePath($shortFilePath)
@@ -88,7 +91,7 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
     $this->xmlWriter->setIndent(true);
     $this->buildXml();
     $this->xmlWriter->renameSafeFile();
-    $this->processManager->onFinish();
+    $this->processManager->finish();
   }
 
   public function render()
@@ -114,8 +117,6 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
    */
   protected function checkConfiguration()
   {
-    $this->processManager->watchProcess = $this->watchProcess;
-
     if( is_null($this->dataProvider) )
       throw new RequiredPropertiesException(__CLASS__, 'dataProvider');
 
@@ -131,9 +132,11 @@ abstract class AbstractXmlBuilder implements IXmlBuilder
          */
         if( $iterator = Arr::get($event->params, 'iterator') )
         {
-          $this->processManager->onStart($iterator->getTotalItemCount());
+          $this->processManager->setProgressMaxValue($iterator->getTotalItemCount());
+          $this->processManager->start();
           $iterator->attachEventHandler('onReadItem', function(CEvent $event) {
-            $this->processManager->onUpdate($event->params['item']['id']);
+            $this->processManager->setTextStatus('Обрабатывается '.$event->params['item']['id']);
+            $this->processManager->increaseProgress();
           });
         }
       });

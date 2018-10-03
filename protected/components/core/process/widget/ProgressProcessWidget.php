@@ -10,7 +10,6 @@ namespace argilla\core\process\widget;
 use argilla\core\process\component\ProcessFileStorage;
 use argilla\core\process\component\ProgressProcessStatus;
 use CHtml;
-use CJSON;
 use ProcessDataStructure;
 use Yii, CJuiProgressBar;
 Yii::import('zii.widgets.jui.CJuiProgressBar');

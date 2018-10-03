@@ -55,6 +55,38 @@
   font-size: 1.4rem;
   overflow: hidden;
   transition: all .25s ease;
+
+  .selected-item {
+    padding-right: 25px;
+    position: relative;
+  }
+
+  .selected-item--remove {
+    @extend .btn;
+    width: 20px; height: 20px;
+    font-size: 0;
+    position: absolute;
+    top: 0; right: 0;
+    margin-top: -2px;
+    transform: rotate(-45deg);
+
+    &:before, &:after {
+      content: '';
+      display: block;
+      background: $black;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &:before {
+      width: 2px; height: 10px;
+    }
+
+    &:after {
+      width: 10px; height: 2px;
+    }
+  }
 }
 
 .filter--group-toggler {

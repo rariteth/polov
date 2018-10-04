@@ -35,6 +35,7 @@
             "argilla\\ext\\location\\": "protected/extensions/location/",
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
             "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/",
+            "argilla\\ext\\avangard\\":  "protected/extensions/avangard/",
             "argilla\\core\\":  "protected/components/core",
             "argilla\\import\\":  "protected/extensions/import",
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",

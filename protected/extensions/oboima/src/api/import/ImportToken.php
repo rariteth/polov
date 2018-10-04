@@ -42,7 +42,10 @@ class ImportToken extends AbstractImportXml
                     $model->status = 1;
 
                     if ($model->save())
-                        $response->success('Токен сохранен');
+                    {
+                      $response->success('Токен сохранен');
+                      $response->addAttribute('url', $model->getUrl(true));
+                    }
                     else
                         throw new \Exception(implode(', ', $model->getErrors()));
                 }),

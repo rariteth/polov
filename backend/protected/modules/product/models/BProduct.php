@@ -176,6 +176,9 @@ class BProduct extends BActiveRecord
       if( empty($this->articul) )
         $this->articul = null;
       
+      if( $this->isNewRecord )
+        $this->novelty = 1;
+      
       $this->setTsCreate();
       
       return true;

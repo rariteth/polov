@@ -28,7 +28,7 @@ class UpdateNoveltyStatusCommand extends CConsoleCommand
       
       return;
     }
-  
+    
     $valueCount = (int)$daysLiveNoveltyData->value;
     
     $criteria = New CDbCriteria();
@@ -38,15 +38,18 @@ class UpdateNoveltyStatusCommand extends CConsoleCommand
     
     $command = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product}}', $criteria);
     $productIds = $command->queryColumn();
-  
-    $criteria = New CDbCriteria();
-    $criteria->condition = "id in (".(implode(',', $productIds)).")";
-  
-    $command = Yii::app()->db->schema->commandBuilder->createUpdateCommand('{{product}}', ['novelty'=>0],  $criteria);
-    $result = $command->query();
     
+    if( !empty($productIds) )
+    {
+      $criteria = New CDbCriteria();
+      $criteria->condition = "id in (".(implode(',', $productIds)).")";
+      
+      $command = Yii::app()->db->schema->commandBuilder->createUpdateCommand('{{product}}', ['novelty' => 0], $criteria);
+      $result = $command->query();
+    }
     $message = 'Проверка / обновление статусов новинок сроком больше '.$valueCount.' дней, обновлено '.count($productIds).' записей.';
     $this->setLog($message);
+    echo $message.PHP_EOL;
   }
   
   protected function setLog($content = '', $file = null)

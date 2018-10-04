@@ -18,6 +18,7 @@
 <div class="product-card">
   <div class="product-card--caption">
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1'))?>
+    <?php Yii::app()->meta->registerClip('цена', $model->getPrice().' руб.');?>
   </div>
 
   <div class="wrapper">

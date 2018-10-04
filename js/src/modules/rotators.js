@@ -12,9 +12,10 @@ $('.js-slideshow').each(function() {
     slidesToScroll: 1,
     infinite: true,
     autoplay: true,
-    autoplaySpeed: 7500,
+    autoplaySpeed: 5000,
     dots: true,
-    arrows: false,
+    arrows: true,
+    pauseOnHover: false,
   });
 });
 

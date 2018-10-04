@@ -2,11 +2,12 @@
 /**
  * @var BController $this
  * @var BActiveRecord $model
+ * @var BGridView $grid
  */
 ?>
-<div class="pull-right">
 
-  <div class="button-block">
+<div>
+  <div class="button-block pull-right">
     <?php
       $this->widget('BButton', [
         'type' => 'primary',
@@ -36,3 +37,8 @@
   ]);
   ?>
 </div>
+
+<?php
+// не рендерим в данном шаблоне нижние кнопки и нижний прогрессбар
+unset($grid->buttonsTemplate);
+?>

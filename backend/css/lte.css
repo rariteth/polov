@@ -466,6 +466,7 @@ tr:hover .onfly-wrapper .tools {
 
 .progress.argilla-process {
   overflow: visible;
+  height: auto;
 }
 
 .progress.argilla-process .progress-bar {

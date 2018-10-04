@@ -48,6 +48,7 @@ class ProgressProcessWidget extends CJuiProgressBar
     $this->value = $this->processStatus->getProgressValue();
     $this->options['max'] = $this->processStatus->getProgressMaxValue();
     $this->hidden = intval(!$this->processStatus->isRunning());
+    $this->htmlOptions = ['class' => 'progress-sm'];
   }
 
   public function run()
@@ -63,7 +64,7 @@ class ProgressProcessWidget extends CJuiProgressBar
     parent::run();
 
     $text = isset($this->processStatus) ? $this->processStatus->getProgressValue().'/'.$this->processStatus->getProgressMaxValue() : '';
-    echo CHtml::tag('div', ['class' => 'process-info'], $text);
+    echo CHtml::tag('div', ['class' => 'process-info pull-right text-sm'], $text);
     echo CHtml::closeTag($this->container);
 
     $this->registerScript();
@@ -73,9 +74,6 @@ class ProgressProcessWidget extends CJuiProgressBar
   {
     $options = [
       'debug' => false,
-      'classes' => [
-        'ui-progressbar-value' => 'progress-bar progress-bar-primary progress-bar-striped'
-      ]
     ];
     Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish(__DIR__.'/publish/js/process.js'));
     Yii::app()->clientScript->registerScript(__CLASS__."#Script", "

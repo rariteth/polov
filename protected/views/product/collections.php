@@ -69,6 +69,11 @@
                 <a class="item--image" href="<?php echo $collection['url'] ?>">
                   <img src="/i/no_photo.png" data-src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
+                <div class="item--icons">
+                  <?php if ($collection->novelty) {?>
+                    <i class="icon icon_new"></i>
+                  <?php } ?>
+                </div>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
                 <?php $amount = $statistic->getCollectionProductsCount($collectionId, $partitionId) ?>
                 <div class="item--amount" <?php if ($partitionId != 1){?>style="color:red;"<?php }?> ><?php echo $amount ?> <?php echo Yii::t('app', 'артикул|артикула|артикулов', $amount) ?></div>

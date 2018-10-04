@@ -463,3 +463,11 @@ tr:hover .onfly-wrapper .tools {
   margin-left: 14px;
   margin-top: 3px;
 }
+
+.progress.argilla-process {
+  overflow: visible;
+}
+
+.progress.argilla-process .progress-bar {
+  height: calc(100% + 2px);
+}

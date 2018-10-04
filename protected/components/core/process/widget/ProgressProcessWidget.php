@@ -25,7 +25,7 @@ class ProgressProcessWidget extends CJuiProgressBar
 
   public $container = 'div';
 
-  public $containerCssClass = 'argilla-process';
+  public $containerCssClass = 'argilla-process progress active';
 
   protected $hidden;
 
@@ -73,10 +73,13 @@ class ProgressProcessWidget extends CJuiProgressBar
   {
     $options = [
       'debug' => false,
+      'classes' => [
+        'ui-progressbar-value' => 'progress-bar progress-bar-primary progress-bar-striped'
+      ]
     ];
     Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish(__DIR__.'/publish/js/process.js'));
     Yii::app()->clientScript->registerScript(__CLASS__."#Script", "
-      $($('.{$this->containerCssClass}').get(0))['argillaProcessDispatcher'](".json_encode($options).");
+      $($('#{$this->getContainerId()}').get(0))['argillaProcessDispatcher'](".json_encode($options).");
     ");
   }
 

@@ -173,6 +173,8 @@
             Нашли дешевле? Снизим цену!
             <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
           </div>
+  
+            <?php $this->renderPartial('/popups/_found_cheaper', $_data_)?>
           <?php } ?>
 
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>

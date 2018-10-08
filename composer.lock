@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "content-hash": "3c6fce481a3eedfd4992ef0f0e992da4",
+    "content-hash": "3b12d6baa3f6fa50a1c43b8f2c3e4640",
     "packages": [
         {
             "name": "codemix/yiielasticsearch",

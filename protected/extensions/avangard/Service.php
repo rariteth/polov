@@ -20,6 +20,6 @@ class Service
 
   public function getPaymentUrl(Order $order)
   {
-    $this->api->createPaymentUrl($order);
+    return $this->api->createPaymentUrl($order);
   }
 }

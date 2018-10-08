@@ -37,7 +37,7 @@ return array(
     'submit' => array(
       'type' => 'htmlButton',
       'class' => 'submit-button',
-      'label' => 'Выслать промокод'
+      'label' => 'Отправить запрос'
     )
   ),
 );

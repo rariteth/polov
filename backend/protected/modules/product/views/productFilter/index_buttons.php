@@ -2,11 +2,12 @@
 /**
  * @var BController $this
  * @var BActiveRecord $model
+ * @var BGridView $grid
  */
 ?>
-<div class="pull-right">
 
-  <div class="button-block">
+<div>
+  <div class="button-block pull-right">
     <?php
       $this->widget('BButton', [
         'type' => 'primary',
@@ -35,12 +36,9 @@
     'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
   ]);
   ?>
-
-  <!--вставить прогрессбар в <div class='box-body'>-->
-  <!--<div class="progress sm">
-    <div class="progress-bar progress-bar-primary progress-bar-striped" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width: 40%">
-      <span class="sr-only">40% Complete (success)</span>
-    </div>
-  </div>-->
-
 </div>
+
+<?php
+// не рендерим в данном шаблоне нижние кнопки и нижний прогрессбар
+unset($grid->buttonsTemplate);
+?>

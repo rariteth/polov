@@ -18,6 +18,7 @@
 <div class="product-card">
   <div class="product-card--caption">
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1'))?>
+    <?php Yii::app()->meta->registerClip('цена', $model->getPrice().' руб.');?>
   </div>
 
   <div class="wrapper">
@@ -169,8 +170,7 @@
 
           <?php if ($model->category->show_cheaper) {?>
           <div class="product-card--found-cheaper">
-            Нашли дешевле? Снизим цену!
-            <a class="js-overlay" href="#found-cheaper-popup">Получить скидку</a>
+            <a class="js-overlay" href="#promocode-popup">Получить скидку</a>
           </div>
           <?php } ?>
 

@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\import\product\repository;
 
 use argilla\catalog\dto\Currency;
@@ -22,17 +23,17 @@ Yii::import('frontend.share.helpers.Arr');
 class ProductRepository implements IRepository
 {
   /**
-   * @var DaoCommon
+   * @var \DaoProduct
    */
   private $dao;
-
+  
   /**
    * @var Hydrator
    */
   private $hydrator;
-
+  
   protected $map;
-
+  
   public function __construct()
   {
     $this->map = [
@@ -57,11 +58,11 @@ class ProductRepository implements IRepository
       'length' => 'length',
       'length_unit' => 'lengthUnit',
     ];
-
-    $this->dao = new DaoCommon('{{product}}');
+    
+    $this->dao = new \DaoProduct();
     $this->hydrator = new Hydrator($this->map);
   }
-
+  
   /**
    * @param $indexField
    * @param $values
@@ -71,17 +72,17 @@ class ProductRepository implements IRepository
   public function getProducts($indexField, $values)
   {
     $field = array_search($indexField, $this->map);
-    $productsData = $this->dao->getAll([$field => $values]);
-
+    $productsData = $this->dao->getProductsByAttributes([$field => $values]);
+    
     $products = [];
     foreach($productsData as $datum)
     {
       $products[$datum[$field]] = $this->createProductByData($datum);
     }
-
+    
     return $products;
   }
-
+  
   /**
    * @param $products
    */
@@ -90,19 +91,18 @@ class ProductRepository implements IRepository
     $insertor = $this->dao->createInsertor();
     $productData = $this->extractProductsData($products);
     $insertor->setAttributesList($productData);
-
+    
     $insertor->save(true);
   }
-
+  
   public function updatePart(Iterator $products)
   {
-    $insertor = $this->dao->createInsertor(1000, ManyRecordInserter::REPLACE_INTO_MODE);
-    $productData = $this->extractProductsData($products);
-    $insertor->setAttributesList($productData);
-
-    $insertor->save(true);
+    foreach($this->extractProductsData($products) as $product)
+    {
+      $this->dao->updateProduct($product, $product['id']);
+    }
   }
-
+  
   /**
    * @param Product $product
    * @param bool $withNull
@@ -111,13 +111,13 @@ class ProductRepository implements IRepository
    */
   public function extractDataByProduct(Product $product, $withNull = false)
   {
-    $data = $withNull ? $this->hydrator->extract($product) : array_filter($this->hydrator->extract($product), function ($value){
+    $data = $withNull ? $this->hydrator->extract($product) : array_filter($this->hydrator->extract($product), function ($value) {
       return !is_null($value);
     });
-
+    
     return $data;
   }
-
+  
   /**
    * @param $data
    *
@@ -127,7 +127,7 @@ class ProductRepository implements IRepository
   {
     return $this->hydrator->hydrate($data, Product::class);
   }
-
+  
   /**
    * @param $products
    *
@@ -142,10 +142,10 @@ class ProductRepository implements IRepository
       $this->setDictionaryValues($data);
       $productData[] = $data;
     }
-
+    
     return $productData;
   }
-
+  
   private function setDictionaryValues(&$data)
   {
     foreach($data as $attribute => &$datum)

@@ -10,6 +10,11 @@ $fields = [
   //'E-mail' => CHtml::encode($model->email),
   'Текст сообщения' => CHtml::encode($model->content),
 ];
+
+if( !($sourceUrl = Yii::app()->request->getParam('sourceUrl')) )
+  $sourceUrl = Yii::app()->request->hostInfo.Yii::app()->request->url;
+
+$fields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blank']);
 ?>
 
 <?php  if( !empty($fields) ) {?>

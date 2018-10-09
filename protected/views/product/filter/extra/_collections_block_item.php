@@ -18,6 +18,12 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
             <img src="<?php echo $data->image->pre ?>" alt="<?php echo CHtml::encode($data->name) ?>" />
         <?php $data->url->$method(ob_get_clean(), [], ['class' => 'item--image']) ?>
 
+        <div class="item--icons">
+            <?php if ($data->novelty) {?>
+                <i class="icon icon_new"></i>
+            <?php } ?>
+        </div>
+
         <?php $data->url->$method($data->name, [], ['class' => 'item--name']) ?>
 
         <div class="item--amount">

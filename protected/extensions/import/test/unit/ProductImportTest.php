@@ -92,6 +92,7 @@ class ProductImportTest extends TestCase
 
     $this->assertEquals($product['id'], 3);
     $this->assertEquals($product['price_raw'], '6600.73');
+    $this->assertEquals($product['novelty'], 1);
 
     $sizes = $this->daoSize->getAll();
     $this->assertEquals($sizes[0]['name'], 'м.');
@@ -101,6 +102,7 @@ class ProductImportTest extends TestCase
     $units = $this->daoUnit->getAll();
     $this->assertEquals($units[0]['name'], 'рул.');
     $this->assertCount(1, $units);
+    
   }
 
   public function testStructureHandlerInsert()
@@ -151,7 +153,8 @@ class ProductImportTest extends TestCase
       'sync_id' => 'test_sync_id',
       'name' => 'Тестовый продукт',
       'currency_id' => 1,
-      'price_raw' => '10'
+      'price_raw' => '10',
+      'novelty' => 0,
     ]);
 
     $this->daoCurrency->insert([
@@ -185,6 +188,7 @@ class ProductImportTest extends TestCase
     $this->assertEquals($product['price_raw'], '20.98');
     $this->assertEquals($product['name'], '1602-101-05');
     $this->assertEquals($product['currency_id'], 0);
+    $this->assertEquals($product['novelty'], 0);
 
     $sizes = $this->daoSize->getAll();
     $this->assertEquals($sizes[0]['name'], 'м.');

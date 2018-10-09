@@ -13,18 +13,14 @@ class SearchController extends FController
   public function actionIndex()
   {
     $this->query = Yii::app()->request->getParam('text', null);
-    $dataSearch = array();
-
+    
     $this->breadcrumbs = array('Результаты поиска по запросу: '.$this->query);
-
-    if( $this->query )
-    {
-      //$dataSearch = $this->getDataElastic(500);
-      $dataSearch = $this->getData($this->query);
-    }
+  
+    //$dataSearch = $this->getDataElastic(500);
+    $dataSearch = $this->getData($this->query);
 
     $this->render('search', array(
-      'data' => $dataSearch,
+      'dataProvider' => $dataSearch,
       'query' => CHtml::encode($this->query),
     ));
   }
@@ -40,7 +36,7 @@ class SearchController extends FController
 
       $data = array();
 
-      foreach($dataSearch as $product)
+      foreach($dataSearch->getData() as $product)
       {
         $data[] = array(
           'label' => $this->createTemplate($product, $this->query),
@@ -59,43 +55,29 @@ class SearchController extends FController
    *
    * @return static[]
    */
-  public function getData($query = null, $limit = 500)
+  public function getData($query = null, $limit = 2000)
   {
-    $query = mb_strtolower(trim($query));
-    $query = strtr($query, ['-' => ' ', '.' => ' ', '/' => ' ', '\\' => ' ', ',' => ' ']);
-    $query = (preg_replace('/(\s)/', '$1+', '+'.trim($query)));
-
-    $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
-      "SELECT product_id, MATCH (name) AGAINST (:query IN BOOLEAN MODE) AS score FROM {{fulltext_search}}
-      WHERE MATCH (name) AGAINST (:query IN BOOLEAN MODE) > 0
-      ORDER BY score DESC", array(':query' => $query));
-    $ids = $command->queryColumn();
-
+    if(empty($query))
+      return null;
+    
     $criteria = new CDbCriteria();
-    $criteria->order = 'dump DESC';
+    $criteria->addInCondition('t.id', $this->findProductIdsByQuery($query, $limit));
+    //$criteria->order = 'dump DESC';
     $criteria->limit = $limit;
 
-    if( !empty($ids) )
-      $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
-
-    return Product::model()->visible()->findAllByPk($ids, $criteria);
+    //if( !empty($ids) )
+      //$criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
+    
+    $productList = new ProductList($criteria);
+    $productList->pagination = new FPagination();
+    $productList->pagination->validateCurrentPage = false;
+    $productList->pagination->pageSize = 60;
+    Product::model()->resetScope()->setDbCriteria($criteria);
+    $dataProvider = $productList->getDataProvider();
+    
+    return $dataProvider;
   }
-
-  private function createIndexTable()
-  {
-    if( !isset(Yii::app()->db->schema->tables[Yii::app()->db->tablePrefix.'product_search_index']) )
-    {
-      $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
-        "CREATE VIEW {{product_search_index}} AS SELECT p.id, CAST(CONCAT_WS(' ', p.name, p.articul, t.name, c.name) AS CHAR) AS name  FROM {{product}} AS p
-        JOIN {{product_assignment}} AS a ON p.id = a.product_id
-        LEFT OUTER JOIN {{product_section}} AS s ON a.section_id = s.id
-        LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
-        LEFT OUTER JOIN {{product_type}} AS t ON a.type_id = t.id"
-      );
-      $command->execute();
-    }
-  }
-
+  
   private function createTemplate(Product $product, $query)
   {
     return $this->renderPartial('_popup_item', array(
@@ -129,4 +111,40 @@ class SearchController extends FController
 
     return Product::model()->visible()->findAllByPk($ids, $criteria);
   }
+  
+  private function createIndexTable()
+  {
+    if( !isset(Yii::app()->db->schema->tables[Yii::app()->db->tablePrefix.'product_search_index']) )
+    {
+      $command = Yii::app()->db->schema->commandBuilder->createSqlCommand(
+        "CREATE VIEW {{product_search_index}} AS SELECT p.id, CAST(LOWER(CONCAT_WS(' ', r.name, c.name, l.name, p.articul)) AS CHAR) AS name  FROM {{product}} AS p
+        JOIN {{product_assignment}} AS a ON p.id = a.product_id
+        LEFT OUTER JOIN {{product_category}} AS c ON a.category_id = c.id
+        LEFT OUTER JOIN {{product_collection}} AS l ON a.collection_id = l.id
+        LEFT OUTER JOIN {{product_partition}} AS r ON a.partition_id = r.id
+        WHERE p.visible = 1 AND a.visible = 1"
+      );
+      $command->execute();
+    }
+  }
+  
+  private function findProductIdsByQuery($query, $limit = 10)
+  {
+    $query = mb_strtolower(trim($query));
+    $query = strtr($query, ['-' => ' ', '.' => ' ', '/' => ' ', '\\' => ' ', ',' => ' ']);
+    $query = (preg_replace('# #', '%', trim($query)));
+    
+    $criteria = new CDbCriteria();
+    $criteria->select = 'id';
+    $criteria->addCondition("name LIKE '%$query%'");
+    if( $limit )
+      $criteria->limit = $limit;
+    
+    $this->createIndexTable();
+    
+    $command = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product_search_index}}', $criteria);
+    
+    return $command->queryColumn();
+  }
+  
 }

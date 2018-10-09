@@ -4,7 +4,7 @@
  */
 ?>
 
-<a class="promocode-popup-link js-overlay js-promocode-popup-link" href="#promocode-popup">Получить промокод <button class="promocode-popup-link--close js-close-promocode-teaser"></button></a>
+<a class="promocode-popup-link js-overlay js-promocode-popup-link" href="#promocode-popup">Хочу скидку <button class="promocode-popup-link--close js-close-promocode-teaser"></button></a>
 
 <div class="popup promocode-popup" id="promocode-popup">
   <button class="popup--close js-close-popup"></button>

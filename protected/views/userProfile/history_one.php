@@ -31,7 +31,7 @@ foreach ($order->products as $orderProduct)
   </div>
 
   <div class="profile-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $orderNumber . ' (от ' . date("d.m.Y", strtotime($order->date_create)) . ')')?></h1>
+    <h1 class="h1"><?php echo Yii::app()->meta->setHeader('ЗАКАЗ №' . $orderNumber . ' (от ' . $order->createdAt->format("d.m.Y") . ')')?></h1>
   </div>
 
   <div class="profile-page--container profile-page--container_with-chat">
@@ -119,16 +119,16 @@ foreach ($order->products as $orderProduct)
                     <img src="<?php echo $orderProduct->image?>" />
                   </td>
                   <td data-caption="Кол-во"><?php echo $orderProduct->count ?></td>
-                  <td data-caption="Цена" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
-                  <td data-caption="Сумма" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
+                  <td data-caption="Цена" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithoutDiscount, ' <span class="currency"></span>') ?></td>
+                  <td data-caption="Сумма" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithoutDiscount, ' <span class="currency"></span>') ?></td>
                   <td data-caption="Скидка">
                     <?php if ($orderProduct->discountPercent > 0) { ?>
                       <p><?php echo $orderProduct->discountPercent ?></p>
                     <?php } ?>
-                    <?php echo PriceHelper::price($orderProduct->discount, ' <span class="currency">₽</span>', '') ?>
+                    <?php echo PriceHelper::price($orderProduct->discount, ' <span class="currency"></span>', '') ?>
                   </td>
-                  <td data-caption="Цена со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithDiscount, ' <span class="currency">₽</span>') ?></td>
-                  <td data-caption="Сумма со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithDiscount, ' <span class="currency">₽</span>') ?></td>
+                  <td data-caption="Цена со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->priceWithDiscount, ' <span class="currency"></span>') ?></td>
+                  <td data-caption="Сумма со скидкой" class="nowrap"><?php echo PriceHelper::price($orderProduct->sumWithDiscount, ' <span class="currency"></span>') ?></td>
                   <td data-caption="Комментарий"><?php echo $orderProduct->comment ?></td>
                 </tr>
               <?php } ?>
@@ -136,9 +136,9 @@ foreach ($order->products as $orderProduct)
                 <td class="not-mobile"></td>
                 <td colspan="3" class="not-mobile"></td>
                 <td>Итого:</td>
-                <td class="nowrap not-mobile"><?php echo PriceHelper::price($sumAllWithoutDiscount, ' <span class="currency">₽</span>') ?></td>
-                <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($order->products, 'discount')), ' <span class="currency">₽</span>', '') ?></td>
-                <td class="nowrap"><?php echo PriceHelper::price($sumAllWithDiscount, ' <span class="currency">₽</span>') ?></td>
+                <td class="nowrap not-mobile"><?php echo PriceHelper::price($sumAllWithoutDiscount, ' <span class="currency"></span>') ?></td>
+                <td class="order-history-table--left-border not-mobile" colspan="2"><?php echo PriceHelper::price(array_sum(Arr::getColumn($order->products, 'discount')), ' <span class="currency"></span>', '') ?></td>
+                <td class="nowrap"><?php echo PriceHelper::price($sumAllWithDiscount, ' <span class="currency"></span>') ?></td>
                 <td colspan="2" class="not-mobile"></td>
               </tr>
             </table>
@@ -146,6 +146,7 @@ foreach ($order->products as $orderProduct)
         <?php } ?>
 
         <?php if (OrderStatus::STATUS_WAIT_PAYMENT == $order->status->id) { ?>
+          <?php //if ( $order->getStatus()->isPayAllowed() ) { ?>
         <div class="order-history-actions">
           <?php if ($invoice) {?>
             <?php // order/paymentProcess ?>

@@ -72,7 +72,12 @@ class ProductRepository implements IRepository
   public function getProducts($indexField, $values)
   {
     $field = array_search($indexField, $this->map);
-    $productsData = $this->dao->getProductsByAttributes([$field => $values]);
+
+    $attributes = [];
+    if( !empty($values) )
+      $attributes = [$field => $values];
+
+    $productsData = $this->dao->getProductsByAttributes($attributes);
     
     $products = [];
     foreach($productsData as $datum)

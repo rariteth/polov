@@ -55,7 +55,6 @@ class FileBackup
 
   public function removeFilesAndDirectories($path)
   {
-    $e = 4;
     array_map(function ($file) {
       if( file_exists($file) && !is_dir($file) )
       {

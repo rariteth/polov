@@ -105,6 +105,34 @@ class ProductImportTest extends TestCase
     
   }
 
+  public function testProductHandlerGenerateUniqueUrl()
+  {
+    $this->daoProduct->insertProduct([
+      'id' => 1,
+      'sync_id' => 'test_sync_id',
+      'url' => 'test_url',
+      'name' => 'Тестовый продукт',
+    ]);
+
+    $product = $this->daoProduct->getProductsByAttributes(['sync_id' => 'test_sync_id']);
+    $this->assertNotEmpty($product);
+
+    $bundle = new \argilla\core\reader\Bundle();
+    $bundle->addItem(['Англия/1838 Wallcoverings/Avington',	'',	'Руб',	'10.05',	'test_url',	'6600.73',	'1',	'рул.',	'HT000056413',	'0.52',	'53',	'м.',	'м.',	'см.', '', 3]);
+
+    $product = new ProductHandler();
+    $commandList = $product->createCommandList($bundle);
+
+    $commandManager = new \argilla\core\command\CommandManager();
+    $commandManager->setCommandList($commandList);
+    $commandManager->run();
+
+    $product = $this->daoProduct->getProductByAttributes(['sync_id' => 'HT000056413']);
+    $this->assertNotEmpty($product);
+
+    $this->assertNotEquals($product['url'], 'test_url');
+  }
+
   public function testStructureHandlerInsert()
   {
     $this->daoProduct->insertProduct(['id' => 1, 'sync_id' => 'HT000056413', 'name' => 'test', 'visible' => 1]);

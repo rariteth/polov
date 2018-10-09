@@ -41,7 +41,7 @@ class ProductListFactory
 
     // Сортировка для эластика
     $productList->sortingRange = [
-      'default' => 'position ASC, dump DESC, price ASC',
+      'default' => 'position ASC, dump DESC, ts_create DESC',
       'price_up' => 'dump DESC, price ASC',
       'price_down' => 'dump DESC, price DESC',
     ];

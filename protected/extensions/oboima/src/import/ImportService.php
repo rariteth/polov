@@ -243,9 +243,13 @@ class ImportService
       'XmlCommand' => array(
         'class' => 'frontend.commands.XmlCommand',
       ),
+      'XmlSnippetCommand' => array(
+        'class' => 'frontend.commands.XmlCommand',
+      ),
     );
     
     $runner->run(array('yiic', 'XmlCommand', 'yandex'));
+    //$runner->run(array('yiic', 'XmlSnippetCommand', 'yandexSnippet'));
   }
   
   private function calculateCurrency()

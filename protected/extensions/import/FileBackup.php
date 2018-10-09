@@ -53,14 +53,21 @@ class FileBackup
     $zip->close();
   }
 
-  public function removeFileList($fileList)
+  public function removeFilesAndDirectories($path)
   {
-    array_map(function ($file){
+    array_map(function ($file) {
       if( file_exists($file) && !is_dir($file) )
       {
         unlink($file);
       }
-    } , $fileList);
+    }, \CFileHelper::findFiles($path));
+
+    array_map(function ($file) {
+      if( file_exists($file) && is_dir($file) )
+      {
+        \CFileHelper::removeDirectory($file);
+      }
+    }, glob($path.'/*'));
   }
 
   public function createBackupFilePath($fileName)
@@ -70,7 +77,6 @@ class FileBackup
 
     return \ImportHelper::createPath($this->backupPath, $this->generateBackupName($fileName));
   }
-
 
   private function createSubFolder()
   {

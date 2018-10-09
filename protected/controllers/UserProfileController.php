@@ -194,7 +194,7 @@ class UserProfileController extends FController
             if ($form->process())
             {
                 /** @var ChatMessageForm $model */
-                $model = $form->model;;
+                $model = $form->model;
                 if ($message = $model->createMessage())
                 {
                     // TODO: здесь нужно прокинуть в 1с или сразу отправить в крон, чтобы прокинуло в 1с

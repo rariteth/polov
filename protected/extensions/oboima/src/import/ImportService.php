@@ -245,9 +245,7 @@ class ImportService
       ),
     );
     
-    ob_start();
     $runner->run(array('yiic', 'XmlCommand', 'yandex'));
-    return ob_get_clean();
   }
   
   private function calculateCurrency()

@@ -45,51 +45,51 @@ use argilla\import\twoWayAssociation\handler\TwoWayAssociationHandler;
 class ImportService
 {
   public $productCsvFilePath = '/f/exchange_1c/catalog/product/artikul.csv';
-
+  
   public $productImageCsvFilePath = '/f/exchange_1c/catalog/product/images.csv';
-
+  
   public $productParameterJsonPath = '/f/exchange_1c/catalog/product';
-
+  
   public $productImageSourcePath = '/f/exchange_1c/catalog/product';
-
+  
   public $productImageTargetPath = '/f/product';
-
+  
   public $collectionCsvFilePath = '/f/exchange_1c/catalog/collection/category.csv';
-
+  
   public $collectionImageCsvFilePath = '/f/exchange_1c/catalog/collection/images.csv';
-
+  
   public $collectionImageSourcePath = '/f/exchange_1c/catalog/collection';
-
+  
   public $collectionImageTargetPath = '/f/collection';
-
+  
   public $backupDir = '/f/exchange_1c/backup';
-
+  
   public $removeFilesAfterImport = false;
-
+  
   private $prepare;
-
+  
   /**
    * @var ILogger
    */
   private $logger;
-
+  
   /**
    * @var Process
    */
   private $process;
-
+  
   /**
    * @var FileBackup
    */
   private $backup;
-
+  
   public function __construct()
   {
     $this->prepare = new PrepareImport();
     $this->logger = new DummyLogger();
     $this->backup = new FileBackup();
   }
-
+  
   public function prepareImport()
   {
     $ditList = [
@@ -104,12 +104,12 @@ class ImportService
       $this->collectionImageTargetPath,
       $this->backupDir
     ];
-
+    
     $this->prepare->checkDirList($ditList);
     $this->backup->setBackupPath($this->createAbsolutePath($this->backupDir));
     $this->backup->setSubFolderTemplate();
   }
-
+  
   /**
    * @throws \CException
    */
@@ -117,36 +117,37 @@ class ImportService
   {
     $this->logger = new Logger('import_product.log');
     $this->logger->setDir('import');
-
+    
     try
     {
       $this->process = Process::getInstance('ImportProduct');
       $this->setTextStatus('Импорт начат');
-
+      
       $filesList = [
         $this->createAbsolutePath($this->productCsvFilePath),
         $this->createAbsolutePath($this->productImageCsvFilePath),
       ];
       $filesList = array_merge($filesList, glob($this->createAbsolutePath($this->productParameterJsonPath.DIRECTORY_SEPARATOR.'*.json')));
       $this->backup->backupFileListToZip($this->backup->createBackupFilePath('product.zip'), $filesList);
-
+      
       $needRefreshRelatedData = $this->importProductData();
-
+      
       //$needRefreshRelatedData |= $this->importParameterWithAssociation();
-
+      
       $this->importProductImage();
-
+      
       if( $needRefreshRelatedData )
       {
         $this->calculateCurrency();
         $this->reindexFilter();
+        $this->updateXML();
       }
-
+      
       if( $this->removeFilesAfterImport )
       {
         $this->backup->removeFilesAndDirectories($this->createAbsolutePath($this->productImageSourcePath));
       }
-
+      
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');
     }
@@ -156,7 +157,7 @@ class ImportService
       throw $exception;
     }
   }
-
+  
   /**
    * @throws \CException
    */
@@ -165,44 +166,45 @@ class ImportService
     $this->logger = new Logger('import_collection.log');
     $this->logger->setDir('import');
     $this->logger->log('Импорт начат');
-
+    
     try
     {
       $this->process = Process::getInstance('ImportCollection');
       $this->process->start('Начат');
-
+      
       $filesList = [
         $this->createAbsolutePath($this->collectionCsvFilePath),
         $this->createAbsolutePath($this->collectionImageCsvFilePath),
       ];
       $this->backup->backupFileListToZip($this->backup->createBackupFilePath('collection.zip'), $filesList);
-
+      
       $needRefreshRelatedData = $this->importCollectionData();
-
+      
       $this->importCollectionImage();
-
+      
       if( $needRefreshRelatedData )
       {
         $command = new \oboima\command\CollectionCommand();
-
+        
         $this->setTextStatus('Обновление сататуса наличия');
         $command->updateProductDump();
-
+        
         $this->setTextStatus('Обновление опции скрытия цен');
         $command->updateProductHidePrice();
-
+        
         $this->setTextStatus('Обновление опции видимости');
         $command->refreshAssignmentVisible();
         $command->updateProductVisible();
-
+        
         $this->reindexFilter();
+        $this->updateXML();
       }
-
+      
       if( $this->removeFilesAfterImport )
       {
         $this->backup->removeFilesAndDirectories($this->createAbsolutePath($this->collectionImageSourcePath));
       }
-
+      
       $this->process->finish('Импорт завершен');
       $this->logger->log('Импорт завершен');
     }
@@ -212,14 +214,14 @@ class ImportService
       throw $exception;
     }
   }
-
+  
   /**
    * @throws \Exception
    */
   private function reindexFilter()
   {
     $this->setTextStatus('Переиндексация фильтра');
-
+    
     $indexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
     try
     {
@@ -230,27 +232,44 @@ class ImportService
       $this->logger->warning('В данный момент уже идет индека, индесация будет пропущена');
     }
   }
-
+  
+  /**
+   * @throws \Exception
+   */
+  private function updateXML()
+  {
+    $runner = new \CConsoleCommandRunner();
+    $runner->commands = array(
+      'XmlCommand' => array(
+        'class' => 'frontend.commands.XmlCommand',
+      ),
+    );
+    
+    ob_start();
+    $runner->run(array('yiic', 'XmlCommand', 'yandex'));
+    return ob_get_clean();
+  }
+  
   private function calculateCurrency()
   {
     \Yii::import('frontend.share.currency.CurrencyManager');
-
+    
     $message = 'Пересчет валюты в рубли';
     $this->process->setTextStatus($message);
     $this->logger->log($message);
-
+    
     $currencyManager = new \CurrencyManager();
     $currencyManager->calculateProductsCurrency();
   }
-
+  
   private function importProductData()
   {
     $this->setTextStatus('Импорт данных');
     $file = $this->createAbsolutePath($this->productCsvFilePath);
-
+    
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-
+    
     try
     {
       $iterator = new CsvStreamIterator($csvConfig);
@@ -258,9 +277,10 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
+      
       return false;
     }
-
+    
     $reader = new ReaderWithBuffer(1000);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -269,18 +289,19 @@ class ImportService
     $dataManager->addHandler(new StructureHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
-
+    
     return true;
   }
-
+  
   private function importParameterWithAssociation()
   {
     $this->setTextStatus('Импорт параметров и привязок');
-
+    
     $jsonFileList = \ImportHelper::getFiles($this->createAbsolutePath($this->productParameterJsonPath), ['json'], 0);
     if( empty($jsonFileList) )
     {
       $this->logger->warning('Отстутствуют данные о параметрах и привязках');
+      
       return false;
     }
     else
@@ -291,23 +312,23 @@ class ImportService
         $this->importParameterWithAssociationFromFile($file);
       }
     }
-
+    
     return true;
   }
-
+  
   /**
    * @throws \CException
    */
   private function importProductImage()
   {
     $this->setTextStatus('Импорт изображений');
-
+    
     $file = $this->createAbsolutePath($this->productImageCsvFilePath);
     $imageHandlerConfig = $this->createProductImageHandlerConfig();
-
+    
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-
+    
     try
     {
       $iterator = new CsvStreamIterator($csvConfig);
@@ -315,21 +336,22 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о изображениях товаров, файл '.$exception->getFilePath());
+      
       return;
     }
-
+    
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
-
+    
     $handler = new ProductImageHandler();
     $handler->setImageHandlerConfig($imageHandlerConfig);
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader, new DependedCommandManager());
     $reader->run();
   }
-
+  
   /**
    * @return ImageHandlerConfig
    * @throws \CException
@@ -339,19 +361,19 @@ class ImportService
     $config = new ImageHandlerConfig();
     $config->setSrcImagePath($this->createAbsolutePath($this->productImageSourcePath));
     $config->setOutImagePath($this->createAbsolutePath($this->productImageTargetPath));
-
+    
     $imageManager = ImageManagerFactory::createImageManager();
-
+    
     $copyTemplate = new Copy('', '');
     $config->addTemplateCommand($copyTemplate);
-
+    
     $resizeTemplate = new Fit($imageManager);
     $resizeTemplate->setQuality(85);
     $resizeTemplate->setPrefix('pre_');
     $resizeTemplate->setWidth(294);
     $resizeTemplate->setHeight(365);
     $config->addTemplateCommand($resizeTemplate);
-
+    
     $resizeTemplate = new Resize($imageManager);
     $resizeTemplate->setQuality(95);
     $resizeTemplate->setPrefix('big_');
@@ -362,10 +384,10 @@ class ImportService
     $logger->setDir('import');
     $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
     $config->setLogger($logger);
-
+    
     return $config;
   }
-
+  
   /**
    * @param $file
    */
@@ -374,21 +396,21 @@ class ImportService
     $jsonIterator = new JsonFileIterator();
     $reader = new ReaderWithBuffer(200);
     $reader->setIterator($jsonIterator->createIterator($file));
-
+    
     $dataManager = new DataManager();
     $dataManager->addHandler(new ParameterHandler());
     $dataManager->addHandler(new TwoWayAssociationHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
   }
-
+  
   private function importCollectionData()
   {
     $this->setTextStatus('Импорт данных');
     $file = $this->createAbsolutePath($this->collectionCsvFilePath);
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-
+    
     try
     {
       $iterator = new CsvStreamIterator($csvConfig);
@@ -396,9 +418,10 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
+      
       return false;
     }
-
+    
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -406,10 +429,10 @@ class ImportService
     $dataManager->addHandler(new CollectionHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
-
+    
     return true;
   }
-
+  
   /**
    * @throws \CException
    */
@@ -418,10 +441,10 @@ class ImportService
     $this->setTextStatus('Импорт изображений');
     $file = $this->createAbsolutePath($this->collectionImageCsvFilePath);
     $imageHandlerConfig = $this->createCollectionImageHandlerConfig();
-
+    
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-
+    
     try
     {
       $iterator = new CsvStreamIterator($csvConfig);
@@ -429,28 +452,29 @@ class ImportService
     catch(OpenFileException $exception)
     {
       $this->logger->warning('Отстутствуют данные о изображениях коллекций, файл '.$exception->getFilePath());
+      
       return;
     }
-
+    
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
     $dataManager->addFilter(new HeaderFilter());
-
+    
     $handler = new CollectionImageHandler();
     $handler->setImageHandlerConfig($imageHandlerConfig);
     $dataManager->addHandler($handler);
     $this->bind($dataManager, $reader, new DependedCommandManager());
     $reader->run();
   }
-
+  
   private function setTextStatus($textStatus)
   {
     $this->process->setTextStatus($textStatus);
     $this->logger->log($textStatus);
     $this->logger->flush();
   }
-
+  
   /**
    * @return ImageHandlerConfig
    * @throws \CException
@@ -460,34 +484,34 @@ class ImportService
     $config = new ImageHandlerConfig();
     $config->setSrcImagePath($this->createAbsolutePath($this->collectionImageSourcePath));
     $config->setOutImagePath($this->createAbsolutePath($this->collectionImageTargetPath));
-
+    
     $imageManager = ImageManagerFactory::createImageManager();
-
+    
     $copyTemplate = new Copy('', '');
     $config->addTemplateCommand($copyTemplate);
-
+    
     $resizeTemplate = new Fit($imageManager);
     $resizeTemplate->setQuality(97);
     $resizeTemplate->setPrefix('pre_');
     $resizeTemplate->setWidth(292);
     $resizeTemplate->setHeight(277);
     $config->addTemplateCommand($resizeTemplate);
-
+    
     $resizeTemplate = new Resize($imageManager);
     $resizeTemplate->setQuality(97);
     $resizeTemplate->setPrefix('fit_');
     $resizeTemplate->setWidth(292);
     $resizeTemplate->setHeight(277);
     $config->addTemplateCommand($resizeTemplate);
-
+    
     $logger = new Logger('import_collection_image.log');
     $logger->setDir('import');
     $logger->showOnScreen(\Yii::app() instanceof \CConsoleApplication);
     $config->setLogger($logger);
-
+    
     return $config;
   }
-
+  
   /**
    * @return CsvConfig
    */
@@ -496,10 +520,10 @@ class ImportService
     $csvConfig = new CsvConfig();
     $csvConfig->setDelimiter(',');
     $csvConfig->setEnclosure('"');
-
+    
     return $csvConfig;
   }
-
+  
   private function bind(IDataManager $dataManager, IReader $reader, ICommandManager $commandManager)
   {
     $readerCallable = new CallableClass();
@@ -510,10 +534,10 @@ class ImportService
         $commandManager->run();
       }
     );
-
+    
     $reader->setOnReadCallback($readerCallable);
   }
-
+  
   private function createAbsolutePath($path)
   {
     return \ImportHelper::createAbsolutePath($path);

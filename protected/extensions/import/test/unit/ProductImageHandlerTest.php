@@ -173,6 +173,21 @@ class ProductImageHandlerTest extends TestCase
   }
 
   /**
+   * @throws Exception
+   */
+  public function testDeleteFilesAndDirectories()
+  {
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/test2.jpg');
+    mkdir($this->tempDir.'/subdir');
+    copy(__DIR__.'/../resources/original/test2.jpg', $this->tempDir.'/subdir/test2.jpg');
+
+    $fileBackup = new \argilla\import\FileBackup();
+    $fileBackup->removeFilesAndDirectories($this->tempDir);
+
+    $this->assertEmpty(glob($this->tempDir.'/*'));
+  }
+
+  /**
    * @throws CDbException
    * @throws WarningException
    */
@@ -187,7 +202,16 @@ class ProductImageHandlerTest extends TestCase
     ]);
     $clearTable->clear();
 
-    array_map( "unlink", glob( $this->tempDir.'/*' ) );
+    array_map( function ($file) {
+      if(!is_dir($file) )
+        unlink($file);
+    }, \CFileHelper::findFiles($this->tempDir) );
+
+    array_map( function ($file) {
+      if(is_dir($file) )
+        rmdir($file);
+    }, glob( $this->tempDir.'/*' ));
+
     rmdir($this->tempDir);
   }
 

@@ -24,6 +24,10 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
             <?php } ?>
         </div>
 
+        <?php if (false) {?>
+            <div class="item--avail-icon"></div>\
+        <?php } ?>
+
         <?php $data->url->$method($data->name, [], ['class' => 'item--name']) ?>
 
         <div class="item--amount">

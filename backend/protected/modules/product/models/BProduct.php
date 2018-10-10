@@ -130,9 +130,9 @@ class BProduct extends BActiveRecord
         'class' => 'UploadBehavior',
         'validAttributes' => 'product_img'
       ),
-      'facetedSearchBehavior' => array(
+/*      'facetedSearchBehavior' => array(
         'class' => 'BFacetedSearchBehavior'
-      ),
+      ),*/
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),

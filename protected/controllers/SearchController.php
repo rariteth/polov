@@ -131,12 +131,14 @@ class SearchController extends FController
   private function findProductIdsByQuery($query, $limit = 10)
   {
     $query = mb_strtolower(trim($query));
-    $query = strtr($query, ['-' => ' ', '.' => ' ', '/' => ' ', '\\' => ' ', ',' => ' ']);
-    $query = (preg_replace('# #', '%', trim($query)));
+    //$query = strtr($query, ['-' => ' ', '.' => ' ', '/' => ' ', '\\' => ' ', ',' => ' ']);
+    //$query = (preg_replace('# #', '%', trim($query)));
     
     $criteria = new CDbCriteria();
     $criteria->select = 'id';
-    $criteria->addCondition("name LIKE '%$query%'");
+    //$criteria->addCondition("name LIKE '%$query%'");
+    $criteria->addSearchCondition('name', $query);
+    
     if( $limit )
       $criteria->limit = $limit;
     

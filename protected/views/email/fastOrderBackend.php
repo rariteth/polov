@@ -17,7 +17,7 @@
 ?>
 <?php
 $fields = [
-  'Номер заказа' => $order->getId(),
+  'Номер заказа' => $order->getExternalId() ? $order->getExternalId() : $order->getId(),
   'ФИО' => $order->getBuyer()->getName(),
   'E-mail' => $order->getBuyer()->getEmail(),
   'Телефон' => $order->getBuyer()->getPhone(),

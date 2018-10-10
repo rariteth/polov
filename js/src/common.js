@@ -42,6 +42,7 @@ if ($promocodeLink.length) {
     daysToHide: 7,
   });
 }
+
 $('.js-close-promocode-teaser').click(function(e) {
   e.preventDefault();
   e.stopPropagation();

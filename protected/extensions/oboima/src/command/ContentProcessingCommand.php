@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace oboima\command;
 
 use argilla\core\reader\Bundle;
@@ -13,6 +14,7 @@ use argilla\import\parameter\dto\JsonDto;
 use argilla\import\parameter\JsonFileIterator;
 
 use Yii, Arr;
+
 Yii::import('share.helpers.Arr');
 
 class ContentProcessingCommand extends \CConsoleCommand
@@ -40,13 +42,81 @@ class ContentProcessingCommand extends \CConsoleCommand
     $this->eachFiles($path);
   }
 
+  /**
+   * @throws \CException
+   */
+  public function actionFixImage()
+  {
+    $imagePath = realpath(__DIR__.'/../../../../../f/product');
+
+    $table = '{{product_img}}';
+    $sql = 'SELECT parent, `type`, COUNT(`type`) FROM  '.$table.' WHERE TYPE =  \'main\'  GROUP BY parent, TYPE HAVING COUNT(`type`) > 1';
+    $builder = Yii::app()->db->schema->commandBuilder;
+    $command = $builder->createSqlCommand($sql);
+    $productIdList = \CHtml::listData($command->queryAll(), 'parent', 'parent');
+
+    $criteria = new \CDbCriteria();
+    $criteria->addInCondition('parent', $productIdList);
+    $criteria->compare('type', 'main');
+    $command = $builder->createFindCommand($table, $criteria);
+
+    //$files = [];
+    $images = [];
+    foreach($command->queryAll() as $item)
+    {
+      $images[$item['parent']][$item['name']][$item['id']] = $item;
+      //$files[$item['name']] = $item['name'];
+    }
+    //file_put_contents($imagePath.'/../file.list', implode("\n", $files));
+
+
+    $deleteNoExists = [];
+    $flatList = [];
+    foreach($images as $productId => $items)
+    {
+      foreach($items as $name => $data)
+      {
+        foreach($data as $id => $datum)
+        {
+          if( !file_exists($imagePath.'/'.$name) )
+          {
+            $deleteNoExists[] = Arr::cut($images[$productId][$name], $id)['id'];
+          }
+          else
+          {
+            $flatList[$productId][$id] = $datum;
+          }
+        }
+      }
+    }
+
+    $deleteList = $deleteNoExists;
+    foreach($flatList as $productId => $items)
+    {
+      $counter = 0;
+      foreach(array_reverse($items) as $item)
+      {
+        if( !$counter++ )
+          continue;
+
+        $deleteList[$item['id']] = $item['id'];
+      }
+    }
+
+    $criteria = new \CDbCriteria();
+    $criteria->addInCondition('id', $deleteList);
+    $builder->createDeleteCommand($table, $criteria)->execute();
+
+    echo 'Удалено '.count($deleteList).' записей'.PHP_EOL;
+  }
+
   protected function eachFiles($path)
   {
     $jsonFileList = \ImportHelper::getFiles(\ImportHelper::createAbsolutePath($path), ['json'], 0);
-      foreach($jsonFileList as $file)
-      {
-        $this->importFile($file);
-      }
+    foreach($jsonFileList as $file)
+    {
+      $this->importFile($file);
+    }
   }
 
   protected function importFile($file)
@@ -78,7 +148,7 @@ class ContentProcessingCommand extends \CConsoleCommand
 
         Arr::cut($checkedProductIdList, $item->merged->oboima_id);
 
-        $childrenIdList = array_unique(array_filter($item->merged->companion, function($productId) use($checkedProductIdList) {
+        $childrenIdList = array_unique(array_filter($item->merged->companion, function ($productId) use ($checkedProductIdList) {
           return isset($checkedProductIdList[$productId]);
         }));
 

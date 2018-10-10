@@ -266,7 +266,7 @@ class ImportService
   
   private function importProductData()
   {
-    $this->setTextStatus('Импорт данных');
+    $this->setTextStatus('Импорт данных продуктов');
     $file = $this->createAbsolutePath($this->productCsvFilePath);
     
     $csvConfig = $this->createCsvConfig();
@@ -291,7 +291,9 @@ class ImportService
     $dataManager->addHandler(new StructureHandler());
     $this->bind($dataManager, $reader, new CommandManager());
     $reader->run();
-    
+
+    $this->setTextStatus('Импорт данных продуктов завершен');
+
     return true;
   }
   

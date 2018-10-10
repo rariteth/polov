@@ -87,6 +87,13 @@ class ProductRepository implements IRepository
     
     return $products;
   }
+
+  public function getAllUrls()
+  {
+    $criteria = new \CDbCriteria();
+    $criteria->select = 'url';
+    return $this->dao->getProductsByCriteria($criteria);
+  }
   
   /**
    * @param $products

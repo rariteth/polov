@@ -1,7 +1,4 @@
 <head>
-  <?php /*антисоветник*/?>
-  <script type="text/javascript" src="https://goodmod.ru/api.js"></script>
-
   <meta charset="utf-8" />
   <title><?php echo Yii::app()->meta->title;?></title>
   <?php echo Yii::app()->meta->custom;?>

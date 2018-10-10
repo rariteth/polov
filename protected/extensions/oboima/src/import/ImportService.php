@@ -239,6 +239,8 @@ class ImportService
    */
   private function updateXML()
   {
+    $this->setTextStatus('Обновление xml');
+
     $runner = new \CConsoleCommandRunner();
     $runner->commands = array(
       'XmlCommand' => array(

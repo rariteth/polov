@@ -20,6 +20,7 @@ class SAssetManager extends CAssetManager
    * @param boolean $forceCopy
    *
    * @return string
+   * @throws CException
    */
   public function publish($path, $hashByName = false, $level = -1, $forceCopy = null)
   {

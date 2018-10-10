@@ -94,12 +94,12 @@ class SClientScript extends CClientScript
   {
     foreach(Yii::app()->mainscript->getModel()->getScriptList() as $path)
     {
-      $url = Yii::app()->assetManager->publish($path, true);
+      $url = Yii::app()->assetManager->publish($path, false);
 
       $this->registerScriptFile($url);
 
       if( file_exists($sourceMap = $path.'.map') )
-        Yii::app()->assetManager->publish($sourceMap, true);
+        Yii::app()->assetManager->publish($sourceMap, false);
     }
   }
 

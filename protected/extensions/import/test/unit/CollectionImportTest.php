@@ -24,9 +24,11 @@ class CollectionImportTest extends TestCase
 
     $this->repository = new StructureRepository();
 
+    $dataValidator = new \argilla\import\component\data\DataValidator();
+
     $collection = new Collection();
     $collection->id = 1;
-    $collection->syncId = 'Канада/AURA/Deauville';
+    $collection->syncId = $dataValidator->prepareCollectionSyncId('Канада/AURA/Deauville');
     $collection->name = 'Deauville';
     $collection->visible = 1;
     $collection->url = 'deauville';

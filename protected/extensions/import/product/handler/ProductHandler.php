@@ -59,7 +59,7 @@ class ProductHandler implements IHandler
     $this->validator = new DataValidator();
     $this->repository = new ProductRepository();
     $this->urlMap = new UrlMap();
-    $this->urlMap->buildUrlMap($this->repository->getProducts($this->indexField, []));
+    $this->urlMap->buildUrlMap($this->repository->getAllUrls());
 
     $this->productDictionaryRepository = new ProductDictionaryRepository();
     $this->productDataStorage = new ProductDataStorage();

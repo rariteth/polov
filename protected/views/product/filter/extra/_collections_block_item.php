@@ -19,13 +19,13 @@ use \argilla\filter\components\elements\items\url\FilterElementItemUrl;
         <?php $data->url->$method(ob_get_clean(), [], ['class' => 'item--image']) ?>
 
         <div class="item--icons">
-            <?php if ($data->novelty) {?>
+            <?php if ($data->getNovelty($data->id)) { // да-да именно так   из-за CollectionsService?>
                 <i class="icon icon_new"></i>
             <?php } ?>
         </div>
-
-        <?php if (false) {?>
-            <div class="item--avail-icon"></div>\
+     
+      <?php if ($data->getDump($data->id)) {// да-да именно так   из-за CollectionsService?>
+            <div class="item--avail-icon"></div>
         <?php } ?>
 
         <?php $data->url->$method($data->name, [], ['class' => 'item--name']) ?>

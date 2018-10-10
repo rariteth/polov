@@ -345,6 +345,8 @@ class CollectionsService extends AbstractCachedService implements Iterator
               'name' => $this->collections[$id]['name'],
               'url' => ($request ? $request->getFilterUrl($filterParams, $routeUrl) : ''),
               'image' => $imageObject,
+              'novelty' => ProductCollection::getNovelty($id),
+              'dump' => ProductCollection::getDump($id),
             );
           }
 
@@ -374,7 +376,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
       $country = Arr::get($this->getFilter(), 'country', '');
 
       $sql = "
-      SELECT DISTINCT 
+      SELECT DISTINCT
         a.`category_id`,
         a.`collection_id`,
         a.`country_id`
@@ -517,7 +519,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
         }
 
         $defScope = ProductCategory::model()->defaultScope();
-        $sql = "SELECT `id`, `name`, `url` 
+        $sql = "SELECT `id`, `name`, `url`
           FROM " . ProductCategory::table() . " AS " . ProductCategory::model()->tableAlias . "
           WHERE `id` IN (" . implode(',', $this->categoryIds) . ")
           " .  (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') .  "
@@ -563,7 +565,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
           ->behaviors()['imageBehavior'];
         $sql = "SELECT `id`, `name`, `url`, `img`
           FROM " . ProductCollection::table() . " AS " . ProductCollection::model()->tableAlias . "
-          WHERE id IN (" . implode(',', $this->collectionIds) . ") AND discontinued = 0 
+          WHERE id IN (" . implode(',', $this->collectionIds) . ") AND discontinued = 0
           " . (!empty($defScope['order']) ? ' ORDER BY ' . $defScope['order'] : '') . "
           LIMIT " . count($this->collectionIds);
         $reader = Yii::app()->db->createCommand($sql)
@@ -572,6 +574,8 @@ class CollectionsService extends AbstractCachedService implements Iterator
         {
           $row['image'] = new FSingleImage($row['img'], $imgBehParams['path']);
           $row['alias'] = isset($aliases[$row['id']]) ? $aliases[$row['id']] : $row['id'];
+          $row['novelty'] = ProductCollection::getNovelty($row['id']);
+          $row['dump'] = ProductCollection::getDump($row['id']);
           $this->collections[$row['id']] = $row;
         }
       }
@@ -591,7 +595,7 @@ class CollectionsService extends AbstractCachedService implements Iterator
         sort($this->countryIds, \SORT_NUMERIC);
 
         $defScope = ProductCountry::model()->defaultScope();
-        $sql = "SELECT `id`, `name`, `url` 
+        $sql = "SELECT `id`, `name`, `url`
         FROM " . ProductCountry::table() . " AS " . ProductCountry::model()->tableAlias . "
         WHERE id IN (" . implode(',', $this->countryIds) . ")
         " . (!empty($defScope['order']) ? 'ORDER BY ' . $defScope['order'] : '') . "

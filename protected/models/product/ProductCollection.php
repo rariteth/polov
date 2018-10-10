@@ -28,7 +28,8 @@ Yii::import('frontend.models.product.components.CollectionService');
  */
 class ProductCollection extends FActiveRecord
 {
-  private $novelty = null;
+  public static $noveltys = null;
+  public static $dumps = null;
   
   public function behaviors()
   {
@@ -115,25 +116,50 @@ class ProductCollection extends FActiveRecord
     return !$this->discontinued;
   }
   
-  public function getNovelty()
+  public static function setNoveltys()
   {
-    if( $this->novelty === null )
-    {
-      $criteria = new CDbCriteria();
-      $criteria->select = 't.id';
-      $criteria->join = ' JOIN {{product_assignment}} as a on(a.product_id = t.id)';
-      $criteria->compare('t.novelty', 1);
-      $criteria->addCondition('t.visible=1 AND a.visible=1');
-      $criteria->compare('a.collection_id', $this->id);
-      //$criteria->group = 't.id';
-  
-  
-      $count = Yii::app()->db->schema->commandBuilder->createCountCommand('{{product}}', $criteria)->queryScalar();
-  
-      $this->novelty = $count > 0 ? true : false;
-    }
+    $criteria = new CDbCriteria();
+    $criteria->select = "a.collection_id as collection_id, t.novelty as novelty ";
+    $criteria->join = ' JOIN {{product_assignment}} as a on(a.product_id = t.id)';
+    $criteria->compare('t.novelty', 1);
+    $criteria->addCondition('t.visible=1 AND a.visible=1');
+    $criteria->group = 'a.collection_id';
     
-    return $this->novelty;
+    $rows = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product}}', $criteria)->queryAll();
+    self::$noveltys = CHtml::listData($rows, 'collection_id', 'novelty');
   }
   
+  public static function setDumps()
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = "a.collection_id as collection_id, t.dump as dump ";
+    $criteria->join = ' JOIN {{product_assignment}} as a on(a.product_id = t.id)';
+    $criteria->compare('t.dump', 1);
+    $criteria->addCondition('t.visible=1 AND a.visible=1');
+    $criteria->group = 'a.collection_id';
+    
+    $rows = Yii::app()->db->schema->commandBuilder->createFindCommand('{{product}}', $criteria)->queryAll();
+    self::$dumps = CHtml::listData($rows, 'collection_id', 'dump');
+  }
+  
+  public static function getNovelty($id)
+  {
+    if( self::$noveltys === null )
+    {
+      self::setNoveltys();
+    }
+    
+    return !empty(self::$noveltys[$id]) ? true : false;
+  }
+  
+  
+  public static function getDump($id)
+  {
+    if( self::$dumps === null )
+    {
+      self::setDumps();
+    }
+    
+    return !empty(self::$dumps[$id]) ? true : false;
+  }
 }

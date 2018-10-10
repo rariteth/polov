@@ -70,11 +70,11 @@
                   <img src="/i/no_photo.png" data-src="<?php echo $collection['image']->pre ?>" alt="<?php echo CHtml::encode($collection['name']) ?>" />
                 </a>
                 <div class="item--icons">
-                  <?php if ($collection->novelty) {?>
+                  <?php if ($collection['novelty']) {?>
                     <i class="icon icon_new"></i>
                   <?php } ?>
                 </div>
-                <?php if (false) {?>
+                <?php if ($collection['dump']) {?>
                   <div class="item--avail-icon"></div>
                 <?php } ?>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>

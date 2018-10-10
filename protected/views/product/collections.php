@@ -74,6 +74,9 @@
                     <i class="icon icon_new"></i>
                   <?php } ?>
                 </div>
+                <?php if (false) {?>
+                  <div class="item--avail-icon"></div>
+                <?php } ?>
                 <a class="item--name" href="<?php echo $collection['url'] ?>"><?php echo $collection['name'] ?></a>
                 <?php $amount = $statistic->getCollectionProductsCount($collectionId, $partitionId) ?>
                 <div class="item--amount" <?php if ($partitionId != 1){?>style="color:red;"<?php }?> ><?php echo $amount ?> <?php echo Yii::t('app', 'артикул|артикула|артикулов', $amount) ?></div>

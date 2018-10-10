@@ -121,7 +121,8 @@ class ImportService
     try
     {
       $this->process = Process::getInstance('ImportProduct');
-      $this->setTextStatus('Импорт начат');
+      $this->process->start('Импорт начат');
+      $this->logger->log('Импорт начат');
       
       $filesList = [
         $this->createAbsolutePath($this->productCsvFilePath),

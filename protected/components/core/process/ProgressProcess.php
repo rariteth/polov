@@ -14,6 +14,8 @@ use argilla\core\process\component\ProgressProcessStatus;
  */
 class ProgressProcess extends Process
 {
+  protected $flushSize = 10;
+
   protected $processStatusClass = ProgressProcessStatus::class;
 
   /** @var ProgressProcessStatus */
@@ -33,12 +35,21 @@ class ProgressProcess extends Process
   public function setProgressValue($value)
   {
     $this->processStatus->setProgressValue($value);
-    $this->storage->commit();
+    if($this->processStatus->getProgressValue() % $this->flushSize == 0 || $this->processStatus->getProgressValue() == $this->processStatus->getProgressMaxValue() )
+      $this->storage->commit();
   }
 
   public function setProgressMaxValue($value)
   {
     $this->processStatus->setProgressMaxValue($value);
     $this->storage->commit();
+  }
+
+  /**
+   * @param $size - маленкие значения могут тормозить процесс
+   */
+  public function setFlushSize($size)
+  {
+    $this->flushSize = $size;
   }
 }

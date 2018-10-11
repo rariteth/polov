@@ -21,7 +21,8 @@
  */
 class ProductParameterVariant extends FActiveRecord
 {
-  const BASE_UPLOAD_PATH = 'f/upload/images/color/';
+  const BASE_UPLOAD_PATH = 'f/upload/images/param/';
+  const DEFAULT_IMG = '/i/no_photo.png';
 
   protected $facetAlias;
 

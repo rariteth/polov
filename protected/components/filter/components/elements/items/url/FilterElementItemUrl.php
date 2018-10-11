@@ -54,13 +54,13 @@ class FilterElementItemUrl extends FilterElementItem
     echo CHtml::link($text, $url, $labelOptions);
   }
 
-  protected function getUrlByParams($params)
+  protected function getUrlByParams($params, $alternativeRoute = null)
   {
     /**
      * @var FilterHttpRequest $request
      */
     $request = Yii::app()->request;
-    $url = $request->getFilterUrl($params);
+    $url = $request->getFilterUrl($params, $alternativeRoute);
 
     return $url;
   }
@@ -69,4 +69,10 @@ class FilterElementItemUrl extends FilterElementItem
   {
     return Arr::mergeAssoc($this->getFilter()->getState()->toArray(), [$this->parent->id => $this->id]);
   }
+  
+  public function getAlternativeUrl($alternativeRoute = null)
+  {
+    return  $this->getUrlByParams($this->getParamList(), $alternativeRoute)  ;
+  }
+  
 }

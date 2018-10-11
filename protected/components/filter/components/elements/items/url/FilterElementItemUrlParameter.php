@@ -10,4 +10,5 @@ namespace argilla\filter\components\elements\items\url;
 class FilterElementItemUrlParameter extends FilterElementItemUrl
 {
   public $notice;
+  public $image;
 }

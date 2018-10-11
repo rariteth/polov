@@ -46,6 +46,32 @@ class ProductController extends FController
     ));
   }
   
+  public function actionCatalog()
+  {
+    $model = new StdClass();
+    $model->name = 'Каталог обоев для стен';
+  
+    $this->breadcrumbs = array(
+      $model->name
+    );
+  
+    $this->activeUrl = array(
+      array('product/catalog'),
+    );
+    
+    $criteria = new CDbCriteria();
+    $criteria->compare('a.partition_id', ProductPartition::OBOI_ID);
+  
+    $filter = Yii::app()->filter->createByGroups(['catalog']);
+  
+    $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, false);
+    $productList->getDataProvider();
+  
+    $elements = $filter->elements()->filter()->onlyMultipleItems()->getAll();
+    
+    $this->render('catalog', ['elements'=> $elements]);
+  }
+  
   /**
    * @throws CException
    */

@@ -422,8 +422,8 @@ class ProductController extends FController
     $headerManager->setModels($models);
     $headerManager->setFilter($filter);
     
-    $model = Arr::reset($models);
-    
+    $model = $this->chooseModel($models, $filter);
+
     $data = CMap::mergeArray($renderData, [
       'headerManager' => $headerManager,
       'model' => $model,
@@ -516,5 +516,44 @@ class ProductController extends FController
     $model->name = 'Лидеры продаж';
     
     $this->renderPage([$model], $criteria);
+  }
+
+  public function chooseModel($models, \argilla\filter\components\Filter $filter)
+  {
+    $model = Arr::reset($models);
+
+    $selectedItems = $filter->getSelectedItems(false);
+
+    if( !in_array(count($selectedItems), [1, 2]) )
+      return $model;
+
+    // выбрано бренд или коллекция
+    if( count($selectedItems) == 1 )
+    {
+      $element = $filter->elements()->filter()->byIdList(['category_id'])->getOne();
+      if( $element && !$element->isSelected() )
+      $element = $filter->elements()->filter()->byIdList(['collection_id'])->getOne();
+
+      $selectedItem = Arr::reset($element->getSelectedItems());
+      return ProductCategory::model()->findByPk($selectedItem->id);
+    }
+    else //выбрано коллекция и бренд
+    {
+      $element = $filter->elements()->filter()->byIdList(['collection_id'])->getOne();
+      if( $element && !$element->isSelected() )
+        return $model;
+
+      $categoryElement = $filter->elements()->filter()->byIdList(['category_id'])->getOne();
+      if( $categoryElement && !$categoryElement->isSelected() )
+        return $model;
+
+      if( $element && !$element->isSelected() )
+        return $model;
+
+      $selectedItem = Arr::reset($element->getSelectedItems());
+      return ProductCollection::model()->findByPk($selectedItem->id);
+    }
+
+    return $model;
   }
 }

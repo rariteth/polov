@@ -30,12 +30,12 @@
 class BProductParamName extends BActiveRecord
 {
   const ROOT_ID = 1;
-
+  
   /**
    * @var mixed Занчение параметра
    */
   public $value;
-
+  
   public static function getTypes()
   {
     return array(
@@ -46,7 +46,7 @@ class BProductParamName extends BActiveRecord
       'radio' => 'Радио кнопка (radio)',
     );
   }
-
+  
   public function rules()
   {
     return array(
@@ -57,7 +57,7 @@ class BProductParamName extends BActiveRecord
       array('notice', 'safe'),
     );
   }
-
+  
   public function behaviors()
   {
     return array(
@@ -67,7 +67,7 @@ class BProductParamName extends BActiveRecord
       'facetAliasBehavior' => ['class' => 'FacetAliasBehavior']
     );
   }
-
+  
   public function relations()
   {
     return array(
@@ -76,23 +76,23 @@ class BProductParamName extends BActiveRecord
       'variants' => array(self::HAS_MANY, 'BProductParamVariant', 'param_id', 'order' => 'IF(p.position=0, 99999, p.position), p.name', 'alias' => 'p'),
     );
   }
-
+  
   public function scopes()
   {
     $alias = $this->getTableAlias();
-
+    
     return array(
       'groups' => array(
         'condition' => $alias.'.parent='.self::ROOT_ID.' AND id!='.self::ROOT_ID,
       ),
     );
   }
-
+  
   public function isGroup()
   {
     return intval($this->parent) === self::ROOT_ID;
   }
-
+  
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
@@ -109,7 +109,7 @@ class BProductParamName extends BActiveRecord
       'selection_position' => 'Позиция фильтра'
     ));
   }
-
+  
   /**
    * Получаем типы параметров
    *
@@ -122,15 +122,15 @@ class BProductParamName extends BActiveRecord
     $types = array();
     $criteria = new CDbCriteria();
     $criteria->addInCondition('id', $param_ids);
-
+    
     $result = self::model()->findAll($criteria);
-
+    
     foreach($result as $param)
       $types[$param->id] = $param->type;
-
+    
     return $types;
   }
-
+  
   /**
    * @param CDbCriteria $criteria
    *
@@ -140,23 +140,23 @@ class BProductParamName extends BActiveRecord
   {
     if( !isset($criteria) )
       $criteria = new CDbCriteria();
-
+    
     $event = new CEvent($this, array('criteria' => $criteria));
     $this->onBeforeSearch($event);
     foreach($this->findEventsInBehaviors('onBeforeSearch') as $behavior)
     {
       $behavior->onBeforeSearch($event);
     }
-
+    
     $criteria->together = true;
     $criteria->with = array('assignment', 'variants');
     $criteria->order = 't.position';
     $criteria->compare('t.id', '<>'.self::ROOT_ID);
     $criteria->compare('parent', self::ROOT_ID);
-
+    
     return $this->buildParams($criteria);
   }
-
+  
   public function getRelatedItems()
   {
     switch($this->key)
@@ -168,7 +168,7 @@ class BProductParamName extends BActiveRecord
           'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
         ];
         break;
-
+      
       case 'url':
         $config = [
           'position' => ['class' => 'span1'],
@@ -176,7 +176,7 @@ class BProductParamName extends BActiveRecord
           'notice' => ['label' => 'Url'],
         ];
         break;
-
+      
       case 'sugar':
         $config = [
           'position' => ['class' => 'span1'],
@@ -184,7 +184,7 @@ class BProductParamName extends BActiveRecord
           'notice' => ['label' => 'Css class'],
         ];
         break;
-
+      
       case 'became': // подходит к
         $config = [
           'position' => ['class' => 'span1'],
@@ -192,27 +192,30 @@ class BProductParamName extends BActiveRecord
           'notice' => ['label' => 'Цвет', 'tag' => 'color'],
         ];
         break;
-
+      
       default:
         $config = [
           'position' => ['class' => 'span1'],
           'name' => ['class' => 'span2'],
         ];
     }
-
+    
     $config['facetAlias'] = ['class' => 'span1', 'label' => 'Алиас фильтра'];
     $config['seoHeader'] = ['class' => 'span2', 'label' => 'H1'];
-
+    
+    if( in_array($this->id, [3, 10]) )
+      $config['image'] = ['class' => 'span1', 'tag' => 'image'];
+    
     if( $this->selection )
     {
       $config['hint'] = ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'];
     }
-
+    
     //$config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
-
+    
     return $config;
   }
-
+  
   /**
    * @param CDbCriteria $criteria
    *
@@ -222,14 +225,14 @@ class BProductParamName extends BActiveRecord
   {
     $params = array();
     $groups = $this->findAll($criteria);
-
+    
     foreach($groups as $group)
     {
       $params[] = $group;
       foreach($group->children as $children)
         $params[] = $children;
     }
-
+    
     return new CArrayDataProvider($params, array(
       'pagination' => false
     ));

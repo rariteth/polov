@@ -19,7 +19,7 @@
  */
 class BProductParamVariant extends BActiveRecord
 {
-  const BASE_UPLOAD_PATH = 'f/upload/images/color/';
+  const BASE_UPLOAD_PATH = 'f/upload/images/param/';
 
   public function behaviors()
   {

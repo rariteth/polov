@@ -18,14 +18,14 @@ class BFacetGroup extends BActiveRecord
   {
     return '{{faceted_group}}';
   }
-
+  
   public function rules()
   {
     return array(
-      array('id, name, group', 'required'),
-      array('id, group, visible', 'numerical', 'integerOnly' => true),
+      array('name, group', 'required'),
+      array('visible', 'numerical', 'integerOnly' => true),
       array('name', 'length', 'max' => 255),
-      array('id, name, group, visible', 'safe', 'on' => 'search'),
+      array('name, group, visible', 'safe', 'on' => 'search'),
     );
   }
 

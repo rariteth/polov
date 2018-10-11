@@ -128,6 +128,7 @@ return array(
   'productHit' => array('product/hit', 'pattern' => 'hit/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
+  'productCatalog' => array('product/catalog', 'pattern' => 'catalog'),
   'productOne' => array('product/one', 'pattern' => '<category:\w+>/<collection:\w+>/<partition:[\w\-]+>/<url:[\w\-]+>', 'models' => array('url' => 'Product','partition' => 'ProductPartition', 'category' => 'ProductCategory', 'collection' => 'ProductCollection', ), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
   'productPartitionCountry' => array('product/partitionCountry', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<country:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'country' => 'ProductCountry')),

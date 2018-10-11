@@ -522,7 +522,7 @@ class ProductController extends FController
   {
     $model = Arr::reset($models);
 
-    $selectedItems = $filter->getSelectedItems(false);
+/*    $selectedItems = $filter->getSelectedItems(false);
 
     if( !in_array(count($selectedItems), [1, 2]) )
       return $model;
@@ -555,7 +555,7 @@ class ProductController extends FController
         $selectedItem = Arr::reset($element->getSelectedItems());
         return ProductCollection::model()->findByPk($selectedItem->id);
       }
-    }
+    }*/
 
     return $model;
   }

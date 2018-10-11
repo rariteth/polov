@@ -24,7 +24,7 @@
       <div class="lists-section">
         
         <?php if($elements['category_id']){?>
-          <?php $columnLetters = $elements['category_id']->getLettersItems(4) ;?>
+          <?php $columnLetters = $elements['category_id']->getLettersItems([4,7,7,'*']) ;?>
           <div class="lists-section--producers-list">
             <div class="lists-section--caption">Все фабрики</div>
             <div class="lists-section--body">

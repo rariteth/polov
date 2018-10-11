@@ -414,10 +414,9 @@ abstract class FilterElement extends CComponent
     return $this->parent->elements()->getAllChildrenDeep($this->id);
   }
   
-  public function getLettersItems($column = 1)
+  public function getLettersItems($colums = [])
   {
     $letters = [];
-    
     $items = $this->getItems();
     
     uasort($items, function ($a, $b) {
@@ -431,8 +430,18 @@ abstract class FilterElement extends CComponent
       
       $letters[$letter][] = $item;
     }
-  
-    $letters = array_chunk($letters, ceil(count($letters)/$column), true);
+    
+    $columsElement = [];
+    if( !empty($colums) )
+    {
+      foreach($colums as $colum)
+        if( $colum == '*' )
+          $columsElement[] = $letters;
+        else
+          $columsElement[] = array_splice($letters, 0, $colum);
+      
+      $letters = $columsElement;
+    }
     
     return $letters;
   }

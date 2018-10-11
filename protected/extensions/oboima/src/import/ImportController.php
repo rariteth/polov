@@ -73,7 +73,7 @@ class ImportController extends BController implements BackendMenuInterface
 
       $this->importService->importProduct();
     });
-    $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
+    $this->redirect($this->createUrl('/'.$this->id));
   }
 
   /**
@@ -90,6 +90,6 @@ class ImportController extends BController implements BackendMenuInterface
       $this->importService->importCollection();
     });
 
-    $this->redirectAfterTimeout($this->createUrl('/'.$this->id), 1500);
+    $this->redirect($this->createUrl('/'.$this->id));
   }
 }

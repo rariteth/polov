@@ -8,9 +8,10 @@
   var pluginData = 'jquery_plugin_' + pluginName;
   var pluginDefaults = {
     url: '/backend/processDispatcher',
-    updateInterval: 10000,
+    updateInterval: 5000,
     debug: false,
-    updateCallback: function() {}
+    updateCallback: function() {},
+    delayBeforeStart: 500
   };
 
   var Plugin = (function() {
@@ -31,7 +32,11 @@
       this.timer = null;
       this.processList = this._findProcessesOnPage(this.element);
       self = this;
-      this._refreshProcessInfo(self);
+
+      setTimeout(function() {
+        self._refreshProcessInfo(self);
+      }, this.config.delayBeforeStart);
+
     },
 
     _refreshProcessInfo: function(self) {
@@ -100,10 +105,14 @@
       var processInfo = data[process];
       var dependedBlock = $('.' + element.data('depended') );
 
-      if( processInfo.progressValue !== null &&  element.children('div.ui-progressbar').length > 0 )
+      var progressBar = element.find('div.progress-bar');
+      if( processInfo.progressValue !== null && progressBar.length > 0 )
       {
-        element.children('div.ui-progressbar').progressbar("option", "value", processInfo.progressValue);
-        element.find('.process-info').text(processInfo.progressValue + ' / ' + processInfo.progressMaxValue);
+        var percent = Math.ceil((processInfo.progressValue / processInfo.progressMaxValue) * 100);
+        progressBar.prop('aria-valuenow', percent);
+        progressBar.css('width', percent+'%');
+        element.find('.progress-label').text(percent + ' / 100 %' );
+        //element.find('.process-info').text(processInfo.progressValue + ' / ' + processInfo.progressMaxValue);
       }
       else
       {

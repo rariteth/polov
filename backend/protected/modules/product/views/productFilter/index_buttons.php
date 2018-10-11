@@ -33,7 +33,6 @@
   $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
     'processName' => 'ESIndexer'.Utils::toCamelCase(\argilla\elasticSearch\ESHelper::getIndexPrefix()).'Facet',
     'dependedBlockCssClass' => 'button-block',
-    'htmlOptions' => ['style' => 'height: 20px; text-align: center;'],
   ]);
   ?>
 </div>

@@ -7,65 +7,44 @@
  */
 namespace argilla\core\process\widget;
 
-use argilla\core\process\component\ProcessFileStorage;
-use argilla\core\process\component\ProgressProcessStatus;
 use CHtml;
-use ProcessDataStructure;
-use Yii, CJuiProgressBar;
-Yii::import('zii.widgets.jui.CJuiProgressBar');
+use Yii, CWidget;
 
 /**
  * Class ProgressProcessWidget
  */
-class ProgressProcessWidget extends CJuiProgressBar
+class ProgressProcessWidget extends CWidget
 {
   public $processName;
 
   public $dependedBlockCssClass;
 
-  public $container = 'div';
-
-  public $containerCssClass = 'argilla-process progress active';
-
   protected $hidden;
-
-  /**
-   * @var ProcessDataStructure
-   */
-  protected $dataStructure;
-
-  /** @var ProgressProcessStatus */
-  protected $processStatus;
-
-  public function init()
-  {
-    parent::init();
-
-    $storage = new ProcessFileStorage($this->processName);
-    if( !($this->processStatus = $storage->extractProcessStatus()) )
-      return;
-
-    $this->value = $this->processStatus->getProgressValue();
-    $this->options['max'] = $this->processStatus->getProgressMaxValue();
-    $this->hidden = intval(!$this->processStatus->isRunning());
-    $this->htmlOptions = ['class' => 'progress-sm'];
-  }
 
   public function run()
   {
-    echo CHtml::openTag($this->container, [
+    echo CHtml::openTag('div', [
       'id' => $this->getContainerId(),
       'style' => 'display: none;',
-      'class' => $this->containerCssClass,
       'data-process' => $this->processName,
       'data-depended' => $this->dependedBlockCssClass,
-      'data-hidden' => $this->hidden,
     ]);
-    parent::run();
 
-    $text = isset($this->processStatus) ? $this->processStatus->getProgressValue().'/'.$this->processStatus->getProgressMaxValue() : '';
-    echo CHtml::tag('div', ['class' => 'process-info pull-right text-sm'], $text);
-    echo CHtml::closeTag($this->container);
+    echo CHtml::openTag('div', ['class' => 'argilla-process progress sm']);
+    echo CHtml::tag('div', [
+      'class' => 'progress-bar progress-bar-success progress-bar-striped',
+      'role' => 'progressbar',
+      'style' => 'width: 0%',
+      'aria-valuenow' => '0',
+      'aria-valuemin' => '0',
+      'aria-valuemax' => '100'
+    ], '');
+    echo CHtml::closeTag('div');
+    echo CHtml::tag('div', [
+      'class' => 'progress-label pull-right text-sm',
+      'style' => 'margin-top: -15px'
+    ], '');
+    echo CHtml::closeTag('div');
 
     $this->registerScript();
   }
@@ -74,6 +53,7 @@ class ProgressProcessWidget extends CJuiProgressBar
   {
     $options = [
       'debug' => false,
+      'updateInterval' => 1000
     ];
     Yii::app()->clientScript->registerScriptFile(Yii::app()->assetManager->publish(__DIR__.'/publish/js/process.js'));
     Yii::app()->clientScript->registerScript(__CLASS__."#Script", "

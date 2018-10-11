@@ -464,16 +464,18 @@ tr:hover .onfly-wrapper .tools {
   margin-top: 3px;
 }
 
-.progress.argilla-process {
+/*.progress.argilla-process {
   overflow: visible;
   height: auto;
-}
+}*/
 
+/*
 .progress.argilla-process .progress-bar {
   height: calc(100% + 2px);
-}
+}*/
 
-.progress.argilla-process .ui-progressbar-value {
+
+.progress.argilla-process .progress-bar {
   float: left;
   width: 0;
   height: calc(100% + 2px);
@@ -530,3 +532,4 @@ tr:hover .onfly-wrapper .tools {
       background-position: 0 0
   }
 }
+

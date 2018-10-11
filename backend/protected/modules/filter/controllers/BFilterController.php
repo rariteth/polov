@@ -33,6 +33,10 @@ class BFilterController extends BController
     $this->saveModels(array($model));
   }
 
+  /**
+   * @throws BTestRedirectException
+   * @throws CException
+   */
   public function actionRefreshAll()
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
@@ -47,7 +51,7 @@ class BFilterController extends BController
 
     if( empty(Yii::app()->params['apiMode']) )
     {
-      $this->redirectAfterTimeout('/backend/filter/filter', 500);
+      $this->redirect('/backend/filter/filter');
     }
   }
 }

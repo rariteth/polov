@@ -16,6 +16,10 @@ class BProductFilterController extends BController
 
   public $modelClass = 'BFacetParameter';
 
+  /**
+   * @throws BTestRedirectException
+   * @throws CException
+   */
   public function actionReindex()
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
@@ -28,7 +32,7 @@ class BProductFilterController extends BController
       $esIndexer->reindexFilter();
     });
 
-    $this->redirectAfterTimeout('/backend/product/productFilter/index', 500);
+    $this->redirect('/backend/product/productFilter/index');
   }
 
   public function actionHelper()

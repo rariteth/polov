@@ -15,6 +15,10 @@ class BSimilarController extends BController
 
   public $position = 300;
 
+  /**
+   * @throws BTestRedirectException
+   * @throws CException
+   */
   public function actionReindex()
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
@@ -27,6 +31,6 @@ class BSimilarController extends BController
       $esIndexer->reindexSimilar();
     });
 
-    $this->redirectAfterTimeout('/backend/product/elastic/similar', 500);
+    $this->redirect('/backend/product/elastic/similar');
   }
 }

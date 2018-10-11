@@ -27,6 +27,6 @@ class BElasticSearchController extends BController
       $esIndexer->reindexSearch();
     });
 
-    $this->redirectAfterTimeout('/backend/product/elasticSearch/elasticSearch', 500);
+    $this->redirect('/backend/product/elasticSearch/elasticSearch');
   }
 }

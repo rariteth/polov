@@ -36,8 +36,22 @@ class BackendMenuBuilder
    */
   public function getSecondLevel()
   {
-    $this->build();
-    return $this->menu->getModules(false);
+    $menu = $this->menu->getModules(false);
+    if( isset($menu[Yii::app()->controller->getId()]) )
+      $menu[Yii::app()->controller->getId()]['active'] = true;
+
+    return $menu;
+
+    /*    $tree = $this->menu->tree;
+
+    if( !isset($tree[$this->menu->currentGroup]['items']) )
+      return null;
+
+    if( count($tree[$this->menu->currentGroup]['items']) < 2 )
+      return null;
+
+    return $tree[$this->menu->currentGroup]['items'];*/
+
   }
 
   /**
@@ -59,6 +73,12 @@ class BackendMenuBuilder
       return null;
 
    return $tree[$this->menu->currentGroup]['items'][$moduleKey]['items'];
+  }
+
+  public function addSecondLevelElement($firstLevelIndex, $elementData)
+  {
+    $this->menu->modules[$firstLevelIndex][$elementData['id']] = $elementData;
+    //$this->menu->tree[$firstLevelIndex]['items'][$elementData['id']] = $elementData;
   }
 
   public function addThirdLevelElement($firstLevelIndex, $secondLevelIndex, $elementData)

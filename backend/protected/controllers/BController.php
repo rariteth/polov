@@ -65,21 +65,16 @@ abstract class BController extends CController
     );
   }
 
+  /**
+   * @param CAction $action
+   *
+   * @return bool
+   * @throws BTestRedirectException
+   * @throws CHttpException
+   */
   public function beforeAction($action)
   {
-    if( !AccessHelper::checkAccessByClasses($this->module, $this) )
-    {
-      if( !Yii::app()->user->isGuest )
-        throw new CHttpException(403, 'Доступ запрещен.');
-      else
-      {
-        if( Yii::app()->request->isAjaxRequest )
-          throw new CHttpException(401, 'Требуется авторизация');
-
-        Yii::app()->user->setReturnUrl(Yii::app()->request->requestUri);
-        $this->redirect(Yii::app()->baseUrl.'/base');
-      }
-    }
+    $this->checkAccess($action);
 
     if( in_array($action->id, array('index')) && Yii::app()->request->getQuery('popup', 'false') === 'false')
     {
@@ -510,5 +505,28 @@ abstract class BController extends CController
   protected function getModelsAllowedForSave()
   {
     return array();
+  }
+
+  /**
+   * @param CAction $action
+   *
+   * @throws BTestRedirectException
+   * @throws CHttpException
+   */
+  protected function checkAccess(CAction $action)
+  {
+    if( !AccessHelper::checkAccessByClasses($this->module, $this) )
+    {
+      if( !Yii::app()->user->isGuest )
+        throw new CHttpException(403, 'Доступ запрещен.');
+      else
+      {
+        if( Yii::app()->request->isAjaxRequest )
+          throw new CHttpException(401, 'Требуется авторизация');
+
+        Yii::app()->user->setReturnUrl(Yii::app()->request->requestUri);
+        $this->redirect(Yii::app()->baseUrl.'/base');
+      }
+    }
   }
 }

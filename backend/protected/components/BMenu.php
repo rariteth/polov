@@ -23,7 +23,7 @@ class BMenu extends CComponent
 
   private $groups = array();
 
-  private $modules;
+  public $modules;
 
   private $submodules = array();
 
@@ -258,10 +258,10 @@ class BMenu extends CComponent
       {
         $this->tree[$module->group] = $item;
       }
-      else
+/*      else
       {
         $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
-      }
+      }*/
     }
 
     return true;
@@ -298,6 +298,9 @@ class BMenu extends CComponent
     }
     else
     {
+      if( !isset($this->tree[$module->group]['items'][$module->getName()]['id']) )
+        $this->tree[$module->group]['items'][$module->getName()] = array_merge($item, $this->tree[$module->group]['items'][$module->getName()]);
+
       $this->tree[$module->group]['items'][$module->getName()] = array_merge($this->tree[$module->group]['items'][$module->getName()], $item);
     }
   }
@@ -338,6 +341,10 @@ class BMenu extends CComponent
             if( !isset($this->tree[$module->group]['items'][$key]) )
             {
               $this->tree[$module->group]['items'][$key] = $menuItem;
+            }
+            else if (!isset($this->tree[$module->group]['items'][$key]['id']))
+            {
+              $this->tree[$module->group]['items'][$key] = array_merge($this->modules[$module->group][$key], $this->tree[$module->group]['items'][$key]);
             }
           }
         }

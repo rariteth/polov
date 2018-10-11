@@ -24,7 +24,7 @@ class ProductController extends FController
    * @var ProductSection|null
    */
   private $currentSection;
-  
+
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), array(
@@ -45,54 +45,54 @@ class ProductController extends FController
       'specialFilterBehavior' => array('class' => 'SpecialFilterBehavior'),
     ));
   }
-  
+
   public function actionCatalog()
   {
     $model = new StdClass();
     $model->name = 'Каталог обоев для стен';
-  
+
     $this->breadcrumbs = array(
       $model->name
     );
-  
+
     $this->activeUrl = array(
       array('product/catalog'),
     );
-    
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', ProductPartition::OBOI_ID);
-  
+
     $filter = Yii::app()->filter->createByGroups(['catalog']);
-  
+
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, null, $filter, false);
     $productList->getDataProvider();
-  
+
     $elements = $filter->elements()->filter()->onlyMultipleItems()->getAll();
-    
+
     $this->render('catalog', ['elements'=> $elements]);
   }
-  
+
   /**
    * @throws CException
    */
   public function actionCategories()
   {
     $this->breadcrumbs = array('Фабрики');
-    
+
     $criteria = new CDbCriteria();
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
-    
+
     $popularCriteria = new CDbCriteria();
     $popularCriteria->compare('t.popular', 1);
     $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
-    
+
     $this->render('categories', array(
       'categories' => ProductCategory::model()->sortByLetters($categories),
       'popularCategories' => $popularCategories,
       'menu' => $this->getMenuBuilder()->getCategoryTypeMenu(),
     ));
   }
-  
+
   /**
    * @param $category
    *
@@ -103,18 +103,18 @@ class ProductController extends FController
   {
     /** @var ProductCategory $modelCategory */
     $modelCategory = ProductCategory::model()->findByUrl($category);
-    
+
     $this->breadcrumbs = array(
       'Фабрики' => $this->createUrl('product/categories'),
     );
-    
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
-    
+
     //$filter = Yii::app()->filter->createByGroups(['category']);
     $this->renderPage([$modelCategory], $criteria);
   }
-  
+
   /**
    * @param $category
    *
@@ -127,24 +127,24 @@ class ProductController extends FController
     $modelCategory = ProductCategory::model()->findByUrl($category);
     /** @var ProductCollection $modelCollection */
     $modelCollection = ProductCollection::model()->findByUrl($collection);
-    
+
     if( !$modelCategory || !$modelCollection || !$modelCollection->isShowUrl() )
       throw new CHttpException(404, 'Страница не найдена');
-    
+
     $this->breadcrumbs = array(
       'Фабрики' => $this->createUrl('product/categories'),
       $modelCategory->name => ['product/category', 'category' => $modelCategory->url],
       $modelCollection->name,
     );
-    
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
     $criteria->compare('a.collection_id', $modelCollection->id);
-    
+
     //$filter = Yii::app()->filter->createByGroups(['category']);
     $this->renderPage([$modelCollection, $modelCategory], $criteria);
   }
-  
+
   /**
    * @param $partition
    *
@@ -157,24 +157,24 @@ class ProductController extends FController
      * @var ProductPartition $partitionModel
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
-    
+
     if( !$partitionModel )
       throw new CHttpException(404, 'Страница не найдена');
-    
+
     $this->breadcrumbs = array(
       $partitionModel->name
     );
-    
+
     $this->activeUrl = array(
       array('product/partition', 'partition' => $partitionModel->url),
     );
-    
-    
+
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
     $this->renderPage([$partitionModel], $criteria);
   }
-  
+
   /**
    * @param $partition
    * @param $country
@@ -190,22 +190,22 @@ class ProductController extends FController
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
     $countryModel = ProductCountry::model()->findByUrl($country);
-    
+
     if( !$partitionModel || !$countryModel )
       throw new CHttpException(404, 'Страница не найдена');
-    
+
     $this->breadcrumbs = [
       $partitionModel->name => ['product/partition', 'partition' => $partitionModel->url],
       $countryModel->name,
     ];
-    
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.partition_id', $partitionModel->id);
     $criteria->compare('a.country_id', $countryModel->id);
-    
+
     $this->renderPage([$countryModel, $partitionModel], $criteria);
   }
-  
+
   /**
    * @param $url
    *
@@ -216,47 +216,47 @@ class ProductController extends FController
   {
     Yii::import('backend.modules.tag.models.Tag');
     $model = Tag::model()->findByAttributes(['url' => $url]);
-    
+
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
-    
+
     $this->breadcrumbs = [$model->header];
-    
+
     $productIds = Product::model()->getTagProductIds($model->id);
     $criteria = new CDbCriteria();
     $criteria->addInCondition('t.id', $productIds);
-    
+
     $filter = $model->isSmallFilter() ? Yii::app()->filter->createByGroups(['tag']) : null;
-    
+
     $this->renderPage([$model], $criteria, [], $filter);
   }
-  
+
   public function actionCollections()
   {
     $partitionId = ProductPartition::OBOI_ID;
-    
+
     $service = CollectionsService::getInstance($partitionId);
     if( !$service->checkFilter() )
     {
       throw new CHttpException(404, 'Страница не найдена');
     }
-    
+
     $this->breadcrumbs = [
       'Все коллекции обоев',
     ];
-    
+
     //$partitionsCriteria = new CDbCriteria();
     //$partitionsCriteria->index = 'id';
-    
+
     $data = array(
       'service' => $service,
       'statistic' => StatisticService::getInstance(),
       'partitionId' => $partitionId,
     );
-    
+
     $this->render('collections', $data);
   }
-  
+
   /**
    * @param $url
    *
@@ -269,7 +269,7 @@ class ProductController extends FController
      * @var Product $productModel
      */
     $productModel = Product::model()->visible()->findByUrl($url);
-    
+
     if(
       !$productModel
       || $productModel->partition->url != $partition
@@ -279,27 +279,27 @@ class ProductController extends FController
     {
       throw new CHttpException(404, 'Страница не найдена');
     }
-    
+
     $this->breadcrumbs = [
       $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
       //$productModel->country->name => ['product/partitionCountry', 'partition' => $productModel->partition->url, 'country' => $productModel->country->url],
       $productModel->country->name => $productModel->country->getUrl(false, $productModel->partition),
       $productModel->category->name => $productModel->category->getUrl(false, $productModel->partition),
     ];
-    
+
     if( $productModel->collection && $productModel->collection->isShowUrl() )
       $this->breadcrumbs[$productModel->collection->name] = $productModel->collection->getUrl(false, $productModel->partition);
-    
+
     $this->breadcrumbs[] = $productModel->getHeader();
-    
+
     if( isset($productModel->type) )
       $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
-    
+
     $colors = $productModel->getColors();
     $companions = $productModel->getCompanions();
-    
+
     $excludeSimilar = array_merge(Arr::getColumn($colors, 'id'), Arr::getColumn($companions, 'id'));
-    
+
     $data = array(
       'model' => $productModel,
       'similarDataProvider' => $productModel->getSimilarProducts(30, 't.dump DESC', $excludeSimilar),
@@ -309,31 +309,31 @@ class ProductController extends FController
       'colors' => $colors,
       'companions' => $companions,
     );
-    
+
     $this->buyCheaperRequestForm->elements->add('articul', [
       'type' => 'hidden',
       'value' => $productModel->getHeader(),
     ]);
-    
+
     if( !Yii::app()->request->isAjaxRequest )
     {
       /**
        * @var \argilla\collection\components\FVisitedCollection $visitedCollection
        */
       $visitedCollection = $this->getVisited()->getCollection();
-      
+
       if( $myIndex = $visitedCollection->getIndex($productModel) )
         $visitedCollection->remove($myIndex);
-      
+
       $visitedCollection->add($productModel);
       $visitedCollection->sort = 'DESC';
-      
+
       $visitedCriteria = new CDbCriteria();
       $visitedCriteria->compare('t.id', '<>'.$productModel->id);
       $visitedList = $visitedCollection->getList('ProductList', $visitedCriteria);
       $data['visitedDataProvider'] = $visitedList->getDataProvider();
     }
-    
+
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->renderPartial('_product_line', array('data' => $productModel));
@@ -343,12 +343,12 @@ class ProductController extends FController
       $this->render('one/product', $data);
     }
   }
-  
+
   public function isFirstPage()
   {
     return (int)Yii::app()->request->getParam('page', 1) === 1;
   }
-  
+
   /*  public function actionAddThroughPopup()
   {
     $model = Product::model()->findByPk(Yii::app()->request->getPost('id'));
@@ -358,23 +358,23 @@ class ProductController extends FController
 
     $this->renderPartial('one/_offers_popup', array('model' => $model, 'popup' => true));
   }*/
-  
+
   public function getShowCase($sectionId)
   {
     // /** @var ProductGroup[] $groups */
     $groups = ProductGroup::model()->getGroupsByPartitionSection($sectionId);
     $showcase = new Showcase(new CDbCriteria(array('limit' => 10)));
-    
+
     foreach($groups as $group)
     {
       $ids = $group->getProducts();
       $parameters = array('groupId' => $group->id, 'altName' => $group->alt_name);
       $showcase->createTabByInCondition($group->name, 't.id', $ids, $parameters);
     }
-    
+
     return $showcase;
   }
-  
+
   /**
    * @return null|ProductSection
    */
@@ -382,7 +382,7 @@ class ProductController extends FController
   {
     return $this->currentSection;
   }
-  
+
   private function setCurrentSection($models)
   {
     if( $productSection = Arr::findClass($models, 'ProductSection') )
@@ -394,7 +394,7 @@ class ProductController extends FController
       $this->currentSection = $productType->section;
     }
   }
-  
+
   /**
    * @param array $models
    * @param CDbCriteria $criteria
@@ -407,21 +407,21 @@ class ProductController extends FController
   {
     if( is_null($filter) )
       $filter = Yii::app()->filter->createCommon();
-    
+
     if( Yii::app()->request instanceof FilterHttpRequest )
       $this->getCanonicalUrlManager()->setUrl(Yii::app()->request->getCurrentFilterUrl(true));
-    
+
     $this->setCurrentSection($models);
-    
+
     $productList = ProductListFactory::getInstance()->createProductListForProductController($criteria, $this->getSorting(), $filter, $this->isTable());
     $dataProvider = $productList->getDataProvider();
-    
+
     //$filter->setSelectedModels($models);
-    
+
     $headerManager = new HeaderManager();
     $headerManager->setModels($models);
     $headerManager->setFilter($filter);
-    
+
     $model = $this->chooseModel($models, $filter);
 
     $data = CMap::mergeArray($renderData, [
@@ -435,9 +435,9 @@ class ProductController extends FController
       'vitrineTextBottom' => $this->getVitrineTextBottom($model),
       'vitrineBannerFilter' => Banner::model()->getByCurrentUrl('vitrine_filter_banner'),
     ]);
-    
+
     $data = $this->buildRenderDataForFilterElements($data, $filter);
-    
+
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->renderPartial('content', $data);
@@ -447,21 +447,21 @@ class ProductController extends FController
       $this->render('content', $data);
     }
   }
-  
+
   public function actionRequestPromoCode()
   {
     $this->promoCodeRequestForm->ajaxValidation();
-    
+
     if( !Yii::app()->request->getParam('sourceUrl') )
     {
       echo json_encode([]);
       Yii::app()->end();
     }
-    
+
     if( $this->promoCodeRequestForm->save() )
     {
       $this->promoCodeRequestForm->sendNotificationBackend();
-      
+
       $formMessage = $this->textBlockRegister(
         'Заказать промокод - Заявка принята',
         '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
@@ -470,15 +470,15 @@ class ProductController extends FController
       $this->promoCodeRequestForm->responseSuccess($formMessage);
     }
   }
-  
+
   public function actionRequestBuyCheaper()
   {
     $this->buyCheaperRequestForm->ajaxValidation();
-    
+
     if( $this->buyCheaperRequestForm->save() )
     {
       $this->buyCheaperRequestForm->sendNotificationBackend();
-      
+
       $formMessage = $this->textBlockRegister(
         'Нашли дешевле - Заявка принята',
         '<div class="m7">Ваша заявка принята.</div><div>Наш менеджер свяжется с вами в ближайшее время.</div>',
@@ -487,34 +487,34 @@ class ProductController extends FController
       $this->buyCheaperRequestForm->responseSuccess($formMessage);
     }
   }
-  
+
   public function actionSale()
   {
     $criteria = Product::getIsSaleCriteria();
-    
+
     $model = new stdClass();
     $model->name = 'Распродажа';
-    
+
     $this->renderPage([$model], $criteria);
   }
-  
+
   public function actionNew()
   {
     $criteria = Product::getIsNewCriteria();
-    
+
     $model = new stdClass();
     $model->name = 'Новинки';
-    
+
     $this->renderPage([$model], $criteria);
   }
-  
+
   public function actionHit()
   {
     $criteria = Product::getIsHitCriteria();
-    
+
     $model = new stdClass();
     $model->name = 'Лидеры продаж';
-    
+
     $this->renderPage([$model], $criteria);
   }
 
@@ -532,10 +532,13 @@ class ProductController extends FController
     {
       $element = $filter->elements()->filter()->byIdList(['category_id'])->getOne();
       if( $element && !$element->isSelected() )
-      $element = $filter->elements()->filter()->byIdList(['collection_id'])->getOne();
+        $element = $filter->elements()->filter()->byIdList(['collection_id'])->getOne();
+      if( $element && $element->isSelected() )
+      {
+        $selectedItem = Arr::reset($element->getSelectedItems());
 
-      $selectedItem = Arr::reset($element->getSelectedItems());
-      return ProductCategory::model()->findByPk($selectedItem->id);
+        return ProductCategory::model()->findByPk($selectedItem->id);
+      }
     }
     else //выбрано коллекция и бренд
     {
@@ -547,11 +550,11 @@ class ProductController extends FController
       if( $categoryElement && !$categoryElement->isSelected() )
         return $model;
 
-      if( $element && !$element->isSelected() )
-        return $model;
-
-      $selectedItem = Arr::reset($element->getSelectedItems());
-      return ProductCollection::model()->findByPk($selectedItem->id);
+      if( $element && $element->isSelected() )
+      {
+        $selectedItem = Arr::reset($element->getSelectedItems());
+        return ProductCollection::model()->findByPk($selectedItem->id);
+      }
     }
 
     return $model;

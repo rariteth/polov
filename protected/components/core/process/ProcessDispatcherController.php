@@ -24,4 +24,32 @@ class ProcessDispatcherController extends CController
 
     echo json_encode($processInfo);
   }
+
+  /**
+   * @throws \Exception
+   */
+  public function actionView()
+  {
+    $dispatcher = new ProcessDispatcher();
+    $processInfo = $dispatcher->getProcessInfo();
+
+    $runningProcessList = [];
+    $brakingProcessList = [];
+    foreach($processInfo as $process)
+    {
+      if( $process->isRunning() )
+      {
+        $runningProcessList[] = $process;
+      }
+      else if( $process->isBraking() )
+      {
+        $brakingProcessList[] = $process;
+      }
+    }
+
+    $this->render('frontend.components.core.process.view.view', [
+      'runningProcessList' => $runningProcessList,
+      'brakingProcessList' => $brakingProcessList
+    ]);
+  }
 }

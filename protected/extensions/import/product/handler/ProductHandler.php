@@ -218,6 +218,7 @@ class ProductHandler implements IHandler
       if( isset($currentProducts[$index]) )
       {
         $newProductData = $this->repository->extractDataByProduct($product);
+        unset($newProductData['url']);
         $currentProductData = $this->repository->extractDataByProduct($currentProducts[$index]);
         $productData = array_merge($currentProductData, $newProductData);
         $newProduct = $this->repository->createProductByData($productData);

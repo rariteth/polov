@@ -19,6 +19,8 @@ interface IProcessStatus
 
   public function isRunning();
 
+  public function isBraking();
+
   public function setTextStatus($textStatus);
 
   /**
@@ -27,7 +29,13 @@ interface IProcessStatus
   public function getTextStatus();
 
   /**
-   * @return DateTime
+   * @return \DateTime
    */
   public function getChangedTime();
+
+  public function getName();
+
+  public function setDescription($description);
+
+  public function getDescription();
 }

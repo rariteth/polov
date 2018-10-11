@@ -82,7 +82,11 @@ class ImportService
    * @var FileBackup
    */
   private $backup;
-  
+
+  /**
+   * ImportService constructor.
+   * @throws \Exception
+   */
   public function __construct()
   {
     $this->prepare = new PrepareImport();
@@ -121,6 +125,7 @@ class ImportService
     try
     {
       $this->process = Process::getInstance('ImportProduct');
+      $this->process->setDescription('Импорт продуктов');
       $this->process->start('Импорт начат');
       $this->logger->log('Импорт начат');
       
@@ -171,7 +176,9 @@ class ImportService
     try
     {
       $this->process = Process::getInstance('ImportCollection');
+      $this->process->setDescription('Импорт колекций');
       $this->process->start('Начат');
+
       
       $filesList = [
         $this->createAbsolutePath($this->collectionCsvFilePath),

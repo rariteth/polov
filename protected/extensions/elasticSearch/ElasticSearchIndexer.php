@@ -76,6 +76,7 @@ class ElasticSearchIndexer
   protected function reindex()
   {
     $this->process = ProgressProcess::getInstance('ESIndexer'.Utils::toCamelCase($this->getAlias()));
+    $this->process->setDescription('Обновления индекса фасетов в ElasticSearch');
     $this->process->setFlushSize(50);
 
     try

@@ -179,6 +179,7 @@ class ProductImportTest extends TestCase
     $this->daoProduct->insertProduct([
       'id' => 1,
       'sync_id' => 'test_sync_id',
+      'url' => 'test_url',
       'name' => 'Тестовый продукт',
       'currency_id' => 1,
       'price_raw' => '10',
@@ -217,6 +218,7 @@ class ProductImportTest extends TestCase
     $this->assertEquals($product['name'], '1602-101-05');
     $this->assertEquals($product['currency_id'], 0);
     $this->assertEquals($product['novelty'], 0);
+    $this->assertEquals($product['url'], 'test_url');
 
     $sizes = $this->daoSize->getAll();
     $this->assertEquals($sizes[0]['name'], 'м.');

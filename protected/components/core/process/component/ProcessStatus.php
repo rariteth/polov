@@ -32,6 +32,8 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
    */
   private $timeChanged;
 
+  private $description;
+
   public static function createFromJson($json)
   {
     $stdClass = json_decode($json);
@@ -42,6 +44,7 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
       $instance->timeChanged = new DateTime("@".((double)$stdClass->timeChanged));
       $instance->textStatus = $stdClass->textStatus;
       $instance->status = $stdClass->status;
+      $instance->description = isset($stdClass->description) ? $stdClass->description : '';
     });
 
     return $instance;
@@ -51,6 +54,11 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
   {
     $this->name = $name;
     $this->setStatus(static::NOT_RUNNING);
+  }
+
+  public function getName()
+  {
+    return $this->name;
   }
 
   public function start($textStatus)
@@ -77,6 +85,11 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
   public function isRunning()
   {
     return $this->status === static::RUNNING;
+  }
+
+  public function isBraking()
+  {
+    return $this->status === static::BROKE;
   }
 
   public function setTextStatus($textStatus)
@@ -113,7 +126,18 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
       'timeChanged' => $this->timeChanged->getTimestamp(),
       'timeSimple' => $this->createSimpleTime(),
       'processStatusClass' => static::class,
+      'description' => $this->description,
     ];
+  }
+
+  public function setDescription($description)
+  {
+    $this->description = $description;
+  }
+
+  public function getDescription()
+  {
+    return $this->description;
   }
 
   protected function setStatus($status)
@@ -129,7 +153,7 @@ class ProcessStatus implements IProcessStatus, JsonSerializable
 
   private function createSimpleTime()
   {
-    $current = new DateTime('yesterday');
+    $current = new DateTime();
     $interval = $this->timeChanged->diff($current);
     $daysDiff = (int) $interval->format('%a');
 

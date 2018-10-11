@@ -13,6 +13,9 @@ class ProcessDispatcher
 {
   private $dir = 'process';
 
+  /**
+   * @return IProcessStatus[]
+   */
   public function getProcessInfo()
   {
     $data = [];

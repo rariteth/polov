@@ -90,6 +90,12 @@ class Process
     $this->storage->commit();
   }
 
+  public function setDescription($description)
+  {
+    $this->processStatus->setDescription($description);
+    $this->storage->commit();
+  }
+
   protected function createStorage()
   {
     $this->storage = new \argilla\core\process\component\ProcessFileStorage($this->name);

@@ -29,7 +29,7 @@
           <li class="dropdown--column">
             <span class="dropdown--caption">
               Популярные рисунки
-              <?php /*?><a href="" class="dropdown--more-link">Все рисунки</a><?php */?>
+              <?php ?><a href="<?php echo $this->createUrl('product/catalog')?>" class="dropdown--more-link">Все рисунки</a><?php ?>
             </span>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu()) ?>
           </li>

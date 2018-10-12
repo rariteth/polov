@@ -13,7 +13,7 @@
   </div>
   <ul>
     <li class="has-dropdown">
-      <a href="<?php echo ViewHelper::getCatalogUrl() ?>">Каталог обоев <span class="toggler js-toggle-menu-item"></span></a>
+      <a href="<?php echo ViewHelper::getCatalogUrl()?>">Каталог обоев <span class="toggler js-toggle-menu-item"></span></a>
       <ul class="dropdown">
         <li class="has-dropdown">
           <a class="dropdown--caption">Помещение</a>
@@ -39,7 +39,7 @@
           <a class="dropdown--caption">Популярные фабрики</a>
           <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
           <div class="dropdown--catalogue-link">
-            <a href="<?php echo $this->createUrl('product/partition', ['partition' => 'oboi']) ?>"><span>Показать все обои<br> (около 50 000 артикулов)</span></a>
+            <a href="<?php echo $this->createUrl('product/catalog') ?>"><span>Показать все обои<br> (около 50 000 артикулов)</span></a>
           </div>
         </li>
       </ul>

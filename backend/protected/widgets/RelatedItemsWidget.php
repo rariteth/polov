@@ -46,7 +46,12 @@ class RelatedItemsWidget extends CWidget
   public $className;
 
   public $label;
-
+  
+  /**
+   *  class ширины  ячейки
+   */
+  public $columnClass = 'col-md-2';
+  
   public function run()
   {
     if( !isset($this->model) )
@@ -100,7 +105,9 @@ class RelatedItemsWidget extends CWidget
 
       $name = is_array($attributeOptions) ? $key : $attributeOptions;
       $label = Arr::cut($attributeOptions, 'label', $element->getAttributeLabel($name));
-      echo CHtml::tag('li', array('class' => 'multi-list-header-col col-md-2', 'style' => 'padding-right: 0;'), $label, false);
+      $columnClass = Arr::get($attributeOptions, 'columnClass', $this->columnClass);
+      
+      echo CHtml::tag('li', array('class' => 'multi-list-header-col '.$columnClass, 'style' => 'padding-right: 0;'), $label, false);
       echo '&nbsp;';
     }
 
@@ -130,6 +137,7 @@ class RelatedItemsWidget extends CWidget
       $type = Arr::get($attributeOptions, 'type', 'text');
 
       $options = Arr::get($attributeOptions, 'htmlOptions', array('class' => 'col-md-4 form-control input-sm'));
+      $columnClass = Arr::get($attributeOptions, 'columnClass', $this->columnClass);
 
       if( isset($attributeOptions['class']) )
         $options['class'] .= ' '.$attributeOptions['class'];
@@ -137,7 +145,7 @@ class RelatedItemsWidget extends CWidget
       $options['name'] = "{$this->className}[{$id}][{$attribute}]";
       $options['value'] = $element->$attribute;
 
-      echo CHtml::openTag('span', array('class' => 'col-md-2', 'style' => 'padding-right: 0;'));
+      echo CHtml::openTag('span', array('class' => $columnClass, 'style' => 'padding-right: 0;'));
       if( is_string($tag) )
       {
         switch($tag)

@@ -90,6 +90,11 @@ class ProductImageHandlerTest extends TestCase
     $this->assertEquals($image['type'], 'main');
 
     $this->assertFileExists($this->tempDir.'/test1.jpg');
+
+    // Проверка дублирования записей в БД
+    $commandManager->run();
+    $images = $this->daoProductImage->getImagesByAttributes(['parent' => 1]);
+    $this->assertEquals(count($images), 1);
   }
 
   /**

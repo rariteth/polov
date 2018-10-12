@@ -113,7 +113,7 @@ class ImportService
     $this->backup->setBackupPath($this->createAbsolutePath($this->backupDir));
     $this->backup->setSubFolderTemplate();
   }
-  
+
   /**
    * @throws \CException
    */
@@ -282,17 +282,9 @@ class ImportService
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
     
-    try
-    {
-      $iterator = new CsvStreamIterator($csvConfig);
-    }
-    catch(OpenFileException $exception)
-    {
-      $this->logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
-      
+    if( !($iterator = $this->createIterator($csvConfig)) )
       return false;
-    }
-    
+
     $reader = new ReaderWithBuffer(1000);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -342,18 +334,10 @@ class ImportService
     
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    
-    try
-    {
-      $iterator = new CsvStreamIterator($csvConfig);
-    }
-    catch(OpenFileException $exception)
-    {
-      $this->logger->warning('Отстутствуют данные о изображениях товаров, файл '.$exception->getFilePath());
-      
-      return;
-    }
-    
+
+    if( !($iterator = $this->createIterator($csvConfig)) )
+      return false;
+
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -424,18 +408,10 @@ class ImportService
     $file = $this->createAbsolutePath($this->collectionCsvFilePath);
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    
-    try
-    {
-      $iterator = new CsvStreamIterator($csvConfig);
-    }
-    catch(OpenFileException $exception)
-    {
-      $this->logger->warning('Отстутствуют данные о коллекциях, файл '.$exception->getFilePath());
-      
+
+    if( !($iterator = $this->createIterator($csvConfig)) )
       return false;
-    }
-    
+
     $reader = new ReaderWithBuffer(500);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -458,18 +434,10 @@ class ImportService
     
     $csvConfig = $this->createCsvConfig();
     $csvConfig->setFilePath($file);
-    
-    try
-    {
-      $iterator = new CsvStreamIterator($csvConfig);
-    }
-    catch(OpenFileException $exception)
-    {
-      $this->logger->warning('Отстутствуют данные о изображениях коллекций, файл '.$exception->getFilePath());
-      
-      return;
-    }
-    
+
+    if( !($iterator = $this->createIterator($csvConfig)) )
+      return false;
+
     $reader = new ReaderWithBuffer(100);
     $reader->setIterator($iterator);
     $dataManager = new DataManager();
@@ -555,5 +523,27 @@ class ImportService
   private function createAbsolutePath($path)
   {
     return \ImportHelper::createAbsolutePath($path);
+  }
+
+  /**
+   * @param CsvConfig $csvConfig
+   *
+   * @return CsvStreamIterator|null
+   */
+  private function createIterator(CsvConfig $csvConfig)
+  {
+    $iterator = null;
+
+    try
+    {
+      $iterator = new CsvStreamIterator($csvConfig);
+    }
+    catch(OpenFileException $exception)
+    {
+      $this->logger->warning('Отстутствуют данные о товарах, файл '.$exception->getFilePath());
+    }
+
+
+    return $iterator;
   }
 }

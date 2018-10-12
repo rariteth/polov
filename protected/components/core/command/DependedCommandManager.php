@@ -30,6 +30,7 @@ class DependedCommandManager extends CommandManager
 
       }
     }, $commands);
+    $this->commands = [];
   }
 
 }

@@ -71,6 +71,7 @@ class ElementList
    */
   public function filter()
   {
+    $this->filter->clear();
     return $this->filter;
   }
 

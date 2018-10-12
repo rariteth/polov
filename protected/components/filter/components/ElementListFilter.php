@@ -21,6 +21,11 @@ class ElementListFilter
     $this->elementsList = $elementsList;
   }
 
+  public function clear()
+  {
+    $this->filterChain = [];
+  }
+
   /**
    * @param bool $allowWithPropertyShowOne при занчение true будут выбнанны элементы с количеством 1 и установленным свойством showOne
    * @param bool $allowSelected показывать выбранный фильтр в любом случае

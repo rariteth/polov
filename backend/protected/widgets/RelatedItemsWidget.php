@@ -143,11 +143,13 @@ class RelatedItemsWidget extends CWidget
         switch($tag)
         {
           case 'image':
-            echo CHtml::openTag('span', array('style' => 'display: inline-block;'));
-            echo CHtml::openTag('span', array('style' => 'display: inline-block; width: 24px; margin-right: 7px;'));
+            echo CHtml::openTag('span', array('style' => 'display: inline-block; white-space: nowrap; margin-top: 3px'));
+            echo CHtml::openTag('span', array('style' => 'display: inline-block; width: 24px; margin-right: 7px; vertical-align: middle'));
             echo CHtml::image($element->getImage($attribute), '', Arr::get($attributeOptions, 'imageOptions', array('style' => 'max-width: 24px; max-height: 24px;')));
             echo CHtml::closeTag('span');
+            echo CHtml::openTag('span', array('style' => 'display: inline-block; vertical-align: middle'));
             echo CHtml::fileField($options['name'], $options['value']);
+            echo CHtml::closeTag('span');
             echo CHtml::closeTag('span');
           break;
 

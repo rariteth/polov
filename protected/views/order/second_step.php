@@ -203,21 +203,24 @@
         {
           // Доставка в регионы
           case delivery.region.toString():
-            $('#OrderDelivery_address').val(cityAddress).trigger('change');
+            $('#OrderDelivery_address').attr('placeholder', 'Город доставки').val(cityAddress).trigger('change');
+            $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Город доставки».');
             $('.js-delivery-city-block').show();
             break;
 
           case delivery.moscowRegion.toString():
             //showPaymentElements([pay.bankCard, pay.bankTransfer, pay.paymentForward, pay.eMany, pay.credit]);
             // $('#OrderDelivery_address').val(cityAddress).trigger('change');
-            $('#OrderDelivery_address').val('Московская область, ').trigger('change');
+            $('#OrderDelivery_address').val('Московская область, ').attr('placeholder', 'Адрес доставки').trigger('change');
+            $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             //$('.js-delivery-calc-link').show();
             $('.js-delivery-city-block').show();
             break;
 
           case delivery.moscow.toString():
             $('.js-city').text('Москва');
-            $('#OrderDelivery_address').val('Москва, ').trigger('change');
+            $('#OrderDelivery_address').val('Москва, ').attr('placeholder', 'Адрес доставки').trigger('change');
+            $('#OrderDelivery_address_em_').text('Необходимо заполнить поле «Адрес доставки».');
             $('.js-delivery-city-block').hide();
             //showPaymentElements([pay.cash, pay.bankCard, pay.bankCardOnReceipt, pay.bankTransfer, pay.eMany, pay.credit, pay.tinkoff]);
             break;

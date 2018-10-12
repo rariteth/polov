@@ -116,7 +116,10 @@
       }
       else
       {
-        element.find('.process-info').text(processInfo.textStatus);
+        if( processInfo.status === "running" )
+          element.find('.process-info').html('<i class="fa fa-refresh fa-spin"></i>&nbsp;&nbsp;' + processInfo.textStatus);
+        else
+          element.find('.process-info').text(processInfo.textStatus);
       }
 
       if( processInfo.status === "running" )

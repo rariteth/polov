@@ -1228,4 +1228,14 @@ class Arr
 
     return $ranges;
   }
+  
+  public static function uasort($data = [], $field)
+  {
+    uasort($data, function ($a, $b) use($field) {
+      return strcmp($a->{$field}, $b->{$field});
+    });
+  
+    return $data;
+  }
+  
 }

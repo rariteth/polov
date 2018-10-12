@@ -52,7 +52,7 @@
           <div class="lists-section--patterns-list">
             <div class="lists-section--caption">Все рисунки</div>
             <ul>
-              <?php foreach($elements['9']->getItems() as $item){?>
+              <?php foreach(\Arr::uasort($elements['9']->getItems(),'label') as $item){?>
                 <li><a href="<?php echo $item->getAlternativeUrl('/oboi/') ?>"><?php  echo $item->label ?></a></li>
               <?php }?>
             </ul>
@@ -70,7 +70,7 @@
       <div class="wrapper">
         <div class="catalogue-page--categories-list">
   
-         <?php foreach($elements['10']->getItems() as $item){?>
+          <?php foreach(\Arr::uasort($elements['10']->getItems(),'label') as $item){?>
             <a class="item" href="<?php echo $item->getAlternativeUrl('/oboi/') ?>">
               <div class="item--image">
                 <img src="<?php echo $item->image ?>" alt="<?php echo $item->label ?>" />
@@ -91,8 +91,8 @@
       </div>
       <div class="wrapper">
         <div class="catalogue-page--categories-list">
-    
-          <?php foreach($elements['3']->getItems() as $item){?>
+  
+          <?php foreach(\Arr::uasort($elements['3']->getItems(),'label') as $item){?>
             <a class="item" href="<?php echo $item->getAlternativeUrl('/oboi/') ?>">
               <div class="item--image">
                 <img src="<?php echo $item->image ?>" alt="<?php echo $item->label ?>" />
@@ -117,7 +117,7 @@
           <div class="lists-section--caption">Каталог по типу обоев</div>
           <ul>
             <ul>
-              <?php foreach($elements['8']->getItems() as $item){?>
+              <?php foreach(\Arr::uasort($elements['8']->getItems(),'label') as $item){?>
                 <li><a href="<?php echo $item->getAlternativeUrl('/oboi/') ?>"><?php  echo $item->label ?></a></li>
               <?php }?>
             </ul>
@@ -130,7 +130,7 @@
           <div class="lists-section--caption">Каталог по покрытию обоев</div>
           <ul>
             <ul>
-              <?php foreach($elements['5']->getItems() as $item){?>
+              <?php foreach(\Arr::uasort($elements['5']->getItems(),'label') as $item){?>
                 <li><a href="<?php echo $item->getAlternativeUrl('/oboi/') ?>"><?php  echo $item->label ?></a></li>
               <?php }?>
             </ul>

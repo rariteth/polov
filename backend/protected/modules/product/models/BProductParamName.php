@@ -163,7 +163,7 @@ class BProductParamName extends BActiveRecord
     {
       case 'color':
         $config = [
-          'position' => ['class' => 'span1'],
+          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
           'name' => ['class' => 'span2'],
           'notice' => ['label' => 'Цвет', 'class' => 'span2', 'tag' => 'color'],
         ];
@@ -171,7 +171,7 @@ class BProductParamName extends BActiveRecord
       
       case 'url':
         $config = [
-          'position' => ['class' => 'span1'],
+          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
           'name' => ['class' => 'span2'],
           'notice' => ['label' => 'Url'],
         ];
@@ -179,7 +179,7 @@ class BProductParamName extends BActiveRecord
       
       case 'sugar':
         $config = [
-          'position' => ['class' => 'span1'],
+          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
           'name' => ['class' => 'span2'],
           'notice' => ['label' => 'Css class'],
         ];
@@ -187,7 +187,7 @@ class BProductParamName extends BActiveRecord
       
       case 'became': // подходит к
         $config = [
-          'position' => ['class' => 'span1'],
+          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
           'name' => ['class' => 'span2'],
           'notice' => ['label' => 'Цвет', 'tag' => 'color'],
         ];
@@ -195,7 +195,7 @@ class BProductParamName extends BActiveRecord
       
       default:
         $config = [
-          'position' => ['class' => 'span1'],
+          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
           'name' => ['class' => 'span2'],
         ];
     }
@@ -204,7 +204,7 @@ class BProductParamName extends BActiveRecord
     $config['seoHeader'] = ['class' => 'span2', 'label' => 'H1'];
     
     if( in_array($this->id, [3, 10]) )
-      $config['image'] = ['class' => 'span1', 'tag' => 'image'];
+      $config['image'] = ['class' => 'span1', 'tag' => 'image', 'columnClass' => 'col-md-3'];
     
     if( $this->selection )
     {

@@ -36,7 +36,7 @@
           <li class="dropdown--column dropdown--column_multicolumn">
             <span class="dropdown--caption">
               Популярные фабрики
-              <a href="<?php echo $this->createUrl('product/collections') ?>" class="dropdown--more-link">Все фабрики</a>
+              <a href="<?php echo $this->createUrl('product/catalog') ?>" class="dropdown--more-link">Все фабрики</a>
             </span>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu()) ?>
             <div class="dropdown--catalogue-link">

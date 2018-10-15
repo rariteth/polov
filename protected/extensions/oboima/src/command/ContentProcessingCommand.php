@@ -125,14 +125,17 @@ class ContentProcessingCommand extends \CConsoleCommand
 
 
     if( empty($idList) )
+    {
       echo 'Не коррекрых связей в '.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE.' не найдено'.PHP_EOL;
+      return;
+    }
 
     $deleteCriteria = new \CDbCriteria();
     $deleteCriteria->addInCondition('id', $idList);
     $command = $builder->createDeleteCommand(DaoAssignment::PRODUCT_ASSIGNMENT_TABLE, $deleteCriteria);
     $countAffectedRows = $command->execute();
 
-    echo 'Удалено '.$idList.' не корректных записей';
+    echo 'Удалено '.$countAffectedRows.' не корректных записей';
   }
 
   protected function eachFiles($path)

@@ -13,28 +13,29 @@ use argilla\core\reader\ReaderWithBuffer;
 use argilla\import\parameter\dto\JsonDto;
 use argilla\import\parameter\JsonFileIterator;
 
-use Yii, Arr;
+use Yii, Arr, DaoAssociation, DaoProduct, DaoAssignment;
 
 Yii::import('share.helpers.Arr');
+Yii::import('share.components.dao.*');
 
 class ContentProcessingCommand extends \CConsoleCommand
 {
   /**
-   * @var \DaoProduct
+   * @var DaoProduct
    */
   protected $daoProduct;
 
   /**
-   * @var \DaoAssociation
+   * @var DaoAssociation
    */
   protected $daoAssociation;
 
-  public function __construct(string $name, \CConsoleCommandRunner $runner)
+  public function init()
   {
-    parent::__construct($name, $runner);
+    parent::init();
 
-    $this->daoProduct = new \DaoProduct();
-    $this->daoAssociation = new \DaoAssociation();
+    $this->daoProduct = new DaoProduct();
+    $this->daoAssociation = new DaoAssociation();
   }
 
   public function actionLoadCompanions($path = 'f/exchange_1c/catalog/product')
@@ -108,6 +109,30 @@ class ContentProcessingCommand extends \CConsoleCommand
     $builder->createDeleteCommand($table, $criteria)->execute();
 
     echo 'Удалено '.count($deleteList).' записей'.PHP_EOL;
+  }
+
+  public function actionFixGhostAssignments()
+  {
+    $builder = Yii::app()->db->schema->commandBuilder;
+    $badAssignmentSQL = 'SELECT a.id FROM  `'.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE.'` AS a 
+      LEFT OUTER JOIN `{{product}}` AS p ON p.id = a.product_id
+      WHERE p.id IS NULL';
+
+    $data = $builder->createSqlCommand($badAssignmentSQL)->queryAll();
+    $idList = array_map(function ($val){
+      return $val['id'];
+    }, $data);
+
+
+    if( empty($idList) )
+      echo 'Не коррекрых связей в '.DaoAssignment::PRODUCT_ASSIGNMENT_TABLE.' не найдено'.PHP_EOL;
+
+    $deleteCriteria = new \CDbCriteria();
+    $deleteCriteria->addInCondition('id', $idList);
+    $command = $builder->createDeleteCommand(DaoAssignment::PRODUCT_ASSIGNMENT_TABLE, $deleteCriteria);
+    $countAffectedRows = $command->execute();
+
+    echo 'Удалено '.$idList.' не корректных записей';
   }
 
   protected function eachFiles($path)

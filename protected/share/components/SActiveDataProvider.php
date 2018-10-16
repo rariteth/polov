@@ -75,18 +75,35 @@ class SActiveDataProvider extends CActiveDataProvider
     }
   }
 
+
   protected function setAssignment($productAssignments, $modelName)
   {
-    $models = array();
-    $assignments = CHtml::listData($productAssignments, 'product_id', $modelName.'_id');
-    $keys = array_unique(array_values($assignments));
+    $models = [];
+    $assignments = [];
+    $assignmentsKeys = [];
+
+    foreach($productAssignments as $item)
+    {
+      $assignments[$item['product_id']][$item[$modelName.'_id']] = $item[$modelName.'_id'];
+      $assignmentsKeys[$item[$modelName.'_id']] = $item[$modelName.'_id'];
+    }
 
     $prefix = Yii::app()->params['mode'] === "backend" ? 'B' : '';
-    $records = $this->findRecords('id', $prefix.'Product'.ucfirst($modelName), $keys, new CDbCriteria(array('index' => 'id')));
+    $records = $this->findRecords('id', $prefix.'Product'.ucfirst($modelName), $assignmentsKeys, new CDbCriteria(array('index' => 'id')));
 
-    foreach($assignments as $product => $assignment)
+    foreach($assignments as $productId => $items)
     {
-      $models[$product] = Arr::get($records, $assignment, null);
+      if( count($items) > 1 )
+      {
+        foreach($items as $assignmentId)
+        {
+          $models[$productId][] = Arr::get($records, $assignmentId, null);
+        }
+      }
+      else
+      {
+        $models[$productId] = Arr::get($records, reset($items), null);
+      }
     }
 
     $this->setRecords($modelName, $models);

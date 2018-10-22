@@ -8,13 +8,9 @@
 class DBCommand extends AbstractConsoleCommand
 {
   protected $tables = [
-    'action',
-    'action_period',
     'association',
     'banner',
     'banner_period',
-    'cackle_comment',
-    'cackle_review',
     'callback',
     'contact',
     'contact_field',
@@ -102,8 +98,6 @@ class DBCommand extends AbstractConsoleCommand
     'user',
     'user_profile',
     'user_social',
-    'vacancy',
-    'vacancy_file',
     'warehouse'
   ];
 

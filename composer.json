@@ -24,7 +24,7 @@
             "argilla\\order\\": "protected/components/order/",
             "argilla\\filter\\": "protected/components/filter/",
             "argilla\\ext\\tagmanager\\": "protected/extensions/tagmanager/src/",
-            "argilla\\basket\\": "protected/extensions/basket/",
+            "argilla\\basket\\": "protected/components/basket/",
             "argilla\\collection\\": "protected/components/collection/",
             "argilla\\deliveryCalculator\\": "protected/extensions/deliveryCalculator/",
             "argilla\\ext\\retailCrm\\": "protected/extensions/retailcrm/",

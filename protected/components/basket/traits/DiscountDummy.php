@@ -5,13 +5,12 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-class BFormPartnerController extends BController
+namespace argilla\basket\traits;
+
+trait DiscountDummy
 {
-  public $enabled = false;
-
-  public $position = 100;
-
-  public $name = 'Партнеры';
-
-  public $modelClass = 'BFormPartner';
+  public function getDiscountPercent()
+  {
+    return 0;
+  }
 }

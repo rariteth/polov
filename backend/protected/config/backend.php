@@ -59,7 +59,6 @@ $config = [
   ],
 
   'controllerMap' => [
-    'import' => 'oboima\\import\ImportController',
     'processDispatcher' => 'argilla\\core\\process\\ProcessDispatcherController'
   ],
 

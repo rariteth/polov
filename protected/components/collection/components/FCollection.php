@@ -146,12 +146,9 @@ class FCollection extends AbstractCollection
   {
     if( $element = $this->collectionList[$index] )
     {
-      if ($element->items instanceof FCollection)
-      {
-        $element->items->collectionList = array();
-        $element->items->collectionTree = array();
-        $element->items->index = 0;
-      }
+      $element->items->collectionList = array();
+      $element->items->collectionTree = array();
+      $element->items->index = 0;
       $element->items = $element->buildItems($newItems, $this->root);
       $element->invalidate();
 
@@ -212,7 +209,7 @@ class FCollection extends AbstractCollection
 
   public function toArray()
   {
-    return json_decode(json_encode($this), true);
+    return json_decode(json_encode($this->jsonSerialize()), true);
   }
 
   /**

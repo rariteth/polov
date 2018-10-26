@@ -106,9 +106,6 @@ class Filter
       return;
     }
 
-    // id элемента-родителя
-    $filterElement->parentElementId = $dependentId;
-
     $this->addElement($filterElement);
   }
 

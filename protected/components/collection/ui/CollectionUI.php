@@ -81,14 +81,6 @@ class CollectionUI
   }
 
   /**
-   * @return string
-   */
-  public function getClassAdd(): string
-  {
-    return $this->classAdd;
-  }
-
-  /**
    * @param string|array $elements - id элемента или масив id
    *
    * @return $this

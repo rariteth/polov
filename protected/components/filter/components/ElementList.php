@@ -49,15 +49,6 @@ class ElementList
     unset($this->elementList[$elementId]);
   }
 
-    /**
-     * @param $elementId
-     * @return FilterElement|null
-     */
-  public function get($elementId)
-  {
-      return (isset($this->elementList[$elementId]) ? $this->elementList[$elementId] : null);
-  }
-
   /**
    * @return FilterElement[]
    */
@@ -78,24 +69,5 @@ class ElementList
   public function sort()
   {
     uasort($this->elementList, SortingHelper::sortByPosition());
-  }
-
-  public function getAllChildrenDeep($elementId)
-  {
-      $ret = [];
-
-      foreach ($this->elementList as $element)
-      {
-          if ($element->parentElementId == $elementId)
-          {
-              $ret = array_merge(
-                  $ret,
-                  [$element->id],
-                  $this->getAllChildrenDeep($element->id)
-              );
-          }
-      }
-
-      return $ret;
   }
 }

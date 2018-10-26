@@ -186,7 +186,6 @@ class DBCommand extends AbstractConsoleCommand
 
     $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s   --add-drop-table  --no-data  %s > %s';
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
-    echo $command;
     echo exec($command);
   }
 

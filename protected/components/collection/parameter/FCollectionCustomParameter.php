@@ -10,7 +10,7 @@
  * Class FCollectionCustomParameter
  * @inheritdoc
  */
-class FCollectionCustomParameter extends AbstractCollectionCustomParameter implements JsonSerializable
+class FCollectionCustomParameter extends AbstractCollectionCustomParameter
 {
   const TYPE_CUSTOM = 'customParameter';
 
@@ -22,17 +22,5 @@ class FCollectionCustomParameter extends AbstractCollectionCustomParameter imple
   public function isHidden()
   {
     return false;
-  }
-
-  public function jsonSerialize()
-  {
-    return [
-      'primaryKey' => $this->primaryKey,
-      'itemName' => $this->itemName,
-      'itemType' => $this->itemType,
-      'itemValue' => $this->itemValue,
-      'itemAmount' => $this->itemAmount,
-      'itemPrice' => $this->itemPrice,
-    ];
   }
 } 

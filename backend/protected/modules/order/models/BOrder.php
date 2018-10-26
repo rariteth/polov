@@ -56,7 +56,6 @@ class BOrder extends BActiveRecord
     return array(
       'products' => array(self::HAS_MANY, 'BOrderProduct', 'order_id'),
       'user' => array(self::BELONGS_TO, 'BFrontendUser', 'user_id'),
-      'operator' => array(self::BELONGS_TO, 'BFrontendUser', 'operator_id'),
       'status' => array(self::BELONGS_TO, 'BOrderStatus', 'status_id'),
       'payment_type' => array(self::BELONGS_TO, 'BOrderPaymentType', 'payment_id'),
       'history' => array(self::HAS_MANY, 'BOrderStatusHistory', 'order_id'),
@@ -93,8 +92,6 @@ class BOrder extends BActiveRecord
       'sum' => 'Стоимость заказа',
       'totalSum' => 'Итого (с доставкой)',
       'status_export' => 'Статус экспорта (1С)',
-      'operatorCode' => 'Код оператора',
-      'chargeOffScore' => 'Списано баллов'
     ));
   }
 
@@ -171,16 +168,6 @@ class BOrder extends BActiveRecord
       return 0;
 
     return $this->delivery->delivery_price;
-  }
-
-  public function getOperatorCode()
-  {
-    if( isset($this->operator) )
-    {
-      return $this->operator->callcenter_operator_id;
-    }
-
-    return '';
   }
 
   public function onChangeOrderStatus(CEvent $event)
@@ -275,7 +262,6 @@ class BOrder extends BActiveRecord
     $criteria->compare('status_id', $this->status_id);
     $criteria->compare('sum', $this->sum);
     $criteria->compare('user_id', $this->user_id);
-    $criteria->compare('user_id', $this->operatorId);
 
     $this->addUserCondition($criteria);
 

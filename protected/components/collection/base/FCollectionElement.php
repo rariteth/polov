@@ -47,14 +47,6 @@ class FCollectionElement extends CComponent implements JsonSerializable
     $this->type = $data['type'];
     $this->primaryKey = $data['id'];
 
-    if (self::CUSTOM == $this->type)
-    {
-      if ($this->primaryKey instanceof \FCollectionCustomParameter)
-      { /* OK */ }
-      elseif (is_array($this->primaryKey))
-        $this->primaryKey = new \FCollectionCustomParameter((string) $this->primaryKey['itemName'], (string) $this->primaryKey['itemValue']);
-    }
-
     if( isset($data['key']) )
     {
       $this->key = $data['key'];
@@ -146,8 +138,6 @@ class FCollectionElement extends CComponent implements JsonSerializable
     if( in_array($this->type, array(self::CUSTOM, self::COLLECTION)) )
     {
       $data = $this->getObject();
-      if (is_object($data) && method_exists($data, 'toArray'))
-        $data = $data->toArray();
     }
     else
     {

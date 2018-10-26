@@ -23,8 +23,6 @@
   <?php echo $form->textFieldRow($userProfile, 'patronymic'); ?>
   <?php echo $form->textFieldRow($userProfile, 'phone'); ?>
   <?php echo $form->textFieldRow($userProfile, 'address'); ?>
-  <?php echo $form->textFieldRow($userProfile, 'position'); ?>
-  <?php echo $form->uploadRow($userProfile, 'img', false)?>
   <?php echo $form->textFieldRow($userProfile, 'birthday'); ?>
   <?php echo $form->textFieldRow($userProfile, 'discount'); ?>
   <?php echo $form->checkBoxRow($userProfile, 'not_send_notification'); ?>

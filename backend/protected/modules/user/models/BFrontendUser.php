@@ -15,7 +15,6 @@ Yii::import('frontend.components.auth.FUserIdentity');
  * @method static BFrontendUser model(string $class = __CLASS__)
  *
  * @property integer $id
- * @property string $external_id
  * @property string $date_create
  * @property string $login
  * @property string $email
@@ -25,7 +24,9 @@ Yii::import('frontend.components.auth.FUserIdentity');
  * @property string $restore_code
  * @property string $type
  * @property integer $visible
- * @property integer $manager
+ * @property integer $minishop_operator
+ * @property integer $callcenter_operator
+ * @property string $callcenter_operator_id
  * @property BUserProfile $profile
  */
 class BFrontendUser extends BActiveRecord
@@ -49,7 +50,7 @@ class BFrontendUser extends BActiveRecord
   public function behaviors()
   {
     return array_merge(parent::behaviors(), [
-      //'showUserScoreBehavior' => ['class' => 'backend.modules.user.modules.userScore.models.behaviors.ShowUserScoreBehavior']
+      'showUserScoreBehavior' => ['class' => 'backend.modules.user.modules.userScore.models.behaviors.ShowUserScoreBehavior']
     ]);
   }
 
@@ -67,8 +68,8 @@ class BFrontendUser extends BActiveRecord
       array('email', 'unique'),
       array('confirmPassword', 'compare', 'compareAttribute' => 'password'),
       array('password', 'doHashPassword'),
-      array('visible', 'numerical', 'integerOnly' => true),
-      array('manager', 'numerical', 'integerOnly' => true),
+      array('callcenter_operator_id', 'safe'),
+      array('minishop_operator, callcenter_operator, visible', 'numerical', 'integerOnly' => true),
       array('fullName, userPhone', 'safe', 'on' => 'search'),
     );
   }
@@ -113,7 +114,9 @@ class BFrontendUser extends BActiveRecord
       'userPhone' => 'Телефон',
       'confirmPassword' => 'Подтверждение пароля',
       'ordersUrl' => 'Заказы',
-      'manager' => 'Менеджер',
+      'minishop_operator' => 'Сотрудник мини-магазина',
+      'callcenter_operator' => 'Оператор колцентра',
+      'callcenter_operator_id' => 'ID оператора'
     ));
   }
 
@@ -153,7 +156,7 @@ class BFrontendUser extends BActiveRecord
     $criteria->compare('visible', $this->visible);
     $criteria->compare('login', $this->login, true);
     $criteria->compare('email', $this->email, true);
-    $criteria->compare('manager', $this->manager);
+    $criteria->compare('callcenter_operator', $this->callcenter_operator);
 
     $criteria->compare('profile.phone', $this->userPhone, true);
 

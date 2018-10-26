@@ -10,7 +10,7 @@
     <td>
       <?php echo CHtml::tag('button', array('class' => 'btn btn-flat btn-primary copy-product-btn', 'data-id' => $model->id), '<i class="fa fa-copy"></i> Копировать');?>
       <?php echo CHtml::tag('button', array('class' => 'btn btn-flat btn-primary copy-product-btn with-images', 'data-id' => $model->id), '<i class="fa fa-image"></i> Копировать c изображениями');?>
-      <?php echo CHtml::link('<i class="fa fa-external-link"></i> Показать карточку товара', $model->getUrl(), ['class' => 'btn btn-flat btn-primary', 'target' => '_blank']);?>
+      <?php echo CHtml::link('<i class="fa fa-external-link"></i> Показать карточку товара', '/p-'.$model->url, ['class' => 'btn btn-flat btn-primary', 'target' => '_blank']);?>
     </td>
   </tr>
 

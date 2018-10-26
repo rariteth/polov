@@ -34,15 +34,13 @@
 class BOrder extends BActiveRecord
 {
   const TYPE_FAST = 'fast';
-  const TYPE_FAVORITES = 'favorites';
   const TYPE_BASKET = 'basket';
   const TYPE_REQUEST = 'request';
 
   public $typeLabel = array(
     self::TYPE_FAST => 'Быстрый',
     self::TYPE_BASKET => 'Корзина',
-    self::TYPE_REQUEST => 'Заявка',
-    self::TYPE_FAVORITES => 'Избранное',
+    self::TYPE_REQUEST => 'Заявка'
   );
 
   public $date_create_from;
@@ -96,7 +94,7 @@ class BOrder extends BActiveRecord
       'totalSum' => 'Итого (с доставкой)',
       'status_export' => 'Статус экспорта (1С)',
       'operatorCode' => 'Код оператора',
-      'clientNumber' => 'Номер заказа клиента'
+      'chargeOffScore' => 'Списано баллов'
     ));
   }
 
@@ -177,6 +175,11 @@ class BOrder extends BActiveRecord
 
   public function getOperatorCode()
   {
+    if( isset($this->operator) )
+    {
+      return $this->operator->callcenter_operator_id;
+    }
+
     return '';
   }
 
@@ -193,12 +196,6 @@ class BOrder extends BActiveRecord
     $data = json_decode($this->custom_fields, true);
 
     return Arr::get($data, $field);
-  }
-
-
-  public function getClientNumber()
-  {
-    return $this->getCustomField("number");
   }
 
   /**

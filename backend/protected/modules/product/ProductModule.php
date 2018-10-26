@@ -20,8 +20,8 @@ class ProductModule extends BModule
   public function getStructureDeclaration()
   {
     return [
-      'category' => 'country',
-      'collection' => 'category'
+      'section' => 'partition',
+      'type' => 'section',
     ];
   }
 
@@ -29,14 +29,12 @@ class ProductModule extends BModule
    * 'структурный тип' => 'Название родительского раздела'
    * @return array
    */
-  public function getStructureParentLabels()
+  public function getStructureLabels()
   {
     return [
       'partition' => 'Основной раздел',
-      'category' => 'Страны',
-      'collection' => 'Производители',
-      //'section' => 'Основной раздел',
-      //'type' => 'Раздел',
+      'section' => 'Основной раздел',
+      'type' => 'Раздел',
     ];
   }
 
@@ -45,30 +43,10 @@ class ProductModule extends BModule
     return array(
       'product' => array(
         'origin' => array(4500, 4500),
-        'big' => array(505, 600),
-        'pre' => array(294, 365),
-      ),
-      'productCollection' => [
-        'origin' => [4500, 4500],
-        'pre' => [292, 277]
-      ]
+        'big' => array(466, 1012),
+        'pre' => array(218, 600),
+      )
     );
-  }
-
-  public function getUploadPath()
-  {
-    if( Yii::app()->controller->id == 'productCollection' )
-      return Yii::app()->getFrontendRoot().$this->defaultUploadDir.'collection/';
-
-    return parent::getUploadPath();
-  }
-
-  public function getUploadUrl()
-  {
-    if( Yii::app()->controller->id == 'productCollection' )
-      return Yii::app()->getFrontendUrl().$this->defaultUploadDir.'collection/';
-
-    return parent::getUploadUrl();
   }
 
   /**

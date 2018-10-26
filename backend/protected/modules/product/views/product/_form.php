@@ -45,31 +45,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php echo $form->dropDownListDefaultRow($model, 'partition_id', BProductPartition::listData()); ?>
+  <?php echo $form->dependedInputsChainRow($model, ['partition_id', 'section_id', 'type_id']); ?>
 
-  <?php echo $form->dependedInputsChainRow($model, ['country_id', 'category_id', 'collection_id']); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'currency_id', BProductCurrency::listData(), array('class' => 'span2')); ?>
-
-  <?php echo $form->textFieldRow($model, 'price_raw', array('class' => 'span2 auto-change')); ?>
+  <?php echo $form->dropDownListDefaultRow($model, 'category_id', BProductCategory::listData()); ?>
 
   <?php echo $form->textFieldRow($model, 'price', array('class' => 'span2 auto-change')); ?>
 
   <?php echo $form->textFieldRow($model, 'price_old', array('class' => 'span2 auto-change')); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'unit', BUnit::listData(), array('class' => 'span2')); ?>
-
-  <?php echo $form->textFieldRow($model, 'width', array('class' => 'span2')); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'width_unit', BProductSizeDictionary::listData(), array('class' => 'span2')); ?>
-
-  <?php echo $form->textFieldRow($model, 'length', array('class' => 'span2')); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'length_unit', BProductSizeDictionary::listData(), array('class' => 'span2')); ?>
-
-  <?php echo $form->textFieldRow($model, 'rapport', array('class' => 'span2')); ?>
-
-  <?php echo $form->dropDownListDefaultRow($model, 'rapport_unit', BProductSizeDictionary::listData(), array('class' => 'span2')); ?>
 
   <?php //*************************************************** ?>
 
@@ -89,7 +71,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     'video',
   ])*/ ?>
 
-  <?php //echo $form->textFieldRow($model, 'video'); ?>
+  <?php echo $form->textFieldRow($model, 'video'); ?>
 
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
@@ -123,11 +105,11 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php //*************************************************** ?>
 
-  <?php // echo $form->checkBoxRow($model, 'discount');?>
+  <?php echo $form->checkBoxRow($model, 'discount');?>
 
-  <?php // echo $form->checkBoxRow($model, 'quick_delivery');?>
+  <?php echo $form->checkBoxRow($model, 'quick_delivery');?>
 
-  <?php // echo $form->checkBoxRow($model, 'free_delivery');?>
+  <?php echo $form->checkBoxRow($model, 'free_delivery');?>
 
   <?php //echo $form->checkBoxRow($model, 'xml');?>
 

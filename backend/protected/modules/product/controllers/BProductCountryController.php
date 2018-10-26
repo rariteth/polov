@@ -14,5 +14,5 @@ class BProductCountryController extends BController
 
   public $modelClass = 'BProductCountry';
 
-  public $enabled = true;
+  public $enabled = false;
 }

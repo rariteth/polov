@@ -17,7 +17,6 @@ $this->widget('BGridView', array(
     array('name' => 'name'),
 
     array('class' => 'JToggleColumn', 'name' => 'visible'),
-    array('class' => 'JToggleColumn', 'name' => 'is_export_yandex'),
     array('class' => 'BButtonColumn'),
   ),
 ));

@@ -66,16 +66,14 @@ class ProductTextBehavior extends SBehavior
    */
   public function getModelText(FActiveRecord $model, $attribute = 'notice', $location = self::UPPER)
   {
-    if ($text = $this->getText($location))
+    if( $text = $this->getText($location) )
     {
       return $text;
     }
-
-    try
+    else if( $model->canGetProperty($attribute) )
     {
       return $model->$attribute;
     }
-    catch (Exception $e) {}
 
     return '';
   }
@@ -96,53 +94,6 @@ class ProductTextBehavior extends SBehavior
     }
 
     return null;
-  }
-
-  /**
-   * Проверяет, разрешено ли использовать на витрине текст из модели
-   *
-   * @param FActiveRecord $model
-   * @return bool
-   */
-  public function checkVitrineTextModel($model)
-  {
-    return (
-      $model instanceof ProductCategory
-      || $model instanceof ProductCountry
-      || $model instanceof ProductCollection
-    );
-  }
-
-  /**
-   * @param FActiveRecord $model
-   * @return null|string
-   */
-  public function getVitrineTextTop($model)
-  {
-    if (!$this->owner->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'notice', ProductTextBehavior::UPPER)
-      : $this->getText(ProductTextBehavior::UPPER);
-
-    return $ret;
-  }
-
-  /**
-   * @param FActiveRecord $model
-   * @return null|string
-   */
-  public function getVitrineTextBottom($model)
-  {
-    if (!$this->owner->isFirstPage())
-      return null;
-
-    $ret = $this->checkVitrineTextModel($model)
-      ? $this->getModelText($model, 'content', ProductTextBehavior::MAIN)
-      : $this->getText(ProductTextBehavior::MAIN);
-
-    return $ret;
   }
 }
 

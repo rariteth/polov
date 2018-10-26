@@ -105,39 +105,14 @@ class FacetAliasBehavior extends SBehavior
     }
   }
 
-  public function getSearchCriteria(CDbCriteria $criteria)
-  {
-      if (!($criteria instanceof CDbCriteria))
-          $criteria = new CDbCriteria();
-
-      if ($this->owner instanceof BProductStructure)
-      {
-          if (!empty($this->facetAlias))
-          {
-              $alias = $this->owner->getTableAlias();
-              $variantTable = DaoFacet::FACETED_VARIANT_TABLE;
-              $criteria->join .= " LEFT JOIN {$variantTable} as fvt ON fvt.`variant` = {$alias}.id" ;
-              $criteria->compare('fvt.parameter', $this->getParameter());
-              $criteria->compare('fvt.alias', $this->facetAlias, true);
-          }
-      }
-
-      return $criteria;
-  }
-
   protected function getFacetAlias()
   {
-      if (is_null($this->facetAlias))
-      {
-          if ($this->owner->isNewRecord)
-            return '';
+    if( $this->owner->isNewRecord )
+      return '';
 
-          $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
+    $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
-          $this->facetAlias = Arr::get($variantData, 'alias', '', true);
-      }
-
-      return $this->facetAlias;
+    return Arr::get($variantData, 'alias');
   }
 
   protected function setFacetAlias($facetAlias)
@@ -147,17 +122,12 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getParamAlias()
   {
-      if (is_null($this->paramAlias))
-      {
-          if ($this->owner->isNewRecord)
-              return '';
+    if( $this->owner->isNewRecord )
+      return '';
 
-          $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
+    $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
 
-          $this->paramAlias = Arr::get($parameterData, 'alias', '', true);
-      }
-
-      return $this->paramAlias;
+    return Arr::get($parameterData, 'alias');
   }
 
   protected function setParamAlias($paramAlias)
@@ -167,17 +137,12 @@ class FacetAliasBehavior extends SBehavior
 
   protected function getFacetPosition()
   {
-      if (is_null($this->facetPosition))
-      {
-          if ($this->owner->isNewRecord)
-              return '0';
+    if( $this->owner->isNewRecord )
+      return '0';
 
-          $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
+    $variantData = $this->getDaoFacet()->getVariantByAttributes(['parameter' => $this->getParameter(), 'variant' => $this->owner->{$this->variantAttribute}], true);
 
-          $this->facetPosition = Arr::get($variantData, 'position', 0, true);
-      }
-
-      return $this->facetPosition;
+    return Arr::get($variantData, 'position');
   }
 
   protected function setFacetPosition($facetPosition)
@@ -193,7 +158,7 @@ class FacetAliasBehavior extends SBehavior
       return BProductStructure::getRowName(get_class($this->owner));
 
     if( empty($this->parameter) )
-      throw new RuntimeException('Не задано своиство parameter поведения FacetAliasBehavior в классе '.get_class($this->owner));
+      throw new RuntimeException('Не зазано своиство parameter поведения FacetAliasBehavior в классе '.get_class($this->owner));
 
     return $this->parameter;
   }

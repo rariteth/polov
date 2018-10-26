@@ -13,6 +13,4 @@ class BProductSectionController extends BController
   public $name = 'Разделы';
 
   public $modelClass = 'BProductSection';
-
-  public $enabled = false;
 }

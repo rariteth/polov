@@ -5,11 +5,10 @@ Argilla это CMF, реализованная на [Yii Framework](http://www.y
 ##Технические требования
 Обязательно:
 
-  * Unix (not well tested on windoze)
-  * PHP 5.4
+  * Unix
+  * PHP 7.1
   * Mysql 5.1+
-  * [Phing](http://www.phing.info/)
-  * Yii Framework (для trunk всегда последняя стабильная версия 1.1.x)
+  * Composer
 
 Рекомендуется:
 

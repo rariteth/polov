@@ -25,9 +25,7 @@ class CommonAssociation extends FActiveRecord
 
   public function getKeys()
   {
-    $keys = Arr::getColumn($this->getData(), 'pk', false);
-    sort($keys);
-    return $keys;
+    return CHtml::listData($this->getData(), 'pk', 'pk');
   }
 
   /**
@@ -58,17 +56,10 @@ class CommonAssociation extends FActiveRecord
   {
     $criteria = $this->getAssociationCriteria($criteria);
 
-    if ($this->modelName === Product::class)
-    {
-      $list = new ProductList($criteria, null, false, null);
-      return $list->getDataProvider()->getData();
-    }
-
     /**
      * @var FActiveRecord $model
      */
     $model = new $this->modelName;
-
     return $model->findAll($criteria);
   }
 

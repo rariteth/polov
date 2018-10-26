@@ -14,14 +14,10 @@
  * @property string $img
  * @property string $img_popular
  * @property string $notice
- * @property string $content
- * @property string $brag
  * @property integer $main
  * @property integer $popular
  * @property integer $warranty
  * @property integer $visible
- * @property integer $is_export_yandex
- * @property integer Sshow_cheaper
  *
  * @property integer $position
  */
@@ -37,35 +33,19 @@ class BProductCategory extends BProductStructure
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('visible, main, popular, is_export_yandex, show_cheaper', 'numerical', 'integerOnly' => true),
+      array('visible, main, popular, warranty', 'numerical', 'integerOnly' => true),
       array('position', 'numerical', 'integerOnly' => true),
       array('url', 'length', 'max' => 255),
-      array('notice, content, brag', 'safe'),
+      array('notice', 'safe'),
     );
   }
 
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
-    $t = $this->tableAlias;
-
+    $criteria->compare('t.visible', $this->visible);
+    $criteria->compare('t.main', $this->main);
     $criteria->compare('t.name', $this->name, true);
-    $criteria->compare('t.url', $this->url, true);
-
-    $boolFields = ['visible', 'main', 'popular', 'is_export_yandex', 'show_cheaper'];
-
-    foreach ($boolFields as $field)
-    {
-      if ((int) $this->$field)
-        $criteria->compare("{$t}.{$field}", $this->$field);
-      elseif ('0' === (string) $this->$field)
-        $criteria->addCondition("({$t}.{$field} = 0 OR {$t}.{$field} IS NULL)");
-    }
-
-    if ($b = $this->asa('facetAliasBehavior'))
-    {
-        /** @var FacetAliasBehavior $b */
-        $b->getSearchCriteria($criteria);
-    }
+    $criteria->compare('t.popular', $this->popular);
 
     return $criteria;
   }
@@ -77,9 +57,6 @@ class BProductCategory extends BProductStructure
       'warranty' => 'Гарантия производителя',
       'country' => 'Страна',
       'popular' => 'Выводить в популярных',
-      'brag' => 'Преимущества',
-      'is_export_yandex' => 'Выгрузка на ЯндексМаркет',
-      'show_cheaper' => 'Показать форму "Купить дешевле"',
     ));
   }
 }

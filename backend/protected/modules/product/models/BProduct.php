@@ -48,19 +48,19 @@ class BProduct extends BActiveRecord
   public function __get($name)
   {
     $fields = BProductAssignment::model()->getFields();
-    
+
     if( isset($fields[$name]) )
     {
       $relation = str_replace('_id', '', $name);
       $value = null;
-      
+
       if( isset($this->getMetaData()->relations[$relation]) )
       {
         $relationValue = $this->getRelated($relation);
-        
+
         if( is_array($relationValue) )
           $value = CHtml::listData($relationValue, 'id', 'id');
-        
+
         else if( isset($relationValue->id) )
           $value = $relationValue->id;
       }
@@ -69,30 +69,30 @@ class BProduct extends BActiveRecord
     {
       $value = parent::__get($name);
     }
-    
+
     return $value;
   }
-  
+
   public function __set($name, $value)
   {
     $fields = BProductAssignment::model()->getFields();
-    
+
     if( isset($fields[$name]) )
       $this->$name = $value;
     else
       parent::__set($name, $value);
   }
-  
+
   public function __isset($name)
   {
     $fields = BProductAssignment::model()->getFields();
-    
+
     if( isset($fields[$name]) )
       return true;
     else
       return parent::__isset($name);
   }
-  
+
   public function rules()
   {
     return array(
@@ -101,28 +101,29 @@ class BProduct extends BActiveRecord
       array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
-      array('price, price_old, price_raw, unit', 'numerical'),
-      
-      array('price_old', 'filter', 'filter' => function ($value) {
+      array('price, price_old', 'numerical'),
+
+      array('price_old', 'filter', 'filter' => function ($value)
+      {
         if( PriceHelper::isEmpty($value) )
           return null;
-        
+
         return $value;
       }),
       array('price_old', 'compare', 'allowEmpty' => true, 'compareAttribute' => 'price', 'operator' => '>'),
-      
+
       array('url', 'SUriValidator'),
       array('sync_id, name, url, articul', 'filter', 'filter' => array(Yii::app()->format, 'trim')),
       array('url', 'filter', 'filter' => array(Yii::app()->format, 'toLower')),
-      
+
       //array('parent_id, section_id', 'required', 'except' => BModificationBehavior::SCENARIO_MODIFICATION),
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
-      
+
       array('hit, action', 'safe'),
-      array('video, model, ts_create', 'safe')
+      array('video, model', 'safe')
     );
   }
-  
+
   public function behaviors()
   {
     return array(
@@ -130,29 +131,24 @@ class BProduct extends BActiveRecord
         'class' => 'UploadBehavior',
         'validAttributes' => 'product_img'
       ),
-/*      'facetedSearchBehavior' => array(
+
+/*  todo: не использоватьить с elasticSearch
+      'facetedSearchBehavior' => array(
         'class' => 'BFacetedSearchBehavior'
       ),*/
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),
-      'currencyBehavior' => [
-        'class' => 'BProductCurrencyBehavior'
-      ],
-      /*      'updateProductPrice' => array(
-              'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-            ),*/
-      /*      'commonAssociationBehavior' => array(
-              'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
-              'associationGroup' => 'color'
-            ),*/
-      /*      'commonAssociationYearBehavior' => array(
-              'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
-              'associationGroup' => 'year'
-            ),*/
+/*      'updateProductPrice' => array(
+        'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
+      ),*/
+/*      'commonAssociationBehavior' => array(
+        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+        'associationGroup' => 'color'
+      ),*/
     );
   }
-  
+
   public function relations()
   {
     return array(
@@ -160,39 +156,27 @@ class BProduct extends BActiveRecord
       'associations' => array(self::HAS_MANY, 'BAssociation', 'src_id', 'on' => 'src="bproduct"'),
       'products' => array(self::HAS_MANY, 'BProduct', 'dst_id', 'on' => 'dst="product"', 'through' => 'associations'),
       'partition' => array(self::HAS_ONE, 'BProductPartition', 'partition_id', 'through' => 'assignment'),
-      //'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
-      'country' => array(self::HAS_ONE, 'BProductCountry', 'country_id', 'through' => 'assignment'),
+      'section' => array(self::HAS_ONE, 'BProductSection', 'section_id', 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
-      'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
-      //'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
-    
+      //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
+      'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
+      'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
     );
   }
-  
+
   public function beforeSave()
   {
     if( parent::beforeSave() )
     {
       if( empty($this->articul) )
         $this->articul = null;
-      
-      if( $this->isNewRecord )
-        $this->novelty = 1;
-      
-      $this->setTsCreate();
-      
+
       return true;
     }
-    
+
     return false;
   }
-  
-  public function setTsCreate()
-  {
-    if( !empty($this->novelty) && self::model()->findByAttributes(['id' => $this->id, 'novelty' => 0]) )
-      $this->ts_create = Date('Y-m-d H:i:s');
-  }
-  
+
   public function getImageTypes()
   {
     return array(
@@ -201,18 +185,18 @@ class BProduct extends BActiveRecord
       'document' => 'Документ',
     );
   }
-  
+
   public function getParameterVariants($key)
   {
     $variants = array();
     $parameter = BProductParamName::model()->findByAttributes(array('key' => $key));
-    
+
     if( $parameter )
       $variants = $parameter->variants;
-    
+
     return $variants;
   }
-  
+
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
@@ -221,38 +205,27 @@ class BProduct extends BActiveRecord
       'district_id' => 'Район',
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
-      
+
       'sync_id' => 'Код',
       'sale' => 'Тотальная распродажа',
       'hit' => 'Популярно',
-      
+
       'action' => 'Акция',
       'novelty' => 'Новинка',
       'spec' => 'Хит продаж',
       'discount' => 'Лучшая цена',
       'quick_delivery' => 'Быстрая доставка',
       'free_delivery' => 'Бесплатная доставка',
-      
+
       'rating' => 'Рейтинг',
       'video' => 'Видео',
       'model' => 'Модель',
       'videos' => 'Видео',
       'recommendable' => 'Рекомендуем',
       'alt_name' => 'Алт. заголовок',
-      'unit' => 'Единица товара',
-      'width' => 'Ширина',
-      'width_unit' => 'Единица ширина',
-      'length' => 'Длина',
-      'length_unit' => 'Единица длины',
-      'rapport' => 'Раппорт',
-      'rapport_unit' => 'Единица раппорта',
-      'currency_id' => 'Валюта',
-      'price_raw' => 'Цена в валюте',
-      'price' => 'Цена &#8381;',
-      'price_old' => 'Старая цена &#8381;'
     ));
   }
-  
+
   /**
    * @param CDbCriteria $criteria
    *
@@ -262,13 +235,13 @@ class BProduct extends BActiveRecord
   {
     $criteria->together = true;
     $criteria->distinct = true; // если выключить будет быстрей, но нежно для фильтрации дублей множественных привязок
-    
+
     $criteria->with = array('assignment' => [
       'select' => false,
     ]);
-    
+
     $criteria->compare('t.id', $this->id);
-    
+
     foreach($this->getFilteredGridSettings() as $filteredGridSetting)
     {
       if( property_exists($this, $filteredGridSetting->name) || isset($this->getMetaData()->columns[$filteredGridSetting->name]) )
@@ -283,7 +256,7 @@ class BProduct extends BActiveRecord
         }
       }
     }
-    
+
     foreach(BProductAssignment::model()->getFields() as $key => $field)
     {
       if( !is_array($this->$key) )
@@ -291,14 +264,14 @@ class BProduct extends BActiveRecord
         $criteria->compare('assignment.'.$key, $this->$key);
       }
     }
-    
+
     return $criteria;
   }
-  
+
   protected function getSearchParams()
   {
     $sortAttributes = array('*');
-    
+
     foreach(BProductAssignment::model()->getFields() as $key => $field)
     {
       if( !is_array($this->$key) )
@@ -309,58 +282,23 @@ class BProduct extends BActiveRecord
         );
       }
     }
-    
+
     $sort = new CSort();
     $sort->defaultOrder = 't.id ASC';
     $sort->attributes = $sortAttributes;
-    
+
     return array(
       'sort' => $sort,
     );
   }
-  
+
   /**
    * @return BGridSettings[]
    */
   protected function getFilteredGridSettings()
   {
     Yii::import('backend.modules.settings.models.BGridSettings');
-    
+
     return BGridSettings::model()->visible()->filter()->findAll();
-  }
-  
-  public function getUrl($absolute = false)
-  {
-    static $pattern;
-    
-    $template = 'product/one';
-    $data = array(
-      'url' => $this->url,
-      'partition' => Arr::get($this->partition, 'url'),
-      'category' => Arr::get($this->category, 'url'),
-      'collection' => Arr::get($this->collection, 'url'),
-    );
-    
-    if( null === $pattern )
-    {
-      $pattern = '';
-      $routes = require_once(Yii::app()->basePath.'/../../protected/config/routes.php');
-      foreach($routes as $route)
-      {
-        if( $template == $route[0] )
-          $pattern = $route['pattern'];
-      }
-    }
-    
-    if( !empty($pattern) )
-    {
-      $url = $pattern;
-      foreach($data as $key => $value)
-        $url = preg_replace('~<'.$key.'[^>]*?>~is', $value, $url);
-      
-      return '/'.$url;
-    }
-    
-    return $absolute ? Yii::app()->createAbsoluteUrl($template, $data) : Yii::app()->createUrl($template, $data);
   }
 }

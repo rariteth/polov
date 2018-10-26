@@ -4,7 +4,6 @@ return array(
   'templateProfileData' => array('template/profileData', 'pattern' => 'templates/<url:(personal|personal_password|personal_history)>'),
   'templateBasket' => array('template/basket', 'pattern' => 'templates/basket_step_<step:(1|2|3)>'),
   'templateEmail' => array('template/email', 'pattern' => 'templates/email'),
-  'templateBonusEmail' => array('template/bonusEmail', 'pattern' => 'templates/bonus_email'),
   'template' => array('template/index', 'pattern' => 'templates/<url:\w+>'),
 
   'error' => array('error/error', 'pattern' => '404'),
@@ -12,18 +11,15 @@ return array(
   // index
   'index' => array('index/index', 'pattern' => '/'),
 
-  // landing
-  //'landing' => array('landing/index', 'pattern' => '<template:welcome|greeting>'),
-
   // search
   'search' => array('search/index', 'pattern' => 'search/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'searchPredictive' => array('search/predictive', 'pattern' => 'fast_search'),
 
   // xml
   'xmlExport' => array('xml/<action>', 'pattern' => '<action:\w+>_xml', 'shouldRemember' => false),
-  'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
 
-  'retailCrmRefreshOrder' => array('retailCrm/refreshOrder', 'pattern' => 'retail_crm/refresh_order',),
+  //'retailCrm' => array('retailCrm/icml', 'pattern' => 'retail_crm', 'urlSuffix' => '.icml'),
+  //'retailCrmRefreshOrder' => array('retailCrm/refreshOrder', 'pattern' => 'retail_crm/refresh_order',),
 
   // info
   'info' => array('info/index', 'pattern' => '<url:[\w\-\/]+>', 'class' => 'DBRule', 'models' => array('url' => 'Info')),
@@ -31,16 +27,9 @@ return array(
   // contacts
   'contact' => array('contact/index', 'pattern' => 'contacts'),
   'contactsForm' => array('contact/form', 'pattern' => 'contacts/form'),
-  //'shop' => array('contact/shop', 'pattern' => 'shop/<url:\w+>'),
 
   // sitemap
   'sitemap' => array('sitemap/index'),
-
-  //market
-  /*  'marketCart' => array('market/cart', 'pattern' => 'market/api/cart'),
-    'marketOrderAccept' => array('market/orderAccept', 'pattern' => 'market/api/order/accept'),
-    'marketOrderStatus' => array('market/orderStatus', 'pattern' => 'market/api/order/status'),
-    'marketWrongToken' => array('market/wrongToken', 'pattern' => 'market/api/cart/wrong-token'),*/
 
   // compare
   //'compare' => array('compare/index', 'pattern' => 'compare'),
@@ -143,15 +132,6 @@ return array(
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 
-  'exportOrders' => ['exportOrder/index', 'pattern' => 'orders_export'],
-
-  // blog
-  //'blogSubscribe' => ['blog/subscribe', 'pattern' => 'blog/subscribe'],
-  //'blogConfirm' => ['blog/confirm', 'pattern' => 'blog/confirm'],
-  //'blog' => ['blog/index', 'pattern' => 'blog'],
-  //'blogSection' => ['blog/section', 'pattern' => 'blog/<url:\w+>'],
-  //'blogPost' => ['blog/post', 'pattern' => 'blog/post-<url:\w+>'],
-
   // news
   'newsSection' => array('news/section', 'pattern' => '<section:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   'newsOne' => array('news/one', 'pattern' => '<section:\w+>/<url:[\w\-]+>', 'models' => array('url' => 'News'), 'class' => 'DBRule'),
@@ -168,17 +148,8 @@ return array(
   'linkAdd' => array('link/add', 'pattern' => 'links/add'),
 
   // captcha
-  'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
-  'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
-
-  'oboimaApiOrder' => ['oboimaApi/order', 'pattern' => 'api/order'],
-  'oboimaApiInvoice' => ['oboimaApi/invoice', 'pattern' => 'api/invoice'],
-  'oboimaApiMessage' => ['oboimaApi/message', 'pattern' => 'api/message'],
-  //'oboimaApiMoreMessages' => ['oboimaApi/moreMessages', 'pattern' => 'api/more_messages/<orderId:\d+>'],
-  'oboimaApiManagers' => ['oboimaApi/managers', 'pattern' => 'api/managers'],
-  'oboimaApiToken' => ['oboimaApi/token', 'pattern' => 'api/token'],
-  'oboimaApiUserCreate' => ['oboimaApi/userCreate', 'pattern' => 'api/user/create'],
-  'oboimaApiUserUpdate' => ['oboimaApi/userUpdate', 'pattern' => 'api/user/update'],
+  //'captchaImg' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/v/<code:\w+>'),
+  //'captchaRef' => array('index/captcha', 'pattern' => '<model:\w+>/captcha/<refresh:refresh>/<code:\w+>'),
 
   //'popup' => array('popup/popup', 'pattern' => 'popup/<popup:\w+>'),
 
@@ -188,7 +159,4 @@ return array(
     'regionCancelConfirm' => array('region/cancelConfirm', 'pattern' => 'region/cancel_confirm'),*/
 
   //'creditSystem' => array('creditSystem/index', 'pattern' => 'credit/<creditSystemType:\w+>/<encryptedOrderId:[\w\d]+>'),
-
-
-    'xmlUserCreate' => ['oboimaXmlTest/<action>', 'pattern' => 'xt/<action:.+>'],
 );

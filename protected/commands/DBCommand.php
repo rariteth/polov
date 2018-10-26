@@ -24,7 +24,7 @@ class DBCommand extends AbstractConsoleCommand
     'gallery',
     'gallery_image',
     'geoip',
-    //'info',
+    'info',
     'info_files',
     'menu',
     'menu_custom_item',
@@ -53,12 +53,10 @@ class DBCommand extends AbstractConsoleCommand
     'product_assignment',
     'product_assignment_content',
     'product_category',
-    'product_category_group',
     'product_collection',
     'product_common_association',
     'product_currency',
     'product_dump',
-    'product_feature',
     'product_group',
     'product_img',
     'product_offer',
@@ -72,10 +70,7 @@ class DBCommand extends AbstractConsoleCommand
     'product_text',
     'product_tree_assignment',
     'product_type',
-    'product_type_menu',
     'product_unit',
-    'product_video',
-    'product_year',
     'promo_code',
     'promo_code_period',
     'remainder',
@@ -98,7 +93,6 @@ class DBCommand extends AbstractConsoleCommand
     'user',
     'user_profile',
     'user_social',
-    'warehouse'
   ];
 
   public function actionSetAutoincrement($table, $value = 1)
@@ -166,5 +160,44 @@ class DBCommand extends AbstractConsoleCommand
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
 
     echo exec($command);
+  }
+
+  public function actionApplySchema()
+  {
+    list($host, $port, $user, $password, $database) = $this->loadDbVariables();
+    $dump = $dump ?? __DIR__ . '/../../.sql/schema.sql';
+
+    $command = 'mysql --host=%s --port=%s --user=%s --password=%s %s < %s';
+    $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
+
+    echo exec($command);
+  }
+
+  public function actionCreateSchema()
+  {
+    list($host, $port, $user, $password, $database) = $this->loadDbVariables();
+    $dump = $dump ?? __DIR__ . '/../../.sql/schema.sql';
+
+    if( file_exists($dump) )
+    {
+      if( !$this->confirm('Файл schema.sql уже сушествует. Заменить его?', false) )
+        return;
+    }
+
+    $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s   --add-drop-table  --no-data  %s > %s';
+    $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
+    echo $command;
+    echo exec($command);
+  }
+
+  protected function loadDbVariables()
+  {
+    $host = $host ?? env('DB_HOST');
+    $port = $port ?? 3306;
+    $user = $user ?? env('DB_USER');
+    $password = $password ?? env('DB_PASS');
+    $database = $database ?? env('DB_NAME');
+
+    return [$host, $port, $user, $password, $database];
   }
 }

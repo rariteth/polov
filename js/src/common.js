@@ -7,43 +7,27 @@ import './modules/menus';
 import './modules/tabs';
 import './modules/galleries';
 import './modules/rotators';
-import './modules/filters';
-import './modules/catalogue';
-import './modules/alphabet-filter';
-import './modules/back-button';
-import './modules/card';
-import './modules/spoilers';
-import './modules/profile';
-import './modules/chat';
-import ClosableTeaser from './modules/widgets/closable-teaser';
+// import InstagramWidget from './modules/widgets/instagram';
+// import ClosableTeaser from './modules/widgets/closable-teaser';
 
 
-// Init closable teasers
+// Init instagram widget
 // ---------------------
 
-const $preHeader = $('.js-pre-header');
-if ($preHeader.length) {
-  const storageKey = `TEASER_HIDE_DATE_${$preHeader.data('storage-id')}`;
-  const teaser = new ClosableTeaser({
-    selector: '.js-pre-header',
-    closeSelector: '.js-close-pre-header',
-    storageKey,
-    daysToHide: 7,
-  });
-}
+// const instagram = new InstagramWidget({
+//   limit: {
+//     default: 12,
+//     mobile: 4,
+//   },
+// });
 
-const $promocodeLink = $('.js-promocode-popup-link');
-if ($promocodeLink.length) {
-  const storageKey = 'PROMOCODE_TEASER_HIDE_DATE';
-  const teaser = new ClosableTeaser({
-    selector: '.js-promocode-popup-link',
-    closeSelector: '.js-close-promocode-teaser, .promocode-popup .js-close-popup',
-    storageKey,
-    daysToHide: 7,
-  });
-}
 
-$('.js-close-promocode-teaser').click(function(e) {
-  e.preventDefault();
-  e.stopPropagation();
-});
+// Init closable teaser
+// --------------------
+
+// const teaser = new ClosableTeaser({
+//   selector: '.js-floating-teaser',
+//   closeSelector: '.js-close-floating-teaser',
+//   storageKey: 'TEASER_HIDE_DATE',
+//   daysToHide: 7,
+// });

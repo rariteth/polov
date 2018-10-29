@@ -5,9 +5,9 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
-use argilla\order\domains\Buyer;
+use argilla\order\interfaces\IBuyer;
 
-Yii::import('frontend.share.components.LogService');
+Yii::import('frontend.share.components.FileLogManager');
 Yii::import('frontend.models.user.User');
 Yii::import('frontend.models.user.PasswordManager');
 Yii::import('frontend.models.user.NotificationManager');
@@ -33,13 +33,13 @@ class UserManager
   }
 
   /**
-   * @param Buyer $buyer
+   * @param IBuyer $buyer
    *
    * @return User
    */
-  public function getUserIdForBuyer(Buyer $buyer)
+  public function getUserIdForBuyer(IBuyer $buyer)
   {
-    $logger = new LogService('autoregistration.log');
+    $logger = new FileLogManager('autoregistration.log');
     $logger->showLog = false;
 
     try
@@ -62,7 +62,7 @@ class UserManager
     return $userId;
   }
 
-  public function findUserIdForBuyer(Buyer $buyer)
+  public function findUserIdForBuyer(IBuyer $buyer)
   {
     if( $email = $buyer->getEmail() )
     {
@@ -85,7 +85,7 @@ class UserManager
     return null;
   }
 
-  public function createUserForBuyer(Buyer $buyer)
+  public function createUserForBuyer(IBuyer $buyer)
   {
     $user = new User();
     $userProfile = new UserProfile();

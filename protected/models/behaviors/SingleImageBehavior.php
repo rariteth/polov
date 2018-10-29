@@ -48,8 +48,7 @@ class SingleImageBehavior extends SActiveRecordBehavior
    */
   public $imageNameProperty = 'img';
 
-  //public $defaultImage = '/i/sp.gif';
-  public $defaultImage = '/i/no_photo.png';
+  public $defaultImage = '/i/sp.gif';
 
   /**
    * @var bool

@@ -22,7 +22,7 @@ class ProductList extends BaseList
 
   public $autoloadOffers = false;
 
-  public $assignmentFields = ['partition', 'section', 'type', 'country', 'category', 'collection'];
+  public $assignmentFields = ['partition', 'section', 'type', 'category'];
 
   public $relations = [];
 

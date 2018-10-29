@@ -34,7 +34,7 @@ class OrderHistory extends Order
   {
     parent::afterFind();
 
-    $this->historyUrl = Yii::app()->controller->createUrl('userProfile/historyOne', array('id' => $this->id));
+    $this->historyUrl = Yii::app()->controller->createUrl('user/historyOne', array('id' => $this->id));
   }
 
   public function getFilterKeys($userId)

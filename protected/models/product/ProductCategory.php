@@ -1,6 +1,4 @@
 <?php
-Yii::import('frontend.models.product.components.StatisticService');
-
 /**
  * @author Sergey Glagolev <glagolev@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -14,20 +12,14 @@ Yii::import('frontend.models.product.components.StatisticService');
  * @property string  $img
  * @property string  $img_popular
  * @property string  $notice
- * @property string  $brag
  * @property integer $main
  * @property integer $popular
  * @property integer $visible
  *
  * @property integer $position
- * @property integer $position_bikes
- * @property integer $position_equipment
- * @property integer $position_repair_parts
- * @property integer $position_accessories
- * @property integer Sshow_cheaper
  *
- * @property FSingleImage $image
- * @property FSingleImage $imagePopular
+ * @property FActiveImage $image
+ * @property FActiveImage $imagePopular
  * @property ProductCollection[] $collections
  *
  * @method static ProductCategory model(string $class = __CLASS__)
@@ -35,17 +27,14 @@ Yii::import('frontend.models.product.components.StatisticService');
  * @method ProductCategory main()
  * @method ProductCategory popular()
  * @method ProductCategory byName()
- *
- * @mixin FacetAliasBehavior
  */
 class ProductCategory extends FActiveRecord
 {
   public function behaviors()
   {
     return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product', 'useDefaultImage' => true),
+      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'product'),
       'imagePopularBehavior' => ['class' => 'SingleImageBehavior', 'path' => 'product', 'imageNameProperty' => 'img_popular', 'imagePathProperty' => 'imagePopular'],
-      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior', 'variantAttribute' => 'id',]
     );
   }
 
@@ -86,47 +75,6 @@ class ProductCategory extends FActiveRecord
       'assignment' => array(self::HAS_MANY, 'ProductTreeAssignment', 'dst_id', 'condition' => 'dst = "category"'),
       'collections' => array(self::HAS_MANY, 'ProductCollection', array('src_id' => 'id'), 'through' => 'assignment', 'condition' => 'src = "collection"'),
     );
-  }
-
-  /**
-   * @param bool $absolute
-   * @param int|ProductPartition $partitionId
-   *
-   * @return string
-   */
-  public function getUrl($absolute = false, $partitionId = 'auto')
-  {
-      $route = 'product/partition';
-
-      if ($partitionId instanceof ProductPartition)
-      {
-          $actionParams = ['partition' => $partitionId->url];
-      }
-      else
-      {
-          if ('auto' === $partitionId)
-              $partitionId = (int) StatisticService::getInstance()->getCategoryMainPartition($this->id);
-
-          if ((int) $partitionId <= 0)
-              $partitionId = ProductPartition::OBOI_ID;
-
-          $actionParams = ['partition' => ProductPartition::findUrlById($partitionId)];
-      }
-
-      $url = $absolute ? Yii::app()->createAbsoluteUrl($route, $actionParams) : Yii::app()->createUrl($route, $actionParams);
-
-      $filterParams = [
-          $this->getParameter() => $this->getFacetAlias(),
-      ];
-
-      $request = Yii::app()->request;
-      if ($request instanceof FilterHttpRequest)
-      {
-          /** @var FilterHttpRequest $request */
-          $url = $request->getFilterUrl($filterParams, $url);
-      }
-
-      return $url;
   }
 
   public function sortByLetters(array $categories)

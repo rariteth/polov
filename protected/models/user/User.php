@@ -9,7 +9,6 @@
  * @method static User model(string $class = __CLASS__)
  *
  * @property integer $id
- * @property string $external_id
  * @property string $date_create
  * @property string $login
  * @property string $password_hash
@@ -19,8 +18,9 @@
  * @property string $restore_code
  * @property string $type
  * @property integer $visible
+ * @property integer $minishop_operator
+ * @property integer $callcenter_operator
  * @property integer $subscribed
- * @property bool $manager
  *
  * @property UserProfile $profile
  * @property UserSocial[] $socials

@@ -1,11 +1,4 @@
 <?php
-$deliveryTypes = OrderDeliveryType::model()->findAll();
-$deliveryTypesList = array();
-foreach ($deliveryTypes as $type)
-{
-  $deliveryTypesList[$type->id] = empty($type->notice) ? $type->name : '<div class="m10">' . $type->name . '</div>' . $type->notice;
-}
-
 return array(
   'type' => 'form',
 
@@ -17,12 +10,12 @@ return array(
       'layout' => '<div class="form-row radio-form-row">{input}{error}</div>',
       'type' => 'radiolist',
       'separator' => '',
-      'items' => $deliveryTypesList,
+      'items' => CHtml::listData(OrderDeliveryType::model()->findAll(), 'id', 'name'),
       'template' => '<div class="radio-input"><label class="radio js-radio">{input}{labelTitle}</label></div>',
     ),
 
     'address' => array(
-      'type' => 'textarea',
+      'type' => 'text',
       'required' => true,
       'placeholder' => 'Адрес доставки'
     ),

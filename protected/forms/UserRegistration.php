@@ -1,49 +1,24 @@
 <?php
 return array(
-  'class' => 'form one-column-form auth-form',
-
-  'layout' => "{title}\n{errors}\n{elements}{description}\n<div class=\"form-submit\">{buttons}</div>\n",
+  'class' => 'form two-columns-form registration-form',
+  'description' => '<!--noindex--><br><p style="font-size: 10px; color: #999999;">Нажимая кнопку, Вы даете согласие на обработку персональных данных.<br>Данные используются для обратной связи и НЕ передаются третьим лицам.</p><!--/noindex-->',
 
   'elements' => array(
-    'login' => array(
-      'type' => 'text',
-      'placeholder' => 'Логин',
-      'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-    ),
+    'login' => array('type' => 'text', 'placeholder' => 'Логин'),
 
-    'email' => array(
-      'type' => 'text',
-      'placeholder' => 'E-mail',
-      'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-    ),
+    'email' => array('type' => 'text', 'placeholder' => 'E-mail'),
 
-    'password' => array(
-      'type' => 'password',
-      'placeholder' => 'Пароль',
-      'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-    ),
+    'password' => array('type' => 'password', 'placeholder' => 'Пароль'),
 
-    'confirmPassword' => array(
-      'type' => 'password',
-      'placeholder' => 'Подтверждение пароля',
-      'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-    ),
+    'confirmPassword' => array('type' => 'password', 'placeholder' => 'Подтверждение пароля'),
 
     'profile' => array(
       'type' => 'form',
       'layout' => "{title}\n{elements}\n{description}\n{buttons}\n",
       'elements' => array(
-        'name' => array(
-          'type' => 'text',
-          'placeholder' => 'Имя',
-          'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-        ),
-        'phone' => array(
-          'type' => 'tel',
-          'placeholder' => 'Телефон',
-          'layout' => '<div class="form-row"><div class="form-field">{input}</div></div>'
-        )
-      )
+        'name' => array('type' => 'text', 'placeholder' => 'Имя'),
+        'phone' => array('type' => 'tel', 'placeholder' => 'Телефон')
+       )
     ),
   ),
 

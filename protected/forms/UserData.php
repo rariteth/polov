@@ -1,43 +1,30 @@
 <?php
 return array(
-  //'class' => 'form two-columns-form profile-form',
-  'class' => 'form one-column-form settings-form',
+  'class' => 'form two-columns-form profile-form',
 
   'elements' => array(
-    'login' => array('type' => 'text', 'placeholder' => 'Логин'),
+    'login' => array('type' => 'text'),
 
-    'email' => array('type' => 'text', 'placeholder' => 'E-mail'),
+    'email' => array('type' => 'text'),
 
-    'password' => array('type' => 'password', 'placeholder' => 'Пароль'),
+    'password' => array('type' => 'password'),
 
-    'confirmPassword' => array('type' => 'password', 'placeholder' => 'Подтверждение пароля'),
+    'confirmPassword' => array('type' => 'password'),
 
     'profile' => array(
       'type' => 'form',
       'layout' => "{title}\n{elements}\n{description}\n{buttons}\n",
       'elements' => array(
-        'name' => array('type' => 'text', 'placeholder' => 'Имя'),
 
-        'address' => array('type' => 'text', 'placeholder' => 'Адрес'),
+        'name' => array('type' => 'text'),
 
-        'phone' => array('type' => 'tel', 'placeholder' => 'Телефон'),
+        'address' => array('type' => 'text'),
 
-        'payment_notification_type' => array(
-          'label' => 'Я хочу получать уведомления<br> о зачислении денежных средств',
-          'layout' => '<div class="form-row"><div class="form-label">{label}</div>{input}{error}</div>',
-          'type' => 'radiolist',
-          'separator' => '',
-          'items' => UserProfile::getPaymentNotificationTypeLabels(),
-          'template' => '<div class="form-field"><div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div></div>',
-        ),
+        'phone' => array('type' => 'tel'),
 
-        'delivery_notification_type' => array(
-          'label' => 'Я хочу получать уведомления<br> об отгрузке товара',
-          'layout' => '<div class="form-row"><div class="form-label">{label}</div>{input}{error}</div>',
-          'type' => 'radiolist',
-          'separator' => '',
-          'items' => UserProfile::getDeliveryNotificationTypeLabels(),
-          'template' => '<div class="form-field"><div class="radio-item"><label class="radio js-radio">{input}{labelTitle}</label></div></div>',
+        'not_send_notification' => array(
+          'layout' => '<div class="form-row"><div class="form-label"></div><div class="form-field"><label class="checkbox js-checkbox">{input} {label}</label>{hint}{error}</div></div>',
+          'type' => 'checkbox',
         ),
       )
     ),

@@ -104,11 +104,8 @@ class ProductListFactory
      * @var ProductList $list
      * @var FActiveDataProvider $dataProvider
      */
-    //$list = Arr::get($event->params, 'list');
     $dataProvider = $event->sender;
-
-    $this->setSizes($dataProvider);
-    //$this->initRelatedProductData($dataProvider);
+    // Здесь подгуржем связанные данные
   }
 
   /**
@@ -126,30 +123,4 @@ class ProductListFactory
     return $productList;
   }
 
-  protected function setSizes(CActiveDataProvider $dataProvider)
-  {
-    $productSize = new ProductSize();
-
-    /**
-     * @var Product $product
-     */
-    foreach($dataProvider->getData() as $product)
-    {
-      $product->setProductSize($productSize);
-    }
-  }
-
-  protected function initRelatedProductData(CActiveDataProvider $dataProvider)
-  {
-    $relatedProductManager = new RelatedProductManager();
-
-    $products = [];
-    /**
-     * @var Product[] $products
-     */
-    foreach($dataProvider->getData() as $product)
-      $products[$product->id] = $product;
-
-    $relatedProductManager->setVolumesByProducts($products);
-  }
 }

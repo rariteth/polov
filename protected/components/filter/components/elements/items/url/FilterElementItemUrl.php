@@ -9,7 +9,6 @@ namespace argilla\filter\components\elements\items\url;
 
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
-use argilla\filter\components\elements\url\FilterElementUrl;
 use Arr;
 use CHtml;
 use FilterHttpRequest;
@@ -34,12 +33,6 @@ class FilterElementItemUrl extends FilterElementItem
     $paramList = $this->getParamList();
     unset($paramList[$this->parent->id]);
 
-
-    foreach ($this->parent->getAllChildrenDeep() as $elementId)
-    {
-        unset($paramList[$elementId]);
-    }
-
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
@@ -54,13 +47,13 @@ class FilterElementItemUrl extends FilterElementItem
     echo CHtml::link($text, $url, $labelOptions);
   }
 
-  protected function getUrlByParams($params, $alternativeRoute = null)
+  protected function getUrlByParams($params)
   {
     /**
      * @var FilterHttpRequest $request
      */
     $request = Yii::app()->request;
-    $url = $request->getFilterUrl($params, $alternativeRoute);
+    $url = $request->getFilterUrl($params);
 
     return $url;
   }
@@ -69,10 +62,4 @@ class FilterElementItemUrl extends FilterElementItem
   {
     return Arr::mergeAssoc($this->getFilter()->getState()->toArray(), [$this->parent->id => $this->id]);
   }
-  
-  public function getAlternativeUrl($alternativeRoute = null)
-  {
-    return  $this->getUrlByParams($this->getParamList(), $alternativeRoute)  ;
-  }
-  
 }

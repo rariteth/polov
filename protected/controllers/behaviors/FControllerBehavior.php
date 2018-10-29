@@ -27,32 +27,12 @@ class FControllerBehavior extends SBehavior
   /**
    * @var FForm
    */
-  private $contactsForm;
-
-  /**
-   * @var FForm
-   */
   private $fastOrderForm;
 
   /**
    * @var FForm
    */
-  private $favoritesOrderForm;
-
-  /**
-   * @var FForm
-   */
   private $requestForm;
-
-  /**
-   * @var FForm
-   */
-  private $promoCodeRequestForm;
-
-  /**
-   * @var FForm
-   */
-  private $buyCheaperRequestForm;
 
   /**
    * @var argilla\collection\FBasket
@@ -190,20 +170,6 @@ class FControllerBehavior extends SBehavior
   /**
    * @return FForm
    */
-  public function getContactsForm()
-  {
-    if( !isset($this->contactsForm) )
-    {
-      $this->contactsForm = new FForm('ContactsForm', new Contacts());
-      $this->contactsForm->action = Yii::app()->createUrl('contact/form');
-    }
-
-    return $this->contactsForm;
-  }
-
-  /**
-   * @return FForm
-   */
   public function getFastOrderForm()
   {
     if( !isset($this->fastOrderForm) )
@@ -219,21 +185,6 @@ class FControllerBehavior extends SBehavior
   /**
    * @return FForm
    */
-  public function getFavoritesOrderForm()
-  {
-    if( !isset($this->favoritesOrderForm) )
-    {
-      $this->favoritesOrderForm = new FForm('frontend.forms.order.FavoritesOrder', new Order('favoritesOrder'));
-      $this->favoritesOrderForm->action = Yii::app()->createUrl('basket/favoritesOrder');
-      $this->favoritesOrderForm->formName = 'FavoritesOrder';
-    }
-
-    return $this->favoritesOrderForm;
-  }
-
-  /**
-   * @return FForm
-   */
   public function getRequestForm()
   {
     if( !isset($this->requestForm) )
@@ -243,27 +194,5 @@ class FControllerBehavior extends SBehavior
     }
 
     return $this->requestForm;
-  }
-
-  public function getPromoCodeRequestForm()
-  {
-    if( !isset($this->promoCodeRequestForm) )
-    {
-      $this->promoCodeRequestForm = new FForm('frontend.forms.PromoCodeRequestForm', new PromoCodeRequest());
-      $this->promoCodeRequestForm->action = Yii::app()->createUrl('product/requestPromoCode');
-    }
-
-    return $this->promoCodeRequestForm;
-  }
-
-  public function getBuyCheaperRequestForm()
-  {
-    if( !isset($this->buyCheaperRequestForm) )
-    {
-      $this->buyCheaperRequestForm = new FForm('frontend.forms.BuyCheaperRequestForm', new BuyCheaperRequest());
-      $this->buyCheaperRequestForm->action = Yii::app()->createUrl('product/requestBuyCheaper');
-    }
-
-    return $this->buyCheaperRequestForm;
   }
 }

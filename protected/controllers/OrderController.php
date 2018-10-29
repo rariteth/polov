@@ -6,8 +6,6 @@
  * @license http://argilla.ru/LICENSE
  */
 
-use argilla\ext\sbrf\SBRFService;
-
 Yii::import('frontend.extensions.promoCode.PromoCodeWidget');
 
 class OrderController extends FController
@@ -101,76 +99,6 @@ class OrderController extends FController
       'orderId' => $orderId,
       'order' => $order,
       'username' => $order->getBuyer()->getName()
-    ));
-  }
-
-  public function actionPaymentProcess($id)
-  {
-    $orderRepository = new argilla\order\repository\OrderRepository();
-    $order = $orderRepository->getOrderById($id);
-
-    if (
-      !$order
-      || !($status = $order->getStatus())
-      || !(OrderStatus::STATUS_WAIT_PAYMENT == $status->getId())
-    ) {
-      throw new CHttpException(404, 'Страница не найдена');
-    }
-
-    $sbrfService = new SBRFService();
-    $paymentUrl = $sbrfService->getPaymentUrl($order);
-
-    if (!$paymentUrl)
-      throw new CHttpException(404, 'Страница не найдена');
-
-    Yii::app()->session->add('orderPaymentInProgressId', $order->getId());
-    $this->redirect($paymentUrl);
-  }
-
-  public function actionPaymentResult()
-  {
-    $orderId = Yii::app()->session->get('orderPaymentInProgressId');
-    if (!$orderId)
-      Yii::app()->request->redirect($this->createUrl('userProfile/historyOrders'));
-
-    $orderRepository = new argilla\order\repository\OrderRepository();
-    $order = $orderRepository->getOrderById($orderId);
-
-    if (!$order)
-      throw new CHttpException(404, 'Страница не найдена');
-
-    $sbrfService = new SBRFService();
-    $sbrfService->setResultMessage();
-
-    if (!$sbrfService->hasResult())
-      throw new CHttpException(404, 'Ошибка при обмене с банком.');
-
-    $paymentBlock = '';
-    if ($sbrfService->isActionSuccess())
-    {
-      $paymentBlock = 'СБРФ Успешная оплата';
-      /**
-       * TODO: проставить заказу статус "оплачен"
-       * TODO: простаить заказу экспортный статус
-       */
-      $order->getStatus()->setId(OrderStatus::STATUS_PAID);
-      $order->getStatus()->setStatusExport(argilla\order\domains\Status::EXPORT_STATUS_WAITING);
-
-      $orderRepository->updateOrder($order);
-    }
-
-    if ($sbrfService->isActionFail())
-    {
-      $paymentBlock = 'СБРФ Ошибка оплаты';
-    }
-
-    Yii::app()->session->remove('orderPaymentInProgressId');
-
-    $this->render('order_payment_result', array(
-      'orderId' => $orderId,
-      'order' => $order,
-      'username' => $order->getBuyer()->getName(),
-      'paymentBlock' => $paymentBlock,
     ));
   }
 

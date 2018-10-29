@@ -41,8 +41,7 @@ class ErrorController extends FController
     }
 
     if( YII_DEBUG )
-      $this->render('error404', $this->error);
-      // $this->render('errorDebug', $this->error);
+      $this->render('errorDebug', $this->error);
     else
     {
       $methodName = 'error'.$this->errorCode;
@@ -99,7 +98,6 @@ class ErrorController extends FController
       Yii::app()->request->redirect($returnUrl);
     }
 
-    /*
     if( $this->error['type'] == 'ErrorFilterException' )
     {
       if( Yii::app()->request instanceof FilterHttpRequest )
@@ -109,6 +107,5 @@ class ErrorController extends FController
       Yii::app()->session[\argilla\filter\components\storage\SessionStateStorage::COMMON_SESSION_KEY] = null;
       Yii::app()->request->redirect($returnUrl);
     }
-    */
   }
 }

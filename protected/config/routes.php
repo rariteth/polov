@@ -47,21 +47,12 @@ return array(
   //'userRestorePasswordByHash' => array('user/restorePasswordByHash', 'pattern' => 'user/restore/<hash:\w+>', 'shouldRemember' => false),
   //'userRestore' => array('user/restore', 'pattern' => 'user/restore', 'shouldRemember' => false),
   // 'userSocialLogin' => array('user/socialLogin', 'pattern' => 'user/socialLogin/<service:\w+>', 'shouldRemember' => false),
-  'userTokenRestore' => array('user/tokenRestore', 'pattern' => 'profile/getnewtoken'),
-  'userTokenLogin' => array('user/tokenLogin', 'pattern' => 'profile/<token:\w+>'),// должно быть последним, т.к. ловит все на этот паттерн
-
 
   // userProfile
   //'userProfile' => array('userProfile/profile', 'pattern' => 'user', 'shouldRemember' => false),
-  'userProfileData' => array('userProfile/data', 'pattern' => 'profile/data', 'shouldRemember' => false),
+  //'userProfileData' => array('userProfile/data', 'pattern' => 'user/data', 'shouldRemember' => false),
   //'userProfileChangePassword' => array('userProfile/changePassword', 'pattern' => 'user/change_password', 'shouldRemember' => false),
-  'userProfileHistoryOne' => array('userProfile/historyOne', 'pattern' => 'profile/orders/history/<id:\d+>', 'shouldRemember' => false),
-  'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'profile/orders/history', 'shouldRemember' => false),
-  'userProfileHistoryInvoicePdf' => array('userProfile/historyInvoicePdf', 'pattern' => 'profile/orders/invoice/<id:\d+>'),
-  'userProfileHistoryPayOnline' => array('userProfile/historyPayOnline', 'pattern' => 'profile/orders/payonline/<id:\d+>'),
-  'userProfileHistoryMoreMessages' => array('userProfile/historyMoreMessages', 'pattern' => 'profile/orders/more_messages/<id:\d+>'),
-  'userProfileHistoryReadMessage' => array('userProfile/historyReadMessage', 'pattern' => 'profile/orders/read_message/<id:\d+>'),
-  'userProfileHistorySendMessage' => array('userProfile/historySendMessage', 'pattern' => 'profile/orders/send_message/<id:\d+>'),
+  //'userProfileHistoryOrders' => array('userProfile/historyOrders', 'pattern' => 'user/orders/history', 'shouldRemember' => false),
   //'userProfileSocial' => array('userProfile/social', 'pattern' => 'user/social', 'shouldRemember' => false),
   //'userProfileBindSocial' => array('userProfile/bindSocial', 'pattern' => 'user/bind/<service:\w+>', 'shouldRemember' => false),
   //'userUnsubscribe' => array('userProfile/unsubscribe', 'pattern' => 'user/unsubscribe/<hash:(.*)>'),
@@ -76,12 +67,6 @@ return array(
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
   'orderSecondStep' => array('order/secondStep', 'pattern' => 'order_second_step'),
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),
-  'orderPaymentProcess' => array('order/paymentProcess', 'pattern' => 'order_payment_process/<id:\d+>'),
-  'orderPaymentResult' => array('order/paymentResult', 'pattern' => 'order_payment_result'),
-
-  //'promoCodeApply' => array('promoCode/apply', 'pattern' => 'apply_code'),
-  'promoCodeRequest' => array('product/requestPromoCode', 'pattern' => 'request_code'),
-  'buyCheaperRequest' => array('product/requestBuyCheaper', 'pattern' => 'request_buy_cheaper'),
 
   // basket
   'basket' => array('basket/ajax', 'pattern' => 'basket/ajax'),
@@ -112,15 +97,10 @@ return array(
   //'productCategory' => array('product/category', 'pattern' => 'brands/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productTag' => array('product/tag', 'pattern' => 'tag/<url:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1)),
   //'productSelection' => array('product/selection', 'pattern' => 'bikes/catalog/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productSale' => array('product/sale', 'pattern' => 'sale/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productNew' => array('product/new', 'pattern' => 'new/<page:\d+>', 'defaultParams' => array('page' => 1)),
-  'productHit' => array('product/hit', 'pattern' => 'hit/<page:\d+>', 'defaultParams' => array('page' => 1)),
 
   // db routing
-  'productCatalog' => array('product/catalog', 'pattern' => 'catalog'),
-  'productOne' => array('product/one', 'pattern' => '<category:\w+>/<collection:\w+>/<partition:[\w\-]+>/<url:[\w\-]+>', 'models' => array('url' => 'Product','partition' => 'ProductPartition', 'category' => 'ProductCategory', 'collection' => 'ProductCollection', ), 'class' => 'DBRule'),
+  'productOne' => array('product/one', 'pattern' => 'p-<url:[\w\-]+>', 'models' => array('url' => 'Product'), 'class' => 'DBRule'),
   'productPartition' => array('product/partition', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition')),
-  'productPartitionCountry' => array('product/partitionCountry', 'class' => 'DBRule', 'pattern' => '<partition:[\w\-]+>/<country:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('partition' => 'ProductPartition', 'country' => 'ProductCountry')),
   //'productSection' => array('product/section', 'class' => 'DBRule', 'pattern' => '<section:[\w\-]+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection')),
   //'productSectionCategory' => array('product/sectionCategory', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory')),
   //'productSectionCategoryYear' => array('product/sectionCategoryYear', 'class' => 'DBRule', 'pattern' => 'catalog/<section:\w+>/<category:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('section' => 'ProductSection', 'category' => 'ProductCategory', 'year' => 'ProductYear')),
@@ -128,7 +108,6 @@ return array(
   //'productTypeYear' => array('product/typeYear', 'class' => 'DBRule', 'pattern' => 'catalog/<type:\w+>/year/<year:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('type' => 'ProductType', 'year' => 'ProductYear')),
   //'productType' => array('product/type', 'class' => 'DBRule', 'pattern' => '<type:[\w\-]+>/<page:\d+>', 'models' => array('type' => 'ProductType'), 'defaultParams' => array('page' => 1)),
   //'productTypeCategory' => array('product/typeCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<type:\w+>/<page:\d+>', 'defaultParams' => array('page' => 1), 'models' => array('category' => 'ProductCategory', 'type' => 'ProductType')),
-  'productCollections' => array('product/collections', 'pattern' => 'collections/'),
   //'productCollection' => array('product/collection', 'class' => 'DBRule', 'pattern' => 'catalog/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection'), 'defaultParams' => array('page' => 1)),
   //'productCollectionCategory' => array('product/collectionCategory', 'class' => 'DBRule', 'pattern' => 'brands/<category:\w+>/<collection:\w+>/<page:\d+>', 'models' => array('collection' => 'ProductCollection', 'category' => 'ProductCategory'), 'defaultParams' => array('page' => 1)),
 

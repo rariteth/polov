@@ -17,7 +17,7 @@ class IndexController extends FController
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
 
     $popularCriteria = new CDbCriteria();
-    $popularCriteria->compare('t.main', 1);
+    $popularCriteria->compare('t.popular', 1);
     $popularCategories = ProductAssignment::model()->getModels('ProductCategory', $popularCriteria);
 
     $this->render('index', array(
@@ -29,17 +29,14 @@ class IndexController extends FController
 
   public function getShowCase()
   {
-    $criteria = new CDbCriteria(array('limit' => 12));
+    $criteria = new CDbCriteria(array('limit' => 10));
     $criteria->compare('t.main', 1);
     $criteria->compare('t.dump', ProductDump::AVAILABLE);
 
     $showcase = new Showcase($criteria);
-    //$showcase->createTabByCondition('Скидки', 't.action', 1);
-    $showcase->createTabByCriteria('Скидки', Product::getIsSaleCriteria(), ['route' => 'product/sale']);
-    //$showcase->createTabByCondition('Новинки', 't.novelty', 1, ['route' => 'product/new']);
-    $showcase->createTabByCriteria('Новинки', Product::getIsNewCriteria(), ['route' => 'product/new']);
-    //$showcase->createTabByCondition('Лидеры продаж', 't.spec', 1, ['route' => 'product/hit']);
-    $showcase->createTabByCriteria('Лидеры продаж', Product::getIsHitCriteria(), ['route' => 'product/hit']);
+    $showcase->createTabByCondition('Скидки', 't.action', 1);
+    $showcase->createTabByCondition('Новинки', 't.novelty', 1);
+    $showcase->createTabByCondition('Лидеры продаж', 't.spec', 1);
 
     return $showcase;
   }

@@ -219,16 +219,11 @@ class FForm extends CForm
     return parent::renderBegin();
   }
 
-  public function renderErrors()
-  {
-      return $this->getActiveFormWidget()->errorSummary($this->getModel());
-  }
-
   public function renderBody()
   {
     $output = array('{title}' => $this->renderTitle(),
       '{elements}' => $this->renderElements(),
-      '{errors}' => $this->renderErrors(),
+      '{errors}' => $this->getActiveFormWidget()->errorSummary($this->getModel()),
       '{description}' => $this->description,
       '{buttons}' => $this->renderButtons());
 
@@ -245,7 +240,7 @@ class FForm extends CForm
    */
   public function addedElement($name, $element, $forButtons)
   {
-    if( isset($element->type) && in_array($element->type, array('text', 'password', 'tel', 'textarea', 'email')) )
+    if( isset($element->type) && in_array($element->type, array('text', 'password', 'tel', 'textarea')) )
       if( empty($element->attributes['class']) )
         $element->attributes['class'] = 'inp';
   }

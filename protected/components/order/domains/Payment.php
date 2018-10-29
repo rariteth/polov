@@ -27,7 +27,6 @@ class Payment extends \argilla\order\entity\Payment
 
   public function isEPay()
   {
-    return true;
     return in_array($this->getTypeId(), [self::TYPE_CARD, self::TYPE_ECASH]);
   }
 

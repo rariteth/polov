@@ -76,34 +76,6 @@ class BasketOrderFactory
     return $order;
   }
 
-  public function createFavoritesOrder(\Order $orderModel = null, FBasket $basket)
-  {
-    $order = new Order();
-    $order->setType(Order::TYPE_FAVORITES);
-    $this->fixTypeForNotAvailable($order, $basket);
-
-    if( isset($orderModel) )
-      $this->setOrderData($order, $orderModel);
-
-    $this->setProducts($order, $basket);
-
-    // берем сумму со скидкой из корзины
-    $order->setSum($basket->getSumTotal());
-
-    if( !empty(Yii::app()->user->getId()) )
-    {
-      $order->getBuyer()->setId(Yii::app()->user->getId());
-    }
-    else
-    {
-      $userManager = new \UserManager();
-      $userId = $userManager->getUserIdForBuyer($order->getBuyer());
-      $order->getBuyer()->setId($userId);
-    }
-
-    return $order;
-  }
-
   public function createRequestProduct(\Order $orderModel = null, FBasket $basket)
   {
     $order = new Order();
@@ -260,15 +232,6 @@ class BasketOrderFactory
       if( $item->getOrderItemPrice() )
         $productItem->setPrice($item->getOrderItemPrice());
 
-      $product->items()->addItem($productItem);
-    }
-    elseif ($item instanceof ProductItem)
-    {
-      $product->items()->addItem($item);
-    }
-    else
-    {
-      $productItem = new ProductItem();
       $product->items()->addItem($productItem);
     }
   }

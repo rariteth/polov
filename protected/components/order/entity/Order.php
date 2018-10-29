@@ -28,8 +28,6 @@ use Arr;
  * @property IOrderDelivery $delivery
  * @property Payment $payment
  * @property Status $status
- * @property \User $manager
- * @property \User $secondManager
  *
  * @property string $number
  * @property string $statusForUser
@@ -84,12 +82,6 @@ class Order
 
   /** @var Status */
   protected $status;
-
-  /** @var  \User */
-  protected $manager;
-
-  /** @var  \User */
-  protected $secondManager;
 
   /** @var array $customFields - набор произвольныех полей по которым не требуется выборка */
   protected $customFields;
@@ -339,30 +331,6 @@ class Order
 
     return $this;
   }
-
-    public function setManager($manager)
-    {
-        $this->manager = $manager;
-
-        return $this;
-    }
-
-    public function getManager()
-    {
-        return $this->manager;
-    }
-
-    public function setSecondManager($manager)
-    {
-        $this->secondManager = $manager;
-
-        return $this;
-    }
-
-    public function getSecondManager()
-    {
-        return $this->secondManager;
-    }
 
   /**
    * Произвольное занчение

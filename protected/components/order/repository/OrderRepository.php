@@ -107,70 +107,6 @@ class OrderRepository implements IOrderRepository
     return $this->getOrder(['external_id' => $guid]);
   }
 
-    /**
-     * @param int|int[] $userId = null
-     * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
-     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
-     * @return \argilla\order\domains\Order[]
-     */
-  public function getOrdersOfUser($userId = null, $emptyExternalId = false, $criteria = null)
-  {
-      $user = Yii::app()->user;
-      if (null === $userId && !$user->isGuest)
-          $userId = Yii::app()->user->id;
-
-      if (empty($userId))
-          return [];
-
-      if (is_array($criteria))
-          $criteria = new \CDbCriteria($criteria);
-
-      if (!($criteria instanceof \CDbCriteria))
-        $criteria = new \CDbCriteria();
-
-      $criteria->compare('user_id', $userId);
-
-      if (!$emptyExternalId)
-      {
-          $criteria->addNotInCondition('external_id', [null]);
-          $criteria->addNotInCondition('external_id', ['']);
-      }
-
-      return $this->getOrderList($criteria);
-  }
-
-    /**
-     * @param int|int[] $userId = null
-     * @param bool $emptyExternalId = false - учитывать заказы, у которых пустой external_id
-     * @param \CDbCriteria|array $criteria - дополнительные настройки выборки, может быть массив для new CDbCriteria($criteria)
-     * @return int
-     */
-  public function getOrdersCountOfUser($userId = null, $emptyExternalId = false, $criteria = null)
-  {
-      $user = Yii::app()->user;
-      if (null === $userId && !$user->isGuest)
-          $userId = Yii::app()->user->id;
-
-      if (empty($userId))
-          return 0;
-
-      if (is_array($criteria))
-          $criteria = new \CDbCriteria($criteria);
-
-      if (!($criteria instanceof \CDbCriteria))
-          $criteria = new \CDbCriteria();
-
-      $criteria->compare('user_id', $userId);
-
-      if (!$emptyExternalId)
-      {
-          $criteria->addNotInCondition('external_id', [null]);
-          $criteria->addNotInCondition('external_id', ['']);
-      }
-
-      return $this->getOrdersCount($criteria);
-  }
-
   /**
    * @param Order $order
    *
@@ -370,20 +306,6 @@ class OrderRepository implements IOrderRepository
     $order->setManagerComment($orderData['order_comment']);
     $order->setComment($orderData['comment']);
     $order->setCustomFields(json_decode($orderData['custom_fields'], true));
-
-    $guid = $order->getCustomField('main_manager_guid');
-    if ($guid)
-    {
-        $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
-        $order->setManager($user);
-    }
-
-    $guid = $order->getCustomField('second_manager_guid');
-    if ($guid)
-    {
-        $user = \User::model()->findByAttributes(['external_id' => $guid, 'manager' => 1]);
-        $order->setSecondManager($user);
-    }
 
     $statuses = $this->daoOrder->getOrderStatuses([], false, 'id');
     $status = new Status();

@@ -63,12 +63,6 @@ class Product
   protected $articul;
 
   /** @var string */
-  protected $collection;
-
-  /** @var string */
-  protected $category;
-
-  /** @var string */
   protected $guid;
 
   /**
@@ -78,9 +72,6 @@ class Product
 
   /** @var integer */
   protected $partitionId;
-
-  /** @var integer */
-  protected $groupId;
 
   /**
    * @return mixed
@@ -309,28 +300,6 @@ class Product
   /**
    * @return string
    */
-  public function getCollection()
-  {
-    if( $item = $this->items()->getItemByType('collection') )
-      return $item->getValue();
-
-    return null;
-  }
-
-  /**
-   * @return string
-   */
-  public function getCategory()
-  {
-    if( $item = $this->items()->getItemByType('category') )
-      return $item->getValue();
-
-    return null;
-  }
-
-  /**
-   * @return string
-   */
   public function getGuid()
   {
     return $this->guid;
@@ -380,14 +349,6 @@ class Product
     return $this->partitionId;
   }
 
-  public function getGroupId()
-  {
-    if( $item = $this->items()->getItemByType('variants') )
-      return (int) $item->getValue();
-
-    return 0;
-  }
-
   public function getPriceWithoutDiscount()
   {
     return $this->price;
@@ -407,21 +368,4 @@ class Product
   {
     return $this->count * $this->priceWithDiscount;
   }
-
-  public function getDiscountPercent()
-  {
-    if( $this->discount > 0 && $this->priceWithoutDiscount > 0 )
-      return \PriceHelper::findPercent($this->discount, $this->priceWithoutDiscount, true, 0);
-
-    return 0;
-  }
-
-  public function getComment()
-  {
-    if( $item = $this->items()->getItemByName('Комментарий') )
-      return $item->getValue();
-
-    return null;
-  }
-
 }

@@ -112,11 +112,11 @@ class FCollectionTest extends CDbTestCase
     $collection = new FCollection('basket', array('options'), false);
 
     $collection->add(array(
-      'id' => 501,
-      'amount' => 2,
-      'type' => 'product',
-      'items' => array(
-        'size' => '10',
+        'id' => 501,
+        'amount' => 2,
+        'type' => 'product',
+        'items' => array(
+          'size' => '10',
         )
       )
     );
@@ -126,7 +126,7 @@ class FCollectionTest extends CDbTestCase
         'amount' => 1,
         'type' => 'product',
         'items' => array(
-          'Resize' => '20',
+          'size' => '20',
         )
       )
     );
@@ -173,7 +173,7 @@ class FCollectionTest extends CDbTestCase
       'id' => 501,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -192,7 +192,7 @@ class FCollectionTest extends CDbTestCase
     ));
 
     $this->assertEquals($collection[5]->primaryKey, 501);
-    $this->assertEquals($collection[5]->collectionItems['Resize'], 10);
+    $this->assertEquals($collection[5]->collectionItems['size'], 10);
     $this->assertEquals($collection[5]->collectionItems['options'][1]->primaryKey, 503);
 
     $collection = new FCollection('basket', array(), false);
@@ -233,7 +233,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -285,7 +285,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -319,7 +319,7 @@ class FCollectionTest extends CDbTestCase
       'type' => 'product',
       'amount' => 2,
       'items' => array(
-        'Resize' => '14',
+        'size' => '14',
         'options' => array(
           array(
             'id' => 501,
@@ -366,7 +366,7 @@ class FCollectionTest extends CDbTestCase
       'type' => 'product',
       'amount' => 2,
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -389,7 +389,7 @@ class FCollectionTest extends CDbTestCase
       'type' => 'product',
       'amount' => 2,
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -494,7 +494,7 @@ class FCollectionTest extends CDbTestCase
         'type' => 'product',
         'amount' => 2,
         'items' => array(
-          'Resize' => '10',
+          'size' => '10',
           'color' => array(
             'id' => 504,
             'type' => 'product',
@@ -521,7 +521,7 @@ class FCollectionTest extends CDbTestCase
 
     $this->assertEquals($productCollection->count(), 2);
 
-    $this->assertEquals($productCollection[7]->collectionItems['Resize'], '10');
+    $this->assertEquals($productCollection[7]->collectionItems['size'], '10');
     $this->assertEquals($productCollection[7]->collectionItems['color']->primaryKey, 504);
 
     $_SESSION['basket'] = json_encode(array(
@@ -565,34 +565,34 @@ class FCollectionTest extends CDbTestCase
 
   public function testChangeAmount()
   {
-    $collection = new FCollection('basket', array('Resize'));
+    $collection = new FCollection('basket', array('size'));
 
     $collection->add(array(
       'id' => 501,
       'amount' => 2,
       'type' => 'product',
-      'items' => array('Resize' => 3)
+      'items' => array('size' => 3)
     ));
 
     $collection->add(array(
       'id' => 501,
       'amount' => 1,
       'type' => 'product',
-      'items' => array('color' => 'red', 'Resize' => 3)
+      'items' => array('color' => 'red', 'size' => 3)
     ));
 
     $collection->add(array(
       'id' => 502,
       'amount' => 1,
       'type' => 'product',
-      'items' => array('color' => 'red', 'Resize' => 3)
+      'items' => array('color' => 'red', 'size' => 3)
     ));
 
     $collection->add(array(
       'id' => 502,
       'amount' => 1,
       'type' => 'product',
-      'items' => array('Resize' => 10)
+      'items' => array('size' => 10)
     ));
 
     $collection->add(array(
@@ -600,7 +600,7 @@ class FCollectionTest extends CDbTestCase
       'amount' => 2,
       'type' => 'product',
       'items' => array(
-        'Resize' => '10',
+        'size' => '10',
         'options' => array(
           array(
             'id' => 503,
@@ -631,24 +631,24 @@ class FCollectionTest extends CDbTestCase
 
   public function testChangeItems()
   {
-    $collection = new FCollection('basket', array('Resize'));
+    $collection = new FCollection('basket', array('size'));
 
     $collection->add(array(
       'id' => 501,
       'amount' => 2,
       'type' => 'product',
-      'items' => array('Resize' => 3)
+      'items' => array('size' => 3)
     ));
 
-    $this->assertEquals($collection[1]->collectionItems['Resize'], 3);
+    $this->assertEquals($collection[1]->collectionItems['size'], 3);
 
-    $collection->changeItems(1, array('Resize' => 10, 'width' => 50));
+    $collection->changeItems(1, array('size' => 10, 'width' => 50));
 
-    $this->assertEquals($collection[2]->collectionItems['Resize'], 10);
+    $this->assertEquals($collection[2]->collectionItems['size'], 10);
     $this->assertEquals($collection[2]->collectionItems['width'], 50);
 
     $collection->changeItems(2, array(
-      'Resize' => 40,
+      'size' => 40,
       'options' => array(
         array(
           'id' => 502,
@@ -658,7 +658,7 @@ class FCollectionTest extends CDbTestCase
       )
     ));
 
-    $this->assertEquals($collection[3]->collectionItems['Resize'], 40);
+    $this->assertEquals($collection[3]->collectionItems['size'], 40);
     $this->assertEquals($collection[3]->collectionItems['options'][1]->primaryKey, 502);
 
     $collection = new FCollection('basket', array('options'), false);
@@ -749,9 +749,9 @@ class FCollectionTest extends CDbTestCase
       'items' => array(
         'options' => array(
           array(
-          'id' => 3,
-          'type' => 'product',
-        )),
+            'id' => 3,
+            'type' => 'product',
+          )),
       )
     ));
 

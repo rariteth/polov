@@ -27,10 +27,6 @@
           <a class="dropdown--caption">Цена</a>
           <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
         </li>
-        <li class="has-dropdown mobile-menu--colors">
-          <a class="dropdown--caption">Цвет</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogColorMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-        </li>
         <li class="has-dropdown">
           <a class="dropdown--caption">Популярные рисунки</a>
           <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>

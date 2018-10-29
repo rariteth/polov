@@ -17,7 +17,6 @@
 
   <div class="popup--flex-group">
     <div class="popup--group">
-      <?php echo $this->promoCodeRequestForm?>
       <?php /*
       <form class="form one-column-form promocode-form" action="/" method="post">
         <div class="form-row">

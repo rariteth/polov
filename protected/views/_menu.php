@@ -22,10 +22,6 @@
             <span class="dropdown--caption">Цена</span>
             <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu()) ?>
           </li>
-          <li class="dropdown--column dropdown--column_colors">
-            <span class="dropdown--caption">Цвет</span>
-            <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogColorMenu()) ?>
-          </li>
           <li class="dropdown--column">
             <span class="dropdown--caption">
               Популярные рисунки

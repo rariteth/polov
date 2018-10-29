@@ -28,8 +28,6 @@
   </div>
 </section>
 
-<?php $this->renderPartial('/_features')?>
-
 <section class="popular-categories">
 
 
@@ -101,4 +99,3 @@
 </section>
 <?php } ?>
 
-<?php $this->renderPartial('/_designers')?>

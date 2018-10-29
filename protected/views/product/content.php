@@ -58,5 +58,4 @@
     </main>
   </div>
 
-  <?php $this->renderPartial('/_designers')?>
 </div>

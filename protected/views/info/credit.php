@@ -72,6 +72,4 @@
     </div>
   </section>
 
-  <?php $this->renderPartial('/_features') ?>
-
 </section>

@@ -38,6 +38,6 @@ class ElasticSearchCommand extends LoggingCommand
 
     $indexer->reindexSearch();
 
-    $this->logger->log($this->logger->finishTimer('indexSimilar'), 'Индексаци поиска завершена');
+    $this->logger->log($this->logger->finishTimer('indexSearch'), 'Индексаци поиска завершена');
   }
 }

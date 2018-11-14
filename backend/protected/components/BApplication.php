@@ -100,8 +100,10 @@ class BApplication extends CWebApplication
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/bootstrap.min.js', SClientScript::POS_HEAD);
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/adminlte.min.js', SClientScript::POS_HEAD);
 
-    $moduleManager = new ModuleManager();
+    $moduleManager = new argilla\core\module\ModuleManager();
     $this->setModules($moduleManager->findModulesByPath(Yii::getPathOfAlias('backend')));
+    $this->setModules($moduleManager->findModulesByConfig(require Yii::getPathOfAlias('backend.config.backend').'.php'));
+    $this->setModules($moduleManager->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php'));
     $moduleManager->initializationMenu();
 
     parent::init();

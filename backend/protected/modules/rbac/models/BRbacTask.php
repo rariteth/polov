@@ -8,6 +8,8 @@
  *
  * @method static BRbacTask model(string $class = __CLASS__)
  */
+Yii::import('backend.modules.rbac.components.AccessHelper');
+
 class BRbacTask extends BAuthItem
 {
   private static $tasks;

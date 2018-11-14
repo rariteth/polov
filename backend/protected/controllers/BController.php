@@ -45,17 +45,24 @@ abstract class BController extends CController
     );
   }
 
+  /**
+   * @return bool|string
+   * @throws ReflectionException
+   */
   public function getViewPath()
   {
-    if( ($module = $this->getModule()) === null )
+    if( !($module = $this->getModule()) )
       $module = Yii::app();
+
+    if( !($viewPath = $this->getControllerViewPath()) )
+      $viewPath = $module->getViewPath();
 
     $mappedId = array_search(get_class($this), $module->controllerMap);
     $id = $mappedId ? $mappedId : $this->getId();
 
-    $submoduleViewPath = $module->getViewPath().DIRECTORY_SEPARATOR.$id;
+    $submoduleViewPath = $viewPath.DIRECTORY_SEPARATOR.$id;
 
-    return file_exists($submoduleViewPath) ? $submoduleViewPath : $module->getViewPath();
+    return file_exists($submoduleViewPath) ? $submoduleViewPath : $viewPath;
   }
 
   public function filters()
@@ -76,7 +83,7 @@ abstract class BController extends CController
   {
     $this->checkAccess($action);
 
-    if( in_array($action->id, array('index')) && Yii::app()->request->getQuery('popup', 'false') === 'false')
+    if( in_array($action->id, array('index')) && Yii::app()->request->getQuery('popup', 'false') === 'false' )
     {
       $url = Yii::app()->request->url;
       Yii::app()->user->setState($this->uniqueId, $url);
@@ -194,7 +201,7 @@ abstract class BController extends CController
   public function actionCreate()
   {
     $model = new $this->modelClass;
-    $model->attributes = Yii::app()->request->getQuery(get_class($model));
+    $model->attributes = Yii::app()->request->getQuery(CHtml::modelName(get_class($model)));
     $this->actionSave($model);
   }
 
@@ -244,6 +251,20 @@ abstract class BController extends CController
     }
   }
 
+  /**
+   * @return bool|string
+   * @throws ReflectionException
+   */
+  protected function getControllerViewPath()
+  {
+    // Пытаемся опрелить путь к views относительно котроллера
+    $class = new ReflectionClass(get_class($this));
+    $classDir = dirname($class->getFileName());
+    $viewPath = realpath($classDir.DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.'views');
+
+    return $viewPath;
+  }
+
   protected function doRedirectAfterTimeout()
   {
     $redirectUrl = strtr(Yii::app()->request->getRequestUri(), ['reloadAfterTimeout='.Yii::app()->request->getQuery('reloadAfterTimeout') => '']);
@@ -270,7 +291,7 @@ abstract class BController extends CController
   protected function saveModel($model)
   {
     $this->performAjaxValidation($model);
-    $attributes = Yii::app()->request->getPost(get_class($model));
+    $attributes = Yii::app()->request->getPost(CHtml::modelName(get_class($model)));
 
     if( isset($attributes) )
     {
@@ -302,9 +323,8 @@ abstract class BController extends CController
     {
       Yii::app()->db->beginTransaction();
 
-      $modelNames = array_map(function ($data)
-      {
-        return get_class($data);
+      $modelNames = array_map(function ($data) {
+        return CHtml::modelName(get_class($data));
       }, $models);
       $unsavedKeys = array_diff(array_keys($_POST), $modelNames);
       $primaryModel = $models[0];
@@ -351,7 +371,7 @@ abstract class BController extends CController
 
     foreach($models as $model)
     {
-      $post = Yii::app()->request->getPost(get_class($model));
+      $post = Yii::app()->request->getPost(CHtml::modelName(get_class($model)));
       $model->setAttributes($post);
       $valid = $model->validate() && $valid && !empty($post) && $this->validateRelatedModels($model);
     }
@@ -370,7 +390,7 @@ abstract class BController extends CController
 
     foreach($this->getModelsAllowedForSave() as $relationName => $modelName)
     {
-      if( !($postData = Yii::app()->request->getPost($modelName, null)) )
+      if( !($postData = Yii::app()->request->getPost(CHtml::modelName($modelName), null)) )
         continue;
 
       $models = $model->prepareModels($relationName, $postData);
@@ -481,7 +501,7 @@ abstract class BController extends CController
         foreach($relations as $relationName => $relationData)
         {
           $relationModelName = Arr::get($relationData, 1);
-          if( $relationModelName == $key)
+          if( $relationModelName == $key )
           {
             $notBreakTransaction = $primaryModel->saveRelatedModels($relationName, $data);
           }

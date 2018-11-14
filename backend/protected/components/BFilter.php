@@ -14,7 +14,7 @@ class BFilter
   public function createFilterModel($modelName, $attributes = null)
   {
     if( is_null($attributes) )
-      $attributes = Yii::app()->request->getQuery($modelName, []);
+      $attributes = Yii::app()->request->getQuery(CHtml::modelName($modelName), []);
 
     return $this->createModel($modelName, $attributes);
   }

@@ -30,6 +30,7 @@ class AccessHelper
    * @param BController $controller
    *
    * @return bool
+   * @throws CHttpException
    */
   public static function checkAccessByClasses(BModule $module = null, BController $controller)
   {
@@ -51,6 +52,8 @@ class AccessHelper
    * @param string $controllerClass
    *
    * @return bool
+   * @throws CHttpException
+   * @throws ReflectionException
    */
   public static function checkAccessByNameClasses($moduleClass, $controllerClass)
   {
@@ -178,9 +181,9 @@ class AccessHelper
     $task = array();
 
     if( isset($moduleClass) )
-      $task['moduleId'] = Utils::lcfirst(str_replace('Module', '', $moduleClass));
+      $task['moduleId'] = Utils::lcfirst(str_replace('Module', '', self::getBaseName($moduleClass)));
 
-    $task['controllerId'] = Utils::lcfirst(str_replace('Controller', '', BApplication::cutClassPrefix($controllerClass)));
+    $task['controllerId'] = Utils::lcfirst(str_replace('Controller', '', BApplication::cutClassPrefix(self::getBaseName($controllerClass))));
 
     return implode(':', $task);
   }
@@ -215,5 +218,10 @@ class AccessHelper
 
     if( !$task->save() )
       throw new CHttpException(500, 'Не удалось создать задачу '.$taskName);
+  }
+
+  private static function getBaseName($class)
+  {
+    return basename(str_replace('\\', '/', $class));
   }
 }

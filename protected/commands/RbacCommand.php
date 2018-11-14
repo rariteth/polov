@@ -7,11 +7,14 @@
  * @package frontend.commands
  */
 
+use \argilla\core\module\ModuleManager;
+
 Yii::import('backend.components.*');
 Yii::import('backend.components.interfaces.*');
 Yii::import('backend.components.auth.*');
 Yii::import('backend.components.db.*');
 Yii::import('backend.controllers.*');
+Yii::import('share.helpers.Arr');
 
 class RbacCommand extends CConsoleCommand
 {
@@ -21,28 +24,24 @@ class RbacCommand extends CConsoleCommand
 
   /**
    * username администратора
-   *
    * @var string
    */
   protected $username;
 
   /**
    * Пароль для администратора
-   *
    * @var string
    */
   protected $password;
 
   /**
    * Массив названий модулей
-   *
    * @var array
    */
   protected $modules = array();
 
   /**
    * Массив массивов, содержащих, название и имена задач
-   *
    * @var array
    */
   protected $names = array();
@@ -54,7 +53,6 @@ class RbacCommand extends CConsoleCommand
 
   /**
    * Администратор
-   *
    * @var User
    */
   protected $user;
@@ -66,11 +64,19 @@ class RbacCommand extends CConsoleCommand
 
   /**
    * Системное имя для роли администратора
-   *
    * @var string
    */
   protected $roleSystemName = 'admin';
 
+  /**
+   * @var ModuleManager
+   */
+  protected $moduleManager;
+
+  public function init()
+  {
+    $this->moduleManager = new ModuleManager();
+  }
 
   /**
    * @param string $username
@@ -82,10 +88,12 @@ class RbacCommand extends CConsoleCommand
     $this->password = $password;
 
     echo "-------------------------------------------------------------".PHP_EOL;
-    $this->findModules(Yii::getPathOfAlias('backend'));
+    $modules = $this->moduleManager->findModulesByPath(Yii::getPathOfAlias('backend'), true);
+    $modules = array_merge($modules, $this->moduleManager->findModulesByConfig(require Yii::getPathOfAlias('backend.config.backend').'.php', ['gii']));
+    $modules = array_merge($modules, $this->moduleManager->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php'));
+    $this->loadModules($modules);
     echo "-------------------------------------------------------------".PHP_EOL;
     $this->getNames();
-
     $this->createUser();
     echo "-------------------------------------------------------------".PHP_EOL;
     $this->createRecords();
@@ -111,7 +119,7 @@ class RbacCommand extends CConsoleCommand
 
       echo "Выполнено".PHP_EOL;
     }
-    catch( Exception $e )
+    catch(Exception $e)
     {
       echo $e->getMessage().PHP_EOL;
     }
@@ -123,31 +131,40 @@ class RbacCommand extends CConsoleCommand
     $this->actionBuild($username, $password);
   }
 
-  protected function findModules($basePath)
+  protected function loadModules($modules)
   {
-    $modulesPath = $basePath.DIRECTORY_SEPARATOR.'modules';
-
-    foreach(glob($modulesPath.DIRECTORY_SEPARATOR.'*', GLOB_ONLYDIR) as $moduleDirectory)
+    foreach($modules as $module)
     {
-      if( preg_match("/\w+/", basename($moduleDirectory)) )
-      {
-        $this->loadModule($moduleDirectory);
-        $this->findModules($moduleDirectory);
-      }
+      $this->loadModule($module);
+      if( !empty($module['modules']) )
+        $this->loadModules($module['modules']);
     }
   }
 
-  protected function loadModule($moduleDirectory)
+  protected function loadModule($module)
   {
-    $moduleName = basename($moduleDirectory);
+    if( $modulePath = Arr::get($module, 'modulePath') )
+    {
+      $moduleName = basename($modulePath);
+      Yii::setPathOfAlias($moduleName, $modulePath);
+      $moduleClass = ucfirst($moduleName).'Module';
+      Yii::import($moduleName.'.'.$moduleClass);
 
-    Yii::setPathOfAlias($moduleName, $moduleDirectory);
-    $moduleClass = ucfirst($moduleName).'Module';
-    Yii::import($moduleName.'.'.$moduleClass);
+      if( class_exists($moduleClass) === false )
+      {
+        echo "Модуль не найден: $moduleName\n";
+        return;
+      }
+
+    }
+    else if( $moduleClass = Arr::get($module, 'class') )
+    {
+      $moduleName = lcfirst(str_replace('Module', '', basename(str_replace('\\', '/', $moduleClass))));
+    }
 
     if( class_exists($moduleClass) !== false )
     {
-      if( preg_match_all('/modules\/(\w+)/', $moduleDirectory, $matches) )
+      if( preg_match_all('/modules\/(\w+)/', $modulePath, $matches) )
         $moduleLabel = implode(':', $matches[1]);
       else
         $moduleLabel = $moduleName;
@@ -174,9 +191,9 @@ class RbacCommand extends CConsoleCommand
    */
   protected function getNames()
   {
-    foreach( $this->modules as $moduleName => $module )
+    foreach($this->modules as $moduleName => $module)
     {
-      foreach( $module->controllerMap as $id => $controller )
+      foreach($module->controllerMap as $id => $controller)
       {
         $class = new ReflectionClass($controller);
         $properties = $class->getDefaultProperties();
@@ -205,13 +222,13 @@ class RbacCommand extends CConsoleCommand
 
     $this->assignRoot();
 
-    foreach( $this->names as $name )
+    foreach($this->names as $name)
     {
-      if( in_array($name['name'], $this->excludeTasks)  )
+      if( in_array($name['name'], $this->excludeTasks) )
         continue;
 
       $task = new BRbacTask();
-      $task->name  = $name['name'];
+      $task->name = $name['name'];
       $task->title = $name['title'];
       $task->type = CAuthItem::TYPE_TASK;
 
@@ -227,7 +244,7 @@ class RbacCommand extends CConsoleCommand
         $this->getAuthManager()->addItemChild($this->root->name, $task->name);
         echo "$task->title ($task->name) успешно создано".PHP_EOL;
       }
-      catch( Exception $e )
+      catch(Exception $e)
       {
         echo "$task->name уже создано".PHP_EOL;
       }
@@ -283,7 +300,6 @@ class RbacCommand extends CConsoleCommand
 
   /**
    * Создание прав для администратора
-   *
    * @return void
    */
   protected function assignRoot()
@@ -302,7 +318,7 @@ class RbacCommand extends CConsoleCommand
       $this->root = new BRbacRole();
       $this->root->name = $this->roleSystemName;
       $this->root->title = $title;
-      $this->root->type  = CAuthItem::TYPE_ROLE;
+      $this->root->type = CAuthItem::TYPE_ROLE;
       $this->root->save();
     }
     else
@@ -313,7 +329,7 @@ class RbacCommand extends CConsoleCommand
       if( !$this->getAuthManager()->isAssigned($this->root->name, $this->user->id) )
         $this->getAuthManager()->assign($this->root->name, $this->user->id);
     }
-    catch( Exception $e )
+    catch(Exception $e)
     {
     }
   }

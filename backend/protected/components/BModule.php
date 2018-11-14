@@ -10,11 +10,13 @@
  */
 class BModule extends CWebModule
 {
+  public $showInMenu = true;
+
   public $group = 'content';
 
   public $name = '[Не задано]';
 
-  public $position = 0;
+  public $position;
 
   public $enabled = true;
 
@@ -163,12 +165,12 @@ class BModule extends CWebModule
     {
       foreach( CFileHelper::findFiles($this->getControllerPath(), array('fileTypes' => array('php'))) as $controllerFilePath )
       {
-        $controllerFilePathParts = explode(DIRECTORY_SEPARATOR, $controllerFilePath);
-        $controllerName = str_replace('.php', '', end($controllerFilePathParts));
+        $controllerName = str_replace('.php', '', basename($controllerFilePath));
         $controllerAlias = $this->getControllerAlias($controllerName);
+        $controllerClass = !empty($this->controllerNamespace) ? $this->controllerNamespace.'\\'.$controllerName : $controllerName;
 
         if( empty($this->controllerMap[$controllerAlias]) )
-          $this->controllerMap[$controllerAlias] = $controllerName;
+          $this->controllerMap[$controllerAlias] = $controllerClass;
       }
     }
     else

@@ -131,12 +131,19 @@ class BMenu extends CComponent
       if( empty($moduleConfig['autoloaded']) || $moduleConfig['autoloaded'] == false )
         continue;
 
-      Yii::import($moduleConfig['class']);
-      $moduleClassName = ucfirst($moduleId).'Module';
-
-      if( !class_exists($moduleClassName) )
+      if( $this->isNameSpaceUsed($moduleConfig['class']) )
       {
-        throw new ClassNotFoundException($moduleClassName, $moduleConfig['class']);
+        $moduleClassName = $moduleConfig['class'];
+      }
+      else
+      {
+        Yii::import($moduleConfig['class']);
+        $moduleClassName = ucfirst($moduleId).'Module';
+
+        if( !class_exists($moduleClassName) )
+        {
+          throw new ClassNotFoundException($moduleClassName, $moduleConfig['class']);
+        }
       }
 
       $modules[$moduleId] = new $moduleClassName($moduleId, $parent);
@@ -166,10 +173,11 @@ class BMenu extends CComponent
       if( !$this->allowedModule($module) )
         continue;
 
-      //if( $this->isModuleActive($module) )
-      //{
+
+      if( !$module->showInMenu )
+        continue;
+
       $this->createSubmodulesMenu($module);
-      //}
 
       if( $this->needCreateModulesMenu($module) )
       {
@@ -258,10 +266,10 @@ class BMenu extends CComponent
       {
         $this->tree[$module->group] = $item;
       }
-/*      else
+      else
       {
-        $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
-      }*/
+         $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
+      }
     }
 
     return true;
@@ -299,7 +307,9 @@ class BMenu extends CComponent
     else
     {
       if( !isset($this->tree[$module->group]['items'][$module->getName()]['id']) )
+      {
         $this->tree[$module->group]['items'][$module->getName()] = array_merge($item, $this->tree[$module->group]['items'][$module->getName()]);
+      }
 
       $this->tree[$module->group]['items'][$module->getName()] = array_merge($this->tree[$module->group]['items'][$module->getName()], $item);
     }
@@ -342,7 +352,7 @@ class BMenu extends CComponent
             {
               $this->tree[$module->group]['items'][$key] = $menuItem;
             }
-            else if (!isset($this->tree[$module->group]['items'][$key]['id']))
+            else if( !isset($this->tree[$module->group]['items'][$key]['id']) )
             {
               $this->tree[$module->group]['items'][$key] = array_merge($this->modules[$module->group][$key], $this->tree[$module->group]['items'][$key]);
             }
@@ -412,10 +422,17 @@ class BMenu extends CComponent
    */
   private function getAllowedControllerClass(BModule $module)
   {
-    $defaultController = $module->defaultController.'Controller';
+    if( $this->isNameSpaceUsed($module->defaultController) )
+    {
+      $defaultController = $module->defaultController;
+    }
+    else
+    {
+      $defaultController = $module->defaultController.'Controller';
 
-    if( !class_exists($defaultController) )
-      throw new CHttpException(500, 'Не удалось найти defaultController '.$defaultController);
+      if( !class_exists($defaultController) )
+        throw new CHttpException(500, 'Не удалось найти defaultController '.$defaultController);
+    }
 
     // Проверяем видимость в меню для основного раздела
     $reflectionClass = new ReflectionClass($defaultController);
@@ -490,4 +507,10 @@ class BMenu extends CComponent
   {
     return $module instanceof BModule && !empty($module->group) && $module->enabled;
   }
+
+  private function isNameSpaceUsed($className)
+  {
+    return strpos($className, "\\") !== false;
+  }
+
 }

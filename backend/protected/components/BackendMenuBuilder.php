@@ -38,7 +38,21 @@ class BackendMenuBuilder
   {
     $menu = $this->menu->getModules(false);
     if( isset($menu[Yii::app()->controller->getId()]) )
+    {
       $menu[Yii::app()->controller->getId()]['active'] = true;
+    }
+    else
+    {
+      $tree = $this->menu->tree;
+      foreach($tree[$this->menu->currentGroup]['items'] as $moduleId => $item)
+      {
+        if( isset($item['active']) && $item['active'] )
+        {
+          $menu[$moduleId]['active'] = true;
+          break;
+        }
+      }
+    }
 
     return $menu;
 
@@ -95,11 +109,11 @@ class BackendMenuBuilder
     {
       $this->menu->init();
       $this->built = true;
-      $this->activeCustomThirdLevel();
+      $this->activeMenu();
     }
   }
 
-  private function activeCustomThirdLevel()
+  private function activeMenu()
   {
     foreach($this->menu->tree as $firstIndex => $firstLevel)
     {
@@ -113,15 +127,20 @@ class BackendMenuBuilder
 
         foreach($secondLevel['items'] as $thirdIndex => $thirdLevel)
         {
-          if( isset($item['id']) )
+/*          if( isset($thirdLevel['id']) )
           {
             if( $thirdLevel['id'] == Yii::app()->controller->id )
+            {
               $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
+            }
           }
-          else
+          else*/
           {
             if( trim($thirdLevel['url'], '/') == trim(Yii::app()->request->getRequestUri(), '/') )
+            {
               $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
+              $this->menu->tree[$firstIndex]['items'][$secondIndex]['active'] = true;
+            }
           }
         }
       }

@@ -91,7 +91,7 @@ class BUserIdentity extends CUserIdentity
    * @return string
    * @throws CException
    */
-  private static function getSalt()
+  protected static function getSalt()
   {
     if( empty(self::$_salt) )
     {
@@ -102,7 +102,7 @@ class BUserIdentity extends CUserIdentity
           break;
 
         case 'console':
-          $config = require_once Yii::getPathOfAlias('backend.config').'/backend.php';
+          $config = require Yii::getPathOfAlias('backend.config').'/backend.php';
           self::$_salt = $config['params']['salt'];
           break;
 

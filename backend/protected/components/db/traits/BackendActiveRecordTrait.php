@@ -19,7 +19,7 @@ trait BackendActiveRecordTrait
    */
   public function tableName()
   {
-    return '{{'.Utils::toSnakeCase(BApplication::cutClassPrefix(get_class($this))).'}}';
+    return '{{'.Utils::toSnakeCase(BApplication::cutClassPrefix(Utils::getBaseName(get_class($this)))).'}}';
   }
 
   public function getFormId()

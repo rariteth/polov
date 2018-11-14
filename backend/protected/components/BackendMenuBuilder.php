@@ -136,7 +136,9 @@ class BackendMenuBuilder
           }
           else*/
           {
-            if( trim($thirdLevel['url'], '/') == trim(Yii::app()->request->getRequestUri(), '/') )
+            $thirdLevelUrl = trim($thirdLevel['url'], '/');
+
+            if( strpos(trim(Yii::app()->request->getRequestUri(), '/'), $thirdLevelUrl) === 0 )
             {
               $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
               $this->menu->tree[$firstIndex]['items'][$secondIndex]['active'] = true;

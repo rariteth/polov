@@ -1,8 +1,10 @@
 <?php
 /**
-* @var BSimilarController $this
-* @var BSimilarItem $model
+* @var \argilla\elasticSearch\similar\controllers\BSimilarController $this
+* @var \argilla\elasticSearch\similar\models\BSimilarItem $model
 */
+use argilla\elasticSearch\similar\models\BSimilarItem;
+Yii::import('backend.modules.product.components.FilterData');
 ?>
 
 <?php Yii::app()->breadcrumbs->show(); ?>
@@ -36,7 +38,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     <?php echo $this->widget('RelatedItemsWidget', [
       'model' => $model,
       'relation' => 'value',
-      'className' => 'FilterData',
+      'className' => FilterData::class,
       'attributes' => [
         'value' => ['class' => 'span3'],
       ]

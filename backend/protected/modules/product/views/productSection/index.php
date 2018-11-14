@@ -18,10 +18,10 @@ $this->widget('BGridView', array(
     array('name' => 'name'),
     ['class' => 'BParentSelector'],
     [
-      'name' => 'BSimilar',
+      'name' => \argilla\elasticSearch\similar\models\BSimilar::class,
       'header' => 'Похожие',
       'class' => 'BPopupColumn',
-      'iframeAction' => '//product/elastic/similar/index',
+      'iframeAction' => '//elasticSearch/similar/index',
     ],
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),

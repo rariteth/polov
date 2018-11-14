@@ -1,8 +1,9 @@
 <?php
 /**
-* @var BSimilarController $this
-* @var BSimilar $model
+* @var argilla\elasticSearch\similar\controllers\BSimilarController $this
+* @var argilla\elasticSearch\similar\models\BSimilar $model
 */
+use argilla\elasticSearch\similar\models\BSimilarItem;
 ?>
 
 <?php Yii::app()->breadcrumbs->show(); ?>
@@ -28,12 +29,12 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'for_operator_only'); ?>
 
-  <?php $form->widget('SimilarItemWidget', [
-    'modelName' => 'BSimilarItem',
+  <?php $form->widget(\argilla\elasticSearch\similar\SimilarItemWidget::class, [
+    'modelName' => BSimilarItem::class,
     'modelAttribute' => 'parent',
     'modelId' => $model->id,
-    'urlRoute' => 'BSimilarItem',
-    'urlCreate' => $this->createUrl('//product/elastic/similarItem/create', ['BSimilarItem' => Yii::app()->request->getQuery('BSimilarItem', ['parent' => $model->id]), 'popup' => true]),
+    'urlRoute' => BSimilarItem::class,
+    'urlCreate' => $this->createUrl('//elasticSearch/similarItem/create', [CHtml::modelName(BSimilarItem::class) => Yii::app()->request->getQuery(CHtml::modelName(BSimilarItem::class), ['parent' => $model->id]), 'popup' => true]),
   ]);?>
 
   </tbody>

@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\elasticSearch\similar\controllers;
+use argilla\elasticSearch\similar\models\BSimilarItem;
 use BController;
 
 class BSimilarItemController extends BController
@@ -16,5 +17,5 @@ class BSimilarItemController extends BController
 
   public $enabled = true;
 
-  public $modelClass = 'BSimilarItem';
+  public $modelClass = BSimilarItem::class;
 }

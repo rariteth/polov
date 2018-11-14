@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\elasticSearch\similar\models;
+
+use Yii, CMap, Exception;
+use BackendActiveRecordTrait;
+
 Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
 
 class BSimilarItem extends SimilarItem
@@ -14,7 +19,7 @@ class BSimilarItem extends SimilarItem
   public function behaviors()
   {
     return CMap::mergeArray(parent::behaviors(), [
-      'jsonFieldBehavior' => ['class' => 'frontend.extensions.set.JsonFieldBehavior', 'field' => 'value'
+      'jsonFieldBehavior' => ['class' => 'backend.models.behaviors.JsonFieldBehavior', 'field' => 'value'
       ]]);
   }
 

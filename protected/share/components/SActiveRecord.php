@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  */
 Yii::import('frontend.share.helpers.Utils');
+
 /**
  * Class SActiveRecord
  */
@@ -24,7 +25,7 @@ class SActiveRecord extends CActiveRecord
    */
   public function tableName()
   {
-    return '{{'.Utils::toSnakeCase(get_class($this)).'}}';
+    return '{{'.Utils::toSnakeCase(Utils::getBaseName(get_class($this))).'}}';
   }
 
   /**

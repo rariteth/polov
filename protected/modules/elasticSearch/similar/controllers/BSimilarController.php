@@ -6,18 +6,31 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\elasticSearch\similar\controllers;
+use argilla\elasticSearch\similar\models\BSimilar;
 use Yii;
 use BController, ViewHelper, Utils;
 
-class BSimilarController extends BController
+class BSimilarController extends BController implements \BackendMenuInterface
 {
   public $name = 'Похожие';
 
   public $enabled = true;
 
-  public $modelClass = 'BSimilar';
+  public $modelClass = BSimilar::class;
 
   public $position = 300;
+
+  public function initMenu()
+  {
+    \Yii::app()->menu->getMenuBuilder()->addThirdLevelElement('content', 'product', [
+      'id' => 'similar',
+      'label' => $this->name,
+      'url' => '/backend/elasticSearch/similar',
+      'active' => false,
+      'position' => 150,
+      'icon' => ' fa-list-alt'
+    ]);
+  }
 
   /**
    * @throws \BTestRedirectException
@@ -35,6 +48,6 @@ class BSimilarController extends BController
       $esIndexer->reindex();
     });
 
-    $this->redirect('/backend/product/elastic/similar');
+    $this->redirect('/backend/elasticSearch/similar');
   }
 }

@@ -5,6 +5,11 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\elasticSearch\similar;
+use Yii;
+use RowGridWidget;
+use argilla\elasticSearch\similar\models\BSimilarItem;
+
 class SimilarItemWidget extends RowGridWidget
 {
   public $header = 'Критерия похожести';

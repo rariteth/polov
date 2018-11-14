@@ -482,6 +482,18 @@ class Utils
     }, $string);
   }
 
+  /**
+   * Возвращает имя файла, без пути namespace
+   * @param $class
+   *
+   * @return string
+   */
+  public static function getBaseName($class)
+  {
+    return basename(str_replace('\\', '/', $class));
+  }
+
+
   private static function getInitializationVector()
   {
     $config = require Yii::getPathOfAlias('frontend.config.frontend').'.php';

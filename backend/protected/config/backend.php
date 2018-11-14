@@ -59,7 +59,7 @@ $config = [
   ],
 
   'controllerMap' => [
-    'processDispatcher' => 'argilla\\core\\process\\ProcessDispatcherController'
+    'processDispatcher' => argilla\core\process\ProcessDispatcherController::class
   ],
 
   'components' => [

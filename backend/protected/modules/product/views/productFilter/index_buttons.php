@@ -31,7 +31,7 @@
 
   <?php
   $this->widget(\argilla\core\process\widget\ProgressProcessWidget::class, [
-    'processName' => 'ESIndexer'.Utils::toCamelCase(\argilla\elasticSearch\ESHelper::getIndexPrefix()).'Facet',
+    'processName' => \argilla\elasticSearch\common\components\ESHelper::getProcessName('facet'),
     'dependedBlockCssClass' => 'button-block',
   ]);
   ?>

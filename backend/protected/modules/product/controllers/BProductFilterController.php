@@ -28,8 +28,8 @@ class BProductFilterController extends BController
       Utils::longLife(15);
       Utils::useDummyLogger();
 
-      $esIndexer = new \argilla\elasticSearch\ElasticSearchIndexer(1000);
-      $esIndexer->reindexFilter();
+      $esIndexer = \argilla\elasticSearch\common\ElasticFactory::createIndexer(\argilla\elasticSearch\common\ElasticFactory::FACET_INDEXER);
+      $esIndexer->reindex();
     });
 
     $this->redirect('/backend/product/productFilter/index');

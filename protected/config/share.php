@@ -29,6 +29,12 @@ return [
     'share.components.SActiveRecord',
   ],
 
+  'modules' => [
+    'elasticSearch' =>  [
+      'class' => argilla\elasticSearch\ElasticSearchModule::class,
+    ],
+  ],
+
   'components' => [
 
     'db' => [
@@ -49,7 +55,7 @@ return [
     ],
 
     'esConnection' => [
-      'class' => \argilla\elasticSearch\components\yiiElasticSearchExtended\Connection::class,
+      'class' => \argilla\elasticSearch\common\components\yiiElasticSearchExtended\Connection::class,
       'baseUrl' => env('ES_DSN', 'http://localhost:9200/'),
     ],
 

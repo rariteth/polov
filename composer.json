@@ -31,7 +31,6 @@
             "argilla\\modules\\": "protected/modules/",
             "argilla\\catalog\\": "protected/extensions/catalog/src/",
             "argilla\\catalog\\yml\\": "protected/extensions/catalog/yml/",
-            "argilla\\elasticSearch\\": "protected/extensions/elasticSearch/",
             "argilla\\ext\\dadata\\": "protected/extensions/dadata/",
             "argilla\\ext\\location\\": "protected/extensions/location/",
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
@@ -43,10 +42,12 @@
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
             "oboima\\":  "protected/extensions/oboima/src",
             "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
-            "argilla\\sitemap\\": "protected/extensions/sitemap/"
+            "argilla\\sitemap\\": "protected/extensions/sitemap/",
+            "argilla\\ext\\": "protected/extensions",
+            "argilla\\elasticSearch\\": "protected/modules/elasticSearch/"
         }
     },
     "require-dev": {
-        "phpunit/phpunit": "^6"
+        "phpunit/phpunit": "^7"
     }
 }

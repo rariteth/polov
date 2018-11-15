@@ -159,6 +159,6 @@ class BProductController extends BController
 
   protected function getModelsAllowedForSave()
   {
-    return ['videos' => 'BProductVideo'];
+    return [];
   }
 }

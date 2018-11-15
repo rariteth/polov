@@ -13,7 +13,6 @@
  * @property int $type_id
  * @property int $category_id
  * @property int $collection_id
- * @property int $year_id
  */
 class ProductAssignment extends FActiveRecord
 {

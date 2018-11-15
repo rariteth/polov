@@ -57,22 +57,6 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->uploadRow($model, 'product_img', true, array(), array('class' => 'ProductImageGrid'))?>
 
-  <?php /*echo $form->relatedItemsRow($model, 'videos',  [
-    'position' => ['class' => 'span1'],
-    'type' => [
-      'tag' => 'dropdownlist',
-      'items' => BProductVideo::listTypes(),
-      'class' => 'span2',
-      'defaultItem' => ['large' => 'Большое'],
-    ],
-    'name' => [
-      'class' => 'span2'
-    ],
-    'video',
-  ])*/ ?>
-
-  <?php echo $form->textFieldRow($model, 'video'); ?>
-
   <?php echo $form->ckeditorRow($model, 'notice');?>
 
   <?php echo $form->ckeditorRow($model, 'content');?>
@@ -107,9 +91,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->checkBoxRow($model, 'discount');?>
 
-  <?php echo $form->checkBoxRow($model, 'quick_delivery');?>
-
-  <?php echo $form->checkBoxRow($model, 'free_delivery');?>
+  <?php //echo $form->checkBoxRow($model, 'free_delivery');?>
 
   <?php //echo $form->checkBoxRow($model, 'xml');?>
 

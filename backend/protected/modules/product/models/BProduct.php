@@ -31,7 +31,6 @@ Yii::import('backend.modules.product.models.behaviors.*');
  * @property integer $archive
  * @property integer $xml
  * @property integer $sale
- * @property integer $quick_delivery
  * @property integer $free_delivery
  * @property integer $section_id
  * @property integer $type_id
@@ -98,7 +97,7 @@ class BProduct extends BActiveRecord
     return array(
       array('url, name', 'required'),
       array('url', 'unique'),
-      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, quick_delivery, free_delivery', 'numerical', 'integerOnly' => true),
+      array('parent, position, visible, spec, novelty, main, dump, discount, archive, xml, sale, recommendable, free_delivery', 'numerical', 'integerOnly' => true),
       array('sync_id, url, name, articul, alt_name', 'length', 'max' => 255),
       array('notice, content, video', 'safe'),
       array('price, price_old', 'numerical'),
@@ -120,7 +119,6 @@ class BProduct extends BActiveRecord
       array(implode(", ", array_keys(BProductAssignment::model()->getFields())), 'safe'),
 
       array('hit, action', 'safe'),
-      array('video, model', 'safe')
     );
   }
 
@@ -214,13 +212,9 @@ class BProduct extends BActiveRecord
       'novelty' => 'Новинка',
       'spec' => 'Хит продаж',
       'discount' => 'Лучшая цена',
-      'quick_delivery' => 'Быстрая доставка',
       'free_delivery' => 'Бесплатная доставка',
 
-      'rating' => 'Рейтинг',
-      'video' => 'Видео',
       'model' => 'Модель',
-      'videos' => 'Видео',
       'recommendable' => 'Рекомендуем',
       'alt_name' => 'Алт. заголовок',
     ));

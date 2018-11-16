@@ -44,13 +44,6 @@ class BFrontendUser extends BActiveRecord
 
   private $fullName;
 
-  public function behaviors()
-  {
-    return array_merge(parent::behaviors(), [
-      'showUserScoreBehavior' => ['class' => 'backend.modules.user.modules.userScore.models.behaviors.ShowUserScoreBehavior']
-    ]);
-  }
-
   public function tableName()
   {
     return '{{user}}';

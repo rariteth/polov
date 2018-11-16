@@ -7,14 +7,14 @@
  */
 namespace argilla\elasticSearch\search;
 
-use argilla\elasticSearch\common\components\ProductSearchDocumentIterator;
-use argilla\elasticSearch\common\components\Indexer;
+
+use argilla\elasticSearch\common\components\ElasticIndexer;
 use argilla\elasticSearch\common\components\IndexerInterface;
 use argilla\elasticSearch\common\ElasticFactory;
-use Yii, CDbCriteria;
-use SimilarItem;
+use argilla\elasticSearch\common\iterator\DocumentIteratorInterface;
+use CDbCriteria;
+use argilla\elasticSearch\search\models\ElasticSearch;
 
-Yii::import('backend.modules.product.modules.elasticSearch.models.ElasticSearch');
 
 class SearchIndexer implements IndexerInterface
 {
@@ -23,9 +23,10 @@ class SearchIndexer implements IndexerInterface
    */
   public function reindex()
   {
-    $indexer = new Indexer(ElasticFactory::FACET_INDEXER, 'product');
+    $indexer = new ElasticIndexer(ElasticFactory::SEARCH_INDEXER, 'product');
     $indexer->setChunkSize(1000);
-    $indexer->setMappingAttributes($this->getAttributesForIndexation());
+    $indexer->setSettings($this->getSettings());
+    $indexer->setMappingAttributes($this->getMappingAttributes());
     $indexer->setDocumentIterator($this->createDocumentIterator());
 
     $indexer->reindex();
@@ -33,44 +34,54 @@ class SearchIndexer implements IndexerInterface
     \Yii::app()->cache->flush();
   }
 
-
-  public function reindexSearch()
+  /**
+   * @return DocumentIteratorInterface
+   */
+  public function createDocumentIterator()
   {
-     $searchAttributes = new ElasticSearch();
+    $criteria = new CDbCriteria();
+    $criteria->compare('visible', 1);
+
+    if( !empty($productIdList) )
+      $criteria->addInCondition('id', $productIdList);
+
+    $docIterator = new SearchDocumentIterator($criteria);
+    $docIterator->setDocumentFields($this->getAttributesForIndexation());
+
+    return $docIterator;
+  }
+
+  protected function getAttributesForIndexation()
+  {
+    $searchAttribute = new ElasticSearch();
     $criteria = new CDbCriteria();
     $criteria->compare('visible', 1);
     $criteria->order = 'boost DESC';
-    $attributes = $searchAttributes->findAll($criteria);
 
-    $this->setIndexAttributes($attributes);
-    $this->reindex();
-  }
-
-  protected function createMapping($index)
-  {
-    $properties = [
-      'name' => [
-        'type' => 'string', 'fielddata' => true
-      ],
-      'name_ex' => [
-        'type' => 'string', 'fielddata' => true
-      ],
-      'description' => [
-        'type' => 'string', 'fielddata' => true
-      ],
-      'parameter' => [
-        'type' => 'string', 'fielddata' => true
-      ],
-      'all' => [
-        'type' => 'string',
-        'analyzer' => 'russian',
-      ],
-      'keywords' => [
-        'type' => 'string',
-        'analyzer' => 'russian_without_stemmer',
-      ]
+    $attributes = $searchAttribute->findAll($criteria);
+    $attributes['visible'] = [
+      'id' => 'productVisible',
+      'name' => 'Видимость продукта для фильтрации на разводных',
+      'parameter' => 'visible',
+      'field_type' => 'product',
+      'data_type' => 'integer',
+      'filter_type' => 'checkbox',
+      'eval_code' => '',
+      'empty_missing' => 0,
     ];
 
+
+    $attributes['dump'] = [
+      'field_type' => 'product',
+      'data_type' => 'integer',
+      'parameter' => 'dump'
+    ];
+
+    return $attributes;
+  }
+
+  protected function getSettings()
+  {
     $settings = [
       'analysis' => [
         'filter' => [
@@ -109,43 +120,35 @@ class SearchIndexer implements IndexerInterface
       ]
     ];
 
-    $result = $this->client->putMapping($index, $this->type, $properties, $settings);
+    return $settings;
   }
 
-  protected function getIterator(array $productIdList = null, $index)
+  protected function getMappingAttributes()
   {
-    $criteria = new CDbCriteria();
-    $criteria->compare('visible', 1);
-
-    if( !empty($productIdList) )
-      $criteria->addInCondition('id', $productIdList);
-
-    $docIterator = new ProductSearchDocumentIterator($criteria);
-    $docIterator->setDocumentFields($this->getIndexAttributes());
-
-    return $docIterator;
-  }
-
-  protected function getAttributesForIndexation()
-  {
-    $attributes = [];
-
-    foreach(\argilla\elasticSearch\search\models\ElasticSearch::model()->findAll() as $item)
-    {
-      $attributes[$item['parameter']] = [
-        'field_type' => $item['field_type'],
-        'data_type' => $item['data_type'],
-        'parameter' => $item['parameter'],
-        'eval_code' => $item['eval_code']
-      ];
-    }
-
-    $attributes['dump'] = [
-      'field_type' => 'product',
-      'data_type' => 'integer',
-      'parameter' => 'dump'
+    $properties = [
+      'name' => [
+        'type' => 'string', 'fielddata' => true
+      ],
+      'name_ex' => [
+        'type' => 'string', 'fielddata' => true
+      ],
+      'description' => [
+        'type' => 'string', 'fielddata' => true
+      ],
+      'parameter' => [
+        'type' => 'string', 'fielddata' => true
+      ],
+      'all' => [
+        'type' => 'string',
+        'analyzer' => 'russian',
+      ],
+      'keywords' => [
+        'type' => 'string',
+        'analyzer' => 'russian_without_stemmer',
+      ]
     ];
 
-    return $attributes;
+    return $properties;
   }
+
 }

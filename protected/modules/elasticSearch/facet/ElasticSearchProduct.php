@@ -7,7 +7,7 @@
  */
 namespace argilla\elasticSearch;
 
-use argilla\elasticSearch\common\components\ElasticSearchBuilder;
+use argilla\elasticSearch\common\components\ElasticQueryBuilder;
 use argilla\elasticSearch\common\components\ESHelper;
 use argilla\elasticSearch\common\components\yiiElasticSearchExtended\Connection;
 use argilla\elasticSearch\common\components\yiiElasticSearchExtended\ResultSet;
@@ -43,7 +43,7 @@ class ElasticSearchProduct
     $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
     $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
     
-    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder = new ElasticQueryBuilder($this->getIndex(), $this->type);
     $searchBuilder->buildSize($size);
     $searchBuilder->buildOffset($offset);
     $searchBuilder->buildQueryFromDbCriteria($criteria);
@@ -63,7 +63,7 @@ class ElasticSearchProduct
 
   public function getSimilar($query)
   {
-    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder = new ElasticQueryBuilder($this->getIndex(), $this->type);
     $searchBuilder->buildSize(30);
     $searchBuilder->buildQuery($query);
 
@@ -125,7 +125,7 @@ class ElasticSearchProduct
   
   protected function doSearch($searchQuery, $offset = 0, $size = 100)
   {
-    $searchBuilder = new ElasticSearchBuilder($this->getIndex(), $this->type);
+    $searchBuilder = new ElasticQueryBuilder($this->getIndex(), $this->type);
     $searchBuilder->buildSize($size);
     $searchBuilder->buildOffset($offset);
     $searchBuilder->buildQuery($searchQuery);

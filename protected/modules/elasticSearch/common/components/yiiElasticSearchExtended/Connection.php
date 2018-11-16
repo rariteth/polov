@@ -5,12 +5,16 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\elasticSearch\common\components\yiiElasticSearchExtended;
 
+use Yii;
 use \YiiElasticSearch\DocumentInterface;
 
 class Connection extends \YiiElasticSearch\Connection
 {
+  protected $lastSearchQuery = '';
+
   public function getMapping($index)
   {
     $client = $this->getClient();
@@ -46,6 +50,8 @@ class Connection extends \YiiElasticSearch\Connection
   public function search(\YiiElasticSearch\Search $search)
   {
     $query = json_encode($search->toArray());
+    $this->lastSearchQuery = $query;
+
     $url = array();
     if( $search->index )
       $url[] = $this->indexPrefix.$search->index;
@@ -118,5 +124,77 @@ class Connection extends \YiiElasticSearch\Connection
     $request = $client->get($alias.'/_alias');
 
     return $this->perform($request, false);
+  }
+
+  /**
+   * Perform a http request and return the response
+   *
+   * @param \Guzzle\Http\Message\RequestInterface $request the request to preform
+   * @param bool $async whether or not to perform an async request
+   *
+   * @return \Guzzle\Http\Message\Response|mixed the response from elastic search
+   * @throws \Exception
+   */
+  public function perform(\Guzzle\Http\Message\RequestInterface $request, $async = false)
+  {
+    try
+    {
+      $profileKey = null;
+      if( $this->enableProfiling )
+      {
+        $profileKey = __METHOD__.'('.$request->getUrl().')';
+        if( $request instanceof \Guzzle\Http\Message\EntityEnclosingRequest )
+          $profileKey .= " ".$request->getBody();
+        Yii::beginProfile($profileKey);
+      }
+      $response = $async ? $request->send() : json_decode($request->send()->getBody(true), true);
+      Yii::trace("Sent request to '{$request->getUrl()}'", 'application.elastic.connection');
+      if( $this->enableProfiling )
+        Yii::endProfile($profileKey);
+
+      return $response;
+    }
+    catch(\Guzzle\Http\Exception\BadResponseException $e)
+    {
+      $body = $e->getResponse()->getBody(true);
+      if( ($msg = json_decode($body)) !== null && isset($msg->error) )
+      {
+        $this->createErrorMessage($msg);
+      }
+      else
+      {
+        throw new \CException($e);
+      }
+    }
+    catch(\Guzzle\Http\Exception\ClientErrorResponseException $e)
+    {
+      throw new \CException($e->getResponse()->getBody(true));
+    }
+  }
+
+  protected function createErrorMessage(\stdClass $msg)
+  {
+    $errorMessage = [];
+
+    if ( is_object($msg->error))
+    {
+      $errorMessage[] = 'Error: '.$msg->error->reason;
+
+      if( isset($msg->error->root_cause) && is_array($msg->error->root_cause) )
+      {
+        foreach($msg->error->root_cause as $error)
+        {
+          $errorMessage[] = $error->reason;
+        }
+      }
+    }
+    else
+    {
+      $errorMessage[] = 'Error: '.$msg->error;
+    }
+
+    $errorMessage[] = 'LastQuery: '.$this->lastSearchQuery;
+
+    throw new \CException(implode("\n", $errorMessage));
   }
 }

@@ -7,10 +7,11 @@
  */
 namespace argilla\filter\components\url;
 
-use Yii, DaoFacet, FilterFacet, CHtml;
+use argilla\filter\components\facet\FilterFacet;
+use Yii, DaoFacet, CHtml;
 
 Yii::import('frontend.share.components.dao.DaoFacet');
-Yii::import('frontend.models.product.filter.components.FilterFacet');
+
 
 class UrlFilterCoderWithAlias extends UrlFilterCoder
 {

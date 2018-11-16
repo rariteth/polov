@@ -52,14 +52,6 @@
 
       <?php echo $form->end()?>
 
-      <?php if ($vitrineBannerFilter instanceof Banner) {?>
-        <div class="catalogue-page--filter-banner">
-          <a href="<?php echo $vitrineBannerFilter->url ?>" <?php if ($vitrineBannerFilter->new_window) {?>target="_blank"<?php } ?>>
-            <img src="<?php echo $vitrineBannerFilter->image ?>" style="width:100%;">
-          </a>
-        </div>
-      <?php } ?>
-
   </aside>
 
 <?php }?>

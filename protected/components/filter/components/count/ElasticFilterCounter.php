@@ -5,9 +5,10 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\filter\components\count;
 
-use argilla\elasticSearch\ElasticSearchProduct;
+use argilla\elasticSearch\facet\ElasticSearchProduct;
 use CDbCriteria, Exception, Http404Exception;
 use SqlHelper;
 
@@ -19,6 +20,9 @@ class ElasticFilterCounter extends AbstractFilterCounter
 
   private $idList;
 
+  /**
+   * @throws Http404Exception
+   */
   public function count()
   {
     $ESProduct = new ElasticSearchProduct();
@@ -29,14 +33,15 @@ class ElasticFilterCounter extends AbstractFilterCounter
     }
     catch(Exception $e)
     {
-      if( $e->getMessage() == "all shards failed" )
+      if( !YII_DEBUG )
       {
-        throw new Http404Exception();
+        if( strpos($e->getMessage(), 'all shards failed') !== false )
+        {
+          throw new Http404Exception();
+        }
       }
-      else
-      {
-        throw $e;
-      }
+
+      throw $e;
     }
 
     $this->countList = $countList;

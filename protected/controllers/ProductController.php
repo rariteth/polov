@@ -113,7 +113,6 @@ class ProductController extends FController
     $sectionModel = ProductSection::model()->findByUrl($section);
 
     $this->breadcrumbs = [
-      $sectionModel->partition->name =>  ['product/partition', 'partition' => $sectionModel->partition->url],
       $sectionModel->name
     ];
 

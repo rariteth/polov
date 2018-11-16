@@ -36,7 +36,6 @@
       <button class="spinner-down js-spinner-down">–</button>
       <?php echo $this->basket->ui->inputAmountCollection($data, array('class' => 'inp')) ?>
       <button class="spinner-up js-spinner-up">+</button>
-      <div class="spinner-unit"><?php echo $data->size()->getUnit()?></div>
     </div>
   </td>
   <td class="product--price">

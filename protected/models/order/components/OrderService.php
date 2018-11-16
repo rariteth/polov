@@ -14,13 +14,10 @@ class OrderService
    */
   private $orderDeliveryCalculator;
 
-  private $deliveryService;
-
   private $pickPointList;
 
   public function __construct()
   {
-    $this->deliveryService = new \argilla\ext\onTime\DeliveryService();
     $this->orderDeliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator(); // new MixDeliveryCalculator($this->deliveryService);
   }
 
@@ -101,12 +98,7 @@ class OrderService
    */
   public function getPickPointList()
   {
-    if( is_null($this->pickPointList) )
-    {
-      $this->pickPointList = $this->deliveryService->getPickPointList(Yii::app()->location->getCurrentLocation()->getId());
-    }
-
-    return $this->pickPointList;
+    return [];
   }
 
   public function configureForm(FOrderForm $form, argilla\order\domains\Order $order)

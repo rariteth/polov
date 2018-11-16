@@ -17,9 +17,6 @@
     <?php }?>
 
     <div class="product--params-container">
-      <?php if( $size = $data->size()->getLengthWidthMeter() ) {?>
-        <div class="product--size"><?php echo $size;?> м</div>
-      <?php }?>
 
       <?php if( $parameters = $data->getParametersTablet() ) {?>
         <div class="product--params">

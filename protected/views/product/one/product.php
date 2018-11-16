@@ -4,7 +4,6 @@
  * @var Product $model
  * @var FActiveDataProvider $similarDataProvider
  * @var FActiveDataProvider $relatedDataProvider
- * @var FActiveDataProvider $visitedDataProvider
  * @var array $_data_
  * @var argilla\ext\onTime\DeliveryInformation $deliveryInformation
  * @var StatisticService $statistic
@@ -98,27 +97,6 @@
               <?php if( !empty($model->collection) && !empty($model->collection->delivery_time) ) {?>
                 <div class="product-card--terms">Срок поставки: <?php echo $model->collection->delivery_time;?></div>
               <?php }?>
-
-              <table class="product-card--short-params">
-                <?php if( $length = $model->size()->getLengthMeter() ) {?>
-                  <tr>
-                    <td>Длина рулона (м):</td>
-                    <td><?php echo $length?></td>
-                  </tr>
-                <?php }?>
-                <?php if( $width = $model->size()->getWidthMeter() ) {?>
-                  <tr>
-                    <td>Ширина рулона (м):</td>
-                    <td><?php echo $width?></td>
-                  </tr>
-                <?php }?>
-                <?php if( $rapport = $model->size()->getRapportCentimeter()) {?>
-                  <tr>
-                    <td>Подгон в рулоне (см):</td>
-                    <td><?php echo $rapport;?></td>
-                  </tr>
-                <?php }?>
-              </table>
             </div>
           </div>
 
@@ -145,31 +123,16 @@
                   </div>
                 <?php //} ?>
               </div>
-            <?php /*} else {?>
-              <?php #OboimaHelper::requestOrderButton($model)?>
-            <?php }*/?>
 
             <?php //if( $model->dump != ProductDump::NOT_AVAILABLE && $model->getPrice() > 0 ) {?>
               <div class="product-card--spinner spinner js-spinner">
                 <button class="spinner-down js-spinner-down">–</button>
                 <?php echo $this->basket->ui->inputAmountButtonAdd('.product-card--buy-btn', ['class' => 'inp', 'id' => 'number_of_rolls']);?>
                 <button class="spinner-up js-spinner-up">+</button>
-                <div class="spinner-unit"><?php echo $model->size()->getUnit();?></div>
-              </div>
+               </div>
             <?php //}?>
 
-            <?php if ($model->size()->exists()) {?>
-            <div class="product-card--buttons-group">
-              <a class="product-card--calculator-link js-overlay" href="#calculator-popup">Рассчитать количество</a>
-            </div>
-            <?php } ?>
           </div>
-
-          <?php if ($model->category->show_cheaper) {?>
-          <div class="product-card--found-cheaper">
-            <a class="js-overlay" href="#promocode-popup">Получить скидку</a>
-          </div>
-          <?php } ?>
 
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>
@@ -213,51 +176,6 @@
   </div>
 </div>
 
-<?php if( $pictureParameter = $model->getParameterByKey(OboimaHelper::PICTURE_PARAM_KEY) ) {?>
-
-  <?php  if( $similarDataProvider->totalItemCount > 0 ) { ?>
-    <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
-      <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-        <span>Похожие обои по рисунку</span>
-      </div>
-      <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-        <div class="other-section--tags">
-          <?php echo ViewHelper::createFilterParamUrl($model, $pictureParameter);?>
-        </div>
-
-        <div class="vitrine-slider-container">
-        <?php $this->widget('FListView', array(
-          'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
-          'itemsTagName' => null,
-          'dataProvider' => $similarDataProvider,
-          'itemView' => '/product/_simple_product_block',
-        )); ?>
-        </div>
-      </div>
-    </section>
-  <?php }?>
-
-<?php }?>
-
-<?php if ($visitedDataProvider->totalItemCount > 0) {?>
-  <section class="other-section mobile-spoiler js-mobile-spoiler is-collapsed">
-    <div class="other-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-      <span>Вы смотрели</span>
-    </div>
-    <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-      <div class="vitrine-slider-container">
-
-            <?php $this->widget('FListView', array(
-              'htmlOptions' => array('class' => 'vitrine-slider js-vitrine-slider'),
-              'itemsTagName' => null,
-              'dataProvider' => $visitedDataProvider,
-              'itemView' => '/product/one/_visited_product_block',
-            )); ?>
-
-      </div>
-    </div>
-  </section>
-<?php } ?>
 
 <section class="questions-section">
   <div class="wrapper">
@@ -275,15 +193,3 @@
   </div>
 </section>
 
-<?php /* // refs #51485
-<section class="responses-section mobile-spoiler js-mobile-spoiler is-collapsed">
-  <div class="responses-section--caption mobile-spoiler-header js-mobile-spoiler-anchor">
-    <span>Отзывы</span>
-  </div>
-  <div class="wrapper mobile-spoiler-body js-mobile-spoiler-body">
-    <?php $this->renderPartial('one/_cackle', ['model' => $model])?>
-  </div>
-</section>
- */ ?>
-
-<?php if ($model->size()->exists()) $this->renderPartial('one/_calculator', $_data_);?>

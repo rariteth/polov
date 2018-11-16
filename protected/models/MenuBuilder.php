@@ -17,7 +17,6 @@ class MenuBuilder extends BaseMenuBuilder
 {
   protected $structure = [
     'partition',
-    'country',
     'collection',
     'category'
   ];

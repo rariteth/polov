@@ -14,42 +14,6 @@
       <dd class="item--value"><?php echo $data->getArticul() ?></dd>
     </dl>
   <?php }?>
-  <?php
-  /**
-   * Страна
-   * Материал
-   * Ширина
-   * Длина
-   */
-  ?>
-    <?php if ($data->country) {?>
-      <dl class="item">
-        <dt class="item--label">Страна:</dt>
-        <dd class="item--value"><?php echo $data->country->name ?></dd>
-      </dl>
-    <?php }?>
-    <?php
-    $parameter = $data->getParameterByKey('vid');
-    if ($parameter instanceof ProductParameterName)
-    { ?>
-      <dl class="item">
-        <dt class="item--label">Материал:</dt>
-        <dd class="item--value"><?php echo $parameter->value ?></dd>
-      </dl>
-    <?php }?>
-    <?php if ($data->size()->getWidthMeter()) {?>
-      <dl class="item">
-        <dt class="item--label">Ширина:</dt>
-        <dd class="item--value"><?php echo $data->size()->getWidthMeter() ?> м</dd>
-      </dl>
-    <?php }?>
-    <?php if ($data->size()->getLengthMeter()) {?>
-      <dl class="item">
-        <dt class="item--label">Длина:</dt>
-        <dd class="item--value"><?php echo $data->size()->getLengthMeter() ?> м</dd>
-      </dl>
-    <?php }?>
-
 
   <?php if( $items = $data->getCollectionItems() ) {?>
     <?php foreach($items as $item) {?>

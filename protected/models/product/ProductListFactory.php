@@ -82,7 +82,7 @@ class ProductListFactory
    */
   protected function fillSchemaRelatedData(ProductList $productList, $isTable)
   {
-    $productList->assignmentFields = ['partition', 'section', 'type', 'country', 'category', 'collection'];
+    $productList->assignmentFields = ['partition', 'section', 'type', 'category', 'collection'];
     $productList->relations = [];
 
     if( $isTable )

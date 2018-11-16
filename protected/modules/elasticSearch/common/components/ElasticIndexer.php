@@ -41,6 +41,9 @@ final class ElasticIndexer
   protected $process;
 
   /** @var array */
+  protected $mapping = [];
+
+  /** @var array */
   protected $mappingAttributes = [];
 
   protected $settings = [];
@@ -58,6 +61,15 @@ final class ElasticIndexer
     $this->chunkSize = $chunkSize;
   }
 
+  public function setMapping(array $mapping)
+  {
+    $this->mapping = $mapping;
+  }
+
+  /**
+   * Зазает атрибуты по которыс будет построин mapping
+   * @param array $mappingAttributes
+   */
   public function setMappingAttributes(array $mappingAttributes)
   {
     $this->mappingAttributes = $mappingAttributes;
@@ -115,21 +127,19 @@ final class ElasticIndexer
 
   protected function createMapping($index)
   {
-    $properties = [];
-
     foreach($this->mappingAttributes as $item)
     {
-      $properties[$item['parameter']]['type'] = empty($item['data_type']) ? 'integer' : $item['data_type'];
+      $this->mapping[$item['parameter']]['type'] = empty($item['data_type']) ? 'integer' : $item['data_type'];
 
       if( $item['data_type'] === "string" )
       {
         //$properties[$item['parameter']]['fielddata'] = true;
-        $properties[$item['parameter']]['index'] = "not_analyzed";
-        $properties[$item['parameter']]['type'] = "keyword";
+        $this->mapping[$item['parameter']]['index'] = "not_analyzed";
+        $this->mapping[$item['parameter']]['type'] = "keyword";
       }
     }
 
-   $this->client->putMapping($index, $this->indexType, $properties, $this->settings);
+   $this->client->putMapping($index, $this->indexType, $this->mapping, $this->settings);
   }
 
   protected function deleteIndex($index)

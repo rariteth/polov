@@ -26,7 +26,7 @@ class SearchIndexer implements IndexerInterface
     $indexer = new ElasticIndexer(ElasticFactory::SEARCH_INDEXER, 'product');
     $indexer->setChunkSize(1000);
     $indexer->setSettings($this->getSettings());
-    $indexer->setMappingAttributes($this->getMappingAttributes());
+    $indexer->setMapping($this->getMapping());
     $indexer->setDocumentIterator($this->createDocumentIterator());
 
     $indexer->reindex();
@@ -69,7 +69,6 @@ class SearchIndexer implements IndexerInterface
       'eval_code' => '',
       'empty_missing' => 0,
     ];
-
 
     $attributes['dump'] = [
       'field_type' => 'product',
@@ -123,7 +122,7 @@ class SearchIndexer implements IndexerInterface
     return $settings;
   }
 
-  protected function getMappingAttributes()
+  protected function getMapping()
   {
     $properties = [
       'name' => [

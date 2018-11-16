@@ -42,7 +42,7 @@ class BFacetParameter extends FacetParameter
 
   public static $DATA_TYPES = ['string' => 'Строка', 'integer' => 'Целое число', 'float' => 'Float'];
 
-  public static $FILTER_TYPES = ['checkbox' => 'Checkbox', 'radio' => 'Radio', self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color Checkbox'];
+  public static $FILTER_TYPES = ['checkbox' => 'Checkbox', /*'radio' => 'Radio',*/ self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color Checkbox'];
 
   public static $SORTING_TYPES = [0 => 'По алфавиту', 1 => 'По позиции'];
 

@@ -5,15 +5,18 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\elasticSearch;
+
+use argilla\core\module\interfaces\UseConsoleCommand;
+use argilla\core\module\Module;
 use argilla\elasticSearch\similar\controllers\BSimilarController;
 use argilla\elasticSearch\similar\controllers\BSimilarItemController;
-use Yii, BModule;
+use Yii;
 use argilla\elasticSearch\search\controllers\BSearchController;
 
-Yii::import('backend.components.BModule');
 
-class ElasticSearchModule extends BModule
+class ElasticSearchModule extends Module implements UseConsoleCommand
 {
   public $name = 'Elastic';
 
@@ -26,7 +29,15 @@ class ElasticSearchModule extends BModule
   public function preinit()
   {
     parent::preinit();
+
     $this->registerControllerMap();
+  }
+
+  public function getConsoleCommandList()
+  {
+    return [
+      'es' => ['class' => \argilla\elasticSearch\common\commands\ElasticSearchCommand::class]
+    ];
   }
 
   private function registerBackendControllers()

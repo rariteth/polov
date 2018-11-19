@@ -8,7 +8,7 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.components
  */
-class BModule extends CWebModule
+class BModule extends \argilla\core\module\Module
 {
   public $showInMenu = true;
 
@@ -42,6 +42,8 @@ class BModule extends CWebModule
   protected function preinit()
   {
     $this->loadControllerMap();
+
+    parent::preinit();
   }
 
   public function init()

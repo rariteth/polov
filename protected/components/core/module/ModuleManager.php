@@ -7,6 +7,7 @@
  */
 namespace argilla\core\module;
 
+use argilla\core\module\interfaces\UseConsoleCommand;
 use Yii, ReflectionException, ReflectionClass, BackendMenuInterface;
 Yii::import('backend.components.BackendMenuInterface');
 
@@ -35,6 +36,32 @@ class ModuleManager
     foreach(Yii::app()->getModules() as $moduleId => $moduleData)
     {
       Yii::app()->getModule($moduleId);
+    }
+  }
+
+  /**
+   * @throws ReflectionException
+   */
+  public function initializeMenu()
+  {
+    $exceptions = ['gii'];
+
+    foreach(Yii::app()->controllerMap as $controllerName)
+    {
+      $this->addMenuElementsByController($controllerName);
+    }
+
+    /** @var \BModule $module */
+    foreach(Yii::app()->getModules() as $moduleId => $module)
+    {
+      if( in_array($moduleId, $exceptions) )
+        continue;
+
+      $module = Yii::app()->getModule($moduleId);
+      foreach($module->controllerMap as $controllerName)
+      {
+        $this->addMenuElementsByController($controllerName);
+      }
     }
   }
 
@@ -91,29 +118,16 @@ class ModuleManager
     return $modules;
   }
 
-  /**
-   * @throws ReflectionException
-   */
-  public function initializeMenu()
+  public function registerConsoleCommands()
   {
-    $exceptions = ['gii'];
+    //$modules = $this->findModulesByPath(Yii::getPathOfAlias('frontend'));
+    //$modules = array_merge($modules, $this->findModulesByPath(Yii::getPathOfAlias('backend')));
+    //$modules = array_merge($modules, $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php'));
 
-    foreach(Yii::app()->controllerMap as $controllerName)
+    $modules = $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php');
+    foreach($modules as $moduleId => $null)
     {
-      $this->addMenuElementsByController($controllerName);
-    }
-
-    /** @var \BModule $module */
-    foreach(Yii::app()->getModules() as $moduleId => $module)
-    {
-      if( in_array($moduleId, $exceptions) )
-        continue;
-
-      $module = Yii::app()->getModule($moduleId);
-      foreach($module->controllerMap as $controllerName)
-      {
-        $this->addMenuElementsByController($controllerName);
-      }
+     Yii::app()->getModule($moduleId);
     }
   }
 

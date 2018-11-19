@@ -52,7 +52,6 @@ $config['commandMap'] = [
     'class' => 'frontend.extensions.cackle.commands.CackleCommand',
   ),
   'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
-  'es' => ['class' => \argilla\elasticSearch\common\commands\ElasticSearchCommand::class],
 ];
 
 return $config;

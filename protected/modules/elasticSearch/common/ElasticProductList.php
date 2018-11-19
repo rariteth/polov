@@ -5,9 +5,14 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+namespace argilla\elasticSearch\common;
+use CPagination, CDbCriteria;
+use FActiveDataProvider, Http404Exception;
+use ProductList, FPagination;
+
 class ElasticProductList extends ProductList
 {
-  /** @var FPagination */
+  /** @var CPagination */
   protected $elasticPagination;
 
   /**
@@ -44,7 +49,6 @@ class ElasticProductList extends ProductList
    * @param CDbCriteria $criteria
    *
    * @return FActiveDataProvider
-   * @throws CException
    */
   protected function buildDataProvider(CDbCriteria $criteria)
   {

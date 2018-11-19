@@ -7,21 +7,19 @@
  */
 namespace argilla\elasticSearch\similar;
 
-use Yii, SimilarItem, Product, DaoParameter, CDbCriteria, PriceHelper, Arr, Utils;
+use argilla\elasticSearch\similar\models\SimilarItem;
+use Yii, Product, DaoParameter, CDbCriteria, PriceHelper, Arr, Utils;
 
-Yii::import('backend.modules.product.modules.elastic.models.Similar');
-Yii::import('backend.modules.product.modules.elastic.models.SimilarItem');
 Yii::import('frontend.share.components.dao.DaoParameter');
 Yii::import('frontend.share.helper.Utils');
 
-class ElasticSearchSimilarProduct
+class SimilarProductClient
 {
   private $usedFields;
 
   public function getSimilarForProduct(Product $product, $similarId)
   {
-    $elastic = new ElasticSearchProduct();
-    $elastic->index = 'similar';
+    $elastic = new SimilarClient();
 
     $query = [];
     $query['bool']['must_not'][] = ['term' => ['_id' => $product->id]];

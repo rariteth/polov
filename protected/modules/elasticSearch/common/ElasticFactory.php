@@ -20,6 +20,8 @@ class ElasticFactory
 
   const SIMILAR_INDEXER = 'similar';
 
+  const TYPE_PRODUCT = 'product';
+
   /**
    * @param string $indexerName
    *
@@ -39,5 +41,10 @@ class ElasticFactory
     }
 
     throw new \RuntimeException($indexerName.' не известный тип нидексатора');
+  }
+
+  public static function createClient()
+  {
+
   }
 }

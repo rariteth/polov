@@ -1,4 +1,7 @@
 <?php
+
+use argilla\elasticSearch\similar\models\Similar;
+
 /**
  * @author Alexey Tatarinov <tatarinov@shogo.ru>
  * @link https://github.com/shogodev/argilla/
@@ -101,19 +104,22 @@ class RelatedProductsBehavior extends AssociationBehavior
     return $list->getDataProvider();
   }
 
+  /**
+   * @return null|Showcase
+   * @throws CException
+   */
   public function getElasticSimilarTabs()
   {
     /**
      * @var Similar[] $similarList
      */
-    Yii::import('backend.modules.product.modules.elastic.models.Similar');
-    if( !($similarList = $this->owner->section->getAssociationForMe('Similar')->getModels()) )
+    if( !($similarList = $this->owner->section->getAssociationForMe(Similar::class)->getModels()) )
       return null;
 
     $tabs = new Showcase(new CDbCriteria(), false);
     foreach($similarList as $similar)
     {
-      $elastic = new \argilla\elasticSearch\ElasticSearchSimilarProduct();
+      $elastic = new \argilla\elasticSearch\similar\SimilarProductClient();
       $productIdList = $elastic->getSimilarForProduct($this->owner, $similar->id);
       $criteria = new CDbCriteria();
       $criteria->addInCondition('t.id', $productIdList);

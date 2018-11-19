@@ -136,14 +136,6 @@ class BModule extends CWebModule
     return array();
   }
 
-  public function getControllerId($class)
-  {
-    if( $id = array_search($class, $this->controllerMap) )
-      return $id;
-
-    throw new CHttpException(500, $class.' не найден в controllerMap модуля '.$this->getName() );
-  }
-
   /**
    * Загрузка всех контроллеров из модуля в controllerMap
    */

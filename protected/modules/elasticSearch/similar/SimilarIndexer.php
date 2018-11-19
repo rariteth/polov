@@ -23,7 +23,7 @@ class SimilarIndexer implements IndexerInterface
    */
   public function reindex()
   {
-    $indexer = new ElasticIndexer(ElasticFactory::SIMILAR_INDEXER, 'product');
+    $indexer = new ElasticIndexer(ElasticFactory::SIMILAR_INDEXER, ElasticFactory::TYPE_PRODUCT);
     $indexer->setChunkSize(1000);
     $indexer->setMappingAttributes($this->getAttributesForIndexation());
     $indexer->setDocumentIterator($this->createDocumentIterator());

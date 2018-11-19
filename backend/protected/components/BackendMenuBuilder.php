@@ -44,6 +44,10 @@ class BackendMenuBuilder
     else
     {
       $tree = $this->menu->tree;
+
+      if( empty($tree[$this->menu->currentGroup]['items']) )
+        return [];
+
       foreach($tree[$this->menu->currentGroup]['items'] as $moduleId => $item)
       {
         if( isset($item['active']) && $item['active'] )

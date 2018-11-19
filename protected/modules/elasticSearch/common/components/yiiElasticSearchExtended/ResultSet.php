@@ -17,6 +17,9 @@ class ResultSet extends \YiiElasticSearch\ResultSet
     return isset($this->_raw['aggregations']) ? $this->_raw['aggregations'] : array();
   }
 
+  /**
+   * @return array|\YiiElasticSearch\SearchResult[]
+   */
   public function getResults()
   {
     $hits = array();

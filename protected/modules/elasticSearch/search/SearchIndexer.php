@@ -23,7 +23,7 @@ class SearchIndexer implements IndexerInterface
    */
   public function reindex()
   {
-    $indexer = new ElasticIndexer(ElasticFactory::SEARCH_INDEXER, 'product');
+    $indexer = new ElasticIndexer(ElasticFactory::SEARCH_INDEXER, ElasticFactory::TYPE_PRODUCT);
     $indexer->setChunkSize(1000);
     $indexer->setSettings($this->getSettings());
     $indexer->setMapping($this->getMapping());

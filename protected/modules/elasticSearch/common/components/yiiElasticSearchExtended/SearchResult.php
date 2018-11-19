@@ -11,12 +11,6 @@ class SearchResult extends \YiiElasticSearch\SearchResult
 {
   public function __construct(ResultSet $resultSet, array $result)
   {
-    $this->_resultSet = $resultSet;
-    $this->_index = $result['_index'];
-    $this->_type = $result['_type'];
-    $this->_id = $result['_id'];
-    $this->_score = $result['_score'];
-    $this->_source = isset($result['_source']) ? $result['_source'] : [];
-    $this->_scriptFields = isset($result['fields']) ? $result['fields'] : array();
+    parent::__construct($resultSet, $result);
   }
 }

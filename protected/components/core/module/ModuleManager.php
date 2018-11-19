@@ -12,6 +12,32 @@ Yii::import('backend.components.BackendMenuInterface');
 
 class ModuleManager
 {
+  public function getBackendModules()
+  {
+    $modules = $this->findModulesByPath(Yii::getPathOfAlias('backend'));
+    $modules = array_merge($modules, $this->findModulesByConfig(require Yii::getPathOfAlias('backend.config.backend').'.php'));
+    $modules = array_merge($modules, $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php'));
+
+    return $modules;
+  }
+
+  public function getFrontendModules()
+  {
+    $modules = $this->findModulesByPath(Yii::getPathOfAlias('frontend'));
+    $modules = array_merge($modules, $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.frontend').'.php'));
+    $modules = array_merge($modules, $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php'));
+
+    return $modules;
+  }
+
+  public function initializeModules()
+  {
+    foreach(Yii::app()->getModules() as $moduleId => $moduleData)
+    {
+      Yii::app()->getModule($moduleId);
+    }
+  }
+
   /**
    * @param string $basePath
    * @param bool $withModulePath
@@ -68,7 +94,7 @@ class ModuleManager
   /**
    * @throws ReflectionException
    */
-  public function initializationMenu()
+  public function initializeMenu()
   {
     $exceptions = ['gii'];
 

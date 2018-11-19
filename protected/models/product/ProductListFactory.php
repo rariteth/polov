@@ -5,6 +5,9 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
+use argilla\elasticSearch\common\ElasticProductList;
+
 Yii::import('frontend.models.product.components.RelatedProductManager');
 
 class ProductListFactory

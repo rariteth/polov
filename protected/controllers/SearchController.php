@@ -16,8 +16,8 @@ class SearchController extends FController
     
     $this->breadcrumbs = array('Результаты поиска по запросу: '.$this->query);
   
-    //$dataSearch = $this->getDataElastic(500);
-    $dataSearch = $this->getData($this->query);
+    $dataSearch = $this->getDataElastic(500);
+    //$dataSearch = $this->getData($this->query);
 
     $this->render('search', array(
       'dataProvider' => $dataSearch,
@@ -97,19 +97,25 @@ class SearchController extends FController
 
   public function getDataElastic($limit = 500)
   {
-    $elastic = new  argilla\elasticSearch\ElasticSearchProduct();
-    $elastic->setIndex('search');
-
+    $elastic = new  argilla\elasticSearch\search\SearchClient();
     $ids = $elastic->search($this->query, 0, $limit);
 
     $criteria = new CDbCriteria();
-    $criteria->order = 'dump DESC';
+    $criteria->order = 't.dump DESC';
     $criteria->limit = $limit;
+    $criteria->addInCondition('t.id', $ids);
 
     if( !empty($ids) )
       $criteria->order .= ', FIELD(t.id,'.implode(',', $ids).')';
 
-    return Product::model()->visible()->findAllByPk($ids, $criteria);
+    $productList = new ProductList($criteria);
+    $productList->pagination = new FPagination();
+    $productList->pagination->validateCurrentPage = false;
+    $productList->pagination->pageSize = 60;
+    Product::model()->resetScope()->setDbCriteria($criteria);
+    $dataProvider = $productList->getDataProvider();
+
+    return $dataProvider;
   }
   
   private function createIndexTable()

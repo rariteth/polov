@@ -58,6 +58,10 @@ class FApplication extends CWebApplication
     parent::init();
 
     $this->setProjectName();
+
+    $moduleManager = new argilla\core\module\ModuleManager();
+    $this->setModules($moduleManager->getFrontendModules());
+    $moduleManager->initializeModules();
   }
 
   protected function setProjectName()

@@ -8,7 +8,7 @@
 
 namespace argilla\filter\components\count;
 
-use argilla\elasticSearch\facet\ElasticSearchProduct;
+use argilla\elasticSearch\facet\FacetClient;
 use CDbCriteria, Exception, Http404Exception;
 use SqlHelper;
 
@@ -25,11 +25,11 @@ class ElasticFilterCounter extends AbstractFilterCounter
    */
   public function count()
   {
-    $ESProduct = new ElasticSearchProduct();
+    $facetClient = new FacetClient();
 
     try
     {
-      list($countList, $idList, $totalCount) = $ESProduct->getAmounts($this->actionCriteria, $this->filter->getState(), $this->offset, $this->size);
+      list($countList, $idList, $totalCount) = $facetClient->getAmounts($this->actionCriteria, $this->filter->getState(), $this->offset, $this->size);
     }
     catch(Exception $e)
     {

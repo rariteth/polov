@@ -115,6 +115,21 @@ class BMenu extends CComponent
   }
 
   /**
+   * @param $module
+   * @param $class
+   *
+   * @return false|int|string
+   * @throws CHttpException
+   */
+  protected function findControllerInModule($class, $module)
+  {
+    if( $id = array_search($class, $module->controllerMap) )
+      return $id;
+
+    throw new CHttpException(500, $class.' не найден в controllerMap модуля '.$module->getName());
+  }
+
+  /**
    * @param array $filteredModules
    * @param $parent
    *
@@ -245,6 +260,8 @@ class BMenu extends CComponent
    * @param BModule $module
    *
    * @return bool
+   * @throws CHttpException
+   * @throws ReflectionException
    */
   private function createGroupsMenu($module)
   {
@@ -253,7 +270,7 @@ class BMenu extends CComponent
       if( !$controllerClass = $this->getAllowedControllerClass($module) )
         return false;
 
-      $controllerId = $module->getControllerId($controllerClass);
+      $controllerId = $this->findControllerInModule($controllerClass, $module);
       $groupName = Arr::get($this->groupNames, $module->group, []);
 
       $item = array(
@@ -273,7 +290,7 @@ class BMenu extends CComponent
       }
       else
       {
-         $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
+        $this->tree[$module->group] = array_merge($this->tree[$module->group], $item);
       }
     }
 
@@ -285,13 +302,14 @@ class BMenu extends CComponent
    *
    * @return bool
    * @throws CHttpException
+   * @throws ReflectionException
    */
   private function createModulesMenu($module)
   {
     if( !$controllerClass = $this->getAllowedControllerClass($module) )
       return false;
 
-    $controllerId = $module->getControllerId($controllerClass);
+    $controllerId = $this->findControllerInModule($controllerClass, $module);
 
     $item = array(
       'label' => $module->name,
@@ -327,6 +345,7 @@ class BMenu extends CComponent
    *
    * @return bool
    * @throws CHttpException
+   * @throws ReflectionException
    */
   private function createFakeModulesMenu($module)
   {
@@ -342,7 +361,7 @@ class BMenu extends CComponent
 
           if( AccessHelper::checkAccessByNameClasses(get_class($module), $controllerClass) )
           {
-            $controllerId = $module->getControllerId($controllerClass);
+            $controllerId = $this->findControllerInModule($controllerClass, $module);
 
             if( !isset($this->modules[$module->group][$key]) )
             {
@@ -373,10 +392,11 @@ class BMenu extends CComponent
   }
 
   /**
-   * @param string $moduleId
    * @param BModule $module
    *
-   * @return array()
+   * @return void ()
+   * @throws CHttpException
+   * @throws ReflectionException
    */
   private function createSubmodulesMenu($module)
   {

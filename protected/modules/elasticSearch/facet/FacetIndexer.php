@@ -23,7 +23,7 @@ class FacetIndexer implements IndexerInterface
    */
   public function reindex()
   {
-    $indexer = new ElasticIndexer(ElasticFactory::FACET_INDEXER, 'product');
+    $indexer = new ElasticIndexer(ElasticFactory::FACET_INDEXER, ElasticFactory::TYPE_PRODUCT);
     $indexer->setChunkSize(1000);
     $indexer->setMappingAttributes($this->getAttributesForIndexation());
     $indexer->setDocumentIterator($this->createDocumentIterator());

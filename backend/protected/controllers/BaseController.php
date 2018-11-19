@@ -8,22 +8,21 @@
  */
 class BaseController extends BController
 {
-  /**
-   * @throws CException
-   */
   public function actionIndex()
   {
-    if( !Yii::app()->user->isGuest )
-    {
-      $defaultRoute = Yii::app()->menu->getDefaultRout('help/help/index');
-      Yii::app()->request->redirect(Yii::app()->createUrl($defaultRoute));
-    }
-    else
+    if( Yii::app()->user->isGuest )
     {
       $this->actionLogin();
     }
+    else
+    {
+      $this->render('/base/dashboard');
+    }
   }
 
+  /**
+   * @throws CHttpException
+   */
   public function actionError()
   {
     if( $error = Yii::app()->errorHandler->error )
@@ -41,6 +40,9 @@ class BaseController extends BController
     }
   }
 
+  /**
+   * @throws BTestRedirectException
+   */
   public function actionLogout()
   {
     Yii::app()->user->logout();
@@ -52,10 +54,13 @@ class BaseController extends BController
     return null;
   }
 
+  /**
+   * @throws BTestRedirectException
+   */
   private function actionLogin()
   {
     $model = new LoginForm();
-    $ajax  = Yii::app()->request->getPost('ajax');
+    $ajax = Yii::app()->request->getPost('ajax');
 
     if( isset($ajax) && $ajax === 'login-form' )
     {

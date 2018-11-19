@@ -20,18 +20,9 @@ class BModule extends CWebModule
 
   public $enabled = true;
 
-  public $autoloaded;
-
   public $defaultUploadDir = 'f/';
 
   public $thumbsSettings = [];
-
-  /**
-   * Список других модулей, от которых зависит текущий модуль
-   *
-   * @var array
-   */
-  public $moduleDependencies = [];
 
   /**
    * Подкаталоги модуля для загрузки

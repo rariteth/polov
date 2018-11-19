@@ -28,7 +28,7 @@ class ModuleManager
       if( preg_match("/\w+/", basename($moduleDirectory)) )
       {
         $moduleName = basename($moduleDirectory);
-        $modules[$moduleName] = ['autoloaded' => true];
+        $modules[$moduleName] = [];
 
         // Использует только для постраенмя rbac
         if( $withModulePath )
@@ -58,7 +58,6 @@ class ModuleManager
             continue;
 
           $modules[$moduleName] = $module;
-          $modules[$moduleName]['autoloaded'] = true;
         }
       }
     }
@@ -81,7 +80,7 @@ class ModuleManager
     /** @var \BModule $module */
     foreach(Yii::app()->getModules() as $moduleId => $module)
     {
-      if( in_array($moduleId, $exceptions) || !$module['autoloaded'] )
+      if( in_array($moduleId, $exceptions) )
         continue;
 
       $module = Yii::app()->getModule($moduleId);

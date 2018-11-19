@@ -128,9 +128,6 @@ class BMenu extends CComponent
 
     foreach($filteredModules as $moduleId => $moduleConfig)
     {
-      if( empty($moduleConfig['autoloaded']) || $moduleConfig['autoloaded'] == false )
-        continue;
-
       if( $this->isNameSpaceUsed($moduleConfig['class']) )
       {
         $moduleClassName = $moduleConfig['class'];
@@ -146,7 +143,15 @@ class BMenu extends CComponent
         }
       }
 
-      $modules[$moduleId] = new $moduleClassName($moduleId, $parent);
+      // Пытаемся получить модуль через приложение
+      if( $module = Yii::app()->getModule($moduleId) )
+      {
+        $modules[$moduleId] = $module;
+      }
+      else
+      {
+        $modules[$moduleId] = new $moduleClassName($moduleId, $parent);
+      }
 
       if( !empty($moduleConfig['modules']) )
       {

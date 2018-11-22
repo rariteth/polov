@@ -20,7 +20,8 @@ class FilterElementItemUrl extends FilterElementItem
 {
   public function render($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $paramList = Arr::mergeAssoc($this->getFilter()->getState()->toArray(), [$this->parent->id => [$this->id => $this->id]]);
+    $paramList = $this->getFilter()->getState()->toArray();
+    $paramList[$this->parent->id] = [$this->id => $this->id];
 
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }

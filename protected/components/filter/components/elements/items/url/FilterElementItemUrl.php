@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2017 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\filter\components\elements\items\url;
 
 use argilla\filter\components\elements\items\FilterElementItem;
@@ -19,7 +20,9 @@ class FilterElementItemUrl extends FilterElementItem
 {
   public function render($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $this->renderUrl($template, $this->getUrlByParams($this->getParamList()), $hintTemplate, $labelOptions);
+    $paramList = Arr::mergeAssoc($this->getFilter()->getState()->toArray(), [$this->parent->id => [$this->id => $this->id]]);
+
+    $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
   public function renderRemoveButton($template = '{labelTitle}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
@@ -30,13 +33,25 @@ class FilterElementItemUrl extends FilterElementItem
     if( $this->parent->getDefault() )
       return;
 
-    $paramList = $this->getParamList();
-    unset($paramList[$this->parent->id]);
+    $paramList = $this->getFilter()->getState()->toArray();
+    $this->removeCurrentParam($paramList);
 
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
-  protected function renderUrl($template, $url,$hintTemplate, $labelOptions)
+  public function renderAnd($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    $list = $this->getFilter()->getState()->toArray();
+
+    $value = !is_array($list[$this->parent->id]) ? [$list[$this->parent->id] => $list[$this->parent->id]] : $list[$this->parent->id];
+    $value[$this->id] = $this->id;
+
+    $list[$this->parent->id] = $value;
+
+    $this->renderUrl($template, $this->getUrlByParams($list), $hintTemplate, $labelOptions);
+  }
+
+  protected function renderUrl($template, $url, $hintTemplate, $labelOptions)
   {
     $text = ViewHelper::replace($template, [
       'labelTitle' => $this->getLabel(),
@@ -58,8 +73,11 @@ class FilterElementItemUrl extends FilterElementItem
     return $url;
   }
 
-  protected function getParamList()
+  protected function removeCurrentParam(&$paramList)
   {
-    return Arr::mergeAssoc($this->getFilter()->getState()->toArray(), [$this->parent->id => $this->id]);
+    unset($paramList[$this->parent->id][$this->id]);
+
+    if( empty($paramList[$this->parent->id]) )
+      unset($paramList[$this->parent->id]);
   }
 }

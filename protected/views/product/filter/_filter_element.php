@@ -27,9 +27,11 @@
         <div class="item">
           <?php
           if( $item->isSelected() )
-            $item->renderRemoveButton('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-radio is-checked'], '');
+            $item->renderRemoveButton('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox is-checked'], '');
+          else if( $item->getParent()->isSelected() )
+            $item->renderAnd('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox'], '');
           else
-            $item->render('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-radio'], '');
+            $item->render('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox'], '');
           ?>
           <div class="item--amount">(<?php echo $item->amount; ?>)</div>
         </div>

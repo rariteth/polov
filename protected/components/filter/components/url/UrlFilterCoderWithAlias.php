@@ -30,18 +30,24 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
     $this->init();
   }
 
-  protected function createUrlElement($parameter, $value)
+  protected function createUrlElement($parameter, array $value)
   {
-    return $this->getAliasByParameter($parameter).$this->paramDelimiter.$this->getAliasByVariant($parameter, $value);
+    $alias = [];
+    foreach($value as $item)
+    {
+      $alias[] = $this->getAliasByVariant($parameter, $item);
+    }
+
+    return $this->getAliasByParameter($parameter).$this->paramDelimiter.implode($this->valueDelimiter, $alias);
   }
 
   protected function splitParam($param)
   {
-    list($parameterAlias, $variantAlias) = parent::splitParam($param);
+    list($parameterAlias, $variantAliasList) = parent::splitParam($param);
     $parameter = $this->getParameterByAlias($parameterAlias);
-    $variant = $this->getVariantByAlias($parameter, $variantAlias);
+    $variantList = $this->getVariantByAlias($parameter, $variantAliasList);
 
-    return [$parameter, $variant];
+    return [$parameter, $variantList];
   }
 
   protected function init()
@@ -70,8 +76,16 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
     return FilterFacet::getInstance()->getAliasByVariant($parameter, $variant);
   }
 
-  private function getVariantByAlias($parameter, $alias)
+  private function getVariantByAlias($parameter, array $aliasList)
   {
-    return FilterFacet::getInstance()->getVariantByAlias($parameter, $alias);
+    $variantList = [];
+
+    foreach($aliasList as $alias)
+    {
+      $variant = FilterFacet::getInstance()->getVariantByAlias($parameter, $alias);
+      $variantList[$variant] = $variant;
+    }
+
+    return $variantList;
   }
 }

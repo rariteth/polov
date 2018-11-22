@@ -287,11 +287,14 @@ class Filter
       $state = $this->state->toArray();
       $params = Yii::app()->request->getUrlParams();
 
-      foreach($params as $param => $value)
+      foreach($params as $param => $valueList)
       {
-        if( !isset($state[$param][$value]) )
+        foreach($valueList as $value)
         {
-          throw new Http404Exception();
+          if( !isset($state[$param][$value]) )
+          {
+            throw new Http404Exception();
+          }
         }
       }
     }

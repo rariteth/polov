@@ -20,7 +20,7 @@ class FilterElementUrl extends FilterElement
 {
   protected $alias;
 
-  public $itemClass = 'argilla\\filter\\components\\elements\\items\\url\\FilterElementItemUrl';
+  public $itemClass = \argilla\filter\components\elements\items\url\FilterElementItemUrl::class;
 
   public function getAlias()
   {

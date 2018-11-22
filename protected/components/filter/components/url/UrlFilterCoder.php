@@ -18,6 +18,8 @@ class UrlFilterCoder
 
   protected $paramDelimiter = '-';
 
+  protected $valueDelimiter = '-and-';
+
   public $findDelimiterOnRight = false;
 
   public function encode($uri, $filterKey, $params)
@@ -35,8 +37,8 @@ class UrlFilterCoder
     $counter = 0;
     foreach($params as $key => $value)
     {
-      if( is_array($value) )
-        $value = reset($value);
+      $value = is_array($value) ? $value : [$value => $value];
+      asort($value);
 
       if( $counter > 0 )
         $url .= '/';
@@ -86,9 +88,9 @@ class UrlFilterCoder
     return Utils::buildUrl(['path' => $uri, 'query' => $get]);
   }
 
-  protected function createUrlElement($key, $value)
+  protected function createUrlElement($key, array $value)
   {
-    return $key.$this->paramDelimiter.$value;
+    return $key.$this->paramDelimiter.implode($this->valueDelimiter, $value);
   }
 
   protected function parseUrlElement($param, $params, &$filterParams, &$uri)
@@ -99,8 +101,8 @@ class UrlFilterCoder
     }
     else
     {
-      list($key, $value) = $this->splitParam($param);
-      $filterParams[$key] = $value;
+      list($key, $valueList) = $this->splitParam($param);
+      $filterParams[$key] = $valueList;
     }
   }
 
@@ -109,7 +111,20 @@ class UrlFilterCoder
     $delimiterPosition = $this->findDelimiterOnRight ? strrpos($param, $this->paramDelimiter) : strpos($param, $this->paramDelimiter);
     $key = substr($param, 0, $delimiterPosition);
     $value = substr($param, $delimiterPosition + 1);
+    $valueList = $this->splitValue($value);
 
-    return [$key, $value];
+
+    return [$key, $valueList];
+  }
+
+  protected function splitValue($value)
+  {
+    $valueList = [];
+    foreach(preg_split('/'.$this->valueDelimiter.'/', $value) as $item)
+    {
+      $valueList[$item] = $item;
+    }
+
+    return $valueList;
   }
 }

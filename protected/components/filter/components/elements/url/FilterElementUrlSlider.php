@@ -30,23 +30,6 @@ class FilterElementUrlSlider extends FilterElementSlider
     );
   }
 
-  public function buildItems($items, $state)
-  {
-    if( \Yii::app()->filter->isElastic() )
-    {
-      if( isset($items['min']) )
-        $this->setMinMaxValue($items['min']);
-      if( isset($items['max']) )
-        $this->setMinMaxValue($items['max']);
-
-      $this->setSelected($state);
-    }
-    else
-    {
-      parent::buildItems($items, $state);
-    }
-  }
-
   protected function createUrl()
   {
     /**

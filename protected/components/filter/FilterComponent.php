@@ -32,6 +32,11 @@ class FilterComponent extends CApplicationComponent
     return $this->counterType == 'elastic';
   }
 
+  public function isTypeUrl()
+  {
+    return $this->type == 'url';
+  }
+
   private function createFilter($filterKey = null, array $groups = [])
   {
     $elementFactory = new ElementFactory();

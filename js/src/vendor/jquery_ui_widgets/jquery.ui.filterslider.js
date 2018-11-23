@@ -31,7 +31,7 @@
       timers: {},
       notSubmitClass: 'js-not-submit-on-change',
       applyImmediately: false,
-      submitImmediately: false,
+      submitImmediately: false
     },
 
     submit: function() {

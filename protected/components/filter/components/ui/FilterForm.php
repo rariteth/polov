@@ -37,6 +37,10 @@ class FilterForm
   {
     $this->parent = $parent;
     $this->clearFilterButtonId = 'js-clear-'.$this->parent->getFilterKey();
+
+    // Отправк сабмита по умолчанию через HistoryApi
+    if( !Yii::app()->filter->isTypeUrl() )
+      $this->submitThroughHistory();
   }
 
   public function begin($ajaxSubmitUrl = null, $postSubmitUrl = null, $formId = null, $listViewId = 'product_list', $htmlOptions = [])

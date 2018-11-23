@@ -184,7 +184,8 @@ $config = [
     'filter' => [
       'class' => 'argilla\\filter\\FilterComponent',
       'counterType' => 'elastic',
-      'type' => 'url'
+      'type' => 'session'
+      //'type' => 'url'
     ],
 
     'request' => [

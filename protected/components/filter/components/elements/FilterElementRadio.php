@@ -10,7 +10,7 @@ namespace argilla\filter\components\elements;
 
 class FilterElementRadio extends FilterElement
 {
-  public $itemClass = 'FilterElementItemRadio';
+  public $itemClass = \argilla\filter\components\elements\items\FilterElementItemRadio::class;
 
   /**
    * @return string

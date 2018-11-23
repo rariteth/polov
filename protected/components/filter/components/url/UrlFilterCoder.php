@@ -14,8 +14,6 @@ Yii::import('frontend.share.helpers.Utils');
 
 class UrlFilterCoder
 {
-  const SLIDER_PREFIX = '';
-
   protected $filerSuffix = '/';
 
   protected $paramDelimiter = '-';
@@ -103,9 +101,6 @@ class UrlFilterCoder
     }
     else
     {
-      //Удаляем префикс слайдера
-      $param = preg_replace('/^'.self::SLIDER_PREFIX.'/', '', $param);
-
       list($key, $valueList) = $this->splitParam($param);
       $filterParams[$key] = $valueList;
     }

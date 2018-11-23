@@ -34,6 +34,8 @@ Yii::import('backend.modules.product.components.FilterData');
  */
 class BFacetParameter extends FacetParameter
 {
+  use BackendActiveRecordTrait;
+
   const RANGE = 'range';
 
   const SLIDER = 'slider';
@@ -46,7 +48,7 @@ class BFacetParameter extends FacetParameter
 
   public static $SORTING_TYPES = [0 => 'По алфавиту', 1 => 'По позиции'];
 
-  use BackendActiveRecordTrait;
+  protected $sliderPrefix = 'slider_';
 
   protected $data;
 
@@ -63,7 +65,9 @@ class BFacetParameter extends FacetParameter
       ['field_type, data_type, default_value', 'length', 'max' => 10],
       ['notice, groups_json', 'safe'],
       ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
-      ['eval_code', 'checkEvalCode']
+      ['eval_code', 'checkEvalCode'],
+      ['alias', 'sliderPrefixValidator'],
+
     ];
   }
 
@@ -173,5 +177,16 @@ class BFacetParameter extends FacetParameter
     }
 
     return true;
+  }
+
+  public function sliderPrefixValidator($attr)
+  {
+    if( $this->filter_type != self::SLIDER )
+      return;
+
+    if( !preg_match('/^'.$this->sliderPrefix.'.*/', $this->alias) )
+    {
+      $this->addError('alias', 'Для слайдера обазателен alias с префиксом '.$this->sliderPrefix.'. Пример: '.$this->sliderPrefix.'price');
+    }
   }
 }

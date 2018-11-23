@@ -55,7 +55,7 @@ class FilterElementUrlSlider extends FilterElementSlider
     $request = \Yii::app()->request;
     $params = $this->getParent()->getState()->toArray();
     unset($params[$this->id]);
-    $params[UrlFilterCoder::SLIDER_PREFIX.$this->id] = '%';
+    $params[$this->id] = '%';
     $url = $request->getFilterUrl($params);
 
     return $url;

@@ -22,9 +22,16 @@ class BCommonAssociationButton extends BAssociationButton
 {
   public $ajaxAction = '/product/commonAssociation/commonAssociation/association';
 
-  public $parameters = array(
+  protected $defaultParameters = [
     'BPkColumn[associationClass]' => 'commonAssociation.models.BCommonAssociation',
-  );
+  ];
+
+  public function init()
+  {
+    $this->parameters  = Arr::mergeElement($this->defaultParameters, $this->parameters);
+    parent::init();
+  }
+
 
   protected function getAssociationsCount($parameters)
   {

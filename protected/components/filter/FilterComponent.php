@@ -27,6 +27,11 @@ class FilterComponent extends CApplicationComponent
     return $this->createFilter($filterKey, $groups);
   }
 
+  public function isElastic()
+  {
+    return $this->counterType == 'elastic';
+  }
+
   private function createFilter($filterKey = null, array $groups = [])
   {
     $elementFactory = new ElementFactory();

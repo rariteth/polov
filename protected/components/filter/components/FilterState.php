@@ -152,12 +152,18 @@ class FilterState extends CComponent
     }
   }
 
-  /**
-   * @param array $request
-   */
-  public function processState(array $request)
+  public function processState($filterKey)
   {
-    if( $submit = Arr::cut($request, 'submit') )
+    // Параметры слайдера
+    $params = Yii::app()->request->getParam($filterKey, []);
+
+    if( Yii::app()->request instanceof \FilterHttpRequest)
+    {
+      // Объединяем парамтеры слайдера с выбранными параметрами фильтра
+      $params = Arr::mergeAssoc(Yii::app()->request->getUrlParams(), $params);
+    }
+
+    if( $submit = Arr::cut($params, 'submit') )
     {
       if( $submit === 'amount' )
       {
@@ -165,7 +171,7 @@ class FilterState extends CComponent
         $this->amountOnly = true;
       }
 
-      $this->setState($request);
+      $this->setState($params);
     }
   }
 

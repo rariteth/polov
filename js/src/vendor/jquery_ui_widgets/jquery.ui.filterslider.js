@@ -31,7 +31,7 @@
       timers: {},
       notSubmitClass: 'js-not-submit-on-change',
       applyImmediately: false,
-      submitImmediately: false
+      submitImmediately: false,
     },
 
     submit: function() {
@@ -39,8 +39,14 @@
       var input = widget.element.siblings('input:hidden');
       var form = widget.element.siblings('input:hidden').closest('form');
 
-      input.val(input.data('value'));
-      form.submit();
+      if( input.data('template-url') ) {
+        location.href = input.data('template-url').replace('%', input.data('value'));
+      }
+      else
+      {
+        input.val(input.data('value'));
+        form.submit();
+      }
     },
 
     _create: function() {
@@ -167,7 +173,9 @@
 
       var value = this._normalizeValue(minInput.val()) + '-' + this._normalizeValue(maxInput.val());
       var data = form.serializeArray();
-      var ajaxUrl = this.options.ajaxUrl ? this.options.ajaxUrl : form.attr('action');
+
+      var url = this.options.ajaxUrl ? this.options.ajaxUrl : form.attr('action');
+      var ajaxUrl = hiddenInput.data('check-amount-url') ? hiddenInput.data('check-amount-url') : url;
 
       for (var i in data) {
         if (data.hasOwnProperty(i)) {

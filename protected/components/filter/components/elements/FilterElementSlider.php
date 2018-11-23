@@ -5,11 +5,12 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\filter\components\elements;
 
 use argilla\filter\components\Filter;
-
 use JsonSerializable, CHtml, Arr;
+
 /**
  * Class FilterElementSlider
  */
@@ -39,7 +40,12 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
   public function render()
   {
     $value = !empty($this->selected) ? Arr::reset($this->selected) : null;
-    echo CHtml::hiddenField($this->name, $value, array('id' => CHtml::getIdByName($this->getName()), 'data-value' => $value));
+
+    echo CHtml::hiddenField($this->name, $value, [
+        'id' => CHtml::getIdByName($this->getName()),
+        'data-value' => $value
+      ]
+    );
   }
 
   public function prepareAvailableValue($value)
@@ -48,17 +54,6 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
     $this->setMinMaxValue($normalized);
 
     return $this->getValueIndex($normalized);
-  }
-
-  protected function setMinMaxValue($value)
-  {
-    if( $this->minValue === null )
-      $this->minValue = $value;
-
-    if( $value > 0 )
-      $this->minValue = min($this->minValue, $value);
-
-    $this->maxValue = max($this->maxValue, $value);
   }
 
   public function getSelectedMin($range = 0)
@@ -129,6 +124,17 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
     }
 
     return $this->ranges;
+  }
+
+  protected function setMinMaxValue($value)
+  {
+    if( $this->minValue === null )
+      $this->minValue = $value;
+
+    if( $value > 0 )
+      $this->minValue = min($this->minValue, $value);
+
+    $this->maxValue = max($this->maxValue, $value);
   }
 
   protected function getStep()

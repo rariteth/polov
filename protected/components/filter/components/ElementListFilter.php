@@ -9,6 +9,7 @@ namespace argilla\filter\components;
 
 use argilla\filter\components\ElementList;
 use argilla\filter\components\elements\FilterElement;
+use argilla\filter\components\elements\FilterElementSlider;
 
 class ElementListFilter
 {
@@ -38,6 +39,16 @@ class ElementListFilter
     {
       $filteredElements =  array_filter($elements, function(FilterElement $element) use ($allowWithPropertyShowOne, $allowSelected)
       {
+        if( $element->isSlider() )
+        {
+          /** @var FilterElementSlider $slider */
+          $slider = $element;
+          if( $slider->isEmpty() )
+            return false;
+          else
+            return true;
+        }
+
         if( $allowWithPropertyShowOne )
         {
           $minimalAmount = $element->showOne ? 1 : 2;

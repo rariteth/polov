@@ -75,7 +75,7 @@ class Filter
     $stateStorage->setFilterKey($this->filterKey);
 
     $this->state = new FilterState($stateStorage);
-    $this->state->processState(Yii::app()->request->getParam($this->filterKey, []));
+    $this->state->processState($this->filterKey);
 
     $this->elementList = new ElementList();
   }
@@ -284,6 +284,10 @@ class Filter
   {
     if( Yii::app()->request instanceof FilterHttpRequest )
     {
+      // Пропускаем проверку для уточнения значений слайдера
+      if( $this->getState()->isAmountOnly() )
+        return;
+
       $state = $this->state->toArray();
       $params = Yii::app()->request->getUrlParams();
 

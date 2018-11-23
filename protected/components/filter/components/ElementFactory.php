@@ -8,7 +8,6 @@
 
 namespace argilla\filter\components;
 
-use argilla\filter\components\count\AbstractFilterCounter;
 use argilla\filter\components\elements\FilterElement;
 use argilla\filter\components\elements\FilterElementCheckbox;
 use argilla\filter\components\elements\FilterElementParameter;
@@ -19,22 +18,15 @@ use argilla\filter\components\elements\url\FilterElementUrl;
 use argilla\filter\components\elements\url\FilterElementUrlColor;
 use argilla\filter\components\elements\url\FilterElementUrlParameter;
 use argilla\filter\components\elements\url\FilterElementUrlRange;
+use argilla\filter\components\elements\url\FilterElementUrlSlider;
 use argilla\filter\components\storage\InterfaceStateStorage;
 use argilla\filter\components\storage\SessionStateStorage;
 use argilla\filter\components\storage\UrlStateStorage;
-
 use argilla\filter\components\count\FacetFilterCounter;
 use argilla\filter\components\count\ElasticFilterCounter;
-
-use argilla\filter\components\Filter;
-
 use argilla\filter\components\elements\FilterElementSlider;
 
-use argilla\filter\FilterComponent;
 use Yii, CDbCriteria, RuntimeException, CHtml, Arr;
-
-//use Filter, FilterElement, FilterElementSlider, FilterElementRadio, FilterElementCheckbox, FilterElementRange, FilterElementParameterColor, FilterElementParameter;
-//use FilterElementUrlRange, FilterElementUrl, FilterElementUrlParameter;
 use DaoCommon, DaoParameter, DaoFacet, DaoAssignment, AssignmentHelper, SortingHelper;
 
 Yii::import('frontend.share.components.dao.DaoParameter');
@@ -195,6 +187,12 @@ class ElementFactory
 
       case 'color':
         $element = new FilterElementUrlColor();
+        break;
+
+      case 'slider':
+        $element = new FilterElementUrlSlider();
+        $element->step = $elementData['slider_step'];
+        $element->borderRange = $elementData['slider_border_range'];
         break;
     }
 

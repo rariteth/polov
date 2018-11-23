@@ -41,7 +41,7 @@
           tooltipButton  : '#filter-tooltip-button',
           tooltipCounter : '#filter-tooltip-counter',
           filterButton   : '#filter-submit'
-        }
+        },
       });
     };
 

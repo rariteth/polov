@@ -44,7 +44,7 @@ class ProductSelectionBehavior extends SBehavior
     $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
     $this->selection->addElement($type);
 
-    $price = new FilterElementRangeSingle();
+    $price = new FilterElementRange();
     $price->id = 'price';
     $price->label = 'Цена';
     $price->position = 200;
@@ -67,7 +67,7 @@ class ProductSelectionBehavior extends SBehavior
 
     foreach($parameters as $parameter)
     {
-      $parameterFilter = new FilterElementParameterRadio();
+      $parameterFilter = new FilterElementParameter();
       $parameterFilter->id = $parameter->id;
       $parameterFilter->key = $parameter->key;
       $parameterFilter->label = $parameter->name;

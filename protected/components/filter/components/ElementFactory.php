@@ -9,9 +9,9 @@
 namespace argilla\filter\components;
 
 use argilla\filter\components\elements\FilterElement;
-use argilla\filter\components\elements\FilterElementCheckbox;
+use argilla\filter\components\elements\FilterElementInput;
 use argilla\filter\components\elements\FilterElementParameter;
-use argilla\filter\components\elements\FilterElementParameterColor;
+use argilla\filter\components\elements\FilterElementColor;
 use argilla\filter\components\elements\FilterElementRadio;
 use argilla\filter\components\elements\FilterElementRange;
 use argilla\filter\components\elements\url\FilterElementUrl;
@@ -137,21 +137,16 @@ class ElementFactory
         $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
         break;
 
-      case 'radio':
-        $element = new FilterElementRadio();
-        break;
-
-      case 'checkbox':
-
+      case 'input':
         if( $elementData['field_type'] == 'parameter' )
           $element = new FilterElementParameter();
         else
-          $element = new FilterElementCheckbox();
+          $element = new FilterElementInput();
 
         break;
 
       case 'color':
-        $element = new FilterElementParameterColor();
+        $element = new FilterElementColor();
         break;
 
       case 'slider':
@@ -177,8 +172,7 @@ class ElementFactory
         $element->setRanges(Arr::convertRangeToFilterLabels(json_decode($elementData['filter_data'], true)));
         break;
 
-      case 'checkbox':
-      case 'radio':
+      case 'input':
         if( $elementData['field_type'] == 'parameter' )
           $element = new FilterElementUrlParameter();
         else
@@ -214,6 +208,7 @@ class ElementFactory
     $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
     $element->parent = $elementData['parent'];
+    $element->setMultiSelect((bool) $elementData['multiselect']);
 
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter )
     {

@@ -1,0 +1,106 @@
+<?php
+/**
+ * @author Alexey Tatarinov <tatarinov@shogo.ru>
+ * @link https://github.com/shogodev/argilla/
+ * @copyright Copyright &copy; 2003-2018 Shogo
+ * @license http://argilla.ru/LICENSE
+ */
+namespace argilla\filter\components\ui;
+
+use argilla\filter\components\elements\items\FilterElementItem;
+use argilla\filter\components\elements\items\FilterElementItemSelected;
+use CHtml;
+use ViewHelper;
+use Yii;
+
+class ItemUrlUi implements ItemUiInterface
+{
+  protected $item;
+
+  public function __construct(FilterElementItem $item)
+  {
+    $this->item = $item;
+  }
+
+  public function renderItem($template = '{labelTitle}&nbsp;{amount}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    $element = $this->item->getParent();
+    $paramList = $this->item->getFilter()->getState()->toArray();
+    if( $element->isMultiple() && $element->isSelected() )
+    {
+      $value = !is_array($paramList[$element->id]) ? [$paramList[$element->id] => $paramList[$element->id]] : $paramList[$element->id];
+      $value[$this->item->id] = $this->item->id;
+      $paramList[$element->id] = $value;
+    }
+    else
+    {
+      $paramList[$element->id] = [$this->item->id => $this->item->id];
+    }
+
+    $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
+  }
+
+  public function renderSelectedItem($template, $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    if( $this instanceof FilterElementItemSelected )
+      return;
+
+    if( $this->item->getParent()->getDefault() )
+      return;
+
+    $this->renderUrl($template, $this->getUrlRemoveItem(), $hintTemplate, $labelOptions);
+  }
+
+  public function renderRemoveButton($content, $htmlOptions = [])
+  {
+    if( $this instanceof FilterElementItemSelected )
+      return;
+
+    if( $this->item->getParent()->getDefault() )
+      return;
+
+    echo CHtml::link($content, $this->getUrlRemoveItem(), $htmlOptions);
+  }
+
+  protected function renderUrl($template, $url, $hintTemplate, $labelOptions)
+  {
+    $text = ViewHelper::replace($template, [
+      'labelTitle' => $this->item->getLabel(),
+      'hint' => $this->renderHint($hintTemplate),
+      'amount' => $this->item->getAmount()
+    ], true);
+
+    echo CHtml::link($text, $url, $labelOptions);
+  }
+
+  protected function renderHint($hitTemplate = '')
+  {
+    if( !($hint = $this->item->getHint()) )
+      return '';
+
+    return ViewHelper::replace($hitTemplate, [
+      'hint' => $hint
+    ]);
+  }
+
+  protected function getUrlRemoveItem()
+  {
+    $paramList = $this->item->getFilter()->getState()->toArray();
+    $this->removeCurrentParam($paramList);
+
+    return $this->getUrlByParams($paramList);
+  }
+
+  protected function getUrlByParams($params)
+  {
+    return Yii::app()->filter->request->getFilterUrl($params);
+  }
+
+  protected function removeCurrentParam(&$paramList)
+  {
+    unset($paramList[$this->item->getParent()->id][$this->item->id]);
+
+    if( empty($paramList[$this->item->getParent()->id]) )
+      unset($paramList[$this->item->getParent()->id]);
+  }
+}

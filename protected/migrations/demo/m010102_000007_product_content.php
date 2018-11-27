@@ -74,10 +74,10 @@ class m010102_000007_product_content extends CDbMigration
       ('BProduct', 'Product', 3, 'BProduct', 'Product', 3),
       ('BProduct', 'Product', 3, 'BProduct', 'Product', 4);");
 
-    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`) VALUES (1 , 'price');");
-    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`) VALUES (2 , 'type_id');");
-    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`) VALUES (3 , '3');");
-    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`) VALUES (4 , '4');");
+    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`, `filter_type`) VALUES (1 , 'price', 'slider');");
+    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`, `filter_type`) VALUES (2 , 'type_id', 'input');");
+    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`, `filter_type`) VALUES (3 , '3', 'input');");
+    $this->execute("INSERT INTO  `{{faceted_parameter}}` (`id` , `parameter`, `filter_type`) VALUES (4 , '4', 'input');");
 
     $this->reindex();
 	}

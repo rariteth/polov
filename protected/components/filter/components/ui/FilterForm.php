@@ -38,7 +38,7 @@ class FilterForm
     $this->parent = $parent;
     $this->clearFilterButtonId = 'js-clear-'.$this->parent->getFilterKey();
 
-    // Отправк сабмита по умолчанию через HistoryApi
+    // Отправка сабмита по умолчанию через HistoryApi
     if( !Yii::app()->filter->isTypeUrl() )
       $this->submitThroughHistory();
   }
@@ -113,8 +113,7 @@ class FilterForm
     if( $isAllowedShow && !$this->parent->showClearButton() )
       return;
 
-    $isFilterUrlType = Yii::app()->request instanceof \FilterHttpRequest;
-    if( $isFilterUrlType )
+    if( Yii::app()->filter->isTypeUrl() )
     {
       $url = Yii::app()->request->getFilterUrl([]);
     }

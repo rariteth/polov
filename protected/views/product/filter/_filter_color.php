@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var argilla\filter\components\elements\FilterElementParameterColor $element
+ * @var argilla\filter\components\elements\FilterElementColor $element
  * @var $counter
  * @var $maxOpenedPosition
  * * @var \argilla\filter\components\elements\items\url\FilterElementItemUrlColor $item
@@ -20,9 +20,9 @@
       <div class="item">
         <?php
         if( $item->isSelected() )
-          $item->renderRemoveButton('{beginLabel}{input}{endLabel}', [], ['class' => 'color-box js-checkbox is-checked', 'style' => 'background-color: '.$item->getColor()], '');
+          $item->ui()->renderSelectedItem('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox is-checked', 'style' => 'background-color: '.$item->getColor()]);
         else
-          $item->render('{beginLabel}{input}{endLabel}', [], ['class' => 'color-box js-checkbox', 'style' => 'background-color: '.$item->getColor()], '');
+          $item->ui()->renderItem('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox', 'style' => 'background-color: '.$item->getColor()]);
         ?>
       </div>
     <?php } ?>

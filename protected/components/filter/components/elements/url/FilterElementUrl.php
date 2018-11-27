@@ -31,12 +31,4 @@ class FilterElementUrl extends FilterElement
   {
     $this->alias = $alias;
   }
-
-  /**
-   * @return string
-   */
-  protected function getMergeType()
-  {
-    return self::MERGE_TYPE_SINGLE;
-  }
 }

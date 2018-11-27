@@ -10,9 +10,8 @@ namespace argilla\filter\components\elements\items;
 
 use argilla\filter\components\Filter;
 use argilla\filter\components\elements\FilterElement;
-
-use CComponent, Arr, CHtml, ViewHelper, CMap;
-use Yii, CClientScript;
+use argilla\filter\components\ui\ItemUiInterface;
+use CComponent, Arr, CHtml;
 
 /**
  * Class FilterElementItem
@@ -34,6 +33,8 @@ class FilterElementItem extends CComponent
 
   public $id;
 
+  public $uiClass = \argilla\filter\components\ui\ItemUi::class;
+
   protected $amount = 0;
 
   protected $label;
@@ -46,6 +47,11 @@ class FilterElementItem extends CComponent
   protected $parent;
 
   protected $hint;
+
+  /**
+   * @var ItemUiInterface
+   */
+  protected $ui;
 
   public function getFilter()
   {
@@ -156,90 +162,15 @@ class FilterElementItem extends CComponent
     return $this->popularPosition > 0 && $this->popularPosition < self::POPULAR_THRESHOLD;
   }
 
+  /**
+   * Возврашает класс рендера
+   * @return ItemUiInterface
+   */
   public function ui()
   {
+    if( !$this->ui )
+      $this->ui = new $this->uiClass($this);
 
-  }
-
-  public function renderRemoveButton($content, $htmlOptions = array())
-  {
-    if( $this instanceof FilterElementItemSelected )
-      return;
-
-    if( $this->parent->getDefault() )
-      return;
-
-    $htmlOptions['id'] = 'remove_'.$this->cssId;
-    $htmlOptions['class'] = isset($htmlOptions['class']) ? $htmlOptions['class'].' remove-btn' : 'remove-btn';
-    $htmlOptions['data-remove'] = $this->cssId;
-    $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
-
-    echo CHtml::link($content, null, $htmlOptions);
-  }
-
-  /**
-   * Переменные шаблона {input} {label} {beginLabel} {labelTitle} {endLabel} {hint}
-   *
-   * @param string $template
-   * @param array $inputOptions
-   * @param array $labelOptions
-   * @param string $hintTemplate
-   */
-  public function render($template = '{input}&nbsp;{label}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
-  {
-    $html = ViewHelper::replace($template, [
-      'input' => $this->renderInput($inputOptions),
-      'label' => CHtml::label($this->getLabel(), $this->cssId, $labelOptions),
-      'beginLabel' => CHtml::tag('label', CMap::mergeArray($labelOptions, ['for' => $this->cssId]), false, false),
-      'labelTitle' => $this->getLabel(),
-      'endLabel' => CHtml::closeTag('label'),
-      'hint' => $this->renderHint($hintTemplate),
-      'amount' => $this->amount
-    ], true);
-
-    echo $html;
-  }
-
-  protected function renderInput($htmlOptions = array())
-  {
-    if( !$this->parent->isMultiple() )
-    {
-      $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => 'js-filter-radio-element']);
-      $this->radioScript();
-    }
-
-    $htmlOptions = CMap::mergeArray($htmlOptions, array(
-      'id' => $this->cssId,
-      'value' => $this->id
-    ));
-
-    return CHtml::checkBox($this->name, $this->isSelected(), $htmlOptions);
-  }
-
-  protected function renderHint($hitTemplate = '')
-  {
-    if( !($hint = $this->getHint()) )
-      return '';
-
-    return ViewHelper::replace($hitTemplate, [
-      'hint' => $hint
-    ]);
-  }
-
-  protected function radioScript()
-  {
-    Yii::app()->clientScript->registerScript(__CLASS__.'#dropdownScript', "
-    document.addEventListener('DOMContentLoaded', function() {
-      $('body').on('click', '.js-filter-radio-element', function(e) {
-      var element = argilla.dom.getElementByNameAndValue($(this).attr('name'), $(this).val()).prop('checked');
-      if( !element )
-        return true;
-
-        var elements = argilla.dom.getElementByName($(this).attr('name'));
-        elements.prop('checked', false);
-        $(this).prop('checked', true);
-      });
-    });
-    ", CClientScript::POS_END);
+    return $this->ui;
   }
 }

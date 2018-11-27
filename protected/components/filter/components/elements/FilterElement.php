@@ -12,8 +12,6 @@ use argilla\filter\components\FilterState;
 use argilla\filter\components\Filter;
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\ui\FilterElementUi;
-use argilla\filter\components\ui\render\InterfaceFilterRender;
-use argilla\filter\components\ui\render\RenderElement;
 use CComponent, Yii, Arr;
 
 /**
@@ -89,6 +87,8 @@ abstract class FilterElement extends CComponent
   protected $hidden;
 
   protected $sortingType = self::SORT_BY_ALPHABET;
+
+  protected $multiSelect = true;
 
   private $ui;
 
@@ -197,18 +197,12 @@ abstract class FilterElement extends CComponent
 
   public function isMultiple()
   {
-    return $this->getMergeType() == self::MERGE_TYPE_SINGLE ? false : true;
+    return $this->multiSelect;
   }
 
-  /**
-   * @param array $selectedIds
-   * @param array $ids
-   *
-   * @return array
-   */
-  public function mergeSelected($selectedIds, $ids)
+  public function setMultiSelect(bool $value)
   {
-    return $this->getMergeType() === self::MERGE_TYPE_MULTIPLY_AND ? array_intersect($selectedIds, $ids) : array_merge($selectedIds, $ids);
+    $this->multiSelect = $value;
   }
 
   public function clear()
@@ -300,7 +294,7 @@ abstract class FilterElement extends CComponent
 
   public function isColor()
   {
-    return $this instanceof FilterElementParameterColor || $this instanceof FilterElementUrlColor;
+    return $this instanceof FilterElementColor || $this instanceof FilterElementUrlColor;
   }
 
   public function isSlider()
@@ -402,9 +396,4 @@ abstract class FilterElement extends CComponent
   {
     $this->htmlOptions = $options;
   }
-
-  /**
-   * @return string
-   */
-  abstract protected function getMergeType();
 }

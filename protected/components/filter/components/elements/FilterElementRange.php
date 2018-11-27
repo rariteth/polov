@@ -133,12 +133,4 @@ class FilterElementRange extends FilterElement
 
     return $items;
   }
-
-  /**
-   * @return string
-   */
-  protected function getMergeType()
-  {
-    return self::MERGE_TYPE_MULTIPLY_OR;
-  }
 }

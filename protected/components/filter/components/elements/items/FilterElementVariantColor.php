@@ -13,4 +13,9 @@ class FilterElementVariantColor extends FilterElementVariant
   {
     return parent::isDisabled() || empty($this->notice);
   }
+
+  public function getColor()
+  {
+    return $this->notice;
+  }
 }

@@ -27,6 +27,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListDefaultRow($model, 'filter_type', BFacetParameter::$FILTER_TYPES, ['class' => 'span3']); ?>
 
+    <?php echo $form->checkBoxRow($model, 'multiselect');?>
+
     <?php echo $form->textFieldRow($model, 'alias', ['class' => 'span2']); ?>
 
     <?php if( $model->filter_type == BFacetParameter::SLIDER ) echo $form->textFieldRow($model, 'slider_step', ['class' => 'span1']);?>

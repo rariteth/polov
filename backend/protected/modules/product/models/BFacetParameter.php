@@ -31,6 +31,7 @@ Yii::import('backend.modules.product.components.FilterData');
  * @property integer $slider_border_range;
  * @property integer $empty_missing;
  * @property string $groups_json;
+ * @property string $multiselect;
  */
 class BFacetParameter extends FacetParameter
 {
@@ -44,7 +45,7 @@ class BFacetParameter extends FacetParameter
 
   public static $DATA_TYPES = ['string' => 'Строка', 'integer' => 'Целое число', 'float' => 'Float'];
 
-  public static $FILTER_TYPES = ['checkbox' => 'Checkbox', /*'radio' => 'Radio',*/ self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color Checkbox'];
+  public static $FILTER_TYPES = ['input' => 'Checkbox/Radio', self::RANGE => 'Range', 'slider' => 'Slider', 'color' => 'Color'];
 
   public static $SORTING_TYPES = [0 => 'По алфавиту', 1 => 'По позиции'];
 
@@ -64,7 +65,7 @@ class BFacetParameter extends FacetParameter
       ['parameter, alias, name', 'length', 'max' => 255],
       ['field_type, data_type, default_value', 'length', 'max' => 10],
       ['notice, groups_json', 'safe'],
-      ['visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
+      ['multiselect, visible, position, use_custom_items, hidden, show_popular, show_one, slider_step, slider_border_range, empty_missing, parent, sorting_type', 'numerical', 'integerOnly' => true],
       ['eval_code', 'checkEvalCode'],
       ['alias', 'sliderPrefixValidator'],
 
@@ -157,6 +158,7 @@ class BFacetParameter extends FacetParameter
       'parent' => 'Родительски элемент',
       'sorting_type' => 'Сортировка',
       'groups_json' => 'Группа',
+      'multiselect' => 'Множественный выбор'
     ]);
   }
 

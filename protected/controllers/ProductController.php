@@ -120,6 +120,8 @@ class ProductController extends FController
       array('product/section', 'section' => $sectionModel->url),
     );
 
+    Yii::app()->filter->changeStorageType('session');
+
     $criteria = new CDbCriteria();
     $criteria->compare('a.section_id', $sectionModel->id);
     $this->renderPage([$sectionModel], $criteria);

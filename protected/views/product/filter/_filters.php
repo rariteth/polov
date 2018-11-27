@@ -42,8 +42,6 @@
           <?php $this->renderPartial('filter/_filter_color', array('element' => $element, 'counter' => $counter, 'maxOpenedPosition' => $maxOpenedPosition) )?>
         <?php } else if( $element->isSlider() ) {?>
           <?php $this->renderPartial('filter/_filter_slider', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
-        <?php } else if ('collection_id' === $element->key) {?>
-          <?php /* Этот элемент выводится особым образом, не здесь, @see ProductController::renderPage() */?>
         <?php } else {?>
           <?php $this->renderPartial('filter/_filter_element', array('element' => $element, 'counter' => $counter, 'filter' => $filter, 'maxOpenedPosition' => $maxOpenedPosition))?>
         <?php } ?>

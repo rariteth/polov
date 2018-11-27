@@ -13,7 +13,7 @@ use argilla\filter\components\elements\items\FilterElementItem;
 
 use ProductParameterVariant;
 
-class FilterElementParameter extends FilterElementCheckbox
+class FilterElementParameter extends FilterElementInput
 {
   /**
    * @var ProductParameterVariant[]
@@ -47,11 +47,6 @@ class FilterElementParameter extends FilterElementCheckbox
     $item->id = $itemId;
     $item->setParent($this);
     $item->setAmount($amount);
-
-    /*    if( !isset($this->variants[$itemId]) )
-    {
-      $e = 4;
-    }*/
 
     $variant = $this->variants[$itemId];
     $item->setPopularPosition($variant['position']);

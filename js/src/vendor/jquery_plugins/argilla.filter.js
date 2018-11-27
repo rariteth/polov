@@ -164,7 +164,7 @@
       });
 
       if (this.config.allowedRemoveElements) {
-        $('body').on('click', '.remove-btn', function (e) {
+        $('body').on('click', '.js-remove-btn', function (e) {
           e.preventDefault();
           var removeId = $(this).data('remove');
           plugin._removeElement(removeId)

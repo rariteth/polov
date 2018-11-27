@@ -13,11 +13,4 @@ class FilterElementUrlRange extends FilterElementRange
 {
   public $itemClass = 'argilla\\filter\\components\\elements\\items\\url\FilterElementItemUrl';
 
-  /**
-   * @return string
-   */
-  protected function getMergeType()
-  {
-    return self::MERGE_TYPE_SINGLE;
-  }
 }

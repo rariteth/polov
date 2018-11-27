@@ -9,7 +9,6 @@
 namespace argilla\filter\components\elements\url;
 
 use argilla\filter\components\elements\FilterElementSlider;
-use argilla\filter\components\url\UrlFilterCoder;
 use CHtml, Arr;
 
 /**

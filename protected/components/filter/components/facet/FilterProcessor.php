@@ -304,7 +304,8 @@ class FilterProcessor extends CComponent
 
         foreach($values as $ids)
         {
-          $selectedIds = $element->mergeSelected($selectedIds, $ids);
+          //$this->getMergeType() === self::MERGE_TYPE_MULTIPLY_AND ? array_intersect($selectedIds, $ids) : array_merge($selectedIds, $ids);
+          $selectedIds = array_merge($selectedIds, $ids);
         }
 
         $mergedSelectedData[$elementId] = $selectedIds;

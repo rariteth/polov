@@ -22,14 +22,4 @@ class FilterElementVariant extends FilterElementItem
 
     return $path;
   }
-
-  public function isDisabled()
-  {
-    return parent::isDisabled() || empty($this->notice);
-  }
-
-  public function getColor()
-  {
-    return $this->notice;
-  }
 }

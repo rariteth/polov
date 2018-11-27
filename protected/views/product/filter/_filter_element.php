@@ -4,7 +4,6 @@
  * @var argilla\filter\components\elements\FilterElement $element
  * @var integer $counter
  * @var integer $maxOpenedPosition
- * @var \argilla\filter\components\elements\items\url\FilterElementItemUrl $item
  */
 ?>
 
@@ -27,9 +26,9 @@
         <div class="item">
           <?php
           if( $item->isSelected() )
-            $item->renderRemoveButton('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox is-checked'], '');
+            $item->ui()->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox is-checked']);
           else
-            $item->render('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox'], '');
+            $item->ui()->renderItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox']);
           ?>
           <div class="item--amount">(<?php echo $item->amount; ?>)</div>
         </div>

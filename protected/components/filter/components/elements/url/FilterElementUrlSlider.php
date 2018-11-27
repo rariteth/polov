@@ -24,23 +24,9 @@ class FilterElementUrlSlider extends FilterElementSlider
     echo CHtml::hiddenField($this->name, $value, [
         'id' => CHtml::getIdByName($this->getName()),
         'data-value' => $value,
-        'data-template-url' => $this->createUrl(),
-        'data-check-amount-url' => \Yii::app()->request->getCurrentFilterUrl(),
+        'data-template-url' => \Yii::app()->filter->request->createUrlTemplate($this->getParent(), $this->id),
+        'data-check-amount-url' => \Yii::app()->filter->request->getCurrentFilterUrl(),
       ]
     );
-  }
-
-  protected function createUrl()
-  {
-    /**
-     * @var \FilterHttpRequest $request
-     */
-    $request = \Yii::app()->request;
-    $params = $this->getParent()->getState()->toArray();
-    unset($params[$this->id]);
-    $params[$this->id] = '%';
-    $url = $request->getFilterUrl($params);
-
-    return $url;
   }
 }

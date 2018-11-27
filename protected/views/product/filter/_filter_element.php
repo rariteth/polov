@@ -28,8 +28,6 @@
           <?php
           if( $item->isSelected() )
             $item->renderRemoveButton('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox is-checked'], '');
-/*          else if( $item->getParent()->isSelected() )
-            $item->renderAnd('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox'], '');*/
           else
             $item->render('{beginLabel}{labelTitle} {input}{endLabel}', [], ['class' => 'radio js-checkbox'], '');
           ?>

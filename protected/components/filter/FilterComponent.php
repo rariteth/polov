@@ -3,13 +3,13 @@ namespace argilla\filter;
 
 use argilla\filter\components\ElementFactory;
 
+use RuntimeException;
 use Yii, CApplicationComponent;
-
-Yii::import('frontend.models.product.filter.components.UrlStateStorage');
 
 /**
  * Class FilterComponent
  * типы elastic или facet
+ * @property \FilterHttpRequest $request
  */
 class FilterComponent extends CApplicationComponent
 {
@@ -35,6 +35,25 @@ class FilterComponent extends CApplicationComponent
   public function isTypeUrl()
   {
     return $this->type == 'url';
+  }
+
+  /**
+   * @param $storageType - url или session
+   */
+  public function changeStorageType($storageType)
+  {
+    $this->type = $storageType;
+  }
+
+  /**
+   * @return \FilterHttpRequest
+   */
+  public function getRequest()
+  {
+    if( !(Yii::app()->request instanceof \FilterHttpRequest) )
+      throw new RuntimeException('Класс FilterHttpRequest не зарегистрирован как компонент приложения request');
+
+    return Yii::app()->request;
   }
 
   private function createFilter($filterKey = null, array $groups = [])

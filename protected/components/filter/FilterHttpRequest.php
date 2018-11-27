@@ -76,6 +76,31 @@ class FilterHttpRequest extends CHttpRequest
     return $this->rawRequestUri;
   }
 
+  /**
+   * Создает шаблон ссылки с 1 -м значением для замены (используется в js)
+   * @param \argilla\filter\components\Filter $filter
+   * @param $filterElementKey
+   * @param string $replaceKey
+   *
+   * @return string
+   */
+  public function createUrlTemplate(\argilla\filter\components\Filter $filter, $filterElementKey, $replaceKey = '%')
+  {
+    /**
+     * @var \FilterHttpRequest $request
+     */
+    $request = \Yii::app()->request;
+    $params = $filter->getState()->toArray();
+
+    if( isset($params[$filterElementKey]) )
+      unset($params[$filterElementKey]);
+
+    $params[$filterElementKey] = $replaceKey;
+    $urlTemplate = $request->getFilterUrl($params);
+
+    return $urlTemplate;
+  }
+
   private function redirectToAlias()
   {
     if( !$this->autoRedirectToAlias )

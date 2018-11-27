@@ -10,9 +10,7 @@ namespace argilla\filter\components\elements\items\url;
 
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
-use Arr;
 use CHtml;
-use FilterHttpRequest;
 use ViewHelper;
 use Yii;
 
@@ -21,7 +19,16 @@ class FilterElementItemUrl extends FilterElementItem
   public function render($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
     $paramList = $this->getFilter()->getState()->toArray();
-    $paramList[$this->parent->id] = [$this->id => $this->id];
+    if( $this->parent->isMultiple() && $this->parent->isSelected() )
+    {
+      $value = !is_array($paramList[$this->parent->id]) ? [$paramList[$this->parent->id] => $paramList[$this->parent->id]] : $paramList[$this->parent->id];
+      $value[$this->id] = $this->id;
+      $paramList[$this->parent->id] = $value;
+    }
+    else
+    {
+      $paramList[$this->parent->id] = [$this->id => $this->id];
+    }
 
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
@@ -40,18 +47,6 @@ class FilterElementItemUrl extends FilterElementItem
     $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
-  public function renderAnd($template = '{labelTitle}&nbsp;{amount}', $inputOptions = [], $labelOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
-  {
-    $list = $this->getFilter()->getState()->toArray();
-
-    $value = !is_array($list[$this->parent->id]) ? [$list[$this->parent->id] => $list[$this->parent->id]] : $list[$this->parent->id];
-    $value[$this->id] = $this->id;
-
-    $list[$this->parent->id] = $value;
-
-    $this->renderUrl($template, $this->getUrlByParams($list), $hintTemplate, $labelOptions);
-  }
-
   protected function renderUrl($template, $url, $hintTemplate, $labelOptions)
   {
     $text = ViewHelper::replace($template, [
@@ -60,18 +55,12 @@ class FilterElementItemUrl extends FilterElementItem
       'amount' => $this->amount
     ], true);
 
-    echo CHtml::link($text, $url, $labelOptions);
+    echo CHtml::link($text, $url.'#left-filter', $labelOptions);
   }
 
   protected function getUrlByParams($params)
   {
-    /**
-     * @var FilterHttpRequest $request
-     */
-    $request = Yii::app()->request;
-    $url = $request->getFilterUrl($params);
-
-    return $url;
+    return Yii::app()->filter->request->getFilterUrl($params);
   }
 
   protected function removeCurrentParam(&$paramList)

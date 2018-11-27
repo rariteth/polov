@@ -57,6 +57,11 @@ class ElementList
     return $this->elementList;
   }
 
+  public function getByKey($key)
+  {
+    return $this->filter()->byIdList([$key])->getOne();
+  }
+
   /**
    * @return ElementListFilter
    */

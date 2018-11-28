@@ -138,6 +138,8 @@ class ElementFactory
         break;
 
       case 'input':
+      case 'radio':
+      case 'checkbox':
         if( $elementData['field_type'] == 'parameter' )
           $element = new FilterElementParameter();
         else
@@ -173,6 +175,8 @@ class ElementFactory
         break;
 
       case 'input':
+      case 'radio':
+      case 'checkbox':
         if( $elementData['field_type'] == 'parameter' )
           $element = new FilterElementUrlParameter();
         else

@@ -311,7 +311,6 @@ abstract class FilterElement extends CComponent
 
     return $this->ui;
   }
-
   /**
    * @param FilterState $state
    */

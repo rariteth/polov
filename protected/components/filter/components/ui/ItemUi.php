@@ -43,7 +43,7 @@ class ItemUi implements ItemUiInterface
 
   public function renderSelectedItem($template = '{input}&nbsp;{label}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    //$this->renderItem($template, $inputOptions, $labelOptions,$hintTemplate );
+    $this->renderItem($template, $inputOptions, $labelOptions,$hintTemplate );
   }
 
   public function renderRemoveButton($content, $htmlOptions = array())

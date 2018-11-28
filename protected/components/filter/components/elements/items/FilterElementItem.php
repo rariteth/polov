@@ -173,4 +173,41 @@ class FilterElementItem extends CComponent
 
     return $this->ui;
   }
+
+  /**
+   * Переменные шаблона $template {input} {label} {beginLabel} {labelTitle} {endLabel} {hint}
+   * Переменные шаблона $hintTemplate {hint}
+   * @see ItemUiInterface
+   * @param string $template
+   * @param array $labelOptions
+   * @param array $inputOptions
+   * @param string $hintTemplate
+   */
+  public function render($template = '{beginLabel}{labelTitle} {input}{endLabel}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    $this->ui()->renderItem($template, $labelOptions, $inputOptions, $hintTemplate);
+  }
+
+  /**
+   * Переменные шаблона $template {input} {label} {beginLabel} {labelTitle} {endLabel} {hint}
+   * Переменные шаблона $hintTemplate {hint}
+   * @see ItemUiInterface
+   * @param $template
+   * @param array $labelOptions
+   * @param array $inputOptions
+   * @param string $hintTemplate
+   */
+  public function renderSelectedItem($template = '{beginLabel}{labelTitle} {input}{endLabel}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
+  {
+    $this->ui()->renderSelectedItem($template, $labelOptions, $inputOptions, $hintTemplate);
+  }
+
+  /**
+   * @param $content
+   * @param array $htmlOptions
+   */
+  public function renderRemoveButton($content, $htmlOptions = [])
+  {
+    $this->ui()->renderRemoveButton($content, $htmlOptions);
+  }
 }

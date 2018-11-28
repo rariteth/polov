@@ -8,13 +8,14 @@
  */
 namespace argilla\filter\components\elements;
 
-use argilla\filter\components\elements\items\FilterElementVariant;
+use argilla\filter\components\elements\items\FilterElementItemParameter;
 use argilla\filter\components\elements\items\FilterElementItem;
 
 use ProductParameterVariant;
 
 class FilterElementParameter extends FilterElementInput
 {
+  public $itemClass = \argilla\filter\components\elements\items\FilterElementItemParameter::class;
   /**
    * @var ProductParameterVariant[]
    */
@@ -39,11 +40,11 @@ class FilterElementParameter extends FilterElementInput
    * @param $itemId
    * @param int $amount
    *
-   * @return FilterElementItem
+   * @return ProductParameterVariant
    */
   protected function createItem($itemId, $amount = 0)
   {
-    $item = new FilterElementVariant;
+    $item = new $this->itemClass;
     $item->id = $itemId;
     $item->setParent($this);
     $item->setAmount($amount);

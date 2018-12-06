@@ -7,6 +7,7 @@
  */
 namespace argilla\filter\components\elements\url;
 
+use RuntimeException;
 use ProductParameterVariant;
 
 class FilterElementUrlParameter extends FilterElementUrl
@@ -44,6 +45,9 @@ class FilterElementUrlParameter extends FilterElementUrl
    */
   protected function createItem($itemId, $amount = 0)
   {
+    if( !isset($this->variants[$itemId]) )
+      throw new RuntimeException("Не удалось найти вариант id = {$itemId} фильтр {$this->label} (key {$this->key})");
+
     $item = new $this->itemClass;
     $item->id = $itemId;
     $item->setParent($this);

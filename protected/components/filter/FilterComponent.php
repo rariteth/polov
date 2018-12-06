@@ -17,9 +17,9 @@ class FilterComponent extends CApplicationComponent
 
   public $type = 'url';
 
-  public function createCommon()
+  public function createCommon($filterKey = null)
   {
-    return $this->createFilter(null);
+    return $this->createFilter($filterKey);
   }
 
   public function createByGroups($groups, $filterKey = null)

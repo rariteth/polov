@@ -79,6 +79,26 @@ class FPagination extends CPagination
     }
   }
 
+  public function createPageUrl($controller, $page)
+  {
+    if( Yii::app()->filter->isTypeUrl() && !empty(Yii::app()->filter->getRequest()->getUrlParams())  )
+    {
+      $request = Yii::app()->filter->getRequest();
+
+      $params = $request->getUrlParams();
+      if( $page > 0 ) // page 0 is the default
+        $params[$this->pageVar] = $page + 1;
+      else
+        unset($params[$this->pageVar]);
+
+      $url = $request->getFilterUrl($params);
+
+      return $url;
+    }
+
+    return parent::createPageUrl($controller, $page);
+  }
+
   protected function throwException($message = null)
   {
      throw new ErrorFilterException(404, $message, 500);

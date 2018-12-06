@@ -8,6 +8,7 @@
  */
 namespace argilla\filter\components\elements;
 
+use RuntimeException; 
 use argilla\filter\components\elements\items\FilterElementItemParameter;
 use argilla\filter\components\elements\items\FilterElementItem;
 
@@ -44,6 +45,9 @@ class FilterElementParameter extends FilterElementInput
    */
   protected function createItem($itemId, $amount = 0)
   {
+    if( !isset($this->variants[$itemId]) )
+      throw new RuntimeException("Не удалось найти вариант id = {$itemId} фильтр {$this->label} (key {$this->key})");
+
     $item = new $this->itemClass;
     $item->id = $itemId;
     $item->setParent($this);

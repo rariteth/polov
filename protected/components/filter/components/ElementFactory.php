@@ -209,10 +209,11 @@ class ElementFactory
     $element->id = $elementData['parameter'];
     $element->label = $elementData['name'];
     $element->position = $elementData['position'];
-    $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
     $element->notice = $elementData['notice'];
     $element->parent = $elementData['parent'];
     $element->setMultiSelect((bool) $elementData['multiselect']);
+
+    $element->setItemLabels(CHtml::listData($elementData['items'], 'id', 'name'));
 
     if( $element instanceof FilterElementUrlParameter || $element instanceof FilterElementParameter )
     {
@@ -222,6 +223,8 @@ class ElementFactory
     if( $elementData['show_popular'] )
     {
       $element->setShowPopular(true);
+      $popularPositionField = Arr::get($elementData, 'popularPositionField', 'position');
+      $element->setItemPositionList(CHtml::listData($elementData['items'], 'id', $popularPositionField));
     }
 
     if( $elementData['hidden'] && method_exists($element, 'setHidden') )

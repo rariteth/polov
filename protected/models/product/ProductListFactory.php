@@ -47,11 +47,6 @@ class ProductListFactory
 
     $this->fillSchemaRelatedData($productList, $isTable);
 
-    if( Yii::app()->request instanceof FilterHttpRequest )
-    {
-      $productList->pagination = new FilterPagination();
-    }
-
     return $productList;
   }
 

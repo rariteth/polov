@@ -33,7 +33,6 @@ $config = [
     'frontend.models.product.*',
     'frontend.models.product.behaviors.*',
     'frontend.models.product.parameters.*',
-    'frontend.components.filter.components.FilterPagination',
     'frontend.models.product.showcase.*',
     'frontend.models.user.*',
     'frontend.models.info.*',

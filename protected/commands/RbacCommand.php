@@ -170,7 +170,7 @@ class RbacCommand extends CConsoleCommand
         $moduleLabel = $moduleName;
 
       /**
-       * @var BModule $module
+       * @var \argilla\core\module\Module $module
        */
       $module = new $moduleClass($moduleName, null);
 

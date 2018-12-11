@@ -101,25 +101,6 @@ class BModule extends \argilla\core\module\Module
     return array();
   }
 
-  public function getHeaderCssClass()
-  {
-    return preg_replace('/(\/.*)/', '', $this->getId());
-  }
-
-  /**
-   * @return array
-   */
-  public function getParents()
-  {
-    $parents = array();
-    if( $parent = $this->getParentModule() )
-    {
-      $parents = CMap::mergeArray(array($parent->getName() => $parent), $parent->getParents($parent));
-    }
-
-    return array_reverse($parents);
-  }
-
   public function createUrl($route, $params=array(), $ampersand='&')
   {
     $parents = CMap::mergeArray(array_keys($this->getParents()), array($this->id));

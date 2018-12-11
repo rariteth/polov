@@ -13,6 +13,21 @@ use CWebModule;
 
 class Module extends CWebModule
 {
+  /**
+   * @return array
+   * @throws \CException
+   */
+  public function getParents()
+  {
+    $parents = array();
+    if( $parent = $this->getParentModule() )
+    {
+      $parents = \CMap::mergeArray(array($parent->getName() => $parent), $parent->getParents($parent));
+    }
+
+    return array_reverse($parents);
+  }
+
   public function registerConsoleCommand()
   {
     if( $this instanceof UseConsoleCommand && \Yii::app() instanceof \CConsoleApplication )

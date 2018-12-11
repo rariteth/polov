@@ -26,13 +26,13 @@ class AccessHelper
   private static $assignments;
 
   /**
-   * @param BModule $module
+   * @param \argilla\core\module\Module $module
    * @param BController $controller
    *
    * @return bool
    * @throws CHttpException
    */
-  public static function checkAccessByClasses(BModule $module = null, BController $controller)
+  public static function checkAccessByClasses(\argilla\core\module\Module $module = null, BController $controller)
   {
     if( is_null($module) )
       return self::checkAccessByController($controller);

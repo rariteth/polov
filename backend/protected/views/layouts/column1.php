@@ -2,7 +2,7 @@
 
 <div class="content-header">
   <?php if( isset($this->module) ) { ?>
-    <h1 class=""><i class="fa fa-edit <?php echo $this->module->getHeaderCssClass();?>"></i> <?php echo $this->module->name;?></h1>
+    <h1 class=""><i class="fa fa-edit"></i> <?php echo $this->module->name;?></h1>
   <?php } ?>
 
   <?php $this->widget('bootstrap.widgets.TbBreadcrumbs', array(

@@ -179,9 +179,12 @@ class BMenu extends CComponent
 
   /**
    * @param array $modules
-   * @param BModule $parent |null
+   * @param null $parent
    *
    * @throws CException
+   * @throws CHttpException
+   * @throws ClassNotFoundException
+   * @throws ReflectionException
    */
   private function buildStructure(array $modules, $parent = null)
   {
@@ -192,7 +195,6 @@ class BMenu extends CComponent
     {
       if( !$this->allowedModule($module) )
         continue;
-
 
       if( !$module->showInMenu )
         continue;
@@ -208,19 +210,20 @@ class BMenu extends CComponent
         }
       }
 
-      if( $modules = $module->getModules() )
+      if( $subModules = $module->getModules() )
       {
-        $this->buildStructure($module->getModules(), $module);
+        $this->buildStructure($subModules, $module);
       }
     }
   }
 
   /**
-   * @param BModule $module
+   * @param \argilla\core\module\Module $module
    *
    * @return bool
+   * @throws CException
    */
-  private function isModuleActive(BModule $module)
+  private function isModuleActive(\argilla\core\module\Module $module)
   {
     if( !$this->currentModule )
       return false;
@@ -247,11 +250,11 @@ class BMenu extends CComponent
   }
 
   /**
-   * @param BModule $module
+   * @param \argilla\core\module\Module $module
    *
    * @return bool
    */
-  private function needCreateModulesMenu(BModule $module)
+  private function needCreateModulesMenu(\argilla\core\module\Module $module)
   {
     return !$module->getParentModule();
   }
@@ -298,9 +301,10 @@ class BMenu extends CComponent
   }
 
   /**
-   * @param BModule $module
+   * @param $module
    *
    * @return bool
+   * @throws CException
    * @throws CHttpException
    * @throws ReflectionException
    */
@@ -419,7 +423,14 @@ class BMenu extends CComponent
       }
       else
       {
-        $moduleName = $module->getName();
+        if( $module->getParentModule() )
+        {
+          $moduleName = $module->getParentModule()->id;
+        }
+        else
+        {
+          $moduleName = $module->getName();
+        }
       }
 
       if( !isset($controller->enabled) || $controller->enabled === true )
@@ -439,13 +450,13 @@ class BMenu extends CComponent
   }
 
   /**
-   * @param BModule $module
+   * @param \argilla\core\module\Module $module
    *
    * @return null|string
    * @throws CHttpException
    * @throws ReflectionException
    */
-  private function getAllowedControllerClass(BModule $module)
+  private function getAllowedControllerClass(\argilla\core\module\Module $module)
   {
     if( $this->isNameSpaceUsed($module->defaultController) )
     {
@@ -530,6 +541,7 @@ class BMenu extends CComponent
    */
   private function allowedModule($module)
   {
+    //return $module instanceof \argilla\core\module\Module && !empty($module->group) && $module->enabled;
     return $module instanceof BModule && !empty($module->group) && $module->enabled;
   }
 

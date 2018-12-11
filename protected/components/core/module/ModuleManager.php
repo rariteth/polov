@@ -53,7 +53,7 @@ class ModuleManager
       $this->addMenuElementsByController($controllerName);
     }
 
-    /** @var \BModule $module */
+    /** @var \argilla\core\module\Module $module */
     foreach(Yii::app()->getModules() as $moduleId => $module)
     {
       if( in_array($moduleId, $exceptions) )

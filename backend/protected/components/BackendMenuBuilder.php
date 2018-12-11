@@ -27,6 +27,7 @@ class BackendMenuBuilder
   public function getFirstLevel()
   {
     $this->build();
+
     return $this->menu->getGroups();
   }
 
@@ -59,17 +60,6 @@ class BackendMenuBuilder
     }
 
     return $menu;
-
-    /*    $tree = $this->menu->tree;
-
-    if( !isset($tree[$this->menu->currentGroup]['items']) )
-      return null;
-
-    if( count($tree[$this->menu->currentGroup]['items']) < 2 )
-      return null;
-
-    return $tree[$this->menu->currentGroup]['items'];*/
-
   }
 
   /**
@@ -90,13 +80,12 @@ class BackendMenuBuilder
     if( count($tree[$this->menu->currentGroup]['items'][$moduleKey]['items']) < 2 )
       return null;
 
-   return $tree[$this->menu->currentGroup]['items'][$moduleKey]['items'];
+    return $tree[$this->menu->currentGroup]['items'][$moduleKey]['items'];
   }
 
   public function addSecondLevelElement($firstLevelIndex, $elementData)
   {
     $this->menu->modules[$firstLevelIndex][$elementData['id']] = $elementData;
-    //$this->menu->tree[$firstLevelIndex]['items'][$elementData['id']] = $elementData;
   }
 
   public function addThirdLevelElement($firstLevelIndex, $secondLevelIndex, $elementData)
@@ -131,22 +120,19 @@ class BackendMenuBuilder
 
         foreach($secondLevel['items'] as $thirdIndex => $thirdLevel)
         {
-/*          if( isset($thirdLevel['id']) )
-          {
-            if( $thirdLevel['id'] == Yii::app()->controller->id )
-            {
-              $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
-            }
-          }
-          else*/
-          {
-            $thirdLevelUrl = trim($thirdLevel['url'], '/');
+          $thirdLevelUrl = trim($thirdLevel['url'], '/');
 
-            if( strpos(trim(Yii::app()->request->getRequestUri(), '/'), $thirdLevelUrl) === 0 )
-            {
-              $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
-              $this->menu->tree[$firstIndex]['items'][$secondIndex]['active'] = true;
-            }
+          if( strpos(trim(Yii::app()->request->getRequestUri(), '/'), $thirdLevelUrl) === 0 )
+          {
+            $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
+            $this->menu->tree[$firstIndex]['items'][$secondIndex]['active'] = true;
+            $this->menu->tree[$firstIndex]['active'] = true;
+
+            if( empty($this->menu->currentGroup) )
+              $this->menu->currentGroup = $firstIndex;
+
+
+            return;
           }
         }
       }

@@ -133,7 +133,7 @@ class RbacCommand extends CConsoleCommand
 
   protected function loadModules($modules)
   {
-    foreach($modules as $module)
+    foreach($modules as $moduleName => $module)
     {
       $this->loadModule($module);
       if( !empty($module['modules']) )

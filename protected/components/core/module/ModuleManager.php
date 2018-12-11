@@ -5,10 +5,12 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\core\module;
 
 use argilla\core\module\interfaces\UseConsoleCommand;
 use Yii, ReflectionException, ReflectionClass, BackendMenuInterface;
+
 Yii::import('backend.components.BackendMenuInterface');
 
 class ModuleManager
@@ -87,7 +89,7 @@ class ModuleManager
         if( $withModulePath )
           $modules[$moduleName]['modulePath'] = $moduleDirectory;
 
-        if( $submodules = $this->findModulesByPath($moduleDirectory) )
+        if( $submodules = $this->findModulesByPath($moduleDirectory, $withModulePath) )
         {
           $modules[$moduleName]['modules'] = $submodules;
         }
@@ -127,7 +129,8 @@ class ModuleManager
     $modules = $this->findModulesByConfig(require Yii::getPathOfAlias('frontend.config.share').'.php');
     foreach($modules as $moduleId => $null)
     {
-     Yii::app()->getModule($moduleId);
+      $module = Yii::app()->getModule($moduleId);
+      $module->registerConsoleCommand();
     }
   }
 

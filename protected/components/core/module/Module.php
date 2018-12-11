@@ -13,7 +13,7 @@ use CWebModule;
 
 class Module extends CWebModule
 {
-  private function registerConsoleCommand()
+  public function registerConsoleCommand()
   {
     if( $this instanceof UseConsoleCommand && \Yii::app() instanceof \CConsoleApplication )
     {
@@ -30,12 +30,5 @@ class Module extends CWebModule
         $app->commandRunner->commands[$commandId] = $command;
       }
     }
-  }
-
-  protected function preinit()
-  {
-    parent::init();
-
-    $this->registerConsoleCommand();
   }
 }

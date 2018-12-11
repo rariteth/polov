@@ -177,7 +177,14 @@ abstract class FilterElement extends CComponent
 
     foreach($items as $itemId => $amount)
     {
-      $this->items[$itemId] = $this->createItem($itemId, $amount);
+      try
+      {
+        $this->items[$itemId] = $this->createItem($itemId, $amount);
+      }
+      catch(\Exception $e)
+      {
+        Yii::log($e->getMessage(), \CLogger::LEVEL_WARNING);
+      }
     }
 
     $this->setSelected($state);
@@ -266,7 +273,11 @@ abstract class FilterElement extends CComponent
 
   public function setItemPositionList($itemPositionList)
   {
-    $this->itemPositionList = $itemPositionList;
+    foreach($itemPositionList as $id => $position)
+    {
+      if( !empty($position) )
+        $this->itemPositionList[$id] = $position;
+    }
   }
 
   public function setHidden($hidden)

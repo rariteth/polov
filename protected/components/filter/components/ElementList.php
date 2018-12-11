@@ -22,6 +22,15 @@ class ElementList
     $this->filter = new ElementListFilter($this);
   }
 
+  /**
+   * Метод необходим для коректной сериализации для кулючей кэша
+   * проблема возникает при ображение к фильтру до сериализации ($filter->elements()->getByKey('category_id');)
+   */
+  public function __sleep()
+  {
+    return ['elementList'];
+  }
+
   public function add(FilterElement $element)
   {
     //if( isset($this->elementList[$element->id]) )

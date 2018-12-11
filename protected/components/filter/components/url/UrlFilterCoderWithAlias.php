@@ -73,7 +73,10 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
 
   private function getAliasByVariant($parameter, $variant)
   {
-    return FilterFacet::getInstance()->getAliasByVariant($parameter, $variant);
+    if( $alias = FilterFacet::getInstance()->getAliasByVariant($parameter, $variant) )
+      return $alias;
+
+    return $variant;
   }
 
   private function getVariantByAlias($parameter, array $aliasList)

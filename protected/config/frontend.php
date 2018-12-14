@@ -199,7 +199,6 @@ $config = [
 
   'params' => [
     'mode' => 'frontend',
-    'salt' => 'FKTZtKaWf2OeeEiDXb3AYMrlRknBKhAf',
   ],
 
   'sourceLanguage' => 'ru_ru',

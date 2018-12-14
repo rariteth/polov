@@ -93,4 +93,8 @@ return [
       'class' => 'frontend.share.SNotification',
     ],
   ],
+
+  'params' => [
+    'salt' => env('salt'),
+  ],
 ];

@@ -29,6 +29,7 @@ class BCounters extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'code' => 'Код счетчика',
+      'main' => 'Тоьлко на главной'
     ));
   }
 

@@ -151,8 +151,6 @@ $config = [
 
   'params' => [
     'adminEmail' => 'glagolev@shogo.ru',
-    // Уникальная соль, формируемая при разворачивании приложения
-    'salt' => 'backup',
     // backend|console|test
     'mode' => 'backend',
   ],

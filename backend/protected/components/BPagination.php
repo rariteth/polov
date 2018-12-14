@@ -12,7 +12,7 @@ class BPagination extends CPagination
    * в форме вариантов отображения элементов страниц
    * @var array
    */
-  public $pageSizeList = [10 => 10, 50 => 50, 100 => 100, 500 => 500, 1000 => 1000, 5000 => 5000, self::MAX_PAGE_SIZE => 'Все'];
+  public $pageSizeList = [50 => 50, 100 => 100, 500 => 500, 1000 => 1000, 5000 => 5000, self::MAX_PAGE_SIZE => 'Все'];
 
   /** @var  int Идентефикатор переменной кол-ва элементов на странице */
   public $pageSizeVar;

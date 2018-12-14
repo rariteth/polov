@@ -95,6 +95,6 @@ return [
   ],
 
   'params' => [
-    'salt' => env('salt'),
+    'salt' => env('APP_SALT'),
   ],
 ];

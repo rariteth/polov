@@ -39,3 +39,15 @@
 <?php //echo $form->checkBoxRow($model, 'selection');?>
 
 <?php echo $form->checkBoxRow($model, 'system');?>
+
+<script language="JavaScript">
+  document.addEventListener('DOMContentLoaded', function() {
+    $(function() {
+      $('#BProductParamName_type').on('change', function() {
+        $.post('', $(this).val(), function($data) {
+          dialog()
+        });
+      });
+    });
+  });
+</script>

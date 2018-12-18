@@ -91,6 +91,7 @@ class ParamManager
 
       $this->changeTypeOnly($paramNameId, 'text');
 
+      // Склеивание нескольких колонок с записью во временную таблицу
       $this->builder->createSqlCommand("CREATE TEMPORARY TABLE `temp_param_table` (
         SELECT id, (SELECT GROUP_CONCAT( DISTINCT p.value SEPARATOR  ', ' ) FROM `".DaoParameter::PARAMETER_TABLE."` AS p
         WHERE p.param_id = {$paramNameId} AND p.product_id = param.product_id ) AS value
@@ -103,11 +104,12 @@ class ParamManager
 
       $this->builder->createSqlCommand("DROP TABLE `temp_param_table`")->execute();
 
+      // Удаление дублирующихся записей
       $this->builder->createSqlCommand("DELETE t1 FROM `".DaoParameter::PARAMETER_TABLE."` t1 JOIN `".DaoParameter::PARAMETER_TABLE."` t2
         ON t1.value = t2.value AND t1.product_id = t2.product_id AND t1.id < t2.id
         WHERE t1.`param_id` = {$paramNameId}")->execute();
 
-      $result = $this->builder->createSqlCommand("DELETE FROM `".DaoParameter::VARIANT_TABLE."` WHERE `param_id` = {$paramNameId}")->execute();
+      $this->builder->createSqlCommand("DELETE FROM `".DaoParameter::VARIANT_TABLE."` WHERE `param_id` = {$paramNameId}")->execute();
     }
     catch(Exception $exception)
     {
@@ -117,9 +119,34 @@ class ParamManager
     $this->transaction->commitTransaction();
   }
 
+  /**
+   * @param $paramNameId
+   * @param $newType
+   *
+   * @throws CDbException
+   */
   public function changeTypeOnly($paramNameId, $newType)
   {
     $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_NAME_TABLE."` SET `type` = '{$newType}' WHERE `id` = {$paramNameId}")->execute();
+  }
+
+  /**
+   * @param $paramNameId
+   *
+   * @return array
+   * @throws CException
+   */
+  public function getProductIdWithMultipleParams($paramNameId)
+  {
+    $criteria = new CDbCriteria();
+    $criteria->select = 'product_id';
+    $criteria->compare('param_id', $paramNameId);
+    $criteria->group = 'product_id';
+    $criteria->having = 'COUNT( id ) >1';
+
+    $productIdList = array_keys(Arr::indexBy($this->builder->createFindCommand(DaoParameter::PARAMETER_TABLE, $criteria)->queryAll(), 'product_id'));
+
+    return $productIdList;
   }
 
   /**

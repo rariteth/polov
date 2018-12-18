@@ -28,24 +28,20 @@
           if( $(this).val() == $(this).data('current-type') )
             return;
 
-          if( !confirm('Смена типа параметра может привести к частично пртере данных, вы уверены что хотите изменить тип данных?')) {
+          if( !confirm('Смена типа параметра может привести к частичной потере данных, вы уверены что хотите изменить тип данных?')) {
             $(this).val($(this).data('current-type'));
             return;
           }
 
-
-          if( $(this).data('current-type') == 'checkbox' && ($(this).val() == 'select' || $(this).val() == 'radio') )
-          {
-            alert('Смена типа checkbox на select или radio пока не пожерживается');
-            //alert('Необходимо проверить на наличие множественного выбора в параметрах');
-            $(this).val($(this).data('current-type'));
-            return;
-          }
-
-
-          $.post('/backend/product/productParamName/changeParamType', {'id': $(this).data('id'), 'type' : $(this).val()}, function() {
-            location.reload();
-          });
+          self = this;
+          $.post('/backend/product/productParamName/changeParamType', {'id': $(this).data('id'), 'type' : $(this).val()}, function(response) {
+            if( response.status == 'success' )
+              location.reload();
+            else {
+              $(self).val($(self).data('current-type'));
+              alert(response.message)
+            }
+          }, 'json');
         })
       });
     });

@@ -42,6 +42,8 @@ class BProductParamNameController extends BController
   }
 
   /**
+   * @throws CDbException
+   * @throws CException
    * @throws Http404Exception
    */
   public function actionChangeParamType()
@@ -52,27 +54,40 @@ class BProductParamNameController extends BController
     $paramNameId = Yii::app()->request->getParam('id');
     $newType = Yii::app()->request->getParam('type');
 
-    $product = BProductParamName::model()->findByPk($paramNameId);
+    $productParam = BProductParamName::model()->findByPk($paramNameId);
 
-    if($product->type != $newType)
+    if($productParam->type != $newType)
     {
       $paramManager = new ParamManager();
       if( $newType == ParamManager::TYPE_TEXT )
       {
-        $paramManager->transformParamToText($product->id);
+        $paramManager->transformParamToText($productParam->id);
       }
-      else if( $product->type == ParamManager::TYPE_CHECKBOX && in_array($newType, [ParamManager::TYPE_SELECT, ParamManager::TYPE_RADIO]) )
+      else if( $productParam->type == ParamManager::TYPE_CHECKBOX && in_array($newType, [ParamManager::TYPE_SELECT, ParamManager::TYPE_RADIO]) )
       {
-        // нужна проверка что нет множественного выбора
+        if( $productIdWithMultipleParameters = $paramManager->getProductIdWithMultipleParams($productParam->id) )
+        {
+          echo json_encode([
+            'status' => 'failed',
+            'message' => 'Данный параметр имеет множестпунные привязки в продуктах: '.implode(',', $productIdWithMultipleParameters)
+          ]);
+          Yii::app()->end();
+        }
+
+        $paramManager->changeTypeOnly($paramNameId, $newType);
       }
-      else if( $product->type == ParamManager::TYPE_TEXT && in_array($newType, [ParamManager::TYPE_CHECKBOX, ParamManager::TYPE_RADIO, ParamManager::TYPE_SELECT]) )
+      else if( $productParam->type == ParamManager::TYPE_TEXT && in_array($newType, [ParamManager::TYPE_CHECKBOX, ParamManager::TYPE_RADIO, ParamManager::TYPE_SELECT]) )
       {
-        $paramManager->transformTextParamTo($product->id, $newType);
+        $paramManager->transformTextParamTo($productParam->id, $newType);
       }
       else
       {
         $paramManager->changeTypeOnly($paramNameId, $newType);
       }
+
+      echo json_encode([
+        'status' => 'success'
+      ]);
     }
   }
 

@@ -13,250 +13,151 @@ Yii::import('frontend.share.components.CurrentTransaction');
  */
 class ParamManager
 {
-    const TYPE_TEXT = 'text';
+  const TYPE_TEXT = 'text';
 
-    /**
-     * @var DaoParameter
-     */
-    protected $dao;
+  const TYPE_CHECKBOX = 'checkbox';
 
-    /**
-     * @var CurrentTransaction
-     */
-    protected $transaction;
+  const TYPE_RADIO = 'radio';
 
-    public function __construct()
+  const TYPE_SELECT = 'select';
+
+  /**
+   * @var DaoParameter
+   */
+  protected $dao;
+
+  /**
+   * @var CurrentTransaction
+   */
+  protected $transaction;
+
+  /**
+   * @var CDbCommandBuilder
+   */
+  protected $builder;
+
+  public function __construct()
+  {
+    $this->dao = new DaoParameter();
+    $this->transaction = new CurrentTransaction();
+    $this->builder = Yii::app()->db->getSchema()->commandBuilder;
+  }
+
+  public function transformTextParamTo($paramNameId, $newParamType)
+  {
+    if( !in_array($newParamType, [self::TYPE_RADIO, self::TYPE_CHECKBOX, self::TYPE_SELECT]) )
+      throw new RuntimeException('Текстовый параметра можно изменить только на radio, checkbox или select');
+
+    $this->transaction->beginTransaction();
+
+    try
     {
-        $this->dao = new DaoParameter();
-        $this->transaction = new CurrentTransaction();
+      //Создаем варианты
+      $this->builder->createSqlCommand("INSERT INTO `".DaoParameter::VARIANT_TABLE."`(`param_id`, `name`) 
+          (SELECT DISTINCT param_id, param.value AS name FROM `".DaoParameter::PARAMETER_TABLE."` AS param 
+          WHERE param_id = ".$paramNameId." AND param.value != '' AND NOT param.value IS NULL)")->execute();
+
+      //Проставляем id вариантов
+      $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_TABLE."` AS p
+          JOIN `".DaoParameter::VARIANT_TABLE."` AS v ON v.param_id = p.param_id AND p.value = v.name
+          SET p.variant_id = v.id WHERE p.param_id = ".$paramNameId)->execute();
+
+      //Меняем тип параметра
+      $this->changeTypeOnly($paramNameId, $newParamType);
+
+      //Сбрасываем поле value
+      $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_TABLE."` SET `value` = NULL WHERE `param_id` = ".$paramNameId)->execute();
+
+      //Очищаем пупстые параметры
+      $this->builder->createSqlCommand("DELETE FROM `".DaoParameter::PARAMETER_TABLE."` WHERE `value` IS NULL AND `variant_id` IS NULL")->execute();
+    }
+    catch(Exception $exception)
+    {
+      $this->transaction->rollbackTransaction();
     }
 
-    public function changeType($paramNameId, $newType)
+    $this->transaction->commitTransaction();
+  }
+
+  public function transformParamToText($paramNameId)
+  {
+    $this->transaction->beginTransaction();
+
+    try
     {
-        $paramName = $this->getParamNameById($paramNameId, true)
-            ?? $this->getParamNameByKey($paramNameId, true);
+      $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_TABLE."` AS p
+        JOIN `".DaoParameter::VARIANT_TABLE."` AS v ON v.param_id = p.param_id AND p.variant_id = v.id
+        SET p.value = v.name, p.variant_id = NULL WHERE p.param_id = {$paramNameId}")->execute();
 
-        //echo __METHOD__, ' ', var_export($paramName, true), PHP_EOL;
+      $this->changeTypeOnly($paramNameId, 'text');
 
-        if ($paramName['parent'] <= 1)
-        {
-            throw new RuntimeException('Ошибка. paramNameId не может быт id группы ' . $paramNameId);
-        }
+      $this->builder->createSqlCommand("CREATE TEMPORARY TABLE `temp_param_table` (
+        SELECT id, (SELECT GROUP_CONCAT( DISTINCT p.value SEPARATOR  ', ' ) FROM `".DaoParameter::PARAMETER_TABLE."` AS p
+        WHERE p.param_id = {$paramNameId} AND p.product_id = param.product_id ) AS value
+        FROM `".DaoParameter::PARAMETER_TABLE."` AS param
+        WHERE param.param_id = {$paramNameId})")->execute();
 
-        $oldType = $paramName['type'];
+      $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_TABLE."` AS p
+        JOIN temp_param_table AS t ON t.id = p.id
+        SET p.value = t.value")->execute();
 
-        if ($oldType == $newType)
-        {
-            $this->echo('Отлично, параметр [' . $paramName['id'] . ', ' . $paramName['key'] . '] "' . $paramName['name'] .  '" уже типа ' . $newType);
-            return true;
-        }
+      $this->builder->createSqlCommand("DROP TABLE `temp_param_table`")->execute();
 
-        $switcher = "switch{$oldType}to{$newType}";
-        if (method_exists($this, $switcher))
-        {
-            return $this->$switcher($paramName);
-        }
-        else
-        {
-            throw new RuntimeException(static::class . ": Я ещё не умею менять '{$oldType}' на '{$newType}', доработай меня!");
-        }
+      $this->builder->createSqlCommand("DELETE t1 FROM `".DaoParameter::PARAMETER_TABLE."` t1 JOIN `".DaoParameter::PARAMETER_TABLE."` t2
+        ON t1.value = t2.value AND t1.product_id = t2.product_id AND t1.id < t2.id
+        WHERE t1.`param_id` = {$paramNameId}")->execute();
+
+      $result = $this->builder->createSqlCommand("DELETE FROM `".DaoParameter::VARIANT_TABLE."` WHERE `param_id` = {$paramNameId}")->execute();
+    }
+    catch(Exception $exception)
+    {
+      $this->transaction->rollbackTransaction();
     }
 
-    public function switchTextToCheckbox($paramName)
+    $this->transaction->commitTransaction();
+  }
+
+  public function changeTypeOnly($paramNameId, $newType)
+  {
+    $this->builder->createSqlCommand("UPDATE `".DaoParameter::PARAMETER_NAME_TABLE."` SET `type` = '{$newType}' WHERE `id` = {$paramNameId}")->execute();
+  }
+
+  /**
+   * Удаляет все варианты не привязанные к продуктам
+   */
+  public function removeVariantsWithoutAssignment()
+  {
+    $this->transaction->beginTransaction();
+
+    $idList = Yii::app()->db->createCommand()
+      ->select('v.id')
+      ->from(DaoParameter::VARIANT_TABLE.' AS v')
+      ->leftJoin(DaoParameter::PARAMETER_TABLE.' AS p', 'v.id = p.variant_id')
+      ->where('p.id IS NULL')
+      ->queryColumn();
+
+    if( !empty($idList) )
     {
-        if (!is_array($paramName))
-        {
-            $paramName = $this->getParamNameById($paramName, true)
-                || $this->getParamNameByKey($paramName, true);
-        }
-
-        if (!is_array($paramName))
-        {
-            throw new RuntimeException(__METHOD__ . ": Ты просишь что-то сделать с " . var_export($paramName) . ", это не то, с чем я работаю, не надо так!");
-        }
-
-        if ('text' !== $paramName['type'])
-        {
-            throw new RuntimeException(__METHOD__ . ": Я могу менять только 'text' на 'checkbox', а ты просишь что-то сделать с '{$paramName['type']}', не надо так!");
-        }
-
-        $tParam2Variant = $this->dao::PARAMETER_TABLE;
-        $tVariants = $this->dao::VARIANT_TABLE;
-        $tParams = $this->dao::PARAMETER_NAME_TABLE;
-        $paramId = $paramName['id'];
-
-        try
-        {
-            $this->transaction->beginTransaction();
-
-            $sql = "SELECT DISTINCT(value) FROM {$tParam2Variant} WHERE `param_id` = '{$paramId}'";
-            $reader = $this->getDbConnection()
-                ->createCommand($sql)
-                ->query();
-
-            while ($row = $reader->read())
-            {
-                $value = trim($row['value']);
-                if (empty($value))
-                {
-                    $this->echo('Параметр [' . $paramId . '] пустое значение, пропускаю');
-                    continue;
-                }
-
-                $this->echo('Параметр [' . $paramId . '] значение "' . $value . '", пытаюсь добавить');
-
-                $columns = [
-                    'param_id' => $paramId,
-                    'name' => mb_strtoupper(mb_substr($value, 0, 1)) . mb_substr($value, 1),
-                ];
-
-                $sql = "SELECT `id` FROM {$tVariants} WHERE " . implode(' AND ', array_map(function ($k, $v) {
-                        return "{$k} = '{$v}'";
-                    }, array_keys($columns), array_values($columns)));
-                $sql .= ' LIMIT 1';
-                $variantId = Arr::get($this->getDbConnection()
-                    ->createCommand($sql)
-                    ->queryRow(), 'id', null, true);
-
-                if ($variantId > 0)
-                {
-                    $this->echo("Найден существующий вариант [{$variantId}]");
-                }
-                else
-                {
-                    $variantId = $this->insert($tVariants, $columns);
-                }
-
-                if ($variantId > 0)
-                {
-                    $sql = "UPDATE {$tParam2Variant} SET `variant_id` = '{$variantId}' WHERE `param_id` = '{$paramId}' AND `value` = '{$value}'";
-                    $this->execute($sql);
-                }
-                else
-                {
-                    throw new Exception('Не удалось добавить значение "' . $value . '" параметра [' . $paramId . '] "' . $paramName['name'] . '" в таблицу вариантов "' . $tVariants . '"');
-                }
-            }
-
-            $sql = "UPDATE {$tParams} SET `type` = 'checkbox' WHERE `id` = '{$paramId}' LIMIT 1";
-            $this->execute($sql);
-        }
-        catch (\Exception $e)
-        {
-            $this->transaction->rollbackTransaction();
-            throw $e;
-        }
-
-        $this->transaction->commitTransaction();
-
-        return true;
+      $this->dao->deleteVariants(['id' => $idList]);
     }
 
-    /**
-     * Удаляет все варианты не привязанные к продуктам
-     */
-    public function removeVariantsWithoutAssignment()
+    $this->transaction->commitTransaction();
+  }
+
+  public function removeEmptyCheckBox()
+  {
+    $idList = Yii::app()->db->createCommand()
+      ->select('id')
+      ->from(DaoParameter::PARAMETER_TABLE)
+      ->where('variant_id IS NULL AND `value` IS NULL 
+                  AND param_id IN ( SELECT id FROM  `'.DaoParameter::PARAMETER_NAME_TABLE.'` WHERE  `type` =  "checkbox")')
+      ->queryColumn();
+
+    if( !empty($idList) )
     {
-        $this->transaction->beginTransaction();
-
-        $idList = Yii::app()->db->createCommand()
-            ->select('v.id')
-            ->from(DaoParameter::VARIANT_TABLE . ' AS v')
-            ->leftJoin(DaoParameter::PARAMETER_TABLE . ' AS p', 'v.id = p.variant_id')
-            ->where('p.id IS NULL')
-            ->queryColumn();
-
-        if (!empty($idList))
-        {
-            $this->dao->deleteVariants(['id' => $idList]);
-        }
-
-        $this->transaction->commitTransaction();
+      $this->dao->deleteParameters(['id' => $idList]);
     }
 
-    public function removeEmptyCheckBox()
-    {
-        $idList = Yii::app()->db->createCommand()
-            ->select('id')
-            ->from(DaoParameter::PARAMETER_TABLE)
-            ->where('variant_id IS NULL AND `value` IS NULL 
-                  AND param_id IN ( SELECT id FROM  `' . DaoParameter::PARAMETER_NAME_TABLE . '` WHERE  `type` =  "checkbox")')
-            ->queryColumn();
-
-        if (!empty($idList))
-        {
-            $this->dao->deleteParameters(['id' => $idList]);
-        }
-
-        return count($idList);
-    }
-
-    protected function getParamNameById($paramNameId, $silent = false)
-    {
-        $paramName = $this->dao->getParameterNameByAttributes(['id' => $paramNameId]);
-        //echo __METHOD__,' ', var_export($paramName, true), PHP_EOL;
-
-        if ($paramName)
-            return $paramName;
-
-        if ($silent)
-            return null;
-
-        throw new RuntimeException('Не удалось найти параметр с id = [' . $paramNameId . ']');
-    }
-
-    protected function getParamNameByKey($paramNameKey, $silent = false)
-    {
-        $paramName = $this->dao->getParameterNameByAttributes(['key' => $paramNameKey]);
-        //echo __METHOD__, ' ', var_export($paramName, true), PHP_EOL;
-
-        if ($paramName)
-            return $paramName;
-
-        if ($silent)
-            return null;
-
-        throw new RuntimeException('Не удалось найти параметр с key = "' . $paramNameKey . '"');
-    }
-
-    protected function getParamVariants($paramNameId)
-    {
-        return $this->dao->getVariantsByAttributes(['id' => $paramNameId]);
-    }
-
-    /**
-     * @return CDbConnection
-     */
-    protected function getDbConnection()
-    {
-        return Yii::app()->db;
-    }
-
-    protected function echo($line)
-    {
-        if (Yii::app() instanceof CConsoleApplication)
-        {
-            echo $line, PHP_EOL;
-        }
-    }
-
-    protected function execute($sql)
-    {
-        return $this->getDbConnection()
-            ->createCommand($sql)
-            ->execute();
-    }
-
-    protected function insert($table, $columns)
-    {
-        $db = $this->getDbConnection();
-        $done = $db->createCommand()
-            ->insert($table, $columns);
-        if ($done)
-        {
-            return $db->getLastInsertID();
-        }
-
-        return null;
-    }
+    return count($idList);
+  }
 }

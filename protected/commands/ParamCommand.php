@@ -70,31 +70,4 @@ class ParamCommand extends LoggingCommand
 
     echo 'Удалено не корректных параметров: '.$count.PHP_EOL;
   }
-
-  public function actionChangeType($args)
-  {
-      if (empty($args) || count($args) < 2)
-          throw new RuntimeException('id параметра и новый тип должны быть заданы');
-
-      $last = count($args) - 1;
-
-      for ($index = 0; $index < $last; $index++)
-      {
-          $this->paramManager->changeType($args[$index], $args[$last]);
-      }
-  }
-
-  public function getOptionHelp()
-  {
-      $options = parent::getOptionHelp();
-      foreach ($options as $k => $v)
-      {
-          if (false !== strpos($v, 'changeType'))
-          {
-              $options[$k] = 'changeType [id или key параметра [id2 [id3...]]] [тип, в который надо конвертировать параметры]';
-          }
-      }
-
-      return $options;
-  }
 }

@@ -114,8 +114,6 @@ class BProductParam extends BActiveRecord
     $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
     $criteria->compare('parent', BProductParamName::ROOT_ID);
 
-    $criteria->compare('assignment.offer', 0);
-
     return $criteria;
   }
 

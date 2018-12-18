@@ -42,8 +42,44 @@ class BProductParamNameController extends BController
   }
 
   /**
-   * @param BProductParamName $model
+   * @throws Http404Exception
+   */
+  public function actionChangeParamType()
+  {
+    if( !Yii::app()->request->isAjaxRequest )
+      throw new Http404Exception();
+
+    $paramNameId = Yii::app()->request->getParam('id');
+    $newType = Yii::app()->request->getParam('type');
+
+    $product = BProductParamName::model()->findByPk($paramNameId);
+
+    if($product->type != $newType)
+    {
+      $paramManager = new ParamManager();
+      if( $newType == ParamManager::TYPE_TEXT )
+      {
+        $paramManager->transformParamToText($product->id);
+      }
+      else if( $product->type == ParamManager::TYPE_CHECKBOX && in_array($newType, [ParamManager::TYPE_SELECT, ParamManager::TYPE_RADIO]) )
+      {
+        // нужна проверка что нет множественного выбора
+      }
+      else if( $product->type == ParamManager::TYPE_TEXT && in_array($newType, [ParamManager::TYPE_CHECKBOX, ParamManager::TYPE_RADIO, ParamManager::TYPE_SELECT]) )
+      {
+        $paramManager->transformTextParamTo($product->id, $newType);
+      }
+      else
+      {
+        $paramManager->changeTypeOnly($paramNameId, $newType);
+      }
+    }
+  }
+
+  /**
+   * @param BActiveRecord $model
    *
+   * @throws CDbException
    * @throws CHttpException
    */
   protected function actionSave($model)

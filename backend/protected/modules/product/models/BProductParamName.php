@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.models
  */
+Yii::import('frontend.share.components.product.ParamManager');
 /**
  * Class BProductParamName
  * @property string $id
@@ -35,12 +36,12 @@ class BProductParamName extends BActiveRecord
    * @var mixed Занчение параметра
    */
   public $value;
-  
+
   public static function getTypes()
   {
     return array(
       'text' => 'Текст (text)',
-      'slider' => 'Диапазон (slider)',
+      //'slider' => 'Диапазон (slider)',
       'checkbox' => 'Набор (checkbox)',
       'select' => 'Селектор (select)',
       'radio' => 'Радио кнопка (radio)',
@@ -76,7 +77,7 @@ class BProductParamName extends BActiveRecord
       'variants' => array(self::HAS_MANY, 'BProductParamVariant', 'param_id', 'order' => 'IF(p.position=0, 99999, p.position), p.name', 'alias' => 'p'),
     );
   }
-  
+
   public function scopes()
   {
     $alias = $this->getTableAlias();

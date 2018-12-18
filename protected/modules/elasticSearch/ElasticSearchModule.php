@@ -20,9 +20,15 @@ class ElasticSearchModule extends Module implements UseConsoleCommand
 {
   public $name = 'Elastic';
 
-  public $enabled = true;
+  // Поиск
+  public $enabledSearch = true;
+
+  //Похожие
+  public $enabledSimilar = true;
 
   public $showInMenu = false;
+
+  public $enabled = true;
 
   public $defaultDirectoriesToImport = [];
 
@@ -42,9 +48,14 @@ class ElasticSearchModule extends Module implements UseConsoleCommand
 
   private function registerBackendControllers()
   {
-    $this->controllerMap['search'] = BSearchController::class;
-    $this->controllerMap['similar'] = BSimilarController::class;
-    $this->controllerMap['similarItem'] = BSimilarItemController::class;
+    if($this->enabledSearch)
+      $this->controllerMap['search'] = BSearchController::class;
+
+    if($this->enabledSimilar)
+    {
+      $this->controllerMap['similar'] = BSimilarController::class;
+      $this->controllerMap['similarItem'] = BSimilarItemController::class;
+    }
   }
 
   private function registerControllerMap()

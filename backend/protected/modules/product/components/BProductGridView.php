@@ -14,14 +14,7 @@ class BProductGridView extends BCustomColumnsGridView
     $filterData = $this->getParameterFilterData();
     $this->sortParameterFilterData($filterData);
     $this->setParameterFilterDataForColumns($columns, $filterData);
-
-    foreach($columns as $key => $column)
-    {
-      if( $this->isParameterColumn($column) )
-      {
-        $columns[$key]['name'] = 'p'.$columns[$key]['name'];
-      }
-    }
+    $this->setParameterPrefix($columns);
 
     return $columns;
   }
@@ -75,5 +68,20 @@ class BProductGridView extends BCustomColumnsGridView
   protected function isParameterColumn($column)
   {
     return is_numeric($column['name']);
+  }
+
+  /**
+   * Устанавливаем префикс для обхода бага в JS
+   * @param $columns
+   */
+  protected function setParameterPrefix(&$columns)
+  {
+    foreach($columns as $key => $column)
+    {
+      if( $this->isParameterColumn($column) )
+      {
+        $columns[$key]['name'] = BProduct::PARAM_ID_PREFIX.$columns[$key]['name'];
+      }
+    }
   }
 }

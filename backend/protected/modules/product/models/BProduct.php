@@ -8,6 +8,7 @@
  */
 
 Yii::import('backend.modules.product.models.behaviors.*');
+Yii::import('share.components.dao.DaoParameter');
 
 /**
  * @method static BProduct model(string $class = __CLASS__)
@@ -44,10 +45,23 @@ Yii::import('backend.modules.product.models.behaviors.*');
  */
 class BProduct extends BActiveRecord
 {
+  const PARAM_ID_PREFIX = 'p';
   /**
    * @var array список параметров для выода в grid
    */
   public $parameterList = [];
+
+  /**
+   * @var DaoParameter
+   */
+  protected $daoParameter;
+
+  public function init()
+  {
+    parent::init();
+
+    $this->daoParameter = new DaoParameter();
+  }
 
   public function __get($name)
   {
@@ -115,8 +129,7 @@ class BProduct extends BActiveRecord
       array('notice, content, video', 'safe'),
       array('price, price_old', 'numerical'),
 
-      array('price_old', 'filter', 'filter' => function ($value)
-      {
+      array('price_old', 'filter', 'filter' => function ($value) {
         if( PriceHelper::isEmpty($value) )
           return null;
 
@@ -143,20 +156,20 @@ class BProduct extends BActiveRecord
         'validAttributes' => 'product_img'
       ),
 
-/*  todo: не использоватьить с elasticSearch
-      'facetedSearchBehavior' => array(
-        'class' => 'BFacetedSearchBehavior'
-      ),*/
+      /*  todo: не использоватьить с elasticSearch
+            'facetedSearchBehavior' => array(
+              'class' => 'BFacetedSearchBehavior'
+            ),*/
       'associatedFilter' => array(
         'class' => 'AssociatedFilterBehavior',
       ),
-/*      'updateProductPrice' => array(
-        'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-      ),*/
-/*      'commonAssociationBehavior' => array(
-        'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
-        'associationGroup' => 'color'
-      ),*/
+      /*      'updateProductPrice' => array(
+              'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
+            ),*/
+      /*      'commonAssociationBehavior' => array(
+              'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
+              'associationGroup' => 'color'
+            ),*/
     );
   }
 
@@ -171,7 +184,6 @@ class BProduct extends BActiveRecord
       'category' => array(self::HAS_ONE, 'BProductCategory', 'category_id', 'through' => 'assignment'),
       //'collection' => array(self::HAS_ONE, 'BProductCollection', 'collection_id', 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'BProductType', 'type_id', 'through' => 'assignment'),
-      'district' => array(self::HAS_ONE, 'BProductDistrict', 'district_id', 'through' => 'assignment'),
     );
   }
 
@@ -212,8 +224,6 @@ class BProduct extends BActiveRecord
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
       'partition_id' => 'Основной раздел',
-      'region_id' => 'Регион',
-      'district_id' => 'Район',
       'product_img' => 'Изображения',
       'BProduct' => 'Продукты',
 
@@ -237,6 +247,7 @@ class BProduct extends BActiveRecord
    * @param CDbCriteria $criteria
    *
    * @return CDbCriteria
+   * @throws CException
    */
   protected function getSearchCriteria(CDbCriteria $criteria)
   {
@@ -246,6 +257,25 @@ class BProduct extends BActiveRecord
     $criteria->with = array('assignment' => [
       'select' => false,
     ]);
+
+    // Если вкелючина сортировка по параметрам
+    $param = str_replace('.desc', '', Yii::app()->request->getParam('sort'));
+    if( $this->isParameter($param) )
+    {
+      $paramNameId = intval($this->clearParameter($param));
+      $paramName = $this->daoParameter->getParameterNameByAttributes(['id' => $paramNameId]);
+      if( $paramName['type'] == 'text' )
+      {
+        $criteria->select .= ', param.value AS '.$param;
+        $criteria->join .= ' LEFT OUTER JOIN '.DaoParameter::PARAMETER_TABLE.' AS param ON param.product_id = t.id AND param.param_id = '.$paramNameId;
+      }
+      else
+      {
+        $criteria->select .= ', v.name AS '.$param;
+        $criteria->join .= ' LEFT OUTER JOIN '.DaoParameter::PARAMETER_TABLE.' AS param ON param.product_id = t.id AND param.param_id = '.$paramNameId;
+        $criteria->join .= ' LEFT OUTER JOIN '.DaoParameter::VARIANT_TABLE.' AS v ON param.variant_id = v.id';
+      }
+    }
 
     $criteria->compare('t.id', $this->id);
 
@@ -277,8 +307,7 @@ class BProduct extends BActiveRecord
           $parameterCriteria->compare('param_id', $filteredGridSetting->name);
           $parameterCriteria->compare('variant_id', $this->parameterList[$filteredGridSetting->name]);
         }
-        $daoParameter = new DaoParameter();
-        $parameterList = $daoParameter->getParametersByCriteria($parameterCriteria, false, 'product_id');
+        $parameterList = $this->daoParameter->getParametersByCriteria($parameterCriteria, false, 'product_id');
         if( $parameterList )
           $criteria->addInCondition('t.id', array_keys($parameterList));
         else
@@ -312,6 +341,14 @@ class BProduct extends BActiveRecord
       }
     }
 
+    foreach(BGridSettings::model()->visible()->parameter()->findAll() as $gridSettings)
+    {
+      $sortAttributes[self::PARAM_ID_PREFIX.$gridSettings['name']] = [
+        'asc' => self::PARAM_ID_PREFIX.$gridSettings['name']." ASC",
+        'desc' => self::PARAM_ID_PREFIX.$gridSettings['name']." DESC",
+      ];
+    }
+
     $sort = new CSort();
     $sort->defaultOrder = 't.id ASC';
     $sort->attributes = $sortAttributes;
@@ -323,6 +360,7 @@ class BProduct extends BActiveRecord
 
   /**
    * @return BGridSettings[]
+   * @throws CException
    */
   protected function getFilteredGridSettings()
   {
@@ -347,16 +385,24 @@ class BProduct extends BActiveRecord
 
   public function setParameter($name, $value)
   {
-    if( !empty($value))
+    if( !empty($value) )
     {
       $clearedName = $this->clearParameter($name);
       $this->parameterList[$clearedName] = $value;
     }
   }
 
+  /**
+   * Перфикс нужен для корректной работы js (jquery.ba-bbq.js)
+   *
+   * @param $name
+   *
+   * @return null|string|string[]
+   */
   protected function clearParameter($name)
   {
-    $clearedName = preg_replace('/^p(\d+)$/', '$1', $name);
+    $clearedName = (preg_replace('/^'.self::PARAM_ID_PREFIX.'(\d+)$/', '$1', $name));
+
     return $clearedName;
   }
 }

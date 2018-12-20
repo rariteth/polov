@@ -66,7 +66,7 @@ class BProductGridView extends BCustomColumnsGridView
         if( $columns[$key]['filter'] !== false && !empty($filterData[$column['name']]) )
         {
           $columns[$key]['filter'] = $filterData[$column['name']];
-          $columns[$key]['name'] = 'p'.$columns[$key]['name'];
+          $columns[$key]['name'] = BProduct::PARAM_ID_PREFIX.$columns[$key]['name'];
         }
       }
     }

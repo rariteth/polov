@@ -44,11 +44,20 @@ Yii::import('backend.modules.product.models.behaviors.*');
  */
 class BProduct extends BActiveRecord
 {
+  /**
+   * @var array список параметров для выода в grid
+   */
+  public $parameterList = [];
+
   public function __get($name)
   {
     $fields = BProductAssignment::model()->getFields();
 
-    if( isset($fields[$name]) )
+    if( $this->isParameter($name) )
+    {
+      $value = $this->getParameter($name);
+    }
+    else if( isset($fields[$name]) )
     {
       $relation = str_replace('_id', '', $name);
       $value = null;
@@ -78,6 +87,8 @@ class BProduct extends BActiveRecord
 
     if( isset($fields[$name]) )
       $this->$name = $value;
+    else if( $this->isParameter($name) )
+      $this->setParameter($name, $value);
     else
       parent::__set($name, $value);
   }
@@ -87,6 +98,8 @@ class BProduct extends BActiveRecord
     $fields = BProductAssignment::model()->getFields();
 
     if( isset($fields[$name]) )
+      return true;
+    else if( $this->isParameter($name) )
       return true;
     else
       return parent::__isset($name);
@@ -238,6 +251,7 @@ class BProduct extends BActiveRecord
 
     foreach($this->getFilteredGridSettings() as $filteredGridSetting)
     {
+      // Поле продукта
       if( property_exists($this, $filteredGridSetting->name) || isset($this->getMetaData()->columns[$filteredGridSetting->name]) )
       {
         if( $filteredGridSetting->filter == BGridSettings::FILTER_COMPARE )
@@ -248,6 +262,27 @@ class BProduct extends BActiveRecord
         {
           $criteria->compare('t.'.$filteredGridSetting->name, trim($this->{$filteredGridSetting->name}), true);
         }
+      }
+      else if( is_numeric($filteredGridSetting->name) && !empty($this->parameterList[$filteredGridSetting->name]) ) // параметер
+      {
+        $parameterCriteria = new CDbCriteria();
+        $parameterCriteria->select = 'product_id';
+        if( $filteredGridSetting->filter == BGridSettings::FILTER_CONTAIN )
+        {
+          $parameterCriteria->compare('param_id', $filteredGridSetting->name);
+          $parameterCriteria->compare('`value`', trim($this->parameterList[$filteredGridSetting->name]), true);
+        }
+        else
+        {
+          $parameterCriteria->compare('param_id', $filteredGridSetting->name);
+          $parameterCriteria->compare('variant_id', $this->parameterList[$filteredGridSetting->name]);
+        }
+        $daoParameter = new DaoParameter();
+        $parameterList = $daoParameter->getParametersByCriteria($parameterCriteria, false, 'product_id');
+        if( $parameterList )
+          $criteria->addInCondition('t.id', array_keys($parameterList));
+        else
+          $criteria->compare('t.id', 0);
       }
     }
 
@@ -294,5 +329,34 @@ class BProduct extends BActiveRecord
     Yii::import('backend.modules.settings.models.BGridSettings');
 
     return BGridSettings::model()->visible()->filter()->findAll();
+  }
+
+  protected function isParameter($name)
+  {
+    return is_numeric($this->clearParameter($name));
+  }
+
+  public function getParameter($paramNameId)
+  {
+    $paramNameId = $this->clearParameter($paramNameId);
+
+    $value = Arr::get($this->parameterList, $paramNameId, []);
+
+    return is_array($value) ? implode(', ', $value) : $value;
+  }
+
+  public function setParameter($name, $value)
+  {
+    if( !empty($value))
+    {
+      $clearedName = $this->clearParameter($name);
+      $this->parameterList[$clearedName] = $value;
+    }
+  }
+
+  protected function clearParameter($name)
+  {
+    $clearedName = preg_replace('/^p(\d+)$/', '$1', $name);
+    return $clearedName;
   }
 }

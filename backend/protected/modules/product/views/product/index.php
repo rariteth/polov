@@ -8,7 +8,7 @@
 
 <?php Yii::app()->breadcrumbs->show();
 
-$this->widget('BCustomColumnsGridView', array(
+$this->widget('BProductGridView', array(
   'dataProvider' => $dataProvider,
   'filter' => $model,
   'buttonsTemplate' => 'buttons/_form_button_create',

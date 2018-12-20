@@ -1,5 +1,5 @@
 <?php
-Yii::app()->breadcrumbs->show();
+//Yii::app()->breadcrumbs->show();
 
 $this->widget('BGridView', [
   'filter' => $model,

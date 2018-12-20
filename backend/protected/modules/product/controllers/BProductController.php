@@ -16,16 +16,13 @@ class BProductController extends BController
 
   public function actionIndex()
   {
+    /** @var BProduct $model */
     $model = $this->createFilterModel();
-
-    $dataProvider = $model->search();
-    $dataProvider->relations = [];
-    $dataProvider->assignmentFields = ['section', 'category', 'type', 'partition'];
-    $dataProvider->attachEventHandler('onAfterFetchData', [$this, 'setFetchData']);
+    $productDataProviderFactory = new ProductDataProviderFactory();
 
     $this->render('index', [
       'model' => $model,
-      'dataProvider' => $dataProvider,
+      'dataProvider' => $productDataProviderFactory->create($model),
     ]);
   }
 
@@ -105,14 +102,6 @@ class BProductController extends BController
     $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     $this->render('_tags', array('model' => $model, 'form' => $form));
-  }
-
-  public function setFetchData(CEvent $event)
-  {
-    /**
-     * @var BProduct $model
-     */
-    //$model = $event->sender->model;
   }
 
   /**

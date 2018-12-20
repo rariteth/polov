@@ -20,7 +20,7 @@ class BPagination extends CPagination
   /** @var  string Url сабмита формы - выбора кол-ва элементов на странице */
   protected $_actionUrl;
 
-  protected $_pageSize = self::DEFAULT_PAGE_SIZE;
+  protected $_pageSize = 50;
 
   protected $_itemCount = 0;
 

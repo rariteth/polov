@@ -164,7 +164,7 @@ class BBreadcrumbsManager
    */
   protected function checkControllersNameDiff()
   {
-    if( !isset($this->defaultModuleController) )
+    if( !isset($this->defaultModuleController, $this->controller) )
       return false;
 
     return $this->controller->id !== $this->defaultModuleController->id;

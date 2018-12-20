@@ -14,8 +14,9 @@ Yii::import('backend.modules.product.models.*');
  * Class BGridSettings
  *
  * @method static BGridSettings model(string $class = __CLASS__)
- * @method static BGridSettings visible()
- * @method static BGridSettings filter()
+ * @method BGridSettings visible()
+ * @method BGridSettings filter()
+ * @method BGridSettings parameter()
  *
  * @property integer $id
  * @property integer $position
@@ -26,8 +27,6 @@ Yii::import('backend.modules.product.models.*');
  * @property integer $filter
  * @property integer $visible
  */
-
-
 class BGridSettings extends BActiveRecord
 {
   const FILTER_COMPARE = 1;
@@ -67,6 +66,9 @@ class BGridSettings extends BActiveRecord
       ),
       'filter' => array(
         'condition' => $alias.'.filter>0'
+      ),
+      'parameter' => array(
+        'condition' => "{$alias}.name REGEXP '^[0-9]+$'"
       )
     );
   }

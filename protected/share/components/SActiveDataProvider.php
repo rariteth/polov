@@ -75,7 +75,6 @@ class SActiveDataProvider extends CActiveDataProvider
     }
   }
 
-
   protected function setAssignment($productAssignments, $modelName)
   {
     $models = [];

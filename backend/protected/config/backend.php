@@ -59,7 +59,8 @@ $config = [
   ],
 
   'controllerMap' => [
-    'processDispatcher' => argilla\core\process\ProcessDispatcherController::class
+    'processDispatcher' => argilla\core\process\ProcessDispatcherController::class,
+    'filterAttribute' => 'backend.modules.product.components.filterAttributesHelper.FilterAttributeController'
   ],
 
   'components' => [

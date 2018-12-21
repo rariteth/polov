@@ -32,9 +32,8 @@ class FilterAttributesWidget extends CWidget
 
   public function run()
   {
-    echo $this->form->dropDownListDefaultRow($this->model, $this->fieldType, self::$FIELD_TYPES, ['class' => 'span3 js-field-type', 'v-model' => "fieldType"]);
-
-    echo '<tr class=""><td colspan="2">';
+    echo '<tr class=""><th>'.$this->model->getAttributeLabel($this->fieldType).'</th><td>';
+    echo $this->form->dropDownList($this->model, $this->fieldType, ['' => 'Не задано'] + self::$FIELD_TYPES, ['class' => 'form-control span3 js-field-type', 'v-model' => "fieldType"]);
     echo $this->getContent();
     echo '</td></tr>';
 
@@ -46,7 +45,7 @@ class FilterAttributesWidget extends CWidget
 
   public function registerScript()
   {
-    $url = Yii::app()->createUrl('product/productFilter/helper');
+    $url = Yii::app()->createUrl('filterAttribute/helper');
 
     Yii::app()->clientScript->registerScript(__CLASS__.'#Script', "
       $(function() {
@@ -59,6 +58,9 @@ class FilterAttributesWidget extends CWidget
       });
 
       $('body').on('click', '.js-parameter-value', function() {
+        $('.js-parameter-value').closest('li').removeClass('active').removeClass('disabled');
+        $(this).closest('li').addClass('active');
+        
         $('.js-field-parameter').val($(this).data('attribute'));
 
         //if( $('.js-field-name').val() == '' )

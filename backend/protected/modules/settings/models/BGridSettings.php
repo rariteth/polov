@@ -23,7 +23,6 @@ Yii::import('backend.modules.product.models.*');
  * @property string $name
  * @property string $header
  * @property string $class
- * @property integer $type
  * @property integer $filter
  * @property integer $visible
  */
@@ -51,7 +50,7 @@ class BGridSettings extends BActiveRecord
     return array(
       array('name', 'required'),
       array('position, visible, filter', 'numerical', 'integerOnly' => true),
-      array('name, header, class, type, filter', 'length', 'max' => 255),
+      array('name, header, class, filter, field_type', 'length', 'max' => 255),
       array('id, position, name, header', 'safe', 'on' => 'search'),
     );
   }
@@ -79,8 +78,8 @@ class BGridSettings extends BActiveRecord
       'name' => 'Столбец',
       'header' => 'Заголовок',
       'class' => 'Действие',
-      'type' => 'Вид',
       'filter' => 'Фильтр',
+      'field_type' => 'Тип поля'
     ));
   }
 
@@ -109,20 +108,6 @@ class BGridSettings extends BActiveRecord
     );
   }
 
-  public function getTypes()
-  {
-    return array(
-      'html' => 'html',
-    );
-  }
-
-  public function getHints()
-  {
-    return CMap::mergeArray(parent::getHints(), array(
-      'name' => $this->getNameHint()
-    ));
-  }
-
   /**
    * @param CDbCriteria $criteria
    *
@@ -138,19 +123,5 @@ class BGridSettings extends BActiveRecord
     $criteria->compare('header', $this->header, true);
 
     return $criteria;
-  }
-
-  protected function getNameHint()
-  {
-    $columns = CHtml::listData(BProduct::model()->metaData->columns, 'name', 'name');
-    $fields = BProductAssignment::model()->getFields();
-    array_walk($fields, function(&$element) {
-      $element = BProductAssignment::model()->toToAssignmentAttribute($element->name);
-    });
-
-    $result = CMap::mergeArray($columns, $fields);
-    asort($result);
-
-    return implode(', ', $result);
   }
 }

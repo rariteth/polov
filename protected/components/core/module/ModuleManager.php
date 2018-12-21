@@ -141,14 +141,21 @@ class ModuleManager
    */
   private function addMenuElementsByController($controllerName)
   {
-    $reflectionClass = new ReflectionClass($controllerName);
-    if( $reflectionClass->implementsInterface(BackendMenuInterface::class) )
+    try
     {
-      /**
-       * @var BackendMenuInterface $controller
-       */
-      $controller = $reflectionClass->newInstanceWithoutConstructor();
-      $controller->initMenu();
+      $reflectionClass = new ReflectionClass($controllerName);
+      if( $reflectionClass->implementsInterface(BackendMenuInterface::class) )
+      {
+        /**
+         * @var BackendMenuInterface $controller
+         */
+        $controller = $reflectionClass->newInstanceWithoutConstructor();
+        $controller->initMenu();
+      }
+    }
+    catch(\Exception $exception)
+    {
+      
     }
   }
 }

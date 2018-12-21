@@ -35,12 +35,4 @@ class BProductFilterController extends BController
     $this->redirect('/backend/product/productFilter/index');
   }
 
-  public function actionHelper()
-  {
-    $type = Yii::app()->request->getParam('type');
-    $parameter = Yii::app()->request->getParam('parameter');
-
-    $attrHelper = new FilterAttributesHelper();
-    echo $attrHelper->getData($type, $parameter);
-  }
 }

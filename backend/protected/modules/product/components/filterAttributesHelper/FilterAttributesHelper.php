@@ -19,7 +19,7 @@ class FilterAttributesHelper
         break;
     }
 
-    return Yii::app()->controller->renderPartial('backend.modules.product.views.productFilter.helper', [
+    return Yii::app()->controller->renderPartial('backend.modules.product.components.filterAttributesHelper.views.helper', [
       'type' => $type,
       'list' => $list,
     ], true);

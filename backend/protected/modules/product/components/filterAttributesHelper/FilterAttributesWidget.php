@@ -11,6 +11,12 @@ Yii::import('backend.modules.product.components.filterAttributesHelper.FilterAtt
  */
 class FilterAttributesWidget extends CWidget
 {
+  public $fieldParameter = 'parameter';
+
+  public $fieldName = 'name';
+
+  public $fieldType = 'field_type';
+
   /**
    * @var SActiveRecord
    */
@@ -21,18 +27,19 @@ class FilterAttributesWidget extends CWidget
    */
   public $form;
 
+
   public static $FIELD_TYPES = ['product' => 'Поле продукта', 'assignment' => 'Раздел', 'parameter' => 'Параметр'];
 
   public function run()
   {
-    echo $this->form->dropDownListDefaultRow($this->model, 'field_type', self::$FIELD_TYPES, ['class' => 'span3 js-field-type', 'v-model' => "fieldType"]);
+    echo $this->form->dropDownListDefaultRow($this->model, $this->fieldType, self::$FIELD_TYPES, ['class' => 'span3 js-field-type', 'v-model' => "fieldType"]);
 
     echo '<tr class=""><td colspan="2">';
     echo $this->getContent();
     echo '</td></tr>';
 
-    echo $this->form->textFieldRow($this->model, 'parameter', ['class' => 'js-field-parameter']);
-    echo $this->form->textFieldRow($this->model, 'name', ['class' => 'js-field-name']);
+    echo $this->form->textFieldRow($this->model, $this->fieldParameter, ['class' => 'js-field-parameter']);
+    echo $this->form->textFieldRow($this->model, $this->fieldName, ['class' => 'js-field-name']);
 
     $this->registerScript();
   }
@@ -54,7 +61,7 @@ class FilterAttributesWidget extends CWidget
       $('body').on('click', '.js-parameter-value', function() {
         $('.js-field-parameter').val($(this).data('attribute'));
 
-        if( $('.js-field-name').val() == '' )
+        //if( $('.js-field-name').val() == '' )
           $('.js-field-name').val($(this).text());
         });
       });
@@ -68,6 +75,6 @@ class FilterAttributesWidget extends CWidget
 
     $attrHelper = new FilterAttributesHelper();
 
-    return $attrHelper->getData($this->model->field_type, $this->model->parameter);
+    return $attrHelper->getData($this->model->{$this->fieldType}, $this->model->{$this->fieldParameter});
   }
 }

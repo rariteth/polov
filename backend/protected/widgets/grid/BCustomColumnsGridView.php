@@ -38,26 +38,49 @@ class BCustomColumnsGridView extends BGridView
 
   public function init()
   {
-    $this->filterTools = CMap::mergeArray([$this->getSettingsToolButton()], $this->filterTools);
-
+    $this->filterTools = CMap::mergeArray($this->getSettingsToolButtons(), $this->filterTools);
     $this->templateColumns = $this->columns;
     $this->columns = $this->getGridColumns();
-
     array_push($this->columns, array('class' => 'BButtonColumn'));
-
-    if( Yii::app()->controller->popup && $bPkColumnAttributes = Yii::app()->request->getParam('BPkColumn') )
-    {
-      $columnAttributes = CMap::mergeArray($this->defaultIdColumnAttribute, $bPkColumnAttributes);
-    }
-    else
-    {
-      $columnAttributes = $this->defaultIdColumnAttribute;
-    }
-
-    array_unshift($this->columns, $columnAttributes);
-
+    $this->configureIdColumn();
     $this->mergeTemplateColumns($this->templateColumns);
+
     parent::init();
+  }
+
+  /**
+   * Настраиваем колонку id
+   */
+  protected function configureIdColumn()
+  {
+    $idColumnIndex = $this->findIndexIdColumn();
+
+    if( is_null($idColumnIndex) && Yii::app()->controller->popup )
+    {
+      array_unshift($this->columns, $this->defaultIdColumnAttribute);
+      $idColumnIndex = $this->findIndexIdColumn();
+    }
+
+    $this->columns[$idColumnIndex]['class'] = $this->defaultIdColumnAttribute['class'];
+    $this->columns[$idColumnIndex]['associationClass'] = $this->defaultIdColumnAttribute['associationClass'];
+
+    if( Yii::app()->controller->popup )
+    {
+      $this->columns[$idColumnIndex] = array_merge($this->columns[$idColumnIndex], Yii::app()->request->getParam('BPkColumn', []));
+    }
+  }
+
+  protected function findIndexIdColumn()
+  {
+    foreach($this->columns as $index => $column)
+    {
+      if( isset($column['name']) && $column['name'] == 'id' )
+      {
+        return $index;
+      }
+    }
+
+    return null;
   }
 
   /**
@@ -89,6 +112,8 @@ class BCustomColumnsGridView extends BGridView
         $columns[$i]['type'] = $settings['type'];
 
       $columns[$i]['filter'] = $settings->getFilter();
+
+      $columns[$i]['hideColumn'] = !$settings->grid;
     }
 
     return $columns;
@@ -150,10 +175,18 @@ class BCustomColumnsGridView extends BGridView
     }
   }
 
-  protected function getSettingsToolButton()
+  protected function getSettingsToolButtons()
   {
-    $button = $this->widget('BAssignerButton', [
+    $edit = $this->widget('BButton', [
+      'htmlOptions' => ['class' => 'btn btn-box-tool', 'target' => '_blank'],
       'label' => '<i class="fa fa-gear"></i>',
+      'url' => $this->owner->createUrl("/settings/gridSettings/index/"),
+      'popupDepended' => true,
+      'encodeLabel' => false,
+    ], true);
+
+    $view = $this->widget('BAssignerButton', [
+      'label' => '<i class="fa fa-eye"></i>',
       'encodeLabel' => false,
       'assignerOptions' => array(
         'iframeUrl' => $this->owner->createUrl("/settings/gridSettings/index/", ['popup' => true]),
@@ -163,6 +196,6 @@ class BCustomColumnsGridView extends BGridView
       'popupDepended' => true,
     ], true);
 
-    return $button;
+    return [$view, $edit];
   }
 }

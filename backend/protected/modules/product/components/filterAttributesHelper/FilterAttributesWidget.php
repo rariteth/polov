@@ -64,7 +64,7 @@ class FilterAttributesWidget extends CWidget
         $('.js-field-parameter').val($(this).data('attribute'));
 
         //if( $('.js-field-name').val() == '' )
-          $('.js-field-name').val($(this).text());
+          $('.js-field-name').val($(thisbtn-box-tool).text());
         });
       });
     ");

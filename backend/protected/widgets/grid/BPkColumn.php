@@ -65,11 +65,6 @@ class BPkColumn extends BDataColumn
     }
   }
 
-  public function isFilterEmpty()
-  {
-    return !($this->popup && $this->filter !== false);
-  }
-
   protected function renderDataCellContent($row, $data)
   {
     if( !$this->popup )

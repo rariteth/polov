@@ -30,6 +30,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php echo $form->dropDownListRow($model, 'filter', BGridSettings::$labels); ?>
 
+    <?php echo $form->checkBoxRow($model, 'grid'); ?>
+
     <?php echo $form->checkBoxRow($model, 'visible'); ?>
 
     </tbody>

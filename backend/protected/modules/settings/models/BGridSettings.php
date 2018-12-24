@@ -21,9 +21,11 @@ Yii::import('backend.modules.product.models.*');
  * @property integer $id
  * @property integer $position
  * @property string $name
+ * @property string $field_type
  * @property string $header
  * @property string $class
  * @property integer $filter
+ * @property integer $grid
  * @property integer $visible
  */
 class BGridSettings extends BActiveRecord
@@ -49,9 +51,10 @@ class BGridSettings extends BActiveRecord
   {
     return array(
       array('name', 'required'),
-      array('position, visible, filter', 'numerical', 'integerOnly' => true),
+      array('position, visible, filter, grid', 'numerical', 'integerOnly' => true),
       array('name, header, class, filter, field_type', 'length', 'max' => 255),
       array('id, position, name, header', 'safe', 'on' => 'search'),
+      ['class', 'checkAllowedField']
     );
   }
 
@@ -75,11 +78,12 @@ class BGridSettings extends BActiveRecord
   public function attributeLabels()
   {
     return CMap::mergeArray(parent::attributeLabels(), array(
-      'name' => 'Столбец',
+      'name' => 'Поле',
       'header' => 'Заголовок',
-      'class' => 'Действие',
+      'class' => 'Действие в grid',
       'filter' => 'Фильтр',
-      'field_type' => 'Тип поля'
+      'field_type' => 'Тип поля',
+      'grid' => 'Показывать в grid'
     ));
   }
 
@@ -103,9 +107,21 @@ class BGridSettings extends BActiveRecord
       'OnFlyEditField' => 'onfly редактирование',
       'JToggleColumn' => 'переключатель (обновляет grid)',
       'BToggleColumn' => 'переключатель (обновляет себя)',
-      'BEditColumn' => 'редактирование записи',
-      'BProductAssignmentColumn' => 'привязки продукта',
+      'BEditColumn' => 'ссылка на поле',
+      'BProductAssignmentColumn' => 'привязка',
     );
+  }
+
+  public function checkAllowedField()
+  {
+    if( $this->field_type == 'assignment' )
+    {
+      if($this->class != 'BProductAssignmentColumn')
+      {
+        $this->addError('class', 'Для текущего поля "Действие в grid" должно быть "привязка"');
+        return false;
+      }
+    }
   }
 
   /**
@@ -118,8 +134,10 @@ class BGridSettings extends BActiveRecord
     $criteria->compare('id', $this->id, true);
     $criteria->compare('position', $this->position);
     $criteria->compare('filter', $this->filter);
+    $criteria->compare('grid', $this->grid);
     $criteria->compare('visible', $this->visible);
     $criteria->compare('name', $this->name, true);
+    $criteria->compare('class', $this->class, true);
     $criteria->compare('header', $this->header, true);
 
     return $criteria;

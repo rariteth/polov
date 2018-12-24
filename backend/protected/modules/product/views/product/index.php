@@ -8,7 +8,7 @@
 
 <?php Yii::app()->breadcrumbs->show();
 
-$this->widget('BProductGridView', array(
+$this->widget('BProductGridView', [
   'dataProvider' => $dataProvider,
   'filter' => $model,
   'buttonsTemplate' => 'buttons/_form_button_create',
@@ -32,4 +32,4 @@ $this->widget('BProductGridView', array(
       'class' => 'BPopupColumn',
     ],
   ],
-));
+]);

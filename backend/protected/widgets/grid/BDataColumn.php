@@ -60,7 +60,9 @@ class BDataColumn extends TbDataColumn
   protected function renderFilterDivContent()
   {
     if( is_string($this->filter) )
+    {
       echo $this->filter;
+    }
     else if( $this->filter !== false && $this->grid->filter !== null && $this->name !== null && strpos($this->name, '.') === false )
     {
       if( is_array($this->filter) )

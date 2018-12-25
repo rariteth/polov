@@ -88,7 +88,7 @@ $config = [
       'packages' => [
         'jquery' => [
           'baseUrl' => 'js/adminlte/',
-          'js' => ['jquery.min.js'],
+          'js' => ['jquery.min.js', 'jquery-ui.min.js'],
         ],
       ],
     ],

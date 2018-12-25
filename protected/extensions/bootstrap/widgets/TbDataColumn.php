@@ -38,8 +38,7 @@ class TbDataColumn extends CDataColumn
 					echo CHtml::encode($this->grid->dataProvider->model->getAttributeLabel($this->name));
 				else
 					echo CHtml::encode($this->name);
-			}
-			else
+			}else
 				parent::renderHeaderCellContent();
 		}
 	}

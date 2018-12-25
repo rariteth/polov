@@ -231,7 +231,17 @@ abstract class BController extends CController
 
     $modelClass = Yii::app()->request->getParam('model');
     $field = Yii::app()->request->getParam('field');
+
+    // для CAutoComplete
     $value = Yii::app()->request->getParam('q');
+    $responseJson = false;
+
+    //  для CJuiAutoComplete
+    if( !$value )
+    {
+      $value = Yii::app()->request->getParam('term');
+      $responseJson = true;
+    }
 
     if( $modelClass && $field && $value )
     {
@@ -239,14 +249,29 @@ abstract class BController extends CController
       $criteria->addSearchCondition($field, $value);
       $criteria->limit = 10;
 
+      /** @var CActiveRecord[] $data */
       $data = $modelClass::model()->findAll($criteria);
-      $answer = array();
+      $response = [];
 
       foreach($data as $item)
-        if( !in_array($item->$field, $answer) )
-          $answer[] = $item->$field;
+      {
+        if( !in_array($item->$field, $response) )
+        {
+          $response[] = [
+            'id' => $item->getPrimaryKey(),
+            'value' => $item->$field
+          ];
+        }
+      }
 
-      echo implode("\n", $answer);
+      if( !$responseJson )
+      {
+        echo implode("\n", CHtml::listData($response, 'id', 'value'));
+      }
+      else
+      {
+        echo json_encode($response);
+      }
     }
   }
 

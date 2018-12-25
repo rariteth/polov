@@ -30,14 +30,19 @@ Yii::import('backend.modules.product.models.*');
  */
 class BGridSettings extends BActiveRecord
 {
+  const FILTER_DISABLE = 0;
+
   const FILTER_COMPARE = 1;
 
   const FILTER_CONTAIN = 2;
 
+  const FILTER_AUTOCOMPLETE = 3;
+
   public static $labels = array(
-    0 => 'Отключен',
-    1 => 'Совпадает',
-    2 => 'Содержит'
+    self::FILTER_DISABLE  => 'Отключен',
+    self::FILTER_COMPARE => 'Совпадает',
+    self::FILTER_CONTAIN => 'Содержит',
+    self::FILTER_AUTOCOMPLETE => 'Автоподсказка'
   );
 
   public $gridModel = 'BProduct';
@@ -91,8 +96,12 @@ class BGridSettings extends BActiveRecord
   {
     if( !empty($this->filter) )
     {
-      switch($this->class)
+      switch($this->filter)
       {
+        case BGridSettings::FILTER_AUTOCOMPLETE:
+          return BGridSettings::FILTER_AUTOCOMPLETE;
+        break;
+
         default:
           return null;
       }

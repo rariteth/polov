@@ -1,7 +1,28 @@
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-SET time_zone = "+00:00";
+-- MySQL dump 10.13  Distrib 5.7.23, for Linux (x86_64)
+--
+-- Host: mysql    Database: argilla
+-- ------------------------------------------------------
+-- Server version	5.7.21
 
-CREATE TABLE IF NOT EXISTS `association` (
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `association`
+--
+
+DROP TABLE IF EXISTS `association`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `association` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `src` varchar(50) NOT NULL,
   `src_frontend` varchar(255) NOT NULL,
@@ -13,19 +34,36 @@ CREATE TABLE IF NOT EXISTS `association` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `src` (`src`,`src_id`,`dst`,`dst_id`),
   KEY `src_frontend` (`src_frontend`,`src_id`,`dst_frontend`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `auth_assignment` (
+--
+-- Table structure for table `auth_assignment`
+--
+
+DROP TABLE IF EXISTS `auth_assignment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `auth_assignment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `itemname` varchar(64) NOT NULL,
   `userid` varchar(64) NOT NULL,
   `bizrule` text,
   `data` text,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `itemname` (`itemname`,`userid`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=9 ;
+  UNIQUE KEY `itemname` (`itemname`,`userid`),
+  CONSTRAINT `AuthAssignment_ibfk_1` FOREIGN KEY (`itemname`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `auth_item` (
+--
+-- Table structure for table `auth_item`
+--
+
+DROP TABLE IF EXISTS `auth_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `auth_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -35,24 +73,50 @@ CREATE TABLE IF NOT EXISTS `auth_item` (
   `data` text,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=269 ;
+) ENGINE=InnoDB AUTO_INCREMENT=2975 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `auth_item_child` (
+--
+-- Table structure for table `auth_item_child`
+--
+
+DROP TABLE IF EXISTS `auth_item_child`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `auth_item_child` (
   `parent` varchar(64) NOT NULL,
   `child` varchar(64) NOT NULL,
   PRIMARY KEY (`parent`,`child`),
-  KEY `child` (`child`)
+  KEY `child` (`child`),
+  CONSTRAINT `AuthItemChild_ibfk_1` FOREIGN KEY (`parent`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `AuthItemChild_ibfk_2` FOREIGN KEY (`child`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `auth_user` (
+--
+-- Table structure for table `auth_user`
+--
+
+DROP TABLE IF EXISTS `auth_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `auth_user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(128) NOT NULL,
   `password` varchar(32) NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=7 ;
+) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `banner` (
+--
+-- Table structure for table `banner`
+--
+
+DROP TABLE IF EXISTS `banner`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `banner` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL DEFAULT '10',
   `location` varchar(255) NOT NULL,
@@ -72,9 +136,17 @@ CREATE TABLE IF NOT EXISTS `banner` (
   KEY `location` (`location`),
   KEY `postition` (`position`),
   KEY `group` (`group`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `banner_period` (
+--
+-- Table structure for table `banner_period`
+--
+
+DROP TABLE IF EXISTS `banner_period`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `banner_period` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `banner_id` int(11) NOT NULL,
   `position` int(11) NOT NULL DEFAULT '10',
@@ -83,15 +155,32 @@ CREATE TABLE IF NOT EXISTS `banner_period` (
   `date_to` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `postition` (`position`),
-  KEY `banner_id` (`banner_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `banner_id` (`banner_id`),
+  CONSTRAINT `banner_period_ibfk_1` FOREIGN KEY (`banner_id`) REFERENCES `banner` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `cache_dependency` (
+--
+-- Table structure for table `cache_dependency`
+--
+
+DROP TABLE IF EXISTS `cache_dependency`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `cache_dependency` (
   `id` varchar(255) NOT NULL,
   `last_modify` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `callback` (
+--
+-- Table structure for table `callback`
+--
+
+DROP TABLE IF EXISTS `callback`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `callback` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `phone` varchar(255) NOT NULL,
@@ -101,9 +190,17 @@ CREATE TABLE IF NOT EXISTS `callback` (
   `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `retail_crm_url` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `contact` (
+--
+-- Table structure for table `contact`
+--
+
+DROP TABLE IF EXISTS `contact`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `contact` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `position` int(11) NOT NULL,
@@ -120,18 +217,17 @@ CREATE TABLE IF NOT EXISTS `contact` (
   `mobile_map` text NOT NULL,
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `contacts` (
-  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL,
-  `contact` varchar(255) NOT NULL,
-  `content` text NOT NULL,
-  `date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=13 ;
+--
+-- Table structure for table `contact_field`
+--
 
-CREATE TABLE IF NOT EXISTS `contact_field` (
+DROP TABLE IF EXISTS `contact_field`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `contact_field` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `group_id` int(11) NOT NULL,
   `value` varchar(511) NOT NULL,
@@ -140,9 +236,17 @@ CREATE TABLE IF NOT EXISTS `contact_field` (
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `fk_contact_field_gid` (`group_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `contact_group` (
+--
+-- Table structure for table `contact_group`
+--
+
+DROP TABLE IF EXISTS `contact_group`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `contact_group` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `sysname` varchar(63) NOT NULL,
   `contact_id` int(11) NOT NULL,
@@ -152,9 +256,17 @@ CREATE TABLE IF NOT EXISTS `contact_group` (
   PRIMARY KEY (`id`),
   KEY `fk_contact_group_cid` (`contact_id`),
   KEY `sysname` (`sysname`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='Группы полей контактов' AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COMMENT='Группы полей контактов';
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `contact_image` (
+--
+-- Table structure for table `contact_image`
+--
+
+DROP TABLE IF EXISTS `contact_image`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `contact_image` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -164,9 +276,17 @@ CREATE TABLE IF NOT EXISTS `contact_image` (
   `position` varchar(10) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `contact_textblock` (
+--
+-- Table structure for table `contact_textblock`
+--
+
+DROP TABLE IF EXISTS `contact_textblock`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `contact_textblock` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `contact_id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -176,17 +296,33 @@ CREATE TABLE IF NOT EXISTS `contact_textblock` (
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `fk_contact_textblock_1` (`contact_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `faceted_group` (
+--
+-- Table structure for table `faceted_group`
+--
+
+DROP TABLE IF EXISTS `faceted_group`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faceted_group` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL COMMENT 'Название',
   `group` varchar(255) NOT NULL COMMENT 'Группа',
   `visible` tinyint(1) NOT NULL COMMENT 'Вид',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `faceted_parameter` (
+--
+-- Table structure for table `faceted_parameter`
+--
+
+DROP TABLE IF EXISTS `faceted_parameter`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faceted_parameter` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL,
   `parent` int(11) NOT NULL,
@@ -196,6 +332,7 @@ CREATE TABLE IF NOT EXISTS `faceted_parameter` (
   `field_type` varchar(10) NOT NULL,
   `data_type` varchar(10) NOT NULL DEFAULT 'integer',
   `filter_type` varchar(10) NOT NULL DEFAULT 'checkbox',
+  `multiselect` tinyint(1) NOT NULL,
   `filter_data` text NOT NULL,
   `show_popular` tinyint(1) NOT NULL,
   `hidden` tinyint(1) NOT NULL,
@@ -211,9 +348,17 @@ CREATE TABLE IF NOT EXISTS `faceted_parameter` (
   `sorting_type` tinyint(1) NOT NULL,
   `groups_json` text NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `faceted_search` (
+--
+-- Table structure for table `faceted_search`
+--
+
+DROP TABLE IF EXISTS `faceted_search`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faceted_search` (
   `product_id` int(10) unsigned NOT NULL,
   `param_id` varchar(50) NOT NULL,
   `value` varchar(255) DEFAULT NULL,
@@ -221,8 +366,16 @@ CREATE TABLE IF NOT EXISTS `faceted_search` (
   KEY `product_id` (`product_id`),
   KEY `product_param` (`product_id`,`param_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `faceted_variant` (
+--
+-- Table structure for table `faceted_variant`
+--
+
+DROP TABLE IF EXISTS `faceted_variant`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `faceted_variant` (
   `parameter` varchar(255) NOT NULL,
   `variant` varchar(255) NOT NULL,
   `alias` varchar(255) DEFAULT NULL,
@@ -230,8 +383,16 @@ CREATE TABLE IF NOT EXISTS `faceted_variant` (
   PRIMARY KEY (`parameter`,`variant`),
   UNIQUE KEY `parameter` (`parameter`,`alias`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `filter` (
+--
+-- Table structure for table `filter`
+--
+
+DROP TABLE IF EXISTS `filter`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `filter` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `description` varchar(255) NOT NULL,
   `source` varchar(255) NOT NULL,
@@ -240,9 +401,17 @@ CREATE TABLE IF NOT EXISTS `filter` (
   `query` text NOT NULL,
   `exclude` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `hint` (
+--
+-- Table structure for table `hint`
+--
+
+DROP TABLE IF EXISTS `hint`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `hint` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `model` varchar(255) NOT NULL,
   `attribute` varchar(255) NOT NULL,
@@ -250,9 +419,17 @@ CREATE TABLE IF NOT EXISTS `hint` (
   `popup` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `model` (`model`,`attribute`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=6 ;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `info` (
+--
+-- Table structure for table `info`
+--
+
+DROP TABLE IF EXISTS `info`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `info` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `lft` int(10) unsigned NOT NULL,
   `rgt` int(10) unsigned NOT NULL,
@@ -277,9 +454,17 @@ CREATE TABLE IF NOT EXISTS `info` (
   KEY `rgt` (`rgt`),
   KEY `level` (`level`),
   KEY `url` (`url`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=18 ;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `info_files` (
+--
+-- Table structure for table `info_files`
+--
+
+DROP TABLE IF EXISTS `info_files`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `info_files` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -289,27 +474,51 @@ CREATE TABLE IF NOT EXISTS `info_files` (
   `position` varchar(10) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `menu` (
+--
+-- Table structure for table `menu`
+--
+
+DROP TABLE IF EXISTS `menu`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `menu` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `sysname` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `visible` int(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `menu_custom_item` (
+--
+-- Table structure for table `menu_custom_item`
+--
+
+DROP TABLE IF EXISTS `menu_custom_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `menu_custom_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `url` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `name` (`name`,`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `menu_custom_item_data` (
+--
+-- Table structure for table `menu_custom_item_data`
+--
+
+DROP TABLE IF EXISTS `menu_custom_item_data`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `menu_custom_item_data` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `parent` int(11) NOT NULL,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -317,9 +526,17 @@ CREATE TABLE IF NOT EXISTS `menu_custom_item_data` (
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`),
   KEY `fk_menu_custom_item_data_1` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `menu_item` (
+--
+-- Table structure for table `menu_item`
+--
+
+DROP TABLE IF EXISTS `menu_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `menu_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `menu_id` int(11) NOT NULL,
   `item_id` int(11) DEFAULT NULL,
@@ -329,15 +546,31 @@ CREATE TABLE IF NOT EXISTS `menu_item` (
   `img` varchar(255) NOT NULL,
   `css_class` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `migration` (
+--
+-- Table structure for table `migration`
+--
+
+DROP TABLE IF EXISTS `migration`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `migration` (
   `version` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `apply_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `news` (
+--
+-- Table structure for table `news`
+--
+
+DROP TABLE IF EXISTS `news`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `news` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `section_id` int(10) unsigned NOT NULL DEFAULT '1',
   `position` int(11) DEFAULT '0',
@@ -352,10 +585,19 @@ CREATE TABLE IF NOT EXISTS `news` (
   `img` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `url` (`url`),
-  KEY `section_id` (`section_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `section_id` (`section_id`),
+  CONSTRAINT `news_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `news_section` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `news_img` (
+--
+-- Table structure for table `news_img`
+--
+
+DROP TABLE IF EXISTS `news_img`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `news_img` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -364,9 +606,17 @@ CREATE TABLE IF NOT EXISTS `news_img` (
   `type` varchar(255) NOT NULL DEFAULT 'main',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `news_section` (
+--
+-- Table structure for table `news_section`
+--
+
+DROP TABLE IF EXISTS `news_section`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `news_section` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) DEFAULT '0',
   `url` varchar(255) NOT NULL,
@@ -375,9 +625,17 @@ CREATE TABLE IF NOT EXISTS `news_section` (
   `img` text,
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `notification` (
+--
+-- Table structure for table `notification`
+--
+
+DROP TABLE IF EXISTS `notification`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `notification` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `index` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -388,9 +646,17 @@ CREATE TABLE IF NOT EXISTS `notification` (
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   UNIQUE KEY `index` (`index`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order` (
+--
+-- Table structure for table `order`
+--
+
+DROP TABLE IF EXISTS `order`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `external_id` varchar(255) NOT NULL,
   `user_id` int(10) unsigned DEFAULT NULL,
@@ -414,10 +680,19 @@ CREATE TABLE IF NOT EXISTS `order` (
   `custom_fields` mediumtext NOT NULL COMMENT 'Json',
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
-  KEY `idx_order_marketId` (`external_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `idx_order_marketId` (`external_id`),
+  CONSTRAINT `user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_delivery` (
+--
+-- Table structure for table `order_delivery`
+--
+
+DROP TABLE IF EXISTS `order_delivery`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_delivery` (
   `order_id` int(10) unsigned NOT NULL,
   `delivery_type_id` int(10) unsigned NOT NULL,
   `delivery_price` decimal(10,2) NOT NULL,
@@ -425,10 +700,19 @@ CREATE TABLE IF NOT EXISTS `order_delivery` (
   `distance` int(11) NOT NULL,
   `free_delivery` tinyint(1) NOT NULL,
   PRIMARY KEY (`order_id`),
-  KEY `delivery_type_id` (`delivery_type_id`)
+  KEY `delivery_type_id` (`delivery_type_id`),
+  CONSTRAINT `order_delivery_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_delivery_type` (
+--
+-- Table structure for table `order_delivery_type`
+--
+
+DROP TABLE IF EXISTS `order_delivery_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_delivery_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -443,9 +727,17 @@ CREATE TABLE IF NOT EXISTS `order_delivery_type` (
   `max_delivery_period` int(11) NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_delivery_type_item` (
+--
+-- Table structure for table `order_delivery_type_item`
+--
+
+DROP TABLE IF EXISTS `order_delivery_type_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_delivery_type_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_delivery_type_id` int(10) unsigned NOT NULL,
   `name` varchar(255) CHARACTER SET koi8r NOT NULL,
@@ -458,9 +750,17 @@ CREATE TABLE IF NOT EXISTS `order_delivery_type_item` (
   `min_delivery_period` int(11) NOT NULL,
   `max_delivery_period` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_payment` (
+--
+-- Table structure for table `order_payment`
+--
+
+DROP TABLE IF EXISTS `order_payment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_payment` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `payment_type_id` int(10) unsigned DEFAULT NULL,
@@ -471,10 +771,19 @@ CREATE TABLE IF NOT EXISTS `order_payment` (
   `captured_status` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `order_id` (`order_id`),
-  KEY `payment_type_id` (`payment_type_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `payment_type_id` (`payment_type_id`),
+  CONSTRAINT `order_payment_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_payment_type` (
+--
+-- Table structure for table `order_payment_type`
+--
+
+DROP TABLE IF EXISTS `order_payment_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_payment_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `parent_id` int(10) unsigned NOT NULL,
   `name` varchar(128) NOT NULL,
@@ -487,16 +796,32 @@ CREATE TABLE IF NOT EXISTS `order_payment_type` (
   `1c_name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent_id` (`parent_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_payment_type_item` (
+--
+-- Table structure for table `order_payment_type_item`
+--
+
+DROP TABLE IF EXISTS `order_payment_type_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_payment_type_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_payment_type_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_product` (
+--
+-- Table structure for table `order_product`
+--
+
+DROP TABLE IF EXISTS `order_product`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_product` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `name` varchar(512) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -505,10 +830,19 @@ CREATE TABLE IF NOT EXISTS `order_product` (
   `discount` decimal(10,2) NOT NULL,
   `sum` decimal(10,2) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `order` (`order_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `order` (`order_id`),
+  CONSTRAINT `order_product_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=67 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_product_history` (
+--
+-- Table structure for table `order_product_history`
+--
+
+DROP TABLE IF EXISTS `order_product_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_product_history` (
   `order_product_id` int(10) unsigned NOT NULL,
   `id` int(10) unsigned NOT NULL,
   `type` varchar(50) NOT NULL,
@@ -518,10 +852,19 @@ CREATE TABLE IF NOT EXISTS `order_product_history` (
   `external_id` varchar(255) NOT NULL,
   `paritition_id` int(10) unsigned NOT NULL,
   UNIQUE KEY `order_product_id` (`order_product_id`),
-  KEY `product_id` (`id`)
+  KEY `product_id` (`id`),
+  CONSTRAINT `id` FOREIGN KEY (`order_product_id`) REFERENCES `order_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_product_item` (
+--
+-- Table structure for table `order_product_item`
+--
+
+DROP TABLE IF EXISTS `order_product_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_product_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_product_id` int(10) unsigned NOT NULL,
   `type` varchar(255) NOT NULL,
@@ -532,18 +875,34 @@ CREATE TABLE IF NOT EXISTS `order_product_item` (
   `value` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `order_product_id` (`order_product_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_status` (
+--
+-- Table structure for table `order_status`
+--
+
+DROP TABLE IF EXISTS `order_status`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_status` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `sysname` varchar(255) NOT NULL,
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `order_status_history` (
+--
+-- Table structure for table `order_status_history`
+--
+
+DROP TABLE IF EXISTS `order_status_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `order_status_history` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `order_id` int(10) unsigned NOT NULL,
   `user_id` int(10) unsigned NOT NULL,
@@ -552,9 +911,17 @@ CREATE TABLE IF NOT EXISTS `order_status_history` (
   `new_status_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `order_id` (`order_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `platron_payment_type` (
+--
+-- Table structure for table `platron_payment_type`
+--
+
+DROP TABLE IF EXISTS `platron_payment_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `platron_payment_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `key` varchar(50) NOT NULL,
   `name` varchar(128) NOT NULL,
@@ -563,9 +930,17 @@ CREATE TABLE IF NOT EXISTS `platron_payment_type` (
   `img` varchar(255) NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product` (
+--
+-- Table structure for table `product`
+--
+
+DROP TABLE IF EXISTS `product`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `parent` int(11) DEFAULT NULL,
@@ -579,49 +954,42 @@ CREATE TABLE IF NOT EXISTS `product` (
   `currency_id` int(10) unsigned DEFAULT NULL,
   `price_raw` decimal(10,2) NOT NULL,
   `price_old` decimal(10,2) NOT NULL,
-  `volume_id` int(10) unsigned NOT NULL,
-  `rating` decimal(2,1) NOT NULL,
-  `amount_marks` int(11) NOT NULL,
   `notice` text,
   `content` text,
-  `notice_brand` text NOT NULL,
   `visible` tinyint(1) NOT NULL,
   `spec` tinyint(1) NOT NULL,
   `novelty` tinyint(1) NOT NULL DEFAULT '1',
   `main` tinyint(1) NOT NULL,
   `discount` tinyint(1) NOT NULL,
   `dump` tinyint(1) NOT NULL,
-  `available_for_order` int(11) DEFAULT '0',
   `archive` tinyint(1) NOT NULL,
   `xml` tinyint(1) NOT NULL,
   `sale` tinyint(1) NOT NULL,
-  `video` varchar(255) NOT NULL,
   `unit` varchar(255) NOT NULL,
   `hit` tinyint(1) NOT NULL,
   `action` tinyint(1) NOT NULL,
   `recommendable` tinyint(1) NOT NULL,
-  `quick_delivery` tinyint(1) NOT NULL,
   `free_delivery` tinyint(1) NOT NULL,
-  `width` float NOT NULL,
-  `width_unit` int(11) NOT NULL,
-  `rapport` float NOT NULL,
-  `rapport_unit` int(11) NOT NULL,
-  `length` float NOT NULL,
-  `length_unit` int(11) NOT NULL,
-  `hide_price` tinyint(1) NOT NULL DEFAULT '0',
-  `ts_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `currency_id` (`currency_id`),
   KEY `url` (`url`),
   KEY `sync_id` (`sync_id`),
   KEY `idx_product_visible` (`visible`),
   KEY `idx_product_dump` (`dump`),
-  KEY `volume_id` (`volume_id`),
   KEY `id` (`id`,`visible`,`dump`),
-  KEY `articul` (`articul`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `articul` (`articul`),
+  CONSTRAINT `product_ibfk_1` FOREIGN KEY (`currency_id`) REFERENCES `product_currency` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_assignment` (
+--
+-- Table structure for table `product_assignment`
+--
+
+DROP TABLE IF EXISTS `product_assignment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_assignment` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `partition_id` int(10) unsigned NOT NULL,
   `product_id` int(10) unsigned NOT NULL,
@@ -629,10 +997,6 @@ CREATE TABLE IF NOT EXISTS `product_assignment` (
   `type_id` int(10) unsigned NOT NULL,
   `category_id` int(10) unsigned NOT NULL,
   `collection_id` int(10) unsigned NOT NULL,
-  `year_id` int(10) unsigned NOT NULL,
-  `country_id` int(10) unsigned NOT NULL,
-  `region_id` int(10) unsigned NOT NULL,
-  `district_id` int(10) unsigned NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `product_id` (`product_id`),
@@ -642,15 +1006,20 @@ CREATE TABLE IF NOT EXISTS `product_assignment` (
   KEY `type_id` (`type_id`),
   KEY `visible` (`visible`),
   KEY `idx_product_assignment_partition_id` (`partition_id`),
-  KEY `country_id` (`country_id`),
-  KEY `region_id` (`region_id`),
-  KEY `district_id` (`district_id`),
   KEY `partition_id` (`partition_id`),
-  KEY `common` (`section_id`,`type_id`,`category_id`,`year_id`,`country_id`,`region_id`,`district_id`),
+  KEY `common` (`section_id`,`type_id`,`category_id`),
   KEY `product_id_2` (`product_id`,`visible`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_assignment_content` (
+--
+-- Table structure for table `product_assignment_content`
+--
+
+DROP TABLE IF EXISTS `product_assignment_content`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_assignment_content` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `section_id` int(10) unsigned NOT NULL,
   `type_id` int(10) unsigned NOT NULL,
@@ -665,9 +1034,17 @@ CREATE TABLE IF NOT EXISTS `product_assignment_content` (
   KEY `collection_id` (`collection_id`),
   KEY `type_id` (`type_id`),
   KEY `location` (`location`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_category` (
+--
+-- Table structure for table `product_category`
+--
+
+DROP TABLE IF EXISTS `product_category`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_category` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT NULL,
@@ -688,10 +1065,19 @@ CREATE TABLE IF NOT EXISTS `product_category` (
   PRIMARY KEY (`id`),
   KEY `argilla_product_category_ibfk_1` (`group_id`),
   KEY `sync_id` (`sync_id`),
-  KEY `url` (`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `url` (`url`),
+  CONSTRAINT `product_category_ibfk_1` FOREIGN KEY (`group_id`) REFERENCES `product_category` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_collection` (
+--
+-- Table structure for table `product_collection`
+--
+
+DROP TABLE IF EXISTS `product_collection`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_collection` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT NULL,
@@ -709,9 +1095,17 @@ CREATE TABLE IF NOT EXISTS `product_collection` (
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`),
   KEY `url` (`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_common_association` (
+--
+-- Table structure for table `product_common_association`
+--
+
+DROP TABLE IF EXISTS `product_common_association`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_common_association` (
   `pk` int(10) unsigned NOT NULL,
   `tag` varchar(255) NOT NULL,
   `association_group` varchar(255) NOT NULL DEFAULT 'default',
@@ -720,10 +1114,19 @@ CREATE TABLE IF NOT EXISTS `product_common_association` (
   KEY `tag` (`tag`),
   KEY `association_group` (`association_group`),
   KEY `tag_2` (`tag`,`association_group`),
-  KEY `pk_3` (`pk`,`association_group`)
+  KEY `pk_3` (`pk`,`association_group`),
+  CONSTRAINT `product_common_association_ibfk_1` FOREIGN KEY (`pk`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_currency` (
+--
+-- Table structure for table `product_currency`
+--
+
+DROP TABLE IF EXISTS `product_currency`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_currency` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -731,16 +1134,32 @@ CREATE TABLE IF NOT EXISTS `product_currency` (
   `rate` decimal(10,2) NOT NULL,
   `autorate_id` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_dump` (
+--
+-- Table structure for table `product_dump`
+--
+
+DROP TABLE IF EXISTS `product_dump`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_dump` (
   `id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,
   UNIQUE KEY `id` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_group` (
+--
+-- Table structure for table `product_group`
+--
+
+DROP TABLE IF EXISTS `product_group`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_group` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `partition_id` int(11) NOT NULL,
   `section_id` int(11) NOT NULL,
@@ -748,9 +1167,17 @@ CREATE TABLE IF NOT EXISTS `product_group` (
   `name` varchar(255) NOT NULL,
   `alt_name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_img` (
+--
+-- Table structure for table `product_img`
+--
+
+DROP TABLE IF EXISTS `product_img`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_img` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -759,9 +1186,17 @@ CREATE TABLE IF NOT EXISTS `product_img` (
   `type` varchar(255) NOT NULL DEFAULT 'main',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_offer` (
+--
+-- Table structure for table `product_offer`
+--
+
+DROP TABLE IF EXISTS `product_offer`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_offer` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `articul` varchar(255) NOT NULL,
@@ -781,10 +1216,19 @@ CREATE TABLE IF NOT EXISTS `product_offer` (
   KEY `idx_product_offer_sync_id` (`sync_id`),
   KEY `idx_product_offer_product_id` (`product_id`),
   KEY `idx_product_offer_dump` (`dump`),
-  KEY `idx_product_offer_visible` (`visible`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `idx_product_offer_visible` (`visible`),
+  CONSTRAINT `product_offer_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_offer_param` (
+--
+-- Table structure for table `product_offer_param`
+--
+
+DROP TABLE IF EXISTS `product_offer_param`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_offer_param` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `param_id` int(10) unsigned NOT NULL DEFAULT '0',
   `offer_id` int(10) unsigned NOT NULL DEFAULT '0',
@@ -794,10 +1238,25 @@ CREATE TABLE IF NOT EXISTS `product_offer_param` (
   UNIQUE KEY `value` (`param_id`,`offer_id`,`variant_id`),
   KEY `product_id` (`offer_id`),
   KEY `param_id` (`param_id`),
-  KEY `variant_id` (`variant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `variant_id` (`variant_id`),
+  CONSTRAINT `product_offer_param_ibfk_1` FOREIGN KEY (`offer_id`) REFERENCES `product_offer` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_3` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_4` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_5` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_6` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_offer_param_ibfk_7` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_param` (
+--
+-- Table structure for table `product_param`
+--
+
+DROP TABLE IF EXISTS `product_param`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_param` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `param_id` int(10) unsigned NOT NULL DEFAULT '0',
   `product_id` int(10) unsigned NOT NULL DEFAULT '0',
@@ -807,10 +1266,21 @@ CREATE TABLE IF NOT EXISTS `product_param` (
   UNIQUE KEY `value` (`param_id`,`product_id`,`variant_id`),
   KEY `product_id` (`product_id`),
   KEY `param_id` (`param_id`),
-  KEY `variant_id` (`variant_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `variant_id` (`variant_id`),
+  CONSTRAINT `product_param_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `product_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`),
+  CONSTRAINT `product_param_ibfk_3` FOREIGN KEY (`variant_id`) REFERENCES `product_param_variant` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_param_assignment` (
+--
+-- Table structure for table `product_param_assignment`
+--
+
+DROP TABLE IF EXISTS `product_param_assignment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_param_assignment` (
   `param_id` int(10) unsigned NOT NULL,
   `partition_id` int(10) unsigned NOT NULL,
   `section_id` int(10) unsigned NOT NULL,
@@ -822,10 +1292,19 @@ CREATE TABLE IF NOT EXISTS `product_param_assignment` (
   KEY `section_id` (`section_id`),
   KEY `category_id` (`category_id`),
   KEY `year_id` (`collection_id`),
-  KEY `type_id` (`type_id`)
+  KEY `type_id` (`type_id`),
+  CONSTRAINT `product_param_assignment_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_param_name` (
+--
+-- Table structure for table `product_param_name`
+--
+
+DROP TABLE IF EXISTS `product_param_name`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_param_name` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `parent` int(10) unsigned DEFAULT NULL,
@@ -848,10 +1327,19 @@ CREATE TABLE IF NOT EXISTS `product_param_name` (
   KEY `parent` (`parent`),
   KEY `sync_id` (`sync_id`),
   KEY `system` (`system`),
-  KEY `position` (`position`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `position` (`position`),
+  CONSTRAINT `product_param_name_ibfk_2` FOREIGN KEY (`parent`) REFERENCES `product_param_name` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_param_variant` (
+--
+-- Table structure for table `product_param_variant`
+--
+
+DROP TABLE IF EXISTS `product_param_variant`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_param_variant` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `param_id` int(10) unsigned NOT NULL,
@@ -862,10 +1350,19 @@ CREATE TABLE IF NOT EXISTS `product_param_variant` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `value` (`param_id`,`name`(64)),
   KEY `param_id` (`param_id`),
-  KEY `sync_id` (`sync_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `sync_id` (`sync_id`),
+  CONSTRAINT `product_param_variants_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=150 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_partition` (
+--
+-- Table structure for table `product_partition`
+--
+
+DROP TABLE IF EXISTS `product_partition`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_partition` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -874,13 +1371,32 @@ CREATE TABLE IF NOT EXISTS `product_partition` (
   `notice` text,
   `content` mediumtext NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
-  `is_export_yandex` int(11) NOT NULL DEFAULT '1',
-  `market_category` text NOT NULL,
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_section` (
+--
+-- Temporary table structure for view `product_search_index`
+--
+
+DROP TABLE IF EXISTS `product_search_index`;
+/*!50001 DROP VIEW IF EXISTS `product_search_index`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8;
+/*!50001 CREATE VIEW `product_search_index` AS SELECT 
+ 1 AS `id`,
+ 1 AS `name`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Table structure for table `product_section`
+--
+
+DROP TABLE IF EXISTS `product_section`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_section` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '0',
@@ -888,14 +1404,21 @@ CREATE TABLE IF NOT EXISTS `product_section` (
   `name` varchar(255) NOT NULL,
   `img` varchar(255) NOT NULL,
   `notice` text,
-  `minimal_price` decimal(10,2) NOT NULL,
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`),
   KEY `url` (`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_text` (
+--
+-- Table structure for table `product_text`
+--
+
+DROP TABLE IF EXISTS `product_text`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_text` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
   `url` varchar(255) DEFAULT NULL,
@@ -905,17 +1428,33 @@ CREATE TABLE IF NOT EXISTS `product_text` (
   `regular_expression` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `visible` (`visible`,`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_tree_assignment` (
+--
+-- Table structure for table `product_tree_assignment`
+--
+
+DROP TABLE IF EXISTS `product_tree_assignment`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_tree_assignment` (
   `src` varchar(50) NOT NULL,
   `src_id` int(10) unsigned NOT NULL,
   `dst` varchar(50) NOT NULL,
   `dst_id` int(10) unsigned NOT NULL,
   PRIMARY KEY (`src`,`src_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_type` (
+--
+-- Table structure for table `product_type`
+--
+
+DROP TABLE IF EXISTS `product_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_type` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `sync_id` varchar(255) NOT NULL,
   `bitrix_id` int(11) NOT NULL COMMENT 'ID который был в 1С-Битрикс',
@@ -933,22 +1472,46 @@ CREATE TABLE IF NOT EXISTS `product_type` (
   PRIMARY KEY (`id`),
   KEY `sync_id` (`sync_id`),
   KEY `url` (`url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `product_unit` (
+--
+-- Table structure for table `product_unit`
+--
+
+DROP TABLE IF EXISTS `product_unit`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `product_unit` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `retailcrm_status` (
+--
+-- Table structure for table `retailcrm_status`
+--
+
+DROP TABLE IF EXISTS `retailcrm_status`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `retailcrm_status` (
   `code` varchar(255) NOT NULL,
   `order_status_id` int(10) unsigned DEFAULT NULL,
   PRIMARY KEY (`code`),
   KEY `order_status_id` (`order_status_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `search` (
+--
+-- Table structure for table `search`
+--
+
+DROP TABLE IF EXISTS `search`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `search` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `boost` float NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -957,9 +1520,17 @@ CREATE TABLE IF NOT EXISTS `search` (
   `data_type` varchar(10) NOT NULL DEFAULT 'string',
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_canonical` (
+--
+-- Table structure for table `seo_canonical`
+--
+
+DROP TABLE IF EXISTS `seo_canonical`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_canonical` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `url_mask` varchar(255) NOT NULL,
   `regular_expression` tinyint(4) NOT NULL,
@@ -967,26 +1538,50 @@ CREATE TABLE IF NOT EXISTS `seo_canonical` (
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `url_mask` (`url_mask`,`visible`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_counters` (
+--
+-- Table structure for table `seo_counters`
+--
+
+DROP TABLE IF EXISTS `seo_counters`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_counters` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `code` text CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `main` int(1) NOT NULL DEFAULT '0',
   `visible` int(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_header` (
+--
+-- Table structure for table `seo_header`
+--
+
+DROP TABLE IF EXISTS `seo_header`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_header` (
   `parameter` varchar(255) CHARACTER SET utf8 NOT NULL,
   `value` varchar(255) CHARACTER SET utf8 NOT NULL,
   `header` varchar(255) CHARACTER SET utf8 NOT NULL,
   `template` varchar(512) CHARACTER SET utf8 NOT NULL,
   PRIMARY KEY (`parameter`,`value`)
 ) ENGINE=InnoDB DEFAULT CHARSET=koi8r;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_link` (
+--
+-- Table structure for table `seo_link`
+--
+
+DROP TABLE IF EXISTS `seo_link`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_link` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `section_id` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -999,10 +1594,19 @@ CREATE TABLE IF NOT EXISTS `seo_link` (
   `visible` int(1) unsigned NOT NULL DEFAULT '0',
   `position` int(11) DEFAULT '20',
   PRIMARY KEY (`id`),
-  KEY `links_section_id_links_section_id_idx` (`section_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+  KEY `links_section_id_links_section_id_idx` (`section_id`),
+  CONSTRAINT `links_section_id_links_section_id` FOREIGN KEY (`section_id`) REFERENCES `seo_link_section` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=519 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_link_block` (
+--
+-- Table structure for table `seo_link_block`
+--
+
+DROP TABLE IF EXISTS `seo_link_block`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_link_block` (
   `id` int(10) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
   `code` text CHARACTER SET utf8 COLLATE utf8_bin NOT NULL,
@@ -1011,18 +1615,34 @@ CREATE TABLE IF NOT EXISTS `seo_link_block` (
   `position` int(1) NOT NULL DEFAULT '20',
   `visible` int(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_link_section` (
+--
+-- Table structure for table `seo_link_section`
+--
+
+DROP TABLE IF EXISTS `seo_link_section`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_link_section` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `position` int(11) DEFAULT '20',
   `visible` int(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_meta_mask` (
+--
+-- Table structure for table `seo_meta_mask`
+--
+
+DROP TABLE IF EXISTS `seo_meta_mask`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_meta_mask` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `url_mask` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1034,9 +1654,17 @@ CREATE TABLE IF NOT EXISTS `seo_meta_mask` (
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `url_mask` (`url_mask`,`visible`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_meta_route` (
+--
+-- Table structure for table `seo_meta_route`
+--
+
+DROP TABLE IF EXISTS `seo_meta_route`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_meta_route` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -1049,9 +1677,17 @@ CREATE TABLE IF NOT EXISTS `seo_meta_route` (
   `noindex` tinyint(1) NOT NULL DEFAULT '0',
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_redirect` (
+--
+-- Table structure for table `seo_redirect`
+--
+
+DROP TABLE IF EXISTS `seo_redirect`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_redirect` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `base` varchar(255) NOT NULL,
   `target` varchar(255) NOT NULL,
@@ -1061,9 +1697,17 @@ CREATE TABLE IF NOT EXISTS `seo_redirect` (
   `visible` int(11) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `base` (`base`,`target`,`type_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_sitemap_exclusion` (
+--
+-- Table structure for table `seo_sitemap_exclusion`
+--
+
+DROP TABLE IF EXISTS `seo_sitemap_exclusion`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_sitemap_exclusion` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `lastmod` tinyint(1) NOT NULL DEFAULT '0',
@@ -1072,9 +1716,17 @@ CREATE TABLE IF NOT EXISTS `seo_sitemap_exclusion` (
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `route` (`route`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `seo_sitemap_route` (
+--
+-- Table structure for table `seo_sitemap_route`
+--
+
+DROP TABLE IF EXISTS `seo_sitemap_route`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `seo_sitemap_route` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `route` varchar(255) NOT NULL,
   `lastmod` tinyint(1) NOT NULL DEFAULT '0',
@@ -1083,39 +1735,72 @@ CREATE TABLE IF NOT EXISTS `seo_sitemap_route` (
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `route` (`route`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `settings` (
+--
+-- Table structure for table `settings`
+--
+
+DROP TABLE IF EXISTS `settings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `settings` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `param` varchar(255) NOT NULL,
   `value` text NOT NULL,
   `notice` text,
   PRIMARY KEY (`id`),
   KEY `param` (`param`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `settings_grid` (
+--
+-- Table structure for table `settings_grid`
+--
+
+DROP TABLE IF EXISTS `settings_grid`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `settings_grid` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `position` int(11) DEFAULT '0',
+  `field_type` varchar(255) NOT NULL DEFAULT '',
   `name` varchar(255) NOT NULL,
   `header` varchar(255) NOT NULL,
   `class` varchar(255) NOT NULL,
-  `type` varchar(255) NOT NULL,
   `filter` tinyint(1) NOT NULL DEFAULT '0',
+  `grid` int(1) NOT NULL DEFAULT '1' COMMENT 'показывать в grid',
   `visible` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `similar` (
+--
+-- Table structure for table `similar`
+--
+
+DROP TABLE IF EXISTS `similar`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `similar` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
   `tab_name` varchar(255) NOT NULL,
   `position` int(11) NOT NULL,
   `for_operator_only` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `similar_item` (
+--
+-- Table structure for table `similar_item`
+--
+
+DROP TABLE IF EXISTS `similar_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `similar_item` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `boost` float NOT NULL,
   `parent` int(10) unsigned NOT NULL,
@@ -1130,9 +1815,17 @@ CREATE TABLE IF NOT EXISTS `similar_item` (
   `value_type` enum('OR','AND') NOT NULL DEFAULT 'OR',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `tag` (
+--
+-- Table structure for table `tag`
+--
+
+DROP TABLE IF EXISTS `tag`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tag` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL COMMENT 'Тег',
   `header` varchar(255) NOT NULL,
@@ -1144,18 +1837,35 @@ CREATE TABLE IF NOT EXISTS `tag` (
   `small_filter` smallint(6) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   KEY `group` (`group`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `tag_item` (
+--
+-- Table structure for table `tag_item`
+--
+
+DROP TABLE IF EXISTS `tag_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `tag_item` (
   `item_id` int(10) unsigned NOT NULL,
   `tag_id` int(11) NOT NULL,
   `group` varchar(255) NOT NULL,
   PRIMARY KEY (`tag_id`,`item_id`),
   UNIQUE KEY `item_id` (`item_id`,`tag_id`,`group`),
-  KEY `fk_product_tag` (`tag_id`)
+  KEY `fk_product_tag` (`tag_id`),
+  CONSTRAINT `fk_product_tag` FOREIGN KEY (`tag_id`) REFERENCES `tag` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `text_block` (
+--
+-- Table structure for table `text_block`
+--
+
+DROP TABLE IF EXISTS `text_block`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `text_block` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `location` varchar(255) NOT NULL DEFAULT '',
   `name` varchar(255) NOT NULL,
@@ -1166,9 +1876,17 @@ CREATE TABLE IF NOT EXISTS `text_block` (
   `img` varchar(255) NOT NULL,
   `auto_created` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `url_menu` (
+--
+-- Table structure for table `url_menu`
+--
+
+DROP TABLE IF EXISTS `url_menu`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `url_menu` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `pattern` varchar(255) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -1177,9 +1895,17 @@ CREATE TABLE IF NOT EXISTS `url_menu` (
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `product_id` (`pattern`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `url_menu_item` (
+--
+-- Table structure for table `url_menu_item`
+--
+
+DROP TABLE IF EXISTS `url_menu_item`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `url_menu_item` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -1188,9 +1914,17 @@ CREATE TABLE IF NOT EXISTS `url_menu_item` (
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `user` (
+--
+-- Table structure for table `user`
+--
+
+DROP TABLE IF EXISTS `user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `user` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `login` varchar(255) NOT NULL,
@@ -1207,9 +1941,17 @@ CREATE TABLE IF NOT EXISTS `user` (
   KEY `login` (`login`),
   KEY `external_id` (`external_id`),
   KEY `manager` (`manager`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `user_profile` (
+--
+-- Table structure for table `user_profile`
+--
+
+DROP TABLE IF EXISTS `user_profile`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `user_profile` (
   `user_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `last_name` varchar(255) NOT NULL,
@@ -1218,18 +1960,21 @@ CREATE TABLE IF NOT EXISTS `user_profile` (
   `phone` varchar(255) NOT NULL,
   `birthday` date DEFAULT NULL,
   `discount` decimal(5,2) NOT NULL,
-  `score` int(11) NOT NULL,
-  `date_burn_score` date DEFAULT NULL,
-  `not_send_notification` int(11) NOT NULL,
   `unsubscribe_notification_hash` varchar(32) NOT NULL,
-  `payment_notification_type` int(2) unsigned NOT NULL,
-  `delivery_notification_type` int(2) unsigned NOT NULL,
-  `img` varchar(255) NOT NULL,
-  `position` varchar(255) NOT NULL,
-  PRIMARY KEY (`user_id`)
+  `not_send_notification` tinyint(4) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`user_id`),
+  CONSTRAINT `user_profile_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `user_social` (
+--
+-- Table structure for table `user_social`
+--
+
+DROP TABLE IF EXISTS `user_social`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `user_social` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `service_name` varchar(255) NOT NULL,
@@ -1239,84 +1984,49 @@ CREATE TABLE IF NOT EXISTS `user_social` (
   `user_id` int(10) unsigned NOT NULL,
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE IF NOT EXISTS `wysiwyg_type` (
+--
+-- Table structure for table `wysiwyg_type`
+--
+
+DROP TABLE IF EXISTS `wysiwyg_type`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `wysiwyg_type` (
   `id` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `type` varchar(255) NOT NULL,
   PRIMARY KEY (`id`,`url`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
+--
+-- Final view structure for view `product_search_index`
+--
 
-ALTER TABLE `auth_assignment`
-  ADD CONSTRAINT `AuthAssignment_ibfk_1` FOREIGN KEY (`itemname`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE;
+/*!50001 DROP VIEW IF EXISTS `product_search_index`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8 */;
+/*!50001 SET character_set_results     = utf8 */;
+/*!50001 SET collation_connection      = utf8_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`prog`@`%` SQL SECURITY DEFINER */
+/*!50001 VIEW `product_search_index` AS select `p`.`id` AS `id`,cast(lower(concat_ws(' ',`r`.`name`,`c`.`name`,`l`.`name`,`p`.`articul`)) as char charset utf8) AS `name` from ((((`product` `p` join `product_assignment` `a` on((`p`.`id` = `a`.`product_id`))) left join `product_category` `c` on((`a`.`category_id` = `c`.`id`))) left join `product_collection` `l` on((`a`.`collection_id` = `l`.`id`))) left join `product_partition` `r` on((`a`.`partition_id` = `r`.`id`))) where ((`p`.`visible` = 1) and (`a`.`visible` = 1)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
-ALTER TABLE `auth_item_child`
-  ADD CONSTRAINT `AuthItemChild_ibfk_1` FOREIGN KEY (`parent`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `AuthItemChild_ibfk_2` FOREIGN KEY (`child`) REFERENCES `auth_item` (`name`) ON DELETE CASCADE ON UPDATE CASCADE;
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-ALTER TABLE `banner_period`
-  ADD CONSTRAINT `banner_period_ibfk_1` FOREIGN KEY (`banner_id`) REFERENCES `banner` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `news`
-  ADD CONSTRAINT `news_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `news_section` (`id`) ON UPDATE CASCADE;
-
-ALTER TABLE `order`
-  ADD CONSTRAINT `user_id` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE CASCADE;
-
-ALTER TABLE `order_delivery`
-  ADD CONSTRAINT `order_delivery_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `order_payment`
-  ADD CONSTRAINT `order_payment_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `order_product`
-  ADD CONSTRAINT `order_product_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `order_product_history`
-  ADD CONSTRAINT `id` FOREIGN KEY (`order_product_id`) REFERENCES `order_product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `product`
-  ADD CONSTRAINT `product_ibfk_1` FOREIGN KEY (`currency_id`) REFERENCES `product_currency` (`id`) ON UPDATE CASCADE;
-
-ALTER TABLE `product_category`
-  ADD CONSTRAINT `product_category_ibfk_1` FOREIGN KEY (`group_id`) REFERENCES `product_category` (`id`);
-
-ALTER TABLE `product_common_association`
-  ADD CONSTRAINT `product_common_association_ibfk_1` FOREIGN KEY (`pk`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `product_offer`
-  ADD CONSTRAINT `product_offer_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `product_offer_param`
-  ADD CONSTRAINT `product_offer_param_ibfk_1` FOREIGN KEY (`offer_id`) REFERENCES `product_offer` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_3` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_4` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_5` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_6` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_offer_param_ibfk_7` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `product_param`
-  ADD CONSTRAINT `product_param_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `product_param_ibfk_2` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`),
-  ADD CONSTRAINT `product_param_ibfk_3` FOREIGN KEY (`variant_id`) REFERENCES `product_param_variant` (`id`);
-
-ALTER TABLE `product_param_assignment`
-  ADD CONSTRAINT `product_param_assignment_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `product_param_name`
-  ADD CONSTRAINT `product_param_name_ibfk_2` FOREIGN KEY (`parent`) REFERENCES `product_param_name` (`id`);
-
-ALTER TABLE `product_param_variant`
-  ADD CONSTRAINT `product_param_variants_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `seo_link`
-  ADD CONSTRAINT `links_section_id_links_section_id` FOREIGN KEY (`section_id`) REFERENCES `seo_link_section` (`id`) ON UPDATE CASCADE;
-
-ALTER TABLE `tag_item`
-  ADD CONSTRAINT `fk_product_tag` FOREIGN KEY (`tag_id`) REFERENCES `tag` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-
-ALTER TABLE `user_profile`
-  ADD CONSTRAINT `user_profile_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE;
+-- Dump completed on 2018-12-26 12:28:26

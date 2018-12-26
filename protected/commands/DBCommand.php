@@ -139,7 +139,7 @@ class DBCommand extends AbstractConsoleCommand
     $user = $user ?? env('DB_USER');
     $password = $password ?? env('DB_PASS');
     $database = $database ?? env('DB_NAME');
-    $resultFile = $resultFile ?? __DIR__ . '/../../.sql/'.$database.'.sql';
+    $resultFile = $resultFile ?? __DIR__.'/../../.sql/'.$database.'.sql';
 
     $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s --result-file=%s %s';
     $command = sprintf($command, $host, $port, $user, $password, $resultFile, $database);
@@ -154,7 +154,7 @@ class DBCommand extends AbstractConsoleCommand
     $user = $user ?? env('DB_USER');
     $password = $password ?? env('DB_PASS');
     $database = $database ?? env('DB_NAME');
-    $dump = $dump ?? __DIR__ . '/../../.sql/'.$database.'.sql';
+    $dump = $dump ?? __DIR__.'/../../.sql/'.$database.'.sql';
 
     $command = 'mysql --host=%s --port=%s --user=%s --password=%s %s < %s';
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
@@ -165,10 +165,12 @@ class DBCommand extends AbstractConsoleCommand
   public function actionApplySchema()
   {
     list($host, $port, $user, $password, $database) = $this->loadDbVariables();
-    $dump = $dump ?? __DIR__ . '/../../.sql/schema.sql';
+    $dump = $dump ?? __DIR__.'/../../.sql/schema.sql';
 
     $command = 'mysql --host=%s --port=%s --user=%s --password=%s %s < %s';
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
+
+    $this->truncateAllTables();
 
     echo exec($command);
   }
@@ -176,7 +178,7 @@ class DBCommand extends AbstractConsoleCommand
   public function actionCreateSchema()
   {
     list($host, $port, $user, $password, $database) = $this->loadDbVariables();
-    $dump = $dump ?? __DIR__ . '/../../.sql/schema.sql';
+    $dump = $dump ?? __DIR__.'/../../.sql/schema.sql';
 
     if( file_exists($dump) )
     {
@@ -187,6 +189,26 @@ class DBCommand extends AbstractConsoleCommand
     $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s   --add-drop-table  --no-data  %s > %s';
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
     echo exec($command);
+  }
+
+
+  protected function truncateAllTables()
+  {
+    $command = "SET FOREIGN_KEY_CHECKS = 0;
+      SELECT @str := CONCAT('TRUNCATE TABLE ', table_schema, '.', table_name, ';')
+      FROM   information_schema.tables
+      WHERE  table_type   = 'BASE TABLE'
+        AND  table_schema IN ('".env('DB_NAME')."');
+      
+      PREPARE stmt FROM @str;
+      
+      EXECUTE stmt;
+      
+      DEALLOCATE PREPARE stmt;
+      
+      SET FOREIGN_KEY_CHECKS = 1;";
+
+    Yii::app()->db->schema->commandBuilder->createSqlCommand($command)->execute();
   }
 
   protected function loadDbVariables()

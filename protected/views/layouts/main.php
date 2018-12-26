@@ -37,7 +37,7 @@
   <span>Пожалуйста,<br> переверните устройство</span>
 </div>
 
-<?php // $this->renderPartial('/_pswp'); ?>
+<?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
 </body>
 </html>

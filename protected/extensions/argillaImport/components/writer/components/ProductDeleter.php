@@ -42,13 +42,13 @@ class ProductDeleter extends AbstractLogClass
   {
     parent::__construct($logger);
 
-    $this->dao = new daoproduct;
-    $this->daoproductimage = new daoproductimage();
-    $this->daoparameter = new daoparameter();
-    $this->daoassociation = new daoassociation();
-    $this->daoassignment = new daoassignment();
+    $this->dao = new DaoProduct;
+    $this->daoProductImage = new DaoProductImage();
+    $this->daoParameter = new DaoParameter();
+    $this->daoAssociation = new DaoAssociation();
+    $this->daoAssignment = new DaoAssignment();
 
-    $this->offerdeleter = new offerdeleter($logger);
+    $this->offerDeleter = new OfferDeleter($logger);
   }
 
   public function deleteProductById($productId)

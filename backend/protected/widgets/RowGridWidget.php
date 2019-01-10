@@ -122,6 +122,7 @@ abstract class RowGridWidget extends CWidget
   {
     $updateButtonClass = $this->getId().'_update_button';
     $this->addUpdateSelector('.'.$updateButtonClass);
+    $updateButtonClass .= ' btn btn-primary btn-flat btn-xs fa fa-pencil';
 
     return array(
       array(

@@ -20,7 +20,6 @@ class OrderDataMapper
     $values = [
       'external_id' => $order->getExternalId(),
       'user_id' => $order->getBuyer()->getId(),
-      'operator_id' => $order->getOperatorId(),
       'name' => $order->getBuyer()->getName(),
       'email' => $order->getBuyer()->getEmail(),
       'phone' => $order->getBuyer()->getPhone(),

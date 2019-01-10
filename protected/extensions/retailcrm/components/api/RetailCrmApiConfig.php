@@ -73,7 +73,15 @@ class RetailCrmApiConfig
 
   protected function configure()
   {
-    $configPath = Yii::getPathOfAlias('frontend.config.retail_crm').'.php';
+    $this->url = env('RETAILCRM_URL', 'https://demo.retailcrm.ru');
+    $this->apiKey = env('RETAILCRM_API_KEY', 'T9DMPvuNt7FQJMszHUdG8Fkt6xHsqngH');
+    $this->idPrefix = env('RETAILCRM_ID_PREFIX', '');
+    $this->log = env('RETAILCRM_LOG', false);
+    $this->debug = env('RETAILCRM_DEBUG', true);
+    $this->site = env('RETAILCRM_SITE', env('APP_NAME'));
+    $this->enabled = env('RETAILCRM_ENABLED', false);
+
+/*    $configPath = Yii::getPathOfAlias('frontend.config.retail_crm').'.php';
     if( file_exists($configPath) )
     {
       $config = require($configPath);
@@ -97,6 +105,6 @@ class RetailCrmApiConfig
     else
     {
       throw new CHttpException('500', 'Не найден кофигурационный файл retail_crm.php в папке config');
-    }
+    }*/
   }
 }

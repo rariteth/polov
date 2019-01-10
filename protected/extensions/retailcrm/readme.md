@@ -1,6 +1,6 @@
 Как подключать.
 
-1) Скопировать protected/extensions/retailcrm/retail_crm.php.sample в protected/config/ retail_crm.php и настроить.
+1) Указать в файле .env необходимые настройки.
 
 2) Добавить в frontend.php:
 

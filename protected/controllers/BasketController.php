@@ -156,21 +156,21 @@ class BasketController extends FController
             $index = $collection->getIndex($data);
 
           if( is_null($index) || !$collection->exists($index) )
-            throw new CHttpException(500, 'Данный продукт уже удален. Обновите страницу.');
+            throw new CHttpException(500, 'Данный товар уже удален. Обновите страницу.');
 
           $collection->remove($index);
           break;
 
         case 'changeAmount':
           if( !$collection->exists($data['index']) )
-            throw new CHttpException(500, 'Продукт не найден. Обновите страницу.');
+            throw new CHttpException(500, 'Товар не найден. Обновите страницу.');
           $amount = intval($data['amount']);
           $collection->changeAmount($data['index'], $amount > 0 ? $amount : 1);
           break;
 
         case 'changeItems':
           if( !$collection->exists($data['index']) )
-            throw new CHttpException(500, 'Продукт не найден. Обновите страницу.');
+            throw new CHttpException(500, 'Товар не найден. Обновите страницу.');
 
           $items = Arr::get($collection[$data['index']]->getCollectionElement()->toArray(), 'items', array());
           $items = $data;

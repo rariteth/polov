@@ -64,6 +64,9 @@ return array(
   //'provider' => ['form/formProvider', 'pattern' => 'form-provider'],
 
   // order
+
+  // Первый и второй шаг совмещеные в один
+  'orderOrder' => array('order/order', 'pattern' => 'order_first_step'),
   'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
   'orderSecondStep' => array('order/secondStep', 'pattern' => 'order_second_step'),
   'orderThirdStep' => array('order/thirdStep', 'pattern' => 'order_third_step'),

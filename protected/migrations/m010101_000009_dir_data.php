@@ -15,13 +15,13 @@ class m010101_000009_dir_data extends CDbMigration
       (4, 'Доставка в регионы РФ', 20, NULL, 1)
      ");
 
-    $this->execute("INSERT INTO `{{order_status}}` (`id`, `name`, `sysname`) VALUES
-      (null, 'Новый', 'new'),
-      (null, 'Обработан менеджером', 'confirmed'),
-      (null, 'Ожидает оплаты', 'wait_payment'),
-      (null, 'Оплачен', 'paid'),
-      (null, 'Доставлен', 'delivered'),
-      (null, 'Отменен', 'canceled')");
+    $this->execute("INSERT INTO `{{order_status}}` (`id`, `name`, `sysname`, `visible`) VALUES
+      (1, 'Новый', 'new', 1),
+      (2, 'Обработан менеджером', 'confirmed', 1),
+      (3, 'Ожидает оплаты', 'wait_payment', 1),
+      (4, 'Оплачен', 'paid', 1),
+      (5, 'Доставлен', 'delivered', 1),
+      (6, 'Отменен', 'canceled', 1)");
 	}
 
 	public function down()

@@ -10,7 +10,7 @@ Yii::import('frontend.extensions.promoCode.PromoCodeWidget');
 
 class OrderController extends FController
 {
-  const CLASS_WRAPPER = 'js-wrapper-basket';
+  const CLASS_WRAPPER = 'ajax-basket-list';
 
   /**
    * @var OrderService
@@ -20,65 +20,87 @@ class OrderController extends FController
   public function init()
   {
     parent::init();
-    $this->orderService = new OrderService();
+    $this->orderService = new OrderService($this->basket);
   }
 
-  public function actionFirstStep()
+  /**
+   * Действие объединяет 1-й и 2-й шаг корзины
+   * для актвации в routes.php нужно перед orderFirstStep длобавить строку, вот так (orderFirstStep не коментировать):
+   * 'orderOrder' => array('order/order', 'pattern' => 'order_first_step'),
+   * 'orderFirstStep' => array('order/firstStep', 'pattern' => 'order_first_step'),
+   *
+   * @throws CException
+   */
+  public function actionOrder()
   {
-    $this->breadcrumbs = array('Список позиций');
+    $this->breadcrumbs = ['Ваша корзина'];
+
+    $this->orderService->listenBasket();
+    $form = $this->orderService->createForm();
+    $this->orderService->listenOrderForm($form);
+
+    $data = [
+      'form' => $form,
+      'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($form)),
+    ];
+
+    $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
+    $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
+
+    $view = $this->basket->isEmpty() ? 'empty' : 'first_and_second';
 
     if( Yii::app()->request->isAjaxRequest )
-    {
-      //$this->processSubmitForm();
-      $this->forward('basket/ajax', false);
-      $this->basket->collection->refresh();
-    }
+      $this->renderPartial($view, $data);
     else
-    {
-      $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
-      $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
-    }
-
-    $this->renderBasketFirstStep();
+      $this->render($view, $data);
   }
 
+  /**
+   * @throws CException
+   */
+  public function actionFirstStep()
+  {
+    $this->breadcrumbs = ['Список позиций'];
+
+    $this->orderService->listenBasket();
+
+    $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
+    $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
+
+    $data = [];
+    $view = $this->basket->isEmpty() ? 'empty' : 'first_step';
+    if( Yii::app()->request->isAjaxRequest )
+      $this->renderPartial($view, $data);
+    else
+      $this->render($view, $data);
+  }
+
+  /**
+   * @throws CDbException
+   * @throws CException
+   */
   public function actionSecondStep()
   {
     if( $this->basket->isEmpty() )
       Yii::app()->request->redirect($this->createUrl('order/firstStep'));
 
     $form = $this->orderService->createForm();
-    $isSubmitAndValid = $this->orderService->fillAndValidateForm($form);
-    $order = $this->orderService->createOrder($form, $this->basket);
-    //$this->orderService->autoCreateUser($order);
-    //$this->orderService->configureForm($form, $order);
+    $this->orderService->listenOrderForm($form);
 
-    if( $isSubmitAndValid )
-    {
-      $this->orderService->saveOrder($order);
-      $this->basket->clear();
+    $this->breadcrumbs = ['Ваши контакты'];
 
-      Yii::app()->session['orderSuccess'] = true;
-      Yii::app()->session['orderId'] = $order->getId();
+    $data = [
+      'form' => $form,
+      'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($form)),
+      //'pickPointList' => json_encode($this->orderService->getPickPointList()),
+    ];
 
-      $responseData = new ResponseData();
-      $responseData->setRedirect($this->getSuccessUrl($order));
-      $responseData->addEvent('purchase', $order);
-      Yii::app()->response->json($responseData);
-    }
-    else
-    {
-      $this->breadcrumbs = array('Ваши контакты');
-
-      $this->render('second_step', array(
-        'form' => $form,
-        'model' => $form->model,
-        'deliveryJsonData' => json_encode($this->orderService->getDeliveryList($order)),
-        //'pickPointList' => json_encode($this->orderService->getPickPointList()),
-      ));
-    }
+    $this->render('second_step', $data);
   }
 
+  /**
+   * @throws CException
+   */
   public function actionThirdStep()
   {
     if( $this->basket->isEmpty() && !Yii::app()->session->get('orderSuccess', false) )
@@ -93,49 +115,12 @@ class OrderController extends FController
     Yii::app()->session->remove('orderId');
     Yii::app()->session->remove('orderSuccess');
 
-    $this->breadcrumbs = array('Заявка оформлена');
+    $this->breadcrumbs = ['Заказ оформлен'];
 
     $this->render('third_step', array(
       'orderId' => $orderId,
       'order' => $order,
       'username' => $order->getBuyer()->getName()
     ));
-  }
-
-  private function renderBasketFirstStep($data = array(), $concatContent = '')
-  {
-    $view = $this->basket->isEmpty() ? 'empty' : 'first_step';
-    $this->onBeforeRender(new CEvent($this, array('data' => $data, 'view' => $view)));
-
-    $html = array(CHtml::openTag('div', array('id' => self::CLASS_WRAPPER)));
-    $html[] = $this->renderPartial($view, $data, true);
-    $html[] = CHtml::closeTag('div');
-    $html[] = $concatContent;
-
-    $output = implode("\n\r", $html);
-
-    if( !Yii::app()->request->isAjaxRequest )
-    {
-      $this->onBeforeRenderLayout(new CEvent($this, array('content' => $output)));
-      $output = $this->renderFile($this->getLayoutFile($this->layout), array('content' => $output), true);
-      $output = $this->processOutput($output);
-    }
-
-    echo $output;
-  }
-
-  private function getSuccessUrl(\argilla\order\domains\Order $order)
-  {
-    /*
-    if( !empty($order->getPayment()) && $order->getPayment()->isEPay() )
-    {
-      $sbrfService = new \argilla\ext\sbrf\SBRFService();
-      return $sbrfService->getPaymentUrl($order);
-
-      //return (new AssistSystem($order->getId()))->renderWidget(true);
-    }
-    */
-
-    return $this->createAbsoluteUrl('order/thirdStep');
   }
 }

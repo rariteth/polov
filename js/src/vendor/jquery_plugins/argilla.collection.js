@@ -52,6 +52,14 @@
         return;
 
       var jqxhr = $.post(url, data, function(response) {
+
+        // обрабатываем json действия
+        if( argilla.checkJSON(response) )
+        {
+          argilla.checkResponse(response);
+          return;
+        }
+
         var content = $('<div></div>').append(response);
 
         for(i in settings.ajaxUpdate)

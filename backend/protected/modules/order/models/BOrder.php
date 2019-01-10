@@ -49,8 +49,6 @@ class BOrder extends BActiveRecord
 
   public $userProfile;
 
-  public $operatorId;
-
   public function relations()
   {
     return array(

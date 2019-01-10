@@ -16,7 +16,6 @@ use Arr;
  * Class Order
  *
  * @property integer $id
- * @property integer $operatorId
  * @property string $externalId
  * @property string $type
  * @property float $sum

@@ -9,6 +9,8 @@ use argilla\collection\components\CollectionManager;
 
 class OrderService
 {
+  public $lastStepRoute = 'order/thirdStep';
+
   /**
    * argilla\deliveryCalculator\interfaces\IOrderDeliveryCalculator
    */
@@ -16,8 +18,14 @@ class OrderService
 
   private $pickPointList;
 
-  public function __construct()
+  /** @var CollectionManager */
+  private $basket;
+
+  private $paymentUrl;
+
+  public function __construct(CollectionManager $basket)
   {
+    $this->basket = $basket;
     $this->orderDeliveryCalculator = new \argilla\deliveryCalculator\domains\OrderDeliveryCalculator(); // new MixDeliveryCalculator($this->deliveryService);
   }
 
@@ -33,9 +41,14 @@ class OrderService
     return $orderForm;
   }
 
+  public function setPaymentUrl($paymentUrl)
+  {
+    $this->paymentUrl = $paymentUrl;
+  }
+
   public function fillAndValidateForm(FOrderForm $form)
   {
-    return Yii::app()->request->getParam('Order') && $form->process();
+    return Yii::app()->request->getParam(CHtml::modelName($form->model)) && $form->process();
   }
 
   /**
@@ -72,6 +85,12 @@ class OrderService
     }
   }
 
+  /**
+   * @param \argilla\order\domains\Order $order
+   *
+   * @return \argilla\order\domains\Order|\argilla\order\entity\Order
+   * @throws CDbException
+   */
   public function saveOrder(argilla\order\domains\Order $order)
   {
     $repository = new argilla\order\repository\OrderRepository();
@@ -88,8 +107,10 @@ class OrderService
     return $order;
   }
 
-  public function getDeliveryList(\argilla\order\domains\Order $order)
+  public function getDeliveryList(FOrderForm $orderForm)
   {
+    $order = $this->createOrder($orderForm, $this->basket);
+
     return $this->orderDeliveryCalculator->getCalculatedDeliveryList($order);
   }
 
@@ -104,6 +125,54 @@ class OrderService
   public function configureForm(FOrderForm $form, argilla\order\domains\Order $order)
   {
     $this->fillPickPointList($form);
+  }
+
+  public function listenBasket()
+  {
+    if( !Yii::app()->request->isAjaxRequest )
+      return;
+
+    if( empty(Yii::app()->request->getParam($this->basket->keyCollection)) )
+      return;
+
+    Yii::app()->controller->forward('basket/ajax', false);
+    $this->basket->collection->refresh();
+
+    // Если улалили все товары перезагружем страницу для отображения пустой корзины
+    if( $this->basket->collection->isEmpty() )
+    {
+      ob_clean();
+      $responseData = new ResponseData();
+      $responseData->setRedirect(Yii::app()->controller->getCurrentUrl());
+      Yii::app()->response->json($responseData);
+    }
+  }
+
+  /**
+   * @param $form
+   *
+   * @throws CDbException
+   */
+  public function listenOrderForm($form)
+  {
+    //$this->orderService->configureForm($form, $order);
+
+    $isSubmitAndValid = $this->fillAndValidateForm($form);
+    if( $isSubmitAndValid )
+    {
+      $order = $this->createOrder($form, $this->basket);
+      $this->saveOrder($order);
+      $this->basket->clear();
+
+      Yii::app()->session['orderSuccess'] = true;
+      Yii::app()->session['orderId'] = $order->getId();
+
+      $responseData = new ResponseData();
+      $redirectUrl = $this->paymentUrl ? $this->paymentUrl :  Yii::app()->controller->createAbsoluteUrl($this->lastStepRoute);
+      $responseData->setRedirect($redirectUrl);
+      $responseData->addEvent('purchase', $order);
+      Yii::app()->response->json($responseData);
+    }
   }
 
   private function fillPickPointList(FOrderForm $form)

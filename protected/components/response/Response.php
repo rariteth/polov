@@ -9,6 +9,7 @@ class Response extends CApplicationComponent
 {
   public function json(ResponseData $responseData, $end = true)
   {
+    header('Content-Type: application/json');
     echo $responseData->getJson();
 
     if( $end )

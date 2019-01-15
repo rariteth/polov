@@ -270,7 +270,7 @@ class DaoAssignment extends AbstractDao
     );
 
     $join = array(
-      'partition' => self::PRODUCT_SECTION_TABLE,
+      'partition' => self::PRODUCT_PARTITION_TABLE,
       'section' => self::PRODUCT_SECTION_TABLE,
       'type' => self::PRODUCT_TYPE_TABLE,
       'category' => self::PRODUCT_CATEGORY_TABLE,

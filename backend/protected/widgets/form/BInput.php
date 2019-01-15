@@ -73,6 +73,10 @@ abstract class BInput extends TbInput
         $this->content();
         break;
 
+      case 'checkboxTree':
+        $this->checkboxTree();
+        break;
+
       default:
         parent::run();
     }

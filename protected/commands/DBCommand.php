@@ -186,7 +186,7 @@ class DBCommand extends AbstractConsoleCommand
         return;
     }
 
-    $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s   --add-drop-table  --no-data  %s > %s';
+    $command = "mysqldump --host=%s --port=%s --user=%s --password=%s   --add-drop-table  --no-data  %s | sed 's/ AUTO_INCREMENT=[0-9]*\b//g' > %s";
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);
     echo exec($command);
   }

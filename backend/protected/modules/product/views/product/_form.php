@@ -25,6 +25,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
   <?php echo $form->textFieldRow($model, 'position', array('class' => 'span1')); ?>
 
+  <?php if( !$model->isNewRecord ) echo $form->contentRow($model, 'last_modified', date('Y.m.d H:i:s', strtotime($model->last_modified))); ?>
+
   <?php //*************************************************** ?>
 
   <?php //echo $form->textFieldRow($model, 'model'); ?>

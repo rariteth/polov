@@ -151,11 +151,6 @@ class BProduct extends BActiveRecord
   public function behaviors()
   {
     return array(
-/*      'CTimestampBehavior' => [
-        'class' => 'zii.behaviors.CTimestampBehavior',
-        'updateAttribute' => 'last_modified',
-        'setUpdateOnCreate' => true
-      ],*/
 
       'uploadBehavior' => array(
         'class' => 'UploadBehavior',
@@ -287,47 +282,64 @@ class BProduct extends BActiveRecord
 
     foreach($this->getFilteredGridSettings() as $filteredGridSetting)
     {
-      // Поле продукта
-      if( property_exists($this, $filteredGridSetting->name) || isset($this->getMetaData()->columns[$filteredGridSetting->name]) )
+      $attr = $filteredGridSetting->name;
+
+      if( $filteredGridSetting->field_type == 'assignment' )
       {
-        if( $filteredGridSetting->filter == BGridSettings::FILTER_COMPARE )
+        if( !is_array($this->$attr) )
         {
-          $criteria->compare('t.'.$filteredGridSetting->name, trim($this->{$filteredGridSetting->name}));
-        }
-        else if( $filteredGridSetting->filter == BGridSettings::FILTER_CONTAIN )
-        {
-          $criteria->compare('t.'.$filteredGridSetting->name, trim($this->{$filteredGridSetting->name}), true);
+          $criteria->compare('assignment.'.$attr, $this->$attr);
         }
       }
-      else if( is_numeric($filteredGridSetting->name) && !empty($this->parameterList[$filteredGridSetting->name]) ) // параметер
+      else if( $filteredGridSetting->field_type == 'product'  )  // Поле продукта
       {
-        $parameterCriteria = new CDbCriteria();
-        $parameterCriteria->select = 'product_id';
-        if( $filteredGridSetting->filter == BGridSettings::FILTER_CONTAIN )
+        if( property_exists($this, $attr) || isset($this->getMetaData()->columns[$attr]) )
         {
-          $parameterCriteria->compare('param_id', $filteredGridSetting->name);
-          $parameterCriteria->compare('`value`', trim($this->parameterList[$filteredGridSetting->name]), true);
+          if( $filteredGridSetting->filter == BGridSettings::FILTER_COMPARE )
+          {
+            $criteria->compare('t.'.$attr, trim($this->{$attr}));
+          }
+          else if( $filteredGridSetting->filter == BGridSettings::FILTER_CONTAIN )
+          {
+            $criteria->compare('t.'.$attr, trim($this->{$attr}), true);
+          }
         }
-        else
-        {
-          $parameterCriteria->compare('param_id', $filteredGridSetting->name);
-          $parameterCriteria->compare('variant_id', $this->parameterList[$filteredGridSetting->name]);
-        }
-        $parameterList = $this->daoParameter->getParametersByCriteria($parameterCriteria, false, 'product_id');
-        if( $parameterList )
-          $criteria->addInCondition('t.id', array_keys($parameterList));
-        else
-          $criteria->compare('t.id', 0);
       }
+      else if( $filteredGridSetting->field_type == 'parameter' )// параметер
+      {
+        if( is_numeric($attr) && !empty($this->parameterList[$attr]) )
+        {
+          $parameterCriteria = new CDbCriteria();
+          $parameterCriteria->select = 'product_id';
+          if( $filteredGridSetting->filter == BGridSettings::FILTER_CONTAIN )
+          {
+            $parameterCriteria->compare('param_id', $attr);
+            $parameterCriteria->compare('`value`', trim($this->parameterList[$attr]), true);
+          }
+          else
+          {
+            $parameterCriteria->compare('param_id', $attr);
+            $parameterCriteria->compare('variant_id', $this->parameterList[$attr]);
+          }
+          $parameterList = $this->daoParameter->getParametersByCriteria($parameterCriteria, false, 'product_id');
+          if( $parameterList )
+            $criteria->addInCondition('t.id', array_keys($parameterList));
+          else
+            $criteria->compare('t.id', 0);
+        }
+      }
+
     }
 
-    foreach(BProductAssignment::model()->getFields() as $key => $field)
+/*    foreach(BProductAssignment::model()->getFields() as $key => $field)
     {
+      $attr = AssignmentHelper::fieldToType($key);
+      //$attr = $key;
       if( !is_array($this->$key) )
       {
-        $criteria->compare('assignment.'.$key, $this->$key);
+        $criteria->compare('assignment.'.$attr, $this->$key);
       }
-    }
+    }*/
 
     return $criteria;
   }

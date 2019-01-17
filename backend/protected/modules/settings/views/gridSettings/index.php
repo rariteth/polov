@@ -18,7 +18,7 @@ $this->widget('BGridView', array(
     array('name' => 'header', 'htmlOptions' => array('class' => 'span2')),
     array('name' => 'name', 'class' => 'BEditColumn'),
     array('name' => 'filter', 'class' => 'OnFlyEditField',  'htmlOptions' => array('class' => 'span1 text-sm'), 'dropDown' => BGridSettings::$labels, 'filter' => BGridSettings::$labels),
-    array('name' => 'class', 'class' => 'OnFlyEditField', 'dropDown' => ['' => 'не задано'] + $model->getClasses(), 'filter' => $model->getClasses()),
+    array('name' => 'class', 'class' => 'OnFlyEditField', 'dropDown' => ['' => 'не задано'] + $model->getColumnType(), 'filter' => $model->getColumnType()),
     array('class' => 'JToggleColumn', 'name' => 'grid'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),

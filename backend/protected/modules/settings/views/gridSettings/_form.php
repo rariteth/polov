@@ -26,7 +26,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
       'fieldName' => 'header',
     ]) ?>
 
-    <?php echo $form->dropDownListDefaultRow($model, 'class', $model->getClasses()); ?>
+    <?php echo $form->dropDownListDefaultRow($model, 'class', $model->getColumnType()); ?>
 
     <?php echo $form->dropDownListRow($model, 'filter', BGridSettings::$labels); ?>
 

@@ -10,7 +10,7 @@ class BGridSettingsTest extends CTestCase
   public function testGetClasses()
   {
     $model   = new BGridSettings();
-    $classes = $model->getClasses();
+    $classes = $model->getColumnType();
 
     foreach($classes as $class => $header)
       $this->assertTrue(class_exists($class));

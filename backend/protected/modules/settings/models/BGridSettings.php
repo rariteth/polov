@@ -85,7 +85,7 @@ class BGridSettings extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), array(
       'name' => 'Поле',
       'header' => 'Заголовок',
-      'class' => 'Действие в grid',
+      'class' => 'Тип колонки в grid',
       'filter' => 'Фильтр',
       'field_type' => 'Тип поля',
       'grid' => 'Показывать в grid'
@@ -110,7 +110,7 @@ class BGridSettings extends BActiveRecord
     return false;
   }
 
-  public function getClasses()
+  public function getColumnType()
   {
     return array(
       'OnFlyEditField' => 'onfly редактирование',
@@ -118,6 +118,7 @@ class BGridSettings extends BActiveRecord
       'BToggleColumn' => 'переключатель (обновляет себя)',
       'BEditColumn' => 'ссылка на поле',
       'BProductAssignmentColumn' => 'привязка',
+      'BDateColumn' => 'дата/время',
     );
   }
 

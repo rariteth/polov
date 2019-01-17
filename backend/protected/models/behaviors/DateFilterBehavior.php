@@ -10,7 +10,7 @@
  *
  * Пример подключения поведения:
  * <pre>
- *  'fateFilterBehavior' => array(
+ *  'dateFilterBehavior' => array(
  *    'class' => 'DateFilterBehavior',
  *    'attribute' => 'date',
  *    'defaultNow' => true

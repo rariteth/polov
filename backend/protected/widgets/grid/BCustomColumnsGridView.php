@@ -95,7 +95,14 @@ class BCustomColumnsGridView extends BGridView
       if( !$this->isColumnValid($settings['name']) )
         continue;
 
-      $columns[$i]['name'] = $settings['name'];
+      if( $settings->field_type == 'assignment' )
+      {
+        $columns[$i]['name'] = AssignmentHelper::fieldToType($settings['name']);
+      }
+      else
+      {
+        $columns[$i]['name'] = $settings['name'];
+      }
 
       if( !empty($settings['header']) )
         $columns[$i]['header'] = $settings['header'];

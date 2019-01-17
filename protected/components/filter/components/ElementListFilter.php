@@ -89,7 +89,7 @@ class ElementListFilter
   {
     $this->filterChain[] = function ($elements) use ($idList) {
       $filteredElements =  array_filter($elements, function(FilterElement $element) use ($idList) {
-        return in_array($element->id, $idList);
+        return in_array($element->id, $idList) && $this->isActiveElement($element);
       });
 
       return $filteredElements;
@@ -150,14 +150,24 @@ class ElementListFilter
     return reset($elements);
   }
 
-/*
-$excludeIds = CMap::mergeArray($excludeIds, $this->hideElements);
+  /**
+   * Проверяем есть ли значения в фильтре или в диапазоне сладера
+   * @param FilterElement $element
+   *
+   * @return bool
+   */
+  protected function isActiveElement(FilterElement $element)
+  {
+    if( $element->isSlider() )
+    {
+      /** @var FilterElementSlider $slider */
+      $slider = $element;
+      if( $slider->isEmpty() )
+        return false;
+      else
+        return true;
+    }
 
-return array_filter($this->elements, function(FilterElement $element) use ($excludeIds, $onlyMultiItems) {
-//      $isNotExclude = !(in_array($element->id, $excludeIds) || in_array($element->key, $excludeIds));
-      $minimalAmount = $onlyMultiItems && !$element->showOne ? 1 : 0;
-      $allowedByAmount = count($element->getItems()) > $minimalAmount;
-
-      return $isNotExclude && ($allowedByAmount || $element->isSelected()) && !$element->isHidden();
-    });  */
+    return count($element->getItems()) >= 1;
+  }
 }

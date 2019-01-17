@@ -1427,6 +1427,7 @@ CREATE TABLE `product_text` (
   `content` text,
   `content_upper` text,
   `regular_expression` tinyint(1) NOT NULL,
+  `last_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `visible` (`visible`,`url`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -1652,6 +1653,7 @@ CREATE TABLE `seo_meta_mask` (
   `custom` text NOT NULL,
   `header` varchar(255) NOT NULL,
   `noindex` tinyint(1) NOT NULL DEFAULT '0',
+  `last_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `visible` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `url_mask` (`url_mask`,`visible`)
@@ -2030,4 +2032,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-01-15 18:03:49
+-- Dump completed on 2019-01-17 13:43:21

@@ -19,6 +19,8 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 <table class="detail-view table table-striped table-bordered">
   <tbody>
 
+  <?php if( !$model->isNewRecord ) echo $form->contentRow($model, 'last_modified', date('Y.m.d H:i:s', strtotime($model->last_modified))); ?>
+
   <?php echo $form->textFieldRow($model, 'url'); ?>
 
   <?php echo $form->checkBoxRow($model, 'regular_expression'); ?>

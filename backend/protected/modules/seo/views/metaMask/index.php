@@ -15,6 +15,7 @@ $this->widget('BGridView', array(
     array('name' => 'id', 'htmlOptions' => array('class' => 'center span1'), 'filter' => false),
     array('name' => 'url_mask'),
     array('name' => 'title'),
+    array('name' => 'last_modified', 'class' => 'BDateColumn'),
     array('class' => 'JToggleColumn', 'name' => 'visible'),
     array('class' => 'BButtonColumn'),
   ),

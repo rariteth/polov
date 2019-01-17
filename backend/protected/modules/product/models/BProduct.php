@@ -151,11 +151,11 @@ class BProduct extends BActiveRecord
   public function behaviors()
   {
     return array(
-      'CTimestampBehavior' => [
+/*      'CTimestampBehavior' => [
         'class' => 'zii.behaviors.CTimestampBehavior',
         'updateAttribute' => 'last_modified',
         'setUpdateOnCreate' => true
-      ],
+      ],*/
 
       'uploadBehavior' => array(
         'class' => 'UploadBehavior',

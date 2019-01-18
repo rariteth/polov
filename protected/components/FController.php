@@ -250,6 +250,37 @@ class FController extends CController
     return parent::createUrl($route, $params, $ampersand);
   }
 
+  /**
+   * @param string $viewName
+   *
+   * @return bool|string
+   * @throws ReflectionException
+   */
+  public function getViewFile($viewName)
+  {
+    if( !($solve = parent::getViewFile($viewName)) )
+    {
+      // Ищем шаблон в модуле
+      $solve = $this->resolveViewFile($viewName,$this->getControllerViewPath(),$this->getControllerViewPath(), null);
+    }
+
+    return $solve;
+  }
+
+  /**
+   * @return bool|string
+   * @throws ReflectionException
+   */
+  protected function getControllerViewPath()
+  {
+    // Пытаемся опрелить путь к views относительно котроллера
+    $class = new ReflectionClass(get_class($this));
+    $classDir = dirname($class->getFileName());
+    $viewPath = realpath($classDir.DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.'views');
+
+    return $viewPath;
+  }
+
   protected function beforeAction($action)
   {
     if( parent::beforeAction($action) )

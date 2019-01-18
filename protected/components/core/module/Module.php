@@ -9,12 +9,19 @@
 namespace argilla\core\module;
 
 use argilla\core\module\interfaces\UseConsoleCommand;
-use CFileHelper;
-use CWebModule;
-use Yii;
+use Yii, CWebModule, FApplication;
+Yii::import('frontend.components.FApplication');
 
 class Module extends CWebModule
 {
+  public $frontendControllerMap = [];
+
+  protected function preinit()
+  {
+    if( Yii::app() instanceof FApplication )
+      Yii::app()->controllerMap = array_merge(Yii::app()->controllerMap, $this->frontendControllerMap);
+  }
+
   /**
    * @return array
    * @throws \CException

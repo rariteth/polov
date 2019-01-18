@@ -20,14 +20,9 @@ class NewsModule extends BModule
 
   public $controllerNamespace = 'argilla\modules\news\controllers';
 
-  public function preinit()
-  {
-    parent::preinit();
-
-    // Заменяем конфликтный контроллер в зависииости от роута
-    if( Yii::app() instanceof \FApplication )
-      Yii::app()->controllerMap['news'] = \argilla\modules\news\controllers\NewsController::class;
-  }
+  public $frontendControllerMap = [
+    'news' => \argilla\modules\news\controllers\NewsController::class
+  ];
 
   public function getThumbsSettings()
   {

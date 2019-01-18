@@ -43,10 +43,8 @@ class BModule extends \argilla\core\module\Module
 
   protected function preinit()
   {
-    if( !(Yii::app() instanceof BApplication) )
-      return;
-
-    $this->loadControllerMap();
+    if( Yii::app() instanceof BApplication )
+      $this->loadControllerMap();
 
     parent::preinit();
   }
@@ -56,11 +54,13 @@ class BModule extends \argilla\core\module\Module
    */
   public function init()
   {
-    if( !(Yii::app() instanceof BApplication) )
-      return;
+    if( Yii::app() instanceof BApplication )
+    {
+      $import = CMap::mergeArray($this->getAutomaticImport(), $this->loadExtraDirectoriesToImport());
+      $this->setImport($import);
+    }
 
-    $import = CMap::mergeArray($this->getAutomaticImport(), $this->loadExtraDirectoriesToImport());
-    $this->setImport($import);
+    parent::init();
   }
 
   /**

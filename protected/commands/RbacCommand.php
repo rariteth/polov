@@ -15,6 +15,7 @@ Yii::import('backend.components.auth.*');
 Yii::import('backend.components.db.*');
 Yii::import('backend.controllers.*');
 Yii::import('share.helpers.Arr');
+Yii::import('frontend.components.FController');
 
 class RbacCommand extends CConsoleCommand
 {
@@ -196,6 +197,11 @@ class RbacCommand extends CConsoleCommand
       foreach($module->controllerMap as $id => $controller)
       {
         $class = new ReflectionClass($controller);
+        $parent = $class->getParentClass();
+
+        if( $parent && $parent->name == 'FController' )
+          continue;
+
         $properties = $class->getDefaultProperties();
 
         $this->names[] = [

@@ -8,6 +8,8 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.components
  */
+Yii::import('backend.components.BApplication');
+
 class BModule extends \argilla\core\module\Module
 {
   public $showInMenu = true;

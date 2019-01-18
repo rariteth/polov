@@ -14,7 +14,8 @@
  * echo $image;
  * echo $image->pre;
  */
-
+Yii::import('frontend.components.ar.FActiveRecord');
+Yii::import('frontend.components.image.ImageInterface.php');
 /**
  * Class FActiveImage
  * @property string $name

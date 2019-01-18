@@ -33,6 +33,9 @@ return [
     'elasticSearch' =>  [
       'class' => argilla\elasticSearch\ElasticSearchModule::class,
     ],
+    'news' =>  [
+      'class' => argilla\modules\news\NewsModule::class,
+    ],
   ],
 
   'components' => [

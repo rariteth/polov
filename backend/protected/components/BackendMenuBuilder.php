@@ -120,9 +120,11 @@ class BackendMenuBuilder
 
         foreach($secondLevel['items'] as $thirdIndex => $thirdLevel)
         {
-          $thirdLevelUrl = trim($thirdLevel['url'], '/');
+          // слеши добавлены в конец для отсечения вариантов когда backend/news/news входит backend/news/newsSection
+          $currentUrl = trim(Yii::app()->request->getRequestUri(), '/').'/';
+          $thirdLevelUrl = trim($thirdLevel['url'], '/').'/';
 
-          if( strpos(trim(Yii::app()->request->getRequestUri(), '/'), $thirdLevelUrl) === 0 )
+          if( strpos($currentUrl, $thirdLevelUrl) === 0 )
           {
             $this->menu->tree[$firstIndex]['items'][$secondIndex]['items'][$thirdIndex]['active'] = true;
             $this->menu->tree[$firstIndex]['items'][$secondIndex]['active'] = true;

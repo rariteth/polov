@@ -13,7 +13,7 @@ class IndexController extends FController
 {
   public function actionIndex()
   {
-    $news = News::model()->main()->findAll();
+    $news = \argilla\modules\news\models\News::model()->main()->findAll();
     $bannerList = new BannerList(Banner::model()->active()->getByLocationAll('main_banner'));
 
     $popularCriteria = new CDbCriteria();

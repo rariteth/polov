@@ -40,7 +40,6 @@
             "argilla\\import\\":  "protected/extensions/import",
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
-            "oboima\\":  "protected/extensions/oboima/src",
             "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
             "argilla\\sitemap\\": "protected/extensions/sitemap/",
             "argilla\\ext\\": "protected/extensions/",

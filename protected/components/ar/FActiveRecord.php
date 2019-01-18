@@ -20,19 +20,4 @@ class FActiveRecord extends SActiveRecord
     );
   }
 
-  /**
-   * @param $url
-   * @param bool $throwException
-   *
-   * @return FActiveRecord
-   * @throws CHttpException
-   */
-  public function findByUrl($url, $throwException = true)
-  {
-    $result = $this->findByAttributes(array('url' => $url));
-    if( !$result && $throwException )
-      throw new CHttpException(404, 'Страница не найдена');
-
-    return $result;
-  }
 }

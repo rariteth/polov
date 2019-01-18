@@ -12,6 +12,23 @@ Yii::import('frontend.share.helpers.Utils');
  */
 class SActiveRecord extends CActiveRecord
 {
+  public function init()
+  {
+    parent::init();
+
+    if( $this->tableSchema->getColumn('last_modified') )
+    {
+      //Запрос добавления поля в схему ALTER TABLE  `таблица` ADD  `last_modified` DATETIME ON UPDATE CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+      //Такая схема подкулючения поведения позволит избежать проблем с перекрытием методов в существуюших моделях (возможно позднее заменим на behaviors())
+      $this->attachBehavior('CTimestampBehavior', [
+        'class' => 'zii.behaviors.CTimestampBehavior',
+        'createAttribute' => 'last_modified',
+        'updateAttribute' => 'last_modified',
+        'setUpdateOnCreate' => true
+      ]);
+    }
+  }
+
   /**
    * @return string model table name
    */
@@ -123,5 +140,21 @@ class SActiveRecord extends CActiveRecord
       'attribute' => 'Атрибут',
       'last_modified' => 'Изменео'
     ];
+  }
+
+  /**
+   * @param $url
+   * @param bool $throwException
+   *
+   * @return FActiveRecord
+   * @throws CHttpException
+   */
+  public function findByUrl($url, $throwException = true)
+  {
+    $result = $this->findByAttributes(array('url' => $url));
+    if( !$result && $throwException )
+      throw new CHttpException(404, 'Страница не найдена');
+
+    return $result;
   }
 }

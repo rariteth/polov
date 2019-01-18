@@ -24,7 +24,7 @@
  * @property integer $section_id
  * @property string $name
  */
-class BProductGroup extends BActiveRecord implements IHasFrontendModel
+class BProductGroup extends BActiveRecord
 {
   public function rules()
   {

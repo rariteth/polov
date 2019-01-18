@@ -4,73 +4,96 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- * @package frontend.models.news
  */
 namespace argilla\modules\news\models;
+
 use DateTime;
-use ProductPartition;
 use SingleImageBehavior;
-use Yii, FActiveRecord;
-Yii::import('frontend.components.ar.FActiveRecord');
+use Yii, SActiveRecord;
+
+Yii::import('share.components.SActiveRecord');
 /**
  * Class News
- *
  * @method static News model(string $class = __CLASS__)
  * @method News main()
+ * @method News visible()
+ * @method News sort()
  *
- * @property string  $id
+ * @property string $id
  * @property integer $section_id
  * @property integer $position
- * @property string  $url
- * @property string  $visible
- * @property string  $date
- * @property string  $notice
- * @property string  $name
- * @property string  $subcaption
- * @property string  $content
- * @property string  $img
+ * @property string $url
+ * @property string $visible
+ * @property string $date
+ * @property string $notice
+ * @property string $name
+ * @property string $subcaption
+ * @property string $content
+ * @property string $img
  *
  * @property NewsSection $section
- * @property ProductPartition $partition
  *
  * @mixin SingleImageBehavior
  */
-class News extends FActiveRecord
+class News extends SActiveRecord
 {
   public function behaviors()
   {
-    return array(
-      'imageBehavior' => array('class' => 'SingleImageBehavior', 'path' => 'news', 'defaultImage' => '/i/default.png', ),
-    );
+    return [
+      'imageBehavior' => [
+        'class' => 'frontend.models.behaviors.SingleImageBehavior',
+        'path' => 'news',
+        'defaultImage' => '/i/default.png'
+      ],
+    ];
   }
 
-  public function defaultScope()
+  public function rules()
   {
-    $alias = $this->getTableAlias(false, false);
+    return [
+      ['url, section_id', 'required'],
+      ['url', 'unique'],
 
-    return array(
-      'condition' => $alias.'.visible=1',
-      'order' => $alias.'.date DESC, '.$alias.'.position ASC',
-    );
+      ['section_id, position, visible', 'numerical', 'integerOnly' => true],
+
+      ['url', 'length', 'max' => 255],
+      ['subcaption', 'length', 'max' => 1024],
+      ['visible, main', 'length', 'max' => 1],
+
+      ['position, section_id, date, name, url, notice, content, visible', 'safe'],
+    ];
   }
 
   public function scopes()
   {
     $alias = $this->getTableAlias();
 
-    return array(
-      'main' => array(
-        'condition' => $alias.'.main=1',
-        'limit' => 1
-      )
-    );
+    return [
+      'visible' => [
+        'condition' => $alias.'.visible=1',
+      ],
+      'main' => [
+        'condition' => $alias.'.main = 1',
+      ],
+      'sort' => [
+        'order' => $alias.'.date DESC, '.$alias.'.position ASC',
+      ]
+    ];
   }
 
   public function relations()
   {
-    return array(
-      'section' => array(self::BELONGS_TO, NewsSection::class, 'section_id'),
-    );
+    return [
+      'section' => [self::BELONGS_TO, NewsSection::class, 'section_id'],
+    ];
+  }
+
+  public function attributeLabels()
+  {
+    return array_merge(parent::attributeLabels(), [
+      'subcaption' => 'Подзаголовок',
+      'news_img' => 'Изображения',
+    ]);
   }
 
   /**
@@ -100,6 +123,6 @@ class News extends FActiveRecord
    */
   public function getUrl($absolute = false)
   {
-    return $absolute ? Yii::app()->createAbsoluteUrl('news/one', array('section' => $this->section->url, 'url' => $this->url)) : Yii::app()->createUrl('news/one', array('section' => $this->section->url, 'url' => $this->url));
+    return $absolute ? Yii::app()->createAbsoluteUrl('news/one', ['section' => $this->section->url, 'url' => $this->url]) : Yii::app()->createUrl('news/one', ['section' => $this->section->url, 'url' => $this->url]);
   }
 }

@@ -43,17 +43,33 @@ class BModule extends \argilla\core\module\Module
 
   protected function preinit()
   {
+    if( !(Yii::app() instanceof BApplication) )
+      return;
+
     $this->loadControllerMap();
 
     parent::preinit();
   }
 
+  /**
+   * @throws CException
+   */
   public function init()
   {
+    if( !(Yii::app() instanceof BApplication) )
+      return;
+
     $import = CMap::mergeArray($this->getAutomaticImport(), $this->loadExtraDirectoriesToImport());
     $this->setImport($import);
   }
 
+  /**
+   * @param CController $controller
+   * @param CAction $action
+   *
+   * @return bool
+   * @throws CHttpException
+   */
   public function beforeControllerAction($controller, $action)
   {
     if( !$this->enabled )
@@ -134,11 +150,11 @@ class BModule extends \argilla\core\module\Module
       foreach( CFileHelper::findFiles($this->getControllerPath(), array('fileTypes' => array('php'))) as $controllerFilePath )
       {
         $controllerName = str_replace('.php', '', basename($controllerFilePath));
-        $controllerAlias = $this->getControllerAlias($controllerName);
+        $controllerRoute = $this->getControllerRoute($controllerName);
         $controllerClass = !empty($this->controllerNamespace) ? $this->controllerNamespace.'\\'.$controllerName : $controllerName;
 
-        if( empty($this->controllerMap[$controllerAlias]) )
-          $this->controllerMap[$controllerAlias] = $controllerClass;
+        if( empty($this->controllerMap[$controllerRoute]) )
+          $this->controllerMap[$controllerRoute] = $controllerClass;
       }
     }
     else
@@ -146,13 +162,13 @@ class BModule extends \argilla\core\module\Module
   }
 
   /**
-   * Получение синонима контроллера для controllerMap
+   * Получение route контроллера для controllerMap
    *
    * @param string controller
    *
    * @return string
    */
-  protected function getControllerAlias($controller)
+  protected function getControllerRoute($controller)
   {
     return lcfirst(str_replace('Controller', '', BApplication::cutClassPrefix($controller)));
   }

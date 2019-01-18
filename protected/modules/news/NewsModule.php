@@ -14,19 +14,17 @@ Yii::import('backend.components.BModule');
 
 class NewsModule extends BModule
 {
-  public $defaultController = \argilla\modules\news\backend\controllers\BNewsController::class;
+  public $defaultController = \argilla\modules\news\controllers\BNewsController::class;
 
   public $name = 'Новости';
 
-  public $controllerMap = [
-    'news' => \argilla\modules\news\backend\controllers\BNewsController::class,
-    'newsSection' => \argilla\modules\news\backend\controllers\BNewsSectionController::class,
-  ];
+  public $controllerNamespace = 'argilla\modules\news\controllers';
 
   public function preinit()
   {
     parent::preinit();
 
+    // Заменяем конфликтный контроллер в зависииости от роута
     if( Yii::app() instanceof \FApplication )
       Yii::app()->controllerMap['news'] = \argilla\modules\news\controllers\NewsController::class;
   }

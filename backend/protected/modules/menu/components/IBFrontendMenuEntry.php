@@ -6,8 +6,10 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.menu.components
  */
-interface IBFrontendMenuEntry extends IHasFrontendModel
+interface IBFrontendMenuEntry
 {
+  public function getFrontendModelName();
+
   /**
    * @return int|string
    */

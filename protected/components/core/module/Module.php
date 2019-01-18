@@ -9,7 +9,9 @@
 namespace argilla\core\module;
 
 use argilla\core\module\interfaces\UseConsoleCommand;
+use CFileHelper;
 use CWebModule;
+use Yii;
 
 class Module extends CWebModule
 {

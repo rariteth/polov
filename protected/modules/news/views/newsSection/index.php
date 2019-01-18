@@ -1,6 +1,6 @@
 <?php
-use argilla\modules\news\backend\controllers\BNewsSectionController;
-use argilla\modules\news\backend\models\BNewsSection;
+use argilla\modules\news\controllers\BNewsSectionController;
+use argilla\modules\news\models\BNewsSection;
 
 /**
  * @var BNewsSection $model

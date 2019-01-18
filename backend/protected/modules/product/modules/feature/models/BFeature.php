@@ -30,7 +30,7 @@
  * @property string $name
  * @property string $notice
  */
-class BFeature extends BActiveRecord implements IHasFrontendModel
+class BFeature extends BActiveRecord
 {
   public function tableName()
   {

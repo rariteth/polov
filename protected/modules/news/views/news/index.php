@@ -1,7 +1,7 @@
 <?php
-use argilla\modules\news\backend\controllers\BNewsController;
-use argilla\modules\news\backend\models\BNews;
-use argilla\modules\news\backend\models\BNewsSection;
+use argilla\modules\news\controllers\BNewsController;
+use argilla\modules\news\models\BNews;
+use argilla\modules\news\models\BNewsSection;
 
 /**
  * @var BNewsController $this

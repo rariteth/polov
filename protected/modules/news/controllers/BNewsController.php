@@ -6,18 +6,19 @@
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.news.controllers
  */
-namespace argilla\modules\news\backend\controllers;
+namespace argilla\modules\news\controllers;
 
-use argilla\modules\news\backend\models\BNews;
-use argilla\modules\news\backend\models\BNewsSection;
+use argilla\modules\news\models\BNews;
+use argilla\modules\news\models\BNewsSection;
 use Yii, BController;
+
 Yii::import('backend.controllers.BController');
 
 class BNewsController extends BController
 {
   public $name = 'Новости';
 
-  public $modelClass = \argilla\modules\news\backend\models\BNews::class;
+  public $modelClass = \argilla\modules\news\models\BNews::class;
 
   public $position = 10;
 

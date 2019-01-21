@@ -15,18 +15,26 @@ class UploadHelper
    * Добавляет случайное число после имени файла
    *
    * @param string $fileName
+   * @param bool $withExtension
    *
    * @return string
    */
-  public static function generateRandomFileName($fileName)
+  public static function generateRandomFileName($fileName, $withExtension = true)
   {
     $ext = pathinfo($fileName, PATHINFO_EXTENSION);
     $name = pathinfo($fileName, PATHINFO_FILENAME);
 
-    return $name . '_' . rand(1, 1000) . '.' . $ext;
+    $uniqueFileName = $name . '_' . rand(1, 1000);
+
+    if( $withExtension )
+    {
+      $uniqueFileName .= '.' . $ext;
+    }
+
+    return $uniqueFileName;
   }
 
-  public static function generateIncrementFileName($fileName)
+  public static function generateIncrementFileName($fileName, $withExtension = true)
   {
     $ext = pathinfo($fileName, PATHINFO_EXTENSION);
     $name = pathinfo($fileName, PATHINFO_FILENAME);
@@ -40,7 +48,12 @@ class UploadHelper
       $name = $name.'_1';
     }
 
-    return $name.'.'.$ext;
+    if( $withExtension )
+    {
+      $name .= '.' . $ext;
+    }
+
+    return $name;
   }
 
   /**
@@ -61,7 +74,15 @@ class UploadHelper
     return self::createUniqueFileName($path, $fileName, self::$TYPE_INCREMENT);
   }
 
-  private static function createUniqueFileName($path, $fileName, $generateNameType)
+  /**
+   * @param $path
+   * @param $fileName
+   * @param $generateNameType
+   * @param bool $checkExtension  - проверять уникальность с учетом расширения файла
+   *
+   * @return mixed|null|string|string[]
+   */
+  private static function createUniqueFileName($path, $fileName, $generateNameType, $checkExtension = false)
   {
     if( strrpos($path, DIRECTORY_SEPARATOR) != strlen($path) - 1 )
       $path .= DIRECTORY_SEPARATOR;
@@ -72,21 +93,40 @@ class UploadHelper
     $name = Utils::translite($name, true);
     $ext = Utils::translite($ext, true);
 
-    $fileName = $name.'.'.$ext;
-
-    while( file_exists($path . $fileName) )
+    if( $checkExtension )
     {
-      switch($generateNameType)
+      $fileName = $name.'.'.$ext;
+
+      while(file_exists($path.$fileName))
       {
-        case self::$TYPE_RANDOM:
-          $fileName = self::generateRandomFileName($fileName);
+        $fileName = self::generateFileName($fileName, $generateNameType, true);
+      }
+    }
+    else
+    {
+      $fileName = $name;
+
+      while(glob($path.$fileName.'.*'))
+        $fileName = self::generateFileName($fileName, $generateNameType, false);
+
+      $fileName .= '.'.$ext;
+    }
+
+    return $fileName;
+  }
+
+  private static function generateFileName($fileName, $generateNameType, $withExtension)
+  {
+    switch($generateNameType)
+    {
+      case self::$TYPE_RANDOM:
+        $fileName = self::generateRandomFileName($fileName, $withExtension);
         break;
 
-        default:
-          $fileName = self::generateIncrementFileName($fileName);
-      }
-
+      default:
+        $fileName = self::generateIncrementFileName($fileName, $withExtension);
     }
+
     return $fileName;
   }
 } 

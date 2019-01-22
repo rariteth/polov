@@ -43,7 +43,10 @@
             "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
             "argilla\\sitemap\\": "protected/extensions/sitemap/",
             "argilla\\ext\\": "protected/extensions/",
-            "argilla\\elasticSearch\\": "protected/modules/elasticSearch/"
+            "argilla\\elasticSearch\\": "protected/modules/elasticSearch/",
+            "backend\\dashboard\\": "backend/protected/components/dashboard",
+            "backend\\order\\widgets\\": "backend/protected/modules/order/widgets",
+            "backend\\product\\widgets\\": "backend/protected/modules/product/widgets"
         }
     },
     "require-dev": {

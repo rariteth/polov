@@ -99,6 +99,7 @@ class BApplication extends CWebApplication
     $clientScript = Yii::app()->getClientScript();
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/bootstrap.min.js', SClientScript::POS_HEAD);
     $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/adminlte.min.js', SClientScript::POS_HEAD);
+    $clientScript->registerScriptFile(Yii::app()->request->baseUrl.'/js/adminlte/chart.js', SClientScript::POS_HEAD);
 
     $moduleManager = new argilla\core\module\ModuleManager();
     $this->setModules($moduleManager->getBackendModules());

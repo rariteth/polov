@@ -23,7 +23,20 @@ class BackendMenuComponent extends CApplicationComponent
    */
   public function getFirstLevel()
   {
-    return $this->menuBuilder->getFirstLevel();
+    $menu = $this->menuBuilder->getFirstLevel();
+    $menu[] = [
+      'label' => '<i class="fa fa-user"></i> Выход ('.Yii::app()->user->name.')',
+      'url' => array('/base/logout'),
+      'itemOptions' => array('class' => 'logout'),
+    ];
+
+    array_unshift($menu,  [
+      'label' => '<i class="fa fa-dashboard"></i> Панель',
+      'url' => array('/base/index'),
+      'itemOptions' => array('class' => 'logout'),
+    ]);
+
+    return $menu;
   }
 
   /**

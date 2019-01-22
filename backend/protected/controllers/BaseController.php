@@ -16,7 +16,12 @@ class BaseController extends BController
     }
     else
     {
-      $this->render('/base/dashboard');
+      $dashboard = new \backend\dashboard\Dashboard();
+      $dashboard->addWidget(new \backend\order\widgets\LastOrdersListDashboardWidget());
+      $dashboard->addWidget(new \backend\product\widgets\LastModifiedProductsDashboardWidget);
+      //$dashboard->addWidget(new \backend\order\widgets\OrdersChartDashboardWidget());
+
+      $this->render('/base/dashboard', ['dashboard' => $dashboard]);
     }
   }
 

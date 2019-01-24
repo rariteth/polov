@@ -5,13 +5,12 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  * @package backend.modules.product.models
- *
  * @method static BProductAssignment model(string $class = __CLASS__)
- *
  * @property integer $id
  * @property integer $product_id
  * @property integer $visible
  */
+
 class BProductAssignment extends BActiveRecord
 {
   public function getFields()
@@ -66,6 +65,7 @@ class BProductAssignment extends BActiveRecord
     $data = CHtml::listData($data, 'id', 'name');
 
     $form = new BActiveForm();
+
     return $form->checkBoxList($model, $attribute, $data);
   }
 
@@ -96,7 +96,7 @@ class BProductAssignment extends BActiveRecord
   {
     $modelClass = $this->toToAssignmentAttribute($modelClass);
     $modelClass = 'BProduct'.ucfirst($modelClass);
-    $model      = $modelClass::model();
+    $model = $modelClass::model();
 
     return $model->findAll($criteria);
   }
@@ -104,6 +104,7 @@ class BProductAssignment extends BActiveRecord
   public function saveAssignments($product, $assignments)
   {
     $saved = array();
+
     $attributes = $this->calculateAttributes($assignments);
 
     foreach($attributes as $assignment)
@@ -114,6 +115,7 @@ class BProductAssignment extends BActiveRecord
 
     $this->deleteAssignments($product, $saved);
   }
+
 
   public function toProductAttribute($attribute)
   {
@@ -171,7 +173,158 @@ class BProductAssignment extends BActiveRecord
       $attributes = array($digits);
     }
 
+    $this->clearTreeAssignments($attributes);
+    $this->clearEmptyAssignment($attributes);
+
     return $attributes;
+  }
+
+  /**
+   * Удаляем недопустимые assignments противоречащие првилам связей tree_assignment
+   *
+   * @param $attributes
+   */
+  protected function clearTreeAssignments(&$attributes)
+  {
+    $structureDeclaration = Yii::app()->getModule('product')->getStructureDeclaration();
+    $treeAssignments = BProductTreeAssignment::model()->findAll();
+
+    $groupedData = [];
+    foreach($treeAssignments as $treeAssignment)
+    {
+      $groupedData[$treeAssignment['dst']][$treeAssignment['dst_id']][$treeAssignment['src']][$treeAssignment['src_id']] = 1;
+    }
+
+    // удаление недопустимых связей
+    foreach($attributes as $index => $attribute)
+    {
+      foreach($structureDeclaration as $childField => $parentField)
+      {
+        $parentId = $attributes[$index][$parentField.'_id'];
+        $childId = $attributes[$index][$childField.'_id'];
+
+        if( empty($childId) )
+          continue;
+
+        if( empty($parentId) && !empty($childId) )
+        {
+          $attributes[$index][$childField.'_id'] = null;
+        }
+
+        if( empty($groupedData[$parentField][$parentId][$childField][$childId]) )
+        {
+          $attributes[$index][$childField.'_id'] = null;
+        }
+      }
+    }
+
+    // удаление дублей
+    $this->clearTwines($attributes);
+
+    // улаление дублирующихся связей с которкими путями при условии что есть длинные
+    if($chains = $this->createChains($structureDeclaration))
+    {
+      $chain = reset($chains);
+      //  Фильтровать нужно только элементы из дерева checkbox
+      $this->clearShortPath($attributes, $chain);
+    }
+  }
+
+  protected function clearShortPath(&$attributes, $chain)
+  {
+    $storage = new AssignmentStorage($chain);
+
+    uasort($attributes, function ($a, $b) use ($chain) {
+      $depthA = 0;
+      $depthB = 0;
+      foreach($chain as $item)
+      {
+        $field = AssignmentHelper::typeToField($item);
+        if( !empty($a[$field]) )
+          $depthA++;
+
+        if( !empty($b[$field]) )
+          $depthB++;
+      }
+
+      return SortingHelper::cmp($depthA, $depthB, SortingHelper::DESC);
+    });
+
+    foreach($attributes as $attribute)
+    {
+      $storage->add($attribute);
+    }
+
+    $attributes = $storage->getAll();
+  }
+
+  protected function createChains($structureDeclaration)
+  {
+    $processedItems = [];
+    $chains = [];
+
+    foreach($structureDeclaration as $c => $p)
+    {
+      if( isset($processedItems[$c]) )
+        continue;
+
+      $arrow = null;
+      $chain = [];
+      foreach($structureDeclaration as $child => $parent)
+      {
+        if( isset($processedItems[$child]) )
+          continue;
+
+        if( $arrow == null  )
+        {
+          $chain[] = $parent;
+          $chain[] = $child;
+          $arrow = $child;
+          $processedItems[$arrow] = $arrow;
+        }
+        else if( $arrow == $parent )
+        {
+          $chain[] = $child;
+          $arrow = $child;
+          $processedItems[$arrow] = $arrow;
+        }
+      }
+
+      if( !empty($chain) )
+        $chains[] = $chain;
+    }
+
+    return $chains;
+  }
+
+  protected function clearTwines(&$attributes)
+  {
+    $clearAttributes = [];
+
+    foreach($attributes as $attribute)
+    {
+      $index = implode('|', $attribute);
+      $clearAttributes[$index] = $attribute;
+    }
+
+    $attributes = array_combine(array_keys(array_fill(0, count($clearAttributes), 0)), $clearAttributes);
+  }
+
+  protected function clearEmptyAssignment(&$attributes)
+  {
+    foreach($attributes as $index => $attribute)
+    {
+      $notEmptyElementCounter = 0;
+
+      foreach($attribute as $item)
+      {
+        if( !empty($item) )
+          $notEmptyElementCounter++;
+      }
+
+      if( empty($notEmptyElementCounter) )
+        unset($attributes[$index]);
+    }
   }
 
   protected function prepareAttributes(&$assignments)
@@ -192,6 +345,7 @@ class BProductAssignment extends BActiveRecord
   /**
    * @param BProduct $product
    * @param array $attributes
+   *
    * @return BProductAssignment|CActiveRecord
    * @throws CHttpException
    */
@@ -236,7 +390,9 @@ class BProductAssignment extends BActiveRecord
     );
 
     $assignments = BProductTreeAssignment::model()->findAllByAttributes($attributes);
-    $ids = array_map(function($model){return $model->src_id;}, $assignments);
+    $ids = array_map(function ($model) {
+      return $model->src_id;
+    }, $assignments);
 
     $criteria = new CDbCriteria();
     $criteria->addInCondition("id", $ids);
@@ -273,6 +429,7 @@ class BProductAssignment extends BActiveRecord
     }
 
     $this->visible = intval($this->visible);
+
     return parent::beforeSave();
   }
 }

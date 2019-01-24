@@ -36,6 +36,9 @@ class AssignmentTree
 
   public function setSelected($productId)
   {
+    if(empty($productId))
+      return;
+
     $criteria = new CDbCriteria();
     $criteria->compare('product_id', $productId);
     $associations = $this->dao->getAssignmentsRaw($criteria);
@@ -63,15 +66,40 @@ class AssignmentTree
     return $this->tree;
   }
 
+  /**
+   * @param $treeIndex
+   *
+   * @return AssignmentTreeElement|null
+   */
+  public function getByIndex($treeIndex)
+  {
+    $delimiter = '_';
+    $chunks = explode($delimiter, $treeIndex);
+
+    $arrowIndex = array_shift($chunks);
+    if( !isset($this->tree[$arrowIndex]) )
+      return null;
+    $element = $this->tree[$arrowIndex];
+
+    foreach($chunks as $chunk)
+    {
+      $arrowIndex .= $delimiter.$chunk;
+
+      if( isset($element['children'][$arrowIndex]) )
+        $element = $element['children'][$arrowIndex];
+    }
+
+    return $element;
+  }
+
   protected function createTree($firstType, &$listData, &$treeData)
   {
     $tree = [];
     foreach($listData[$firstType] as $item)
     {
-      $element = $this->createElement($item, $firstType);
+      $element = $this->createElement($item, $firstType, null);
       $this->createChildren($element, $treeData, $listData);
-
-      $tree[] = $element;
+      $tree[$element->getIndex()] = $element;
     }
 
     return $tree;
@@ -87,23 +115,26 @@ class AssignmentTree
       if( $treeDataItem['dst_id'] != $parent['id'] )
         continue;
 
-      $element = $this->createElement($listData[$treeDataItem['src']][$treeDataItem['src_id']], $treeDataItem['src']);
+      $element = $this->createElement($listData[$treeDataItem['src']][$treeDataItem['src_id']], $treeDataItem['src'], $parent);
       $this->createChildren($element, $treeData, $listData);
-      $parent['children'][] = $element;
+      $parent['children'][$element->getIndex()] = $element;
     }
   }
 
-  protected function createElement($item, $type)
+  protected function createElement($item, $type, $parent)
   {
     $field = AssignmentHelper::typeToField($type);
-    return [
-      'id' => $item['id'],
-      'type' => $type,
-      'text' => $item['name'],
-      'name' => BApplication::CLASS_PREFIX.AssignmentHelper::$classPrefix.'['.$field.']['.$item['id'].']',
-      'selected' => isset($this->selected[$field], $this->selected[$field][$item['id']]),
-      'children' => [],
-    ];
+    $element = new AssignmentTreeElement();
+    $element['id'] = $item['id'];
+    $element['type'] = $type;
+    $element['parent'] = $parent;
+    $element['text'] = $item['name'];
+    $element['name'] = BApplication::CLASS_PREFIX.AssignmentHelper::$classPrefix.'['.$field.']['.$item['id'].']';
+    //$element['name'] = BApplication::CLASS_PREFIX.AssignmentHelper::$classPrefix.'[assignmentTree]'.'['.str_replace('_', '][',$element->getIndex()).']';
+    $element['selected'] = isset($this->selected[$field], $this->selected[$field][$item['id']]);
+    $element['children'] = [];
+
+    return $element;
   }
 
   protected function getStructureElementsList($chain)

@@ -15,6 +15,8 @@ class ProductModule extends BModule
   public $name = 'Каталог продукции';
 
   /**
+   * записи необходимо добвалять в сторо определенном порядке, от корня дерева к вершинам
+   * формат записли потомок => родитель
    * @return array
    */
   public function getStructureDeclaration()

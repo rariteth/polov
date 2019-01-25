@@ -44,7 +44,7 @@ class BModule extends \argilla\core\module\Module
   protected function preinit()
   {
     // не используем в FApplication
-    if( !(Yii::app() instanceof BApplication) )
+    if( !(Yii::app() instanceof FApplication) )
       $this->loadControllerMap();
 
     parent::preinit();

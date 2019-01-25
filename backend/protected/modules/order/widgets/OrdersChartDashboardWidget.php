@@ -20,7 +20,13 @@ class OrdersChartDashboardWidget implements IDashboardWidget
   {
     $daoOrderRepository = new OrderRepository();
     $criteria = new \CDbCriteria();
-    //$orders = $daoOrderRepository->getOrderList($criteria);
+    $dateTime = new \DateTime();
+    $lastDate = $dateTime->format('Y-m-d 00:00:00');
+    $interval  = new \DateInterval('P6M');
+    $dateTime->sub($interval);
+    $endDate = $dateTime->format('Y-m-d 00:00:00');
+    $criteria->addBetweenCondition('date_create', $lastDate, $endDate);
+    $orders = $daoOrderRepository->getOrderList($criteria);
 
     $this->registerScript();
     echo $this->createHtml();

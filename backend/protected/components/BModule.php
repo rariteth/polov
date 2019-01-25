@@ -43,7 +43,8 @@ class BModule extends \argilla\core\module\Module
 
   protected function preinit()
   {
-    if( Yii::app() instanceof BApplication )
+    // не используем в FApplication
+    if( !(Yii::app() instanceof BApplication) )
       $this->loadControllerMap();
 
     parent::preinit();
@@ -54,7 +55,8 @@ class BModule extends \argilla\core\module\Module
    */
   public function init()
   {
-    if( Yii::app() instanceof BApplication )
+    // не используем в FApplication
+    if( !(Yii::app() instanceof FApplication) )
     {
       $import = CMap::mergeArray($this->getAutomaticImport(), $this->loadExtraDirectoriesToImport());
       $this->setImport($import);

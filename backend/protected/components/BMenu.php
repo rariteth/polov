@@ -57,6 +57,7 @@ class BMenu extends CComponent
     'region' => 'fa-location-arrow',
     'tag' => 'fa-tags',
     'filter' => 'fa-filter',
+    'review' => 'fa-comments-o',
 
     // settings
     'rbac' => 'fa-lock',

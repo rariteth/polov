@@ -8,6 +8,9 @@
  *
  * Поведение для добавления файлов в ActiveRecord модель
  */
+
+Yii::import('share.helpers.Arr');
+
 class UploadBehavior extends CActiveRecordBehavior
 {
   /**
@@ -28,6 +31,14 @@ class UploadBehavior extends CActiveRecordBehavior
    * Несколько значений разделяются запятыми
    */
   public $validAttributes;
+
+  /**
+   * Типы изображений и файлов
+   * @var array
+   */
+  public $imageTypes = [
+    'main' => 'Основное'
+  ];
 
   /**
    * @var FileUploader
@@ -116,6 +127,18 @@ class UploadBehavior extends CActiveRecordBehavior
   {
     $this->init();
     return pathinfo($this->uploader->getThumbPath($fileName), PATHINFO_BASENAME);
+  }
+
+  public function getImageTypes()
+  {
+    $imageTypes = [];
+
+    if( method_exists($this->owner, 'getImageTypes') )
+    {
+      $imageTypes = $this->owner->getImageTypes();
+    }
+
+    return Arr::mergeAssoc($imageTypes, $this->imageTypes);
   }
 
   protected function init()

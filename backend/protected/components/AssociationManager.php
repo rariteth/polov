@@ -98,13 +98,13 @@ class AssociationManager
   }
 
   /**
-   * @param BActiveRecord $sourceModel
+   * @param SActiveRecord|BackendActiveRecordTrait $sourceModel
    * @param $destination
    * @param integer $doAssociation 1 - привязка , 0 - удаление
    *
    * @throws CException
    */
-  protected function raiseEventAfterAssociation(BActiveRecord $sourceModel, $destination, $doAssociation)
+  protected function raiseEventAfterAssociation(SActiveRecord $sourceModel, $destination, $doAssociation)
   {
     $components = $sourceModel->findEventsInBehaviors('onAfterAssociation');
 

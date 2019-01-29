@@ -112,11 +112,12 @@ class OnFlyEditAction extends CAction
   {
     $model = null;
 
-    if( preg_match("/(\w+)_(\w+)-(\w+)$/U", $gridId, $matches) )
+    if( preg_match("/([\w\_]+)_([^_]+)_([^_]+)-(\w+)$/U", $gridId, $matches) )
     {
       $model = $matches[1];
-      $table = $matches[2];
-      $type  = $matches[3];
+      $model = str_replace('_', '/', $model);
+      $table = $matches[2].'_'.$matches[3];
+      $type  = $matches[4];
 
       if( $type === 'files' && isset(Yii::app()->db->schema->tables[Yii::app()->db->tablePrefix.$table]) )
       {

@@ -35,11 +35,6 @@ trait BackendActiveRecordTrait
     );
   }
 
-  public function getImageTypes()
-  {
-    return array();
-  }
-
   public function relations()
   {
     return array_merge(parent::relations(), [
@@ -52,7 +47,13 @@ trait BackendActiveRecordTrait
    */
   public function getFrontendModelName()
   {
-    return preg_replace('/^(B)/', '', get_class($this));
+    // Для простых моделей вида BProduct
+    $modelName = preg_replace('/^(B)/', '', get_class($this));
+
+    // Для моделей c namespace вида argilla\modules\review\models\BReview
+    $modelName = preg_replace("/\\\(B)(\w+)$/", "\\\\$2", $modelName);
+
+    return $modelName;
   }
 
   /**

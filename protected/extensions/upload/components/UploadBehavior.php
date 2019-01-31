@@ -3,12 +3,12 @@
 Пример подключения:
 return [
 'uploadBehavior' => [
-'class' => 'UploadBehavior',
-'validAttributes' => "review_img",
-'imageTypes' => [
-'main' => 'Товар',
-'doc' => 'Скан'
-]
+  'class' => 'UploadBehavior',
+  'validAttributes' => "review_img",
+  'imageTypes' => [
+    'main' => 'Товар',
+    'doc' => 'Скан'
+  ]
 ],
  */
 

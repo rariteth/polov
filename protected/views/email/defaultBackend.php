@@ -9,13 +9,15 @@
   $modelFields = isset($fields) ? $fields : array();
   if( isset($model) && $model instanceof CModel )
   {
-    foreach($model->attributeLabels() as $attribute => $label)
+    foreach($model->getAttributes() as $attribute)
     {
+      $label = $model->getAttributeLabel($attribute);
+
       if( isset($exceptedAttributes) && in_array($attribute, $exceptedAttributes ) )
         continue;
 
-      if( !empty($model->$attribute) && !isset($modelFields[$label])  )
-        $modelFields[$label] = $model->$attribute;
+      if( !empty($model->getAttribute($attribute)) && !isset($modelFields[$label])  )
+        $modelFields[$label] = $model->getAttribute($attribute);
     }
   }
 

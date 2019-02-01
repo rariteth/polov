@@ -61,4 +61,21 @@ class SqlHelper
   {
     return Yii::app()->db->tablePrefix.trim($table, '{}');
   }
+
+  /**
+   * @throws CDbException
+   */
+  public static function foreignKeyCheckDisable()
+  {
+    Yii::app()->db->getSchema()->commandBuilder->createSqlCommand('SET FOREIGN_KEY_CHECKS=0')->execute();
+  }
+
+  /**
+   * @throws CDbException
+   */
+  public static function foreignKeyCheckEnable()
+  {
+    Yii::app()->db->getSchema()->commandBuilder->createSqlCommand('SET FOREIGN_KEY_CHECKS=1')->execute();
+  }
+
 }

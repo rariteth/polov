@@ -74,7 +74,7 @@ class BModule extends \argilla\core\module\Module
    */
   public function beforeControllerAction($controller, $action)
   {
-    if( !$this->enabled )
+    if( !$this->enabled || in_array(get_class($controller), $this->frontendControllerMap))
       throw new CHttpException(404, 'The requested page does not exist.');
 
     return parent::beforeControllerAction($controller, $action);
@@ -154,6 +154,9 @@ class BModule extends \argilla\core\module\Module
         $controllerName = str_replace('.php', '', basename($controllerFilePath));
         $controllerRoute = $this->getControllerRoute($controllerName);
         $controllerClass = !empty($this->controllerNamespace) ? $this->controllerNamespace.'\\'.$controllerName : $controllerName;
+
+        if(in_array($controllerClass, $this->frontendControllerMap))
+          continue;
 
         if( empty($this->controllerMap[$controllerRoute]) )
           $this->controllerMap[$controllerRoute] = $controllerClass;

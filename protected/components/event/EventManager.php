@@ -69,14 +69,27 @@ class EventManager extends CApplicationComponent
 
   /**
    * Вызов события $event по событию onEndRequest.
+   *
    * @param $event
    * @param $data
+   *
+   * @throws CException
    */
   public function triggerEndRequest($event, $data)
   {
-    Yii::app()->attachEventHandler('onEndRequest', function (CEvent $e) use ($event, $data) {
+    $this->makeAfterEnd(function (CEvent $e) use ($event, $data) {
       Yii::app()->eventManager->trigger($event, $data);
     });
+  }
+
+  /**
+   * @param Callable $closure
+   *
+   * @throws CException
+   */
+  public function makeAfterEnd($closure)
+  {
+    Yii::app()->attachEventHandler('onEndRequest', $closure);
   }
 
   /**

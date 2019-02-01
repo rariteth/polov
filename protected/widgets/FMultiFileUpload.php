@@ -13,7 +13,7 @@
  */
 /**
  * Class FMultiFileUpload
- * @var FActiveFileRecord $model
+ * @property  \argilla\core\file\FileUploadBehavior|SActiveRecord $model
  */
 class FMultiFileUpload extends CMultiFileUpload
 {
@@ -24,8 +24,8 @@ class FMultiFileUpload extends CMultiFileUpload
 
   public function init()
   {
-    if( !($this->model instanceof FActiveFileRecord) )
-      throw new CHttpException(500, 'Модель '.get_class($this->model).' должна быть потомком FActiveFileRecord');
+    if( !$this->model->asa('fileUploadBehavior') )
+      throw new CHttpException(500, 'Модель '.get_class($this->model).' должна иметь поведение FileUploadBehavior)');
 
     if( !($this->form instanceof FForm) )
       throw new CHttpException(500, 'Атрибут form должен ссылатся на родительскую форму');

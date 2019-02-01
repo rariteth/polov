@@ -4,10 +4,13 @@
  * @link https://github.com/shogodev/argilla/
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
- * @package frontend.components.form
+ */
+
+/**
  * Компонент для работы с формами
- * @property string returnUrl
- * @property string successMessage
+ * Class FForm
+ * @property string $returnUrl
+ * @property string $successMessage
  */
 class FForm extends CForm
 {
@@ -23,7 +26,10 @@ class FForm extends CForm
 
   public $activeForm = [
     'class' => 'CActiveForm',
-    'enableAjaxValidation' => true
+    'enableAjaxValidation' => true,
+    'htmlOptions' => [
+      'data-ajax-file-submit' => true
+    ]
   ];
 
   public $ajaxSubmit = true;
@@ -599,11 +605,17 @@ class FForm extends CForm
     $button->attributes['ajax'] = CMap::mergeArray(array(
       'type' => 'POST',
       'dataType' => 'json',
+      'contentType' => false,
+      'processData' => false,
       'beforeSend' => 'function() {
         // отправляем Url источника формы
-        var params = typeof(this.data) === "string" ? $.deparam.querystring(this.data) : this.data;
-        params["sourceUrl"] = window.location.href;
-        this.data = $.param(params);
+        //var params = typeof(this.data) === "string" ? $.deparam.querystring(this.data) : this.data;
+        //params["sourceUrl"] = window.location.href;
+        //this.data = $.param(params);
+        var $form = $("#'.$this->getActiveFormWidget()->id.'");
+        var $formData = new FormData($form[0]);
+        $formData.append("sourceUrl", window.location.href);
+        this.data = $formData;
         //$("#'.$this->getActiveFormWidget()->id.'").data("settings").submitting = true;
         argilla.event();
         $.mouseLoader(true);
@@ -645,6 +657,4 @@ class FForm extends CForm
       $this->setUserData();
     }
   }
-
-
 }

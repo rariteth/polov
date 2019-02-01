@@ -347,35 +347,74 @@
 			return;
 		}
 
-		var $button = $form.data('submitObject'),
-			extData = '&' + settings.ajaxVar + '=' + $form.attr('id');
-		if ($button && $button.length) {
-			extData += '&' + $button.attr('name') + '=' + $button.attr('value');
-		}
+		// Отравка файлов через ajax
+		if( $form.data('ajax-file-submit') )
+		{
+      var $formData = new FormData($form[0]);
+      $formData.append(settings.ajaxVar, $form.attr('id'));
+      var $button = $form.data('submitObject');
+      if ($button && $button.length) {
+        $formData.append($button.attr('name'), $button.attr('value'));
+      }
 
-		$.ajax({
-			url: settings.validationUrl,
-			type: $form.attr('method'),
-			data: $form.serialize() + extData,
-			dataType: 'json',
-			success: function (data) {
-				if (data !== null && typeof data === 'object') {
-					$.each(settings.attributes, function () {
-						if (!this.enableAjaxValidation) {
-							delete data[this.id];
-						}
-					});
-					successCallback($.extend({}, messages, data));
-				} else {
-					successCallback(messages);
-				}
-			},
-			error: function () {
-				if (errorCallback !== undefined) {
-					errorCallback();
-				}
-			}
-		});
+      $.ajax({
+        url: settings.validationUrl,
+        type: $form.attr('method'),
+        data: $formData ,
+        contentType: false,
+        processData: false,
+        dataType: 'json',
+        success: function (data) {
+          if (data !== null && typeof data === 'object') {
+            $.each(settings.attributes, function () {
+              if (!this.enableAjaxValidation) {
+                delete data[this.id];
+              }
+            });
+            successCallback($.extend({}, messages, data));
+          } else {
+            successCallback(messages);
+          }
+        },
+        error: function () {
+          if (errorCallback !== undefined) {
+            errorCallback();
+          }
+        }
+      });
+    }
+    else
+		{
+      var $button = $form.data('submitObject'),
+        extData = '&' + settings.ajaxVar + '=' + $form.attr('id');
+      if ($button && $button.length) {
+        extData += '&' + $button.attr('name') + '=' + $button.attr('value');
+      }
+
+      $.ajax({
+        url: settings.validationUrl,
+        type: $form.attr('method'),
+        data: $form.serialize() + extData,
+        dataType: 'json',
+        success: function (data) {
+          if (data !== null && typeof data === 'object') {
+            $.each(settings.attributes, function () {
+              if (!this.enableAjaxValidation) {
+                delete data[this.id];
+              }
+            });
+            successCallback($.extend({}, messages, data));
+          } else {
+            successCallback(messages);
+          }
+        },
+        error: function () {
+          if (errorCallback !== undefined) {
+            errorCallback();
+          }
+        }
+      });
+    }
 	};
 
 	/**

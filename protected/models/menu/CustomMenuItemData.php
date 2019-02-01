@@ -13,7 +13,7 @@
  * @property string $name
  * @property string $value
  */
-class CustomMenuItemData extends FActiveRecord
+class CustomMenuItemData extends SActiveRecord
 {
   /**
    * @return string

@@ -12,7 +12,7 @@ use argilla\collection\components\FCollection;
 /**
  * Class FCollectionElementBehavior
  *
- * @property FActiveRecord $owner
+ * @property SActiveRecord $owner
  * @property integer $sum
  * @property integer $collectionAmount
  * @property integer $collectionIndex

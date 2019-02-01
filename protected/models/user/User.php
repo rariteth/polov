@@ -25,7 +25,7 @@
  * @property UserProfile $profile
  * @property UserSocial[] $socials
  */
-class User extends FActiveRecord
+class User extends SActiveRecord
 {
   const SCENARIO_REGISTRATION = 'insert';
 

@@ -57,7 +57,7 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @mixin CommonAssociationBehavior
  * @mixin AssociationBehavior
  */
-class Product extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
+class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
   /**
    * @var RelatedProductData

@@ -11,7 +11,7 @@
  * @property string $dst
  * @property int    $dst_id
  */
-class ProductTreeAssignment extends FActiveRecord
+class ProductTreeAssignment extends SActiveRecord
 {
   public function tableName()
   {

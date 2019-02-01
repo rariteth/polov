@@ -12,7 +12,7 @@
  * @property string $name
  * @property string $sysname
  */
-class OrderStatus extends FActiveRecord
+class OrderStatus extends SActiveRecord
 {
   const STATUS_NEW = 1;
 

@@ -11,6 +11,6 @@
  * @property string $name
  * @property string $order_delivery_type_id
  */
-class OrderDeliveryTypeItem extends FActiveRecord
+class OrderDeliveryTypeItem extends SActiveRecord
 {
 }

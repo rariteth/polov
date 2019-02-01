@@ -6,7 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.seo
  */
-class Counter extends FActiveRecord
+class Counter extends SActiveRecord
 {
   public function tableName()
   {

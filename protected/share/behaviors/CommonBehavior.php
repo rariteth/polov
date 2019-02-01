@@ -24,7 +24,7 @@ class CommonBehavior extends SBehavior
   }
 
   /**
-   * @return FActiveRecord|Contact
+   * @return SActiveRecord|Contact
    */
   public function getHeaderContacts()
   {

@@ -16,7 +16,7 @@
  *
  * @property Association[] $associations
  */
-class Feature extends FActiveRecord
+class Feature extends SActiveRecord
 {
   public function tableName()
   {

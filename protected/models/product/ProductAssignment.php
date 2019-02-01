@@ -14,7 +14,7 @@
  * @property int $category_id
  * @property int $collection_id
  */
-class ProductAssignment extends FActiveRecord
+class ProductAssignment extends SActiveRecord
 {
   protected $assignments = array();
 
@@ -53,7 +53,7 @@ class ProductAssignment extends FActiveRecord
    * @param string $modelName
    * @param CDbCriteria $defaultCriteria
    *
-   * @return FActiveRecord[]
+   * @return SActiveRecord[]
    */
   public function getModels($modelName, CDbCriteria $defaultCriteria = null)
   {

@@ -18,7 +18,7 @@ use argilla\filter\components\facet\FilterFacet;
 
 use argilla\filter\components\ui\FilterUi;
 use Yii, SortingHelper, CDbCriteria, SqlHelper, CacheDependency, Arr, CMap, CJSON;
-use FPagination, FActiveRecord, AssignmentHelper, FilterHttpRequest, Http404Exception;
+use FPagination, SActiveRecord, AssignmentHelper, FilterHttpRequest, Http404Exception;
 
 Yii::import('backend.modules.product.models.BFacetedSearch');
 Yii::import('frontend.share.helpers.SqlHelper');
@@ -250,7 +250,7 @@ class Filter
   public function setSelectedModels(array $models)
   {
     $items = array_reduce($models, function ($result, $model) {
-      if( !($model instanceof FActiveRecord) )
+      if( !($model instanceof SActiveRecord) )
         return null;
 
       if( $element = $this->elements()->filter()->byIdList([AssignmentHelper::modelToField(get_class($model))])->getOne() )

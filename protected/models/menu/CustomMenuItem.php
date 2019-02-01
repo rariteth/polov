@@ -13,7 +13,7 @@
  *
  * @property CustomMenuItemData[] $data
  */
-class CustomMenuItem extends FActiveRecord implements IMenuItem
+class CustomMenuItem extends SActiveRecord implements IMenuItem
 {
   public function tableName()
   {

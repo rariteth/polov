@@ -35,7 +35,7 @@
  *
  * @property ProductParameterVariant $variant
  */
-class ProductParameterName extends FActiveRecord
+class ProductParameterName extends SActiveRecord
 {
   const TYPE_TEXT = 'text';
 

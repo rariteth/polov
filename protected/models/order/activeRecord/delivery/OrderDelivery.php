@@ -16,7 +16,7 @@
  * @property OrderDeliveryType $deliveryType
  * @property Order $order
  */
-class OrderDelivery extends FActiveRecord
+class OrderDelivery extends SActiveRecord
 {
   public $delivery_type_item_id;
 

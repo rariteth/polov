@@ -17,7 +17,7 @@
  * @property integer $position
  * @property integer $visible
  */
-class ContactTextBlock extends FActiveRecord
+class ContactTextBlock extends SActiveRecord
 {
   protected static $textblocks = array();
 

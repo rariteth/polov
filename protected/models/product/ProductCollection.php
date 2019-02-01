@@ -18,7 +18,7 @@
  *
  * @property ProductType $type
  */
-class ProductCollection extends FActiveRecord
+class ProductCollection extends SActiveRecord
 {
   public function defaultScope()
   {

@@ -17,7 +17,7 @@
  * @property string $content
  * @property integer $visible
  */
-class ProductPartition extends FActiveRecord
+class ProductPartition extends SActiveRecord
 {
   public function defaultScope()
   {

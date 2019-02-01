@@ -11,9 +11,9 @@
  * @property string $value
  * @property string $notice
  */
-Yii::import('frontend.components.ar.FActiveRecord');
+Yii::import('frontend.share.components.SActiveRecord');
 
-class Settings extends FActiveRecord
+class Settings extends SActiveRecord
 {
   public function getValueToParam($param = null)
   {

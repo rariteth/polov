@@ -24,7 +24,7 @@
  * @property BannerPeriod[] $periods
  * @method Banner active() scope
  */
-class Banner extends FActiveRecord
+class Banner extends SActiveRecord
 {
   protected $banners;
 

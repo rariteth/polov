@@ -21,7 +21,7 @@
  * @property FActiveImage $image
  * @mixin AssociationBehavior
  */
-class ProductSection extends FActiveRecord
+class ProductSection extends SActiveRecord
 {
   public function behaviors()
   {

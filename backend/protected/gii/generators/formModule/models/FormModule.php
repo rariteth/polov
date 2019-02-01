@@ -70,7 +70,7 @@ class FormModule extends BCodeModel
       'application.gii.generators.model.templates.frontend',
       'frontend.models',
       $frontendModelClass,
-      'FActiveRecord'
+      'SActiveRecord'
     );
 
     $this->createFrontendForm($formName);

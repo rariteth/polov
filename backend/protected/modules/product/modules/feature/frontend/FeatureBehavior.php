@@ -14,7 +14,7 @@ Yii::import('backend.modules.product.modules.feature.frontend.*');
 /**
  * Class FeatureBehavior
  *
- *  @property FActiveRecord $owner
+ *  @property SActiveRecord $owner
  */
 class FeatureBehavior extends AssociationBehavior
 {

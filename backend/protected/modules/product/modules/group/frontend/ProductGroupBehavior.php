@@ -14,7 +14,7 @@ Yii::import('backend.modules.product.modules.group.frontend.*');
 /**
  * Class ProductGroupBehavior
  *
- *  @property FActiveRecord $owner
+ *  @property SActiveRecord $owner
  */
 class ProductGroupBehavior extends AssociationBehavior
 {

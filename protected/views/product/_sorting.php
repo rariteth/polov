@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FActiveRecord $model
+ * @var SActiveRecord $model
  */
 ?>
 

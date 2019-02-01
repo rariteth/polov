@@ -18,7 +18,7 @@
  * @property integer $noindex
  * @property integer $visible
  */
-class MetaRoute extends FActiveRecord
+class MetaRoute extends SActiveRecord
 {
   const DEFAULT_ROUTE = 'default';
 

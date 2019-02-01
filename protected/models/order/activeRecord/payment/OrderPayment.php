@@ -21,7 +21,7 @@
  * @property PlatronPaymentType $systemPaymentType
  * @mixin PlatronPaymentBehavior
  */
-class OrderPayment extends FActiveRecord
+class OrderPayment extends SActiveRecord
 {
   const STATUS_SUCCESSFUL = 'successful';
 

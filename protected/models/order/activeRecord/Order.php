@@ -34,7 +34,7 @@
  * @property OrderStatus $status
  * @mixin PlatronPaymentBehavior
  */
-class Order extends FActiveRecord
+class Order extends SActiveRecord
 {
   const TYPE_FAST = 'fast';
 

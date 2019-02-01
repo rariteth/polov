@@ -201,7 +201,7 @@ class BasketOrderFactory
 
   /**
    * @param Product $product
-   * @param \FActiveRecord|\FCollectionElementBehavior $item
+   * @param \SActiveRecord|\FCollectionElementBehavior $item
    *
    * @internal param $orderProduct
    */

@@ -16,7 +16,7 @@
 /**
  * Class AssociationBehavior
  *
- * @property FActiveRecord $owner
+ * @property SActiveRecord $owner
  */
 class AssociationBehavior extends SActiveRecordBehavior
 {

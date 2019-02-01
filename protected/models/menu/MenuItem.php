@@ -17,7 +17,7 @@
  * @property int $img
  * @property int $css_class
  */
-class MenuItem extends FActiveRecord implements IMenuItem
+class MenuItem extends SActiveRecord implements IMenuItem
 {
   /**
    * @var integer

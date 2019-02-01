@@ -14,7 +14,7 @@ class OrderModule extends BModule
 
   public function beforeControllerAction($controller, $action)
   {
-    Yii::import('frontend.components.ar.FActiveRecord');
+    Yii::import('frontend.share.components.SActiveRecord');
     Yii::import('frontend.models.order.*');
     Yii::import('frontend.models.order.payment.*');
     Yii::import('frontend.models.order.paymentSystem.*');

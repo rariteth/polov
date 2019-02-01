@@ -10,7 +10,7 @@
  * @property string $index
  * @property string $prefix
  * @property string $url
- * @property FActiveRecord[] $data
+ * @property SActiveRecord[] $data
  * @property FArrayDataProvider $dataProvider
  */
 class ShowcaseTab extends CComponent

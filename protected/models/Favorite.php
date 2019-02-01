@@ -13,7 +13,7 @@
  * @property integer $user_id
  * @property string $value
  */
-class Favorite extends FActiveRecord
+class Favorite extends SActiveRecord
 {
   public function rules()
   {

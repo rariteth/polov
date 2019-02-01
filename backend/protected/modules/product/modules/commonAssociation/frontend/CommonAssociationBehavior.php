@@ -16,7 +16,7 @@ Yii::import('backend.modules.product.modules.commonAssociation.frontend.CommonAs
 /**
  * Class AssociationBehavior
  *
- * @property FActiveRecord $owner
+ * @property SActiveRecord $owner
  */
 class CommonAssociationBehavior extends SActiveRecordBehavior
 {

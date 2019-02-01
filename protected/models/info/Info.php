@@ -24,7 +24,7 @@
  * @mixin NestedSetBehavior
  * @mixin ActiveImageBehavior
  */
-class Info extends FActiveRecord implements IMenuItem
+class Info extends SActiveRecord implements IMenuItem
 {
   const ROOT_ID = 1;
 

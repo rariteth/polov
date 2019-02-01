@@ -15,7 +15,7 @@
  *
  * @method static Association model(string $class = __CLASS__)
  */
-class Association extends FActiveRecord
+class Association extends SActiveRecord
 {
   private $modelName;
 
@@ -51,26 +51,26 @@ class Association extends FActiveRecord
 
   /**
    * @param CDbCriteria|null $criteria
-   * @return array|FActiveRecord[]
+   * @return array|SActiveRecord[]
    */
   public function getModels(CDbCriteria $criteria = null)
   {
     $criteria = $this->getAssociationCriteria($criteria);
 
     /**
-     * @var FActiveRecord $model
+     * @var SActiveRecord $model
      */
     $model = new $this->modelName;
     return $model->findAll($criteria);
   }
 
   /**
-   * @param FActiveRecord $model
+   * @param SActiveRecord $model
    * @param string $targetModelName
    *
    * @return $this
    */
-  public function setSource(FActiveRecord $model, $targetModelName)
+  public function setSource(SActiveRecord $model, $targetModelName)
   {
     $this->setModelName($targetModelName);
 
@@ -86,12 +86,12 @@ class Association extends FActiveRecord
   }
 
   /**
-   * @param FActiveRecord $model
+   * @param SActiveRecord $model
    * @param string $targetModelName
    *
    * @return $this
    */
-  public function setDestination(FActiveRecord $model, $targetModelName)
+  public function setDestination(SActiveRecord $model, $targetModelName)
   {
     $this->setModelName($targetModelName);
 

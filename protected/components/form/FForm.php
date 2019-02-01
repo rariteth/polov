@@ -550,7 +550,7 @@ class FForm extends CForm
       return;
 
     /**
-     * @var FActiveRecord $model
+     * @var SActiveRecord $model
      */
     foreach($this->getModels() as $model)
     {

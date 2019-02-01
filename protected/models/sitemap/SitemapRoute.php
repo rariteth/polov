@@ -14,7 +14,7 @@
  * @property string  $changefreq
  * @property float   $priority
  */
-class SitemapRoute extends FActiveRecord
+class SitemapRoute extends SActiveRecord
 {
   public function tableName()
   {

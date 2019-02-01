@@ -19,7 +19,7 @@
  *
  * @property FSingleImage $image
  */
-class TextBlock extends FActiveRecord
+class TextBlock extends SActiveRecord
 {
   public $image;
 

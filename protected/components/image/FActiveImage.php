@@ -14,13 +14,13 @@
  * echo $image;
  * echo $image->pre;
  */
-Yii::import('frontend.components.ar.FActiveRecord');
+Yii::import('frontend.share.components.SActiveRecord');
 Yii::import('frontend.components.image.ImageInterface.php');
 /**
  * Class FActiveImage
  * @property string $name
  */
-class FActiveImage extends FActiveRecord implements ImageInterface
+class FActiveImage extends SActiveRecord implements ImageInterface
 {
   /**
    * Изображение, отображаемое при отсутствии файла

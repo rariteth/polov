@@ -25,7 +25,7 @@
  *
  * @property LinkSection $section Секция, к которой принадлежит данная ссылка.
  */
-class Link extends FActiveRecord
+class Link extends SActiveRecord
 {
   const LINKS_PER_PAGE = 10;
 

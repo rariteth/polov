@@ -12,7 +12,7 @@
  * @property string $time
  * @property string $content
  */
-class Callback extends FActiveRecord
+class Callback extends SActiveRecord
 {
   public function rules()
   {

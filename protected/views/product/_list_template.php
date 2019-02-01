@@ -1,7 +1,7 @@
 <?php
 /**
  * @var ProductController $this
- * @var FActiveRecord|ProductSection $model
+ * @var SActiveRecord|ProductSection $model
  * @var array $_data_
  * @var string $vitrineTextTop
  * @var string $vitrineTextBottom
@@ -67,7 +67,7 @@
 
       <button class="mobile-filters-link only-small-handheld js-show-mobile-filter">Фильтры</button>
 
-      <?php $text = $model instanceof FActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
+      <?php $text = $model instanceof SActiveRecord ? $this->getModelText($model) : $this->getText();  ?>
       <?php if($this->isFirstPage() && $text ) { ?>
         <div class="container">
           <div class="text-container"><?php echo $text?></div>

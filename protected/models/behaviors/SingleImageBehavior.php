@@ -7,7 +7,7 @@
  */
 
 /**
- * Бехейвор для привязки FSingleImage к моделям FActiveRecord
+ * Бехейвор для привязки FSingleImage к моделям SActiveRecord
  *
  * <pre>
  *  ...
@@ -25,7 +25,7 @@
  *  ...
  * </pre>
  *
- * @property FActiveRecord $owner
+ * @property SActiveRecord $owner
  */
 
 class SingleImageBehavior extends SActiveRecordBehavior

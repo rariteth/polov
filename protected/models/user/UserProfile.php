@@ -20,7 +20,7 @@
  * @property integer $not_send_notification
  * @property string $unsubscribe_notification_hash
  */
-class UserProfile extends FActiveRecord
+class UserProfile extends SActiveRecord
 {
   public function rules()
   {

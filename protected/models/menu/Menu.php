@@ -18,12 +18,12 @@ Yii::import('frontend.models.menu.facade.MenuElement');
  * @property int $visible
  * @property MenuItem[] $items
  */
-class Menu extends FActiveRecord implements IMenuItem
+class Menu extends SActiveRecord implements IMenuItem
 {
   protected $depth;
 
   /**
-   * @var FActiveRecord[]|IMenuItem[]
+   * @var SActiveRecord[]|IMenuItem[]
    */
   protected $models;
 
@@ -149,7 +149,7 @@ class Menu extends FActiveRecord implements IMenuItem
       foreach($loadedModels as $modelClass => $modelPk)
       {
         /**
-         * @var FActiveRecord $model
+         * @var SActiveRecord $model
          */
         $model = $modelClass::model();
         $this->models = CMap::mergeArray($this->models, $model->resetScope()->findAllByPk($modelPk));

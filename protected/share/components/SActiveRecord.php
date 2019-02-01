@@ -48,7 +48,7 @@ class SActiveRecord extends CActiveRecord
   /**
    * @param string $className
    *
-   * @return FActiveRecord|BActiveRecord|CActiveRecord
+   * @return SActiveRecord|BActiveRecord|CActiveRecord
    */
   public static function model($className = __CLASS__)
   {
@@ -146,7 +146,7 @@ class SActiveRecord extends CActiveRecord
    * @param $url
    * @param bool $throwException
    *
-   * @return FActiveRecord
+   * @return SActiveRecord
    * @throws CHttpException
    */
   public function findByUrl($url, $throwException = true)

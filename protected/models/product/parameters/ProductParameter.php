@@ -13,7 +13,7 @@
  * @property ProductParameterName $parameterName
  * @property ProductParameterVariant $variant
  */
-class ProductParameter extends FActiveRecord
+class ProductParameter extends SActiveRecord
 {
   public function tableName()
   {

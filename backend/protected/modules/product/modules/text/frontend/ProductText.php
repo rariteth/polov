@@ -16,7 +16,7 @@
  * @property bool $visible
  * @property integer $regular_expression
  */
-class ProductText extends FActiveRecord
+class ProductText extends SActiveRecord
 {
   /**
    * @return array

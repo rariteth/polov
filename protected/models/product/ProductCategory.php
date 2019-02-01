@@ -28,7 +28,7 @@
  * @method ProductCategory popular()
  * @method ProductCategory byName()
  */
-class ProductCategory extends FActiveRecord
+class ProductCategory extends SActiveRecord
 {
   public function behaviors()
   {

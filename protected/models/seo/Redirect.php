@@ -12,7 +12,7 @@
  * @property string $type_id
  * @property string $visible
  */
-class Redirect extends FActiveRecord
+class Redirect extends SActiveRecord
 {
   public function tableName()
   {

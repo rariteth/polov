@@ -23,11 +23,11 @@ class ModificationBehavior extends SActiveRecordBehavior
     parent::init();
 
     $this->owner->getMetaData()->addRelation('modifications', array(
-      FActiveRecord::HAS_MANY, 'Product', array('parent' => 'id'),
+      SActiveRecord::HAS_MANY, 'Product', array('parent' => 'id'),
     ));
 
     $this->owner->getMetaData()->addRelation('parentModel', array(
-      FActiveRecord::HAS_ONE, 'Product', array('id' => 'parent'),
+      SActiveRecord::HAS_ONE, 'Product', array('id' => 'parent'),
     ));
   }
 

@@ -19,7 +19,7 @@
  * @property OrderProductHistory $history
  * @property OrderProductItem[] $items
  */
-class OrderProduct extends FActiveRecord
+class OrderProduct extends SActiveRecord
 {
   public function rules()
   {

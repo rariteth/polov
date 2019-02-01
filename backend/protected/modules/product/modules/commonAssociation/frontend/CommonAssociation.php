@@ -14,7 +14,7 @@
  * @property string $tag
  * @property string $association_group
  */
-class CommonAssociation extends FActiveRecord
+class CommonAssociation extends SActiveRecord
 {
   public function tableName()
   {
@@ -50,26 +50,26 @@ class CommonAssociation extends FActiveRecord
 
   /**
    * @param CDbCriteria|null $criteria
-   * @return array|FActiveRecord[]
+   * @return array|SActiveRecord[]
    */
   public function getModels(CDbCriteria $criteria = null)
   {
     $criteria = $this->getAssociationCriteria($criteria);
 
     /**
-     * @var FActiveRecord $model
+     * @var SActiveRecord $model
      */
     $model = new $this->modelName;
     return $model->findAll($criteria);
   }
 
   /**
-   * @param FActiveRecord $model
+   * @param SActiveRecord $model
    * @param bool $withMe
    *
    * @return $this
    */
-  public function setTagByModel(FActiveRecord $model, $withMe = false)
+  public function setTagByModel(SActiveRecord $model, $withMe = false)
   {
     $criteria = new CDbCriteria();
 

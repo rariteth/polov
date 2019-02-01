@@ -18,7 +18,7 @@
  * @property string $hint
  * @property bool $visible
  */
-class OrderPaymentType extends FActiveRecord
+class OrderPaymentType extends SActiveRecord
 {
   const CASH = 1;
 

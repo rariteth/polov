@@ -140,7 +140,7 @@ class ViewHelper
   }
 
   /**
-   * @return Contact|FActiveRecord|null
+   * @return Contact|SActiveRecord|null
    */
   public static function contact()
   {

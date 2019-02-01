@@ -19,7 +19,7 @@
  *
  * @property User $user
  */
-class UserSocial extends FActiveRecord
+class UserSocial extends SActiveRecord
 {
   const TWITTER = 'twitter';
 

@@ -12,7 +12,7 @@
  * @property string $category_id
  * @property string $collection_id
  */
-class ProductParameterAssignment extends FActiveRecord
+class ProductParameterAssignment extends SActiveRecord
 {
   public function tableName()
   {

@@ -50,7 +50,7 @@ class Meta extends CApplicationComponent
   private $requestUri;
 
   /**
-   * @var FActiveRecord[]
+   * @var SActiveRecord[]
    */
   private $renderedModels = array();
 
@@ -204,7 +204,7 @@ class Meta extends CApplicationComponent
   }
 
   /**
-   * @param FActiveRecord[] $models
+   * @param SActiveRecord[] $models
    */
   public function addModels(array $models)
   {
@@ -301,7 +301,7 @@ class Meta extends CApplicationComponent
   }
 
   /**
-   * @param FActiveRecord[] $data
+   * @param SActiveRecord[] $data
    */
   private function processModels(array $data)
   {
@@ -309,7 +309,7 @@ class Meta extends CApplicationComponent
 
     foreach($data as $model)
     {
-      if( $model instanceof FActiveRecord )
+      if( $model instanceof SActiveRecord )
         $modelName = get_class($model);
       else if( $model instanceof FForm )
       {
@@ -324,7 +324,7 @@ class Meta extends CApplicationComponent
 
       $this->renderedModels[$modelName] = $model;
 
-      if( $model instanceof FActiveRecord && $depth <= $this->maxSearchDepth )
+      if( $model instanceof SActiveRecord && $depth <= $this->maxSearchDepth )
       {
         $depth++;
         $this->processRelations($model);
@@ -333,13 +333,13 @@ class Meta extends CApplicationComponent
   }
 
   /**
-   * @param FActiveRecord $model
+   * @param SActiveRecord $model
    */
-  private function processRelations(FActiveRecord $model)
+  private function processRelations(SActiveRecord $model)
   {
     foreach($model->relations() as $name => $relation)
     {
-      if( in_array($relation[0], array(FActiveRecord::HAS_ONE, FActiveRecord::BELONGS_TO)) )
+      if( in_array($relation[0], array(SActiveRecord::HAS_ONE, SActiveRecord::BELONGS_TO)) )
       {
         if( !isset($this->renderedModels[$relation[1]]) )
         {
@@ -396,7 +396,7 @@ class Meta extends CApplicationComponent
   }
 
   /**
-   * @param FActiveRecord $model
+   * @param SActiveRecord $model
    * @param string $property
    *
    * @return string

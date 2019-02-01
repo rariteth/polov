@@ -15,7 +15,7 @@ class TextBlockBehavior extends SBehavior
 
   public function init()
   {
-    Yii::import('frontend.components.ar.FActiveRecord');
+    Yii::import('frontend.share.components.SActiveRecord');
     Yii::import('frontend.components.image.FSingleImage');
     Yii::import('frontend.components.image.ImageInterface');
     Yii::import('frontend.models.TextBlock');

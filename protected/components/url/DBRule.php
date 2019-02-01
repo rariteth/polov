@@ -59,7 +59,7 @@ class DBRule extends FUrlRule
       foreach($this->models as $key => $class)
       {
         /**
-         * @var FActiveRecord $class
+         * @var SActiveRecord $class
          */
         $criteria = new CDbCriteria(array('limit' => 1));
         $criteria->compare('url', $matches[$key]);

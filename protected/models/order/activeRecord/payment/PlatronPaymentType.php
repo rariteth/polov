@@ -15,7 +15,7 @@
  * @property string  $img
  * @property bool    $visible
  */
-class PlatronPaymentType extends FActiveRecord
+class PlatronPaymentType extends SActiveRecord
 {
   public $path = '/i/platron/';
 

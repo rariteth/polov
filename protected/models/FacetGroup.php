@@ -12,7 +12,7 @@
  * @property integer $group
  * @property integer $visible
  */
-class FacetGroup extends FActiveRecord
+class FacetGroup extends SActiveRecord
 {
   public function tableName()
   {

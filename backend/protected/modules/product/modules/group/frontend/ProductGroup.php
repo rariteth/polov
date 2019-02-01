@@ -15,7 +15,7 @@
  *
  * @mixin AssociationBehavior
  */
-class ProductGroup extends FActiveRecord
+class ProductGroup extends SActiveRecord
 {
   public function behaviors()
   {

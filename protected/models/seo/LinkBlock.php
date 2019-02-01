@@ -14,7 +14,7 @@
  * @property string  $url
  * @property integer $visible
  */
-class LinkBlock extends FActiveRecord
+class LinkBlock extends SActiveRecord
   {
   public function tableName()
   {

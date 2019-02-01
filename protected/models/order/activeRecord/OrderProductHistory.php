@@ -18,7 +18,7 @@
  *
  * @property Product $product
  */
-class OrderProductHistory extends FActiveRecord
+class OrderProductHistory extends SActiveRecord
 {
   public function rules()
   {

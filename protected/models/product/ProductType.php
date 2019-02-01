@@ -24,7 +24,7 @@
  * @mixin SingleImageBehavior
  * @mixin TagBehavior
  */
-class ProductType extends FActiveRecord
+class ProductType extends SActiveRecord
 {
   public function defaultScope()
   {

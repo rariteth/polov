@@ -14,7 +14,7 @@
  * @property string  $changefreq
  * @property float   $priority
  */
-class SitemapExclusion extends FActiveRecord
+class SitemapExclusion extends SActiveRecord
 {
   private $fullItems = array();
   private $useItems = array();

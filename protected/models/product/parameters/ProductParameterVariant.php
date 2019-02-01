@@ -19,7 +19,7 @@
  *
  * @method static ProductParameterVariant model(string $class = __CLASS__)
  */
-class ProductParameterVariant extends FActiveRecord
+class ProductParameterVariant extends SActiveRecord
 {
   const BASE_UPLOAD_PATH = 'f/upload/images/param/';
   const DEFAULT_IMG = '/i/no_photo.png';

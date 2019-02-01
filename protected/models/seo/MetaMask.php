@@ -16,7 +16,7 @@
  * @property integer $noindex
  * @property integer $visible
  */
-class MetaMask extends FActiveRecord
+class MetaMask extends SActiveRecord
 {
   public function tableName()
   {

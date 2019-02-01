@@ -12,7 +12,7 @@
 namespace argilla\collection\base;
 
 use argilla\collection\components\FCollection;
-use \CComponent, \JsonSerializable, \CHttpException, \CModel, \FActiveRecord;
+use \CComponent, \JsonSerializable, \CHttpException, \CModel, \SActiveRecord;
 use \Utils;
 
 class FCollectionElement extends CComponent implements JsonSerializable
@@ -231,7 +231,7 @@ class FCollectionElement extends CComponent implements JsonSerializable
     $className = Utils::toCamelCase($this->type);
 
     /**
-     * @var FActiveRecord|FCollectionElementBehavior $model
+     * @var SActiveRecord|FCollectionElementBehavior $model
      */
     $modelClass = $className::model();
 

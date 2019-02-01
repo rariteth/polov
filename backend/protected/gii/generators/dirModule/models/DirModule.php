@@ -82,7 +82,7 @@ class DirModule extends BCodeModel
       'application.gii.generators.model.templates.frontend',
       'frontend.models',
       $frontendModelClass,
-      'FActiveRecord'
+      'SActiveRecord'
     );
   }
 }

@@ -14,7 +14,7 @@
  * @property Product|null $product
  * @mixin FCollectionElementBehavior
  */
-class ProductOffer extends FActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
+class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;

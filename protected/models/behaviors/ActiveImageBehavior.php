@@ -8,7 +8,7 @@
  */
 
 /**
- * Behavior realised methods for get/set/cache FActiveImage objects of FActiveRecord model
+ * Behavior realised methods for get/set/cache FActiveImage objects of SActiveRecord model
  *
  * Example:
  *
@@ -23,7 +23,7 @@
  *
  * Class ActiveImageBehavior
  *
- * @property FActiveRecord $owner
+ * @property SActiveRecord $owner
  * @property FActiveImage image;
  * @property FActiveImage images;
  */
@@ -68,7 +68,7 @@ class ActiveImageBehavior extends SBehavior
       //$criteria = $this->getColorCriteria();
       $criteria->compare('parent', $this->owner->getPrimaryKey());
       /**
-       * @var FActiveRecord $model
+       * @var SActiveRecord $model
        */
       $model = new $this->imageClass;
       $images = $model->findAll($criteria);

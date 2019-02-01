@@ -15,7 +15,7 @@
  * @property integer $variant_id
  * @property string $value
  */
-class ProductOfferParam extends FActiveRecord
+class ProductOfferParam extends SActiveRecord
 {
   const SIZE_PRODUCER_BIKES_OFFER = 305;
 

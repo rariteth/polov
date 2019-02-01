@@ -16,7 +16,7 @@
  *
  * @property Banner $banner
  */
-class BannerPeriod extends FActiveRecord
+class BannerPeriod extends SActiveRecord
 {
   public function relations()
   {

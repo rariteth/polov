@@ -21,7 +21,7 @@
  *
  * @property integer $pageCount Количество страниц в текущей секции.
  */
-class LinkSection extends FActiveRecord
+class LinkSection extends SActiveRecord
 {
   public function tableName()
   {

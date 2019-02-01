@@ -31,7 +31,7 @@ class AssignmentContentBehavior extends SBehavior
 
   /**
    * @param string $location
-   * @param FActiveRecord|FActiveRecord[] $models
+   * @param SActiveRecord|SActiveRecord[] $models
    *
    * @return AssignmentContent[]|array()
    */
@@ -42,7 +42,7 @@ class AssignmentContentBehavior extends SBehavior
 
   /**
    * @param string $location
-   * @param FActiveRecord|FActiveRecord[] $models
+   * @param SActiveRecord|SActiveRecord[] $models
    *
    * @return AssignmentContent|null
    */

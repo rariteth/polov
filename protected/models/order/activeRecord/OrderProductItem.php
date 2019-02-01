@@ -17,7 +17,7 @@
  * @property string $price
  * @property string $value
  */
-class OrderProductItem extends FActiveRecord
+class OrderProductItem extends SActiveRecord
 {
   public function rules()
   {

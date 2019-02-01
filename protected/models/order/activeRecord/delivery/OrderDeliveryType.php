@@ -23,7 +23,7 @@
  * @property bool $visible
  * @property OrderDeliveryTypeItem[] $childrenItems
  */
-class OrderDeliveryType extends FActiveRecord
+class OrderDeliveryType extends SActiveRecord
 {
   const SELF_DELIVERY = 1;
 

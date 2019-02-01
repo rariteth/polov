@@ -16,7 +16,7 @@
  * @property string $content
  * @property integer $visible
  */
-class AssignmentContent extends FActiveRecord
+class AssignmentContent extends SActiveRecord
 {
   const ALL = 99999999;
 
@@ -39,7 +39,7 @@ class AssignmentContent extends FActiveRecord
 
   /**
    * @param string $location
-   * @param FActiveRecord|FActiveRecord[] $inputModels
+   * @param SActiveRecord|SActiveRecord[] $inputModels
    *
    * @return AssignmentContent|null
    */
@@ -52,7 +52,7 @@ class AssignmentContent extends FActiveRecord
 
   /**
    * @param string $location
-   * @param FActiveRecord|FActiveRecord[] $inputModels
+   * @param SActiveRecord|SActiveRecord[] $inputModels
    *
    * @return AssignmentContent[]|array()
    */

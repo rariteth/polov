@@ -386,13 +386,37 @@ class Meta extends CApplicationComponent
     if( strpos($value, ':') !== false )
     {
       list($modelName, $attribute) = explode(':', $value);
-      $model = Arr::get($this->renderedModels, $modelName);
+      $model = $this->findModel($modelName);
+
 
       if( $model && ($property = $this->getPropertyValue($model, $attribute)) )
       {
         $this->replaces[$replace] = $property;
       }
     }
+  }
+
+  /**
+   * @param $modelName
+   *
+   * @return SActiveRecord|null
+   */
+  private function findModel($modelName)
+  {
+    $model = null;
+
+    if( !($model = Arr::get($this->renderedModels, $modelName)))
+    {
+      /* Поиск без учета namespace*/
+      array_walk($this->renderedModels, function($value) use ($modelName, &$model){
+        if( Utils::getBaseName(get_class($value)) == $modelName )
+        {
+          $model = $value;
+        }
+      });
+    }
+
+    return $model;
   }
 
   /**

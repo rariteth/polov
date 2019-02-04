@@ -68,6 +68,7 @@ class BMetaRoute extends BActiveRecord
   /**
    * Получает список шаблонов маршрутов
    * @return array
+   * @throws CException
    */
   public function getRoutesList()
   {
@@ -111,6 +112,7 @@ class BMetaRoute extends BActiveRecord
   /**
    * Получает список переменных моделей
    * @return array
+   * @throws ReflectionException
    */
   public function getModelVariables()
   {
@@ -132,8 +134,10 @@ class BMetaRoute extends BActiveRecord
 
         foreach($findVariables as $var)
         {
+          $modelAlias = Utils::getBaseName($model);
+
           $variableName = substr($var, 1);
-          $variables[$model][] = '{'.$model.':'.$variableName.'}';
+          $variables[$model][] = '{'.$modelAlias.':'.$variableName.'}';
         }
       }
     }

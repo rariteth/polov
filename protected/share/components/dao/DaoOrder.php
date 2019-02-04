@@ -205,14 +205,14 @@ class DaoOrder extends AbstractDao
 
   public function updateOrderProductHistory($data, $id)
   {
-    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+    $criteria = $this->createCriteriaByAttributes(['order_product_id' => $id]);
 
     return $this->updateData(self::ORDER_PRODUCT_HISTORY_TABLE, $data, $criteria);
   }
 
   public function deleteOrderProductHistory($id)
   {
-    $criteria = $this->createCriteriaByAttributes(['id' => $id]);
+    $criteria = $this->createCriteriaByAttributes(['order_product_id' => $id]);
 
     return $this->deleteData(self::ORDER_PRODUCT_HISTORY_TABLE, $criteria);
   }

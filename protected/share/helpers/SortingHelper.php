@@ -79,8 +79,15 @@ class SortingHelper
           $sortingType = $value;
         }
 
-        $aValue = is_object($a) ? $a->{$key} : $a[$key];
-        $bValue = is_object($b) ? $b->{$key} : $b[$key];
+        if( $a instanceof \argilla\core\property\IProperty && $a->is($key) )
+          $aValue = $a->getProperty($key);
+        else
+          $aValue = is_object($a) ? $a->{$key} : $a[$key];
+
+        if( $b instanceof \argilla\core\property\IProperty && $b->is($key) )
+          $bValue = $b->getProperty($key);
+        else
+          $bValue = is_object($b) ? $b->{$key} : $b[$key];
 
         $result = self::cmp($aValue, $bValue, $sortingType);
 

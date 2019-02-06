@@ -54,6 +54,20 @@ class GroupList
   }
 
   /**
+   * @return \Generator
+   */
+  public function getAllFilledItems()
+  {
+    foreach($this->getAllFilled() as $group)
+    {
+      foreach($group->getItems() as $item)
+      {
+        yield $item;
+      }
+    }
+  }
+
+  /**
    * @return Group[]
    */
   public function getAll()
@@ -63,6 +77,18 @@ class GroupList
 
   public function isNotEmpty()
   {
-    return !empty($this);
+    return !empty($this->getAllFilled());
+  }
+
+  /**
+   * Пример:
+   * $groupList->sortByCallback(SortingHelper::sortByPosition());
+   * $groupList->sortByCallback(SortingHelper::sortBy(['property1', 'property2']));
+   * $groupList->sortByCallback(function($a, $b){ ... });
+   * @param callable $callback
+   */
+  public function sortByCallback(callable $callback)
+  {
+    uasort($this->list, $callback);
   }
 }

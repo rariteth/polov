@@ -26,13 +26,18 @@
 */
 
 namespace argilla\core\group;
+use argilla\core\property\IProperty;
+use argilla\core\property\PropertyTrait;
+
 /**
  * Class Group - Компонент для групировки элементов
  *
  * @package argilla\core\group
  */
-class Group
+class Group implements IProperty
 {
+  use PropertyTrait;
+
   private $id;
 
   private $name;

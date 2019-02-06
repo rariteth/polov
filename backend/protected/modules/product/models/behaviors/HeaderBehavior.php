@@ -54,10 +54,13 @@ class HeaderBehavior extends SActiveRecordBehavior
 
   public function afterSave($event)
   {
-    if( $this->seoHeader )
+    if( $this->owner->isNewRecord )
+      return;
+
+    if( !is_null($this->seoHeader) )
       $this->saveSeoHeader($this->seoHeader);
 
-    if( $this->seoTemplate )
+    if( !is_null($this->seoTemplate) )
       $this->saveSeoTemplate($this->seoTemplate);
   }
 

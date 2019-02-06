@@ -49,7 +49,16 @@ abstract class FileUploader
     {
       $thumbs = Arr::get(Yii::app()->controller->module->getThumbsSettings(), Yii::app()->getMappedControllerId(), array());
       $lastKey = key(array_reverse($thumbs));
-      $path = Yii::app()->controller->module->getUploadUrl().($lastKey ? $lastKey.'_' : '').$fileName;
+
+      $thumbsUrl = Yii::app()->controller->module->getUploadPath().$lastKey.'_'.$fileName;
+      if( file_exists($thumbsUrl) )
+      {
+        $path = Yii::app()->controller->module->getUploadUrl().$lastKey.'_'.$fileName;
+      }
+      else
+      {
+        $path = Yii::app()->controller->module->getUploadUrl().$fileName;
+      }
     }
     else
     {

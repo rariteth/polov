@@ -40,9 +40,9 @@ class UploadAction extends CAction
    */
   public $model;
 
-  public $previewWidth = 20;
+  public $previewWidth = 40;
 
-  public $previewHeight = 20;
+  public $previewHeight = 40;
 
   public $dirMode = 0777;
 
@@ -70,11 +70,11 @@ class UploadAction extends CAction
     {
       case 'delete':
         $this->deleteFile($fileId);
-      break;
+        break;
 
       case 'crop':
         $this->cropFile($fileId);
-      break;
+        break;
 
       default:
         $this->uploadFile();
@@ -184,7 +184,7 @@ class UploadAction extends CAction
 
       if( $model->validate() )
       {
-        $model->name = UploadHelper::createUniqueFileNameIncrement($this->path, $model->name);
+        $model->name = UploadHelper::createUniqueFileNameRandom($this->path, $model->name);
         $this->saveFile($model);
 
         $file = CMap::mergeArray($file, array(
@@ -196,11 +196,11 @@ class UploadAction extends CAction
 
         $fileId = $this->addFileToModel($file);
         $file['deleteUrl'] = Yii::app()->controller->createUrl('upload', array(
-          'id' => $this->model->id,
-          'model' => get_class($this->model),
-          'fileId' => $fileId,
-          'attr' => $this->model->asa('uploadBehavior')->attribute,
-          'method' => 'delete'
+            'id' => $this->model->id,
+            'model' => get_class($this->model),
+            'fileId' => $fileId,
+            'attr' => $this->model->asa('uploadBehavior')->attribute,
+            'method' => 'delete'
           )
         );
 
@@ -297,7 +297,12 @@ class UploadAction extends CAction
 
   private function createThumbs(UploadForm $model)
   {
-    if( $this->model->isResizeable($model->file->getExtensionName()) )
+
+    if( strtolower($model->file->getExtensionName()) == 'svg' )
+    {
+      $previewPath = $this->publicPath.$model->name;
+    }
+    else if( $this->model->isResizeable($model->file->getExtensionName()) )
     {
       foreach($this->getThumbsSettings() as $pref => $options)
       {
@@ -335,9 +340,16 @@ class UploadAction extends CAction
       $previewPath = dirname(__FILE__).'/../assets/img/'.$this->model->getThumb($model->name);
     }
 
-    $thumb = Yii::app()->phpThumb->create($previewPath);
-    $thumb->resize($this->previewWidth, $this->previewHeight);
-    $preview = 'data:image/png;base64,'.base64_encode($thumb->getImageAsString());
+    if( $this->model->isResizeable($model->file->getExtensionName()) )
+    {
+      $thumb = Yii::app()->phpThumb->create($previewPath);
+      $thumb->resize($this->previewWidth, $this->previewHeight);
+      $preview = 'data:image/png;base64,'.base64_encode($thumb->getImageAsString());
+    }
+    else
+    {
+      $preview = $previewPath;
+    }
 
     return $preview;
   }

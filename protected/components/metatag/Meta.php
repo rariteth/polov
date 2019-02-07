@@ -57,7 +57,7 @@ class Meta extends CApplicationComponent
   /**
    * @var array
    */
-  private $renderedClips = array();
+  private $renderedVariabels = array();
 
   private $header;
 
@@ -83,6 +83,9 @@ class Meta extends CApplicationComponent
     if( $controller = Yii::app()->controller )
     {
       $this->setController($controller);
+      $controller->attachEventHandler('onBeforeRender', function () {
+        $this->replaces['{url}'] = Yii::app()->controller->getCurrentAbsoluteUrl();
+      });
     }
 
     if( YII_DEBUG )
@@ -120,11 +123,13 @@ class Meta extends CApplicationComponent
   }
 
   /**
+   * @param bool $stripTags
+   *
    * @return string
    */
-  public function getCustom()
+  public function getCustom($stripTags = false)
   {
-    return $this->clear($this->custom);
+    return $this->clear($this->custom, false, $stripTags);
   }
 
   /**
@@ -141,7 +146,7 @@ class Meta extends CApplicationComponent
 
     $header = $this->clear($this->header);
 
-    $this->registerClip('h1', $header);
+    $this->registerVar('h1', $header);
 
     return $header;
   }
@@ -211,10 +216,10 @@ class Meta extends CApplicationComponent
     $this->processModels($models);
   }
 
-  public function registerClip($id, $value)
+  public function registerVar($name, $value, $description = null)
   {
-    $this->replaces['{'.$id.'}'] = $value;
-    $this->renderedClips[$id] = $id;
+    $this->replaces['{'.$name.'}'] = $value;
+    $this->renderedVariabels[$name] = $name;
 
     return $value;
   }
@@ -231,7 +236,7 @@ class Meta extends CApplicationComponent
 
       $model->route = $this->route;
       $model->models = implode(',', array_keys($this->renderedModels));
-      $model->clips = implode(',', array_keys($this->renderedClips));
+      $model->clips = implode(',', array_keys($this->renderedVariabels));
       $model->save();
     }
   }
@@ -262,9 +267,10 @@ class Meta extends CApplicationComponent
    * @param string $string
    * @param bool $customHtmlEncode
    *
+   * @param bool $stripTags
    * @return string
    */
-  private function clear($string, $customHtmlEncode = false)
+  private function clear($string, $customHtmlEncode = false, $stripTags = true)
   {
     $string = $this->replaceVariables($string);
     $string = preg_replace(self::VARIABLE_PATTERN, '', $string);
@@ -272,6 +278,8 @@ class Meta extends CApplicationComponent
     if( $customHtmlEncode )
       $string = $this->customEncode($string);
     $string = preg_replace('/\s+/', ' ', $string);
+    if( $stripTags )
+      $string = strip_tags($string);
 
     return trim($string);
   }
@@ -369,11 +377,29 @@ class Meta extends CApplicationComponent
           $this->processValue($value, $replace);
         }
       }
-
-      $string = strtr($string, $this->replaces);
+      $string = strtr($string, $this->getReplaceVariables());
     }
 
     return $string;
+  }
+
+  protected function getReplaceVariables()
+  {
+    $replaceVariables = [];
+
+    foreach($this->replaces as $key => $value)
+    {
+      if( is_callable($value) )
+      {
+        $replaceVariables[$key] = call_user_func($value);
+      }
+      else
+      {
+        $replaceVariables[$key] = $value;
+      }
+    }
+
+    return $replaceVariables;
   }
 
 
@@ -386,8 +412,8 @@ class Meta extends CApplicationComponent
     if( strpos($value, ':') !== false )
     {
       list($modelName, $attribute) = explode(':', $value);
-      $model = $this->findModel($modelName);
 
+      $model = $this->findModel($modelName);
 
       if( $model && ($property = $this->getPropertyValue($model, $attribute)) )
       {
@@ -407,7 +433,6 @@ class Meta extends CApplicationComponent
 
     if( !($model = Arr::get($this->renderedModels, $modelName)))
     {
-      /* Поиск без учета namespace*/
       array_walk($this->renderedModels, function($value) use ($modelName, &$model){
         if( Utils::getBaseName(get_class($value)) == $modelName )
         {

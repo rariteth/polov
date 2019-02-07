@@ -274,6 +274,7 @@ class Utils
   public static function getDomain($level = null)
   {
     $domain = str_replace('http://', '', Yii::app()->request->getHostInfo());
+    $domain = str_replace('https://', '', $domain);
 
     $elements = explode('.', $domain);
 

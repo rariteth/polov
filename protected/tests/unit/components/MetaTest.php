@@ -107,7 +107,7 @@ class MetaTest extends CDbTestCase
 
     $meta->setRequestUri('/testCommandsWrap/');
     $meta->setMeta();
-    $meta->registerClip('color', 'white');
+    $meta->registerVar('color', 'white');
     $this->assertEquals('/white/', $meta->getTitle());
   }
 
@@ -117,7 +117,7 @@ class MetaTest extends CDbTestCase
 
     $meta->setRequestUri('/testCommandsEmptyWrap/');
     $meta->setMeta();
-    $meta->registerClip('color', 'white');
+    $meta->registerVar('color', 'white');
     $this->assertEquals('(white)', $meta->getTitle());
   }
 
@@ -127,7 +127,7 @@ class MetaTest extends CDbTestCase
     $meta->addModels(array(ProductSection::model()->findByPk(8)));
     $meta->setRequestUri('/testMultiCommands/');
     $meta->setMeta();
-    $meta->registerClip('color', 'white');
+    $meta->registerVar('color', 'white');
     $this->assertEquals('/white section Name/', $meta->getTitle());
   }
 
@@ -165,7 +165,7 @@ class MetaTest extends CDbTestCase
 
     $meta = new Meta();
     $meta->addModels(array(ProductSection::model()->findByPk(8)));
-    $meta->registerClip('templateVar', 'var');
+    $meta->registerVar('templateVar', 'var');
     $meta->setController(Yii::app()->controller);
     $meta->setMeta();
     $meta->updateRenderedModels();

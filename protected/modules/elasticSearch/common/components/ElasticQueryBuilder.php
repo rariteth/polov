@@ -23,7 +23,7 @@ class ElasticQueryBuilder
   private $termBuilder;
 
   /**
-   * ElasticSearchBuilder constructor.
+   * ElasticQueryBuilder constructor.
    *
    * @param string $index
    * @param string $type

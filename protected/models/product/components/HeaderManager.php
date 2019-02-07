@@ -168,7 +168,7 @@ class HeaderManager
           continue;
 
         $header[$item->getParent()->label] = mb_strtolower($item->getLabel());
-        Yii::app()->meta->registerClip($item->getParent()->label, mb_strtolower($item->getLabel()));
+        Yii::app()->meta->registerVar($item->getParent()->label, mb_strtolower($item->getLabel()));
       }
     }
 

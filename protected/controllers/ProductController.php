@@ -218,6 +218,8 @@ class ProductController extends FController
       'relatedDataProvider' => $productModel->getRelatedProducts(12),
     );
 
+    $this->registerSocialShare($productModel->getHeader(), $productModel->getImage(), $productModel->notice);
+
     if( Yii::app()->request->isAjaxRequest )
     {
       $this->renderPartial('_product_line', array('data' => $productModel));

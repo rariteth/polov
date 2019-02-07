@@ -22,7 +22,7 @@
  */
 class BMetaRoute extends BActiveRecord
 {
-  public $globalVars = '{project}';
+  public $globalVars = '{project}{url}';
 
   public function tableName()
   {

@@ -85,6 +85,28 @@
         expires.setTime(expires.getTime() + (1 * 24 * 60 * 60 * 1000));
         document.cookie = key + '=' + value + (forCurrentPage ? ';path=' + window.location.pathname : ';path=/') + ';expires=' + expires.toUTCString();
       }
+
+      $(window).on('gridViewUpdated initScrollbar', function() {
+        initScrollbar();
+      }).trigger('initScrollbar');
+
+      function initScrollbar() {
+        var $table = $('#table-responsive');
+        if ($table.length) {
+          new PerfectScrollbar('#table-responsive');
+
+          $(window).scroll(function() {
+            var $window = $(window);
+            var windowHeight = $window.height();
+            var scrollTop = $window.scrollTop();
+            var scrollBottom = scrollTop + windowHeight;
+            var tableBottom = $table.offset().top + $table.height();
+            var delta = scrollBottom - tableBottom;
+
+            $table.find('.ps__rail-x').css('marginBottom', delta > 0 ? delta : '0');
+          });
+        }
+      }
     });
   </script>
 </body>

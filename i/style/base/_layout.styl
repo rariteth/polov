@@ -161,6 +161,12 @@ for $i in (0..20) {
   }
 }
 
+@media $not-small-handheld {
+  .only-small-handheld { // mobile + portrait-tablet
+    display: none !important;
+  }
+}
+
 @media $desktop {
   .not-desktop { // mobile + tablet
     display: none !important;
@@ -175,6 +181,12 @@ for $i in (0..20) {
 
 @media $small-mobile {
   .not-small-mobile { // desktop + tablet
+    display: none !important;
+  }
+}
+
+@media $small-handheld {
+  .not-small-handheld { // desktop + landscape tablet
     display: none !important;
   }
 }

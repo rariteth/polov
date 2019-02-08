@@ -21,7 +21,7 @@ class BGridView extends TbGridView
                             <div class='col-sm-5'>{summary}</div>
                             <div class='col-sm-7'>{buttons}</div>
                           </div>
-                          <div class='row'><div class='col-sm-12'><div class='table-responsive'>{items}</div></div></div>
+                          <div class='row'><div class='col-sm-12'><div class='table-responsive' id='table-responsive'>{items}</div></div></div>
                           <div class='row'>
                             <div class='col-sm-1'>{pagesize}</div>
                             <div class='col-sm-11'>{pager}</div>
@@ -154,6 +154,7 @@ class BGridView extends TbGridView
     Yii::app()->clientScript->registerScript('notifyGridObservers', "function notifyGridObservers(id, data) {
       if( jQuery.fn.yiiGridView.observers )
         jQuery.fn.yiiGridView.notifyObservers(id, data);
+      $(window).trigger('gridViewUpdated');
     }");
 
     $this->addObservers();
@@ -190,7 +191,7 @@ class BGridView extends TbGridView
     $afterAjaxUpdate = "function(id) {
       jQuery('.tooltip').remove();
       jQuery('.flash').animate({opacity: 0.5}, 5000).fadeOut('fast');
-      
+
       jQuery(\"[data-widget='collapse']\").closest('.box').boxWidget();
       if( window.initFiltersStateSaving ) initFiltersStateSaving();
     }";

@@ -9,7 +9,7 @@
     font-family: Arial;
     font-size: 12px; }
   #templates-navigation {
-    width: 180px;
+    width: 250px;
     padding: 10px;
     position: fixed;
     left: 0;
@@ -18,8 +18,15 @@
     background: #000;
     background: rgba(0, 0, 0, 0.5);
     z-index: 999999; }
+  #templates-navigation {
+    opacity: 0;
+  }
+  #templates-navigation:hover,
+  #templates-navigation:focus {
+    opacity: 1;
+  }
   #templates-navigation.collapsed {
-    left: -190px; }
+    left: -260px; }
   .templates-navigation-toggle {
     display: none;
     cursor: pointer;

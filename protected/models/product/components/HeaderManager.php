@@ -33,12 +33,18 @@ class HeaderManager
    */
   private $daoParameter;
 
+  /**
+   * @var DaoFacet
+   */
+  private $daoFacet;
+
   private $conformityTable;
 
   public function __construct()
   {
     $this->daoSeo = new DaoSeo();
     $this->daoParameter = new DaoParameter();
+    $this->daoFacet = new DaoFacet();
   }
 
   public function setModels($models)
@@ -122,11 +128,11 @@ class HeaderManager
       ];
     }
 
-    if( $this->filter instanceof Filter )
+    if( $this->filter instanceof \argilla\filter\components\Filter )
     {
       foreach($this->filter->getSelectedItems() as $item)
       {
-        if( $item instanceof FilterElementItemSelected )
+        if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected )
           continue;
 
         $keys[] = [
@@ -146,11 +152,17 @@ class HeaderManager
     foreach($keyList as $key)
       $criteria->addColumnCondition($key, 'AND', 'OR');
 
-    $replaceData = [];
+    $preparedData = [];
     foreach($this->daoSeo->getHeadersByCriteria($criteria) as $item)
     {
       $index = Arr::get($this->getConformityTable(), $item['parameter'], $item['parameter']);
-      $replaceData[$index] = $item['header'];
+      $preparedData[$index][] = $item['header'];
+    }
+
+    $replaceData = [];
+    foreach($preparedData as  $index => $datum)
+    {
+      $replaceData[$index] = implode(', ', $datum);
     }
 
     return $replaceData;
@@ -164,7 +176,7 @@ class HeaderManager
     {
       foreach($this->filter->getSelectedItems() as $item)
       {
-        if( $item instanceof FilterElementItemSelected )
+        if( $item instanceof \argilla\filter\components\elements\items\FilterElementItemSelected )
           continue;
 
         $header[$item->getParent()->label] = mb_strtolower($item->getLabel());
@@ -192,6 +204,14 @@ class HeaderManager
       }
     }
 
+    if( empty($template) )
+    {
+      if( $model = Arr::findClass($this->models, 'ProductPartition') )
+      {
+        $template = $this->getTemplateByModel($model);
+      }
+    }
+
     return empty($template) ? $this->template : $template;
   }
 
@@ -211,7 +231,8 @@ class HeaderManager
     {
       $this->conformityTable = [];
 
-      $parameterList = $this->daoParameter->getParametersNameByAttributes(['selection' => 1]);
+      $parameterNameIdList = array_keys($this->daoFacet->getParametersByAttributes(['field_type' => 'parameter'], false, 'parameter'));
+      $parameterList = $this->daoParameter->getParametersNameByAttributes(['id' => $parameterNameIdList]);
       $groupIdList = array_keys(Arr::indexBy($parameterList, 'parent'));
       $groupList = $this->daoParameter->getParameterGroupsByAttributes(['id' => $groupIdList], false, 'id');
 

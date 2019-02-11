@@ -229,7 +229,9 @@ class BContactController extends BController
       // Если в качестве ключа используется PK, то обновляем запись
       if( is_numeric($id) )
       {
-        $contactField = BContactField::model()->findByPk($id);
+        if( !($contactField = BContactField::model()->findByPk($id)) )
+          continue;
+
         $contactField->value = $field['value'];
         $contactField->description = $field['description'];
         $contactField->save();

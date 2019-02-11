@@ -24,10 +24,10 @@
           <?php if( !empty($group->contactFields) ):?>
             <?php foreach( $group->contactFields as $field ):?>
               <li style="margin-bottom:5px" data-fid="<?=$field->id?>" data-position="<?=$field->position?>">
-            <i class="icon-move fa fa-arrows"></i>
-            <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
-            <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
-            <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="btn btn-alone delete btn-flat btn-primary fa fa-remove"></a>
+                <i class="icon-move fa fa-arrows"></i>
+                <?php echo CHtml::textField('BContactField[' . $field->id . '][value]', $field->value, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
+                <?php echo CHtml::textField('BContactField[' . $field->id . '][description]', $field->description, array('class' => 'form-control', 'style' => 'width: 250px;'))?>
+                <a href="#" rel="tooltip" data-fid="<?=$field->id?>" title="Удалить поле" class="js-delete-field btn btn-alone delete btn-flat btn-primary fa fa-remove"></a>
               </li>
             <?php endforeach;?>
           <?php endif;?>
@@ -57,7 +57,7 @@
                 <strong>[<?php echo $textblock->sysname?>]</strong>
               </div>
               <?php echo CHtml::textArea(get_class($textblock) . '[' . $textblock->id . '][content]', $textblock->content, array('style' => 'max-width: 250px;vertival-align: top; margin-left: 4px;')); ?>
-              <a href="#" rel="tooltip" data-textblock-id="<?=$textblock->id?>" title="Удалить поле" class="btn btn-alone delete" style="vertical-align: top;"></a>
+              <a href="#" rel="tooltip" data-textblock-id="<?=$textblock->id?>" title="Удалить поле" class="js-delete-field  btn btn-alone delete btn-flat btn-primary fa fa-remove" style="vertical-align: top;"></a>
             </div>
           </li>
         <?php endforeach;?>
@@ -243,7 +243,7 @@
 
     // -------------------------------------------------------------------------------------------
     // Удаление полей
-    $('.btn.delete').on('click', function(e){
+    $('.btn.js-delete-field').on('click', function(e){
       e.preventDefault();
 
       var id = $(this).attr('data-fid');

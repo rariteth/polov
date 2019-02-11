@@ -20,4 +20,21 @@ class FilterElementItemUrlColor extends FilterElementItemUrlParameter
   {
     return $this->notice;
   }
+
+  /**
+   * Получает аттрибут background-image или background-color
+   * @return string
+   */
+  public function getColorAttribute()
+  {
+    $relativeImagePath = '/'.ltrim($this->notice, '/');
+    if( !empty($this->notice) && !strpos($this->notice, '#') && file_exists(\GlobalConfig::instance()->rootPath.$relativeImagePath) )
+    {
+      return 'background-image: url(\''.$relativeImagePath.'\')';
+    }
+    else
+    {
+      return 'background-color: '.$this->notice;
+    }
+  }
 }

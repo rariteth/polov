@@ -193,7 +193,19 @@ class RelatedItemsWidget extends CWidget
           case 'color':
             echo '<span>';
             $this->renderColorPickerScript();
-            echo CHtml::colorField('color', $options['value'], array('class' => 'input-color', ''));
+            $colorHtmlOptions = ['class' => 'input-color'];
+            $relativeImagePath = '/'.ltrim($options['value'], '/');
+
+            // Возможность прописыть ссылку на изображение (прмер: f/upload/color.jpg)
+            if( !empty($options['value']) && !strpos($options['value'], '#') && file_exists(GlobalConfig::instance()->rootPath.$relativeImagePath) )
+            {
+              $colorHtmlOptions['style'] = 'max-width: 44px';
+              echo CHtml::image(Yii::app()->request->hostInfo.$relativeImagePath, '', $colorHtmlOptions);
+            }
+            else
+            {
+              echo CHtml::colorField('color', $options['value'], $colorHtmlOptions);
+            }
             $tag = 'input';
             $options['style'] = 'width: 70px';
             echo CHtml::tag($tag, $options);

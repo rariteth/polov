@@ -116,7 +116,7 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
       $this->getMaxValue(),
       $this->getSelectedMin(),
       $this->getSelectedMax(),
-      $this->getStep(),
+      intval($this->getStep()),
     );
   }
 

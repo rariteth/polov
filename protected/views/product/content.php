@@ -44,7 +44,7 @@
             'template' => $this->renderPartial('_list_template', $_data_, true),
             'sorterTemplate' => '_sorting',
             'itemView' => $this->getViewTemplate(),
-            'ajaxUpdate' => true,
+            'ajaxUpdate' => 'filter-aside',
             'enableHistory' => true,
             'ajaxType' => 'POST',
             'pager' => [

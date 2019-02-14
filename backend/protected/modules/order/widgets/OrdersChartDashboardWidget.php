@@ -5,38 +5,154 @@
  * @copyright Copyright &copy; 2003-2019 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace backend\order\widgets;
 
+use argilla\order\domains\Order;
 use argilla\order\repository\OrderRepository;
 use backend\dashboard\IDashboardWidget;
+use DateTime, DateInterval, Yii;
 
 class OrdersChartDashboardWidget implements IDashboardWidget
 {
-  private $chartLabels = [];
+  private $periodMonth = 6;
 
-  private $chartData = [];
+  private $dateTimeFormat = 'Y-m-d H:i:s';
 
+  /**
+   * @throws \Exception
+   */
   public function render()
   {
+    $chartData = $this->createChartData($this->getDataList());
+    $this->registerScript($chartData);
+    echo $this->createHtml();
+  }
+
+  /**
+   * @param \SplObjectStorage $list
+   *
+   * @return array
+   */
+  protected function createChartData(\SplObjectStorage $list)
+  {
+    $labels = [];
+    $values = [];
+    /**
+     * @var DateTime $date
+     * @var array $item
+     */
+    foreach($list as $date)
+    {
+      $formatter = new \CDateFormatter('ru_Ru');
+      $labels[] =  $formatter->format('LLLL', $date->getTimestamp());
+      $values[] = count($list[$date]);
+    }
+
+    $datasets = [[
+      'fillColor' => 'rgba(210, 214, 222, 1)',
+      'strokeColor' => 'rgba(210, 214, 222, 1)',
+      'pointColor' => 'rgba(210, 214, 222, 1)',
+      'pointStrokeColor' => '#c1c7d1',
+      'pointHighlightFill' => '#fff',
+      'pointHighlightStroke' => 'rgba(220,220,220,1)',
+      'data' => $values
+    ]];
+
+    return [
+      'labels' => $labels,
+      'datasets' => $datasets
+    ];
+  }
+
+  /**
+   * @throws \Exception
+   */
+  private function getDataList()
+  {
+    $list = new \SplObjectStorage();
+
+    list($begin, $end) = $this->getStatEndPeriod();
+
+    $orders = $this->getOrderByPeriod($begin, $end);
+
+    foreach($this->periodIterator($this->periodMonth) as $period)
+    {
+      $periodOrders = array_filter($orders, function (Order $order) use($period) {
+        list($begin, $end) = $period;
+        $orderCreated = $order->createdAt;
+
+        return \TimeHelper::inInterval($begin, $end, $orderCreated, \TimeHelper::CONTAINS_BOTH_BORDER);
+      });
+
+      $list->attach($period[0], $periodOrders);
+    }
+
+    return $list;
+  }
+
+  /**
+   * @return array
+   * @throws \Exception
+   */
+  protected function getStatEndPeriod()
+  {
+    $arrayPeriod = iterator_to_array($this->periodIterator($this->periodMonth));
+    $begin = reset($arrayPeriod)[0];
+    $end = end($arrayPeriod)[1];
+
+    return [$begin, $end];
+  }
+
+  /**
+   * @param DateTime $begin
+   * @param DateTime $end
+   *
+   * @return \argilla\order\domains\Order[]
+   */
+  protected function getOrderByPeriod(DateTime $begin, DateTime $end)
+  {
     $daoOrderRepository = new OrderRepository();
+
     $criteria = new \CDbCriteria();
-    $dateTime = new \DateTime();
-    $lastDate = $dateTime->format('Y-m-d 00:00:00');
-    $interval  = new \DateInterval('P6M');
-    $dateTime->sub($interval);
-    $endDate = $dateTime->format('Y-m-d 00:00:00');
-    $criteria->addBetweenCondition('date_create', $lastDate, $endDate);
+    $criteria->addBetweenCondition('date_create', $begin->format($this->dateTimeFormat), $end->format($this->dateTimeFormat));
     $orders = $daoOrderRepository->getOrderList($criteria);
 
-    $this->registerScript();
-    echo $this->createHtml();
+    return $orders;
+  }
+
+  /**
+   * @param $monthCount
+   *
+   * @return \Generator
+   * @throws \Exception
+   */
+  private function periodIterator($monthCount)
+  {
+    /** @var DateTime $begin  */
+    /** @var DateTime $end  */
+    for($i = $monthCount - 1; $i >= 0; $i--)
+    {
+      $current = new DateTime();
+      $current->sub(new DateInterval('P'.$i.'M'));
+
+      $start = new DateTime();
+      $start->setDate($current->format('Y'), $current->format('m'), 1);
+      $start->setTime(0,0,0);
+
+      $end = clone $start;
+      $end->setDate($current->format('Y'), $current->format('m'), $current->format('t'));
+      $end->setTime(23,59,59);
+
+      yield [$start, $end];
+    }
   }
 
   private function createHtml()
   {
     return '<div class="box box-order-chart">
             <div class="box-header with-border">
-              <h3 class="box-title">График заказов</h3>
+              <h3 class="box-title">График заказов за '.$this->periodMonth.' '.\Utils::plural($this->periodMonth, 'месяц,месяца,месяцев').'</h3>
 
               <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
@@ -53,34 +169,10 @@ class OrdersChartDashboardWidget implements IDashboardWidget
           </div>';
   }
 
-  private function registerScript()
+  private function registerScript($chartData)
   {
-    \Yii::app()->clientScript->registerScript(__CLASS__.'Script', "
-    var areaChartData = {
-      labels  : ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-      datasets: [
-        {
-          label               : 'Количество заказов',
-          fillColor           : 'rgba(210, 214, 222, 1)',
-          strokeColor         : 'rgba(210, 214, 222, 1)',
-          pointColor          : 'rgba(210, 214, 222, 1)',
-          pointStrokeColor    : '#c1c7d1',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(220,220,220,1)',
-          data                : [65, 59, 80, 81, 56, 55, 40]
-        },
-        {
-          label               : 'Digital Goods',
-          fillColor           : 'rgba(60,141,188,0.9)',
-          strokeColor         : 'rgba(60,141,188,0.8)',
-          pointColor          : '#3b8bba',
-          pointStrokeColor    : 'rgba(60,141,188,1)',
-          pointHighlightFill  : '#fff',
-          pointHighlightStroke: 'rgba(60,141,188,1)',
-          data                : [28, 48, 40, 19, 86, 27, 90]
-        }
-      ]
-    }
+    Yii::app()->clientScript->registerScript(__CLASS__.'Script', "
+    var areaChartData = ".json_encode($chartData)."
 
     var areaChartOptions = {
       //Boolean - If we should show the scale at all

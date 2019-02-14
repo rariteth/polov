@@ -102,25 +102,25 @@ class DBCommand extends AbstractConsoleCommand
 
   public function actionClearTable($table)
   {
-    Yii::app()->db->schema->commandBuilder->createSqlCommand("SET foreign_key_checks = 0")->execute();
-    Yii::app()->db->schema->commandBuilder->createSqlCommand(Yii::app()->db->schema->truncateTable('{{'.$table.'}}'))->execute();
-    Yii::app()->db->schema->commandBuilder->createSqlCommand("SET foreign_key_checks = 1")->execute();
+    $this->executeSql("SET foreign_key_checks = 0");
+    $this->executeSql(Yii::app()->db->schema->truncateTable('{{'.$table.'}}'));
+    $this->executeSql("SET foreign_key_checks = 1");
     $this->setAutoincrement($table, 1);
   }
 
   public function actionClearAllTable()
   {
-    Yii::app()->db->schema->commandBuilder->createSqlCommand("SET foreign_key_checks = 0")->execute();
+    $this->executeSql("SET foreign_key_checks = 0");
 
     foreach($this->tables as $table)
-      Yii::app()->db->schema->commandBuilder->createSqlCommand(Yii::app()->db->schema->truncateTable('{{'.$table.'}}'))->execute();
+      $this->executeSql(Yii::app()->db->schema->truncateTable('{{'.$table.'}}'));
 
-    Yii::app()->db->schema->commandBuilder->createSqlCommand("SET foreign_key_checks = 1")->execute();
+    $this->executeSql("SET foreign_key_checks = 1");
   }
 
   private function setAutoincrement($table, $value)
   {
-    Yii::app()->db->schema->commandBuilder->createSqlCommand("ALTER TABLE `{{".$table."}}` AUTO_INCREMENT = ".intval($value))->execute();
+    $this->executeSql("ALTER TABLE `{{".$table."}}` AUTO_INCREMENT = ".intval($value));
   }
 
 
@@ -191,6 +191,21 @@ class DBCommand extends AbstractConsoleCommand
     echo exec($command);
   }
 
+  public function actionCreateDB()
+  {
+    list($host, $port, $user, $password, $database) = $this->loadDbVariables();
+
+    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '{$database}'";
+    if( !Yii::app()->db->schema->commandBuilder->createSqlCommand($sql)->query() )
+    {
+      $this->executeSql("CREATE DATABASE IF NOT EXISTS `{$database}`");
+      $this->executeSql("GRANT ALL PRIVILEGES ON *.* TO '{$user}'@'{$host}' IDENTIFIED BY '{$password}'");
+    }
+    else
+    {
+      echo 'DB "'.$database.'" already exists'.PHP_EOL;
+    }
+  }
 
   protected function truncateAllTables()
   {
@@ -208,7 +223,7 @@ class DBCommand extends AbstractConsoleCommand
       
       SET FOREIGN_KEY_CHECKS = 1;";
 
-    Yii::app()->db->schema->commandBuilder->createSqlCommand($command)->execute();
+    $this->executeSql($command);
   }
 
   protected function loadDbVariables()
@@ -220,5 +235,10 @@ class DBCommand extends AbstractConsoleCommand
     $database = $database ?? env('DB_NAME');
 
     return [$host, $port, $user, $password, $database];
+  }
+
+  private function executeSql($sql)
+  {
+    return Yii::app()->db->schema->commandBuilder->createSqlCommand($sql)->execute();
   }
 }

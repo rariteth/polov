@@ -19,6 +19,9 @@ class BRobots extends CFormModel
     parent::__construct($scenario);
 
     $this->filePath = GlobalConfig::instance()->rootPath.'/robots.txt';
+
+    if( !file_exists($this->filePath) )
+      $this->createRobotsTxt();
   }
 
   public function saveData($data)
@@ -39,5 +42,14 @@ class BRobots extends CFormModel
       return true;
 
     return false;
+  }
+
+  protected function createRobotsTxt()
+  {
+    $defaultData =  [
+      'User-agent: *',
+      'Disallow: /'
+    ];
+    $this->saveData(implode(PHP_EOL, $defaultData));
   }
 }

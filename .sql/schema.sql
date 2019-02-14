@@ -1378,19 +1378,6 @@ CREATE TABLE `product_partition` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Temporary table structure for view `product_search_index`
---
-
-DROP TABLE IF EXISTS `product_search_index`;
-/*!50001 DROP VIEW IF EXISTS `product_search_index`*/;
-SET @saved_cs_client     = @@character_set_client;
-SET character_set_client = utf8;
-/*!50001 CREATE VIEW `product_search_index` AS SELECT 
- 1 AS `id`,
- 1 AS `name`*/;
-SET character_set_client = @saved_cs_client;
-
---
 -- Table structure for table `product_section`
 --
 
@@ -2004,24 +1991,6 @@ CREATE TABLE `wysiwyg_type` (
   PRIMARY KEY (`id`,`url`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Final view structure for view `product_search_index`
---
-
-/*!50001 DROP VIEW IF EXISTS `product_search_index`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8 */;
-/*!50001 SET character_set_results     = utf8 */;
-/*!50001 SET collation_connection      = utf8_general_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`prog`@`%` SQL SECURITY DEFINER */
-/*!50001 VIEW `product_search_index` AS select `p`.`id` AS `id`,cast(lower(concat_ws(' ',`r`.`name`,`c`.`name`,`l`.`name`,`p`.`articul`)) as char charset utf8) AS `name` from ((((`product` `p` join `product_assignment` `a` on((`p`.`id` = `a`.`product_id`))) left join `product_category` `c` on((`a`.`category_id` = `c`.`id`))) left join `product_collection` `l` on((`a`.`collection_id` = `l`.`id`))) left join `product_partition` `r` on((`a`.`partition_id` = `r`.`id`))) where ((`p`.`visible` = 1) and (`a`.`visible` = 1)) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -2032,4 +2001,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-01-17 13:43:21
+-- Dump completed on 2019-02-14 14:25:18

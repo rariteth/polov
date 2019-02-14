@@ -194,12 +194,11 @@ class DBCommand extends AbstractConsoleCommand
   public function actionCreateDB()
   {
     list($host, $port, $user, $password, $database) = $this->loadDbVariables();
+    $sqlCheckDB = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '{$database}'";
 
-    $sql = "SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = '{$database}'";
-    if( !Yii::app()->db->schema->commandBuilder->createSqlCommand($sql)->query() )
+    if( !$this->executeSqlInConsole($sqlCheckDB) )
     {
-      $this->executeSql("CREATE DATABASE IF NOT EXISTS `{$database}`");
-      $this->executeSql("GRANT ALL PRIVILEGES ON *.* TO '{$user}'@'{$host}' IDENTIFIED BY '{$password}'");
+      $this->executeSqlInConsole("CREATE DATABASE IF NOT EXISTS {$database}");
     }
     else
     {
@@ -240,5 +239,15 @@ class DBCommand extends AbstractConsoleCommand
   private function executeSql($sql)
   {
     return Yii::app()->db->schema->commandBuilder->createSqlCommand($sql)->execute();
+  }
+
+  private function executeSqlInConsole($sql)
+  {
+    list($host, $port, $user, $password, $database) = $this->loadDbVariables();
+    $command = 'mysql --host=%s --port=%s --user=%s --password=%s -e "%s"';
+    $command = sprintf($command, $host, $port, $user, $password, $sql);
+
+    $result = exec($command);
+    return $result;
   }
 }

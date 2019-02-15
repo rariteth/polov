@@ -150,6 +150,34 @@ class ElementListFilter
     return reset($elements);
   }
 
+  public function inGroup($group)
+  {
+    $this->filterChain[] = function ($elements) use ($group)  {
+
+      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($group) {
+        return in_array($group, $element->getGroups());
+      });
+
+      return $filteredElements;
+    };
+
+    return $this;
+  }
+
+  public function notInGroup($group)
+  {
+    $this->filterChain[] = function ($elements) use ($group)  {
+
+      $filteredElements =  array_filter($elements, function(FilterElement $element) use ($group) {
+        return !in_array($group, $element->getGroups());
+      });
+
+      return $filteredElements;
+    };
+
+    return $this;
+  }
+
   /**
    * Проверяем есть ли значения в фильтре или в диапазоне сладера
    * @param FilterElement $element

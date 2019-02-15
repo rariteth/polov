@@ -39,7 +39,7 @@ class FilterForm
     $this->clearFilterButtonId = 'js-clear-'.$this->parent->getFilterKey();
 
     // Отправка сабмита по умолчанию через HistoryApi
-    if( !Yii::app()->filter->isTypeUrl() )
+    //if( !Yii::app()->filter->isTypeUrl() )
       $this->submitThroughHistory();
   }
 

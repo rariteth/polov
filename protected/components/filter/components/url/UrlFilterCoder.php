@@ -90,7 +90,13 @@ class UrlFilterCoder
 
   protected function createUrlElement($key, array $value)
   {
-    return $key.$this->paramDelimiter.implode($this->valueDelimiter, $value);
+    $encodedValues = [];
+    foreach($value as $item)
+    {
+      $encodedValues[] = urlencode($item);
+    }
+
+    return $key.$this->paramDelimiter.implode($this->valueDelimiter, $encodedValues);
   }
 
   protected function parseUrlElement($param, $params, &$filterParams, &$uri)
@@ -122,6 +128,7 @@ class UrlFilterCoder
     $valueList = [];
     foreach(preg_split('/'.$this->valueDelimiter.'/', $value) as $item)
     {
+      $item = urldecode($item);
       $valueList[$item] = $item;
     }
 

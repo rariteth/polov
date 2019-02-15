@@ -35,7 +35,7 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
     $alias = [];
     foreach($value as $item)
     {
-      $alias[] = $this->getAliasByVariant($parameter, $item);
+      $alias[] = urlencode($this->getAliasByVariant($parameter, $item));
     }
 
     return $this->getAliasByParameter($parameter).$this->paramDelimiter.implode($this->valueDelimiter, $alias);
@@ -85,6 +85,7 @@ class UrlFilterCoderWithAlias extends UrlFilterCoder
 
     foreach($aliasList as $alias)
     {
+      $alias = urldecode($alias);
       $variant = FilterFacet::getInstance()->getVariantByAlias($parameter, $alias);
       $variantList[$variant] = $variant;
     }

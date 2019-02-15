@@ -62,7 +62,7 @@ class ItemUrlUi implements ItemUiInterface
     echo CHtml::link($content, $this->getUrlRemoveItem(), $htmlOptions);
   }
 
-  protected function renderUrl($template, $url, $hintTemplate, $labelOptions)
+  protected function renderUrl($template, $url, $hintTemplate, $htmlOptions)
   {
     $text = ViewHelper::replace($template, [
       'labelTitle' => $this->item->getLabel(),
@@ -70,7 +70,9 @@ class ItemUrlUi implements ItemUiInterface
       'amount' => $this->item->getAmount()
     ], true);
 
-    echo CHtml::link($text, $url, $labelOptions);
+    $htmlOptions = \Arr::mergeElement($htmlOptions, ['class' => 'js-filer-url']);
+
+    echo CHtml::link($text, $url, $htmlOptions);
   }
 
   protected function renderHint($hitTemplate = '')

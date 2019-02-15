@@ -90,6 +90,8 @@ abstract class FilterElement extends CComponent
 
   protected $multiSelect = true;
 
+  protected $groups = [];
+
   private $ui;
 
   public function init(Filter $parent)
@@ -322,6 +324,20 @@ abstract class FilterElement extends CComponent
 
     return $this->ui;
   }
+
+  public function addToGroup($group)
+  {
+    $this->groups[$group] = $group;
+  }
+
+  /**
+   * @return array
+   */
+  public function getGroups()
+  {
+    return $this->groups;
+  }
+
   /**
    * @param FilterState $state
    */

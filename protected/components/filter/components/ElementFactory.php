@@ -240,6 +240,13 @@ class ElementFactory
     {
       $element->setSortingType($elementData['sorting_type']);
     }
+
+    if( !empty($elementData['groups_json']) )
+    {
+      $groups = json_decode($elementData['groups_json'], true);
+      foreach($groups as $group)
+        $element->addToGroup($group);
+    }
   }
 
   protected function getExtendedData(&$elementList)
@@ -254,18 +261,11 @@ class ElementFactory
       else if( $element['field_type'] == 'assignment' )
         $assignments[] = $element['parameter'];
       else if( $element['field_type'] == 'product' )
-        $productFields[] = $element['parameter'];
+        $productFields[$index] = $element['parameter'];
     }
 
     $productData = [];
-    foreach($productFields as $productField)
-    {
-      $table = '{{product_'.strtr($productField, ['_id' => '']).'}}';
-
-      $daoCommon = new DaoCommon($table);
-      if( $daoCommon->isTableExists() )
-        $productData[$productField] = $daoCommon->getAll();
-    }
+    $this->setProductItems($productData, $productFields, $elementList);
 
     $daoParameter = new DaoParameter();
     $parametersData = $daoParameter->getParametersNameByAttributes(['id' => $parameters], false, 'id');
@@ -314,6 +314,47 @@ class ElementFactory
       if( $element['use_custom_items'] && !empty($element['filter_data']) )
       {
         $elementList[$index]['items'] = json_decode($element['filter_data'], true);
+      }
+    }
+  }
+
+  protected function setProductItems(&$productData, $productFields, $elementList)
+  {
+    $needTextItemLabels = [];
+    foreach($productFields as $index => $productField)
+    {
+      $table = '{{product_'.strtr($productField, ['_id' => '']).'}}';
+      $daoCommon = new DaoCommon($table);
+
+      if( $daoCommon->isTableExists() )
+        $productData[$productField] = $daoCommon->getAll();
+      else
+      {
+        if( in_array($elementList[$index]['filter_type'], ['slider', 'range', '']) )
+          continue;
+
+        $column = Yii::app()->db->schema->getTable('product')->getColumn($productField);
+        if( $column->type == 'string')
+          $needTextItemLabels[] = $productField;
+      }
+    }
+
+
+    $criteria = new \CDbCriteria();
+    $criteria->select = $needTextItemLabels;
+    $criteria->distinct = true;
+
+    $daoProduct = new \DaoProduct();
+    $allLabels = $daoProduct->getProductsByCriteria($criteria);
+
+    foreach($allLabels as $item)
+    {
+      foreach($needTextItemLabels as $label)
+      {
+        $productData[$label][$item[$label]] = [
+          'id' => $item[$label],
+          'name' => $item[$label],
+        ];
       }
     }
   }

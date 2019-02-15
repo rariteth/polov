@@ -19,14 +19,22 @@ class BParentSelector extends BDataColumn
 {
   public $name = 'parentId';
 
-  public $value = '$data->parent ? $data->parent->name : null';
-
   public $filter = [];
 
   public function init()
   {
     parent::init();
 
-    $this->filter = $this->grid->dataProvider->model->getParentListData();
+    if( $this->grid->dataProvider->model->asa('tree') )
+    {
+      $this->filter = $this->grid->dataProvider->model->getParentListData();
+      $this->value = '$data->parent ? $data->parent->name : null';
+    }
+    else
+    {
+      $this->filter = false;
+      $this->value = '';
+      $this->hideColumn = true;
+    }
   }
 }

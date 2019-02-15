@@ -182,6 +182,9 @@ class BActiveForm extends TbActiveForm
    */
   public function structureListRow(BProductStructure $model, $htmlOptions = array())
   {
+    if( !$model->asa('tree') )
+      return '';    
+    
     return $this->dropDownListDefaultRow($model, 'parentId', $model->getParentListData(), $htmlOptions);
   }
 

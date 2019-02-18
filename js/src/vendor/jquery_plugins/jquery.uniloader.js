@@ -5,8 +5,8 @@
  * @requires jQuery v1.4.3 or newer
  *
  * @author Grigory Zarubin (http://craigy.ru/)
- * @version 1.1.0
- * @date 01.09.2016
+ * @version 1.1.13
+ * @date 30.03.2018
  *
  * Dual licensed under the MIT or GPL licenses:
  * http://www.opensource.org/licenses/mit-license.php
@@ -17,6 +17,8 @@
   var uniloader = {
     APNGSupported: false,
     actualResizer: 'resize',
+    scrollbarWidth: 0,
+
 
     init: function () {
       // Supports 'throttledresize' event
@@ -26,6 +28,7 @@
 
       this._checkAPNGSupport();
     },
+
 
     // Check browser supported APNG or not
     _checkAPNGSupport: function () {
@@ -44,48 +47,62 @@
     // Calculate dimensions of the browser window
     _getWindowDimensions: function () {
       return {
-        width: $(window)[0].innerWidth || $(window).width(),
+        width: ($(window)[0].innerWidth || $(window).width()) - this.scrollbarWidth,
         height: $(window)[0].innerHeight || $(window).height()
       };
     },
 
-    // Calculate the scrollbar width (0 - no scrollbar)
+    // Calculate the scrollbar width (0 - no scrollbar, by default)
     _getScrollbarWidth: function () {
-      var wd = this._getWindowDimensions();
-      if ($(document).height() - wd.height <= 0) {
-        return 0;
+      var ww = $(window).width();
+
+      $('html').addClass('uniloader-overlay-html');
+
+      var mainScrollbarWidth = $(window).width() - ww;
+
+      if (mainScrollbarWidth > 0) {
+        var $scrollDiv = $('<div style="width:50px;height:50px;overflow:scroll"></div>').appendTo('body'),
+            innerScrollbarWidth = $scrollDiv[0].offsetWidth - $scrollDiv[0].clientWidth;
+
+        $scrollDiv.remove();
+
+        this.scrollbarWidth = Math.max(mainScrollbarWidth, innerScrollbarWidth);
       }
 
-      var parent = $('<div style="width:50px;height:50px;overflow:auto"><div/></div>').appendTo('body'),
-          child = parent.children();
-      var scrollbarWidth = child.innerWidth() - child.height(99).innerWidth();
-      parent.remove();
-
-      return scrollbarWidth;
+      $('html').removeClass('uniloader-overlay-html');
     },
 
     // Centering node in the browser window
     _centerNode: function (node, scrollable) {
       var wd = this._getWindowDimensions(),
-          w = node.outerWidth(),
-          h = node.outerHeight(),
-          x = (scrollable ? $(window).scrollLeft() : 0) + Math.ceil(wd.width / 2),
-          y = (scrollable ? $(window).scrollTop() : 0) + Math.ceil(wd.height / 2);
+          w = node.outerWidth(true),
+          h = node.outerHeight(true),
+          x = (scrollable ? $(window).scrollLeft() : 0) + wd.width / 2,
+          y = (scrollable ? $(window).scrollTop() : 0) + wd.height / 2;
 
       return {
-        'left' : (x - w / 2) < 0 ? 0 : (x - w / 2) + 'px',
-        'top'  : (y - h / 2) < 0 ? 0 : (y - h / 2) + 'px'
+        'left' : (x - w / 2) < 1 ? 0 : (x - w / 2) + 'px',
+        'top'  : (y - h / 2) < 1 ? 0 : (y - h / 2) + 'px'
       };
     },
 
+
     defaults: {
       hideSelector: '.modal-close',
-      effectSpeed:  200,
+      effectSpeed: 200,
+      fixedElements: false,
+      replaceWindowScrollbar: true,
       onStart: $.noop,
-      onShow:  $.noop,
-      onHide:  $.noop
+      onShow: $.noop,
+      onHide: $.noop
     }
   };
+
+  var currentMousePos = { x: -1, y: -1 };
+  $(document).mousemove(function(event) {
+    currentMousePos.x = event.pageX;
+    currentMousePos.y = event.pageY;
+  });
 
   // Mouse loader
   $.mouseLoader = function (state, options) {
@@ -99,15 +116,15 @@
         $node = $('<div id="uniloader-mouse" />').data({
           'uniloader-mousemove': function (e) {
             $node.css({
-              'top'  : e.pageY - ($node.outerHeight() / 2),
-              'left' : e.pageX - ($node.outerWidth() / 2)
+              'top'  : e.pageY - ($node.outerHeight(true) / 2),
+              'left' : e.pageX - ($node.outerWidth(true) / 2)
             });
           },
           'uniloader-onHide': opts.onHide
         });
         $(document.body).append($node);
         if (uniloader.APNGSupported) {
-          $node.css('backgroundImage', $node.css('backgroundImage').replace(/ajax\.gif/gi, 'ajax.png'));
+          $node.addClass('uniloader-apng-supported');
         }
       }
 
@@ -118,11 +135,12 @@
 
       opts.onStart();
 
-      var coords = uniloader._centerNode($node, true);
-      $node.css({
-        'top'  : coords.top,
-        'left' : coords.left
-      }).show(opts.effectSpeed, function () {
+      $node
+      .css({
+        'top'  : currentMousePos.y - ($node.outerHeight(true) / 2),
+        'left' : currentMousePos.x - ($node.outerWidth(true) / 2)
+      })
+      .show(opts.effectSpeed, function () {
         opts.onShow();
       });
 
@@ -130,7 +148,10 @@
     } else {
       // Hide mouse loader
       $node.hide(opts.effectSpeed, function () {
-        $node.data('uniloader-onHide')();
+        try {
+          $node.data('uniloader-onHide')();
+        } catch (e) {
+        }
       });
 
       $(document.body).off('mousemove.uniloader scroll.uniloader', $node.data('uniloader-mousemove'));
@@ -177,7 +198,7 @@
         });
       }
 
-      opts.onStart();
+      opts.onStart($node);
 
       if (isModal) {
         $overlay.on('click.uniloader', function (e) {
@@ -192,11 +213,13 @@
           }
         });
 
-        $node.find(opts.hideSelector).on('click.uniloader', function (e) {
+        $node.find(opts.hideSelector).off('click.uniloader').on('click.uniloader', function (e) {
+          e.stopPropagation();
           e.preventDefault();
           $.overlayLoader();
         });
       }
+
       $(window).on(uniloader.actualResizer + '.uniloader gestureend.uniloader', function () {
         var coords = uniloader._centerNode($node);
         $node.css({
@@ -205,16 +228,26 @@
         });
       });
 
-      var scrollbarWidth = uniloader._getScrollbarWidth();
-      $('html').addClass('uniloader-overlay-html').css('margin-right', scrollbarWidth);
-      $(opts.fixedElements).css('padding-right', scrollbarWidth);
+      uniloader._getScrollbarWidth();
+
+      if (opts.replaceWindowScrollbar) {
+        $('html').css('margin-right', uniloader.scrollbarWidth).addClass('uniloader-overlay-html');
+        $overlay.addClass('append-scrollbars').data('uniloader-replaceWindowScrollbar', true);
+
+        // We need to treat fixed elements from seizures
+        if (opts.fixedElements) {
+          $(opts.fixedElements).each(function () {
+            $(this).css('padding-right', uniloader.scrollbarWidth);
+          });
+          $overlay.data('uniloader-fixedElements', opts.fixedElements);
+        }
+      }
 
       $overlay.data({
         'uniloader-ismodal': isModal,
         'uniloader-node': $node,
         'uniloader-node-parent': $node.parent().length ? $node.parent() : $(document.body),
-        'uniloader-onHide': opts.onHide,
-        'uniloader-fixedElements': opts.fixedElements
+        'uniloader-onHide': opts.onHide
       }).append($node).fadeTo(opts.effectSpeed, 1, function () {
         var coords = uniloader._centerNode($node);
         $node.css({
@@ -222,7 +255,7 @@
           'left' : coords.left
         }).show(opts.effectSpeed, function () {
           $(document.body).trigger('overlayLoaderShow', [$node]);
-          opts.onShow();
+          opts.onShow($node);
         });
       });
     } else {
@@ -239,9 +272,20 @@
       $node.hide(opts.effectSpeed);
       $overlay.fadeOut(opts.effectSpeed, function () {
         $($overlay.data('uniloader-node-parent')).append($node);
-        $('html').removeClass('uniloader-overlay-html').css('margin-right', '');
-        $($overlay.data('uniloader-fixedElements')).css('padding-right', '');
-        $overlay.data('uniloader-onHide')();
+        if ($overlay.data('uniloader-replaceWindowScrollbar')) {
+          $('html').removeClass('uniloader-overlay-html').css('margin-right', '');
+          $overlay.removeClass('append-scrollbars');
+        }
+        var fixedElements = $overlay.data('uniloader-fixedElements');
+        if (fixedElements) {
+          $(fixedElements).each(function () {
+            $(this).css('padding-right', '');
+          });
+        }
+        try {
+          $overlay.data('uniloader-onHide')($node);
+        } catch (e) {
+        }
       });
     }
   };

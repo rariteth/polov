@@ -170,6 +170,12 @@
           plugin._removeElement(removeId)
         });
       }
+
+      $('body').on('click', '.js-filter-url', function(e) {
+        e.preventDefault();
+
+        plugin.ajaxSubmit(plugin.element.serialize());
+      });
     },
 
     _removeElement: function (removeId) {

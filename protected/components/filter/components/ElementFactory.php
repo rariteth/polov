@@ -339,6 +339,8 @@ class ElementFactory
       }
     }
 
+    if( empty($needTextItemLabels) )
+      return;
 
     $criteria = new \CDbCriteria();
     $criteria->select = $needTextItemLabels;

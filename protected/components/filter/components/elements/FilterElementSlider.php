@@ -41,7 +41,7 @@ class FilterElementSlider extends FilterElementRange implements JsonSerializable
   {
     $value = !empty($this->selected) ? Arr::reset($this->selected) : null;
 
-    echo CHtml::hiddenField($this->name, $value, [
+    return CHtml::hiddenField($this->name, $value, [
         'id' => CHtml::getIdByName($this->getName()),
         'data-value' => $value
       ]

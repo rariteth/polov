@@ -26,9 +26,9 @@
         <div class="item">
           <?php
           if( $item->isSelected() )
-            $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox is-checked']);
+            echo $item->renderSelectedItem('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox is-checked']);
           else
-            $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox']);
+            echo $item->render('{beginLabel}{labelTitle} {input}{endLabel}', ['class' => 'radio js-checkbox']);
           ?>
           <div class="item--amount">(<?php echo $item->amount; ?>)</div>
         </div>

@@ -20,7 +20,7 @@ class FilterElementUrlSlider extends FilterElementSlider
   {
     $value = !empty($this->selected) ? Arr::reset($this->selected) : null;
 
-    echo CHtml::hiddenField($this->name, $value, [
+    return CHtml::hiddenField($this->name, $value, [
         'id' => CHtml::getIdByName($this->getName()),
         'data-value' => $value,
         'data-template-url' => \Yii::app()->filter->request->createUrlTemplate($this->getParent(), $this->id),

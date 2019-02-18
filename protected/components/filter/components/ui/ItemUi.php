@@ -38,28 +38,28 @@ class ItemUi implements ItemUiInterface
       'amount' => $this->item->getAmount()
     ], true);
 
-    echo $html;
+    return $html;
   }
 
   public function renderSelectedItem($template = '{input}&nbsp;{label}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $this->renderItem($template, $inputOptions, $labelOptions,$hintTemplate );
+    return $this->renderItem($template, $inputOptions, $labelOptions,$hintTemplate );
   }
 
   public function renderRemoveButton($content, $htmlOptions = array())
   {
     if( $this instanceof FilterElementItemSelected )
-      return;
+      return '';
 
     if( $this->item->getParent()->getDefault() )
-      return;
+      return '';
 
     $htmlOptions['id'] = 'remove_'.$this->item->cssId;
     $htmlOptions['class'] = isset($htmlOptions['class']) ? $htmlOptions['class'].' js-remove-btn' : 'js-remove-btn';
     $htmlOptions['data-remove'] = $this->item->cssId;
     $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
 
-    echo CHtml::link($content, null, $htmlOptions);
+    return CHtml::link($content, null, $htmlOptions);
   }
 
   protected function renderInput($htmlOptions = array())

@@ -37,29 +37,29 @@ class ItemUrlUi implements ItemUiInterface
       $paramList[$element->id] = [$this->item->id => $this->item->id];
     }
 
-    $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
+    return $this->renderUrl($template, $this->getUrlByParams($paramList), $hintTemplate, $labelOptions);
   }
 
   public function renderSelectedItem($template, $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
     if( $this instanceof FilterElementItemSelected )
-      return;
+      return '';
 
     if( $this->item->getParent()->getDefault() )
-      return;
+      return '';
 
-    $this->renderUrl($template, $this->getUrlRemoveItem(), $hintTemplate, $labelOptions);
+    return $this->renderUrl($template, $this->getUrlRemoveItem(), $hintTemplate, $labelOptions);
   }
 
   public function renderRemoveButton($content, $htmlOptions = [])
   {
     if( $this instanceof FilterElementItemSelected )
-      return;
+      return '';
 
     if( $this->item->getParent()->getDefault() )
-      return;
+      return '';
 
-    echo CHtml::link($content, $this->getUrlRemoveItem(), $htmlOptions);
+    return CHtml::link($content, $this->getUrlRemoveItem(), $htmlOptions);
   }
 
   protected function renderUrl($template, $url, $hintTemplate, $htmlOptions)
@@ -72,7 +72,7 @@ class ItemUrlUi implements ItemUiInterface
 
     $htmlOptions = \Arr::mergeElement($htmlOptions, ['class' => 'js-filer-url']);
 
-    echo CHtml::link($text, $url, $htmlOptions);
+    return CHtml::link($text, $url, $htmlOptions);
   }
 
   protected function renderHint($hitTemplate = '')

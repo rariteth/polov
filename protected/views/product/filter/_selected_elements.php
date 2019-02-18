@@ -18,7 +18,7 @@
           <?php } else {?>
             <div class="selected-item">
               <?php echo $item->getParent()->label.': '.$item->label ?>
-              <?php $item->renderRemoveButton('[X]', ['class' => 'selected-item--remove'])?>
+              <?php echo $item->renderRemoveButton('[X]', ['class' => 'selected-item--remove'])?>
             </div>
           <?php }?>
         <?php } ?>

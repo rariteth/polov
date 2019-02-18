@@ -20,9 +20,9 @@
       <div class="item">
         <?php
         if( $item->isSelected() )
-          $item->renderSelectedItem('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox is-checked', 'style' => $item->getColorAttribute()]);
+          echo $item->renderSelectedItem('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox is-checked', 'style' => $item->getColorAttribute()]);
         else
-          $item->render('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox', 'style' => $item->getColorAttribute()]);
+          echo $item->render('{beginLabel}{input}{endLabel}', ['class' => 'color-box js-checkbox', 'style' => $item->getColorAttribute()]);
         ?>
       </div>
     <?php } ?>

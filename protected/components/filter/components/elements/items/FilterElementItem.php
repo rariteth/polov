@@ -185,7 +185,7 @@ class FilterElementItem extends CComponent
    */
   public function render($template = '{beginLabel}{labelTitle} {input}{endLabel}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $this->ui()->renderItem($template, $labelOptions, $inputOptions, $hintTemplate);
+    return $this->ui()->renderItem($template, $labelOptions, $inputOptions, $hintTemplate);
   }
 
   /**
@@ -199,7 +199,7 @@ class FilterElementItem extends CComponent
    */
   public function renderSelectedItem($template = '{beginLabel}{labelTitle} {input}{endLabel}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    $this->ui()->renderSelectedItem($template, $labelOptions, $inputOptions, $hintTemplate);
+    return $this->ui()->renderSelectedItem($template, $labelOptions, $inputOptions, $hintTemplate);
   }
 
   /**
@@ -208,6 +208,6 @@ class FilterElementItem extends CComponent
    */
   public function renderRemoveButton($content, $htmlOptions = [])
   {
-    $this->ui()->renderRemoveButton($content, $htmlOptions);
+    return $this->ui()->renderRemoveButton($content, $htmlOptions);
   }
 }

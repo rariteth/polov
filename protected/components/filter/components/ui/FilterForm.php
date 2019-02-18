@@ -99,7 +99,7 @@ class FilterForm
   {
     $cssClass = 'js-submit-'.$this->parent->getFilterKey();
     $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => $cssClass]);
-    echo CHtml::link($text, '#', $htmlOptions);
+    return CHtml::link($text, '#', $htmlOptions);
 
     $script = "$('body').on('click', '.{$cssClass}', function(e) {
       e.preventDefault();
@@ -129,7 +129,7 @@ class FilterForm
       'link' => CHtml::link($text, $url, $htmlOptions)
     ]);
 
-    echo $out;
+    return $out;
   }
 
   protected function renderScripts()

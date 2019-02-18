@@ -22,7 +22,7 @@
     </div>
 
     <div id="filter-<?php echo $element->key?>-slider" class="filter--price-slider"></div>
-    <?php $element->render()?>
+    <?php echo $element->render()?>
     <div class="slider--tooltip" style="display: none" id="filter-tooltip">Выбрано товаров: <span id="filter-tooltip-counter">0</span> <a href="#" id="filter-tooltip-button">Показать</a></div>
   </div>
 

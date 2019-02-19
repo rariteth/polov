@@ -111,7 +111,7 @@ class FilterForm
   public function renderClearFilterButton($text, $htmlOptions = array(), $isAllowedShow = true, $template = '{link}')
   {
     if( $isAllowedShow && !$this->parent->showClearButton() )
-      return;
+      return '';
 
     if( Yii::app()->filter->isTypeUrl() )
     {

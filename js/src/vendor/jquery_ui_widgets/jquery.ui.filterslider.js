@@ -13,6 +13,7 @@
     originalValues: [],
 
     options: {
+      sliderOptions: {},
       easing: false,
       ajaxAction: 'getAmount',
       ajaxUrl: null,
@@ -40,7 +41,8 @@
       var form = widget.element.siblings('input:hidden').closest('form');
 
       if( input.data('template-url') ) {
-        location.href = input.data('template-url').replace('%', input.data('value'));
+        //%25 - % после urlencode
+        location.href = input.data('template-url').replace('%25', input.data('value'));
       }
       else
       {
@@ -63,19 +65,28 @@
         }
       }
 
-      this.element.slider({
+      var sliderOptions = {
         range: true,
         step: (this.options.ranges[4] === undefined ? 1 : this.options.ranges[4]),
         min: this.options.ranges[0],
         max: this.options.ranges[1],
         values: [this.options.ranges[2], this.options.ranges[3]],
-        slide: function(event, ui) {
-          $.proxy(widget._slide(ui), widget);
-        },
-        stop: function(event, ui) {
-          $.proxy(widget._stopSlide(), widget);
-        }
-      });
+      };
+
+      $.extend(sliderOptions, options.sliderOptions);
+
+      sliderOptions['slide'] =  function(event, ui) {
+        widget._slide(ui);
+        if( widget.options.sliderOptions.slide != undefined )
+          widget.options.sliderOptions.slide(event, ui);
+      };
+      sliderOptions['stop'] = function(event, ui) {
+        widget._stopSlide();
+        if( widget.options.sliderOptions.stop != undefined )
+          widget.options.sliderOptions.stop(event, ui);
+      };
+
+      this.element.slider(sliderOptions);
 
       if (!options.controls.minInput.hasClass(options.notSubmitClass)) {
         options.controls.minInput.addClass(options.notSubmitClass);
@@ -168,7 +179,7 @@
       var widget = this;
       var minInput = widget.options.controls.minInput;
       var maxInput = widget.options.controls.maxInput;
-      var hiddenInput = widget.element.siblings('input:hidden');
+      var hiddenInput = widget.element.siblings('input:hidden').not('#'+minInput.attr('id')).not('#'+maxInput.attr('id'));
       var form = hiddenInput.closest('form');
 
       var value = this._normalizeValue(minInput.val()) + '-' + this._normalizeValue(maxInput.val());

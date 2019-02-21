@@ -71,7 +71,7 @@
       <form action="<?php echo $this->createUrl('search/index')?>" method="get" class="header--search not-mobile">
         <?php
           $this->widget('SearchWidget', array(
-            'value' => $this->id === 'search' && isset($this->query) ? $this->query : '',
+            'value' => $this->id === 'search' && isset($query) ? $query : '',
             'inputOptions' => array(
               'class' => 'inp',
               'placeholder' => 'Поиск по сайту',

@@ -8,38 +8,36 @@
  */
 class SearchController extends FController
 {
-  public $query = null;
-
   public function actionIndex()
   {
-    $this->query = Yii::app()->request->getParam('text', null);
+    $query = Yii::app()->request->getParam('text', null);
     
-    $this->breadcrumbs = array('Результаты поиска по запросу: '.$this->query);
+    $this->breadcrumbs = array('Результаты поиска по запросу: '.CHtml::encode($query));
   
-    $dataSearch = $this->getDataElastic(500);
-    //$dataSearch = $this->getData($this->query);
+    $dataSearch = $this->getDataElastic($query, 500);
+    //$dataSearch = $this->getData($query);
 
     $this->render('search', array(
       'dataProvider' => $dataSearch,
-      'query' => CHtml::encode($this->query),
+      'query' => CHtml::encode($query),
     ));
   }
 
   public function actionPredictive()
   {
-    $this->query = Yii::app()->request->getPost('query');
+    $query = Yii::app()->request->getPost('query');
 
-    if( Yii::app()->request->isAjaxRequest && !empty($this->query) )
+    if( Yii::app()->request->isAjaxRequest && !empty($query) )
     {
-      $dataSearch = $this->getData($this->query, 10);
-      //$dataSearch = $this->getDataElastic(10);
+      $dataSearch = $this->getData($query, 10);
+      //$dataSearch = $this->getDataElastic($query, 10);
 
       $data = array();
 
       foreach($dataSearch->getData() as $product)
       {
         $data[] = array(
-          'label' => $this->createTemplate($product, $this->query),
+          'label' => $this->createTemplate($product, $query),
           'value' => $product->name,
           'url' => $product->getUrl(),
         );
@@ -95,10 +93,10 @@ class SearchController extends FController
     return $value;
   }
 
-  public function getDataElastic($limit = 500)
+  public function getDataElastic($query, $limit = 500)
   {
     $elastic = new  argilla\elasticSearch\search\SearchClient();
-    $ids = $elastic->search($this->query, 0, $limit);
+    $ids = $elastic->search($query, 0, $limit);
 
     $criteria = new CDbCriteria();
     $criteria->order = 't.dump DESC';

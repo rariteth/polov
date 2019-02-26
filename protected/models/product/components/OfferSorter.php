@@ -7,11 +7,18 @@
  */
 class OfferSorter
 {
+  public $sizeParamIdList = [];
+
+  public function sortByPosition(array &$offers)
+  {
+    uasort($offers, SortingHelper::sortByPosition(SortingHelper::ASC));
+  }
+
   /**
    * @param ProductOffer[] $offers
    * @return ProductOffer[]
    */
-  public function sortBySize(array $offers)
+  public function sortBySize(array &$offers)
   {
     $sizesData = [];
     foreach($offers as $key => $offer)
@@ -27,14 +34,12 @@ class OfferSorter
       $sorted[] = $offers[$key];
     }
 
-    return $sorted;
+    $offers = $sorted;
   }
 
   private function getSizeParamData(ProductOffer $offer)
   {
-    $sizeParamIdList = [ProductOfferParam::SIZE_UNIVERSAL_BIKES_OFFER, ProductOfferParam::SIZE_UNIVERSAL_ACTIVE_REST, ProductOfferParam::SIZE_UNIVERSAL_CLOTHES_AND_REST];
-
-    foreach($sizeParamIdList as $sizeParamId)
+    foreach($this->sizeParamIdList as $sizeParamId)
     {
       if( $paramData = $offer->getParameter($sizeParamId) )
         return $paramData;

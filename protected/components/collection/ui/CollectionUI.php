@@ -247,12 +247,12 @@ class CollectionUI
       case self::BT_TOGGLE:
         $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-do-not-add');
         $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-remove-toggle');
-       break;
+        break;
 
       case self::BT_GO_TO_COLLECTION:
         $this->appendHtmlOption($htmlOptions, $isInCollection ? 1 : 0, 'data-do-not-add');
         $this->appendHtmlOption($htmlOptions, 1, 'data-go-collection');
-      break;
+        break;
 
     }
 
@@ -266,25 +266,28 @@ class CollectionUI
 
   /**
    * @param array|CModel|FCollectionElementBehavior $data
+   * @param $withoutPrefix
    *
    * @return array
+   * @throws \CException
    */
-  public function prepareInputData($data)
+  public function prepareInputData($data, $withoutPrefix = false)
   {
     $preparedData = array();
 
     if( $data instanceof CModel )
     {
-      $preparedData['data-id'] = $data->primaryKey;
-      $preparedData['data-type'] = Utils::toSnakeCase(get_class($data));
-      $preparedData['data-price'] = $data->getPrice();
-      $preparedData['data-btn-index'] = $data->getBasketButtonIndex();
+      $prefix = !$withoutPrefix ? 'data-' : '';
+      $preparedData[$prefix.'id'] = $data->primaryKey;
+      $preparedData[$prefix.'type'] = Utils::toSnakeCase(get_class($data));
+      $preparedData[$prefix.'price'] = $data->getPrice();
+      $preparedData[$prefix.'btn-index'] = $data->getBasketButtonIndex();
 
       if( isset($data->collectionIndex) )
-        $preparedData['data-index'] = $data->collectionIndex;
+        $preparedData[$prefix.'index'] = $data->collectionIndex;
 
       if( $items = $data->defaultCollectionItems() )
-        $preparedData['data-items'] = CJSON::encode($items);
+        $preparedData[$prefix.'items'] =  !$withoutPrefix ? CJSON::encode($items) : $items;
     }
     else
     {

@@ -6,7 +6,6 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.models.product
  */
-Yii::import('frontend.models.product.components.OfferSorter');
 Yii::import('frontend.models.product.components.RelatedProductData');
 /**
  * Class Product
@@ -43,7 +42,6 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @property ProductCategory $category
  * @property ProductParameterName[] $parameters
  * @property ProductOffer[] $offerRelations
- * @property News[] $reviews
  * @mixin FCollectionElementBehavior
  * @property integer $collectionIndex
  * @property integer $collectionAmount
@@ -56,6 +54,8 @@ Yii::import('frontend.models.product.components.RelatedProductData');
  * @mixin FeatureBehavior
  * @mixin CommonAssociationBehavior
  * @mixin AssociationBehavior
+ * @mixin OfferBehavior
+ * @mixin ColorBehavior
  */
 class Product extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
 {
@@ -66,8 +66,6 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
 
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountDummy;
-
-  private $colors;
 
   public function __get($name)
   {
@@ -87,8 +85,9 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'relatedProductsBehavior' => array('class' => 'RelatedProductsBehavior', 'groupRelatedThrough' => 'type'),
       //'tag' => array('class' => 'backend.modules.tag.behaviors.TagBehavior', 'group' => 'product'),
       //'featuresBehavior' => array('class' => 'backend.modules.product.modules.feature.frontend.FeatureBehavior'),
-      'commonAssociationBehavior' => array('class' => 'backend.modules.product.modules.commonAssociation.frontend.CommonAssociationBehavior'),
       'associationBehavior' => array('class' => 'frontend.models.behaviors.AssociationBehavior'),
+      'offerBehavior' => array('class' => 'frontend.models.product.behaviors.OfferBehavior'),
+      'color' => ['class' => 'frontend.models.product.behaviors.ColorBehavior']
     );
   }
 
@@ -100,7 +99,7 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
       'section' => array(self::HAS_ONE, 'ProductSection', array('section_id' => 'id'), 'through' => 'assignment'),
       'type' => array(self::HAS_ONE, 'ProductType', array('type_id' => 'id'), 'through' => 'assignment'),
       'category' => array(self::HAS_ONE, 'ProductCategory', array('category_id' => 'id'), 'through' => 'assignment'),
-      //'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
+      'offerRelations' => array(self::HAS_MANY, 'ProductOffer', array('product_id' => 'id')),
       'associations' => array(self::HAS_MANY, 'Association', 'src_id', 'on' => 'src_frontend="Product"'),
     );
   }
@@ -171,21 +170,6 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     return $this->sync_id;
   }
 
-  public function innerCollectionItems()
-  {
-    $items = [];
-
-    $parameters = $this->getParametersByKeys(['weight', 'length', 'width', 'height']);
-
-    foreach($parameters as $parameter)
-    {
-      $param = new FCollectionCustomParameter($parameter->name, $parameter->value, $parameter->key, $parameter->variant->id);
-      $items[] = $param;
-    }
-
-    return $items;
-  }
-
   public function getCode()
   {
     return $this->id;
@@ -209,36 +193,9 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     return $this->relatedData;
   }
 
-  /**
-   * @return array
-   */
-  public function getColors()
+  public function defaultCollectionItems()
   {
-    if( is_null($this->colors) )
-    {
-      $this->colors = [];
-
-      $colors = $this->getCommonAssociation('color', true)->getModels();
-      if( $colors )
-      {
-        /**
-         * @var Product $product
-         */
-        foreach($colors as $product)
-        {
-          if( $parameter = $product->getParameterByKey('color') )
-          {
-            $this->colors[] = [
-              'label' => $parameter->value,
-              'url' => $product->getUrl(),
-              'color' => $parameter->variant->notice,
-              'active' => $product->id == $this->id
-            ];
-          }
-        }
-      }
-    }
-
-    return $this->colors;
+    return $this->getParametersByKeys(['basket']);
   }
+
 }

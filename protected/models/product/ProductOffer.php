@@ -13,8 +13,9 @@
  * @property integer $dump
  * @property Product|null $product
  * @mixin FCollectionElementBehavior
+ * @mixin ProductOfferParameterBehavior
  */
-class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement
+class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\InterfaceBasketElement, JsonSerializable
 {
   use argilla\basket\traits\PriceTrait;
   use argilla\basket\traits\DiscountPromoCode;
@@ -23,6 +24,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   {
     return array(
       'collectionElement' => array('class' => 'FCollectionElementBehavior'),
+      'offerParameters' => array('class' => 'ProductOfferParameterBehavior'),
     );
   }
 
@@ -147,5 +149,24 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
   public function getBasketButtonIndex()
   {
     return $this->product->getBasketButtonIndex();
+  }
+
+  public function innerCollectionItems()
+  {
+    $parameters = $this->convertToCollectionParameters($this->getParameters());
+    return $parameters;
+  }
+
+  public function jsonSerialize()
+  {
+    $parameter = $this->getParameter();
+
+    return [
+      'id' => $this->id,
+      'text' => $parameter['variant_name'],
+      'basketData' => Yii::app()->controller->basket->ui->prepareInputData($this, true),
+      'price' => $this->getPrice(),
+      'oldPrice' => $this->getPriceOld(),
+    ];
   }
 }

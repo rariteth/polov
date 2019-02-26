@@ -1,0 +1,87 @@
+<?php
+Yii::import('frontend.models.product.components.OfferSorter');
+/**
+ * Class OfferBehavior
+ * @property Product $owner
+ */
+class OfferBehavior extends SActiveRecordBehavior
+{
+  protected $offers;
+
+  /**
+   * @param bool $filterNotAvailable
+   *
+   * @return array|ProductOffer[]
+   */
+  public function getOffers($filterNotAvailable = true)
+  {
+    if( is_null($this->offers) )
+    {
+      $this->setOffers($this->owner->offerRelations);
+    }
+
+    if( !$filterNotAvailable )
+      return $this->offers;
+
+    return array_filter($this->offers, function(ProductOffer $value){
+      return $value->isAvailable();
+    });
+  }
+
+  /**
+   * @param bool $filterNotAvailable
+   * @param null $parameterKey
+   *
+   * @return array
+   */
+  public function getOffersWithParameter($filterNotAvailable = true, $parameterKey = null)
+  {
+    return array_filter($this->getOffers($filterNotAvailable), function (ProductOffer $offer) use($parameterKey) {
+      return $parameterKey ? $offer->getParameterByKey($parameterKey) : $offer->getParameter();
+    });
+  }
+
+  public function setOffers($offers)
+  {
+    $sorter = new OfferSorter();
+    $sorter->sortByPosition($offers);
+
+    $this->offers = $offers;
+
+    foreach($this->offers as $offer)
+    {
+      $offer->setProduct($this->owner);
+    }
+  }
+
+  public function getSomeOffer()
+  {
+    $offers = $this->getOffers(false);
+
+    return empty($offers) ? null : Arr::reset($offers);
+  }
+
+  public function isSetOffers($filterNotAvailable = true)
+  {
+    return count($this->getOffers($filterNotAvailable)) > 0;
+  }
+
+  public function isMoreOneOffer($filterNotAvailable = true)
+  {
+    return count($this->getOffers($filterNotAvailable)) > 1;
+  }
+
+  public function getBasketObjectJson()
+  {
+    if( $offer = $this->getSomeOffer() )
+      return json_encode($offer);
+
+    return json_encode([
+      'id' => $this->owner->id,
+      //'type' => Utils::toSnakeCase(get_class($this->owner)),
+      'basketData' => Yii::app()->controller->basket->ui->prepareInputData($this->owner, true),
+      'price' => $this->owner->getPrice(),
+      'oldPrice' => $this->owner->getPriceOld()
+    ]);
+  }
+}

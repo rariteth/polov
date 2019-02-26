@@ -109,7 +109,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param string|array $key
    * @param bool $notEmptyOnly
    *
-   * @return array
+   * @return ProductParameterName|null
    * @throws CHttpException
    */
   public function getParameterByKey($key, $notEmptyOnly = true )
@@ -235,7 +235,7 @@ class ProductParametersBehavior extends CModelBehavior
    * @param bool|true $notEmptyValue
    * @param array $exceptionKeys
    *
-   * @return array
+   * @return ProductParameterName[]|ProductParameterName
    * @throws CHttpException
    */
   private function getParametersByAttributes(array $attributes, $onlyOne = false, $notEmptyValue = true, $exceptionKeys = array())

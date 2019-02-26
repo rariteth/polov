@@ -125,7 +125,8 @@ $config = [
     'session' => [
       'timeout' => 60 * 60 * 24 * 30, // месяц
       'cookieParams' => [
-        'lifetime' => 60 * 60 * 24 * 30
+        'lifetime' => 60 * 60 * 24 * 30,
+        'httponly' => true
       ]
     ],
 

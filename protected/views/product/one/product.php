@@ -17,19 +17,11 @@
 <div class="product-card">
   <div class="product-card--caption">
     <?php ViewHelper::header($model->getHeader(), 'h1', array('class' => 'h1'))?>
-    <?php Yii::app()->meta->registerClip('цена', $model->getPrice().' руб.');?>
+    <?php Yii::app()->meta->registerVar('цена', $model->getPrice().' руб.');?>
   </div>
 
   <div class="wrapper">
     <div class="product-card--article">Арт. <?php echo $model->getArticul(); ?></div>
-
-    <?php if (isset($model->category->brag) && !empty($model->category->brag)) { ?>
-    <div class="attention-block">
-      <div class="attention-block--content">
-        <?php echo $model->category->brag ?>
-      </div>
-    </div>
-    <?php }?>
 
     <div class="product-card--content">
       <div class="product-card--gallery-column">
@@ -59,7 +51,8 @@
 
       <div class="product-card--info-column">
         <div class="product-card--primary-info-group">
-          <div class="product-card--row">
+          <?php $offers = $model->getOffersWithParameter(false) ?>
+          <div class="product-card--row" id="js-card-price-app"  data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
             <div class="product-card--group product-card--group_avail-group">
               <?php if ( $model->dump == ProductDump::NOT_AVAILABLE ) { ?>
                 <div class="product-card--avail">Под заказ</div>
@@ -70,24 +63,22 @@
               <?php }?>
 
 
-              <?php if( PriceHelper::isNotEmpty($model->getPriceOld()) ) { ?>
-                <div class="product-card--old-price">
-                  <span class="js-price" data-price="<?php echo PriceHelper::isNotEmpty($model->getPriceOld()) ? $model->getPriceOld() : ''?>">
-                    <?php echo PriceHelper::price($model->getPriceOld(), ' <span class="currency"><span>₽</span></span>')?>
-                  </span>
-                </div>
-              <?php } ?>
+              <?php $this->renderPartial('one/_offers', $_data_);?>
+
 
               <div class="product-card--price">
 
-                <span class="js-price" data-price="<?php echo PriceHelper::isNotEmpty($model->getPrice()) ? $model->getPrice() : ''?>">
-                  <?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>')?>
-                </span>
-                <?php if( $economy = PriceHelper::getEconomyPercent($model->getPriceOld(), $model->getPrice()) ) { ?>
-                  <div class="product-card--discount">
-                    <?php echo $economy;?>%
-                  </div>
-                <?php } ?>
+                  <price-component :price="this.offer.price" :old-price="this.offer.oldPrice" inline-template>
+                    <div class="product-card__price-group">
+                      <div class="product-card__old-price" v-if="oldPrice">
+                        <span v-html="oldPriceFormatted"></span>
+                        <div class="product-card__discount" v-html="economyPercentFormatted"></div>
+                      </div>
+                      <div class="product-card__price" v-html="priceFormatted"><?php echo PriceHelper::price($model->getPrice(), ' <span class="currency"><span>₽</span></span>');?></div>
+                    </div>
+                  </price-component>
+
+
 
                 <?php echo $this->favorite->ui->buttonAdd($model, 'избранное', array('class' => 'product-card--fav-btn-inline'), \argilla\collection\ui\FavoriteUI::BT_TOGGLE) ?>
               </div>
@@ -137,59 +128,9 @@
           <?php echo $this->textBlockRegister('delivery_and_payment_in_card', '', null);?>
         </div>
 
-        <div class="product-card--collection-group">
-
-          <?php if( !empty($model->category) && $model->category->image && $model->category->image->isNotEmpty() ) {?>
-            <div class="product-card--producer">
-              <div class="product-card--producer-caption">Фабрика</div>
-              <div class="product-card--producer-logo">
-                <a href="<?php echo $model->category->getUrl(false, $model->partition);?>">
-                  <?php if( $image = $model->category->image ) {?>
-                    <img src="<?php echo $image?>" alt="<?php echo CHtml::encode($model->category->name);?>" />
-                  <?php }?>
-                </a>
-              </div>
-            </div>
-          <?php }?>
-
-          <?php if( !empty($model->collection) && $model->collection->isShowUrl() ) {?>
-            <div class="product-card--collection">
-              <div class="product-card--collection-caption">Коллекция</div>
-              <div class="product-card--collection-image">
-                <a href="<?php echo $model->collection->getUrl(false, $model->partition);?>">
-                  <?php if( $model->collection->image && $model->collection->image->isNotEmpty()) {?>
-                    <img src="<?php echo $model->collection->image?>" alt="<?php echo CHtml::encode($model->collection->name);?>" />
-                  <?php }?>
-                </a>
-              </div>
-              <div class="product-card--collection-name">
-                <a href="<?php echo $model->collection->getUrl(false, $model->partition);?>"><?php echo $model->collection->name;?></a>
-              </div>
-              <div class="product-card--collection-amount"><?php echo Yii::t('app', '{n} артикул|{n} артикула|{n} артикулов', $statistic->getCollectionProductsCount($model->collection->id)) ?></div>
-            </div>
-          <?php }?>
-        </div>
-
         <?php $this->renderPartial('one/_parameters', array('parameters' => $model->getParametersCard(), 'model' => $model))?>
       </div>
     </div>
   </div>
 </div>
-
-
-<section class="questions-section">
-  <div class="wrapper">
-    <div class="questions-section--content">
-      <div class="group">
-        <div class="questions-section--caption">Остались вопросы?</div>
-        <div class="questions-section--text">
-          <p>Мы всё знаем про обои, звоните прямо сейчас:</p>
-          <p class="questions-section--phone">8-800-555-64-34</p>
-          <p class="questions-section--phone">8(495)-737-64-34</p>
-          <p>С удовольствием ответим на ваши вопросы</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 

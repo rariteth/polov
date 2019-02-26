@@ -7,6 +7,9 @@ import './modules/menus';
 import './modules/tabs';
 import './modules/galleries';
 import './modules/rotators';
+
+import './modules/card-choose-offer';
+
 // import InstagramWidget from './modules/widgets/instagram';
 // import ClosableTeaser from './modules/widgets/closable-teaser';
 

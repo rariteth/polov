@@ -28,28 +28,30 @@
 import PriceComponent from './vue-components/PriceComponent';
 import OffersListComponent from './vue-components/OffersListComponent';
 
-let cardPriceApp = new Vue({
-  el: '#js-card-price-app',
-  components: {
-    'price-component': PriceComponent,
-    'offers-list-component': OffersListComponent,
-  },
-  data: {
-    offer: {},
-    targetButton: '',
-  },
-  mounted: function() {
-    this.$nextTick(function () {
-      this.offer = JSON.parse(this.$el.getAttribute('data-default-offer'));
-      this.targetButton = this.$el.getAttribute('data-target-button');
-    });
-  },
-  watch: {
-    //Обнавляем данные на кнопке купить
-    offer: function(val, oldVal) {
-      let data = $(this.targetButton).data();
-      $.extend(data, val.basketData);
-      $(this.targetButton).data(data);
+if( $('#js-card-price-app').length ) {
+  let cardPriceApp = new Vue({
+    el: '#js-card-price-app',
+    components: {
+      'price-component': PriceComponent,
+      'offers-list-component': OffersListComponent,
+    },
+    data: {
+      offer: {},
+      targetButton: '',
+    },
+    mounted: function() {
+      this.$nextTick(function() {
+        this.offer = JSON.parse(this.$el.getAttribute('data-default-offer'));
+        this.targetButton = this.$el.getAttribute('data-target-button');
+      });
+    },
+    watch: {
+      //Обнавляем данные на кнопке купить
+      offer: function(val, oldVal) {
+        let data = $(this.targetButton).data();
+        $.extend(data, val.basketData);
+        $(this.targetButton).data(data);
+      }
     }
-  }
-});
+  });
+}

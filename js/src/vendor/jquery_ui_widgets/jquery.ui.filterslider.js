@@ -32,7 +32,7 @@
       timers: {},
       notSubmitClass: 'js-not-submit-on-change',
       applyImmediately: false,
-      submitImmediately: false
+      submitImmediately: false,
     },
 
     submit: function() {
@@ -41,8 +41,14 @@
       var form = widget.element.siblings('input:hidden').closest('form');
 
       if( input.data('template-url') ) {
-        //%25 - % после urlencode
-        location.href = input.data('template-url').replace('%25', input.data('value'));
+        var submitUrl =  input.data('template-url').replace('%25', input.data('value'));
+        if( form.data('submit-type') == 'url') {
+          //%25 - % после urlencode
+          location.href = submitUrl;
+        }
+        else {
+          $('body').trigger('sliderUrlChanged', [submitUrl]);
+        }
       }
       else
       {
@@ -80,7 +86,7 @@
         if( widget.options.sliderOptions.slide != undefined )
           widget.options.sliderOptions.slide(event, ui);
       };
-      sliderOptions['stop'] = function(event, ui) {
+        sliderOptions['stop'] = function(event, ui) {
         widget._stopSlide();
         if( widget.options.sliderOptions.stop != undefined )
           widget.options.sliderOptions.stop(event, ui);

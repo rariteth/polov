@@ -20,6 +20,9 @@ class FilterForm
 
   const CUSTOM_SUBMIT_TYPE = 'custom';
 
+  // Переход по url, без submit
+  const URL_SUBMIT_TYPE = 'url';
+
   /**
    * @var Filter $parent
    */
@@ -37,10 +40,7 @@ class FilterForm
   {
     $this->parent = $parent;
     $this->clearFilterButtonId = 'js-clear-'.$this->parent->getFilterKey();
-
-    // Отправка сабмита по умолчанию через HistoryApi
-    //if( !Yii::app()->filter->isTypeUrl() )
-      $this->submitThroughHistory();
+    $this->submitThroughHistory();
   }
 
   public function begin($ajaxSubmitUrl = null, $postSubmitUrl = null, $formId = null, $listViewId = 'product_list', $htmlOptions = [])
@@ -56,6 +56,7 @@ class FilterForm
       'id' => $this->formId,
       'name' => $this->parent->getFilterKey(),
       'autocomplete' => 'off',
+      'data-submit-type' => $this->submitType
     ]);
 
     if( !empty($postSubmitUrl) )
@@ -77,6 +78,11 @@ class FilterForm
   public function submitThroughCustomMethod()
   {
     $this->setSubmitType(self::CUSTOM_SUBMIT_TYPE);
+  }
+
+  public function submitThroughUrl()
+  {
+    $this->setSubmitType(self::URL_SUBMIT_TYPE);
   }
 
   function setSubmitType($submitType)
@@ -124,6 +130,7 @@ class FilterForm
     }
 
     $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
+    $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => ItemUrlUi::URL_CSS_CLASS]);
 
     $out = \ViewHelper::replace($template, [
       'link' => CHtml::link($text, $url, $htmlOptions)
@@ -141,7 +148,8 @@ class FilterForm
       'clearFilterButtonId' => $this->clearFilterButtonId,
       'listViewId' => $this->listViewId,
       'ajaxUpdateSelectors' => ['#product_list'],
-      'debug' => false
+      'filterUrlClass' => ItemUrlUi::URL_CSS_CLASS,
+      'debug' => true
     );
 
     Yii::app()->clientScript->registerScript(

@@ -17,7 +17,8 @@
     allowedRemoveElements: true,
     clearFilterButtonId: '',
     ajaxUpdateSelectors: [],
-    debug: false
+    filterUrlClass: '',
+    debug: false,
   };
 
   var Plugin = (function () {
@@ -73,6 +74,8 @@
             plugin.afterAjaxUpdate(plugin.element.attr('id', response));
           }, 'html');
           break;
+        case 'url':
+          break;
       }
     },
 
@@ -96,12 +99,15 @@
     },
 
     _detectSubmitType: function () {
-      if (this.config.submitType != 'custom' && this.config.submitType != 'history' && this.config.submitType != 'listViewUpdate') {
+      if (this.config.submitType != 'custom' && this.config.submitType != 'history' && this.config.submitType != 'listViewUpdate' && this.config.submitType != 'url' ) {
         alert('Не правильное значение submitType ' + this.config.submitType);
         throw DOMException();
       }
 
       if (this.config.submitType == 'custom')
+        return;
+
+      if (this.config.submitType == 'url')
         return;
 
       var isListView = $('#' + this.config.listViewId).length;
@@ -129,6 +135,18 @@
       this._debugMessage('attachEventHandlers');
 
       var plugin = this;
+
+      $('body').on('click', '.' + this.config.filterUrlClass, function(e) {
+        if( plugin.config.submitType == "url" )
+          return;
+
+        e.preventDefault();
+        plugin.ajaxSubmit({}, $(this).attr('href'));
+      });
+
+      $('body').on('sliderUrlChanged', function(event, url) {
+        plugin.ajaxSubmit({}, url);
+      });
 
       $('body').on('yiiListViewUpdated', function (event, id, data) {
         if (plugin.config.listViewId == id) {
@@ -170,12 +188,6 @@
           plugin._removeElement(removeId)
         });
       }
-
-      $('body').on('click', '.js-filter-url', function(e) {
-        e.preventDefault();
-
-        plugin.ajaxSubmit(plugin.element.serialize());
-      });
     },
 
     _removeElement: function (removeId) {

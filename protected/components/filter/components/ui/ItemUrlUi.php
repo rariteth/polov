@@ -15,6 +15,8 @@ use Yii;
 
 class ItemUrlUi implements ItemUiInterface
 {
+  const URL_CSS_CLASS = 'js-filter-url';
+
   protected $item;
 
   public function __construct(FilterElementItem $item)
@@ -59,6 +61,8 @@ class ItemUrlUi implements ItemUiInterface
     if( $this->item->getParent()->getDefault() )
       return '';
 
+    $htmlOptions = \Arr::mergeElement($htmlOptions, ['class' => self::URL_CSS_CLASS]);
+
     return CHtml::link($content, $this->getUrlRemoveItem(), $htmlOptions);
   }
 
@@ -70,7 +74,7 @@ class ItemUrlUi implements ItemUiInterface
       'amount' => $this->item->getAmount()
     ], true);
 
-    $htmlOptions = \Arr::mergeElement($htmlOptions, ['class' => 'js-filer-url']);
+    $htmlOptions = \Arr::mergeElement($htmlOptions, ['class' => self::URL_CSS_CLASS]);
 
     return CHtml::link($text, $url, $htmlOptions);
   }

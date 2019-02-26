@@ -118,7 +118,7 @@ class BGridView extends TbGridView
         /**
          * @var BDataColumn $column
          */
-        if( !$column->isFilterEmpty() )
+        if( method_exists($column, 'isFilterEmpty') && !$column->isFilterEmpty() )
         {
           echo "<div class=\"col-xs-2\">";
           $column->renderFilterCell();

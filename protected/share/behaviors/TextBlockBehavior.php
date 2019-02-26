@@ -95,6 +95,20 @@ class TextBlockBehavior extends SBehavior
     return $this->textBlock($location, $replace);
   }
 
+  /**
+   * Создает текстовый блок с данными по умолчанию из шаблона
+   * @param $name
+   * @param string $templatePath
+   * @param array $replace
+   *
+   * @return string
+   * @throws CException
+   */
+  public function textTemplateRegister($name, $templatePath = '', $replace = [])
+  {
+    return $this->textBlockRegister($name, Yii::app()->controller->renderPartial($templatePath, [], true), [], $replace);
+  }
+
   protected function executeReplace($data, $replace)
   {
     foreach($data as $key => $text)

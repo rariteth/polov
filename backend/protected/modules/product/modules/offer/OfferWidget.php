@@ -85,7 +85,7 @@ class OfferWidget extends CWidget
       array(
         'class' => 'BButtonColumn',
         'updateButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/update", array("id" => $data->primaryKey, "popup" => true))',
-        'updateButtonOptions' => array('class' => 'update ' . $updateButtonClass),
+        'updateButtonOptions' => array('class' => 'update btn btn-primary btn-flat btn-xs fa fa-pencil ' . $updateButtonClass),
         'deleteButtonUrl' => 'Yii::app()->controller->createUrl("offer/offer/delete", array("id" => $data->primaryKey))'
       ),
     );
@@ -113,6 +113,11 @@ class OfferWidget extends CWidget
 
   private function isAvailable()
   {
+    /** @var OfferModule $offerModule */
+    $offerModule = Yii::app()->getModule('product')->getModule('offer');
+    if( !$offerModule->enabled )
+      return false;
+
     return !$this->controller->popup && !$this->model->isNewRecord;
   }
 }

@@ -121,7 +121,11 @@ class BOfferParam extends BActiveRecord
 
     $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
     $criteria->compare('parent', BProductParamName::ROOT_ID);
-    $criteria->compare('assignment.offer', 1);
+
+
+    $dao = new DaoOfferParameter();
+    $parentIdList = CHtml::listData($dao->getParametersNameByAttributes(['use_in_offer' => 1]), 'parent', 'parent');
+    $criteria->addInCondition('t.id', $parentIdList);
 
     return $criteria;
   }

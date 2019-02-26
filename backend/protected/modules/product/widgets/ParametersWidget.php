@@ -30,6 +30,8 @@ class ParametersWidget extends CWidget
 
   public $productParameterClass = 'BProductParam';
 
+  public $hideInPopup = true;
+
   /**
    * @var ProductParameterName[] $parameters
    */
@@ -178,7 +180,13 @@ class ParametersWidget extends CWidget
 
   private function isAvailable()
   {
-    return !$this->controller->popup && $this->controller->isUpdate();
+    if( $this->hideInPopup )
+    {
+      if( $this->controller->popup )
+        return false;
+    }
+
+    return $this->controller->isUpdate();
   }
 
   private function renderCheckboxList(BProductParamName $parameter)

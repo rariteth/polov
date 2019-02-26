@@ -65,6 +65,12 @@ $config = [
 
   'components' => [
 
+    'session' => [
+      'cookieParams' => [
+        'httponly' => true
+      ]
+    ],
+
     'user' => [
       'allowAutoLogin' => true,
       'loginUrl' => ['/'],

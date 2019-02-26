@@ -21,6 +21,7 @@ Yii::import('frontend.share.components.product.ParamManager');
  * @property integer $section
  * @property integer $selection
  * @property integer $system
+ * @property integer $use_in_offer
  * @property string $subgroup
  * @property BProductParamVariant[] $variants
  * @property BProductParamAssignment $assignment
@@ -52,7 +53,7 @@ class BProductParamName extends BActiveRecord
   {
     return array(
       array('name, type', 'required'),
-      array('parent, position, selection_position, visible, product, section, section_list, selection, system, show_popular', 'numerical', 'integerOnly' => true),
+      array('parent, position, selection_position, visible, product, section, section_list, selection, system, show_popular, use_in_offer', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 1024),
       array('type, key, subgroup, sync_id', 'length', 'max' => 50),
       array('notice', 'safe'),
@@ -107,7 +108,8 @@ class BProductParamName extends BActiveRecord
       'selection' => 'Участвует в подборе',
       'show_popular' => 'Показывать только популярные значения<br>(Позиция <= 100)',
       'subgroup' => 'Подгруппа',
-      'selection_position' => 'Позиция фильтра'
+      'selection_position' => 'Позиция фильтра',
+      'use_in_offer' => 'Использовать в торговых предложениях'
     ));
   }
   
@@ -211,7 +213,7 @@ class BProductParamName extends BActiveRecord
     {
       $config['hint'] = ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'];
     }
-    
+
     //$config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
     
     return $config;

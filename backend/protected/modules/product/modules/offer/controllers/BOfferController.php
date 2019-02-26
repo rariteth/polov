@@ -32,10 +32,14 @@ class BOfferController extends BController
        */
       $self = $e->sender;
       $offers = $self->getData();
-      $model->getRemainderManager()->setRemindersForOffers($offers);
-      foreach($offers as $offer)
+
+      if( $model->asa('remainderBehavior') )
       {
-        $offer->setRemainderList($model->getRemainderManager()->createRemainderListByOffers(array($offer)));
+        $model->getRemainderManager()->setRemindersForOffers($offers);
+        foreach($offers as $offer)
+        {
+          $offer->setRemainderList($model->getRemainderManager()->createRemainderListByOffers(array($offer)));
+        }
       }
     });
 

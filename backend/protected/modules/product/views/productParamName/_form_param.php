@@ -59,6 +59,10 @@
 
 <?php echo $form->textFieldRow($model, 'key', array('class' => 'span4'));?>
 
+<?php if( Yii::app()->getModule('product')->getModule('offer')->enabled  ) {?>
+  <?php echo $form->checkBoxRow($model, 'use_in_offer');?>
+<?php }?>
+
 <?php echo $form->checkBoxRow($model, 'show_popular');?>
 
 <?php echo $form->checkBoxRow($model, 'visible');?>

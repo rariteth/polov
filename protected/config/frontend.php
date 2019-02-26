@@ -145,10 +145,6 @@ $config = [
       ],
     ],
 
-    'promo' => [
-      'class' => 'frontend.extensions.promoCode.PromoManager'
-    ],
-
     'eauth' => [
       'class' => 'ext.eauth.EAuth',
       'popup' => true, // Use the popup window instead of redirecting.

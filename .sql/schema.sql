@@ -1288,7 +1288,6 @@ CREATE TABLE `product_param_assignment` (
   `type_id` int(10) unsigned NOT NULL,
   `category_id` int(10) unsigned NOT NULL,
   `collection_id` int(10) unsigned NOT NULL,
-  `offer` tinyint(1) NOT NULL,
   PRIMARY KEY (`param_id`),
   KEY `section_id` (`section_id`),
   KEY `category_id` (`category_id`),
@@ -1324,6 +1323,7 @@ CREATE TABLE `product_param_name` (
   `selection` tinyint(1) NOT NULL DEFAULT '0',
   `subgroup` varchar(50) NOT NULL,
   `show_popular` tinyint(4) NOT NULL DEFAULT '0',
+  `use_in_offer` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'Выводить в торговых предложениях',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`),
   KEY `sync_id` (`sync_id`),
@@ -2001,4 +2001,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-02-14 14:25:18
+-- Dump completed on 2019-02-20 15:27:18

@@ -32,9 +32,12 @@ $columns = array(
   ),
 );
 
-foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
+if( $model->asa('remainderBehavior') )
 {
-  $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
+  foreach($model->getRemainderManager()->getWarehouses() as $key => $warehouse)
+  {
+    $columns[] = array('name' => 'remainderList', 'value' => '$data->getRemainder("'.$warehouse->getId().'")', 'header' => $warehouse->getName(), 'filter' => false);
+  }
 }
 
 $columns[] = array('class' => 'JToggleColumn', 'name' => 'visible');
@@ -45,4 +48,5 @@ $this->widget('BGridView', array(
   'filter' => $model,
   'dataProvider' => $dataProvider,
   'columns' => $columns,
+  'buttonsTemplate' => null
 ));

@@ -39,7 +39,7 @@ class BOffer extends BActiveRecord
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
       'updateProductPrice' => array('class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior'),
-      'remainderBehavior' => array('class' => 'backend.modules.product.models.behaviors.BRemaindersBehavior')
+      //'remainderBehavior' => array('class' => 'backend.modules.product.models.behaviors.BRemaindersBehavior')
     );
   }
 

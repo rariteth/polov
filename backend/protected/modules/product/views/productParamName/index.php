@@ -37,6 +37,8 @@ $this->widget('BGridView', array(
     array('class' => 'ParamToggleColumn', 'name' => 'section_list', 'header' => '<span data-original-title="Параметр отображается на разводной в режиме \'Список\'">Список</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),
     //array('class' => 'ParamToggleColumn', 'name' => 'selection', 'header' => '<span data-original-title="Параметр участвует в подборе">Подбор</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),
     array('class' => 'ParamToggleColumn', 'name' => 'system', 'header' => '<span data-original-title="Выбирается везде, но по умолчанию не выводится">Системный</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip')),
+    array('class' => 'ParamToggleColumn', 'name' => 'use_in_offer', 'header' => '<span data-original-title="Использовать в торговых предложениях">Использовать ТП</span>', 'filter' => false, 'headerHtmlOptions' => array('rel' => 'tooltip'), 'hideColumn' => !Yii::app()->getModule('product')->getModule('offer')->enabled),
+
     array('class' => 'ParamButtons'),
   ),
 ));

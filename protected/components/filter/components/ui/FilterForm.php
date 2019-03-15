@@ -149,7 +149,7 @@ class FilterForm
       'listViewId' => $this->listViewId,
       'ajaxUpdateSelectors' => ['#product_list'],
       'filterUrlClass' => ItemUrlUi::URL_CSS_CLASS,
-      'debug' => true
+      'debug' => false
     );
 
     Yii::app()->clientScript->registerScript(

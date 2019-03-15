@@ -10,6 +10,9 @@ class FPagination extends CPagination
 {
   public $defaultPage = 1;
 
+  /** @var bool Не выводить 404 если нет записей только для первой страницы*/
+  public $allowShowEmptyPage = false;
+
   private $_currentPage;
 
   /**
@@ -28,7 +31,7 @@ class FPagination extends CPagination
 
         $this->checkDefaultPagination($this->_currentPage + 1);
 
-        if( $this->validateCurrentPage )
+        if( $this->validateCurrentPage && ($this->allowShowEmptyPage ? $this->_currentPage > 1 : true) )
         {
           $pageCount = $this->getPageCount();
           if( $this->_currentPage >= $pageCount )

@@ -1211,7 +1211,6 @@ CREATE TABLE `product_offer` (
   `content` text,
   `visible` tinyint(1) NOT NULL DEFAULT '1',
   `dump` tinyint(1) NOT NULL,
-  `bitrix_product_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `product_options_ibfk_1` (`product_id`),
   KEY `idx_product_offer_sync_id` (`sync_id`),

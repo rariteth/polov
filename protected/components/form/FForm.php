@@ -64,6 +64,9 @@ class FForm extends CForm
    */
   public $scrollTopMargin = 50;
 
+  /** @var int Счетчие количества отрисованных форм. Нужен для вывода одной формы в нескольких местах одной страницы */
+  public $renderCounter = 0;
+
   protected $layoutViewParams = array();
 
   /**
@@ -632,6 +635,8 @@ class FForm extends CForm
 
   protected function beforeRender()
   {
+    $this->renderCounter++;
+
     $this->returnUrl = Yii::app()->request->getUrl();
     $message = $this->getSuccessMessage();
 

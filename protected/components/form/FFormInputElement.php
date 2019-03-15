@@ -19,6 +19,12 @@ class FFormInputElement extends CFormInputElement
    */
   public function render()
   {
+    if( isset($this->parent) &&  $this->parent instanceof FForm && $this->parent->renderCounter > 1 )
+    {
+      $id = CHtml::getIdByName(CHtml::resolveName($this->parent->getModel(), $this->name));
+      $this->attributes['id'] = $this->errorOptions['inputID'] = $id.$this->parent->renderCounter;
+    }
+
     if( $this->type === 'hidden' )
       return $this->renderInput();
 

@@ -1009,7 +1009,8 @@ CREATE TABLE `product_assignment` (
   KEY `idx_product_assignment_partition_id` (`partition_id`),
   KEY `partition_id` (`partition_id`),
   KEY `common` (`section_id`,`type_id`,`category_id`),
-  KEY `product_id_2` (`product_id`,`visible`)
+  KEY `product_id_2` (`product_id`,`visible`),
+  CONSTRAINT `product_id` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -2000,4 +2001,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-02-20 15:27:18
+-- Dump completed on 2019-03-15 17:06:45

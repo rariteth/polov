@@ -10,7 +10,7 @@ Yii::import('frontend.extensions.promoCode.PromoCodeWidget');
 
 class OrderController extends FController
 {
-  const CLASS_WRAPPER = 'ajax-basket-list';
+  const AJAX_BLOCK_ID = 'ajax-basket-list';
 
   /**
    * @var OrderService
@@ -45,7 +45,7 @@ class OrderController extends FController
     ];
 
     $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
-    $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
+    $this->basket->ui->ajaxUpdate(self::AJAX_BLOCK_ID);
 
     $view = $this->basket->isEmpty() ? 'empty' : 'first_and_second';
 
@@ -65,7 +65,7 @@ class OrderController extends FController
     $this->orderService->listenBasket();
 
     $this->basket->ui->ajaxUrl = Yii::app()->createUrl('order/firstStep');
-    $this->basket->ui->ajaxUpdate(self::CLASS_WRAPPER);
+    $this->basket->ui->ajaxUpdate(self::AJAX_BLOCK_ID);
 
     $data = [];
     $view = $this->basket->isEmpty() ? 'empty' : 'first_step';

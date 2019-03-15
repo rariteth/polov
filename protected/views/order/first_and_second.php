@@ -21,7 +21,7 @@
 
         <?php
         // ================Start basket wrapper==================
-        echo CHtml::openTag('div', array('id' => $this::CLASS_WRAPPER))
+        echo CHtml::openTag('div', array('id' => $this::AJAX_BLOCK_ID))
         ?>
 
         <?php

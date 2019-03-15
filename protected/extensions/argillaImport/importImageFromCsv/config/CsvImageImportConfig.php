@@ -10,6 +10,15 @@ Yii::import('frontend.extensions.argillaImport.components.import.*');
 Yii::import('frontend.extensions.argillaImport.importImageFromCsv.config.*');
 Yii::import('frontend.extensions.argillaImport.components.reader.config.*');
 
+/**
+ * Для загружки картинок по произвольному полю продуктов, например articul
+ * нужно прописать это поле в:
+ *  $aggregatorConfig->setUniqueAttribute('articul');
+ *  $writerConfig->setUniqueAttribute('articul');
+ * ini файле:
+ *  вместо id = Колонка прописать articul = Колонка
+ * Class CsvImageImportConfig
+ */
 class CsvImageImportConfig extends AbstractImportConfig
 {
   public function createAggregatorConfig()

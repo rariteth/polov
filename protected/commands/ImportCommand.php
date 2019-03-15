@@ -252,21 +252,23 @@ class ImportCommand extends AbstractImportCommand
     $import->run();
   }
 
+  /**
+   * @throws CDbException
+   * @throws WarningException
+   */
   protected function importImages()
   {
-    /*    $clearTable = new ClearTable($this->logger);
-    $clearTable->clear = true;
-    $clearTable->clearTables = array(
+    $clearTable = new \argilla\core\db\ClearTable($this->logger);
+    $clearTable->setTablesList([
       '{{product_img}}',
-    );
-    $clearTable->clear();*/
+    ]);
+    $clearTable->clear();
 
-    //$import = new ImportManager(new ImportImageFromCsv($this->logger));
-    //$import->run();
-
-
-    $import = new \argilla\import\image\ImageImport();
+    $import = new ImportManager(new ImportImageFromCsv($this->logger));
     $import->run();
+
+/*    $import = new \argilla\import\image\ImageImport();
+    $import->run();*/
   }
 
   protected function importNews()

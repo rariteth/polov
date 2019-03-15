@@ -479,7 +479,7 @@ class FForm extends CForm
 
   public function ajaxValidation()
   {
-    if( Yii::app()->request->isAjaxRequest && isset($_POST['ajax']) )
+    if( Yii::app()->request->isAjaxRequest && Yii::app()->request->getParam('ajax')  )
     {
       if( $this->loadFromSession )
         $this->saveToSession();
@@ -600,9 +600,9 @@ class FForm extends CForm
       return $button;
 
     if( !isset($button->attributes['ajax']) )
-      $button->attributes['ajax'] = array();
+      $button->attributes['ajax'] = [];
 
-    $button->attributes['ajax'] = CMap::mergeArray(array(
+    $button->attributes['ajax'] = CMap::mergeArray($button->attributes['ajax'], [
       'type' => 'POST',
       'dataType' => 'json',
       'contentType' => false,
@@ -623,7 +623,7 @@ class FForm extends CForm
       'url' => $this->action,
       'success' => 'function(resp){argilla.checkResponse(resp, $("#'.$this->getActiveFormWidget()->id.'"))}',
       'error' => 'function(resp){alert(resp.responseText)}',
-    ), $button->attributes['ajax']);
+    ]);
 
     $button->attributes['id'] = $this->getActiveFormWidget()->id.'_'.$button->name;
 

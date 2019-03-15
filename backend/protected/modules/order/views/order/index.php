@@ -8,7 +8,7 @@
 
 <?php Yii::app()->breadcrumbs->show();
 
-$this->widget('BGridView', array(
+$this->widget('BOrderGridView', array(
   'filter'       => $model,
   'dataProvider' => $dataProvider,
   'columns'      => array(

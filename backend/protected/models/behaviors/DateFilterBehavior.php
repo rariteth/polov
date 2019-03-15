@@ -60,7 +60,7 @@ class DateFilterBehavior extends DateFormatBehavior
     $criteria = $event->params['criteria'];
 
     if( !empty($this->date_from) || !empty($this->date_to) )
-      $criteria->addBetweenCondition('date', Utils::dayBegin($this->date_from), Utils::dayEnd($this->date_to));
+      $criteria->addBetweenCondition($this->attribute, Utils::dayBegin($this->date_from), Utils::dayEnd($this->date_to));
 
     return $criteria;
   }

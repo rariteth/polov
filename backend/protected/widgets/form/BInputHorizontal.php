@@ -263,12 +263,20 @@ class BInputHorizontal extends BInput
   /**
    * Renders a DatePicker.
    * @return string the rendered content
+   * @throws Exception
    */
   protected function datePicker()
   {
+    $widgetOptions = array('model' => $this->model, 'attribute' => $this->attribute);
+
+    if( $options = Arr::cut($this->htmlOptions, 'options'))
+      $widgetOptions['options'] = $options;
+
+    $widgetOptions['htmlOptions'] = $this->htmlOptions;
+
     echo $this->getLabel();
     echo '<td>';
-    echo $this->widget('DatePickerWidget', array('model' => $this->model, 'attribute' => $this->attribute), true);
+    echo $this->widget('DatePickerWidget', $widgetOptions, true);
     echo $this->getError().$this->getHint();
     echo '</td>';
   }

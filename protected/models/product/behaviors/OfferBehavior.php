@@ -71,6 +71,17 @@ class OfferBehavior extends SActiveRecordBehavior
     return count($this->getOffers($filterNotAvailable)) > 1;
   }
 
+  /**
+   * @return ProductOffer|null|Product
+   */
+  public function getBasketObject()
+  {
+    if( $offer = $this->getSomeOffer() )
+      return $offer;
+
+    return $this->owner;
+  }
+
   public function getBasketObjectJson()
   {
     if( $offer = $this->getSomeOffer() )

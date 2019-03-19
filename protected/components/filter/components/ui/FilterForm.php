@@ -122,6 +122,7 @@ class FilterForm
     if( Yii::app()->filter->isTypeUrl() )
     {
       $url = Yii::app()->request->getFilterUrl([]);
+      $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => ItemUrlUi::URL_CSS_CLASS]);
     }
     else
     {
@@ -130,7 +131,6 @@ class FilterForm
     }
 
     $htmlOptions = Arr::mergeElement($htmlOptions, ['style' => 'cursor: pointer'], '; ');
-    $htmlOptions = Arr::mergeElement($htmlOptions, ['class' => ItemUrlUi::URL_CSS_CLASS]);
 
     $out = \ViewHelper::replace($template, [
       'link' => CHtml::link($text, $url, $htmlOptions)

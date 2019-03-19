@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\filter\components\ui;
 
 use argilla\filter\components\elements\items\FilterElementItem;
@@ -43,7 +44,7 @@ class ItemUi implements ItemUiInterface
 
   public function renderSelectedItem($template = '{input}&nbsp;{label}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
-    return $this->renderItem($template, $inputOptions, $labelOptions,$hintTemplate );
+    return $this->renderItem($template, $labelOptions, $inputOptions, $hintTemplate);
   }
 
   public function renderRemoveButton($content, $htmlOptions = array())

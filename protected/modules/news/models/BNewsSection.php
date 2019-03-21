@@ -20,12 +20,6 @@ class BNewsSection extends NewsSection
 {
   use BackendActiveRecordTrait;
 
-  const ID_NEWS = 1;
-
-  const ID_ARTICLE = 2;
-
-  const ID_REVIEW = 3;
-
   /**
    * @param CDbCriteria $criteria
    *

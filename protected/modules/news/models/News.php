@@ -18,6 +18,7 @@ Yii::import('share.components.SActiveRecord');
  * @method News main()
  * @method News visible()
  * @method News sort()
+ * @method News limit($limit)
  *
  * @property string $id
  * @property integer $section_id
@@ -84,7 +85,7 @@ class News extends SActiveRecord
   public function relations()
   {
     return [
-      'section' => [self::BELONGS_TO, NewsSection::class, 'section_id'],
+      'section' => [self::BELONGS_TO, NewsSection::class, 'section_id', 'scopes' => ['visible']],
     ];
   }
 

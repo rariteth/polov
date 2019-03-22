@@ -13,11 +13,11 @@ class DaoCommon extends AbstractDao
 {
   protected $table;
 
-  public function __construct($table)
+  public function __construct($table, CDbConnection $dbConnection = null)
   {
     $this->table = $table;
 
-    parent::__construct();
+    parent::__construct($dbConnection);
   }
 
   public function isTableExists()
@@ -40,6 +40,11 @@ class DaoCommon extends AbstractDao
     return parent::getAllRecords($this->table, $criteria);
   }
 
+  public function getAllCriteria(CDbCriteria $criteria)
+  {
+    return parent::getAllRecords($this->table, $criteria);
+  }
+
   public function getOne($attributes = [])
   {
     $criteria = parent::createCriteriaByAttributes($attributes);
@@ -54,7 +59,7 @@ class DaoCommon extends AbstractDao
    */
   public function createInsertor($chunk = 1000, $mode =  ManyRecordInserter::INSET_INTO_MODE)
   {
-    return new ManyRecordInserter($this->table, $chunk, $mode);
+    return new ManyRecordInserter($this->table, $chunk, $mode, $this->dbConnection);
   }
 
   /**
@@ -67,7 +72,9 @@ class DaoCommon extends AbstractDao
   {
     $criteria = is_null($criteria) ? new CDbCriteria() : $criteria;
 
-    return new SqlIterator($criteria, $this->table, $chunkSize);
+    $iterator = new SqlIterator($criteria, $this->table, $chunkSize, $this->dbConnection);
+
+    return $iterator;
   }
 
   /**

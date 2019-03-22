@@ -30,11 +30,14 @@ class ManyRecordInserter extends CComponent
 
   private $insertChunkSize;
 
-  public function __construct($table, $insertChunkSize = 25000, $mode = self::INSET_INTO_MODE)
+  public function __construct($table, $insertChunkSize = 25000, $mode = self::INSET_INTO_MODE, CDbConnection $dbConnection = null)
   {
+    if( !$dbConnection )
+      $dbConnection = Yii::app()->db;
+
     $this->table = $table;
     $this->insertChunkSize = $insertChunkSize;
-    $this->builder = new SDbCommandBuilder(Yii::app()->db->schema);
+    $this->builder = new SDbCommandBuilder($dbConnection->schema);
     $this->mode = $mode;
   }
 

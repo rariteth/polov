@@ -726,3 +726,8 @@ tr:hover .onfly-wrapper .tools {
 .textarea-autosize {
   max-width: 100%;
 }
+
+/** поля изменяющиеся автоматически */
+.auto-change, .auto-change th, .auto-change td {
+  background-color: #F5FFCB !important;
+}

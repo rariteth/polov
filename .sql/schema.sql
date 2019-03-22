@@ -471,7 +471,7 @@ CREATE TABLE `info_files` (
   `size` varchar(50) NOT NULL,
   `type` varchar(255) NOT NULL DEFAULT 'main',
   `notice` varchar(255) NOT NULL,
-  `position` varchar(10) DEFAULT NULL,
+  `position` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -602,7 +602,7 @@ CREATE TABLE `news_img` (
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `notice` varchar(255) NOT NULL,
-  `position` varchar(10) NOT NULL,
+  `position` int(11) NOT NULL,
   `type` varchar(255) NOT NULL DEFAULT 'main',
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
@@ -1184,8 +1184,9 @@ CREATE TABLE `product_img` (
   `parent` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
   `notice` varchar(255) NOT NULL,
-  `position` varchar(10) NOT NULL,
+  `position` int(11) NOT NULL,
   `type` varchar(255) NOT NULL DEFAULT 'main',
+  `filter` text NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -1205,6 +1206,7 @@ CREATE TABLE `product_offer` (
   `position` int(11) DEFAULT '0',
   `product_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
+  `name_suffix` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `price` decimal(10,2) DEFAULT NULL,
   `price_old` decimal(10,2) NOT NULL,
@@ -2001,4 +2003,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-03-15 17:06:45
+-- Dump completed on 2019-03-19 17:16:04

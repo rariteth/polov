@@ -14,6 +14,7 @@
  * @property string $type
  * @property string $notice
  * @property integer $position
+ * @property string $filter
  *
  * @method static ProductImage model(string $class = __CLASS__)
  */

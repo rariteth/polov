@@ -31,6 +31,7 @@ class DaoParameter extends AbstractDao
   public function getVariantByAttributes(array $attributes, $useCache = false)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
+
     return $this->getOneRecord(self::VARIANT_TABLE, $criteria, $useCache);
   }
 
@@ -44,6 +45,7 @@ class DaoParameter extends AbstractDao
   public function getVariantsByAttributes(array $attributes, $useCache = false, $indexBy = 'id')
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
+
     return $this->getVariantsByCriteria($criteria, $useCache, $indexBy);
   }
 
@@ -57,6 +59,7 @@ class DaoParameter extends AbstractDao
   public function getVariantsByCriteria(CDbCriteria $criteria, $useCache = false, $indexBy = null)
   {
     $records = $this->getAllRecords(self::VARIANT_TABLE, $criteria, $useCache);
+
     return $this->indexData($records, $indexBy);
   }
 
@@ -91,6 +94,7 @@ class DaoParameter extends AbstractDao
   public function getParameterNameByAttributes(array $attributes, $useCache = false, $alias = 't')
   {
     $criteria = $this->createCriteriaByAttributes($attributes, $alias);
+
     return $this->getOneRecord(self::PARAMETER_NAME_TABLE, $criteria, $useCache);
   }
 
@@ -104,6 +108,7 @@ class DaoParameter extends AbstractDao
   public function getParametersNameByAttributes(array $attributes, $useCache = false, $indexBy = 'id')
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
+
     return $this->getParametersNameByCriteria($criteria, $useCache, $indexBy);
   }
 
@@ -139,6 +144,7 @@ class DaoParameter extends AbstractDao
   public function getParameterByAttributes(array $attributes, $useCache = false)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
+
     return $this->getOneRecord(static::PARAMETER_TABLE, $criteria, $useCache);
   }
 
@@ -152,6 +158,7 @@ class DaoParameter extends AbstractDao
   public function getParametersByAttributes(array $attributes, $useCache = false, $indexBy = null)
   {
     $criteria = $this->createCriteriaByAttributes($attributes);
+
     return $this->getParametersByCriteria($criteria, $useCache, $indexBy);
   }
 
@@ -249,6 +256,95 @@ class DaoParameter extends AbstractDao
    */
   public function createParameterInsertor($chunk = 1000, $mode = ManyRecordInserter::INSET_INTO_MODE)
   {
-    return new ManyRecordInserter(self::PARAMETER_TABLE, $chunk, $mode);
+    return new ManyRecordInserter(static::PARAMETER_TABLE, $chunk, $mode);
+  }
+
+  public function replaceParameters($data, $productIdList, $replacedParamNameIdList = [])
+  {
+    $groupedData = [];
+    foreach($data as $datum)
+    {
+      if( array_search($datum['param_id'], $replacedParamNameIdList) === false )
+        continue;
+
+      if( array_search($datum['product_id'], $productIdList) === false )
+        continue;
+
+      $groupedData[$datum['product_id']][$this->createParamIndex($datum)] = $datum;
+    }
+
+    $condition = ['product_id' => $productIdList];
+    if( !empty($replacedParamNameIdList) )
+      $condition['param_id'] = $replacedParamNameIdList;
+
+    $groupedLegacyData = [];
+    foreach($this->getParametersByAttributes($condition) as $datum)
+      $groupedLegacyData[$datum['product_id']][$this->createParamIndex($datum)] = $datum;
+
+    $insertor = $this->createParameterInsertor();
+    $deleteIdList = [];
+    foreach($productIdList as $productId)
+    {
+      $updateIdList = [];
+      $newData = Arr::get($groupedData, $productId);
+      $legacyData = Arr::get($groupedLegacyData, $productId);
+
+      if( empty($newData) && empty($legacyData) )
+        continue;
+
+      if( empty($newData) && !empty($legacyData) )
+      {
+        array_walk($legacyData, function ($legacyDatum) use (&$deleteIdList){
+          $deleteIdList[$legacyDatum['id']] = $legacyDatum['id'];
+        });
+      }
+
+      if( !empty($newData) && empty($legacyData) )
+      {
+        foreach($newData as $newDatum)
+        {
+          $insertor->addAttributes($newDatum);
+        }
+      }
+
+      if( !empty($newData) && !empty($legacyData) )
+      {
+        foreach($newData as $index => $newDatum)
+        {
+          if( $legacyDatum = Arr::get($legacyData, $index) )
+          {
+            $updateIdList[$legacyDatum['id']] = $legacyDatum['id'];
+          }
+          else
+          {
+            $insertor->addAttributes($newDatum);
+          }
+        }
+
+        array_walk($legacyData, function ($legacyDatum) use (&$deleteIdList, $updateIdList) {
+          if( !isset($updateIdList[$legacyDatum['id']]) )
+          {
+            $deleteIdList[$legacyDatum['id']] = $legacyDatum['id'];
+          }
+        });
+      }
+
+      $insertor->save();
+    }
+
+    $insertor->save(true);
+    if( !empty($deleteIdList) )
+      $this->deleteParameters(['id' => $deleteIdList]);
+  }
+
+  private function createParamIndex($data)
+  {
+    $index = [];
+    $index[] = $data['param_id'];
+    $index[] = $data['variant_id'];
+    if( !empty($data['value']))
+      $index[] = $data['value'];
+
+    return implode('_', $index);
   }
 }

@@ -33,7 +33,7 @@ class ParametersWidget extends CWidget
   public $hideInPopup = true;
 
   /**
-   * @var ProductParameterName[] $parameters
+   * @var BProductParamName[] $parameters
    */
   protected $parameters;
 
@@ -92,10 +92,13 @@ class ParametersWidget extends CWidget
       }
       else
       {
+        $htmlOptions = [];
         if( in_array($parameter->id, $this->hideParameters) )
-          echo '<tr style="display: none">';
-        else
-          echo '<tr>';
+          $htmlOptions['style'] = 'display: none';
+        if( $parameter->use_in_offer )
+          $htmlOptions['class'] = 'auto-change';
+
+        echo CHtml::openTag('tr', $htmlOptions);
         echo '<th>';
         echo CHtml::label($parameter->name, null);
         echo '</th>';
@@ -106,7 +109,10 @@ class ParametersWidget extends CWidget
           $this->renderParameter($parameter);
         if( in_array($parameter->id, $this->hideParametersContent) )
           echo '</div><div style="text-align: center">Параметр скрыт</div>';
-          echo '</td></tr>';
+
+        echo '</td>';
+        echo CHtml::closeTag('tr');
+
       }
     }
   }

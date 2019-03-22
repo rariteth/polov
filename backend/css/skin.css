@@ -689,7 +689,7 @@ span.cke_skin_kama table.cke_editor td {
 #dropzone.fade {}
 
 /** поля изменяющиеся автоматически */
-.auto-change {
+.auto-change, .auto-change th, .auto-change td {
   background-color: #F5FFCB !important;
 }
 

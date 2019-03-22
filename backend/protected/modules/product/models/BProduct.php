@@ -152,6 +152,12 @@ class BProduct extends BActiveRecord
   {
     return array(
 
+      // Привязка изображений к параметрам
+      'imageRelation' => [
+        'class' => 'BImageRelation',
+        'parameterNameKeys' => ['color']
+      ],
+
       'uploadBehavior' => array(
         'class' => 'UploadBehavior',
         'validAttributes' => 'product_img'
@@ -208,17 +214,6 @@ class BProduct extends BActiveRecord
       'gallery' => 'Галерея',
       'document' => 'Документ',
     );
-  }
-
-  public function getParameterVariants($key)
-  {
-    $variants = array();
-    $parameter = BProductParamName::model()->findByAttributes(array('key' => $key));
-
-    if( $parameter )
-      $variants = $parameter->variants;
-
-    return $variants;
   }
 
   public function attributeLabels()
@@ -328,7 +323,6 @@ class BProduct extends BActiveRecord
             $criteria->compare('t.id', 0);
         }
       }
-
     }
 
 /*    foreach(BProductAssignment::model()->getFields() as $key => $field)

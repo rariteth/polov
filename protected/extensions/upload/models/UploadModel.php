@@ -16,6 +16,8 @@ class UploadModel extends CModel
 
   public $position;
 
+  public $filter;
+
   protected $id;
 
   protected $parent;
@@ -28,27 +30,27 @@ class UploadModel extends CModel
 
   public function __construct($table = null)
   {
-    $this->db        = Yii::app()->db;
+    $this->db = Yii::app()->db;
     $this->tableName = $table;
   }
 
   public function rules()
   {
     return array(
-      array('position, type, notice', 'save'),
+      array('position, type, notice, filter', 'save'),
     );
   }
 
   public function attributeNames()
   {
-    return array('size', 'type', 'notice', 'position');
+    return array('size', 'type', 'notice', 'position', 'filter');
   }
 
   public function findByPk($id)
   {
     $result = $this->db->createCommand()->select()->from("{{{$this->tableName}}}")
       ->where('id=:id', array(':id' => $id))
-      ->setFetchMode(PDO::FETCH_CLASS|PDO::FETCH_PROPS_LATE, __CLASS__, array($this->tableName))
+      ->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, __CLASS__, array($this->tableName))
       ->queryAll();
 
     return Arr::reset($result);
@@ -67,7 +69,7 @@ class UploadModel extends CModel
 
       return true;
     }
-    catch( CDbException $e )
+    catch(CDbException $e)
     {
       return false;
     }

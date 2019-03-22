@@ -16,6 +16,7 @@
  * @property string $image
  * @property string $content
  * @property string $visible
+ * @property string $name_suffix
  * @property BProduct $product
  * @mixin BRemaindersBehavior
  * @mixin BUpdateProductPriceBehavior
@@ -48,7 +49,7 @@ class BOffer extends BActiveRecord
     return array(
       array('product_id, name', 'required'),
       array('position, product_id, visible', 'numerical', 'integerOnly' => true),
-      array('content, price, price_old', 'safe'),
+      array('content, price, price_old, name_suffix', 'safe'),
     );
   }
 
@@ -64,7 +65,8 @@ class BOffer extends BActiveRecord
     return CMap::mergeArray(parent::attributeLabels(), [
       'productSyncId' => 'XML ID продукта',
       'sync_id' => 'XML ID',
-      'product_id' => 'ID продукта'
+      'product_id' => 'ID продукта',
+      'header' => 'Заголовок'
     ]);
   }
 
@@ -89,6 +91,15 @@ class BOffer extends BActiveRecord
   public function setProductSyncId($productSyncId)
   {
     $this->productSyncId = $productSyncId;
+  }
+
+  public function getHeader()
+  {
+    $header = [$this->name];
+    if( !empty($this->name_suffix) )
+      $header[] = $this->name_suffix;
+
+    return implode(' ', $header);
   }
 
   /**

@@ -31,6 +31,7 @@ class ProductListFactory
   {
     //$productList = new ProductList($criteria, $sorting, $pagination, $filter);
     $productList = new ElasticProductList($criteria, $sorting, $pagination, $filter);
+    $productList->autoloadOffers = true;
 
     /*
     $productList->sortingRange = [

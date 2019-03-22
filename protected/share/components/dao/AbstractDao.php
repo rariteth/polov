@@ -17,9 +17,16 @@ class AbstractDao
 
   protected $cache;
 
-  public function __construct()
+  protected $dbConnection;
+
+  public function __construct(CDbConnection $dbConnection = null)
   {
-    $this->builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
+    if( !$dbConnection )
+      $dbConnection = Yii::app()->db;
+
+    $this->dbConnection = $dbConnection;
+
+    $this->builder = new CDbCommandBuilder($dbConnection->getSchema());
   }
 
   /**

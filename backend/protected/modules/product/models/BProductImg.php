@@ -14,6 +14,7 @@
  * @property string $notice
  * @property string $position
  * @property string $type
+ * @property string $filter
 
  * @property BProduct $product
  */
@@ -25,6 +26,7 @@ class BProductImg extends BActiveRecord
       array('parent, name', 'required'),
       array('position', 'numerical', 'integerOnly' => true),
       array('name, notice', 'length', 'max' => 255),
+      array('filter', 'safe'),
 
       array('notice', 'safe', 'on' => 'search')
     );

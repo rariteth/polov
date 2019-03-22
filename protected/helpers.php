@@ -38,6 +38,18 @@ function env($key, $default = null)
   return $value;
 }
 
+function el(string $tag, $attributes = null, $content = null) : string
+{
+  return \Spatie\HtmlElement\HtmlElement::render(...func_get_args());
+}
+
+function elif(string $tag, $attributes = null, $content = null) : string
+{
+  if( empty($attributes) && empty($content) )
+    return '';
+
+  return \Spatie\HtmlElement\HtmlElement::render(...func_get_args());
+}
 
 /**
  * Class GlobalConfig

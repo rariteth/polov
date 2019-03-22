@@ -56,7 +56,7 @@ class OfferWidget extends CWidget
         'header' => 'Позиция',
         'htmlOptions' => array('class' => 'span1'),
       ),
-      array('name' => 'name', 'header' => 'Название'),
+      array('name' => 'header', 'header' => 'Название'),
       array(
         'name' => 'price',
         'header' => 'Цена',

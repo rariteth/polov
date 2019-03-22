@@ -43,8 +43,17 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     ];
   }
 
+  /**
+   * @return FActiveImage
+   * @throws CException
+   */
   public function getImage()
   {
+    foreach($this->getParameters() as $parameter)
+    {
+      $this->product->setImageFilter($parameter->parameterNameId, $parameter->variant['id']);
+    }
+
     return $this->product->getImage();
   }
 
@@ -78,57 +87,9 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     $this->product = $product;
   }
 
-  /**
-   * @param string $prefix
-   * @param bool $forOperator
-   *
-   * @return string
-   */
-  public function getShortName($prefix = '', $forOperator = false)
-  {
-    $name = null;
-
-    if( $this->asa('offerParameters') )
-    {
-      $name = $this->getShortNamePart(1);
-
-      if( $forOperator )
-        $name .= $this->getShortNamePart(3, '/');
-
-      if( $height = $this->getShortNamePart(2, $prefix) )
-      {
-        $name = $name.' '.$height;
-      }
-    }
-
-    return $name;
-  }
-
   public function getName()
   {
     return $this->product->getName();
-  }
-
-  public function getShortNamePart($part = 1, $prefix = '')
-  {
-    $part = $part - 1;
-
-    $nameArray = array();
-
-    if( $this->asa('offerParameters') )
-      $nameArray = $this->getOfferNameArray();
-
-    $name = Arr::get($nameArray, $part, '');
-
-    if( !empty($name) )
-    {
-      $name = $prefix.$name;
-
-      if( $part == 1 )
-        $name = '('.$name.')';
-    }
-
-    return $name;
   }
 
   public function isAvailable()
@@ -157,13 +118,17 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
     return $parameters;
   }
 
+  /**
+   * @return array|mixed
+   * @throws CException
+   */
   public function jsonSerialize()
   {
     $parameter = $this->getParameter();
 
     return [
       'id' => $this->id,
-      'text' => $parameter['variant_name'],
+      'text' => $parameter->value,
       'basketData' => Yii::app()->controller->basket->ui->prepareInputData($this, true),
       'price' => $this->getPrice(),
       'oldPrice' => $this->getPriceOld(),

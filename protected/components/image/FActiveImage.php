@@ -18,6 +18,7 @@ Yii::import('frontend.share.components.SActiveRecord');
 Yii::import('frontend.components.image.ImageInterface.php');
 /**
  * Class FActiveImage
+ * @property string $filter
  * @property string $name
  */
 class FActiveImage extends SActiveRecord implements ImageInterface

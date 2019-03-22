@@ -13,9 +13,9 @@ class SqlIterator extends CDataProviderIterator
 
   private $keys = array();
 
-  public function __construct(CDbCriteria $criteria, $table, $chunkSize)
+  public function __construct(CDbCriteria $criteria, $table, $chunkSize, CDbConnection $dbConnection = null)
   {
-    $dataProviderFactory = new SqlDataProviderFactory();
+    $dataProviderFactory = new SqlDataProviderFactory($dbConnection);
 
     parent::__construct($dataProviderFactory->create($table, $criteria), $chunkSize);
   }

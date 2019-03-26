@@ -425,7 +425,7 @@ class BInputHorizontal extends BInput
     $this->label = $this->attribute;
     echo $this->getLabel();
     echo '<td>';
-    echo $this->widget('AssociationTreeWidget', ['data' => $this->data], true);
+    echo $this->widget('AssignmentTreeWidget', ['data' => $this->data], true);
     echo $this->getError().$this->getHint();
     echo '</td>';
   }

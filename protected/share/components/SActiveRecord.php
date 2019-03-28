@@ -157,4 +157,19 @@ class SActiveRecord extends CActiveRecord
 
     return $result;
   }
+
+  /**
+   * @param $limit
+   *
+   * @return BActiveRecord|CActiveRecord|SActiveRecord
+   */
+  public function limit($limit)
+  {
+    $criteria = clone $this->getDbCriteria();
+    $criteria->limit = $limit;
+    $model = self::model();
+    $model->setDbCriteria($criteria);
+
+    return $model;
+  }
 }

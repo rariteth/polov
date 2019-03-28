@@ -16,6 +16,7 @@ Yii::import('share.components.SActiveRecord');
  * @method static NewsSection model(string $class = __CLASS__)
  * @method News visible()
  * @method News sort()
+ * @method News limit($limit)
  *
  * @property string $id
  * @property integer $position
@@ -63,11 +64,10 @@ class NewsSection extends SActiveRecord
 
   public function relations()
   {
-    return array(
-      'news' => array(self::HAS_MANY, News::class, 'section_id',
-        'condition' => 'news.visible = 1',
-        'order' => 'news.date DESC',
-      ),
-    );
+    return [
+      'news' => [
+        self::HAS_MANY, News::class, 'section_id', 'scopes' => ['visible', 'order']
+      ],
+    ];
   }
 }

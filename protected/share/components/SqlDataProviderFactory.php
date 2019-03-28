@@ -7,6 +7,17 @@
  */
 class SqlDataProviderFactory
 {
+  /** @var CDbConnection */
+  protected $dbConnection;
+
+  public function __construct(CDbConnection $dbConnection = null )
+  {
+    if( !$dbConnection )
+      $dbConnection = Yii::app()->db;
+
+    $this->dbConnection = $dbConnection;
+  }
+
   /**
    * @param string $table
    * @param CDbCriteria $criteria
@@ -17,7 +28,7 @@ class SqlDataProviderFactory
   public function create($table, CDbCriteria $criteria, $config = [])
   {
     $count = $this->getCount($table, $criteria);
-    $command = Yii::app()->db->commandBuilder->createFindCommand($table, $criteria);
+    $command = $this->dbConnection->commandBuilder->createFindCommand($table, $criteria);
 
     return new CSqlDataProvider($command, CMap::mergeArray($config, [
       'params' => $criteria->params,
@@ -35,7 +46,7 @@ class SqlDataProviderFactory
    */
   private function getCount($table, CDbCriteria $criteria)
   {
-    $command = Yii::app()->db->commandBuilder->createCountCommand($table, $criteria);
+    $command = $this->dbConnection->commandBuilder->createCountCommand($table, $criteria);
 
     if( !$criteria->distinct )
       return $command->queryScalar();
@@ -54,7 +65,7 @@ class SqlDataProviderFactory
     $count[] = ') ';
 
     $newQuery = preg_replace('/COUNT\([^\(\)]+\)/', implode(' ', $count), $query);
-    $command = Yii::app()->db->commandBuilder->createSqlCommand($newQuery, $criteria->params);
+    $command = $this->dbConnection->commandBuilder->createSqlCommand($newQuery, $criteria->params);
 
     return $command->queryScalar();
   }

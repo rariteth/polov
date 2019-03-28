@@ -38,6 +38,11 @@ class BOfferParam extends BActiveRecord
     );
   }
 
+  /**
+   * @param BOffer $offer
+   *
+   * @return BProductParamName[]
+   */
   public function getParameters(BOffer $offer)
   {
     $paramName = new BProductParamName();
@@ -117,7 +122,7 @@ class BOfferParam extends BActiveRecord
     $criteria->with = array('assignment', 'variants');
     $criteria->addInCondition('assignment.'.$filterByAttribute, $idList);
     //$criteria->addInCondition('assignment.'.$filterByAttribute, is_array($attributeValue) ? $attributeValue : array($attributeValue));
-    //$criteria->addCondition('(assignment.'.$filterByAttribute.' IS NULL OR assignment.'.$filterByAttribute.' = 0)', 'OR');
+    $criteria->addCondition('(assignment.'.$filterByAttribute.' IS NULL OR assignment.'.$filterByAttribute.' = 0)', 'OR');
 
     $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
     $criteria->compare('parent', BProductParamName::ROOT_ID);

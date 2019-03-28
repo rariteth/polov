@@ -6,81 +6,74 @@ class ProductOfferParameterBehavior extends CModelBehavior
    */
   protected $parameters;
 
-  public function initParameters()
+  public function addParameter(ParameterDto $parameter)
   {
     if( !isset($this->parameters) )
-    {
       $this->parameters = [];
-      foreach($this->buildParameters(array($this->owner->id)) as $parameter)
-      {
-        $this->addParameter($parameter);
-      }
-    }
+
+    $this->parameters[$parameter->parameterNameId] = $parameter;
   }
 
-  public function addParameter($parameter)
-  {
-    if( !isset($this->parameters) )
-      $this->parameters = array();
-
-    $this->parameters[$parameter['param_id']] = $parameter;
-  }
-
-  public function buildParameters(array $offerIds)
-  {
-    $join = array(
-      'JOIN '.ProductParameterName::table().' AS name ON name.id = t.param_id',
-      'LEFT OUTER JOIN '.ProductParameterVariant::table().' AS variant ON variant.id = t.variant_id',
-    );
-
-    $criteria = new CDbCriteria();
-    $criteria->select = 't.*, name.name AS param_name, name.key AS `key`, variant.name AS variant_name, variant.position AS position, variant.notice AS notice';
-    $criteria->addInCondition('offer_id', $offerIds);
-    $criteria->join = implode(' ', $join);
-
-    $command = Yii::app()->db->commandBuilder->createFindCommand(ProductOfferParam::model()->tableName(), $criteria);
-
-    return $command->queryAll();
-  }
-
+  /**
+   * @return ParameterDto[]
+   */
   public function getParameters()
   {
     if( !isset($this->parameters) )
-      $this->initParameters();
+    {
+      $offerManager = new ProductOfferManager();
+      $groupedParameters = $offerManager->getOfferParameters([$this->owner->id]);
+      $this->parameters = Arr::get($groupedParameters, $this->owner->id, []);
+    }
 
     return $this->parameters;
   }
 
+  /**
+   * @return ParameterDto
+   */
   public function getParameter()
   {
     return Arr::reset($this->getParameters());
   }
 
+  /**
+   * @param $parameterId
+   *
+   * @return ParameterDto
+   */
   public function getParameterById($parameterId)
   {
-    if( !isset($this->parameters) )
-      $this->initParameters();
-
-    return Arr::get($this->parameters, $parameterId);
+    return Arr::get($this->getParameters(), $parameterId);
   }
 
+  /**
+   * @param $key
+   *
+   * @return ParameterDto
+   */
   public function getParameterByKey($key)
   {
     foreach($this->getParameters() as $parameter)
     {
-      if( $parameter['key'] == $key )
+      if( $parameter->key == $key )
         return $parameter;
     }
 
     return null;
   }
 
-  public function convertToCollectionParameters(array $parameters)
+  /**
+   * @param ParameterDto[] $parameters
+   *
+   * @return array
+   */
+  public function convertToCollectionParameters($parameters)
   {
     $collectionParameters = [];
     foreach($parameters as $parameter)
     {
-      $collectionParameters[] = new FCollectionCustomParameter($parameter['param_name'], $parameter['variant_name'], 'ProductOfferParam', $parameter['id']);
+      $collectionParameters[] = new FCollectionCustomParameter($parameter->name, $parameter->value, 'ProductOfferParam', Arr::reset($parameter->parametersIdList));
     }
 
     return $collectionParameters;

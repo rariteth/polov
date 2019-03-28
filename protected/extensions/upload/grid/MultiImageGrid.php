@@ -20,7 +20,7 @@ class MultiImageGrid extends ImageGrid
   {
     $this->columns[] = array('name' => 'position', 'header' => 'Позиция', 'class' => 'OnFlyEditField', 'gridId' => $this->id, 'htmlOptions' => array('class' => 'span2'));
     $this->columns[] = array('name' => 'type', 'header' => 'Тип', 'class' => 'OnFlyEditField', 'dropDown' => $this->model->getImageTypes(), 'gridId' => $this->id, 'htmlOptions' => array('class' => 'span2'));
-    $this->columns[] = array('name' => 'size', 'header' => 'Размер', 'htmlOptions' => array('class' => 'span2'));
+    //$this->columns[] = array('name' => 'size', 'header' => 'Размер', 'htmlOptions' => array('class' => 'span2'));
     $this->columns[] = array('name' => 'notice', 'class' => 'OnFlyEditField', 'gridId' => $this->id, 'header' => 'Описание', 'htmlOptions' => array('class' => ''));
   }
 }

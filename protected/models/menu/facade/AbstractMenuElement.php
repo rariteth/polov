@@ -12,8 +12,13 @@ abstract class AbstractMenuElement implements IMenuElement, ArrayAccess, IProper
 {
   use PropertyTrait;
 
+  protected $active = null;
+
   public function offsetExists($offset)
   {
+    if( $offset == 'active' && $this->active === null )
+      return false;
+
     if( property_exists($this, $offset) )
       return true;
     else if( method_exists($this, 'get'.ucfirst($offset)) )

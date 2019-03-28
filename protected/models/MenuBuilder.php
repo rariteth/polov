@@ -5,18 +5,13 @@
  * @copyright Copyright &copy; 2003-2014 Shogo
  * @license http://argilla.ru/LICENSE
  *
- * Для меню каталога в бэкенде можно создать меню с такими системными именами, тогда будет тянуться оттуда:
- * - catalog_room - для блока Помещения
- * - catalog_color - для блока Цвета
- * - catalog_picture - для блока Рисунки
- * - catalog_price - для блока Цена
- * - catalog_vid - для блока Вид
- * - catalog_brands - для блока Популярные бренды/фабрики
  */
 class MenuBuilder extends BaseMenuBuilder
 {
   protected $structure = [
     'partition',
+    'section',
+    'type',
     'collection',
     'category'
   ];
@@ -64,7 +59,7 @@ class MenuBuilder extends BaseMenuBuilder
   /**
    * @return IMenuElement[]
    */
-  public function getPartitionMenu()
+  public function getCatalogMenu()
   {
     $cacheKey = $this->getKey(__METHOD__, func_get_args());
     if( $this->cacheExists($cacheKey) )
@@ -74,9 +69,20 @@ class MenuBuilder extends BaseMenuBuilder
 
     foreach($assignments as $item)
     {
-      if( !empty($item['partition_id']) && !isset($menu[$item['partition_id']]) )
+      if( empty($item['section_id']) )
+        continue;
+
+      if( !isset($menu[$item['section_id']]) )
       {
-        $menu[$item['partition_id']] = $this->buildPartitionItem($item);
+        $menu[$item['section_id']] = $this->buildSectionItem($item);
+      }
+
+      if( empty($item['type_id']) )
+        continue;
+
+      if( !isset($menu[$item['section_id']]['items'][$item['type_id']]) )
+      {
+        $menu[$item['section_id']]['items'][$item['type_id']] = $this->buildTypeItem($item);
       }
     }
 
@@ -84,24 +90,6 @@ class MenuBuilder extends BaseMenuBuilder
     $this->setCache($cacheKey, $menu);
 
     return $menu;
-  }
-
-  public function getSectionMenuByPartitionId($partitionId)
-  {
-    if( $menu = Arr::get($this->getPartitionSectionTypeMenu(), $partitionId) )
-      return $menu['items'];
-
-    return [];
-  }
-
-  public function getTypeMenuByPartitionSectionId($partitionId, $sectionId)
-  {
-    $menu = $this->getPartitionSectionTypeMenu();
-
-    if( isset($menu[$partitionId]) && isset($menu[$partitionId]['items'][$sectionId]) )
-      return $menu[$partitionId]['items'][$sectionId]['items'];
-
-    return [];
   }
 
   public function getTypeTagMenu(ProductType $type)
@@ -178,6 +166,7 @@ class MenuBuilder extends BaseMenuBuilder
       'label' => $item['section_name'],
       'position' => $item['section_position'],
       'url' => array('product/section', 'section' => $item['section_url']),
+      'image' => $this->buildImage($item['section_img']),
       'items' => array(),
     );
   }
@@ -209,108 +198,4 @@ class MenuBuilder extends BaseMenuBuilder
       'url' => array('product/typeCategory', 'type' => $item['type_url'], 'category' => $item['category_url'])
     );
   }
-
-  public function getCatalogRoomMenu()
-  {
-    $cacheKey = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($cacheKey) )
-      return $this->getCache($cacheKey);
-
-    $menu = $this->getMenu('catalog_room');
-    if (!empty($menu))
-    {
-      $this->setCache($cacheKey, $menu);
-
-      return $menu;
-    }
-
-    $menu = [];
-
-    $this->setCache($cacheKey, $menu);
-
-    return $menu;
-  }
-
-
-  public function getCatalogPriceMenu()
-  {
-    return $this->getMenu('catalog_price');
-  }
-
-  public function getCatalogPictureMenu()
-  {
-    $cacheKey = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($cacheKey) )
-      return $this->getCache($cacheKey);
-
-    $menu = $this->getMenu('catalog_picture');
-    if (!empty($menu))
-    {
-      $this->setCache($cacheKey, $menu);
-
-      return $menu;
-    }
-
-    $menu = [];
-
-    $this->setCache($cacheKey, $menu);
-
-    return $menu;
-  }
-
-  public function getCatalogVidMenu()
-  {
-    $cacheKey = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($cacheKey) )
-      return $this->getCache($cacheKey);
-
-    $menu = $this->getMenu('catalog_vid');
-    if (!empty($menu))
-    {
-      $this->setCache($cacheKey, $menu);
-
-      return $menu;
-    }
-
-    $menu = [];
-
-    $this->setCache($cacheKey, $menu);
-
-    return $menu;
-  }
-
-  public function getCatalogBrandsMenu()
-  {
-    $cacheKey = $this->getKey(__METHOD__, func_get_args());
-    if( $this->cacheExists($cacheKey) )
-      return $this->getCache($cacheKey);
-
-    $menu = $this->getMenu('catalog_brands');
-    if (!empty($menu))
-    {
-      $this->setCache($cacheKey, $menu);
-
-      return $menu;
-    }
-
-    $menu = [];
-
-    $rows = ProductCategory::model()->popular()->findAll();
-    foreach ($rows as $item)
-    {
-      /**
-       * @var ProductCategory $item
-       */
-      $menu[$item->id] = [
-        'label' => $item->name,
-        'position' => $item->position,
-        'url' => $item->getUrl(),
-      ];
-    }
-
-    $this->setCache($cacheKey, $menu);
-
-    return $menu;
-  }
-
 }

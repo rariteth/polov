@@ -31,6 +31,20 @@ class ProductList extends BaseList
    */
   protected $parametersCriteria;
 
+  /**
+   * @throws CException
+   */
+  public function preinit()
+  {
+    parent::preinit();
+    $offerManager = new ProductOfferManager();
+    $offerManager->setOffersForProductList($this);
+  }
+
+  /**
+   * Инициализация в getFilterCriteria
+   * !!! Не отрабоатывает в ElasticProductList
+   */
   public function init()
   {
     $this->criteria->compare('t.visible', 1);
@@ -42,14 +56,10 @@ class ProductList extends BaseList
 
   protected function afterFetchData($event)
   {
-    $this->setImages();
     $this->setParameters();
 
     if( $this->autoloadModifications )
       $this->setModifications();
-
-    if( $this->autoloadOffers )
-      $this->setOffers();
   }
 
   protected function setParameters()
@@ -107,29 +117,6 @@ class ProductList extends BaseList
     foreach($modificationList->getDataProvider()->getData() as $modification)
     {
       $productLinks[$modification->parent]->addRelatedRecord('modifications', $modification, true);
-    }
-  }
-
-  protected function setOffers()
-  {
-    $criteria = new CDbCriteria();
-    $criteria->index = 'id';
-    $criteria->addInCondition('product_id', $this->dataProvider->getKeys());
-
-    $offers = ProductOffer::model()->findAll($criteria);
-    $remainderManager = new RemainderManager();
-    $remainderManager->setRemindersForOffers($offers);
-
-    $groupedOffers = Arr::indexBy($offers, 'product_id', Arr::ALWAYS_ARRAY_INDEX_TYPE);
-
-    /**
-     * @var Product $product
-     */
-    foreach($this->dataProvider->getData() as $product)
-    {
-      $productOffers = Arr::get($groupedOffers, $product->id, array());
-      $product->setOffers($productOffers);
-      $product->setRemainderList($remainderManager->createRemainderListByOffers($product->getOffers(false)));
     }
   }
 

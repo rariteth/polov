@@ -10,13 +10,13 @@ use argilla\core\property\IProperty;
 
 Yii::import('frontend.models.menu.facade.MenuElementList');
 
-class MenuElement extends AbstractMenuElement implements IMenuElement,  IProperty
+class MenuElement extends AbstractMenuElement implements IMenuElement, IProperty
 {
   protected $visible = true;
 
-  protected $active = false;
-
   protected $url;
+
+  protected $id;
 
   protected $label;
 
@@ -28,6 +28,40 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
    * @var MenuElementList
    */
   protected $itemsList;
+
+  protected $notice;
+
+  /**
+   * @return mixed
+   */
+  public function getNotice()
+  {
+    return $this->notice;
+  }
+
+  /**
+   * @param mixed $notice
+   */
+  public function setNotice($notice)
+  {
+    $this->notice = $notice;
+  }
+
+  /**
+   * @return mixed
+   */
+  public function getId()
+  {
+    return $this->id;
+  }
+
+  /**
+   * @param mixed $id
+   */
+  public function setId($id)
+  {
+    $this->id = $id;
+  }
 
   /**
    * @param IMenuItem $item
@@ -41,7 +75,7 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
     $instance->createItemsList($item);
     $instance->setPropertyValue('sysname', $item->getSysname());
 
-    if( method_exists($item, 'getCssClass'))
+    if( method_exists($item, 'getCssClass') )
       $instance->setPropertyValue('css', $item->getCssClass());
 
     $instance->setItems($item->getChildren());
@@ -64,6 +98,12 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
 
     if( isset($array['position']) )
       $instance->setPosition($array['position']);
+
+    if( isset($array['id']) )
+      $instance->setId($array['id']);
+
+    if( isset($array['notice']) )
+      $instance->setNotice($array['notice']);
 
     return $instance;
   }
@@ -137,6 +177,14 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
     $this->items = $items;
   }
 
+  /**
+   * @param array $items
+   */
+  public function addItem($item)
+  {
+    $this->items[$item->id] = $item;
+  }
+
   public function createItemsList($item)
   {
     $this->itemsList = new MenuElementList($item);
@@ -159,7 +207,8 @@ class MenuElement extends AbstractMenuElement implements IMenuElement,  IPropert
   {
     foreach(Yii::app()->controller->activeUrl as $activeUrl)
     {
-      return $activeUrl == $this->getUrl();
+      if( $activeUrl == $this->getUrl() )
+        return $activeUrl == $this->getUrl();
     }
 
     return false;

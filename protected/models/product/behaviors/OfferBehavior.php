@@ -54,6 +54,9 @@ class OfferBehavior extends SActiveRecordBehavior
     }
   }
 
+  /**
+   * @return ProductOffer
+   */
   public function getSomeOffer()
   {
     $offers = $this->getOffers(false);

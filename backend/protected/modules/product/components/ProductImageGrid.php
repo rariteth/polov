@@ -17,17 +17,9 @@ class ProductImageGrid extends MultiImageGrid
   {
     parent::gridColumns();
 
-    /*if( $colors = $this->model->getParameterVariants('color') )
-    {
-      unset($this->columns[count($this->columns) - 1]);
-      $this->columns[] = array(
-        'name' => 'notice',
-        'header' => 'Цвет',
-        'class' => 'OnFlyEditField',
-        'dropDown' => CMap::mergeArray(array('0' => 'Не задано'), CHtml::listData($colors, 'id', 'name')),
-        'gridId' => $this->id,
-        'htmlOptions' => array('class' => 'span2')
-      );
-    }*/
+    /** @var BImageRelation $model */
+    $model = $this->model;
+    if( $model && $model->asa('imageRelation') )
+      $model->configureImageGrid($this);
   }
 }

@@ -74,10 +74,16 @@ class BProductParam extends BActiveRecord
   public function saveParameters(BProduct $product, array $parameters)
   {
     $types = BProductParamName::model()->getParameterTypes(array_keys($parameters));
-    $savedIds = array();
 
+    // Спивок id parameterName которые не нужно редактировать
+    $excludeParameterIdList = $this->getExcludeParamIdList();
+
+    $savedIds = [];
     foreach($parameters as $id => $param)
     {
+      if( array_search($id, $excludeParameterIdList) !== false)
+        continue;
+
       $param['value'] = !is_array($param['value']) ? array($param['value']) : $param['value'];
 
       foreach($param['value'] as $value)
@@ -97,7 +103,7 @@ class BProductParam extends BActiveRecord
       }
     }
 
-    $this->deleteProductParameters($product, $savedIds);
+    $this->deleteProductParameters($product, $savedIds, $excludeParameterIdList);
   }
 
   protected function getParameterCriteria($paramName, $product)
@@ -158,12 +164,29 @@ class BProductParam extends BActiveRecord
   /**
    * @param BProduct $product
    * @param array $savedIds
+   * @param array $excludeParameterNameIdList
    */
-  protected function deleteProductParameters(BProduct $product, array $savedIds)
+  protected function deleteProductParameters(BProduct $product, array $savedIds, $excludeParameterNameIdList = [])
   {
     $criteria = new CDbCriteria();
     $criteria->compare('product_id', $product->id);
     $criteria->addNotInCondition('id', $savedIds);
+    if( !empty($excludeParameterNameIdList) )
+      $criteria->addNotInCondition('param_id', $excludeParameterNameIdList);
     $this->deleteAll($criteria);
+  }
+
+  /**
+   * @return array
+   */
+  protected function getExcludeParamIdList()
+  {
+    if( Yii::app()->getModule('product')->getModule('offer')->enabled )
+    {
+      $dao = new DaoParameter();
+      return array_keys($dao->getParametersNameByAttributes(['use_in_offer' => 1], false, 'id'));
+    }
+
+    return [];
   }
 }

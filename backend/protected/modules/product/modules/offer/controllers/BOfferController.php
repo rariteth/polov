@@ -52,6 +52,55 @@ class BOfferController extends BController
   protected function actionSave($model)
   {
     $model->getEventHandlers('onAfterSave')->insertAt(0, array($this, 'saveParameters'));
+
+    // Генерация второй части названия на основе параметров
+    $model->getEventHandlers('onAfterSave')->add( function(CEvent $event) {
+      $suffix = [];
+      /** @var BOffer $model */
+      $model = $event->sender;
+      $parameters = BOfferParam::model()->getParameters($model);
+      foreach($parameters as $parameter)
+      {
+        if( $parameter->parent == 1)
+          continue;
+
+        if( empty($parameter->value) )
+          continue;
+
+        $variantList = CHtml::listData($parameter->variants, 'id', 'name');
+        $value = array_map(function ($item) use($variantList) {
+          return $variantList[$item];
+        }, $parameter->value);
+
+        $suffix[] = implode(': ', [$parameter->name, implode(' / ', $value)]);
+      }
+
+      if( !empty($suffix) )
+        BOffer::model()->updateByPk($model->id, ['name_suffix' => mb_strtolower(implode(', ', $suffix))]);
+    });
+
+    $model->getEventHandlers('onAfterSave')->add( function(CEvent $event) {
+      /** @var BOffer $model */
+      $model = $event->sender;
+
+      $dao = new DaoOffer();
+      $offerIdList = array_keys($dao->getOffersByAttributes(['product_id' => $model->product_id], false, 'id'));
+
+      $daoParameter = new DaoOfferParameter();
+      $parameterList = $daoParameter->getParametersByAttributes(['offer_id' => $offerIdList]);
+
+      $paramNameIdList = array_keys($daoParameter->getParametersNameByAttributes(['use_in_offer' => 1], false, 'id'));
+
+      $parameterData = array_map(function($item) use($model) {
+        unset($item['id'], $item['offer_id']);
+        $item['product_id'] = $model->product_id;
+        return $item;
+      }, $parameterList);
+
+      $daoProductParameter = new DaoParameter();
+      $daoProductParameter->replaceParameters($parameterData, [$model->product_id], $paramNameIdList);
+    });
+
     $model->product_id = Yii::app()->request->getQuery('product_id', $model->product_id);
     parent::actionSave($model);
   }
@@ -77,5 +126,7 @@ class BOfferController extends BController
 
     if( !empty($parameters) )
       BOfferParam::model()->saveParameters($event->sender, $parameters);
+
+
   }
 }

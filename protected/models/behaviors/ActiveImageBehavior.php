@@ -9,9 +9,7 @@
 
 /**
  * Behavior realised methods for get/set/cache FActiveImage objects of SActiveRecord model
- *
  * Example:
- *
  * <pre>
  * public function behaviors()
  * {
@@ -20,9 +18,7 @@
  *   );
  * }
  * </pre>
- *
  * Class ActiveImageBehavior
- *
  * @property SActiveRecord $owner
  * @property FActiveImage image;
  * @property FActiveImage images;
@@ -33,6 +29,11 @@ class ActiveImageBehavior extends SBehavior
 
   private $images;
 
+  private $filter = [];
+
+  /**
+   * @throws CException
+   */
   public function init()
   {
     if( !isset($this->imageClass) )
@@ -45,12 +46,14 @@ class ActiveImageBehavior extends SBehavior
    * @param string $type
    *
    * @return FActiveImage
+   * @throws CException
    */
   public function getImage($type = 'main')
   {
     if( $image = Arr::reset($this->getImages($type)) )
       return $image;
 
+    // изображения по умолчанию
     return Yii::createComponent(['class' => $this->imageClass]);
   }
 
@@ -62,91 +65,106 @@ class ActiveImageBehavior extends SBehavior
   public function getImages($type = 'main')
   {
     if( !isset($this->images) )
-    {
-      $criteria = new CDbCriteria();
-      $criteria->order = 'IF(position = 0, 1, 0), position';
-      //$criteria = $this->getColorCriteria();
-      $criteria->compare('parent', $this->owner->getPrimaryKey());
-      /**
-       * @var SActiveRecord $model
-       */
-      $model = new $this->imageClass;
-      $images = $model->findAll($criteria);
+      $this->setImages($this->findImages());
 
-      $this->setImages($images, $type);
-    }
+    if( empty($this->images[$type]) )
+      return [];
 
-    return isset($this->images[$type]) ? $this->images[$type] : array();
+    if( empty($this->filter) )
+      return $this->images[$type];
+
+    $filtered = array_filter($this->images[$type], function (FActiveImage $image) {
+      $filter = !empty($image->filter) ? json_decode($image->filter, true) : null;
+      if( !$filter )
+        return false;
+
+      if( empty($filter['parameter']) )
+        return false;
+
+      //пока делаем фильтрацию только по одному параметру
+      $paramNameId = key($filter['parameter']);
+      $variantId = $filter['parameter'][$paramNameId];
+
+      return isset($this->filter[$paramNameId][$variantId]);
+    });
+
+    return empty($filtered) ? $this->images[$type] : $filtered;
   }
 
   /**
-   * @param array  $images
-   * @param string $type
+   * @param array $images
    *
    * @return void
    */
-  public function setImages($images, $type)
+  public function setImages($images)
   {
     if( !isset($this->images) )
-      $this->images = array();
-
-    if( !isset($this->images[$type]) )
-      $this->images[$type] = array();
+      $this->images = [];
 
     foreach($images as $image)
-      $this->images[$image['type']][] = $image;
+      $this->images[$image['type']][$image['name']] = $image;
   }
 
-  /**
-   * Возвращает галерею изображений
-   *
-   * @param FActiveImage|null $excludeImage - исключить изображение
-   * @param array $types - доступные типы
-   *
-   * @return FActiveImage[]
-   */
-  public function getImagesGallery(FActiveImage $excludeImage = null, $types = array('main', 'gallery'))
+  public function setImageForDataProvider(BaseList $list)
   {
-    $galleryImages = array();
-
-    foreach($types as $type)
+    try
     {
-      foreach($this->getImages($type) as $image)
-      {
-        if( $image->id != $excludeImage->id )
-          $galleryImages[] = $image;
-      }
-    }
+      $list->attachEventHandler('onAfterFetchData', function () use ($list) {
+        $criteria = new CDbCriteria();
+        $criteria->order = 'IF(position = 0, 1, 0), IF(position = "", 1, 0), position';
 
-    return $galleryImages;
+        $modelImages = $list->getDataProvider()->findRecords('parent', $this->imageClass, null, $criteria);
+
+        $images = array();
+        foreach($modelImages as $image)
+          $images[$image['parent']][] = $image;
+
+        /**
+         * @var $model ActiveImageBehavior
+         */
+        foreach($list->getDataProvider()->getData() as $model)
+        {
+          if( isset($images[$model->id]) )
+          {
+            $model->setImages($images[$model->id]);
+          }
+          else
+          {
+            $model->setImages([]);
+          }
+        }
+
+        if( !empty($list->filters) )
+        {
+          /** @var \argilla\filter\components\Filter $filter */
+          $filter = Arr::reset($list->filters);
+          foreach($filter->getSelectedItems(false) as $item)
+          {
+            $model->setImageFilter($item->getParent()->id, $item->id);
+          }
+        }
+      });
+    }
+    catch(CException $e)
+    {
+    }
   }
 
-  public function getColorCriteria()
+  public function setImageFilter($elementId, $itemId)
+  {
+    $this->filter[$elementId][$itemId] = $itemId;
+  }
+
+  private function findImages()
   {
     $criteria = new CDbCriteria();
     $criteria->order = 'IF(position = 0, 1, 0), position';
-
-    if( !Yii::app()->controller->asa('productFilterBehavior') )
-      return $criteria;
-
+    $criteria->compare('parent', $this->owner->getPrimaryKey());
     /**
-     * @var ProductFilterBehavior $controller
+     * @var SActiveRecord $model
      */
-    $controller = Yii::app()->controller;
-    if( $filter = $controller->getFilter(false) )
-    {
-      if( $color = $filter->elements()->filter()->byIdList([ProductFilterBehavior::FILTER_COLOR])->getOne() )
-      {
-        /**
-         * @var FilterElementItem $selectedItem
-         */
-        if( $selectedItem = Arr::reset($color->getSelectedItems()) )
-        {
-          $criteria->order = 'IF(notice = '.intval($selectedItem->id).', 0, 1), IF(position = 0, 1, 0), position';
-        }
-      }
-    }
+    $model = new $this->imageClass;
 
-    return $criteria;
+    return $model->findAll($criteria);
   }
 }

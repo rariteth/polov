@@ -69,8 +69,25 @@ class BaseList extends CComponent
 
     if( !empty($filters) )
       $this->filters = is_array($filters) ? $filters : array($filters);
+
+    $this->preinit();
   }
 
+  /**
+   * Инициализация в котструкторе
+   */
+  public function preinit()
+  {
+   /** @var ActiveImageBehavior $model */
+    $model = $this->getModel();
+    if( $model->asa('imagesBehavior') )
+      $model->setImageForDataProvider($this);
+  }
+
+  /**
+   * Инициализация в getFilterCriteria
+   * !!! Не отрабоатывает в ElasticProductList
+   */
   public function init()
   {
     $this->setOrder();
@@ -276,48 +293,13 @@ class BaseList extends CComponent
 
   protected function afterFetchData($event)
   {
-    $this->setImages();
+
   }
 
   protected function onAfterFetchData($event)
   {
-
+    $e = 4;
   }
-
-  protected function setImages()
-  {
-    /**
-     * @var ActiveImageBehavior $imagesBehavior
-     */
-    if( $imagesBehavior = $this->getModel()->asa('imagesBehavior') )
-    {
-      $modelImages = $this->getDataProvider()->findRecords('parent', $imagesBehavior->imageClass, null, $imagesBehavior->getColorCriteria());
-
-      $images = array();
-      foreach($modelImages as $image)
-        $images[$image['parent']][$image['type']][] = $image;
-
-      /**
-       * @var $product Product
-       */
-      foreach($this->dataProvider->getData() as $product)
-      {
-        if( isset($images[$product->id]) )
-        {
-          foreach($images[$product->id] as $type => $imgs)
-          {
-            $product->setImages($imgs, $type);
-          }
-        }
-        else
-        {
-          $product->setImages(array(), null);
-        }
-      }
-    }
-  }
-
-
 
   /**
    * @return CActiveRecord

@@ -138,7 +138,7 @@ class SActiveRecord extends CActiveRecord
       'sysname' => 'Системное имя',
       'model' => 'Модель',
       'attribute' => 'Атрибут',
-      'last_modified' => 'Изменео'
+      'last_modified' => 'Изменено'
     ];
   }
 

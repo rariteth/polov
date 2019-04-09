@@ -47,6 +47,8 @@ $config = [
     'ext.upload.grid.*',
     'ext.upload.*',
     'ext.onflyedit.*',
+
+    'ext.bootstrap.widgets.TbAlert'
   ],
 
   'modules' => [
@@ -60,10 +62,14 @@ $config = [
 
   'controllerMap' => [
     'processDispatcher' => argilla\core\process\ProcessDispatcherController::class,
-    'filterAttribute' => 'backend.modules.product.components.filterAttributesHelper.FilterAttributeController'
+    'filterAttribute' => 'backend.modules.product.components.filterAttributesHelper.FilterAttributeController',
+    'alert' => backend\components\alert\AlertController::class
   ],
 
   'components' => [
+    'alert' => [
+      'class' => backend\components\alert\Alert::class
+    ],
 
     'session' => [
       'cookieParams' => [

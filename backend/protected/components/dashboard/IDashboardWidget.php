@@ -10,4 +10,6 @@ namespace backend\dashboard;
 interface IDashboardWidget
 {
   public function render();
+
+  public function isVisible();
 }

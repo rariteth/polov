@@ -12,6 +12,7 @@
  *
  * @property BackendMenuComponent $menu
  * @property BBreadcrumbsManager $breadcrumbs
+ * @property \backend\components\alert\Alert $alert
  */
 class BApplication extends CWebApplication
 {

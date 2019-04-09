@@ -80,7 +80,7 @@ abstract class BController extends CController
    */
   public function beforeAction($action)
   {
-    $this->checkAccess($action);
+    //$this->checkAccess($action);
 
     if( in_array($action->id, array('index')) && Yii::app()->request->getQuery('popup', 'false') === 'false' )
     {

@@ -7,6 +7,7 @@
  * @package backend.modules.product
  */
 Yii::import('backend.components.BModule');
+Yii::import('backend.modules.product.ProductModuleConfig');
 
 class ProductModule extends BModule
 {
@@ -14,30 +15,15 @@ class ProductModule extends BModule
 
   public $name = 'Каталог продукции';
 
-  /**
-   * записи необходимо добавлять в строго определенном порядке, от корня дерева к вершинам
-   * формат записли потомок => родитель
-   * @return array
-   */
-  public function getStructureDeclaration()
-  {
-    return [
-      'section' => 'partition',
-      'type' => 'section',
-    ];
-  }
+  /** @var ProductModuleConfig */
+  public $config;
 
-  /**
-   * 'структурный тип' => 'Название родительского раздела'
-   * @return array
-   */
-  public function getStructureParentLabels()
+  protected function preinit()
   {
-    return [
-      'partition' => 'Основной раздел',
-      'section' => 'Основной раздел',
-      'type' => 'Раздел',
-    ];
+    $this->config = ProductModuleConfig::getInstance();
+
+    parent::preinit();
+
   }
 
   public function getThumbsSettings()
@@ -45,8 +31,8 @@ class ProductModule extends BModule
     return array(
       'product' => array(
         'origin' => array(4500, 4500),
-        'big' => array(466, 1012),
-        'pre' => array(218, 600),
+        'big' => array(660, 420),
+        'pre' => array(247, 156),
       )
     );
   }
@@ -86,7 +72,9 @@ class ProductModule extends BModule
       'backend.modules.product.components.sync.import.*',
 
       'backend.modules.product.modules.elastic.models.*',
-      'backend.modules.tag.models.BTag'
+      'backend.modules.tag.models.BTag',
+      'backend.modules.product.components.parameter.*',
+      'backend.modules.product.components.dynamicStructureDropdown.*',
     );
   }
 }

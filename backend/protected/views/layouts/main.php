@@ -53,6 +53,8 @@
 
   </div>
 
+  <?php Yii::app()->alert->renderAlertWidget();?>
+
   <script type="text/javascript">
     $(function() {
       // Запоминаем состояние меню (свернуто/развернуто)

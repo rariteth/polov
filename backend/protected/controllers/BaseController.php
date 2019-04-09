@@ -17,6 +17,7 @@ class BaseController extends BController
     else
     {
       $dashboard = new \backend\dashboard\Dashboard();
+      $dashboard->addWidget(new \backend\components\alert\AlertDashboardWidget());
       $dashboard->addWidget(new \backend\order\widgets\LastOrdersListDashboardWidget());
       $dashboard->addWidget(new \backend\product\widgets\LastModifiedProductsDashboardWidget);
       $dashboard->addWidget(new \backend\order\widgets\OrdersChartDashboardWidget());

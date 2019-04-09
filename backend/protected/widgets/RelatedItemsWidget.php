@@ -132,6 +132,8 @@ class RelatedItemsWidget extends CWidget
       if( is_null($attributeOptions) )
         continue;
 
+      BActiveForm::$fieldCounter++;
+
       $attribute = is_array($attributeOptions) ? $key : $attributeOptions;
       $tag = Arr::get($attributeOptions, 'tag', 'input');
       $type = Arr::get($attributeOptions, 'type', 'text');

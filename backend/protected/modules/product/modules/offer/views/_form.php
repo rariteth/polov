@@ -62,7 +62,6 @@ $this->widget('BGridView', array(
 <?php $this->widget('backend.modules.product.widgets.ParametersWidget', [
     'model' => $model,
     'form' => $form,
-    'productParameterClass' => 'BOfferParam',
     'hideInPopup' => false
  ]); ?>
 

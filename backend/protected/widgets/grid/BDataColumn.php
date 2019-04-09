@@ -15,6 +15,8 @@ class BDataColumn extends TbDataColumn
    */
   public $hideColumn;
 
+  public $filterItemContainer = 'div.col-xs-2';
+
   public function renderFilterCell()
   {
     if( $this->grid->filterPosition !== BGridView::FILTER_POS_SEPARATE )
@@ -95,5 +97,4 @@ class BDataColumn extends TbDataColumn
 
     return $htmlOptions;
   }
-
 }

@@ -27,7 +27,6 @@ Yii::import('frontend.share.components.product.ParamManager');
  * @property BProductParamAssignment $assignment
  * @method static BProductParamName model(string $class = __CLASS__)
  * @method BProductParamName groups()
- * @mixin BStructureFilterBehavior
  */
 class BProductParamName extends BActiveRecord
 {
@@ -37,6 +36,8 @@ class BProductParamName extends BActiveRecord
    * @var mixed Занчение параметра
    */
   public $value;
+
+  public $fieldStructure = ['[Общие]'];
 
   public static function getTypes()
   {
@@ -65,8 +66,7 @@ class BProductParamName extends BActiveRecord
     return array(
       'uploadBehavior' => array('class' => 'UploadBehavior', 'validAttributes' => 'img'),
       //'facetedParameterBehavior' => array('class' => 'backend.modules.product.models.behaviors.BFacetedParameterBehavior'),
-      'structureFilterBehavior' => array('class' => 'BStructureFilterBehavior', 'filterByAttribute' => 'section_id', 'label' => 'Раздел'),
-      'facetAliasBehavior' => ['class' => 'FacetAliasBehavior']
+      'facetAliasBehavior' => ['class' => FacetAliasBehavior::class]
     );
   }
   
@@ -133,33 +133,7 @@ class BProductParamName extends BActiveRecord
     
     return $types;
   }
-  
-  /**
-   * @param CDbCriteria $criteria
-   *
-   * @return BActiveDataProvider|CArrayDataProvider
-   */
-  public function search(CDbCriteria $criteria = null)
-  {
-    if( !isset($criteria) )
-      $criteria = new CDbCriteria();
-    
-    $event = new CEvent($this, array('criteria' => $criteria));
-    $this->onBeforeSearch($event);
-    foreach($this->findEventsInBehaviors('onBeforeSearch') as $behavior)
-    {
-      $behavior->onBeforeSearch($event);
-    }
-    
-    $criteria->together = true;
-    $criteria->with = array('assignment', 'variants');
-    $criteria->order = 't.position';
-    $criteria->compare('t.id', '<>'.self::ROOT_ID);
-    $criteria->compare('parent', self::ROOT_ID);
-    
-    return $this->buildParams($criteria);
-  }
-  
+
   public function getRelatedItems()
   {
     switch($this->key)
@@ -217,27 +191,5 @@ class BProductParamName extends BActiveRecord
     //$config['sync_id'] = ['class' => 'span2', 'label' => 'Guid'];
     
     return $config;
-  }
-  
-  /**
-   * @param CDbCriteria $criteria
-   *
-   * @return CArrayDataProvider
-   */
-  public function buildParams(CDbCriteria $criteria)
-  {
-    $params = array();
-    $groups = $this->findAll($criteria);
-    
-    foreach($groups as $group)
-    {
-      $params[] = $group;
-      foreach($group->children as $children)
-        $params[] = $children;
-    }
-    
-    return new CArrayDataProvider($params, array(
-      'pagination' => false
-    ));
   }
 }

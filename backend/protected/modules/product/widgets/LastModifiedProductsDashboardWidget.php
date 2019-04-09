@@ -53,6 +53,11 @@ class LastModifiedProductsDashboardWidget implements IDashboardWidget
           </div>';
   }
 
+  public function isVisible()
+  {
+    return true;
+  }
+
   protected function renderProducts()
   {
     $items = [];

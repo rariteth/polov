@@ -330,7 +330,7 @@ class ElementFactory
         $productData[$productField] = $daoCommon->getAll();
       else
       {
-        if( in_array($elementList[$index]['filter_type'], ['slider', 'range', '']) )
+        if( in_array($elementList[$index]['filter_type'], ['slider', 'range', '', 'sorting']) )
           continue;
 
         $column = Yii::app()->db->schema->getTable('product')->getColumn($productField);

@@ -9,6 +9,8 @@ $('.js-tabs .tabs-nav li a').click(function(e) {
   $panel.fadeIn();
 });
 
-$('.js-tabs').each(function() {
-  $(this).find('.tabs-nav li:first a').click();
+$(function() {
+  $('.js-tabs').each(function() {
+    $(this).find('.tabs-nav li:first a').click();
+  });
 });

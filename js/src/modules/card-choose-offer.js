@@ -28,7 +28,10 @@
 import PriceComponent from './vue-components/PriceComponent';
 import OffersListComponent from './vue-components/OffersListComponent';
 
-if( $('#js-card-price-app').length ) {
+window.initPriceApp = function() {
+  if( !$('#js-card-price-app').length )
+    return;
+
   let cardPriceApp = new Vue({
     el: '#js-card-price-app',
     components: {
@@ -55,3 +58,5 @@ if( $('#js-card-price-app').length ) {
     }
   });
 }
+
+window.initPriceApp();

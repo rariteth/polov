@@ -56,6 +56,8 @@ class Filter
    */
   private $elementList;
 
+  private $amount = 0;
+
   /**
    * @param string $filterKey - уникальный ключ фильтра
    * @param InterfaceStateStorage $stateStorage
@@ -193,6 +195,8 @@ class Filter
 
     $this->sendAmountResponse($amountTotal);
     $this->buildItems($itemAmounts);
+    $this->amount = $amountTotal;
+
 
     return $criteria;
   }
@@ -278,6 +282,15 @@ class Filter
     foreach($elementsIds as $id)
       if( isset($this->elements[$id]) )
         $this->elements[$id]->disableAll();
+  }
+
+  /**
+   * Возвращает количество найденных записей
+   * @return int
+   */
+  public function getAmount()
+  {
+    return $this->amount;
   }
 
   protected function checkStateParameters()

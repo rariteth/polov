@@ -96,7 +96,12 @@ class BProductAssignment extends BActiveRecord
   {
     $modelClass = $this->toToAssignmentAttribute($modelClass);
     $modelClass = 'BProduct'.ucfirst($modelClass);
+    /** @var CActiveRecord $model */
     $model = $modelClass::model();
+    if( $model->getTableSchema()->getColumn('name') && $criteria )
+    {
+      $criteria->order = $model->getTableAlias(false).'.name';
+    }
 
     return $model->findAll($criteria);
   }
@@ -186,7 +191,7 @@ class BProductAssignment extends BActiveRecord
    */
   protected function clearTreeAssignments(&$attributes)
   {
-    $structureDeclaration = Yii::app()->getModule('product')->getStructureDeclaration();
+    $structureDeclaration = ProductModuleConfig::getInstance()->getStructureDeclaration();
     $treeAssignments = BProductTreeAssignment::model()->findAll();
 
     $groupedData = [];

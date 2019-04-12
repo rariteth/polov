@@ -9,6 +9,7 @@ namespace backend\dashboard;
 
 class Dashboard
 {
+  /** @var array IDashboardWidget */
   protected $widgets = [];
 
   public function addWidget(IDashboardWidget $widget)
@@ -21,6 +22,8 @@ class Dashboard
    */
   public function getWidgets()
   {
-    return $this->widgets;
+    return array_filter($this->widgets, function (IDashboardWidget $widget){
+      return $widget->isVisible();
+    }) ;
   }
 }

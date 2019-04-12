@@ -82,9 +82,15 @@ abstract class BProductStructure extends BActiveRecord
   {
     $labels = parent::attributeLabels();
 
-    $structureLabels = $this->getProductModule()->getStructureParentLabels();
-    $labels['parentId'] = Arr::get($structureLabels, self::getRelationName(get_class($this)), '[Не определено]');
+    try
+    {
+      $element = self::getRelationName(get_class($this));
+      $labels['parentId'] = ProductModuleConfig::getInstance()->getParentLabel($element);
+    }
+    catch(RuntimeException $exception)
+    {
 
+    }
     return $labels;
   }
 
@@ -119,7 +125,7 @@ abstract class BProductStructure extends BActiveRecord
 
   protected function attachStructureBehavior()
   {
-    $structureDeclaration = $this->getProductModule()->getStructureDeclaration();
+    $structureDeclaration = ProductModuleConfig::getInstance()->getStructureDeclaration();
 
     $child = AssignmentHelper::modelToType(BApplication::cutClassPrefix(get_class($this)));
 
@@ -143,17 +149,6 @@ abstract class BProductStructure extends BActiveRecord
       return $behavior->getParentId();
 
     return null;
-  }
-
-  /**
-   * @return ProductModule
-   */
-  protected function getProductModule()
-  {
-    /**
-     * @var $module ProductModule
-     */
-    return Yii::app()->getModule('product');
   }
 
   /**

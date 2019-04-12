@@ -64,6 +64,8 @@ class FacetAliasBehavior extends SBehavior
 
   private $paramAlias;
 
+  private $paramAliasCache;
+
   public function init()
   {
     parent::init();
@@ -125,9 +127,17 @@ class FacetAliasBehavior extends SBehavior
     if( $this->owner->isNewRecord )
       return '';
 
+/*    if( !is_null($this->paramAliasCache) )
+      return $this->paramAliasCache;*/
+
     $parameterData = $this->getDaoFacet()->getParameterByAttributes(['parameter' => $this->owner->id]);
 
     return Arr::get($parameterData, 'alias');
+  }
+
+  public function setParamAliasCache($paramAlias)
+  {
+    $this->paramAliasCache = $paramAlias;
   }
 
   protected function setParamAlias($paramAlias)

@@ -9,7 +9,7 @@
 /**
  * Class AssignmentTreeElement
  */
-class AssignmentTreeElement extends ArrayObject implements ArrayAccess
+class AssignmentTreeElement extends ArrayObject implements ArrayAccess, JsonSerializable
 {
   public function getIndex()
   {
@@ -37,5 +37,19 @@ class AssignmentTreeElement extends ArrayObject implements ArrayAccess
       return $currentIndex;
 
     return implode('_', [$this->getIndexByElement($element['parent']), $currentIndex]);
+  }
+
+  public function jsonSerialize()
+  {
+    $array = $this->getArrayCopy();
+    $array['children'] = array_map(function(AssignmentTreeElement $element) {
+      $innerArray = $element->getArrayCopy();
+      unset($innerArray['parent']);
+      return $innerArray;
+    }, $array['children']);
+
+    unset($array['parent']);
+
+    return $array;
   }
 }

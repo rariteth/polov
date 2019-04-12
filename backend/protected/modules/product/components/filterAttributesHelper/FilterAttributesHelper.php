@@ -70,10 +70,11 @@ class FilterAttributesHelper
 
   protected function getParameterAttributes($parameter = null)
   {
-    $data = BProductParamName::model()->search();
+    $parameterManager = new ParameterManager();
+    $dataProvider = $parameterManager->getGridDataProvider();
 
     $groupedAttributes = [];
-    foreach($data->getData() as $item)
+    foreach($dataProvider->getData() as $item)
     {
       if( $item->parent == 1)
       {

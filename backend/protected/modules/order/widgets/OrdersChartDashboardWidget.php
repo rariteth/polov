@@ -29,6 +29,11 @@ class OrdersChartDashboardWidget implements IDashboardWidget
     echo $this->createHtml();
   }
 
+  public function isVisible()
+  {
+    return true;
+  }
+
   /**
    * @param \SplObjectStorage $list
    *

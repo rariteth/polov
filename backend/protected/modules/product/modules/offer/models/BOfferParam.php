@@ -38,45 +38,6 @@ class BOfferParam extends BActiveRecord
     );
   }
 
-  /**
-   * @param BOffer $offer
-   *
-   * @return BProductParamName[]
-   */
-  public function getParameters(BOffer $offer)
-  {
-    $paramName = new BProductParamName();
-    $criteria = $this->getParameterCriteria($paramName, $offer);
-
-    $parameters = array();
-    foreach($paramName->buildParams($criteria)->getData() as $name)
-    {
-      // todo: переписать на dao и вынести из цикла
-      $params = self::model()->findAllByAttributes(array('param_id' => $name->id, 'offer_id' => $offer->id));
-
-      foreach($params as $param)
-      {
-        switch($name->type)
-        {
-          case 'text':
-          case 'slider':
-            $name->value = $param->value;
-            break;
-
-          case 'radio':
-            $name->value[$param->id] = $param->variant_id;
-            break;
-
-          default:
-            $name->value[$param->id] = $param->variant_id;
-        }
-      }
-
-      $parameters[] = $name;
-    }
-
-    return $parameters;
-  }
 
   public function saveParameters(BOffer $offer, array $parameters)
   {
@@ -105,34 +66,6 @@ class BOfferParam extends BActiveRecord
     }
 
     $this->deleteOfferParameters($offer, $savedIds);
-  }
-
-  protected function getParameterCriteria($paramName, BOffer $offer)
-  {
-    $filterByAttribute = $paramName->filterByAttribute;
-    //$attributeValue = $offer->{$paramName->filterByAttribute};
-    $criteria = new CDbCriteria();
-    $criteria->compare('product_id', $offer->product_id);
-    $assignment = new DaoAssignment();
-    $assignments = $assignment->getAssignmentsRaw($criteria);
-    $idList = CHtml::listData($assignments, $filterByAttribute, $filterByAttribute);
-
-    $criteria = new CDbCriteria();
-    $criteria->order = 't.position';
-    $criteria->with = array('assignment', 'variants');
-    $criteria->addInCondition('assignment.'.$filterByAttribute, $idList);
-    //$criteria->addInCondition('assignment.'.$filterByAttribute, is_array($attributeValue) ? $attributeValue : array($attributeValue));
-    $criteria->addCondition('(assignment.'.$filterByAttribute.' IS NULL OR assignment.'.$filterByAttribute.' = 0)', 'OR');
-
-    $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
-    $criteria->compare('parent', BProductParamName::ROOT_ID);
-
-
-    $dao = new DaoOfferParameter();
-    $parentIdList = CHtml::listData($dao->getParametersNameByAttributes(['use_in_offer' => 1]), 'parent', 'parent');
-    $criteria->addInCondition('t.id', $parentIdList);
-
-    return $criteria;
   }
 
   /**

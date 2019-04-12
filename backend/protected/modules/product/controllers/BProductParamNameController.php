@@ -14,6 +14,27 @@ class BProductParamNameController extends BController
 
   public $modelClass = 'BProductParamName';
 
+  /**
+   * @throws Exception
+   */
+  public function actionIndex()
+  {
+    $model = $this->createFilterModel();
+
+    $parameterManager = new ParameterManager();
+    $filterAttributesFromPost = Yii::app()->request->getParam(CHtml::modelName(ParameterFilter::class));
+    $filterAttributes = Arr::extract($filterAttributesFromPost, array_merge($this->getStructureChain(), ['common']));
+    $parameterManager->getFilter()->setValues($filterAttributes);
+
+    $dataProvider = $parameterManager->getGridDataProvider();
+
+    $this->render('index', array(
+      'model' => $model,
+      'dataProvider' => $dataProvider,
+      'structureColumn' => $parameterManager->getFilter()->createColumn(),
+    ));
+  }
+
   public function actionCreate()
   {
     $model = new $this->modelClass;
@@ -115,9 +136,19 @@ class BProductParamNameController extends BController
   protected function saveGroup($model)
   {
     $assignmentModel = $model->assignment ? $model->assignment : new BProductParamAssignment();
-    $assignmentModel->setAttributes(Yii::app()->request->getPost(get_class($assignmentModel)), false);
 
-    $this->saveModels(array($model, $assignmentModel));
+    if( Yii::app()->request->isPostRequest )
+    {
+      $attributeNames = array_map(function ($value) {
+        return AssignmentHelper::typeToField($value);
+      }, $this->getStructureChain());
+
+      $attributesFromPost = Yii::app()->request->getParam(CHtml::modelName($assignmentModel));
+      $attributes = Arr::extract($attributesFromPost, $attributeNames);
+      $assignmentModel->setAttributes($attributes, false);
+      $this->saveModels(array($model, $assignmentModel));
+    }
+
     $this->render('_form', array(
       'model' => $model,
       'assignmentModel' => $assignmentModel,
@@ -127,5 +158,10 @@ class BProductParamNameController extends BController
   protected function getModelsAllowedForSave()
   {
     return array('variants' => 'BProductParamVariant');
+  }
+
+  public function getStructureChain()
+  {
+    return ProductModuleConfig::getInstance()->getParameterFilterChain();
   }
 }

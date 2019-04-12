@@ -82,7 +82,7 @@ class BModule extends \argilla\core\module\Module
 
   public function getUploadPath()
   {
-    return Yii::app()->getFrontendRoot().$this->defaultUploadDir.$this->id.'/';
+    return GlobalConfig::instance()->rootPath.'/'.$this->defaultUploadDir.$this->id.'/';
   }
 
   public function getUploadUrl()

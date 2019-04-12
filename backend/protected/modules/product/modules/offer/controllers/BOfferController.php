@@ -58,8 +58,9 @@ class BOfferController extends BController
       $suffix = [];
       /** @var BOffer $model */
       $model = $event->sender;
-      $parameters = BOfferParam::model()->getParameters($model);
-      foreach($parameters as $parameter)
+      $parameterManager = new ParameterManager();
+      $dataProvider = $parameterManager->getOfferDataProvider($model->product->id, $model->id);
+      foreach($dataProvider->getData() as $parameter)
       {
         if( $parameter->parent == 1)
           continue;

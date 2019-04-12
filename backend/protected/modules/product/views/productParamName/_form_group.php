@@ -8,6 +8,6 @@
 
 <?php echo $form->textFieldRow($model, 'name'); ?>
 
-<?php echo $form->dropDownListDefaultRow($assignmentModel, $model->filterByAttribute, $model->getFilterModel()->listData(), ['label' => $model->label]); ?>
+<?php echo $form->dynamicStructureRow($assignmentModel, $this->getStructureChain()) ?>
 
 <?php echo $form->textFieldRow($model, 'key', array('class' => 'span4'));?>

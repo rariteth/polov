@@ -36,39 +36,18 @@ class BProductParam extends BActiveRecord
     );
   }
 
-  public function getParameters(BProduct $product)
+  /**
+   * @param $id
+   * @param $value
+   * @param array $types
+   *
+   * @return null
+   */
+  protected function getVariantId($id, $value, array $types)
   {
-    $paramName = new BProductParamName();
-    $criteria = $this->getParameterCriteria($paramName, $product);
-
-    $parameters = array();
-    foreach($paramName->buildParams($criteria)->getData() as $name)
-    {
-      // todo: переписать на dao и вынести из цикла
-      $params = self::model()->findAllByAttributes(array('param_id' => $name->id, 'product_id' => $product->id));
-
-      foreach($params as $param)
-      {
-        switch($name->type)
-        {
-          case 'text':
-          case 'slider':
-            $name->value = $param->value;
-            break;
-
-          case 'radio':
-            $name->value[$param->id] = $param->variant_id;
-            break;
-
-          default:
-            $name->value[$param->id] = $param->variant_id;
-        }
-      }
-
-      $parameters[] = $name;
-    }
-
-    return $parameters;
+    // из-за ограничения по внешним ключам записываем id варианта и текстовое значение
+    // в разные столбцы таблицы параметров
+    return !in_array($types[$id], array('text', 'slider')) ? $value : null;
   }
 
   public function saveParameters(BProduct $product, array $parameters)
@@ -104,37 +83,6 @@ class BProductParam extends BActiveRecord
     }
 
     $this->deleteProductParameters($product, $savedIds, $excludeParameterIdList);
-  }
-
-  protected function getParameterCriteria($paramName, $product)
-  {
-    $filterByAttribute = $paramName->filterByAttribute;
-    $attributeValue = $product->{$paramName->filterByAttribute};
-
-    $criteria = new CDbCriteria();
-    $criteria->order = 't.position';
-    $criteria->with = array('assignment', 'variants');
-    $criteria->addInCondition('assignment.'.$filterByAttribute, is_array($attributeValue) ? $attributeValue : array($attributeValue));
-    $criteria->addCondition('(assignment.'.$filterByAttribute.' IS NULL OR assignment.'.$filterByAttribute.' = 0)', 'OR');
-
-    $criteria->compare('t.id', '<>'.BProductParamName::ROOT_ID);
-    $criteria->compare('parent', BProductParamName::ROOT_ID);
-
-    return $criteria;
-  }
-
-  /**
-   * @param $id
-   * @param $value
-   * @param array $types
-   *
-   * @return null
-   */
-  protected function getVariantId($id, $value, array $types)
-  {
-    // из-за ограничения по внешним ключам записываем id варианта и текстовое значение
-    // в разные столбцы таблицы параметров
-    return !in_array($types[$id], array('text', 'slider')) ? $value : null;
   }
 
   /**

@@ -30,8 +30,11 @@ class BackendMenuComponent extends CApplicationComponent
       'itemOptions' => array('class' => 'logout'),
     ];
 
+    $countElement = Yii::app()->alert->getCounter()->html();
+    //$countElement = $alertCounter->count ? '<span class="label '.$alertCounter->class.'">'.$alertCounter->count.'</span>' : '';
+
     array_unshift($menu,  [
-      'label' => '<i class="fa fa-dashboard"></i> Панель',
+      'label' => '<i class="fa fa-dashboard"></i>'.$countElement.' Панель',
       'url' => array('/base/index'),
       'itemOptions' => array('class' => 'logout'),
     ]);

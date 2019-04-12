@@ -18,6 +18,11 @@ class LastOrdersListDashboardWidget implements IDashboardWidget
     echo $this->createHtml();
   }
 
+  public function isVisible()
+  {
+    return true;
+  }
+
   private function createHtml()
   {
     $criteria = new \CDbCriteria();

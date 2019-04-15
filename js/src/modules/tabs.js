@@ -5,8 +5,8 @@ $('.js-tabs .tabs-nav li a').click(function(e) {
   const $panel = $($this.attr('href'));
 
   $this.closest('li').addClass('is-active').siblings().removeClass('is-active');
-  $panel.closest('.tabs').find('.tabs-panel').hide();
-  $panel.fadeIn();
+  $panel.closest('.tabs').find('.tabs-panel').removeClass('is-active').hide();
+  $panel.fadeIn().addClass('is-active');
 });
 
 $(function() {

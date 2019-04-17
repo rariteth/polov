@@ -45,7 +45,7 @@ trait ImagePropertyTrait
   {
     $fileName = basename($this->getSourceFilePath());
     $fileNameArray = explode('.', $fileName);
-    $indexNameWithoutExtension = count($fileNameArray) - 2;
+    $indexNameWithoutExtension = 0;
     $fileNameArray[$indexNameWithoutExtension] = $this->prefix.$fileNameArray[$indexNameWithoutExtension];
     return implode('.', $fileNameArray);
   }

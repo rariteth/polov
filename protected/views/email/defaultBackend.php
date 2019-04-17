@@ -6,27 +6,35 @@
  */
 ?>
 <?php
-  $modelFields = isset($fields) ? $fields : array();
-  if( isset($model) && $model instanceof CModel )
+$modelFields = isset($fields) ? $fields : array();
+if( isset($model) && $model instanceof CModel )
+{
+  foreach($model->attributeLabels() as $attribute => $label)
   {
-    foreach($model->getAttributes() as $attribute)
-    {
-      $label = $model->getAttributeLabel($attribute);
-
-      if( isset($exceptedAttributes) && in_array($attribute, $exceptedAttributes ) )
-        continue;
-
-      if( !empty($model->getAttribute($attribute)) && !isset($modelFields[$label])  )
-        $modelFields[$label] = $model->getAttribute($attribute);
-    }
+    if( isset($exceptedAttributes) && in_array($attribute, $exceptedAttributes ) )
+      continue;
+    
+    if( !empty($model->$attribute) && !isset($modelFields[$label])  )
+      $modelFields[$label] = $model->$attribute;
   }
+}
 
-  if( !($sourceUrl = Yii::app()->request->getParam('sourceUrl')) )
+if($model->asa('imagesBehavior'))
+{
+  $files = [];
+  foreach($model->getImagesList(true) as $file)
   {
-    $sourceUrl = Yii::app()->request->hostInfo.Yii::app()->request->url;
+    $files[] = "<a style=\"font-size: 13px;color: #000000;\" href=\"{$file}\">{$file}</a>";
   }
+  $modelFields['Фалы'] = implode('<br/>', $files);
+}
 
-  $modelFields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blank']);
+if( !($sourceUrl = Yii::app()->request->getParam('sourceUrl')) )
+{
+  $sourceUrl = Yii::app()->request->hostInfo.Yii::app()->request->url;
+}
+
+$modelFields['Форма отправлена со страницы'] = CHtml::link($sourceUrl, $sourceUrl, ['target' => '_blank']);
 ?>
 
 <?php  if( !empty($modelFields) ) {?>

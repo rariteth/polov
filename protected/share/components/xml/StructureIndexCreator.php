@@ -14,12 +14,12 @@ class StructureIndexCreator
     'category' => 'category',
     'collection' => 'collection'
   );
-
-  public function create($elementType, $index)
+  
+  public function create($elementType, $index, $parentId = null)
   {
     if( !($prefix = Arr::get($this->structureIndexPrefix, $elementType)) )
       throw new RuntimeException('Структурный элемент '.$elementType.' не найден');
-
-    return $prefix.$index;
+    
+    return ($parentId ? $parentId : '').$prefix.$index;
   }
 }

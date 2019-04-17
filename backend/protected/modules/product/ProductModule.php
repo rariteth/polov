@@ -32,7 +32,7 @@ class ProductModule extends BModule
       'product' => array(
         'origin' => array(4500, 4500),
         'big' => array(660, 420),
-        'pre' => array(247, 156),
+        'pre' => array(256, 156),
       )
     );
   }

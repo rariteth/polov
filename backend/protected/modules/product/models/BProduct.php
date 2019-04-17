@@ -212,7 +212,9 @@ class BProduct extends BActiveRecord
     return array(
       'main' => 'Основное',
       'gallery' => 'Галерея',
-      'document' => 'Документ',
+      'details' => 'Галерея',
+      'geometry' => 'Геометрия',
+      //'document' => 'Документ',
     );
   }
 

@@ -26,11 +26,11 @@
 class ActiveImageBehavior extends SBehavior
 {
   public $imageClass;
-
+  
   private $images;
-
+  
   private $filter = [];
-
+  
   /**
    * @throws CException
    */
@@ -41,7 +41,7 @@ class ActiveImageBehavior extends SBehavior
       throw new CException('Can not attach ActiveImageBehavior without imageClass property');
     }
   }
-
+  
   /**
    * @param string $type
    *
@@ -52,11 +52,11 @@ class ActiveImageBehavior extends SBehavior
   {
     if( $image = Arr::reset($this->getImages($type)) )
       return $image;
-
+    
     // изображения по умолчанию
     return Yii::createComponent(['class' => $this->imageClass]);
   }
-
+  
   /**
    * @param string $type
    *
@@ -66,31 +66,31 @@ class ActiveImageBehavior extends SBehavior
   {
     if( !isset($this->images) )
       $this->setImages($this->findImages());
-
+    
     if( empty($this->images[$type]) )
       return [];
-
+    
     if( empty($this->filter) )
       return $this->images[$type];
-
+    
     $filtered = array_filter($this->images[$type], function (FActiveImage $image) {
       $filter = !empty($image->filter) ? json_decode($image->filter, true) : null;
       if( !$filter )
         return false;
-
+      
       if( empty($filter['parameter']) )
         return false;
-
+      
       //пока делаем фильтрацию только по одному параметру
       $paramNameId = key($filter['parameter']);
       $variantId = $filter['parameter'][$paramNameId];
-
+      
       return isset($this->filter[$paramNameId][$variantId]);
     });
-
+    
     return empty($filtered) ? $this->images[$type] : $filtered;
   }
-
+  
   /**
    * @param array $images
    *
@@ -100,11 +100,11 @@ class ActiveImageBehavior extends SBehavior
   {
     if( !isset($this->images) )
       $this->images = [];
-
+    
     foreach($images as $image)
       $this->images[$image['type']][$image['name']] = $image;
   }
-
+  
   public function setImageForDataProvider(BaseList $list)
   {
     try
@@ -112,13 +112,13 @@ class ActiveImageBehavior extends SBehavior
       $list->attachEventHandler('onAfterFetchData', function () use ($list) {
         $criteria = new CDbCriteria();
         $criteria->order = 'IF(position = 0, 1, 0), IF(position = "", 1, 0), position';
-
+        
         $modelImages = $list->getDataProvider()->findRecords('parent', $this->imageClass, null, $criteria);
-
+        
         $images = array();
         foreach($modelImages as $image)
           $images[$image['parent']][] = $image;
-
+        
         /**
          * @var $model ActiveImageBehavior
          */
@@ -133,7 +133,7 @@ class ActiveImageBehavior extends SBehavior
             $model->setImages([]);
           }
         }
-
+        
         if( !empty($list->filters) )
         {
           /** @var \argilla\filter\components\Filter $filter */
@@ -149,12 +149,12 @@ class ActiveImageBehavior extends SBehavior
     {
     }
   }
-
+  
   public function setImageFilter($elementId, $itemId)
   {
     $this->filter[$elementId][$itemId] = $itemId;
   }
-
+  
   private function findImages()
   {
     $criteria = new CDbCriteria();
@@ -164,7 +164,17 @@ class ActiveImageBehavior extends SBehavior
      * @var SActiveRecord $model
      */
     $model = new $this->imageClass;
-
+    
     return $model->findAll($criteria);
   }
+  
+  public function getImagesList($absolute = false, $type = 'main')
+  {
+    $data = [];
+    foreach($this->getImages($type) as $image)
+      $data[] = ($absolute ? \Yii::app()->request->getHostInfo() : '').$image->__toString();
+    
+    return $data;
+  }
+  
 }

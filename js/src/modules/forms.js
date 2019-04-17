@@ -46,7 +46,9 @@ $('.js-radio input').trigger('initRadio');
 // Textarea autosize
 // -----------------
 
-autosize($('textarea'));
+$(function() {
+  autosize($('textarea'));
+});
 
 
 // Fileinputs

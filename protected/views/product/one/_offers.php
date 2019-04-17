@@ -8,10 +8,10 @@
         <offers-list-component :offers-list='<?=json_encode($offers)?>' inline-template>
           <div>
             <label class="item js-radio"
-                   v-bind:class="{'is-checked': isActive(offer.id)}"
+                   v-bind:class="getClass(offer)"
                    v-bind:data-size="offer.text"
                    v-for="offer in offersList"
-                   @click="$root.offer = offer">{{offer.text}}</label>
+                   @click="click(offer)">{{offer.text}}</label>
           </div>
         </offers-list-component>
 

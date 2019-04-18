@@ -51,7 +51,7 @@ final class ElasticIndexer
   public function __construct($indexAlias, $indexType)
   {
     $this->indexAlias = ESHelper::getIndexPrefix().$indexAlias;
-    $this->processName = ESHelper::getProcessName($this->indexAlias);
+    $this->processName = ESHelper::getProcessName($indexAlias);
     $this->indexType = $indexType;
     $this->client = Yii::app()->esConnection ?? new Connection();
   }

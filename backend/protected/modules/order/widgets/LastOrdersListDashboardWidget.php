@@ -97,7 +97,7 @@ class LastOrdersListDashboardWidget implements IDashboardWidget
                     <td>'.$bayerName.'</td>
                     <td>'.$status.'</td>
                     <td>'.$date.'</td>
-                    <td><a class="update btn btn-primary btn-flat btn-xs fa fa-pencil" title="Редактировать" rel="tooltip" href="/backend/order/order/update/'.$order->getId().'"><i class="icon-pencil"></i></a></td>
+                    <td><a class="update btn btn-primary btn-flat btn-xs fa fa-pencil pull-right" title="Редактировать" rel="tooltip" href="/backend/order/order/update/'.$order->getId().'"><i class="icon-pencil"></i></a></td>
                   </tr>';
   }
 }

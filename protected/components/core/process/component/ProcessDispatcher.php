@@ -19,7 +19,11 @@ class ProcessDispatcher
   public function getProcessInfo()
   {
     $data = [];
-    $files = CFileHelper::findFiles(Yii::getPathOfAlias('frontend.runtime').DIRECTORY_SEPARATOR.trim($this->dir, '\/'), ['fileTypes' => ['process'], 'level' => 0]);
+    $path = Yii::getPathOfAlias('frontend.runtime').DIRECTORY_SEPARATOR.trim($this->dir, '\/');
+    if( !file_exists($path) )
+      CFileHelper::createDirectory($path, 777);
+
+    $files = CFileHelper::findFiles($path, ['fileTypes' => ['process'], 'level' => 0]);
     foreach($files as $file)
     {
       $name = basename($file, '.process');

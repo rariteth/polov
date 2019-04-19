@@ -7,6 +7,7 @@
  */
 Yii::import('frontend.share.components.dao.DaoAssignment');
 Yii::import('frontend.share.helpers.SortingHelper');
+Yii::import('backend.components.AssignmentTreeElement');
 
 class StructureTree implements JsonSerializable
 {

@@ -42,6 +42,7 @@ Yii::import('share.components.dao.DaoParameter');
  * @property BProductAssignment $assignment
  * @property BAssociation[] $associations
  * @mixin BFacetedSearchBehavior
+ * @mixin BOfferBehavior
  */
 class BProduct extends BActiveRecord
 {
@@ -150,7 +151,7 @@ class BProduct extends BActiveRecord
 
   public function behaviors()
   {
-    return array(
+    $behaviors = [
 
       // Привязка изображений к параметрам
       'imageRelation' => [
@@ -163,21 +164,31 @@ class BProduct extends BActiveRecord
         'validAttributes' => 'product_img'
       ),
 
+      'associatedFilter' => array(
+        'class' => 'AssociatedFilterBehavior',
+      ),
       /*  todo: не использоватьить с elasticSearch
             'facetedSearchBehavior' => array(
               'class' => 'BFacetedSearchBehavior'
             ),*/
-      'associatedFilter' => array(
-        'class' => 'AssociatedFilterBehavior',
-      ),
-      /*      'updateProductPrice' => array(
-              'class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior',
-            ),*/
+
+
+
+
+
+
       /*      'commonAssociationBehavior' => array(
               'class' => 'backend.modules.product.modules.commonAssociation.models.BCommonAssociationBehavior',
               'associationGroup' => 'color'
             ),*/
-    );
+    ];
+    $offerModule = Yii::app()->getModule('product')->getModule('offer');
+    if( $offerModule->enabled )
+    {
+      $behaviors['updateProductPriceBehavior'] = ['class' => 'backend.modules.product.models.behaviors.BUpdateProductPriceBehavior'];
+      $behaviors['offerBehavior'] = ['class' => 'offer.models.behaviors.BOfferBehavior'];
+    }
+    return $behaviors;
   }
 
   public function relations()

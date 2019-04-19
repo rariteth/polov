@@ -315,6 +315,9 @@ abstract class FilterElement extends CComponent
     return $this instanceof FilterElementSlider;
   }
 
+  /**
+   * @return FilterElementUi
+   */
   public function ui()
   {
     if( is_null($this->ui) )

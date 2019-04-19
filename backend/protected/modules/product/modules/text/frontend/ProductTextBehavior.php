@@ -70,7 +70,7 @@ class ProductTextBehavior extends SBehavior
     {
       return $text;
     }
-    else if( $model instanceof CComponent && $model->canGetProperty($attribute) )
+    else if( $model instanceof CComponent && ($model->canGetProperty($attribute) || in_array($attribute, array_keys($model->attributes)) ) )
     {
       return $model->$attribute;
     }

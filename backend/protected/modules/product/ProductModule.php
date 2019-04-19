@@ -75,6 +75,7 @@ class ProductModule extends BModule
       'backend.modules.tag.models.BTag',
       'backend.modules.product.components.parameter.*',
       'backend.modules.product.components.dynamicStructureDropdown.*',
+      'backend.modules.product.models.dump.*',
     );
   }
 }

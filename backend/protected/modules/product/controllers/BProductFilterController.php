@@ -24,7 +24,7 @@ class BProductFilterController extends BController
   {
     Yii::app()->attachEventHandler('onEndRequest', function ($event) {
       ViewHelper::showFlash('Обновление фильтров началось и может занять несколько минут');
-      //Utils::finishRequest();
+      Utils::finishRequest();
       Utils::longLife(15);
       Utils::useDummyLogger();
 

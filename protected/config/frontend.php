@@ -74,6 +74,7 @@ $config = [
     'frontend.widgets.basket.*',
     'frontend.forms.FormLayouts',
     'frontend.components.banner.*',
+    'backend.modules.product.models.dump.*',
   ],
 
 

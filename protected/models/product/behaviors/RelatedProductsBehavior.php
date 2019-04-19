@@ -72,7 +72,7 @@ class RelatedProductsBehavior extends AssociationBehavior
     }
 
     $orderList = [
-      'IF(dump > ' . ProductDump::NOT_AVAILABLE . ', 0, 1)',
+      'dump DESC',
       'ABS(price - '.$this->owner->getPrice().')',
     ];
     $orderList[] = $order;

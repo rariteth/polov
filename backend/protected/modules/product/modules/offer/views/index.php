@@ -28,7 +28,7 @@ $columns = array(
   array(
     'name' => 'dump',
     'header' => 'В наличии',
-    'value' => '$data->dump == 0 ? "Нет" : "Да"',
+    'value' => 'Arr::get(BProductDump::listData(), $data->dump, "")',
     'filter' => array(0 => 'Нет', 1 => 'Да')
   ),
 );

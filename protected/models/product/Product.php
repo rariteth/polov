@@ -191,11 +191,11 @@ class Product extends SActiveRecord implements argilla\basket\interfaces\Interfa
     }
 
     return $this->relatedData;
-  }
 
-  public function defaultCollectionItems()
-  {
-    return $this->getParametersByKeys(['basket']);
+
+
+
+
   }
 
 }

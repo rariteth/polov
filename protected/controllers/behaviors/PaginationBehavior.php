@@ -45,7 +45,14 @@ class PaginationBehavior extends SBehavior
   {
     $index = $this->getCurrentPageSizeIndex();
 
-    return isset($this->pageSizeRange[$index]['size']) ? $this->pageSizeRange[$index]['size'] : $this->pageSizeRange[$index];
+    if( isset($this->pageSizeRange[$index]['size']) )
+      $pageSize = $this->pageSizeRange[$index]['size'];
+    else if(isset( $this->pageSizeRange[$index]))
+      $pageSize = $this->pageSizeRange[$index];
+    else
+      $pageSize = Arr::reset($this->pageSizeRange);
+
+    return $pageSize;
   }
 
   public function getCurrentPageSizeIndex()

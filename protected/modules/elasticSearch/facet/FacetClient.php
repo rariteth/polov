@@ -28,7 +28,7 @@ class FacetClient extends ElasticClient
     $this->daoFacet = new DaoFacet();
   }
 
-  public function getAmounts($criteria, FilterState $state, $offset = 0, $size = 100000)
+  public function getAmounts($criteria, array $stateArray, $offset = 0, $size = 100000)
   {
     $facetList = $this->daoFacet->getParametersByAttributes(['visible' => 1]);
     $filterTypeList = CHtml::listData($facetList, 'parameter', 'filter_type');
@@ -39,7 +39,6 @@ class FacetClient extends ElasticClient
     $searchBuilder->buildQueryFromDbCriteria($criteria);
     $searchBuilder->buildSortingFromDbCriteria($criteria);
 
-    $stateArray = $state->toArray();
     $searchBuilder->setTermBuilder(new TermBuilder($filterTypeList));
     $searchBuilder->buildPostFilter($stateArray);
     $searchBuilder->buildAggregations($stateArray, $facetList);

@@ -85,12 +85,28 @@ class DaoAssignment extends AbstractDao
   }
 
   /**
+   * @param array $list
+   *
+   * @return array
+   * @throws Exception
+   */
+  public function getStructureList($list = [])
+  {
+    $output = [];
+    foreach($list as $element)
+    {
+      $output[$element] = Arr::indexBy($this->getStructureElements('{{product_'.$element.'}}', []), 'id');
+    }
+    return $output;
+  }
+  /**
    * @param array $structure ['partition', 'section', 'type', 'category']
+   * @param bool $visibleOnly
    *
    * @return mixed
    * @throws Exception
    */
-  public function getAssignmentByStructure(array $structure)
+  public function getAssignmentByStructure(array $structure, $visibleOnly = true)
   {
     $key = serialize($structure);
     if( isset($this->assignments[$key]) )
@@ -100,13 +116,18 @@ class DaoAssignment extends AbstractDao
 
     $structureData = [];
     $tableList = array_combine($structure, array_map(function ($value){ return "{{product_{$value}}}";}, $structure));
+    $conditionAttributes = [];
+    if( $visibleOnly )
+      $conditionAttributes['visible'] = 1;
     foreach($tableList as $structureItem => $table)
     {
-      $structureData[$structureItem] = Arr::indexBy($this->getStructureElements($table, ['visible' => 1]), 'id');
+      $structureData[$structureItem] = Arr::indexBy($this->getStructureElements($table, $conditionAttributes), 'id');
     }
 
     $criteria = new CDbCriteria();
-    $criteria->addCondition('visible = 1');
+
+    if( $visibleOnly )
+      $criteria->addCondition('visible = 1');
     $criteria->distinct = true;
     $filedList = array_combine($structure, array_map(function ($value){ return "`{$value}_id` AS `{$value}`"; }, $structure));
     $criteria->select = implode(', ', $filedList);

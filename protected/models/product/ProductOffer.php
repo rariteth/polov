@@ -94,12 +94,12 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
 
   public function isAvailable()
   {
-    return $this->dump == 1;
+    return $this->dump == ProductDump::AVAILABLE;
   }
 
   public function isNotAvailable()
   {
-    return $this->dump == 0;
+    return $this->dump == ProductDump::NOT_AVAILABLE;
   }
 
   public function getGetExternalId()
@@ -132,6 +132,7 @@ class ProductOffer extends SActiveRecord implements argilla\basket\interfaces\In
       'basketData' => Yii::app()->controller->basket->ui->prepareInputData($this, true),
       'price' => $this->getPrice(),
       'oldPrice' => $this->getPriceOld(),
+      'disabled' => $this->isNotAvailable()
     ];
   }
 }

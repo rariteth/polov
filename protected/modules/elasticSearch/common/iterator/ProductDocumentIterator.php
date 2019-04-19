@@ -53,7 +53,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
     foreach($this->fields as $field)
     {
       if( $field['field_type'] === "assignment" )
-        $this->assignmentFields[$field['parameter']] = $field['parameter'];
+         $this->assignmentFields[$field['parameter']] = $field['parameter'];
 
       if( $field['field_type'] === "product" )
         $this->productsFields[$field['parameter']] = $field['parameter'];

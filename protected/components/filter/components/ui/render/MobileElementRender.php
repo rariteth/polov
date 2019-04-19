@@ -8,6 +8,8 @@
 namespace argilla\filter\components\ui\render;
 
 use argilla\filter\components\elements\FilterElement;
+use Yii, CClientScript, CHtml;
+use Arr;
 
 class MobileElementRender
 {

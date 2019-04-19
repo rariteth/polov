@@ -98,10 +98,7 @@ class BBreadcrumbsManager
   protected function initDefaultController()
   {
     $controllerName  = Yii::app()->controller->module->defaultController;
-    if( strpos("/", $controllerName) )
-      $controllerClass = ucfirst($controllerName).'Controller';
-    else
-      $controllerClass = $controllerName;
+    $controllerClass = ucfirst($controllerName).'Controller';
 
     if( class_exists($controllerName, false) )
       $this->defaultModuleController = new $controllerClass($controllerName);
@@ -144,7 +141,16 @@ class BBreadcrumbsManager
    */
   protected function initBreadcrumbsWithExistingModel()
   {
-    $this->breadcrumbs[$this->controller->name] = self::$indexName;
+    if( isset($this->controller) && isset($this->controller->module) )
+    {
+      $url = [
+        $this->controller->module->id,
+        $this->controller->id,
+        self::$indexName
+      ];
+
+      $this->breadcrumbs[$this->controller->name] = '/backend/'.implode('/', $url);
+    }
 
     if( $this->model instanceof BProduct && !empty($this->model->parent) )
     {

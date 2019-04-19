@@ -98,7 +98,12 @@ class BBreadcrumbsManager
   protected function initDefaultController()
   {
     $controllerName  = Yii::app()->controller->module->defaultController;
-    $controllerClass = ucfirst($controllerName).'Controller';
+
+    if( strpos($controllerName, "\\") === false )
+      $controllerClass = ucfirst($controllerName).'Controller';
+    else
+      $controllerClass = $controllerName;
+
 
     if( class_exists($controllerName, false) )
       $this->defaultModuleController = new $controllerClass($controllerName);

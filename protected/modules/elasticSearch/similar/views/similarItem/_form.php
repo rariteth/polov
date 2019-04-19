@@ -45,7 +45,7 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
     ], true);?>
   <?php }?>
 
-  <?php echo $form->textAreaRow($model, 'eval_code', ['class' => 'span2', 'hint' => 'Пример: return $value > 10 ? 0 : 1;']); ?>
+  <?php echo $form->textAreaRow($model, 'eval_code', ['class' => 'span2', 'hint' => 'Пример: return $value > 10 ? 0 : 1; или return $product[\'dump\'] == 0 ? 0 : 1;']); ?>
 
   <?php echo $form->checkBoxRow($model, 'visible'); ?>
 

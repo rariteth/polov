@@ -8,6 +8,7 @@
 namespace argilla\elasticSearch\facet;
 
 use argilla\elasticSearch\common\components\DocumentIteratorInterface;
+use argilla\elasticSearch\common\components\ESHelper;
 use YiiElasticSearch\Document;
 use Yii, CDbCriteria, ProductSqlIterator, DaoAssignment, DaoParameter;
 use Arr;
@@ -53,7 +54,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
     foreach($this->fields as $field)
     {
       if( $field['field_type'] === "assignment" )
-         $this->assignmentFields[$field['parameter']] = $field['parameter'];
+        $this->assignmentFields[$field['parameter']] = $field['parameter'];
 
       if( $field['field_type'] === "product" )
         $this->productsFields[$field['parameter']] = $field['parameter'];
@@ -199,7 +200,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       unset($source[$fieldData['parameter']]);
   }
 
-  protected function formatValue($value, $type, $fieldData = null)
+  protected function formatValue($value, $type, $fieldData = null, $product = [])
   {
     if( !empty($fieldData['eval_code']) )
     {
@@ -214,7 +215,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
           $evalValue = $value === "" ? "null" : $value;
         }
 
-        $value = @eval("\$value=".$evalValue.";".$fieldData['eval_code']);
+        $value = ESHelper::evalExpression($fieldData['eval_code'], ['value' => $evalValue, 'product' => $product]);
       }
       catch(\ParseError $e)
       {
@@ -238,7 +239,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       $formatValue = [];
       foreach($value as $valueItem)
       {
-        $formatValue[] = $this->formatValue($valueItem, $type);
+        $formatValue[] = $this->formatValue($valueItem, $type, $fieldData, $product);
       }
 
       return $formatValue;

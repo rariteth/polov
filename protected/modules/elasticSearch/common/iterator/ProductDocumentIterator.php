@@ -263,7 +263,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       $formatValue = [];
       foreach($value as $valueItem)
       {
-        $formatValue[] = $this->formatValue($valueItem, $type);
+        $formatValue[] = $this->formatValue($valueItem, $type, $fieldData, $product);
       }
 
       return $formatValue;

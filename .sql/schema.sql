@@ -300,6 +300,24 @@ CREATE TABLE `contact_textblock` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Table structure for table `dashboard_message`
+--
+
+DROP TABLE IF EXISTS `dashboard_message`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `dashboard_message` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `type` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `details` text NOT NULL,
+  `create_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `visible` tinyint(1) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `faceted_group`
 --
 
@@ -1186,7 +1204,6 @@ CREATE TABLE `product_img` (
   `notice` varchar(255) NOT NULL,
   `position` int(11) NOT NULL,
   `type` varchar(255) NOT NULL DEFAULT 'main',
-  `filter` text NOT NULL,
   PRIMARY KEY (`id`),
   KEY `parent` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -1206,7 +1223,6 @@ CREATE TABLE `product_offer` (
   `position` int(11) DEFAULT '0',
   `product_id` int(10) unsigned NOT NULL,
   `name` varchar(255) NOT NULL,
-  `name_suffix` varchar(255) NOT NULL,
   `url` varchar(255) NOT NULL,
   `price` decimal(10,2) DEFAULT NULL,
   `price_old` decimal(10,2) NOT NULL,
@@ -2003,4 +2019,4 @@ CREATE TABLE `wysiwyg_type` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2019-03-19 17:16:04
+-- Dump completed on 2019-04-19 14:18:50

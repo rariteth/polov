@@ -38,7 +38,7 @@ class LastModifiedProductsDashboardWidget implements IDashboardWidget
 
     return '<div class="box box-product">
             <div class="box-header with-border">
-              <h3 class="box-title">Последние редактированые товары</h3>
+              <h3 class="box-title">Последние измененные товары</h3>
 
               <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
@@ -87,7 +87,7 @@ class LastModifiedProductsDashboardWidget implements IDashboardWidget
                   <div class="product-img">'.$image.'</div>
                   <div class="product-info">
                     <a href="/backend/product/product/update/'.$product['id'].'" class="product-title">'.$product['name'].'
-                      <span class="label label-info pull-right">'.$product['price'].'</span></a>
+                      <span class="label label-info pull-right bg-light-blue">'.$product['price'].'</span></a>
                     <span class="product-description"></span>
                   </div>
                 </li>

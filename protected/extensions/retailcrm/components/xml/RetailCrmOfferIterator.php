@@ -15,7 +15,7 @@ Yii::import('frontend.share.components.xml.StructureIndexCreator');
 Yii::import('frontend.share.components.SqlIterator');
 Yii::import('frontend.share.helpers.*');
 Yii::import('frontend.models.ProductVolume');
-Yii::import('frontend.models.product.ProductDump');
+Yii::import('backend.modules.product.models.dump.ProductDump');
 
 use \SqlIterator, \Arr, \DaoProductImage, \DaoAssignment, \DaoParameter, \StructureIndexCreator;
 use \CDbCriteria, \XmlHelper, \ProductDump;

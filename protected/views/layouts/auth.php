@@ -24,5 +24,7 @@
 
 <?php if( YII_DEBUG ) $this->renderPartial('//template/_templates_navigation'); ?>
 
+<?php echo Yii::app()->css->link('st.css')?>
+
 </body>
 </html>

@@ -188,6 +188,10 @@ $config = [
     'request' => [
       'class' => 'frontend.components.filter.FilterHttpRequest',
     ],
+
+    'css' => [
+      'class' => 'frontend.components.Css',
+    ],
   ],
 
   'controllerMap' => [

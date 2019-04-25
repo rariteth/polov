@@ -10,9 +10,9 @@ use argilla\ext\retailCrm\components\api\RetailCrmApi;
 
 class RetailCrmCommand extends CConsoleCommand
 {
-  public function actionRefreshIcml($serverName = 'pro-uyut.ru')
+  public function actionRefreshIcml($serverName = null)
   {
-    $_SERVER['SERVER_NAME'] = $serverName;
+    $_SERVER['SERVER_NAME'] = $serverName ? $serverName : env('APP_NAME');
 
     $retailCrmXml = new RetailCrmXml();
     $retailCrmXml->getBuilder()->alwaysForce = true;

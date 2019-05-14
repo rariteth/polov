@@ -334,7 +334,7 @@ class ElementFactory
           continue;
 
         $column = Yii::app()->db->schema->getTable('product')->getColumn($productField);
-        if( $column->type == 'string')
+        if( $column && $column->type == 'string')
           $needTextItemLabels[] = $productField;
       }
     }

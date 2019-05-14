@@ -156,6 +156,10 @@ class ElementFactory
         $element->step = $elementData['slider_step'];
         $element->borderRange = $elementData['slider_border_range'];
         break;
+
+      case 'sorting':
+        return null;
+        break;
     }
 
     $this->setElementOtherProperties($element, $elementData);

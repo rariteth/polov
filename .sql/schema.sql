@@ -975,6 +975,7 @@ CREATE TABLE `product` (
   `notice` text,
   `content` text,
   `last_modified` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `date_create` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `visible` tinyint(1) NOT NULL,
   `spec` tinyint(1) NOT NULL,
   `novelty` tinyint(1) NOT NULL DEFAULT '1',

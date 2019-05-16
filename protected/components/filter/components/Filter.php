@@ -10,6 +10,7 @@ namespace argilla\filter\components;
 
 use argilla\filter\components\count\AbstractFilterCounter;
 use argilla\filter\components\ElementList;
+use argilla\filter\components\elements\FilterElementSlider;
 use argilla\filter\components\elements\items\FilterElementItem;
 use argilla\filter\components\elements\items\FilterElementItemSelected;
 use argilla\filter\components\storage\InterfaceStateStorage;
@@ -228,6 +229,12 @@ class Filter
   {
     foreach($this->elements()->getAll() as $element)
     {
+      if( $element instanceof FilterElementSlider )
+      {
+        if( !empty($element->selected) )
+          return true;
+      }
+
       if( !($selectedItems = $element->getSelectedItems()) )
         continue;
 

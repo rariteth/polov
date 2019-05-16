@@ -26,7 +26,13 @@ class BProductParamNameController extends BController
     $filterAttributes = Arr::extract($filterAttributesFromPost, array_merge($this->getStructureChain(), ['common']));
     $parameterManager->getFilter()->setValues($filterAttributes);
 
-    $dataProvider = $parameterManager->getGridDataProvider();
+    $criteria = new CDbCriteria();
+    $otherFilterParams = Yii::app()->request->getParam(CHtml::modelName(BProductParamName::class), []);
+    foreach($otherFilterParams as $attribute => $value)
+    {
+      $criteria->compare($attribute, $value);
+    }
+    $dataProvider = $parameterManager->getGridDataProvider($criteria);
 
     $this->render('index', array(
       'model' => $model,

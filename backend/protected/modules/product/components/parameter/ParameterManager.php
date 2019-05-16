@@ -20,15 +20,16 @@ class ParameterManager
     return $this->filter;
   }
 
-
   /**
+   * @param CDbCriteria|null $criteria
+   *
    * @return CArrayDataProvider
    */
-  public function getGridDataProvider()
+  public function getGridDataProvider($criteria = null)
   {
-    $criteria = $this->getFilter()->getGridGroupListCriteria();
+    $groupCriteria = $this->getFilter()->getGridGroupListCriteria();
 
-    return $this->createDataProvider($criteria);
+    return $this->createDataProvider($groupCriteria, $criteria);
   }
 
   /**

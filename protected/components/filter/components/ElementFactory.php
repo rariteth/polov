@@ -156,6 +156,10 @@ class ElementFactory
         $element->step = $elementData['slider_step'];
         $element->borderRange = $elementData['slider_border_range'];
         break;
+
+      case 'sorting':
+        return null;
+        break;
     }
 
     $this->setElementOtherProperties($element, $elementData);
@@ -334,7 +338,7 @@ class ElementFactory
           continue;
 
         $column = Yii::app()->db->schema->getTable('product')->getColumn($productField);
-        if( $column->type == 'string')
+        if( $column && $column->type == 'string')
           $needTextItemLabels[] = $productField;
       }
     }

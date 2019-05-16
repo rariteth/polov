@@ -123,8 +123,8 @@ class UserManager
     $userProfileData = $this->userDao->getUserProfile(['user_id' => $userId]);
     $restoreCode = md5(mt_rand().$userId);
     $this->userDao->updateUser(['restore_code' => $restoreCode], ['id' => $userId]);
-    $restoreUrl = Yii::app()->notification->detectHost().'/user/restore/'.$restoreCode;
-    //TODO: refs #47089 $this->notificationManager->sendRestoreUrlOnEmail($userData['email'], $userProfileData['name'], $restoreUrl);
+    $restoreUrl = Yii::app()->notification->detectHost().'/user/restore/'.$restoreCode.'/';
+    $this->notificationManager->sendRestoreUrlOnEmail($userData['email'], $userProfileData['name'], $restoreUrl);
   }
 
   public function restorePasswordThroughEmail($userId)

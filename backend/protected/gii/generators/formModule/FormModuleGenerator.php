@@ -10,5 +10,5 @@ Yii::import('application.gii.generators.formModule.*');
 
 class FormModuleGenerator extends CCodeGenerator
 {
-  public $codeModel='backend.gii.generators.formModule.models.FormModule';
+  public $codeModel = 'backend.gii.generators.formModule.models.FormModel';
 } 

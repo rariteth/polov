@@ -566,7 +566,16 @@ class FForm extends CForm
       foreach($model->getAttributes() as $attribute => $value)
       {
         if( empty($value) && !empty($attributes[$attribute]) )
-          $model->setAttribute($attribute, $attributes[$attribute]);
+        {
+          if( $model instanceof CFormModel )
+          {
+            $model->{$attribute} = $attributes[$attribute];
+          }
+          else
+          {
+            $model->setAttribute($attribute, $attributes[$attribute]);
+          }
+        }
       }
     }
   }

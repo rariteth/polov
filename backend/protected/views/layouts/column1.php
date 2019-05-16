@@ -16,15 +16,4 @@
   <?php echo $content; ?>
 </section>
 
-<div class="flash" id="flash-message">
-  <?php $this->widget('bootstrap.widgets.TbAlert', [
-    'alerts' => [
-      'success' => [
-        'htmlOptions' => ['class' => 'alert alert-success alert-floating col-xs-3 disabled'],
-      ],
-      'closeText' => '<button type="button" class="close" data-dismiss="alert">×</button>'
-    ],
-  ]); ?>
-</div>
-
 <?php $this->endContent(); ?>

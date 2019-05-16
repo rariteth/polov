@@ -28,14 +28,12 @@ class ParametersWidget extends CWidget
    */
   public $hideParametersContent = array();
 
-  public $productParameterClass = 'BProductParam';
-
   public $hideInPopup = true;
 
   /**
-   * @var BProductParamName[] $parameters
+   * @var CDataProvider
    */
-  protected $parameters;
+  protected $parameterDataProvider;
 
   public function init()
   {
@@ -45,14 +43,18 @@ class ParametersWidget extends CWidget
     if( is_null($this->form) )
       throw new CHttpException(500, 'Укажите свойство form для виджета '.__CLASS__);
 
-    if( $this->model->asa('modificationBehavior') && $this->model->isModification())
+/*    if( $this->model->asa('modificationBehavior') && $this->model->isModification())
     {
       $parent = $this->model->getParentModel();
       $this->model->section_id = $parent->section_id;
-    }
+    }*/
 
-    $parameterModel = $this->productParameterClass;
-    $this->parameters = $parameterModel::model()->getParameters($this->model);
+    $parameterManager = new ParameterManager(ProductModuleConfig::getInstance()->getParameterFilterChain());
+
+    if( $this->model instanceof BProduct )
+      $this->parameterDataProvider = $parameterManager->getProductDataProvider($this->model->id);
+    else if( $this->model instanceof BOffer )
+      $this->parameterDataProvider = $parameterManager->getOfferDataProvider($this->model->product->id, $this->model->id);
   }
 
   public function run()
@@ -84,11 +86,13 @@ class ParametersWidget extends CWidget
 
   private function renderBody()
   {
-    foreach($this->parameters as $parameter)
+    /** @var BProductParamName $parameter */
+    foreach($this->parameterDataProvider->getData() as $parameter)
     {
       if( $parameter->isGroup() )
       {
-        echo '<tr><th colspan="2"><h4 class="text-light-blue">'.$parameter->name.'<h4></th></tr>';
+        $fieldStructure = !empty($parameter->fieldStructure) ? ' ('.implode(' / ', $parameter->fieldStructure).')' : '';
+        echo '<tr><th colspan="2"><h4 class="text-light-blue">'.$parameter->name.$fieldStructure.'<h4></th></tr>';
       }
       else
       {
@@ -112,49 +116,48 @@ class ParametersWidget extends CWidget
 
         echo '</td>';
         echo CHtml::closeTag('tr');
-
       }
     }
   }
 
   /**
-   * @param BProductParamName $param
+   * @param BProductParamName $parameterName
    */
-  private function renderParameter($param)
+  private function renderParameter(BProductParamName $parameterName)
   {
-    if( $this->model->asa('productColorBehavior') && $this->model->getColorParameterId() == $param->id )
+    if( $this->model->asa('productColorBehavior') && $this->model->getColorParameterId() == $parameterName->id )
     {
-      $this->renderColorParameter($param, true);
+      $this->renderColorParameter($parameterName, true);
       return;
     }
 
-    if( $this->model->asa('updateParameterColorGroupBehavior') && $this->model->colorGroupParameterId == $param->id )
+    if( $this->model->asa('updateParameterColorGroupBehavior') && $this->model->colorGroupParameterId == $parameterName->id )
     {
-      $this->renderColorParameter($param, false);
+      $this->renderColorParameter($parameterName, false);
       return;
     }
 
-    switch($param->type)
+    switch($parameterName->type)
     {
       case 'text':
       case 'slider':
         echo CHtml::tag('div', array(), false, false);
-        echo CHtml::activeTextField($param, "[$param->id]value", array('class' => 'form-control'));
+        echo CHtml::activeTextField($parameterName, "[$parameterName->id]value", array('class' => 'form-control'));
         echo CHtml::closeTag('div');
       break;
 
       case 'checkbox':
-        $this->renderCheckboxList($param);
+        $this->renderCheckboxList($parameterName);
       break;
 
       case 'select':
         echo CHtml::tag('div', array(), false, false);
-        echo $this->form->dropDownList($param, "[$param->id]value", array('' => 'Не задано') + CHtml::listData($param->variants, 'id', 'name'), array('class' => 'form-control'));
+        echo $this->form->dropDownList($parameterName, "[$parameterName->id]value", array('' => 'Не задано') + CHtml::listData($parameterName->variants, 'id', 'name'), array('class' => 'form-control'));
         echo CHtml::closeTag('div');
       break;
 
       case 'radio':
-        $this->renderRadioList($param);
+        $this->renderRadioList($parameterName);
       break;
     }
   }
@@ -205,10 +208,10 @@ class ParametersWidget extends CWidget
     $this->registerGroupListScript();
   }
 
-  private function renderRadioList(BProductParamName $param)
+  private function renderRadioList(BProductParamName $parameter)
   {
     echo CHtml::tag('div', array('class' => 'radio-list'), false, false);
-    echo $this->form->radioButtonList($param, "[$param->id]value", CHtml::listData($param->variants, 'id', 'name'), array('template' => '<span class="col-md-3 {labelCssClass}"><label>{input}{label}</label></span>'));
+    echo $this->form->radioButtonList($parameter, "[$parameter->id]value", CHtml::listData($parameter->variants, 'id', 'name'), array('template' => '<span class="col-md-3 {labelCssClass}"><label>{input}{label}</label></span>'));
     echo CHtml::closeTag('div');
 
     $this->registerGroupListScript();

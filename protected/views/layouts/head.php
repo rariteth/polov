@@ -8,7 +8,8 @@
 
   <?php if( $canonicalUrl = Yii::app()->controller->getCanonicalUrlManager()->getUrl() ) echo CHtml::linkTag("canonical", null, $canonicalUrl);?>
 
-  <?php echo CHtml::linkTag("stylesheet", null, Yii::app()->assetManager->publish(GlobalConfig::instance()->rootPath.'/i/style').'/css/st.css');?>
+  <?php //Yii::app()->css->head('critical.css')?>
+  <?php Yii::app()->css->render()?>
 
   <script src="//yastatic.net/share2/share.js"></script>
 </head>

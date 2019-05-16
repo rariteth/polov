@@ -112,8 +112,12 @@ class DBCommand extends AbstractConsoleCommand
   {
     $this->executeSql("SET foreign_key_checks = 0");
 
-    foreach($this->tables as $table)
-      $this->executeSql(Yii::app()->db->schema->truncateTable('{{'.$table.'}}'));
+
+    foreach($this->tables as $tableName)
+    {
+      if($tableData = Yii::app()->db->schema->getTable('{{'.$tableName.'}}'))
+        $this->executeSql(Yii::app()->db->schema->truncateTable('{{'.$tableName.'}}'));
+    }
 
     $this->executeSql("SET foreign_key_checks = 1");
   }

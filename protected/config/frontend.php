@@ -74,6 +74,7 @@ $config = [
     'frontend.widgets.basket.*',
     'frontend.forms.FormLayouts',
     'frontend.components.banner.*',
+    'backend.modules.product.models.dump.*',
   ],
 
 
@@ -186,6 +187,10 @@ $config = [
 
     'request' => [
       'class' => 'frontend.components.filter.FilterHttpRequest',
+    ],
+
+    'css' => [
+      'class' => 'frontend.components.Css',
     ],
   ],
 

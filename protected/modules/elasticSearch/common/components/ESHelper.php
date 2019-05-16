@@ -6,8 +6,9 @@
  * @license http://argilla.ru/LICENSE
  */
 namespace argilla\elasticSearch\common\components;
-use Yii, Utils;
+use Yii, Utils, Arr;
 Yii::import('share.helpers.Utils');
+Yii::import('share.helpers.Arr');
 
 class ESHelper
 {
@@ -25,4 +26,23 @@ class ESHelper
   {
     return 'ESIndexer'.Utils::toCamelCase(self::getIndexPrefix().$indexAlias);
   }
+
+  static public function evalExpression($expression, $variables = [])
+  {
+    $evalExpression = [];
+    foreach($variables as $name => $value)
+    {
+      if( is_array($value) )
+        $evalExpression[] = '$'.$name.'=json_decode(\''.json_encode($value).'\', true)';
+      else
+        $evalExpression[] = is_null($value) || $value == "null" ? '$'.$name.'=null' : '$'.$name.'='.strval($value);
+    }
+
+    $evalExpression[] = trim($expression, ';');
+
+    $value = @eval(implode(';', $evalExpression).';');
+
+    return $value;
+  }
+
 }

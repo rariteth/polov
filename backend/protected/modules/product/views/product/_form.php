@@ -76,8 +76,13 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
   <?php //*************************************************** ?>
 
   <?php //echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет');?>
+  <?php //echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
 
-  <?php echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
+  <?php if( !$model->isNewRecord &&  $model->asa('offerBehavior') && $model->offers )
+          echo $form->contentRow($model, 'dump', Arr::get(BProductDump::listData(), $model->dump));
+        else
+          echo $form->dropDownListRow($model, 'dump', BProductDump::listData());
+  ?>
 
   <?php //*************************************************** ?>
 

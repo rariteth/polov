@@ -12,6 +12,7 @@ use BackendActiveRecordTrait;
 use Yii, CDbCriteria, CMap;
 use DateFilterBehavior, UploadBehavior;
 
+Yii::import('backend.components.db.traits.BackendActiveRecordTrait');
 /**
  * Class BNews
  * @method static BNews model(string $class = __CLASS__)

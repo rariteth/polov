@@ -33,15 +33,15 @@ class ProductListFactory
     $productList = new ElasticProductList($criteria, $sorting, $pagination, $filter);
     $productList->autoloadOffers = true;
 
-    /*
-    $productList->sortingRange = [
-      'default' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
-      'popular_up' => 'IF(position=0, 1, 0), position ASC, IF(dump=0, 1, 0), IF(dump=2, 1, 0), IF(price=0, 1, 0), price ASC',
-      'price_up' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price ASC',
-      'price_down' => 'IF(dump=0, 1, 0), IF(price=0, 1, 0), price DESC',
-      'name_up' => 'name ASC',
-      'name_down' => 'name DESC',
-    ];*/
+     $productList->sortingRange = [
+      'default' => 'archive ASC, dump DESC, position ASC,  price ASC',
+      'popular_up' => 'archive ASC, dump DESC, position ASC, price ASC',
+      'price_up' => 'archive ASC, dump DESC, price ASC',
+      'price_down' => 'archive ASC, dump DESC, price DESC',
+      'sale_down' => 'archive ASC, dump DESC, price_old DESC, price ASC',
+      'name_up' => 'archive ASC, dump DESC, name ASC',
+      'name_down' => 'archive ASC, dump DESC, name DESC',
+    ];
 
     // Сортировка для эластика
     $productList->sortingRange = [];

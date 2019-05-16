@@ -14,70 +14,44 @@ use argilla\filter\components\count\ElasticFilterCounter;
  */
 class ProductSelectionBehavior extends SBehavior
 {
+  /** @var \argilla\filter\components\Filter */
   protected $selection;
 
   /**
-   * @param bool $autoSetFilter
-   * @param null $filerKey
+   * @param string $filerKey
    *
-   * @return Filter
+   * @return \argilla\filter\components\Filter
+   * @throws Http404Exception
    */
-  public function getSelection($autoSetFilter = true, $filerKey = null)
+  public function getSelection($filerKey = 'selection')
   {
-    if( is_null($this->selection) && $autoSetFilter )
-      $this->setSelection($filerKey);
+    if( is_null($this->selection) )
+      $this->createSelection($filerKey);
 
     return $this->selection;
   }
 
-  public function setSelection($filerKey = null)
+  /**
+   * @return CDbCriteria
+   */
+  public function getSelectionCriteria()
   {
-    if( !isset($this->selection) )
-    {
-      $this->selection = new Filter($filerKey, new SessionStateStorage(), new ElasticFilterCounter());
-    }
-
-    $type = new FilterElementRadio();
-    $type->id = 'type_id';
-    $type->label = 'Цвет';
-    $type->position = 100;
-    $type->setItemLabels(CHtml::listData(ProductType::model()->findAll(), 'id', 'name'));
-    $this->selection->addElement($type);
-
-    $price = new FilterElementRange();
-    $price->id = 'price';
-    $price->label = 'Цена';
-    $price->position = 200;
-    $price->setRanges([
-      [0, 499],
-      [500, 999],
-      [1000, 1499],
-      [1500, 1999],
-      [2000, 2999],
-      [3000, 4999],
-      [5000, 9999],
-      [10000, FilterElementUrlRange::MAX_RANGE],
-    ]);
-    $this->selection->addElement($price);
-
     $criteria = new CDbCriteria();
-    $criteria->compare('t.selection', 1);
-    $criteria->compare('t.key', WineHelper::SUGAR_PARAMETER_KEY);
-    $parameters = ProductParameterName::model()->search($criteria);
+    $criteria->compare('a.section_id', SiteHelper::BIKE_SECTION_ID);
 
-    foreach($parameters as $parameter)
-    {
-      $parameterFilter = new FilterElementParameter();
-      $parameterFilter->id = $parameter->id;
-      $parameterFilter->key = $parameter->key;
-      $parameterFilter->label = $parameter->name;
-      $parameterFilter->position = $parameter->selection_position;
-      $parameterFilter->variants = $parameter->variants;
-      $parameterFilter->notice = $parameter->notice;
+    return $criteria;
+  }
 
-      $this->selection->addElement($parameterFilter);
-    }
 
-    $this->selection->elements()->sort();
+  /**
+   * @param null $filerKey
+   *
+   * @throws Http404Exception
+   */
+  private function createSelection($filerKey = null)
+  {
+    Yii::app()->filter->changeStorageType('session');
+    $this->selection = Yii::app()->filter->createByGroups(['selection'], $filerKey);
+    $this->selection->apply($this->getSelectionCriteria(), null);
   }
 }

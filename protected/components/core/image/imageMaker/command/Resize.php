@@ -5,6 +5,7 @@
  * @copyright Copyright &copy; 2003-2018 Shogo
  * @license http://argilla.ru/LICENSE
  */
+
 namespace argilla\core\image\imageMaker\command;
 
 use argilla\core\command\ICommand;
@@ -26,9 +27,26 @@ class Resize extends AbstractCommand implements ICommand, IImageProperty
 
   public function execute()
   {
-    $image = $this->imageManager->make($this->getSourceFilePath())->resize($this->getWidth(), $this->getHeight(), function ($constraint) {
+    $info = getimagesize($this->getSourceFilePath());
+    $baseWidth = $info[0];
+    $baseHeight = $info[1];
+
+    if( $baseWidth > $baseHeight )
+    {
+      $width = $baseWidth > $this->getWidth() ? $this->getWidth() : $baseWidth;
+      $height = $baseWidth > $this->getWidth() ? null : $baseHeight;
+
+    }
+    else
+    {
+      $width = $baseWidth > $this->getHeight() ? null : $baseWidth;
+      $height = $baseHeight > $this->getHeight() ? $this->getHeight() : $baseHeight;
+    }
+
+    $image = $this->imageManager->make($this->getSourceFilePath())->resize($width, $height, function ($constraint) {
       $constraint->aspectRatio();
     });
+
     $image->save($this->getOutputFilePath(), $this->getQuality());
   }
 }

@@ -43,9 +43,15 @@ function el(string $tag, $attributes = null, $content = null) : string
   return \Spatie\HtmlElement\HtmlElement::render(...func_get_args());
 }
 
-function elif(string $tag, $attributes = null, $content = null) : string
+function elif(string $tag, $attributes = null, $content = null, $condition = null) : string
 {
   if( empty($attributes) && empty($content) )
+    return '';
+
+  if( is_array($attributes) && empty($content) )
+    return '';
+
+  if( (!empty($attributes) || !empty($content)) && (boolean) $condition == false )
     return '';
 
   return \Spatie\HtmlElement\HtmlElement::render(...func_get_args());

@@ -66,6 +66,11 @@ class ElementList
     return $this->elementList;
   }
 
+  /**
+   * @param $key
+   *
+   * @return FilterElement|null
+   */
   public function getByKey($key)
   {
     return $this->filter()->byIdList([$key])->getOne();
@@ -82,6 +87,7 @@ class ElementList
 
   public function sort()
   {
-    uasort($this->elementList, SortingHelper::sortByPosition());
+    if( !empty($this->elementList) )
+      uasort($this->elementList, SortingHelper::sortByPosition());
   }
 }

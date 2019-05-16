@@ -8,6 +8,7 @@
 namespace argilla\elasticSearch\facet;
 
 use argilla\elasticSearch\common\components\DocumentIteratorInterface;
+use argilla\elasticSearch\common\components\ESHelper;
 use YiiElasticSearch\Document;
 use Yii, CDbCriteria, ProductSqlIterator, DaoAssignment, DaoParameter;
 use Arr;
@@ -169,7 +170,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
     if( $fieldData['field_type'] === "product" )
     {
       $value = Arr::get($product, $fieldData['parameter']);
-      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData, $product);
     }
     else if( $fieldData['field_type'] === "parameter" )
     {
@@ -180,26 +181,26 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
         {
           foreach($parameter as $value)
           {
-            $source[$fieldData['parameter']][] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
+            $source[$fieldData['parameter']][] = $this->formatValue($value, $fieldData['data_type'], $fieldData, $product);
           }
         }
         else
         {
-          $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type'], $fieldData);
+          $source[$fieldData['parameter']] = $this->formatValue(Arr::reset($parameter), $fieldData['data_type'], $fieldData, $product);
         }
       }
     }
     else if( $fieldData['field_type'] === "assignment" )
     {
       $value = Arr::get($source, 'assignment.'.$fieldData['parameter']);
-      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData);
+      $source[$fieldData['parameter']] = $this->formatValue($value, $fieldData['data_type'], $fieldData, $product);
     }
 
     if( isset($fieldData['empty_missing']) && $fieldData['empty_missing'] && empty($source[$fieldData['parameter']]) )
       unset($source[$fieldData['parameter']]);
   }
 
-  protected function formatValue($value, $type, $fieldData = null)
+  protected function formatValue($value, $type, $fieldData = null, $product = [])
   {
     if( !empty($fieldData['eval_code']) )
     {
@@ -214,7 +215,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
           $evalValue = $value === "" ? "null" : $value;
         }
 
-        $value = @eval("\$value=".$evalValue.";".$fieldData['eval_code']);
+        $value = ESHelper::evalExpression($fieldData['eval_code'], ['value' => $evalValue, 'product' => $product]);
       }
       catch(\ParseError $e)
       {
@@ -238,7 +239,7 @@ class ProductDocumentIterator extends ProductSqlIterator implements DocumentIter
       $formatValue = [];
       foreach($value as $valueItem)
       {
-        $formatValue[] = $this->formatValue($valueItem, $type);
+        $formatValue[] = $this->formatValue($valueItem, $type, $fieldData, $product);
       }
 
       return $formatValue;

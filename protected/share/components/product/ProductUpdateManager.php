@@ -57,6 +57,7 @@ class ProductUpdateManager
       $this->daoProduct->updateProduct(array(
         'price' => $offer['price'],
         'price_old' => $offer['price_old'],
+        'dump' => $offer['dump'],
       ), $productId);
     }
   }

@@ -39,5 +39,7 @@
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
+<?php echo Yii::app()->css->link('st.css')?>
+
 </body>
 </html>

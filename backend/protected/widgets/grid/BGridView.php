@@ -120,9 +120,18 @@ class BGridView extends TbGridView
          */
         if( method_exists($column, 'isFilterEmpty') && !$column->isFilterEmpty() )
         {
-          echo "<div class=\"col-xs-2\">";
+          ob_start();
           $column->renderFilterCell();
-          echo "</div>";
+          $filterItem = ob_get_clean();
+
+          if( $column->filterItemContainer )
+          {
+            echo el($column->filterItemContainer, $filterItem);
+          }
+          else
+          {
+            echo $filterItem;
+          }
         }
       }
       echo "<a href=\"".'?'.(!empty($this->owner->popup) ? 'popup=1' : '')."\" rel=\"tooltip\" class=\"btn btn-default btn-sm btn-flat\" title=\"Очистить\">Очистить</a>";

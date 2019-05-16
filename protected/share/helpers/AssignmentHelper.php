@@ -5,9 +5,25 @@
  * @copyright Copyright &copy; 2003-2016 Shogo
  * @license http://argilla.ru/LICENSE
  */
+/**
+ * Class AssignmentHelper
+ * @method static array arrayFieldToType(array $array)
+ * @method static array arrayTypeToField(array $array)
+ */
 class AssignmentHelper
 {
   public static $classPrefix = 'Product';
+
+  public static function __callStatic($name, $arguments)
+  {
+    $methodName = lcfirst(preg_replace('/^array(\w+)$/', '$1', $name));
+    if( !method_exists(__CLASS__, $methodName) )
+      throw new RuntimeException('Метод '.$name.' не найден в классе');
+
+    return array_map(function ($argument) use ($methodName) {
+      return self::{$methodName}($argument);
+    }, Arr::get($arguments, 0, []));
+  }
 
   /**
    * @param $class

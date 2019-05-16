@@ -58,19 +58,19 @@ class ProductTextBehavior extends SBehavior
   }
 
   /**
-   * @param SActiveRecord $model
+   * @param CModel $model
    * @param string $attribute
    * @param string $location
    *
    * @return string
    */
-  public function getModelText(SActiveRecord $model, $attribute = 'notice', $location = self::UPPER)
+  public function getModelText($model, $attribute = 'notice', $location = self::UPPER)
   {
     if( $text = $this->getText($location) )
     {
       return $text;
     }
-    else if( $model->canGetProperty($attribute) )
+    else if( $model instanceof CComponent && ($model->canGetProperty($attribute) || in_array($attribute, array_keys($model->attributes)) ) )
     {
       return $model->$attribute;
     }

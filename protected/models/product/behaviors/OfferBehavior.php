@@ -60,6 +60,7 @@ class OfferBehavior extends SActiveRecordBehavior
   public function getSomeOffer()
   {
     $offers = $this->getOffers(false);
+    uasort($offers, SortingHelper::sortBy(['dump' => SortingHelper::DESC]));
 
     return empty($offers) ? null : Arr::reset($offers);
   }

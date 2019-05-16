@@ -33,7 +33,9 @@ $form = $this->beginWidget('BActiveForm', array('id' => $model->getFormId()));
 
     <?php //echo $form->uploadRow($model, 'img', false); ?>
 
-    <?php echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет'); ?>
+    <?php //echo $form->contentRow($model, 'dump', $model->dump ? 'Да' : 'Нет'); ?>
+
+    <?php echo $form->dropDownListRow($model, 'dump', BProductDump::listData());?>
 
     <?php //echo $form->textAreaRow($model, 'content'); ?>
 

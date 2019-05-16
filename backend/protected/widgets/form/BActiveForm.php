@@ -18,17 +18,39 @@ class BActiveForm extends TbActiveForm
 
   public $enableAjaxValidation = true;
 
+  static public $fieldCounter = 0;
+
   public function init()
   {
     if( !isset($this->htmlOptions['enctype']) )
       $this->htmlOptions['enctype'] = 'multipart/form-data';
 
+    // Устанавливаем свой NameConverter для подсчета количевтва элементов формы
+    CHtml::setModelNameConverter([BActiveForm::class, 'modelNameConverter']);
+
     parent::init();
+  }
+
+  public static function modelNameConverter($model)
+  {
+    BActiveForm::$fieldCounter++;
+
+    $className=is_object($model) ? get_class($model) : (string)$model;
+    return trim(str_replace('\\','_',$className),'_');
   }
 
   public function run()
   {
     parent::run();
+
+    $maxInputVars = ini_get('max_input_vars');
+    if( BActiveForm::$fieldCounter >= $maxInputVars)
+    {
+      $message = 'Вниминие! Данные могут быть не сохраненны. <br/>Число полей формы '.BActiveForm::$fieldCounter.' превышает разрешенное число '.$maxInputVars.' (max_input_vars). <br/>Обратитесь к администратору!';
+      Yii::app()->alert->danger($message, true, 'url: '.CHtml::link(Yii::app()->request->getUrl(), Yii::app()->request->getUrl()));
+    }
+    BActiveForm::$fieldCounter=0;
+    CHtml::setModelNameConverter(null);
 
     Yii::app()->clientScript->registerScript(__CLASS__.'AjaxError#'.$this->id, '
       $(document).ajaxError(function(event, xhr){
@@ -251,12 +273,23 @@ class BActiveForm extends TbActiveForm
 
   public function treeAssignmentsRow($model, $chain, $label = 'Рарзделы')
   {
-    $assignmentTree = new AssignmentTree($chain);
+    $assignmentTree = new StructureTree($chain);
     $assignmentTree->setSelected($model->id);
-    $assignmentTree->buildTree();
-    $assignmentTree->sort();
 
     return $this->inputRow('checkboxTree', $model, $label, $assignmentTree->getTree(), []);
+  }
+
+  public function dynamicStructureRow(SActiveRecord $model, $elements, $selectedList = null)
+  {
+    if( $selectedList == null )
+    {
+      $selectedList = array_combine($elements, array_map(function($element) use ($model){
+        $field = $element.'_id';
+        return empty($model->{$field}) ? '' : $model->{$field};
+      }, $elements));
+    }
+    $dynamicDropdown = new DynamicStructureDropdown($this->getId(), CHtml::modelName($model), $elements, $selectedList);
+    $dynamicDropdown->create();
   }
 
   /**

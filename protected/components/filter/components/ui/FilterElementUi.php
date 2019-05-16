@@ -13,7 +13,7 @@ use CHtml, Arr, Yii;
 
 class FilterElementUi
 {
-  private $tag = 'fieldset';
+  private $tag = 'div';
 
   private $element;
 
@@ -21,7 +21,7 @@ class FilterElementUi
 
   private $cssClassNotCollapsed = 'is-expanded';
 
-  private $cssClassCollapseButton = 'js-toggle-filter-group';
+  private $cssClassCollapseButton = 'js-toggle-filters-group';
 
   public function __construct(FilterElement $element)
   {
@@ -60,6 +60,22 @@ class FilterElementUi
     return CHtml::closeTag($this->tag);
   }
 
+
+  public function dropdownList($htmlOptions = [], $firstElements = ['' => 'Все'])
+  {
+    $items = $firstElements;
+
+    $selected = null;
+    foreach($this->element->getItems() as $item)
+    {
+      if( $item->isSelected() )
+        $selected = $item->id;
+
+      $items[$item->id] = $item->label;
+    }
+
+    return CHtml::dropDownList($this->element->getName(), $selected, $items, $htmlOptions);
+  }
 
   protected function registerScript()
   {

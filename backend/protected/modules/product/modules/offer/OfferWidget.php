@@ -30,8 +30,14 @@ class OfferWidget extends CWidget
     if( is_null($this->model) )
       throw new CHttpException(500, 'Укажите свойство model для виджета '.__CLASS__);
 
+
     if( $this->isAvailable() )
-      $this->offers = BOffer::model()->getByProductId($this->model->id);
+    {
+      if( !is_null($this->model->offers) )
+        $this->offers = $this->model->offers;
+      else
+        $this->offers = BOffer::model()->getByProductId($this->model->id);
+    }
   }
 
   public function run()
@@ -73,8 +79,8 @@ class OfferWidget extends CWidget
       ),
       array(
         'name' => 'dump',
-        'header' => 'В наличии',
-        'value' => '$data->dump > 0 ? "Да" : "Нет"'
+        'header' => 'Наличие',
+        'value' => 'Arr::get(BProductDump::listData(), $data->dump, "")'
       ),
       array(
         'name' => 'visible',

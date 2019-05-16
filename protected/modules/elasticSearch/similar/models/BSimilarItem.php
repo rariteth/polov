@@ -62,7 +62,9 @@ class BSimilarItem extends SimilarItem
     {
       try
       {
-        $result = eval("\$value=1;".$this->eval_code);
+        $daoProduct = new \DaoProduct();
+        $testProduct = $daoProduct->getProductByAttributes([]);
+        $result = \argilla\elasticSearch\common\components\ESHelper::evalExpression($this->eval_code, ['value' => 1, 'product' => $testProduct]);
         if( $result === null )
           $this->addError('eval_code', 'Поле должно содежать return');
       }

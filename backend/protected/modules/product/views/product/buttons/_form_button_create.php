@@ -12,11 +12,11 @@
     'htmlOptions' => ['target' => '_blank'],
     'popupDepended' => true,
   )); */?>
-  <?php $this->widget('BButton', array(
+  <?php /*$this->widget('BButton', array(
     'label' => 'Действия',
     'url' => $this->createUrl('operations', [get_class($model) => Yii::app()->request->getQuery(get_class($model), [])]),
     'popupDepended' => true,
-  )); ?>
+  )); */?>
 
   <?php $this->widget('BButton', array(
     'label' => 'Добавить',

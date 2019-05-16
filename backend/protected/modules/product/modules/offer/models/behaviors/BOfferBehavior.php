@@ -7,7 +7,7 @@
  *
  * Использование:
  * ...
- *  'offersBehavior' => array('class' => 'offer.models.behaviors.BOfferBehavior')
+ *  'offerBehavior' => array('class' => 'offer.models.behaviors.BOfferBehavior')
  * ...
  */
 Yii::import('offer.models.*');

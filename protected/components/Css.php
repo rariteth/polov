@@ -57,8 +57,7 @@ class Css extends CApplicationComponent
 
   private function sort()
   {
-    $this->headScripts = array_reverse($this->headScripts);
-
+    //$this->headScripts = array_reverse($this->headScripts);
     uasort($this->headScripts, SortingHelper::sortByPosition());
   }
 

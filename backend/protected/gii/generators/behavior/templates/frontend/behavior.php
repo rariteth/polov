@@ -1,31 +1,41 @@
 <?php echo "<?php\r\n";?>
 /**
- * @author <?php echo isset(Yii::app()->params['author']) ? Yii::app()->params['author']."\r\n" : "... <...@...>\r\n"?>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-<?php echo date('Y')?> Shogo
- * @license http://argilla.ru/LICENSE
- *
- * Пример подключения:
- * public function behaviors()
- * {
- *   return CMap::mergeArray(parent::behaviors(), array(
- *     '<?php echo strtolower(substr($class, 0, 1)).substr($class, 1)?>' => array('class' => '<?php echo $class?>')
- *   ));
- * }
+* @author <?php echo isset(Yii::app()->params['author']) ? Yii::app()->params['author']."\r\n" : "... <...@...>\r\n"?>
+* @link https://github.com/shogodev/argilla/
+* @copyright Copyright &copy; 2003-<?php echo date('Y')?> Shogo
+* @license http://argilla.ru/LICENSE
+*
+* Пример подключения:
+* public function behaviors()
+* {
+*   return CMap::mergeArray(parent::behaviors(), array(
+*     '<?php echo strtolower(substr($class, 0, 1)).substr($class, 1)?>' => array('class' => '<?php echo $class?>')
+*   ));
+* }
 */
 class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
 {
+  /** @var FForm|null */
+  private $form;
+
   public function init()
   {
     $this->set<?php echo $form?>();
+    $this->owner->attachEventHandler('onBeforeRender', [$this, 'setDefaultValue']);
   }
 
   /**
-   * @return FForm
-   */
+  * @return FForm
+  * @throws CException
+  */
   public function get<?php echo $form?>()
   {
-    return new FForm('<?php echo $form?>', new <?php echo $model?>());
+    if( is_null($this->form) )
+    {
+      $this->form = new FForm('<?php echo $form?>', new <?php echo $model?>());
+    }
+
+    return $this->form;
   }
 
   public function set<?php echo $form?>()
@@ -34,7 +44,6 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
 
     if( Yii::app()->request->getPost('<?php echo $model?>') )
     {
-      Yii::app()->setController($this->owner);
       $form->ajaxValidation();
 
       if( $form->save() )
@@ -47,5 +56,17 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
 
       Yii::app()->end();
     }
+  }
+
+  /**
+  * В этом методе заполняем поля формы значениями по умолчанию
+  * Пример:
+  * $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
+  *
+  * @throws CException
+  */
+  public function setDefaultValue()
+  {
+    $this->form->model->url = $this->owner->getCurrentAbsoluteUrl();
   }
 }

@@ -9,10 +9,6 @@
 /**
  * Class FController
  *
- * @mixin CommonBehavior
- * @mixin SeoBehavior
- * @mixin TextBlockBehavior
- * @mixin FControllerBehavior
  * @property Counter[] $counters
  * @property array $copyrights
  * @property array $contacts

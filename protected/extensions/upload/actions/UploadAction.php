@@ -90,7 +90,8 @@ class UploadAction extends CAction
    */
   private function init($attr = null)
   {
-    $this->model = Yii::app()->controller->loadModel(Yii::app()->request->getQuery('id'), Yii::app()->request->getQuery('model'));
+    $modelName = urldecode(Yii::app()->request->getQuery('model'));
+    $this->model = Yii::app()->controller->loadModel(Yii::app()->request->getQuery('id'), $modelName);
 
     if( !($this->model instanceof CActiveRecord) || !in_array('uploadBehavior', array_keys($this->model->behaviors())) )
       throw new CHttpException(500, 'Model should be an instance of AR class with UploadBehavior behavior');

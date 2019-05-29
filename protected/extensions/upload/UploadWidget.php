@@ -105,7 +105,7 @@ class UploadWidget extends CJuiInputWidget
     list($name, $id) = $this->resolveNameID();
 
     if( !isset($this->url) )
-      $this->url = Yii::app()->controller->createUrl('upload', array('id' => $this->model->id, 'attr' => $this->attribute, 'model' => get_class($this->model)));
+      $this->url = Yii::app()->controller->createUrl('upload', array('id' => $this->model->id, 'attr' => $this->attribute, 'model' => urlencode(get_class($this->model))));
 
     if( !isset($this->uploadTemplate) )
       $this->uploadTemplate = "#template-upload";
@@ -204,9 +204,15 @@ class UploadWidget extends CJuiInputWidget
         if( !multiply && td.find('.items a').length )
           buttons.hide();
 
+        console.log(options);
+        console.log($('#' + formId));
+
         var fileUploader = $('#' + formId).fileupload(options);
         fileUploader.bind('fileuploadstop', function(e, data)
         {
+          console.log(gridId);
+          console.log(data);
+        
           $.fn.yiiGridView.update(gridId);
           if( !multiply )
             files.find('tbody').empty();
@@ -217,6 +223,9 @@ class UploadWidget extends CJuiInputWidget
             buttons.show();
         });
         fileUploader.bind('fileuploadadded', function(e, data){
+        
+        console.log(data);
+        
           if( !multiply ){
             buttons.hide();
             files.find('button.delete').click(function(){
@@ -224,7 +233,7 @@ class UploadWidget extends CJuiInputWidget
             });
           }
         });
-     });", CClientScript::POS_END);
+     });", CClientScript::POS_LOAD);
   }
 
   private function publishAssets()

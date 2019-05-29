@@ -409,6 +409,30 @@ class Arr
     return $result;
   }
 
+  /**
+   * Объединаяет все вложенные моссива втогого уровня
+   * Пример:
+   *  из массива
+   *   [
+   *     ['val1', 'val2'],
+   *     ['val3'],
+   *   ]
+   *  сделает
+   *  [
+   *    'val1',
+   *    'val2',
+   *    'val3'
+   *  ]
+   *
+   * @param array $array
+   *
+   * @return mixed
+   */
+  public static function mergeLevel2(array $array)
+  {
+    return call_user_func_array('array_merge', $array);
+  }
+
   public static function allElementsSame($array)
   {
     foreach($array as $value)

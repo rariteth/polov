@@ -45,13 +45,15 @@ class RelatedItemsWidget extends CWidget
 
   public $className;
 
+  public $encodedClassName;
+
   public $label;
-  
+
   /**
    *  class ширины  ячейки
    */
   public $columnClass = 'col-md-2';
-  
+
   public function run()
   {
     if( !isset($this->model) )
@@ -59,8 +61,13 @@ class RelatedItemsWidget extends CWidget
       throw new CHttpException(500, '"model" have to be set!');
     }
 
+    if( $this->model->isNewRecord )
+      return;
+
     if( empty($this->className) )
       $this->className = $this->model->getActiveRelation($this->relation)->className;
+
+    $this->encodedClassName = CHtml::modelName($this->className);
 
     $this->renderLabel();
     $this->renderElements();
@@ -106,7 +113,7 @@ class RelatedItemsWidget extends CWidget
       $name = is_array($attributeOptions) ? $key : $attributeOptions;
       $label = Arr::cut($attributeOptions, 'label', $element->getAttributeLabel($name));
       $columnClass = Arr::get($attributeOptions, 'columnClass', $this->columnClass);
-      
+
       echo CHtml::tag('li', array('class' => 'multi-list-header-col '.$columnClass, 'style' => 'padding-right: 0;'), $label, false);
       echo '&nbsp;';
     }
@@ -123,7 +130,7 @@ class RelatedItemsWidget extends CWidget
   protected function renderElement(CModel $element, $htmlOptions = array())
   {
     $id = Arr::get($htmlOptions, 'id', $element->primaryKey);
-    $htmlOptions['id'] = get_class($element).'-'.$id;
+    $htmlOptions['id'] = CHtml::modelName(get_class($element).'-'.$id);
 
     echo CHtml::tag('li', $htmlOptions, false, false);
 
@@ -144,7 +151,7 @@ class RelatedItemsWidget extends CWidget
       if( isset($attributeOptions['class']) )
         $options['class'] .= ' '.$attributeOptions['class'];
 
-      $options['name'] = "{$this->className}[{$id}][{$attribute}]";
+      $options['name'] = "{$this->encodedClassName}[{$id}][{$attribute}]";
       $options['value'] = $element->$attribute;
 
       echo CHtml::openTag('span', array('class' => $columnClass, 'style' => 'padding-right: 0;'));
@@ -161,19 +168,19 @@ class RelatedItemsWidget extends CWidget
             echo CHtml::fileField($options['name'], $options['value']);
             echo CHtml::closeTag('span');
             echo CHtml::closeTag('span');
-          break;
+            break;
 
           case 'dropdownlist':
             $defaultItem = Arr::cut($attributeOptions, 'defaultItem', array('' => 'Не задано'));
             $items = !empty($defaultItem) ? $defaultItem : array();
             $items = CMap::mergeArray($items, Arr::cut($attributeOptions, 'items', array()));
             echo CHtml::dropDownList($options['name'], $options['value'], $items, $options);
-          break;
+            break;
 
           case 'textarea':
             $options = Arr::mergeElement($options, ['class' => 'related-item-textarea']);
             echo CHtml::textArea($options['name'], $options['value'], $options);
-          break;
+            break;
 
           case 'date':
             $format = isset($attributeOptions['format']) ? $attributeOptions['format'] : 'dd.mm.yy';
@@ -190,7 +197,7 @@ class RelatedItemsWidget extends CWidget
               )
             ));
 
-          break;
+            break;
 
           case 'color':
             echo '<span>';
@@ -212,7 +219,7 @@ class RelatedItemsWidget extends CWidget
             $options['style'] = 'width: 70px';
             echo CHtml::tag($tag, $options);
             echo '</span>';
-          break;
+            break;
 
           case 'checkbox':
             $options['type'] = 'checkbox';
@@ -220,12 +227,12 @@ class RelatedItemsWidget extends CWidget
             if( !empty($element->$attribute) )
               $options['checked'] = 'checked';
             echo CHtml::tag('input', $options);
-          break;
+            break;
 
           case 'input':
             $options['type'] = 'text';
             echo CHtml::tag('input', $options);
-          break;
+            break;
 
           default:
             $options['type'] = Arr::get($options, 'type', $type);
@@ -251,11 +258,11 @@ class RelatedItemsWidget extends CWidget
       array(
         'type' => 'post',
         'data' => array('id' => $id, 'relation' => $this->relation),
-        'update' => '#'.$this->className.'-'.$id,
+        'update' => '#'.$this->encodedClassName.'-'.$id,
         'beforeSend' => "function(){return confirm('Вы действительно хотите удалить данный элемент?')}",
         'error' => 'function(){alert("Невозможно удалить элемент!")}'),
       array(
-       'class' => 'btn btn-primary btn-flat fa fa-remove',
+        'class' => 'btn btn-primary btn-flat fa fa-remove',
         'rel' => 'tooltip',
         'data-original-title' => 'Удалить элемент'
       )
@@ -265,7 +272,7 @@ class RelatedItemsWidget extends CWidget
   protected function renderCloneScript()
   {
     Yii::app()->clientScript->registerScript(__CLASS__.$this->relation, "
-      var className = '{$this->className}';
+      var className = '{$this->encodedClassName}';
       var button    = $('#add-item-btn-{$this->relation}');
       var itemsExp  = '[name*=' + className + '\\\\[template\\\\]]';
 

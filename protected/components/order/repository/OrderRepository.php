@@ -341,7 +341,7 @@ class OrderRepository implements IOrderRepository
     }
     $order->setDelivery($delivery);
 
-    $payment = new Payment();
+    $payment = new \argilla\order\domains\Payment();
     if( $paymentData = $this->daoOrder->getOrderPayment(['order_id' => $orderData['id']]) )
     {
       if( !empty($paymentData['payment_type_id']) )

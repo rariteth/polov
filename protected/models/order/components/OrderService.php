@@ -164,6 +164,10 @@ class OrderService
       $this->saveOrder($order);
       $this->basket->clear();
 
+      // Оплата через сбербанк
+      //$sbrfService = new \argilla\ext\sbrf\SBRFService();
+      //$this->setPaymentUrl($sbrfService->getPaymentUrl($order));
+
       Yii::app()->session['orderSuccess'] = true;
       Yii::app()->session['orderId'] = $order->getId();
 

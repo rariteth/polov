@@ -9,7 +9,6 @@ return [
 
   EventManager::ORDER_AFTER_RENDER => [
     //new argilla\ext\retailCrm\handlers\RetailCrmOrderEventHandler(),
-    new argilla\ext\sbrf\OrderEventHandler()
   ],
 
   EventManager::CALLBACK_AFTER_RENDER => [
@@ -37,6 +36,6 @@ return [
   ],
 
   EventManager::CONTROLLER_BEFORE_RENDER => [
-
+    new argilla\ext\sbrf\OrderEventHandler()
   ]
 ];

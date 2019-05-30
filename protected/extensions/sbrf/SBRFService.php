@@ -110,9 +110,9 @@ class SBRFService
     $config = new Config();
     $config->setLogin(env('SBERBANK_LOGIN'));
     $config->setPassword(env('SBERBANK_PASSWORD'));
-    $config->setDebugMode(true);
-    $config->setReturnUrl(Yii::app()->createAbsoluteUrl('order/paymentResult', [self::ACTION_NAME => 1, self::ACTION_TYPE => self::ACTION_TYPE_SUCCESS]));
-    $config->setFailUrl(Yii::app()->createAbsoluteUrl('order/paymentResult', [self::ACTION_NAME => 1, self::ACTION_TYPE => self::ACTION_TYPE_FAIL]));
+    $config->setDebugMode(env('SBERBANK_DEBUG'));
+    $config->setReturnUrl(Yii::app()->createAbsoluteUrl('order/thirdStep', [self::ACTION_NAME => 1, self::ACTION_TYPE => self::ACTION_TYPE_SUCCESS]));
+    $config->setFailUrl(Yii::app()->createAbsoluteUrl('order/thirdStep', [self::ACTION_NAME => 1, self::ACTION_TYPE => self::ACTION_TYPE_FAIL]));
     $config->setDescriptionTemplate('Оплата заказа №{orderId} на сайте '.Yii::app()->name);
 
     return $config;

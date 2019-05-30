@@ -256,7 +256,7 @@ class Order
   }
 
   /**
-   * @return Payment
+   * @return \argilla\order\domains\Payment
    */
   public function getPayment()
   {

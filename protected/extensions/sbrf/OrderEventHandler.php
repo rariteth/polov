@@ -7,10 +7,11 @@
  */
 namespace argilla\ext\sbrf;
 
+use argilla\order\domains\Order;
 use League\Event\AbstractListener;
 use League\Event\EventInterface;
 
-use Yii, LogService, EventManager;
+use Yii;
 Yii::import('frontend.share.components.LogService');
 
 class OrderEventHandler extends AbstractListener
@@ -23,6 +24,7 @@ class OrderEventHandler extends AbstractListener
   {
     if( Yii::app()->controller->route == 'order/thirdStep')
     {
+      /** @var Order $order */
       $order = $param->params['data']['order'];
       if( $order->getPayment()->isEPay() )
       {

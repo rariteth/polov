@@ -465,6 +465,9 @@ class BMenu extends CComponent
     }
     else
     {
+      if( empty($module->defaultController) )
+        return null;
+
       $defaultController = $module->defaultController.'Controller';
 
       if( !class_exists($defaultController) )

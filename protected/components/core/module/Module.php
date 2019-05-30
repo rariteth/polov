@@ -16,6 +16,8 @@ class Module extends CWebModule
 {
   public $frontendControllerMap = [];
 
+  public $defaultController = null;
+
   protected function preinit()
   {
     if( Yii::app() instanceof FApplication )

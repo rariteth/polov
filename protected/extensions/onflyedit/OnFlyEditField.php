@@ -96,7 +96,7 @@ class OnFlyEditField extends BDataColumn
           jQuery.fn.yiiGridView.addObserver("'.$this->grid->id.'", function(id) { box.reinstall(jQuery); });
         });
       });',
-      CClientScript::POS_END
+      CClientScript::POS_LOAD
     );
   }
 

@@ -204,15 +204,9 @@ class UploadWidget extends CJuiInputWidget
         if( !multiply && td.find('.items a').length )
           buttons.hide();
 
-        console.log(options);
-        console.log($('#' + formId));
-
         var fileUploader = $('#' + formId).fileupload(options);
         fileUploader.bind('fileuploadstop', function(e, data)
         {
-          console.log(gridId);
-          console.log(data);
-        
           $.fn.yiiGridView.update(gridId);
           if( !multiply )
             files.find('tbody').empty();
@@ -223,8 +217,6 @@ class UploadWidget extends CJuiInputWidget
             buttons.show();
         });
         fileUploader.bind('fileuploadadded', function(e, data){
-        
-        console.log(data);
         
           if( !multiply ){
             buttons.hide();

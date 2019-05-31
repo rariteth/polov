@@ -27,6 +27,12 @@ class IASPager extends FLinkPager
 
   public $options = array();
 
+  /**
+   * @var int
+   *  Показывать кнопку загрузить еще если текушая страуица меньше showButtonNextAfter, можно указать 0 и показывать кнопку всегда
+   */
+  public $showButtonNextAfter = 10;
+
   public function init()
   {
     if( empty($this->listViewId) )
@@ -65,7 +71,7 @@ class IASPager extends FLinkPager
     ]));
 
     $triggerOptions = CJavaScript::encode([
-      'offset' => 10,
+      'offset' => empty($this->showButtonNextAfter) ? -1 : $this->showButtonNextAfter,
       'text' => Yii::t('template', 'Загрузить еще'),
       'html' => '<div class="ias-trigger ias-trigger-next text-center"><a>{text}</a></div>',
       'textPrev' => Yii::t('template', 'Загрузить предыдущие'),

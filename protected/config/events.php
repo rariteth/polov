@@ -2,8 +2,9 @@
 Yii::import('frontend.components.event.listeners.*');
 
 return [
-  'controller.beforeRender' => [
+  EventManager::CONTROLLER_BEFORE_RENDER => [
     new LoadPageEventListener(),
+    new argilla\ext\sbrf\OrderEventHandler()
     //new argilla\ext\retailCrm\handlers\RetailCrmDebugModeHandler()
   ],
 
@@ -34,8 +35,4 @@ return [
   EventManager::ORDER_AFTER_UPDATE => [
 
   ],
-
-  EventManager::CONTROLLER_BEFORE_RENDER => [
-    new argilla\ext\sbrf\OrderEventHandler()
-  ]
 ];

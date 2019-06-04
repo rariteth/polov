@@ -22,6 +22,12 @@ class FLinkPager extends CLinkPager
 
   public $renderNextAndPrevious = true;
 
+  /**
+   * Флаг влючает добавление тегов link prev/next в блоке head
+   * @var bool
+   */
+  public $registerMetaPrevNext = true;
+
   public function init()
   {
     if( !isset($this->htmlOptions['id']) )
@@ -36,6 +42,8 @@ class FLinkPager extends CLinkPager
     $this->registerClientScript();
     $buttons = $this->createPageButtons();
 
+    $this->registerMetaPrevNext();
+
     if( !$this->renderFirstAndLast )
       $buttons = array_slice($buttons, 1, count($buttons) - 2);
 
@@ -49,5 +57,33 @@ class FLinkPager extends CLinkPager
       echo CHtml::tag('ul', $this->htmlOptions, implode("\n", $buttons));
 
     echo $this->footer;
+  }
+
+  protected function registerMetaPrevNext()
+  {
+    if( ($pageCount = $this->getPageCount()) <= 1 )
+      return;
+
+    $currentPage = $this->getCurrentPage();
+
+    // prev page
+    if( $currentPage > 0 )
+    {
+      if( ($page = $currentPage - 1) < 0 )
+        $page = 0;
+
+
+      Yii::app()->clientScript->registerLinkTag('prev', 'link', $this->createAbsolutelyPageUrl($page));
+    }
+
+    // next page
+    if( ($page = $currentPage + 1) >= $pageCount - 1 )
+      $page = $pageCount - 1;
+    Yii::app()->clientScript->registerLinkTag('next', 'link', $this->createAbsolutelyPageUrl($page));
+  }
+
+  protected function createAbsolutelyPageUrl($page)
+  {
+    return Yii::app()->getRequest()->getHostInfo().$this->createPageUrl($page);
   }
 }

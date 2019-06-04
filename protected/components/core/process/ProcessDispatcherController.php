@@ -22,8 +22,14 @@ class ProcessDispatcherController extends BController implements BackendMenuInte
 
   public $currentGroup = 'settings';
 
+  /**
+   * @throws \CHttpException
+   */
   public function initMenu()
   {
+    if( !\AccessHelper::checkAccessByClasses($this->getModule(), $this) )
+      return;
+
     \Yii::app()->menu->getMenuBuilder()->addSecondLevelElement('settings', [
       'id' => 'processDispatcher',
       'label' => 'Процессы',

@@ -260,7 +260,7 @@ class FilterProcessor extends CComponent
 
       if( !isset($intersection) )
       {
-        $intersection = $selectedIntersection;
+        $intersection = isset($selectedIntersection) ? $selectedIntersection : [];
       }
       else
       {

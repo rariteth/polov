@@ -202,7 +202,7 @@ class DBCommand extends AbstractConsoleCommand
 
     if( !$this->executeSqlInConsole($sqlCheckDB) )
     {
-      $this->executeSqlInConsole("CREATE DATABASE IF NOT EXISTS {$database}");
+      $this->executeSqlInConsole("CREATE DATABASE IF NOT EXISTS \`{$database}\`");
     }
     else
     {

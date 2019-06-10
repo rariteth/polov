@@ -73,13 +73,13 @@ class FLinkPager extends CLinkPager
         $page = 0;
 
 
-      Yii::app()->clientScript->registerLinkTag('prev', 'link', $this->createAbsolutelyPageUrl($page));
+      Yii::app()->clientScript->registerLinkTag('prev', null, $this->createAbsolutelyPageUrl($page));
     }
 
     // next page
     if( ($page = $currentPage + 1) >= $pageCount - 1 )
       $page = $pageCount - 1;
-    Yii::app()->clientScript->registerLinkTag('next', 'link', $this->createAbsolutelyPageUrl($page));
+    Yii::app()->clientScript->registerLinkTag('next', null, $this->createAbsolutelyPageUrl($page));
   }
 
   protected function createAbsolutelyPageUrl($page)

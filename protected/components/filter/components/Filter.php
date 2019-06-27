@@ -145,6 +145,32 @@ class Filter
   }
 
   /**
+   * @return array
+   */
+  public function getAvailableStateData()
+  {
+    $paramList = $this->getState()->toArray();
+
+    foreach($paramList as $elementKey => $items)
+    {
+      foreach($items as $item)
+      {
+        if( $element = $this->elements()->getByKey($elementKey) )
+        {
+          if( !isset($element->getItems()[$item]) )
+            unset($paramList[$elementKey][$item]);
+        }
+        else
+        {
+          unset($paramList[$elementKey]);
+        }
+      }
+    }
+
+    return $paramList;
+  }
+
+  /**
    * @param CDbCriteria $actionCriteria
    * @param FPagination|null $pagination
    *

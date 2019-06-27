@@ -27,7 +27,7 @@ class ItemUrlUi implements ItemUiInterface
   public function renderItem($template = '{labelTitle}&nbsp;{amount}', $labelOptions = [], $inputOptions = [], $hintTemplate = '<span class="hint-icon" data-tooltip="{hint}"></span>')
   {
     $element = $this->item->getParent();
-    $paramList = $this->item->getFilter()->getState()->toArray();
+    $paramList = $this->item->getFilter()->getAvailableStateData();
     if( $element->isMultiple() && $element->isSelected() )
     {
       $value = !is_array($paramList[$element->id]) ? [$paramList[$element->id] => $paramList[$element->id]] : $paramList[$element->id];
@@ -91,7 +91,7 @@ class ItemUrlUi implements ItemUiInterface
 
   protected function getUrlRemoveItem()
   {
-    $paramList = $this->item->getFilter()->getState()->toArray();
+    $paramList = $this->item->getFilter()->getAvailableStateData();
     $this->removeCurrentParam($paramList);
 
     return $this->getUrlByParams($paramList);

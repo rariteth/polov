@@ -10,9 +10,14 @@ class GroupList
 
   public function addGroup(Group $group, $key = null)
   {
-    $index = !is_null($group->getId())? $group->getId() : $key;
-    if( $key === null )
-      $index = count($this->list);
+    if( $key !== null )
+      $index = $key;
+    else
+    {
+      $index = !is_null($group->getId())? $group->getId() : $key;
+      if( $index === null )
+        $index = count($this->list);
+    }
 
     $this->list[$index] = $group;
   }

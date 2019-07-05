@@ -72,6 +72,11 @@ class GroupList
     }
   }
 
+  public function countFilledItems()
+  {
+    return count(iterator_to_array($this->getAllFilledItems()));
+  }
+
   /**
    * @return Group[]
    */

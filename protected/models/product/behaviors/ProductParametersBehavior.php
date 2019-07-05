@@ -36,30 +36,43 @@ class ProductParametersBehavior extends CModelBehavior
   {
     if( !isset($this->parameters) )
     {
-      $productParamNames = ProductParameterName::model();
-      if( !is_null($groupCriteria) )
-        $productParamNames->setGroupCriteria($groupCriteria);
-
-      if( empty($this->owner->parent) && !empty($this->owner->section) )
-        $productParamNames->addAssignmentCondition(array('section_id' => $this->owner->section->id));
-
-      if( $criteria === null )
-      {
-        $criteria = new CDbCriteria();
-        $criteria->compare('t.product', 1);
-        $criteria->compare('t.system', 1, false, 'OR');
-      }
-      $criteria->addInCondition('t.id', $this->getCurrentProductParameterNameIds());
-
-      $this->parameters = $productParamNames->search($criteria);
-
-      foreach($this->parameters as $parameter)
-        $parameter->setProductId($this->owner->id);
-
-      ProductParameter::model()->setParameterValues($this->parameters);
+      $this->parameters = $this->getParametersWithoutCaching($groupCriteria, $criteria);
     }
 
     return isset($key) ? Arr::filter($this->parameters, array('groupKey', 'key'), $key) : $this->parameters;
+  }
+
+  /**
+   * @param CDbCriteria $groupCriteria критерия группы параметров
+   * @param CDbCriteria|null|false $criteria критерия параметров
+   *
+   * @return ProductParameterName[]
+   */
+  public function getParametersWithoutCaching(CDbCriteria $groupCriteria = null, $criteria = null)
+  {
+    $productParamNames = ProductParameterName::model();
+    if( !is_null($groupCriteria) )
+      $productParamNames->setGroupCriteria($groupCriteria);
+
+    if( empty($this->owner->parent) && !empty($this->owner->section) )
+      $productParamNames->addAssignmentCondition(array('section_id' => $this->owner->section->id));
+
+    if( $criteria === null )
+    {
+      $criteria = new CDbCriteria();
+      $criteria->compare('t.product', 1);
+      $criteria->compare('t.system', 1, false, 'OR');
+    }
+    $criteria->addInCondition('t.id', $this->getCurrentProductParameterNameIds());
+
+    $parameters = $productParamNames->search($criteria);
+
+    foreach($parameters as $parameter)
+      $parameter->setProductId($this->owner->id);
+
+    ProductParameter::model()->setParameterValues($parameters);
+
+    return $parameters;
   }
 
   /**

@@ -1368,7 +1368,7 @@ CREATE TABLE `product_param_variant` (
   `notice` varchar(255) NOT NULL,
   `position` int(1) DEFAULT '0',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `value` (`param_id`,`name`(256)),
+  UNIQUE KEY `value` (`param_id`,`name`(254)),
   KEY `param_id` (`param_id`),
   KEY `sync_id` (`sync_id`),
   CONSTRAINT `product_param_variants_ibfk_1` FOREIGN KEY (`param_id`) REFERENCES `product_param_name` (`id`) ON DELETE CASCADE ON UPDATE CASCADE

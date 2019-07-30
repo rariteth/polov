@@ -65,11 +65,7 @@
         options.easing = false;
       }
 
-      for (var i in options.controls) {
-        if (options.controls.hasOwnProperty(i)) {
-          options.controls[i] = $(options.controls[i]);
-        }
-      }
+      var elements = this._getElements(options);
 
       var sliderOptions = {
         range: true,
@@ -86,7 +82,7 @@
         if( widget.options.sliderOptions.slide != undefined )
           widget.options.sliderOptions.slide(event, ui);
       };
-        sliderOptions['stop'] = function(event, ui) {
+      sliderOptions['stop'] = function(event, ui) {
         widget._stopSlide();
         if( widget.options.sliderOptions.stop != undefined )
           widget.options.sliderOptions.stop(event, ui);
@@ -94,36 +90,36 @@
 
       this.element.slider(sliderOptions);
 
-      if (!options.controls.minInput.hasClass(options.notSubmitClass)) {
-        options.controls.minInput.addClass(options.notSubmitClass);
+      if (!elements.minInput.hasClass(options.notSubmitClass)) {
+        elements.minInput.addClass(options.notSubmitClass);
       }
 
-      if (!options.controls.maxInput.hasClass(options.notSubmitClass)) {
-        options.controls.maxInput.addClass(options.notSubmitClass);
+      if (!elements.maxInput.hasClass(options.notSubmitClass)) {
+        elements.maxInput.addClass(options.notSubmitClass);
       }
 
-      options.controls.tooltipButton.on('click', function(e) {
+      elements.tooltipButton.on('click', function(e) {
         e.preventDefault();
         widget.submit();
       });
 
-      options.controls.filterButton.on('click', function(e) {
+      elements.filterButton.on('click', function(e) {
         e.preventDefault();
         widget.submit();
       });
 
-      options.controls.minInput.on('change', function(e) {
+      elements.minInput.on('change', function(e) {
         e.preventDefault();
         widget._setSliderValue();
       });
 
-      options.controls.minInput.on('keypress', function(e) {
+      elements.minInput.on('keypress', function(e) {
         if(e.which == '13') {
           e.preventDefault();
         }
       });
 
-      options.controls.minInput.on('keyup', function(e) {
+      elements.minInput.on('keyup', function(e) {
         widget._startTimer(
           'minInputKeyPress',
           function() {
@@ -134,18 +130,18 @@
         );
       });
 
-      options.controls.maxInput.on('change', function(e) {
+      elements.maxInput.on('change', function(e) {
         e.preventDefault();
         widget._setSliderValue();
       });
 
-      options.controls.maxInput.on('keypress', function(e) {
+      elements.maxInput.on('keypress', function(e) {
         if(e.which == '13') {
           e.preventDefault();
         }
       });
 
-      options.controls.maxInput.on('keyup', function(e) {
+      elements.maxInput.on('keyup', function(e) {
         widget._startTimer(
           'maxInputKeyPress',
           function() {
@@ -159,6 +155,19 @@
       widget._setSliderValue();
     },
 
+
+    _getElements: function (options) {
+
+      var elementList = {};
+      for (var i in options.controls) {
+        if (options.controls.hasOwnProperty(i)) {
+          elementList[i] = $(options.controls[i]);
+        }
+      }
+
+      return elementList;
+    },
+
     /**
      * @param ui
      * @private
@@ -166,6 +175,7 @@
     _slide: function(ui) {
       var min, max;
       var opt = this.options;
+      var elements = this._getElements(this.options);
       var minValue = ui.values[0];
       var maxValue = ui.values[1];
 
@@ -177,14 +187,16 @@
         maxValue = _ease(maxValue, min, max);
       }
 
-      opt.controls.minInput.val(minValue);
-      opt.controls.maxInput.val(maxValue);
+      elements.minInput.val(minValue);
+      elements.maxInput.val(maxValue);
     },
 
     _stopSlide: function() {
       var widget = this;
-      var minInput = widget.options.controls.minInput;
-      var maxInput = widget.options.controls.maxInput;
+      var elements = this._getElements(widget.options);
+
+      var minInput = elements.minInput;
+      var maxInput = elements.maxInput;
       var hiddenInput = widget.element.siblings('input:hidden').not('#'+minInput.attr('id')).not('#'+maxInput.attr('id'));
       var form = hiddenInput.closest('form');
 
@@ -231,17 +243,18 @@
 
     _lockSlider: function() {
       var widget = this;
-
+      var elements = this._getElements(widget.options);
       $.mouseLoader(true);
-      widget.options.controls.minInput.prop('disabled', true);
-      widget.options.controls.maxInput.prop('disabled', true);
+      elements.minInput.prop('disabled', true);
+      elements.maxInput.prop('disabled', true);
       this.element.slider("option", "disabled", true);
     },
 
     _unlockSlider: function() {
       var widget = this;
-      widget.options.controls.minInput.prop('disabled', false);
-      widget.options.controls.maxInput.prop('disabled', false);
+      var elements = this._getElements(widget.options);
+      elements.minInput.prop('disabled', false);
+      elements.maxInput.prop('disabled', false);
       this.element.slider("option", "disabled", false);
       $.mouseLoader(false);
     },
@@ -249,12 +262,13 @@
     _setSliderValue: function() {
       var widget = this;
       var opt = widget.options;
+      var elements = this._getElements(widget.options);
 
       var min = opt.ranges[0];
       var max = opt.ranges[1];
 
-      var inpMinVal = opt.controls.minInput.val();
-      var inpMaxVal = opt.controls.maxInput.val();
+      var inpMinVal = elements.minInput.val();
+      var inpMaxVal = elements.maxInput.val();
       var uiMinVal = widget.element.slider('values', 0);
       var uiMaxVal = widget.element.slider('values', 1);
 
@@ -296,10 +310,10 @@
     _slideCallback: function(response) {
       var widget = this;
       var toggle = response && response['amount'] > 0;
-
-      this.options.controls.filterButton.toggle(toggle);
-      this.options.controls.tooltipButton.toggle(toggle);
-      this.options.controls.tooltipCounter.html(response['amount']);
+      var elements = this._getElements(widget.options);
+      elements.filterButton.toggle(toggle);
+      elements.tooltipButton.toggle(toggle);
+      elements.tooltipCounter.html(response['amount']);
 
       if( widget.options.applyImmediately )
       {
@@ -320,7 +334,8 @@
     },
 
     _showTooltip: function() {
-      var tooltip = this.options.controls.tooltip;
+      var elements = this._getElements(this.options);
+      var tooltip = elements.tooltip;
 
       if(tooltip.length) {
         var self = this;
@@ -338,7 +353,8 @@
     },
 
     _hideTooltip: function() {
-      var tooltip = this.options.controls.tooltip;
+      var elements = this._getElements(this.options);
+      var tooltip = elements.tooltip;
 
       tooltip.fadeOut();
     },

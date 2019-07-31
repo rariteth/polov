@@ -1,5 +1,5 @@
 {
-    "name": "shogo/oboima",
+    "name": "shogo/argilla",
     "require": {
         "league/event": "^2.1",
         "retailcrm/api-client-php": "~5.0",

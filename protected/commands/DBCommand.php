@@ -134,16 +134,16 @@ class DBCommand extends AbstractConsoleCommand
    * @param null $user пользователь. По умолчанию берётся из .env
    * @param null $password пароль. По умолчанию берётся из .env
    * @param null $database имя базы данных. По умолчанию берётся из .env
-   * @param null $resultFile Абсолютныйпуть куда должен быть сохранен дамп. По умолчанию равен APP_DIR/.sql/${database}.sql
+   * @param null $file Абсолютныйпуть куда должен быть сохранен дамп. По умолчанию равен APP_DIR/.sql/${database}.sql
    */
-  public function actionDump($host = null, $port = null, $user = null, $password = null, $database = null, $resultFile = null)
+  public function actionDump($host = null, $port = null, $user = null, $password = null, $database = null, $file = null)
   {
     $host = $host ?? env('DB_HOST');
     $port = $port ?? 3306;
     $user = $user ?? env('DB_USER');
     $password = $password ?? env('DB_PASS');
     $database = $database ?? env('DB_NAME');
-    $resultFile = $resultFile ?? __DIR__.'/../../.sql/'.$database.'.sql';
+    $resultFile = $file ?? __DIR__.'/../../.sql/'.$database.'.sql';
 
     $command = 'mysqldump --host=%s --port=%s --user=%s --password=%s --result-file=%s %s';
     $command = sprintf($command, $host, $port, $user, $password, $resultFile, $database);
@@ -151,14 +151,14 @@ class DBCommand extends AbstractConsoleCommand
     echo exec($command);
   }
 
-  public function actionRestore($host = null, $port = null, $user = null, $password = null, $database = null, $dump = null)
+  public function actionRestore($host = null, $port = null, $user = null, $password = null, $database = null, $file = null)
   {
     $host = $host ?? env('DB_HOST');
     $port = $port ?? 3306;
     $user = $user ?? env('DB_USER');
     $password = $password ?? env('DB_PASS');
     $database = $database ?? env('DB_NAME');
-    $dump = $dump ?? __DIR__.'/../../.sql/'.$database.'.sql';
+    $dump = $file ?? __DIR__.'/../../.sql/'.$database.'.sql';
 
     $command = 'mysql --host=%s --port=%s --user=%s --password=%s %s < %s';
     $command = sprintf($command, $host, $port, $user, $password, $database, $dump);

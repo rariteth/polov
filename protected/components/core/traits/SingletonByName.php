@@ -11,20 +11,28 @@ use ReflectionClass, ReflectionException;
 
 trait SingletonByName
 {
+  /** @var SingletonByName[] */
   protected static $instance;
 
   /**
    * @param string $name
    *
    * @return mixed
-   * @throws ReflectionException
    */
   public static function getInstance($name)
   {
     if( !isset(static::$instance[$name]) )
     {
-      $reflection = new ReflectionClass(static::class);
+      try
+      {
+        $reflection = new ReflectionClass(static::class);
+      }
+      catch(ReflectionException $e)
+      {
+        die('Ошибка при попытке создания singleton экземпляра '.static::class.PHP_EOL.$e->getMessage());
+      }
       static::$instance[$name] = $reflection->newInstanceArgs(func_get_args());
+      static::$instance[$name]->init();
     }
 
     return static::$instance[$name];
@@ -36,5 +44,10 @@ trait SingletonByName
 
   final private function __wakeup()
   {
+  }
+
+  protected function init()
+  {
+
   }
 }

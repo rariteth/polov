@@ -15,14 +15,21 @@ trait Singleton
 
   /**
    * @return mixed
-   * @throws ReflectionException
    */
   public static function getInstance()
   {
     if( !isset(self::$instance) )
     {
-      $reflection = new ReflectionClass(__CLASS__);
+      try
+      {
+        $reflection = new ReflectionClass(__CLASS__);
+      }
+      catch(ReflectionException $e)
+      {
+        die('Ошибка при попытке создания singleton экземпляра '.__CLASS__.PHP_EOL.$e->getMessage());
+      }
       self::$instance = $reflection->newInstanceArgs(func_get_args());
+      self::$instance->init();
     }
 
     return self::$instance;
@@ -34,5 +41,10 @@ trait Singleton
 
   final private function __wakeup()
   {
+  }
+
+  protected function init()
+  {
+
   }
 }

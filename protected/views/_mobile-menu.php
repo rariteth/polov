@@ -14,31 +14,6 @@
   <ul>
     <li class="has-dropdown">
       <a href="<?php echo ViewHelper::getCatalogUrl()?>">Каталог обоев <span class="toggler js-toggle-menu-item"></span></a>
-      <ul class="dropdown">
-        <li class="has-dropdown">
-          <a class="dropdown--caption">Помещение</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogRoomMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-        </li>
-        <li class="has-dropdown">
-          <a class="dropdown--caption">Вид</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogVidMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-        </li>
-        <li class="has-dropdown">
-          <a class="dropdown--caption">Цена</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPriceMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-        </li>
-        <li class="has-dropdown">
-          <a class="dropdown--caption">Популярные рисунки</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogPictureMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-        </li>
-        <li class="has-dropdown dropdown--column_multicolumn">
-          <a class="dropdown--caption">Популярные фабрики</a>
-          <?php echo ViewHelper::menu($this->getMenuBuilder()->getCatalogBrandsMenu(), [], ['htmlOptions' => ['class' => 'dropdown']]) ?>
-          <div class="dropdown--catalogue-link">
-            <a href="<?php echo $this->createUrl('product/catalog') ?>"><span>Показать все обои<br> (около 50 000 артикулов)</span></a>
-          </div>
-        </li>
-      </ul>
     </li>
     <?php ViewHelper::menu($this->getMenuBuilder()->getTopMenu(), [], ['menuWrapperTag' => false]) ?>
   </ul>

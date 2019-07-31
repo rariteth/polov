@@ -20,7 +20,7 @@
           <div class="filter--group-caption">Основной раздел</div>
           <div class="filter--group-body">
 
-            <?php if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>
+            <?php /* if( $menu = $this->getMenuBuilder()->getPartitionMenu() ) {?>
               <div class="filter--links-group">
                 <?php foreach($menu as $item) {?>
                   <div class="item">
@@ -30,7 +30,7 @@
                   </div>
                 <?php }?>
               </div>
-            <?php }?>
+            <?php } */ ?>
 
           </div>
         </fieldset>

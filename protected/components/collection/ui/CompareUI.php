@@ -53,8 +53,10 @@ class CompareUI extends CollectionUI
       $.fn.collection('{$this->keyCollection}').send({
         'action' : 'changeTab',
         'data' : $(this).data(),
-        'afterAjaxScript' : function(element, data, action, response) {initCompare()}
+        'afterAjaxScript' : function(element, data, action, response) {
+          $(window).trigger('compareInit');
+        }
       });
-    });");
+    });", \CClientScript::POS_LOAD);
   }
 }

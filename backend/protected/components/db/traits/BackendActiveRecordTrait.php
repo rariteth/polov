@@ -24,7 +24,7 @@ trait BackendActiveRecordTrait
 
   public function getFormId()
   {
-    return get_called_class().'-form';
+    return Utils::getBaseName(get_called_class()).'-form';
   }
 
   public function yesNoList()

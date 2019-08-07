@@ -98,8 +98,11 @@ class BOfferController extends BController
         return $item;
       }, $parameterList);
 
-      $daoProductParameter = new DaoParameter();
-      $daoProductParameter->replaceParameters($parameterData, [$model->product_id], $paramNameIdList);
+      if( !empty($paramNameIdList) )
+      {
+        $daoProductParameter = new DaoParameter();
+        $daoProductParameter->replaceParameters($parameterData, [$model->product_id], $paramNameIdList);
+      }
     });
 
     $model->product_id = Yii::app()->request->getQuery('product_id', $model->product_id);

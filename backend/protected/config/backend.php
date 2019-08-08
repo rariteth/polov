@@ -157,7 +157,7 @@ $config = [
         [
           'class' => 'ext.yii-debug-toolbar.YiiDebugToolbarRoute',
           'ipFilters' => ['192.168.*'],
-          'enabled'   => YII_DEBUG && isset($_COOKIE['YII_DEBUG']),
+          'enabled'   => env('APP_BACKEND_DEBUG_TOOLBAR', false),
         ],
       ],
     ],

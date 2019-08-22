@@ -305,7 +305,6 @@ td.button-column a:hover {
   width: 65.812%;
   min-height: 28px!important; }
 .detail-view td select,
-.detail-view td input.hasDatepicker,
 .detail-view td input[type="date"],
 .detail-view td input[type="datetime"],
 .detail-view td input[type="datetime-local"],
@@ -313,6 +312,8 @@ td.button-column a:hover {
 .detail-view td input[type="time"],
 .detail-view td input[type="week"] {
   width: 31.6239%; }
+.detail-view td input.hasDatepicker {
+  width: 200px; }
 .detail-view td input[type="checkbox"],
 .detail-view td input[type="radio"],
 .detail-view td input[type="file"],
@@ -345,7 +346,6 @@ td.button-column a:hover {
   width: 65.812%;
   min-height: 28px!important; }
 .group-view td select,
-.group-view td input.hasDatepicker,
 .group-view td input[type="date"],
 .group-view td input[type="datetime"],
 .group-view td input[type="datetime-local"],
@@ -353,6 +353,8 @@ td.button-column a:hover {
 .group-view td input[type="time"],
 .group-view td input[type="week"] {
   width: 31.6239%; }
+.detail-view td input.hasDatepicker {
+  width: 200px; }
 .group-view td input[type="checkbox"],
 .group-view td input[type="radio"],
 .group-view td input[type="file"],

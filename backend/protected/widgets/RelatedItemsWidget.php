@@ -189,11 +189,10 @@ class RelatedItemsWidget extends CWidget
               'name' => $options['name'],
               'value' => $options['value'],
               'options' => array(
-                'showAnim' => 'fold',
                 'dateFormat' => $format
               ),
               'htmlOptions' => array(
-                'class' => 'form-control input-sm'
+                'class' => 'form-control input-sm js-date'
               )
             ));
 
@@ -296,6 +295,12 @@ class RelatedItemsWidget extends CWidget
         li.show().removeAttr('id').find('.delete').remove();
         li.append('<a class=\"btn btn-alone delete\" rel=\"tooltip\" href=\"#\" data-original-title=\"Удалить вариант\">');
         $(li).find('a').on('click', function(e){e.preventDefault();$(this).parents('li').remove()});
+        
+        $(li).find('.hasDatepicker').each(function(el) {
+          $(this).removeAttr('id');
+          $(this).removeClass('hasDatepicker').datepicker(jQuery.extend({showMonthAfterYear:false, minDate:'Today'},jQuery.datepicker.regional['ru']));
+        });
+        
         $(ul).append(li);
       });
 

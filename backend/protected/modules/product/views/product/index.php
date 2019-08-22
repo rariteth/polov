@@ -8,6 +8,8 @@
 
 <?php Yii::app()->breadcrumbs->show();
 
+$dumpList = BProductDump::listData();
+
 $this->widget('BProductGridView', [
   'dataProvider' => $dataProvider,
   'filter' => $model,
@@ -30,6 +32,12 @@ $this->widget('BProductGridView', [
       'widget' => 'commonAssociation.components.BCommonAssociationButton',
       'header' => 'Цвета',
       'class' => 'BPopupColumn',
+    ],
+    [
+      'name' => 'dump',
+      'header' => 'Наличие',
+      'filter' => $dumpList,
+      'value' => function($data) use ($dumpList) { return $dumpList[$data->dump]; }
     ],
   ],
 ]);

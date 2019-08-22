@@ -175,7 +175,7 @@ abstract class BProductStructure extends BActiveRecord
       $criteria = new CDbCriteria();
       $criteria->addInCondition('id', $values);
       $command = $builder->createUpdateCommand($this->assignmentTable, array('visible' => 1), $criteria);
-      $command->query();
+      $command->execute();
     }
   }
 
@@ -189,7 +189,7 @@ abstract class BProductStructure extends BActiveRecord
 
     $builder = new CDbCommandBuilder(Yii::app()->db->getSchema());
     $command = $builder->createUpdateCommand($this->assignmentTable, array('visible' => 0), $criteria);
-    $command->query();
+    $command->execute();
   }
 
   /**

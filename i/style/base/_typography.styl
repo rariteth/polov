@@ -1,15 +1,17 @@
-html {
-  font: $root-font-size / $line-height $master-font;
+@critical {
+  html {
+    font: $root-font-size / $line-height $master-font;
 
-  @media $mobile {
-    font-size: $root-mobile-font-size;
+    @media $mobile {
+      font-size: $root-mobile-font-size;
+    }
   }
-}
 
-body {
-  background: $body-bg;
-  color: $text-color;
-  font-size: $font-size;
+  body {
+    background: $body-bg;
+    color: $text-color;
+    font-size: $font-size;
+  }
 }
 
 ::-moz-selection {
@@ -25,52 +27,54 @@ body {
 
 // Headings
 
-.h1, .h2, .h3, .h4 {
-  font-weight: normal;
-  line-height: 1.2;
-}
-
-.h1 {
-  @media $not-notebook {
-    font-size: 4.2rem;
+@critical {
+  .h1, .h2, .h3, .h4 {
+    font-weight: normal;
+    line-height: 1.2;
   }
 
-  @media $notebook {
+  .h1 {
+    @media $not-notebook {
+      font-size: 4.2rem;
+    }
+
+    @media $notebook {
+      font-size: 3.5rem;
+    }
+
+    @media $tablet {
+      font-size: 2.8rem;
+    }
+
+    @media $mobile {
+      font-size: 1.8rem;
+    }
+  }
+
+  .h2 {
     font-size: 3.5rem;
+
+    @media $notebook {
+      font-size: 2.4rem;
+    }
+
+    @media $tablet {
+      font-size: 2.5rem;
+    }
+
+    @media $mobile {
+      font-size: 2rem;
+    }
   }
 
-  @media $tablet {
-    font-size: 2.8rem;
-  }
-
-  @media $mobile {
+  .h3 {
     font-size: 1.8rem;
-  }
-}
-
-.h2 {
-  font-size: 3.5rem;
-
-  @media $notebook {
-    font-size: 2.4rem;
+    font-weight: bold;
   }
 
-  @media $tablet {
-    font-size: 2.5rem;
+  .h4 {
+    font-size: 1rem;
   }
-
-  @media $mobile {
-    font-size: 2rem;
-  }
-}
-
-.h3 {
-  font-size: 1.8rem;
-  font-weight: bold;
-}
-
-.h4 {
-  font-size: 1rem;
 }
 
 
@@ -94,11 +98,13 @@ sub {
 
 // Links
 
-a {
-  color: $link-color;
+@critical {
+  a {
+    color: $link-color;
 
-  &:hover {
-    color: $hovered-link-color;
+    &:hover {
+      color: $hovered-link-color;
+    }
   }
 }
 
@@ -126,12 +132,14 @@ a.nova, .nova a {
   }
 }
 
-a[href^="tel:"] {
-  text-decoration: none;
+@critical {
+  a[href^="tel:"] {
+    text-decoration: none;
 
-  .is-desktop & {
-    cursor: text;
-    pointer-events: none;
+    .is-desktop & {
+      cursor: text;
+      pointer-events: none;
+    }
   }
 }
 
@@ -211,16 +219,18 @@ for $i in (10..40) {
 
 // Text align
 
-.text-center {
-  text-align: center;
-}
+@critical {
+  .text-center {
+    text-align: center;
+  }
 
-.text-left {
-  text-align: left;
-}
+  .text-left {
+    text-align: left;
+  }
 
-.text-right {
-  text-align: right;
+  .text-right {
+    text-align: right;
+  }
 }
 
 

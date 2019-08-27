@@ -207,7 +207,7 @@
           }
         });
 
-        $(document.body).on('keypress.uniloader', function (e) {
+        $(document.body).on('keyup.uniloader', function (e) {
           if (e.keyCode == 27) {
             $.overlayLoader();
           }

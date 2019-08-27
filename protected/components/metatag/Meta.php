@@ -127,9 +127,9 @@ class Meta extends CApplicationComponent
    *
    * @return string
    */
-  public function getCustom($stripTags = false)
+  public function getCustom()
   {
-    return $this->clear($this->custom, false, $stripTags);
+    return $this->custom;
   }
 
   /**

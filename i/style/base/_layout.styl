@@ -49,45 +49,47 @@
   }
 }
 
-.wrapper {
-  box-sizing: border-box;
+@critical {
+  .wrapper {
+    box-sizing: border-box;
 
-  &:not(.wrapper_small) {
-    @media only screen and (min-width: $wrapper-width + 20px) {
-      max-width: $wrapper-width;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    @media only screen and (max-width: $wrapper-width + 19px) {
-      @media $not-mobile {
-        margin-left: 20px;
-        margin-right: 20px;
+    &:not(.wrapper_small) {
+      @media only screen and (min-width: $wrapper-width + 20px) {
+        max-width: $wrapper-width;
+        margin-left: auto;
+        margin-right: auto;
       }
 
-      @media $mobile {
-        margin-left: 10px;
-        margin-right: 10px;
+      @media only screen and (max-width: $wrapper-width + 19px) {
+        @media $not-mobile {
+          margin-left: 20px;
+          margin-right: 20px;
+        }
+
+        @media $mobile {
+          margin-left: 10px;
+          margin-right: 10px;
+        }
       }
     }
-  }
 
-  &.wrapper_small {
-    @media only screen and (min-width: $small-wrapper-width + 20px) {
-      max-width: $small-wrapper-width;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    @media only screen and (max-width: $small-wrapper-width + 19px) {
-      @media $not-mobile {
-        margin-left: 20px;
-        margin-right: 20px;
+    &.wrapper_small {
+      @media only screen and (min-width: $small-wrapper-width + 20px) {
+        max-width: $small-wrapper-width;
+        margin-left: auto;
+        margin-right: auto;
       }
 
-      @media $mobile {
-        margin-left: 10px;
-        margin-right: 10px;
+      @media only screen and (max-width: $small-wrapper-width + 19px) {
+        @media $not-mobile {
+          margin-left: 20px;
+          margin-right: 20px;
+        }
+
+        @media $mobile {
+          margin-left: 10px;
+          margin-right: 10px;
+        }
       }
     }
   }
@@ -136,57 +138,61 @@ for $i in (0..20) {
   display: block;
 }
 
-.hidden {
-  display: none !important;
+@critical {
+  .hidden {
+    display: none !important;
+  }
 }
 
 
 // Devices display
 
-@media $handheld {
-  .only-desktop {
-    display: none !important;
+@critical {
+  @media $handheld {
+    .only-desktop {
+      display: none !important;
+    }
   }
-}
 
-@media $not-mobile {
-  .only-mobile {
-    display: none !important;
+  @media $not-mobile {
+    .only-mobile {
+      display: none !important;
+    }
   }
-}
 
-@media $not-small-mobile {
-  .only-small-mobile {
-    display: none !important;
+  @media $not-small-mobile {
+    .only-small-mobile {
+      display: none !important;
+    }
   }
-}
 
-@media $not-small-handheld {
-  .only-small-handheld { // mobile + portrait-tablet
-    display: none !important;
+  @media $not-small-handheld {
+    .only-small-handheld { // mobile + portrait-tablet
+      display: none !important;
+    }
   }
-}
 
-@media $desktop {
-  .not-desktop { // mobile + tablet
-    display: none !important;
+  @media $desktop {
+    .not-desktop { // mobile + tablet
+      display: none !important;
+    }
   }
-}
 
-@media $mobile {
-  .not-mobile { // desktop + tablet
-    display: none !important;
+  @media $mobile {
+    .not-mobile { // desktop + tablet
+      display: none !important;
+    }
   }
-}
 
-@media $small-mobile {
-  .not-small-mobile { // desktop + tablet
-    display: none !important;
+  @media $small-mobile {
+    .not-small-mobile { // desktop + tablet
+      display: none !important;
+    }
   }
-}
 
-@media $small-handheld {
-  .not-small-handheld { // desktop + landscape tablet
-    display: none !important;
+  @media $small-handheld {
+    .not-small-handheld { // desktop + landscape tablet
+      display: none !important;
+    }
   }
 }

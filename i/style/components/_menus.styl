@@ -1,91 +1,95 @@
 // Base
 
-.menu {
-  ul, ol, li {
-    margin: 0;
-    list-style: none;
-    user-select: none;
+@critical {
+  .menu {
+    ul, ol, li {
+      margin: 0;
+      list-style: none;
+      user-select: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .active > a {
+      cursor: default;
+    }
+
+    li, a {
+      user-select: none;
+    }
+
+    a:not([href]) {
+      cursor: default;
+    }
   }
 
-  a {
-    text-decoration: none;
+  .inline-menu {
+    li {
+      display: inline-block;
+    }
   }
 
-  .active > a {
-    cursor: default;
+  .horizontal-menu {
+    ul {
+      clearfix();
+    }
+
+    li {
+      float: left;
+    }
   }
 
-  li, a {
-    user-select: none;
+  .vertical-menu {
+    li {
+      display: block;
+    }
   }
 
-  a:not([href]) {
-    cursor: default;
-  }
-}
-
-.inline-menu {
-  li {
-    display: inline-block;
-  }
-}
-
-.horizontal-menu {
-  ul {
-    clearfix();
+  .justify-menu {
+    > ul, > ol {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
   }
 
-  li {
-    float: left;
-  }
-}
+  .table-menu {
+    ul {
+      display: table;
+      table-layout: fixed;
+      width: 100%;
+    }
 
-.vertical-menu {
-  li {
-    display: block;
-  }
-}
-
-.justify-menu {
-  > ul, > ol {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-.table-menu {
-  ul {
-    display: table;
-    table-layout: fixed;
-    width: 100%;
-  }
-
-  li {
-    display: table-cell;
+    li {
+      display: table-cell;
+    }
   }
 }
 
 
 // Breadcrumbs
 
-.breadcrumbs {
-  li {
-    display: inline-block;
-    vertical-align: middle;
-    position: relative;
-  }
+@critical {
+  .breadcrumbs {
+    li {
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+    }
 
-  span {
-    color: $black;
-  }
-
-  a {
-    text-decoration: none;
-    color: $black;
-
-    &:hover {
+    span {
       color: $black;
+    }
+
+    a {
+      text-decoration: none;
+      color: $black;
+
+      &:hover {
+        color: $black;
+      }
     }
   }
 }
@@ -93,30 +97,32 @@
 
 // Pager
 
-.pager {
-  li {
-    list-style: none;
-    display: inline-block;
-    vertical-align: middle;
-  }
-
-  a {
-    display: block;
-    text-decoration: none;
-  }
-
-  li.active a {
-    color: $black;
-  }
-
-  li:not(.active) a {
-    &:hover {
-      background-color: $black;
+@critical {
+  .pager {
+    li {
+      list-style: none;
+      display: inline-block;
+      vertical-align: middle;
     }
-  }
 
-  .previous a,
-  .next a {
+    a {
+      display: block;
+      text-decoration: none;
+    }
 
+    li.active a {
+      color: $black;
+    }
+
+    li:not(.active) a {
+      &:hover {
+        background-color: $black;
+      }
+    }
+
+    .previous a,
+    .next a {
+
+    }
   }
 }

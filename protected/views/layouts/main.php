@@ -1,10 +1,5 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="ru"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="ru"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9" lang="ru"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="ru"> <!--<![endif]-->
-
-
+<html class="no-js" lang="ru">
 
 <?php
 /**
@@ -15,31 +10,29 @@
 
 <?php $this->renderPartial('/layouts/head');?>
 
-<body>
+<body<?php $this->renderOverride('body_attributes');?>>
 
 <script type="text/javascript">
     var yaParams = {/*Здесь параметры визита*/};
 </script>
 
-<div id="structure">
+<div class="site-container">
 
   <?php $this->renderOverride('header');?>
 
-  <div id="content">
+  <div class="site-content">
     <?php echo $content; ?>
   </div>
 
-</div>
+  <?php $this->renderOverride('footer');?>
 
-<?php $this->renderOverride('footer');?>
-
-<div class="rotate-device-warning">
-  <span>Пожалуйста,<br> переверните устройство</span>
 </div>
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
 <?php echo Yii::app()->css->link('st.css')?>
+
+<?php echo CHtml::script(file_get_contents(dirname(__DIR__, 3) . '/js/cssrelpreload.js')); ?>
 
 </body>
 </html>

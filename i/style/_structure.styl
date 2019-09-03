@@ -1,103 +1,32 @@
 // Base
 
-body {
-  display: grid;
-  grid-template-columns: 100%;
-  grid-template-rows: auto 1fr auto;
-
-  @media $mobile {
-    grid-template-rows: 1fr auto;
-  }
-
-  &.menu-is-opened,
-  &.filter-is-opened {
-    overflow: hidden;
-  }
-}
-
-@media $mobile {
-  .content {
-    margin-top: $mobile-header-height;
-  }
-}
-
-
-// Rotation warning
-
-.rotate-device-warning {
-  display: none;
-  background: $black url(/i/rotate-device.png) no-repeat 50% 40%;
-  width: 100%; height: 100%;
-  position: fixed;
-  left: 0; top: 0;
-  z-index: 10000;
-  text-transform: uppercase;
-  font-size: 2rem;
-  font-weight: bold;
-  color: $white;
-  text-align: center;
-
-  span {
-    position: absolute;
-    left: 50%; bottom: 20px;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-
-  @media only screen and (max-device-width: 736px) and (min-device-width: 480px) and (orientation: landscape) {
-    display: block;
-  }
-}
-
-@media only screen and (max-device-width: 736px) and (min-device-width: 480px) and (orientation: landscape) {
-  body {
-    height: 100vh;
-    overflow: hidden;
-
-    &:after {
-      content: '';
-      display: block;
-      width: 100%; height: 200%;
-      background: $black;
-      position: fixed;
-      left: 0; top: 0;
+@critical {
+  @media $handheld {
+    body {
+      &.menu-is-opened,
+      &.filter-is-opened {
+        overflow: hidden;
+      }
     }
   }
-}
 
+  .site-container {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
 
-// Lift
-
-.go-top-btn.is-visible {
-  opacity: 1;
-  max-height: 48px;
-}
-
-.go-top-btn {
-  width: 48px; height: 48px;
-  position: fixed;
-  right: 15px; bottom: 15px;
-  z-index: 1000;
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  cursor: pointer;
-  background: rgba($black, .5);
-
-  &:hover {
-    background: rgba($black, .8);
+    @media $mobile {
+      grid-template-rows: 1fr auto;
+    }
   }
 
-  &:before {
-    content: '';
-    display: block;
-    width: 18px; height: 18px;
-    border-top: 2px solid $white;
-    border-right: 2px solid $white;
-    position: absolute;
-    left: 50%; top: 50%;
-    transform: rotate(-45deg) translate(-50%,-50%);
-    transform-origin: center top;
-    margin-left: -3px;
+  @media $mobile {
+    .site-content {
+      margin-top: $mobile-header-height;
+    }
   }
 }

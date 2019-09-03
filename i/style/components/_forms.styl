@@ -1,8 +1,10 @@
 // Base
 
-input,
-textarea {
-  font: inherit;
+@critical {
+  input,
+  textarea {
+    font: inherit;
+  }
 }
 
 .form {
@@ -11,194 +13,198 @@ textarea {
   }
 }
 
-.inp,
-.textarea {
-  box-sizing: border-box;
-  width: 100%;
-  padding: .33em 20px;
-  line-height: 1.25em;
-  color: lighten($text-color, 5);
-  border: 1px solid #bdbdbd;
-  transition: all .25s ease;
-  font-size: 2rem;
-
-  &:focus {
-    color: $text-color;
-    border-color: $black;
-  }
-
-  .form-field.error > & {
-    border-color: $warning-color;
-    color: $warning-color;
-  }
-}
-
-.textarea,
-textarea.inp {
-  min-height: 2em;
-}
-
-.checkbox,
-.radio {
-  padding-left: 33px;
-  position: relative;
-  font-size: 1.2rem;
-  padding-top: .15em;
-
-  &:not(:disabled) {
-    cursor: pointer;
-  }
-
-  &:before {
-    content: '';
-    display: block;
-    width: 18px; height: @width;
+@critical {
+  .inp,
+  .textarea {
     box-sizing: border-box;
-    position: absolute;
-    left: 0; top: 0;
-    border: 1px solid $black;
-    background: $white;
-    border-radius: 50%;
+    width: 100%;
+    padding: .33em 20px;
+    line-height: 1.25em;
+    color: lighten($text-color, 5);
+    border: 1px solid #bdbdbd;
+    transition: all .25s ease;
+    font-size: 2rem;
+
+    &:focus {
+      color: $text-color;
+      border-color: $black;
+    }
+
+    .form-field.error > & {
+      border-color: $warning-color;
+      color: $warning-color;
+    }
   }
 
-  &.is-checked:before {
-    background: $black;
-    border-color: $black;
+  .textarea,
+  textarea.inp {
+    min-height: 2em;
   }
 
-  input {
-    display: none;
+  .checkbox,
+  .radio {
+    padding-left: 33px;
+    position: relative;
+    font-size: 1.2rem;
+    padding-top: .15em;
+
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+
+    &:before {
+      content: '';
+      display: block;
+      width: 18px; height: @width;
+      box-sizing: border-box;
+      position: absolute;
+      left: 0; top: 0;
+      border: 1px solid $black;
+      background: $white;
+      border-radius: 50%;
+    }
+
+    &.is-checked:before {
+      background: $black;
+      border-color: $black;
+    }
+
+    input {
+      display: none;
+    }
+  }
+
+  .spinner {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0 32px;
+    position: relative;
+
+    .inp {
+      vertical-align: middle;
+      border: none;
+      width: 40px;
+      padding: 0;
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .spinner-up,
+    .spinner-down {
+      @extend .btn;
+      box-sizing: border-box;
+      vertical-align: middle;
+      width: 30px; height: @width;
+      line-height: 17px;
+      text-align: center;
+      border: 2px solid $black;
+      border-radius: 50%;
+      background: transparent;
+      font-size: 1.8rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .spinner-down {
+      left: 0;
+    }
+
+    .spinner-up {
+      right: 0;
+    }
+
+    .spinner-unit {
+      position: absolute;
+      left: 50%; top: 100%;
+      transform: translateX(-50%);
+      margin-top: 3px;
+      font-size: 1.4rem;
+    }
   }
 }
 
-.spinner {
-  display: inline-block;
-  vertical-align: middle;
-  padding: 0 32px;
-  position: relative;
 
-  .inp {
-    vertical-align: middle;
-    border: none;
-    width: 40px;
-    padding: 0;
-    text-align: center;
-    font-size: 1.8rem;
+@critical {
+  .form-row {
+    clearfix();
+
+    + .form-row {
+      .one-column-form & {
+        margin-top: 2.25em;
+      }
+
+      .two-columns-form & {
+        margin-top: 1.5em;
+      }
+    }
   }
 
-  .spinner-up,
-  .spinner-down {
-    @extend .btn;
-    box-sizing: border-box;
-    vertical-align: middle;
-    width: 30px; height: @width;
-    line-height: 17px;
-    text-align: center;
-    border: 2px solid $black;
-    border-radius: 50%;
-    background: transparent;
-    font-size: 1.8rem;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .spinner-down {
-    left: 0;
-  }
-
-  .spinner-up {
-    right: 0;
-  }
-
-  .spinner-unit {
-    position: absolute;
-    left: 50%; top: 100%;
-    transform: translateX(-50%);
-    margin-top: 3px;
-    font-size: 1.4rem;
-  }
-}
-
-
-.form-row {
-  clearfix();
-
-  + .form-row {
+  .form-label {
     .one-column-form & {
-      margin-top: 2.25em;
+      margin-bottom: .15em;
     }
 
     .two-columns-form & {
-      margin-top: 1.5em;
-    }
-  }
-}
-
-.form-label {
-  .one-column-form & {
-    margin-bottom: .15em;
-  }
-
-  .two-columns-form & {
-    float: left;
-  }
-}
-
-.form-field {
-  position: relative;
-
-  .two-columns-form & {
-    float: right;
-  }
-
-  .errorMessage {
-    display: none;
-    font-size: 1.2rem;
-    line-height: 1.1;
-    color: $warning-color;
-    position: absolute
-    left: 0; top: 100%;
-    width: 100%;
-
-    @media $not-small-mobile {
-      margin-top: 10px;
+      float: left;
     }
   }
 
-  &.error {
+  .form-field {
+    position: relative;
+
+    .two-columns-form & {
+      float: right;
+    }
+
     .errorMessage {
-      display: block;
+      display: none;
+      font-size: 1.2rem;
+      line-height: 1.1;
+      color: $warning-color;
+      position: absolute
+      left: 0; top: 100%;
+      width: 100%;
+
+      @media $not-small-mobile {
+        margin-top: 10px;
+      }
+    }
+
+    &.error {
+      .errorMessage {
+        display: block;
+      }
     }
   }
-}
 
-.form-hint {
-  font-size: 1.2rem;
-  line-height: 1.5;
-  color: $black;
-
-  span.required {
-    font-size: 1.8rem;
+  .form-hint {
+    font-size: 1.2rem;
+    line-height: 1.5;
     color: $black;
+
+    span.required {
+      font-size: 1.8rem;
+      color: $black;
+    }
+
+    .one-column-form & {
+      margin-top: 2em;
+    }
+
+    .two-columns-form & {
+      margin-top: 1.25em;
+    }
   }
 
-  .one-column-form & {
-    margin-top: 2em;
-  }
+  .form-submit {
+    .one-column-form & {
+      margin-top: 2em;
+      text-align: center;
+    }
 
-  .two-columns-form & {
-    margin-top: 1.25em;
-  }
-}
-
-.form-submit {
-  .one-column-form & {
-    margin-top: 2em;
-    text-align: center;
-  }
-
-  .two-columns-form & {
-    margin-top: 1.25em;
+    .two-columns-form & {
+      margin-top: 1.25em;
+    }
   }
 }

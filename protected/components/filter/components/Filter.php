@@ -193,6 +193,13 @@ class Filter
     if( $cachedData = Yii::app()->cache->get($cacheId) )
     {
       list($criteria, $itemAmounts, $elements, $amountTotal) = $cachedData;
+
+      //проставляем правильные ссылки на объект фильтра, полсле десериализации из кэша
+      foreach($elements as $element)
+      {
+        $element->parent = $this;
+      }
+
       $this->elements()->addArray($elements);
     }
     else

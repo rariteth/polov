@@ -60,6 +60,8 @@ abstract class FilterElement extends CComponent
    */
   public $showOne = false;
 
+  public $collapsed = true;
+
   protected $htmlOptions = [];
 
   /**
@@ -93,6 +95,17 @@ abstract class FilterElement extends CComponent
   protected $groups = [];
 
   private $ui;
+
+  /** Обработка при сохранение кэша */
+  public function __sleep()
+  {
+    $propertyNameList = get_object_vars($this);
+
+    /** Удаляем сслыку на устаревший объект, что бы не вводил в заблуждение */
+    unset($propertyNameList['parent']);
+
+    return array_keys($propertyNameList);
+  }
 
   public function init(Filter $parent)
   {
@@ -331,6 +344,22 @@ abstract class FilterElement extends CComponent
   public function addToGroup($group)
   {
     $this->groups[$group] = $group;
+  }
+
+  /**
+   * @return bool
+   */
+  public function isCollapsed()
+  {
+    return $this->collapsed;
+  }
+
+  /**
+   * @param bool $collapsed
+   */
+  public function setCollapsed($collapsed)
+  {
+    $this->collapsed = $collapsed;
   }
 
   /**

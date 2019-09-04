@@ -42,7 +42,6 @@ module.exports = {
   },
 
   autoprefixer: {
-    browsers: ['> 2%', 'last 2 versions', 'iOS >=7'],
     cascade: false,
   },
 

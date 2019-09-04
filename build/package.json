@@ -3,7 +3,7 @@
   "repository": "https://github.com/shogodev/argilla.git",
   "readme": "https://github.com/shogodev/argilla/blob/master/README.md",
   "devDependencies": {
-    "autoprefixer": "~9.2.1",
+    "autoprefixer": "~9.6.1",
     "babel-core": "^6.26.3",
     "babel-polyfill": "^6.26.0",
     "babel-preset-env": "^1.7.0",
@@ -38,5 +38,10 @@
   },
   "scripts": {
     "test": "node_modules/.bin/nightwatch"
-  }
+  },
+  "browserslist": [
+    "> 2%",
+    "last 2 versions",
+    "iOS >=7"
+  ]
 }

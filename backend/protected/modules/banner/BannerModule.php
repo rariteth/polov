@@ -22,9 +22,9 @@ class BannerModule extends BModule
   );
 
   public static $bannerGroups = array(
+    'full' => 'Полноразмерный',
     '1/3' => '1/3',
     '2/3' => '2/3',
-    //'line' => 'Line',
   );
 
   public function getUploadPath()

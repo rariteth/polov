@@ -1,7 +1,7 @@
 <?php
 Yii::import('backend.modules.product.modules.text.migrations.*');
 
-class m010101_000016_submodules extends CDbMigration
+class m010101_000016_banners extends CDbMigration
 {
 	public function up()
 	{
@@ -16,7 +16,7 @@ class m010101_000016_submodules extends CDbMigration
 
 	public function down()
 	{
-		echo "m010101_000015_submodules does not support migration down.\n";
+		echo "m010101_000016_banners does not support migration down.\n";
 		return false;
 	}
 

@@ -30,7 +30,7 @@ class CommonBehavior extends SBehavior
   {
     if( !isset($this->headerContacts) )
     {
-      $this->headerContacts = Contact::model()->findByAttributes(array('sysname' => 'header'));
+      $this->headerContacts = Contact::model()->findByAttributes(array('sysname' => 'base'));
     }
 
     return $this->headerContacts;

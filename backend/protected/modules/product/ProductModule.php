@@ -62,20 +62,18 @@ class ProductModule extends BModule
 
   protected function getExtraDirectoriesToImport()
   {
-    return array(
+    return [
+      'backend.modules.product.models.dump.*',
       'backend.modules.product.models.behaviors.*',
       'backend.modules.product.modules.group.models.*',
       'backend.modules.product.modules.feature.models.*',
-      'backend.modules.news.models.*',
-
-      'backend.modules.product.components.sync.export.*',
-      'backend.modules.product.components.sync.import.*',
-
       'backend.modules.product.modules.elastic.models.*',
-      'backend.modules.tag.models.BTag',
       'backend.modules.product.components.parameter.*',
       'backend.modules.product.components.dynamicStructureDropdown.*',
-      'backend.modules.product.models.dump.*',
-    );
+      'backend.modules.product.components.sync.export.*',
+      'backend.modules.product.components.sync.import.*',
+      'backend.modules.news.models.*',
+      'backend.modules.tag.models.BTag',
+    ];
   }
 }

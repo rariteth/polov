@@ -195,7 +195,7 @@ class ElasticQueryBuilder
   protected function clearSpaces(&$condition)
   {
     $clearedCondition = strtr($condition, array("\n" => ' ', "\r" => '', '  ' => ' '));
-    $clearedCondition = trim(preg_replace('/\s+2/', '', $clearedCondition));
+    $clearedCondition = trim(preg_replace('/\s{2,}/', '', $clearedCondition));
 
     $condition = $clearedCondition;
   }

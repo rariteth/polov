@@ -13,8 +13,8 @@
 
     <header class="main-header">
       <a href="<?php echo Yii::app()->getFrontendUrl()?>" target="_blank" class="logo">
-        <span class="logo-mini"><?php echo mb_strtoupper(substr(Yii::app()->request->getServerName(), 0, 1))?></span>
-        <span class="logo-lg small"><?php echo Yii::app()->request->getServerName()?></span>
+        <span class="logo-mini"><?php echo mb_strtoupper(substr(env('APP_NAME'), 0, 1))?></span>
+        <span class="logo-lg small"><?php echo env('APP_NAME')?></span>
       </a>
 
       <nav class="navbar navbar-static-top" role="navigation">

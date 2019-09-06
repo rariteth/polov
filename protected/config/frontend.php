@@ -1,10 +1,9 @@
 <?php
 
-// Уселичиваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
+// Увеличеваем время работы скрипта чтобы YiiDebugToolbarRoute успел отработать на тяжелых страницах
 if( YII_DEBUG && ((int)ini_get('max_execution_time') < 60))
   ini_set('max_execution_time', 60);
 
-//asdfasd();
 $share = require __DIR__ . '/share.php';
 
 $config = [

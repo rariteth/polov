@@ -113,6 +113,7 @@ $config = [
 
     'requestRedirect' => [
       'class' => 'RequestRedirectComponent',
+      'upperCaseRedirect' => true
     ],
 
     'meta' => [

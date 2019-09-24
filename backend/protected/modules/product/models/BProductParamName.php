@@ -154,22 +154,6 @@ class BProductParamName extends BActiveRecord
         ];
         break;
       
-      case 'sugar':
-        $config = [
-          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
-          'name' => ['class' => 'span2'],
-          'notice' => ['label' => 'Css class'],
-        ];
-        break;
-      
-      case 'became': // подходит к
-        $config = [
-          'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
-          'name' => ['class' => 'span2'],
-          'notice' => ['label' => 'Цвет', 'tag' => 'color'],
-        ];
-        break;
-      
       default:
         $config = [
           'position' => ['class' => 'span1', 'columnClass' => 'col-md-1'],
@@ -179,10 +163,7 @@ class BProductParamName extends BActiveRecord
     
     $config['facetAlias'] = ['class' => 'span1', 'label' => 'Алиас фильтра'];
     $config['seoHeader'] = ['class' => 'span2', 'label' => 'H1'];
-    
-    if( in_array($this->id, [3, 10]) )
-      $config['image'] = ['class' => 'span1', 'tag' => 'image', 'columnClass' => 'col-md-3'];
-    
+
     if( $this->selection )
     {
       $config['hint'] = ['tag' => 'textarea', 'class' => 'span2', 'label' => 'Подсказка'];

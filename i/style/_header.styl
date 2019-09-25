@@ -1,11 +1,56 @@
 @critical {
   .header {
+    background: $black;
+
+    &, a {
+      color: $white;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
     @media $mobile {
       position: fixed;
       top: 0; left: 0;
       z-index: 1000;
       width: 100%;
       background: $white;
+    }
+  }
+
+  .header .wrapper {
+    height: $header-height;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header__logo {
+    display: block;
+    width: width('i/shogo-logo.png'); height: height('i/shogo-logo.png');
+    text-decoration: none;
+    font-size: 0;
+    background: url(/i/shogo-logo.png) no-repeat 50%;
+  }
+
+  .header__phones {
+    font-weight: bold;
+  }
+
+  .header__worktime {
+    font-size: 1.2rem;
+  }
+
+  .header__search {
+    position: relative;
+
+    .btn {
+      position: absolute;
+      right: 0; top: 0;
+      width: 50px; height: 100%;
+      background: $gray;
+      font-size: 1.2rem;
     }
   }
 }

@@ -3,12 +3,9 @@
  * @var FController $this
  */
 ?>
-<nav class="main-menu only-desktop js-menu">
+<nav class="main-menu js-menu">
   <?php // ViewHelper::menu($this->getMenuBuilder()->getPartitionMenu())?>
   <ul>
-    <li class="has-dropdown catalogue-item">
-      <a href="<?php echo ViewHelper::getCatalogUrl() ?>">Каталог обоев</a>
-    </li>
     <?php /*
       getTopMenu([
         'itemClass' => '???', // Класс элемента верхнего меню, для которого должно раскрываться субменю

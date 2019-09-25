@@ -1,0 +1,84 @@
+@critical homepage-critical.css {
+  .main-rotator-container {
+    position: relative;
+  }
+
+  .main-rotator {
+    white-space: nowrap;
+    overflow: hidden;
+
+    .item {
+      display: inline-block;
+      width: 100%;
+      padding-bottom: 38vw;
+      position: relative;
+      white-space: normal;
+    }
+
+    .item div {
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 0; top: 0;
+    }
+
+    .item__overlay {
+      width: 100%; height: 100%;
+      position: absolute;
+      left: 0; top: 0;
+    }
+
+    .slick-slide {
+      outline: none;
+    }
+
+    .slick-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+    }
+
+    .slick-prev {
+      left: 20px;
+    }
+
+    .slick-next {
+      right: 20px;
+    }
+
+    .slick-dots {
+      position: absolute;
+      left: 50%; bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+
+      li {
+        list-style: none;
+      }
+
+      li + li {
+        margin-left: .5em;
+      }
+    }
+  }
+
+  .about-company {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .homepage-vitrine-tabs {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .homepage-vitrine-tabs__more-link {
+    @extend .btn;
+    margin-top: 1em;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

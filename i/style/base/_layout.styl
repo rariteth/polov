@@ -53,43 +53,21 @@
   .wrapper {
     box-sizing: border-box;
 
-    &:not(.wrapper_small) {
-      @media only screen and (min-width: $wrapper-width + 20px) {
-        max-width: $wrapper-width;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      @media only screen and (max-width: $wrapper-width + 19px) {
-        @media $not-mobile {
-          margin-left: 20px;
-          margin-right: 20px;
-        }
-
-        @media $mobile {
-          margin-left: 10px;
-          margin-right: 10px;
-        }
-      }
+    @media only screen and (min-width: $wrapper-width + 20px) {
+      max-width: $wrapper-width;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    &.wrapper_small {
-      @media only screen and (min-width: $small-wrapper-width + 20px) {
-        max-width: $small-wrapper-width;
-        margin-left: auto;
-        margin-right: auto;
+    @media only screen and (max-width: $wrapper-width + 19px) {
+      @media $not-mobile {
+        margin-left: 20px;
+        margin-right: 20px;
       }
 
-      @media only screen and (max-width: $small-wrapper-width + 19px) {
-        @media $not-mobile {
-          margin-left: 20px;
-          margin-right: 20px;
-        }
-
-        @media $mobile {
-          margin-left: 10px;
-          margin-right: 10px;
-        }
+      @media $mobile {
+        margin-left: 10px;
+        margin-right: 10px;
       }
     }
   }

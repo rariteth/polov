@@ -494,6 +494,15 @@ class Utils
     return basename(str_replace('\\', '/', $class));
   }
 
+  public static function getServerName()
+  {
+    $serverName = Yii::app()->request->getServerName();
+
+    if( strpos($serverName, 'xn--') !== false )
+      $serverName = idn_to_utf8($serverName);
+
+    return $serverName;
+  }
 
   private static function getInitializationVector()
   {

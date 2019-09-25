@@ -94,7 +94,7 @@ abstract class FilterElement extends CComponent
 
   protected $groups = [];
 
-  private $ui;
+  protected $ui;
 
   /** Обработка при сохранение кэша */
   public function __sleep()

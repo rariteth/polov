@@ -8,6 +8,9 @@
  */
 class RequestRedirectComponent extends FRedirectComponent
 {
+  /** @var bool Редирект на с урлов в верхнем регистре на url в нижнем регистре */
+  public $upperCaseRedirect = false;
+
   /**
    * @var string
    */
@@ -94,6 +97,7 @@ class RequestRedirectComponent extends FRedirectComponent
   public function init()
   {
     $this->makeIndexRedirect();
+    $this->makeUpperCaseToLowerCaseRedirect();
 
     $this->criteria = new CDbCriteria();
     $this->criteria->compare('visible', 1);
@@ -231,6 +235,14 @@ class RequestRedirectComponent extends FRedirectComponent
     else
     {
       Yii::app()->request->redirect($this->getRequest(), true, $type);
+    }
+  }
+
+  private function makeUpperCaseToLowerCaseRedirect()
+  {
+    if(preg_match('/[A-Z]/', $this->request['path'])) {
+      $this->setTarget(strtolower($this->request['path']));
+      $this->move(RedirectHelper::TYPE_301);
     }
   }
 }

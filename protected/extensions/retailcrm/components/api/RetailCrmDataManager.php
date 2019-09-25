@@ -89,7 +89,14 @@ class RetailCrmDataManager
         $data['delivery']['netCost'] = $onTimeDeliveryPrice;
     }
 
-    $data['paymentType'] = $this->getPaymentCode($order);
+    if( !$order->getPayment()->isEmpty() )
+    {
+      $data['payments'] = [];
+      $data['payments'][] = [
+        'externalId' => $order->getPayment()->getId(),
+        'type' => $this->getPaymentCode($order),
+      ];
+    }
 
     if( $roistatId = $order->getCustomField('roistat') )
       $data['customFields']['roistat'] = $roistatId;

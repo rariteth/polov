@@ -41,10 +41,10 @@
     $config['commandMap'] = array(
       ....
 
-      'reatalcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
+      'retailcrm' => ['class' => 'frontend.extensions.retailcrm.commands.RetailCrmCommand'],
 
       ....
     );
 
     команда обновления icml файла:
-    protected/yiic reatalcrm refreshIcml
+    protected/yiic retailcrm refreshIcml

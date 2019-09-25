@@ -25,6 +25,7 @@ class SClientScript extends CClientScript
     $this->raiseEvent('onBeforeRenderClientScript', new CEvent($this));
 
     $this->prepareScripts();
+    $this->prepareJsonLd();
 
     parent::render($output);
   }
@@ -120,6 +121,40 @@ class SClientScript extends CClientScript
       {
         $this->registerScriptFile($script, $position);
       }
+    }
+  }
+
+  /**
+   * Группирум jsonld скрипты для валидного вывода
+   */
+  private function prepareJsonLd()
+  {
+    if( empty($this->scripts[self::POS_HEAD]) )
+      return;
+
+    $jsonLdScripts = [];
+    foreach($this->scripts[self::POS_HEAD] as $scriptId => $script)
+    {
+      if( preg_match('/^(.*)\#JsonldScript$/', $scriptId, $matches) )
+      {
+        unset($this->scripts[self::POS_HEAD][$scriptId]);
+        $jsonLdScripts[$scriptId] = $script['content'];
+      }
+    }
+
+    if( count($jsonLdScripts) > 1 )
+    {
+      $this->scripts[self::POS_HEAD]['JsonldScript'] = [
+        'type' => 'application/ld+json',
+        'content' => '['.implode(',' , $jsonLdScripts).']'
+      ];
+    }
+    else
+    {
+      $this->scripts[self::POS_HEAD]['JsonldScript'] = [
+        'type' => 'application/ld+json',
+        'content' => reset($jsonLdScripts)
+      ];
     }
   }
 }

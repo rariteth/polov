@@ -6,6 +6,7 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.widgets
  */
+use argilla\core\jsonLd\Breadcrumb;
 
 Yii::import('zii.widgets.CBreadcrumbs');
 
@@ -17,11 +18,63 @@ class FBreadcrumbs extends CBreadcrumbs
 
   public $encodeLabel = false;
 
+  public $enableJsonLd = true;
+
+  /**
+   * @var
+   */
+  public $homeLinkJsonLd;
+
   public function init()
   {
     $this->tagName = 'ul';
     $this->activeLinkTemplate = '<li><a href="{url}">{label}</a></li>';
     $this->inactiveLinkTemplate = '<li>{label}</li>';
     $this->homeLink = '<li><a href=" '. Yii::app()->homeUrl . '">Главная</a></li>';
+
+    $this->homeLinkJsonLd = new Breadcrumb();
+    $this->homeLinkJsonLd->setName('Главная');
+    $this->homeLinkJsonLd->setItem(Yii::app()->homeUrl);
+    $this->homeLinkJsonLd->setPosition(10);
+
+    $this->registerJsonLd();
   }
+
+  private function registerJsonLd()
+  {
+    if( $this->enableJsonLd )
+    {
+      $breadcrumbList = new \argilla\core\jsonLd\BreadcrumbList();
+      $breadcrumbList->addItem($this->homeLinkJsonLd);
+
+      $position = 10;
+      foreach($this->links as $name => $link)
+      {
+        $position += 10;
+
+        if( $name === 0 )
+        {
+          $breadcrumbList->addItem(
+            (new Breadcrumb())
+              ->setName($link)
+              ->setPosition($position)
+              ->setItem(Yii::app()->controller->getCurrentAbsoluteUrl())
+          );
+        }
+        else
+        {
+          $breadcrumbList->addItem(
+            (new Breadcrumb())
+              ->setName($name)
+              ->setPosition($position)
+              ->setItem(Yii::app()->request->hostInfo.CHtml::normalizeUrl($link))
+          );
+        }
+      }
+
+      \argilla\core\jsonLd\Jsonld::register($breadcrumbList);
+    }
+  }
+
+
 }

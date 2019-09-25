@@ -68,7 +68,7 @@ class FApplication extends CWebApplication
   {
     if( empty($this->params->project) && isset($_SERVER['SERVER_NAME']) )
     {
-      $this->params->project = preg_replace("/^www./", '', Yii::app()->request->getServerName());
+      $this->params->project = preg_replace("/^www./", '', Utils::getServerName());
     }
   }
 }

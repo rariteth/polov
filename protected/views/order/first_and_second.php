@@ -9,14 +9,14 @@
 <?php $this->basket->ui->ajaxUpdate('ajax-block-price');?>
 
 <div class="order-page">
-  <div class="wide-wrapper">
+  <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
 
-    <h1 class="caption order-page__caption">
+    <h1 class="order-page__caption">
       <?php echo Yii::app()->meta->setHeader('Ваша <span class="bb">Корзина</span>')?>
     </h1>
 
-    <div class="order-page__layout">
+    <div class="order-page__layout js-order-page-layout">
       <section class="order-page__content">
 
         <?php
@@ -39,13 +39,13 @@
         ?>
 
         <div class="order-page__form-section">
-          <div class="caption">Оформить <span class="bb">заказ</span></div>
+          <div class="caption">Оформить заказ</div>
 
           <?php echo $form->renderBegin()?>
 
             <fieldset class="order-form__fieldset order-form__fieldset--user-data">
               <legend class="order-form__fieldset-caption">
-                Информация <span class="bb">о Вас*</span>
+                Информация о Вас*
               </legend>
               <?php foreach(array('name', 'phone', 'email') as $element) {?>
                 <?php echo $form->renderElement($element);?>
@@ -54,7 +54,7 @@
 
             <fieldset class="order-form__fieldset">
               <legend class="order-form__fieldset-caption">
-                Оплата и <span class="bb">доставка*</span>
+                Оплата и доставка*
               </legend>
               <div class="form-group">
 
@@ -72,46 +72,40 @@
                   <?php echo $form->getPaymentForm()->renderElement('payment_type_id'); ?>
                 </div>
 
-              </div>
-
-
-              <div class="form-row js-delivery-city-block">
-                <div class="form-label">
-                  <label>Куда нам привезти Ваш заказ?</label>
+                <div class="form-row js-delivery-city-block">
+                  <div class="form-label">
+                    <label>Куда нам привезти Ваш заказ?</label>
+                  </div>
+                  <div class="form-field">
+                    <?php echo $form->getDeliveryForm()->renderElement('address'); ?>
+                  </div>
                 </div>
-                <div class="form-field">
-                  <?php echo $form->getDeliveryForm()->renderElement('address'); ?>
-                </div>
+
               </div>
             </fieldset>
 
             <fieldset class="order-form__fieldset">
               <legend class="order-form__fieldset-caption">
-                Ваш комментарий <span class="bb">к заказу</span>
+                Ваш комментарий к заказу
               </legend>
               <div class="form-group">
                 <?php echo $form->renderElement('comment'); ?>
               </div>
             </fieldset>
 
-          <?php echo $form->renderButtons()?>
+            <div class="form-submit hidden">
+              <?php echo $form->renderButtons()?>
+            </div>
 
           <?php echo $form->renderEnd()?>
 
         </div>
       </section>
 
-      <aside class="order-page__aside js-order-aside">
+      <aside class="order-page__aside js-order-fixed-panel">
         <div class="order-page__aside-content" id="ajax-block-price">
-          <div class="order-page__aside-caption">Стоимость товаров</div>
           <div class="order-page__aside-discount">
-            Ваша скидка -20%
-          </div>
-          <div class="order-page__aside-discount">
-            Скидка 404 -20%
-          </div>
-          <div class="order-page__aside-price">
-            <?php echo PriceHelper::price($this->basket->getSum(), ' <span class="currency"><span>руб.</span></span>');?>
+            Ваша скидка <?php echo PriceHelper::price($this->basket->getSum(), ' <span class="currency"><span>руб.</span></span>');?>
           </div>
           <div class="order-page__aside-total">
             <div class="order-page__aside-subcaption">Итог</div>
@@ -130,3 +124,6 @@
 </div>
 
 <?php $this->renderPartial('_form_script', $_data_);?>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('order-critical.css')?>

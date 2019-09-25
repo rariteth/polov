@@ -69,10 +69,17 @@
 
 @critical {
   .breadcrumbs {
+    padding-top: 10px;
+    padding-bottom: 10px;
+
     li {
       display: inline-block;
       vertical-align: middle;
       position: relative;
+    }
+
+    li + li {
+      margin-left: 1em;
     }
 
     span {

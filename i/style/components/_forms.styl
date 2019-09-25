@@ -46,7 +46,7 @@
     padding-left: 33px;
     position: relative;
     font-size: 1.2rem;
-    padding-top: .15em;
+    padding-top: .25em;
 
     &:not(:disabled) {
       cursor: pointer;
@@ -131,7 +131,7 @@
 
     + .form-row {
       .one-column-form & {
-        margin-top: 2.25em;
+        margin-top: 1em;
       }
 
       .two-columns-form & {
@@ -206,5 +206,9 @@
     .two-columns-form & {
       margin-top: 1.25em;
     }
+  }
+
+  .radio-input + .radio-input {
+    margin-top: .25em;
   }
 }

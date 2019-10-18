@@ -8,9 +8,9 @@
 * Пример подключения:
 * public function behaviors()
 * {
-*   return CMap::mergeArray(parent::behaviors(), array(
+*   return CMap::mergeArray(parent::behaviors(), [
 *     '<?php echo strtolower(substr($class, 0, 1)).substr($class, 1)?>' => array('class' => '<?php echo $class?>')
-*   ));
+*   ]);
 * }
 */
 class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
@@ -32,7 +32,7 @@ class <?php echo $class?> extends <?php echo $baseClass."\r\n"; ?>
   {
     if( is_null($this->form) )
     {
-      $this->form = new FForm('<?php echo $form?>', new <?php echo $model?>());
+      $this->form = new FForm('<?php echo $form?>', new <?php echo $model?>(), $this->owner);
     }
 
     return $this->form;

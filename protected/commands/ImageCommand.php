@@ -1,10 +1,11 @@
 <?php
 class ImageCommand extends CConsoleCommand
 {
-
   public function actionRecreateResizeProductImages()
   {
-    $productModule = $this->getProductModule();
+    Yii::import('backend.modules.product.ProductModuleConfig');
+    $productModuleConfig = ProductModuleConfig::getInstance();
+    $productModule = $productModuleConfig->getModule();
     $resizeConfigArray = $productModule->getThumbsSettings()['product'];
     $this->deleteOldResize($resizeConfigArray);
     $this->createNewResize($productModule, $resizeConfigArray);
@@ -13,10 +14,8 @@ class ImageCommand extends CConsoleCommand
   private function createNewResize($productModule, $resizeConfigArray)
   {
     $resizeManager = new \argilla\core\image\ResizeManager();
-
     $resizeManager->createTemplateFromArray($resizeConfigArray);
     $resizeManager->setOutputPath($productModule->getUploadPath());
-
 
     foreach($this->getIterator() as $item)
     {
@@ -31,23 +30,7 @@ class ImageCommand extends CConsoleCommand
 
       }
     }
-
-
   }
-
-  /**
-   * @return CModule|ProductModule
-   */
-  private function getProductModule()
-  {
-    Yii::import('backend.modules.product.ProductModule');
-    Yii::app()->setModules(['product' => ['class' => 'ProductModule']]);
-    /** @var ProductModule $productModule */
-    $productModule = Yii::app()->getModule('product');
-
-    return $productModule;
-  }
-
 
   private function deleteOldResize($resizeList)
   {
@@ -65,7 +48,6 @@ class ImageCommand extends CConsoleCommand
           if( file_exists($fileName) )
             unlink($fileName);
         }
-
       }
       catch(Exception $e)
       {

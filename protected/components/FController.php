@@ -284,6 +284,13 @@ class FController extends CController
       Yii::app()->eventManager->trigger('controller.beforeAction');
     }
 
+    if( $page = Arr::get($this->getActionParams(), 'page') )
+    {
+      Yii::app()->meta->registerVar('page', 'страница '.$page, 'Текущая страница');
+      if( $page > 1 )
+        Yii::app()->meta->registerVar('pageWithoutFirst', 'страница '.$page, 'Текущая страница без первой');
+    }
+
     return true;
   }
 

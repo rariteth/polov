@@ -33,7 +33,12 @@ class CanonicalUrlManager
       if( $exception = $this->findException(Yii::app()->controller->getCurrentUrl()) )
         $url = trim($exception->canonical, '/');
       else
-        $url = Yii::app()->request->getPathInfo();
+      {
+        if( Yii::app()->request instanceof FilterHttpRequest )
+          $url = ltrim(Yii::app()->request->getCurrentFilterUrl(), '/');
+        else
+          $url = Yii::app()->request->getPathInfo();
+      }
 
       $this->canonicalUrl = $this->createUrl($url);
     }
@@ -144,12 +149,22 @@ class CanonicalUrlManager
     $pattern = trim($pattern, '/');
     $patternData = explode('/', $pattern);
 
-    foreach($patternData as $paramIndex => $string)
+    $paramIndex = null;
+    foreach($patternData as $index => $string)
     {
       if( strpos($string, '<page>') !== false )
-        return $paramIndex;
+      {
+        $paramIndex = $index;
+        break;
+      }
     }
 
-    return null;
+    if( Yii::app()->request instanceof FilterHttpRequest && Yii::app()->request->getUrlParams() > 0 )
+    {
+      $paramIndex += count(Yii::app()->request->getUrlParams());
+      $paramIndex +=1; // префикс
+    }
+
+    return $paramIndex;
   }
 }

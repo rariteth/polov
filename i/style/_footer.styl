@@ -1,3 +1,55 @@
 .footer {
+  background: $black;
+  padding: 20px 0;
 
+  &, a {
+    color: $white;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.footer__content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__phones {
+  margin-top: 1em;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  margin-top: 1em;
+
+  .item {
+    display: block;
+    width: 30px; height: @width;
+  }
+
+  for $network in 'vk' 'fb' 'utb' {
+    .item--{$network} {
+      &:before {
+        content: $network;
+      }
+    }
+  }
+}
+
+.footer__copyright {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+.footer__copyright-item--dev .icon {
+  width: width('i/shogo-logo.svg'); height: height('i/shogo-logo.svg');
+  background: url(/i/shogo-logo.svg) no-repeat 50%;
+  vertical-align: middle;
+  margin-top: -.25em;
+  margin-right: 10px;
 }

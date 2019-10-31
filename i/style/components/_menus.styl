@@ -33,11 +33,7 @@
 
   .horizontal-menu {
     ul {
-      clearfix();
-    }
-
-    li {
-      float: left;
+      display: flex;
     }
   }
 
@@ -73,10 +69,17 @@
 
 @critical {
   .breadcrumbs {
+    padding-top: 10px;
+    padding-bottom: 10px;
+
     li {
       display: inline-block;
       vertical-align: middle;
       position: relative;
+    }
+
+    li + li {
+      margin-left: 1em;
     }
 
     span {
@@ -123,6 +126,32 @@
     .previous a,
     .next a {
 
+    }
+  }
+}
+
+
+// Main menu
+
+@critical {
+  .main-menu {
+    @extend .menu, .horizontal-menu;
+
+    li + li {
+      margin-left: 20px;
+    }
+  }
+}
+
+
+// Footer menu
+
+@critical {
+  .footer-menu {
+    @extend .menu, .vertical-menu;
+
+    li + li {
+      margin-top: .5em;
     }
   }
 }

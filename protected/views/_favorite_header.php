@@ -21,8 +21,8 @@ $this->favorite->ui->addAfterAjaxScript(new CJavaScriptExpression("
 
 <span id="js-wrapper-favorite-header" class="not-mobile">
   <?php if( $this->favorite->isEmpty() ) {?>
-    <a class="header--favorites" href="<?php echo $this->createUrl('favorite/index')?>"></a>
+    <a class="header__favorites" href="<?php echo $this->createUrl('favorite/index')?>"></a>
   <?php } else {?>
-    <a class="header--favorites is-filled" href="<?php echo $this->createUrl('favorite/index')?>"><span class="header--favorites-counter"><?php echo $this->favorite->countAmount()?></span></a>
+    <a class="header__favorites is-filled" href="<?php echo $this->createUrl('favorite/index')?>"><span class="header__favorites-counter"><?php echo $this->favorite->countAmount()?></span></a>
   <?php }?>
 </span>

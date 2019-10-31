@@ -5,18 +5,18 @@
  * @var array $_data_
  */
 ?>
+
 <div class="info-page">
   <div class="wrapper">
     <?php $this->renderPartial('/_breadcrumbs');?>
-  </div>
 
-  <div class="info-page--caption">
-    <h1 class="h1"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
-  </div>
+    <h1 class="info-page__caption"><?php echo Yii::app()->meta->setHeader($model->name)?></h1>
 
-  <div class="wrapper">
-    <div class="text-container m50">
+    <div class="text-container">
       <?php echo $model->content?>
     </div>
   </div>
 </div>
+
+<?php // Критические стили для текущей страницы ?>
+<?php Yii::app()->css->head('info-critical.css')?>

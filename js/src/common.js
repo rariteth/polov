@@ -6,7 +6,8 @@ import './modules/scroll';
 import './modules/menus';
 import './modules/tabs';
 import './modules/galleries';
-import './modules/rotators';
+import './modules/sliders';
+import './modules/order';
 
 import './modules/card-choose-offer';
 

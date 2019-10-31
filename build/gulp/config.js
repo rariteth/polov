@@ -43,6 +43,11 @@ module.exports = {
 
   autoprefixer: {
     cascade: false,
+    overrideBrowserslist: [
+      '> 2%',
+      'last 2 versions',
+      'ios >= 7',
+    ],
   },
 
   assets: {

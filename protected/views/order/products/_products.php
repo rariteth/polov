@@ -7,9 +7,9 @@
 <table class="order-table">
   <tr>
     <th colspan="2">Товар</th>
-    <th>Цена, руб.</th>
+    <th>Цена</th>
     <th>Количество</th>
-    <th>Стоимость, руб.</th>
+    <th>Стоимость</th>
     <th></th>
   </tr>
 

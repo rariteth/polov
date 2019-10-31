@@ -1,5 +1,16 @@
 <?php
+/**
+ * example: [
+ *   'product/type',
+ *   'pattern' => 'type-<type:\w+>/<page:\d+>',
+ *   'defaultParams' => array('page' => 1),
+ *   'canonicalParams' => array('page'),
+ *   'shouldRemember' => false,
+ *   'urlSuffix' => '.html'
+ * ]
+ */
 return array(
+
   // template
   'templateProfileData' => array('template/profileData', 'pattern' => 'templates/<url:(personal|personal_password|personal_history)>'),
   'templateBasket' => array('template/basket', 'pattern' => 'templates/basket_step_<step:(1|2|3)>'),

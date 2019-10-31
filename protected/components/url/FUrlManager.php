@@ -145,7 +145,9 @@ class FUrlManager extends CUrlManager
 
   private function getRouteModules()
   {
-    $routeModules = array();
+    $routeModules = [
+      'cmsMagazine' => ['cmsMagazine/verification', 'pattern' => 'cmsmagazineb74d1ea861a2702905f8c30e430ef5aa', 'urlSuffix' => '.txt']
+    ];
 
     $basePath = Yii::getPathOfAlias('frontend.modules');
     foreach(glob($basePath.DIRECTORY_SEPARATOR.'*', GLOB_ONLYDIR) as $moduleDirectory)

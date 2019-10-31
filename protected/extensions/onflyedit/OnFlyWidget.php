@@ -13,7 +13,6 @@ class OnFlyWidget extends CWidget
 
   /**
    * URL для AJAX запроса.
-   *
    * @var string
    */
   public $ajaxUrl;
@@ -38,7 +37,7 @@ class OnFlyWidget extends CWidget
     if( !isset($this->ajaxUrl, $this->attribute, $this->primaryKey) )
       throw new RequiredPropertiesException(__CLASS__, array('ajaxUrl', 'attribute', 'primaryKey', 'type'));
 
-      self::registerOnFlyScripts();
+    self::registerOnFlyScripts();
   }
 
   public function run()
@@ -54,18 +53,18 @@ class OnFlyWidget extends CWidget
         $htmlOptions['class'] = 'onfly-edit disabled';
         $htmlOptions['value'] = $this->value;
 
-        $html = '<div class="onfly-wrapper">';
+        $html = '<span class="onfly-wrapper" style="display: inline-block">';
         $html .= CHtml::tag('span', $htmlOptions, $this->value);
-        $html .= '<div class="tools"><i class="fa fa-edit text-gray"></i></div>';
-        $html .= '</div>';
-      break;
+        $html .= '<span class="tools" style="display: inline-block"><i class="fa fa-edit text-gray"></i></span>';
+        $html .= '</span>';
+        break;
 
       case self::TYPE_DROPDOWN;
         $htmlOptions['class'] = 'onfly-edit-dropdown form-control input-sm';
         $htmlOptions['style'] = 'margin-bottom: 0px; width: auto;';
 
         $html = CHtml::dropDownList('', $this->value, $this->items, $htmlOptions);
-      break;
+        break;
     }
 
     echo $html;

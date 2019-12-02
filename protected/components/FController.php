@@ -6,6 +6,9 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.components
  */
+
+use argilla\controllers\components\BreadcrumbsManager;
+
 /**
  * Class FController
  *
@@ -26,7 +29,7 @@
  */
 class FController extends CController
 {
-  public $breadcrumbs = array();
+  public $breadcrumbs = [];
 
   /**
    * @var array $activeUrl
@@ -34,6 +37,11 @@ class FController extends CController
   public $activeUrl = array();
 
   public $pageSize;
+
+  /**
+   * @var BreadcrumbsManager
+   */
+  protected $breadcrumbsManager;
 
   /**
    * @var bool
@@ -80,6 +88,7 @@ class FController extends CController
     }
 
     $this->canonicalUrlManager = new CanonicalUrlManager(Yii::app()->urlManager);
+    $this->breadcrumbsManager = new BreadcrumbsManager();
   }
 
   public function renderOverride($view, $data = null, $return = false, $processOutput = false)

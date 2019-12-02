@@ -1,11 +1,10 @@
 <?php
+
+use argilla\components\url\interfaces\HasUrlInterface;
+use argilla\components\url\interfaces\UrlInterface;
+use argilla\components\url\Url;
+
 /**
- * @author Sergey Glagolev <glagolev@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.models.product
- *
  * @property integer $id
  * @property integer $position
  * @property string $name
@@ -21,7 +20,7 @@
  * @property FActiveImage $image
  * @mixin AssociationBehavior
  */
-class ProductSection extends SActiveRecord
+class ProductSection extends SActiveRecord implements HasUrlInterface
 {
   public function behaviors()
   {
@@ -41,9 +40,9 @@ class ProductSection extends SActiveRecord
     );
   }
 
-  public function getUrl()
+  public function getUrl(bool $absolutely = false): UrlInterface
   {
-    return Yii::app()->createUrl('product/section', ['section' => $this->url]);
+    return new Url('product/section', ['section' => $this->url], $absolutely);
   }
 
   public function relations()

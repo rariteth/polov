@@ -6,6 +6,9 @@
  * @license http://argilla.ru/LICENSE
  * @package frontend.controllers
  */
+
+use argilla\share\helpers\Obj;
+
 Yii::import('frontend.models.product.components.HeaderManager');
 /**
  * Class ProductController
@@ -45,7 +48,7 @@ class ProductController extends FController
 
   public function actionCategories()
   {
-    $this->breadcrumbs = array('Бренды');
+    $this->breadcrumbsManager->addLast('Бренды');
 
     $criteria = new CDbCriteria();
     $categories = ProductAssignment::model()->getModels('ProductCategory', $criteria);
@@ -68,9 +71,7 @@ class ProductController extends FController
      */
     $modelCategory = ProductCategory::model()->findByUrl($category);
 
-    $this->breadcrumbs = array(
-      'Бренды' => $this->createUrl('product/categories'),
-    );
+    $this->breadcrumbsManager->add(['Бренды' => $this->createUrl('product/categories')]);
 
     $criteria = new CDbCriteria();
     $criteria->compare('a.category_id', $modelCategory->id);
@@ -86,9 +87,7 @@ class ProductController extends FController
      */
     $partitionModel = ProductPartition::model()->findByUrl($partition);
 
-    $this->breadcrumbs = array(
-      $partitionModel->name
-    );
+    $this->breadcrumbsManager->addLast($partitionModel->name);
 
     $this->activeUrl = array(
       array('product/partition', 'partition' => $partitionModel->url),
@@ -112,9 +111,7 @@ class ProductController extends FController
      */
     $sectionModel = ProductSection::model()->findByUrl($section);
 
-    $this->breadcrumbs = [
-      $sectionModel->name
-    ];
+    $this->breadcrumbsManager->addLast($sectionModel->name);
 
     $this->activeUrl = array(
       array('product/section', 'section' => $sectionModel->url),
@@ -134,11 +131,9 @@ class ProductController extends FController
      */
     $typeModel = ProductType::model()->findByUrl($type);
 
-    $this->breadcrumbs = array(
-      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
-      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
-      $typeModel->name
-    );
+    $this->breadcrumbsManager->createByModelsList(Obj::extract(Obj::extract($typeModel, ['section']), ['partition']));
+    $this->breadcrumbsManager->createByModelsList(Obj::extract($typeModel, ['section']));
+    $this->breadcrumbsManager->addLast($typeModel->name);
 
     $this->activeUrl = array(
       array('product/type', 'type' => $typeModel->url),
@@ -159,12 +154,10 @@ class ProductController extends FController
     $typeModel = ProductType::model()->findByUrl($type);
     $categoryModel = ProductCategory::model()->findByUrl($category);
 
-    $this->breadcrumbs = array(
-      $typeModel->section->partition->name =>  ['product/partition', 'partition' => $typeModel->section->partition->url],
-      $typeModel->section->name => array('product/section', 'section' => $typeModel->section->url),
-      $typeModel->name => array('product/type', 'type' => $typeModel->url),
-      $categoryModel->name,
-    );
+    $this->breadcrumbsManager->createByModelsList(Obj::extract(Obj::extract($typeModel, ['section']), ['partition']));
+    $this->breadcrumbsManager->createByModelsList(Obj::extract($typeModel, ['section']));
+    $this->breadcrumbsManager->createByModelsList([$typeModel]);
+    $this->breadcrumbsManager->addLast($categoryModel->name);
 
     $this->activeUrl = array(
       array('product/type', 'type' => $typeModel->url),
@@ -186,7 +179,7 @@ class ProductController extends FController
     if( !$model )
       throw new CHttpException(404, 'Страница не найдена');
 
-    $this->breadcrumbs = [$model->header];
+    $this->breadcrumbsManager->addLast($model->header);
 
     $productIds = Product::model()->getTagProductIds($model->id);
     $criteria = new CDbCriteria();
@@ -204,13 +197,13 @@ class ProductController extends FController
      */
     $productModel = Product::model()->visible()->findByUrl($url);
 
-    $this->breadcrumbs = [
-      $productModel->partition->name => ['product/partition', 'partition' => $productModel->partition->url],
-      $productModel->section->name => ['product/section', 'section' => $productModel->section->url],
-    ];
+    $this->breadcrumbsManager->createByModelsList(Obj::extract($productModel, [
+      'partition',
+      'section',
+      'type'
+    ]));
 
-    if( isset($productModel->type) )
-      $this->breadcrumbs[$productModel->type->name] = ['product/type', 'type' => $productModel->type->url];
+    $this->breadcrumbsManager->add(['test']);
 
     $data = array(
       'model' => $productModel,

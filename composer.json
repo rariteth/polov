@@ -38,17 +38,20 @@
             "argilla\\ext\\onTime\\": "protected/extensions/onTime/",
             "argilla\\ext\\sbrf\\":  "protected/extensions/sbrf/",
             "argilla\\ext\\avangard\\":  "protected/extensions/avangard/",
-            "argilla\\core\\":  "protected/components/core",
-            "argilla\\import\\":  "protected/extensions/import",
+            "argilla\\core\\":  "protected/components/core/",
+            "argilla\\import\\":  "protected/extensions/import/",
             "argilla\\ext\\catalogExchange\\":  "protected/extensions/catalogExchange/",
             "argilla\\ext\\parameterExchange\\":  "protected/extensions/parameterExchange/",
-            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src",
+            "argilla\\ext\\imageExchange\\":  "protected/extensions/imageExchange/src/",
             "argilla\\sitemap\\": "protected/extensions/sitemap/",
             "argilla\\ext\\": "protected/extensions/",
+            "argilla\\components\\":  "protected/components/",
+            "argilla\\share\\helpers\\": "protected/share/helpers/",
+            "argilla\\controllers\\":  "protected/controllers/",
             "argilla\\elasticSearch\\": "protected/modules/elasticSearch/",
-            "backend\\dashboard\\": "backend/protected/components/dashboard",
-            "backend\\order\\widgets\\": "backend/protected/modules/order/widgets",
-            "backend\\product\\widgets\\": "backend/protected/modules/product/widgets"
+            "backend\\dashboard\\": "backend/protected/components/dashboard/",
+            "backend\\order\\widgets\\": "backend/protected/modules/order/widgets/",
+            "backend\\product\\widgets\\": "backend/protected/modules/product/widgets/"
         }
     },
     "require-dev": {

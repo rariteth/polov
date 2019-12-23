@@ -7,14 +7,12 @@ Argilla это CMF, реализованная на [Yii Framework](http://www.y
 
   * Unix
   * PHP 7.1
-  * Mysql 5.1+
+  * Mysql 5.2+
   * Composer
 
 Рекомендуется:
-
-  * Java в path для компиляции js
   * mysql, mysqldump в path для удобной работы с бд
-  * Apache (для .htaccess)
+  * nginx
 
 ##Features
 

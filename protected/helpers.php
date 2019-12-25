@@ -58,6 +58,28 @@ function elif(string $tag, $attributes = null, $content = null, $condition = nul
 }
 
 /**
+ * Функция пробрасывает вызов из eval в класс с namespace
+ *
+ * Пример вызова:
+ *  evalProxy(['\argilla\modules\remainder\components\DumpByWarehouse', 'getValue'], $data);
+ * @param $callableArray
+ * @param $data
+ *
+ * @return int
+ */
+function evalProxy($callableArray, $data)
+{
+  return call_user_func($callableArray, $data);
+}
+
+//Зуменяем имя базы данных на тестовую
+function setTestDbName(&$config) {
+  preg_match("/dbname=([\w\-_]+)/", $config['components']['db']['connectionString'], $matches);
+  $testDbName = env('TEST_DB_NAME', $matches[1].'_test');
+  $config['components']['db']['connectionString'] = preg_replace("/dbname=([\w\-_]+)/", "dbname=".$testDbName, $config['components']['db']['connectionString']);
+}
+
+/**
  * Class GlobalConfig
  *
  * @property string $rootPath

@@ -1,12 +1,7 @@
 <?php
-/**
- * @author Alexey Tatarinov <tatarinov@shogo.ru>
- * @link https://github.com/shogodev/argilla/
- * @copyright Copyright &copy; 2003-2014 Shogo
- * @license http://argilla.ru/LICENSE
- * @package frontend.tests.components
- */
-class THttpRequest extends CHttpRequest
+Yii::import('frontend.components.filter.FilterHttpRequest');
+
+class THttpRequest extends FilterHttpRequest
 {
   protected $_requestUri;
 

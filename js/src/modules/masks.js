@@ -1,4 +1,4 @@
-import { IS_DESKTOP } from './globals';
+import { IS_DESKTOP } from './globals.js';
 
 (function() {
 

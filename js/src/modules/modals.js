@@ -1,4 +1,4 @@
-import { $DOCUMENT } from './globals';
+import { $DOCUMENT } from './globals.js';
 
 // Open popup
 $DOCUMENT.on('click.overlay-open', '.js-overlay', function(e) {

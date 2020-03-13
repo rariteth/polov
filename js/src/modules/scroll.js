@@ -1,5 +1,5 @@
-import { $DOCUMENT, $WINDOW, $BODY, TABLET_WIDTH } from './globals';
-import { IS_MOBILE_WIDTH, WINDOW_HEIGHT } from './helpers';
+import { $DOCUMENT, $WINDOW, $BODY, TABLET_WIDTH } from './globals.js';
+import { IS_MOBILE_WIDTH, WINDOW_HEIGHT } from './helpers.js';
 
 // Scroll to
 // ---------

@@ -1,5 +1,5 @@
-import { $DOCUMENT } from './globals';
-import { $BODY } from './globals';
+import { $DOCUMENT } from './globals.js';
+import { $BODY } from './globals.js';
 
 // Selectric
 // ---------

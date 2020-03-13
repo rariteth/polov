@@ -8,7 +8,7 @@
 /build/node_modules
 
 /js/.version
-
+/js/media-queries-config.json.js
 /protected/tests/report/*
 
 /protected/config/.env

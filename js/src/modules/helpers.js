@@ -7,7 +7,7 @@ import {
   TABLET_WIDTH,
   SMALL_NOTEBOOK_WIDTH,
   NOTEBOOK_WIDTH,
-} from './globals';
+} from './globals.js';
 
 export let WINDOW_WIDTH = window.innerWidth || $WINDOW.width();
 export let WINDOW_HEIGHT = $WINDOW.height();

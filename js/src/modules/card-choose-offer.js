@@ -1,6 +1,6 @@
 /**
  * Подключение в common.js
- *   import './modules/card-choose-offer';
+ *   import './modules/card-choose-offer.js';
  *
  * Пример подключения в шаблоне
  * <div id="js-card-price-app" class="product-card__controls-column" data-default-offer='<?=$model->getBasketObjectJson()?>' data-target-button=".js-cart-basket-button">
@@ -25,8 +25,8 @@
  * </div>
  *
  */
-import PriceComponent from './vue-components/PriceComponent';
-import OffersListComponent from './vue-components/OffersListComponent';
+import PriceComponent from './vue-components/PriceComponent.js';
+import OffersListComponent from './vue-components/OffersListComponent.js';
 
 window.initPriceApp = function() {
   if( !$('#js-card-price-app').length )

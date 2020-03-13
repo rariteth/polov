@@ -1,5 +1,5 @@
-import { $WINDOW } from './globals';
-import { IS_MOBILE_WIDTH } from './helpers';
+import { $WINDOW } from './globals.js';
+import { IS_MOBILE_WIDTH } from './helpers.js';
 
 const $order_aside = $('.js-order-fixed-panel');
 

@@ -2,7 +2,7 @@ import {
   TABLET_WIDTH,
   PORTRAIT_TABLET_WIDTH,
   SMALL_MOBILE_WIDTH,
-} from './globals';
+} from './globals.js';
 
 $('.js-slideshow').each(function() {
   const $this = $(this);

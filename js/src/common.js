@@ -1,18 +1,18 @@
-import './modules/modals';
-import './modules/forms';
-import './modules/masks';
-import './modules/spinner';
-import './modules/scroll';
-import './modules/menus';
-import './modules/tabs';
-import './modules/galleries';
-import './modules/sliders';
-import './modules/order';
+import './modules/modals.js';
+import './modules/forms.js';
+import './modules/masks.js';
+import './modules/spinner.js';
+import './modules/scroll.js';
+import './modules/menus.js';
+import './modules/tabs.js';
+import './modules/galleries.js';
+import './modules/sliders.js';
+import './modules/order.js';
 
-import './modules/card-choose-offer';
+import './modules/card-choose-offer.js';
 
-// import InstagramWidget from './modules/widgets/instagram';
-// import ClosableTeaser from './modules/widgets/closable-teaser';
+// import InstagramWidget from './modules/widgets/instagram.js';
+// import ClosableTeaser from './modules/widgets/closable-teaser.js';
 
 
 // Init instagram widget

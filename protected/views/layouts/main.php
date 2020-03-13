@@ -30,9 +30,12 @@
 
 <?php if( env('APP_TEMPLATE_PANEL', env('APP_DEBUG', false)) ) $this->renderPartial('//template/_templates_navigation'); ?>
 
+
 <?php echo Yii::app()->css->link('st.css')?>
 
 <?php echo CHtml::script(file_get_contents(dirname(__DIR__, 3) . '/js/cssrelpreload.js')); ?>
+
+<?php echo (new argilla\modules\jsBuilder\components\JsListRender())->getJsListHtml();?>
 
 </body>
 </html>

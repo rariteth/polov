@@ -1,4 +1,4 @@
-import MEDIA_QUERIES from '../media-queries-config.json';
+import MEDIA_QUERIES from '../../media-queries-config.json.js';
 
 // Const
 // -----

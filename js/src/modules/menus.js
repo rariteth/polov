@@ -1,4 +1,4 @@
-import { $WINDOW, $BODY, IS_DESKTOP, IS_MOBILE, TABLET_WIDTH } from './globals';
+import { $WINDOW, $BODY, IS_DESKTOP, IS_MOBILE, TABLET_WIDTH } from './globals.js';
 
 const $menus = $('.js-menu');
 

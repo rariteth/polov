@@ -1,4 +1,4 @@
-import { $DOCUMENT } from './globals';
+import { $DOCUMENT } from './globals.js';
 
 $DOCUMENT.on('mousedown.js-spinner', '.js-spinner-down, .js-spinner-up', function() {
   const $spinner_control = $(this);

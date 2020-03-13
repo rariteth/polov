@@ -1,0 +1,46 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "5633deb275428c1dc0e67b5609446f37",
+    "packages": [
+        {
+            "name": "region",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "git@git.shogo.ru:shogo/argilla-module-geoip.git",
+                "reference": "7e59f23fd043dd7908fec0e3fd018d0c1e77d009"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-0": {
+                    "geoip": "/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Tatarinov Alexey",
+                    "email": "tatarinov@shogo.ru"
+                }
+            ],
+            "description": "GeoIp module for Argilla",
+            "time": "2019-07-23T10:27:35+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {
+        "region": 20
+    },
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": [],
+    "platform-dev": []
+}

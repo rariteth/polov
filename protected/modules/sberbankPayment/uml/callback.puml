@@ -1,0 +1,6 @@
+@startuml
+
+SberbankController -> Interactor: success(paymentSystemOrderId)
+Interactor -> OrderController: successPayment(orderId)
+
+@enduml

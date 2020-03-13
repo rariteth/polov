@@ -1,0 +1,25 @@
+{
+  "config": {
+    "vendor-dir": "modules",
+    "preferred-install": "dist",
+    "bin-dir": "../vendor/bin/",
+    "secure-http": false
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "http://satis.dev2.shogo.ru",
+      "options": {
+        "ssl": {
+          "verify_peer": "false"
+        }
+      }
+    },
+    {
+      "packagist": false
+    }
+  ],
+  "require": {
+    "region": "dev-master"
+  }
+}

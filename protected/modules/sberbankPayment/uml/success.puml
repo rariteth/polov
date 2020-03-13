@@ -1,0 +1,15 @@
+@startuml
+actor User
+User -> OrderController: 3-шаг корзины
+OrderController -> PaymentService: createPaymentUrl
+PaymentService -> Payment: pay
+Payment -> PaymentSystem: create aBill
+Payment <-- PaymentSystem: aBill
+PaymentService <-- Payment: payment url
+User <-- PaymentService: url
+
+User -> PaymentSystem: преход на страницу оплаты
+
+OrderController <-- PaymentSystem: результат оплаты
+OrderController --> User: сообщненме о статусе оплаты
+@enduml

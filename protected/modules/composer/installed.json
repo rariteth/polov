@@ -1,0 +1,30 @@
+[
+    {
+        "name": "region",
+        "version": "dev-master",
+        "version_normalized": "9999999-dev",
+        "source": {
+            "type": "git",
+            "url": "git@git.shogo.ru:shogo/argilla-module-geoip.git",
+            "reference": "7e59f23fd043dd7908fec0e3fd018d0c1e77d009"
+        },
+        "time": "2019-07-23T10:27:35+00:00",
+        "type": "library",
+        "installation-source": "source",
+        "autoload": {
+            "psr-0": {
+                "geoip": "/"
+            }
+        },
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Tatarinov Alexey",
+                "email": "tatarinov@shogo.ru"
+            }
+        ],
+        "description": "GeoIp module for Argilla"
+    }
+]

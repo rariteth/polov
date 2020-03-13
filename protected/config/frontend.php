@@ -190,7 +190,6 @@ $config = [
 
     'request' => [
       'class' => 'frontend.components.filter.FilterHttpRequest',
-      'sortClass' => argilla\ext\mnogotelefonov\UrlParamSort::class,
       'autoRedirectToAlias' => true,
     ],
 

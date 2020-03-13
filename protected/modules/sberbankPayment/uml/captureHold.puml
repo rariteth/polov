@@ -1,0 +1,17 @@
+@startuml
+PaymentService -> Payment: Capture Hold
+activate Payment
+Payment -> Sberbank: depositOrder
+deactivate Payment
+newpage Асинхронный ответ от себера
+
+Sberbank -->> Interactor: deposited
+
+activate Interactor
+Interactor -> Sberbank: getOrderInfo
+activate Sberbank
+Sberbank --> Interactor: info
+deactivate Interactor
+deactivate Sberbank
+
+@enduml

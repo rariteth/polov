@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test poscredit</title>
+
+  <script src="https://api.b2pos.ru/shop/connect.js" charset="utf-8" type="text/javascript"></script>
+</head>
+<body>
+
+
+<script>
+  var accessID = 54329;
+  var productsList = new Array();
+  productsList[0] = {
+    id: 'Введите артикул товара',
+    name: 'Название товара', category: 'Бренд и модель товара',
+    price: 'Стоимость товара',
+    count: 'Количество товара цифрой'
+  };
+
+  function issueApplicationPosCreditOpen() {
+    poscreditServices('creditProcess', accessID, { order: '123', products: productsList, phone: '9201233212', 'tradeID': '91446' }, function(result){
+
+      console.log(result);
+
+      if(result.success === false){
+        alert('Произошла ошибка при попытке оформить кредит. Попробуйте позднее...');
+      }
+    });
+  }
+
+
+  issueApplicationPosCreditOpen();
+</script>
+
+<input type="button" value="Оформить в кредит" onclick="issueApplicationPosCreditOpen()" />
+</body>
+</html>

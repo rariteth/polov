@@ -1,0 +1,203 @@
+<?php
+return [
+  'dbFrom' => [
+    'connectionString' => 'mysql:host='.env('DB_HOST', 'argilla').';dbname=mnogotelefonov-content',
+    'tablePrefix' => 'mobilmarket_',
+    'username' => env('DB_USER', 'prog'),
+    'password' => env('DB_PASS', '123'),
+    'charset' => 'utf8'
+  ],
+
+  'dbTo' => [
+    'connectionString' => 'mysql:host='.env('DB_HOST', 'argilla').';dbname='.env('DB_NAME', 'argilla'),
+    'tablePrefix' => env('DB_PREFIX', 'argilla_'),
+    'username' => env('DB_USER', 'prog'),
+    'password' => env('DB_PASS', '123'),
+    'charset' => 'utf8'
+  ],
+
+  'schema' => [
+/*    [
+      'tableFrom' => '{{product}}',
+      'tableTo' => '{{product}}',
+      'fields' => [
+        'id' => 'id',
+        'position' => 'position',
+        'url' => 'url',
+        'name' => 'name',
+        'alt_name' => 'alt_name',
+        'model' => 'model',
+        'articul' => 'articul',
+        'price' => 'price',
+        'price_old' => 'price_old',
+        'notice' => 'notice',
+        'content' => 'content',
+        'visible' => 'visible',
+        'spec' => 'spec',
+        'novelty' => 'novelty',
+        'main' => 'main',
+        'hit' => 'hit',
+        'discount' => 'discount',
+        'recommendable' => 'recommendable',
+        'dump' => 'dump',
+        'archive' => 'archive',
+        'xml' => 'xml',
+      ]
+    ],
+    [
+      'tableFrom' => '{{product_partition}}',
+      'tableTo' => '{{product_partition}}',
+      'fields' => [
+        'id' => 'id',
+        'position' => 'position',
+        'url' => 'url',
+        'name' => 'name',
+        'notice' => 'notice',
+        'content' => 'content',
+        'visible' => 'visible',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_section}}',
+      'tableTo' => '{{product_section}}',
+      'fields' => [
+        'id' => 'id',
+        'position' => 'position',
+        'url' => 'url',
+        'name' => 'name',
+        'img' => 'img',
+        'notice' => 'notice',
+        'visible' => 'visible',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_type}}',
+      'tableTo' => '{{product_type}}',
+      'fields' => [
+        'id' => 'id',
+        'position' => 'position',
+        'url' => 'url',
+        'name' => 'name',
+        //'name_alt' => 'name_alt',
+        'img' => 'img',
+        'notice' => 'notice',
+        'visible' => 'visible',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_category}}',
+      'tableTo' => '{{product_category}}',
+      'fields' => [
+        'id' => 'id',
+        'position' => 'position',
+        //'position_block' => '',
+        'url' => 'url',
+        'name' => 'name',
+        'alt_name' => 'alt_name',
+        'img' => 'img',
+        'notice' => 'notice',
+        'content' => 'content',
+        'visible' => 'visible',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_assignment}}',
+      'tableTo' => '{{product_assignment}}',
+      'fields' => [
+        'id' => 'id',
+        'partition_id' => 'partition_id',
+        'product_id' => 'product_id',
+        'section_id' => 'section_id',
+        'type_id' => 'type_id',
+        'category_id' => 'category_id',
+        'collection_id' => 'collection_id',
+        'seotype_id' => 'seotype_id',
+        'visible' => 'visible',
+      ],
+    ],
+
+    [
+      'tableFrom' => '{{product_param_name}}',
+      'tableTo' => '{{product_param_name}}',
+      'checkForeignKey' => false,
+      'fields' => [
+        'id' => 'id',
+        'parent' => 'parent',
+        'position' => 'position',
+        'visible' => 'visible',
+        'name' => 'name',
+        'img' => 'img',
+        'type' => 'type',
+        'key' => 'key',
+        'product' => 'product',
+        'section' => 'section',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_param_variant}}',
+      'tableTo' => '{{product_param_variant}}',
+      'fields' => [
+        'id' => 'id',
+        'param_id' => 'param_id',
+        'name' => 'name',
+        'position' => 'position',
+        'notice' => 'notice',
+      ],
+    ],
+    [
+      'tableFrom' => '{{product_param}}',
+      'tableTo' => '{{product_param}}',
+      'fields' => [
+        'id' => 'id',
+        'param_id' => 'param_id',
+        'product_id' => 'product_id',
+        'variant_id' => 'variant_id',
+        'value' => 'value',
+      ],
+    ],*/
+    [
+      'checkForeignKey' => false,
+      'tableFrom' => '{{product_param_assignment}}',
+      'tableTo' => '{{product_param_assignment}}',
+      'fields' => [
+        'param_id' => 'param_id',
+        'section_id' => 'section_id',
+        'type_id' => 'type_id',
+      ],
+    ],
+    // product_tree_assignment перенести в ручную, нет ПК
+    /*    [
+          'checkForeignKey' => false,
+          'tableFrom' => '{{user}}',
+          'tableTo' => '{{user}}',
+          'fields' => [
+            //`id`, `date_create`, `login`, `password_hash`, `email`, `restore_code`, `type`, `visible`, `subscribed`, `external_id`, `manager`
+            'id' => 'id',
+            'date_create' => 'date_create',
+            'login' => 'login',
+            'password_hash' => 'password_hash',
+            'email' => 'email',
+            'type' => 'type',
+            'visible' => 'visible',
+            'subscrib' => 'subscribed',
+          ],
+        ],
+        [
+          'checkForeignKey' => false,
+          'tableFrom' => '{{user_data_extended}}',
+          'tableTo' => '{{user_profile}}',
+          'fields' => [
+            `user_id`, `name`, `last_name`, `patronymic`, `address`, `phone`, `birthday`, `discount`, `unsubscribe_notification_hash`, `not_send_notification`
+            'user_id' => 'user_id',
+            'name' => 'name',
+            'login' => 'login',
+            'password_hash' => 'password_hash',
+            'email' => 'email',
+            'type' => 'type',
+            'visible' => 'visible',
+            'subscrib' => 'subscribed',
+          ],
+        ]*/
+
+  ]
+];
